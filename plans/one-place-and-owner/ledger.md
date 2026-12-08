@@ -1054,3 +1054,165 @@ Entry 14 of `plans/one-place-and-owner/ledger.md` (task 8's findings), the owner
 
 ## Findings
 none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 9770753f8
+summary: Task 4 done: at the first look, work beyond simple on a host that can start a planner now names the planner's profile and stops nothing; the planner-profile check at the yes and at approve-and-stop was already in place; one test fixture fixed.
+task: 4
+outcome: done
+worker: tasks-20261208170859 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `govkit/bin/lib/level.mjs`: `setFirstLook` prints, for work beyond simple on a host that can start a planner (`canStartPlanner(ctx.launcher)`), one line naming the profile and model the planner starts on and why, with "This session is not stopped for it". Otherwise it prints the text as before (item 4.7). Added imports of `standing` (models.mjs) and `canStartPlanner` (hand.mjs); the import cycle with hand.mjs is safe because both are used only inside functions.
+- `tests/govkit/action-intent.test.mjs`: one new case beside the first-look tests covering each branch of 4.7: weaker and stronger session with a launcher (planner line, no stop, no offer to switch); no launcher (as before, "Stop and ask"); simple work with a launcher (as before) (item 4.8).
+- `tests/govkit/action-intent.test.mjs`: the "folder is taken" case (item 4.3) created an empty folder, which the plan's note counts as absent, so it could not refuse. The fixture now puts a file-holding folder in place, so the case tests what its name says.
+- Already in place, checked and not changed: 4.1 and 4.3 (the `startsPlanner` / `plannerCanStart` gating of `planner-weaker` in `action.mjs`); 4.5 (`intent approved` is not compared where a planner can start, pinned by the `doesNotThrow` case in `check-route.test.mjs`); 4.6 (that pin already matches 4.5, and the simple-work refusal remains); 4.4 (the render pin already covers the meaning stage: its test asserts the meaning-stage labels).
+
+## Proof observed
+`node --test tests/govkit/action-intent.test.mjs tests/govkit/render.test.mjs tests/govkit/check-route.test.mjs`: 91 tests, 91 pass, 0 fail, before the fixture fix it was 1 failing (the empty-folder case) of 90. Result: passed
+
+## Differs from the task
+Yes, in two ways. (1) 4.3's "folder is taken" case was changed to a non-empty folder, because an empty folder counts as absent (plan note on task 1.7). (2) 4.4, 4.5 and 4.6 needed no edit: the code and the pins already did what they describe, so only the first-look change (4.7) and its tests were new. No commits were made.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 9770753f8
+summary: Task 5 done: 5.1–5.5 were already in the tree; added 5.6 (rename only the change's planner), 5.7 and 5.8, and fixed one old open.test.mjs case that an empty folder no longer trips.
+task: 5
+outcome: done
+worker: tasks-20261208171200 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- 5.1, 5.2, 5.3, 5.4 (hand-end cases other than 5.7) and 5.5 were already present in the tree at the base (`archiveWorkspaces` with `leave`, `removeChange`/`endLines`, withdraw in `action.mjs`, the hand-end and launch cases); I checked them and changed nothing there.
+- 5.6 `govkit/bin/lib/complete.mjs`: new `isPlannerOf`; `finish` renames the calling session `done · <change>` only when the command runs in the change's folder or a planning hand-over record of the change names the session (checked before the folder is removed). Otherwise no rename and no `session:` line.
+- 5.7 `tests/govkit/hand-end.test.mjs`: new case, a main session (not the planner, run from the main folder) accepting is not renamed `done ·`. The existing rename case now records the calling session as the planner (`records(repo, wt, plannerRef)`).
+- 5.8 `tests/govkit/open.test.mjs`: new case, after a withdraw the folder is empty and the branch gone, and a later change `p1` (item beta) is made in the same folder. The "name taken" case of `open refuses…` now puts a file in the folder, since an empty folder is no longer "taken" (task 1's `folderTaken`).
+
+## Proof observed
+`node --test tests/govkit/hand-end.test.mjs tests/govkit/launch.test.mjs tests/govkit/open.test.mjs`: tests 71, pass 71, fail 0. passed
+
+## Differs from the task
+Yes, slightly: the open.test.mjs "name taken" assertion changed (an empty folder now counts as free, per the plan review note on task 1.7/5.2), and the second change in the 5.8 test uses item `beta`, because re-drafting `alpha` after a withdraw is refused as "no draft changed".
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 9770753f8
+summary: The item ask names the planner's profile, model, effort and the ratings that picked it
+task: 10
+outcome: done
+worker: tasks-20261208171628 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/plan.mjs`: `intentParts` takes an optional `planner` line and adds it as a block after the items, so it comes before "If you say yes".
+- `govkit/bin/lib/action.mjs`: new `plannerLine(ctx, t, look)` resolves the planner role from the first look's ratings and gives "Planner: when you say yes, it starts on the <profile> (<model> · <effort>), picked by <ratings>." It is empty for simple work or where `canStartPlanner` is false. `intentSpec` passes it on, and both the shown text recorded in the approval and the text put to the owner use it.
+- `tests/govkit/check-route.test.mjs`: one new test. The line is in the ask for work beyond simple with a launcher. It is absent without a launcher and for simple work.
+
+## Proof observed
+`node --test tests/govkit/check-route.test.mjs`: 24 tests, 24 passed, 0 failed. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 9770753f8
+summary: The eight documents and the command list in AGENTS.md now say main session, one planner started at the yes in the change's place, the refusal and when it lifts, the "meaning" reading, the end that keeps the planner able to answer, and the reading-limit setting; the proof passed; three notes.
+task: 9
+outcome: done
+worker: tasks-20261208171809 · claude-bridge/claude-fable-5-2
+
+## Done
+Each statement was checked against the code as it stands in the worktree (tasks 1 to 8 and the uncommitted work of tasks 4, 5 and 10).
+- 9.1 `govkit/docs/hand-over.md` (readers of the kit; context). New section "The planner of a change": the order at the yes (intent committed, place made, planner started) and why; why it is its own session and not a child; the first message written from the records; `--items` for an item already wanted and its refusals; approve and stop; simple work; a host that cannot start a session; a planner that does not start; the refusal `planner-holds`, the commands it covers, why it is a refusal, when it lifts and whom it does not hold. "Workspaces": the workspace is made with the place, a session cannot be moved, the names (`main ·`, `planning ·`, `done ·`, `govkit name`), and the workspace on the change's folder is left at the end. "When a session is closed": the workspace left open, the folder made again empty, the `done ·` rename for the planner only, later commands from the main folder. "The session that plans": the main session is not compared. "Handing planning on": now the hand-on in the middle of a change. Owner decision 6 added to "Decided by the owner"; "Not carried" names the planner as the second exception.
+- 9.2 `govkit/docs/action-command.md` (readers of the kit; context). New section "The change's place": when the place is made, the three readings of where a change stands (intent, meaning, open) with why a third was needed and what was rejected, what is refused at "meaning", nothing committed on the branch before the plan's yes, the withdrawal that removes the place, and the carry-on kept only for simple work and hosts that cannot start a session. "Opening a change": `open` uses the place and brings the branch up to the default branch first. Also: the `hand` row (`--items`), a row for `govkit name`, what `intent approved and planning` starts, the refusal `planner-holds` before a command, the meaning stage of the planning card, and the bullet on the main session's profile.
+- 9.3 `govkit/docs/completion.md` (readers of the kit; context). Step 6 of the route, and a new section "The end of the change's place": workers closed, folder removed and made again empty with the trial that showed why, the change's workspace left and why closing it was rejected, the planner renamed `done · <change>` and only the planner, later commands from the main folder, and what stays until the owner closes it.
+- 9.4 `govkit/docs/install-and-update.md` (users). New section "How much a planning session reads itself": the setting `planning.read_limit` with an example, its default of three, what 0 means, where the number is printed, that a bad value or key is refused, and that nothing counts it.
+- 9.5 `govkit/docs/ratings-policy.md` (readers of the kit; context). New decision "A main session is not compared with the planner's profile" (choice, why, evidence, rejected, a gap to know); the summary paragraph under "What the ratings decide" and the choice of "Planning can be handed on, one way" brought in line.
+- 9.6 `govkit/design.md` (readers of the kit; context). New section "Who owns a piece of work": main session, one planner per change and why two sessions, simple work, the names; the reading limit, the figure behind it and why it is stated and not counted. The Definitions were not touched.
+- 9.7 `govkit/needs.md`. New rows L35 (the hand-on at the yes), L36 (an item already wanted), L37 (the refusal), L38 (the names and `name`), L39 (the planner's profile at the first look and in the item ask), L40 (the reading limit) and C13 (the end of a change's place); L8, L31 and L33 changed to match.
+- 9.8 `govkit/trace.md`. New rows for the three added requirements of `sessions` and the one of `research`; the rows of "A finished session is closed", "The ratings pick each role's profile" (One planner; The planner at the item ask), "Planning stops only where a decision is needed" and "A change's work is kept on its own branch" changed.
+- 9.9 `AGENTS.md`, "What is where": `name` in the list of commands, outside the kit's static block.
+
+## Proof observed
+`grep -l "done · " govkit/docs/hand-over.md govkit/docs/completion.md`, run after the last edit, printed both files: `govkit/docs/hand-over.md` and `govkit/docs/completion.md`. No test reads these documents' text (searched `tests/govkit/` for their names), so no test was run. passed
+
+## Differs from the task
+- 9.7 names the hand-on, the refusal and `name`; rows were also added for the reading limit, the planner's profile line and the end of a change's place, and L8, L31 and L33 were changed, because each said something this change makes untrue or leaves out.
+- 9.1: a sixth line was added to "Decided by the owner" in `hand-over.md`, citing the item approved on 2026-12-08; the Documentation section names the points, not that list.
+- 9.2: the line `node govkit/bin/render.mjs <action> [--stage intent|open]` was left as it is, because that command still takes only those two (see the note).
+- Otherwise no.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] `node govkit/bin/render.mjs --stage meaning` is refused: the command line accepts only `intent` and `open`, though the library's stage option takes `meaning` (task 1.9), so the meaning-stage card can be printed only through `govkit start`. The document says only what the command takes · evidence: `govkit/bin/render.mjs` lines 2 and 16; `govkit/bin/lib/render.mjs`
+- [note] `govkit/docs/hand-over.md` on this branch still describes the timed wake-ups as they were before `one-readable-timer` was merged to `main` ("The timer", the launcher table). This task left those passages alone and wrote nothing beside them, so the merge with `main` should bring the newer text in without a conflict there · evidence: `git diff main -- govkit/docs/hand-over.md`
+- [note] The new rows of `govkit/trace.md` name four requirements that are not in `capabilities/` until this change is accepted, while the file's first paragraph says every live requirement has a row; the section's opening lines say when they are written · evidence: `govkit/trace.md`, "sessions" and "research"; `capabilities/sessions.md`

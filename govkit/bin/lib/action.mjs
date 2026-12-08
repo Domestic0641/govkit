@@ -59,10 +59,10 @@ const shownBlock = raw => { const rc = hv(parseLedger(raw).entries[0], 're-check
 const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n## (?:${[...AFTER_SHOWN, 'Approved', 'Shown to the owner', 'Follow-ups read'].join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 const specItem = (id, p) => ({id, title: p.title, capabilities: p.capabilities.map(c => c.name), dependsOn: p.dependsOn, contributesText: p.contributesText, why: p.why, whatChanges: p.whatChanges, see: p.see, notIncluded: p.notIncluded, least: p.least,
   capabilityOps: p.capabilities.map(c => ({name: c.name, ops: c.ops ?? []}))});
-function intentSpec(repo, intent, raw, firstLook) {
+function intentSpec(repo, intent, raw, firstLook, planner = '') {
   const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed]));
   return {items: orderOf(parsed).map(id => specItem(id, parsed[id])),
-    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', ...(firstLook ? {firstLook} : {})};
+    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', ...(firstLook ? {firstLook} : {}), ...(planner ? {planner} : {})};
 }
 // The spec of the items a plan names, for the ask of simple work: the drafts of this intent, else the items already recorded.
 function planSpec(repo, intent, plan) {
@@ -616,6 +616,14 @@ function plannerCanStart(ctx, t, look) {
   if (!canStartPlanner(ctx.launcher) || hasBranch(ctx.repo, t.name) || folderTaken(join(primaryTop(ctx.repo), worktreeDir(t.name)))) return false;
   try { resolveRole(ctx.kitRoot, UNIT_WORKFLOW.planning, {repo: ctx.repo, env: ctx.env, plan: t.name, ratings: ratingWords(look) ?? ratingsOf(ctx.repo, t.name), choice: null}); return true; } catch { return false; }
 }
+// The line of the item ask that names the planner: its profile, model and effort and the ratings that picked it, from the first look. Empty for simple work and where the host cannot start a planner.
+function plannerLine(ctx, t, look) {
+  if (!look || lookFollows(look)?.path === 'simple' || !canStartPlanner(ctx.launcher)) return '';
+  try {
+    const r = resolveRole(ctx.kitRoot, UNIT_WORKFLOW.planning, {repo: ctx.repo, env: ctx.env, plan: t.name, ratings: ratingWords(look), choice: null});
+    return r.profile ? `Planner: when you say yes, it starts on the ${r.profile} (${r.model}${r.thinking ? ` · ${r.thinking}` : ''}), picked by ${r.profileWhy}.` : '';
+  } catch { return ''; }
+}
 export function checkRatingsHeld(repo, t, tail) {
   const approval = approvalCommit(repo, t); if (!approval) return;
   const then = parsePlan(readAt(repo, approval, planFile(t.name)) ?? '').ratings; if (!then.present) return;
@@ -978,7 +986,7 @@ function routeRun(ctx, opts) {
       raw = raw.replace(/(^## Approved\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${listed}\n`);   // written by the command, whatever the draft held
     }
     if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) raw = fillIntentApproval(raw, intent, openFor(repo, new Set([...intent.purposes.map(p => p.capability), ...intent.items.flatMap(x => x.item.parsed.capabilities.map(c => c.name))])));
-    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw, started.firstLook)); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
+    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw, started.firstLook, plannerLine(ctx, t, started.firstLook))); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
     if (d.entry === 'plan-review') raw = setHeader(raw, 'level', planLevel(planText(repo, t.name) ?? ''));
@@ -1024,7 +1032,7 @@ function routeRun(ctx, opts) {
     // An intent approval and a plan approval put together are one text: the items, how it will be built, one "If you say yes".
     if (gov && pl && wants) {
       const rc = hv(parseLedger(pl.raw).entries[0], 're-check');
-      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw, started.firstLook), parsePlan(planNow())) + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
+      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw, started.firstLook, plannerLine(ctx, t, started.firstLook)), parsePlan(planNow())) + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
     }
     return ['Put this to the owner:', '', ...approvals.map(x => shownBlock(x.raw)).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
   };

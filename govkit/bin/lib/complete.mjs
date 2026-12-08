@@ -5,7 +5,7 @@
 // Every check comes before the first write; after the default branch moves nothing is refused, and the route can be taken
 // again to finish.
 import {execFileSync} from 'node:child_process';
-import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
 import {join, sep} from 'node:path';
 import {git, inCommand, readsChanged, readAt, branchTip, commitOf} from './git-store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
@@ -389,6 +389,20 @@ export function removeChange(ctx, t, {force = false} = {}) {
   return {removed, kept, primary, emptied};
 }
 
+// Whether session `id` is the planner of change `t`: the command runs in the change's folder, or a planning hand-over of the change records the session.
+function isPlannerOf(repo, t, id) {
+  const wt = worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? join(primaryTop(repo), worktreeDir(t.name));
+  if (within(process.cwd(), wt)) return true;
+  for (const dir of [wt, primaryTop(repo)]) {
+    const base = join(dir, '.govkit', 'hand');
+    let names = []; try { names = readdirSync(base); } catch { continue; }
+    for (const n of names) {
+      try { const h = JSON.parse(readFileSync(join(base, n, 'hand.json'), 'utf8')); if (h?.unit === 'planning' && h.plan === t.name && h.ref === id) return true; } catch { /* unreadable record */ }
+    }
+  }
+  return false;
+}
+
 // The last lines of a route that ends a change: what stays, and where later commands run.
 export const endLines = (t, primary, emptied) => [...(emptied ? [`kept: the folder ${emptied}, empty, and the workspace ${t.name}: the planner stays there for the owner to read, talk to and close`] : []), `Run later commands from the main folder: ${primary}.`];
 
@@ -409,7 +423,13 @@ function finish(ctx, t, info) {
   // The cost is worked out first: the running kit (its price list) may live in the worktree that is about to be removed.
   const costed = (() => { try { return planCostLine({...ctx, repo: primary}, t); } catch (e) { return `cost so far: unknown (${firstLine(e)})`; } })();
   // The calling session is renamed `done · <change>` while its folder is still there to name it from; it is not closed.
-  const own = (() => { try { return ownSession(ctx.launcher, ctx.env)?.id ?? null; } catch { return null; } })();
+  // Only the change's planner is renamed: the session runs in the change's folder, or the planner's hand-over names it. A main session that completed simple work keeps its name.
+  const own = (() => {
+    try {
+      const id = ownSession(ctx.launcher, ctx.env)?.id ?? null;
+      return id && isPlannerOf(repo, t, id) ? id : null;
+    } catch { return null; }
+  })();
   const {removed, kept, emptied} = removeChange(ctx, t);
   if (removed.length) changed = true;
   L.push(`removed: ${removed.length ? removed.join(', ') : 'nothing'}`, ...kept.map(k => `kept: ${k}`));

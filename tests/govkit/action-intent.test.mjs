@@ -826,6 +826,24 @@ test('profile: planning\'s start names the intake profile and where the session 
   assert.match(read, /cannot be read.*Nothing is stopped/);
 }));
 
+test('first look, beyond simple on a host that can start a planner: it names the profile the planner starts on and stops nothing, for a weaker and a stronger session; with no launcher, or for simple work, it is as before', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  const env = {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}, {l} = fake({'agent detach': {out: {}}});
+  start(ctx(repo, env), {action: 'planning', name: 'p1'});
+  const weak = level({...ctx(repo, env), launcher: l}, {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: 'wide and open'}).output;
+  assert.match(weak, /The planner starts on the strong-architect \(claude-bridge\/claude-fable-5-2 · medium\): .*This session is not stopped for it/);
+  assert.doesNotMatch(weak, /Stop and ask the owner|offers the cheaper planner/);
+  const strong = level({...ctx(repo, {...env, PI_MODEL: 'claude-fable-5-2'}), launcher: l}, {name: 'p1', words: ['risk', 'middle', 'openness', 'middle', 'reach', 'middle'], why: 'a middle change'}).output;
+  assert.match(strong, /The planner starts on the [a-z-]+ \(/);
+  assert.doesNotMatch(strong, /Stop and ask the owner|offers the cheaper planner/);
+  const noLauncher = level(ctx(repo, env), {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: 'wide and open'}).output;
+  assert.match(noLauncher, /Stop and ask the owner before anything else is put to them/, 'where no planner can be started, as before');
+  assert.doesNotMatch(noLauncher, /planner starts on/);
+  const simple = level({...ctx(repo, env), launcher: l}, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'small'}).output;
+  assert.doesNotMatch(simple, /planner starts on/, 'simple work is as before');
+  assert.match(simple, /The work calls for the/);
+}));
+
 // The model check at the yes: a session weaker than the planner's profile is not stopped when the yes starts the planner, and is stopped as before for simple work and where no planner can start.
 const weakAtYes = (repo, look) => {
   const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}), dir = intentDir(repo);
@@ -846,7 +864,7 @@ test('model check at the yes: a weaker session is stopped as before where the ho
 }));
 test('model check at the yes: a weaker session is stopped as before where the place cannot be made (the folder is taken)', () => inRepo(repo => {
   const c = weakAtYes(repo, ['risk', 'middle', 'openness', 'high', 'reach', 'high']), {l} = fake({'agent detach': {out: {}}});
-  mkdirP(join(repo, worktreeDir('p1')), {recursive: true});
+  mkdirP(join(repo, worktreeDir('p1'), 'kept'), {recursive: true});   // a folder with something in it is taken; an empty one counts as absent
   refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
 }));
 test('model check at the yes: a weaker session is stopped as before for simple work, even where a planner could start', () => inRepo(repo => {

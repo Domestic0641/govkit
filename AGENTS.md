@@ -278,7 +278,8 @@ own for an action, and the profile that takes in new requests (`intake`: the nor
   `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`,
   `rule` and `standard` (each prints one text whole), `route`, `draft`, `open`,
   `items`, `item show` and `item drop`, `hand`, `hand wait`, `hand stop` and `hand again`, `hold`, `models`, `follow-up`,
-  `install`, `update`, `version`, `release`, `status`, `help`.
+  `install`, `update`, `version`, `release`, `status`, `name` (it names a main
+  session `main · <keyword>`), `help`.
 - `govkit/docs/install-and-update.md`: how to cut a release, install it in
   a project, update it and read the version; which files are the kit's and
   which the project's; what each refusal means.

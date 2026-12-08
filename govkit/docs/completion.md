@@ -33,8 +33,11 @@ the steps are the same.
 4. **Commits the merge** and moves the default branch to it, only if the
    branch is still where step 1 found it.
 5. **Publishes**, as the policy says.
-6. **Cleans up**: the worktree, the change's branch, its remote copy when
-   one was published, and the plan's Paseo workspace (archived).
+6. **Ends the change's place**: it closes the change's workers and removes
+   the worktree, the change's branch and its remote copy when one was
+   published; it then makes the folder again, empty, and leaves the
+   change's workspace for its planner ("The end of the change's place",
+   below).
 
 Nothing is written on the records branch. An item is delivered once a
 completion entry on the default branch names it: `govkit items --all`
@@ -51,11 +54,49 @@ refuse", and `--check` reports the merge, the check and the requirement
 lines the route would write. The worktree is removed
 only when nothing in it would be lost; otherwise it is kept and the output
 says why. A call cut short after the merge is finished by taking the route
-again, from any checkout: it does what is left, publication and cleanup.
+again, from any checkout: it does what is left, publication and the end of
+the place.
 
 A conflict or a failed check is the route `blocked`: the change goes back
 through `planning`. There is no completion worker: after the owner's yes no
 judgment is left, and what can fail is refused before anything is written.
+
+## The end of the change's place
+
+For whoever changes how a change ends. Acceptance and the route `withdrawn`
+end a change's place the same way, and leave its planner able to answer:
+the owner talks to a finished planner, which reports the end and offers the
+follow-ups.
+
+- **The workers are closed**, each session the change's hand-overs name,
+  and their wake-ups removed.
+- **The folder is removed with the branch, then made again, empty.** A
+  session whose folder is gone can be read and cannot take another turn;
+  with the folder made again its next turn works (tried live, research
+  entry 49). A folder kept because something in it would be lost is not
+  emptied. The empty folder is ignored by git, and a later change of the
+  same name is made in it.
+- **The change's workspace is left open**, and a workspace of that name on
+  the primary checkout is archived. Closing a workspace closes every
+  session in it at once, in the middle of a turn too, so closing the
+  change's would cut the planner off in its report. Closing the workspace
+  as the last step was rejected for that reason, and a planner that can be
+  read and not answered was rejected by the owner.
+- **On acceptance the planner is renamed `done · <change>`**, and only the
+  planner: the session that runs the route in the change's folder, or the
+  one the planning hand-over names. A main session that completes simple
+  work keeps its name. A withdrawal renames nothing. On a host without
+  session names nothing is named.
+- **Later commands run from the main folder.** A command that names a
+  change runs in that change's checkout wherever it is typed, and after
+  the end the main folder is the only checkout. The route's last lines say
+  what was kept and name the main folder.
+- **The owner closes the planner and its workspace.** Until then one empty
+  folder and one listed workspace stay for each ended change; tidying them
+  was left out.
+
+`hand-over.md`, "When a session is closed", says when each other session
+is closed.
 
 ## The end of simple work
 

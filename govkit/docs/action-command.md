@@ -12,8 +12,8 @@ comes from its card, so adding or changing a card needs no code.
 | `govkit next [<name>] [--timed]` | Says which action is next for the plan, and why; with no name, the project view. With a name it is also the one command a session runs when the host tells it that a worker has ended, or wakes it at a set time: it checks the change's workers first ("What a command prints first", below). `--timed` is the form a timed wake-up's message names; it changes only what is recorded of how the result came back. It writes nothing else. |
 | `govkit start <action> <name> [--full]` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. The drafts folder is printed once, as a short path. A repeat in one session prints a line in place of the card; if that session has started the action for the plan before, it prints only what is new (routes, open and noted findings, the next command). `--full` prints the card and the inputs again. When the work will be handed (the first review of a plan with ratings, or of a plan whose `Review:` line says `review` or `challenge`; an `execute` whose tasks all name a worker in Where, a delivery review that needs a fresh session), the start is short: the target and its state, the open findings, what will be handed and the exact `govkit hand …` line (or, when a route already started the reviewer for this commit, that it was handed and returns by itself), what the planner does on the return (judge it by its entry, submit, route) and the routes; it leaves out the plan, the items, the requirements, the standards and the records' instructions, and `--full` prints everything. The drafts are still made. `hand` with no earlier `start` stays allowed: it starts the action itself. |
 | `govkit rule <name>` and `govkit standard <name>` | Print one rule or standard whole, every time they are asked. An unknown name is refused with the list of names. |
-| `govkit route <action> <name> <route>` | Checks the drafts and the route; `completion … accepted` runs the project's check only when no pass covers the code it will merge on the default branch's present commit: a pass recorded at the delivery review, or by an earlier `--check`, is reused (`project check: passed at the delivery review on this code; not run again`); makes the route's one commit on each branch it touches; says what is next. When this session has started the action for the plan before and it is the next action, the route starts it again first and says so in one line. **What a route starts:** `plan written` starts the plan's fresh reviewer when one is due, and `delivered` runs the mechanical check and starts the delivery's fresh reviewer when one is due; the output is the hand-over's, followed by what the session does when the review is back and how to print the review's card. Held work still has its plan reviewed. No route starts tasks: the output names the command. With no launcher, outside any session, or when the start fails, the route stands and names the command to run by hand; a route taken again starts no second reviewer for the same commit. **When a route is refused for a worker:** while a worker handed for the route's action is out (`worker-out`, naming the worker, the check and the stop). `blocked`, `findings` and `withdrawn` are taken all the same: they stop that worker first, record its hand-over as failed, remove its wake-ups and say so. A route that commits a filed result records the worker's kind, its minutes and how the result came back (`Govkit-Worker-Result`). `completion … accepted` and `withdrawn` close every worker session of the change and remove its wake-ups, and list what could not be closed. |
-| `govkit hand <name> --unit <unit> [--brief <file>] [--model <id>] [--thinking <effort>] [--minutes <n>] [--wait [--timeout <s>]]`, `govkit hand wait <id>`, `govkit hand stop <id> [--why "<reason>"]` and `govkit hand again <id> --minutes <n>` | Hands a unit of the started action to a worker (`hand-over.md`). **It does not wait:** it starts the worker with the host's finish notice to this session, sets the first check at twice the expected time and then every ten minutes, and prints the worker's name, `expected: <n> minutes` with where the figure comes from (the middle of the recorded results of that kind, the starting figure, or `--minutes`), whether the notice is set, and when the first check is due. Tell the owner the name and that time, and end the turn; the result is filed by `govkit next <name>` when the notice or a check comes. On a host that cannot tell or wake a session, and outside any session, it prints `waiting:` with the reason and the `govkit hand wait <id>` to run. **`hand stop <id>`** interrupts a worker that is out, records its hand-over as failed with the reason and its last words, removes its wake-ups and leaves its session open. **`hand again <id> --minutes <n>`** moves the next check to that many minutes from now, repeating every ten minutes after it. Both are for the session that made the hand-over; another session is refused (`not-owner`). The worker starts on the model and effort of the profile the ratings pick for its role, unless the owner named a model for that role; the output names the profile and what picked it. Tasks whose `Profile:` lines call for different profiles are refused in one hand, and the refusal names which go together. `--model` and `--thinking` (either or both) choose the model and effort of this hand-over alone. **The unit `planning`** hands the planning itself on: with `--brief <file>` it starts one session on the planner's profile with the brief as its first message, records the hand as `handed-on` and waits for nothing; the new session owns the change (`hand-over.md`, "Handing planning on"). It is refused without a readable, non-empty brief (`no-brief`), and `--brief` is refused with any other unit (`no-brief-here`). `--wait` hands and waits in one call, for a host that cannot wake a session or for whoever asks for it; a wait that files a result closes the worker's session as the check does. A wait gives up after `--timeout` seconds (540 by default) and says "still running after <n> s; wait again: …"; the worker goes on, and `govkit hand wait <id>` waits again. A `hand` for a plan whose action this session started before starts it again, in one line. |
+| `govkit route <action> <name> <route>` | Checks the drafts and the route; `completion … accepted` runs the project's check only when no pass covers the code it will merge on the default branch's present commit: a pass recorded at the delivery review, or by an earlier `--check`, is reused (`project check: passed at the delivery review on this code; not run again`); makes the route's one commit on each branch it touches; says what is next. When this session has started the action for the plan before and it is the next action, the route starts it again first and says so in one line. **What a route starts:** `plan written` starts the plan's fresh reviewer when one is due, and `delivered` runs the mechanical check and starts the delivery's fresh reviewer when one is due; the output is the hand-over's, followed by what the session does when the review is back and how to print the review's card. Held work still has its plan reviewed. For work beyond simple, `intent approved and planning` makes the change's place and starts its planner ("The change's place", below). No route starts tasks: the output names the command. With no launcher, outside any session, or when the start fails, the route stands and names the command to run by hand; a route taken again starts no second reviewer for the same commit. **When a route is refused for a worker:** while a worker handed for the route's action is out (`worker-out`, naming the worker, the check and the stop). `blocked`, `findings` and `withdrawn` are taken all the same: they stop that worker first, record its hand-over as failed, remove its wake-ups and say so. A route that commits a filed result records the worker's kind, its minutes and how the result came back (`Govkit-Worker-Result`). `completion … accepted` and `withdrawn` close every worker session of the change and remove its wake-ups, and list what could not be closed. |
+| `govkit hand <name> --unit <unit> [--brief <file>] [--items <id>[,<id>]] [--model <id>] [--thinking <effort>] [--minutes <n>] [--wait [--timeout <s>]]`, `govkit hand wait <id>`, `govkit hand stop <id> [--why "<reason>"]` and `govkit hand again <id> --minutes <n>` | Hands a unit of the started action to a worker (`hand-over.md`). **It does not wait:** it starts the worker with the host's finish notice to this session, sets the first check at twice the expected time and then every ten minutes, and prints the worker's name, `expected: <n> minutes` with where the figure comes from (the middle of the recorded results of that kind, the starting figure, or `--minutes`), whether the notice is set, and when the first check is due. Tell the owner the name and that time, and end the turn; the result is filed by `govkit next <name>` when the notice or a check comes. On a host that cannot tell or wake a session, and outside any session, it prints `waiting:` with the reason and the `govkit hand wait <id>` to run. **`hand stop <id>`** interrupts a worker that is out, records its hand-over as failed with the reason and its last words, removes its wake-ups and leaves its session open. **`hand again <id> --minutes <n>`** moves the next check to that many minutes from now, repeating every ten minutes after it. Both are for the session that made the hand-over; another session is refused (`not-owner`). The worker starts on the model and effort of the profile the ratings pick for its role, unless the owner named a model for that role; the output names the profile and what picked it. Tasks whose `Profile:` lines call for different profiles are refused in one hand, and the refusal names which go together. `--model` and `--thinking` (either or both) choose the model and effort of this hand-over alone. **The unit `planning`** hands the planning itself on: with `--brief <file>` it starts one session on the planner's profile with the brief as its first message, records the hand as `handed-on` and waits for nothing; the new session owns the change (`hand-over.md`, "Handing planning on"). It is refused without a readable, non-empty brief (`no-brief`), and `--brief` is refused with any other unit (`no-brief-here`). With `--items <id>[,<id>]` in place of the brief, a main session starts the planner of an item that is already wanted: the change's place is made and the planner started as at a yes to what is wanted (`hand-over.md`, "The planner of a change"). `--wait` hands and waits in one call, for a host that cannot wake a session or for whoever asks for it; a wait that files a result closes the worker's session as the check does. A wait gives up after `--timeout` seconds (540 by default) and says "still running after <n> s; wait again: …"; the worker goes on, and `govkit hand wait <id>` waits again. A `hand` for a plan whose action this session started before starts it again, in one line. |
 | `govkit models [<plan>]` and `govkit models set <plan> <role> [--model <id>] [--thinking <effort>] --owner "<their words>"` | The first lists each role with its model, effort, the level each was chosen at (kit, host, project, change), its profile and what picked it (the ratings, the plan's line on a task, or the owner's choice) and the work it covers; with a plan, that change's choices and ratings are used, and the last line names the model and effort of the session at work, the profile it counts as, and whether that is weaker than, enough for or stronger than the profile the work calls for. The second writes the change's choice for a role to `models/<plan>.yaml` on the records branch in one commit with the owner's words; it works once planning has started for the plan, and a choice of planner keeps the profile the work called for when it was made. It refuses, committing nothing, without the words, without `--model` or `--thinking`, or for a role the kit lacks (`hand-over.md`, "Models"). |
 | `govkit measure <plan> [--json]` | After the fact, from the hosts' session logs: one line per session (role, model, turns, tokens, cost), the total, the share by role, the elapsed time, the owner's messages in the planning session and the number of review entries. Names the sessions it could not find. Reads only. |
 | `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `add` says the follow-up is `offered` and will be put to the owner at acceptance. `set <id> [<id>…]` or `set --plan <name>` (each follow-up that plan raised) moves several in one commit; `taken --item <id>` names the wanted item that took it; `open`, `dropped` and `done` need `--owner`; `done` (the work is done or overtaken; the note reads `done: <how>`, the owner's words) moves an offered, open or dropped follow-up and is not a no. `intent approved` sets taken, with the item's id, each follow-up an approved item lists under "Follow-ups taken up"; one marked "(answered …)" is left, and the output says so. |
@@ -21,12 +21,22 @@ comes from its card, so adding or changing a card needs no code.
 | `govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh]` | The mechanical delivery check: runs each task's Proof command in the worktree (expected 120 s each, stopped at 4 ×), lists the files changed since the plan review passed that no step or Read line names, the step files that did not change, the evidence that differs from the task or holds an open or note finding, the size, and the project's declared check; ends with a line `- Checked on: code <id> · default branch <commit> · project check <state>` and `flags: none` or the flags. The code id is the git tree of HEAD without `plans/<plan>`, so it does not change when only the plan's records do. Before it runs anything it prints, flushed, one line with what, the time expected and the longest it may take (`running 1 proof and the project's check: 420 s expected, stopped at 1680 s at most`). On code an earlier check covered, it reuses that check's proofs and project check and says so; `--fresh` runs them again. `start delivery-review` runs it, writes it into the draft's `## Proofs run` and `## Mechanical check` (the line `Checked on` is how the completion route knows the pass), and stores it for `route` and `hand`. |
 | `govkit level <plan> risk\|openness\|reach <low\|middle\|high> […] --why "<reason>" \| --owner "<their words>"` and `govkit level <plan> simple --owner "<their words>"` | Sets the work's ratings (rule `ratings`); one call may set one, two or all three. **The first look:** when planning has started and no plan is drafted, it takes all three with one line of reason, keeps them in the start record, and prints the line to tell the owner (`First look (a first guess): risk …, openness …, reach ….`) and the line saying how far research goes. **Before the owner's yes** it writes the rating lines of the plan draft; the planner may set any rating, or write the three lines in the draft itself, and nothing is committed. **After the yes** an agent may only raise a rating, with `--why`: the raise is committed on its own, with a `Govkit-Level` trailer, and its reason is added to the rating's line (` · raised: <reason>`); a lower without `--owner` is refused (`lower-needs-owner`). The owner's words set any rating, up or down, and are recorded on its line (` · set by the owner: <words>`). The rating lines are not part of the Meaning that is compared with the approval, so the approval stands. It is refused (`plan-changed`) when the plan holds other uncommitted changes. When a raise takes the work off the simple path, or raises openness after the plan review passed, the output says what is due next. **`simple`** records the owner's word that the work takes the simple path as a line `Path: simple: <their words>`; the ratings stay as they were rated, and it is refused without the owner's words (`simple-needs-owner`). **A plan with a `Review:` line** and no ratings is set as before: `govkit level <plan> <check\|review\|challenge> --owner "<their words>" \| --why "<reason>"` rewrites its Review line on an open change, the owner up or down, an agent only up. |
 | `govkit status` | One screen: the capabilities with their live requirement counts, the wanted items, the open plans and the workers. It checks the workers of every change first. |
+| `govkit name <keyword>` | Run inside a session: names that session `main · <keyword>`. A session named as a planner or for a finished change keeps its name. On a host that cannot name sessions, or outside any session, it says so and names nothing. It names no plan and writes nothing in the repository. |
 
-Every call names one plan (`<name>`); there is no capability target. A call runs from the repository's top folder or from the plan's worktree: the command finds the worktree from the name. A file it names is given as a path that works from where the call was typed. Before
-`govkit open` the plan is a planning session with no branch (the intent
-stage, and the Meaning drafted in the drafts folder): its calls run in the
-primary checkout. After it, they run in the change's worktree.
+Every call names one plan (`<name>`); there is no capability target. A call runs from the repository's top folder or from the plan's worktree: the command finds the worktree from the name. A file it names is given as a path that works from where the call was typed. A change
+stands in one of three places ("The change's place", below). Before its
+place is made the plan is a planning session with no branch (the intent
+stage, and for simple work the Meaning drafted in the drafts folder): its
+calls run in the primary checkout. Once the place is made, they run in the
+change's worktree, before the plan is approved (the meaning stage) and
+after (open).
 The command's name (`kit` here) is provisional.
+
+**A command refused for the planner.** A command that writes for a named
+change is refused first (`planner-holds`) when the calling session handed
+that change's planning on and the planner's session is there; the refusal
+names the planner, its workspace and its folder (`hand-over.md`, "The
+planner of a change").
 
 **What a command prints first.** A command run for a change by its name
 first checks that change's workers that are out, and prints the outcome
@@ -112,8 +122,12 @@ When the work will be handed, `start` prints the short form described under the 
    alone for planning at the open stage.
 2. The card, as `render` builds it for an agent: the purpose; the steps of
    the stage (`planning` has an intent stage, which prints the steps up to
-   writing the intent, and an open stage, which prints the step that
-   settles findings and the steps from developing the meaning on; the
+   writing the intent, an open stage, which prints the step that
+   settles findings and the steps from developing the meaning on, and a
+   meaning stage for a planner whose plan is not approved yet, which prints
+   the steps of both less the ask for the item, answered at the yes that
+   made the place, and the settling of findings, which needs the plan's
+   ledger; the first look is kept from the start record; the
    routes and records shown are those of the printed steps); one line per
    record (the entry, when it is written, and the path of its draft file or
    the `govkit record new …` command that makes it; each draft is then printed once, under
@@ -302,6 +316,17 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
   While the session is stronger, the text for the owner ends with a
   "Cheaper planner" block, until a choice of planner is recorded.
   `hand-over.md`, "The session that plans", says how a session is placed.
+- **A main session whose change goes to a planner** is left out of that
+  comparison: for work beyond simple, where the planner can be started,
+  the first look ends with the profile the planner will start on, the two
+  intent routes refuse nothing for the session's profile and add no
+  "Cheaper planner" block, and the ask about what is wanted carries a line
+  naming the planner's profile, its model and effort and the ratings that
+  picked it. The route decides this before it writes: when the branch or
+  the folder is taken, the host cannot start a session or the profile
+  cannot be worked out, the session will carry on as the planner and is
+  compared as above (`ratings-policy.md`, "A main session is not compared
+  with the planner's profile").
 - **The first look.** `start planning` for a request asks for it (above).
   The routes `intent approved`, `intent approved and planning` and `plan
   written` are refused at the intent stage while it is missing
@@ -344,24 +369,83 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
   every command: its level, the steps and sections of that level, who
   reviews it, and `govkit level` for it.
 
+## The change's place
+
+A change's place is its branch `change/<name>`, cut from the default
+branch, its folder (a worktree under `.govkit/worktrees/`), the action's
+drafts moved into that folder, and its workspace. It is made at one of two
+moments:
+
+- **For work beyond simple, at the owner's yes to what is wanted**, by the
+  route `intent approved and planning`, or by `govkit hand <name> --unit
+  planning --items …` for an item already wanted. The planner is started in
+  it (`hand-over.md`, "The planner of a change").
+- **Otherwise at the owner's yes to the plan**, by `govkit open`: for
+  simple work, on a host that cannot start a session, and where the place
+  could not be made earlier.
+
+**Where a change stands** is read in one place (`stageOf` in
+`bin/lib/target.mjs`), and has three answers:
+
+| Reading | What holds | The drafts and the calls |
+|---|---|---|
+| intent | no branch | the primary checkout |
+| meaning | the branch exists, has no commits of its own, and the start record in its folder was made with the place and carries no approval of the plan | the change's folder |
+| open | the plan is approved: the branch has commits of its own, or its start record carries the approval | the change's folder |
+
+- **Why a third reading.** Until the place was made at the first yes, "a
+  branch exists" meant "the plan is approved", and about 130 places in 12
+  files read it so (the research report on where the stage of a change is
+  read). The approval of the plan is the one fact they need, and the start
+  record holds it until `plan written` commits it. Reading the approval
+  only from the committed ledger was rejected: a change opened before this
+  was built would be asked for its yes again. Such a change, and a branch
+  with no start record in its folder, read as open.
+- **At "meaning" the kit acts as at the intent stage**, in the change's
+  folder. What needs an approved plan is refused as it is with no branch
+  (`not-open`): starting any action but planning, a plan-ledger record,
+  `finding`, `deliver-check`, `level` for a Review line and `hold`. `draft
+  plan`, `record new … plan` and `open` run. `status`, `next` and the
+  inputs of `start` say "meaning, not approved".
+- **Nothing is committed on the branch before the yes to the plan.** The
+  owner has approved what is wanted and not yet how it is built, so the
+  branch stays as it was cut. A route taken at "meaning" commits on the
+  records branch only, and `next` reads the last route from there. `hold`
+  is refused for the same reason: it would commit on the branch.
+- **A withdrawal at "meaning" removes the place:** the branch, the folder,
+  the drafts and the workspace, and the owner's words are recorded on the
+  records branch. An empty folder is then put back for the planner
+  (`completion.md`, "The end of the change's place").
+- **The carry-on in the same session is kept for two cases only.** After
+  `intent approved and planning` the calling session goes on to the
+  meaning itself, and is given those steps at once, for simple work and on
+  a host that cannot start a session. For all other work the planner goes
+  on and the route prints its name and workspace.
+
 ## Opening a change
 
 `planning` starts on a plan name and ends on a plan. Before the owner's yes to
-the Meaning only the drafts folder exists. `govkit draft <name> plan --items
+the Meaning the plan is a draft in the drafts folder: in the primary checkout
+at the intent stage, in the change's folder at the meaning stage. `govkit draft <name> plan --items
 <id>[,<id>]` writes `plan.md` there from the template, with the Items line and
 a row for each scenario; it works for drafted, unapproved items too. `govkit
 route planning <name> "plan written" --check` checks that draft as it checks a
 plan in a worktree, and prints the text to put to the owner.
 
 On the yes, `govkit open <name> --items <id>[,<id>] --approved "<their
-words>"` creates the branch `change/<name>` from the default branch and a
-worktree under `.govkit/worktrees/`, moves the plan draft in as
-`plans/<name>/plan.md`, and moves the action's drafts there. It is refused
+words>"` moves the plan draft in as `plans/<name>/plan.md` and records the
+approval in the start record. Where the place does not exist yet it makes it
+first, as above. Where it exists, `open` uses it and first brings the branch
+up to the default branch: the branch has no commits of its own, so this is
+one fast-forward, and without it a planner and its workers would build on
+code as old as the yes to what is wanted. It is refused
 without the words, without a check, or when the Meaning changed since the
 check. The tasks are written in the worktree after it, and `plan written
 --owner` is taken there; for simple work the tasks are already in the draft
-that `open` moves in. If any step fails, the branch and worktree are
-removed and the drafts stay where they were. A no deletes the drafts only.
+that `open` moves in. If any step fails, a branch and worktree that `open`
+itself made are removed and the drafts stay where they were; a place made
+earlier is left as it was. A no deletes the drafts only, where there is no
+place; where there is one, the route `withdrawn` removes it.
 
 An item is opened only when it is ready: it is wanted, every item it
 depends on is delivered, no open plan names it, and it is not stale (its
@@ -471,7 +555,7 @@ session layer).
 | A commit in the change's worktree names its paths; on failure the files are put back and unstaged | a failed commit leaving the worktree changed |
 | A whole-file record (an item or a purpose) is refused when it changed on the branch since `start` | overwriting another session's approval |
 | A conflict on the records branch is reported as retry-safe, after the command has retried the append itself | lost entries |
-| A plan's actions run in the change's worktree; planning before `open` in the primary checkout | commits landing on the wrong branch |
+| A plan's actions run in the change's worktree; planning before the change's place is made in the primary checkout | commits landing on the wrong branch |
 | Text put into a card's slot is inserted literally | `$` sequences in project text read as replace patterns |
 
 **Moved to a later part**

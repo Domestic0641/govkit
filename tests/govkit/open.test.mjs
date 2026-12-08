@@ -128,7 +128,7 @@ test('open refuses, each before any write: no planning, bad items, an unknown id
   assert.throws(() => doOpen(repo, 'old'), e => e instanceof Refusal && new RegExp(`^item-stale \\(owner-action\\): the item old is stale: notes R1 changed since its base ${base}`).test(e.message));
   untouched(repo, dir, before);
   // a name taken: the folder, the plan on main, the branch
-  mkdirSync(wtOf(repo), {recursive: true});
+  mkdirSync(wtOf(repo), {recursive: true}); writeFileSync(join(wtOf(repo), 'kept.txt'), 'x\n');
   assert.throws(() => doOpen(repo), e => e instanceof Refusal && /^plan-exists \(stop\): the folder .* already exists\./.test(e.message));
   rmSync(wtOf(repo), {recursive: true});
   git(repo, 'branch', 'change/p1');
@@ -663,4 +663,19 @@ test('a change the old kit opened (its approval in the start record, nothing com
   const wt = doOpen(repo).worktree;
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'));
   assert.equal(stageOf(repo, T), 'open');
+}));
+
+test('a later change of the same name is made in the emptied folder of an ended change', () => inRepo(repo => {
+  const wt = toMeaning(repo);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'withdrawn', owner: 'drop this plan'});
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0, 'the folder is left empty');
+  assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '', 'the branch is gone');
+  const c = ctx(repo), dir = intentDir(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1', BEYOND);
+  draft(c, {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(dir, 'item.beta.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  route(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', check: true}); route(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, plan it now'});
+  const again = wtOf(repo);
+  assert.equal(again, wt); assert.match(git(repo, 'branch', '--list', 'change/p1'), /change\/p1/); assert.ok(readdirSync(wt).length > 0, 'the change is made in the same folder');
 }));

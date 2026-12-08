@@ -14,6 +14,8 @@ import {planFile, CHANGE_PREFIX} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
 import {sessionOf} from './inputs.mjs';
 import {standingText} from './models.mjs';
+import {standing} from './models.mjs';
+import {canStartPlanner} from './hand.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch} from './target.mjs';
 
@@ -65,6 +67,8 @@ function rewriteRatings(text, form, reasonOf, words) {
 }
 // The profile the work calls for, the session's, and what follows; a session that cannot be placed is told and not stopped.
 const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The profile the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
+// At the first look of work beyond simple, on a host that can start a planner: the profile the planner will start on, and nothing put to this session (the planner is started at the yes, on that profile).
+const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, ratings), m = st.calledModel; return `The planner starts on the ${st.called} (${m.model} · ${m.thinking}): ${st.calledWhy}. This session is not stopped for it, and nothing is put to the owner from it.`; } catch (e) { return `The profile the planner will start on could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 // A plan with ratings: the plan draft before the change is open, the plan of the change after.
 function setRatings(ctx, t, stage, {words, owner, why}) {
   const {repo} = ctx, rel = planFile(t.name), file = stage === 'open' ? join(repo, rel) : join(draftDir(repo, t, stage), 'plan.md');
@@ -130,7 +134,7 @@ function setFirstLook(ctx, t, stage, {words, owner, why}) {
   const look = Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason}]));
   updateStart(dir, cur => ({...(cur ?? started), firstLook: look}));
   const simple = follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}).path === 'simple';
-  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${standingTextSafe(ctx, t.name, look)}\n`};
+  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${!simple && canStartPlanner(ctx.launcher) ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
 }
 
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).

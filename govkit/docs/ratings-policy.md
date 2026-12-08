@@ -94,10 +94,14 @@ The planner follows openness and reach only:
 | Work with no ratings | the strong planner; the strong architect for the plan review; the executor |
 | Taking in a request | the profile the project names as `intake`, else the strong planner; it is said to the session and stops nothing |
 
-The session that plans is compared with the planner's profile from the
-first look on. On a weaker profile it stops and asks the owner: change the
-session's model (recommended), hand the planning on, or carry on. On a
-stronger one it carries on and offers the cheaper planner at its next ask.
+The session that writes the plan is compared with the planner's profile: a
+change's planner from its start, and a main session from the first look on
+when the work is simple or no planner can be started. On a weaker profile it
+stops and asks the owner: change the session's model (recommended), hand the
+planning on, or carry on. On a stronger one it carries on and offers the
+cheaper planner at its next ask. A main session whose change goes to a
+planner is not compared: the kit starts the planner on that profile at the
+owner's yes to what is wanted.
 How to set a profile, and the order of what wins, is in
 `docs/hand-over.md`, "Models".
 
@@ -589,13 +593,47 @@ a command after the session ended. Nothing was merged.
   before acceptance, so there the stop rests on what `govkit level` prints
   and on the planning card.
 
+### A main session is not compared with the planner's profile
+
+Added with the wanted item `work-has-one-place-and-owner` (the plan
+`one-place-and-owner`); it narrows the decision above.
+
+- **Choice:** for work beyond simple, on a host that can start a session,
+  the main session that takes the request is not compared with the
+  planner's profile: not at the first look, and not at either yes to what
+  is wanted, "approve and plan now" or "approve and stop". The first look
+  names the profile the planner will start on, and the ask about what is
+  wanted says it to the owner with its model, its effort and the ratings
+  that picked it. The comparison stays for the session that writes the
+  plan: the planner, from its start, and a main session when the work is
+  simple, when the host cannot start a session, or when the place or the
+  planner's profile cannot be had, so that it will carry on as the planner
+  itself.
+- **Why:** the kit starts the planner on the profile the ratings call for,
+  so the stop put a question to the owner whose answer was already given.
+  What the main session writes is the item, which the owner reads and
+  approves, and it is told the project's intake profile for that. After
+  "approve and stop"
+  the plan is written by a planner started later, on its profile too.
+- **Evidence:** none measured. It rests on the rule above, that the
+  session that writes the plan is the one that must be strong enough.
+- **Rejected:** keeping the check at the yes (the owner chose against it
+  when asked);
+  leaving the planner's model out of the ask until simple work has its own
+  planner (the same ask would be reworked twice).
+- **A gap to know:** the main session still gives the first look, which
+  picks the planner's profile. A weak main session that rates low starts a
+  normal planner. It is the gap named under "The profile that takes in
+  requests", and the plan review judges the ratings.
+
 ### Planning can be handed on, one way
 
 - **Choice:** one command starts one visible session on the planner's
   profile with a brief as its first message. It is not waited for and
   returns nothing; the new session owns the change to its end. The
-  always-on rule that one session owns a change names this as its one
-  exception.
+  always-on rule that one session owns a piece of work names it. Since the
+  kit starts a change's planner at the yes to what is wanted, this is the
+  way on for a change that is already being planned.
 - **Why:** a session told that the work can go to a cheaper planner needs
   a way to send it, and every session is started through the kit and can
   be seen. A planner reports to the owner, not to the session that started

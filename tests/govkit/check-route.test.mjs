@@ -434,3 +434,17 @@ test('profile: while the session is stronger than called for the text to the own
   modelsSet(c, {plan: 'p1', role: 'planner', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', owner: 'carry on'});
   assert.ok(!route(c, {...args, check: true}).output.includes('Cheaper planner'), 'the block is no longer added');
 }));
+
+test('the item ask names the planner\'s profile, model and the ratings that picked it: for work beyond simple where a planner can start; not for simple work or without one', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved', check: true}, withLauncher = {...ctx(repo), launcher: fake().l};
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  const ask = (c, look) => { firstLook(ctx(repo), 'p1', look); const o = route(c, args).output; return o.slice(o.indexOf('Put this to the owner:'), o.indexOf('Ask the owner, then')); };
+  const beyond = ['risk', 'middle', 'openness', 'low', 'reach', 'low'];
+  const line = ask(withLauncher, beyond);
+  assert.match(line, /\nPlanner: when you say yes, it starts on the normal-planner \(\S+ · \w+\), picked by the ratings: openness low, reach low[^\n]*\n\n### If you say yes/);
+  assert.ok(!ask(ctx(repo), beyond).includes('Planner:'), 'no planner can start: no line');
+  assert.ok(!ask(withLauncher, ['risk', 'low', 'openness', 'low', 'reach', 'low']).includes('Planner:'), 'simple work: no line');
+}));
