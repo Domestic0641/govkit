@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: direct work
 - project: capture-priority-documents
-- status: offered
-- note:
+- status: open
+- note: open: yes
