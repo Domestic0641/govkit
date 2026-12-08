@@ -250,3 +250,50 @@ revised meaning; changed since the last approval: Risk, Executive summary, Parts
 - git-store-mjs-and-install-mjs-now-import-20261206 · git-store.mjs and install.mjs now import each other (open when the Meaning was checked)
 - finish-gives-no-account-of-what-it-alrea-20261206 · `finish` gives no account of what it already did when a later step fails (after the branch commit, the records or some renames), unlike `apply` (open when the Meaning was checked)
 - an-update-skips-a-project-whose-main-che-20261206 · An update skips a project whose main checkout has a running agent, not only a change with one (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: move-helper-fixes
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 4fe2597f5
+summary: In-context re-check of the revision against findings 2.1 and 2.2: both are carried into the tasks and tests; passed
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 4fe2597f5: plans/move-helper-fixes/plan.md; items move-helper-reads-dividers-and-empty-branches; purposes distribution; the inputs printed by the start.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked the revised tasks against findings 2.1 and 2.2: step 2.2 runs the trial merge on a temporary store; step 2.3 deletes only fully merged branches and renames every other; step 2.5 has the report list the empty renamed branches and ask which to keep. Every scenario still has its task, the files named exist, and the proofs are unchanged single test runs. Nothing beyond the owner's two answers was added.
+
+## Are the Tests and Documentation sections sound?
+Checked: a new assertion that the project's object store is unchanged; the finish case checks an empty branch is renamed, not deleted, and named in the report's question; the guide entry names its file, reader and the new points (delete-or-rename rule, the after-move ask).
+
+## Are the stated risks true, and what was left out?
+The deletion risk now rests on the owner's yes after the move, and the two-week pruning limit is stated where it still applies; true. No other risk is opened by the revision.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Read the revised item and plan: the changed scenario "A branch that holds nothing" is realized by steps 2.3 and 2.5; the other scenarios of the move requirement stay true.
+
+## Is the research enough to judge the approach?
+Yes: research 36 and the first reviewer's trial of a temporary object store.
+
+## Is there a better way the plan did not list?
+None beyond the options already put to the owner at finding 2.2.
+
+## Is the plan's level right?
+Yes: the ratings are unchanged; risk stays high.
+
+## What could be improved
+none
+
+## Findings
+none
