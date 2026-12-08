@@ -28,5 +28,5 @@ Which model, and whether the reviewer may edit a draft directly.
 - summary: Tasks that write cards, rules, the constitution or documents go once to a named strong model, with the related documentation in context.
 - for: execution
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: done
+- note: done: yes to all

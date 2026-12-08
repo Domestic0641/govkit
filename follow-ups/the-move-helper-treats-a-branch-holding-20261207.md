@@ -29,5 +29,5 @@ none
 - for: distribution
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: done
+- note: done: yes to all

@@ -29,5 +29,5 @@ none
 - for: model-selection
 - seen-in: session-orchestration
 - project: none
-- status: open
-- note: open: Yes
+- status: done
+- note: done: yes to all

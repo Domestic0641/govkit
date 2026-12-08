@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: levels
 - project: none
-- status: open
-- note:
+- status: done
+- note: done: yes to all
