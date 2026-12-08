@@ -628,11 +628,15 @@ export function finish(folder, {owner, env = process.env} = {}) {
   if (state.survey !== surveyFingerprint(S)) throw stop('survey-changed', 'the project has changed since apply (the survey differs). Run check, ask again, and apply again (remove the worktree and branch first).');
   const words = collapse(owner), base = tryGit(top, ['rev-parse', '--short', S.default])?.trim() || 'none', kept = P.wants.filter(w => w.kind === 'keep'), parked = P.changes.filter(c => c.state === 'parked');
   git(W, ['add', '-A']);
+  // Ignore rules can hide files the old folders track (a top-level rule, or a nested .gitignore of *). Add exactly those, by force: the paths the
+  // default branch tracks under the old folders that now exist under history/, read as literal paths and passed on standard input.
+  const forced = (tryGit(top, ['ls-tree', '-r', '-z', '--name-only', S.default, '--', ...MOVED]) ?? '').split('\0').filter(Boolean).map(f => `history/${f}`).filter(f => existsSync(join(W, f)));
+  if (forced.length) git(W, ['add', '-f', '--pathspec-from-file=-', '--pathspec-file-nul'], {input: forced.join('\0'), env: {GIT_LITERAL_PATHSPECS: '1'}});
   // The old folders must arrive under history/ byte for byte: compare each file's blob and mode with the default branch's.
   const was = new Map((tryGit(top, ['ls-tree', '-r', S.default, '--', ...MOVED]) ?? '').split('\n').filter(Boolean).map(l => { const [m, , h] = l.split('\t')[0].split(' '); return [`history/${l.split('\t')[1]}`, `${m} ${h}`]; }));
   const now = new Map((tryGit(W, ['ls-files', '-s', '--', 'history/']) ?? '').split('\n').filter(Boolean).map(l => { const [m, h] = l.split('\t')[0].split(' '); return [l.split('\t')[1], `${m} ${h}`]; }));
   const changed = [...was].filter(([f, v]) => now.get(f) !== v).map(([f]) => f);
-  if (changed.length) throw stop('history-changed', `${changed.length} file(s) would not arrive under history/ unchanged (${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ', …' : ''}), most likely through a line-ending rule. Nothing is committed; the worktree is as apply left it. Find the rule (git check-attr -a <file>), tell the owner, and start again.`, '');
+  if (changed.length) throw stop('history-changed', `${changed.length} file(s) would not arrive under history/ unchanged (${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ', …' : ''}), most likely through a line-ending rule or an ignore rule. Nothing is committed; the worktree is as apply left it. Find the rule (git check-attr -a <file>, git check-ignore -v <file>), tell the owner, and start again.`, '');
   // From the commit on, each change is noted as it is made, so that a failure part-way can say what was done and how to undo exactly that.
   const done = [], undo = {committed: false, purposes: [], filed: [], deleted: [], renamed: [], worktreeRemoved: false};
   const filed = [], renamed = [], deleted = [], empty = [];
