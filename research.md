@@ -10876,3 +10876,394 @@ Confidence: high on the code facts (read at 542fe7692); medium on the packet gap
 ## Supersedes
 
 none
+
+---
+
+entry: 114
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: Which repository surfaces run, time, record and report the project's check at a delivery, and what would each need for per-file times, a limit per file, a finding for a new or changed file over it, and the seconds a change added or saved?
+concerns: small-tests-by-default
+status: open
+
+## Question
+Which repository surfaces relate to this work? For each part that runs, times, records or reports the project's check (the delivery check in `govkit/bin/lib/deliver.mjs` and its callers, the check lock, `govkit.yaml` and its reader `config.mjs`, the completion report and the simple-work report, the delivery-review card and its packet, the check-route and integrate paths, the records the check writes, `tests/TESTING.md`), say what it does today, with file and line, and what it would have to do so that: the record gives each test file over its limit with its time and the whole check's time against the target; the owner's acceptance text and the simple-work report show the check's time and the seconds the change added or saved against the default branch; a test file the change added or changed that is over its limit becomes a finding of the delivery review (raised by a command, not left to the reviewer to notice); a file the change did not touch that is over its limit gives an offered follow-up; and a project with no per-file times or no limit gets today's whole-check line. Also: where a per-file limit would be set (a setting, the testing guide, a default), where the default branch's figure for "added or saved" could come from (a stored figure from the last merge, a run on the default branch, the last recorded check), which existing tests pin each surface, and which open plans or wanted items (kit-text-changes-show-proof, kit-logic-testable-in-memory, starts-show-only-what-is-needed) touch the same lines.
+Decision served: the plan's parts, where the limit and the baseline live, and whether the finding is raised by the command or by the reviewer.
+
+## Where to look
+The repository at the present commit: `govkit/bin/`, `govkit/cards/`, `govkit/records/`, `govkit.yaml`, `tests/govkit/`, `tests/TESTING.md`, `plans/test-budget/`, the open plan `plans/kit-text-changes-show-proof/` on its branch, and the recorded check runs (delivery records and follow-ups about check time). Repository only; no outside reading.
+
+## Budget and stop
+About 45 minutes. Stop when every surface named above has its present behaviour with file and line, and the needed change in one or two lines each.
+
+## Handed to
+A research worker: it reads many files, beyond this session's limit.
+
+---
+
+entry: 115
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: How do the test runners of the kit and of the hosted projects report each file's time in a form a command can read, and how is a per-file time limit and a baseline comparison usually done?
+concerns: small-tests-by-default
+status: open
+
+## Question
+How can the delivery check get each test file's time from the project's test runner without the project changing how it runs its tests? For Node 22's `node --test` (this kit's check: `node --test tests/govkit/*.test.mjs`) say which reporter or event gives a per-file duration (file-level `test:pass`/`test:fail` events, `--test-reporter`, a second reporter to a file beside the default one, `--test-reporter-destination`), what it costs, and whether it works with Node 20.11 used by CI. For the runners of the projects hosted on this host (find which: dagster-etl and the others under `~/Dev` that use the kit, likely pytest), say what gives per-file time (pytest `--durations`, junit XML `--junitxml`, plugins) and whether a check command can be told to emit it without the project's agreement. Then, a short look at established practice: how CI tools and test frameworks set per-test or per-file time limits and report the change against a baseline (for example pytest-timeout, Jest/Vitest slow-test thresholds, Bazel test size, GitHub/GitLab test reports with durations), and how a baseline is kept (the last run on the default branch, a stored file).
+Decision served: whether the kit reads times from a machine format it asks the runner for, from a file the project's check writes, or only from the whole run; and how the "added or saved" figure is computed.
+
+## Where to look
+Node's own documentation for the test runner and reporters (current v22 and v20 docs, with URL and date), a short trial on this host with one small test file (no full suite run), the `govkit.yaml` and check commands of the hosted projects read in place without changing them, pytest documentation, and one or two sources each for the established practice on slow-test thresholds and baselines.
+
+## Budget and stop
+About 40 minutes. Stop when the Node path is shown by a trial and the pytest path by documentation, and the practice has two or three named examples.
+
+## Handed to
+A research worker: outside reading and a trial.
+
+---
+
+entry: 116
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: Where in the testing standard do the three new rules go, which sentences they replace so the standard does not grow, and where would a working example and a helper for the cheap kind of test live so that agents in every project find them?
+concerns: small-tests-by-default
+status: open
+
+## Question
+Report 108 audited the standards sentence by sentence; cite it rather than redo it. For `govkit/standards/testing.md` as it is now: its size in bytes and its limit in `govkit/text-limits.txt`; each sentence with its verdict from report 108; which sentences already say part of the three new rules (a decision that can be a plain function is one, with file, git and clock work kept at the edge; a test does not sleep on the real clock; a test that needs a real repository or service says why); and a proposed wording of the three rules with the sentences removed to pay for them, so that the file does not grow, each kept sentence passing the placement test in `govkit/docs/placement.md`. Then: where a working example and a helper to copy for the cheap kind of test should live so that agents in this repository and in hosted projects (other languages, likely Python) find them: in the standard by a pointer, in a shipped file the release carries, in this repository's `tests/` only, or per project; what the release and install path ships today (`govkit/docs/install-and-update.md`, the release command) and whether a shipped example is in reach of this item. Also what the open plan kit-text-changes-show-proof and the wanted item rules-trimmed will change in the same file.
+Decision served: the plan's kit-text proof table (sentence, place, size before and after), and where the example and helper go.
+
+## Where to look
+The repository at the present commit: `govkit/standards/testing.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`, `govkit/design.md` ("How guidance is delivered"), `tests/TESTING.md`, `tests/govkit/fixtures.mjs` and the cached-state helper the test-budget plan added, research reports 88, 105 and 108, the release and install code, the open plan on branch `change/kit-text-changes-show-proof`, the items rules-trimmed and kit-logic-testable-in-memory. A short look outside only for how agent toolkits ship examples for agents to copy (one or two sources).
+
+## Budget and stop
+About 40 minutes. Stop when the proposed wording and the size before and after are given, and each place for the example has its cost in one line.
+
+## Handed to
+A research worker: it reads many files, beyond this session's limit.
+
+---
+
+entry: 117
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: The check runs in deliver.mjs (delivery) and check-lock.mjs (merge, release) and keeps only seconds and a tail, so no per-file time exists today. Node 22.23's reporters give none; a custom reporter (observed) does. Needed: a check.file_limit setting, a times file the check writes, a command-raised open finding at delivery, and a baseline read from the last merged plan's ledger.
+concerns: small-tests-by-default
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed in the repository at bce831416 (file:line); inferred is marked.
+
+**Fact that shapes everything (observed).** The project's check, `node --test tests/govkit/*.test.mjs` (`govkit.yaml:2`), gives no per-file time on Node 22.23.3. I ran `node --test` on two files with the default (tap), `junit` and `spec` reporters: each prints test-level `duration_ms` and a total, and no file name and no file total (grep for the file names: 0 hits). A tiny custom reporter in /tmp (`--test-reporter=<file>`, nothing added to the repo) did get the file from each event (`data.file`, nesting 0) and summed `details.duration_ms` per file: foot 11 ms, framework 600 ms in one run. This is test-body time, so it leaves out process start-up; and files in one `node --test` run in parallel, so these are times under load, not the "60 s, run alone" the guide states (`tests/TESTING.md`, "Limits"; the guide's table was made one file at a time). Nothing in the kit parses the check's output today.
+
+**Today, by surface** (what it does -> what it must do):
+
+1. `govkit/bin/lib/deliver.mjs:49-60` `run()`: runs a command with output sent to a temp file, keeps only `tail()` or `kept()` of a failure (lines 30-43), returns `{seconds, long, tail}`. -> It must also return the per-file times (read a times file the check writes, or parse the full text before it is cut). The run is the single place where both the proofs and the project check are timed.
+2. `deliver.mjs:193-199` (project check inside `deliverCheck`, 147-213): runs under `withCheckLock`, writes the line `- Project check: \`cmd\` passed · N s (expected T s)` (195), pushes `ran` when over `c.timeout` (196), state passed/failed/timed out. -> Add under that line the files over the limit with their time, and the whole time against the target; with no times or no limit, leave line 195 exactly as it is (scenario "No times reported").
+3. `deliver.mjs:203-210` `mech` text and the `Checked on` line (209): the text is the record of the check; `recordedCheck` (92-96) keeps the project line verbatim (`PROJECT_LINE`, 73) and `CHECKED` (72) holds only code, default branch and state. The reuse path (154, 191) copies `oldP.project` unchanged, so a reused check carries its old seconds. -> Per-file rows must sit inside the same `PROJECT_LINE` block (4-space continuation lines are already matched by `(?:\n {4}.*)*`) so they are reused with it; the baseline figure and the new/changed-file finding must be computed fresh at each start, not reused.
+4. `deliver.mjs:175, 187` `changed` and `size` (files changed since the plan review, the plan's folder left out, only the change's own files via `ownFiles` 126-130): the list already gives "a test file the change added or changed". -> Intersect it with the per-file rows (keys are test-file paths, so no pattern for test files is needed). A file an edit to a shared helper (e.g. `fixtures.mjs`) slowed is not "changed" in this sense: it falls under the old-file follow-up.
+5. `deliver.mjs:28-61, 225-236` `offerRanLong`: the one place that files a follow-up from the check (called from `checkFor` 222 when `ctx` is given), dedupes by `seenIn === plan` and the summary's first words. -> Reuse it for the old file over its limit (summary names file and time). Its dedupe is per plan, so each later change would re-offer the same old file: the new one must also skip a file that already has an offered or open follow-up (`followUpsOf`, `follow-up.mjs`).
+6. `deliver.mjs:239-241` `fillDelivery`: writes only "Proofs run" and "Mechanical check" into the draft entry (called from `action.mjs:515`, `hand.mjs:424`, `record-cmd.mjs:228`). It never touches the "Findings" section, which the reviewer answers (`govkit/records/plan-ledger.md`, last section of the delivery-review block). -> To raise a finding by command, the same function (or one beside it) writes `- [open] <file> is over its limit: T s · evidence: Mechanical check · touches: delivery` into "Findings".
+7. `action.mjs:1165-1176` (route guard) and `findings` rule: a route other than `findings`/`blocked` is refused while a draft body holds an `[open]` line (1172-1173, via `OPEN`), and `passed` after a settled line needs `govkit finding settle … accepted --touches delivery --why` (finding.mjs:76). -> No new refusal code is needed if the open line is in the draft: `passed` is refused already, and "settled by trimming it or by the owner allowing it" is the existing `corrected`/`accepted` settle. Weakness (inferred): a reviewer who rewrites the Findings section drops the line, and an independent review is "committed as it was written" (`action.mjs:~750`, `review-edited`), so a command line put in before the reviewer would be lost on a fresh review. The sturdier place is the route `passed` of the delivery review: refuse while the stored check (`started.deliverCheck`) lists an over-limit new or changed file with no settled finding line in the ledger.
+8. `deliver.mjs:258-274` `needsFresh`: the only existing use of `dc.flags`; a flag forces a fresh reviewer. Nothing else reads `flags` (grep of govkit/bin). -> An over-limit new test file could be a flag; that makes the review fresh, which the item does not ask: say so in the plan.
+9. `govkit/bin/lib/check-lock.mjs:14-45`: `withCheckLock` (waiting is not part of the run's time) and `runProjectCheck`, used at the merge (`integrate.mjs:102`) and the release (`release.mjs:41`). It times the run (`seconds`) and then `integrate.mjs:104-105` throws the figure away (`check = 'passed'`). -> The merge only runs the check when `main` moved since or no pass is recorded (`complete.mjs:327-331`, `covered`), so it would need to carry seconds (and times) back only if a figure for the baseline is to be stored there. For "seconds the change added" the delivery run is the one that counts.
+10. `govkit.yaml:2-5` and `govkit/bin/lib/config.mjs:20-21, 86-103`: the `check` mapping has `command`, `timeout` (expected seconds, default 600), `ceiling`, `exclusive`; unknown keys are refused (TOP at 20; inside `check` only `none` is checked, line 92, and other keys are silently dropped at 101). `readDefaultConfig` (130) reads the default branch's file "so a change cannot widen what it is checked against". `inPlaceFiles` (`deliver.mjs:329`) already refuses an in-place edit that changes `check` (it compares `check` as JSON), so a new key inside `check` is protected from in-place edits without more code. -> Add `file_limit` (whole seconds, optional) and the way the times arrive (see below) inside `check`; document it in the header comment (lines 1-11).
+11. Completion, the owner's acceptance text: `complete.mjs:213` ("What a yes sets going") prints `- check: <command> (limit N s)` from the setting (212: no time at all); the evidence and reviews blocks (`complete.mjs:164-185`) print entries and only the delivery review's one-line summary, not its mechanical check. -> Add one line to "What a yes sets going" or a block above it: the check's time and the seconds added or saved, read from the delivery review entry in the ledger (`recordedCheck` returns `project` and could return the seconds). The `accepted --check` output (`complete.mjs:342`) prints `project check: <m.check>` with no seconds either.
+12. Simple-work report: `complete.mjs:141-157` `simpleReport` -> `found: … - project check: ${check}` (152) and `finish` (`complete.mjs:~460-470`) prints `What the check found` then `Cost:`; `check` is the `m.check` string (`passed`, `passed at the delivery review on this code; not run again`, or a no-check line). -> Pass in the seconds, the baseline and the file list; the ask for work in place has the same `project check: ${info.check}` (`complete.mjs:476`) and is outside the item's scenario (it says "accept a change or … the report of simple work").
+13. Delivery-review card and its packet: `govkit/cards/delivery-review.md` (6880 B, limit 6880) tells the reviewer to read the mechanical check; `action.mjs:487-502` puts `## Mechanical check` plus `whoReviews` into the start; `hand.mjs:274-280` puts the same text into the fresh reviewer's packet as `### Mechanical check`. A line added to the check text appears in all three with no edit to the card. The template `govkit/records/plan-ledger.md` (19033 B, at its limit) describes the sections at lines 233-247 ("Written by the command: the size, … the project check…"). -> No card or template text needs to change if the command raises the finding and writes the rows. Any card, template or standard sentence added is a limit raise (every file named is at its recorded limit, `node govkit/bin/text-limits.mjs`), which the owner must accept.
+14. Check-route: `tests/govkit/check-route.test.mjs` is about `route … --check` (intent, plan, accepted), not the project check; the code path is `routeRun` in `action.mjs` with `opts.check` (922, 1241-1277) and `completionBlocks`. The project check is run only in `deliver.mjs` (delivery), `integrate.mjs:102` (merge, unless covered), `release.mjs:41` and `check-lock.mjs`.
+15. Records the check writes: the delivery-review entry (sections "Proofs run", "Mechanical check"), the start record (`updateStart … deliverCheck`, `action.mjs:502`, `record-cmd.mjs:183`, `hand.mjs:278`), and the completion entry (its "Integrated" body, `complete.mjs:~312`, holds merge, requirements, items, kit text limit; no seconds). Plan ledgers are committed on the change's branch and reach the default branch with the merge (`plans/<name>/ledger.md`).
+16. `tests/TESTING.md`: says "Limits check. None: no command checks a file's time against the file limit. The limits list is kept by hand" and "Lane time: The delivery check prints and records the everyday run's time against its limit. A run over the limit is noted as running long, and a follow-up is offered once", and keeps the file limit (60 s, alone), the 180 s target (the `check.timeout`), a hand-kept table of 33 file times (646.7 s sum) and a "Limits list" of three files over (complete-merge 89.7, complete-clones-and-checks 63.2, action-corrections 63.1). -> After the change, "Limits check" and "Limits list" are written for the command; the file limit gets one source (the setting) and the guide points to it.
+
+**Where the per-file limit would be set (inferred, recommendation).** Options: (a) `check.file_limit` in `govkit.yaml` — machine-read, read from the default branch (`readDefaultConfig`), protected against in-place edits by the existing check comparison, the project with none gets today's line; the guide would hold the reason only. (b) The testing guide `tests/TESTING.md` — free prose, no reader exists and the kit's own rule is that a program does not parse prose; no. (c) A kit default — rejected by scenario 5 (no limit means no per-file output) and by hosted projects with unknown suites. Recommend (a). The guide's current wording "Stated here and nowhere else … the settings that hold them are `check.timeout` and its ceiling" would change to name `check.file_limit` too. Caution: `govkit.yaml` today states 180 s expected; the limit of 60 s is "run alone", and in-run times are under load, so the report should say "in the run" and the guide should say what it compares (observed gap).
+
+**How the times reach the kit (inferred, options).** (1) The kit sets an environment variable (e.g. a path for a times file) and the project's runner writes a JSON of file → seconds there; the kit reads it after the run, so the cut of the output at 49-60 does not matter and the contract works for any runner. A reporter module for `node --test` (the one I tried, 6 lines) is the "helper to copy" the item names, and `check.command` gains `--test-reporter=...` (changing `check.command` also changes what `inPlaceFiles` treats as a check change). (2) Parse a format out of the full output: needs `run()` to keep the whole text and a format the kit defines. (1) is smaller and keeps the kit runner-free. If the file is absent, the line stays as today.
+
+**Where the baseline for "added or saved" could come from (inferred).**
+- Last recorded check on the default branch: each merged plan's delivery review ledger entry holds `- Project check: … N s` (22 ledgers in `plans/*/ledger.md` hold one; `git log` of the default branch tells which plan merged last). Free, no extra run. Weakness (observed): the figures swing with the host's load: 222.2 to 512.3 s over 22 recorded runs; the same code in the plan test-budget was 245.4 s and later 276.2 s after a 5-line correction. A whole-check delta of a few seconds is then noise.
+- A stored figure from the last merge: the completion entry's "Integrated" body could hold the check time (and the per-file rows), written by `complete.mjs` when it merges; it needs `runProjectCheck`'s seconds carried back (`integrate.mjs:104`), but the merge usually reuses the delivery pass, so the figure stored is the delivery's, the same measure as the free option, just in a fixed place.
+- A run on the default branch at each delivery: doubles the check (the `Once per change` rule in `tests/TESTING.md` and the Cost objective speak against it), and it still varies with load.
+- Better measure (inferred, not tried): with per-file rows, "added or saved" = the change's rows for the files it added or changed against the same files' rows in the baseline entry (a new file counts all its time), so untouched files cancel out. It is less noisy than the whole-run difference but does not count a helper's effect on other files; state the rule in the plan. A baseline that is missing (the first run after this lands, or a project with no recorded times) gives the whole-check line only.
+
+**Tests that pin each surface (observed).** `tests/govkit/deliver.test.mjs`: project check line, failure, hang and ran long (44-61, 82-105, 324-340), start/record/packet writes (106-134), reuse of a pass (216-262), the follow-up for a run that ran long (341-352), the lock (353-380), `needsFresh` (135-195, 381-425). `tests/govkit/complete-clones-and-checks.test.mjs:229-262` (project check once, reuse, moved default, `project check: passed at …` lines) and `complete-merge.test.mjs:43, 62, 218, 322, 476` (the `project check:` line and `What the check found` of simple and in-place reports). `tests/govkit/integrate.test.mjs:50-56, 109-125` (the setting read, buildMerge, ran long and hang). `tests/govkit/release.test.mjs:39-59`. `tests/govkit/hand-packets.test.mjs:106-108` (the Mechanical check block in the packet). `check-route.test.mjs` pins `--check` of the owner routes, not the project check. Nothing pins `config.mjs`'s `check` keys beyond `integrate.test.mjs:50-56`; none pins per-file times, a limit, an over-limit finding or a baseline (all missing).
+
+**Open plans and wanted items on the same lines (observed).**
+- `change/kit-text-changes-show-proof` (worktree `.govkit/worktrees/kit-text-changes-show-proof`, plan reviewed, tasks running, uncommitted edits): touches `action.mjs` (one-line edits at ~496, 507, 570, 863 inside `startRun`/`startReviewer`, around the delivery-review start at 487-502), `hand.mjs:253-266` (`reviewInputs`, just above the delivery-review inputs at 268-283), `record-cmd.mjs`, `records.mjs`, `plan.mjs`, `inputs.mjs`, `text-size.mjs`, `records/plan.md`, `govkit/text-limits.txt` and `govkit.yaml` (its task 5 removes the three local rules under `actions`) and its task 1 reads `deliver.mjs`. It does not edit `deliver.mjs`, `complete.mjs`, `config.mjs` or `check-lock.mjs`. Overlap is textual (same functions, adjacent lines in `action.mjs`/`hand.mjs`, the one `govkit.yaml` and `text-limits.txt`), so a rebase after it merges is needed; the branch is also cut before the merge of plan test-budget. Its new rule (a plan that edits kit text carries a proof) applies to this plan only if this plan edits a card, rule, template or standard.
+- `kit-logic-testable-in-memory` (wanted item, no plan; depends on this item): will split `deliver.mjs`, `complete.mjs` and `hand.mjs` decisions into plain functions with edges for file and git; this plan should write the new rules (limit, over-limit rows, baseline, finding text) as pure functions of plain data so that item does not redo them, and test them in memory.
+- `starts-show-only-what-is-needed` (wanted item, no plan): lowers the size each start prints (`text-limits.txt` entries per card per stage, e.g. delivery-review whole 7868 B) and decides which inputs a start shows; the per-file rows add lines to `## Mechanical check` in the start (`action.mjs:487-502`), so keep them short (only files over the limit) and expect the limit of the delivery-review stage to be touched by both.
+- Closed: plan test-budget (merged, bce831416) set `check.timeout` to 180 and the hand-kept per-file table this plan replaces; its recorded run was 245.4 s then 276.2 s.
+
+**Confidence and limits.** High on what each line does (read and grep'd). The reporter trial is observed on 2 files only, not on the whole suite (a full run would take about 4 minutes and the packet's budget and the rules do not ask for it). The baseline noise figures are from ledger lines, not a measurement made for this report.
+
+## Repository surfaces
+
+- `govkit/bin/lib/deliver.mjs` · the delivery check: `run` 49-60, project check 193-199, `mech` text 203-210, `recordedCheck` 92-96, `checkFor` 217-224, `offerRanLong` 226-236, `fillDelivery` 239-241, `needsFresh` 258-274, `deliverCheckCommand` 289-301, `inPlaceFiles` 312-333 · where times, limit, finding and baseline are made · exists
+- `govkit/bin/lib/check-lock.mjs` · the lock and the merge/release run `runProjectCheck` 33-45; the figure is dropped at `integrate.mjs:104-105` · a possible place to carry seconds back · exists
+- `govkit/bin/lib/config.mjs` · reads `govkit.yaml` at a ref; `check` keys 86-103; `readDefaultConfig` 130 · holds the new limit setting · exists (no per-file key: missing)
+- `govkit.yaml` · check command, timeout 180, exclusive host, local rules · the limit's home and the command that would name the reporter · exists
+- `govkit/bin/lib/complete.mjs` · `simpleReport` 141-157, `completionBlocks` 165-218 (line 213: `- check: … (limit N s)`), merge and covered pass 327-345, `finish` ~430-480 (report, cost) · the acceptance text and the simple report · exists
+- `govkit/bin/lib/integrate.mjs` · `buildMerge` runs the check unless covered (97-106) and returns only `check: 'passed'` · exists
+- `govkit/bin/lib/release.mjs:41` · runs the check before a release; no report of time · exists but not used for this
+- `govkit/bin/lib/action.mjs` · start of the delivery review (487-502), route guard on open findings (1165-1176), `checkIndependent` (~740-770) · where the line is shown and the route refused · exists
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/record-cmd.mjs` · the check inside the fresh reviewer's packet (274-280, 424) and `record new` (183, 228) · exists
+- `govkit/bin/lib/finding.mjs`, `govkit/rules/findings.md` · finding line format, settle, rounds · the command-raised finding uses these · exists
+- `govkit/bin/lib/follow-up.mjs` · `followUpsOf`, `commitFollowUp`, `checkTarget` · the old-file follow-up · exists
+- `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/records/plan-ledger.md` (delivery-review block 233-247) · what reviewer and owner are told; all at their size limits in `govkit/text-limits.txt` · exists
+- `govkit/standards/testing.md` (7889 B, at limit), `govkit/standards/testing-guide.md` (template with "Limits check", "Lane time", lines 13-24) · the standard the item says must not grow · exists
+- `tests/TESTING.md` · this repository's guide: limits, "Limits check: None", hand-kept table and limits list · exists (to be rewritten for the command)
+- `plans/test-budget/` (plan.md, ledger.md) · merged; its delivery entry has the recorded check lines · exists
+- `plans/*/ledger.md` (22 with a `- Project check:` line) · recorded check times, usable as baseline · exists
+- tests named above under `tests/govkit/` · pins · exist; tests for per-file times, limit, finding, baseline · missing
+- `change/kit-text-changes-show-proof` · open plan, same functions (see above) · exists
+- `kit-logic-testable-in-memory`, `starts-show-only-what-is-needed` · wanted items, no plan yet · exist as items only
+
+## External sources
+
+none needed: the repository answers the question. (One local trial with `node --test` v22.23.3 and a reporter file under /tmp, outside the repository.)
+
+## What this changes
+
+- The plan's parts: `deliver.mjs` (run, text, finding, follow-up), `config.mjs` and `govkit.yaml` (the limit and how times arrive), `complete.mjs` (acceptance line and simple report), one reporter helper and example for tests, `tests/TESTING.md` and the tests listed; no card or template change is needed for the behaviour, which keeps every size limit as it is (all are at their limit).
+- Where the finding is raised: by the command, not the reviewer. The draft line is not enough alone (a reviewer can drop it, an independent review cannot be edited); put the guard on the route `passed` as well, reusing the open-finding rule and `finding settle`.
+- Where the limit lives: `check.file_limit` in `govkit.yaml`, read from the default branch; the guide keeps the reason.
+- The decision to put to the plan: what the baseline is. Recommend the last merged plan's recorded check (free), and a per-file comparison for the changed or added files, with the whole-check delta shown only as a reference because the host's load swings it by tens of seconds.
+- Timing caveat for the owner: in-run per-file times are under load and exclude process start-up; the "60 s alone" limit is therefore compared in a different measure unless the plan says otherwise.
+
+## Not checked
+
+- A full run of the check with a reporter (about 4 minutes, and the packet does not call for it): the reporter works on 2 files; the parallel run's per-file times were not compared with the "alone" times.
+- The in-place work report and release text beyond line numbers; both are outside the item's scenarios.
+- The records branch for older follow-ups about check time: seen only through the ledger lines (the follow-up ids in `plans/test-budget/ledger.md`); the follow-up files were not read.
+- The uncommitted edits of `kit-text-changes-show-proof` were compared by hunk headers, not run.
+
+## Supersedes
+
+none
+
+---
+
+entry: 118
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: A check can get per-file times without the project's agreement. For Node, add a second reporter to a file beside the default one; for pytest, add --junitxml and --durations. Both are asked of the runner by the check command line, not by project config. Per-file time is a sum of top-level test durations, since Node emits no file-level event on a pass. Practice is a per-test limit that fails, a slow threshold that only warns, and a baseline stored as a file or taken from the last default-branch run.
+concerns: small-tests-by-default
+answers: 2
+outcome: answered
+
+## Answer
+
+Observed (trial on this host, Node v22.23.3, one-off files in /tmp/trial, no suite run):
+- Node 22 `node --test` gives per-test `duration_ms` on every `test:pass`/`test:fail` event. Each event carries `data.file`, `data.nesting` and `data.details.duration_ms`.
+- Node emits NO separate file-level event when a file passes. A nesting-0 event is the file's top-level test or suite. The file's time is therefore the sum of its nesting-0 durations. That omits file load and process start-up, so it is a lower bound of wall time. A file that throws at import does produce a nesting-0 `test:fail` carrying the file name and a duration (observed: c.test.mjs, 39 ms).
+- A second reporter to a file beside the default works: `--test-reporter=spec --test-reporter-destination=stdout --test-reporter=./rep.mjs --test-reporter-destination=<file>`. The terminal output stays the spec output; the file received one JSON line per nesting-0 event, with file, ms and ok. The cost is one small async generator of 1 line and no re-run. Wall time for the 3-test trial was unchanged (about 0.37 s) with and without it; I did not measure at suite scale.
+- Built-in `junit` reporter to a file also works (`--test-reporter=junit --test-reporter-destination=j.xml`). But its testcase elements are flat (classname "test", no file name) and its time is in seconds, so it cannot give per-file times. The default TAP output prints `duration_ms` per test but with no file attribution when read by a command. The custom reporter or the programmatic events are the only file-attributed forms.
+- pytest (9.2.0, trial via uv --with pytest): `--junitxml=<file>` gives per-testcase `classname` (module path) and `time`. `--durations=0` prints per-test call/setup/teardown times to the terminal. Per-file time is the sum of testcase times grouped by classname/file. Both flags are command-line flags; no project config or plugin is needed (pytest-timeout is already a dev dependency of dagster-etl but not needed for reporting).
+
+Inferred / not trialled:
+- Node 20.11 (CI): not run here (only v22 installed; installing is not allowed). From the v20.x docs (raw.githubusercontent.com/nodejs/node/v20.x/doc/api/test.md and cli.md, read 2026-12-09): `--test-reporter-destination` added v19.6.0/v18.15.0; "Multiple reporters" section exists; `test:pass` has `details.duration_ms`, `file` and `nesting`; custom reporter modules are supported. So the same reporter should work on 20.11, but that is unproven until run on CI. Treat as a risk to verify once.
+- A check command can add these flags only where it builds the command line. For this kit's `["node","--test","tests/govkit/*.test.mjs"]` it can append reporter flags to that argv without a project edit. For dagster-etl the check is `uv run release --completion-check` and for paseo-remote-exec `npm ci && npm test`, with `node --test` inside the package script; for test-offload it is `bash tests/remote-test.sh` (a shell test, 146 checks), and for arbor-docs-library `uv run pytest -q && uv run arbor-capture guard`. Only the arbor one exposes a plain pytest command to append to. The others run the runner inside a project script, so flags would need an environment variable (pytest honours `PYTEST_ADDOPTS`; Node honours `NODE_OPTIONS` only for a limited set of flags, and I did not confirm `--test-reporter` is allowed there) or the project's agreement. This part was read from files, not tried.
+
+## Repository surfaces
+
+- `govkit.yaml` : check `["node","--test","tests/govkit/*.test.mjs"]`, timeout 180, exclusive host; the check argv the kit could extend. exists
+- `.github/workflows/check.yml` : CI on Node 20.11 reading the check command from govkit.yaml with a regex that needs a one-line JSON list; any added flags must keep that form. exists
+- `~/Dev/dagster-etl/govkit.yaml`, `pyproject.toml` : check `uv run release --completion-check` (timeout 600); pytest 9, pytest-cov, pytest-timeout; pytest markers `small`, `medium`, `large`, `time(...)` with expected times 1, 10 and 120 s already exist, so the project already has a size/time-class scheme. exists
+- `~/Dev/dagster-etl/src/dagster_etl/release/coverage_plugin.py` : the project already loads its own pytest plugin inside its release command. exists
+- `~/Dev/arbor-docs-library/govkit.yaml`, `pyproject.toml` : check is a plain `uv run pytest -q && ...`; addopts `-p no:cacheprovider`. exists
+- `~/Dev/paseo-remote-exec/govkit.yaml`, `package.json` : `npm ci && npm test`; test script is `npm run build && node --test dist/tests/*.test.js` (Node runner). exists
+- `~/Dev/test-offload/govkit.yaml` : `bash tests/remote-test.sh`; a shell test, no runner reporter (146 checks, 415 s measured). exists
+- `~/Dev/adr-delivery/govkit.yaml`, `~/Dev/adr-production/govkit.yaml` : publication only, no check set. missing (no check)
+- A kit reader of per-file times : none found in `govkit/bin` by the trial; not searched in depth. missing
+
+## External sources
+
+- Node v20.x docs, test.md and cli.md (raw.githubusercontent.com/nodejs/node/v20.x/doc/api/), read 2026-12-09: multiple reporters with destinations; `test:pass` fields incl. `duration_ms`, `file`, `nesting`.
+- pytest 9.2.0 trial and pytest docs (docs.pytest.org/en/stable/how-to/usage.html, "durations", read 2026-12-09): `--durations=N`, `--junitxml`.
+- pytest-timeout README (github.com/pytest-dev/pytest-timeout, read 2026-12-09): `--timeout=300`, ini `timeout = 300`, `timeout` marker per test; a per-test limit that fails the test.
+- Vitest `slowTestThreshold` (docs/config/slowtestthreshold.md in vitest-dev/vitest, read 2026-12-09): default 300 ms, only marks slow tests in the report, does not fail.
+- Jest `slowTestThreshold` (jestjs.io/docs/configuration, read 2026-12-09): default 5 s, marks slow tests in the report; no failure.
+- Bazel test size (bazel.build test-encyclopedia): sizes small/medium/large/enormous map to timeouts short/moderate/long/eternal. The figures 60/300/900/3600 s are from my memory of the doc; my fetch did not return them, so verify before citing.
+- GitHub/GitLab test reports (JUnit XML with per-testcase time, shown as slowest tests; GitLab "test report" compares to the default branch): from general knowledge, not fetched. Baselines: Bazel/Buildkite-style test analytics and pytest-split keep a stored durations file (`.test_durations`) committed or cached; GitLab compares against the last default-branch pipeline. Also unfetched.
+- Options for the baseline: (a) a stored file in the repo (deterministic, reviewable, goes stale), (b) the last run on the default branch (no stored file, needs history and the same host), (c) none, only the whole run.
+
+## What this changes
+
+- Reading times from a machine format the check asks the runner for is feasible with no project change where the check is a plain runner command (this kit, arbor-docs-library): append flags. Where the runner sits inside a project script (dagster-etl, paseo-remote-exec, test-offload) it is not possible without the project or an environment variable; the kit should then fall back to the whole-run time.
+- Node gives no file-level duration; per-file time is the sum of top-level durations and omits start-up. Any "added or saved" figure by file must say it counts test time, not process wall time.
+- A time limit that fails (pytest-timeout, Bazel) is set per test or per size; a slow threshold (Vitest, Jest) only reports. A report of the change against a baseline is usually a diff of the same per-test numbers against a stored file or the last default-branch run; the host-bound figures in the projects' own yaml comments (for example 106 s, 415 s) show a stored-file habit already.
+- Times on this VPS vary by host load, so a figure of change needs a tolerance and the same host.
+
+## Not checked
+
+- Node 20.11 itself (not installed; installing needs owner's word). Whether `NODE_OPTIONS` accepts `--test-reporter` (not tried). Overhead at the size of the full 100-file suite (full suite not run, as told). `PYTEST_ADDOPTS` into dagster-etl's `uv run release` (not tried; it would run the project's suite). The Bazel timeouts and the GitHub/GitLab baseline behaviour were not re-fetched.
+
+## Supersedes
+
+none
+
+---
+
+entry: 119
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: `govkit/standards/testing.md` is 7,889 B with a limit of 7,889. The three rules go into the paragraph "One behaviour, small by default" (+277 B). Four removals that report 108 gave the verdict remove or duplicate pay for them (-966 B), so the file ends at 7,200 B (-689 B), leaving room for a 100 B pointer. The example and helper should be shipped as files under a new released folder (the manifest takes one line), with the standard holding only a pointer. This repository's `tests/` cannot reach hosted projects.
+concerns: small-tests-by-default
+answers: 3
+outcome: answered
+
+## Answer
+
+**1. Size and limit (observed).** `govkit/standards/testing.md` is 7,889 B and `govkit/text-limits.txt` line 40 allows 7,889 B. Report 108 counted 7,808 B because it joins words with single spaces; the file has not changed since commit `940db06f3`, which is before report 108's base. The file's size also sits inside the card limits that print it (`card worker review`, `card plan-review whole`, `card delivery-review whole`, `card execute whole`: `text-size.mjs:27-32`). Shrinking the file therefore also lowers those entries; `node govkit/bin/text-limits.mjs --lower` writes all of them.
+
+**2. Each sentence with its verdict from report 108 (cited, not redone; unit numbers are report 108's A7 table, 63 units).** The file is 18 paragraphs. A paragraph shows several verdicts where its sentences differ.
+
+| Paragraph (units) | Verdict in report 108 | Touched here |
+|---|---|---|
+| Opening: "Given by the command…" (2) | command (`standardsFor`) | kept (the reader's first line; see Not checked) |
+| Opening: "Carried over whole … not yet distilled." (3), "Where it names an old action…" (4) | remove, remove (history, old names) | **removed, 219 B** |
+| Who runs what (5-10) | duplicate (worker card), command (`deliver-check`), duplicate, keep ×3 | left to `rules-trimmed` |
+| Tests earn their cost (11-12) | keep; template | kept |
+| What the owner decides (13-14) | keep ×2 | kept |
+| **One behaviour, small by default (15-16)** | keep ×2 | **rewritten, +277 B** |
+| Large tests (17-19) | keep ×2; template | kept |
+| The plan's tests and the executor's (20-28) | keep ×8; template (27) | kept |
+| Hangs and flaky tests (29-30) | remove (29); keep (30) | **29 removed, 82 B** (its label becomes "Flaky tests") |
+| Text assertions (31-32) | keep ×2 | kept |
+| Cheap checks stay light (33-35) | remove ×3 | **removed, 297 B** |
+| The testing guide (36-39) | keep ×2; remove ×2 (38, 39: "executable inventory", "family" are old-kit terms; rare case) | **38 and 39 removed, 367 B** |
+| Broad runs (40-41) | duplicate; command | left to `rules-trimmed` |
+| Fixtures and harnesses (42-43) | remove ×2 | left to `rules-trimmed` (see below: it partly says rule 3) |
+| Cleanup (44-47) | keep ×3; remove (46) | kept |
+| Start (48-51) | keep; remove (49); keep ×2 | kept |
+| Growing (52-57) | keep; remove (53); keep ×4 (54 conflicts with `tests/TESTING.md`, open follow-up) | kept |
+| Large (58-62) | standard ×4 (move out), remove (59) | left to `rules-trimmed` |
+| Left out (63) | keep | kept |
+
+**3. What the file already says of the three new rules (observed).**
+- *A decision is a plain function; file, git and clock work at the edge:* nothing says it. Only "small, running in-process" (16) and "cheapest faithful method" (11) are near it.
+- *No sleep on the real clock:* nothing says it. Unit 29 ("A timeout catches a hang") is about hangs and is not this rule. The kit's own tests still use `sleep 0.3` and `sleep 5` as the thing under test in `tests/govkit/deliver.test.mjs`; that is a command being timed, not a wait, so the rule must say "a test waiting for a time to pass", and the plan should decide whether those lines are left.
+- *A test that needs a real repository or service says why:* half there. Unit 16 says a test is small "unless it says why no small test proves its claim"; unit 18 says a large test is justified "only when no smaller test proves its claim"; unit 42 (remove) says to keep a fixture or temporary repository only when the behaviour depends on repository shape. The new wording merges rule 3 into unit 16 instead of adding a sentence.
+
+**4. Proposed wording (a judgment).** Replace the whole paragraph "One behaviour, small by default" (318 B) with this (595 B):
+
+
+Sentence by sentence, placement test (`govkit/docs/placement.md`):
+
+| Sentence | Row of the test | Why no command or record can hold it | Size |
+|---|---|---|---|
+| Each test proves one named behaviour … does not break it. | row 5, standard (keep, unchanged) | a judgment about a test's design | in the 318 B |
+| It passes from a clean checkout and is small, running in-process. | row 5 (reworded: "unless it says why…" moved to the last sentence) | the "says why" duty is now one sentence | in the 595 B |
+| A decision … needs no repository. | row 5, only tests-work needs it; not a card or a rule | shape of code is judged at planning and review; no command can tell a decision from wiring. A check that flags a test file that builds a repository for a pure function is not built; list it in `needs.md` | new |
+| A test does not sleep on the real clock … | row 5. Row 1 would hold it only if a command refused `sleep`/`setTimeout` in test files; none is built, so the sentence stays text and goes to `needs.md` | judging "waiting for time" from "timing a command" needs a reader | new |
+| A test that needs a real repository or service says why … | row 5; replaces the old "unless it says why no small test proves its claim" | judgment; the reviewer settles the reason | new, replaces |
+
+**Removed to pay (all from report 108's verdicts, 966 B):**
+
+| Removed (first words) | Bytes | Verdict | What holds its purpose |
+|---|---|---|---|
+| "Carried over whole from the old kit's rule …" and "Where it names an old action or record …" (units 3, 4) | 219 | remove (history, old names) | the open follow-up `the-testing-standard-is-distilled-what-t-20261207` |
+| "A timeout catches a hang; a slow test or run is reported, never failed." (first half of unit 29) | 82 | remove (inherited, no failure) | `tests/TESTING.md` "Limits" says a run over its limit passes and is reported; `govkit deliver-check` enforces the hang stop |
+| "**Cheap checks stay light.** …" (units 33-35) | 297 | remove (inherited, no failure) | the new rule, and "Tests earn their cost" (11) |
+| "Consult it with the executable inventory, prefer an existing family …" and "Plan a guide update only when …" (units 38, 39) | 367 | remove (old-kit terms; rare case) | the testing guide itself says when it changes |
+
+Net: 7,889 B → **7,200 B (-689 B)** (observed by applying the edit to a copy: `/tmp/testing.new.md`, a scratch file outside the repository). Adding the pointer sentence (about 100 B) leaves the file about 580 B smaller. Then `--lower` lowers `standards/testing.md` and the card entries that print it; no limit rises and no line is added. The file's opening paragraph "Given by the command …" shrinks too, since units 3-4 are gone (408 B → 188 B), and its "Who runs what" and later paragraphs are left alone.
+
+The edit is smaller than the full verdicts of report 108 (which would take the file to 4,830 B) on purpose: those belong to `rules-trimmed`.
+
+**5. Where a working example and a helper for the cheap kind of test should live (a judgment from the observed facts below).**
+
+What the release ships today (observed): `govkit/install-manifest.txt` lists `bin cards records rules standards preamble config design.md install-manifest.txt`; "a folder holds all it contains" (`install-and-update.md:45-50`). `docs`, `audit`, `PLAN.md`, `needs.md`, `trace.md` and all of `tests/` are not released. An installed project gets the files through `install` and `update`, which refuse an edited kit file. Only `.md` files under `cards, rules, records, standards, preamble` count in `text-limits.txt` (`text-size.mjs:12,36`); a `.mjs` or `.py` file in those folders ships and counts nothing. `standardsFor` gives only `testing` and `documentation` (`inputs.mjs:266-271`); a standard is printed by `govkit standard testing`, which prints one text.
+
+Choices and their cost, one line each:
+- **A pointer in the standard to an example in this repository's `tests/` only:** about 100 B in the standard, no new file, and the example already exists (`tests/govkit/text-limits.test.mjs` tests pure functions of `text-size.mjs` in memory; `built` in `tests/govkit/fixtures.mjs:73` is the copy-the-state helper for repository tests). But `tests/` is never released, so a hosted project's agent finds a path that does not exist there: it fails the stated reader.
+- **A shipped file the release carries (recommended), pointed to from the standard:** one new line in `install-manifest.txt` for a new folder such as `govkit/examples/` (a `.mjs` in `standards/` would need no line and no limit, but a folder named for standards that holds code is a misfit), a pointer sentence in the standard, and a test in `release.test.mjs` or `install.test.mjs` that the file is in a release and installed. A `.mjs` helper is no use to Python projects: the example must be in the project's language or in two languages; this item can ship a Node one and a Python one, or one in the language of each project that asks. Not verified: whether `check-cards` or a framework check objects to an unknown folder under `govkit/` (read `install.mjs` only; the manifest check at line 96 only needs the path to exist). I judge a shipped example to be in reach of this item: it is one manifest line and one test, no change to commands. A new `.md` under `standards/` would instead need an owner-approved new line in `text-limits.txt`; avoid.
+- **In the standard itself:** a 15-line example is about 600-900 B, which spends the whole saving above and is read on every run of every card that prints the standard. Rejected.
+- **Per project:** each project writes its own. Costs the project one session per example and gives no common shape; today agents "copy the nearest existing test", which is the fault the item is meant to fix. Rejected for the example, but each project's own guide (`tests/TESTING.md`) may point to its own copy of the shipped one, as this repository's guide already points to `built`.
+
+Outside practice (two sources): the Agent Skills specification (`agentskills.io/specification`, page dated 2026-08-04) ships examples and scripts beside the instruction file in `scripts/`, `references/` and `assets/` and loads them only when needed, with the main instructions short (under 500 lines; its text: "Move detailed reference material to separate files"). That is the same arrangement: a short standard and a shipped file loaded on demand.
+
+**6. What the two other items change in the same file.**
+- *`kit-text-changes-show-proof`* (open plan on branch `change/kit-text-changes-show-proof`): changes `govkit/records/plan.md`, `plan.mjs`, `text-size.mjs`, `action.mjs`, `inputs.mjs`, `hand.mjs`, `record-cmd.mjs`, `govkit.yaml`, `placement.md` and `trace.md`. Its proof table has one section and rows only for the plan template. It does **not** edit `govkit/standards/testing.md`. It does require this item's own plan, once both are merged, to give a "Kit text proof" table with a row per sentence and the sizes before and after (`placement.md` "A change that edits the kit"): this report's two tables are shaped to be copied into it. The plan check refuses a remove row whose text is not found in the default branch's file, so the removed sentences must be quoted exactly (whitespace and `> ` marks are ignored there).
+- *`rules-trimmed`* (wanted item): carries out report 108's verdicts for the standards. For `testing.md` that is 7,808 B → 4,830 B: remove 14 units, move the four Large-level sentences (58, 60-62) to a level-specific standard, and move the testing-guide template out of `standards/` into the templates. It depends on `kit-text-principles-bind`. It overlaps this item on units 3, 4, 29, 33-35, 38 and 39 (which this item removes first). Whoever merges second takes the default branch's limit list whole and runs `--lower` (`placement.md` "A clash in the list"). `kit-logic-testable-in-memory` (wanted item, depends on this one) edits no kit text: it restructures code and tests, and uses the rules written here.
+
+**Confidence and limits.** The sizes are observed on a scratch copy. The pairing of sentences to verdicts relies on report 108's table, which I cited and did not recheck (one spot-check: units 3, 4, 29, 33-35, 38, 39 match the file text). Which sentences to remove to pay is my choice among report 108's verdicts; any other set of the same size does as well. The wording of the three rules is a proposal for the planner to judge.
+
+## Repository surfaces
+- `govkit/standards/testing.md` · the file to edit; 7,889 B, 18 paragraphs · exists
+- `govkit/text-limits.txt` · line 40 `file standards/testing.md 7889`; the four cards that print it also have limits · exists
+- `govkit/docs/placement.md` · the test (rows 0-8), "The size limits", "A change that edits the kit" · exists
+- `govkit/design.md` ("How guidance is delivered", line 221) · points to `kit-text` requirements and the placement guide · exists
+- `capabilities/kit-text.md` · the requirements the sentences are judged by (not opened in full; cited through `placement.md`) · exists
+- `tests/TESTING.md` · this repository's guide (Growing; sizes Small and Medium; "Starting states are copied" → `built`) · exists
+- `tests/govkit/fixtures.mjs` · `built(repo, fn, ...args)` at line 73: the repository-state copy helper added by `test-budget`; no clock or in-memory helper · exists
+- `tests/govkit/text-limits.test.mjs` and `govkit/bin/lib/text-size.mjs` · pure functions tested in memory with no repository: a working small example already in this repository · exists, but not pointed to from any standard
+- `tests/govkit/deliver.test.mjs` (lines 45-49, 326-355) · `sleep 0.3`, `sleep 5` as the commands under test; `setTimeout(...,400)` holds a lock · exists
+- `govkit/install-manifest.txt` · the released paths: `bin cards records rules standards preamble config design.md install-manifest.txt` · exists
+- `govkit/docs/install-and-update.md` (lines 43-70) · which files are the kit's; releases hold nothing else of `govkit/`, no tests · exists
+- `govkit/bin/lib/install.mjs` (lines 6, 24, 87-96, 119) · reads the manifest and refuses a listed path that is missing · exists
+- `govkit/bin/lib/inputs.mjs:266-271` · `standardsFor` gives only `testing` and `documentation` · exists
+- `govkit/bin/lib/text-size.mjs:12,36` · folders measured and `.md`-only measurement · exists
+- A shipped example or helper for tests · none found (searched `govkit/`, the manifest, `tests/`) · missing
+- Plan `plans/kit-text-changes-show-proof/plan.md` (branch `change/kit-text-changes-show-proof`) · does not edit `testing.md` · exists
+- Records branch `items/rules-trimmed.md`, `items/kit-logic-testable-in-memory.md`, `items/small-tests-by-default.md` · the wanted items · exists
+- Records branch `research.md` entry 108 (A7 table, section C) · the audit cited · exists
+
+## External sources
+- Agent Skills specification, `https://agentskills.io/specification.md` (page dated 2026-08-04): a skill is a folder with `SKILL.md` plus optional `scripts/`, `references/` and `assets/`; the resources are "loaded only when required"; keep the main file short and move reference material to separate files. Shows that agent toolkits ship examples and helpers as files beside short instructions.
+- No second source read; budget.
+
+## What this changes
+- The plan's Tests section and "What changes where" table can take the two tables in the Answer directly: add three sentences in one paragraph (net +277 B), remove four groups (966 B), net -689 B, before any pointer.
+- The "kit-text proof table" of the plan needs a row for the pointer sentence and for the new example folder's manifest line.
+- The wanted item's phrase "Agents get a working example and a helper to copy" needs a place: shipped files under one new released folder and a pointer, not `tests/` alone. That means a manifest line, which is a change to what a release holds: the owner should see it in the ask. A Python-language example is a choice for the owner (a project in another language gets nothing from a Node file).
+- `rules-trimmed` should be told that this item removes eight units of its list first, so its plan counts from the new size.
+
+## Not checked
+- Whether `check-cards.mjs` or any framework check rejects a new, unknown folder under `govkit/`; I did not create one or run any test (a research worker runs none).
+- Whether the lowered limits of the four cards that print the standard match: not run; `--lower` writes them.
+- The full text of `capabilities/kit-text.md`: placement judgments cite `placement.md`, which says it binds there.
+- The "Who runs what", "Broad runs" and "Fixtures and harnesses" paragraphs were not rewritten: left for `rules-trimmed`.
+- Whether to keep the opening line "Given by the command when…" (verdict command, 186 B): kept here because it names the readers.
+- No hosted project (e.g. `dagster-etl`) was opened, so its test language is assumed Python from the packet.
+
+## Supersedes
+none
