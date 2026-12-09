@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: general-hand-over (the owner said: A [to: approve this item now and plan it; then this session scopes the SDK sequence as its own planning])
