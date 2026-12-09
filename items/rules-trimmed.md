@@ -26,6 +26,7 @@ The always-loaded rules are read by every session, so leaving them would keep th
 
 ## Depends on
 - kit-text-principles-bind: its limits are lowered to the new sizes, so the text cannot grow back.
+- small-tests-by-default: it is changing the testing standard now; the trim cuts that standard as that change leaves it, so the two do not edit it at once.
 
 ## Capability: kit-text
 No requirement changes: it carries out the verdicts of the audit against the principles that kit-text-principles-bind makes requirements.
@@ -38,11 +39,11 @@ none
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: intent approved
 - date: 2026-12-09
-- session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
-- authority: A
-- base: 029ea74bff23c4ea103f13c53d1ad148a2141c1f
+- session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+- authority: Yes
+- base: af549e8a75aa7d220dbbb6a02d18becc1e04b433
 - summary: The shared rules, the rules every session loads, the standards and the repository's own rules hold only what the audit kept
 - status: wanted
 - note:

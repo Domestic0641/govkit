@@ -4270,3 +4270,126 @@ none known
 - the-testing-standard-is-distilled-what-t-20261207: taken up by small-tests-by-default (now in full: what binds, with plan fields and a level notice decided against)
 - the-everyday-test-run-was-over-its-180-s-20261207: taken up by small-tests-by-default
 
+
+---
+
+entry: 43
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: Yes
+base: af549e8a7
+summary: The three trims (cards, rules, record templates) go as one change; the lighter starts wait for them, and the rules trim waits for the testing standard change
+concerns: starts-show-only-what-is-needed (kit-text); rules-trimmed (kit-text)
+checked: 2026-12-09T13:45:11.014Z
+recorded: 2026-12-09T13:47:29.492Z
+
+## Approved
+- item starts-show-only-what-is-needed
+- item rules-trimmed
+
+## Shown to the owner
+First look (a first guess): risk middle, openness low, reach high.
+
+### Item 1 of 2: The rules and standards hold only what the audit kept
+
+- Capability: kit-text (existing)
+- Depends on: kit-text-principles-bind, small-tests-by-default
+
+**Contributes to**
+
+- kit-text: the rules and standards meet the principles, and their limits fall to the new sizes.
+- Objective: Cost: every session loads about half as much before it starts.
+
+**Why**
+
+The five shared rules keep only 23% of their text by the audit, and the ratings rule is mostly planning's text that a command already prints. The rules every session loads are 9.7 KB, of which 5.2 KB has a reason.
+
+**What changes**
+
+- The shared rules go from about 30 KB to about 7 KB, the ratings rule from about 16 KB to under 3 KB.
+- The rules every session loads go from about 9.7 KB to about 5.2 KB, and this repository's own rules from about 8.8 KB to about 3.6 KB, with its out-of-date map of the standards corrected.
+- The testing standard keeps what the audit kept, and the testing-guide template moves from the standards to the templates.
+- Kept sentences with no evidence found are listed in the plan for you to keep or cut.
+
+**You will see**
+
+- The rules every session loads at about 5 KB, and the ratings rule at under 3 KB.
+- A change run end to end on the trimmed rules, its records complete.
+
+**Not included**
+
+- A change to what the kit requires: only where each sentence lives, and whether it is needed.
+- The text that commands print.
+
+### Item 2 of 2: The start of an action shows only what its stage needs
+
+- Capability: kit-text (existing)
+- Depends on: kit-text-principles-bind, cards-trimmed, item 1, templates-trimmed
+
+**Contributes to**
+
+- kit-text: what an action shows at each stage is held to what that stage needs.
+- Objective: Cost: each start costs a fraction of what it does today.
+
+**Why**
+
+A first start of planning prints about 109 KB, of which the card is 24 KB; the rest is every open follow-up (45 KB) and every research summary (28 KB), whatever the request is about.
+
+**What changes**
+
+- The start shows the follow-ups and research of the capabilities the request touches, and counts the rest, which can be fetched by one command.
+- The start shows only the inputs its stage reads; the rest is named in one line each.
+- The limit on what each stage shows falls to the new size.
+
+**You will see**
+
+- The first start of planning at a fraction of 109 KB for a request about one capability.
+- A follow-up or research entry that the start did not print, fetched by one command.
+
+**Not included**
+
+- What the commands print outside the start of an action.
+
+Planner: when you say yes, it starts on the strong-planner (claude-bridge/claude-opus-5-5 · medium), picked by the ratings: openness low, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, The rules and standards hold only what the audit kept (rules-trimmed); item 2, The start of an action shows only what its stage needs (starts-show-only-what-is-needed).
+
+Recommended next step: Plan the three trims now, as one change for cards-trimmed, rules-trimmed and templates-trimmed: they cut most of what every session reads. Their planner starts once the testing standard change (small-tests-by-default, now being built) is merged, since the rules trim waits on it. Then starts-show-only-what-is-needed, which now waits on the three trims. The owner said what matters: the instructions made shorter, the trims first.
+
+How item 1 goes, the one to begin on: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked for the work "making the kit's instructions shorter", assuming the four items go together. Proposed: no item needs another of the four, but the three text trims (cards-trimmed, rules-trimmed, templates-trimmed) are the same job from the same audit and move text between each other (the "worker that is out" text leaves four cards for one shared rule), so they go as one change; the lighter starts (starts-show-only-what-is-needed) is code with a new requirement and goes as its own change after them. Ruled out by the owner's choice: all four in one change, and one trim at a time. The owner chose "1" and asked: "Please record the items accurately so that the next item and the shorter start item are accurately reflect the decision."
+
+## Research relied on
+- 105 to 110: the sentence-by-sentence audits of the cards, rules, always-loaded rules, standards and templates; the three trims carry out their verdicts, and the starts item's sizes are what is left after them. Several are flagged older than their sources; the change's planner re-checks them against the text on main.
+- 119: the open change small-tests-by-default is editing the testing standard, which rules-trimmed also cuts.
+
+## Capabilities and overlaps
+- kit-text, existing: all four items serve it; no requirement changes here.
+- Overlap with the open plan small-tests-by-default (the testing standard): kept apart in order; rules-trimmed now depends on it, so the trim cuts the standard as that change leaves it.
+- Overlap of the three trims with one another: taken in, as one change.
+- Overlap of the starts item with the trims: kept apart in order; it now depends on the three trims, since the cards, rules and templates are part of what a start prints and its sizes and limits are set once, after them.
+
+## Why these items
+No new item. The four stay separate items, each an outcome the owner would accept alone; the decision is the grouping and the order. The three trims are delivered by one plan that names all three; the starts item is planned after them.
+
+## What comes next
+Plan the three trims now, as one change for cards-trimmed, rules-trimmed and templates-trimmed: they cut most of what every session reads. Their planner starts once the testing standard change (small-tests-by-default, now being built) is merged, since the rules trim waits on it. Then starts-show-only-what-is-needed, which now waits on the three trims. The owner said what matters: the instructions made shorter, the trims first.
+
+## Follow-ups read
+- widen-the-item-kit-text-changes-show-pro-20261209: delivered by kit-text-changes-show-proof (accepted today); to be set done.
+- this-repository-s-own-rules-in-govkit-ya-20261209: delivered by kit-text-changes-show-proof; to be set done.
+- the-kit-text-requirements-reach-the-plan-20261209: left; it is about when the planner is given the requirements, not about the text.
+- the-ask-on-a-kit-text-plan-counts-growth-20261209: left; it changes how growth is counted, not the text.
+- govkit-design-md-how-guidance-is-deliver-20261209-2: left; the design notes are not kit text.
+- count-a-removal-s-words-the-same-way-as-20261209: left; it changes the counting code.
+- the-text-a-worker-that-is-out-is-the-sam-20261208: already taken up by cards-trimmed.

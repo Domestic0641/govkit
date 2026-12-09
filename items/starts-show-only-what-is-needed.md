@@ -13,7 +13,7 @@ A first start of planning prints about 109 KB, of which the card is 24 KB; the r
 - The limit on what each stage shows falls to the new size.
 
 ## Why this is the least
-Trimming the cards leaves more than three quarters of what a start prints; the follow-ups and research summaries are most of it.
+Trimming the cards, rules and templates, which comes first, leaves more than three quarters of what a start prints; the follow-ups and research summaries are most of it.
 
 ## You will see
 - The first start of planning at a fraction of 109 KB for a request about one capability.
@@ -24,6 +24,9 @@ Trimming the cards leaves more than three quarters of what a start prints; the f
 
 ## Depends on
 - kit-text-principles-bind: the per-stage limits it records are lowered here.
+- cards-trimmed: the owner chose to trim the instructions first; the cards are part of what a start prints, so its sizes and limits are set once, after them.
+- rules-trimmed: the same, for the rules a start names and prints.
+- templates-trimmed: the same, for the record templates a start prints as drafts.
 
 ## Capability: kit-text
 
@@ -52,11 +55,11 @@ none
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: intent approved
 - date: 2026-12-09
-- session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
-- authority: A
-- base: 029ea74bff23c4ea103f13c53d1ad148a2141c1f
+- session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+- authority: Yes
+- base: af549e8a75aa7d220dbbb6a02d18becc1e04b433
 - summary: The start of an action shows only the inputs its stage needs, and the rest is fetched on request
 - status: wanted
 - note:
