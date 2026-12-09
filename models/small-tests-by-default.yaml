@@ -1,0 +1,6 @@
+# The owner's model choices for the change small-tests-by-default (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "gemini-4-neon"
+  thinking: "medium"
+  profile: "strong-planner"
+  owner: "A, A — carry on in this session as planner and finish Task 7 here"
