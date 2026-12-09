@@ -174,13 +174,119 @@ Commit 7685f695e. The packet: the review purpose and its requirements R1 to R8, 
 - The project check's expected time and ceiling take whole seconds only and the kit has no clock it can be handed, so every test of a long run or a hang must really wait 1 to 2 s · why: about 5 s of real waiting stays in the suite whatever the tests do · seen: `govkit/bin/lib/config.mjs:97-99`, research report 92 · for: review
 
 ## Findings
-- [open] Task 7.1 sets the check's expected time to 180 s before 7.2 measures it, and the plan's own research expects the whole check to stay well over (roughly 230 to 400 s, from reports 88 and 92). Risks does not say what that costs: each later change, this one first, has its check recorded as running long and offers the owner one follow-up (four of the seven follow-ups this item takes up are that at 300 s); the stop for a hang falls from 1200 s to 720 s against a logged run of 512 s; and by the guide a limit only goes down, so it is not put back without the owner. Say this in Risks, and say what the setting is when the measured check is over 180 s: for example, the measured time is put to the owner with the files, with the choice to hold 180 s or to keep 300 s until the suite is under it · evidence: plan task 7 and Risks; `govkit/bin/lib/deliver.mjs:207, 225-234`; `govkit/bin/lib/config.mjs:96-98`; `tests/TESTING.md` "Budgets and timeouts"; standard "Growing: limits only go down" · touches: meaning
-- [open] Task 6 changes seven test files and its proof runs two (`render`, `hand-return`); the Tests section says each task's proof runs the files it changed. A worker would edit five files it never runs. The cheapest correction: move each trim into the task that already changes and runs that file (6.2, 6.6 and 6.7 into task 2; 6.4 and 6.5 into task 3; 6.3 into task 5), leaving task 6 the `render` case and the list. That also stops two tasks editing the same file · evidence: plan task 6 Proof against 6.2 to 6.6; plan Tests, second bullet · touches: tasks
-- [open] The shortened waits name no margin, and the numbers in report 92 leave very little on a host that runs at load 2 to 4. In 4.2 a proof is stopped at four times its expected time (`deliver.mjs:45`), so an expected 0.1 s with a sleep of 0.3 s leaves 0.1 s before the run is called a hang instead of long. In 4.3, 2.2 and 2.4 the test asserts a least wait (100 to 150 ms) on a holder of 200 to 250 ms whose timer starts before the test begins timing (it first polls for the lock file in 50 ms steps). A test that fails now and then in the check every change runs costs more than these waits save: 2.2, 2.4, 4.4 and 4.5 save about 1.3 s together. State the margin in the tasks (the sleep just past the expected time and well short of four times it, for example 0.25 s and 0.3 s; a least-wait assertion no more than half the holder's time), and drop the cuts that save under half a second or say why they are worth it · evidence: plan tasks 2.2, 2.4, 4.2 to 4.5; report 92 point 3; `tests/govkit/deliver.test.mjs:325-356`; `tests/govkit/hand-packets.test.mjs:751-756` · touches: tasks
-- [open] Task 7.3 writes the project's testing guide and has no Profile line, so it runs on the executor. This project's own rule is that a task that writes a document or final wording names the strong architect on its Profile line. Add the line, or split 7.3 from the setting and the timing · evidence: plan task 7; `AGENTS.md` "Delegate cheaply"; `govkit/rules/ratings.md:241-245` · touches: tasks
+- [corrected] Task 7.1 sets the check's expected time to 180 s before 7.2 measures it, and the plan's own research expects the whole check to stay well over (roughly 230 to 400 s, from reports 88 and 92). Risks does not say what that costs: each later change, this one first, has its check recorded as running long and offers the owner one follow-up (four of the seven follow-ups this item takes up are that at 300 s); the stop for a hang falls from 1200 s to 720 s against a logged run of 512 s; and by the guide a limit only goes down, so it is not put back without the owner. Say this in Risks, and say what the setting is when the measured check is over 180 s: for example, the measured time is put to the owner with the files, with the choice to hold 180 s or to keep 300 s until the suite is under it · evidence: plan task 7 and Risks; `govkit/bin/lib/deliver.mjs:207, 225-234`; `govkit/bin/lib/config.mjs:96-98`; `tests/TESTING.md` "Budgets and timeouts"; standard "Growing: limits only go down" · touches: meaning · why: Decision on the limits and Risks now say what holding 180 s costs and that a whole check still over it is put to the owner at acceptance to hold 180 s or set both to the measured time
+- [corrected] Task 6 changes seven test files and its proof runs two (`render`, `hand-return`); the Tests section says each task's proof runs the files it changed. A worker would edit five files it never runs. The cheapest correction: move each trim into the task that already changes and runs that file (6.2, 6.6 and 6.7 into task 2; 6.4 and 6.5 into task 3; 6.3 into task 5), leaving task 6 the `render` case and the list. That also stops two tasks editing the same file · evidence: plan task 6 Proof against 6.2 to 6.6; plan Tests, second bullet · touches: tasks · why: Each trim moved into the task that already changes and runs its file; the render case joins task 7
+- [corrected] The shortened waits name no margin, and the numbers in report 92 leave very little on a host that runs at load 2 to 4. In 4.2 a proof is stopped at four times its expected time (`deliver.mjs:45`), so an expected 0.1 s with a sleep of 0.3 s leaves 0.1 s before the run is called a hang instead of long. In 4.3, 2.2 and 2.4 the test asserts a least wait (100 to 150 ms) on a holder of 200 to 250 ms whose timer starts before the test begins timing (it first polls for the lock file in 50 ms steps). A test that fails now and then in the check every change runs costs more than these waits save: 2.2, 2.4, 4.4 and 4.5 save about 1.3 s together. State the margin in the tasks (the sleep just past the expected time and well short of four times it, for example 0.25 s and 0.3 s; a least-wait assertion no more than half the holder's time), and drop the cuts that save under half a second or say why they are worth it · evidence: plan tasks 2.2, 2.4, 4.2 to 4.5; report 92 point 3; `tests/govkit/deliver.test.mjs:325-356`; `tests/govkit/hand-packets.test.mjs:751-756` · touches: tasks · why: Task 5 states the margins (sleep at least 0.05 s past expected and at most a third of the stop; least wait no more than half the holder); cuts under half a second dropped
+- [corrected] Task 7.3 writes the project's testing guide and has no Profile line, so it runs on the executor. This project's own rule is that a task that writes a document or final wording names the strong architect on its Profile line. Add the line, or split 7.3 from the setting and the timing · evidence: plan task 7; `AGENTS.md` "Delegate cheaply"; `govkit/rules/ratings.md:241-245` · touches: tasks · why: The guide is its own task 8 on the strong architect; the setting and timing stay in task 7
 - [note] Task 7.2 has a worker run the whole check by hand, about five minutes, outside the lock that lets one check run at a time on this host; the delivery check runs the same thing once and records its time. The whole-check figure can come from there, leaving 7.2 the per-file times · evidence: plan task 7.2; `govkit.yaml` `exclusive: host`; `tests/TESTING.md` "Lane time"
 - [note] "Research relied on" names reports 87 and 88; the tasks rest on 91 (what may be trimmed) and 92 (the copy design and the waits). Report 91 found no whole case to remove, so the row "Wording-only and repeated cases … removed" delivers about nine trimmed assertions and no seconds; the report to the owner should say so plainly, as report 91 asks · evidence: `records:research.md` entries 91 and 92; plan "What changes where", third row
 - [note] Parts affected lists `action-shared.mjs` among the helpers that gain the copy; no task changes it, and report 92 found only thin wrappers in it · evidence: plan Parts affected; tasks 1 to 5; report 92 point 1
 - [note] Task 3's proof runs the three heaviest files together (about 170 s alone-sum after the work by report 92's estimates); side by side it is likely near the 120 s a proof is expected in, and a longer run offers a follow-up. One file a task would keep each proof short · evidence: plan task 3 Proof; `govkit/bin/lib/deliver.mjs:147` (limit 120)
 - [note] An alternative not listed: scratch repositories on memory-backed storage (`/dev/shm`) instead of `/tmp` on disk. No report profiled where a case's time goes after its setup is copied (report 88: about 1.4 s a case left, system time above user time). One timed file with the temp folder moved would show whether it is worth having; it adds to the copies and replaces nothing · evidence: `tests/govkit/fixtures.mjs:26-27`; `df` on this host (`/tmp` ext4, `/dev/shm` tmpfs); report 88 "What remains"
 - [note] An alternative not listed: merging cases that share one setup and differ in one branch (report 91 names `complete-merge` 20/21 and 22/23, `deliver` 415 into 398, `action-intent` 628 into 622; about 10 s). It is outside the decision "What may be removed", so it is the owner's choice if the files stay over their limit · evidence: report 91 sections 2 and 5
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: test-budget
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: Yes
+base: dd4cd6b15
+summary: The kit's own tests are brought back toward the limits its testing guide already sets: the whole check in about 3 minutes, and no test file over 1 minute alone.
+approved: revised meaning
+re-check: in context: the revision answers the plan review's findings 2.1 to 2.4 and its notes, and goes no further
+checked: 2026-12-09T05:02:07.800Z
+recorded: 2026-12-09T05:03:04.384Z
+
+## Approved
+The Meaning part of plans/test-budget/plan.md as checked (fingerprint 79164862a4e0).
+## Shown to the owner
+### How it will be built
+
+- The kit's own tests are brought back toward the limits its testing guide already sets: the whole check in about 3 minutes, and no test file over 1 minute alone.
+- The costly starting states the slow tests rebuild for every case (a project with approved items, an opened and planned change) are built once per run and copied for each case.
+- Tests stop waiting on the real clock; where a wait cannot go without changing the kit's code, it is cut as short as it can be.
+- The research found no whole test that checks only wording or repeats another's proof, so no test is removed; about nine wording-only checks inside tests are trimmed, each listed with the test that still covers its behaviour. This saves no time to speak of.
+- The check's expected time in the project's settings is set to the guide's 3 minutes, so the two agree. Until the check is under it, each change's check is noted as running long.
+- At the end you get each file's time and the whole check's time against the limits; any file still over its limit (likely the two that do real merges and clones) is put to you to trim or to allow over, and if the whole check is still over 3 minutes you choose whether the setting holds at 3 minutes or both the guide and the setting are set to the measured time.
+- The kit's own code does not change, and nothing about how changes are checked or reported changes: that is the next two items.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Starting states | the shared test helpers | a project with approved items, and an opened and planned change, are built once per test run and copied into each case's scratch folder |
+| Real waits | the delivery-check tests | the sleeps and the lock held on the real clock go, or are cut to the shortest the kit's code allows |
+| Wording-only checks | about nine checks inside tests in the slow files, and the case pinning a rule's heading | trimmed, each listed with the test that still covers its behaviour; no whole test is removed |
+| Time limits | the testing guide and the project's settings | one set of numbers: whole check 180 s expected, stopped at 720 s; each file 60 s alone |
+
+### Simpler alternatives considered
+
+- Raise the limits to what the suite takes today (300 to 500 s): rejected; the item asks for the guide's limits, and every change would keep paying the wait.
+- Move the slow files out of the check into a separate lane: rejected; new lanes are outside this item (the next item excludes them too), and the files would still run before each merge.
+- Fix only the slowest file: rejected; the item notes one file alone leaves the check over its limit, since six files are over 60 s.
+
+### Risks and assumptions
+
+- Assumes: a copied starting state behaves like a freshly built one for the cases that use it (checked: report 88, all 46 cases of the packet tests passed on copies).
+- Risk: copies reuse the same commit ids and dates in every case and could hide a fault that depends on them differing → cases that check ids, dates or a folder's own path keep the fresh build, and the whole suite must pass.
+- Risk: a trimmed check was the only proof of a behaviour → each trim is listed with the test that still covers it, and the delivery review checks that list.
+- Assumes: the real waits in the delivery-check tests can be removed or cut without changing the kit's code (not checked)
+- Risk: a wait cannot be cut without a kit code change → it stays as short as the code allows, and its time is on the list put to you.
+- Risk: copied setups and shorter waits do not bring the whole check to 180 s (report 88 expects about 150 s off a single-file sum of 805 s) → you get the whole check's time and each file still over, and decide to trim them or allow them over.
+- Risk: with the setting at 180 s and the check still over it, every change's check is noted as running long and offers you a follow-up, and a check that hangs is stopped at 720 s instead of 1200 s → the time is put to you at acceptance with the choice above; 720 s is above every logged run.
+- Risk: a shortened wait leaves too little margin on a loaded host, so a test fails now and then in the check every change runs → each shortened wait keeps a stated margin, and cuts that would save under half a second are not made.
+- Risk: times on this shared host vary from run to run → the load is stated with the times, and the limits are judged on a single run.
+
+### The ratings
+
+- Risk: middle: removing tests or changing shared setups could silently drop a check every later change relies on, and a lost proof would not show at once; it is undone by reverting the change
+- Openness: middle: the item fixes the aim and the means, but how far to share setups, which cases go and how to take out the real waits leave several workable answers
+- Reach: middle: the kit's whole test folder, its testing guide and the check setting in govkit.yaml, which every change runs before it merges; no kit code changes
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+The plan review's finding 2.1 (the 180 s setting made before the check is measured, with its cost unstated): the decision on the limits now says what follows when the whole check is still over 180 s (put to the owner at acceptance: hold 180 s, or set both the guide and the setting to the measured time), and Risks names the cost (every check noted as running long, the hang stop at 720 s) and the margins on shortened waits. From the notes: the executive summary and the table say plainly that no whole test is removed and the wording trims save about nothing (2.6); the whole check's time comes from the delivery check (2.5); `action-shared.mjs` left out of Parts affected (2.7); reports 91 and 92 added to Research relied on; merging tests and memory-backed scratch folders listed as not included, put to the owner only if files stay over (2.9, 2.10).
+
+## Follow-ups read
+- the-project-s-check-ran-long-in-plan-par-20261209 · the project's check ran long in plan parallel-research-workers: 329.5 s, expected 300 s (open when the Meaning was checked)
+- the-mechanical-check-of-a-delivery-does-20261209 · The mechanical check of a delivery does not say when the change no longer merges cleanly with the default branch (open when the Meaning was checked)
+- the-delivery-review-packet-s-entry-to-fi-20261209 · The delivery-review packet's entry to fill has the heading "Does the result stay within its listed parts, its ratings and every requirement the item did not name?", which `govkit record submit` refuses as not one of the template's headings (open when the Meaning was checked)
+- at-delivery-a-task-s-proof-is-not-run-on-20261209 · At delivery, a task's proof is not run on its own when the project's check already runs the same test files; and the limit on the project's check (300 s) is within ten seconds of what the suite now takes (open when the Meaning was checked)
+- the-testing-standard-says-agents-never-r-20261208 · The testing standard says agents never run the slow lane and the project's testing guide says the planning session starts it with the owner's yes, while the live-check standard makes a live check a task of the plan handed like any other; the three do not agree on who runs a trial and whether its failure blocks the change (open when the Meaning was checked)
+- the-packet-for-a-plan-review-printed-onl-20261208 · The packet for a plan review printed only the first research entry the plan relies on (62) and left out 63 to 67 and 20, so the reviewer had to find them on the records branch (open when the Meaning was checked)
+- the-mechanical-check-s-size-and-named-by-20261208 · The mechanical check's "Size" and "Named by a step, and not changed" count only what changed since the last plan review, while its first line says "Tasks: all" (open when the Meaning was checked)
+- the-mechanical-check-runs-every-backtick-20261208 · The mechanical check runs every backticked text on an observation's Proof line as a command, so an observation proof that quotes a value (`background: false`) is flagged "proof failed" (open when the Meaning was checked)
+- the-mechanical-check-marks-a-proof-as-fa-20261208 · The mechanical check marks a proof as failed when it is `grep -c` expecting 0, because grep exits 1 on a zero count even though the printed value is the one the proof asks for (open when the Meaning was checked)
+- the-mechanical-check-flags-a-task-as-dif-20261208 · The mechanical check flags a task as "differs from the task" whenever the evidence's answer is more than a bare "no", even when the answer starts "No." and only adds context (open when the Meaning was checked)
+- the-mechanical-check-flags-a-proof-as-fa-20261208 · The mechanical check flags a Proof as failed when it is a `grep` that must print nothing and so exits 1 (open when the Meaning was checked)
+- the-live-check-standard-says-the-real-ag-20261208 · The live-check standard says "the real agent" but not which model a session under test runs on when the plan wants cheap runs; a plan can count ten runs on the cheapest model as proof of what a strong planner does (open when the Meaning was checked)
+- the-kit-should-decide-the-re-check-of-a-20261208 · The kit should decide the re-check of a revised plan itself: work out the share of the Meaning replaced, default to the planner's own check, and accept 'fresh reviewer' only with one of the rule's two reasons or the owner's word (open when the Meaning was checked)
+- the-entry-a-delivery-review-packet-gives-20261208 · The entry a delivery-review packet gives its worker has the section "Does the result stay within its listed parts, its ratings and every requirement the item did not name?", and `govkit record submit` refuses that heading as not one of the template's (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+- the-packet-for-a-plan-review-prints-a-re-20261206 · The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan (open when the Meaning was checked)
