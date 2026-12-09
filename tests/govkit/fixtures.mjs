@@ -1,6 +1,6 @@
 // Shared by the action-command tests: scratch repositories, refusals, and drafts filled as an agent would fill them.
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, lstatSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -22,16 +22,75 @@ const {PASEO_AGENT_ID: _session, PI_PROVIDER: _p, PI_MODEL: _m, PI_REASONING_LEV
 export const NOLAUNCH = {...BASE_ENV, GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: NO_HOST_CONFIG};
 export const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8'});
 
+// A scratch repository on branch main with one commit.
+const initRepo = repo => {
+  git(repo, 'init', '-q', '-b', 'main');
+  git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
+  writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
+};
 // Runs fn(repo) in a scratch repository on branch main with one commit; removes it afterwards, even on failure.
 export function inRepo(fn, prefix = 'kit-test-') {
   const repo = mkdtempSync(join(tmpdir(), prefix));
-  try {
-    git(repo, 'init', '-q', '-b', 'main');
-    git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
-    writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
-    return fn(repo);
-  } finally { rmSync(repo, {recursive: true, force: true}); }
+  try { initRepo(repo); return fn(repo); }
+  finally { rmSync(repo, {recursive: true, force: true}); }
 }
+
+// ---- built starting states: a state that costs seconds to build is built once per test process and copied into each case.
+const states = new Map();   // key → {dir, value}: a built state (a folder of its own) and what its builder returned, at that folder's path
+const tokens = new Map();   // a case's folder → {key, fp}: the built state it was last made into, and how it looked then
+let hooked = false;
+const removeStates = () => { for (const {dir} of states.values()) rmSync(dir, {recursive: true, force: true}); states.clear(); };
+// Plain data: no function, and no string that names a temporary path (the case's own folder, or any other a case made).
+const plain = v => v === null || ['undefined', 'number', 'boolean'].includes(typeof v) || (typeof v === 'string' && !v.includes(tmpdir()))
+  || (Array.isArray(v) ? v.every(plain) : typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype && Object.values(v).every(plain));
+const swap = (v, from, to) => typeof v === 'string' ? v.split(from).join(to) : Array.isArray(v) ? v.map(x => swap(x, from, to)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x, from, to)])) : v;
+const rewritePaths = (dir, from, to, rel = '') => {
+  for (const name of readdirSync(join(dir, rel))) {
+    const r = rel ? `${rel}/${name}` : name, f = join(dir, r);
+    if (r === '.git/objects') continue;
+    const st = lstatSync(f);
+    if (st.isDirectory()) rewritePaths(dir, from, to, r);
+    else if (st.isFile()) {
+      const buf = readFileSync(f);
+      if (buf.includes(from)) writeFileSync(f, Buffer.from(buf.toString('latin1').split(from).join(to), 'latin1'));
+    }
+  }
+};
+// `dest` becomes a full copy of `src` (never hard links), with `src`'s path replaced by `dest`'s in every text file outside .git/objects.
+const copyState = (src, dest) => {
+  for (const name of readdirSync(dest)) rmSync(join(dest, name), {recursive: true, force: true});
+  execFileSync('cp', ['-R', '-p', '--reflink=never', `${src}/.`, dest]);
+  rewritePaths(dest, src, dest);
+};
+// How a folder looks to git: every ref and the status. It tells a folder that is still the state it was copied into from one a case has changed.
+const looks = repo => `${git(repo, 'for-each-ref', '--format=%(objectname) %(refname)')}\n${git(repo, 'status', '--porcelain', '-uall')}`;
+const pristine = repo => git(repo, 'for-each-ref', '--format=%(refname)').trim() === 'refs/heads/main' && git(repo, 'rev-list', '--all', '--count').trim() === '1' && git(repo, 'status', '--porcelain').trim() === '';
+// `fn(repo, ...args)` changes `repo` and may return paths inside it. The first call that finds `repo` in a given state builds the result in a folder of
+// its own, from a copy of the state it started from; every call then makes `repo` a full copy of that result, with its path replaced by `repo` in its
+// text files (outside .git/objects) and in the returned value. The state a call started from is known only when `repo` is a fresh scratch repository or
+// was last made by this helper and is unchanged since: any other call, and a call with an argument that is a function or a string naming a temporary path
+// (the case's own folder included), builds fresh in `repo`, as if the helper were not used. The built folders are removed when the process ends.
+export function built(repo, fn, ...args) {
+  const fresh = () => { tokens.delete(repo); return fn(repo, ...args); };
+  if (!plain(args)) return fresh();
+  const was = tokens.get(repo), from = was && was.fp === looks(repo) ? was.key : pristine(repo) ? 'init' : null;
+  if (from === null) return fresh();
+  const key = JSON.stringify([from, fn.name, args]);
+  if (!states.has(key)) {
+    if (!hooked) { hooked = true; process.on('exit', removeStates); for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(1)); }
+    const dir = mkdtempSync(join(tmpdir(), 'kit-built-'));
+    try {
+      if (from === 'init') initRepo(dir); else copyState(states.get(from).dir, dir);
+      states.set(key, {dir, value: fn(dir, ...args)});
+    } catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
+  }
+  const {dir, value} = states.get(key);
+  copyState(dir, repo);
+  tokens.set(repo, {key, fp: looks(repo)});
+  return swap(value, dir, repo);
+}
+// The built folders still on disk (for the test of the helper).
+export const builtFolders = () => [...states.values()].map(o => o.dir);
 export const ctx = (repo, env = {GOVKIT_SESSION: 's1'}) => ({repo, cwd: repo, env, kitRoot});
 export const refused = (code, fn, cls) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (${cls ?? ''}`) && e.exit === 1, `expected ${code}${cls ? ` (${cls})` : ''}`);
 export const intentDir = (repo, name = 'p1') => join(repo, '.govkit', 'drafts', `plan-${name}`);

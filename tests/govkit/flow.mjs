@@ -3,7 +3,7 @@
 import {writeFileSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
-import {firstLook, git, ctx, intentDir, fill, checked, PLAN, openChange, route, toMeaning} from './fixtures.mjs';
+import {firstLook, git, ctx, intentDir, fill, checked, PLAN, openChange, route, toMeaning, built, seed, approveIntent} from './fixtures.mjs';
 
 export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -59,13 +59,18 @@ export function planFor(name, items, shown, {review = 'check', research = 'none 
     .replace('Realizes: Notes can be searched', `Realizes: ${[...new Set(shown.map(m => m[1]))].join('; ')}`);
 }
 
+// The project seeded and the items approved (`approveIntent`'s options), as a copy of a built state: the start of most cases that need an opened change.
+function buildSeededIntent(repo, o = {}) { seed(repo); approveIntent(repo, o); }
+export const seededIntent = (repo, o = {}) => built(repo, buildSeededIntent, o);
+
 // Open `name` for `items` (wanted on the records branch), write `plan` and take plan written. Returns the worktree.
-export function openAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(name, items), owner = 'the meaning, yes'} = {}) {
+export function buildOpenAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(name, items), owner = 'the meaning, yes'} = {}) {
   start(ctx(repo), {action: 'planning', name}); firstLook(ctx(repo), name);
   const wt = openChange(ctx(repo), {name, items: items.join(','), plan}).worktree;
   checked(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
   return wt;
 }
+export const openAndPlan = (repo, o) => built(repo, buildOpenAndPlan, o);
 // Simple work by the new way: the owner's yes to what is wanted makes its place, and its plan is recorded under that yes with no second ask
 // (or under the owner's words, when given). Returns the change's folder and the output of plan written.
 export function planSimple(repo, {name = 'p1', plan, owner, seeded = false} = {}) {
@@ -98,7 +103,7 @@ export function passDeliveryReview(wt, name = 'p1') {
   return route(ctx(wt), {action: 'delivery-review', name, route: 'passed', owner: 'test: the planner reviews it'});
 }
 // From open to completion next. `beforeReview(wt)` runs on the branch before the delivery review (to add work to it).
-export function toCompletion(repo, o = {}) {
+function buildToCompletion(repo, o = {}) {
   const name = o.name ?? 'p1', wt = openAndPlan(repo, o);
   passPlanReview(wt, name);
   execute(wt, name, o.files);
@@ -106,6 +111,7 @@ export function toCompletion(repo, o = {}) {
   passDeliveryReview(wt, name);
   return wt;
 }
+export const toCompletion = (repo, o = {}) => built(repo, buildToCompletion, o);
 // start completion and fill its draft as accepted.
 export function readyCompletion(wt, name = 'p1', c = ctx(wt)) {
   const out = start(c, {action: 'completion', name}).output;

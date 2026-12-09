@@ -8,8 +8,8 @@ import {join} from 'node:path';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {inRepo as inScratch, ctx as baseCtx, intentDir, seed, approveIntent, PLAN, kitRoot, route} from './fixtures.mjs';
-import {draftsIn, openAndPlan} from './flow.mjs';
+import {inRepo as inScratch, ctx as baseCtx, intentDir, seed, approveIntent, PLAN, kitRoot, route, built} from './fixtures.mjs';
+import {draftsIn, openAndPlan, buildOpenAndPlan} from './flow.mjs';
 
 export const made = [];
 const kids = [];
@@ -79,16 +79,18 @@ Proof: passes
 Where: here
 `;
 // The project seeded, alpha and beta wanted (by plan p0), and planning started for p1 at the intent stage. Returns its drafts folder.
-export function begin(repo) {
+export function buildBegin(repo) {
   seed(repo);
   approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   start(ctx(repo), {action: 'planning', name: 'p1'});
   return intentDir(repo, 'p1');
 }
+export const begin = repo => built(repo, buildBegin);
 export const question = (n, mark) => fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}), {summary: mark});
 // Opened for alpha, the plan written and routed: plan-review is next. Returns the worktree.
 export function planned(repo, review = undefined, begun = false, text = HPLAN(review)) {
-  if (!begun) begin(repo);
+  if (begun) return buildOpenAndPlan(repo, {plan: text});   // the case made its own start: built fresh
+  begin(repo);
   return openAndPlan(repo, {plan: text});
 }
 export const P = {name: 'p1'};

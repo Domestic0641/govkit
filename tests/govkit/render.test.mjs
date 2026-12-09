@@ -162,8 +162,10 @@ test('the worker card names its entries and has no default routes; whole, it sho
 test('whole: every template and every rule in full, a left-out rule by its summary and its command only', () => {
   const rule = doc.rules.find(r => r.id === 'research'), card = renderCard(doc, 'planning', kit, {whole: true}), held = renderCard(doc, 'planning', kit, {whole: true, given: ['research']});
   assert.ok(card.includes('## Template: `items` › item') && card.includes('### Tests') && card.includes('Two rounds, then the owner'));
-  assert.ok(card.includes('The repository first, and completely'));
-  assert.ok(!held.includes('The repository first, and completely'));
+  // The rule's body line, taken from its file so that no prose heading is pinned here.
+  const bodyLine = readFileSync(join(kit, 'rules', 'research.md'), 'utf8').split('\n').filter(l => l.trim() && !/^(#|Applies:|Summary:)/.test(l)).at(-1);
+  assert.ok(card.includes(bodyLine));
+  assert.ok(!held.includes(bodyLine));
   assert.ok(held.includes(`## Not included here\n\n- **${rule.title}** (\`research\`): ${rule.fields.Summary} \`govkit rule research\` prints it.`));
   assert.ok(!held.includes('already holds'));
   assert.throws(() => renderCard(doc, 'planning', kit, {whole: true, given: ['nope']}), /nope/);

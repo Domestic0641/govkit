@@ -16,12 +16,12 @@ import {next} from '../../govkit/bin/lib/action.mjs';
 import {changedLines, deliverCheck, deliverCheckCommand, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks} from '../../govkit/bin/lib/deliver.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route} from './fixtures.mjs';
+import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
 
 const T = {name: 'p1', label: 'plan p1'};
 // A change delivered up to the delivery review, with `proof` as its Proof line; `level` is the plan's Review line.
-function delivered(repo, {proof, level = 'check', files, differs, worker = 'w1 · test'} = {}) {
+function buildDelivered(repo, {proof, level = 'check', files, differs, worker = 'w1 · test'} = {}) {
   seed(repo); approveIntent(repo);
   const plan = PLAN().replace(/^Proof: .*/m, `Proof: ${proof ?? '`test -f search.txt` shows the file'}`);
   const wt = openAndPlan(repo, {plan});
@@ -30,6 +30,8 @@ function delivered(repo, {proof, level = 'check', files, differs, worker = 'w1 �
   execute(wt, 'p1', files, differs, worker);
   return wt;
 }
+// Copied from a built state (its arguments are plain data).
+const delivered = (repo, o = {}) => built(repo, buildDelivered, o);
 const check = (wt, o = {}) => deliverCheck(wt, {name: 'p1', base: reviewedPlan(wt, T).commit, ...o});
 const draftOf = wt => join(draftsIn(wt), 'plan-ledger.delivery-review.md');
 
@@ -77,7 +79,7 @@ test('deliver-check: a file a merge of the default branch brought in is not coun
   assert.equal(changedLines(wt, 'p1', reviewedPlan(wt, T).commit).files, 1);
 }));
 
-test('deliver-check: a failing project check keeps every "not ok" line with its first lines, not only the tail; a stopped run says its output is cut', () => inRepo(repo => {
+test('deliver-check: a failing project check keeps every "not ok" line with its first lines, not only the tail', () => inRepo(repo => {
   const wt = delivered(repo);
   const lines = ['not ok 3 - the broken one', '  ---', '  error: boom', ...Array.from({length: 40}, (_, i) => `ok ${i + 4} - fine`)];
   writeFileSync(join(wt, 'out.txt'), `${lines.join('\n')}\n`);
@@ -86,8 +88,6 @@ test('deliver-check: a failing project check keeps every "not ok" line with its 
   const dc = check(wt);
   assert.match(dc.project, /failed \(exit 1\)[^\n]*\n {4}not ok 3 - the broken one\n {4} {2}---\n {4} {2}error: boom\n {4}…\n {4}ok 29 - fine\n/);
   assert.doesNotMatch(dc.project, /output cut/);
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo not ok 1 - slow; sleep 5"]\n  timeout: 1\n  ceiling: 2\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a slow check');
-  assert.match(check(wt).project, /\n {4}\(output cut where the run was stopped\)$/);
 }));
 
 test('deliver-check: the project check runs in the worktree and is reported; a failure is a flag', () => inRepo(repo => {
@@ -321,39 +321,41 @@ test('an update of the kit merged into a change leaves its delivered tasks deliv
   assert.notEqual(codeId(wt, 'p1', 'HEAD'), id1); assert.deepEqual([...deliveredTasks(wt, 'p1')], []);
 }));
 
-test('deliver-check: a proof or the check that runs past the expected time passes, is noted, and is not a flag; a run at the ceiling is a hang', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`sleep 1.5` shows it'});
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "sleep 1.5"]\n  timeout: 1\n  ceiling: 4\n  exclusive: project\n');
+test('deliver-check: a proof or the check that runs past the expected time passes, is noted, and is not a flag; a run at the ceiling is a hang, and its output is cut', () => inRepo(repo => {
+  // A proof's expected time may be a fraction: it sleeps 0.05 s past it, and less than a third of the stop at four times it. The project's check is in whole seconds.
+  const wt = delivered(repo, {proof: '`sleep 0.3` shows it'});
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "sleep 1.1"]\n  timeout: 1\n  ceiling: 4\n  exclusive: project\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
-  const dc = check(wt, {limit: 1});
-  assert.match(dc.proofs, /`sleep 1\.5` · passed · 1\.[5-9] s \(expected 1 s\)/);
-  assert.match(dc.mech, /- Project check: `sh -c sleep 1\.5` passed · 1\.[5-9] s \(expected 1 s\)\n/);
-  assert.match(dc.mech, /\n- Ran long: proof `sleep 1\.5` of task 1 took 1\.[5-9] s \(expected 1 s\); the project's check took .*; it passed, and a follow-up is offered\n/);
+  const dc = check(wt, {limit: 0.25});
+  assert.match(dc.proofs, /`sleep 0\.3` · passed · 0\.[3-9] s \(expected 0\.25 s\)/);
+  assert.match(dc.mech, /- Project check: `sh -c sleep 1\.1` passed · 1\.[1-9] s \(expected 1 s\)\n/);
+  assert.match(dc.mech, /\n- Ran long: proof `sleep 0\.3` of task 1 took 0\.[3-9] s \(expected 0\.25 s\); the project's check took .*; it passed, and a follow-up is offered\n/);
   assert.deepEqual(dc.flags, ['unplanned file (1)']); assert.equal(dc.state, 'passed');   // govkit.yaml is the only flag: nothing for running long
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "sleep 5"]\n  timeout: 1\n  ceiling: 2\n');
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo not ok 1 - slow; sleep 5"]\n  timeout: 1\n  ceiling: 2\n');
   git(wt, 'commit', '-q', '-am', 'a hanging one');
-  const hung = check(wt, {limit: 1, prior: []});
+  const hung = check(wt, {limit: 0.25, prior: []});
   assert.match(hung.mech, /failed \(hang: stopped at 2 s\)/); assert.equal(hung.state, 'timed out'); assert.ok(hung.flags.includes('project check timed out'));
+  assert.match(hung.project, /\n {4}\(output cut where the run was stopped\)$/);
 }));
 
 test('a delivery check that ran long offers one follow-up for the plan and the thing; a second check offers no more', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`sleep 1.5` shows it'});
+  const wt = delivered(repo, {proof: '`sleep 0.3` shows it'});
   commitRecords({repo: wt, files: [{path: 'capabilities/review/purpose.md', content: PURPOSE('review')}], message: 'a review purpose'});
   const c = {...ctx(wt), say: l => said.push(l)}, said = [];
-  deliverCheckCommand(c, {name: 'p1', limit: 1, project: false});
+  deliverCheckCommand(c, {name: 'p1', limit: 0.25, project: false});
   const ofPlan = () => followUpsOf(wt).filter(f => f.seenIn === 'p1' && /ran long/.test(f.summary));
   assert.equal(ofPlan().length, 1, said.join('\n')); assert.equal(ofPlan()[0].status, 'offered');
-  assert.match(ofPlan()[0].summary, /^proof `sleep 1\.5` of task 1 ran long in plan p1: 1\.[5-9] s, expected 1 s$/);
-  deliverCheckCommand(c, {name: 'p1', limit: 1, project: false, fresh: true});
+  assert.match(ofPlan()[0].summary, /^proof `sleep 0\.3` of task 1 ran long in plan p1: 0\.[3-9] s, expected 0\.25 s$/);
+  deliverCheckCommand(c, {name: 'p1', limit: 0.25, project: false, fresh: true});
   assert.equal(ofPlan().length, 1);
 }));
 
 test('check lock: a second check waits for the holder and says so once; a holder that is gone loses the lock', () => inRepo(repo => {
   const file = join(git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'govkit-check.lock'), said = [];
-  const holder = spawn(process.execPath, ['-e', `require('fs').writeFileSync(${JSON.stringify(file)}, process.pid + ' 2026-01-01T00:00:00.000Z\\n', {flag: 'wx'}); setTimeout(() => require('fs').unlinkSync(${JSON.stringify(file)}), 1500)`], {stdio: 'ignore'});
+  const holder = spawn(process.execPath, ['-e', `require('fs').writeFileSync(${JSON.stringify(file)}, process.pid + ' 2026-01-01T00:00:00.000Z\\n', {flag: 'wx'}); setTimeout(() => require('fs').unlinkSync(${JSON.stringify(file)}), 400)`], {stdio: 'ignore'});
   while (!existsSync(file)) spawnSync('sleep', ['0.05']);
-  const t0 = Date.now(), r = withCheckLock(repo, 'project', l => said.push(l), () => existsSync(file) && 'ran');
-  assert.equal(r, 'ran'); assert.ok(Date.now() - t0 >= 1000);
+  const t0 = Date.now(), r = withCheckLock(repo, 'project', l => said.push(l), () => existsSync(file) && 'ran', 50);   // the lock's own poll interval, shortened
+  assert.equal(r, 'ran'); assert.ok(Date.now() - t0 >= 200, 'it waited for the holder (400 ms), at least half of it');
   assert.deepEqual(said, [`waiting for another check to finish (pid ${holder.pid}, since 2026-01-01T00:00:00.000Z)`]);
   assert.ok(!existsSync(file), 'released');
   writeFileSync(file, `${spawnSync(process.execPath, ['-e', '0']).pid} 2026-01-01T00:00:00.000Z\n`);   // the pid of a process that has ended

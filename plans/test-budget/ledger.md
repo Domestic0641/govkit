@@ -317,3 +317,361 @@ The four findings and six notes of entry 2 in `plans/test-budget/ledger.md`, the
 
 ## Findings
 - [corrected] Task 8's proof, `grep -c "180 s" tests/TESTING.md` printing above 0, already passes on the guide as it stands (line 37 says 180 s), so it would not show that the guide was updated; a proof that the 2026-12-07 figures are replaced (`grep -c "2026-12-07" tests/TESTING.md` prints 0; lines 41 and 46 hold it today) would · evidence: `tests/TESTING.md:37, 41, 46`; plan task 8 · touches: tasks · why: Task 8's proof now checks that the 2026-12-07 figures are gone
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Built-state copy helper `built` in fixtures.mjs and its test file built.test.mjs
+task: 1
+outcome: done
+worker: tasks-20261209050353 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/fixtures.mjs`: new exported `built(repo, fn, ...args)` (and `builtFolders()` for its test). The first call that finds `repo` in a given state builds the result in a folder of its own (a copy of the state it started from); every call then empties `repo`, makes it a full copy (`cp -R -p --reflink=never`, never hard links) and replaces the original's path with `repo` in every text file outside `.git/objects` (byte-exact, latin1 round trip) and in the returned value. An argument that is a function, or a string naming any temporary path (the case's own folder included), is not plain data: that call builds fresh in `repo` (1.1, 1.2). The built folders are removed on the process `exit` event, and SIGINT/SIGTERM exit through it, so a failed case leaves none (1.3). `inRepo` now shares its repository set-up with the helper through a small `initRepo`.
+- `tests/govkit/built.test.mjs` (new, 4 cases): a copy of the `begin` state against a fresh build (files, branches, worktree list with paths normalised, the draft's recorded path at the copy's path, no file naming the original, `git fsck`); the original passes `git fsck`, has a clean `git status` and keeps its README and branches after a case changes its copy, and the next copy is as the first; function / temporary-path arguments and a repository changed by hand build fresh and cache nothing; two child processes (one ends, one throws) leave no cached original behind (1.4).
+- `tests/govkit/hand-shared.mjs`: `buildBegin` is exported so the test can compare with a fresh build; `tests/govkit/flow.mjs`: `buildOpenAndPlan` exported for the same reason (used by task 2).
+
+## Proof observed
+`node --test tests/govkit/built.test.mjs`: 4 tests, 4 pass, 0 fail (about 2.4 s). Run again once after later edits to flow.mjs and hand-shared.mjs: 4 pass. passed
+
+## Differs from the task
+Yes, one design addition. The plan keys the cache by the builder's name and its plain-data arguments. `openAndPlan`, `toCompletion` and `planned` are called on a repository that is already in some state (after `seed`/`approveIntent`, or after `begin`), so a key of name and arguments alone could give a case another case's state. The helper therefore also keys on the state the call started from: a fresh scratch repository (one commit, clean), or a repository this helper last made and that is unchanged since (checked by its refs and `git status`). Any other call builds fresh in place. A result built on a cached state is built from a copy of that state, so chains (`seededIntent` then `openAndPlan`) hit the cache. "A string holding the case's own path" is widened to any string holding the temporary-folder path, so a config naming a different temporary folder (a bare origin) also builds fresh. A process killed with SIGKILL (as the tool timeout did once during this work) cannot clean its folder; I removed that one folder by hand.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Hand-over tests start from copied begin/planned states; 3 assertions trimmed
+task: 2
+outcome: done
+worker: tasks-20261209050353 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/hand-shared.mjs`: `begin` is `built(repo, buildBegin)`; `planned` calls `begin` and then the cached `openAndPlan`; a call with `begun` set builds fresh with `buildOpenAndPlan` (2.1). The cases in hand-packets, hand-rereview and hand-return that call `begin`/`planned` get copies with no further edit; the cases that assert how a worktree or workspace was made (`openChange` with a launcher, workspace lines) still build it fresh (2.2, 2.3, 2.4).
+- `hand-packets.test.mjs` status case: the last assertion (`ended (idle), not filed; run: govkit next p1`) is removed; the launcher, workspace-call and workers assertions stay.
+- `hand-rereview.test.mjs` first-review case: the pin of the research rule's first sentence ('The repository first, and completely') is removed; the heading pin stays.
+- `hand-return.test.mjs` command-line case: the `hand again <id> --minutes 0` message assertion is removed.
+- Assertions removed (2.5):
+  1. hand-packets status case, `/ended \(idle\), not filed; run: govkit next p1/` — still covered by hand-return.test.mjs:434 (status case, same regexp).
+  2. hand-rereview first-review case, `p.includes('The repository first, and completely')` — still covered by hand-rereview.test.mjs:140 (first review again, same sentence) and render.test.mjs:165-166 (the rule carried whole for a card, and not for a held one).
+  3. hand-return command-line case, `hand again … --minutes 0` → `/--minutes takes a number of minutes above zero/` — covered by hand-return.test.mjs:139-140 (`hand p1 --unit research --minutes soon|0`, the same message) and, for the again verb, hand-return.test.mjs:206 (`handAgain … minutes: 0` refused `bad-minutes`).
+
+## Proof observed
+`node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs`: 106 pass, 0 fail, 62.6 s together. Each file alone on this (loaded) host, before then after: hand-packets 88.6 s then 56.6 s, hand-rereview 69.3 s then 49.7 s, hand-return 42.1 s then 23.4 s (the before figures were measured on a `git archive` of the base commit in /tmp, one file at a time). passed
+
+## Differs from the task
+Yes, in the status case. The plan says it loses "the status-layout pins that the hand-return status case covers". The hand-return status case (line 428-437) covers only the worker lines, so only the `ended (idle), not filed` line is a repeat; the Capabilities / Wanted items / Open plans pins in the hand-packets case are covered nowhere else and were kept. The `--minutes` assertion removed is for `hand again`, the one kept in hand-return is for `hand <plan> --unit research`: the same message, a different verb (the again verb's refusal is covered at the library level by line 206).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Completion tests start from a copied `reviewed` state; 2 assertions trimmed
+task: 3
+outcome: done
+worker: tasks-20261209050353 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/complete-shared.mjs`: `reviewed` is `built(repo, buildReviewed, o)`; an `origin` callback or a config naming a temporary path makes the call build fresh (3.1).
+- `tests/govkit/flow.mjs`: `openAndPlan` and `toCompletion` are `built(...)` wrappers over `buildOpenAndPlan` / `buildToCompletion`; a call with `beforeReview` (a function) builds fresh (3.2). New `seededIntent(repo, o)` (seed + approveIntent as one copied state), used by task 4 and 6.
+- `complete-merge.test.mjs` and `complete-clones-and-checks.test.mjs`: no case body changed except the removals below; the cases that need only the reviewed state now get a copy through `reviewed`/`toCompletion`; the cases with an `origin` callback, a config built with the case's path (default-moved), the clone cases and the counted-config cases build fresh by the helper's own rule (3.3, 3.4).
+- Assertions removed (3.5), both in the start-completion case of complete-merge.test.mjs: `/## Cost\n\ncost so far: not recorded\n/` and `assert.doesNotMatch(out, /will refuse/)`. The "will refuse" wording is pinned by complete-merge.test.mjs:125, 151, 161 (the refusal cases). The Cost heading of the start output has no other pin; the merge output's `cost so far: not recorded` is at complete-merge.test.mjs:45 and the report's Cost block at :327 and :382.
+
+## Proof observed
+`node --test tests/govkit/complete-merge.test.mjs tests/govkit/complete-clones-and-checks.test.mjs`: 52 pass, 0 fail, 93.4 s together on this loaded host (the base commit's two files together took 122.0 s a minute later). passed
+
+## Differs from the task
+Yes. (a) The simple-work cases of complete-merge.test.mjs (`simpleToCompletion`, `openAndPlan` after a direct `seed`/`approveIntent`) were not changed to start from a copy: the task names only `reviewed`, `openAndPlan`/`toCompletion` with plain arguments and the listed cases, so they still build fresh; this leaves most of the remaining time in that file. (b) The Cost-heading pin of the start-completion output (see above) is not pinned by a refusal case, as the plan thought; the cost line itself is pinned elsewhere.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The simple-work cases in complete-merge.test.mjs and the toMeaning-based cases in action-corrections/open/action-intent still build seed + approve + open by hand; a copied `simpleToCompletion` and `toMeaning` would save more · why: they are the longest cases left after this change · seen: per-case timings of action-corrections.test.mjs (the top ten are `toMeaning`, `planSimple` and `openAndPlan` cases) · for: kit-suite-within-budget
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Correction tests start from a copied seeded-and-approved state; profile sentences trimmed
+task: 4
+outcome: done
+worker: tasks-20261209050353 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/action-corrections.test.mjs`: the 14 cases that began `seed(repo); approveIntent(repo);` and the one with `{name: 'p0', items: {alpha, beta}}` now call `seededIntent(...)` (copied state) and then `openAndPlan`, which is itself a copy on a copied start (4.1). The cases whose claim is what `intent approved` or `open` writes (e.g. the follow-ups-taken cases at the intent stage) were not touched; `toMeaning` and `planSimple` cases still build their steps.
+- Profile case ("a planner on the normal planner is not told it is weaker…"): the refusals, the `plan written` routes (`next: execute`, `next: plan-review`) and the planner-weaker refusal with its long sentence stay; two long profile sentences and one intake sentence are removed (4.2).
+- Assertions removed (4.3):
+  1. `/^The work calls for the normal-planner: …: enough\. Carry on\.\nThis session is the planner of p1 … ask the owner nothing about its model\./` (first block).
+  2. `/the work calls for the normal-planner …: enough\./` (second block; the `doesNotMatch(said, /weaker/)` stays).
+  3. `/the work calls for the strong-planner \(the profile this project takes requests in on/` (third block) — covered by action-intent.test.mjs:820 (the same intake sentence).
+  For 1 and 2 the behaviour (no "weaker", no "strong-planner", the route taken) is still asserted at the same place; action-intent.test.mjs:826 pins the normal-planner sentence for a stronger session. No other test pins the words "enough. Carry on" or "ask the owner nothing about its model" (see Differs).
+
+## Proof observed
+`node --test tests/govkit/action-corrections.test.mjs`: 36 pass, 0 fail, 64.5 s (the base commit's file: 69.8 s on the same host). passed
+
+## Differs from the task
+Yes. The plan says the removed profile sentences are "also pinned by the profile case in the planning-start tests". Only the third (the intake strong-planner sentence) is; the two "enough" sentences are not pinned elsewhere. They are wording of the start output; their behaviour is still asserted. The delivery review should confirm this loss is acceptable. Also, the time gain is small (about 5 s): the file's time is mostly in `toMeaning`/`planSimple` cases, which the plan does not change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The words 'enough. Carry on.' and 'ask the owner nothing about its model' of the planner-on-the-right-profile start output are no longer pinned by any test; the plan said the planning-start profile case pins them, and it does not · evidence: tests/govkit/action-corrections.test.mjs (profile case), tests/govkit/action-intent.test.mjs:816-830
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Delivery-check tests start from copies and wait less: `delivered` copied, proofs 0.3 s, hang runs merged, lock holder 400 ms
+task: 5
+outcome: done
+worker: tasks-20261209050353 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/deliver.test.mjs`: `delivered` is `built(repo, buildDelivered, o)`, keyed by its plain arguments (5.1).
+- Ran-long case: the proof is `sleep 0.3` with expected 0.25 s (0.05 s past it, less than a third of the 1 s stop); the project's check sleeps 1.1 with `timeout: 1` (whole seconds only). The two hang runs are one case: the project-check hang is `echo not ok 1 - slow; sleep 5` with ceiling 2 (the floor the whole-second setting allows) and holds both the `hang: stopped at 2 s` / `timed out` / flag assertions and the `(output cut where the run was stopped)` one, which left the failing-check case. The follow-up case uses the same 0.3 s proof and 0.25 s limit (5.2).
+- Check-lock case: passes the lock's poll interval (50 ms, the fifth argument of `withCheckLock`) and a holder of 400 ms, asserts a wait of at least 200 ms (half of the holder's time), and keeps the one waiting message, the run on release and the release (5.3).
+- The other waits (lock holders in the hand-over tests, the slow check in the integration tests, the fake worker in the launcher tests) are untouched (5.4).
+
+## Proof observed
+`node --test tests/govkit/deliver.test.mjs`: 31 pass, 0 fail, 62.0 s (the base commit's file: 89.9 s on the same host). passed
+
+## Differs from the task
+Small. The hang proof at the top of the file (`sleep 5` with a 0.3 s limit, stopped at 1.2 s) was already short and is unchanged. The assertion that moved is the output-cut one, from the failing-check case into the merged hang case; nothing was deleted.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Open and planning tests start from copied seeded/begin/planned states; 3 wording assertions trimmed
+task: 6
+outcome: done
+worker: tasks-20261209050353 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/open.test.mjs`: the 22 `seed(repo); approveIntent(repo, {...})` set-ups are `seededIntent(...)`; the local `begin` is `built(repo, buildBegin, drafted, words)` (a copy when the arguments are plain data and the repository is as the helper left it); the local `planned` is a copied state of the whole seed, approve, begin, open and plan-written chain (6.1). The cases that seed with a returned base (`const base = seed(repo)`, two cases) and the `toMeaning` cases keep calling the build steps, as do the cases whose claim is what `open` or `plan written` writes (they call `doOpen`/`takePlan` themselves).
+- `tests/govkit/action-intent.test.mjs`: the 20 `seed(repo); approveIntent(repo[, {...}])` set-ups are `seededIntent(...)`; the cases that claim what `seed`, `intent approved` or `start` writes keep calling them (6.2).
+- Wording-only assertions trimmed (6.2, 6.3):
+  1. planning-start case (first look): the long `## First look … Before you draft anything … educated guess … repository, its history and its follow-ups show` sentence is now `## First look` then the command line `govkit level p1 risk <rating> openness <rating> reach <rating> --why`. Still pinned in full by check-route.test.mjs:324.
+  2. same case: the sentence `Research goes to the repository, the project's own evidence, the options found outside it, and a look for a better way.` after the ratings line is removed; the ratings line stays. Still pinned by check-route.test.mjs:331.
+  3. profile case: `which counts as at least the executor` and `(the profile this project takes requests in on, the kit's default)` are no longer in the pin; the session and `the work calls for the strong-planner … : weaker.` stay. The first phrase is still pinned by models.test.mjs:201 (the same Session line for another model); the second is pinned in action-corrections.test.mjs only until task 4 removed it, so it is now unpinned wording.
+
+## Proof observed
+`node --test tests/govkit/open.test.mjs tests/govkit/action-intent.test.mjs`: 91 pass, 0 fail, 69.8 s together (the base commit's two files: 76.2 s on the same host). passed
+
+## Differs from the task
+Yes, lightly. The gain is small (about 6 s): the long cases in these files are `toMeaning`, `planSimple` and `open`/`plan written` runs, which the plan leaves to build their steps. Sentence 3 above: the parenthesis `the profile this project takes requests in on, the kit's default` is pinned by no test after tasks 4 and 6; it is wording only.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Task 7 done. The rule-heading pin in the whole-rule test in render.test.mjs is replaced by a check on the rule's own body line, read from its file. The check's expected time in govkit.yaml is 180 s (ceiling 720 s by default). Each of the 33 test files was timed once alone, in sequence. The render test passes (18 of 18). Three files are over the 60 s limit: complete-merge 89.7 s, complete-clones-and-checks 63.2 s, action-corrections 63.1 s. The per-file sum is 646.7 s. The whole check was not run by hand.
+task: 7
+outcome: done
+worker: tasks-20261209053533 · claude-bridge/claude-haiku-5-5
+
+## Done
+- 7.1 `tests/govkit/render.test.mjs`, the case "whole: every template and every rule in full": the two assertions on the prose heading "The repository first, and completely" (with and without the rule given) now check the last body line of `govkit/rules/research.md`, read from that file (the line that is not a heading, `Applies:` or `Summary:`). The case still tells the whole rule from its summary and from the left-out form. No other assertion changed.
+- 7.2 `govkit.yaml`: `check.timeout` changed from 300 to 180. The default ceiling is then 4 × 180 = 720 s, which matches `tests/TESTING.md`. Read back with `parseConfig`: `{"timeout":180,"ceiling":720,"exclusive":"host"}`.
+- 7.3 (no file): each `tests/govkit/*.test.mjs` file was run once alone with `node --test`, one after another, into `/tmp/t7/` (script `/tmp/t7/time.sh`, results `/tmp/t7/times.txt`). The load average before each file is noted below. Every file exited 0 with no failing test.
+- No file other than `tests/govkit/render.test.mjs` and `govkit.yaml` was edited by this task. `tests/govkit/built.test.mjs` is untracked and was not written by this task; it was timed as found. Nothing was committed.
+
+## Proof observed
+- `node --test tests/govkit/render.test.mjs`: passed. 18 of 18 tests pass, 0 fail (0.65 s).
+- Per-file timings, alone, sequential (the host load average at the start of each file is shown):
+- action-corrections.test.mjs: 63.1 s (over 60 s), load 4.88 5.16 3.69
+- action-intent.test.mjs: 41.8 s, load 3.66 4.85 3.68
+- batch3b.test.mjs: 5.1 s, load 2.36 4.36 3.57
+- built.test.mjs: 2.7 s, load 2.33 4.32 3.56
+- check-route.test.mjs: 29.4 s, load 2.47 4.32 3.56
+- complete-clones-and-checks.test.mjs: 63.2 s (over 60 s), load 2.02 4.03 3.49
+- complete-merge.test.mjs: 89.7 s (over 60 s), load 3.47 4.19 3.58
+- convenience.test.mjs: 3.2 s, load 1.97 3.46 3.37
+- deliver.test.mjs: 52.0 s, load 1.90 3.42 3.36
+- follow-up.test.mjs: 22.1 s, load 1.54 3.10 3.26
+- foot.test.mjs: 0.2 s, load 1.66 3.00 3.22
+- framework.test.mjs: 0.6 s, load 1.66 3.00 3.22
+- git-store.test.mjs: 2.0 s, load 1.66 3.00 3.22
+- hand-end.test.mjs: 15.1 s, load 1.66 3.00 3.22
+- hand-packets.test.mjs: 57.2 s, load 1.74 2.95 3.20
+- hand-rereview.test.mjs: 48.6 s, load 1.95 2.79 3.12
+- hand-return.test.mjs: 22.9 s, load 1.88 2.66 3.06
+- hold.test.mjs: 4.3 s, load 2.09 2.65 3.05
+- install.test.mjs: 27.2 s, load 2.08 2.64 3.04
+- integrate.test.mjs: 7.7 s, load 2.45 2.68 3.05
+- launch-contract.test.mjs: 2.7 s, load 2.46 2.68 3.04
+- launch.test.mjs: 5.0 s, load 2.46 2.68 3.04
+- migrate.test.mjs: 1.0 s, load 2.42 2.67 3.04
+- models.test.mjs: 1.9 s, load 2.47 2.67 3.03
+- move-from-old-kit.test.mjs: 19.0 s, load 2.47 2.67 3.03
+- open.test.mjs: 31.8 s, load 2.75 2.73 3.04
+- plan.test.mjs: 0.5 s, load 2.92 2.77 3.05
+- record.test.mjs: 9.2 s, load 2.92 2.77 3.05
+- records.test.mjs: 0.9 s, load 3.31 2.86 3.07
+- release.test.mjs: 4.7 s, load 3.31 2.86 3.07
+- render.test.mjs: 0.4 s, load 3.21 2.84 3.07
+- sweep.test.mjs: 7.2 s, load 3.21 2.84 3.07
+- usage.test.mjs: 4.3 s, load 3.10 2.83 3.06
+- Sum of the 33 files: 646.7 s. This is above the 382 s recorded in `tests/TESTING.md` for 2026-12-07; the host was busier during this run (load about 2 to 5 against 4 cores), and the test files were in an uncommitted state from other tasks.
+- The whole check (`node --test "tests/govkit/*.test.mjs"`) was not run by hand, per the plan note on the exclusive host lock. Its time comes from the delivery check.
+
+## Differs from the task
+- Task 7.3 names the per-file times to record and the load average. The whole-check figure is left to the delivery check, as the plan note says.
+- The fix for 7.1 reads the rule's last body line from its file, not a fixed string, so the test no longer pins any prose heading of the rule.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] Three files are over the 60 s per-file limit on this host: complete-merge 89.7 s, complete-clones-and-checks 63.2 s, action-corrections 63.1 s. The plan leaves the decision to trim or allow them over to the owner · evidence: /tmp/t7/times.txt; `tests/TESTING.md` "Budgets and timeouts"
+- [note] The per-file sum is 646.7 s against the 180 s target; the whole-check time is not measured here · evidence: /tmp/t7/times.txt; plan note "Task 7.2"
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 861ff97bc
+summary: Task 8 done. The testing guide states the limits once (a file 60 s alone; the everyday run 180 s expected, stopped at 720 s), matching `govkit.yaml`. Task 7's time for each of the 33 files, with the host's load, replaces the 2026-12-07 figures; the whole run's time is said to be the one the delivery check records. Three files over 60 s are listed as awaiting the owner's decision: complete-merge 89.7 s, complete-clones-and-checks 63.2 s, action-corrections 63.1 s. The copy of built starting states is given as the default for new slow tests, with the cases that build fresh. The files sum to 646.7 s on a busy host, above the 382 s of 2026-12-07; the owner should be told that plainly.
+task: 8
+outcome: done
+worker: tasks-20261209054723 · claude-bridge/claude-fable-5-2
+
+## Done
+- 8.1 `tests/TESTING.md` · readers: planners, workers and reviewers of every change in this project · kind: policy and context. Points made:
+  - "Limits" (was "Budgets and timeouts" and "Time target", which both stated 180 s): a file 60 s alone; the everyday run 180 s expected on this host; a run over its limit passes and is reported; the everyday run is stopped at 720 s. It names `check.timeout` and its ceiling in `govkit.yaml` as the settings. No other line of the guide repeats a limit ("Lane time" now says "its limit").
+  - "Measured times" (a bullet and a new section at the foot): a table of the 33 files, each with its seconds alone and the one-minute load at its start, from task 7's measurement of 2026-12-09; the sum, 646.7 s; that the host was busy (load 1.5 to 4.9 on 4 cores), so the figures are not comparable with a measurement under another load; that the everyday run's time is the one each change's delivery check records, and no other figure for it is kept in the guide; when to measure a file again.
+  - "Limits list": the three files over 60 s, each awaiting the owner's decision to trim it or allow it over; until then none is allowed over and no limit is raised.
+  - "Limits check": no longer says the limits list is empty.
+  - "Starting states are copied" (new, under Growing): `built` in `tests/govkit/fixtures.mjs` as the default for a new slow test, and the three cases that build fresh (an argument that is a function or holds the case's own path; a case that checks what the build step itself writes; a clone or a remote).
+- Checked against the sources: `govkit.yaml` (`timeout: 180`; ceiling by default 4 × 180 = 720, `govkit/bin/lib/config.mjs:96-98`); task 7's result and `/tmp/t7/times.txt` (33 rows, all exit 0, sum 646.7); `tests/govkit/fixtures.mjs` (`built` and its comment); `govkit/bin/lib/deliver.mjs:207, 222-236` (ran long).
+- No other file was edited. Nothing was committed.
+
+## Proof observed
+- `grep -c "2026-12-07" tests/TESTING.md` printed 0: passed
+
+## Differs from the task
+- "Lane time" said a follow-up is offered "when two runs in a row are over 180 s". The kit offers one for each change whose check runs long (`govkit/bin/lib/deliver.mjs:207, 225-236`), so the line now says that. It restated the limit and was untrue; the task asks for the limits once and matching the settings.
+- The Level paragraph keeps the owner's decision of 2026-12-06 with that day's figures ("230 s against a 300 s limit"): it is the dated measurement the level was decided on, not a statement of today's limit.
+- Otherwise no.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Time each test file on a quiet host, or twice, before the owner decides on the files over their limit · why: task 7's one measurement was made at load 1.5 to 4.9 on 4 cores, and two of the three files over 60 s are over by about 3 s, which the load alone could explain; the same measurement cannot show what the copies saved · seen: `tests/TESTING.md` "Measured times"; task 7's evidence · for: review
+
+## Findings
+- [note] The measured sum of the files alone is 646.7 s after the work, against 382 s on 2026-12-07, and the five longest files are each slower than then (for example complete-merge 89.7 s against 45 s). The host was busy during task 7's run and the two measurements are not comparable, so the guide shows no saving from the copies; the report to the owner should say so and not claim one · evidence: `tests/TESTING.md` "Measured times"; task 7's evidence; the 2026-12-07 figures at `git show HEAD:tests/TESTING.md`
+- [note] Three files are over 60 s and are listed in the guide as awaiting the owner's decision: complete-merge 89.7 s, complete-clones-and-checks 63.2 s, action-corrections 63.1 s · evidence: `tests/TESTING.md` "Limits list"
+- [note] The guide holds no figure for the whole check; it points to the delivery check's record, as the plan review's note on task 7.2 asks. If that time is over 180 s the plan puts the choice to the owner, and the guide's "Limits" then needs the answer · evidence: `tests/TESTING.md` "Measured times"; plan Meaning, sixth point
