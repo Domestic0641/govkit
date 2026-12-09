@@ -29,5 +29,5 @@ whether the worker runs govkit start after reading its packet (launch.mjs not re
 - for: review
 - seen-in: kit-text-changes-show-proof
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes

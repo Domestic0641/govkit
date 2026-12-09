@@ -29,5 +29,5 @@ whether review or task hand-overs hit the same path; they come after the plan is
 - for: sessions
 - seen-in: kit-text-changes-show-proof
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes

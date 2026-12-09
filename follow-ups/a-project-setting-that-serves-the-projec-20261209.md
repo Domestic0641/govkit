@@ -29,5 +29,5 @@ whether any hosted project needs it now
 - for: new capability
 - seen-in: kit-text-changes-show-proof
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes

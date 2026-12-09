@@ -29,5 +29,5 @@ none
 - for: kit-text
 - seen-in: kit-text-changes-show-proof
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
