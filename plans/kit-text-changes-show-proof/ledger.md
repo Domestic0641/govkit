@@ -158,14 +158,115 @@ What would make the approach fail: rows that describe (finding 1), so the owner 
 - The kit-text requirements reach the planner only once the plan names kit text, after the proof rows are first written · why: at the first start of planning no parts are listed, so the planner writes the Place column before it is given the principles; the template's pointer to the capability file is all it has · seen: `inputs.mjs` `inputsBlock`, the plan's decision "When the proof section is drafted" · for: kit-text
 
 ## Findings
-- [open] 1. The sizes cannot be worked out from the rows as decided: "after is before plus the bytes of the added sentences less those removed" is right only when each Sentence cell holds the exact text, and four of this plan's own seven rows describe it instead ("The paragraph "Which sections are due …" with its three bullets", "The table's header row, its separator and its placeholder row"). By the decided sum the two remove rows count about 300 bytes, where lines 7 to 27 of the template are 1,214, and the plan's own Sizes line was counted by hand. A paragraph or a table cannot be quoted in a table cell, the template sentences do not ask for exact text, and nothing checks the number before the owner's yes. Research 113 did not test this. The question to answer first: what must a Sentence cell hold, and what does the kit do when it does not (for example, refuse a remove row whose text is not found in the file on the default branch, and say in the ask that the size after is an estimate)? · evidence: the plan's Kit text proof rows 1, 2, 3 and 7; Decisions "How sizes are worked out"; tasks 1.2 and 3.2; `govkit/records/plan.md:7-27` · touches: meaning
-- [open] 2. Task 2.2 makes the section due "when the kit folder keeps a size list", but the tests run on the real kit folder (`tests/govkit/fixtures.mjs:16`), which holds `text-limits.txt`. Every rated fixture plan that passes the plan check (in action-corrections, action-intent, check-route, complete-merge, deliver, hand-packets, hand-rereview, open, record) would then be refused for a missing "Kit text proof", and tests that match a drafted plan's text would change. No task names these files and no task's Proof runs them, so it would show only at the project's check. The Meaning says "a project that keeps a size list": key the flag on the project's repository (`govkit/text-limits.txt` there, `LIST_PATH`), passed by the callers that hold the repository, or name the fixture edits in a task with a proof that covers them · evidence: `govkit/bin/lib/records.mjs:125`, `tests/govkit/fixtures.mjs:16`, tasks 2.2 to 2.5 and 2.8 · touches: tasks
-- [open] 3. The item's scenario "The owner is asked" and the Executive summary promise that the ask shows "what was removed to pay for it"; task 3.2 and the row "Sizes and ask" give only "the bytes removed". Show the remove rows (file and sentence) in the block, with the bytes · evidence: item scenario "The owner is asked"; plan, What changes where, row "Sizes and ask"; task 3.2 · touches: tasks
-- [open] 4. Reach is rated middle and reads as high by the rule: seven dependent code parts, the plan template, the settings and two documents, and the plan check, the ask and the start inputs are parts every plan passes through (the plan's reason says so itself). The route and this review's level do not change; the rating and its reason do · evidence: the plan's Reach line and Parts affected; `govkit/rules/ratings.md`, "Reach"; the Reach line of the earlier plan that changed the ask and the plan template, rated high · touches: meaning
-- [open] 5. The added template sentence "The kit adds each file's size before and after." says what the command does, which the requirement "Kit text is placed by its principles" names a finding whose correction removes the sentence. Once the local rule that asks for sizes is gone, nothing asks the planner to count, so the sentence guards against nothing; "Or "not applicable: no kit text changes"" can stand alone · evidence: the plan's Kit text proof, row 6; `capabilities/kit-text.md`, scenario "A sentence a command already does" · touches: meaning
+- [corrected] 1. The sizes cannot be worked out from the rows as decided: "after is before plus the bytes of the added sentences less those removed" is right only when each Sentence cell holds the exact text, and four of this plan's own seven rows describe it instead ("The paragraph "Which sections are due …" with its three bullets", "The table's header row, its separator and its placeholder row"). By the decided sum the two remove rows count about 300 bytes, where lines 7 to 27 of the template are 1,214, and the plan's own Sizes line was counted by hand. A paragraph or a table cannot be quoted in a table cell, the template sentences do not ask for exact text, and nothing checks the number before the owner's yes. Research 113 did not test this. The question to answer first: what must a Sentence cell hold, and what does the kit do when it does not (for example, refuse a remove row whose text is not found in the file on the default branch, and say in the ask that the size after is an estimate)? · evidence: the plan's Kit text proof rows 1, 2, 3 and 7; Decisions "How sizes are worked out"; tasks 1.2 and 3.2; `govkit/records/plan.md:7-27` · touches: meaning · why: rows hold the exact text (a long removal as first words … last words); the kit finds remove rows in the file on the default branch, refuses one it cannot find, and the ask calls the size after planned; tasks 1.2, 3.1-3.3
+- [corrected] 2. Task 2.2 makes the section due "when the kit folder keeps a size list", but the tests run on the real kit folder (`tests/govkit/fixtures.mjs:16`), which holds `text-limits.txt`. Every rated fixture plan that passes the plan check (in action-corrections, action-intent, check-route, complete-merge, deliver, hand-packets, hand-rereview, open, record) would then be refused for a missing "Kit text proof", and tests that match a drafted plan's text would change. No task names these files and no task's Proof runs them, so it would show only at the project's check. The Meaning says "a project that keeps a size list": key the flag on the project's repository (`govkit/text-limits.txt` there, `LIST_PATH`), passed by the callers that hold the repository, or name the fixture edits in a task with a proof that covers them · evidence: `govkit/bin/lib/records.mjs:125`, `tests/govkit/fixtures.mjs:16`, tasks 2.2 to 2.5 and 2.8 · touches: tasks · why: the flag is read from the project's repository (govkit/text-limits.txt there), never the kit folder; task 2's proof runs the record and open tests
+- [corrected] 3. The item's scenario "The owner is asked" and the Executive summary promise that the ask shows "what was removed to pay for it"; task 3.2 and the row "Sizes and ask" give only "the bytes removed". Show the remove rows (file and sentence) in the block, with the bytes · evidence: item scenario "The owner is asked"; plan, What changes where, row "Sizes and ask"; task 3.2 · touches: meaning (the reviewer said tasks) · why: the ask names each removed sentence with its file and bytes; summary, table row and task 3.2
+- [corrected] 4. Reach is rated middle and reads as high by the rule: seven dependent code parts, the plan template, the settings and two documents, and the plan check, the ask and the start inputs are parts every plan passes through (the plan's reason says so itself). The route and this review's level do not change; the rating and its reason do · evidence: the plan's Reach line and Parts affected; `govkit/rules/ratings.md`, "Reach"; the Reach line of the earlier plan that changed the ask and the plan template, rated high · touches: meaning · why: reach raised to high with its reason; the way is unchanged
+- [corrected] 5. The added template sentence "The kit adds each file's size before and after." says what the command does, which the requirement "Kit text is placed by its principles" names a finding whose correction removes the sentence. Once the local rule that asks for sizes is gone, nothing asks the planner to count, so the sentence guards against nothing; "Or "not applicable: no kit text changes"" can stand alone · evidence: the plan's Kit text proof, row 6; `capabilities/kit-text.md`, scenario "A sentence a command already does" · touches: meaning · why: the sentence is dropped; the proof rows replaced with exact text
 - [note] 6. `text-size.mjs` imports `plan.mjs`; the plan check in `plan.mjs` (task 3.1) needs the kit-text test of task 1.1. Pass the test or its result in from the caller rather than importing `text-size.mjs` into `plan.mjs` · evidence: `govkit/bin/lib/text-size.mjs:8`
 - [note] 7. Say what a part naming a folder above the kit's text folders (`govkit/`) means for the trigger; task 3.1 covers only a folder inside them · evidence: task 3.1, `plan.mjs:560`
 - [note] 8. The plan gives 1,191 bytes removed; lines 7 to 27 of the template, with their blank lines, are 1,214. The lowering command settles the real size · evidence: `govkit/records/plan.md:7-27`
 - [note] 9. The served block is about 4 KB, not 2: `capabilities/kit-text.md` is 2,154 bytes before this item's two requirements are added · evidence: `capabilities/kit-text.md`; the plan's last risk
 - [note] 10. A plan of this repository written before this merges owes the new section at its next `plan written` or `corrected`; it shows at once and "not applicable" answers it · evidence: `govkit/bin/lib/action.mjs:1578`
 - [note] 11. Two ways not listed, neither better: project rules given to the packets (advice only, and for every plan), and `kit-text` added to the capabilities printed under "Requirements now" instead of a separate block · evidence: `govkit/bin/lib/hand.mjs:263`, `inputs.mjs:445-452`
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: Yes
+base: c7f366e27
+summary: When a plan names a card, rule, record template or standard in its parts or tasks, the kit treats it as a kit-text change, whatever capability its items belong 
+approved: revised meaning
+re-check: in context: findings 2.1, 2.3, 2.4 and 2.5 of the plan review
+checked: 2026-12-09T06:14:41.802Z
+recorded: 2026-12-09T12:41:07.707Z
+
+## Approved
+The Meaning part of plans/kit-text-changes-show-proof/plan.md as checked (fingerprint 20a7d634fc63).
+## Shown to the owner
+### Decisions for you
+
+A yes to the plan takes the recommended choice of each; say which you want otherwise.
+
+**1. Should the kit itself decide that a plan changes kit text and serve the requirements, or should this go through a general project setting of rules served by the files a plan touches, as you suggested?**
+
+- Recommended: The kit decides, from the files it already measures for the size limits, and adds the kit-text requirements to the inputs and to the worker packets.
+- Other options, not recommended: A general project setting (paths to the rules or requirements served): more to build and document for one user today. It is offered as a follow-up for when a project needs its own rules served by file.
+- Why: Kit text exists only in this repository, so a general setting would have one user. The proof has to be refused by the plan check, which is the kit's code either way. Rules in the project's settings do not reach fresh reviewers or task workers today, so a setting would need that fixed too. Rules keyed to files are advice in every tool looked at (research 113); here the kit both serves the text and refuses the plan.
+
+### How it will be built
+
+- When a plan names a card, rule, record template or standard in its parts or tasks, the kit treats it as a kit-text change, whatever capability its items belong to.
+- For such a plan the kit gives the kit-text requirements to the planner, the task workers, the plan reviewer and the delivery reviewer, with the rest of their inputs.
+- Every plan drafted in this repository has a new section, "Kit text proof": one row per sentence added or removed, saying where the principles put it and why no command or record can hold it.
+- The plan check refuses a kit-text plan whose proof is missing, or that changes a kit text file with no row, and names the file.
+- Each row holds the sentence's exact text, and the kit refuses a removal it cannot find in the file; from the rows it works out each file's planned size, and your ask shows the total growth, the files with their sizes before and after, and the sentences removed to pay for it.
+- The three local rules in this repository's settings that ask for the proof in words are removed, as the kit now does their job.
+- Not included: checking the proof's judgments by command (the reviewers judge them), and a general setting for other projects to serve their own rules by file.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Trigger | the plan's parts and task steps | a path under the kit's cards, rules, records, standards or preamble, or a folder above them such as `govkit/`, makes it a kit-text plan; only a repository holding `govkit/text-limits.txt` has one |
+| Served requirements | inputs of planning, plan review, execute, delivery review; review and task packets | a block "Kit text (this plan changes it)" with the kit-text requirements, left out when an item already belongs to kit-text |
+| Proof section | plan template, Meaning | table: File, Change (add or remove), Sentence, Place, Why; drafted in every plan of a project with a size list, answered "not applicable" when no kit text changes |
+| Plan check | plan check | refuses: the section missing or "not applicable" on a kit-text plan; a kit text file in parts or steps with no row; a row on a file that is not kit text; a remove row whose text is not in the file on the default branch |
+| Sizes and ask | plan check output and the three asks | per file: size on the default branch, planned size after the rows, change; the total; each remove row (file, sentence, bytes) |
+| Local rules | `govkit.yaml` | the three kit-text rules removed |
+
+### Simpler alternatives considered
+
+- Keep the three local rules and only add the plan check: the rules never reach the fresh reviewers or the task workers (they are not in the packets), and they reach no plan of another capability in a way the kit checks; this is what failed nine times.
+- Serve the requirements only through the items' capabilities, as now: the nine plans that changed kit text belonged to other capabilities, so they would still get nothing.
+- Let the kit check the sizes but not ask for rows per sentence: the size limit already stops growth; only the rows let a reviewer tell a needed sentence from a misplaced one.
+
+### Risks and assumptions
+
+- Assumes: every task step names its file, so the kit text a plan changes is known from its parts and steps (checked: research 113, the plan check already refuses a step outside the parts).
+- Assumes: only this repository keeps a size list for kit text, so installed projects see no new section and no new inputs (checked: research 113, `text-size.mjs` reads `govkit/text-limits.txt`, which installs do not hold).
+- Risk: the planned size differs from the real size after the build (line breaks, wording changed during the build) → the ask calls it planned, the size limits at completion still hold the real size, and the delivery reviewer compares the rows with the diff.
+- Risk: a plan check that wrongly refuses a plan → it shows at once, names the file, and the trigger is one function with its own tests.
+- Risk: the served requirements make every kit-text start longer → only the kit-text requirements are added, about 4 KB once this item's are in, and only to plans that change kit text.
+
+### The ratings
+
+- Risk: middle: a wrong trigger would refuse good plans or miss kit text, but it shows at the next plan check and is undone by a revert.
+- Openness: middle: how the principles reach the sessions has two workable answers, a check the kit owns or a general project setting.
+- Reach: high: the plan check, the asks, the start inputs and the worker packets, which every plan passes through, with the plan template, seven dependent code parts, the settings and two documents.
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+- Proof rows hold the exact text; the kit finds each removal in the file on the default branch and refuses one it cannot find; the ask calls the size after planned (finding 2.1).
+- The ask names each removed sentence with its file and bytes (finding 2.3).
+- Reach raised to high (finding 2.4).
+- The template sentence saying the kit adds the sizes is dropped (finding 2.5).
+
+## Follow-ups read
+- widen-the-item-kit-text-changes-show-pro-20261209 · Widen the item kit-text-changes-show-proof: whenever a plan's tasks touch kit text, the kit prints the kit-text principles to the planner, the plan reviewer and the delivery reviewer, whatever capability the change is filed under (open when the Meaning was checked)
+- this-repository-s-own-rules-in-govkit-ya-20261209 · This repository's own rules in `govkit.yaml` for plan-review and delivery-review still tell the reviewers to check kit text "against the placement guide", which no longer states the principles (open when the Meaning was checked)
