@@ -29,5 +29,5 @@ How large the change to hand.mjs and launch.mjs is; whether govkit next can file
 - for: new capability
 - seen-in: direct work
 - project: dagster-etl
-- status: open
-- note:
+- status: taken
+- note: taken: general-hand-over (the owner said: A [to: approve this item now and plan it; then this session scopes the SDK sequence as its own planning])
