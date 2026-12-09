@@ -417,6 +417,26 @@ describe('at scale, paths into the old folders, and live work', () => {
     refuses(() => finish(q, {owner: 'yes', env: {}}), /history-changed[\s\S]*crlf\.txt/);
     assert.equal(git(q, 'rev-parse', BRANCH), git(q, 'rev-parse', 'main'), 'nothing was committed');
   });
+  test('ignore rules do not hide the moved files: a top-level rule and a nested * rule are forced, an untracked ignored file is not committed', () => {
+    // A top-level rule ignores history/; the archive folder's own .gitignore of * ignores everything under it. Its files were tracked by force.
+    const p = withProposal(oldProject());
+    put(p, '.gitignore', 'history/\n');
+    put(p, 'openspec/changes/archive/.gitignore', '*\n'); put(p, 'openspec/changes/archive/2026-01-01-first/forced.txt', 'tracked by force\n');
+    git(p, 'add', '-A'); git(p, 'add', '-f', 'openspec/changes/archive'); git(p, 'commit', '-q', '-m', 'ignored files'); git(p, 'branch', '-f', 'change/merged-one', 'main');
+    const blobs = (ref, dir) => new Map(git(p, 'ls-tree', '-r', ref, '--', dir).split('\n').filter(Boolean).map(l => { const [meta, path] = l.split('\t'); return [path, meta.split(' ')[2]]; }));
+    const was = blobs('main', 'openspec');
+    apply(p, {kit});
+    // an ignored file in an old folder that nobody tracked: it stays in the worktree and is not committed
+    put(join(p, '.govkit', 'worktrees', BRANCH), 'history/openspec/changes/archive/2026-01-01-first/untracked.txt', 'ignored and untracked\n');
+    finish(p, {owner: 'yes', env: {}});
+    const now = blobs(BRANCH, 'history/openspec');
+    assert.ok(was.has('openspec/changes/archive/.gitignore') && was.has('openspec/changes/archive/2026-01-01-first/forced.txt'), 'the ignored files were tracked on main');
+    for (const [f, blob] of was) assert.equal(now.get(`history/${f}`), blob, `${f} arrives under history/ with its blob unchanged`);
+    assert.ok(!now.has('history/openspec/changes/archive/2026-01-01-first/untracked.txt'), 'an untracked ignored file is not committed');
+    // the kit's install appends its own /.govkit/ line to the top-level ignore file; nothing else in it changes
+    assert.equal(git(p, 'show', `${BRANCH}:.gitignore`), `${git(p, 'show', 'main:.gitignore')}/.govkit/\n`, 'the top-level ignore file keeps its lines (the kit adds /.govkit/)');
+    assert.equal(git(p, 'show', `${BRANCH}:history/openspec/changes/archive/.gitignore`), git(p, 'show', 'main:openspec/changes/archive/.gitignore'), 'the nested ignore file is unchanged');
+  });
   test('another worktree stops the check until it is removed or left on the owner\'s words; a running agent stops apply', () => {
     const p = withProposal(oldProject()), wt = join(mk(), 'scratch');
     git(p, 'worktree', 'add', '-q', '--detach', wt, 'main');

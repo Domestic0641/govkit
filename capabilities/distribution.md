@@ -144,6 +144,11 @@ A guided, one-time process moves a project from the old kit without losing what 
 - WHEN a project has archived changes, finished roadmaps or closed proposals
 - THEN they stay as they are, in a place named as history
 
+#### Scenario: Moved files a project's ignore rules match
+- WHEN a file the old kit's folders track matches one of the project's ignore rules once it is under history
+- THEN the move still carries it under history, tracked and unchanged
+- THEN the project's ignore rules are left as they are
+
 #### Scenario: Unfinished wants
 - WHEN a project has unfinished roadmap items or open improvement proposals
 - THEN each is offered as a wanted item or a follow-up, and the owner keeps or drops it
@@ -164,7 +169,7 @@ A guided, one-time process moves a project from the old kit without losing what 
 - WHEN the step that commits the move fails after it has changed something in the project
 - THEN it says which of its changes were made before it failed, and how to undo them
 
-(plan `move-helper-small-faults`)
+(plan `move-keeps-ignored-files`)
 
 ### Requirement: One command updates every project on this host (R6)
 Every project on this host that uses govkit is brought to the latest release by one command run in the kit's repository, and the owner gets one report.

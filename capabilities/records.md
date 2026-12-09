@@ -73,3 +73,16 @@ No record holds credentials, personal data or raw transcripts.
 - THEN it is left out or described instead
 
 (plan `direct-20261205`)
+
+### Requirement: A card reaches the agent whole (R5)
+Every line written in a step of a card is shown to the agent the card is printed for, or the card is refused.
+
+#### Scenario: A step line the reader does not know
+- WHEN a step of a card holds a line that is not one of the step's known fields, nor the continuation of one, nor part of the step's opening text
+- THEN the check of the cards refuses the card and names the card, the step and the line
+
+#### Scenario: The kit's own cards
+- WHEN the kit's cards are checked
+- THEN no line of any step is missing from the card as printed for an agent or put in a worker's packet
+
+(plan `card-lines-kept`)

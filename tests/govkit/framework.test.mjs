@@ -67,3 +67,14 @@ test('a step or a template section with a When condition outside the list is rep
     assert.match(out[0], /plan › meaning: the section "## Executive summary" has When: whenever/);
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
+
+test('a step line the reader does not keep is reported with the card and the step; the kit as it stands has none', () => {
+  const blocked = '   - Blocked if: a task cannot be done as written', ref = '   - Ref: rules `findings`, `follow-ups`\n   - Produces: `plan-ledger` › evidence\n\n**Records';
+  const named = withEdit('cards/execute.md', blocked, blocked + '\n   - Reminder: keep this');
+  assert.ok(named.some(m => m.includes('execute') && m.includes('read-tasks') && m.includes('Reminder: keep this')), named.join('\n'));
+  const plain = withEdit('cards/execute.md', blocked, blocked + '\n   - a line with no field form');
+  assert.ok(plain.some(m => m.includes('execute') && m.includes('read-tasks') && m.includes('a line with no field form')), plain.join('\n'));
+  const under = withEdit('cards/execute.md', ref, ref.replace('\n   - Produces', '\n     carried on under a list field\n   - Produces'));
+  assert.ok(under.some(m => m.includes('execute') && m.includes('assess-returns') && m.includes('carried on under a list field')), under.join('\n'));
+  assert.deepEqual(check(load(kit)), []);
+});

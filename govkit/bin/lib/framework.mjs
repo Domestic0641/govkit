@@ -153,13 +153,14 @@ export function parse(text) {
       continue; }
     if (field === 'Procedure') {
       const s = line.match(new RegExp("^\\d+\\.\\s+(" + STEP_TYPES.join("|") + ")\\s+`([^`]+)`\\s*(?:·\\s*(.*))?$"));
-      if (s) { step = {...newStep(s[1], s[2].trim()), text: (s[3] ?? '').trim()}; item.steps.push(step); sfield = null; continue; }
+      if (s) { step = {...newStep(s[1], s[2].trim()), text: (s[3] ?? '').trim(), unkept: []}; item.steps.push(step); sfield = null; continue; }
       const k = step && line.match(/^ {3}- ([A-Za-z ]+?):\s*(.*)$/);
-      if (k) { const p = STEP_PARTS.find(p => p[1] === k[1]); if (!p) { sfield = null; continue; } sfield = p[0]; const v = k[2];
+      if (k) { const p = STEP_PARTS.find(p => p[1] === k[1]); if (!p) { sfield = null; step.unkept.push(line.trim()); continue; } sfield = p[0]; const v = k[2];
         if (sfield === 'ref') step.ref = parseRef(v); else if (sfield === 'produces' || sfield === 'against') step[sfield] = parseEntries(v); else if (sfield === 'of') step.of = [...v.matchAll(/`([^`]+)`/g)].map(x => x[1].trim()); else if (sfield === 'passes' || sfield === 'expects') step[sfield] = parseInfoList(v);
         else if (sfield === 'invokes') step.invokes = v.replace(/`/g, '').trim(); else step[sfield] = v; continue; }
       if (step && sfield && /^ {5}\S/.test(line) && typeof step[sfield] === 'string') { step[sfield] += '\n' + line.slice(5); continue; }
       if (step && !sfield && /^ {3,}\S/.test(line)) { step.text += '\n' + line.slice(3); continue; }
+      if (step && line.trim()) step.unkept.push(line.trim());   // a line the reader does not keep: noted so the checker can refuse it, never printed
       continue; }
     if (field === 'Records') {
       const r = line.match(/^- `([^`]+)`\s*›\s*([^—]+?)\s*(?:—\s*(.*))?$/);
@@ -297,6 +298,7 @@ export function check(doc) {
       // A label cut from its question (an earlier tool kept four words) ends on a joining word; name the step instead.
       else if (/-(and|or|but|the|a|an|of|in|on|to|for|with|is|are|be|does|do|can|this|that|each|it)$/.test(s.label)) out.push(`${a.id}: step label \`${s.label}\` ends on "${s.label.split('-').pop()}" and reads as cut off; name what the step settles`);
       if (String(s.when ?? '').trim() && !conditionOk(String(s.when).trim())) out.push(`${a.id}: step \`${s.label}\` has When: ${String(s.when).trim()}, which is not one of ${CONDITIONS.join(', ')}`);
+      for (const l of s.unkept ?? []) out.push(`${a.id}: step \`${s.label}\` has a line the reader does not keep: "${l.length > 60 ? l.slice(0, 60) + '…' : l}"`);
       if (!STEP_TYPES.includes(s.type)) out.push(`${a.id}: step \`${s.label}\` has type ${s.type}; one of ${STEP_TYPES.join(', ')}`);
       for (const [k, name, types] of STEP_PARTS) if (!types.includes(s.type) && (Array.isArray(s[k]) ? s[k].length : String(s[k] ?? '').trim()) && k !== 'ref') out.push(`${a.id}: step \`${s.label}\` (${s.type}) carries ${name}, which only ${types.join('/')} steps carry`);
       for (const x of s.ref?.rules ?? []) { const r = doc.rules.find(c => c.id === x); if (!r) out.push(`${a.id}: step \`${s.label}\` cites rule \`${x}\`, which is not in the catalogue`); else if (String(r.fields.Applies).trim() === 'always') out.push(`${a.id}: step \`${s.label}\` cites \`${x}\`, which applies always and is cited by no step`);
