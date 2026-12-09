@@ -1,7 +1,7 @@
 # A plan that changes kit text shows its proof
 
 ## Why
-Nine plans changed kit text and none showed where each new sentence belongs; the three reviews that looked at placement approved text a command or a rule already held. Today's local rule asks for the proof in words only, and nothing checks it is there.
+Nine plans changed kit text with no proof of where each new sentence belongs, and the reviews approved text a command or a rule already held. Most were filed under other capabilities, so the kit-text requirements never reached them, and today's local rule asks for the proof in words that nothing checks.
 
 ## Contributes to
 - kit-text: each change to kit text carries its proof, checked by the kit and shown to the owner.
@@ -12,7 +12,8 @@ Nine plans changed kit text and none showed where each new sentence belongs; the
 - The kit fills in each file's size before and after, and the total growth, so the planner does not count it.
 - The plan check refuses such a plan when the section is missing or a file it changes has no row.
 - Your ask to approve the plan shows the total growth and what was removed to pay for it.
-- The plan review and delivery review check the proof, replacing today's local rule.
+- Whenever a plan changes kit text, whatever capability its items belong to, the kit gives the kit-text requirements to its planner, its task workers and both reviewers.
+- The plan review and delivery review check the proof, replacing today's local rules in this repository's settings.
 
 ## Why this is the least
 The size limit stops growth but cannot tell a needed sentence from a misplaced one; only a proof per sentence lets a reviewer judge that. A smaller version, the rule in words only, is what failed nine times.
@@ -20,10 +21,12 @@ The size limit stops growth but cannot tell a needed sentence from a misplaced o
 ## You will see
 - In the ask for a plan that edits a card: one line with the total growth and the files it changes, with their sizes before and after.
 - A plan that edits a card with no proof is refused before it reaches you.
+- A plan filed under any capability that edits a card is planned, built and reviewed with the kit-text requirements in front of each session.
 
 ## Not included
 - A proof for text that commands print.
 - Judging the proof by command: the reviewers judge it.
+- A general setting for any project to serve its own rules by the files a plan touches.
 
 ## Depends on
 - kit-text-principles-bind: the proof is judged against the principles that item makes binding.
@@ -52,19 +55,31 @@ A plan whose tasks change kit text shows, for each sentence added or changed, it
 - WHEN the plan review or the delivery review reads such a plan
 - THEN it checks each row against the principles, and growth a command or a record could hold is a finding
 
+#### Requirement: Whoever changes kit text is given its requirements
+Whenever a plan changes kit text, whatever capability its items belong to, the kit gives the kit-text requirements to the planner, the task workers, the plan reviewer and the delivery reviewer.
+
+##### Scenario: A plan filed under another capability
+- WHEN a plan whose items belong to another capability names a file of kit text in its parts or its tasks
+- THEN the planner, each task worker, the plan reviewer and the delivery reviewer are given the kit-text requirements with their inputs
+
+##### Scenario: A plan that changes no kit text
+- WHEN a plan names no file of kit text and its items do not belong to kit-text
+- THEN no one is given the kit-text requirements for it
+
 ## Follow-ups taken up
-none
+- widen-the-item-kit-text-changes-show-pro-20261209: the requirements are served whenever kit text is touched.
+- this-repository-s-own-rules-in-govkit-ya-20261209: the local reviewer rules that point to the placement guide are removed.
 
 ## Record
 - entry: 1
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-09
-- session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
-- authority: A
-- base: 029ea74bff23c4ea103f13c53d1ad148a2141c1f
+- session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+- authority: Yes
+- base: 542fe76925421659ef18cddd8b23eda10a253643
 - summary: A plan that changes kit text shows, sentence by sentence, why no command or record can hold it, with each file's size before and after
 - status: wanted
 - note:

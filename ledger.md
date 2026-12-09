@@ -4092,3 +4092,92 @@ Work on kit-text-principles-bind first: every other item depends on it, and with
 - the-text-a-worker-that-is-out-is-the-sam-20261208: taken up by cards-trimmed.
 - a-change-that-adds-a-setting-cannot-use-20261208: left; the limits avoid it by living in a kit-owned file.
 - Other open follow-ups for records and planning: left; none bears on where kit text lives or its size.
+
+---
+
+entry: 41
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: Yes
+base: 542fe7692
+summary: Item kit-text-changes-show-proof widened: the kit-text requirements are served whenever a plan changes kit text, whatever its capability
+concerns: kit-text-changes-show-proof (kit-text)
+checked: 2026-12-09T06:07:01.838Z
+recorded: 2026-12-09T06:08:37.501Z
+
+## Approved
+- item kit-text-changes-show-proof
+
+## Shown to the owner
+First look (a first guess): risk middle, openness middle, reach middle.
+
+### Item 1 of 1: A plan that changes kit text shows its proof
+
+- Capability: kit-text (existing)
+- Depends on: kit-text-principles-bind
+
+**Contributes to**
+
+- kit-text: each change to kit text carries its proof, checked by the kit and shown to the owner.
+- Objective: Owner's time and Outcome: you see the growth in the ask instead of finding it later.
+
+**Why**
+
+Nine plans changed kit text with no proof of where each new sentence belongs, and the reviews approved text a command or a rule already held. Most were filed under other capabilities, so the kit-text requirements never reached them, and today's local rule asks for the proof in words that nothing checks.
+
+**What changes**
+
+- A plan whose tasks change kit text has a section that gives each added or changed sentence, its place by the principles, and why no command or record can hold it.
+- The kit fills in each file's size before and after, and the total growth, so the planner does not count it.
+- The plan check refuses such a plan when the section is missing or a file it changes has no row.
+- Your ask to approve the plan shows the total growth and what was removed to pay for it.
+- Whenever a plan changes kit text, whatever capability its items belong to, the kit gives the kit-text requirements to its planner, its task workers and both reviewers.
+- The plan review and delivery review check the proof, replacing today's local rules in this repository's settings.
+
+**You will see**
+
+- In the ask for a plan that edits a card: one line with the total growth and the files it changes, with their sizes before and after.
+- A plan that edits a card with no proof is refused before it reaches you.
+- A plan filed under any capability that edits a card is planned, built and reviewed with the kit-text requirements in front of each session.
+
+**Not included**
+
+- A proof for text that commands print.
+- Judging the proof by command: the reviewers judge it.
+- A general setting for any project to serve its own rules by the files a plan touches.
+
+Planner: when you say yes, it starts on the strong-planner (claude-bridge/claude-opus-5-5 · medium), picked by the ratings: openness middle, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, A plan that changes kit text shows its proof (kit-text-changes-show-proof).
+
+Recommended next step: Work on kit-text-changes-show-proof now; its dependency kit-text-principles-bind is delivered.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+After accepting kit-text-principles the owner said: "Any chnage that modifies kit instructions should be required to read the principles and prove they followed them. How is that delivered here or by the next items". They chose "1": accept, merge, keep the follow-ups, and widen this item so the principles are served whenever kit text is touched. The item gains a second requirement: whoever plans, builds or reviews a change to kit text is given the kit-text requirements, whatever capability the change is filed under. A general project setting of rules by file, which the owner suggested as one way, is put to them as the decision on the plan.
+
+## Research relied on
+- #113: the kit can tell from a plan's parts and steps that it changes kit text; requirements are served today only by the items' capabilities, and project rules do not reach fresh reviewers or task workers.
+- #105: nine plans changed kit text under other capabilities with no per-sentence proof.
+
+## Capabilities and overlaps
+Both requirements are in kit-text (existing): their THEN is about kit text and who sees its requirements. No overlap with the open plan test-budget, which changes only tests and the test guide.
+
+## Why these items
+One item: the proof and serving the requirements are one outcome, a change to kit text that is planned and reviewed against the principles; neither alone delivers it.
+
+## What comes next
+Work on kit-text-changes-show-proof now; its dependency kit-text-principles-bind is delivered.
+
+## Follow-ups read
+- widen-the-item-kit-text-changes-show-pro-20261209: taken up by kit-text-changes-show-proof.
+- this-repository-s-own-rules-in-govkit-ya-20261209: taken up by kit-text-changes-show-proof (the local rules are removed).

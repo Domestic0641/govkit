@@ -10712,3 +10712,167 @@ None needed. The repository answers the question.
 ## Supersedes
 
 None.
+
+---
+
+entry: 111
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: 542fe7692
+summary: Which repository surfaces serve, check and review a plan that changes kit text, and how can the kit tell that a plan's tasks touch kit text?
+concerns: kit-text-changes-show-proof
+status: open
+
+## Question
+Which repository surfaces relate to this work: (a) how a plan's Parts affected and task lines name files, and whether the kit can reliably tell from them, or from the change's diff, that a plan touches kit text (the files `text-size.mjs` measures); (b) where planning, plan-review, delivery-review and the worker packets assemble their inputs (`Requirements now`, project rules from `govkit.yaml` `actions`), and how the kit-text requirement text could be added to them when kit text is touched whatever capability the items belong to; (c) where the plan check (`plan-invalid`) and the plan's sections are defined, so a proof section could be required and refused when missing; (d) where the ask on the plan is composed, so growth can be shown; (e) what `text-size.mjs` and `govkit/text-limits.txt` already give for sizes before and after. Decision served: where the principles are served (as an input the command adds, as a project rule, or both), what triggers it, and which parts the plan changes.
+
+## Where to look
+The repository at main 542fe7692: `govkit/bin/lib/inputs.mjs`, `hand.mjs`, `plan.mjs` or wherever the plan check lives, `action.mjs`, `text-size.mjs`, `config.mjs`, `govkit.yaml`, `govkit/records/plan.md`, `govkit/cards/planning.md`, `capabilities/kit-text.md`; the plans and ledgers of past changes that touched kit text (research 102, 105 to 110 name nine). Cite file and line.
+
+## Budget and stop
+About 20 minutes. Stop when each of (a) to (e) names its file and lines and the option it supports.
+
+## Handed to
+A research worker: the answers need code reading beyond this session's three-file limit.
+
+---
+
+entry: 112
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: 542fe7692
+summary: How do other governance or review tools serve a rule only to changes that touch certain files, and does a project overlay of rules fit this kit?
+concerns: kit-text-changes-show-proof
+status: open
+
+## Question
+Does the established practice serve review rules or checklists conditionally on the files a change touches (for example CODEOWNERS-style path rules, path-scoped instructions for coding agents, path-filtered review checklists), and what fails with each? Decision served: whether the principles are served by a path trigger the kit owns, or by a project overlay of planning rules that the project declares with a path pattern, as the owner suggested.
+
+## Where to look
+A short look at current primary sources: GitHub CODEOWNERS and path-scoped Copilot or agent instruction files, Danger or similar review bots, and any agent-instructions convention with path globs. Record each with its link and date.
+
+## Budget and stop
+About 15 minutes. Stop when two or three established patterns are named with what each costs and where it fails.
+
+## Handed to
+A research worker: the answers need code reading beyond this session's three-file limit.
+
+---
+
+entry: 113
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 542fe7692
+summary: The kit can tell from a plan's step files and Parts affected which files it changes, so a kit-owned trigger is possible, but project rules in govkit.yaml reach planning and the planner-run reviews only (not the fresh review packets), and Requirements now follows the items' capabilities, not the files. Path-scoped rules are established practice; their usual failure is that they are advice, not a check, and a project overlay with a glob fits the kit's existing in_place pattern.
+concerns: kit-text-changes-show-proof
+answers: 1, 2
+outcome: answered
+
+## Answer
+
+**Question 1 (repository), observed unless marked inferred.**
+
+(a) How to tell that a plan touches kit text.
+- Every task step names one file (`- n.m <file>: ...`); the plan check already refuses a step whose file lies outside Parts affected (`govkit/bin/lib/plan.mjs:977-990`, the `inParts` test at `plan.mjs:560`; step parsing at `plan.mjs:537-539`). So the files a plan will change are known from the plan text before anything is built: the steps' files, and the Parts affected paths (`parseParts`, `plan.mjs:548-558`, which gives `{path, folder, isNew}`).
+- After the build the changed files come from git: `changedFilesLines` (`inputs.mjs:358-366`) diffs the merge base with HEAD, drops `plans/<name>/`, and matches each file to a task by its path or base name in the task text.
+- The kit text is the files `text-size.mjs` measures: `*.md` under `cards`, `rules`, `records`, `standards`, `preamble` of the kit root (`text-size.mjs:12` the `FOLDERS` list, not exported; `:36` `mdFiles`). In this repository that is `govkit/<folder>/**.md`. A glob test already exists, unexported: `globRe`/`matchesList` (`deliver.mjs:305-306`), used for the `in_place` list.
+- Inferred: a trigger "any step file or Parts path is under `govkit/{cards,rules,records,standards,preamble}/`" is reliable for this repository, because 13 of the 26 plans in `plans/` have steps on those folders (grep of step lines), and every step has a file or says `(no file)`. A plan that names only a folder in Parts affected still has step files that decide it. It would miss text edited without a step naming it, but the plan check already refuses such a step.
+- Limit (inferred): a project that installs the kit has no `govkit/text-limits.txt` (`text-size.mjs:11` says so) and its kit text is not at `govkit/…`; so a kit-owned trigger on those paths fires only in the kit's own repository. This repository, not installed projects, is where "kit text" applies today.
+
+(b) Where inputs are assembled.
+- Planning and the two reviews started by `govkit start`: `inputsBlock` (`inputs.mjs:392-464`). It ends with `rulesBlock(repo, ref, o.config, action)` (`inputs.mjs:428` for planning, `:462` for the others). `rulesBlock` (`inputs.mjs:296-307`) prints "Project rules for this action" from `govkit.yaml` `actions.<action>.rules` and `.read`, unconditionally for the action. The config is parsed in `config.mjs:113-121`; the only action keys are `rules` and `read` (`config.mjs:20`). Today's three kit-text rules are in `govkit.yaml` (planning, plan-review, delivery-review).
+- `Requirements now` is built at `inputs.mjs:445-452` from `touches(item)` (the capabilities the plan's items name), one section per capability. For the fresh review worker packet it is built at `hand.mjs:263` from the same capabilities. Observed: nothing there looks at files. So `capabilities/kit-text.md` reaches a review only when an item of the plan names the capability `kit-text`; the nine earlier plans that changed kit text belong to items of other capabilities (card-faults, levels, profiles, session-orchestration, and so on, from the item names on their Items lines), so for them R1 and R2 would not be in the packet. This item does name `kit-text`, so it would get them.
+- Observed gap: the fresh-worker packets built in `hand.mjs` (`reviewInputs`, `hand.mjs:235-300`, and `tasksInputs`, `:190-212`) carry no project rules: `hand.mjs` does not read the config and does not call `rulesBlock` (grep for `rulesBlock|readConfig|govkit.yaml` in `hand.mjs` finds nothing). So the three project rules in `govkit.yaml` reach the planner and a review run in the planner's own context (`govkit start plan-review`), and do not reach a fresh plan-reviewer or delivery-reviewer given a packet, nor a task worker. The task worker is the one that writes the kit text. (Inferred from the code; not run. I did not read the launch path in `launch.mjs` to see whether a packet is followed by a `start` in the worker.)
+- Where to add the requirement text when kit text is touched, whatever capability: the single point for the `start` inputs is `inputsBlock` (a block after `Requirements now`, `inputs.mjs:452`), and for packets `reviewInputs` after the per-capability loop (`hand.mjs:263`) and `tasksInputs` (`hand.mjs:213`). The condition is computed from the plan text, which both paths already parse.
+
+(c) Plan check and sections.
+- The plan check is `checkPlan` (`plan.mjs:706-838`), called from `checkPlanWritten` (`action.mjs:1578`) and `record-cmd.mjs:524`; its refusals are `plan-invalid` (`action.mjs:1229`, `:1583`, `:1586`).
+- Which Meaning sections are required is read from the template `govkit/records/plan.md`: a section is due when its `> When:` condition holds (`records.mjs:120-125` `dueSections`/`dueOf`, `dueBlocksOf` `:142`; `isDue` `plan.mjs:~600`). The conditions are a fixed list, `CONDITIONS` (`plan.mjs:~596`: simple, beyond, open, requirement-text, in-place, ask-first, review-first), computed in `follows()` (`plan.mjs:611-639`) as `holds`. `requirement-text` is the precedent: a condition not from the ratings but from the items, passed in by the caller (`itemsHoldText`, `inputs.mjs:28`; `hand.mjs:251`; `action.mjs:570`). A new condition (for example `kit-text`, true when a step file or Parts path is kit text) would be added in the same three places: the `CONDITIONS` list, `follows`' `holds`, and each caller that passes `requirementText`. The size entries in `text-size.mjs:15-19` print each card over the ways it can print, so a new condition that shows or hides a section changes card or template sizes only if it shows text in a card; a section in the plan template `records/plan.md` changes that file's size (limit in `text-limits.txt`).
+- A proof section as a plan section (with `> When: kit-text`) would be required and refused when missing through the existing `Meaning: "<label>" is missing or empty` message (`plan.mjs:~718`), with no new refusal code. A row per changed file (the item's "a file its tasks change has no row") needs new code in `checkPlan`/`checkPlanRefs` (`plan.mjs:977`), which already walks `tasks[].steps[].file`.
+
+(d) Where the ask on a plan is composed.
+- `planShown` (`plan.mjs:876`) = decisions + `planHow` (`:840`) + `asksEnd` (`:~866`: actions, "If you say yes", "Your choice"). The reviewed-first variant is `reviewedShown` (`:890`); one small item with its plan is `askShown` (`:~953`). `planHow` builds "How it will be built" from named Meaning sections (`part(head, label)`); adding a block "Kit text growth" there, from the plan's proof section, shows growth in every one of the three asks. The ask is composed by the command (`putToOwner` in `action.mjs`), the text the owner sees is fingerprinted by `fingerprints()` (`action.mjs:~1207`), so a changed ask is refused as `changed-since-check` until re-checked (observed in the code, not tried).
+
+(e) Sizes before and after.
+- `text-size.mjs` `measure(kitRoot)` (`:40-44`) gives the bytes of every kit text file and every card at each stage; `compare` and `describe` (`:64`, `:98`) give over/under/missing; `changes(before, after)` and `changesBetween(readAt, fromRef, toRef)` (`:84`, `:110`) give raised, added and removed lines between two lists, and `changesText` (`:93`) the sentence for the owner; completion already prints and enforces it (`complete.mjs:200`, `:313-316`).
+- Because a limit equals the size (placement.md "The size limits": "A limit equals the size"; check fails on under), the list at the default ref is the "before" for each file, and `measure` on the branch is the "after". No function today prints both side by side per file, nor the total growth; `changes()` reports only raises, added and removed lines, and a file that got smaller is "under" until lowered. A function that reads the list at the default ref, measures the working tree, and prints `file before after delta` and the total is a small addition to `text-size.mjs`, using only what is there. (Inferred; not written.)
+- Observed at base 542fe7692: `govkit/text-limits.txt` is 40 lines; `file cards/planning.md` 32794, `card planning meaning` 28306.
+
+Which option each supports (the decision: where the principles are served):
+- An input the command adds: supported by (b) (`Requirements now` is per capability, so a files-based condition needs new code in `inputs.mjs:452` and `hand.mjs:263`) and by (a) (the trigger is computable from the plan text and the git diff).
+- A project rule: supported by `govkit.yaml` today (it already holds three), and cheap, but (b) shows project rules do not reach a fresh review packet or a task worker, and `rulesBlock` prints them for the action whatever the files.
+- Both: the command adds the requirement text and the growth table where the trigger holds; the project rule stays for what is the project's own. Inferred recommendation, with the limit that the trigger fires only in the kit's own repository.
+
+**Question 2 (established practice; short look, 2026-12-09).**
+
+Three patterns, each a rule or checklist served by the files a change touches:
+1. **Path-based reviewer assignment (GitHub CODEOWNERS).** Each line is a path pattern and owners; the last matching pattern wins; with branch protection "Require review from Code Owners" the merge is blocked until an owner approves; the file must be under 3 MB or it is not loaded at all. Costs: it routes people, not rules; it says who reviews, not what to check; one owner's approval is enough; an unloadable file fails silently from the author's view (the owners are simply not requested). It fits a trigger the kit owns (a path pattern with a hard gate) but not carrying text.
+2. **Path-scoped instruction files for coding agents.** GitHub Copilot: `.github/instructions/NAME.instructions.md` with `applyTo` globs, read by the cloud agent and by code review, optional `excludeAgent`. Claude Code: `.claude/rules/*.md` with `paths:` frontmatter, loaded when Claude reads or edits a matching file, with a budget of 1,000 expanded patterns and 4 MiB. Costs and failures: both are advice (Claude Code's own page says CLAUDE.md files "are context, not enforced configuration"); a path-scoped rule loads only after the agent touches a matching file, so a rule that must shape the plan is not there while the plan is written (the plan names files before it touches them); after compaction a path-scoped rule is gone until a file matches again. This is the closest match to a project overlay with a pattern, and shows its limit: a rule keyed to touched files arrives late and is not a gate.
+3. **Review bots with code rules (Danger).** A `dangerfile` in the project computes from the PR's changed files (`danger.git.modified_files`, `created_files`) and posts `warn`/`fail` messages, for example "package.json changed but not yarn.lock", or a size diff of a built file. Costs: it runs in CI after the change exists, so it is a check on the result, not an input to the plan; it is code the project writes and maintains; one stale rule gives noise. This is the pattern for the checks the kit already runs (the plan check, the size list), which is the kit owning the trigger and the refusal.
+
+What this says (inferred): established practice splits the job in two: a path-keyed gate that a program evaluates (CODEOWNERS, Danger) and path-keyed advice loaded for the agent (Copilot, Claude Code). The size list the kit already enforces is the first kind. The proof rule, to bind, needs the first kind (the plan check refuses a missing proof) and the second only to put the text in front of the planner and reviewers. A project overlay of planning rules with a glob would be the second kind and would fit the existing `in_place` pattern list (`config.mjs:11`, `deliver.mjs:305`), but it would not refuse anything on its own and, as shown in 1(b), does not reach the fresh review packets today.
+
+Confidence: high on the code facts (read at 542fe7692); medium on the packet gap (not run); medium on external sources (three vendor docs, read today, no measurements of how well each works; research 103 and 104 on this repository's research ledger already found little evidence on tight limits and none on path-scoped rule compliance).
+
+## Repository surfaces
+
+- `govkit/bin/lib/text-size.mjs` (`:12`, `:36`, `:40-44`, `:64`, `:84-110`): what is measured, the list compare, before and after lists. `exists`.
+- `govkit/text-limits.txt`: 40 lines, a limit equals the size. `exists`.
+- `govkit/bin/lib/plan.mjs` (`:537-560` task and parts parsing, `:596-639` conditions and `follows`, `:706-838` `checkPlan`, `:840-898` `planHow`, `planShown`, `reviewedShown`, `:953` `askShown`, `:977-990` `checkPlanRefs`): the plan, its check and the ask. `exists`.
+- `govkit/bin/lib/action.mjs` (`:570`, `:942`, `:1207-1229`, `:1568-1586`): `checkPlanWritten`, `plan-invalid`, fingerprints of the ask. `exists`.
+- `govkit/bin/lib/records.mjs` (`:120-142`): `dueSections`, `dueBlocks` read `> When:` from the template. `exists`.
+- `govkit/records/plan.md`: the Meaning sections with their `When:` lines, Parts affected, tasks and steps. `exists`; a proof section there is `missing`.
+- `govkit/bin/lib/inputs.mjs` (`:28`, `:296-307` `rulesBlock`, `:358-366` `changedFilesLines`, `:392-464` `inputsBlock`): the `start` inputs. `exists`.
+- `govkit/bin/lib/hand.mjs` (`:190-212` task packet, `:235-300` review packet, `:263` `Requirements now`): worker packets; they carry no project rules. `exists but not used` for project rules (no `rulesBlock` call).
+- `govkit/bin/lib/config.mjs` (`:6`, `:20`, `:113-121`): `actions.<action>.rules` and `.read` only; no path key. `exists`; a path key is `missing`.
+- `govkit.yaml`: the three kit-text rules for planning, plan-review, delivery-review. `exists`.
+- `govkit/bin/lib/deliver.mjs` (`:305-306`): `globRe` and `matchesList`, a path-pattern matcher for the in-place list, not exported by name `globRe`. `exists`.
+- `govkit/bin/lib/complete.mjs` (`:200`, `:313-316`): shows and enforces limit changes at acceptance. `exists`.
+- `capabilities/kit-text.md`: R1 and R2 only; the item's proof requirement is not there yet. `exists`.
+- `govkit/docs/placement.md` ("The size limits", "A change that edits the kit", lines 64-100): the table of placement per sentence the proof would reuse. `exists`.
+- `plans/*/plan.md` (26 plans; 13 with steps on `govkit/{cards,rules,records,standards,preamble}/`): past plans that changed kit text, with the capability their item belongs to. `exists`.
+- `plans/kit-text-proof-rule/plan.md`: the in-place plan that added the three govkit.yaml rules. `exists`.
+- Item `kit-text-changes-show-proof` on the `records` branch (`items/kit-text-changes-show-proof.md`): the wanted behaviour (five requirement lines, four scenarios); it names capability `kit-text`. `exists`.
+- Research entries 102, 104 to 110 on the records branch's `research.md` (summaries read): the audit and size-guard background. `exists`.
+
+## External sources
+
+- GitHub Docs, "Adding repository custom instructions for GitHub Copilot", https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions, fetched 2026-12-09: path-specific `NAME.instructions.md` with `applyTo` globs under `.github/instructions`; supported for the Copilot cloud agent and code review; `excludeAgent`.
+- GitHub Docs, "About code owners", https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners, fetched 2026-12-09: last matching pattern wins; "Require review from Code Owners" in branch protection; the file over 3 MB is not loaded; any one owner's approval satisfies the requirement.
+- Claude Code docs, "How Claude remembers your project", https://code.claude.com/docs/en/memory, fetched 2026-12-09: `paths:` frontmatter in `.claude/rules/`; a path-scoped rule loads when Claude reads or edits a matching file; "context, not enforced configuration"; path-scoped rules reload on demand after `/compact`; expansion budget 1,000 patterns and 4 MiB.
+- Danger JS, https://danger.systems/js/, fetched 2026-12-09: a `dangerfile` run in CI that posts `warn`/`fail`/`message` from the PR's changed files (`danger.git.modified_files`).
+
+## What this changes
+
+- The trigger can be owned by the kit: from the plan's step files and Parts affected (before the build) and the git diff (after), tested with the glob matcher the kit already has. It fires only where the kit's text lives (this repository), which is where the work is wanted.
+- Serving the principles only as a project rule in `govkit.yaml` leaves the fresh plan reviewer, the fresh delivery reviewer and the task worker without them, because packets carry no project rules. Serving them through `Requirements now` as it is would reach only plans whose items name `kit-text`, which the nine earlier plans did not. So at least the requirement text must be an input the command adds, keyed on the files, for the packets and for `start`; this bears on the item's "the plan review and delivery review check the proof" scenario.
+- A proof section keyed on a new condition reuses the `When:` machinery and the existing missing-section refusal. A per-file row check, the sizes before and after, and the growth line in the ask need small new code in `plan.mjs` and `text-size.mjs` and a block in `planHow`.
+- A project overlay with a path glob (the owner's suggestion) matches established advice-serving practice and the kit's own `in_place` list, but gives advice, not a refusal; it does not replace the plan check.
+- Parts the plan changes, if both are taken (inferred): `capabilities/kit-text.md`; `govkit/records/plan.md`; `govkit/bin/lib/plan.mjs`; `govkit/bin/lib/inputs.mjs`; `govkit/bin/lib/hand.mjs`; `govkit/bin/lib/text-size.mjs`; `govkit/text-limits.txt`; `govkit.yaml` (the three local rules removed or cut); with the text-size entries for `records/plan.md` and any card that prints the new section.
+
+## Not checked
+
+- Whether a fresh review worker is given the project rules some other way (the launch path in `launch.mjs`, or the worker card telling it to run `govkit start`). Read only `hand.mjs`.
+- Whether a card prints the plan template's new section in a way that changes a card's size entry (the card-size measure uses `renderCard` over the paths in `text-size.mjs:16-19`); not run.
+- Per-plan capability of each of the nine earlier plans (inferred from item names only; the records branch items were not all opened).
+- The Copilot code-review character limit and Cursor/Windsurf rule files; research 104 already covers limits on this repository's research ledger.
+- No test run, as asked for a reading task.
+
+## Supersedes
+
+none
