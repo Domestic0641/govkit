@@ -182,6 +182,6 @@ Realizes: kit-suite-within-budget
 Read: `tests/TESTING.md`, `govkit.yaml`, `govkit/standards/testing.md`
 Actions: none
 - 8.1 `tests/TESTING.md`: the limits are stated once and match the settings; the per-file times and load from task 7 replace the 2026-12-07 figures, and the whole check's time is said to be the one the delivery check records; each file over 60 s is listed as awaiting the owner's decision; the documentation point above is made
-Proof: `grep -c "180 s" tests/TESTING.md` prints a number above 0
+Proof: `grep -c "2026-12-07" tests/TESTING.md` prints 0
 Where: a worker
 Profile: strong-architect: it writes the project's testing guide, final wording that every later change reads
