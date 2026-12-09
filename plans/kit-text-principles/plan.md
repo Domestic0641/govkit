@@ -21,6 +21,7 @@ Reach: middle: A new list, measure, command and test, plus the refusal and recor
 - `new: govkit/bin/text-limits.mjs`: prints each size against its limit, and with `--lower` writes the smaller sizes into the list, never a larger one · used by: whoever changes kit text in this repository.
 - `new: tests/govkit/text-limits.test.mjs`: fails the project's check on text over or under its limit, or with no limit · used by: the project's check on every delivery and merge.
 - `govkit/bin/lib/complete.mjs`: the start of completion prints each limit raised, added or removed by the change, with both sizes, as text to put to the owner; the route `accepted` (larger and simple work alike) finds them on the merged result, refuses until the owner's words for them are passed, and writes them with those words into the completion entry, in the part the command fills · used by: `govkit start completion`, the route `accepted`.
+- `govkit/bin/lib/action.mjs`: the route `accepted` passes the owner's words to the merge step · used by: the route `accepted`.
 - `govkit/design.md`, `govkit/docs/placement.md`: "How guidance is delivered" and the principles point to the requirements instead of stating them · used by: agents that edit kit text, and the owner.
 - `AGENTS.md` (this repository's own part, "What is where"): names the list of limits and the command that lowers them · used by: every session in this repository.
 - `govkit/trace.md`: rows for the two new requirements, naming the parts that serve them · used by: whoever checks that every part serves a requirement.
@@ -151,10 +152,11 @@ Read: `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin
 Actions: none
 - 2.1 `govkit/bin/lib/text-size.mjs`: given two lists, returns each entry raised (both sizes), added (its size) and removed; a project with no list on either side has none.
 - 2.2 `govkit/bin/lib/complete.mjs`: the start of completion prints each limit the change raises, adds or removes (the branch against the commit it was cut from), with both sizes, as text to put to the owner with the acceptance, and nothing when there is none.
-- 2.3 `govkit/bin/lib/complete.mjs`: the route `accepted`, on every path, compares the default branch's list with the merged result's; with any raise and no owner's words for it passed on the route, it refuses `limit-raised`, naming each entry and both sizes and the option that passes the words, and nothing is merged.
-- 2.4 `govkit/bin/lib/complete.mjs`: with the owner's words passed, the merge goes on and the completion entry holds each raise with both sizes and those words, in the part the command writes; the report of simple work names them too.
-- 2.5 `tests/govkit/text-limits.test.mjs`: raises, additions and removals are found between two in-memory lists, and a lowered or unchanged line is not one.
-- 2.6 `tests/govkit/complete-merge.test.mjs`: a change whose list raises a limit is refused without the owner's words, and merged with them, the completion entry holding the raise and the words; the start of completion prints it.
+- 2.3 `govkit/bin/lib/action.mjs`: the route `accepted` passes the owner's words given with `--owner` to the merge step, as it already takes them for other routes.
+- 2.4 `govkit/bin/lib/complete.mjs`: the route `accepted`, on every path, compares the default branch's list with the merged result's; with any raise and no owner's words for it passed on the route, it refuses `limit-raised`, naming each entry and both sizes and the option that passes the words, and nothing is merged.
+- 2.5 `govkit/bin/lib/complete.mjs`: with the owner's words passed (on the simple path the words of the route's `--owner`; for larger work the acceptance words), the merge goes on and the completion entry holds each raise with both sizes and those words, in the part the command writes; the report of simple work names them too.
+- 2.6 `tests/govkit/text-limits.test.mjs`: raises, additions and removals are found between two in-memory lists, and a lowered or unchanged line is not one.
+- 2.7 `tests/govkit/complete-merge.test.mjs`: a change whose list raises a limit is refused without the owner's words, and merged with them, the completion entry holding the raise and the words; the start of completion prints it.
 Proof: `node --test --test-name-pattern="limit" tests/govkit/text-limits.test.mjs tests/govkit/complete-merge.test.mjs` passes, with the new cases run and none skipped.
 Where: a worker
 Profile: executor: a refusal and a record in the route that merges, beside existing cases.
