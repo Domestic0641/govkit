@@ -179,3 +179,157 @@ first approval, on the plan as reviewed
 - a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
 - a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: parallel-research-workers
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a258fa-15ca-763a-bc67-55d3ab75c72d
+authority: none needed
+base: 2cd18fe08
+summary: Research can be handed beside research on other questions; a per-change lock and exclusive hand folders make two hand calls at once safe.
+task: 1
+outcome: done
+worker: tasks-20261209041431 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/hand.mjs`: `handRun` now reads the hand-overs of every checkout. A research hand-over beside research hand-overs that are out is skipped when its question numbers share none with theirs; if it shares one, or the numbers cannot be read, the refusal is as before and names the worker and its questions (`research, questions 1,2`). Other unit pairs are refused as before. The pinned texts ("then run govkit next p1", "unknown (daemon down)", "result is waiting: run govkit next p1 first") are kept.
+- `govkit/bin/lib/hand.mjs`: new `takeLock` (the old `withHandLock` logic, made reusable; `withHandLock` now calls it) and exported `changeLockPath(repo, name)`, a file `govkit-hand-<name>.lock` under the repository's common git folder (falls back to a dotfile under the primary checkout's `.govkit/hand`). `handRun` takes it before the check and releases it right after the record is written (and in a `finally`). The hand folder is made with a non-recursive `mkdirSync`, retrying the suffix on EEXIST, so two in the same second cannot take one id; `ensureExcluded` moved before it.
+- `tests/govkit/hand-packets.test.mjs`: five "side by side" tests: a second research worker on other questions starts; a held question is refused naming its worker with nothing started or written; a result waiting / unknown state still holds a question and an ended worker with no result does not; a task or review is refused beside research and research beside a task; a second hand-over waits on a held change lock and then starts.
+
+## Proof observed
+`node --test --test-name-pattern "side by side" tests/govkit/hand-packets.test.mjs`: 5 passed, 0 failed. `passed`
+
+## Differs from the task
+Research beside a task, and a task or review beside research, are shown with hand-over records planted in the hand folder (`plant` in the test), because `hand` only reaches the gate from one started action, and research and tasks start from different ones. The gate reads records, so the planted ones are what it sees. The lock wait is shown with a child process holding the lock for 600 ms.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: parallel-research-workers
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a258fa-15ca-763a-bc67-55d3ab75c72d
+authority: none needed
+base: 2cd18fe08
+summary: A research result is taken into the draft under one lock of the drafts folder, so two results taken in together are both kept; the `taking` mark is gone.
+task: 2
+outcome: done
+worker: tasks-20261209041431 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/hand.mjs`: in `takeIn`, the read of the draft, the append and the receipt for research and tasks run inside `takeLock(draftsLockPath(dir))`, released in a `finally`. The lock is the file `.start.drafts.lock` in the drafts folder (named `.start.` so that the move of drafts to a worktree leaves it behind). The `taking: true` write and `taking: undefined` are removed; nothing else read `taking`. `draftsLockPath` is exported for the test.
+- `tests/govkit/hand-return.test.mjs`: one test, "results taken in together": two research results of one change are taken in and both entries are whole in the draft, in order; then with the drafts lock held by a live child process for 600 ms the third take-in waits, releases the lock and appends (three entries, none overwritten).
+
+## Proof observed
+`node --test --test-name-pattern "taken in together" tests/govkit/hand-return.test.mjs`: 1 passed, 0 failed. `passed`
+
+## Differs from the task
+The two-process race itself is not run; as the plan's Tests section says, two take-ins one after the other plus a held live lock are the cheapest faithful stand-in. The lock is under `.start.` rather than a plain name, so a move of the drafts never carries it.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: parallel-research-workers
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a258fa-15ca-763a-bc67-55d3ab75c72d
+authority: none needed
+base: 2cd18fe08
+summary: Research timer names and session titles carry their question numbers; a timed check moves only a due worker's timer; a refused route names every worker out.
+task: 3
+outcome: done
+worker: tasks-20261209041431 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/hand.mjs`: `timerName` uses the kind of work with the questions (`check · research 1,2 · p1`); the research session title is `research 1,2 · p1`; both the hand-over output and the rewake use them. In `checkOne` a timed check moves the timer only when the worker's own first check (`firstCheckOf`) has come (or no time lies ahead, as before).
+- `govkit/bin/lib/action.mjs`: the `worker-out` route refusal names every worker out with its unit and the stop command for each; the text for exactly one worker is unchanged.
+- `tests/govkit/hand-return.test.mjs`: pinned timer names now `research 1`; new test "timers told apart": two research workers' timers are named by their questions, and a timed check moves only the due worker's timer and leaves the other's record as it was. It also asserts that the two sessions started through the stub service are titled `research 1,2 · p1` and `research 3 · p1`.
+- `tests/govkit/hand-packets.test.mjs`: the research session title it pins is `research 2 · p1`.
+- `tests/govkit/hand-rereview.test.mjs`: the route-refusal test adds a second worker out and finds both named.
+
+## Proof observed
+`node --test tests/govkit/hand-return.test.mjs`: 28 passed, 0 failed. `node --test --test-name-pattern "B packet research|route .* refused" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs`: 2 passed, 0 failed. `passed`
+
+## Differs from the task
+- The second worker out in the route-refusal test is a copy of the first's record under another id, since `hand` refuses a second task worker. It is removed before the rest of the test.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] In 'timers told apart' the update call of a moved timer carries no worker name, so the test identifies the moved timer by the worker's record (times changed) rather than by the call · evidence: tests/govkit/hand-return.test.mjs timers told apart
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: parallel-research-workers
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a258fa-15ca-763a-bc67-55d3ab75c72d
+authority: none needed
+base: 2cd18fe08
+summary: The planning card, the hand-over guide and the kit's plan now say research workers may be out side by side, each on its own questions, while tasks and reviews stay one at a time.
+task: 4
+outcome: done
+worker: tasks-20261209042459 · claude-bridge/claude-fable-5-2
+
+## Done
+- `govkit/cards/planning.md`, step `conduct-research` (4.1): added "Questions that do not depend on each other may go to several workers at once, each with its own `--questions`." and removed "The report comes back by itself."; the rest of the step is re-wrapped only. The file is 32794 bytes (from 32713, +81).
+- `govkit/docs/hand-over.md` (4.2), reader: readers of the hand-over guide; kind: policy. Checked against the uncommitted code in `govkit/bin/lib/hand.mjs`.
+  - "`govkit hand`", the bullet "One worker at a time for a target" is now "One worker at a time for a target, except research": research workers side by side, each holding its own questions; a held question is refused naming its worker; no `--questions` holds every question; tasks and reviews stay one at a time and none beside research, because task workers write in the change's one working folder and a change has one place for the review of its current state; the check and the new record are made under a lock of the change held for that moment.
+  - "The check", "Twice changes nothing": two research results that end together are each put into the draft under a lock of the drafts, so both are kept whole.
+  - "The timer": a research timer's name carries its questions (`check · research 1,2 · <change>`); a timed check looks at every worker but moves only the timers come due.
+  - "Not carried": the per-target lock is said to be the one a planner session held on a target while it worked, and the hand-over's locks, each held for one command, are not it; "several workers out at the same time" now reads task or review workers, with research side by side named and the reason.
+- `govkit/PLAN.md` (4.3), reader: sessions working on the kit; kind: policy. The step 7f row adds that research workers may since be out side by side and that the short locks (of a change's hand-overs, of its drafts) last one command and are not the per-target lock. The follow-up line "one worker at a time for a change" now says research questions that do not depend on each other may go to several workers at once, and tasks and reviews stay one worker at a time.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` printed "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems" (exit 0). `wc -c govkit/cards/planning.md` printed 32794, at most 32833. passed
+
+## Differs from the task
+No. One addition within 4.2's file: the bullet "Twice changes nothing" in "The check" also says how two results that end together are both kept, since the sentence before it would otherwise read as covering that case with the hand-over's own lock.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The guide's reason for reviews staying one at a time ("a change has one place for the review of its current state") is my wording of the plan's "one review slot", read from the single `independent` field in the start record; the delivery review may want to check the wording · evidence: govkit/bin/lib/hand.mjs 684; govkit/docs/hand-over.md "One worker at a time for a target, except research"
+- [note] The step 7f row is a status line of finished work; the addition is marked "Since then" so that it does not read as part of what 7f built · evidence: govkit/PLAN.md 92
