@@ -29,5 +29,5 @@ none
 - for: completion
 - seen-in: kit-text-proof-rule
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
