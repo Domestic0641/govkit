@@ -6178,3 +6178,338 @@ Read 2026-12-09 unless noted.
 ## Supersedes
 
 none
+
+---
+
+entry: 89
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 029ea74bf
+summary: How the slow files can build their starting states once and copy them, and how the real waits go, with test-only changes
+concerns: kit-suite-within-budget
+status: open
+
+## Question
+For the tasks of plan test-budget (item kit-suite-within-budget; read its Meaning in `plans/test-budget/plan.md`): how can the slow test files build their costly starting states once per file run and copy them per case, and how can the real waits go, without changing any file under `govkit/`? The decision it serves: the steps and proofs of the helper and wait tasks, and which cases must keep a fresh build.
+
+Answer, with file and line at the present commit:
+1. The setup helpers in `tests/govkit/fixtures.mjs`, `hand-shared.mjs`, `flow.mjs`, `action-shared.mjs`, `complete-shared.mjs` (`inRepo`, `seed`, `approveIntent`, `openChange`, `begin`, `planned`, `openAndPlan`, `toCompletion` and any other builder used more than ~10 times): what each builds, its parameters, which test files call it and how often, and whether its result depends on the case (paths, names, plan text, dates).
+2. A copy design: where the built state can be cached (per process, keyed by the builder's arguments), how a copy is made faithful (git objects are read-only; worktrees keep absolute paths and need `git worktree repair`; the fake paseo and `.govkit` folders under the repo; any absolute path written into files or `.git/config`), and which cases must keep a fresh build because they check commit ids, dates, a folder's own path, or a worktree they create. Report 88 tried this on `hand-packets` (26% off); say how its result carries to `hand-rereview`, `hand-return`, `action-corrections`, `complete-merge`, `deliver`, `open`, `action-intent`, `complete-clones-and-checks`.
+3. The real waits: every `sleep`, `setTimeout`, timer or lock held on the real clock in `tests/govkit/*.test.mjs` (report 87 names `deliver.test.mjs` 43-47, 89, 325-354). For each, what the kit code under test reads (timeouts, units, whether fractional seconds are accepted, a minimum), so whether it can be shortened or removed with test-only changes, and the shortest faithful wait.
+4. Measure, once: `hand-packets.test.mjs` with a quick prototype of the copy in a scratch copy of the repository (not in this worktree), only if 2 leaves a real doubt; otherwise cite report 88.
+
+## Where to look
+The repository at the present commit (`tests/govkit/`, and the kit code the waits reach under `govkit/bin/lib/`, read only). Research reports 87 and 88 on the records branch (`git show records:research.md`, entries 87 and 88): cite, do not redo. No outside sources needed.
+
+## Budget and stop
+About 40 minutes. Stop when points 1 to 3 are answered with lines. Points 2 and 3 matter most. Do not run the whole suite; time at most two files, once each.
+
+## Handed to
+A research worker: reading across five helpers and several test files is beyond what the planning session reads itself.
+
+---
+
+entry: 90
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 029ea74bf
+summary: Which cases of the slow files may be removed or trimmed, each with the test that still covers it
+concerns: kit-suite-within-budget
+status: open
+
+## Question
+For the tasks of plan test-budget (item kit-suite-within-budget; read its Meaning in `plans/test-budget/plan.md`, decision "What may be removed"): which cases in the slow test files may be removed or trimmed under that decision, and which test still covers each one's behaviour? The decision it serves: the exact removal list each task gets, and the list shown to the owner.
+
+Answer, file by file, for `complete-merge`, `hand-packets`, `deliver`, `hand-rereview`, `action-corrections`, `complete-clones-and-checks`, `action-intent`, `open`, `hand-return` (all `tests/govkit/*.test.mjs`), and the case "whole: every template and every rule in full" in `render.test.mjs` (follow-up: it pins a rule's prose heading):
+1. Each case whose whole claim is the exact wording of a card, rule, record heading or message that no program reads: its name and line, what it asserts, and its approximate time (from report 87's per-file times or a single run of that file with `--test-reporter=tap` durations).
+2. Each case whose claim another case proves: the pair, with lines, and why they prove the same thing.
+3. Each case that proves a behaviour but also pins wording: which assertions are wording only and can go, keeping the behaviour assertions.
+4. For every case in 1 and 2: the test (file, name, line) that still covers its behaviour, or "none", in which case it stays.
+5. The seconds each file would save, as an estimate.
+Mark each judgment observed (read) or inferred. Text that a program parses (a record's field lines, a heading a command reads, a route name, a refusal code) is a machine-read contract and its pins stay.
+
+## Where to look
+The repository at the present commit: those test files, and the kit code under `govkit/bin/` only to tell whether a program reads a piece of text. `govkit/standards/testing.md` ("Text assertions"). Reports 87 and 88 on the records branch (`git show records:research.md`): cite, do not redo. No outside sources needed.
+
+## Budget and stop
+About 45 minutes. Stop when every listed file is covered. If time runs short, cover the six files over 60 s first and say what was left. Do not run the whole suite; time at most three files once each.
+
+## Handed to
+A research worker: it reads every case of about ten test files, beyond what the planning session reads itself.
+
+---
+
+entry: 91
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 029ea74bf
+summary: Under the decision "What may be removed" almost no whole case in the nine slow files goes: none has wording as its whole claim; about nine wording pins can be trimmed and two pairs overlap in part, saving seconds, not minutes
+concerns: kit-suite-within-budget
+answers: 2
+outcome: answered
+
+## Answer
+Marks: (obs) = read in the test file, (inf) = inferred from heuristics or from report 87's per-file times. I did not read every case of every file: complete-merge, hand-packets, deliver, hand-rereview, action-corrections were read in full or nearly; complete-clones-and-checks was read in full; action-intent, open and hand-return were read only where a scan (assertion counts per case: text matches against behaviour checks) flagged a case, plus their case headers.
+
+**Main finding (obs):** no case in the nine files has the exact wording of a card, rule or message that no program reads as its whole claim. The text-heavy cases assert text that a program assembles from records (packets, the completion card, status lines, route output) or that sits beside a refusal or a record written; that is behaviour, and its pins are machine-read contracts or cheap to keep. The time of a case is almost all setup (a scratch git repo plus `inRepo`/`reviewed`/`toCompletion`), not assertions: a measured run of complete-merge (obs, TAP, 35 cases, 109.8 s) shows 2.4–5 s for nearly every case whatever it asserts; the outliers are case 4 (11.8 s, three refusals in three repos) and the done-in-place cases at 0.5–1.5 s. So trimming assertions saves about nothing; only removing or merging a whole case saves setup, and no whole case qualifies under the decision's two tests, except the partial overlaps below.
+
+Per-case times for the other files were not measured (a single TAP run of hand-packets was started and stopped for load; budget allowed three files, only complete-merge finished). Their figures are report 87's file averages (inf): hand-packets 1.9 s/case, deliver 2.6, hand-rereview 2.7, action-corrections 2.0, complete-clones-and-checks 3.6, action-intent 1.0, open 1.4, hand-return 1.5.
+
+### 1. Cases whose whole claim is unread wording
+None found (obs for complete-merge, hand-packets, deliver, hand-rereview, action-corrections, complete-clones-and-checks; inf for action-intent, open, hand-return, where only flagged cases were read).
+Closest, and why each stays:
+- `complete-merge` 256 "start completion prints the scenarios, evidence, reviews…" (~2.5 s): seven text matches, no state check, but the text is built from the records of the change (Scenarios rows, Evidence entry, Reviews, Requirement changes, what a yes sets going); it shows that the program wires them in. Stays. Only the `## Cost` / `cost so far: not recorded` match and `doesNotMatch(will refuse)` are plain wording; trimming them saves ~0 s.
+- `hand-packets` 55 and 73 (B packets; 17 and 24 text matches): packet contents are assembled by hand.mjs from the plan, items and requirements; the matches prove which inputs a worker gets. Stay.
+- `hand-rereview` 191, 122, 133, 144, 207: the opening sentences ("This is a re-review…", "This is a first review again…", "Unchanged since its approval: yes.") are produced by hand.mjs:294-316 from the diff state, and they choose which sections are kept or dropped; behaviour. Stay.
+- `deliver` 415 (line 415, ~2.6 s): checks the delivery-review draft holds the TESTS and SCENARIOS headings and not the QUESTION heading for work beyond simple. The draft's headings are written by a program that picks them by path; behaviour. See pair below.
+- `action-intent` 65 (10 text matches, no state check): see trims. `action-intent` 805, 816, 831 pin profile sentences next to refusals/stops: stay (trim 816).
+- `open` 616 and `hand-return` 428: status and next lines printed by programs from state; stay.
+
+### 2. Cases whose claim another case proves (partial only)
+- `hand-return` 224 "stopping and moving the next check are forms of hand on the command line" lines 227-228 (`--minutes takes a number of minutes above zero`, 5 spawned processes, ~0.5 s) repeat what `hand-return` 137 "hand takes --minutes as an option and refuses one that is not a number above zero" (lines 137-142) asserts about the same message (obs). Remove the one match in 224 that repeats 137; the other four lines (`hand again needs --minutes`, the stop and move usage errors) are not covered elsewhere (obs: I did not find them in 137; inf that no other file asserts them). Saves ~0.1 s.
+- `deliver` 415 (lines 415-422) and the case at `deliver.test.mjs` 398-407 (lines 405-406 assert `draft.includes(QUESTION) && !draft.includes(TESTS)` and the SCENARIOS flag by `noChange`): same program choice (which heading set a delivery-review draft holds, by the plan's path) on the two sides. These are two sides of one rule and each also guards the other; 415 sets up a rated plan with an independent plan review (~3 s). Candidate to merge into the 398 case as an extra repo, not to remove (inf; saving ~1-2 s). Outside the decision's literal tests, so offered, not listed as a removal.
+- `complete-merge` 4 (lines 103-145) and 5 (146-155) both assert `change-failed`, but for different causes (an item's change that cannot be applied vs a direct edit of a requirements file); not the same claim. Stay (obs).
+- `complete-merge` 20/21 (task number once, summary starts with it or not) and 22/23 (report lists actions taken, or says none) are two branches each of one program line, each ~2.7 s; they differ in claim, so none may be removed, but each pair could be one case with two tasks (inf; saves ~2.7 s each pair, outside the decision's two tests; offer, do not list).
+- `action-intent` 628 "the plan-review card of a check prints only the check steps" and 622 "a plan review at the level check is done by the planner, so its start is not short": the same fixture and the same start, different claims (steps vs short form). Mergeable, not removable (inf; ~1 s).
+- `action-intent` 859, 863, 867, 872, 881, 885 (six "model check" cases, refusals/non-refusals of the planner-weaker check): each claims one branch; behaviour; stay.
+- No pair found in `open`, `action-corrections` (254 and `action-intent` 82 both test the short start form, but for different actions' repeats; not the same), `complete-clones-and-checks` (the five "project check" cases and the clone cases each test a distinct branch).
+
+### 3. Cases that prove behaviour but also pin wording (wording assertions that can go; behaviour assertions stay)
+1. `render.test.mjs` 162 "whole: every template and every rule in full…": remove `card.includes('The repository first, and completely')` (line 165) and `!held.includes('The repository first, and completely')` (line 166), and the `'Two rounds, then the owner'` / `'### Tests'` literals on 164, where the template checks stay; replace the prose by `rule.fields`-driven text if the case must still tell "in full" from "by summary" (a program reads the rule's Summary field, line 167, and keeps that pin). This is the follow-up the packet names. Time: 0.4 s file; saves ~0 s. (obs)
+2. `hand-rereview` 133 line 139: `p.includes('The repository first, and completely')` pins the research rule's first sentence; keep `# Testing standard` and `TESTS-MARK` (fixture marks of what the packet carries). Is the rule read by a program? No, only printed. The case that still proves "the research rule is carried whole for a first review" is `hand-rereview` 239 "packet: the research rule is carried whole for research and a first plan review" (obs of title, which pins the same sentence; inf). Saves ~0 s.
+3. `action-intent` 65: remove line 76 (`'Each draft is printed with its fields and sections under Drafts below'`) and the `'Two rounds, then the owner'` match (line 79); keep the stage count, the stepped-step checks, the routes list, the template-heading absence. (obs)
+4. `action-corrections` 670 (lines 670-693; 8 text matches): drop the exact sentences `Carry on.\nThis session is the planner of p1[^\n]*It is on the right profile: ask the owner nothing about its model.` and the `(the ratings: openness low, reach high …The route plan written is refused from it until the owner's answer is recorded.)` tail; keep `doesNotMatch(weaker)`, the planner-weaker refusals and the routes (`next: execute`, `next: plan-review`). The profile wording is also pinned by `action-intent` 816 (obs). (inf: ~0 s)
+5. `action-intent` 816: shorten the long profile sentences to the profile name and "weaker/stronger/Stop and ask" keywords, since 670 pins the same sentence (obs of both; ~0 s).
+6. `complete-merge` 256: drop the `## Cost` match and `doesNotMatch(will refuse)` (the refusal list is checked by the case at line 146 `The route accepted will refuse:`) (obs; ~0 s).
+7. `hand-rereview` 276 (start of execute): the heading pins `## The plan as it stands`/`## Requirements now` after `--full` stay (the program decides short or full); no trim.
+8. `action-corrections` 254, `action-intent` 605: pins of `'You hold the plan-review card'` and `- The plan as it stands` in 254, and `'## What will be handed'` text in 605, are program-chosen short forms (behaviour); keep.
+9. `hand-packets` 319 (C open with a launcher… status lists…): `^## Capabilities\n\n- notes: 1 requirement\n\n## Wanted items…` is one long pin of the status layout; the behaviour assertions are the launcher calls on lines 2-3 and the `Workers` line; the status layout is also covered by `hand-return` 428 (obs of both). Trim the Capabilities/Wanted/Open plans matches (inf; ~0 s).
+
+### 4. Where behaviour is still covered
+For each trim above, the test that keeps the behaviour is the same case's remaining assertions (items 1, 3, 4, 5, 6, 9). For items 2, 9 and the one pair line in 224, the covering tests are named: `hand-rereview` 239, `hand-return` 428, `hand-return` 137. Cases with "none" as covering test: all of those in section 1, which therefore stay.
+
+### 5. Seconds each file would save (inf)
+| file | trim | whole case removed |
+|---|---|---|
+| complete-merge | ~0 | none (20/21 and 22/23 merges: ~5 s if allowed) |
+| hand-packets | ~0 | none |
+| deliver | ~0 | none (merge of 415 into 398: ~1-3 s if allowed) |
+| hand-rereview | ~0 | none |
+| action-corrections | ~0 | none |
+| complete-clones-and-checks | ~0 | none |
+| action-intent | ~0 | none (merge 628 into 622: ~1 s if allowed) |
+| open | ~0 | none |
+| hand-return | ~0.1 | none |
+| render (whole case) | ~0 | none |
+About 10 s of the 600 s in these files at most, and only by merging cases, which the decision does not list as a removal.
+
+Confidence: high that no case is wording only for the six files read; medium for action-intent, open and hand-return (not read in full). Limits: no per-case timing beyond complete-merge.
+
+## Repository surfaces
+- `tests/govkit/complete-merge.test.mjs`: 35 cases, TAP durations measured; exists.
+- `tests/govkit/hand-packets.test.mjs`, `deliver.test.mjs`, `hand-rereview.test.mjs`, `action-corrections.test.mjs` (read to ~line 695), `complete-clones-and-checks.test.mjs`: exists.
+- `tests/govkit/action-intent.test.mjs`, `open.test.mjs`, `hand-return.test.mjs`: flagged cases read; exists.
+- `tests/govkit/render.test.mjs` line 162: exists.
+- `govkit/bin/lib/complete.mjs` 104-114 (`ratingLines`, the "raised from" text) and `govkit/bin/lib/hand.mjs` 294-316 (re-review intro sentences): programs produce the text, so it is behaviour; exists.
+- `govkit/standards/testing.md` "Text assertions" (line 24): exists; it says exact text is a test only for stable machine-consumed contracts.
+- `plans/test-budget/plan.md` 52-55 (decision "What may be removed"); report 87 on `records:research.md` (per-file times); exists.
+- `tests/govkit/hold.test.mjs`: not part of the question; exists.
+
+## External sources
+none needed, the repository answers the question.
+
+## What this changes
+- The decision's two tests remove almost nothing: the owner's list for this plan should show the trims (about nine, ~0 s) and the one repeated line in `hand-return` 224, and say plainly that whole-case removal under the decision does not reach the budget.
+- Reaching the budget needs a different lever than removal, which the owner would have to choose: merging cases that share one setup (candidate pairs in section 2: complete-merge 20/21 and 22/23, deliver 415 into 398, action-intent 628 into 622), or cheaper setup (the cost is in building a scratch repo and change per case, ~2.5-3 s in complete-merge). Neither is listed in the decision "What may be removed".
+
+## Not checked
+- Per-case times of hand-packets, deliver, hand-rereview, action-corrections, complete-clones-and-checks, action-intent, open and hand-return (only complete-merge was timed; the budget allowed three files and load was shared).
+- action-intent, open and hand-return were not read in full; the cases outside the scan's flags (text matches ≥3 and few behaviour checks) were judged from titles only.
+- Whether any other test file also pins the sentences in trims 2 and 9.
+- `action-corrections` lines beyond ~695 and `complete-clones-and-checks` lines 264 to the end (one line).
+
+## Supersedes
+none
+
+---
+
+entry: 92
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 029ea74bf
+summary: Every costly builder is deterministic apart from the repository's own path, and that path sits in only three kinds of file (each draft's `.start.json`, a worktree's `.git` file, `.git/worktrees/*/gitdir`). A prototype copy of the `reviewed` state (plain `cp -a`, then replace the old path in text files) took 13 ms against 2,640 ms to build, and the copied state ran the first complete-merge case to the end with the template left clean. Hard links (`cp -al`) corrupt the template and must not be used. The real waits in tests total about 12 s in `deliver.test.mjs` (one run of that file: 73.5 s); the kit's config takes whole seconds only, so the hang floor is 2 s, but about 6 s of the 12 can go with test-only changes (fractional `limit`, the existing `pollMs` argument of the check lock, one merged hang case).
+concerns: kit-suite-within-budget
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed = read in the code or measured here (one run each, load average 1.2 to 1.3, so about 3 times quieter than report 88's). Inferred = my estimate. Timings are single runs.
+
+### 1. The setup helpers
+
+Calls are counted with `grep -c "name("` per test file, so each count includes one import or definition line at most. "Cacheable" means the result depends only on the arguments, not on the case.
+
+| Helper (file:line) | What it builds | Parameters | Cost (observed) | Callers, approx. calls |
+|---|---|---|---|---|
+| `inRepo` (`fixtures.mjs:26`; `hand-shared.mjs:48` wraps it with another prefix) | `mkdtemp` folder, `git init -b main`, two `config`, one commit | `fn`, `prefix` | 28 ms | all 19 files that build a repository, about 400 calls (action-intent 57, hand-packets 51, action-corrections 40, complete-merge 40, open 35, deliver 28, hand-return 26, check-route 24, follow-up 22, record 20, hand-rereview 31) |
+| `seed` (`fixtures.mjs:174`) | `capabilities/notes.md` commit on main, then one records-branch commit with the notes purpose and optional items | `{items}`; returns the short hash of the requirements commit (`base`) | 74 ms | action-intent 51, open 26, action-corrections 20, check-route 21, record 20, others under 8 |
+| `approveIntent` (`fixtures.mjs:194`) | `start planning`, first look, drafts for items/purposes, filled approval, the checked route `intent approved` (commits on records) | `{name, items, purposes, owner, env}`; returns the route result | about 460 ms on top of `seed` (532 ms for both) | open 24, action-intent 21, action-corrections 15, check-route 11, others under 5 |
+| `openChange` (`fixtures.mjs:278`) with `draftChecked` (`:266`) | the plan drafted and checked, then `open` (branch and worktree `.govkit/worktrees/<name>`) | takes a **context** `c`, so a case can pass seams (`afterWorktree`, `afterDrafts`, launcher) | inside `openAndPlan` | action-intent 4, hand-end 5, hand-packets 4, open 5, others 3 |
+| `toMeaning` (`fixtures.mjs:284`) | seed (unless `seeded`), start planning, first look, item draft, `intent approved and planning`; returns the change's folder | `{name, words, seeded}` | 493 ms | action-corrections 9, open 6, others 1 |
+| `openAndPlan` (`flow.mjs:63`) | start planning, first look, `openChange`, checked `plan written`; returns the worktree | `{name, items, plan, owner}` | 1,100 ms including `seed` and `approveIntent` | action-corrections 15, action-intent 12, deliver 4, complete-merge 3, record 3 |
+| `toCompletion` (`flow.mjs:101`) | `openAndPlan`, `passPlanReview`, `execute`, `passDeliveryReview` | `o`: `name, items, plan, owner, files`, and a function `beforeReview(wt)` | see `reviewed` | check-route 3, hand-end 3, complete-clones 4, complete-merge 2 |
+| `begin` (`hand-shared.mjs:82`) | `seed`, `approveIntent(p0: alpha, beta)`, `start planning p1`; returns p1's drafts folder | none | 703 ms | hand-packets 19, open 24 (own `planned`), hand-return 8, hand-end 5, hand-rereview 4 |
+| `planned` (`hand-shared.mjs:90`) | `begin` (unless `begun`) then `openAndPlan` with the plan text `HPLAN(review)` | `review`, `begun`, `text` | 1,195 ms | hand-packets 23 (plans differ in 6 cases: `ratedHplan` variants at `hand-packets.test.mjs:504`, a `### 01.` heading, two `text` cases), hand-rereview 15 (3 with other text); `open.test.mjs:48` has its own local `planned` |
+| `reviewed` (`complete-shared.mjs:20`) | `seed`, optional `commitOnMain` of `govkit.yaml`, optional **`origin(repo)` callback**, `approveIntent(p0)`, `toCompletion` | `o`: `config`, `origin` (function), `approve`, `plan`, `files`, `name` … | 2,640 ms (twice: 2,618 ms) | complete-merge 17, complete-clones 12, follow-up 4 |
+| `delivered` (`deliver.test.mjs:22`, local) | `seed`, `approveIntent`, `openAndPlan` with a plan whose Proof line is `proof`, `passPlanReview`, optional `setLevel`, `execute` | `{proof, level, files, differs, worker}` | about 1.7 to 1.9 s (case times of 1.7 to 2.7 s in the run below are nearly all this) | about 24 of deliver's 31 cases |
+
+What each result depends on, observed by listing the files of a built state that contain the repository path (`grep -rIl --exclude-dir=objects`):
+- After `begin`: only `.govkit/drafts/plan-p1/.start.json`, in the `path` field of each draft.
+- After `planned` and `reviewed`: the same kind of file plus `.git/worktrees/p1/gitdir` and `.govkit/worktrees/p1/.git`.
+- `.git/config` holds no path (user name and email only). Commit hashes and dates are the only other per-build values; no builder takes a date or a hash as an argument.
+- The `.start.json` path is not cosmetic: `action.mjs:511-556` takes `record.drafts[…].path` and calls `writeFileSync(w.path, …)`. A copy that kept the template's path would make a case write into the template's drafts folder.
+
+The arguments that are not plain data, observed in callers:
+- `reviewed`'s `origin` is a function that creates a bare repository in a temp folder and adds it as `origin` before the plan is approved (`complete-merge.test.mjs:269`, `complete-clones-and-checks.test.mjs:25, 41, 50, 170`).
+- `config` strings that embed the case's own path or a temp path: `complete-merge.test.mjs:234` (`JSON.stringify(repo)`), `complete-clones-and-checks.test.mjs:226-258` (`counted()` makes a temp file).
+- `toCompletion`'s `beforeReview(wt)`.
+- `openChange(c, …)` takes the case's context `c` with seams.
+- Plan-text arguments (`HPLAN` variants, `planFor(...)`) are plain strings and can be part of a key.
+
+### 2. A copy design
+
+**Where it lives.** A module-level map in `fixtures.mjs`, one per test-file process. `node --test tests/govkit/*.test.mjs` (the check in `govkit.yaml`) runs each file in its own process and a file's cases run one after another, so "once per file run" is what a module-level cache gives. Nothing is shared across files.
+
+**Shape.** One helper in `fixtures.mjs`, for example `built(key, build)`, called as `built(['reviewed', args], repo => reviewed(repo, args))`:
+1. Key = the builder name plus `JSON.stringify` of its arguments. An argument that is a function, or a string that contains the case's own `repo` path, makes no key: the case builds fresh as today.
+2. On a miss: `mkdtemp` a template folder, run the same setup as `inRepo` (28 ms) and the builder in it, and store its return value.
+3. On every call (miss included): empty the case's `repo` (`rmSync` of its contents, `.git` included), `cp -a <template>/. <repo>/`, then in every text file outside `.git/objects` replace the template's path with the repo's path. The return value gets the same replacement (a worktree path, a drafts folder; `seed`'s `base` hash is unchanged by it).
+4. Remove the template at process exit (`process.on('exit', …)`, or the files' existing `after(cleanup)` hooks).
+
+**Faithfulness: observed.** I built the `reviewed` state once in a template folder, copied it into a fresh folder (restore step 3 above), then ran the body of `complete-merge.test.mjs:27-` (`readyCompletion(wt)` then `accept(wt)`) on the copy:
+- Copy step: 13 ms (`cp -a`, then the path rewrite), against 2,473 to 2,640 ms to build.
+- `git worktree list` showed the copy's own paths for both worktrees; `readyCompletion` and `accept` ran, the route's output began `merged:`, and `git fsck` was clean on the copy (1,064 ms for both steps).
+- The template was untouched afterwards (`git fsck` clean, `git status` empty). I did not rewrite the worktree paths by `git worktree repair`; the text replace was enough here. `git worktree repair <wt>` is the alternative if a file I did not list ever holds the path.
+
+**Things that break it, observed or from the code:**
+- **Hard links.** `cp -al` (hard links, which would be cheaper for objects) made the copy's `git` appends to `.git/logs/HEAD` and the branch reflog reach the template: the next `git fsck` on the template failed with `invalid reflog entry`. Only `objects/` is immutable, so only it could be linked. Use plain `cp -a`; the whole `.git` of these states is 300 to 520 KB.
+- **Read-only objects.** Git object files are mode 0444. Copying over an existing `.git` (as `fs.cpSync` into a folder that has one) fails; empty the folder first (report 88 met the same).
+- **Path rewrite.** Without it, `.start.json` points into the template (see above) and the worktrees' `gitdir` files point at it.
+- **Identical hashes and dates.** Every case in a file gets the same commit ids and `.start.json` dates. No case I read compares ids across two builds. Report 88 saw all 46 `hand-packets` cases pass with this; I found no case in the target files that builds twice in one case and compares. Hand ids (`research-<timestamp>`) come from the clock at the call, not from the template.
+
+**Cases that must keep a fresh build** (observed in callers):
+- Any case whose `reviewed` call has an `origin` callback or a `config` holding a temp path: `complete-merge.test.mjs:234, 269` and `complete-clones-and-checks.test.mjs:25, 41, 50, 170, 230, 240, 250` (the origin is added before approval, and its path is in `.git/config`, so the template would carry another bare repository's path).
+- Cases that build their own clones or bare origins (`complete-clones-and-checks.test.mjs:60-187`: `git clone` into `tmp(...)`), and the case that copies the kit (`complete-merge.test.mjs:379`).
+- Cases that pass a function or a seam through the builder: `toCompletion`'s `beforeReview`, `openChange(c, …)` with `afterWorktree`/`afterDrafts`, `begun = true` in `planned` (`hand-packets.test.mjs:132, 235`, `hand-rereview.test.mjs:245`; the caller adds drafts first).
+- Cases whose subject is the build itself: the ones that check which commits `open` or `plan written` made, or that count commits (`open.test.mjs`, `action-intent.test.mjs`, `check-route.test.mjs` for the steps they call directly). A case that calls `approveIntent` itself to check what it writes should keep that call; the copy is for cases that need the state as a starting point.
+- Cases that depend on the worktree path being created by the case: `hand-packets.test.mjs:296-307, 468, 619-719`. They use the worktree `planned` returns, which a copy supplies at its new path; whether each one asserts on how the worktree was made I did not read in full, so they are a doubt, not a rule.
+
+**How report 88's result carries** (report 88: `hand-packets`, 46 cases, 89.7 s to 66.3 s; 6% for `begin` only, 26% with `planned` too). Inferred from the builder costs measured above and the number of default-argument calls; each figure is a band, not a measurement.
+
+| File (alone, from report 87/88) | Cacheable builds | Saving per build | Estimated saving | Why this differs from 88's 26% |
+|---|---|---|---|---|
+| `hand-rereview` 72 s | `planned` about 13 default, 3 with other text, `begun` ones fresh | about 1.15 s | 15 to 20 s (20 to 28%) | same builder as `hand-packets`; same band |
+| `hand-return` (26 cases, not on the slow list) | `begin` 6 to 8 | 0.7 s | 4 to 6 s | small file |
+| `action-corrections` 71 s | `openAndPlan` ×15 (1.1 s each with seed and approve), `toMeaning` ×9 (0.5 s), `passPlanReview` ×12 (cache with `openAndPlan`) | 0.5 to 1.1 s | 15 to 25 s (20 to 35%) | many cases need only the state; some call the builder step to check it |
+| `complete-merge` 110 s | `reviewed`: 12 with default args and 3 with a static config string, of 17 | about 2.6 s | 35 to 40 s (32 to 36%) | `reviewed` is the largest single build; the real merge, push and default-moved work remains |
+| `deliver` 73.5 s (observed this run) | `delivered` about 24 of 31 cases, keyed by proof, level, files, differs, worker; snapshot after `execute` | about 1.7 s | 30 to 40 s (40 to 55%), plus 6 s of waits (point 3) | each case's own work is small: case times 1.7 to 2.7 s are nearly all setup |
+| `open` | `begin` 24, `seed`+`approveIntent` 24 | 0.5 to 0.7 s | 8 to 12 s | not on the slow list; cheap to include |
+| `action-intent` | `seed` ×49, `approveIntent` ×19 | 0.5 s | 8 to 12 s | cases there often check the approval itself and keep a fresh build |
+| `complete-clones-and-checks` 61 s | `reviewed` default ×4 (the origin and `counted()` ones stay fresh) | 2.6 s | 8 to 12 s (13 to 20%) | most builds carry an origin; it stays near 50 s because the clone cases are the claim |
+
+`complete-merge` and `complete-clones-and-checks` stay the two likeliest files over 60 s after the copy, as report 88 expected. Whether `complete-merge` falls under 60 s (110 s minus about 35 to 40 s leaves 70 s or so) is not shown by this: it needs the measurement after the work.
+
+### 3. The real waits
+
+Everything that waits on the real clock in `tests/govkit/*.test.mjs` (searched `sleep`, `setTimeout`, `setInterval`, `Atomics`, `Date.now`, `timeout`, `lock`, `pollMs`). One run of `deliver.test.mjs` alone: 73.5 s, 31 pass (load average 1.3); the cases with waits ran 3.1, 4.0, 8.6, 5.3 and 2.1 s against about 1.8 to 2.7 s for a case with no wait.
+
+What the kit code reads, observed:
+- Delivery proofs: `deliverCheck(repo, {limit})` (`deliver.mjs:147`); a proof runs under `run(..., limit, ceilingOf(limit))` with `ceilingOf = expected * 4` and `spawnSync({timeout: ceiling * 1000})` (`deliver.mjs:45-55`). `limit` is a plain number, so **fractions are accepted** (the CLI `--timeout` takes any `Number > 0`, `govkit.mjs:146-148`); the existing test already passes `0.3`. A proof "ran long" when it passed and took more than `limit` (`deliver.mjs:58`).
+- The project's check: `config.mjs:96-99` requires `check.timeout` and `check.ceiling` to be **whole numbers**, `timeout >= 1` and `ceiling > timeout`. So the shortest hang of a project check is `timeout: 1, ceiling: 2`: 2 s. "Ran long" needs a run over 1 s. No minimum other than these.
+- The check lock: `withCheckLock(repo, scope, say, fn, pollMs = 2000)` (`check-lock.mjs:14`). It sleeps `pollMs` after finding a live holder, so a holder that lets go at 1.5 s is noticed at 2.0 s. The fifth argument already exists and the test does not pass it.
+- Hand-over locks: `takeLock` (`hand.mjs:127-138`) polls every **50 ms**, fixed, up to 30 s; it is not configurable. `handWait` uses `ctx.pollMs` (`hand.mjs:621`), which the hand tests already set to 5 ms, and the tests pass `timeout: 0`.
+- Draft start file: `updateStart` (`target.mjs:77-95`) pauses 5 to 20 ms between tries; no test waits on it.
+
+| Where | What waits | What the code under test reads | Shortest faithful wait, test-only change | Saves |
+|---|---|---|---|---|
+| `deliver.test.mjs:43-47` | `sleep 5` proof stopped at `limit 0.3 × 4 = 1.2 s` | `limit` fractional | keep, or `limit 0.2` (ceiling 0.8 s; assertion text `stopped at 0.8 s`). The other two proofs in the case (`echo`, `sh -c 'exit 3'`) share that ceiling, so going lower risks a false hang under load | 0 to 0.4 s |
+| `deliver.test.mjs:89` | project check `sleep 5`, `timeout 1, ceiling 2` | whole seconds only | 2 s is the floor. It asserts `(output cut where the run was stopped)`; the hang at `:333` (`sleep 5`, ceiling 2) asserts the hang text in the same function. One case can hold both assertions (`echo not ok 1 - slow; sleep 5` as the check) | 2 s (one hang run less) |
+| `deliver.test.mjs:325-331` (two waits plus the hang at 333) | proof `sleep 1.5` with `limit 1`; project check `sleep 1.5`, `timeout 1`, `ceiling 4`; then the 2 s hang | proof: `limit` may be fractional; check: whole seconds | proof: `limit 0.1` and `sleep 0.3` (assertions become `0\.[3-9] s … expected 0.1 s`); check: `sleep 1.1` (over `timeout 1`) and `ceiling 2`; hang stays 2 s. Total 0.3 + 1.1 + 2 = 3.4 s against 5.0 s | 1.6 s |
+| `deliver.test.mjs:340-346` | proof `sleep 1.5`, `limit 1` | `limit` fractional | `sleep 0.3`, `limit 0.1` (the summary regexp `1\.[5-9] s, expected 1 s` becomes `0.3` and `0.1`) | 1.2 s |
+| `deliver.test.mjs:351-356` | holder process keeps the lock 1.5 s; the test asserts `>= 1000` ms; the kit polls every 2 s, so the wait is about 2 s | `pollMs` is an argument | pass `pollMs = 20`, holder 200 ms, assert `>= 100`; the `said` message (once) and the release hold as before; about 0.25 s | about 1.9 s |
+| `integrate.test.mjs:122-125` | check `setTimeout 1500` (`timeout 1, ceiling 4`), then a hang `5000` with `ceiling 2` | whole seconds only | `1100` and 2 s hang | 0.4 s |
+| `hand-packets.test.mjs:752-756, 813-822` | a holder removes the change lock after 600 ms; assert `>= 400` | `takeLock` polls 50 ms, not configurable | holder 250 ms, assert `>= 150` (the 50 ms poll shows as 250 to 300 ms) | about 0.35 s |
+| `hand-return.test.mjs:459-481` | same, the drafts lock, 600 ms | same | same | about 0.35 s |
+| `launch.test.mjs:238, 246-247` | fake worker stays alive 400 ms; the test polls every 50 ms until idle | real pid check | 200 ms (the case needs `running` seen right after start; node start takes about 40 ms) | about 0.2 s |
+| `deliver.test.mjs:354` and others | `spawnSync('sleep', ['0.05'])` to wait for the holder's file | n/a | stays (50 ms per try) | 0 |
+
+Totals, observed and inferred: the waits in `deliver.test.mjs` are 1.2 + 2 + (1.5 + 1.5 + 2) + 1.5 + 2 = about 11.7 s of the file's 73.5 s; with the changes above they are about 1.2 + 0 + 3.4 + 0.3 + 0.25 = about 5.2 s, so **about 6.5 s saved there**, 7.5 s with `integrate`, the hand files and `launch`. The floor cannot go below the 2 s hang of a project check, and the project check's "ran long" case below 1.1 s, because the kit's check settings are whole seconds and the kit has no clock seam; changing either is a change under `govkit/` and outside this item. `kept(text, stopped)` (`deliver.mjs:31`) is not exported, so the "output cut" text cannot be tested without a real stop.
+
+Report 87 named `deliver.test.mjs` 43-47, 89 and 325-354; this agrees with it, and adds the `pollMs` argument of the check lock, which turns the 2 s lock wait into a quarter second without any change to the kit.
+
+### 4. Measurement
+
+Point 2 left no real doubt about the copy's validity, so I did not run `hand-packets` with a prototype and cite report 88 for it. The one measurement here is the `reviewed` copy above: 13 ms against about 2.6 s, the copied state passing a real `accept`, the template unharmed. I also timed one whole file, `deliver.test.mjs` (73.5 s, once), to see the waits in their cases.
+
+## Repository surfaces
+
+- `tests/govkit/fixtures.mjs`: `inRepo` 26, `seed` 174, `approveIntent` 194, `openChange` 278, `toMeaning` 284, `checked` 190, `firstLook` 192. The base builders; their results depend only on arguments and the repository path. · exists
+- `tests/govkit/flow.mjs`: `openAndPlan` 63, `planSimple` 71, `passPlanReview` 78, `execute` 83, `passDeliveryReview` 92, `toCompletion` 101, `readyCompletion` 110. · exists
+- `tests/govkit/hand-shared.mjs`: `begin` 82, `planned` 90, `fake` 37 (the fake `paseo` is a Node script started on each launcher call; a cost, not a wait). · exists
+- `tests/govkit/complete-shared.mjs`: `reviewed` 20, `bareOrigin` 32. · exists
+- `tests/govkit/action-shared.mjs`: only thin wrappers (`plan`, `take`, `draftItem`, `records`, `config`, `findingsOnDelivery`); builds no costly state of its own. · exists
+- `tests/govkit/deliver.test.mjs` (`delivered` 22; waits 43-47, 84-90, 325-346, 351-356). · exists
+- `tests/govkit/integrate.test.mjs:122-125`, `hand-packets.test.mjs:752-822`, `hand-return.test.mjs:459-481`, `launch.test.mjs:238-247`. The other real waits. · exists
+- `tests/govkit/hand-end.test.mjs`, `open.test.mjs`, `action-intent.test.mjs`, `check-route.test.mjs`, `follow-up.test.mjs`, `record.test.mjs`: further callers of the builders (counts in the table). · exists
+- `govkit/bin/lib/check-lock.mjs:14-30` (`pollMs`, fifth argument; 2 s default), `govkit/bin/lib/deliver.mjs:45-61, 147` (`ceilingOf`, `run`, `limit`), `govkit/bin/lib/config.mjs:96-101` (whole seconds), `govkit/bin/lib/hand.mjs:127-138, 621` (`takeLock` 50 ms; `ctx.pollMs`), `govkit/bin/lib/target.mjs:77-95` (`updateStart`), `govkit/bin/lib/action.mjs:511-556` (the draft `path` is written to). Read only. · exists
+- `govkit.yaml`: the check `node --test tests/govkit/*.test.mjs`, timeout 300 s. Each file runs in its own process. · exists
+- Research reports 87 and 88 (`records:research.md`): cited, not redone. · exists
+- A clock seam in the kit (an injectable time or sleep in `deliver.mjs`, `check-lock.mjs`, `hand.mjs`): none found (grep of `govkit/bin/lib` for `Date.now`, `Atomics.wait`). · missing
+- A cache of built states for tests: none found in `tests/govkit/`. · missing
+
+## External sources
+
+none needed, because the repository answers the question. (Git's read-only object files and the shared reflog on hard links were observed here, not taken from a source.)
+
+## What this changes
+
+- **Helper task.** One `built(key, build)` helper in `fixtures.mjs`, used by `begin`, `planned`, `reviewed`, `openAndPlan`/`toCompletion` and `delivered`, with `cp -a` and a path rewrite in text files outside `.git/objects`, and no hard links. Its proof is a case that runs on a copy and the same case on a fresh build giving the same result, plus a check that the template's `fsck` and `status` are clean afterwards. Keys are the arguments; a function argument or an argument holding the case's path means no cache.
+- **Cases that keep a fresh build:** those with an `origin` callback or a temp path in `config` (`complete-merge.test.mjs:234, 269`; `complete-clones-and-checks.test.mjs:25, 41, 50, 170, 230-258`), the clone cases, `beforeReview`, `begun = true`, and any case whose subject is what the build step itself writes.
+- **Wait task.** Test-only edits at the six places above (a fractional `limit` and shorter `sleep` for the proofs, `pollMs` for the check lock, one merged 2 s hang, shorter holders for the hand locks). The floor is 2 s per project-check hang and 1.1 s per project-check "ran long", set by the whole-second config, which this item cannot change.
+- **Savings expected (inferred, bands):** `deliver` about 73 s to about 30 s (copy 30 to 40 s plus waits 6.5 s); `complete-merge` 110 s to about 70 s; `hand-rereview` 72 s to about 52 s; `action-corrections` 71 s to about 50 s; `complete-clones-and-checks` 61 s to about 50 s. Whether any lands under the guide's 60 s alone is shown only by timing after the work (the plan already says so). `complete-merge` and `complete-clones-and-checks` are the two to expect over.
+- **Report 88's `hand-packets` 26% is a low end**, not a typical value: a file whose cases are mostly setup (`deliver`, `complete-merge`) saves a larger share; one whose cases hold real clones and merges saves less.
+
+## Not checked
+
+- I did not run `hand-packets.test.mjs` or any other file with the helper in place; only a prototype outside the repository on the `reviewed` state and one timed run of `deliver.test.mjs`. No file in this worktree was changed;.
+- Per-file savings in the table are my estimates from builder costs and call counts; I did not time each case, and the call counts include imports and the helpers' own definitions at most once per file.
+- Return values: I did not read every caller of `seed`, `approveIntent` and `openAndPlan` to see which use the return value (98 lines match an assignment form); those that print or compare paths need the same path rewrite on the cached value, which the design includes, but I did not test it on `approveIntent`'s output.
+- I did not check each case of `hand-packets.test.mjs:296-307, 468, 619-719` for an assertion about how its worktree was made.
+- `hand-end`, `check-route`, `record`, `follow-up`, `models`, `usage`, `hold` and `batch3b` builders were counted, not read; none is on the slow list.
+- Windows hosts and the home laptop: not used. `cp -a` is Linux and macOS; the kit's checks run on Linux here. A Windows path would need `fs.cpSync`; not checked.
+- The effect of a heavier load (report 88's was about 4): the 13 ms copy and the 2.6 s build both grow with load, in my experience in proportion; not measured.
+
+## Supersedes
+
+none
