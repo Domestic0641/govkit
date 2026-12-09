@@ -67,12 +67,26 @@ export function paseoProjectFolders(env = process.env) {
   return {ok: true, folders: r.json.map(p => p?.path).filter(c => typeof c === 'string' && c && c !== '/').map(c => expand(c, env))};
 }
 
+// Paseo's own reason for a refused command: the JSON error.message in its stdout or stderr (the JSON may follow its warnings), else the
+// first stderr line that is not a warning or a workspace note. '' when it gave none.
+function paseoReason(r) {
+  for (const text of [r.stdout, r.stderr]) {
+    const s = String(text ?? '').trim(), from = s.indexOf('{'), to = s.lastIndexOf('}');
+    if (from < 0 || to < from) continue;
+    try {
+      const msg = JSON.parse(s.slice(from, to + 1))?.error?.message;
+      if (typeof msg === 'string' && msg.trim()) return firstLine(msg);
+    } catch { /* not JSON: try the next */ }
+  }
+  return String(r.stderr ?? '').split('\n').map(x => x.trim()).find(x => x && !/^(Warning:|Using workspace)/.test(x)) ?? '';
+}
+
 // Runs the launcher's command. {ok, out, why}: never throws, so each caller decides whether a failure is fatal.
 function run(l, args, env) {
   const r = spawnSync(l.cli, args, {encoding: 'utf8', timeout: LIMIT_MS, ...(env ? {env} : {}), stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26});
   readsChanged();
   if (r.error) return {ok: false, timedOut: r.error.code === 'ETIMEDOUT', why: firstLine(r.error.code === 'ETIMEDOUT' ? `${l.cli} ${args[0]} timed out` : r.error.message)};
-  if (r.status !== 0) return {ok: false, out: r.stdout, why: firstLine(r.stderr) || firstLine(r.stdout) || `${l.cli} ${args[0]} exited ${r.status}`};
+  if (r.status !== 0) return {ok: false, out: r.stdout, why: paseoReason(r) || firstLine(r.stderr) || firstLine(r.stdout) || `${l.cli} ${args[0]} exited ${r.status}`};
   return {ok: true, out: r.stdout};
 }
 // Runs a command whose answer is JSON. {ok, json, why}.
@@ -154,7 +168,7 @@ export function startWorker(l, {workspace, cwd, title, provider, model, thinking
       if (made.ref) { checkWhere(made.ref, made.cwd); return {ref: made.ref, kind: 'paseo', notice: true}; }
       noticeWhy = made.why;
     }
-    const args = ['run', '--background', '--json'];
+    const args = ['run', '--no-wait', '--json'];
     // Called from inside a session, Paseo runs in the CALLER's workspace and ignores --cwd unless told otherwise
     // (seen 2026-12-04: a worker started in another repository). So: a named workspace, or none, which is the caller's own.
     if (workspace) args.push('--workspace', workspace);

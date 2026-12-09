@@ -73,3 +73,79 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: general-hand-over
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: none needed
+base: 99c39ea34
+summary: Task 1 done: the launcher starts workers with --no-wait, and a refused start reports Paseo's own error message.
+task: 1
+outcome: done
+worker: tasks-20261209031829 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `govkit/bin/lib/launch.mjs`: `startWorker` now passes `--no-wait` in place of `--background`; no other argument changed.
+- `govkit/bin/lib/launch.mjs`: new `paseoReason(r)` helper used by `run` for a non-zero exit. It returns Paseo's JSON `error.message` from stdout or stderr (the JSON may follow the warnings), else the first stderr line not starting with `Warning:` or `Using workspace`. If that gives nothing, the old `firstLine(stderr) || firstLine(stdout) || default` applies unchanged.
+- `tests/govkit/launch.test.mjs`: the start-arguments test now pins `--no-wait`; a new test covers JSON after warnings, a plain line after warnings, and a warning-only stderr (falls back to today's first line). The existing first-line test still passes.
+- Not changed: `launch-contract.test.mjs` (it asserts only the HTTP path, not the `--background` flag).
+
+## Proof observed
+`node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs`: 41 tests, 41 pass, 0 fail. Result: passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: general-hand-over
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: none needed
+base: 99c39ea34
+summary: The first start works on Paseo 0.20.1 and is archived; the refused start fails, but its message does not name the missing model, so the proof is not met.
+task: 2
+outcome: partly done
+worker: tasks-20261209031916 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Changed no file. Ran the proof with the changed launcher (govkit/bin/lib/launch.mjs) on this host's Paseo 0.20.1, using a scratch git folder under /tmp, then removed the folder and the script.
+
+## Proof observed
+Paseo version 0.20.1. A short node script importing launch.mjs made both starts (provider pi).
+- First start (model claude-bridge/claude-haiku-5-5, minimal thinking), through ensureWorkspace and startWorker: workspace made, started with ref 7b0624b5-3e61-4ca0-a8b1-1906a1d13dcc, no deprecation warning. Its reply (lastWords) was the scratch folder, /tmp/govkit-t2-DwhN, as asked. The session was closed (closeSession ok) and the workspace archived (archiveWorkspaces: 1 archived, 0 kept).
+- Second start (model no-such/model-xyz): failed, but the error was only "Failed to create agent: Pi RPC process exited with code 1 and signal null". It does not name the model. Paseo's own JSON error message is multi-line; the model is named on its last line: `Error: Model "no-such/model-xyz" not found. Use --list-models to see available models.` (after "Warning: No models match pattern ..." lines). The new paseoReason in launch.mjs finds the right JSON message but then passes it through firstLine, which keeps only the line before the model.
+not verified
+
+## Differs from the task
+Yes. The second half of the proof (an error naming the missing model) is not met, for a reason inside the launcher, not in this task's unit. Not fixed here, as a failed proof outside the unit is returned. A fix is probably to keep the message's useful lines, for example all lines except those starting "Warning:", or at least the "Error:" line, instead of firstLine(msg) in paseoReason (launch.mjs, about line 77). Then the second half of the proof needs running again.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- When a hand-run `paseo run` is made from inside a session without --workspace, Paseo runs it in the caller's workspace (one stray agent started in the planning worktree during my check; archived at once) · why: easy to start a stray agent when diagnosing a refused start by hand · seen: this task's check · for: sessions
+
+## Findings
+- [open] A refused start's reason is cut to one line, so a missing model is not named: Paseo's error is "Failed to create agent: Pi RPC process exited…\nWarning: …\nError: Model "…" not found", and paseoReason returns only its first line · evidence: govkit/bin/lib/launch.mjs paseoReason (firstLine(msg)); observed error text in Proof observed · touches: tasks
