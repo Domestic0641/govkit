@@ -29,5 +29,5 @@ Whether the fresh review was due as the plan's first review, in which case only 
 - for: new capability
 - seen-in: direct work
 - project: dagster-etl
-- status: offered
-- note:
+- status: open
+- note: open: Keep the follow ups

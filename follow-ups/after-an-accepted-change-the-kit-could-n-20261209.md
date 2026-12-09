@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: direct work
 - project: dagster-etl
-- status: offered
-- note:
+- status: open
+- note: open: Keep the follow ups
