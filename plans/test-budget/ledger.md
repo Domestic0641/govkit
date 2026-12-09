@@ -290,3 +290,30 @@ The plan review's finding 2.1 (the 180 s setting made before the check is measur
 - the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
 - the-packet-for-a-plan-review-prints-a-re-20261206 · The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: test-budget
+action: plan-review
+route: findings
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 029ea74bf
+summary: The revision answers findings 2.1 to 2.4 and the notes; one new finding: task 8's proof already passes on the guide as it stands
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+Finding 2.1 (meaning): the decision "The limits are the guide's" gains a Then line (a whole check still over 180 s is put to the owner at acceptance: hold 180 s, or set both to the measured time; the hang stop at 720 s is above the longest logged run of 512 s), and Risks names the cost of holding 180 s and the margin on shortened waits. Finding 2.2 (tasks): each wording trim moved into the task that already changes and runs its file (tasks 2, 3, 4, 6), and the render case into task 7. Finding 2.3 (tasks): task 5.2 and 5.3 state the margins; 5.4 leaves the cuts under half a second. Finding 2.4 (tasks): the guide is task 8 on the strong architect. Notes 2.5 to 2.10: the whole-check time from the delivery check (7.3, 8.1), `action-shared.mjs` out of Parts affected, reports 91 and 92 in Research relied on, task 3 split so that each proof runs at most three of the lighter files or two heavy ones, merging tests and memory-backed folders under Not included.
+
+## Checked against
+The four findings and six notes of entry 2 in `plans/test-budget/ledger.md`, the plan at commit 16fa8c5ac (Executive summary, What changes where, Decisions, Risks, Not included, Research relied on, Tests, Documentation, tasks 1 to 8), and `tests/TESTING.md` lines 36-60 for task 8's proof.
+
+## Findings
+- [open] Task 8's proof, `grep -c "180 s" tests/TESTING.md` printing above 0, already passes on the guide as it stands (line 37 says 180 s), so it would not show that the guide was updated; a proof that the 2026-12-07 figures are replaced (`grep -c "2026-12-07" tests/TESTING.md` prints 0; lines 41 and 46 hold it today) would · evidence: `tests/TESTING.md:37, 41, 46`; plan task 8 · touches: tasks
