@@ -699,7 +699,7 @@ function plannerLine(ctx, t, look, inPlace = false) {
   if (!look || !canStartPlanner(ctx.launcher) || (inPlace && FACTORS.every(f => look[f]?.rating === 'low'))) return '';
   try {
     const r = resolveRole(ctx.kitRoot, UNIT_WORKFLOW.planning, {repo: ctx.repo, env: ctx.env, plan: t.name, ratings: ratingWords(look), choice: null});
-    return r.profile ? `Planner: when you say yes, it starts on the ${r.profile} (${r.model}${r.thinking ? ` · ${r.thinking}` : ''}), picked by ${r.profileWhy}.` : '';
+    return r.profile ? `Planner: when you say yes, it starts on the ${r.profile} (${r.provider} · ${r.model}${r.thinking ? ` · ${r.thinking}` : ''}), picked by ${r.profileWhy}.` : '';
   } catch { return ''; }
 }
 export function checkRatingsHeld(repo, t, tail) {
@@ -1214,11 +1214,11 @@ function routeRun(ctx, opts) {
   const putToOwner = list => {
     const text = putToOwner0(list);
     if (planning?.st.state !== 'stronger' || planning.covered) return text;
-    const m = planning.st.calledModel, call = `${m.model} · ${m.thinking}`;
+    const m = planning.st.calledModel, call = `${m.provider && m.provider !== 'pi' ? `${m.provider} · ` : ''}${m.model} · ${m.thinking}`;
     return `${text}\n\n${['Cheaper planner (offer this with the rest):', `This session is stronger than the work calls for (the ${planning.st.called}: ${call}). Offer the owner a cheaper planner, two ways, and carry on as it is if they decline:`,
       `- Change this session's model to ${call} (recommended: it keeps what has been learned; the agent changes it itself where its host has a tool for it, then runs govkit models ${t.name}).`,
       `- Hand the planning to a new session on that profile: govkit hand ${t.name} --unit planning --brief <file>.`,
-      `Record the answer with their words, carry on included: govkit models set ${t.name} planner --model <id> --thinking <effort> --owner "<their words>". Say yes to changing the model.`].join('\n')}`;
+      `Record the answer with their words, carry on included: govkit models set ${t.name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>". Say yes to changing the model.`].join('\n')}`;
   };
   // The text to put to the owner, written under the drafts folder so that it can be shown as it is.
   const askFile = list => { const ask = join(dir, 'owner-text.md'); mkdirSync(dir, {recursive: true}); writeFileSync(ask, putToOwner(list) + '\n'); return `the text to show: ${shownPath(ctx, ask)}`; };
@@ -1498,8 +1498,8 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
 }
 // The refusal for a session weaker than the planner's profile: nothing is put to the owner from it.
 function weakerRefusal(planning, t, route) {
-  const m = planning.st.calledModel, call = `${m.model} · ${m.thinking}`;
-  return refuse('planner-weaker', 'retry-safe', `this session is weaker than the work calls for: ${standingLine(planning.st)} Nothing is put to the owner from it. Ask the owner first, with these three choices, and recommend the first: (1) change this session's model to ${call}, which keeps what you have learned (change it yourself with your host's tool where it has one, then run govkit models ${t.name} and take this route again); (2) hand the planning to a new session on it (govkit hand ${t.name} --unit planning --brief <file>); (3) carry on as it is. Record their answer with their words: govkit models set ${t.name} planner --model <id> --thinking <effort> --owner "<their words>" (for (3), the model and effort this session runs on).`, NOTHING_WRITTEN);
+  const m = planning.st.calledModel, call = `${m.provider && m.provider !== 'pi' ? `${m.provider} · ` : ''}${m.model} · ${m.thinking}`;
+  return refuse('planner-weaker', 'retry-safe', `this session is weaker than the work calls for: ${standingLine(planning.st)} Nothing is put to the owner from it. Ask the owner first, with these three choices, and recommend the first: (1) change this session's model to ${call}, which keeps what you have learned (change it yourself with your host's tool where it has one, then run govkit models ${t.name} and take this route again); (2) hand the planning to a new session on it (govkit hand ${t.name} --unit planning --brief <file>); (3) carry on as it is. Record their answer with their words: govkit models set ${t.name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>" (for (3), the model and effort this session runs on).`, NOTHING_WRITTEN);
 }
 
 // The requirement changes of a plan's items, applied together to the requirements at the default ref, as completion will.

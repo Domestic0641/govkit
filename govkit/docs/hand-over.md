@@ -544,7 +544,7 @@ pick.
 | host | `roles` in the host's file (above); no variable, no host choice; no file, no choice | the owner, by hand |
 | project | `models` in the project's `govkit.yaml`, read at the default branch; an update leaves it alone | the owner, by hand |
 | change | `models/<plan>.yaml` on the records branch | `govkit models set` |
-| hand-over | `--model` and/or `--thinking` on one `govkit hand` | the caller; the next hand-over is back on the usual choice |
+| hand-over | `--provider`, `--model` and/or `--thinking` on one `govkit hand` | the caller; the next hand-over is back on the usual choice |
 
 A setting is written in block form, one key to a line; an inline `{…}` value
 is not the kit's YAML and is refused. In the project:
@@ -552,13 +552,17 @@ is not the kit's YAML and is refused. In the project:
 ```yaml
 models:
   worker:
-    model: claude-bridge/claude-opus-5-5
-    thinking: high
+    provider: antigravity
+    model: gemini-4-neon
+    thinking: medium
 ```
 
-In the host file a role names only `default`, as `model` and/or `thinking`;
-any other tier, a `role:` or `profile:` reference or an unknown role is
-refused:
+Each profile or role entry accepts `provider`, `model` and `thinking` (at least
+one); when `provider` is omitted at every level, `pi` is used.
+
+In the host file a role names only `default`, as `provider`, `model` and/or
+`thinking`; any other tier, a `role:` or `profile:` reference or an unknown role
+is refused:
 
 ```yaml
 version: 1
@@ -570,16 +574,16 @@ roles:
 
 ### The order of what wins
 
-For the model and for the effort separately, the first of these that names
-one:
+For the provider, the model and the effort separately, the first of these that
+names one:
 
-1. one hand-over's `--model` or `--thinking`;
+1. one hand-over's `--provider`, `--model` or `--thinking`;
 2. the owner's choice for the change;
 3. the role in the project's `models`;
 4. the role in the host's `roles`;
 5. the profile the ratings pick, or the task's `Profile:` line; that
-   profile's model and effort come from the project's `profiles`, then the
-   host's, then the kit's.
+   profile's provider (default `pi`), model and effort come from the project's
+   `profiles`, then the host's, then the kit's.
 
 So a role that names only a model takes its effort from the picked profile.
 A host or a project whose file names a role gets no pick for that role
@@ -588,43 +592,47 @@ for, whatever model the owner named for the planner.
 
 ### The commands
 
-- `govkit models [<plan>]` lists each role with its model and effort, the
-  level each came from, its profile and what picked it (the ratings, the
+- `govkit models [<plan>]` lists each role with its provider, model and effort,
+  the level each came from, its profile and what picked it (the ratings, the
   plan's line on a task, or the owner's choice at a named level), and the
   work it covers. With a plan, that change's choices and ratings are used,
-  and the last line says which model and effort the session at work is on,
-  which profile that counts as, and whether it is weaker than, enough for
-  or stronger than the profile the work calls for.
-- `govkit models set <plan> <role> [--model <id>] [--thinking <effort>] --owner
-  "<their words>"` writes the change's choice for a role in one commit on the
-  records branch, with the owner's words in the commit message and beside the
-  choice in the file; the role's entry is replaced whole. It works once
-  planning has started for the plan. A choice of planner also keeps the
-  profile the work called for when it was made. It refuses, committing
-  nothing, without the words, without `--model` or `--thinking`, or for a role
-  the kit lacks.
-- `govkit hand <name> --unit <unit> --model <id> --thinking <effort>` (either or
-  both) applies to that one hand-over, for the role of its unit. The hand
-  record keeps the level, the profile and what picked it beside the model.
+  and the last line says which provider (when not `pi`), model and effort the
+  session at work is on, which profile that counts as, and whether it is weaker
+  than, enough for or stronger than the profile the work calls for.
+- `govkit models set <plan> <role> [--provider <name>] [--model <id>]
+  [--thinking <effort>] --owner "<their words>"` writes the change's choice for
+  a role in one commit on the records branch, with the owner's words in the
+  commit message and beside the choice in the file; the role's entry is replaced
+  whole. It works once planning has started for the plan. A choice of planner
+  also keeps the profile the work called for when it was made. It refuses,
+  committing nothing, without the words, without `--provider`, `--model` or
+  `--thinking`, or for a role the kit lacks.
+- `govkit hand <name> --unit <unit> [--provider <name>] [--model <id>]
+  [--thinking <effort>]` applies to that one hand-over, for the role of its
+  unit. The hand record keeps the levels, the profile and what picked it beside
+  the provider and model.
 - **Refusals**, each before anything is written: a file or setting that cannot
   be read is refused, naming the place and the fault (`bad-model-choice`); a
-  model the host does not offer is refused with the model's name, the profile
-  that named it when one did, and the level that chose it (`no-such-model`).
-  Nothing else runs in place of it. On the plain command line the host cannot
-  say which models it offers, so there only Paseo gives the second refusal.
+  model the host does not offer on the chosen provider is refused with the
+  provider, the model's name, the profile that named it when one did, and the
+  level that chose it (`no-such-model`). Nothing else runs in place of it. On
+  the plain command line the host cannot say which models it offers, so there
+  only Paseo gives the second refusal.
 
 ### The session that plans
 
-The kit reads the model and effort of the session a command runs in: from
-Paseo's record of the session, else from pi's environment (`PI_PROVIDER`,
-`PI_MODEL`, `PI_REASONING_LEVEL`). It is read on every call, so a change of
-model made inside a session shows on the next command.
+The kit reads the provider, model and effort of the session a command runs in:
+from Paseo's record of the session (`Provider`, defaulting to `pi`, `Model` and
+`Thinking`), else from pi's environment (`PI_PROVIDER`, `PI_MODEL`,
+`PI_REASONING_LEVEL`, with provider `pi`). It is read on every call, so a change
+of model made inside a session shows on the next command.
 
-- A session counts as at least a profile when it runs that profile's model
-  at that profile's effort or a higher one. The efforts are ordered
-  minimal, low, medium, high, xhigh, max. No model is ranked against
-  another: only the order of the six profiles is used.
-- A session whose model no profile names counts as weaker than all of them.
+- A session counts as at least a profile when both its provider and its model
+  match that profile's provider and model at that profile's effort or a higher
+  one. The efforts are ordered minimal, low, medium, high, xhigh, max. No model
+  is ranked against another: only the order of the six profiles is used.
+- A session whose provider and model no profile names counts as weaker than all
+  of them.
 - A session whose model or effort cannot be read is told the profile called
   for, and is not stopped.
 

@@ -129,7 +129,11 @@ The kit starts, names, places, wakes and closes sessions through one set of oper
 - WHEN support for another host is added
 - THEN it is one adapter, and it passes the same test as every other adapter
 
-(plan `session-orchestration`)
+#### Scenario: Session identity on Antigravity and other Paseo providers
+- WHEN a kit command runs inside a session without `GOVKIT_SESSION` or `PI_SESSION_ID`, such as an Antigravity session
+- THEN the kit identifies the session from `ANTIGRAVITY_CONVERSATION_ID`, falling back to `PASEO_AGENT_ID`, rather than recording `unknown`
+
+(plan `antigravity-paseo-support`)
 
 ### Requirement: A worker that is out can be seen (R6)
 While a worker is out, the host shows the worker and at most one timed check for it, each under a name a person can read.

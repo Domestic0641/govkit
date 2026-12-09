@@ -50,7 +50,7 @@ export function holdsFor(repo, name) {
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
 export const templatePlaceholders = (kitRoot, name) => placeholdersOf(readFileSync(join(kitRoot, 'records', `${name}.md`), 'utf8'));
 export const today = () => new Date().toISOString().slice(0, 10);
-export const sessionOf = env => env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? 'unknown';
+export const sessionOf = env => env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? env.ANTIGRAVITY_CONVERSATION_ID ?? env.PASEO_AGENT_ID ?? 'unknown';
 const OPEN = /^- \[open\]/, collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
 export const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body.replace(/\n+$/, ''), f]; };
