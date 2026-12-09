@@ -184,8 +184,8 @@ test('the two independent reviews hold one section for each question of their le
 test('the review entries carry the conditions of their steps: a plan with ratings is asked the sections that are due', () => {
   const holds = (simple, open, text = false) => ({simple, beyond: !simple, open, 'requirement-text': text});
   const delivery = (h, level) => sectionsFor(kit, entryDef(kit, 'plan-ledger', 'delivery-review'), level, h).filter(x => DQ.includes(x));
-  assert.deepEqual(delivery(holds(true, false)), [DQ[0], DQ[1], DQ[2], DQ[3], SIMPLE_Q], 'simple work with no requirement text: no tests and documents, no scenarios');
-  assert.deepEqual(delivery(holds(true, false, true)), [DQ[0], DQ[1], DQ[2], DQ[3], SIMPLE_Q, '## Is each scenario shown by evidence?'], 'requirement text brings the question on scenarios');
+  assert.deepEqual(delivery(holds(true, false)), [DQ[0], DQ[1], DQ[2], DQ[3], SIMPLE_Q, DQ[5]], 'simple work with no requirement text: tests and documents, no scenarios');
+  assert.deepEqual(delivery(holds(true, false, true)), DQ, 'requirement text brings the question on scenarios');
   assert.deepEqual(delivery(holds(false, false)), DQ.filter(x => x !== SIMPLE_Q), 'beyond the simple path: every question but the simple path\'s');
   assert.deepEqual(delivery(null), DQ, 'a plan with no ratings is asked everything');
   const plan = (h, level) => sectionsFor(kit, entryDef(kit, 'plan-ledger', 'plan-review'), level, h);

@@ -175,3 +175,15 @@ reuse the old kit's guarded commit.
 - Clause 19 (no credentials, personal data or raw transcripts in records).
 - Clause 14, "more than half of an approved meaning is replaced": left to
   the planner's judgment.
+
+## Checks not built
+
+Rules of the testing standard (`standards/testing.md`, "One behaviour, small
+by default") that no command checks. A review reads for them, and a breach is
+a finding of that review.
+
+- A decision is a plain function of its inputs, with file, git and clock work
+  at the edge: no command can tell a decision from wiring.
+- A test does not sleep on the real clock. A rough check, a search of the
+  changed tests for timers and sleeps, was considered and not built: it would
+  flag the fake clock and timed commands.

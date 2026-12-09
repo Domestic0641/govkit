@@ -1,6 +1,6 @@
 card always block 9558
 card completion whole 5567
-card delivery-review whole 7868
+card delivery-review whole 7850
 card execute whole 7085
 card plan-review challenge 8716
 card plan-review check 6946
@@ -10,9 +10,9 @@ card planning meaning 28306
 card planning open 21317
 card planning simple 25851
 card worker research 13152
-card worker review 22752
+card worker review 22574
 file cards/completion.md 4963
-file cards/delivery-review.md 6880
+file cards/delivery-review.md 6862
 file cards/execute.md 6058
 file cards/plan-review.md 7160
 file cards/planning.md 32794
@@ -25,7 +25,7 @@ file records/follow-ups.md 1569
 file records/governance-ledger.md 5586
 file records/header.md 777
 file records/items.md 4204
-file records/plan-ledger.md 19033
+file records/plan-ledger.md 19119
 file records/plan.md 12204
 file records/research.md 4310
 file rules/always.md 8941
@@ -36,5 +36,5 @@ file rules/ratings.md 16138
 file rules/research.md 3066
 file standards/documentation.md 1696
 file standards/live-check.md 1115
-file standards/testing-guide.md 2922
-file standards/testing.md 7889
+file standards/testing-guide.md 2919
+file standards/testing.md 7711

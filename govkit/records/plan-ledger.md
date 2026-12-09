@@ -95,8 +95,8 @@ meaning-unchanged: <yes, no, or "wording: " and the reason: whether the Meaning 
 
 ## Are the Tests and Documentation sections sound?
 > Level check. The plan's Tests and Documentation sections are sound, and each
-> document names its file, its reader and its point. Say what you checked and
-> what it showed.
+> document names its file, its reader and its point. Each planned test keeps
+> the testing standard. Say what you checked and what it showed.
 
 ## Are the stated risks true, and what was left out?
 > Level review. Test each risk and assumption the plan states: is the
@@ -286,9 +286,9 @@ reviewer: written by the command: "same context" or "independent", and the model
 > Say what you checked for each and what it showed.
 
 ## Were the planned tests and documents made?
-> When: beyond
-> Each planned test was written and run. Each document makes its planned point
-> to its reader and is true of what was built.
+> Each planned test was written and run. Each new or changed test keeps the
+> testing standard. Each document makes its planned point to its reader and is
+> true of what was built.
 
 ## Is each scenario shown by evidence?
 > When: beyond or requirement-text

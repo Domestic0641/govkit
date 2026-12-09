@@ -44,7 +44,11 @@ opened first would not have the kit.
 
 The kit's files are the paths of `govkit/` listed in
 `govkit/install-manifest.txt`: `bin`, `cards`, `records`, `rules`,
-`standards`, `preamble`, `config`, `design.md` and the list itself. A release
+`standards`, `preamble`, `examples`, `config`, `design.md` and the list
+itself. `examples` holds files to copy or to name in the project's check: a
+fast test, a fake clock and the reporter of test times
+(`govkit/examples/test-times.mjs`, whose header says how a project's check
+opts in). A release
 holds nothing else of this repository's `govkit/` folder (not `audit`, `docs`,
 `PLAN.md`, `needs.md` or `trace.md`), and none of its tests. Do not edit a
 kit file in a project: it changes only through `update`, which refuses when

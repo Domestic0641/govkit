@@ -1108,3 +1108,111 @@ none
 
 ## Findings
 - [note] the accepted-findings line and the move-up recommendation line in the owner's texts are not covered by a test · evidence: tests/govkit/complete-times.test.mjs
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 8d40ff2f6
+summary: task 6: the testing standard holds the three rules and says what binds (7,889 to 7,711 B); both reviews' sections on tests ask whether the tests keep it, on simple work too; the guides, trace, needs and repository notes name the examples and the settings
+task: 6
+outcome: done
+worker: tasks-20261209135151 · claude-bridge/claude-fable-5-2
+
+## Done
+- 6.1 `govkit/standards/testing.md` (readers: planners, workers and reviewers of every change with tests; policy): "One behaviour, small by default" now holds the three rules (a decision is a plain function with file, git and clock work at the edge; no sleep on the real clock; a test that needs a real repository or service says why) and one sentence pointing to `govkit/examples/`. Removed: the two opening sentences on the old kit, the paragraph "Cheap checks stay light", and the two sentences "Consult it with the executable inventory…" and "Plan a guide update only when…". "Hangs and flaky tests" is "Flaky tests", and its first sentence is "A slow test or run is reported, never failed." 7,889 B before, 7,711 B after.
+- 6.1a same file, "Start": the first sentence says which paragraphs bind and that a breach is a finding of the review that reads it; the level is the one `check.level` names; the two sentences on the Start figure and the recommendation to move up are added. No new paragraph.
+- 6.1b `govkit/records/plan-ledger.md` (readers: the reviewers of every change; policy): "Are the Tests and Documentation sections sound?" gains "Each planned test keeps the testing standard."; "Were the planned tests and documents made?" gains "Each new or changed test keeps the testing standard." and loses "> When: beyond". `govkit/cards/delivery-review.md`: the step `tests-and-documents` loses "When: beyond". Headings and Ask lines unchanged.
+- 6.1c `tests/govkit/deliver.test.mjs`: the two cases on simple work's delivery review now assert that the draft holds the section on tests and that the card shows the step. `tests/govkit/records.test.mjs`: the two expectations for simple work now include the question on tests and documents. Nothing else in them.
+- 6.1d `govkit/standards/testing-guide.md` (readers: every project writing its guide; policy): the "Level" instruction says the level is set in `check.level` (wording shortened, see "Differs").
+- 6.2 `govkit/text-limits.txt`: raised by hand, `file records/plan-ledger.md` 19033 to 19119 (+86). Lowered by `node govkit/bin/text-limits.mjs --lower`: `card delivery-review whole` 7868 to 7850, `card worker review` 22752 to 22574, `file cards/delivery-review.md` 6880 to 6862, `file standards/testing-guide.md` 2922 to 2919, `file standards/testing.md` 7889 to 7711. No line added or removed.
+- 6.3 `govkit/docs/install-and-update.md` (reader: whoever installs or updates the kit; for users): `examples` is in the list of released paths, with what it holds and a pointer to the reporter's header.
+- 6.4 `govkit/trace.md`, "review": two new rows. "The delivery check shows what the tests cost" is mapped to `deliver.mjs`, `test-times.mjs`, the settings in `config.mjs`, the delivery review's route in `action.mjs`, `testsLines` in `complete.mjs` and the three example files. "The testing standard binds at review" is mapped to the standard, the two questions of the plan-ledger template, the step `tests-and-documents`, `check.level` and the recommendation to move up.
+- 6.5 `govkit/needs.md` (reader: whoever plans the kit's commands; context): a new last section "Checks not built" lists the two rules no command checks and the rough check for a sleep on the real clock, with why it was not built. `AGENTS.md` (reader: sessions in this repository; context): "Project settings" names `check.level`, `check.file_limit` and `check.start_limit`; "What is where" names `govkit/examples/` and its three files.
+- 6.6 `tests/TESTING.md` (readers: planners and reviewers here; policy and context): the level's one source is `check.level`; the file limit's is `check.file_limit`, compared with the time in the run, which is not the time alone; "Measured times", "Limits list" and "Limits check" point to the delivery check's report; the hand-kept table is removed; a new line "In memory first" names the shipped examples beside `built`.
+- 6.7 no file: read `govkit/standards/testing-guide.md` outside "Level"; nothing there says the opposite of the new behaviour (see the note under Findings).
+
+## Proof observed
+- `node govkit/bin/text-limits.mjs`: exit 0, every entry at its limit (for example `file standards/testing.md: 7711 bytes, limit 7711`, `file records/plan-ledger.md: 19119 bytes, limit 19119`).
+- `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems", exit 0.
+- `node --test tests/govkit/text-limits.test.mjs tests/govkit/records.test.mjs tests/govkit/deliver.test.mjs`: 57 tests, 57 pass, 0 fail, 60 s.
+- Run once, after the last edit to a file the proof covers (the kit text, the limits list and the two test files); the documents written afterwards are read by none of the three commands.
+
+passed
+
+## Differs from the task
+- 6.2: only one line is raised, not five. The printed cards `plan-review check`, `review` and `challenge` do not print the template's instructions, so their sizes are unchanged (6946, 8180, 8716) and their lines are untouched; `card delivery-review whole` got smaller (7868 to 7850, the removed "When: beyond") and is lowered. The template's file grows by 86 B, not the "about 60" of the proof: the two added sentences are 45 and 52 B with their spaces and line marks, less the removed line.
+- 6.1d: the proof's wording for the testing guide's "Level" instruction would have made the file 2,929 B against its limit of 2,922, and the task allows no raise of that line. Written instead as "<Set in `check.level`. Above Start: the owner's decision that set it, with the change and the measurement it rests on.>": the same point, 2,919 B.
+- 6.1: the standard ends 178 B smaller, against the proof's "about -150".
+- 6.5: `govkit/needs.md` had no list of checks not built, so the section is new. In `AGENTS.md` the three settings are named under "Project settings", where `govkit.yaml` is described, and the examples folder under "What is where".
+- 6.6: the "Limits list" no longer names the three files with their times alone; those figures came from the removed table. It says that no file is allowed over and that the delivery check reports the files over.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Regenerate `govkit/docs/what-every-record-asks.md` from the templates · why: it is generated from `govkit/records/` and now differs from the plan-ledger template: it still says the question on tests and documents is due only beyond the simple path, and lacks the two new sentences · seen: `govkit/docs/what-every-record-asks.md`, lines 453 to 455 and 570 to 574 · for: records
+- Bring the testing-guide template's opening comment and its "Limits check" line up to date · why: the comment still names the old kit's rule `verification.testing-standard`, and "Limits check" asks for a check against the merge base, while the delivery check now reports files over the limit itself · seen: `govkit/standards/testing-guide.md`, line 1 and the section "Growing" · for: review
+
+## Findings
+- [note] The testing-guide template says nothing opposite to the new behaviour outside "Level"; its "Limits list" and "Limits check" lines describe a hand-kept list that the delivery check's report now partly replaces, which is offered as a follow-up above · evidence: `govkit/standards/testing-guide.md`, "Every level" and "Growing"
+- [note] `govkit/docs/example-agent-run.md` holds a captured run with the standard's old text ("Hangs and flaky tests", "Cheap checks stay light"); it is a record of a past run and was left as it is · evidence: `govkit/docs/example-agent-run.md`, lines 887 to 891
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 8d40ff2f6
+summary: Task 7 run once on this host: the project check passed (830 tests, 0 failures) in 258.6 s wall time, with per-file times for all 38 test files; the new report lines were produced from that run. No repository file was changed and nothing was committed.
+task: 7
+outcome: done
+worker: tasks-20261209135550 · claude-bridge/claude-haiku-5-5
+
+## Done
+7.1: Ran the project's check once, as govkit.yaml names it, with GOVKIT_TEST_TIMES set to `.govkit/hand/tasks-20261209135550/task7-times.json`. Output in `task7-run.log` in the same folder. Load average 1.86 1.68 2.18 before and 4.89 3.48 2.82 after (the run itself raised it; the rise is not separated from other load). The run was not repeated. The times file holds all 38 `tests/govkit/*.test.mjs` files, sorted below. Note the run used the working tree, which holds uncommitted edits to `tests/govkit/deliver.test.mjs` and `tests/govkit/records.test.mjs`.
+
+7.2: Applied the task 1 functions (`govkit/bin/lib/test-times.mjs`: readTimes, figureOf, filesOver, checkLines, totalsLine, costLines, slowLine, oldSummary, recommendMove) to that file, with limit 60 s, figure 180 s at growing, no baseline, and the change's added files (complete-times, deliver-times, examples, test-times) and changed files (integrate, release, deliver, records). The script is `task7-lines.mjs` in the same folder; nothing in the repository was edited.
+
+The lines the new check would print (no baseline, so no before/now or net figures):
+- Time: 258.6 s in the run, against 180 s at growing; 830 tests
+- Test files over 60 s: tests/govkit/action-corrections.test.mjs 64.6 s (old); tests/govkit/complete-clones-and-checks.test.mjs 63.2 s (old); tests/govkit/complete-merge.test.mjs 110.2 s (old); tests/govkit/deliver.test.mjs 60.8 s (changed); tests/govkit/hand-packets.test.mjs 68 s (old)
+- 830 tests, no baseline to say how many were added or removed
+- Test files this change touched, before and now: no baseline (no earlier change recorded its times)
+- The moving-up line is not printed: the recommendation needs three recorded totals over 180 s, and none exist.
+
+Per-file times in the run (seconds, tests), sorted:
+110.2 complete-merge (37); 68.0 hand-packets (51); 64.6 action-corrections (36); 63.2 complete-clones-and-checks (17); 60.8 deliver (31); 54.5 hand-rereview (27); 46.0 action-intent (58); 35.4 open (33); 31.5 check-route (24); 30.0 install (20); 26.5 follow-up (24); 25.9 hand-return (28); 21.1 move-from-old-kit (21); 16.7 hand-end (8); 16.0 deliver-times (9); 10.8 record (22); 9.7 complete-times (3); 7.9 integrate (19); 7.0 sweep (3); 6.0 launch (35); 5.5 batch3b (6); 5.4 release (8); 4.8 hold (3); 4.3 usage (8); 3.2 convenience (5); 2.8 built (4); 2.8 launch-contract (7); 2.2 models (16); 2.0 git-store (20); 1.0 migrate (9); 1.0 records (20); 0.4 framework (7); 0.3 examples (1); 0.3 plan (169); 0.2 render (18); 0.1 text-limits (6); 0.0 foot (6); 0.0 test-times (11). Sum of file seconds 748.1 (runs overlap nothing; the runner's own duration was 258.5 s).
+
+## Proof observed
+- Project check (govkit.yaml command, GOVKIT_TEST_TIMES set): passed. 830 tests, 0 failures, 0 cancelled, exit 0.
+- Coverage check: passed. The times file's 38 entries match the 38 `tests/govkit/*.test.mjs` files exactly (none missing, none extra).
+
+## Differs from the task
+No. Two points for the reviewer: the added/changed set is taken from the diff against `main` plus the uncommitted working-tree edits, and the wall time is from the shell (258.6 s), where the runner reported 258.5 s. Node used was v22.23.3, not the Node 20.11 that CI pins, so the reporter's Node 20 compatibility is not verified here.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Offer a follow-up for each old test file over 60 s that this change did not touch, so it is raised once: tests/govkit/action-corrections.test.mjs (64.6 s) · why: over the per-file limit, not touched by this change · seen: task 7 run · for: small-tests-by-default
+- tests/govkit/complete-clones-and-checks.test.mjs (63.2 s) · why: over the per-file limit, not touched by this change · seen: task 7 run · for: small-tests-by-default
+- tests/govkit/complete-merge.test.mjs (110.2 s) · why: over the per-file limit, not touched by this change · seen: task 7 run · for: small-tests-by-default
+- tests/govkit/hand-packets.test.mjs (68.0 s) · why: over the per-file limit, not touched by this change · seen: task 7 run · for: small-tests-by-default
+
+## Findings
+- [open] the test file `tests/govkit/deliver.test.mjs` is changed and took 60.8 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check (`task7-run.log`, `task7-times.json`) · touches: delivery
+- [note] The run used Node v22.23.3; the reporter's Node 20.11 compatibility (CI pin) is not checked by this task · evidence: `.github/workflows/check.yml`; `govkit/examples/test-times.mjs` header
