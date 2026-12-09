@@ -830,3 +830,91 @@ none
 
 ## Findings
 - [note] 6. `kitProofOf` reads every kit text file at the default ref (about 100 file reads) on each call; the ask and the check call it several times per command. Harmless now; cache it if the commands slow down · evidence: `govkit/bin/lib/action.mjs` `kitProofOf`
+
+---
+
+entry: 15
+kind: delivery-review
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: ea830de02
+summary: Task 6 delivered as planned: the ask now shows all kit text, each file and each removed sentence in words with a percent and no bytes, while the check output and the limits keep bytes; proof and project check passed; two notes, no open finding.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 6 · `node --test tests/govkit/text-limits.test.mjs tests/govkit/plan.test.mjs` · exit 0 · 2 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 188 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.977326
+      type: 'test'
+      ...
+    1..188
+    # tests 188
+    # suites 0
+    # pass 188
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1933.928306
+
+## Mechanical check
+- Size: 5 files changed, +48 -23 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 6 (entry 14): No. One detail: the percent shows "new" when a file has no words now, and the quote marks `>` in a file count as words when a file is counted (runs between spaces), but not inside a removed sentence's count.
+- Open or note findings in the evidence: 14.1 [note] 6. `kitProofOf` reads every kit text file at the default ref (about 100 file reads) on each call; the ask and the check call it several times per command. Harmless now; cache it if the commands slow down · evidence: `govkit/bin/lib/action.mjs` `kitProofOf`
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 314.2 s (expected 300 s)
+- Ran long: the project's check took 314.2 s (expected 300 s); it passed, and a follow-up is offered
+- Proof lines: task 6 4ab476aadbd7
+- Checked on: code 9ae557de54bc8965e2389ea69a22b9c7202e512b · default branch bce831416d3042203927445f54023324ed493b47 · project check passed
+flags: differs from the task, task 6
+
+## What was read and what the check flagged?
+Read the packet's mechanical check (task 6 proof exit 0, 188 pass; project check passed at 314.2 s, over the expected 300 s), the changed Meaning (the summary bullet, the Sizes-and-ask row and the "How sizes are worked out" choice), the plan at HEAD (task 6, Tests, Parts affected, Actions that need a yes, How each scenario is shown), evidence entry 14, the diff aa0994ab0..ea830de02 and the changed-file list. I also read `listAt` (git-store.mjs), `squash` and `isKitText` (text-size.mjs), and the callers of `kitProofOf` and `growthShown`.
+The check flagged task 6 as differing from the task: the percent shows "new" for a file with no words, and `>` quote marks count as words in a file's count but not in a removed sentence's count. It also listed the evidence note 14.1, which says `kitProofOf` reads every kit text file on each call, and the project check running long.
+
+## Is each task delivered as planned?
+Tasks 1 to 5: unchanged since entry 10.
+Task 6: delivered as planned.
+- 6.1: `wordsOf` counts runs between whitespace. `proofSizes` adds `wordsBefore`, `wordsAfter` and `wordsChange` per file and on the total, `words` on each removed row, and `kit` when given the optional `allWords`. The bytes fields are unchanged.
+- 6.2: `kitProofOf` runs `listAt(repo, ref, 'govkit')` (a recursive `ls-tree`, full paths), filters it with `isKitText`, sums `wordsOf` and passes the total in.
+- 6.3: `growthShown` shows all kit text, then each file, in words with the change in words and a one-decimal percent (the regex pads whole numbers to ".0"). Each removed sentence is shown with its words, and the block has no bytes. `sizesLine` (the check's output) still shows bytes, as planned. With no `kit`, the block falls back to the named files' total; every caller goes through `kitProofOf`, so it always has one.
+- 6.4 and 6.5: written as planned (see the tests section).
+Proof: `node --test tests/govkit/text-limits.test.mjs tests/govkit/plan.test.mjs`, exit 0, 188 pass, the new case included; the project check passed.
+The flagged difference is small:
+- "new" for a file with no words before: the plan names no percent for a size of 0, so this is a reasonable reading.
+- The `>` asymmetry: the Meaning counts words as runs between spaces, so a file's count includes `>` markers. A removal is counted on the squashed text, which drops them. When a removed span crosses quoted lines in a template, the planned-after word count is slightly too high (one word per `>` line). This is a note, not a defect against the Meaning.
+
+## Did anything unplanned change?
+Since entry 10, only the five files that task 6 names changed (the mechanical check reports none unnamed), besides the plan and ledger records. Each change stays inside task 6.
+`tests/govkit/complete-merge.test.mjs` (no task) is unchanged since entry 10.
+Scope against the item:
+1. The item asks that the ask show the total growth, the files with their sizes, and what was removed. It does not name a unit, so words with a percent satisfy it, and the changed Meaning records the owner's choice of words. Nothing listed as not included was built.
+2. Task 6 touches only parts already listed (text-size.mjs, plan.mjs, action.mjs, tests/govkit/), and the item calls for it through the ask scenario.
+3. Every changed file is in Parts affected. The ratings are unchanged: this is display code in existing functions with in-memory tests. The limits and the completion size check stay in bytes, so the requirement "Growth needs the owner's yes" (old and new size) is untouched. No other requirement is made untrue.
+
+## Was every action taken covered by an approval?
+Compared: entry 14's "Actions that needed a yes" (none), task 6's "Actions: none", and the plan's "Actions that need a yes" (none). No owner yes was needed. None taken.
+
+## Were the planned tests and documents made?
+Tests: the Tests line for the ask (words and percent, all kit text and each file, words removed) is in `tests/govkit/plan.test.mjs`. It asserts the exact lines (−1.0% for all kit text, −18.2% for the file, 5 words removed) and that "bytes" appears nowhere.
+The new case in `tests/govkit/text-limits.test.mjs` covers words per file, per removal, the whole of kit text, no `kit` without `allWords`, and quote marks in a removal. The existing proof-sizes test still checks its bytes fields. All ran in task 6's proof and in the project check.
+Documents: unchanged since entry 10. Task 6 planned none, and words-not-bytes is visible to the owner only in the ask.
+
+## Is each scenario shown by evidence?
+Unchanged since entry 10, except the scenario "The owner is asked" (confirmed by the owner). It is shown by the plan.test.mjs growth-block case, which runs `planShown` and `reviewedShown` and gives all kit text and each file in words and percent, before and planned after, with the removed sentence and its words. The requirement's "sizes" is met in words.
+To check: on the ask for this or any plan that edits kit text, look under "What this does to the size of kit text". You should see "All kit text: N words now, M words planned (±k words, ±x.x%)", one such line per file, and "Removed to pay for it" with each sentence's words, and no bytes anywhere.
+
+## What could be improved
+- Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high · why: the two counts disagree by one word per quoted line removed · seen: text-size.mjs `proofSizes` counts removals on `squash(cut).text` but files with `wordsOf(raw)` · for: kit-text
+
+## Findings
+- [note] A removed span's words are counted without `>` quote markers, while a file's words include them, so a removal across quoted template lines leaves the planned-after count slightly too high (one word per such line) · evidence: `govkit/bin/lib/text-size.mjs` `proofSizes`, the `remove` branch vs `wordsBefore`
+- [note] The growth block's fallback with no `kit` (the total of the named files) is reached by no caller, since every caller goes through `kitProofOf`, which always passes all kit text · evidence: `govkit/bin/lib/plan.mjs` `growthShown`; `govkit/bin/lib/action.mjs` `kitProofOf`
