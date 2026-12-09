@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: dropped
+- note: dropped: No the requirement is that when I flag something it is marked as coming from me. That in itself indicates importance
