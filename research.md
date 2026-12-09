@@ -5704,3 +5704,477 @@ none needed: the repository answers the question.
 
 ## Supersedes
 none
+
+---
+
+entry: 81
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: Which repository surfaces relate to the kit's own test suite, its run time and the checks that run it?
+concerns: test-budget
+status: open
+
+## Question
+Which repository surfaces relate to the time and size of the kit's own tests: the test files under `tests/govkit/` (count, cases, size, and run time of each file), the check in `govkit.yaml` and its time limit, the everyday run and its 180 s target, `.github/workflows/check.yml`, the delivery check's proofs and the project's check at completion and in done-in-place, the testing standard, any requirement that governs test lanes or time limits, and the follow-ups that report long runs or tests that pin wording?
+
+Decision it serves: what the item covers (which lanes, which limits, which places run which tests), and which requirements it adds or changes.
+
+## Where to look
+The repository: `tests/govkit/`, `govkit.yaml`, `.github/workflows/check.yml`, `govkit/bin/` (deliver-check, completion, done in place, release), `govkit/standards/testing.md`, `capabilities/`, `govkit/PLAN.md`. The project's evidence: the timings recorded in commit trailers and records ("ran long" follow-ups, 357–512 s checks), and `bin/govkit follow-up list` for test-related follow-ups. Time each test file once with `node --test <file>` (no reruns), and report the slowest twenty with their times.
+
+## Budget and stop
+Stop when every surface is listed with what it shows, and every test file has a measured time. One full timed pass of the suite at most; no single command over 10 minutes.
+
+## Handed to
+A research worker: fact-finding across the suite, which this session should not read itself.
+
+---
+
+entry: 82
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: Which tests pin wording or duplicate other tests, and what share of the time and cases do they take?
+concerns: test-budget
+status: open
+
+## Question
+Which tests in `tests/govkit/` assert the exact wording of cards, rules, templates, standards or printed messages (rather than behaviour), which cases repeat what another case already proves, and which start real processes, git repositories or worktrees where a smaller setup would prove the same? For each group: the files and case counts, and their share of the suite's time.
+
+Decision it serves: how much time the item can win by removing or shrinking tests rather than only splitting lanes, and the rule for which tests a change may add.
+
+## Where to look
+The repository only: `tests/govkit/*.test.mjs` and their helpers; the follow-ups that name pinned prose (for example "Case tests pin prose headings of rules"). Sample enough files to give shares; list the ten largest offenders by time.
+
+## Budget and stop
+Stop when each group has an estimated share of cases and time, with named examples. Do not remove or edit any test.
+
+## Handed to
+A research worker: fact-finding across the suite, which this session should not read itself.
+
+---
+
+entry: 83
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: What is the established practice for keeping a test suite's run time within a budget, with a fast everyday lane and a fuller lane before merging?
+concerns: test-budget
+status: open
+
+## Question
+What do established projects and current guidance do to keep a suite within a time budget: lanes (fast everyday, full before merge, slow or live on demand), per-file or per-test time budgets that fail or warn, choosing which tests run from what changed, limits on new tests, and rules against tests that pin wording? Which of these fit Node's built-in test runner (`node --test`) without new dependencies?
+
+Decision it serves: the options the owner is shown for how the lanes and budgets work.
+
+## Where to look
+Outside sources, a short look (the ratings are middle): Node.js test runner documentation (current), and two or three primary sources on test lanes and time budgets (for example Google's test size guidance, large-project CI practice). Record each with its locator and date.
+
+## Budget and stop
+A short look: stop when three to five options are named with their sources and how each fits `node --test`. About 30 minutes.
+
+## Handed to
+A research worker: fact-finding across the suite, which this session should not read itself.
+
+---
+
+entry: 84
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: How much of the kit's test time follows from how its code is built, and which seams would let most tests run in memory?
+concerns: test-budget
+status: open
+
+## Question
+How far does the test suite's size and slowness follow from how the kit's code is built? For the largest code files (`govkit/bin/lib/action.mjs`, `hand.mjs`, `plan.mjs`, `record-cmd.mjs`, `complete.mjs`) and their test files: how are decisions mixed with file and git work, which functions could be plain (input in, answer out) with file and git work at the edges, and for the six slowest test files, what share of their cases test a decision that a plain function could answer in memory versus behaviour that truly needs a real git repository (merges, branches, worktrees, clones)? Also: would building each costly setup once and copying it per test (a snapshot) be faithful and how much would it save, measured on one file?
+
+Decision it serves: what the first item (suite back in its limits) and the third (code reworked for in-memory tests) cover, what each can win, and in which order.
+
+## Where to look
+The repository: the files named, `tests/govkit/fixtures.mjs` and the other helpers, the earlier report on test-budget (cite it, do not redo its timings). Measure one snapshot trial on one slow file in a scratch copy, once; change nothing in the repository.
+
+## Budget and stop
+Stop when each large file has its mix described with line references, the six slow files have an estimated in-memory share, and one snapshot measurement is made. About 40 minutes.
+
+## Handed to
+A research worker: reading code and outside sources that this session should not read itself.
+
+---
+
+entry: 85
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: What are the established practices for code structure that keeps tests small, and how do they compare with the kit's testing standard and guide?
+concerns: test-budget
+status: open
+
+## Question
+What does established practice say about code structure that keeps tests small and fast (for example: functional core and imperative shell, ports and adapters, dependency injection of the file system and processes, test sizes, the test pyramid or trophy, fakes over mocks), and what evidence supports it (studies, large-project experience)? Then compare, point by point, with what `govkit/standards/testing.md` and `tests/TESTING.md` already say: what is already there, what is there but not enforced, and what is missing (in particular any rule on code structure).
+
+Decision it serves: whether the guardrail item adds new rules or only enforces existing ones, and the smallest set of rules it needs.
+
+## Where to look
+Outside sources, a fuller look (the owner asked for the evidence behind it): primary sources with locators and dates (e.g. Gary Bernhardt "Boundaries", Cockburn on hexagonal architecture, Software Engineering at Google ch. 11–14 on test sizes and test doubles, Fowler on test pyramid and test doubles, any empirical studies on test speed, flakiness and maintainability). The repository: the two testing texts and `legacy/` for any code-structure rule the old kit had.
+
+## Budget and stop
+Stop when four to six practices are each named with their evidence and sources, and every paragraph of the standard is placed as present, unenforced or missing. About 40 minutes.
+
+## Handed to
+A research worker: reading code and outside sources that this session should not read itself.
+
+---
+
+entry: 86
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: How do agent toolkits and coding-agent projects get agents to keep to code-structure and testing rules, with the fewest rules?
+concerns: test-budget
+status: open
+
+## Question
+How do current agent toolkits and coding-agent setups (for example Anthropic's and OpenAI's guidance on agent instructions, Claude Code memory files and hooks, AGENTS.md conventions, Aider and Cursor rules, published experience from teams running coding agents) get agents to actually follow code-structure and testing rules? What works and what does not: short rules files versus long ones, rules checked by a command or hook versus prose, examples and templates agents copy, linters and architecture checks (for example dependency rules, file-size or function-size limits, test-time checks), review by a second agent? What evidence is there for each?
+
+Decision it serves: the form of the guardrails (what is a command or check, what is a short rule, what is a helper or example), keeping the rule set the smallest that works.
+
+## Where to look
+Outside sources, a fuller look: vendor documentation and engineering posts (Anthropic, OpenAI, GitHub, Cursor, Aider), and any study or benchmark on instruction-following with long versus short rule files, with locators and dates. The repository: how this kit already turns rules into checks (the kit-text proof rule in `govkit.yaml`, `govkit/docs/placement.md`), as one short note.
+
+## Budget and stop
+Stop when the main approaches are named with the evidence for each and a recommendation on which fit the kit. About 40 minutes.
+
+## Handed to
+A research worker: reading code and outside sources that this session should not read itself.
+
+---
+
+entry: 87
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: The suite is 32 test files and 750 cases; run one file at a time they sum to 805 s, with nine files over 39 s. Most of the time is many small git setups, not a few big tests. About half the time sits in cases that mostly assert printed text, and few of those read kit text files. Standard practice is size lanes, a per-file budget and name or file selection, and most of it fits `node --test` on Node 22.
+concerns: test-budget
+answers: 1, 2, 3
+outcome: answered
+
+## Answer
+
+**Question 1: the surfaces and the measured times.**
+
+Observed:
+- `tests/govkit/` holds 32 `*.test.mjs` files (12,125 lines with 5 helper files), 750 cases by the runner's own count (my parse found 637 named top-level cases; `describe` blocks hold the rest). I timed each file once, alone, with `node --test <file>`. All passed. Sum of the 32 file times: 804.8 s; sum of case durations: 794.6 s.
+- The slowest twenty files, seconds, cases passing:
+  1. `complete-merge` 110.5 (35)
+  2. `hand-packets` 87.3 (46)
+  3. `deliver` 80.8 (31)
+  4. `hand-rereview` 71.7 (27)
+  5. `action-corrections` 71.4 (36)
+  6. `complete-clones-and-checks` 61.4 (17)
+  7. `action-intent` 55.7 (58)
+  8. `open` 44.8 (33)
+  9. `hand-return` 39.1 (26)
+  10. `check-route` 31.1 (24)
+  11. `install` 26.5 (20)
+  12. `follow-up` 25.6 (24)
+  13. `move-from-old-kit` 19.3 (21)
+  14. `hand-end` 18.0 (8)
+  15. `record` 10.2 (22)
+  16. `integrate` 7.8 (18)
+  17. `sweep` 7.0 (3)
+  18. `launch` 5.6 (35)
+  19. `batch3b` 4.8 (6)
+  20. `release` 4.6 (7)
+  The other twelve take 3.8 s or less each (`plan` 169 cases in 0.5 s, `render` 18 in 0.4 s, `foot`, `framework`, `records`, `migrate`, `models`, `git-store`, `launch-contract`, `convenience`, `usage`, `hold`).
+- Nine files are over 39 s alone; `complete-merge` (110 s), `hand-packets` (87 s), `deliver` (81 s), `hand-rereview` (72 s), `action-corrections` (71 s) and `complete-clones-and-checks` (61 s) are over the guide's 60 s per-file budget. `tests/TESTING.md` says "no file is over 60 s alone" and lists the five longest on 2026-12-07 as 46, 45, 43, 42 and 32 s, so each of those is now 1.7 to 2.4 times as long, or my run was slower (see limits). The five files with the same names, in that list, are `deliver`, `complete-merge`, `hand-packets`, `complete-clones-and-checks`, `hand-rereview`.
+- The 8 files over 40 s sum to 562 s of the 805 s (70%). The 32 files' time is concentrated: 285 cases over 1 s take 704 s (89%); 320 cases under 200 ms take 9 s together.
+- The slowest single cases (s): `install` "update and version" 16.1 (a `describe` of several cases); `complete-merge` "merge-conflict, check-failed and change-failed refuse and change nothing" 11.6; `deliver` "a proof or the check that runs past the expected time passes… a run at the ceiling is a hang" 8.8 (real `sleep 1.5` and `sleep 5` with timeouts of 1 and 2 s); `complete-clones-and-checks` "local and remote default diverged" 7.0; `move-from-old-kit` "at scale…" 6.9; `hand-rereview` "route starts the delivery review…" 6.7.
+- Configuration: `govkit.yaml` check is `node --test "tests/govkit/*.test.mjs"`, `timeout: 300` (expected seconds), `exclusive: host`; `ceiling` is not set, so the code default holds: 4 × timeout = 1200 s (`govkit/bin/lib/config.mjs:98`). A run over `timeout` passes and is only reported (`govkit/bin/lib/deliver.mjs:195`, `capabilities/review.md` scenario "a proof or the project's check runs past its expected time"). `tests/TESTING.md` states a different number: the everyday run's budget and target are 180 s, stopped at four times (720 s); the check's 300 s in `govkit.yaml` does not match it.
+- The project's check is run once for each state of the code by `govkit deliver-check` at the start of the delivery review, and reused while the code is unchanged (`govkit/standards/testing.md`; `capabilities/review.md` "The project's check runs once"). Completion reruns it on the merge when main has moved; done in place also runs it, and a follow-up reports that it is thrown away when main moves.  `govkit/bin/lib/complete.mjs:519` runs a command at a 600 s kill limit.
+- CI: `.github/workflows/check.yml` runs on push to `main` only, `ubuntu-latest`, Node 20.11 (the guide's target is Node 22; this host runs 22.23.3), `timeout-minutes: 15`, and runs the command from `govkit.yaml` by reading it with a regular expression. It sets no lane and no time budget besides the 15 minutes.
+- The project's own evidence: follow-ups report check runs of 512.3 s (plan move-helper-small-faults), 427.2 s (card-lines-kept), 357.7 s (simple-work-approved-by-its-item) and 302.2 s (general-hand-over), all against "expected 300 s"; a task proof of 125.4 s against 120 s; a proof that ran `tests/govkit/*.test.mjs` for 264.5 s against 120 s; and an earlier everyday run of 223.1 s and 232.2 s against 180 s (both `done`). An open follow-up says the proof of a task is not run on its own when the check already runs the same files, and that 300 s is within ten seconds of what the suite takes. An open follow-up says the delivery-review start runs everything in one command for up to half an hour.
+- Neither I nor the repository holds a single timed run of the whole glob. The run is not the file sum: Node runs several files at once (4 cores here), so the whole-suite time is below 805 s; the logged 357–512 s runs show it. I did not repeat a full glob run (one timed pass was the limit and I used it on the files).
+
+Inferred:
+- The cost is many tests that each build a scratch git repository and run the kit's commands through it, not a few giant ones. Building one approved-intent setup (`approveIntent`) takes 0.5 s; an empty scratch repo 0.03 s; with seed 0.07 s; `openChange` 0.12 s. A case of 3–16 s therefore does about 6–30 such steps, many commits, and in some files real timers.
+- Gains are in a small number of files: the six files over the 60 s budget sum to 483 s (60% of 805 s).
+
+Confidence: the file and case times are measured once. The host's load average was 2–2.7 over the preceding 15 minutes (other sessions share the machine), so the absolute times are noisy; the ranking is stable against the 2026-12-07 list in `tests/TESTING.md`.
+
+**Question 2: wording pins, duplicates and heavy setups.** This is an estimate from a script that parsed each case for the kind of assertion it makes and the setup it uses, plus reading about thirty cases and the follow-ups. The script matched 637 of the cases to their times (720 s of the 795 s). Read the shares as bands, not exact figures.
+
+- **Text assertions (tests asserting printed or recorded text).** 477 of 637 cases (75%, 632 s, 88% of matched time) contain at least one match, includes or exact-string assertion. 267 cases (42%, 376 s, 52%) have more than 60% of their assertions of that kind. The majority of these assert the text a command prints, or a section heading of a record or of the card the command prints, for example `action-intent.test.mjs:50–56` (headings of the planning start: "## The owner's request", "## Capabilities", "## Wanted items", "## Open follow-ups", "## Research entries", "## Open plans", "## Drafting"), `action-corrections.test.mjs:476–503, 595–603` ("### How it will be built", "### Actions that need your yes", "### Your choice", "### What the review found") and `action-intent.test.mjs:163–206` (the whole record foot). `hand-rereview.test.mjs` and `check-route.test.mjs` are mostly of this kind (14 and 10 prose matches). These are pins on output wording, which the testing standard allows "only for stable machine-consumed contracts".
+- **Tests that read the kit's own text files.** Few: `plan.test.mjs:9` reads a record template and `render.test.mjs` reads cards (3 reads); the two together take under 1 s (169 and 18 cases in 0.5 s and 0.4 s). So the pins that read cards are cheap. The cost is in the pins inside slow cases. The open follow-up "Case tests pin prose headings of rules" (levels, 20261207) and the done one about two `hand-rereview` cases asserting "Not included here" are the same family: the pinned text is a heading in a rule or card the case prints.
+- **Duplicate proof.** The same setup, a plan taken through intent approval, open, review and delivery, is rebuilt in many files: `openChange|approveIntent|draftChecked|reviewed|toMeaning` appear 27 times in `action-corrections`, 28 in `action-intent`, 37 in `open`, 22 in `complete-merge`, 17 in `check-route`, 16 in `complete-clones-and-checks`. Whether the case on top of a setup proves something no other case proves I could judge only for a few. Named candidates for overlap, from names alone and not verified by reading: the 17 cases of `complete-clones-and-checks` repeat the clone, remote and diverged-default setup that `complete-merge` also builds; `hand-rereview` ("re-review: a changed Meaning…", "a second delivery review gets the earlier findings…") and `hand-packets` both build full packets; `action-corrections` "rounds since the owner" (5.1 s) and `check-route` both exercise the two-round rule. The open follow-up "Each task's proof covers only its own files… pins in files no task names (`complete-merge`, `complete-clones-and-checks`)" says these pins are shared by changes to behaviour. I found no repeated case that I can call exact duplicate. Estimated share: not measured; I'd expect 10–20% of the time to be removable overlap, from the sample, with low confidence.
+- **Real processes.** 27 cases (35 s, 5%) start a real process (`spawnSync`, `execFileSync` of other than `git`, or `KIT` through `node`): `convenience` (11 spawns in 5 cases), `move-from-old-kit` (8), `action-intent` (5), `deliver` (5), `install`, `follow-up`, `sweep`, `release`, `git-store`. These are cheap against the whole.
+- **Git repositories and worktrees.** 420 cases (66% of cases, 700 s, 97% of matched time) create a temp repository, worktree or a bare origin. By file, git-related counts are highest in `move-from-old-kit` (87), `open` (80), `action-intent` (46), `complete-clones-and-checks` (45), `install` (43), `deliver` (39), `complete-merge` (38). This is the main cost. A cheaper setup is possible only where the case does not test repository shape: `tests/TESTING.md` and the testing standard already say a temporary repository is kept "only when the behaviour depends on repository shape or lifecycle". Cases of `complete-merge`, `deliver`, `hand-packets` that test only a refusal or a printed message and still build a worktree are the candidates. Cases that clone and merge are the intended large setups.
+- **Real sleeps.** `deliver.test.mjs` uses `sleep 1.5`, `sleep 5` and holds a lock with real timers at lines 43–47, 89, 325–354: about 12 s of waiting. Google's book names sleeps as the main avoidable slowness.
+- **Ten largest by time (the case, its share of 795 s):** `install` "update and version" 16.1 s (2.0%); `complete-merge` "merge-conflict, check-failed and change-failed refuse…" 11.6 s (1.5%); `deliver` "ran past the expected time… ceiling is a hang" 8.8 s (1.1%); `complete-clones-and-checks` "diverged default" 7.0 s; `move-from-old-kit` "at scale, paths into the old folders" 6.9 s; `hand-rereview` "route starts the delivery review…" 6.7 s; `complete-clones-and-checks` "a change that edits the publication policy" 6.5 s; `install` "the visible notice, the commit hooks line…" 5.8 s; `deliver` "a delivery check that ran long offers one follow-up…" 5.5 s; `hand-rereview` "re-review: a changed Meaning…" 5.3 s. Together 80 s (10%). By file, the offenders are the six over 60 s above. I have not read every one of these to say whether the pinned text or the setup dominates.
+- Time that could be won by removing or shrinking cases alone, as an estimate: the cases mostly of text assertions are 52% of the time, but a case is not removable because its assertions are text; most also prove a behaviour (a refusal, a record written). What can be won by removing the text pins in them is, I think, small in seconds (the assertions are cheap) and large only if a case is deleted with its setup. Splitting lanes and cutting setups win more per change than deleting assertions.
+
+**Question 3: established practice (see External sources).** Options: (a) size lanes with a per-size time limit, (b) a fast everyday lane and a fuller lane before merging, with the slow lane run apart, (c) a per-file time budget that warns first and fails at a ceiling, (d) selection of tests by what changed, (e) a rule against change-detector tests and a limit on adding tests, (f) sharding. Fit with `node --test` on Node 22 is given with each source.
+
+## Repository surfaces
+
+- `tests/govkit/*.test.mjs` (32 files) and helpers `fixtures.mjs`, `action-shared.mjs`, `complete-shared.mjs`, `hand-shared.mjs`, `flow.mjs`: exists. The suite; times above.
+- `tests/TESTING.md`: exists. The project's testing guide: level Growing (owner, 2026-12-06), sizes, lanes (everyday = `tests/govkit/`; slow = scratch trial), per-file 60 s, everyday run 180 s, run once per change, quarantine, "when two runs in a row are over 180 s a follow-up is offered", cost review of any new test file over 20 s alone, "Tests by changed path: not yet proven". Its numbers differ from `govkit.yaml` and from the measured times.
+- `govkit/standards/testing.md`: exists. The standard: who runs what, tests earn their cost, large and long tests in the slow lane, "Text assertions: exact-text assertions are tests only for stable machine-consumed contracts", fixtures and cleanup rules, Start/Growing/Large levels, and "only the owner decides … to allow a test over its time budget, to raise a limit, to move tests between lanes".
+- `govkit.yaml`: exists. The check command, `timeout: 300`, `exclusive: host`; no `ceiling`; no lane.
+- `govkit/bin/lib/config.mjs` (check parsing, default ceiling 4 × timeout), `govkit/bin/lib/deliver.mjs` (runs proofs and the check, records time, long runs, ceiling hang), `govkit/bin/lib/check-lock.mjs` (one check at a time), `govkit/bin/lib/complete.mjs` (check at the merge, 600 s kill at line 519), `govkit/bin/lib/integrate.mjs`: exist. The mechanisms that run and time the check.
+- `.github/workflows/check.yml`: exists. CI on push to main, Node 20.11, 15 min.
+- `capabilities/review.md` (scenarios: mechanical check, past expected time, one check at a time, project's check runs once), `capabilities/completion.md` (merge only if the project's check has passed on the merged code), `capabilities/proportion.md` (done in place and the check): exist. No requirement names test lanes, a time limit or a count of tests; a grep of `capabilities/` for lane, time limit, budget and everyday found none. The time limit and lanes are in the guide and the standard only.
+- `tests/scratch-trial/`: exists. The slow lane (README, seed, task example), not in the everyday run. `govkit/audit/four-ways-trial.md` is the other slow-lane trial.
+- `govkit/PLAN.md`, `govkit/docs/completion.md:256` ("project's everyday tests only, and short"): exist, background only.
+- Follow-ups (`bin/govkit follow-up list`): exist. Long runs: `the-project-s-check-ran-long-in-plan-*` (357.7, 302.2, 427.2, 512.3 s), `proof-node-test-tests-govkit-action-corr-…` (125.4 s), `proof-node-test-tests-govkit-test-mjs-of-…` (264.5 s), `the-everyday-test-run-*` (done). Slow lanes: `the-testing-standard-says-agents-never-r-…` (standard, guide and live-check standard disagree on who runs a slow-lane trial), `a-project-s-slow-lane-runs-apart-from-th-…` (slow lane on the home laptop through remote-test). Done in place and the check: `when-main-moves-while-the-project-s-chec-…` and `at-a-delivery-a-task-s-proof-is-not-run-on-…` (proofs repeat what the check runs; 300 s is ten seconds from the suite's time), `the-start-of-a-delivery-review-runs-ever-…`. Pinned prose: `case-tests-pin-prose-headings-of-rules-t-…` (open), `the-two-hand-rereview-test-mjs-cases-abo-…` (done), `the-planning-only-test-every-field-line-…` (a test whose half proves nothing), `the-planner-is-shown-for-each-file-a-tas-…` (the test files that pin a file), `each-task-s-proof-covers-only-its-own-fi-…`.
+- Open plans for this: none found under `plans/` with a test-budget name besides this change.
+
+## External sources
+
+Read on 2026-12-09.
+1. Node.js test runner documentation, `https://nodejs.org/api/test.html` (page shows v26.14.0; this host runs 22.23.3, CI 20.11). Shows: `--test-name-pattern` and `--test-skip-pattern` (regular expressions, repeatable; they do not change which files run); `run()` option `shard {index, total}` splitting test files; `timeout` option (default Infinity, inherited by subtests); `--test-concurrency` (child processes at a time, one per file); `skip`, `todo`; `--watch` (stable in v26.14); test tags and `--experimental-test-tag-filter` (added v26.2.0, "early development", so not on Node 22); `--test-randomize`, `forbidOnly`. I did not read `cli.html` and did not verify the `--test-timeout` or `--test-shard` flag spellings on Node 22; check with `node --help` before planning on them.
+2. Google Testing Blog, "Test Sizes" (13 Dec 2010), `https://testing.googleblog.com/2010/12/test-sizes.html`. Sizes small, medium, large by what a test may do, with a time limit per size; a comment in the page names the 60 s limit for small tests. The post itself I read only by search; the comments confirm the limit.
+3. Software Engineering at Google, ch. 11 "Testing Overview", `https://abseil.io/resources/swe-book/html/ch11.html` (book 2020, page read 2026-12-09). Size is defined by resources (processes, memory, time), not lines; small tests run in one process, may not sleep or do I/O; "teams at Google will frequently isolate their large tests … running them only during the build and release process"; sizes are enforced by tooling; suites "slow … swamped by a large number of individually slow test cases"; sleeps add minutes; "set appropriate performance goals and refactor slow or marginal tests"; brittle tests over-specify outcomes; the suggested 80/15/5 mix.
+4. Bazel default timeouts per size class (small 60 s, medium 300 s, large 900 s, enormous 3600 s): second-hand, from the summary of `arlabs.tech` "Test budgets for AI coding agents" (search result, not fetched in full). Treat as unverified until Bazel's own `test-encyclopedia` is read.
+5. Google Testing Blog, "Testing on the Toilet: Change-Detector Tests Considered Harmful" (27 Jan 2015), `https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html`, and "Prefer Narrow Assertions in Unit Tests" (4 Apr 2024). Tests that restate the code's exact output fail on refactoring and prove little. Seen as search results only, not read in full; a 2018 reply by the author says testing an error message is right when the message is a contract for its audience.
+6. Martin Fowler's site, Paul Hammant, "The Rise of Test Impact Analysis" (22 Aug 2017), `https://www.martinfowler.com/articles/rise-test-impact-analysis.html`; Yang et al., "Revisiting Test Impact Analysis in Continuous Testing" (TSE 2021), `https://jinqiuyang.github.io/papers/testImpactAnalysisTSE2021.pdf`. Selecting tests from a map of which files each test uses; the study found that around 50% or more of the tests are still selected for small daily changes. Search snippets only.
+
+Options and how each fits `node --test` on Node 22 with no new dependency:
+- **A. Lanes by directory or file name** (everyday, full-before-merge, slow on demand; sources 2, 3). Fits: a glob per lane (`node --test "tests/fast/*.test.mjs"`), one command per lane in `govkit.yaml` or a script. Tags would do it by label but need Node 26.2; not available here.
+- **B. A per-file budget that warns, and fails at a ceiling** (3; this repo's guide already has 60 s and 4×). Fits only by hand: `node --test` has no budget and passes slow files; a small script can read each file's duration from the runner's output (`duration_ms` in TAP, which I used) and warn over a limit and fail at a ceiling. Per-test `timeout` option catches a hang, not slowness.
+- **C. Selection by what changed** (6). Fits partly: a script maps changed paths to test files and passes them to `node --test`; `--test-name-pattern` only selects within the files that run. The guide already says this is not relied on until real changes show it runs a test for every changed path; study 6 suggests selection saves little (half of tests still run) without a dependency map.
+- **D. A rule against change-detector and prose-pinning tests, and a limit on new tests or on a file's added time** (3, 5; testing standard "Text assertions", guide "cost review: a new file over 20 s alone is named"). Fits: it is a review rule with a script check at most (count of `match(/…/)` against kit text, new file time from the same duration parse).
+- **E. Sharding or more concurrency** (1). `run({shard})` and `--test-concurrency` fit, but the host has 4 cores and shares them between sessions, so it gains little here; it suits CI.
+
+## What this changes
+
+- The item's reach is the six files over the guide's own 60 s limit and their shared setups; the guide's numbers (180 s target, 60 s per file) disagree with `govkit.yaml` (300 s) and with the measured times, so the item must first decide which numbers are true, and who may change them (the standard says only the owner may raise a limit or move tests between lanes).
+- No requirement in `capabilities/` governs lanes or time limits; they live in `tests/TESTING.md` and the standard. If the item adds a lane, a budget or a limit on new tests as a requirement, it adds a requirement (for example under `capabilities/review.md` next to "past its expected time"); if it only edits the guide and `govkit.yaml`, it adds none.
+- Lanes alone do not cut the time unless some of the 805 s moves out of the everyday run. A split by size would move cases that do real clones or timers, and the standard already puts "long tests" in the slow lane, where agents never run them.
+- Removing wording pins in themselves saves little time (their assertions are cheap); the saving comes from cases whose only purpose is a text check but that build a full setup, and from shared setups. A rule for new tests should be about setup cost and about what is pinned, not about case count.
+- CI uses Node 20.11 while the guide targets Node 22; features in option A to E must be checked on both.
+
+## Not checked
+
+- Time of one full glob run and its split across 4 cores; the 357–512 s logged runs are from follow-ups, not reproduced. Reason: one timed pass allowed, spent on per-file times.
+- Whether the slower numbers against the 2026-12-07 guide come from load (the load average was 2–2.7 during the run) or from growth; not rerun, by rule.
+- Which cases are exact duplicates: I read about thirty cases and the names of the rest, not all 750. The shares for text assertions, git setups and processes come from a script's pattern counts, not from reading each case.
+- Commit trailers: I did not scan the history for per-change check times beyond the follow-ups, which carry them.
+- `cli.html` of Node, Node 22's flag spellings, Bazel's own documentation, the full text of sources 2, 5 and 6, and the scratch trial's cost.
+- No test was changed or removed; nothing was committed.
+
+## Supersedes
+
+none
+
+---
+
+entry: 88
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: none needed
+base: f6d63824d
+summary: About half of the six slowest files' cases (roughly 105 of 188) test a decision that a plain function could answer, and about 37% need a real repository. A one-helper snapshot cut one file from 89.7 s to 66.3 s (26%). The testing standard has no rule on code structure, and the established practice for one is functional core, imperative shell, with fakes at the edges and size lanes. For agents, the evidence favours a short rule file plus checks that a command runs.
+concerns: test-budget
+answers: 4, 5, 6
+outcome: answered
+
+## Answer
+
+### Question 1: how far the suite follows from how the code is built
+
+Observed (repository, this run):
+- `plan.mjs` (1032 lines) imports nothing but `paths.mjs` and `profiles.mjs`: no file or git call (`govkit/bin/lib/plan.mjs:3-4`). Its parser and checks are plain: `parsePlan` 643, `checkPlan` 706, `follows` 618, `checkItem` 314, `planShown` 876. Its test file `plan.test.mjs` runs 169 cases in 0.5 s (earlier report), about 340 cases a second. The git-built files run about 1 case a second (`hand-packets` 46 cases in 87 s). Where a decision is a plain function, the suite is already cheap.
+- The other four large files mix decision and file or git work in the same function. Counts are lines that match a file or git call, out of the range's lines:
+  - `action.mjs` (1812 lines, 79 I/O lines): `routeRun` 870-1420 is one 551-line function with 31 I/O lines. `startRun` 432-611 has 23 of 180. `draftPlanRun` 1637-1812 has 27 of 176. Smaller decisions take `repo` and read git themselves: `reviewedPlan` 122, `itemsMoved` 135, `recheckDue` 155, `approvalsAt` 175 (reads a ledger at a ref, then parses and filters it; only the read needs git), `checkReviewedPlan` 205, `checkRatingsHeld` 702. `nextOf` 251-296 has 3 I/O lines in 46 and is nearly plain already.
+  - `hand.mjs` (1060 lines, 32 I/O lines): `reviewInputs` 216-306 reads git (12 I/O lines) and builds the packet text. `handRun` 322-472 is 151 lines with 9. Already plain and exported: `splitPacket` 55, `sizeOf` 72, `normalResult` 39, and the helpers `resultProblem` 513 and `costText` 540. The launcher is already a port: `ctx.launcher`, and the tests put a fake `paseo` script behind it (`tests/govkit/hand-shared.mjs:22-45`).
+  - `complete.mjs` (572 lines, 32 I/O lines): `simpleReport` 139-162 has 0 I/O lines and builds the whole report from a ledger. `completionBlocks` 163-214 has 5 of 52. The merge `acceptedRun` 244-343 has 13 of 100, and it must be real.
+  - `record-cmd.mjs` (615 lines, 36 I/O lines): the checking functions are nearly plain over text: `analyseLedger` 361-404 and `analysePlan` 522-536 have 0 I/O lines. They take `ctx` for `repo` and `kitRoot`, and `analyseLedger` calls `planText(repo, …)` and `holdsOfDraft(repo, …)`. The file work is at the edges: `recordNewRun` 190-237 and `prefill` 414-440.
+  - No seam exists for git or the file system. Every function imports `git`, `readAt`, `readFileSync` and so on directly from `git-store.mjs` or `node:fs`, so a test can only run them against a real repository. Only the launcher is injected.
+- Test helpers build a real repository for nearly every case. 30 of 37 test files use `inRepo` or `mkdtempSync`. `fixtures.mjs:inRepo` runs about 5 git commands. `approveIntent` and `openChange` add many commits. `begin` and `planned` in `hand-shared.mjs:78-95` build the same state again for 37 and 19 cases.
+
+Estimate (my reading of case names, a keyword script and about 20 case bodies read; bands, not exact). "Plain" means the claim is a decision or a text built from data that a plain function could answer in memory. "Real" means the claim is a merge, branch, worktree, clone, remote or default-moved behaviour. "Mixed" means a real setup is needed but the claim is plain:
+
+| File (alone) | Cases | Plain | Real git | Mixed | Basis |
+|---|---|---|---|---|---|
+| `complete-merge` 110 s | 35 | ~12 | ~19 | ~4 | Real: merge, push, default-moved, done-in-place branch and folder (26, 65, 103, 225-279, 311-354, 456, 517-542). Plain: the report text (368, 372, 393, 399), the observed-field check (188), requirement-file and list refusals for done in place (484, 502), stale items (168), start text (256). |
+| `hand-packets` 87 s | 46 | ~30 | ~14 | ~2 | Plain: packet text (30, 55, 73), the refusal list (116), profile and model choice (146, 546-572), result parsing and wait states (183, 206), status text (319, 337). Real: workspaces on a worktree (296, 307, 468, 619-719), a branch moved since the hand-over (359). |
+| `deliver` 81 s | 27 | ~12 | ~13 | ~2 | Plain: who reviews (135-173, 379, 415, 424), the long-run follow-up (339), `commandsOf` (36). Real: the proofs and the project check as real processes (42-93), a merge brought in (70, 275). The real sleeps of 1.5 s and 5 s (324) belong to a clock seam. |
+| `hand-rereview` 72 s | 27 | ~17 | ~6 | ~4 | Plain: packet text for re-reviews (60-207), split packets (217), cost lines (252, 261). Real: sessions and workspaces (308-352), and route starts that need commits (377-487). |
+| `action-corrections` 71 s | 36 | ~26 | ~6 | ~4 | Plain: routing from the ledger and plan (25, 71, 106, 400-534, 559-645), findings (125-179), rounds (283, already plain). Real: withdrawn removes the branch (654), a start that opens a worktree (268). |
+| `complete-clones-and-checks` 61 s | 17 | ~8 | ~9 | 0 | Real: clone, bare origin and diverged default (23-187). Plain: reuse or rerun of the project check (229-257), record fills (207, 215), item blobs (98, 119). |
+| Total | 188 | ~105 (56%) | ~67 (36%) | ~16 (8%) | |
+
+Weighted by each file's time, the plain cases are about 255 s of these files' 482 s (about 53%), or about 32% of the 805 s sum. Inferred: if the matching functions were extracted and tested in memory, most of that time goes, but not all of it. The one real case per path stays, and the extraction work is large. I put the saving at 150-200 s of the file sum, with low to middle confidence. The suite's whole-run time is lower than the sum, because Node runs 4 files at once.
+
+One snapshot trial (measured once each way, in a scratch copy of the repository at `f6d63824d`, with `legacy/` left out, on this host at load average about 4; the repository was not changed and the copy is deleted). The file is `hand-packets.test.mjs`, 46 cases. The helper change is in `hand-shared.mjs` only, about 25 lines:
+- Baseline: 46 pass, `duration_ms` 89,662 (real 1 m 29.7 s; user 35.6 s, sys 51.5 s).
+- Snapshot of `begin` only (seed and `approveIntent` built once, then `rm -rf .git` in the fresh scratch repo and `cp -a` of the snapshot over it): 46 pass, 84,495 ms. 6% saved.
+- Snapshot of `planned` too (the opened and planned change built once per distinct plan text, copied per case, then `git worktree repair <wt>` because worktrees keep absolute paths): 46 pass, 66,290 ms. 26% saved, 23 s on this file.
+- Fidelity: all 46 cases passed with the copied state, so nothing that those cases check depends on a fresh commit hash or date. It reuses identical hashes and timestamps for every case, which would hide a bug that depends on them being different. The first attempt failed because git object files are read-only, so the copy must replace `.git`. Cases that change the repository's location, or that depend on a worktree path being created by the case, still need the live build.
+- What remains: 66 s for 46 cases is still about 1.4 s a case. The rest is each case's own steps (several commits, a fake `paseo` that is a Node script started on every launcher call) and `sys` time. I did not profile this.
+- Inference: the same pattern fits `hand-rereview` (`planned`, 19 uses), `hand-return` and the `flow.mjs` builders (`openAndPlan`, `toCompletion`) in `action-corrections`, `complete-merge`, `deliver` and `open`. I would expect 20-30% off each, so perhaps 100-150 s of the 805 s sum, but I measured only one file.
+
+What each item can win, and the order (my recommendation for the decision):
+- First item (suite back in its limits): snapshots of the repeated setups plus the fake clock for the real sleeps in `deliver` (about 12 s) fit it. They change test helpers, not the code. Together I'd expect about 150 s off the sum, which is enough to pull `hand-packets` and `hand-rereview` under 60 s but not `complete-merge` (110 s, mostly real merges) or `complete-clones-and-checks` (61 s, real clones). Those two stay near or over the budget until their cases are split or trimmed, or the guide's budget is changed by the owner.
+- Third item (code reworked for in-memory tests): the largest possible win, about 150-200 s, but it is large work in files that every change touches. It pays most at four seams: the packet builder (`reviewInputs`, `hand.mjs:216`), the report and completion blocks (`complete.mjs:139-214`), the routing decision (`nextOf`/`routeRun`, `action.mjs:251, 870`) and the review-routing decisions in `deliver.mjs`. Do them one by one, each when a change already touches that code, and start with the first and second.
+- Order: first item before the third, because it is cheap, needs no code change, and does not depend on the third. The third needs a rule (Question 2) so that new code lands in the shape it wants.
+
+Confidence and limits: the code mix (line counts and ranges) is observed. The shares per file are my judgment from names and a sample, and are bands of about ±10 points. The snapshot saving is one run on a loaded host. I did not time cases one by one, so "plain" cases are not weighted by their own time.
+
+### Question 2: established practice for code that keeps tests small, against the standard
+
+Practices, with evidence:
+1. **Functional core, imperative shell.** Decisions are plain functions over values; the shell does I/O and calls them. Source: Bernhardt, "Boundaries" (SCNA 2012, and the screencast "Functional Core, Imperative Shell"). The talk's own description: simple values as boundaries between components, and isolated unit testing with and without test doubles. Evidence is experience, not a controlled study. Fit: this is the move Question 1 describes; `plan.mjs` and `roundsSince` already are such a core and are the cheap tests in this suite (169 cases in 0.5 s).
+2. **Ports and adapters.** The application runs with no UI or database, behind ports with adapters at the edges, so that automated tests drive it in isolation. Source: Cockburn, "Hexagonal Architecture", HaT Technical Report 2005.02 (2005-09-04). Its stated intent includes development and testing "in isolation from its eventual run-time devices and databases". Evidence is experience. Fit: the launcher port in this kit is built this way; git and the file system are not.
+3. **Test size by resources, with a lane for the big ones.** Small tests run in one process and may not sleep or do I/O; medium on one machine; large anywhere; "teams … frequently isolate their large tests … running them only during the build and release process". Sources: Software Engineering at Google (Winters, Manshreck, Wright, 2020), ch. 11 "Testing Overview"; the Google Testing Blog "Test Sizes" (2010-12-13). Empirical support: Listfield, Google Testing Blog "Where do our flaky tests come from?" (2017-04-17) found that larger tests (binary size, RAM, libraries) are more likely to be flaky (the figures 0.5%, 1.6% and 14% by size reach me only second hand, from a third-party summary; the post says larger is flakier). Micco, "The State of Continuous Integration Testing @Google" (ICST 2017 keynote): almost 16% of 4.2M tests have some flakiness, and 2-16% of compute goes to rerunning them. Fit: `tests/TESTING.md` already has sizes and lanes.
+4. **Test doubles: prefer real, then fakes, then mocks; seams by dependency injection.** The book (ch. 13): "prefer realism over isolation", a fake is "a lightweight implementation of an API that behaves similar to the real implementation", dependency injection is "a common technique for introducing seams", and improper doubles make tests "brittle, complex, and less effective". Fowler, "Mocks Aren't Stubs" (2007) and "TestDouble" (2006) give the same vocabulary. Empirical: Spadini et al., "To Mock or Not to Mock? An Empirical Study on Mocking Practices", MSR 2017 (pp. 402-412; I first wrote 2019 from memory and the search result corrected it): in 4,419 test units, 25% hold a mock, and only 6.7% of dependencies are mocked; developers mock what is slow, hard to set up or external. Fit: tension. The book prefers real implementations; the speed here comes from in-memory fakes of git, which the book would accept only for a fast, faithful fake. The case for a core is that it needs no double.
+5. **Test pyramid (or trophy): many small tests, few big ones.** Fowler, "The Practical Test Pyramid" (Vocke, 2018) and "TestPyramid" (2012); the book's suggested 80/15/5 mix (ch. 11). Evidence is experience; the book says the mix is a guide and varies. Fit: this suite is inverted: 66% of cases build a repository, and the earlier report counted 285 cases over 1 s that take 89% of the time.
+6. **Test only through the outside interface, and avoid tests that restate the output.** Book ch. 12 "Unit Testing" (test behaviour through public APIs); Google Testing Blog, "Change-Detector Tests Considered Harmful" (2015-01-27; from the earlier report, not re-read) and "Prefer Narrow Assertions in Unit Tests" (2024). Fit: the standard has this (`Text assertions`) but 477 of 637 cases (earlier report) contain a text assertion.
+7. **Sleeps and flakiness.** Luo, Hariri, Eloussi, Marinov, "An Empirical Analysis of Flaky Tests", FSE 2014: of 161 classified fixes, async wait 45%, concurrency 20%, order dependency 12%. The book: small tests may not sleep. Fit: the suite's real sleeps (`deliver.test.mjs:43-47, 89, 325-354`) are the main avoidable wait, per the earlier report.
+
+Where the evidence is thin: for 1 and 2 there is no controlled study that I found; the evidence is the authors' experience plus later large-project practice (Google's book). I did not find a study that shows a structure rule makes a suite faster. Confidence: high that the practices are standard, middle that they fit this kit's size.
+
+The standard against the practices (`govkit/standards/testing.md`, paragraph by paragraph; "enforced" means a command or check refuses or reports it):
+- Who runs what: present, enforced (`deliver-check` runs once per state). "Keep the project's check short": present, reported only.
+- Tests earn their cost: present, not enforced (judgment at review).
+- What the owner decides: present, in `always.md` rule 1 for approvals; not enforced for lane moves.
+- One behaviour, small by default (small means in-process): present, not enforced, and contradicted in practice: the guide calls Medium (temporary repositories) "most of the kit's tests" and 66% of cases build a repository.
+- Large tests: present, partly enforced by lane convention; none is in `tests/govkit/`.
+- The plan's tests and the executor's: present, not enforced.
+- Hangs and flaky tests: hang enforced (4 × timeout stops a run, `config.mjs:98`); flaky is a rule with no check.
+- Text assertions: present, not enforced; the earlier report counts 477 of 637 cases with a text assertion.
+- Cheap checks stay light: present.
+- The testing guide: present; numbers in the guide, `govkit.yaml` (300 s) and the measured times disagree (earlier report).
+- Broad runs: present, partly enforced (reuse of the check).
+- Fixtures and harnesses ("a temporary repository only when the behaviour depends on repository shape"): present, not enforced; 420 of 637 cases build one.
+- Cleanup ("prove it mechanically, for example with a runner guard"): present; I found no such guard in `tests/govkit/` (grep for left-behind folders found only a hand-over folder check at `hand-rereview.test.mjs:426`); 29 `kit-test` or `govkit-hand` folders are in `/tmp` now, which I did not check or touch.
+- Start, Growing, Large levels: present, reported only ("a run over its budget passes and is reported").
+- Left out: present.
+- Missing: any rule on code structure (separating decisions from file and git work, injecting those as seams, a plain function for each decision, a fake for a slow dependency); any rule on the cost of a case's setup (a per-case time or a count of commits or processes); any mention of test doubles, fakes or mocks (grep of the standard and the guide for double, mock, fake and stub finds nothing); a per-case limit (only a per-file one); a check that reads what a file builds.
+- `legacy/` had one sentence: the rule `build.coding` (`legacy/framework.md:2913`) says "Make deterministic logic understandable and testable on its own, without reshaping production design for tests, and extract shared logic only for demonstrated reuse or a stable production boundary". The minimal kit did not carry it over (it appears only in `govkit/audit/rules-evidence.md:296-298`, `rules-left.md:746`). It is weaker than what is wanted here and partly opposed: it forbids reshaping production design for tests.
+
+Decision it serves: the guardrail item adds a small number of new rules and enforces some existing ones. The standard's existing paragraphs on small tests, text assertions and fixtures are the ones that the suite breaks, so enforcing them (a count or time report per file) comes first. The smallest new set that the evidence supports is: (a) a decision that can be a plain function is one, with file, git and clock work at the edge (a rule, with `plan.mjs` as the example); (b) a case's setup cost is stated when a file adds more than a set cost; (c) a sleep is a clock seam, not a real wait. Three rules, one of which replaces the legacy sentence.
+
+### Question 3: how agent setups get rules followed
+
+What the sources say (each with its evidence):
+1. **Short, concrete rule files.** Claude Code docs, "How Claude remembers your project" (code.claude.com/docs/en/memory, read 2026-12-09): "Claude treats CLAUDE.md files as context, not enforced configuration"; write instructions "concrete enough to verify"; "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence"; move part-of-the-codebase instructions into path-scoped rules. OpenAI's Codex customization page (learn.chatgpt.com/docs/customization/overview): "Keep it small", for rules that apply every time. Cursor's rule guide: "Keep rules under 500 lines", split into composable rules, give concrete examples or referenced files (the Cursor text reached me through a third-party quote of cursor.com/docs/context/rules). Evidence beyond vendor advice: Gloaguen et al., "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" (arXiv 2602.11988 v3, 2026): context files "does not generally improve task success rates, while increasing inference cost by over 20% on average"; the instructions in them "are well followed", repository overviews are not helpful; useful for "non-standard coding practices"; the authors advise that human-written files describe only minimal requirements. That is one study, Python-biased per a reviewer's note, and it measures task success, not adherence to a structure rule.
+2. **Many instructions at once.** Jaroslawicz et al., "How Many Instructions Can LLMs Follow at Once?" (IFScale, arXiv 2507.11538, 2025): even the best frontier models reach only 68% at 500 instructions at once (a keyword task, from the abstract). It is a stress test on an old model set, and a replication note says the headline has moved (the Arize replication; I did not read it). It supports "fewer rules", not an exact count.
+3. **A command or hook, not prose.** Claude Code best practices (code.claude.com/docs/en/best-practices): instructions are "non-deterministic" (prompt, CLAUDE.md, skill) or deterministic (settings, hooks): "there's no guarantee that it'll follow your instructions". Hooks guide (code.claude.com/docs/en/hooks-guide): hooks "give you deterministic control: certain actions always happen rather than relying on the LLM to choose to run them". Aider runs a lint command and a test command after every edit and feeds the failures back (aider.chat/docs/usage/lint-test.html, `--lint-cmd`, `--auto-lint`). These are vendor documentation; I found no study that compares adherence with and without a hook. The argument is by construction: a check that fails the run cannot be forgotten.
+4. **Examples and templates the agent copies.** Cursor's guide and Aider's conventions page both say to give examples or referenced files (aider.chat/docs/usage/conventions.html: a small markdown file of conventions). OpenAI's code-review rules post advises outcomes, "not function names that may change". No measured comparison found.
+5. **Architecture and size checks (dependency rules, file or function size, test-time limits).** I searched for evidence on ArchUnit and dependency-cruiser style checks, and the search was rate-limited; I read nothing on them, so this is from general knowledge only and not evidence here. Test-time checks are what `tests/TESTING.md` already plans (per-file 60 s, the cost review of a file over 20 s).
+6. **Review by a second agent.** The kit already does this (plan review, delivery review). Evidence of its effect on rule adherence: none found in this pass.
+
+How the kit already turns rules into checks (one note): the placement guide (`govkit/docs/placement.md`, principle 1 and the test at row 1) says prose only for judgment: what a program can measure, derive, refuse or write goes in a command, and a sentence stays only on evidence. `govkit.yaml` adds project rules for planning, plan review and delivery review: a plan that adds kit text proves that no command or record can hold it and gives file sizes before and after; both reviewers check each row against the placement guide. So the kit's way already is "command first, short prose for judgment". `AGENTS.md` is 18,753 bytes; the standard is 7,889 bytes.
+
+Recommendation, in order of fit to the kit:
+- A check that runs in the existing check command and fails or reports: a per-file time report that already exists in the check's output, plus a per-case setup count and a text-assertion count per file; these are cheap to write and cannot be forgotten. This is the main form.
+- One short rule (a few lines) in `govkit/standards/testing.md`, for the part that is judgment: where a decision lives (a plain function with I/O at the edge). Point to `plan.mjs` and one test as the example the agent copies.
+- A helper agents copy: the snapshot helper of Question 1 in `fixtures.mjs`, so the cheap way is the easy way.
+- Keep the rule set small: add the three rules of Question 2 and cut the legacy sentence's duplicate; none beyond that until a measurement shows a need.
+- Do not rely on a longer rules file: the study (1) and the vendor guidance agree that adherence falls and cost rises with size.
+
+## Repository surfaces
+
+- `govkit/bin/lib/action.mjs`: exists. 1812 lines; `routeRun` 870-1420 (551 lines, 31 I/O lines); git and file reads inline in decisions (122, 135, 155, 175, 205, 702); `nextOf` 251 nearly plain. Question 1.
+- `govkit/bin/lib/hand.mjs`: exists. `reviewInputs` 216-306 (reads git, builds text); `handRun` 322-472; plain exports `splitPacket` 55, `sizeOf` 72, `normalResult` 39. Question 1.
+- `govkit/bin/lib/plan.mjs`: exists. 1032 lines, no file or git call; the model of a plain core. Question 1.
+- `govkit/bin/lib/record-cmd.mjs`: exists. Checking functions 361-404 and 522-536 plain over text; file work at 190-237 and 414-440. Question 1.
+- `govkit/bin/lib/complete.mjs`: exists. `simpleReport` 139-162 plain; `completionBlocks` 163-214; `acceptedRun` 244-343 real merge. Question 1.
+- `govkit/bin/lib/git-store.mjs`: exists. `git`, `readAt`, `listAt` imported directly everywhere; no seam. Question 1.
+- `govkit/bin/lib/finding.mjs` (`roundsSince`): exists. A plain function tested by `action-corrections.test.mjs:283-304`. Question 1.
+- `tests/govkit/fixtures.mjs` (`inRepo`, `seed`, `approveIntent`, `openChange`), `flow.mjs` (`openAndPlan`, `toCompletion`), `hand-shared.mjs` (`begin`, `planned`, `FAKE` paseo), `action-shared.mjs`, `complete-shared.mjs`: exist. The repeated setups and the launcher fake. Question 1.
+- The six slow test files `complete-merge`, `hand-packets`, `deliver`, `hand-rereview`, `action-corrections`, `complete-clones-and-checks` (`tests/govkit/*.test.mjs`): exist. Case lists classified above.
+- `tests/govkit/plan.test.mjs`: exists. 169 cases in 0.5 s. Question 1.
+- `govkit/standards/testing.md` and `tests/TESTING.md`: exist. Placed paragraph by paragraph above. Question 2.
+- `govkit/standards/testing-guide.md`: exists. The template for a project's guide (sizes, processor-time budgets); no code-structure line. Question 2.
+- `legacy/framework.md:2913` (rule `build.coding`): exists but not used in the minimal kit. The one earlier sentence about testable logic. Question 2.
+- `govkit/audit/rules-evidence.md:296-298`, `rules-left.md:746`: exist. Where that sentence was dropped. Question 2.
+- `govkit.yaml` and `govkit/docs/placement.md`: exist. The kit-text proof rule and the placement test. Question 3.
+- `.govkit/drafts/plan-test-budget/research.report.md`: exists. The earlier report on test-budget (times, text-assertion and git counts, options A-E); cited, not redone. Questions 1 to 3.
+- `.govkit/drafts/plan-test-budget/item.*.md` (`check-time-budget`, `fast-and-full-lanes`, `kit-suite-within-budget`): exist. The wanted items this report informs; I did not read them.
+- A runner guard for left-behind temporary folders: missing.
+- A rule on code structure in the standard or the guide: missing.
+
+## External sources
+
+Read 2026-12-09 unless noted.
+- Software Engineering at Google, ch. 11 "Testing Overview" and ch. 13 "Test Doubles" (https://abseil.io/resources/swe-book/html/ch11.html, `.../ch13.html`; book 2020). Read: test sizes by resource, small tests may not sleep or do I/O, large tests isolated to build and release, flaky tests a drain; "Prefer Realism Over Isolation", fakes, dependency injection as seams, doubles can be brittle.
+- Cockburn, "The Hexagonal (Ports & Adapters) Architecture", HaT Technical Report 2005.02, 2005-09-04 (https://alistair.cockburn.us/hexagonal-architecture/). Read: the intent and the one-line summary quoted above.
+- Bernhardt, "Boundaries", SCNA 2012 (https://www.destroyallsoftware.com/talks/boundaries). Read the page description only, not the talk; it names values as boundaries, isolated unit tests with and without doubles, and the "Functional Core, Imperative Shell" screencast (season 4).
+- Fowler and Vocke, "The Practical Test Pyramid" (https://martinfowler.com/articles/practical-test-pyramid.html, 2018). Fetched; read only the opening and the sociable and solitary passage. "TestPyramid" (2012), "Mocks Aren't Stubs" (2007) and "TestDouble" (2006): cited from memory, not fetched.
+- Luo et al., "An Empirical Analysis of Flaky Tests", FSE 2014 (https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf). Percentages from search results quoting the paper; the PDF was not opened.
+- Spadini, Aniche, Storey, Bruntink, Bacchelli, "To Mock or Not To Mock? An Empirical Study on Mocking Practices", MSR 2017, pp. 402-412 (https://doi.org/10.1109/MSR.2017.61). Figures from a search result quoting the paper; not opened.
+- Listfield, "Where do our flaky tests come from?" Google Testing Blog, 2017-04-17 (https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html). Fetched; the finding (larger tests, more flaky) is in the comments' replies and the post; the per-size percentages are from a third-party summary and not verified.
+- Micco, "The State of Continuous Integration Testing @Google", ICST 2017 (https://research.google/pubs/the-state-of-continuous-integration-testing-google/; slides https://www.aster.or.jp/conference/icst2017/program/jmicco-keynote.pdf). Read in a search snippet: almost 16% of 4.2M tests flaky; 2-16% of compute re-running them.
+- Claude Code docs: "How Claude remembers your project" (https://code.claude.com/docs/en/memory), "Best practices for Claude Code" (https://code.claude.com/docs/en/best-practices), "Automate actions with hooks" (https://code.claude.com/docs/en/hooks-guide). Fetched (memory and best practices) or read in snippets (hooks guide).
+- OpenAI, Codex "Customization" and "Custom instructions with AGENTS.md" (https://learn.chatgpt.com/docs/customization/overview, `.../agent-configuration/agents-md`). Search snippets only.
+- Gloaguen et al., "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" (https://arxiv.org/abs/2602.11988, v3, 2026). Abstract read.
+- Jaroslawicz et al., "How Many Instructions Can LLMs Follow at Once?" (IFScale; https://arxiv.org/abs/2507.11538, 2025). Abstract in a search snippet. Author names from memory; check before citing in a record.
+- Cursor rules best practice (https://cursor.com/docs/context/rules, via third-party quotes) and Aider docs: "Specifying coding conventions" (https://aider.chat/docs/usage/conventions.html), "Linting and testing" (https://aider.chat/docs/usage/lint-test.html). Search snippets only.
+- Options found for Question 3 (not Question 1): short rule file; deterministic hook or check; copied example or helper; second-agent review; architecture or size check. Fit is in the answer.
+
+## What this changes
+
+- The first item (suite back in its limits) can win about 150 s of the 805 s file sum with helper changes alone (snapshots, a fake clock for the sleeps), and bring `hand-packets` and `hand-rereview` under their 60 s budget. It will not bring `complete-merge` and `complete-clones-and-checks` under, because real merges and clones are the claim there; those need case trimming or an owner decision on their budget.
+- The third item (code reworked for in-memory tests) has the larger ceiling (about 150-200 s) and no dependency on the first, but it is a rework of the kit's largest functions. It is best done seam by seam, each time a change already touches that code, and it needs a rule so new code does not return to the old shape. Plan it after the first item and after the guardrail rules exist.
+- The guardrail item mostly enforces existing standard paragraphs (small tests, text assertions, fixtures, cleanup) by a check, and adds about three short rules on structure: a decision that can be plain is plain, a case's setup cost is stated, a sleep is a clock seam. It should not add a long rules file.
+- The numbers in `tests/TESTING.md`, `govkit.yaml` and the measured times still disagree (earlier report); the item that sets limits has to settle which are true first.
+
+## Not checked
+
+- Per-case times: I did not time cases one by one; the plain shares are by count and by file time, not by each case's time.
+- The shares are from case names, a keyword script and about 20 bodies read, not a read of all 188 cases.
+- One snapshot trial, once each way, on a loaded host (load average about 4); I did not repeat it, so the 26% is one measurement with unknown noise. I did not try the snapshot on any other file, and I did not profile what remains after it.
+- Whether the plain functions I name can be extracted without large knock-on changes: I read the ranges' I/O counts, not every caller.
+- Primary texts not opened: Bernhardt's talk, Fowler's "Mocks Aren't Stubs", Luo et al. and Spadini et al. (figures from snippets), Listfield's percentages, Micco's slides, "Change-Detector Tests Considered Harmful", the OpenAI and Cursor pages (snippets or third-party quotes).
+- Evidence on architecture checks (ArchUnit, dependency-cruiser) and file or function size limits for agents: the search failed on a rate limit, so nothing is reported on them.
+- Evidence on a second agent's review for rule adherence: not searched beyond the one pass.
+- A full-glob timed run: not made, by the earlier report's rule.
+- The three `item.*.md` drafts under `.govkit/drafts/plan-test-budget/`: not read, so the mapping to the first and third items is from the question text.
+- The 29 temporary folders in `/tmp`: not checked or touched.
+
+## Supersedes
+
+none

@@ -3679,3 +3679,159 @@ Work on this item now: it shortens the audit of kit text, which the owner has as
 - several-research-workers-can-be-out-for-20261208: taken up by research-workers-run-side-by-side.
 - only-one-research-worker-can-be-out-for-20261209: taken up by research-workers-run-side-by-side.
 - Other open follow-ups for sessions: left; none bears on workers out at once.
+
+---
+
+entry: 39
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258ea-2891-7389-a047-b58d16c08701
+authority: Yes and keep the follow ups
+base: f6d63824d
+summary: Three wanted items for test cost: the kit suite back in its limits, small tests by default, and the kit logic tested in memory
+concerns: kit-suite-within-budget (review); small-tests-by-default (review); kit-logic-testable-in-memory (review)
+checked: 2026-12-09T04:39:55.711Z
+recorded: 2026-12-09T04:41:27.672Z
+
+## Approved
+- item kit-suite-within-budget
+- item small-tests-by-default
+- item kit-logic-testable-in-memory
+
+## Shown to the owner
+First look (a first guess): risk middle, openness middle, reach middle.
+
+### Item 1 of 3: The kit's own tests run within the limits its guide already sets
+
+- Capability: review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: the check the delivery review runs is short again, so a change is not held up waiting for it.
+- Objective: Cost and Owner's time: every change pays the check, so a shorter one saves on every change (priority 1).
+
+**Why**
+
+The kit's check takes 6 to 8 minutes on every change, against its guide's 3 minutes and 1 minute per file; six files are over. Most of the time is the same scratch repository rebuilt for each test, real waits, and cases that only check wording.
+
+**What changes**
+
+- A costly starting state is built once per run and copied for each test, instead of rebuilt each time.
+- Tests no longer wait on the real clock.
+- Tests that only check the exact wording of cards or messages, and cases that repeat another's proof, are removed; every behaviour that had a test still has one.
+- The settings and the testing guide give the same time limits.
+- Files whose tests truly need real merges and clones, and still exceed their limit, are put to you with their times: trim them, or allow them over the limit.
+
+**You will see**
+
+- The report of this change gives the check's time and each file's time against the limits.
+- A list of the tests removed and, for each, the test that still covers its behaviour.
+
+**Not included**
+
+- Reworking the kit's code so tests run in memory: the item `kit-logic-testable-in-memory`.
+- New rules or checks for how tests are written: the item `small-tests-by-default`.
+- Test suites of hosted projects.
+
+### Item 2 of 3: New tests are small by default; the check flags those that aren't
+
+- Capability: review (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- review: the delivery check reports what each test file costs, so a slow new test is seen and settled at review instead of later.
+- Objective: Self-improvement and Cost: test suites stay proportional in every project on the kit (priority 1).
+
+**Why**
+
+The testing standard already asks for small tests, but nothing checks it, it says nothing about how code should be shaped so a small test is possible, and agents copy the nearest existing test. So every change adds slow tests, here and in projects like dagster-etl.
+
+**What changes**
+
+- The delivery check reports each test file's time against its limit, where the project's test runner gives it, and the report to you shows how much time the change added or saved.
+- A new or changed test file over its limit is a point the reviewer must settle, not only a note for later.
+- The testing standard gains three short rules: a decision that can be a plain function is one, with file, git and clock work kept at the edge; a test does not sleep on the real clock; a test that needs a real repository or service says why. Wording that repeats them is removed, so the standard does not grow on balance.
+- Agents get a working example and a helper to copy for the cheap kind of test.
+
+**You will see**
+
+- In the report of a change: the check's time, the seconds added or saved, and any file over its limit.
+- The testing standard no longer than before, with the three rules in it.
+
+**Not included**
+
+- Failing or stopping a change for being over a time limit: it is settled at review.
+- Choosing tests by which files changed, or new test lanes.
+- Reworking existing code or tests to the new rules: the items `kit-suite-within-budget` and `kit-logic-testable-in-memory`.
+- Code-quality rules beyond what makes tests small (size of files, layering).
+
+### Item 3 of 3: The kit's decisions are tested in memory; real git only where needed
+
+- Capability: review (existing)
+- Depends on: item 2
+
+**Contributes to**
+
+- review: the check stays short as the kit grows, because most tests run in memory.
+- Objective: Cost and Self-improvement: a clean, modular kit that is cheaper to change and test (priority 1, code quality).
+
+**Why**
+
+Most of the kit's logic is mixed with file and git work in very large functions, so even a test of one decision has to build a whole scratch repository. About half the cases in the six slowest files test a decision a plain function could answer in milliseconds.
+
+**What changes**
+
+- The kit's decisions (what to route, what to refuse, what packet or report to write) are plain functions, with file and git work at the edges.
+- Their tests run in memory; tests with a real repository remain only for merges, branches, worktrees and clones.
+- The work goes area by area, starting with the hand-over packets and the completion report, which the research found cheapest to separate.
+- The kit behaves exactly as before.
+
+**You will see**
+
+- The check's time falling in each change's report, and the number of tests that build a repository going down.
+- No change in what the kit does or prints.
+
+**Not included**
+
+- A rewrite of the whole kit in one change.
+- Hosted projects' code: their own items, once this shows the pattern works.
+
+Planner: when you say yes, it starts on the strong-planner (claude-bridge/claude-opus-5-5 · medium), picked by the ratings: openness middle, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, The kit's own tests run within the limits its guide already sets (kit-suite-within-budget); item 2, New tests are small by default; the check flags those that aren't (small-tests-by-default); item 3, The kit's decisions are tested in memory; real git only where needed (kit-logic-testable-in-memory).
+
+Recommended next step: Plan `kit-suite-within-budget` now: it is cheap, needs no code change, and depends on nothing. Then `small-tests-by-default` (after it, from a clean baseline), then `kit-logic-testable-in-memory` (after the rule on where decisions live). The owner said tests and code quality are priority 1, and asked for the smallest set of rules.
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner's request (strategy session, 9 Dec): priority 1 is "rules/governance of code quality and structure and tests … test suites that are proportional, lightweight and don't grow out of hand and break my workflow", a priority for govkit itself and for projects like dagster-etl. Of the proposed order the owner chose step 2: "Ok start 2". A first draft of three items (a new budget rule, the suite cut back, a fast lane) was dropped after the owner asked whether the testing standard already covers it: it does (levels, lanes, per-file and run limits, owner decides limits), and workers already run only their task's tests. The owner asked whether the slowness comes from the code's structure and how to get agents to write small tests, and approved redrafting as: the suite back in its limits, guardrails so new tests stay small, the code reworked for in-memory tests ("Okay, I approve that, but please do a little bit more research … we want the smallest possible set of rules").
+
+## Research relied on
+- First report on test-budget (questions 1 to 3): 32 files, 750 cases, 805 s file by file, six files over the guide's 60 s; settings 300 s against the guide's 180 s; most time is repeated repository setup and real sleeps.
+- Second report on test-budget (questions 4 to 6): about 105 of 188 cases in the six slowest files test a decision a plain function could answer; a snapshot of one helper cut one file by 26%; the plain-logic plan reader runs 169 cases in 0.5 s; the standard has no rule on code structure and its small-test, wording and fixture paragraphs are not enforced; agent tool guidance and one study favour short rule files plus checks run by a command. This shaped the three items and the three-rule limit.
+
+## Capabilities and overlaps
+- review (existing): it holds the delivery check and the project's check (R4); the test-cost report belongs beside them. No new capability.
+- The one added requirement touches no requirement another wanted item changes. The kit-text proof (kit-text-changes-are-proved, in progress) governs the size of card and standard text; small-tests-by-default must pass it for the standard's three rules: kept apart. Test rules for hosted projects beyond the report are left for later.
+
+## Why these items
+- kit-suite-within-budget: removes the waste in the kit's own tests with helper changes only; changes no requirement.
+- small-tests-by-default: stops the waste returning in every project, by a check and three short rules; it adds the requirement.
+- kit-logic-testable-in-memory: the larger code-quality rework; it changes code, not tests or rules. Each is one outcome the owner would accept on its own.
+
+## What comes next
+Plan `kit-suite-within-budget` now: it is cheap, needs no code change, and depends on nothing. Then `small-tests-by-default` (after it, from a clean baseline), then `kit-logic-testable-in-memory` (after the rule on where decisions live). The owner said tests and code quality are priority 1, and asked for the smallest set of rules.
+
+## Follow-ups read
+- Taken up: the four "check ran long" follow-ups, case-tests-pin-prose-headings-of-rules-t-20261207 and the two "proof ran long" follow-ups (kit-suite-within-budget); the-testing-standard-is-distilled-what-t-20261207 and the-everyday-test-run-was-over-its-180-s-20261207 (small-tests-by-default).
+- Left: at-delivery-a-task-s-proof-is-not-run-on-20261209, the-testing-standard-says-agents-never-r-20261208, a-project-s-slow-lane-runs-apart-from-th-20261206, each-task-s-proof-covers-only-its-own-fi-20261208 (who runs which tests and the slow lane; later work). Other open follow-ups for review are not about test cost: not applicable.
