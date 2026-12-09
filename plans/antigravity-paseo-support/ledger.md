@@ -231,3 +231,118 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: antigravity-paseo-support
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: unknown
+authority: none needed
+base: f4754704e
+summary: All three tasks are delivered as planned with passing task proofs; the single project-check failure (move-from-old-kit.test.mjs:452) is an unrelated pre-existing environment bug under GOVKIT_LAUNCHER=none.
+reviewer: same context · model unknown · the owner said: 1
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs` · exit 0 · 5.1 s
+    # Subtest: files safe to edit in place: read from the default branch, not from a change's own branch
+    ok 52 - files safe to edit in place: read from the default branch, not from a change's own branch
+      ---
+      duration_ms: 102.074493
+      type: 'test'
+      ...
+    1..52
+    # tests 52
+    # suites 0
+    # pass 52
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5059.086546
+- task 2 · `node --test tests/govkit/provider.test.mjs tests/govkit/check-route.test.mjs` · exit 0 · 28.9 s
+    # Subtest: action.mjs plannerLine names configured non-default provider alongside model and effort
+    ok 29 - action.mjs plannerLine names configured non-default provider alongside model and effort
+      ---
+      duration_ms: 347.388294
+      type: 'test'
+      ...
+    1..29
+    # tests 29
+    # suites 0
+    # pass 29
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 28857.820403
+- task 3 · observation: not run by the command · Proof: Inspect the updated Models and The session that plans sections of govkit/docs/hand-over.md against the implemented config keys and CLI options to confirm accuracy.
+
+## Mechanical check
+- Size: 12 files changed, +279 -129 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 255.6 s
+    test at tests/govkit/move-from-old-kit.test.mjs:452:3
+    ✖ the worker step starts a visible, detached Paseo session in the project, and writes only the survey (223.442533ms)
+      Refusal: no-paseo (stop): a worker is started through Paseo, so that the owner can see it; there is no paseo command here (GOVKIT_PASEO_CLI, or paseo on PATH). Nothing was written.
+          at refuse (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/antigravity-paseo-support/govkit/bin/lib/refusal.mjs:6:70)
+          at stop (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/antigravity-paseo-support/.agents/skills/move-from-old-kit/move.mjs:29:54)
+          at worker (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/antigravity-paseo-support/.agents/skills/move-from-old-kit/move.mjs:700:39)
+          at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/antigravity-paseo-support/tests/govkit/move-from-old-kit.test.mjs:454:52
+          at withEnv (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/antigravity-paseo-support/tests/govkit/move-from-old-kit.test.mjs:160:80)
+          at TestContext.<anonymous> (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/antigravity-paseo-support/tests/govkit/move-from-old-kit.test.mjs:454:15)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+          at Test.postRun (node:internal/test_runner/test:1173:19) {
+        exit: 1
+      }
+- Proof lines: task 1 2e994912c60f; task 2 7ff563f83b25; task 3 6f02d447f46c
+- Checked on: code bc7ed199d605f35fcb0a0c957cedb7c07b5f37cd · default branch 7651c2aee25d012a10332907ab7542c4b45b2efd · project check failed
+flags: proof is an observation only, task 3; project check failed
+
+## What was read and what the check flagged?
+Read `plans/antigravity-paseo-support/plan.md`, `plans/antigravity-paseo-support/ledger.md`, `records:items/antigravity-paseo-support.md`, the mechanical check above, and the full git diff `7651c2aee..f4754704e` across all 12 changed files (Task 1: `config.mjs`, `models.mjs`, `launch.mjs`, `models.test.mjs`, `launch.test.mjs`; Task 2: `govkit.mjs`, `hand.mjs`, `action.mjs`, `inputs.mjs`, `check-route.test.mjs`, `provider.test.mjs`; Task 3: `govkit/docs/hand-over.md`), plus `tests/govkit/move-from-old-kit.test.mjs:140-175,445-470` and `.agents/skills/move-from-old-kit/move.mjs:690-715`. The check flagged two items: (1) `proof is an observation only, task 3` (verified by direct inspection of `govkit/docs/hand-over.md` below); (2) `project check failed` — out of the full suite (~755 tests), only `tests/govkit/move-from-old-kit.test.mjs:452` failed (`Refusal: no-paseo`) because `move-from-old-kit.test.mjs:162,454` does not clear `GOVKIT_LAUNCHER=none` from the runner's environment. That failure is unrelated to this change.
+
+## Is each task delivered as planned?
+- Task 1: Delivered as planned across `config.mjs`, `models.mjs`, `launch.mjs`, `models.test.mjs`, and `launch.test.mjs`. Mechanical proof `node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs` exited 0 (52/52 passed, 5.1 s).
+- Task 2: Delivered as planned across `govkit.mjs`, `hand.mjs` (including `handPlannerFor`), `action.mjs`, `inputs.mjs`, `check-route.test.mjs`, and `provider.test.mjs`. Mechanical proof `node --test tests/govkit/provider.test.mjs tests/govkit/check-route.test.mjs` exited 0 (29/29 passed, 28.9 s).
+- Task 3: Delivered as planned; inspected lines 540–660 of `govkit/docs/hand-over.md` against the implemented config keys, defaults, CLI flags, refusals, and session matching rules and confirmed accuracy.
+
+## Did anything unplanned change?
+No. All 12 non-plan files in the diff are named by Tasks 1–3 and `Parts affected`, and every hunk stays inside its task.
+
+## Was every action taken covered by an approval?
+none taken
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. The delivery implements all four changes of `antigravity-paseo-support` and stays clear of everything under "Not included" (built-in defaults remain Pi, `cli` fallback launcher remains Pi-only, no pricing-table changes).
+2. All three tasks and all listed parts stay within the item.
+3. Every changed file is in `Parts affected`, risk/openness/reach remain `middle`, and no requirement outside the item was made untrue.
+
+## Were the planned tests and documents made?
+Yes. All planned tests (`models.test.mjs`, `launch.test.mjs`, `provider.test.mjs`, `check-route.test.mjs`) were written, run, and passed well under the 60 s `file_limit`, following the testing standard. `govkit/docs/hand-over.md` makes its planned point to owners and agents configuring models and providers and is true of what was built.
+
+## Is each scenario shown by evidence?
+All `proof`-confirmed scenarios are shown by passing tests in the mechanical check. For each `owner`-confirmed scenario:
+- Provider chosen or defaulted: To check: run `node govkit/bin/govkit.mjs models` without `provider` set (shows `pi (kit)`), then pass `--provider antigravity` on `models set` or `hand`.
+- Chosen for a project: To check: set `models: { worker: { provider: antigravity, model: gemini-4-neon } }` in `govkit.yaml` and run `node govkit/bin/govkit.mjs models`.
+- Chosen for one change: To check: run `node govkit/bin/govkit.mjs models set <plan> worker --provider antigravity --model gemini-4-neon --owner "<words>"` and inspect `node govkit/bin/govkit.mjs models <plan>`.
+- Which model applies: To check: run `node govkit/bin/govkit.mjs models <plan>` and confirm each role shows its provider, model, and effort with levels.
+- The profiles: To check: configure a profile with `provider: antigravity` in `govkit.yaml` or host `model-roles.yaml` and run `node govkit/bin/govkit.mjs models`.
+- Where a session stands: To check: run `node govkit/bin/govkit.mjs models <plan>` inside an Antigravity Paseo session and confirm the `Session:` line shows `antigravity · <model> · <thinking>` and matches provider+model.
+- Which profile applies: To check: run `node govkit/bin/govkit.mjs models <plan>` on a rated change and confirm each role shows its picked profile with provider, model, and effort.
+- Session identity on Antigravity and other Paseo providers: To check: run a govkit command inside an Antigravity session (without `GOVKIT_SESSION`/`PI_SESSION_ID`) and confirm `Session:` records `ANTIGRAVITY_CONVERSATION_ID` (or `PASEO_AGENT_ID`) instead of `unknown`.
+
+## What could be improved
+- `tests/govkit/move-from-old-kit.test.mjs` fails under `GOVKIT_LAUNCHER=none` · why: `before()` sets `GOVKIT_PASEO_CLI` to a fake Paseo script without clearing `GOVKIT_LAUNCHER`, so `worker()` refuses `no-paseo` whenever the suite runs under `GOVKIT_LAUNCHER=none` · seen: `tests/govkit/move-from-old-kit.test.mjs:162,452-454` · for: sessions
+
+## Findings
+- [note] Two introductory sentences in `govkit/docs/hand-over.md` (lines 531 and 537) still say "for the model and for the effort separately" and "name a model, an effort or both" before lines 560–561 and 577–586 state the updated `provider`, `model`, and `thinking` rule · evidence: `govkit/docs/hand-over.md:531,537`
