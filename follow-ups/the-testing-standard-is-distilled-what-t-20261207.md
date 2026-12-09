@@ -29,5 +29,5 @@ Which paragraphs any command already enforces
 - for: execution
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: small-tests-by-default (the owner said: Yes and keep the follow ups)
