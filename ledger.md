@@ -4181,3 +4181,92 @@ Work on kit-text-changes-show-proof now; its dependency kit-text-principles-bind
 ## Follow-ups read
 - widen-the-item-kit-text-changes-show-pro-20261209: taken up by kit-text-changes-show-proof.
 - this-repository-s-own-rules-in-govkit-ya-20261209: taken up by kit-text-changes-show-proof (the local rules are removed).
+
+---
+
+entry: 42
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: Yes
+base: 955314299
+summary: the item gains the requirement that the testing standard binds at review
+concerns: small-tests-by-default (review)
+checked: 2026-12-09T13:28:04.354Z
+recorded: 2026-12-09T13:29:10.320Z
+
+## Approved
+- item small-tests-by-default
+
+## Shown to the owner
+### Item 1 of 1: New tests are small by default; the check flags those that aren't
+
+- Capability: review (existing)
+- Depends on: kit-suite-within-budget
+
+**Contributes to**
+
+- review: the delivery check reports what each test file costs, so a slow new test is seen and settled at review instead of later.
+- Objective: Self-improvement and Cost: test suites stay proportional in every project on the kit (priority 1).
+
+**Why**
+
+The testing standard already asks for small tests, but nothing checks it, it says nothing about how code should be shaped so a small test is possible, and agents copy the nearest existing test. So every change adds slow tests, here and in projects like dagster-etl.
+
+**What changes**
+
+- The delivery check reports each test file's time against its limit, where the project's test runner gives it, and the report to you shows how much time the change added or saved.
+- A new or changed test file over its limit is a point the reviewer must settle, not only a note for later.
+- The testing standard gains three short rules: a decision that can be a plain function is one, with file, git and clock work kept at the edge; a test does not sleep on the real clock; a test that needs a real repository or service says why. Wording that repeats them is removed, so the standard does not grow on balance.
+- The testing standard says which of its paragraphs bind: its base rules at every level, and each level's own rules once the project is at that level; a test that breaks one is a finding of the review that reads it, on every path.
+- The project's level is a setting. While a project at Start keeps its whole run under a small kit-wide figure (60 s, set in one place and adjustable per project), its tests' time is not managed; when the run is over the figure for its level in three recorded changes in a row, the change recommends moving up, and you decide.
+- Agents get a working example and a helper to copy for the cheap kind of test.
+
+**You will see**
+
+- In the report of a change: the check's time, the number of tests, the seconds and tests added or saved, any file over its limit, and a recommendation to move up a level when the runs call for it.
+- The testing standard no longer than before, with the three rules in it and a line saying which paragraphs bind.
+
+**Not included**
+
+- Failing or stopping a change for being over a time limit: it is settled at review.
+- Choosing tests by which files changed, or new test lanes.
+- Reworking existing code or tests to the new rules: the items `kit-suite-within-budget` and `kit-logic-testable-in-memory`.
+- Code-quality rules beyond what makes tests small (size of files, layering).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, New tests are small by default; the check flags those that aren't (small-tests-by-default).
+
+Recommended next step: - Recommended: this item, small-tests-by-default, revised and re-approved, then a fresh plan review on the strong architect, as the owner asked. It depends on kit-suite-within-budget, which is done.
+## Actions that need a yes
+none known
+
+## How it was worked out
+- The owner asked whether the testing standards will bind from now on, since they had not before; they were told that only the per-file time limit would, and that the follow-up this item took up (the-testing-standard-is-distilled-what-t-20261207) asked for the standard to be sorted into what is enforced, measured or guidance.
+- The owner chose "A and be sure to send to strong architect for review of those decisions": the sorting joins this item, and the fresh plan review runs on the strong architect.
+- Proposed and kept: a breach of a binding paragraph is a finding of the review that reads it, on simple work too.
+- The owner asked whether the ladder of levels is kept, and chose that the project's own level binds (base rules always, each level's rules from that level).
+- The owner asked that the change recommend a level move, since a person may not think to; the number of tests was proposed as a second trigger and set aside by the owner ("the total number of tests maybe is less important"), so it is shown only.
+- The owner asked for a small kit-wide Start figure under which time is not managed, and chose 60 s: "A for now. And this should be configurable easily so we can adjust the default if needed" (one constant in the kit, and a project setting).
+
+## Research relied on
+- `#119`: the testing standard's paragraphs and size, and that it is handed to both reviewers but no card asks whether a test keeps it.
+
+## Capabilities and overlaps
+- review (existing): both requirements are about what the reviews and the delivery check see and settle; the new one says what a reviewer must raise.
+- Overlap with the item rules-trimmed: kept apart; it trims text the audit marked, this item says which paragraphs bind. Overlap with the documentation standard: sent on as a follow-up.
+
+## Why these items
+- One item: making the standard bind and making its time limit bind are the same outcome, a testing standard that counts at review, and the owner chose to keep them together.
+
+## What comes next
+- Recommended: this item, small-tests-by-default, revised and re-approved, then a fresh plan review on the strong architect, as the owner asked. It depends on kit-suite-within-budget, which is done.
+
+## Follow-ups read
+- the-testing-standard-is-distilled-what-t-20261207: taken up by small-tests-by-default (now in full: what binds, with plan fields and a level notice decided against)
+- the-everyday-test-run-was-over-its-180-s-20261207: taken up by small-tests-by-default
+
