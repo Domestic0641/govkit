@@ -17,7 +17,8 @@ Reach: middle: Four dependent parts in use: the hand command, the take-in and ti
 - `govkit/bin/lib/hand.mjs`: the gate on a second hand-over (per unit, over every checkout, with a held-question check and a lock per change), the take-in into the research draft (under a lock of the drafts folder), the timer and session names of a research worker, and which timers a timed check moves · used by: `govkit hand`, `govkit next`, `govkit hand wait`, every command that checks workers first
 - `govkit/bin/lib/action.mjs`: the route's refusal while workers are out names all of them · used by: `govkit route`
 - `govkit/cards/planning.md`: the research step says independent questions may go to several workers at once · used by: every planning session
-- `govkit/docs/hand-over.md`: "One worker at a time for a target" and "Not carried" say research may run side by side and the rest stays one at a time · used by: readers of the guide
+- `govkit/docs/hand-over.md`: "One worker at a time for a target", "The timer" and "Not carried" say research may run side by side and the rest stays one at a time · used by: readers of the guide
+- `govkit/PLAN.md`: the lines that say one worker at a time for a change and that the per-target lock is not carried are squared with research side by side and the short lock · used by: sessions reading the kit's plan
 - `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`: tests of the new behaviour, and the timer names they pin today · used by: the project's check
 - Evidence read: the research report on one worker at a time (#80), which read the code paths, the tests that pin them with their run times, and the two follow-ups the item takes up; no run log bears on it, since nothing runs side by side today.
 
@@ -60,6 +61,7 @@ Reach: middle: Four dependent parts in use: the hand command, the take-in and ti
 - Assumes: the route, the stop of all workers on giving up, status, the check of every worker and the usage lines already loop over several workers (checked: report #80, point 1).
 - Assumes: Paseo shows two timers and two sessions of one change side by side; the fake launcher stands in for it in the tests, and the owner sees them at acceptance (not checked)
 - Risk: a lock left by a crashed command stops a hand-over or a take-in → a holder whose process is gone loses the lock, and a live one is waited for at most half a minute, then refused as retry-safe with nothing written.
+- Assumes: a question is held by its position in the questions draft, which is appended to and not reordered while workers are out (checked: the card only appends questions; report #80, point 3)
 - Risk: a relaxed gate lets a task or review run beside research → tests for both directions of the refusal.
 
 ## How each scenario is shown
@@ -76,6 +78,7 @@ Reach: middle: Four dependent parts in use: the hand command, the take-in and ti
 ## Not included
 - Tasks or reviews run side by side, a cap on the number of research workers, and handing several workers in one command (the item's own boundary).
 - The plan-free hand-over (item general-hand-over, delivered) keeps its own state and is not touched.
+- Rewording requirement R6 of sessions: its timer "named `check`, then the kind of work, then the change" stays true with "research 1,2" as the kind of work.
 - Rewording requirement R4 of research ("a research worker", singular): it stays true per worker.
 
 ## Research relied on
@@ -84,19 +87,20 @@ Reach: middle: Four dependent parts in use: the hand command, the take-in and ti
 ## Tasks
 
 ### Tests
-- Research beside research on other questions starts, a held question is refused naming its worker, and tasks or reviews are refused beside research and research beside them · a loosened gate letting units mix or a question go twice · one fake-launcher test per case in the file that already pins the gate · task 1
-- Two results of one change taken in by two take-ins both land whole in the research draft, and a held draft lock makes the second wait · the lost entry of the two-process race · a fake-launcher test with two hand-overs and a lock held by a live process, cheapest faithful stand-in for a real race · task 2
+- Research beside research on other questions starts, a held question is refused naming its worker, and tasks or reviews are refused beside research and research beside them · a loosened gate letting units mix or a question go twice · one fake-launcher test per case in the file that already pins the gate; a held lock is released by a child process after a short time, so no test waits out the half-minute limit · task 1
+- Two results of one change taken in by two take-ins both land whole in the research draft, and a held draft lock makes the second wait · the lost entry of the two-process race · a fake-launcher test with two hand-overs and a lock held by a live process, cheapest faithful stand-in for a real race, the lock released by a child process after a short time · task 2
 - A research timer and session carry their question numbers, a timed check leaves a not-yet-due worker's timer alone, and the route refusal names every worker · two timers with one name, one worker's firing moving another's, a refusal naming one of two · extend the existing timer and route tests · task 3
 
 ### Documentation
-- `govkit/docs/hand-over.md` · readers of the hand-over guide · policy · research workers may be out side by side, each on its own questions; tasks and reviews stay one at a time, and why (one working folder, one review slot) · task 4
+- `govkit/docs/hand-over.md` · readers of the hand-over guide · policy · research workers may be out side by side, each on its own questions; tasks and reviews stay one at a time, and why (one working folder, one review slot); a research timer is named by its questions and a timed check moves only timers come due · task 4
+- `govkit/PLAN.md` · sessions working on the kit · policy · one worker at a time now holds for tasks and reviews only, and the short locks are not the per-target lock left out · task 4
 
 ### 1. The hand-over lets research run beside research on other questions
 Realizes: Several research workers can be out for one change at once
 Read: `govkit/bin/lib/hand.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-shared.mjs`
 Actions: none
-- 1.1 `govkit/bin/lib/hand.mjs`: the refusal loop in `handRun` reads the hand-overs of every checkout; a research hand-over beside research hand-overs that are out is refused only when it names a question one of them holds (running, start uncertain, or result waiting), and the refusal names that worker and its questions; every other pair of units is refused as today
-- 1.2 `govkit/bin/lib/hand.mjs`: from that check until the hand-over's record is written, the hand-over holds a lock per change, so two `hand` calls made at once cannot both pass it, and a hand-over's folder is made so that two in the same second cannot take one id
+- 1.1 `govkit/bin/lib/hand.mjs`: the refusal loop in `handRun` reads the hand-overs of every checkout; a research hand-over beside research hand-overs that are out is refused only when it names a question one of them holds (running, start uncertain, or result waiting), and the refusal names that worker and its questions; every other pair of units is refused as today; the refusal texts that existing tests pin ("then run govkit next p1", "unknown (daemon down)", "result is waiting: run govkit next p1 first") are kept
+- 1.2 `govkit/bin/lib/hand.mjs`: from that check until the hand-over's record is written, the hand-over holds a lock per change, one file under the repository's common git folder so that every checkout of the change finds the same one, so two `hand` calls made at once cannot both pass it, and a hand-over's folder is made so that two in the same second cannot take one id
 - 1.3 `tests/govkit/hand-packets.test.mjs`: tests show a second research worker on other questions starting, a held question refused with nothing started, a task or review refused beside research, research refused beside a task, and a second hand-over waiting on a held change lock
 Proof: `node --test --test-name-pattern "side by side" tests/govkit/hand-packets.test.mjs` passes
 Where: a worker
@@ -112,22 +116,24 @@ Where: a worker
 
 ### 3. Each research worker is told apart, and a route names every worker out
 Realizes: Several research workers can be out for one change at once
-Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
+Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
 Actions: none
 - 3.1 `govkit/bin/lib/hand.mjs`: a research worker's timer name and session title carry its question numbers
 - 3.2 `govkit/bin/lib/hand.mjs`: a timed check moves the timer only of a running worker whose own first check has come
 - 3.3 `govkit/bin/lib/action.mjs`: the route refused while workers are out names every one of them, each with its unit
-- 3.4 `tests/govkit/hand-return.test.mjs`: the timer names it pins carry the question numbers, and a test shows a timed check leaving a not-yet-due worker's timer as it was
-- 3.5 `tests/govkit/hand-rereview.test.mjs`: the route-refusal test has two workers out and finds both named
-Proof: `node --test --test-name-pattern "timer|route .* refused" tests/govkit/hand-return.test.mjs tests/govkit/hand-rereview.test.mjs` passes
+- 3.4 `tests/govkit/hand-return.test.mjs`: the timer names and session titles it pins carry the question numbers, and a test shows a timed check leaving a not-yet-due worker's timer as it was
+- 3.5 `tests/govkit/hand-packets.test.mjs`: the research session title it pins carries the question numbers
+- 3.6 `tests/govkit/hand-rereview.test.mjs`: the route-refusal test has two workers out and finds both named
+Proof: `node --test tests/govkit/hand-return.test.mjs` passes, and `node --test --test-name-pattern "B packet research|route .* refused" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs` passes
 Where: a worker
 
 ### 4. The card and the guide say research may run side by side
 Realizes: Several research workers can be out for one change at once
-Read: `govkit/cards/planning.md`, `govkit/docs/hand-over.md`, `govkit/docs/placement.md`
+Read: `govkit/cards/planning.md`, `govkit/docs/hand-over.md`, `govkit/PLAN.md`, `govkit/docs/placement.md`
 Actions: none
 - 4.1 `govkit/cards/planning.md`: step `conduct-research` says that questions that do not depend on each other may go to several workers at once, each with its own `--questions`; this cannot be held by a command, because the planner decides how to split the questions before any command runs; the sentence "The report comes back by itself." is removed to pay for it, as Notes, "A worker that is out", says the same; the file grows from 32713 bytes by at most 120
-- 4.2 `govkit/docs/hand-over.md`: "One worker at a time for a target" and "Not carried" say research workers may be out side by side, each holding its own questions, and that tasks and reviews stay one at a time, with the reason
+- 4.2 `govkit/docs/hand-over.md`: "One worker at a time for a target" and "Not carried" say research workers may be out side by side, each holding its own questions, and that tasks and reviews stay one at a time, with the reason; "The timer" gives a research timer's name with its questions and says a timed check moves only timers come due
+- 4.3 `govkit/PLAN.md`: the step 7f line and the line on one worker at a time for a change agree with research side by side and the short locks
 Proof: `node govkit/bin/check-cards.mjs` passes, and `wc -c govkit/cards/planning.md` prints at most 32833
 Where: a worker
 Profile: strong-architect: it writes card wording
