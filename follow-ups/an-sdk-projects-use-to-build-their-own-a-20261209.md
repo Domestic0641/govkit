@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: general-hand-over
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: public-interface (the owner said: Yes [to: approve and stop; and record the settings-typo follow-up])
