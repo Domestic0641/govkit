@@ -485,3 +485,147 @@ none
 ## Findings
 - [note] `govkit/design.md`, "How guidance is delivered", still says guidance is bound by "the two requirements" of `kit-text` and names them; once this change's two requirements are added there are four. The task lists the file under Read only, so it was left as it is · evidence: `govkit/design.md:228-234`
 - [note] The two new trace rows name requirements that `capabilities/kit-text.md` in the worktree does not hold yet; they match once the item's requirements are added · evidence: `govkit/trace.md`, section `kit-text`; `capabilities/kit-text.md`
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: aa0994ab0
+summary: All five tasks are delivered as planned; the proof of kit text, its check, the growth in the asks and the served requirements are in the code and tested; notes only, no open finding
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.2 s
+    # Subtest: kit text: a removal not found in its file is listed and takes nothing off
+    ok 10 - kit text: a removal not found in its file is listed and takes nothing off
+      ---
+      duration_ms: 1.202327
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 192.626464
+- task 2 · `node --test tests/govkit/plan.test.mjs tests/govkit/text-limits.test.mjs tests/govkit/record.test.mjs tests/govkit/open.test.mjs` · exit 0 · 43.3 s
+    # Subtest: kit text: a removal not found in its file is listed and takes nothing off
+    ok 242 - kit text: a removal not found in its file is listed and takes nothing off
+      ---
+      duration_ms: 1.178487
+      type: 'test'
+      ...
+    1..242
+    # tests 242
+    # suites 0
+    # pass 242
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 43184.354937
+- task 3 · `node --test tests/govkit/plan.test.mjs` · exit 0 · 2.2 s
+    # Subtest: kit text proof: the asks show each file's size before and after, the total growth and each sentence removed, and none for a plan with no rows
+    ok 177 - kit text proof: the asks show each file's size before and after, the total growth and each sentence removed, and none for a plan with no rows
+      ---
+      duration_ms: 1.355487
+      type: 'test'
+      ...
+    1..177
+    # tests 177
+    # suites 0
+    # pass 177
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2107.444602
+- task 4 · `node --test tests/govkit/hand-packets.test.mjs` · exit 0 · 94.4 s
+    # Subtest: B packet kit text: a plan that names no kit text, in a project with a size list, gets no kit-text requirements
+    ok 54 - B packet kit text: a plan that names no kit text, in a project with a size list, gets no kit-text requirements
+      ---
+      duration_ms: 1700.518832
+      type: 'test'
+      ...
+    1..54
+    # tests 54
+    # suites 0
+    # pass 54
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 94381.79235
+- task 5 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 5 · `grep -c "placement guide" govkit.yaml` · exit 1 · 0 s
+    0
+
+## Mechanical check
+- Size: 16 files changed, +360 -83 lines
+- Changed, and no step or Read line names it: tests/govkit/complete-merge.test.mjs
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 6): One existing fixture (`tests/govkit/complete-merge.test.mjs`, simpleWithLimits) needed a `Kit text proof: not applicable` section, since the section is now due in every plan of a project with a size list. Removing the opening prose of `records/plan.md` was needed to fit the size limit.
+- Open or note findings in the evidence: 9.1 [note] `govkit/design.md`, "How guidance is delivered", still says guidance is bound by "the two requirements" of `kit-text` and names them; once this change's two requirements are added there are four. The task lists the file under Read only, so it was left as it is · evidence: `govkit/design.md:228-234`, 9.2 [note] The two new trace rows name requirements that `capabilities/kit-text.md` in the worktree does not hold yet; they match once the item's requirements are added · evidence: `govkit/trace.md`, section `kit-text`; `capabilities/kit-text.md`
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 311.1 s (expected 300 s)
+- Ran long: the project's check took 311.1 s (expected 300 s); it passed, and a follow-up is offered
+- Proof lines: task 1 69156ddb9c5b; task 2 f9d11127a510; task 3 643e435c6dcf; task 4 92bf48380523; task 5 9395ee6b533d
+- Checked on: code 357ffcfe20790504a6a74f5e42f3dcf9e24f68dc · default branch bce831416d3042203927445f54023324ed493b47 · project check passed
+flags: proof failed, task 5; unplanned file (1); differs from the task, task 2
+
+## What was read and what the check flagged?
+I read the mechanical check, the plan (Meaning, Kit text proof, Tests, Documentation and tasks 1 to 5), evidence entries 5 to 9, the changed-files list, research 113, and the whole diff 130a60996..aa0994ab0 (HEAD is aa0994ab0, so nothing changed since). The check flagged three things:
+- "proof failed, task 5": the second proof, `grep -c "placement guide" govkit.yaml`, exits 1 because grep exits 1 when it counts nothing; it printed 0, which is what the proof asks for. The plan's own proof was badly chosen; the outcome it names was observed. A note below.
+- "unplanned file (1)": `tests/govkit/complete-merge.test.mjs`, explained under "Did anything unplanned change?".
+- "differs from the task, task 2": the same fixture, and the removal of the template's opening prose, which the plan itself asked for in step 2.6 and in its proof rows, so this is not a difference from the plan.
+The two notes in entry 9 (design.md's "two requirements", trace rows that name requirements not yet in `capabilities/kit-text.md`) are judged under the scenarios and findings. The project check passed in 311.1 s, just over its expected 300 s; the check offers its own follow-up.
+
+## Is each task delivered as planned?
+- Task 1: `text-size.mjs` adds `isKitText` (a `.md` file under `govkit/<FOLDERS>/`, the same list `measure` reads), `isKitTextFolder` (`govkit`, a text folder, or a folder inside one), `keepsSizeList` (`LIST_PATH` under the repository root) and `proofSizes` (before from the default-branch text, add rows by their bytes with `\|` read as a pipe, remove rows found by `squash`/`findSpan` ignoring line breaks, `> ` marks and repeated spaces, `first … last` spans, and not-found rows listed and taking nothing off). Matches 1.1 and 1.2; the tests in 1.3 are present and the proof passed (10 of 10).
+- Task 2: `plan.mjs` adds `kit-text` to `CONDITIONS`, threads `kitText` through `follows` and `holdsOf`, and parses `kitProof`; `plan.mjs` does not import `text-size.mjs`, as 2.1 asks. `records.mjs` `dueOf`/`dueBlocksOf` take the flag, default false. `action.mjs`, `inputs.mjs` (`kitTextOf`, `holdsFor`), `hand.mjs` and `record-cmd.mjs` pass `kitTextOf(repo)`, read from the project's repository, never the kit folder (2.2). The template gains the section after "What changes where" with `When: kit-text` and exactly the sentences the proof rows give; the opening prose from "Which sections are due" to "outside its item." is gone (2.6). `text-limits.txt` lowers `records/plan.md` 12204 → 11582, no limit raised (2.7). The draft test in 2.8 is present. Proof passed (242 of 242).
+- Task 3: `kitProofProblems` refuses, naming the file: proof missing or "not applicable" when kit text is named; a named file with no row; a folder part with no row on a file inside it; a row on a non-kit-text file; a Change other than add/remove; a remove row not found. `growthShown` gives the block (total, each file before and planned after, each sentence removed with its bytes), added to `planShown`, `reviewedShown` and `askShown`. `kitProofOf` in `action.mjs` reads each row's file on the default branch and is passed to `checkPlanWritten` (whose notes list the sizes), to every ask and to its fingerprint (`printOf`, `openRun`), so the ask stays consistent with what was checked. `record submit` (`analysePlan`) runs the same check (3.4). Proof passed (177).
+- Task 4: `namesKitText` and `kitTextBlock` in `inputs.mjs` give the kit-text requirements from the default branch under "Kit text requirements (this plan changes kit text)", only where a size list is kept, the plan names kit text and no item already belongs to kit-text. They are added in `inputsBlock` for planning once a plan exists and for plan review, execute and delivery review (after Requirements now), and in `hand.mjs` to the task packets and review packets. Proof passed (54, the three new cases included).
+- Task 5: the three rules and the `actions` key are gone from `govkit.yaml`; `placement.md` replaces "A placement table" with "The proof" and "The requirements are given", true to the code; `trace.md` drops the local rules and adds two rows whose names (`isKitText`, `kitProofProblems`, `growthShown`, `kitTextBlock`, `tasksInputs`, `reviewInputs` and the rest) exist in the code as named. `check-cards.mjs` passed; the grep printed 0 (see above).
+
+## Did anything unplanned change?
+One file no step names: `tests/govkit/complete-merge.test.mjs`, one line in the `simpleWithLimits` fixture adding "Kit text proof: not applicable". That fixture keeps a size list, so the section is now due in its plan, exactly as the plan's decision "When the proof section is drafted" says; without it the existing test would fail for a reason the change itself causes. It lies under `tests/govkit/`, which Parts affected lists. Every other hunk is inside its task. `plans/kit-text-changes-show-proof/ledger.md` is the change's own ledger.
+
+Within the item, its parts, its ratings and every requirement it did not name:
+1. The result is what the item asks for: the proof section with per-sentence rows, the sizes worked out by the kit, the refusal by the plan check, the growth in the ask, the requirements given to every session of a plan that names kit text whatever its capability, and the local rules replaced. Nothing it lists as not included was built: rows are not judged by command, printed messages have no proof, and no general project setting was added.
+2. Every task and part serves the item. `govkit/records/plan.md`'s removed prose is the plan's way to pay for the added section, named in its proof rows; the item asks that growth be paid for.
+3. Every changed file is in Parts affected (the fixture under `tests/govkit/`). `capabilities/kit-text.md` is listed but not changed by a task; the kit writes an item's requirements into it at completion (`complete.mjs`), as for every item. The ratings hold: middle risk, middle openness, high reach; nothing raised them. No other requirement is made untrue: plans in projects without `govkit/text-limits.txt` (every installed project and every test fixture without one) get no new section, input or refusal, as the passing suite shows; `design.md`'s sentence naming "the two requirements" of kit-text is narrower than the capability will be after the merge, but it says what binds placement and size, which stays true (a note).
+
+## Was every action taken covered by an approval?
+Compared: the "Actions that needed a yes" of entries 5 to 9 (each "none"), every task's "Actions: none", and the plan's "Actions that need a yes" ("none: the work runs on this host and merges under the project's publishing setting"). None taken; nothing to cover.
+
+## Were the planned tests and documents made?
+- Tests: kit text paths and sizes (task 1, `text-limits.test.mjs`); the section drafted and due only with a size list (task 2, `plan.test.mjs`); the refusals and a passing plan (task 3, `plan.test.mjs`); the growth block in the ask with a removed sentence (task 3); the requirements in the task and review packets of a plan under another capability and absent for a plan naming no kit text (task 4, `hand-packets.test.mjs`). All written and run in the proofs. The `govkit start` inputs path (`inputsBlock`) has no case of its own; the Tests section planned only the packet fixtures, so it is as planned (a note).
+- Documents: `placement.md` "A change that edits the kit" makes its planned point to whoever edits kit text, and is true of the code. `trace.md` makes its point to whoever checks which part serves which requirement; its names are true of the code, and its two new rows match the requirements once completion adds them.
+
+## Is each scenario shown by evidence?
+- A plan that edits a card: the template section and `kitProofProblems` require a row per file; `proofSizes` and `sizesLine` fill each file's size before and after and the total; tests in `text-limits.test.mjs` and `plan.test.mjs`. Shown.
+- The proof is missing: refused naming the file, missing or "not applicable", and a named file with no row; `plan.test.mjs` cases. Shown.
+- The owner is asked: `growthShown` in all three asks, test in `plan.test.mjs`; confirmed by the owner.
+  To check: at the ask on the next plan that edits a card, rule, template or standard, a block "What this does to the size of kit text" lists the total bytes now and planned, each file with its size now and planned, and under "Removed to pay for it" each sentence removed with its bytes.
+- The reviews: the reviewers are given the kit-text requirements through the served block (and Requirements now when an item is kit-text, as this review was), and `placement.md` says both reviews check each row. Shown by the code and the packet tests; the judgment itself is the reviewers', as the item says. This review checked this plan's rows: the added template lines are guidance and the `When:` line a command reads, both in a record template where the principles put them; the removed prose was shown to no agent (research 110); the total change is −622 bytes.
+- A plan filed under another capability: `kitTextBlock` in `inputsBlock`, `tasksInputs` and `reviewInputs`; `hand-packets.test.mjs` cases for the task and review packets. Shown.
+- A plan that changes no kit text: `namesKitText` false gives no block; the `hand-packets.test.mjs` case "a plan that names no kit text … gets no kit-text requirements". Shown.
+
+## What could be improved
+- A task proof that passes by printing 0 from `grep -c` is reported by the mechanical check as failed, since grep exits 1 · why: a passing proof read as "proof failed" costs each reviewer time and hides a real failure among false ones · seen: task 5's proof, flagged "proof failed, task 5" in this change's mechanical check · for: planning
+- `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding · why: once this change merges, the capability holds four, and the explanation no longer lists what binds kit text · seen: `govkit/design.md:228-231`, entry 9's note · for: kit-text
+
+## Findings
+- [note] Task 5's proof `grep -c "placement guide" govkit.yaml` printed 0 as planned but exits 1, so the check flags it as failed; the outcome is met · evidence: mechanical check, task 5
+- [note] The served kit-text block in the `govkit start` inputs (`inputsBlock`) has no test of its own; only the packets are tested, as the Tests section planned · evidence: `govkit/bin/lib/inputs.mjs` `inputsBlock`; `tests/govkit/hand-packets.test.mjs`
+- [note] `govkit/design.md` names "the two requirements" of kit-text; still true for placement and size, but not the full list after the merge (offered as a follow-up) · evidence: `govkit/design.md:228-231`
