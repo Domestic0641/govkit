@@ -516,3 +516,138 @@ none
 
 ## Findings
 - [note] The merge reports every removed line of the list, also the line of a file the change deleted (which the lowering command removes itself), so deleting a file of kit text needs the owner's words at the merge; the placement guide and `AGENTS.md` say "a removed line" to match the code, which is wider than the plan's "a limit taken off a file" · evidence: `changes` in `govkit/bin/lib/text-size.mjs`; `acceptedRun` in `govkit/bin/lib/complete.mjs`
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: kit-text-principles
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: 13dfbf8b1
+summary: passed with notes: all three tasks delivered as planned, proofs and the project's check pass, no unplanned change and no action needing a yes
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.2 s
+    # Subtest: limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+    ok 6 - limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+      ---
+      duration_ms: 0.778924
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 203.512149
+- task 2 · `node --test --test-name-pattern="limit" tests/govkit/text-limits.test.mjs tests/govkit/complete-merge.test.mjs` · exit 0 · 12.5 s
+    # Subtest: limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+    ok 8 - limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+      ---
+      duration_ms: 0.767965
+      type: 'test'
+      ...
+    1..8
+    # tests 8
+    # suites 0
+    # pass 8
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 12455.208875
+- task 3 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.3 s
+    # Subtest: limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+    ok 6 - limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+      ---
+      duration_ms: 0.768724
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 288.343714
+- task 3 · `node govkit/bin/render.mjs --static` · exit 0 · 0.1 s
+      and holds the whole change in view: what was approved, what was found,
+      what is left.
+    - Research, the tasks and the reviews may go to workers in fresh contexts.
+      Every worker returns to the session that handed it the work, and commits
+      nothing. A worker that is blocked gets its direction from that session.
+    - When the host tells this session that a worker has ended, or wakes it at
+      a set time, run `govkit next <name>` before anything else, in the form
+      the message gives when it names one. A turn that is running finishes what
+      it was doing first. The command files the result or says how the worker
+      stands; nothing is decided from the words of the notice.
+    - Judge each return when it comes in, by its entry: was the proof observed,
+      and does the result match what was asked? Do not re-read the worker's
+      work in full; the delivery review does that.
+    - If the session is lost, a new one takes over from the records. The
+      command says what is next.
+
+## Mechanical check
+- Size: 11 files changed, +385 -37 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 6): - The in-memory test changes the parsed kit (`load(kit)`, then a field of the card), so the file entries stay as on disk; it reports the `card execute whole` entry over its limit, and no file entry, because the file on disk is not changed. The task asked for "the card's file and its card entries"; a file entry cannot be over without a file change in memory, which `measure` does not take. - `card always block` names the always-loaded block; `card planning simple` is measured on the simple path only, as the task's wording gives one procedure for simple work. - Sizes today: planning.md is 32794 B, as the plan review's note says., task 2 (entry 7): - A list that exists only on the merged side (the default branch has none) is the start of the list and counts as no growth; otherwise the very change that adds the list would be refused. A list removed whole is reported as removals. - For work beyond simple the route already needs the owner's words (`needs-owner`), so `limit-raised` can only be reached on simple work; the larger-work case is tested as the words being recorded, not refused. - Done-in-place merging does not run the comparison (its files are on a safe list that excludes the limits list)., task 3 (entry 8): - No. One point for the delivery review: `capabilities/kit-text.md`, which the four documents name, does not exist on the branch; the plan writes it at acceptance, so the pointers hold from the merge. - In the placement guide the old principles 1, 2, 5 and 6 are removed without a restatement, as the requirement holds them; the test's rows carry their application.
+- Open or note findings in the evidence: 7.1 [note] The whole everyday run and the other complete-merge cases were not run (the task says run only its Proof); the added code is inside the shared merge path of `accepted`, so the delivery check should show them · evidence: `govkit/bin/lib/complete.mjs` change step, 8.1 [note] The merge reports every removed line of the list, also the line of a file the change deleted (which the lowering command removes itself), so deleting a file of kit text needs the owner's words at the merge; the placement guide and `AGENTS.md` say "a removed line" to match the code, which is wider than the plan's "a limit taken off a file" · evidence: `changes` in `govkit/bin/lib/text-size.mjs`; `acceptedRun` in `govkit/bin/lib/complete.mjs`
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 342.8 s (expected 300 s)
+- Ran long: the project's check took 342.8 s (expected 300 s); it passed, and a follow-up is offered
+- Proof lines: task 1 fe8f12a9eea9; task 2 3d9539197d66; task 3 483e1e1f8c72
+- Checked on: code 31a6a041bd5c73232d6d4be5c163acdb1614f7df · default branch 029ea74bff23c4ea103f13c53d1ad148a2141c1f · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3
+
+## What was read and what the check flagged?
+Read the whole packet: the purpose and item for kit-text, research 102, the plan with its tasks, Tests and Documentation sections, evidence entries 6, 7 and 8, the mechanical check, the changed-file list and the diff dd4343e51..13dfbf8b1 (code, tests, list and the four documents), plus `capabilities/owner-approvals.md` R8, `govkit.yaml` and the owner-word handling in `govkit/bin/lib/action.mjs` routeRun. The check flagged only "differs from the task" for each task; every proof exited 0 (6/6, 8/8, 6/6, render --static 0), the project's check passed at 342.8 s against the expected 300 s (ran long; the command offers its own follow-up), no file changed outside the plan and none named and left unchanged. The two evidence notes (7.1, 8.1) are judged below.
+
+## Is each task delivered as planned?
+- Task 1 (measure and list): `text-size.mjs` measures every `.md` under cards, rules, records, standards and preamble, and each card through `renderCard`/`renderStatic` (planning intent, meaning, open and simple; plan-review per level; delivery-review, completion, execute; worker research and review; the always block), each the largest over the paths, as 1.1 asks. List read/write sorted by name, `compare`, `lower` (never raises, never adds; removes stale lines) and `describe` (names entry, size, limit, and the lowering command for under/stale) match 1.2-1.3. `text-limits.txt` has 40 lines and is not in the install manifest (1.4). The test covers 1.5 and 1.6. Its deviation is sound: a card changed in memory can only move card entries, because file entries are read from disk, and the whole-kit test already holds the files. Proof passed (6/6).
+- Task 2 (raise at the merge): `changes`/`changesBetween` find raised, added and removed lines, and a list missing on the old side counts as the start (2.1). The start of completion prints "Kit text limits", comparing the branch with its merge-base (2.2). `accepted` passes `owner` (2.3); `collapse(opts.owner) || yes` is only non-empty for completion when `--owner` is given, because `yes` applies to `plan written` alone, so simple work cannot get past the refusal by accident. Inside the merge's change step the default tip is compared with the merged tree. With no words it refuses `limit-raised` before the project's check and merges nothing (2.4). With words, `- Kit text limit:` lines go into the entry and the simple report (2.5). Both deviations are sound. The first list counts as no growth; otherwise this change could not merge. Larger work always carries the acceptance words, as the plan's decision intends. Proof passed (8/8, none skipped).
+- Task 3 (documents): design.md, placement.md, trace.md and AGENTS.md are changed as 3.1-3.4 ask. Proof: the list test still passes, and the evidence reports the generated block equal by `cmp` (9,558 B), which the render output in the check supports.
+
+## Did anything unplanned change?
+None. All 11 code and document files are named by a task, and the mechanical check reports none unnamed. `plans/kit-text-principles/ledger.md` is the change's own record. No card, rule, template or standard file changed, so the measured kit text is the same size as at base apart from the list that now holds it.
+
+Within the item, the parts and the ratings:
+1. Item: the result makes the principles requirements (written at acceptance from the item), gives each file and stage a limit the check enforces, makes a limit fall only (the check fails on under, and the command lowers), and puts a raise or a new line to the owner by name with both sizes. It does no trimming, counts no tokens and does not limit command output, as "Not included" says.
+2. Plan: every task and listed part serves the item. The merge-time refusal and the completion record are how the item's "merged only on your yes" is held, and the owner approved that choice as a decision of the plan.
+3. Every changed file is in Parts affected. The ratings hold (middle, middle, middle; no card, rule or template changed). The added stop for simple work that raises a limit keeps to owner-approvals R8 ("no work stops at any other point unless only the owner can settle it"), since only the owner can allow a raise. I found no other requirement made untrue. This repository's own reviewer rule on proof for kit text does not apply, because no kit text file changed.
+
+## Was every action taken covered by an approval?
+None taken. Evidence entries 6, 7 and 8 each say "Actions that needed a yes: none", every task's "Actions:" line is none, and the plan's "Actions that need a yes" is none. The diff shows no push, install, Windows host action or write outside the branch.
+
+## Were the planned tests and documents made?
+- Tests: all four planned tests were written and run. The list test covers the whole kit plus over, under, missing and stale lines. The comparison and lowering test is pure. The raises-between-lists case is in text-limits.test.mjs. The two merge cases are in complete-merge.test.mjs: simple work is refused and then merged with the words; larger work shows the raise, records it, and records nothing for a lowered limit. All are small or reuse existing fixtures, and the new tests take about 12.5 s of the check.
+- Documents: design.md now points to the kit-text requirements and keeps only explanation. placement.md has "What binds", its two pieces of its own advice marked as advice, the test, and "The size limits" with the list, the lowering command and how to settle a clash. trace.md has a kit-text section with two rows. AGENTS.md's own part has a bullet and the generated block is untouched. I checked their claims against the code, and they are true, with one omission noted in the findings. The pointer to `capabilities/kit-text.md` holds once acceptance writes that file, as evidence entry 8 says.
+
+## Is each scenario shown by evidence?
+- A sentence a command already does: the item's requirement text, written to `capabilities/kit-text.md` at acceptance; placement.md "What binds" points to it. To check: after the merge, open `capabilities/kit-text.md` and see the requirement "Kit text is placed by its principles" with the seven principles and the scenario saying that a sentence restating what a command does is a finding.
+- Text said in two places: same source. To check: in `capabilities/kit-text.md`, see the scenario that text said in two cards, or in a card and a rule, is a finding kept once in a shared rule.
+- A sentence with no evidence: same source. To check: in `capabilities/kit-text.md`, see the scenario that a sentence added with no follow-up, finding, run or owner's words behind it is a finding; and in `govkit/design.md`, "How guidance is delivered", that the principles are stated only there.
+- Text over its limit: shown by the in-memory test (`card execute whole` over, with size and limit) and by `describe` ("over its limit: <entry>: <size> bytes, limit <limit>"); the whole-kit test fails the project's check on any over entry.
+- Text gets smaller: shown by the under case in the comparison test (it fails and names `--lower`) and by the lowering test, which never raises or adds.
+- A limit is raised: shown by the simple-work merge case (refused `limit-raised` with both sizes and nothing merged; merged with the words, which the completion entry and report hold) and by the larger-work case (shown at the start of completion and recorded with the acceptance words).
+- A new file of kit text: shown by the missing-line case (the check fails and prints the line to copy) and the added case in `changes`. The merge treats an added line like a raise.
+The plan's "What the owner will see" text is true of what was built.
+
+## What could be improved
+none
+
+## Findings
+- [note] AGENTS.md's new bullet says the check fails on "an entry over its limit, under it or with no line". The check also fails on a line with no entry (a stale line), which placement.md and `describe` cover · evidence: `AGENTS.md` "What is where", `compare`/`isClean` in `govkit/bin/lib/text-size.mjs`
+- [note] Card entries are measured with `renderCard` and leave out the draft-location lines that `govkit start` adds (research 102: 24,361 B printed against 24,113 B rendered). The limit holds the card text, not the exact start output. This is harmless because those lines come from the command, which the item leaves out · evidence: `cardSizes` in `govkit/bin/lib/text-size.mjs`; research 102 point 4
+- [note] Evidence note 8.1 is accepted as built: a removed line, including the line of a deleted file, needs the owner's words at the merge. That fits the plan's decision that taking a file's limit away needs a yes, and the documents say so · evidence: `changes` in `govkit/bin/lib/text-size.mjs`; plan, "Where your yes to a raise is taken"
+- [note] Evidence note 7.1 is settled by the delivery check: the project's check, which runs every complete-merge case, passed on code 31a6a041b · evidence: mechanical check, "Project check"
