@@ -2,5 +2,9 @@
 planner:
   model: "gemini-4-neon"
   thinking: "medium"
-  profile: "strong-planner"
   owner: "A, A — carry on in this session as planner and finish Task 7 here"
+  profile: "strong-planner"
+delivery-reviewer:
+  model: "gemini-4-neon"
+  thinking: "medium"
+  owner: "A, A — run the fresh delivery review in a fresh Gemini 4 Neon subagent"
