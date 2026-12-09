@@ -3496,3 +3496,99 @@ sessions: a start the host refuses is reported with the host's own reason, and s
 - worker-launch-fails-with-paseo-0-20-it-p-20261209: taken up by launcher-shows-paseo-errors.
 - the-kit-omits-the-background-mark-so-a-w-20261208: left; a workspace flag, not this item.
 - at-the-meaning-stage-a-planner-in-the-ch-20261209: left; offered to the owner, not this item.
+
+---
+
+entry: 37
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: Yes
+base: 8e9f17b27
+summary: Three one-line rules of this project in its settings: a plan that changes kit text proves each sentence and the least growth, and both reviews check it
+concerns: kit-text-changes-are-proved (planning)
+checked: 2026-12-09T03:22:55.304Z
+recorded: 2026-12-09T03:30:48.149Z
+
+## Approved
+- item kit-text-changes-are-proved
+
+## Shown to the owner
+First look (a first guess): risk low, openness low, reach low.
+
+### Item 1 of 1: Every change to the kit's text is proved against its principles
+
+- Capability: planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: a plan that edits the kit's own text carries the proof that the text belongs where it is put and is as short as it can be.
+- Objective: Cost and Self-improvement. Text that agents must read is kept small, and each change leaves the kit no heavier than it must be.
+
+**Why**
+
+The kit's cards and rules have grown fast: the planning card went from 8 KB to 33 KB in five days. Nothing made a planner show that new text could not have been a command or a record instead, or that it added as little as possible.
+
+**What changes**
+
+- At the start of planning, in this project only, the planner is told: a plan that adds or changes text in a card, a rule, a template or a standard proves, sentence by sentence, that no command and no record can hold it, gives each file's size before and after, and shows that the total growth is the smallest that serves the item, naming what was removed to pay for it.
+- At the start of a plan review and of a delivery review, in this project only, the reviewer is told: check each row of that proof against the placement guide; growth that a command or a record could hold is a finding.
+- These are three one-line rules of this project's own, in its settings. No other project receives them.
+
+**Why this is the least that does it**
+
+Three lines in one settings file, using what the kit already offers for a project's own rules. Anything smaller would leave the reviews without the instruction, so the proof would be written and never checked.
+
+**You will see**
+
+- The three lines in the project's settings file.
+- The next time planning or a review starts here, the line printed under the project's own rules for that action.
+
+**Not included**
+
+- Any measured size limit or refusal by a command: that is the work kit-text-principles, now being researched.
+- A required section in the plan record with sizes the command fills in: also kit-text-principles.
+- Trimming the planning card.
+- Any change to a requirement, a card, a rule or the placement guide.
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Every change to the kit's text is proved against its principles (kit-text-changes-are-proved).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+How it goes: as work small enough to do in place. This session makes the edit itself, on a branch of its own. The edit is checked against the files the project lists as safe to edit in place, the project's check is run, and it is merged and published as the project's policy says, with no further ask. You are next told when it is merged, in a report that shows the change.
+## Actions that need a yes
+none known
+
+## What it serves
+planning: how a plan that delivers an item is written; here, what a plan that edits the kit's own text must show.
+
+Open follow-ups for planning, read (titles and first lines):
+- the-messages-of-the-mark-show-the-look-i-20261208: not applicable, it concerns other parts of planning than the proof for kit text
+- the-live-check-standard-asks-that-a-live-20261208: not applicable, it concerns other parts of planning than the proof for kit text
+- record-submit-checks-a-plan-s-scenario-t-20261208: not applicable, it concerns other parts of planning than the proof for kit text
+- each-task-s-proof-covers-only-its-own-fi-20261208: not applicable, it concerns other parts of planning than the proof for kit text
+- a-test-for-the-two-10-2-items-that-have-20261208: not applicable, it concerns other parts of planning than the proof for kit text
+- a-change-that-adds-a-setting-cannot-use-20261208: not applicable, it concerns other parts of planning than the proof for kit text
+- the-planner-is-shown-for-each-file-a-tas-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- the-plan-check-in-record-submit-record-c-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- stale-texts-after-levels-the-where-here-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- on-the-simple-path-the-plan-draft-s-task-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- make-the-record-check-s-rows-plangap-ana-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- a-way-for-a-scratch-project-to-be-given-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- a-wanted-item-is-the-first-section-of-it-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- a-planning-hand-over-can-open-with-a-ver-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- a-plan-s-scenario-table-needs-a-row-for-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- a-plan-has-no-command-to-add-or-revise-o-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- a-follow-up-can-be-merged-into-another-i-20261207: not applicable, it concerns other parts of planning than the proof for kit text
+- work-whose-result-a-person-reads-or-uses-20261206: not applicable, it concerns other parts of planning than the proof for kit text
+- a-follow-up-filed-from-a-project-the-lis-20261206: not applicable, it concerns other parts of planning than the proof for kit text
+- show-the-wanted-items-as-one-dependency-20261205: not applicable, it concerns other parts of planning than the proof for kit text
