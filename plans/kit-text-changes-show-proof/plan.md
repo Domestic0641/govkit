@@ -3,7 +3,7 @@
 Items: kit-text-changes-show-proof
 Risk: middle: a wrong trigger would refuse good plans or miss kit text, but it shows at the next plan check and is undone by a revert.
 Openness: middle: how the principles reach the sessions has two workable answers, a check the kit owns or a general project setting.
-Reach: middle: the plan check, the plan template, the inputs of four actions, the worker packets, the size tool and this repository's settings, each in use by every plan.
+Reach: high: the plan check, the plan template, the inputs of four actions, the worker packets, the size tool and this repository's settings, each in use by every plan. · raised: the plan check, the asks and the start inputs and packets that every plan passes through, the plan template, seven dependent code parts, the settings and two documents
 
 ## Executive summary
 - When a plan names a card, rule, record template or standard in its parts or tasks, the kit treats it as a kit-text change, whatever capability its items belong to.
