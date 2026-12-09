@@ -177,11 +177,11 @@ What would make the approach fail: the owner approving raises by habit because t
 - This repository's agent rules list the kit's stages and concerns without `distribution` and `proportion`, and will lack `kit-text` · why: a planner told to pick a capability from that list is given a wrong list · seen: `AGENTS.md` 324-327 against the twelve files in `capabilities/` · for: planning
 
 ## Findings
-- [open] The owner's yes to a raise is not delivered or recorded as the plan says. The raise is added to what `govkit start completion` prints for the agent (task 2.2), but the acceptance ask is written by the agent, no card line tells it to name limits, the route `accepted` does not refuse a raise for work beyond simple, and the completion entry holds no shown text. The Why of decision 2 ("the acceptance text is recorded as shown, so the raise you approved is on the record"), which the owner read, and the line for research 102 under "Research relied on" are untrue. The plan needs a step a command holds: for instance the check before the ask prints the raises, the route refuses a raise until the owner's words for it are passed, and the command writes the raises into the entry · evidence: `govkit/cards/completion.md` step `accept`; `govkit/records/plan-ledger.md` 334-376; `govkit/bin/lib/complete.mjs` 163-207 and 243-340; `plans/kit-text-principles/ledger.md` entry 1, decision 2 · touches: meaning
-- [open] Simple work that raises a limit is refused with no way on: task 2.3 refuses whatever the owner has said, and the plan does not say how their yes is then recorded so that the route merges, or which way the work takes instead. A trim that moves text into an existing rule or a new file raises a limit, so the trim items will meet this. `capabilities/completion.md` 16-22 stays true only if the refusal leads to an ask and a recorded answer · evidence: plan task 2.3 and "Paths with no acceptance"; `govkit/bin/lib/complete.mjs` 243-275; `capabilities/completion.md` 16-22 · touches: meaning
-- [open] The refusal for work done in place already exists, so task 2.4, task 2.7, the Tests line for it and `deliver.mjs` in Parts affected are not needed. Work done in place may touch only `README.md`, `govkit.yaml` and `docs/**`; this project sets no other list, and a change to the list is itself refused, so an edit of any kit text file or of `govkit/text-limits.txt` is refused today as "not in the project's list", and no project receives the list. Task 2.7 also names a file with no such cases: they are in `tests/govkit/complete-merge.test.mjs` 487-492 · evidence: `govkit/bin/lib/config.mjs` 19; `govkit.yaml`; `govkit/bin/lib/deliver.mjs` 312-333 · touches: meaning
-- [open] Task 2.1 compares the list "as the default branch holds it and as the change holds it". A branch cut before main lowered a line still holds the higher figure for a file it never touched, so the comparison shows a raise the change did not make, and for simple work refuses its merge; the trims will lower main's lines while other changes are open. Compare the default branch with the merge result (the merge's own step is given the merged tree and its base), and at the start of completion the branch with the commit it was cut from · evidence: `govkit/bin/lib/integrate.mjs` 69-90; `govkit/bin/lib/complete.mjs` 163-166 and 284-307 · touches: tasks
-- [open] `govkit/trace.md` says every live requirement has a row. The change adds two requirements and several parts that serve them, and no task adds the rows; Parts affected does not list the file · evidence: `govkit/trace.md` 1-6 and its twelve sections; plan Parts affected and task 3 · touches: tasks
+- [corrected] The owner's yes to a raise is not delivered or recorded as the plan says. The raise is added to what `govkit start completion` prints for the agent (task 2.2), but the acceptance ask is written by the agent, no card line tells it to name limits, the route `accepted` does not refuse a raise for work beyond simple, and the completion entry holds no shown text. The Why of decision 2 ("the acceptance text is recorded as shown, so the raise you approved is on the record"), which the owner read, and the line for research 102 under "Research relied on" are untrue. The plan needs a step a command holds: for instance the check before the ask prints the raises, the route refuses a raise until the owner's words for it are passed, and the command writes the raises into the entry · evidence: `govkit/cards/completion.md` step `accept`; `govkit/records/plan-ledger.md` 334-376; `govkit/bin/lib/complete.mjs` 163-207 and 243-340; `plans/kit-text-principles/ledger.md` entry 1, decision 2 · touches: meaning · why: Decision 2 revised: the route accepted finds each raise on the merged result, refuses until the owner's words are passed, and writes the raises with the words into the completion entry; the start of completion prints them for the acceptance ask.
+- [corrected] Simple work that raises a limit is refused with no way on: task 2.3 refuses whatever the owner has said, and the plan does not say how their yes is then recorded so that the route merges, or which way the work takes instead. A trim that moves text into an existing rule or a new file raises a limit, so the trim items will meet this. `capabilities/completion.md` 16-22 stays true only if the refusal leads to an ask and a recorded answer · evidence: plan task 2.3 and "Paths with no acceptance"; `govkit/bin/lib/complete.mjs` 243-275; `capabilities/completion.md` 16-22 · touches: meaning · why: Simple work that raises a limit stops to ask the owner that one question (owner-approvals R8: only the owner can settle it), and merges once their words are passed.
+- [accepted] The refusal for work done in place already exists, so task 2.4, task 2.7, the Tests line for it and `deliver.mjs` in Parts affected are not needed. Work done in place may touch only `README.md`, `govkit.yaml` and `docs/**`; this project sets no other list, and a change to the list is itself refused, so an edit of any kit text file or of `govkit/text-limits.txt` is refused today as "not in the project's list", and no project receives the list. Task 2.7 also names a file with no such cases: they are in `tests/govkit/complete-merge.test.mjs` 487-492 · evidence: `govkit/bin/lib/config.mjs` 19; `govkit.yaml`; `govkit/bin/lib/deliver.mjs` 312-333 · touches: meaning · why: The in-place refusal already holds; deliver.mjs, its test and the in-place line are taken out.
+- [corrected] Task 2.1 compares the list "as the default branch holds it and as the change holds it". A branch cut before main lowered a line still holds the higher figure for a file it never touched, so the comparison shows a raise the change did not make, and for simple work refuses its merge; the trims will lower main's lines while other changes are open. Compare the default branch with the merge result (the merge's own step is given the merged tree and its base), and at the start of completion the branch with the commit it was cut from · evidence: `govkit/bin/lib/integrate.mjs` 69-90; `govkit/bin/lib/complete.mjs` 163-166 and 284-307 · touches: tasks · why: The route compares the default branch's list with the merged result; the start of completion compares the branch with the commit it was cut from.
+- [corrected] `govkit/trace.md` says every live requirement has a row. The change adds two requirements and several parts that serve them, and no task adds the rows; Parts affected does not list the file · evidence: `govkit/trace.md` 1-6 and its twelve sections; plan Parts affected and task 3 · touches: tasks · why: Task 3 adds a kit-text section to govkit/trace.md, and Parts affected lists it.
 - [note] The list's lines clash more than the plan says: git reports a conflict for changes to neighbouring lines, and the lowering command cannot settle one by itself. Sort the list by the entry's name, not by the line's text (which starts with the bytes and would reorder on every lowering), and say in the placement guide how a clash is settled: take main's list, then lower · evidence: plan Risks, second risk; task 1.2 "sorted"
 - [note] A change open when this merges (`change/test-budget` today) has no list and no test of it; if it edits kit text it fails only at the merge, as `check-failed`. Worth one line in the report at completion · evidence: `git worktree list`; `govkit/bin/lib/integrate.mjs` 93-103
 - [note] Task 2.1 does not count a line removed for a file that still exists; with an edit of the measure in the same change that takes a file out of the limits with no ask. Report it with the raises · evidence: plan tasks 1.3 and 2.1
@@ -193,3 +193,109 @@ What would make the approach fail: the owner approving raises by habit because t
 - [note] Alternative not listed: the merge lowers the list itself. Not taken up: it would put a step only this repository needs into the merge every project runs · evidence: `govkit/bin/lib/complete.mjs` 284-307
 - [note] Alternative not listed: the yes to a raise taken in the ask on the plan, as a ceiling for each file named, where the command composes and records the text today. An option for settling the first finding · evidence: research 102, point 10; `govkit/bin/lib/plan.mjs` 862-890
 - [note] Alternative not listed: read a raise from the sizes of the files in git on the default branch and the merge result, not from the two lists. Not taken up: it cannot give the stage sizes · evidence: `govkit/bin/lib/integrate.mjs` 81-90
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: kit-text-principles
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: Yes
+base: e82ef036c
+summary: The seven principles of where kit text lives become requirements of the kit, so a sentence that breaks one is a finding at any review; the design notes and the 
+approved: revised meaning
+re-check: in context: plan review entry 2, findings 2.1 to 2.5 (decision 2 and the in-place path revised; tasks corrected)
+checked: 2026-12-09T05:16:39.028Z
+recorded: 2026-12-09T05:18:59.876Z
+
+## Approved
+The Meaning part of plans/kit-text-principles/plan.md as checked (fingerprint 239638e417e4).
+## Shown to the owner
+### Decisions for you
+
+A yes to the plan takes the recommended choice of each; say which you want otherwise.
+
+**1. Should the limit on what an action shows at each stage count only the card it prints, and leave the follow-ups and research listed with it to the later item on what a start shows?**
+
+- Recommended: The card as printed for each action and stage, at its largest path; the listed inputs are left to the start item, which can add its own limit once they are selected.
+- Other options, not recommended: Counting the whole start output: it is 75% inputs today and would move with the records, not with the text.
+- Why: The inputs change with every follow-up filed, so a limit on them would fail changes that touched no kit text; the card is fixed by the text alone and can be measured in memory in well under a second.
+
+**2. Where should your yes to raising a limit, giving a new file its first limit, or taking a file's limit away be taken?**
+
+- Recommended: At the merge: the route that merges finds each raise on the merged result and refuses until your words for it are passed, then writes the raises with your words into the change's completion record. For larger work the start of completion prints the raises to put to you with the acceptance, so your one answer covers both; simple work that raises a limit stops to ask you that one question, which it otherwise would not.
+- Other options, not recommended: A flag for the reviewers only: it rests on reviewers, which is what failed. The yes in the ask on the plan: the sizes are not known until the text is written.
+- Why: A command holds it, so no agent can merge a raise without your words on the record; it adds no stop for larger work, and for simple work only when only you can settle it.
+
+### How it will be built
+
+- The seven principles of where kit text lives become requirements of the kit, so a sentence that breaks one is a finding at any review; the design notes and the placement guide stop restating them and point to the requirements.
+- Every card, rule, record template, standard and default-route text gets a size limit in bytes, starting at its size today, recorded in one list the kit keeps.
+- The card each action prints at each stage (planning's three stages, each review level, the worker's packet, the always-loaded block) gets a limit too, held by its largest form.
+- The project's check fails when any of them is over its limit, naming it with its size and limit, and also when one is smaller than its limit, until the limit is lowered to match; one command lowers them all.
+- A raise, a new file's first limit, or a limit taken off a file is found by the merge itself, comparing the default branch with the merged result; the merge refuses until your words for it are passed, and the kit writes each raise, with both sizes and your words, into the change's completion record.
+- For larger work the raise is printed with what you are shown at acceptance, so one answer covers both; simple work that raises a limit stops once to ask you, because only you can allow it.
+- Left out: trimming any text (the three trim items), the proof per sentence (its own item), and the follow-ups and research listed at a start (the item on what a start shows).
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Limits list | `govkit/text-limits.txt` | one line per entry: `file <path>` or `card <action> <stage>`, then the bytes, sorted by the entry's name; not shipped to projects |
+| Files measured | `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/standards/`, `govkit/preamble/` | every `.md` file, bytes on disk |
+| Cards measured | the card as `govkit start` prints it | planning intent, meaning and open; plan-review at each level; delivery-review; completion; execute; the worker packet for research and for review; the always-loaded block; each at its largest path |
+| The check | the new test | over: fails, naming it, its size and limit; under: fails, saying to run the lowering command; no line for a file: fails, naming the file |
+| Start of completion | what it prints | each limit raised, added or removed, with both sizes, as text to put to the owner; nothing when none |
+| The merge | route `accepted`, every path | compares the default branch's list with the merged result's; with any raise and no owner's words: refused with `limit-raised`, naming each entry and both sizes; with them: merged, and the raises and the words written into the completion entry |
+| Work done in place | unchanged | it already may not touch kit text or the list (only the read-me, the settings file and `docs/` here) |
+
+### Simpler alternatives considered
+
+- Keep today's local rule only, which asks each plan for sizes in words: it failed nine times by the audit, as nothing checks it.
+- One total budget for all kit text: one trim would pay for growth elsewhere, and a failure would not name the file that grew.
+- Limits as a setting in the project's settings file: a change cannot use a setting it adds, as main's reader refuses it (research 102, point 8), and kit text is the kit's, not the project's.
+
+### Risks and assumptions
+
+- Assumes: kit text is every `.md` file under `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/standards/` and `govkit/preamble/` (checked: research 102, point 4, lists each with its size).
+- Assumes: the card for each stage can be rendered in memory by the function `govkit start` uses, with each path's options (checked: research 102, point 4, measured every variant that way).
+- Assumes: `bin/govkit` runs main's code, so the refusal of a raise starts with the merge of this change; the first limits are today's sizes, approved with this plan (checked: AGENTS.md, "Working through govkit").
+- Risk: the new test slows a check that already runs over its 300 s → it reads files and renders cards in memory, with no git, and its time is shown at delivery.
+- Risk: two changes in flight change neighbouring lines of the list and clash at the merge → the list is sorted by the entry's name, so a lowering does not reorder it, and the placement guide says how a clash is settled: take the default branch's list, then run the lowering command.
+- Risk: a branch cut before another change lowered the list still holds the old, higher figures → the merge compares the default branch with the merged result, not with the branch, so it sees only what the change itself raised.
+- Risk: a change open when this merges (today `test-budget`) has no list and meets the check only at its merge → its merge fails the check with the file named, and its planner adds the line.
+- Risk: a limit set at today's size blocks a needed fix of one sentence → the raise is allowed, named in the acceptance ask; this is the yes the item asks for.
+
+### The ratings
+
+- Risk: middle: A new check can stop every merge of the kit, and a wrong limit or refusal shows only when a later change is blocked; it is undone by one revert.
+- Openness: middle: Two choices are the owner's: what the stage limit counts and where a raise is approved; the rest follows from the item.
+- Reach: middle: A new list, measure, command and test, plus the refusal and record of a raise in the route that merges, and three documents; no card, rule or template changes.
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+revised meaning; changed since the last approval: Reach, Executive summary, Parts affected, What changes where, Decisions, Risks and assumptions, How each scenario is shown, Research relied on
+## Follow-ups read
+none open
