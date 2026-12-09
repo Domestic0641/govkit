@@ -897,3 +897,31 @@ Say yes to approve and begin.
 - the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
 - the-packet-for-a-plan-review-prints-a-re-20261206 · The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan (open when the Meaning was checked)
+
+---
+
+entry: 8
+kind: plan-review
+record: plan-ledger
+plan: small-tests-by-default
+action: plan-review
+route: passed
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: finding 6.1 corrected; the plan holds together, and it can be built
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- Finding 6.1: scenario rows "A test breaks the standard" and "Simple work's tests are checked too", and task 6.4, now name the template's two sections and the step `tests-and-documents`.
+
+## Checked against
+Commit d0b42df34 against 672214280: the two rows, task 6.4, and a search of the plan for any other line naming the review cards or a new paragraph of the standard (none left); task 6.1b and 6.1c, which the rows' proofs rely on.
+
+## Findings
+none
+
