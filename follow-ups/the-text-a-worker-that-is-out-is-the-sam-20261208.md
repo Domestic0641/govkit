@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: session-orchestration
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: cards-trimmed (the owner said: A)
