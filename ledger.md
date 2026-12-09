@@ -4393,3 +4393,91 @@ Plan the three trims now, as one change for cards-trimmed, rules-trimmed and tem
 - govkit-design-md-how-guidance-is-deliver-20261209-2: left; the design notes are not kit text.
 - count-a-removal-s-words-the-same-way-as-20261209: left; it changes the counting code.
 - the-text-a-worker-that-is-out-is-the-sam-20261208: already taken up by cards-trimmed.
+
+---
+
+entry: 44
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: unknown
+authority: yes
+base: 7651c2aee
+summary: Intent for antigravity-paseo-support: Antigravity works alongside Pi through Paseo.
+concerns: antigravity-paseo-support (model-selection, sessions)
+checked: 2026-12-09T21:53:01.283Z
+recorded: 2026-12-09T21:54:06.451Z
+
+## Approved
+- item antigravity-paseo-support
+
+## Shown to the owner
+First look (a first guess): risk middle, openness middle, reach middle.
+
+### Item 1 of 1: Antigravity works alongside Pi through Paseo
+
+- Capability: model-selection (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- model-selection: Lets the owner choose the Paseo provider alongside model and effort for any profile, role, change or hand-over, and matches the running session by both provider and model.
+- sessions: Identifies sessions running under Antigravity (or other Paseo providers) instead of recording them as unknown.
+- Objective: Outcome and Cost — lets the owner run govkit sessions and roles on Antigravity models alongside Pi without breaking existing Pi setups or misidentifying a session's capability.
+
+**Why**
+
+Today govkit treats Pi as the only Paseo provider across profiles, host/project/change settings and CLI options, ignores the provider when matching the running session against profiles, and records Antigravity sessions as `unknown`. As a result, Antigravity sessions and workers cannot be configured or recognised cleanly alongside Pi.
+
+**What changes**
+
+- Profiles and role choices at every level (kit, host, project, change and single hand-over) can name a Paseo provider (such as `antigravity` or `pi`) alongside model and effort, defaulting to `pi` when omitted so existing Pi setups keep working unchanged.
+- Listing models, setting a role's choice for a change, and overriding a single hand-over all support naming the provider, and model availability checks verify the model against the chosen provider on the host.
+- Comparing the running session against profiles reads the session's provider, model and effort from Paseo (or from Pi's environment with provider `pi`) and matches a profile only when both provider and model match.
+- Kit commands run inside an Antigravity session (or another Paseo provider without a Pi session id) record that session's id rather than `unknown`.
+
+**You will see**
+
+- Configuring a profile or role with provider `antigravity` (in host, project, change or hand-over settings) shows `antigravity` in `govkit models` and starts Paseo workers on Antigravity, while configs without a provider keep using `pi`.
+- Running govkit inside an Antigravity Paseo session recognises its session id (no longer `unknown`) and matches its provider, model and effort against configured profiles.
+- Existing Pi-only configs and tests continue to pass unchanged, and new tests cover provider configuration, CLI options, provider-and-model matching and Antigravity session ids.
+
+**Not included**
+
+- Changing the kit's built-in default models or profiles from Pi to Antigravity (built-in defaults remain Pi; Antigravity is opted into via host, project, change or hand-over settings).
+- Standalone Antigravity CLI launching outside Paseo (the plain `cli` fallback launcher remains Pi-only).
+- Pricing table or cost-estimation changes for Antigravity models.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Antigravity works alongside Pi through Paseo (antigravity-paseo-support).
+
+Recommended next step: Work on `antigravity-paseo-support` next. It depends on nothing, and nothing else depends on it. The owner specifically asked to get Antigravity working alongside Pi in govkit now.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to "get Antigravity working alongside Pi in govkit (core Paseo support: configurable provider across profiles/roles/config/CLI, recognizing Antigravity session IDs in sessionOf, matching provider+model in sessionNow/placeSession, and updating specs/tests)", working through govkit in this single session without subagents or workers (`GOVKIT_LAUNCHER=none`), starting with planning to scope what is wanted and ask before writing code. The owner chose to carry on planning on Gemini 4 Neon (medium) when stopped for the unrecognised session profile.
+
+## Research relied on
+- Entry 120 (research note drafted in this action): verified in code and live Paseo 0.20 that `startWorker` and `hasModel` already pass `provider` to Paseo, while `models.mjs`, `config.mjs`, `hand.mjs`, and `govkit.mjs` lack configurable `provider`/`--provider`, `sessionOf` ignores `ANTIGRAVITY_CONVERSATION_ID`/`PASEO_AGENT_ID`, and `sessionNow`/`placeSession` ignore `Provider` (which can collide across providers).
+
+## Capabilities and overlaps
+- `model-selection` (existing): covers choosing provider, model and effort per profile/role/change/hand-over and comparing the running session's provider, model and effort against profiles (changes together with model and effort; THEN is about model/profile selection and session standing). Leaves out session identity recording.
+- `sessions` (existing): covers identifying the running session across Paseo providers (`ANTIGRAVITY_CONVERSATION_ID` / `PASEO_AGENT_ID` fallback in `sessionOf`) under R5 (host operations). Leaves out model/profile configuration and standing.
+- Overlap with `general-hand-over` (wanted item, touches `sessions`): kept apart. `general-hand-over` adds a plan-free hand-over command; `antigravity-paseo-support` adds configurable Paseo provider support to `models`, `config`, `launch`, `hand` and CLI, which `general-hand-over` can reuse once delivered.
+- Overlap with `scratch-runs-leave-nothing` (wanted item, touches `sessions`): none found.
+
+## Why these items
+One item (`antigravity-paseo-support`) delivers the single outcome the owner wants and would accept on its own: Antigravity working alongside Pi through Paseo. Splitting config/CLI, session matching, or session ID recognition would leave Antigravity half-supported and not independently acceptable.
+
+## What comes next
+Work on `antigravity-paseo-support` next. It depends on nothing, and nothing else depends on it. The owner specifically asked to get Antigravity working alongside Pi in govkit now.
+
+## Follow-ups read
+- `model-selection` open follow-ups (`the-ask-about-what-is-wanted-still-adds-20261209`, `keep-the-offer-of-a-cheaper-model-out-of-20261209`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `when-risk-is-rated-high-the-plan-s-revie-20261207`, `the-planning-card-does-not-say-which-id-20261207`, `the-capability-table-in-govkit-design-md-20261207`, `test-the-profile-rules-by-replaying-fini-20261207`, `setting-a-model-for-one-task-takes-the-p-20261207`, `govkit-models-and-the-session-reading-de-20261207`, `after-the-first-look-two-outputs-still-n-20261207`, `the-live-check-has-no-fixed-default-mode-20261206`, `a-relative-xdg-config-home-is-silently-i-20261206`, `a-model-named-for-one-hand-over-is-recor-20261206`): all left — unrelated to adding configurable Paseo provider support (note: `govkit-models-and-the-session-reading-de-20261207` is about a live contract test for `paseo inspect` keys; we will test `Provider`/`Model`/`Thinking` in unit tests and leave a live contract test separate).
+- `sessions` open follow-ups (`when-a-hand-run-paseo-run-is-made-from-i-20261209`, `the-thrown-error-for-a-refused-start-rea-20261209`, `the-start-of-a-delivery-review-runs-ever-20261209`, `at-the-meaning-stage-a-planner-in-the-ch-20261209`, `any-session-can-start-the-planning-of-th-20261209`, `a-research-result-handed-by-a-planner-at-20261209`, `when-govkit-open-and-the-route-that-star-20261208`, `the-kit-omits-the-background-mark-so-a-w-20261208`, `status-shows-whole-minutes-only-a-hand-o-20261208`, `govkit-design-md-what-the-kit-does-not-g-20261208`, `ask-paseo-s-makers-for-a-finish-notice-o-20261208`, `a-service-call-that-fails-with-no-error-20261208`, `a-research-worker-s-valid-result-is-refu-20261208`, `a-planner-whose-change-was-withdrawn-is-20261208`, `a-planner-on-a-stronger-profile-than-the-20261208`, `a-later-kit-command-closes-the-workspace-20261208`): all left — unrelated to Antigravity provider support and session ID recognition.

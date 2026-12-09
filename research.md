@@ -11267,3 +11267,26 @@ Outside practice (two sources): the Agent Skills specification (`agentskills.io/
 
 ## Supersedes
 none
+
+---
+
+entry: 120
+kind: note
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: unknown
+authority: none needed
+base: 7651c2aee
+summary: Core Paseo Antigravity support touches models, config, launch, hand, inputs, CLI, specs and tests; startWorker and hasModel already forward provider to Paseo, while config/models/CLI reject provider, sessionOf misses Antigravity IDs, and sessionNow/placeSession ignore provider.
+concerns: antigravity-paseo-support
+
+## Question
+Which govkit surfaces assume Pi as the sole Paseo provider, what does live Paseo 0.20 report for an Antigravity session, and what must change to support configurable providers alongside Pi? Serves scoping the item and requirements for `antigravity-paseo-support`.
+
+## What was read
+`govkit/config/model-roles.yaml`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/govkit.mjs`, `capabilities/model-selection.md`, `capabilities/sessions.md`, `tests/govkit/models.test.mjs`, `tests/govkit/launch-contract.test.mjs`, plus live Paseo 0.20 (`paseo provider ls --json`, `paseo provider models antigravity --json`, `paseo inspect $PASEO_AGENT_ID --json`) and the Antigravity environment.
+
+## Answer
+Certain (verified in code and live Paseo 0.20). `startWorker` and `hasModel` already pass `provider` to Paseo (`--provider`, `provider/<model>` in `create_agent`, `paseo provider models <provider>`), and `kitRoles` reads `provider ?? 'pi'`. Three gaps block Antigravity: (1) `models.mjs` (`FIELDS`) and `config.mjs` (`MODEL_KEYS`) allow only `model` and `thinking` (`models.test.mjs:64-65` pins rejecting `provider`), and `resolveProfiles`, `resolveModels`, `modelsList`, `modelsSet`, `hand.mjs`, and `govkit.mjs` lack configurable `provider`/`--provider`; (2) `inputs.mjs:53` (`sessionOf`) checks only `GOVKIT_SESSION` and `PI_SESSION_ID`, returning `unknown` when `ANTIGRAVITY_CONVERSATION_ID` or `PASEO_AGENT_ID` is set; (3) `launch.mjs:241-251` (`sessionNow`) drops `o.Provider` from `paseo inspect` and `models.mjs:214-222` (`placeSession`) matches only `model`, which collides across providers (e.g. `antigravity` offers `claude-opus-5-5`).
