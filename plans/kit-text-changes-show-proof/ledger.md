@@ -302,3 +302,186 @@ Findings 2.1 to 2.5 of entry 2, at commit 00ec50bf1: the plan's Executive summar
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 130a60996
+summary: Kit text is told by path and each file's size change is worked out in text-size.mjs.
+task: 1
+outcome: done
+worker: tasks-20261209124141 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/text-size.mjs`: added isKitText, isKitTextFolder, keepsSizeList and proofSizes (before/after bytes per file, total, removed sentences with their bytes, not-found rows; matching ignores line breaks, `> ` marks and repeated spaces, reads `\|` as a pipe, handles `first … last` spans). `tests/govkit/text-limits.test.mjs`: 4 new tests.
+
+## Proof observed
+`node --test tests/govkit/text-limits.test.mjs` ran, 10 of 10 passed, new cases included.
+passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 130a60996
+summary: The plan record gets a Kit text proof section, due when the project keeps a size list.
+task: 2
+outcome: done
+worker: tasks-20261209124141 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`plan.mjs`: condition `kit-text`, parseKitProof, kitProof in parsePlan; `records.mjs`, `inputs.mjs` (kitTextOf), `hand.mjs`, `action.mjs`, `record-cmd.mjs` pass the flag through; `govkit/records/plan.md`: new section with `When: kit-text`, and its opening prose removed to stay inside its size limit (`text-limits.txt` lowered for that file, 12204 to 11582). Tests added in `tests/govkit/plan.test.mjs`; the 27-ratings test updated.
+
+## Proof observed
+`node --test tests/govkit/plan.test.mjs` passed with the new cases; the whole `node --test tests/govkit/*.test.mjs` run gave 815 tests, all passed after the fixture fix noted below. `node govkit/bin/text-limits.mjs` shows every file within its limit.
+passed
+
+## Differs from the task
+One existing fixture (`tests/govkit/complete-merge.test.mjs`, simpleWithLimits) needed a `Kit text proof: not applicable` section, since the section is now due in every plan of a project with a size list. Removing the opening prose of `records/plan.md` was needed to fit the size limit.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 130a60996
+summary: The plan check refuses a missing or wrong proof and the asks show the size growth.
+task: 3
+outcome: done
+worker: tasks-20261209124141 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`plan.mjs`: kitProofProblems (missing or not-applicable proof for named kit text, named file or folder part with no row, row on a non-kit-text file, bad Change, remove row not found), growthShown, and planShown/reviewedShown/askShown take the sizes. `action.mjs`: kitProofOf works out sizes from the default branch; checkPlanWritten passes them and lists them in its output. `record-cmd.mjs`: record submit runs the same check. Tests added to `tests/govkit/plan.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/plan.test.mjs` passed (177 tests), the new kit text proof cases run; the full suite passed (815).
+passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 130a60996
+summary: Sessions of a plan that names kit text are given the kit-text requirements once, under a heading that says why.
+task: 4
+outcome: done
+worker: tasks-20261209124141 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`inputs.mjs`: namesKitText and kitTextBlock, added to the planning/open inputs and to the review and execute inputs; `hand.mjs`: the same block in the review packets and the task packets, not when an item already touches kit-text. `tests/govkit/hand-packets.test.mjs`: 3 new tests (task packets, review packet, plan naming no kit text).
+
+## Proof observed
+`node --test tests/govkit/hand-packets.test.mjs` passed with the new cases run; the full suite passed (815).
+passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 130a60996
+summary: The three local kit-text rules are out of govkit.yaml, and the placement guide and the trace say what the kit now asks for, checks and serves.
+task: 5
+outcome: done
+worker: tasks-20261209130136 · claude-bridge/claude-fable-5-2
+
+## Done
+- 5.1 `govkit.yaml`: the three rules under `actions` (planning, plan-review, delivery-review) are removed. Nothing was left under `actions`, so the key and its comment line went too.
+- 5.2 `govkit/docs/placement.md`, "A change that edits the kit" · reader: whoever edits kit text in this repository · kind: policy · point: the proof now lives in the plan's "Kit text proof" section, one row per sentence added or removed; the plan check refuses the plan while the proof is missing or a named file has no row; the owner's ask shows each file's size before and after; and the kit gives the `kit-text` requirements to every session of such a plan. The bullet "A placement table" is replaced by "The proof" and "The requirements are given"; "Both reviews check each row" and the other bullets are unchanged. The requirement's text is not restated.
+- 5.3 `govkit/trace.md`, section `kit-text` · reader: whoever checks which part serves which requirement · kind: policy · the row "Kit text is placed by its principles" no longer names the local rules in `govkit.yaml`; two rows are added, "A change to kit text proves each sentence's place" (the section in `records/plan.md`, the trigger, the plan check, the sizes, the growth in the ask, the reviewers' test, the tests) and "Whoever changes kit text is given its requirements" (`namesKitText`, `kitTextBlock`, `inputsBlock`, `tasksInputs`, `reviewInputs`, the packet test). Each name was checked against the code in the worktree.
+- `govkit/design.md` was read and needs no change: it names no local rule and no placement table.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` exited 0 ("6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems"), and `grep -c "placement guide" govkit.yaml` printed 0. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] `govkit/design.md`, "How guidance is delivered", still says guidance is bound by "the two requirements" of `kit-text` and names them; once this change's two requirements are added there are four. The task lists the file under Read only, so it was left as it is · evidence: `govkit/design.md:228-234`
+- [note] The two new trace rows name requirements that `capabilities/kit-text.md` in the worktree does not hold yet; they match once the item's requirements are added · evidence: `govkit/trace.md`, section `kit-text`; `capabilities/kit-text.md`

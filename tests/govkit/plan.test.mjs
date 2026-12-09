@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
+import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {dueBlocksOf} from '../../govkit/bin/lib/records.mjs';
+import {dueBlocksOf, dueOf} from '../../govkit/bin/lib/records.mjs';
+import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
+import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
+import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
 import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
+const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
 const PH_PLAN = placeholdersOf(read('plan.md'));
 const PH_ITEMS = placeholdersOf(read('items.md'));
 
@@ -880,7 +884,7 @@ test('follows: the path, the plan review and its level, research, the delivery c
     assert.deepEqual(f.planReview, simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, say);
     assert.equal(f.research, ['repository', 'practice', 'alternatives'][Math.min(order[openness], order[risk])], say);
     assert.equal(f.freshDelivery, risk === 'high', say);
-    assert.deepEqual(f.holds, {simple, beyond: !simple, open, 'requirement-text': false, 'in-place': false, 'ask-first': !simple && open, 'review-first': !simple && !open}, say);
+    assert.deepEqual(f.holds, {simple, beyond: !simple, open, 'requirement-text': false, 'kit-text': false, 'in-place': false, 'ask-first': !simple && open, 'review-first': !simple && !open}, say);
     assert.deepEqual([f.way, f.inPlace, f.askFirst], [simple ? 'simple' : open ? 'ask-first' : 'review-first', false, simple ? null : open], say);
     assert.ok(f.afterYes.startsWith('After your yes: '), say);
     assert.equal(/merged and published/.test(f.afterYes), simple, say);
@@ -1114,4 +1118,84 @@ test('the evidence summary made from a task title with angle brackets holds none
   assert.ok(made.startsWith('task 2: '));
   assert.equal(placeholderIn(made, PH_PLAN), null);
   assert.equal(taskSummary(1, 'Plain title'), 'task 1: Plain title');
+});
+
+// ---- the proof of kit text: due only where the project keeps a size list
+const draftedIn = withList => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
+  if (withList) { mkdirSync(join(repo, 'govkit'), {recursive: true}); writeFileSync(join(repo, 'govkit', 'text-limits.txt'), 'file cards/a.md 1\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'size list'); }
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'middle', 'reach', 'low']);
+  return readFileSync(draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}).path, 'utf8');
+});
+test('kit text proof: a plan drafted where the project keeps a size list holds the section with its table; one drafted where it does not, does not', () => {
+  const kept = draftedIn(true), none = draftedIn(false);
+  assert.match(kept, /^## Kit text proof\n/m);
+  assert.match(kept, /\| File \| Change \| Sentence \| Place \| Why \|/);
+  assert.ok(kept.indexOf('## What changes where') < kept.indexOf('## Kit text proof') && kept.indexOf('## Kit text proof') < kept.indexOf('## Simpler alternatives considered'));
+  assert.doesNotMatch(none, /Kit text proof/);
+});
+test('kit text proof: the sections due for a plan hold it only when the flag is given, and a plan with no flag is not asked for it', () => {
+  const p = parsePlan(rated());
+  assert.ok(dueOf(dirnameKit, p, true).includes('Kit text proof'));
+  assert.ok(!dueOf(dirnameKit, p).includes('Kit text proof') && !dueOf(dirnameKit, p, false).includes('Kit text proof'));
+});
+test('kit text proof: the parsed plan holds its rows, and "not applicable"', () => {
+  const t = rated().replace('## Simpler alternatives considered', '## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n| `govkit/cards/a.md` | Remove | One \\| two. | none | gone |\n| x | add |\n\n## Simpler alternatives considered');
+  const k = parsePlan(t).kitProof;
+  assert.deepEqual(k.rows.map(r => [r.file, r.change, r.sentence]), [['govkit/cards/a.md', 'remove', 'One \\| two.']]);
+  assert.equal(k.bad.length, 1);
+  const na = parsePlan(rated().replace('## Simpler alternatives considered', '## Kit text proof\n\nnot applicable: no kit text changes\n\n## Simpler alternatives considered')).kitProof;
+  assert.ok(na.notApplicable && !na.rows.length);
+  assert.ok(!parsePlan(rated()).kitProof.present);
+});
+
+// ---- the plan check refuses a kit-text plan with no proof, and the ask shows the growth
+const CARD = 'govkit/cards/planning.md', CARD_TEXT = 'Keep this sentence.\n> Remove this\n> wrapped sentence now.\nEnd.\n';
+const ROW = (file, change, sentence) => `| \`${file}\` | ${change} | ${sentence} | none | because |`;
+const PROOF = (...rows) => `## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n`;
+// The plan with a step on a card, and the proof section given (or none).
+const kitPlan = (proof = '', file = CARD, parts = null) => {
+  let t = rated().replace('`govkit/bin/lib/plan.mjs`: the find command exists', `\`${file}\`: the find command exists`);
+  if (parts) t = t.replace('- `govkit/bin/lib/`:', `- \`${parts}\`: the cards · used by: the sessions\n- \`govkit/bin/lib/\`:`);
+  return proof ? t.replace('## Simpler alternatives considered', `${proof}## Simpler alternatives considered`) : t;
+};
+const kitOf = (rows, texts = {[CARD]: CARD_TEXT}) => ({isText: isKitText, isFolder: isKitTextFolder, sizes: proofSizes(rows, texts)});
+const checkKit = text => { const p = parsePlan(text); return checkPlan(p, {...planCtx(), kit: kitOf(p.kitProof.rows)}); };
+test('kit text proof: a plan that names kit text with no proof, or "not applicable", is refused naming the file', () => {
+  assert.ok(checkKit(kitPlan()).some(m => /^Kit text proof: .*govkit\/cards\/planning\.md.* missing/.test(m)), checkKit(kitPlan()).join('\n'));
+  const na = checkKit(kitPlan('## Kit text proof\n\nnot applicable: no kit text changes\n\n'));
+  assert.ok(na.some(m => /^Kit text proof: .*govkit\/cards\/planning\.md.*"not applicable"/.test(m)), na.join('\n'));
+  assert.deepEqual(checkKit(kitPlan('## Kit text proof\n\nnot applicable: no kit text changes\n\n', 'govkit/bin/lib/plan.mjs')), [], 'a plan that names no kit text may say so');
+});
+test('kit text proof: a kit text file the plan names with no row is refused, and a folder part needs a row on a file inside it', () => {
+  const other = checkKit(kitPlan(PROOF(ROW('govkit/rules/a.md', 'add', 'New.'))));
+  assert.ok(other.includes(`Kit text proof: ${CARD} is named and has no row`), other.join('\n'));
+  const folder = kitPlan(PROOF(ROW('govkit/rules/a.md', 'add', 'New.'), ROW(CARD, 'add', 'More.')), CARD, 'govkit/cards/');
+  assert.deepEqual(checkKit(folder), []);
+  const bare = kitPlan(PROOF(ROW('govkit/rules/a.md', 'add', 'New.')), 'govkit/bin/lib/plan.mjs', 'govkit/');
+  assert.deepEqual(checkKit(bare), [], 'govkit/ is satisfied by a row on a file inside it');
+  assert.ok(checkKit(kitPlan(PROOF(ROW('govkit/docs/a.md', 'add', 'New.')), 'govkit/bin/lib/plan.mjs', 'govkit/')).some(m => /part govkit\/ names kit text, so a row is needed/.test(m)));
+});
+test('kit text proof: a row on a file that is not kit text, or a remove row not found in its file, is refused', () => {
+  const notText = checkKit(kitPlan(PROOF(ROW(CARD, 'add', 'More.'), ROW('govkit/bin/lib/plan.mjs', 'add', 'x'))));
+  assert.deepEqual(notText, ['Kit text proof: the row for govkit/bin/lib/plan.mjs names a file that is not kit text']);
+  const gone = checkKit(kitPlan(PROOF(ROW(CARD, 'remove', 'Not in the card.'))));
+  assert.deepEqual(gone, [`Kit text proof: the remove row for ${CARD} ("Not in the card.") is not found in the file on the default branch`]);
+});
+test('kit text proof: a plan with a row for each file, its remove rows found, passes; without a kit given the proof is not checked', () => {
+  const ok = kitPlan(PROOF(ROW(CARD, 'remove', 'Remove this wrapped sentence now.'), ROW(CARD, 'add', 'Added.')));
+  assert.deepEqual(checkKit(ok), []);
+  assert.deepEqual(checkPlan(parsePlan(kitPlan()), planCtx()), [], 'no kit given: not checked');
+});
+test('kit text proof: the asks show each file\'s size before and after, the total growth and each sentence removed, and none for a plan with no rows', () => {
+  const p = parsePlan(kitPlan(PROOF(ROW(CARD, 'remove', 'Remove this wrapped sentence now.'), ROW(CARD, 'add', 'Added words here.')))), sizes = proofSizes(p.kitProof.rows, {[CARD]: CARD_TEXT});
+  const before = Buffer.byteLength(CARD_TEXT), cut = sizes.removed[0].bytes;
+  assert.equal(sizes.removed.length, 1);
+  for (const shown of [planShown(p, {sizes}), reviewedShown(p, {findings: [], notes: 0}, {sizes})]) {
+    assert.ok(shown.includes('### What this does to the size of kit text'), shown);
+    assert.ok(shown.includes(`- ${CARD}: ${before} bytes now, ${before - cut + 17} planned (${17 - cut < 0 ? '−' : '+'}${Math.abs(17 - cut)})`), shown);
+    assert.ok(shown.includes(`- Total: ${before} bytes now, ${before - cut + 17} planned`), shown);
+    assert.ok(shown.includes(`Removed to pay for it:\n- ${CARD}: "Remove this wrapped sentence now." (${cut} bytes)`), shown);
+  }
+  assert.ok(!planShown(p).includes('size of kit text') && !planShown(parsePlan(kitPlan())).includes('size of kit text'));
 });

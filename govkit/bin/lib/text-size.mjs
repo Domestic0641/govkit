@@ -110,3 +110,61 @@ export function describe(r) {
 export const changesBetween = (readAt, fromRef, toRef) => { const at = ref => { const t = readAt(ref, LIST_PATH); return t === null || t === undefined ? null : parseList(t); }; return changes(at(fromRef), at(toRef)); };
 // The same change as lines for the completion entry and the report: each with both sizes and the owner's words.
 export const changeLines = (c, words) => [...c.raised.map(x => `raised ${x.name} from ${x.from} to ${x.to} bytes`), ...c.added.map(x => `added ${x.name} at ${x.size} bytes`), ...c.removed.map(x => `removed ${x.name}, which was ${x.limit} bytes`)].map(l => `${l}, on the owner's words: "${words}"`);
+
+// Is a repository path kit text: a `.md` file under one of the kit's text folders in `govkit/` (the folders `measure` reads)?
+const clean = p => String(p ?? '').trim().replace(/^`+|`+$/g, '').replace(/^\.\//, '');
+export const isKitText = path => new RegExp(`^govkit/(?:${FOLDERS.join('|')})/.+\\.md$`).test(clean(path));
+// Is it a folder that holds such files: `govkit/`, a text folder of the kit, or a folder inside one (a path ending in "/")?
+export function isKitTextFolder(path) {
+  const p = clean(path), bare = p.replace(/\/+$/, '');
+  return bare === 'govkit' || FOLDERS.some(d => bare === `govkit/${d}` || (p.endsWith('/') && bare.startsWith(`govkit/${d}/`)));
+}
+// Does the repository at `root` keep a list of limits for its kit text (only the kit's own repository does)?
+export const keepsSizeList = root => existsSync(join(root, LIST_PATH));
+
+// Text made comparable: line breaks, `> ` quote marks and repeated spaces ignored, `\|` read as a pipe. Returns the text and, for each of its
+// characters, the index it came from in the original.
+function squash(text) {
+  const src = String(text ?? '').replace(/\r\n/g, '\n').replace(/\\\|/g, '|'), chars = [], at = [];
+  let lineStart = true, space = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (/\s/.test(c)) { if (c === '\n') lineStart = true; space = true; continue; }
+    if (lineStart && c === '>') { space = true; continue; }
+    if (space && chars.length) { chars.push(' '); at.push(i - 1); }
+    space = false; lineStart = false;
+    chars.push(c); at.push(i);
+  }
+  return {text: chars.join(''), at};
+}
+// The span of `sentence` (or of `first words … last words`) in `text`: {start, end} in the original, or null.
+function findSpan(text, sentence) {
+  const hay = squash(text), parts = String(sentence).split('…').map(x => squash(x).text);
+  if (!parts[0] || !parts.at(-1)) return null;
+  const from = hay.text.indexOf(parts[0]);
+  if (from < 0) return null;
+  let to = from + parts[0].length;
+  if (parts.length > 1) { const k = hay.text.indexOf(parts.at(-1), to); if (k < 0) return null; to = k + parts.at(-1).length; }
+  return {start: hay.at[from], end: hay.at[to - 1] + 1};
+}
+
+// What a plan's proof rows ({file, change: 'add' | 'remove', sentence}) do to the size of each file they name. `texts` gives each file's text on
+// the default branch (a Map or an object; a file missing from it is new and has size 0). Per file: its size before, planned after and the
+// change; the total of those; each remove row found with its bytes; and the remove rows not found in their file (they take nothing off).
+export function proofSizes(rows, texts) {
+  const get = f => texts instanceof Map ? texts.get(f) : texts?.[f], files = new Map(), removed = [], notFound = [];
+  for (const row of rows ?? []) {
+    const file = clean(row.file), kind = String(row.change ?? '').trim().toLowerCase();
+    if (!files.has(file)) { const before = bytes(get(file) ?? ''); files.set(file, {file, before, after: before, change: 0}); }
+    const f = files.get(file);
+    if (kind === 'add') f.change += bytes(String(row.sentence).replace(/\\\|/g, '|'));
+    else if (kind === 'remove') {
+      const span = findSpan(get(file) ?? '', row.sentence);
+      if (!span) notFound.push({file, sentence: row.sentence});
+      else { const n = bytes(String(get(file)).slice(span.start, span.end)); f.change -= n; removed.push({file, sentence: row.sentence, bytes: n}); }
+    }
+    f.after = f.before + f.change;
+  }
+  const list = [...files.values()], sum = k => list.reduce((n, f) => n + f[k], 0);
+  return {files: list, total: {before: sum('before'), after: sum('after'), change: sum('change')}, removed, notFound};
+}
