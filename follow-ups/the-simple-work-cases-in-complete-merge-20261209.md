@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: test-budget
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
