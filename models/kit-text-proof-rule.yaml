@@ -1,0 +1,6 @@
+# The owner's model choices for the change kit-text-proof-rule (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "claude-bridge/claude-fable-5-2"
+  thinking: "medium"
+  profile: "normal-planner"
+  owner: "Yes"
