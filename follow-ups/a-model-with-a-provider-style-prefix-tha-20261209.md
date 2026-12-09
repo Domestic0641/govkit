@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: general-hand-over
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes and keep the follow ups
