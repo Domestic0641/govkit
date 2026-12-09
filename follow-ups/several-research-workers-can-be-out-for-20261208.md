@@ -29,5 +29,5 @@ Whether two take-ins into one research draft can collide today; what the app sho
 - for: sessions
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: research-workers-run-side-by-side (the owner said: Yes)
