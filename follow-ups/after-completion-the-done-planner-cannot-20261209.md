@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: direct work
 - project: arbor-docs-library
-- status: offered
-- note:
+- status: open
+- note: open: Yes
