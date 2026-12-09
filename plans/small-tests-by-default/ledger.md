@@ -1214,5 +1214,5 @@ none
 - tests/govkit/hand-packets.test.mjs (68.0 s) · why: over the per-file limit, not touched by this change · seen: task 7 run · for: small-tests-by-default
 
 ## Findings
-- [open] the test file `tests/govkit/deliver.test.mjs` is changed and took 60.8 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check (`task7-run.log`, `task7-times.json`) · touches: delivery
+- [accepted] the test file `tests/govkit/deliver.test.mjs` is changed and took 60.8 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check (`task7-run.log`, `task7-times.json`) · touches: delivery · why: the owner said A: allow deliver.test.mjs at 60.8 s in the run; the change only flipped three assertions, and it took 52 s alone before
 - [note] The run used Node v22.23.3; the reporter's Node 20.11 compatibility (CI pin) is not checked by this task · evidence: `.github/workflows/check.yml`; `govkit/examples/test-times.mjs` header
