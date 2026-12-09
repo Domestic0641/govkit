@@ -346,3 +346,50 @@ Task 2.4's line that the report of simple work names the raises could say which 
 
 ## Findings
 - [corrected] The route `accepted` calls the merge step without the owner's words (`govkit/bin/lib/action.mjs` 1279 passes no `owner`), so tasks 2.3 and 2.4 cannot see whether they were passed or write them; `action.mjs` is read by task 2 but no task changes it and Parts affected omits it. Add to task 2 that the route passes the owner's words (`--owner`) to the merge, and list `action.mjs` in Parts affected · evidence: `govkit/bin/lib/action.mjs` 1036 and 1279; `govkit/bin/lib/complete.mjs` 244 · touches: tasks · why: Task 2.3 makes the route pass the owner's words to the merge; action.mjs is listed in Parts affected.
+
+---
+
+entry: 5
+kind: plan-review
+record: plan-ledger
+plan: kit-text-principles
+action: plan-review
+route: passed
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: 63589db75
+summary: Passed: finding 4.1 is corrected by task 2.3 and Parts affected; the --unchanged reason holds, as the Meaning's only change names a file that carries an approved step.
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: wording: Parts affected adds action.mjs, which only passes the owner's words already approved to the merge step; an implementation detail, no change to what is built or asked.
+
+## Read
+Commit 63589db75: plans/kit-text-principles/plan.md; items kit-text-principles-bind; purposes kit-text; the inputs printed by the start. Also the diff of the plan since 0a6ab85ca, and `govkit/bin/lib/action.mjs` 1036 and 1279.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Task 2.3 now makes the route pass the `--owner` words to the merge step (action.mjs 1279 calls `accepted` without them today; 1036 already collects them), and Parts affected lists action.mjs. Every scenario has a task; each proof is one named test command or a short check.
+
+## Are the Tests and Documentation sections sound?
+Unchanged since entry 4 and sound: the cases name what they catch and where they sit; each document names its file, reader and point.
+
+## Are the stated risks true, and what was left out?
+Unchanged since entry 4 and true. Passing the words adds no risk: the route already takes `--owner` and records it for other routes.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes: with the words reaching the merge step, the refusal and the record of a raise in tasks 2.4 and 2.5 can be built as the Meaning says. The --unchanged reason is right: the Meaning's only change lists the file that carries an approved step; nothing built or asked changes.
+
+## Is the research enough to judge the approach?
+Yes, as in entry 4; the new line rests on the code read at action.mjs 1036 and 1279.
+
+## Is there a better way the plan did not list?
+None: reading the words from the ledger instead would tie the merge to a record not yet written at the route; passing them is the plain way.
+
+## Is the plan's level right?
+Risk, openness and reach stay middle; one more file passing an existing value does not move reach. Agree.
+
+## What could be improved
+Nothing that changes the work.
+
+## Findings
+none
