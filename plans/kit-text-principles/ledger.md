@@ -299,3 +299,50 @@ Say yes to approve and begin.
 revised meaning; changed since the last approval: Reach, Executive summary, Parts affected, What changes where, Decisions, Risks and assumptions, How each scenario is shown, Research relied on
 ## Follow-ups read
 none open
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: kit-text-principles
+action: plan-review
+route: findings
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: 0a6ab85ca
+summary: One open finding: the route that merges does not pass the owner's words to the merge step, and no task changes that; the rest holds.
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 0a6ab85ca: plans/kit-text-principles/plan.md; items kit-text-principles-bind; purposes kit-text; the inputs printed by the start. Also `govkit/bin/lib/action.mjs` 1000-1050 and 1279, `govkit/bin/lib/complete.mjs` 116-138 and 243-262, `govkit/bin/govkit.mjs` 53 and 183, and the five findings of entry 2 with their settlements.
+
+## Do the tasks carry the whole meaning and nothing more?
+Each scenario of the item has a task: limits and the check (task 1), the raise refused and recorded (task 2), the principles as requirements and their pointers (task 3, the requirement file written at acceptance). Entry 2's findings are carried: deliver.mjs is gone, trace.md is in Parts affected and task 3.3, the comparison is with the merged result (task 2.3). One gap: tasks 2.3 and 2.4 need the owner's words inside the merge step, but the route calls it without them (see finding 1). Proofs are one named test command each; task 3's proof is a short check.
+
+## Are the Tests and Documentation sections sound?
+Tests name the cases, what each catches, where it sits and its task; all run in memory or beside existing completion cases, so the check's time grows little. Documentation names each file, its reader and point: design.md, placement.md (with the clash rule and the kept advice) and trace.md.
+
+## Are the stated risks true, and what was left out?
+The risks hold: the merged-result comparison removes the stale-branch raise; sorting by name keeps a lowering from reordering lines; `test-budget` would fail at its merge with the file named. Left out: nothing beyond finding 1, which is a gap in the tasks rather than a risk.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes, once finding 1 is corrected: the merge refuses a raise without the owner's words and writes them, which keeps completion R1 true for simple work (one ask, a recorded answer). Owner-approvals stays true: the raise is an owner-only question. The kit-text purpose is served by the requirements and the check.
+
+## Is the research enough to judge the approach?
+Yes: research 102 measured every file and card variant and found no size check; entry 2 checked the merge, the in-place list and trace.md against the code. The decisions rest on those.
+
+## Is there a better way the plan did not list?
+Reading the raise from file sizes in git rather than from the list was noted in entry 2 and is no better: the list is what the owner approves. None better found. The approach fails if the owner's words never reach the merge step (finding 1).
+
+## Is the plan's level right?
+Risk middle: a wrong check stops merges but one revert undoes it; agree. Openness middle: two owner choices, both answered; agree. Reach middle: one new list, command, test and a change in the merge route, three documents; agree.
+
+## What could be improved
+Task 2.4's line that the report of simple work names the raises could say which part of the report, to save the worker a search.
+
+## Findings
+- [open] The route `accepted` calls the merge step without the owner's words (`govkit/bin/lib/action.mjs` 1279 passes no `owner`), so tasks 2.3 and 2.4 cannot see whether they were passed or write them; `action.mjs` is read by task 2 but no task changes it and Parts affected omits it. Add to task 2 that the route passes the owner's words (`--owner`) to the merge, and list `action.mjs` in Parts affected · evidence: `govkit/bin/lib/action.mjs` 1036 and 1279; `govkit/bin/lib/complete.mjs` 244 · touches: tasks
