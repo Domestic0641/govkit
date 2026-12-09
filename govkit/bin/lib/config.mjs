@@ -6,8 +6,8 @@
 //     level: start|growing|large (default start; per-file limits are used from growing)
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
-//   models: {<role>: {model: <id>, thinking: <effort>}}      (block form; the project's choice of model per role, either key alone is fine)
-//   profiles: {<profile>: {model: <id>, thinking: <effort>}}      (block form; changes a kit profile's model and/or effort; names only the six profiles)
+//   models: {<role>: {provider: <name>, model: <id>, thinking: <effort>}}      (block form; the project's choice of provider, model and/or effort per role)
+//   profiles: {<profile>: {provider: <name>, model: <id>, thinking: <effort>}}      (block form; changes a kit profile's provider, model and/or effort; names only the six profiles)
 //   intake: <profile>      (the profile that takes in new requests; a planner or architect profile; default strong-planner)
 //   planning: {read_limit: <whole number, at least 0, default 3>}      (how many files a planning session reads itself before research)
 //   in_place: [<a pattern of files safe to edit in place, one line each>]      (default IN_PLACE_DEFAULT: the read-me, this file and the text documents in docs/)
@@ -20,7 +20,7 @@ export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
 // The files a session may edit in place when the project lists none: its read-me, its settings file and the text documents in its documents folder (no code, no site settings).
 export const IN_PLACE_DEFAULT = ['README.md', CONFIG_FILE, 'docs/**/*.md', 'docs/**/*.txt'];
-const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'intake', 'planning', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
+const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'intake', 'planning', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['provider', 'model', 'thinking'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -45,9 +45,9 @@ export function parseConfig(text, where = CONFIG_FILE) {
     if (!isMap(doc.models)) throw bad('models is not a mapping');
     for (const [role, m] of Object.entries(doc.models)) {
       if (!isMap(m)) throw bad(`models.${role} is not a mapping`);
-      for (const k of Object.keys(m)) if (!MODEL_KEYS.includes(k)) throw bad(`models.${role}.${k} is not a setting; a role has ${MODEL_KEYS.join(' and ')}`);
+      for (const k of Object.keys(m)) if (!MODEL_KEYS.includes(k)) throw bad(`models.${role}.${k} is not a setting; a role has ${MODEL_KEYS.join(', ')}`);
       for (const k of MODEL_KEYS) if (k in m && !(typeof m[k] === 'string' && m[k].trim() !== '')) throw bad(`models.${role}.${k} is not a non-empty string`);
-      if (!MODEL_KEYS.some(k => k in m)) throw bad(`models.${role} names neither model nor thinking`);
+      if (!MODEL_KEYS.some(k => k in m)) throw bad(`models.${role} names none of ${MODEL_KEYS.join(', ')}`);
       out.models[role] = Object.fromEntries(MODEL_KEYS.filter(k => k in m).map(k => [k, m[k]]));
     }
   }
@@ -58,9 +58,9 @@ export function parseConfig(text, where = CONFIG_FILE) {
     for (const [name, m] of Object.entries(doc.profiles)) {
       if (!PROFILES.includes(name)) throw bad(`profiles.${name} is not a profile; the profiles are ${PROFILES.join(', ')} (a project changes a profile, it does not add one)`);
       if (!isMap(m)) throw bad(`profiles.${name} is not a mapping`);
-      for (const k of Object.keys(m)) if (!MODEL_KEYS.includes(k)) throw bad(`profiles.${name}.${k} is not a setting; a profile has ${MODEL_KEYS.join(' and ')}`);
+      for (const k of Object.keys(m)) if (!MODEL_KEYS.includes(k)) throw bad(`profiles.${name}.${k} is not a setting; a profile has ${MODEL_KEYS.join(', ')}`);
       for (const k of MODEL_KEYS) if (k in m && !(typeof m[k] === 'string' && m[k].trim() !== '')) throw bad(`profiles.${name}.${k} is not a non-empty string`);
-      if (!MODEL_KEYS.some(k => k in m)) throw bad(`profiles.${name} names neither model nor thinking`);
+      if (!MODEL_KEYS.some(k => k in m)) throw bad(`profiles.${name} names none of ${MODEL_KEYS.join(', ')}`);
       out.profiles[name] = Object.fromEntries(MODEL_KEYS.filter(k => k in m).map(k => [k, m[k]]));
     }
   }

@@ -19,7 +19,7 @@ export function resolveRole(kitRoot, workflow, {repo = null, env = {}, plan = nu
   const roles = resolveModels({kitRoot, repo, env, plan, handOver: choice ? {workflow, ...choice} : null, ratings, taskProfile});
   for (const r of Object.values(roles)) {
     if (!r.workflows.includes(workflow)) continue;
-    return {role: r.role, provider: r.provider, model: r.model, thinking: r.thinking, modelLevel: r.modelLevel, thinkingLevel: r.thinkingLevel, profile: r.profile, profileWhy: r.profileWhy};
+    return {role: r.role, provider: r.provider, providerLevel: r.providerLevel, model: r.model, thinking: r.thinking, modelLevel: r.modelLevel, thinkingLevel: r.thinkingLevel, profile: r.profile, profileWhy: r.profileWhy};
   }
   throw new Error(`no model role covers the workflow '${workflow}'`);
 }
@@ -235,18 +235,18 @@ export function workerState(l, ref) {
   return {state, cost, detail: o.Status ?? ''};
 }
 
-// The model and effort of the session the command runs in, as {model, thinking} (either may be null), or null when neither can be read. Read each time, so a
-// change of model made inside the session shows: from the launcher's record of the session (Paseo: its Model and Thinking), else from pi's environment
-// (PI_PROVIDER and PI_MODEL, which holds the model without its provider, and PI_REASONING_LEVEL), else not at all. Never throws.
+// The provider, model and effort of the session the command runs in, as {provider, model, thinking} (thinking may be null), or null when model cannot be read. Read each time, so a
+// change of model made inside the session shows: from the launcher's record of the session (Paseo: its Provider defaulting to 'pi', Model and Thinking), else from pi's environment
+// (PI_PROVIDER and PI_MODEL, which holds the model without its provider, and PI_REASONING_LEVEL, with provider 'pi'), else not at all. Never throws.
 export function sessionNow(l, env = process.env) {
   const paseo = l?.kind === 'paseo' ? l : paseoFor(env), id = env.PASEO_AGENT_ID;
   if (paseo && id) {
     try {
       const r = runJson(paseo, ['inspect', id, '--json']), o = r.ok ? r.json ?? {} : {};
-      if (o.Model) return {model: String(o.Model), thinking: o.Thinking ? String(o.Thinking) : null};
+      if (o.Model) return {provider: o.Provider ? String(o.Provider) : 'pi', model: String(o.Model), thinking: o.Thinking ? String(o.Thinking) : null};
     } catch { /* fall through to the environment */ }
   }
-  if (env.PI_MODEL) return {model: env.PI_PROVIDER && !String(env.PI_MODEL).includes('/') ? `${env.PI_PROVIDER}/${env.PI_MODEL}` : String(env.PI_MODEL), thinking: env.PI_REASONING_LEVEL || null};
+  if (env.PI_MODEL) return {provider: 'pi', model: env.PI_PROVIDER && !String(env.PI_MODEL).includes('/') ? `${env.PI_PROVIDER}/${env.PI_MODEL}` : String(env.PI_MODEL), thinking: env.PI_REASONING_LEVEL || null};
   return null;
 }
 

@@ -341,11 +341,12 @@ const clock = (date, timeZone) => new Intl.DateTimeFormat('en-GB', {timeZone, ho
 // A unit is handed from inside a started action, at either stage of the plan: research from planning (before or after `open`),
 // the others from inside the open change's worktree. Planning itself is handed on from any action or none.
 export const hand = (...a) => inCommand(() => handRun(...a));
-function handRun(ctx, {name, unit, questions, tasks, items, model, thinking, brief, wait = false, minutes}) {
+const noSuchModelWhy = role => `the host does not offer the model ${role.model} on provider ${role.provider} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), chosen at the ${role.modelLevel} level${role.providerLevel && role.providerLevel !== role.modelLevel ? ` (provider at the ${role.providerLevel} level)` : ''}`;
+function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, brief, wait = false, minutes}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   if (items !== undefined && unit !== 'planning') throw refuse('no-items-here', 'retry-safe', '--items goes with --unit planning: it starts the planner of an item already wanted.', NOTHING_WRITTEN);
-  if (unit === 'planning' && items !== undefined) return handPlannerFor(ctx, {t, items, brief, model, thinking});
+  if (unit === 'planning' && items !== undefined) return handPlannerFor(ctx, {t, items, brief, provider, model, thinking});
   checkout(repo, t, NOTHING_WRITTEN);
   if (!UNITS[unit]) throw refuse('no-such-unit', 'retry-safe', `"${unit}" is not a unit; the units are ${Object.keys(UNITS).join(', ')}.`, NOTHING_WRITTEN);
   // Work the owner holds is not built: no task is handed until they say to go ahead.
@@ -360,7 +361,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, model, thinking, bri
       const h = readJson(join(d, 'hand.json'));
       if (isOut(h) && h.target === t.label) throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) is out for ${t.label}; planning is not handed on while it is. Check it: govkit next ${t.name}; or stop it: govkit hand stop ${h.id} --why "<reason>".`, NOTHING_WRITTEN);
     }
-    return handPlanningOn(ctx, {t, action: started?.target === t.label ? started.action : null, brief, model, thinking});
+    return handPlanningOn(ctx, {t, action: started?.target === t.label ? started.action : null, brief, provider, model, thinking});
   }
   if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit], {any: true}); started = auto ? auto[0] : null; }
   if (!started || started.target !== t.label) {
@@ -373,7 +374,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, model, thinking, bri
     throw refuse('wrong-unit', 'retry-safe', `${action} cannot hand ${unit}; it can hand ${can.length ? can.join(', ') : 'no unit'}.`, NOTHING_WRITTEN);
   }
   if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so no worker can be started.', NOTHING_WRITTEN);
-  if (unit === 'planning') return handPlanningOn(ctx, {t, action, brief, model, thinking});
+  if (unit === 'planning') return handPlanningOn(ctx, {t, action, brief, provider, model, thinking});
   if (minutes !== undefined && !(Number(minutes) > 0)) throw refuse('bad-minutes', 'retry-safe', `--minutes takes a number of minutes above zero, not "${minutes}".`, NOTHING_WRITTEN);
   if (brief !== undefined) throw refuse('no-brief-here', 'retry-safe', '--brief goes with --unit planning: it is the first message of the session the planning is handed on to.', NOTHING_WRITTEN);
   // From the check of what is out until the record of this hand-over is written, no other hand-over of the change passes the same check.
@@ -404,9 +405,9 @@ function handRun(ctx, {name, unit, questions, tasks, items, model, thinking, bri
   let role;
   // The ratings are the plan's as committed at the commit handed (before a plan is committed, the draft's or the first look's); a task's profile is its Profile line.
   const ratings = ratingWords(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').ratings) ?? ratingsOf(repo, t.name);
-  try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, taskProfile: got.taskProfile ?? null, choice: model !== undefined || thinking !== undefined ? {model, thinking} : null}); }
+  try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, taskProfile: got.taskProfile ?? null, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
-  if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), chosen at the ${role.modelLevel} level.`, NOTHING_WRITTEN);
+  if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `${noSuchModelWhy(role)}.`, NOTHING_WRITTEN);
   // Nothing has been written so far.
   for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`});
   const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [], standards = got.bounded ? [] : named;
@@ -457,7 +458,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, model, thinking, bri
   } catch (e) {
     if (e?.uncertain) {
       writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
-        role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null,
+        role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null,
         state: 'unknown', why: `the start may have happened: ${firstLine(e)}`, started: new Date().toISOString(), logFile});
       throw refuse('launch-uncertain', 'stop', `the worker may have started; look in Paseo for a session labelled govkit-hand=${id} before handing again.`, `The hand ${id} was written in state unknown; govkit hand wait ${id} settles it.`);
     }
@@ -466,7 +467,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, model, thinking, bri
   }
   const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes));
   const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
-    role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref, workspace: ws.id ?? null,
+    role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref, workspace: ws.id ?? null,
     state: 'running', started: new Date().toISOString(), logFile, session: me?.id ?? null, expected: {minutes: expected.minutes, source: expected.source, n: expected.n},
     ...(tell ? {notice: started0.notice === true, ...(started0.notice === true ? {} : {noticeWhy: started0.noticeWhy ?? 'not said'})} : {})};
   // The timed wake-up of the session that handed the work: first at twice the expected time, then every ten minutes (hand-over.md, "The timer").
@@ -507,7 +508,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, model, thinking, bri
 
 // Planning handed on: one visible session on the planner's profile, in the change's workspace, with the brief as its first message. It is recorded and not
 // waited for, and the first look stays in the start record for the new session to find.
-function handPlanningOn(ctx, {t, action, brief, model, thinking}) {
+function handPlanningOn(ctx, {t, action, brief, provider, model, thinking}) {
   const {repo, kitRoot, env} = ctx, l = ctx.launcher, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_WRITTEN);
   if (brief === undefined) throw no('no-brief', 'planning is handed on with a brief: give --brief <file>, the text the new session starts from (what the owner asked, what was decided, what is left).');
   let text;
@@ -515,9 +516,9 @@ function handPlanningOn(ctx, {t, action, brief, model, thinking}) {
   if (!text.trim()) throw no('no-brief', `the brief ${brief} is empty.`);
   const ratings = ratingWords(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').ratings) ?? ratingsOf(repo, t.name);
   let role;
-  try { role = resolveRole(kitRoot, WORKFLOW.planning, {repo, env, plan: t.name, ratings, choice: model !== undefined || thinking !== undefined ? {model, thinking} : null}); }
+  try { role = resolveRole(kitRoot, WORKFLOW.planning, {repo, env, plan: t.name, ratings, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
-  if (hasModel(l, role) === false) throw no('no-such-model', `the host does not offer the model ${role.model} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), chosen at the ${role.modelLevel} level.`, 'stop');
+  if (hasModel(l, role) === false) throw no('no-such-model', `${noSuchModelWhy(role)}.`, 'stop');
   let id = `planning-${stamp()}`, folder = join(repo, HAND, id);
   for (let k = 2; existsSync(folder); k++) { id = `planning-${stamp()}-${k}`; folder = join(repo, HAND, id); }
   const open = stageOf(repo, t) === 'open', title = `planning · ${t.name}`, head = headOf(repo), logFile = join(folder, 'worker.log');
@@ -529,7 +530,7 @@ function handPlanningOn(ctx, {t, action, brief, model, thinking}) {
     started0 = startWorker(l, {child: !!ownSession(l, env), workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': 'planning', 'govkit-hand': id}, prompt: text, logFile});
   } catch (e) {
-    const rec = {id, unit: 'planning', action, target: t.label, plan: t.name, numbers: undefined, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null, logFile};
+    const rec = {id, unit: 'planning', action, target: t.label, plan: t.name, numbers: undefined, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null, logFile};
     if (e?.uncertain) {
       writeJson(join(folder, 'hand.json'), {...rec, state: 'unknown', why: `the start may have happened: ${firstLine(e)}`, started: new Date().toISOString()});
       throw refuse('launch-uncertain', 'stop', `the session may have started; look in Paseo for a session labelled govkit-hand=${id} before handing again.`, `The hand ${id} was written in state unknown; govkit hand wait ${id} settles it.`);
@@ -537,7 +538,7 @@ function handPlanningOn(ctx, {t, action, brief, model, thinking}) {
     rmSync(folder, {recursive: true, force: true});
     throw refuse('launch-failed', 'stop', `the session could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
-  writeJson(join(folder, 'hand.json'), {id, unit: 'planning', action, target: t.label, plan: t.name, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, model: role.model, modelLevel: role.modelLevel,
+  writeJson(join(folder, 'hand.json'), {id, unit: 'planning', action, target: t.label, plan: t.name, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel,
     thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref: started0.ref, workspace: ws.id ?? null, state: 'handed-on', started: new Date().toISOString(), logFile, handedBy: ownSession(l, env)?.id ?? sessionOf(env ?? {})});
   return {output: [`handed planning on: ${id}`, `session: ${started0.ref}`, `workspace: ${ws.id ? `${t.name} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
     ...(started0.detachFailed ? [`not detached: the session is a subagent of this one (${started0.detachFailed})`] : []),
@@ -995,23 +996,23 @@ export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null,
 // Starts the planner of a change: one independent session (not a child of the caller) titled `planning · <change>`, in the change's workspace on its folder,
 // on the profile the ratings call for (or the owner's choice for the plan), with `brief` or a first message composed from the records. The hand-over is
 // recorded in the change's folder with the session that handed it on. Never throws: {ok: true, id, ref, lines} or {ok: false, state, why, id, lines}.
-export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = null, brief = null, model, thinking, simple = false}) {
+export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = null, brief = null, provider, model, thinking, simple = false}) {
   const {repo, kitRoot, env} = ctx, l = ctx.launcher, title = `planning · ${t.name}`;
   if (!canStartPlanner(l)) return {ok: false, state: 'cannot', why: !l ? 'this call has no launcher' : 'this host cannot start a session the owner can talk to', lines: []};
   const me = ownSession(l, env), handedBy = me?.id ?? sessionOf(env ?? {});
   const ratings = ratingWords(firstLook) ?? ratingsOf(repo, t.name);
   let role;
-  try { role = resolveRole(kitRoot, WORKFLOW.planning, {repo, env, plan: t.name, ratings, choice: model !== undefined || thinking !== undefined ? {model, thinking} : null}); }
+  try { role = resolveRole(kitRoot, WORKFLOW.planning, {repo, env, plan: t.name, ratings, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { return {ok: false, state: 'failed', why: `a model choice cannot be used: ${firstLine(e)}`, lines: []}; }
   let id = `planning-${stamp()}`, folder = join(wt, HAND, id);
   for (let k = 2; existsSync(folder); k++) { id = `planning-${stamp()}-${k}`; folder = join(wt, HAND, id); }
   const logFile = join(folder, 'worker.log'), head = headOf(wt);
-  const rec = {id, unit: 'planning', action: 'planning', target: t.label, plan: t.name, items, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, model: role.model, modelLevel: role.modelLevel,
+  const rec = {id, unit: 'planning', action: 'planning', target: t.label, plan: t.name, items, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel,
     thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: null, title, handedBy, independent: true, logFile};
   ensureExcluded(wt);
   mkdirSync(folder, {recursive: true});
   const fail = (state, why) => { writeJson(join(folder, 'hand.json'), {...rec, state, why, started: new Date().toISOString()}); return {ok: false, state, why, id, lines: []}; };
-  if (hasModel(l, role) === false) return fail('failed', `the host does not offer the model ${role.model} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), chosen at the ${role.modelLevel} level`);
+  if (hasModel(l, role) === false) return fail('failed', noSuchModelWhy(role));
   let ws = {id: null}, s;
   try {
     ws = ensureWorkspace(l, {repo: primaryTop(repo), path: wt, title: t.name});
@@ -1030,7 +1031,7 @@ export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = 
 }
 // `hand <change> --unit planning --items <id>[,<id>]`: an item already wanted is planned as at a yes: the change's place is made (or the one made earlier
 // is used) and its planner started. The ratings are the first look in the start record of `govkit start planning <change>`.
-function handPlannerFor(ctx, {t, items, brief, model, thinking}) {
+function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   const {repo} = ctx, l = ctx.launcher, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_WRITTEN);
   const wanted = String(items).split(',').map(s => s.trim()).filter(Boolean);
   if (!wanted.length || wanted.some(id => !NAME.test(id))) throw no('bad-items', `--items takes item ids like alpha,beta, not "${items}".`);
@@ -1065,7 +1066,7 @@ function handPlannerFor(ctx, {t, items, brief, model, thinking}) {
     wt = place.wt;
     out.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the owner's yes to the plan)`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
   } else wt = changeFolderOf(repo, t);
-  const p = startPlanner(ctx, {t, wt, items: stage === 'intent' ? wanted : (started.items ?? wanted), firstLook: look, brief: text, model, thinking, simple});
+  const p = startPlanner(ctx, {t, wt, items: stage === 'intent' ? wanted : (started.items ?? wanted), firstLook: look, brief: text, provider, model, thinking, simple});
   if (!p.ok) return {output: [...out, ...plannerNotStarted(t, wt, wanted, p)].join('\n') + '\n', id: p.id ?? null};
   return {output: [...out, ...p.lines, `This session writes nothing more for ${t.name}: its planner owns it from here, in the workspace ${t.name}.`].join('\n') + '\n', id: p.id};
 }

@@ -118,3 +118,116 @@ first approval
 - the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
 - a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
 - a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: antigravity-paseo-support
+action: execute
+route: delivered
+date: 2026-12-09
+session: unknown
+authority: none needed
+base: 76c55f5b0
+summary: Added configurable provider to config.mjs, models.mjs, and launch.mjs (sessionNow/resolveRole) with unit tests in models.test.mjs and launch.test.mjs.
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- `govkit/bin/lib/config.mjs`: added `provider` to `MODEL_KEYS` for `models` and `profiles` in `govkit.yaml` and updated validation messages.
+- `govkit/bin/lib/models.mjs`: added `provider` to `FIELDS`, layered `provider` (default `pi`) with `providerLevel` across kit/host/project/change/hand-over in `kitProfiles`, `kitRoles`, `resolveProfiles`, `resolveModels`, `modelsList`, and `modelsSet`; updated `placeSession` to match both provider and model; updated `standingLine`/`standingText`.
+- `govkit/bin/lib/launch.mjs`: returned `provider` (`o.Provider ?? 'pi'` from `paseo inspect`, `'pi'` from Pi env) in `sessionNow` and `providerLevel` in `resolveRole`.
+- `tests/govkit/models.test.mjs` and `tests/govkit/launch.test.mjs`: replaced old `provider` rejection with tests for provider layering, defaults, `modelsList`/`modelsSet`, `placeSession` provider+model matching, `resolveRole` `providerLevel`, and `sessionNow` `Provider`.
+
+## Proof observed
+Ran `node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs`: 52/52 tests passed (0 failures, 5.2 s): passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: antigravity-paseo-support
+action: execute
+route: delivered
+date: 2026-12-09
+session: unknown
+authority: none needed
+base: 76c55f5b0
+summary: Wired --provider through govkit.mjs, hand.mjs (including handPlannerFor), and action.mjs, recognized Antigravity/Paseo IDs in sessionOf, and added provider.test.mjs.
+task: 2
+outcome: done
+worker: this session
+
+## Done
+- `govkit/bin/govkit.mjs`: added `--provider` to `VALUE`, allowed `provider` on `hand` and `models set`, forwarded `provider: flags.provider`, updated `USAGE`.
+- `govkit/bin/lib/hand.mjs`: forwarded `provider` in `handRun`, `handPlanningOn`, `handPlannerFor`, and `startPlanner`; recorded `providerLevel` in `hand.json`; updated `no-such-model` refusals to name both `provider` and `model` (and `providerLevel` when it differs from `modelLevel`).
+- `govkit/bin/lib/action.mjs`: included `provider` in `plannerLine`, non-default `provider` in `putToOwner`/`weakerRefusal`, and `[--provider <name>]` in `models set` hints.
+- `govkit/bin/lib/inputs.mjs`: updated `sessionOf` to check `GOVKIT_SESSION ?? PI_SESSION_ID ?? ANTIGRAVITY_CONVERSATION_ID ?? PASEO_AGENT_ID ?? 'unknown'`.
+- `tests/govkit/check-route.test.mjs`: updated the two `plannerLine` regex assertions to expect provider alongside model and effort.
+- `tests/govkit/provider.test.mjs`: added 5 fast tests covering `sessionOf`, `config.mjs` `provider`, CLI `--provider`, `hand` `--provider` (including `handPlannerFor` and `no-such-model`), and `action.mjs` `plannerLine`.
+
+## Proof observed
+Ran `node --test tests/govkit/check-route.test.mjs` (24/24 passed, 29 s) and `node --test tests/govkit/provider.test.mjs` (5/5 passed, 2.3 s): passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: antigravity-paseo-support
+action: execute
+route: delivered
+date: 2026-12-09
+session: unknown
+authority: none needed
+base: 76c55f5b0
+summary: Documented configurable provider, --provider CLI flags, provider-aware refusals, and provider+model session standing in govkit/docs/hand-over.md.
+task: 3
+outcome: done
+worker: this session
+
+## Done
+- `govkit/docs/hand-over.md` (reader: owners and agents configuring govkit models and providers; kind: user documentation): updated "Models", "The order of what wins", "The commands", and "The session that plans" to document the optional `provider` key (default `pi`), `--provider` on `govkit models set` and `govkit hand`, provider-aware `no-such-model` refusals, and provider+model session standing.
+
+## Proof observed
+Inspected the updated Models and The session that plans sections of `govkit/docs/hand-over.md` against `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, and `govkit/bin/govkit.mjs`: all keys, defaults, flags, and matching rules match the implementation: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

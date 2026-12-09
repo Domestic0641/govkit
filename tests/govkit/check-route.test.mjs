@@ -456,10 +456,10 @@ test('the item ask names the planner\'s profile, model and the ratings that pick
   const ask = (c, look) => { firstLook(ctx(repo), 'p1', look); const o = route(c, args).output; return o.slice(o.indexOf('Put this to the owner:'), o.indexOf('Ask the owner, then')); };
   const beyond = ['risk', 'middle', 'openness', 'low', 'reach', 'low'];
   const line = ask(withLauncher, beyond);
-  assert.match(line, /\nPlanner: when you say yes, it starts on the normal-planner \(\S+ · \w+\), picked by the ratings: openness low, reach low[^\n]*\n\n### If you say yes/);
+  assert.match(line, /\nPlanner: when you say yes, it starts on the normal-planner \(\S+ · \S+ · \w+\), picked by the ratings: openness low, reach low[^\n]*\n\n### If you say yes/);
   assert.ok(!ask(ctx(repo), beyond).includes('Planner:'), 'no planner can start: no line');
   const low = ['risk', 'low', 'openness', 'low', 'reach', 'low'], simple = ask(withLauncher, low);
-  assert.match(simple, /\nPlanner: when you say yes, it starts on the [\w-]+ \(\S+ · \w+\), picked by [^\n]*\n\n### Actions that need your yes\n/, 'simple work goes to a planner, so the ask names it');
+  assert.match(simple, /\nPlanner: when you say yes, it starts on the [\w-]+ \(\S+ · \S+ · \w+\), picked by [^\n]*\n\n### Actions that need your yes\n/, 'simple work goes to a planner, so the ask names it');
   assert.ok(simple.endsWith(`How it goes: ${WAY_SAID.simple}\n\n`) && !ask(ctx(repo), low).includes('Planner:'), 'no planner can start: no line for simple work either');
   // work done in place has no planner: its item changes no requirement, and the session marks it
   writeItem(join(dir, 'item.alpha.md'), itemBody({noChange: true}));

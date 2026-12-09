@@ -39,9 +39,9 @@ function fakePaseo(answers) {
 }
 
 test('resolveRole maps workflows to roles and their kit defaults, saying the defaults came from the kit', () => {
-  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});
-  assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-architect', profileWhy: "no ratings yet: the kit's fixed profile for this role"});
-  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-planner', profileWhy: "no ratings yet: the kit's fixed profile for this role"});   // the planner's model, at medium effort
+  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});
+  assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-architect', profileWhy: "no ratings yet: the kit's fixed profile for this role"});
+  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-planner', profileWhy: "no ratings yet: the kit's fixed profile for this role"});   // the planner's model, at medium effort
   assert.throws(() => resolveRole(kitRoot, 'no-such-flow'), /no-such-flow/);
 });
 
@@ -260,13 +260,15 @@ test('profile: resolveRole passes the ratings and a task\'s profile on, and says
   assert.deepEqual([w.profile, w.model, w.profileWhy], ['cheap-executor', 'claude-bridge/claude-haiku-5-5', "the plan's line on the task: mechanical"]);
 });
 
-test('profile: the session\'s model and effort come from Paseo\'s record, else pi\'s environment, else not at all', () => {
+test('profile: the session\'s provider, model and effort come from Paseo\'s record, else pi\'s environment, else not at all', () => {
   const dir = mkdtempSync(join(tmpdir(), 'sess-')), cli = join(dir, 'paseo');
   writeFileSync(cli, '#!/bin/sh\necho \'{"Model":"claude-bridge/claude-opus-5-5","Thinking":"high","Status":"running"}\'\n', {mode: 0o755});
   try {
     const env = {PASEO_AGENT_ID: 'a1', GOVKIT_PASEO_CLI: cli, PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'};
-    assert.deepEqual(sessionNow({kind: 'paseo', cli}, env), {model: 'claude-bridge/claude-opus-5-5', thinking: 'high'}, 'Paseo\'s record wins');
-    assert.deepEqual(sessionNow(null, {PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'}), {model: 'claude-bridge/claude-haiku-5-5', thinking: 'low'}, 'pi\'s model has no provider: it is added');
+    assert.deepEqual(sessionNow({kind: 'paseo', cli}, env), {provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'high'}, 'Paseo\'s record wins and defaults absent Provider to pi');
+    writeFileSync(cli, '#!/bin/sh\necho \'{"Provider":"antigravity","Model":"gemini-4-neon","Thinking":"medium","Status":"running"}\'\n', {mode: 0o755});
+    assert.deepEqual(sessionNow({kind: 'paseo', cli}, env), {provider: 'antigravity', model: 'gemini-4-neon', thinking: 'medium'}, 'Paseo\'s Provider is returned');
+    assert.deepEqual(sessionNow(null, {PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'}), {provider: 'pi', model: 'claude-bridge/claude-haiku-5-5', thinking: 'low'}, 'pi\'s model has no provider: it is added');
     assert.equal(sessionNow(null, {}), null);
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });

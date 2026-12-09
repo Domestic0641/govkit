@@ -61,12 +61,14 @@ test('a host file, setting or change file that cannot be read is refused, naming
   bad(/model-roles\.yaml.*roles\.worker\.first-line is not allowed/);
   host('roles:\n  worker:\n    default:\n      role: planner\n');
   bad(/model-roles\.yaml.*default\.role is not allowed/);
-  host('roles:\n  worker:\n    default:\n      model: x\n      provider: y\n');
-  bad(/model-roles\.yaml.*provider is not a setting/);
+  host('roles:\n  worker:\n    default:\n      model: x\n      colour: y\n');
+  bad(/model-roles\.yaml.*colour is not a setting/);
+  host('roles:\n  worker:\n    default:\n      provider: ""\n');
+  bad(/model-roles\.yaml.*provider is not a non-empty string/);
   host('roles:\n  nobody:\n    default:\n      model: x\n');
   bad(/model-roles\.yaml.*role "nobody", which the kit lacks/);
   host('roles:\n  worker:\n    default:\n');
-  bad(/roles\.worker\.default is not a mapping|names neither model nor thinking/);
+  bad(/roles\.worker\.default is not a mapping|names none of provider, model, thinking/);
   host('roles:\n  worker:\n    default:\n      thinking: 3\n');
   bad(/thinking is not a non-empty string/);
   host('');
@@ -111,11 +113,11 @@ test('models set commits the choice with the owner\'s words; the listing shows i
   const file = readRecord(repo, 'models/p1.yaml');
   assert.match(file, /plan-reviewer:/); assert.match(file, /owner: "yes: \\"use opus\\" # for p1"/);
   const listed = modelsList(c, {plan: 'p1'}).output;
-  assert.match(listed, /- plan-reviewer: claude-bridge\/claude-opus-5-5 \(change\) · high \(change\) · .*covers plan-review/);
-  assert.match(listed, /- worker: claude-bridge\/claude-sonnet-5-5 \(kit\) · medium \(kit\) · profile executor: .*covers research, tasks/);
+  assert.match(listed, /- plan-reviewer: pi \(kit\) · claude-bridge\/claude-opus-5-5 \(change\) · high \(change\) · .*covers plan-review/);
+  assert.match(listed, /- worker: pi \(kit\) · claude-bridge\/claude-sonnet-5-5 \(kit\) · medium \(kit\) · profile executor: .*covers research, tasks/);
   assert.match(listed, /- planner: .*covers planning/);
   assert.match(listed, /- live-check: .*no hand-over the kit starts runs on it/);
-  assert.match(modelsList(c).output, /- plan-reviewer: claude-bridge\/claude-fable-5-2 \(kit\)/, 'without the plan, the change\'s choice is not shown');
+  assert.match(modelsList(c).output, /- plan-reviewer: pi \(kit\) · claude-bridge\/claude-fable-5-2 \(kit\)/, 'without the plan, the change\'s choice is not shown');
   // a second role is added, the first kept; the same role again is replaced whole, with its new words
   modelsSet(c, {plan: 'p1', role: 'worker', model: 'm1', owner: 'second'});
   modelsSet(c, {plan: 'p1', role: 'plan-reviewer', thinking: 'low', owner: 'third'});
@@ -194,6 +196,44 @@ test('profile: a session counts as at least a profile by its model and effort; a
   assert.equal(at(opus, null).state, 'cannot-tell');
   assert.equal(placeSession(null, P).state, 'cannot-tell');
 });
+
+test('provider: configurable across profiles, host, project, change and hand-over, defaulting to pi, and matched with model in placeSession', () => scratch(({repo, host, env}) => {
+  // Default provider is pi across profiles and roles
+  const baseP = resolveProfiles({kitRoot, repo, env});
+  assert.equal(baseP.executor.provider, 'pi');
+  assert.equal(baseP.executor.providerLevel, 'kit');
+
+  // Host profile sets provider: antigravity and model: gemini-4-neon; project overrides strong-planner
+  host('profiles:\n  executor:\n    provider: antigravity\n    model: gemini-4-neon\n  strong-planner:\n    provider: antigravity\n    model: claude-opus-5-5\n');
+  project(repo, 'profiles:\n  strong-planner:\n    model: gemini-4-hydrogen\n');
+  const P = resolveProfiles({kitRoot, repo, env});
+  assert.deepEqual([P.executor.provider, P.executor.providerLevel, P.executor.model], ['antigravity', 'host', 'gemini-4-neon']);
+  assert.deepEqual([P['strong-planner'].provider, P['strong-planner'].providerLevel, P['strong-planner'].model, P['strong-planner'].modelLevel], ['antigravity', 'host', 'gemini-4-hydrogen', 'project']);
+
+  // Role resolution inherits profile provider, overridden by host/project/change/hand-over
+  const r1 = resolveModels({kitRoot, repo, env});
+  assert.deepEqual([r1.worker.provider, r1.worker.providerLevel, r1.worker.model], ['antigravity', 'host', 'gemini-4-neon']);
+
+  // Change choice via modelsSet with provider
+  const c = {...ctx(repo), env};
+  const setRes = modelsSet(c, {plan: 'p1', role: 'worker', provider: 'antigravity', model: 'gemini-4-carbon', thinking: 'high', owner: 'use agy'});
+  assert.match(setRes.output, /provider antigravity, model gemini-4-carbon, thinking high/);
+  const r2 = resolveModels({kitRoot, repo, env, plan: 'p1'});
+  assert.deepEqual([r2.worker.provider, r2.worker.providerLevel, r2.worker.model, r2.worker.thinking], ['antigravity', 'change', 'gemini-4-carbon', 'high']);
+  const listed = modelsList(c, {plan: 'p1'}).output;
+  assert.match(listed, /- worker: antigravity \(change\) · gemini-4-carbon \(change\) · high \(change\) · profile executor: decided by your provider at the change level and your model at the change level and your thinking at the change level; the profile it would pick is executor/);
+
+  // Hand-over overrides provider independently
+  const r3 = resolveModels({kitRoot, repo, env, plan: 'p1', handOver: {workflow: 'worker', provider: 'pi'}});
+  assert.deepEqual([r3.worker.provider, r3.worker.providerLevel, r3.worker.model], ['pi', 'hand-over', 'gemini-4-carbon']);
+
+  // placeSession requires both provider and model to match (same model ID on different providers does not collide)
+  const mixedP = {...P, 'normal-planner': {provider: 'pi', model: 'claude-opus-5-5', thinking: 'low'}, 'strong-planner': {provider: 'antigravity', model: 'claude-opus-5-5', thinking: 'medium'}};
+  assert.equal(placeSession({provider: 'antigravity', model: 'claude-opus-5-5', thinking: 'medium'}, mixedP).atLeast, 'strong-planner');
+  assert.equal(placeSession({provider: 'pi', model: 'claude-opus-5-5', thinking: 'medium'}, mixedP).atLeast, 'normal-planner', 'pi session does not match antigravity strong-planner');
+  assert.equal(placeSession({provider: 'pi', model: 'gemini-4-neon', thinking: 'medium'}, P).atLeast, null, 'wrong provider counts as no profile');
+  assert.equal(placeSession({provider: 'antigravity', model: 'gemini-4-neon', thinking: 'medium'}, P).atLeast, 'executor');
+}));
 
 test('profile: models <plan> ends with the session\'s line: its model and effort, the profile it counts as, and the profile called for', () => scratch(({repo, env}) => {
   const e = {...env, PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-fable-5-2', PI_REASONING_LEVEL: 'medium'};
