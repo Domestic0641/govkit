@@ -20,7 +20,9 @@ import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval} from './action.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
-import {passOfEntries, inPlaceFiles} from './deliver.mjs';
+import {passOfEntries, inPlaceFiles, changeKinds, timesHistory} from './deliver.mjs';
+import {readTimes, timesPath, sumTests, totalsLine, pickBaseline, costAgainst, costLines, levelOf, figureOf, recommendMove, moveLine, perFileApplies, named as namesFile} from './test-times.mjs';
+import {findingsOf, readLedger} from './finding.mjs';
 import {Refusal} from './refusal.mjs';
 import {updateStart, readStart, draftDir, changeFolder, collapse} from './target.mjs';
 
@@ -45,6 +47,26 @@ export function planCostLine(ctx, t) {
   const refs = [`refs/heads/${CHANGE_PREFIX}${t.name}`, `refs/heads/${RECORDS_BRANCH}`, defaultOrHead(repo)];
   const prices = loadPrices(kitRoot);
   return costLine(costOf(usageOfTarget(repo, refs, t.label), prices), prices);
+}
+// What the tests cost (the owner's texts): the change's recorded check time against its level's figure, the tests and how many it added or removed, a move up when three runs
+// in a row ran over, the test files it touched before and now with the net seconds, and the accepted findings the owner's yes allows. `tip`: the change's last commit.
+// With no times file recorded for the change (a project that has not opted in) it is no lines at all; with no earlier change's times it says there is no baseline.
+export function testsLines(repo, t, tip) {
+  const mine = readTimes(tip ? readAt(repo, tip, timesPath(t.name)) : null, '/');
+  if (!mine) return [];
+  let cfg = null; try { cfg = readConfig(repo, tip ?? 'HEAD'); } catch { /* none */ }
+  const level = levelOf(cfg?.times?.level), figure = cfg?.check && cfg.times ? figureOf(level, {target: cfg.check.timeout, startLimit: cfg.times.startLimit}) : null;
+  const history = timesHistory(repo, t.name), base = pickBaseline(history), L = [];
+  const kinds = tip ? changeKinds(repo, tip, tip) : {added: [], changed: [], removed: []};
+  const tests = sumTests(mine.files), delta = base ? tests - sumTests(base.times.files) : null;
+  L.push(`Check time: ${mine.total ?? 'not timed'} s in the run${figure === null ? '' : `, against ${figure} s at ${level}`}`);
+  L.push(`Tests: ${totalsLine({tests, delta})}${base ? ` (against ${base.name})` : ''}`);
+  const earlier = history.map(h => h.times.total).filter(x => typeof x === 'number');
+  if (figure !== null && recommendMove({level, total: mine.total, earlier, figure})) L.push(`Recommendation: ${moveLine({level, total: mine.total, earlier, figure})}`);
+  L.push(...(base ? costLines(costAgainst({before: base.times.files, now: mine.files, ...kinds})) : ['Test files this change touched, before and now: no baseline (no earlier change recorded its times)']));
+  const accepted = (() => { try { return findingsOf(readLedger(repo, t.name)).filter(f => f.status === 'accepted' && /^the test file `/.test(f.text)); } catch { return []; } })();
+  if (accepted.length) L.push(`Test files over the limit that your yes allows: ${accepted.map(f => /^the test file `([^`]+)`/.exec(f.text)[1]).join(', ')}`);
+  return L;
 }
 export const costBlock = (ctx, t) => ['## Cost', '', planCostLine(ctx, t), ''].join('\n');
 
@@ -213,10 +235,11 @@ export function completionBlocks(ctx, t) {
   L.push('', '## What a yes sets going', '', `- merge ${CHANGE_PREFIX}${t.name} into ${def}, with the requirement changes above and the completion entry`, `- check: ${check}`,
     `- publication: policy ${policy}: ${policy === 'manual' || !remote ? `nothing is pushed${remote ? '' : ' (no remote origin)'}` : `pushes ${def} and ${RECORDS_BRANCH} to origin, and deletes origin's ${CHANGE_PREFIX}${t.name}`}`,
     `- cleanup: the worktree ${wt ?? '(none)'}, the branch ${CHANGE_PREFIX}${t.name}${ctx.launcher ? `, the workspace ${t.name}` : ''}`,
-    '', costBlock(ctx, t));
+    '', ...testsBlock(repo, t, tip), costBlock(ctx, t));
   return L.join('\n');
 }
 
+const testsBlock = (repo, t, tip) => { const l = testsLines(repo, t, tip); return l.length ? ['## What the tests cost', '', ...l.map(x => `- ${x}`), ''] : []; };
 // ---- the completion entry: its Integrated section is the command's
 const INTEGRATED = '## Integrated';
 function setIntegrated(raw, body) {
@@ -343,6 +366,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
   const said = simple ? simpleReport(repo, t, simpleLedger, {ratings: ratingLines(repo, t, tip), check: m.check, offered, yes: yesOf(simpleLedger)}) : null;
+  if (said) said.tests = (() => { try { return testsLines(repo, t, tip); } catch { return []; } })();
   if (said) said.limits = limits && limitsChanged(limits) ? limitLines(limits, collapseWords(owner)).map(l => `- ${l}`) : [];
   if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again: the merge is built anew on the new tip.`, 'Nothing was changed.');
   const a = advance({repo, base: m.base, merge: m.merge});
@@ -467,6 +491,7 @@ function finish(ctx, t, info) {
     L.push('', '## Report', '', `Merged on the owner's yes ${s.where ?? 'given at the plan'} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
       `The ratings${s.where === 'to what is wanted' ? ', as its planner set them firm,' : ''} and any raise since the approval:`, ...s.ratings, '', 'The requirement text applied:', ...(appliedText(info.delivered?.changes ?? []).length ? appliedText(info.delivered.changes) : ['- none: the item changes no requirement']), '',
       ...(s.limits?.length ? ['Kit text limits changed:', ...s.limits, ''] : []),
+      ...(s.tests?.length ? ['What the tests cost:', ...s.tests.map(x => `- ${x}`), ''] : []),
       'Cost:', `- ${costed}`, '', 'Follow-ups the work offered:', ...s.offered);
   }
   // Work done in place: the report holds the change itself, what each check showed and the cost.

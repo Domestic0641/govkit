@@ -40,7 +40,6 @@ by independent-review
    - Against: `items` › item; `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
 6. review `tests-and-documents` · Check the planned tests and documents.
-   - When: beyond
    - Ask: were the planned tests and documents made
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence

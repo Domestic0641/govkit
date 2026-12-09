@@ -43,6 +43,16 @@ test('policyOf: each word in govkit.yaml, none, a malformed file, and an AGENTS.
   assert.throws(() => policyOf(s.repo, 'main'), /publication is "sometimes"/);
 });
 
+test('the test-time settings are read from the check (file_limit, start_limit, level); absent ones are none, 60 and start, and a bad one is refused', () => {
+  const times = text => parseConfig(text).times, head = 'check:\n  command: ["a"]\n';
+  assert.deepEqual(times(head), {fileLimit: null, startLimit: 60, level: 'start'});
+  assert.deepEqual(times(`${head}  file_limit: 90\n  start_limit: 30\n  level: growing\n`), {fileLimit: 90, startLimit: 30, level: 'growing'});
+  assert.equal(times(`${head}  level: large\n`).level, 'large'); assert.deepEqual(times(''), {fileLimit: null, startLimit: 60, level: 'start'});
+  assert.throws(() => times(`${head}  file_limit: 0\n`), /check\.file_limit is not a whole number of seconds/);
+  assert.throws(() => times(`${head}  start_limit: 1.5\n`), /check\.start_limit is not a whole number of seconds/);
+  assert.throws(() => times(`${head}  level: huge\n`), /check\.level is "huge"; it is start, growing, large/);
+});
+
 test('projectCheck: none, good, malformed', () => {
   const s = setup();
   assert.equal(projectCheck(s.repo, 'main'), null);

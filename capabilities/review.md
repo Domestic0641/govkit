@@ -196,3 +196,49 @@ A change is not sent back for another try a third time without the owner, and th
 - THEN it reads it from the change's own records, and keeps no count of its own
 
 (plan `direct-20261206`)
+
+### Requirement: The delivery check shows what the tests cost (R9)
+The delivery check reports the project's check time and each test file over its limit, and a new or changed test file over its limit is settled at review.
+
+#### Scenario: Each file is timed
+- WHEN the project's check runs at a delivery and the project's test runner reports each file's time
+- THEN the record gives each file over its limit with its time, and the check's time against the project's target
+
+#### Scenario: The change's cost is shown
+- WHEN the owner is asked to accept a change or is given the report of simple work
+- THEN the text shows the check's time and how many seconds the change added or saved against the default branch
+
+#### Scenario: A new test file over its limit
+- WHEN a test file the change added or changed is over its limit
+- THEN it is a finding of the delivery review, settled by trimming it or by the owner allowing it
+
+#### Scenario: An old file over its limit
+- WHEN a file the change did not touch is over its limit
+- THEN the change is not held for it, and a follow-up is offered naming the file and its time
+
+#### Scenario: No times reported
+- WHEN the project's test runner gives no time per file, or the project sets no limit
+- THEN the check's whole time is reported against its expected time, as today
+
+(plan `small-tests-by-default`)
+
+### Requirement: The testing standard binds at review (R10)
+The testing standard says which of its paragraphs bind, and a planned, new or changed test that breaks one is a finding of the review that reads it.
+
+#### Scenario: A test breaks the standard
+- WHEN the plan review or the delivery review finds a planned, new or changed test that breaks a paragraph the testing standard marks as binding
+- THEN it is a finding, settled as any other, naming the test and the paragraph
+
+#### Scenario: The project's level adds its rules
+- WHEN the project's settings name its level
+- THEN the base rules and the rules of that level and those below it bind, and no higher level's
+
+#### Scenario: A move up is recommended
+- WHEN the everyday run is over the figure for the project's level (the Start figure at Start, the project's target above it) in three recorded changes in a row
+- THEN the text the owner is shown recommends moving up a level, with the times, and a follow-up is offered once, not again while it is open
+
+#### Scenario: Simple work's tests are checked too
+- WHEN simple work adds or changes a test
+- THEN its delivery review checks the test against the testing standard's binding paragraphs
+
+(plan `small-tests-by-default`)

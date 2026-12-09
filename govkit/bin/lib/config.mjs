@@ -2,6 +2,8 @@
 //   publication: manual | balanced | always      (default manual)
 //   check: {none: <why the project has no check>}      (the explicit way to say there is none; a reason is required, and not with command)
 //   check: {command: [<strings>], timeout: <expected seconds, default 600>, ceiling: <seconds a run is stopped at, over timeout, default 4 × timeout>, exclusive: project|host (default project)}
+//     and, with command, the test times (govkit/examples/test-times.mjs): file_limit: <seconds a test file may take in the run, default none>, start_limit: <seconds the whole run may take at Start, default 60>,
+//     level: start|growing|large (default start; per-file limits are used from growing)
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
 //   models: {<role>: {model: <id>, thinking: <effort>}}      (block form; the project's choice of model per role, either key alone is fine)
@@ -12,6 +14,7 @@
 import {readAt, defaultResolution} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {PROFILES, canTakeIn} from './profiles.mjs';
+import {START_LIMIT, LEVELS} from './test-times.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
@@ -27,7 +30,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, intake: null, planning: {readLimit: 3, from: 'default'}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
+  const out = {publication: 'manual', check: null, noCheck: null, times: {fileLimit: null, startLimit: START_LIMIT, level: 'start'}, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, intake: null, planning: {readLimit: 3, from: 'default'}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -99,6 +102,15 @@ export function parseConfig(text, where = CONFIG_FILE) {
       if (!Number.isInteger(ceiling) || ceiling <= timeout) throw bad('check.ceiling is not a whole number of seconds over check.timeout');
       if (!['project', 'host'].includes(exclusive)) throw bad(`check.exclusive is "${exclusive}"; it is project or host`);
       out.check = {command: c.command, timeout, ceiling, exclusive};
+      for (const [key, name] of [['file_limit', 'fileLimit'], ['start_limit', 'startLimit']])
+        if (key in c) {
+          if (!Number.isInteger(c[key]) || c[key] <= 0) throw bad(`check.${key} is not a whole number of seconds, more than 0`);
+          out.times[name] = c[key];
+        }
+      if ('level' in c) {
+        if (!LEVELS.includes(c.level)) throw bad(`check.level is "${c.level}"; it is ${LEVELS.join(', ')}`);
+        out.times.level = c.level;
+      }
     }
   }
   if ('review' in doc) {

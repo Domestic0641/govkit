@@ -399,16 +399,16 @@ for (const [risk, fresh] of [['high', true], ['middle', false]]) test(`a deliver
   else assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
 }));
 
-for (const [text, noChange] of [['an item that changes a requirement', false], ['an item with no requirement text', true]]) test(`the delivery review of simple work, ${text}: the entry holds the simple path's question, no question on tests and documents, and the question on scenarios only for requirement text`, () => inRepo(repo => {
+for (const [text, noChange] of [['an item that changes a requirement', false], ['an item with no requirement text', true]]) test(`the delivery review of simple work, ${text}: the entry holds the simple path's question and the one on tests and documents, and the question on scenarios only for requirement text`, () => inRepo(repo => {
   seed(repo); approveIntent(repo, {items: {alpha: {noChange}}});
   const wt = openAndPlan(repo, {plan: SIMPLE(noChange).replace(...(noChange ? [/## How each scenario is shown[\s\S]*?\n(?=## )/, ''] : ['', '']))});
   execute(wt);
   const out = start(ctx(wt), {action: 'delivery-review', name: 'p1'}).output, draft = read(draftOf(wt));
-  assert.ok(draft.includes(QUESTION) && !draft.includes(TESTS), draft);
+  assert.ok(draft.includes(QUESTION) && draft.includes(TESTS), draft);
   assert.equal(draft.includes(SCENARIOS), !noChange);
   assert.match(out, /Does the result stay within its listed parts/);
   assert.equal(/Is each scenario shown by evidence/.test(out.slice(out.indexOf('Procedure'))), !noChange, 'the card shows the step on scenarios only for requirement text');
-  assert.doesNotMatch(out, /Check the planned tests and documents\./);
+  assert.match(out, /Check the planned tests and documents\./);
   fill(draftOf(wt));
   assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}).output, /^commit: /);
   assert.deepEqual(validateEntry(kitRoot, parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.at(-1), {simple: true, beyond: false, open: false, 'requirement-text': !noChange}).filter(m => /question|section/i.test(m)), []);

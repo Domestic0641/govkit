@@ -4,7 +4,7 @@
 
 ## Level
 
-<Start, Growing or Large. Above Start: the owner's decision that set it, with the change and the measurement it rests on.>
+<Set in `check.level`. Above Start: the owner's decision that set it, with the change and the measurement it rests on.>
 
 ## Every level
 

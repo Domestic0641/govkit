@@ -24,6 +24,7 @@ import {reviewedPlan, checkReviewedPlan} from './action.mjs';
 export const reviewBase = (repo, t) => reviewedPlan(repo, t).commit;
 import {withCheckLock} from './check-lock.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
+import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, unsettled, slowLine, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, oldSummary, levelOf} from './test-times.mjs';
 
 export const FRESH_OVER_LINES = 400;
 
@@ -46,15 +47,16 @@ const ceilingOf = expected => expected * 4;
 const seconds = ms => Math.round(ms / 100) / 10;
 
 // Runs a command in `cwd`, stopped at `ceiling` seconds (a Node timer); its output goes to a file, so a child left behind holds no pipe. `long`: it passed, after more than `expected` seconds.
-function run(cmd, args, cwd, expected, ceiling) {
-  const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = Date.now();
+// `clock` gives the time in ms (a test passes a fake one).
+function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now) {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = clock();
   try {
     readsChanged();
-    const r = spawnSync(cmd, args, {cwd, timeout: ceiling * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd]});
+    const r = spawnSync(cmd, args, {cwd, timeout: ceiling * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd], ...(env ? {env: {...process.env, ...env}} : {})});
     readsChanged();
     closeSync(fd);
     const timedOut = r.error?.code === 'ETIMEDOUT', text = readFileSync(out, 'utf8') + (r.error && !timedOut ? `\n${r.error.message}` : '');
-    const took = seconds(Date.now() - t0);
+    const took = seconds(clock() - t0);
     return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected, tail: r.status === 0 && !timedOut ? tail(text) : kept(text, timedOut)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
@@ -71,6 +73,8 @@ const list = a => a.length ? a.join(', ') : 'none';
 // branch's commit it stood on, and what the project's check did.
 const CHECKED = /^- Checked on: code ([0-9a-f]{40,64}) · default branch (\S+) · project check (.+)$/m;
 const PROJECT_LINE = /^- Project check: .*(?:\n {4}.*)*/m;
+// The lines the test times add under the project check line (they are made again from the times, never carried).
+const TIME_LINE = /^ {4}(Time: |Test files over )/;
 // A task's Proof line is told from a changed one by a short hash of its text; the check lists them (`- Proof lines: task 1 <hash>; …`).
 const proofKey = proof => createHash('sha1').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
 const keysOf = mech => new Map([...(/^- Proof lines: (.*)$/m.exec(mech ?? '')?.[1] ?? '').matchAll(/task (\d+) ([0-9a-f]{12})/g)].map(m => [Number(m[1]), m[2]]));
@@ -141,15 +145,39 @@ export function changedLines(repo, name, base, head = 'HEAD') {
   return {add: stat.reduce((n, x) => n + (Number(x[0]) || 0), 0), del: stat.reduce((n, x) => n + (Number(x[1]) || 0), 0), files: stat.length};
 }
 
+// The files the change added, changed and removed (the plan's own folder is in them; the callers ask for test files): between its merge base with the default branch and `head`, or between `base` and `head` when the change has no commit of its own.
+export function changeKinds(repo, base, head) {
+  const mb = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim(), tip = git(repo, ['rev-parse', head], {soft: true})?.trim(), out = {added: [], changed: [], removed: []};
+  const rows = git(repo, ['diff', '--name-status', '--no-renames', codeTree(repo, mb && mb !== tip ? mb : base), codeTree(repo, head)], {soft: true}) ?? '';
+  for (const l of rows.split('\n').filter(Boolean)) { const [st, ...f] = l.split('\t'); (st === 'A' ? out.added : st === 'D' ? out.removed : out.changed).push(f.join('\t')); }
+  return out;
+}
+// The `plans/*/test-times.json` files on the default branch, one for each plan, newest first by the time of the file's last commit: [{name, at, times}] (`times`: {total, files}).
+// One `git log` finds them; `exclude` leaves out one plan (the change's own).
+export function timesHistory(repo, exclude = null) {
+  const ref = defaultOrHead(repo), log = git(repo, ['log', '--format=%x00%ct', '--name-only', ref, '--', ':(glob)plans/*/test-times.json'], {soft: true}) ?? '', seen = new Set(), out = [];
+  for (const chunk of log.split('\0').filter(Boolean)) {
+    const [ct, ...files] = chunk.split('\n').filter(Boolean);
+    for (const f of files) {
+      const name = /^plans\/([^/]+)\/test-times\.json$/.exec(f)?.[1];
+      if (!name || seen.has(name)) continue;
+      seen.add(name);
+      const times = name === exclude ? null : readTimes(readAt(repo, ref, f), '/');
+      if (times) out.push({name, at: Number(ct), times});
+    }
+  }
+  return out;
+}
+
 // The check. `base`: the commit at which the plan review passed. `tasks`: task numbers, or null for all. `prior`: checks made earlier (the start's, the
 // ledger's); one made on this very code supplies the project's check and each task's proofs (while the Proof line is unchanged), which are then not run again.
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
-export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null}) {
+export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now}) {
   const ran = [];
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
-  let c = null, bad = null;
-  if (project) try { c = readConfig(repo, 'HEAD').check; } catch (e) { bad = firstLine(e); }
+  let c = null, cfg = null, bad = null;
+  if (project) try { cfg = readConfig(repo, 'HEAD'); c = cfg.check; } catch (e) { bad = firstLine(e); }
   // What an earlier check on this very code gives back: each task's proof result while the task's Proof line is the same, and the project's check.
   const cands = prior.filter(p => p && p.code === code), oldP = project && !bad ? cands.find(p => p.state !== 'not run' && p.state !== 'timed out') ?? null : null;   // a run stopped at its limit is run again, never reused
   const kept = cands.map(p => ({p, by: proofsByTask(p.proofs, keysOf(p.mech))}));
@@ -164,7 +192,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     if (k) { const x = k.by.get(t.n); proofs.push(x.text); flags.push(...x.flags); reusedTasks.push(t.n); from ??= k.p; continue; }
     if (!cmds.length) { proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`); flags.push(`proof is an observation only, task ${t.n}`); }
     for (const cmd of cmds) {
-      const r = run('sh', ['-c', cmd], repo, limit, ceilingOf(limit));
+      const r = run('sh', ['-c', cmd], repo, limit, ceilingOf(limit), null, clock);
       proofs.push(`- task ${t.n} · \`${cmd}\` · ${r.long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}\n${indent(r.tail || '(no output)')}`);
       if (r.long) ran.push({what: `proof \`${cmd}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
       if (r.timedOut || r.code !== 0) flags.push(`proof ${r.timedOut ? 'timed out' : 'failed'}, task ${t.n}`);
@@ -186,16 +214,35 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   const found = latest.flatMap(e => findingsOf(e.raw, e.number)).filter(f => f.status === 'open' || f.status === 'note').map(f => `${idOf(f)} ${f.line.replace(/^- /, '')}`);
   const size = changedLines(repo, name, base, head);
   // The project's declared check.
-  let proj = 'not run (--no-project-check)', state = 'not run';
+  let proj = 'not run (--no-project-check)', state = 'not run', times = null;
   if (bad) { proj = `not run: ${bad}`; flags.push('project check not run: govkit.yaml is malformed'); }
-  else if (oldP) { proj = oldP.project.replace(/^- Project check: /, ''); state = oldP.state; flags.push(...oldP.flags.filter(f => /^project check/.test(f))); }
+  else if (oldP) { proj = oldP.project.replace(/^- Project check: /, '').split('\n').filter(l => !TIME_LINE.test(l)).join('\n'); state = oldP.state; times = oldP.times ?? null; flags.push(...oldP.flags.filter(f => /^project check/.test(f))); }
   else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
   else if (project) {
-    const r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), repo, c.timeout, c.ceiling)), ok = !r.timedOut && r.code === 0;
+    // The reporter (govkit/examples/test-times.mjs) writes each test file's time to a file outside the repository, named by GOVKIT_TEST_TIMES.
+    const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
+    let r, ok, got = null;
+    try {
+      r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), repo, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, clock));
+      try { got = readTimes(readFileSync(tfile, 'utf8'), repo); } catch { /* no times file */ }
+    } finally { rmSync(tdir, {recursive: true, force: true}); }
+    ok = !r.timedOut && r.code === 0;
+    times = {total: r.seconds, files: got?.files ?? {}};
     proj = `\`${c.command.join(' ')}\` ${ok ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${ok ? '' : `\n${indent(r.tail)}`}`;
     if (r.long) ran.push({what: "the project's check", seconds: r.seconds, expected: c.timeout});
     state = ok ? 'passed' : r.timedOut ? 'timed out' : 'failed';
     if (!ok) flags.push(`project check ${r.timedOut ? 'timed out' : 'failed'}`);
+  }
+  // The test times (govkit/bin/lib/test-times.mjs): from the level up, each file over the limit; the lines sit under the project check line, so that a reused check carries them.
+  const tcfg = cfg?.times, level = levelOf(tcfg?.level), fileLimit = tcfg?.fileLimit ?? null, figure = c && tcfg ? figureOf(level, {target: c.timeout, startLimit: tcfg.startLimit}) : null;
+  let over = [], openLines = [];
+  if (state === 'passed' && times && fileLimit !== null && Object.keys(times.files).length) {
+    const kinds = changeKinds(repo, base, head);
+    over = perFileApplies(level) ? filesOver(times.files, fileLimit, kinds) : [];
+    const lines = checkLines({total: times.total, figure, level, tests: sumTests(times.files), over, limit: fileLimit, perFile: perFileApplies(level)});
+    proj += lines.map(l => `\n    ${l}`).join('');
+    let ledger = ''; try { ledger = readAt(repo, 'HEAD', planLedger(name)) ?? ''; } catch { /* none */ }
+    openLines = unsettled(over, findingsOf(ledger)).map(o => slowLine(o, fileLimit));
   }
   const proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
   const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, oldP && "the project's check"].filter(Boolean).join(' and ');
@@ -209,17 +256,20 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
     `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
   const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
-  return {head, base, tasks, code, onto, state, ran, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, project: `- Project check: ${proj}`, mech, text};
+  return {head, base, tasks, code, onto, state, ran, times, over, openLines, fileLimit, level, figure, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, project: `- Project check: ${proj}`, mech, text};
 }
 
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
-export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, again = false} = {}) {
+export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, clock = ctx?.clock ?? Date.now, again = false} = {}) {
   if (!again && !fresh && held?.head === (commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim())) return held;
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
-  const dc = deliverCheck(repo, {name: t.name, base: reviewBase(repo, t), tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
+  // What the ledgered check ran on is the code of the newest delivery review, whose route committed that run's times beside the ledger.
+  if (ledgered) ledgered.times = readTimes(readAt(repo, 'HEAD', timesPath(t.name)) ?? '', '/');
+  const dc = deliverCheck(repo, {name: t.name, base: reviewBase(repo, t), tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, clock, prior: fresh ? [] : [held, ledgered]});
   if (ctx && dc.ran.length) offerRanLong(ctx, t.name, dc.ran);
+  if (ctx) offerSlow(ctx, t.name, dc);
   return dc;
 }
 // One offered follow-up (capability review) for each thing that ran long in this plan's delivery check, unless one was filed already. A failure is said in a line.
@@ -235,10 +285,30 @@ function offerRanLong(ctx, plan, ran) {
   }
 }
 
+// One offered follow-up for each old test file over its limit, and one for a recommended move up a level, unless an offered or open one already names it
+// (nor one this plan raised). A failure is said in a line.
+function offerSlow(ctx, plan, dc) {
+  if (dc.state !== 'passed' || !dc.times) return;
+  const todo = [];
+  const have = followUpsOf(ctx.repo);
+  for (const o of dc.over.filter(x => x.mark === 'old')) if (!fileOffered(have, o.file) && !have.some(f => f.seenIn === plan && f.summary.includes(o.file)))
+    todo.push({summary: oldSummary(o, dc.fileLimit), why: 'a test file over its time limit slows every check; it is offered once, and the change that found it was not held for it', seen: `the delivery check of plan ${plan}: ${o.file} took ${o.seconds} s in the run, over its ${dc.fileLimit} s limit, and the change did not touch it`});
+  const earlier = timesHistory(ctx.repo, plan).map(h => h.times.total).filter(x => typeof x === 'number');
+  if (dc.figure !== null && recommendMove({level: dc.level, total: dc.times.total, earlier, figure: dc.figure}) && !moveOffered(have, dc.level))
+    todo.push({summary: `${moveSummary(dc.level)}: ${dc.times.total} s against ${dc.figure} s, after ${earlier[0]} s and ${earlier[1]} s`, why: moveLine({level: dc.level, total: dc.times.total, earlier, figure: dc.figure}), seen: `the delivery check of plan ${plan}, and the two recorded changes before it`});
+  for (const x of todo) {
+    try {
+      commitFollowUp(ctx, {target: (() => { try { return checkTarget(ctx.repo, 'review'); } catch { return checkTarget(ctx.repo, 'new'); } })(), summary: collapse(x.summary), seenIn: plan, owner: '', bodies: {why: x.why, seen: x.seen, approach: 'none', notChecked: 'none'}});
+    } catch (e) { ctx.say?.(`could not file the follow-up "${x.summary.slice(0, 60)}": ${firstLine(e)}`); }
+  }
+}
+
 // A draft delivery-review entry with the check written into its Proofs run and Mechanical check sections.
+// The Findings section gets one open line for each new or changed test file over its limit that no `accepted` line names.
 export const fillDelivery = (raw, dc) => !dc ? raw : raw
   .replace(/(^## Proofs run\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.proofs}\n`)
-  .replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.mech}\n`);
+  .replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.mech}\n`)
+  .replace(/(^## Findings\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => dc.openLines?.length ? `${head}${body.replace(/\n+$/, '')}\n${dc.openLines.join('\n')}\n` : all);
 
 // The tasks whose evidence was written after the newest delivery review (a correction), or null when there is none: all tasks.
 export function correctedTasks(es) {

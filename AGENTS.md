@@ -288,6 +288,11 @@ Loaded in every session, inside an action or not.
 `govkit.yaml` holds what this project sets for the kit: the publication
 policy, the check run before a merge, any rules of its
 own for an action, and the profile that takes in new requests (`intake`: the normal architect).
+Under `check`, three settings are about the tests' time: `check.level` (the
+project's testing level: start, growing or large), `check.file_limit` (the
+seconds a test file may take in the run; the delivery check reports each file
+over it, from growing up) and `check.start_limit` (the figure the whole run is
+compared with at start; 60 s when absent).
 
 ## What is where
 
@@ -306,6 +311,10 @@ own for an action, and the profile that takes in new requests (`intake`: the nor
   `documentation` when its Documentation section is not "none". The other
   standards are read by whoever the cards name.
 - `govkit/preamble/`: text every card shares (the default routes).
+- `govkit/examples/`: files released to every project, to copy or to name in
+  its check: a fast test of a decision in memory (`small.example.mjs`), a
+  fake clock (`clock.mjs`) and the reporter of test times (`test-times.mjs`),
+  which this repository's check names in `govkit.yaml`.
 - `govkit/bin/`: the kit's commands. `node govkit/bin/check-cards.mjs`
   loads the files and runs the schema checks; its tests are in
   `tests/govkit/` (`node --test tests/govkit/*.test.mjs`).

@@ -6,6 +6,7 @@ records
 rules
 standards
 preamble
+examples
 config
 design.md
 install-manifest.txt

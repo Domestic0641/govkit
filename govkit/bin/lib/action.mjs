@@ -23,6 +23,7 @@ import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
+import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, changeFolder, ownCommitsOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
@@ -1165,6 +1166,23 @@ function routeRun(ctx, opts) {
     // The owner let the planner review in context what needed a fresh reviewer: their words go on the reviewer line.
     if (by) for (const x of entries.filter(x => x.d.entry === 'delivery-review')) x.raw = setHeader(x.raw, 'reviewer', `${hv(parseLedger(x.raw).entries[0], 'reviewer')} · the owner said: ${by}`);
   }
+  // A new or changed test file over its limit (the stored check lists it) is settled before the delivery review passes: `accepted`, by the owner's yes, on a line naming it. Simple work has no acceptance, so it passes with none over.
+  // A review whose entry dropped the line still has a route: `findings` writes the line into the entry.
+  if (action === 'delivery-review' && stage === 'open' && ['passed', 'findings'].includes(name) && started.deliverCheck?.head === commitOf(repo, 'HEAD') && started.deliverCheck.over?.length) {
+    const dc = started.deliverCheck, mineEntries = entries.filter(x => x.d.id === 'plan-ledger' && x.d.entry === 'delivery-review');
+    const lines = [...findingsOf(readLedger(repo, t.name)), ...mineEntries.flatMap(x => findingsOf(x.raw, x.d.file))], slow = dc.over.filter(o => o.mark !== 'old');
+    if (name === 'passed') {
+      const left = folHere?.path === 'simple' ? slow : unsettled(dc.over, lines);
+      if (left.length) throw refuse('slow-file', 'retry-safe', `the check lists ${left.length === 1 ? 'a test file' : 'test files'} this change added or changed over the ${dc.fileLimit} s limit: ${left.map(o => `${o.file} (${o.seconds} s in the run)`).join(', ')}. ${folHere?.path === 'simple'
+        ? 'Simple work has no acceptance to allow it: trim the file, or raise the work off the simple path (govkit level) so that the owner is asked.'
+        : `Settle each as a finding: trim the file and take the route findings, or let it stand and have the owner allow it (govkit finding settle ${t.name} <id> accepted --touches delivery --why "<their words>").`}`);
+    } else for (const x of mineEntries) {
+      const missing = slow.filter(o => !findingsOf(x.raw).some(f => namesFile(f.text, o.file)));
+      if (!missing.length) continue;
+      x.raw = x.raw.replace(/(^## Findings\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => `${head}${body.replace(/\n+$/, '')}\n${missing.map(o => slowLine(o, dc.fileLimit)).join('\n')}\n`);
+      x.body = parseLedger(x.raw).entries[0].body;
+    }
+  }
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
   if (['plan written', 'corrected', 'delivery corrected', 'delivered', 'accepted'].includes(name) && stage === 'open') {
     const open = [...findingsOf(readLedger(repo, t.name)), ...entries.filter(x => x.d.id === 'plan-ledger').flatMap(x => findingsOf(x.raw, x.d.file))].find(f => f.status === 'open');
@@ -1323,10 +1341,13 @@ function routeRun(ctx, opts) {
       mkdirSync(join(abs, '..'), {recursive: true});
       writeFileSync(abs, text);
     }
-    const review = isReview(a), spec = review && mine.length ? ['--', rel] : [];
+    // The delivery review's route writes the check's times beside the ledger (plans/<name>/test-times.json), for the baseline of later changes.
+    const stored = action === 'delivery-review' && mine.length && started.deliverCheck?.head === commitOf(repo, 'HEAD') ? started.deliverCheck.times : null, timesRel = stored ? timesPath(t.name) : null;
+    let timesWas; if (timesRel) { try { timesWas = readFileSync(join(repo, timesRel), 'utf8'); } catch { timesWas = null; } writeFileSync(join(repo, timesRel), timesText(stored.total, stored.files)); }
+    const review = isReview(a), spec = review && mine.length ? ['--', rel, ...(timesRel ? [timesRel] : [])] : [];
     const saved = git(repo, ['write-tree'], {soft: true})?.trim() || null;   // the index as the user left it
     try {
-      if (review) { if (mine.length) git(repo, ['add', '--', rel]); } else git(repo, ['add', '-A']);
+      if (review) { if (mine.length) git(repo, ['add', '--', rel, ...(timesRel ? [timesRel] : [])]); } else git(repo, ['add', '-A']);
       ctx.beforeBranchCommit?.(); readsChanged();   // a seam for tests: the commit on the change's branch fails here
       // A route always leaves its trailers on the branch, even when it changes no file: that is how `next` is read.
       // On the simple path the items are read again here: one first recorded by this same route (above) is held as it now stands, not as 'none', so it is not read as changed since the plan was approved.
@@ -1336,6 +1357,7 @@ function routeRun(ctx, opts) {
       lines.push(`commit: ${shortOf(repo, id)} on ${branch}: ${pathsOf(repo, id) || 'no file changes'}`);
     } catch (e) {
       if (mine.length || (preYes && original === null)) { if (original === null) rmSync(abs, {force: true}); else writeFileSync(abs, original); }
+      if (timesRel) { if (timesWas === null) rmSync(join(repo, timesRel), {force: true}); else writeFileSync(join(repo, timesRel), timesWas); }
       if (saved) git(repo, ['read-tree', saved], {soft: true}); else git(repo, ['reset', '-q'], {soft: true});
       throw refuse('commit-failed', 'stop', `the commit on ${branch} failed: ${firstLine(e)}.${lines.length ? ' The records branch commit above was made.' : ''}`, 'The ledger file was put back.');
     }

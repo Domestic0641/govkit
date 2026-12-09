@@ -92,4 +92,12 @@ describe('release', () => {
     writeFileSync(join(d, 'govkit', 'install-manifest.txt'), readFileSync(join(d, 'govkit', 'install-manifest.txt'), 'utf8') + 'not-there\n'); git(d, 'commit', '-q', '-am', 'bad manifest');
     const r = release(d, 'patch'); assert.notEqual(r.status, 0); assert.match(r.stderr, /manifest-broken.*govkit\/not-there/); assert.deepEqual(tags(d), []);
   });
+
+  test('the examples folder is in a release: it is listed in the manifest and a commit without it stops the release', () => {
+    const {d} = kitRepo();
+    assert.match(readFileSync(join(d, 'govkit', 'install-manifest.txt'), 'utf8'), /^examples$/m);
+    assert.match(git(d, 'ls-tree', '--name-only', 'HEAD', 'govkit/examples/'), /govkit\/examples\/test-times\.mjs/);
+    rmSync(join(d, 'govkit', 'examples'), {recursive: true}); git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'no examples');
+    const r = release(d, 'patch'); assert.notEqual(r.status, 0); assert.match(r.stderr, /manifest-broken.*govkit\/examples/); assert.deepEqual(tags(d), []);
+  });
 });
