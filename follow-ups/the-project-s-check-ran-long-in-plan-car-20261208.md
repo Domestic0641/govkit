@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: card-lines-kept
 - project: none
-- status: open
-- note: open: accept , release and push to hosted projects.
+- status: taken
+- note: taken: kit-suite-within-budget (the owner said: Yes and keep the follow ups)
