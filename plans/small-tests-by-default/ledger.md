@@ -684,3 +684,33 @@ Say yes to approve and begin.
 - the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
 - the-packet-for-a-plan-review-prints-a-re-20261206 · The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: small-tests-by-default
+action: plan-review
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: bce831416
+summary: findings 4.1 and 4.2 are corrected in the tasks and the proof; three lines still name the review cards where the template now carries the question
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- Finding 4.1: the question on tests moves into the two instructions of `govkit/records/plan-ledger.md`; "When: beyond" leaves the delivery review's step and the template; Parts affected, the kit text proof, Documentation, Tests and task 6 (6.1b to 6.1d, 6.2, the Read line and the proof) name the template, the two test files, `check-cards.mjs` and the five raised limit lines.
+- Finding 4.2: task 1.1 states both shapes; 1.2 counts tests on the touched files; 3.2a and 4.3 record the total always; task 2 reads the module.
+- Notes 4.3 to 4.11: taken in the summary, the proof (the sentence kept short, the binding moved into "Start"), the "Then" of the level decision, the testing-guide template, the Tests line of task 3, the reporter's header, two scenario rows and task 1.3a.
+
+## Checked against
+Commit 3d9a210cd against c46a0933f: the plan's Executive summary, Parts affected, What changes where, the kit text proof, Decisions, How each scenario is shown, Tests, Documentation and tasks 1 to 6; `govkit/text-limits.txt` lines 3, 5 to 7 and 28 (the five lines named in task 6.2 exist); `tests/govkit/deliver.test.mjs:407` (simple work's draft is asserted to lack the section); `tests/govkit/records.test.mjs:165-170` (headings only, which do not change).
+
+## Findings
+- [open] Three lines still describe the question as on the review cards: the scenario rows "A test breaks the standard" ("the standard's new paragraph … both review cards, as printed, ask …") and "Simple work's tests are checked too" ("the delivery review's card as printed … holds the step"), and task 6.4 ("the two review cards"); after finding 4.1 the standard has no new paragraph and the template's two sections carry the question, so a worker following the rows would test the wrong thing · evidence: plan, "How each scenario is shown" rows 6 and 8, task 6.4 · touches: meaning
+
