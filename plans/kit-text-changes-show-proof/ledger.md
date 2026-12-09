@@ -764,3 +764,30 @@ Say yes to approve and begin.
 ## Follow-ups read
 - widen-the-item-kit-text-changes-show-pro-20261209 · Widen the item kit-text-changes-show-proof: whenever a plan's tasks touch kit text, the kit prints the kit-text principles to the planner, the plan reviewer and the delivery reviewer, whatever capability the change is filed under (open when the Meaning was checked)
 - this-repository-s-own-rules-in-govkit-ya-20261209 · This repository's own rules in `govkit.yaml` for plan-review and delivery-review still tell the reviewers to check kit text "against the placement guide", which no longer states the principles (open when the Meaning was checked)
+
+---
+
+entry: 13
+kind: plan-review
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: plan-review
+route: passed
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: bce831416
+summary: Recheck in context of the owner's reason for not accepting: words and percent replace bytes in the ask, by new task 6; no new finding
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+The owner did not accept the size block in bytes (completion entry 11, observed line). The summary bullet, the row "Sizes and ask", the Decision "How sizes are worked out" and the Tests row on the ask now say the ask shows words and a percent of all kit text; new task 6 adds the words beside the bytes (text-size.mjs), gives the words of all kit text on the default branch (action.mjs), shows them in the growth block with no bytes (plan.mjs), and tests both.
+
+## Checked against
+The owner's words in completion entry 11 and the revised plan at commit b961e1d95: the summary, What changes where, the Decision on sizes, Tests, and task 6 against tasks 1.2, 3.2 and 3.3 it builds on. The limits and the check's output for the planner stay in bytes, so the size list and its tests are untouched. Task 6 changes no kit text, so the Kit text proof needs no new row.
+
+## Findings
+none
