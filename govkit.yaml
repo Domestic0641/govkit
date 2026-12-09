@@ -5,3 +5,14 @@ check:
   exclusive: host
 # The profile that takes in new requests.
 intake: normal-architect
+# This project's own rules for an action, printed at its start.
+actions:
+  planning:
+    rules:
+      - A plan that adds or changes text in a card, a rule, a template or a standard proves, sentence by sentence, that no command and no record can hold it, gives each file's size before and after, and shows that the total growth is the smallest that serves the item, naming what was removed to pay for it.
+  plan-review:
+    rules:
+      - Check each row of the plan's proof for kit text against the placement guide (govkit/docs/placement.md); growth that a command or a record could hold is a finding.
+  delivery-review:
+    rules:
+      - Check each row of the plan's proof for kit text against the placement guide (govkit/docs/placement.md); growth that a command or a record could hold is a finding.
