@@ -333,3 +333,144 @@ none
 ## Findings
 - [note] The guide's reason for reviews staying one at a time ("a change has one place for the review of its current state") is my wording of the plan's "one review slot", read from the single `independent` field in the start record; the delivery review may want to check the wording · evidence: govkit/bin/lib/hand.mjs 684; govkit/docs/hand-over.md "One worker at a time for a target, except research"
 - [note] The step 7f row is a status line of finished work; the addition is marked "Since then" so that it does not read as part of what 7f built · evidence: govkit/PLAN.md 92
+
+---
+
+entry: 7
+kind: delivery-review
+record: plan-ledger
+plan: parallel-research-workers
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: 01a258fa-15ca-763a-bc67-55d3ab75c72d
+authority: none needed
+base: d68ac4118
+summary: Passed with four notes: research workers run side by side on separate questions as the item asks, every proof and the project check passed, and nothing unplanned changed.
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern "side by side" tests/govkit/hand-packets.test.mjs` · exit 0 · 6.3 s
+    # Subtest: side by side: a second hand-over waits on the change lock held by another process, and then starts
+    ok 5 - side by side: a second hand-over waits on the change lock held by another process, and then starts
+      ---
+      duration_ms: 1549.664832
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6266.405411
+- task 2 · `node --test --test-name-pattern "taken in together" tests/govkit/hand-return.test.mjs` · exit 0 · 2.5 s
+    # Subtest: results taken in together: two research results of one change are both whole in the draft; a held drafts lock makes a take-in wait and then append
+    ok 1 - results taken in together: two research results of one change are both whole in the draft; a held drafts lock makes a take-in wait and then append
+      ---
+      duration_ms: 2288.746617
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2462.642705
+- task 3 · `node --test tests/govkit/hand-return.test.mjs` · exit 0 · 43.1 s
+    # Subtest: timers told apart: each research worker's timer and session carry its questions, and a timed check moves only the timer of a worker whose own first check has come
+    ok 28 - timers told apart: each research worker's timer and session carry its questions, and a timed check moves only the timer of a worker whose own first check has come
+      ---
+      duration_ms: 1472.146173
+      type: 'test'
+      ...
+    1..28
+    # tests 28
+    # suites 0
+    # pass 28
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 43095.4078
+- task 3 · `node --test --test-name-pattern "B packet research|route .* refused" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 2.9 s
+    # Subtest: route starts no second reviewer when it is taken again after it was cut short, and a route that is no longer next is refused
+    ok 2 - route starts no second reviewer when it is taken again after it was cut short, and a route that is no longer next is refused
+      ---
+      duration_ms: 2664.527294
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2872.404802
+- task 4 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 4 · `wc -c govkit/cards/planning.md` · exit 0 · 0 s
+    32794 govkit/cards/planning.md
+
+## Mechanical check
+- Size: 8 files changed, +260 -58 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 3): Research beside a task, and a task or review beside research, are shown with hand-over records planted in the hand folder (`plant` in the test), because `hand` only reaches the gate from one started action, and research and tasks start from different ones. The gate reads records, so the planted ones are what it sees. The lock wait is shown with a child process holding the lock for 600 ms., task 2 (entry 4): The two-process race itself is not run; as the plan's Tests section says, two take-ins one after the other plus a held live lock are the cheapest faithful stand-in. The lock is under `.start.` rather than a plain name, so a move of the drafts never carries it., task 3 (entry 5): - The second worker out in the route-refusal test is a copy of the first's record under another id, since `hand` refuses a second task worker. It is removed before the rest of the test., task 4 (entry 6): No. One addition within 4.2's file: the bullet "Twice changes nothing" in "The check" also says how two results that end together are both kept, since the sentence before it would otherwise read as covering that case with the hand-over's own lock.
+- Open or note findings in the evidence: 5.1 [note] In 'timers told apart' the update call of a moved timer carries no worker name, so the test identifies the moved timer by the worker's record (times changed) rather than by the call · evidence: tests/govkit/hand-return.test.mjs timers told apart, 6.1 [note] The guide's reason for reviews staying one at a time ("a change has one place for the review of its current state") is my wording of the plan's "one review slot", read from the single `independent` field in the start record; the delivery review may want to check the wording · evidence: govkit/bin/lib/hand.mjs 684; govkit/docs/hand-over.md "One worker at a time for a target, except research", 6.2 [note] The step 7f row is a status line of finished work; the addition is marked "Since then" so that it does not read as part of what 7f built · evidence: govkit/PLAN.md 92
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 329.5 s (expected 300 s)
+- Ran long: the project's check took 329.5 s (expected 300 s); it passed, and a follow-up is offered
+- Proof lines: task 1 b3843efd1922; task 2 4a4d1975c8a5; task 3 ab7b4d8c7935; task 4 39bb289390a9
+- Checked on: code 1264ad347ae07c7507f62a6a24b5aa2e9ddbb0f0 · default branch f6d63824d37ab67fca67886a3fc4cd067325a18b · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4
+
+## What was read and what the check flagged?
+Read: the mechanical check, the plan, the item with its six scenarios, research report 80, evidence entries 3 to 6, and the whole diff 8345aaceb..d68ac4118 of the eight changed files (`hand.mjs`, `action.mjs`, the planning card, `hand-over.md`, `PLAN.md` and the three test files), with the surrounding code of `handRun`, `takeIn`, `checkOne`, `firstCheckOf` and `researchInputs`. No test was run. The check flagged "differs from the task" for all four tasks, three note findings in the evidence (5.1, 6.1, 6.2), and the project's check running 329.5 s against 300 s expected (passed). Every proof exited 0. Each "differs" is judged under the tasks below; none changes what a task delivers.
+
+## Is each task delivered as planned?
+- Task 1: yes. The refusal loop in `handRun` reads every checkout (`checkouts(repo)`); a research hand-over skips a research hand-over that is out only when both have readable question numbers and share none; unreadable numbers count as held; every other pair of units falls through to the refusals as before, whose pinned texts are kept and now name the questions. With no `--questions` all positions are meant, so any held question refuses. The change lock (`govkit-hand-<name>.lock` under the common git folder) is taken before the check and released after `hand.json` is written, and in a `finally`. The hand folder is made with an exclusive `mkdirSync`. Five "side by side" tests passed (proof exit 0). The differing: research beside a task and a task or review beside research are shown with planted records; sound, since the gate reads records and the two units start from different actions.
+- Task 2: yes. In `takeIn` the read of the draft, the append and the receipt (`receiveBody`) run inside `takeLock(draftsLockPath(dir))`, released in a `finally`; `taking` is gone from both writes. The proof passed. The lock file is named `.start.drafts.lock`; `action.mjs` 1782 leaves `.start.` files behind at a move, so the reason given holds. The race itself is not run, as the plan's Tests section allows; the held-lock half of the test would fail on the old code, the two-in-sequence half would not.
+- Task 3: yes. `timerName` and the session title carry the question numbers (`check · research 1,2 · p1`, `research 1,2 · p1`); `checkOne` moves a timer at a timed check only when `now` is at or past `firstCheckOf(h)`, which stays the original first check after a move (`firstCheck` is kept by the rewake); the `worker-out` route refusal names every worker with its unit and stop command, and its one-worker text is unchanged. Both proofs passed (28 and 2 tests). The copied record in the route test is a fair stand-in: the refusal reads `outFor`, which is unit-blind.
+- Task 4: yes. The card step has the planned sentence and lost "The report comes back by itself."; 32794 bytes, within 32833; `check-cards` reports no problems. The guide and `PLAN.md` are judged under tests and documents below.
+
+## Did anything unplanned change?
+No. The eight changed files are each named by a step; `plans/parallel-research-workers/ledger.md` in the diff stat is the change's own record. Inside the files: `withHandLock` was rebuilt on the new `takeLock` with the same behaviour (part of 1.2's "the same kind of lock"); the drafts lock also covers a tasks result, because research and tasks share that branch of `takeIn` (harmless, same file kind); the guide's "Twice changes nothing" gained one sentence on two results ending together, inside the file 4.2 names and true of the code.
+
+Whether the result stays within the item, the plan's listed parts, its ratings and the requirements the item did not name (the packet asks this under a heading of its own, which the submit check does not take):
+1. Against the item: the result does each thing under "What changes" (a second or third research worker, a held question refused, every report kept, timers named by questions, tasks and reviews one at a time and never beside research) and none of what is not included: no side-by-side tasks or reviews, no cap, no several workers in one command. The session title also carries the questions; the item names only the timer, but it serves "the owner can tell them apart in the app" and the plan's task 3.1 named it (note below on requirement R7).
+2. Against the plan: its tasks and Parts affected stay inside the item; the locks and the timed-check rule are what the item's scenarios "Two reports come back together" and "Timers told apart" need, as report 80 found.
+3. Every changed file is in Parts affected. The ratings hold: risk middle (a gate relaxed and two locks, covered by tests), openness low, reach middle (the same four parts). Requirements the item did not name, read in `capabilities/sessions.md`: R1 and R2 hold per worker; R6 "named `check`, then the kind of work, then the change" holds with "research 1,2" as the kind of work, one timer per worker; R7 "its name is its role …, then the change" still begins with the role and ends with the change, as a task worker's title (`execution · tasks 1,2 · <change>`) already does. None is made untrue.
+
+## Was every action taken covered by an approval?
+None taken. All four evidence entries say "none" under "Actions that needed a yes"; every task's "Actions:" line is "none" and the plan's section says none. The diff shows only edits to files of this change's branch: no install, push, Windows host or other project.
+
+## Were the planned tests and documents made?
+Tests: all three planned groups were written and run by the check. Gate: five tests in `hand-packets.test.mjs` (second worker starts; held question refused with nothing started or written; result waiting and uncertain start still hold, an ended worker without result does not; both directions of the unit refusal; the wait on the change lock, released by a child process after 600 ms). Take-in: one test in `hand-return.test.mjs`. Names, timed check and route: the pinned names updated, "timers told apart" added, and the route test extended to two workers. Each proves a behaviour through `hand`, `handWait`, `handCheck` or `route`, with the fake launcher, and none waits out the half-minute limit.
+Documents: `hand-over.md` makes the planned point to its reader and is true of the code: research side by side on own questions, a held question refused naming its worker, no `--questions` meaning every question, tasks and reviews one at a time with the reason, the lock of the change for the moment of the check and the record, the research timer's name, and a timed check moving only timers come due. The reason for reviews (evidence note 6.1), "a change has one place for the review of its current state", is a fair plain wording of the single `independent` slot. `PLAN.md`: the 7f row's addition is marked "Since then" and the follow-up line now says research may go to several workers while tasks and reviews stay one at a time; both true (evidence note 6.2 is sound). The planning card says what 4.1 planned.
+
+## Is each scenario shown by evidence?
+- A second worker while the first is out: shown by the first "side by side" test (two hand-overs running, two starts) and by "results taken in together" (each report its own entry). The plan has the owner confirm it.
+  To check: in a change with at least two research questions drafted, run `govkit hand <name> --unit research --questions 1` and then `govkit hand <name> --unit research --questions 2`; the app should show two research workers out at once, and after both return `research.report.md` in the change's drafts should hold two entries, one per question.
+- A question already held: shown by the proof (refusal names the worker and its questions, no start, no folder written; a waiting result and an uncertain start still hold).
+- Two reports come back together: shown by the proof as the plan allows: two take-ins from one state keep both entries whole, and a take-in waits on a drafts lock held by a live process and then appends. The true two-process race is not run.
+- Tasks and reviews stay one at a time: shown by the proof with planted records: research refused beside a task, a plan review and a task refused beside research. Research beside a review has no test of its own; the gate's exception needs both units to be research, so it is refused by the same code.
+- A route waits for every worker: shown by the proof (two workers out, both named, nothing committed).
+- Timers told apart: shown by "timers told apart" (the two timer names and the two session titles). The plan has the owner confirm it.
+  To check: with the two workers above out, look at the timers in the app; they should read `check · research 1 · <name>` and `check · research 2 · <name>`, and the two sessions `research 1 · <name>` and `research 2 · <name>`.
+The requirement text the item adds ("A change can have several research workers out at the same time, each holding its own questions, and every report they return is kept") is true of what was built.
+
+## What could be improved
+- The delivery-review packet's entry to fill has the heading "Does the result stay within its listed parts, its ratings and every requirement the item did not name?", which `govkit record submit` refuses as not one of the template's headings · why: a reviewer must drop or move a section the packet tells it to answer; here its answer was put under "Did anything unplanned change?" · seen: `bin/govkit record submit parallel-research-workers delivery-review --file …/result.md` on 2026-12-09 · for: review
+
+## Findings
+- [note] The hand folder is now made before the packet is built, so an unexpected throw between the two (not a launch failure, which removes it) leaves an empty folder; readers skip a folder without `hand.json`, so nothing is blocked · evidence: govkit/bin/lib/hand.mjs 411-418
+- [note] The change lock is held across the worker's start, so a second `hand` at the same moment waits for that start and is refused as retry-safe with nothing written if it takes over half a minute; this is the plan's stated limit · evidence: govkit/bin/lib/hand.mjs 377, 477
+- [note] A research session's title now has its questions between the role and the change (`research 1,2 · <change>`); requirement R7's scenario lists "its role …, then the change", which a task worker's title already stretches the same way; the plan named R6 but not R7 as not reworded · evidence: govkit/bin/lib/hand.mjs 439; capabilities/sessions.md R7
+- [note] In the planning card the line after the added sentence was left unwrapped (about 110 characters); wording and size are as planned · evidence: govkit/cards/planning.md 108
