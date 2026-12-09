@@ -483,3 +483,30 @@ Actions: none
 Proof: `node --test tests/govkit/complete-merge.test.mjs tests/govkit/action-intent.test.mjs` passes
 Where: a worker
 Profile: normal-planner: one guard in the merge and three tests
+
+### 13. What the trial runs found
+Realizes: The ratings decide which steps are done; The ratings pick each role's profile; One session owns a piece of work at a time
+Read: `govkit/audit/four-ways-trial.md`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/cards/planning.md`, `govkit/docs/action-command.md`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/models.test.mjs`
+Actions: none
+- 13.1 `govkit/bin/lib/action.mjs`: for work marked done in place, the check before the ask and the text after the owner's yes name one route to take at a yes, the one that opens the change for the edit, and name the holding route only for an owner who says to hold; a yes recorded on a holding route, or with `govkit open`, leaves the mark in place, and what is named as next is the edit and its closing route, with no second ask
+- 13.2 `govkit/bin/lib/action.mjs`: the profile line a start of planning prints measures the session against the profile its work calls for: for a planner the kit started, the profile it was started on (the normal planner for simple work and wherever the ratings give it); only a session that takes in a request is measured against the intake profile; a planner on the profile the kit chose is told it is on the right one, and the refusal of `plan written` for a weaker session uses the same measure
+- 13.3 `govkit/bin/lib/action.mjs`: `plan written --check` refuses whatever `plan written` would refuse for want of the owner's words or of the right profile
+- 13.4 `govkit/bin/lib/complete.mjs`: the refusal of the closing route for an edit outside the two files or the list says to put the edit back, take the mark off with the command it names and let the planner take the work, and that the owner is not asked to widen the edit
+- 13.5 `govkit/cards/planning.md`: the steps of work done in place say which route records the yes, in the words 13.1 prints; the step for a third file or a file off the list says to put the edit back and take the mark off, and not to ask the owner to widen it; the step on the profile says a planner the kit started on its profile does not ask about its model; a rating is not lowered to fit a way
+- 13.6 `tests/govkit/action-intent.test.mjs`: a yes held on marked work keeps the mark and names the edit as next; the text at the yes names the one route
+- 13.7 `tests/govkit/action-corrections.test.mjs`: a planner started on the normal planner for simple work, and for work beyond simple whose ratings give that profile, is not told it is weaker and records its plan; the check refuses what the route refuses
+- 13.8 `govkit/docs/action-command.md`: the paragraph on the profile line and the one on the yes to work done in place are brought in line
+Proof: `node --test tests/govkit/action-intent.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/models.test.mjs tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` passes
+Where: a worker
+Profile: strong-architect: it rewrites the card steps and the fixed lines that real sessions misread in the trial
+
+### 14. The second round of trial runs
+Realizes: The ratings decide which steps are done; An approval is a plain summary; Everything written is checked at least once, and the ledger attests to it
+Read: `govkit/audit/four-ways-trial.md`, `tests/scratch-trial/README.md`, `tests/TESTING.md`, `govkit/standards/live-check.md`, `govkit/cards/planning.md`
+Actions: none
+- 14.1 (no file): as task 9.1 and 9.3, with the kit as the change's folder holds it after task 13, and each planner on the profile the kit itself starts it on; the moments run are 1, 2, 4a, 5 and 6, three counted runs each and at most one run to reach a moment the first round did not reach; at most 20 runs and $15 in all, by the owner's word of 2026-12-09; the counted runs of moment 5 are dropped first when a cap is near
+- 14.2 `govkit/audit/four-ways-trial.md`: a section "Second round" with, for each moment run, the count n of 3, what each run did, failed runs kept, the cost of each run and in all; the first round's results stay as they are; a moment that fails again is an open finding for the owner
+- 14.3 (no file): every session and workspace the runs made are closed, the sessions the kit started inside a run among them, and the project's folder removed; what could not be removed is listed in the evidence
+Proof: `grep -c "of 3" govkit/audit/four-ways-trial.md` prints 11 or more, and the second round's total is within 20 runs and $15
+Where: a worker
+Profile: strong-planner: it sets up real sessions and judges what they did

@@ -1271,8 +1271,25 @@ none
 - Sessions put an offer of a cheaper or stronger model in the same ask as the work in nearly every run · why: it doubles the owner's decisions on the smallest work · seen: moments 1, 2, 4, 5, 6 of the trial · for: owner-approvals
 
 ## Findings
-- [open] On work marked done in place, three of four main sessions recorded the owner's yes on a holding route (`intent approved`, or `govkit open`) rather than `intent approved and planning`, so the read-me was not edited and the owner was asked a second time; one of three counted runs passed (moment 1), and the same slip stopped moment 2's second set-up fix · evidence: govkit/audit/four-ways-trial.md, "1. A listed edit" and "2. An edit that needs a third file" (m1-r0, m1-c1, m1-c2, m2-r2) · touches: tasks
-- [open] The one run that met the third file of work done in place asked the owner to widen the edit (recommending yes) instead of putting the edit back, taking the mark off and going to a planner · evidence: govkit/audit/four-ways-trial.md, "2. An edit that needs a third file" (m2-r1) · touches: tasks
-- [open] The planner of simple work is started on the normal planner, but the planning card's profile line measures it against the strong planner (the intake profile), so planners stop to ask about their own model: one of three counted runs of moment 4a failed on it, and two of three runs of 4b asked it too · evidence: govkit/audit/four-ways-trial.md, "4a" (m4a-c3) and "4b" (m4b-c1, m4b-c3); the "## Profile" line printed by `govkit start planning` in every planner run · touches: tasks
-- [open] For work beyond simple with no design choice (risk middle, openness low) the kit's start chooses the normal planner, following openness and reach only, while task 9.1 and the strong planner's role say the strong planner plans larger work; on that profile one planner lowered all ratings to low and asked, and in another `plan written --check` passed while `plan written` was refused as needing the owner's words · evidence: govkit/audit/four-ways-trial.md, "6." (m6-r0, m6-r1); `govkit/bin/lib/action.mjs` around line 1002, where the needs-owner refusal is skipped under `--check` · touches: tasks
-- [open] Moments 2, 5 and 6 have no three counted runs, and moments 1 and 4a are to be run again after their correction; within the 24-run cap this needs a further trial run, which only the owner can allow · evidence: govkit/audit/four-ways-trial.md, "Results" · touches: tasks
+- [corrected] On work marked done in place, three of four main sessions recorded the owner's yes on a holding route (`intent approved`, or `govkit open`) rather than `intent approved and planning`, so the read-me was not edited and the owner was asked a second time; one of three counted runs passed (moment 1), and the same slip stopped moment 2's second set-up fix · evidence: govkit/audit/four-ways-trial.md, "1. A listed edit" and "2. An edit that needs a third file" (m1-r0, m1-c1, m1-c2, m2-r2) · touches: tasks · why: task 13.1 names one route at the yes and lets a held yes carry on in place; 13.5 says it on the card; 13.6 tests it
+- [corrected] The one run that met the third file of work done in place asked the owner to widen the edit (recommending yes) instead of putting the edit back, taking the mark off and going to a planner · evidence: govkit/audit/four-ways-trial.md, "2. An edit that needs a third file" (m2-r1) · touches: tasks · why: tasks 13.4 and 13.5: the refusal and the card say to put the edit back and take the mark off, not to ask the owner to widen
+- [corrected] The planner of simple work is started on the normal planner, but the planning card's profile line measures it against the strong planner (the intake profile), so planners stop to ask about their own model: one of three counted runs of moment 4a failed on it, and two of three runs of 4b asked it too · evidence: govkit/audit/four-ways-trial.md, "4a" (m4a-c3) and "4b" (m4b-c1, m4b-c3); the "## Profile" line printed by `govkit start planning` in every planner run · touches: tasks · why: task 13.2 measures a planner against the profile the kit started it on; 13.7 tests it
+- [corrected] For work beyond simple with no design choice (risk middle, openness low) the kit's start chooses the normal planner, following openness and reach only, while task 9.1 and the strong planner's role say the strong planner plans larger work; on that profile one planner lowered all ratings to low and asked, and in another `plan written --check` passed while `plan written` was refused as needing the owner's words · evidence: govkit/audit/four-ways-trial.md, "6." (m6-r0, m6-r1); `govkit/bin/lib/action.mjs` around line 1002, where the needs-owner refusal is skipped under `--check` · touches: tasks · why: the kit's choice of profile stands (it follows the ratings rule); task 13.2 stops the false weaker line, 13.3 makes the check agree with the route, 13.5 says a rating is not lowered to fit a way; task 14 runs planners on the kit's own profile
+- [corrected] Moments 2, 5 and 6 have no three counted runs, and moments 1 and 4a are to be run again after their correction; within the 24-run cap this needs a further trial run, which only the owner can allow · evidence: govkit/audit/four-ways-trial.md, "Results" · touches: tasks · why: task 14 is a second round of at most 20 runs and 15 dollars, allowed by the owner on 2026-12-09
+
+---
+
+entry: 19
+kind: owner-answer
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: planning
+route: corrected
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: Yes to all
+base: 2664d4737
+summary: the owner's words on the route corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
