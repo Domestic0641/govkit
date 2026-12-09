@@ -29,5 +29,5 @@ none
 - for: kit-text
 - seen-in: kit-text-principles
 - project: none
-- status: open
-- note:
+- status: done
+- note: done: Yes
