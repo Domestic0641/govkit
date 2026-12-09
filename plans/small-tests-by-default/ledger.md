@@ -1587,3 +1587,307 @@ Documents: the reporter's header says what `GOVKIT_TEST_TIMES` and `check.file_l
 - [note] the standard's sentence "The change recommends moving up when the run is over its level's figure in three recorded changes in a row" states what a command does; it was a row of the approved kit text proof, so it stands for now · evidence: govkit/standards/testing.md, "Start"
 - [note] the deliver-times case "a file already accepted in the ledger is not raised again" builds a repository but asserts mainly on the pure `unsettled`, which `test-times.test.mjs` already proves · evidence: tests/govkit/deliver-times.test.mjs
 - [note] the reporter and the two-reporter command are untried on Node 20.11, which CI uses (as 15.2); the first CI run after the merge shows it · evidence: .github/workflows/check.yml; govkit/examples/test-times.mjs
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 36f61b7f4
+summary: Task 1 (The decisions on test times are plain functions) is in the worktree at base and its proof passes.
+task: 1
+outcome: done
+worker: tasks-20261209141639 · claude-bridge/claude-sonnet-5-5
+
+## Done
+govkit/bin/lib/test-times.mjs and tests/govkit/test-times.test.mjs hold the plain functions (shapes in the header, files over a limit marked new/changed/old, before/now and net seconds against a baseline, baseline choice, finding and follow-up lines, level figure and move-up recommendation, totals line) and their in-memory cases (11). The files were already in the worktree at the base commit; I changed nothing and ran the proof.
+
+## Proof observed
+node --test tests/govkit/test-times.test.mjs: 11 tests, 11 pass, 0 fail. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 36f61b7f4
+summary: Task 2 (The examples ship, and this repository's check reports each file's time) is in the worktree at base and its proof passes.
+task: 2
+outcome: done
+worker: tasks-20261209141639 · claude-bridge/claude-sonnet-5-5
+
+## Done
+govkit/examples/{test-times,clock,small.example}.mjs, the examples folder in govkit/install-manifest.txt, the three settings (check.file_limit, check.start_limit, check.level) in govkit/bin/lib/config.mjs, govkit.yaml (reporter, file_limit 60, level growing), tests/govkit/examples.test.mjs and one case each in release.test.mjs and integrate.test.mjs. The files were already in the worktree at the base commit; I changed nothing and ran the proof.
+
+## Proof observed
+node --test tests/govkit/examples.test.mjs tests/govkit/release.test.mjs tests/govkit/integrate.test.mjs: 28 tests, 28 pass, 0 fail. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 36f61b7f4
+summary: Task 3 (The delivery check reports each file over its limit and raises the finding) is in the worktree at base and its proof passes.
+task: 3
+outcome: done
+worker: tasks-20261209141639 · claude-bridge/claude-sonnet-5-5
+
+## Done
+govkit/bin/lib/deliver.mjs (times file outside the repository, lines under the project check line, times kept in the stored check, open finding for a new or changed file over the limit, one follow-up for an old file, level follow-up) and tests/govkit/deliver-times.test.mjs. Delivery review entry 21's line is corrected: the move-up case uses the delivery check's clock (ctx.clock) with a fake clock and no sleep. The files were already in the worktree at the base commit; I changed nothing and ran the proof.
+
+## Proof observed
+node --test tests/govkit/deliver-times.test.mjs: 9 tests, 9 pass, 0 fail. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 36f61b7f4
+summary: Task 4 (The delivery review cannot pass over an unsettled slow file) is in the worktree at base and its proof passes.
+task: 4
+outcome: done
+worker: tasks-20261209141639 · claude-bridge/claude-sonnet-5-5
+
+## Done
+govkit/bin/lib/action.mjs: `passed` refused while a new or changed file over its limit has no `accepted` line (any file over on simple work), `findings` writes the missing line, the route writes and commits plans/<name>/test-times.json; cases in tests/govkit/deliver-times.test.mjs. The files were already in the worktree at the base commit; I changed nothing and ran the proof.
+
+## Proof observed
+node --test tests/govkit/deliver-times.test.mjs: 9 tests, 9 pass, 0 fail (same file as task 3, one run). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 36f61b7f4
+summary: Task 5 (The owner's texts show what the tests cost) is in the worktree at base and its proof passes.
+task: 5
+outcome: done
+worker: tasks-20261209141639 · claude-bridge/claude-sonnet-5-5
+
+## Done
+govkit/bin/lib/complete.mjs: baseline from the latest-committed other plan's test-times.json on the default branch (or 'baseline missing'); acceptance text and simple-work report show time against the level's figure, test counts, recommendation, touched files before/now, net seconds, accepted files; tests/govkit/complete-times.test.mjs. The files were already in the worktree at the base commit; I changed nothing and ran the proof.
+
+## Proof observed
+node --test tests/govkit/complete-times.test.mjs: 3 tests, 3 pass, 0 fail. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 36f61b7f4
+summary: task 6, done again after delivery review entry 21: the one line named for it (the testing guide's "Limits list") was already corrected by the planner and is true; the task is met as built, its proof passes, and no file was changed
+task: 6
+outcome: done
+worker: tasks-20261209141746 · claude-bridge/claude-fable-5-2
+
+## Done
+- No file was changed by this worker. The worktree was clean at 36f61b7f4 and is clean now.
+- The line of delivery review entry 21 that names this task's files (`tests/TESTING.md`, "Limits list", said no file is allowed over the file limit) was already corrected in the commit 36f61b7f4 ("planning: delivery corrected"). Read against its sources, it is true: "Limits list" now says one file is allowed over the limit, `tests/govkit/deliver.test.mjs`, 60.8 s in the run, allowed by the owner in this change on 2026-12-09, and that no limit is raised. The figure and the allowance match ledger entry 15 (the run's line "deliver.test.mjs 60.8 s (changed)" and the finding settled `accepted` with the owner's words).
+- The other corrected line of entry 21 (the sleep on the real clock in `tests/govkit/deliver-times.test.mjs`) names no file of this task and was not touched or run here.
+- The rest of task 6 is as entry 14 describes and was not built again: `govkit/standards/testing.md` is 7,711 B (under 7,889 B); `govkit/text-limits.txt` differs from the branch's base in six lines only, one raised (`file records/plan-ledger.md` 19,033 to 19,119) and five lowered (`card delivery-review whole` 7,868 to 7,850, `card worker review` 22,752 to 22,574, `file cards/delivery-review.md` 6,880 to 6,862, `file standards/testing-guide.md` 2,922 to 2,919, `file standards/testing.md` 7,889 to 7,711), none added or removed.
+
+## Proof observed
+Run once, at 36f61b7f4 with a clean worktree:
+- `node govkit/bin/text-limits.mjs`: exit 0, every entry at its limit (for example `file standards/testing.md: 7711 bytes, limit 7711`, `file records/plan-ledger.md: 19119 bytes, limit 19119`).
+- `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems", exit 0.
+- `node --test tests/govkit/text-limits.test.mjs tests/govkit/records.test.mjs tests/govkit/deliver.test.mjs`: 57 tests, 57 pass, 0 fail, 51 s.
+
+passed
+
+## Differs from the task
+- No. This entry adds nothing to the differences entry 14 gives (one limit raised instead of five; the shorter "Level" instruction in the testing-guide template; the new section in `govkit/needs.md`), which stand as written there.
+- `tests/TESTING.md`, "Limits list", now names one file allowed over the limit, where entry 14 said none was; that is the correction entry 21 asked for.
+- Proofs to run again for this correction: none beyond the above. `tests/TESTING.md` is read by none of the three proof commands.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none (the two this task raised are in entry 14 and are not offered again)
+
+## Findings
+none
+
+---
+
+entry: 28
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 354bca28-68fd-40b7-b5fc-af6a641b8fb4
+authority: none needed
+base: 36f61b7f4
+summary: Task 7 (One run of the whole check shows what the new report will say) ran once at 36f61b7f4 on this host; all 830 tests passed in 257.5 s, every test file (38/38) is in the times file, and the check and acceptance lines are recorded.
+task: 7
+outcome: done
+worker: this session · gemini-4-neon (medium)
+
+## Done
+- 7.1 Ran the project's check once as named in `govkit.yaml` with `GOVKIT_TEST_TIMES` pointing outside the repository (clean worktree at `36f61b7f4`). Host load average: before `0.10, 0.14, 0.64`, after `3.88, 2.66, 1.60`. Total: 830 tests, 830 pass, 0 fail, 257.5 s (`257516.36 ms`). Every file's time in the run, sorted descending:
+  - `tests/govkit/complete-merge.test.mjs`: 116.6 s (37 tests) — **over 60 s (old)**
+  - `tests/govkit/deliver.test.mjs`: 66.5 s (31 tests) — **over 60 s (changed; already allowed by owner in ledger entry 15)**
+  - `tests/govkit/action-corrections.test.mjs`: 65.3 s (36 tests) — **over 60 s (old)**
+  - `tests/govkit/hand-packets.test.mjs`: 64.5 s (51 tests) — **over 60 s (old)**
+  - `tests/govkit/hand-rereview.test.mjs`: 56.5 s (27 tests)
+  - `tests/govkit/complete-clones-and-checks.test.mjs`: 55.6 s (17 tests)
+  - `tests/govkit/action-intent.test.mjs`: 44.9 s (58 tests)
+  - `tests/govkit/follow-up.test.mjs`: 36.4 s (24 tests)
+  - `tests/govkit/open.test.mjs`: 34.3 s (33 tests)
+  - `tests/govkit/check-route.test.mjs`: 29.2 s (24 tests)
+  - `tests/govkit/install.test.mjs`: 28.3 s (20 tests)
+  - `tests/govkit/hand-return.test.mjs`: 24.4 s (28 tests)
+  - `tests/govkit/move-from-old-kit.test.mjs`: 20.2 s (21 tests)
+  - `tests/govkit/hand-end.test.mjs`: 15.9 s (8 tests)
+  - `tests/govkit/deliver-times.test.mjs`: 11.4 s (9 tests)
+  - `tests/govkit/record.test.mjs`: 10.5 s (22 tests)
+  - `tests/govkit/complete-times.test.mjs`: 9.4 s (3 tests)
+  - `tests/govkit/integrate.test.mjs`: 8 s (19 tests)
+  - `tests/govkit/sweep.test.mjs`: 7.3 s (3 tests)
+  - `tests/govkit/batch3b.test.mjs`: 5.5 s (6 tests)
+  - `tests/govkit/release.test.mjs`: 5.5 s (8 tests)
+  - `tests/govkit/launch.test.mjs`: 5.4 s (35 tests)
+  - `tests/govkit/hold.test.mjs`: 4.7 s (3 tests)
+  - `tests/govkit/usage.test.mjs`: 4 s (8 tests)
+  - `tests/govkit/convenience.test.mjs`: 3.1 s (5 tests)
+  - `tests/govkit/built.test.mjs`: 2.5 s (4 tests)
+  - `tests/govkit/launch-contract.test.mjs`: 2.5 s (7 tests)
+  - `tests/govkit/git-store.test.mjs`: 2.1 s (20 tests)
+  - `tests/govkit/models.test.mjs`: 1.8 s (16 tests)
+  - `tests/govkit/migrate.test.mjs`: 0.9 s (9 tests)
+  - `tests/govkit/records.test.mjs`: 0.8 s (20 tests)
+  - `tests/govkit/framework.test.mjs`: 0.4 s (7 tests)
+  - `tests/govkit/examples.test.mjs`: 0.3 s (1 tests)
+  - `tests/govkit/plan.test.mjs`: 0.3 s (169 tests)
+  - `tests/govkit/render.test.mjs`: 0.1 s (18 tests)
+  - `tests/govkit/text-limits.test.mjs`: 0.1 s (6 tests)
+  - `tests/govkit/foot.test.mjs`: 0 s (6 tests)
+  - `tests/govkit/test-times.test.mjs`: 0 s (11 tests)
+- 7.2 Applied the Task 1 functions (`govkit/bin/lib/test-times.mjs`) to that times file, the change's added/changed files against `main`, `limit: 60`, `level: growing`, `target: 180`, and no baseline:
+  - Delivery check lines:
+    - `Time: 257.5 s in the run, against 180 s at growing; 830 tests`
+    - `Test files over 60 s: tests/govkit/action-corrections.test.mjs 65.3 s in the run (old); tests/govkit/complete-merge.test.mjs 116.6 s in the run (old); tests/govkit/deliver.test.mjs 66.5 s in the run (changed); tests/govkit/hand-packets.test.mjs 64.5 s in the run (old)`
+  - Acceptance text lines:
+    - `Check time: 257.5 s in the run, against 180 s at growing`
+    - `Tests: 830 tests, no baseline to say how many were added or removed`
+    - `Test files this change touched, before and now: no baseline (no earlier change recorded its times)`
+  - Files over 60 s for the owner's decision at acceptance: `tests/govkit/deliver.test.mjs` (changed, 66.5 s — already allowed in entry 15); old files over 60 s offered as follow-ups: `tests/govkit/complete-merge.test.mjs` (116.6 s), `tests/govkit/action-corrections.test.mjs` (65.3 s), `tests/govkit/hand-packets.test.mjs` (64.5 s).
+
+## Proof observed
+- Full check (`GOVKIT_TEST_TIMES=... node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs`): exit 0; 830 tests, 830 pass, 0 fail, 257.5 s.
+- Proof count (`readTimes` vs `readdirSync('tests/govkit')` matching `*.test.mjs`): `{ disk: 38, json: 38, missing: [], extra: [] }`.
+passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
