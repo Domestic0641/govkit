@@ -407,3 +407,95 @@ Say yes to approve and begin.
 - the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
 - the-packet-for-a-plan-review-prints-a-re-20261206 · The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: small-tests-by-default
+action: plan-review
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 152982661
+summary: The seven corrections asked for by the earlier review are made and hold against the code. The new parts (the standard binds, the level is a setting, a move up is recommended) are sound as decisions, and the ratings are right. Two things need correcting before it is built: the review question cannot be changed on the two cards alone, since the record template's headings, its own "When: beyond" line, two existing tests and five more size limits move with it, and the placement guide puts the criterion in the template, which is the smaller edit; and no task states the shape of the times file, who records the run's total when the runner reports no times, or that the count of tests added or removed is taken on the files the change touched.
+reviewer: independent · claude-bridge/claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At 152982661: the packet whole (the earlier findings with their settlements, the Meaning's diff, the plan's diff since e3275a1aa, the item small-tests-by-default with its two requirements, the worker card and the rules). Also read: the plan's ledger entries 2 and 3; `capabilities/review.md` (scenarios "What the review judges", "Tasks on the simple path"); `govkit/cards/plan-review.md` and `govkit/cards/delivery-review.md` whole; `govkit/records/plan-ledger.md` lines 90-100 and 280-296; `govkit/standards/testing.md` whole and `govkit/standards/testing-guide.md` lines 1-22; `govkit/docs/placement.md` whole; `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs` and `govkit/bin/lib/text-size.mjs` (which entries are measured); `govkit/bin/lib/records.mjs` 100-123 and `govkit/bin/check-cards.mjs` 17-23 (a section heading is the step's Ask); `govkit/bin/lib/deliver.mjs` 45-60, 140-212 (what counts as the code's state); `govkit/bin/lib/action.mjs` 119-124, 198-210, 278-281, 467, 1170-1180; `govkit/bin/lib/hand.mjs` 228-240; `govkit/bin/lib/config.mjs` 96-101; `tests/govkit/deliver.test.mjs` 379-423 and `tests/govkit/records.test.mjs` 167-180; `tests/TESTING.md` 1-75; `govkit.yaml`; the rule `ratings`; the research summaries 112-119 on the records branch; the check settings of the other projects on this host that have a `govkit.yaml`. No test was run.
+
+## Do the tasks carry the whole meaning and nothing more?
+The corrections: each of the seven has its task and holds against the code. The times stay in the stored check and the review's route writes and commits `plans/<name>/test-times.json` (tasks 3.2, 4.3): the plan's own folder is left out of the code's state (`deliver.mjs:140,175`), so the file does not make the next check run again, and nothing is left untracked for the guards at `hand.mjs:236` and `action.mjs:1177`. The guard is now defined by the file's state in this commit's check (tasks 3.3, 4.1), the route `findings` writes a missing line (4.2), the new cases go in new files, the reporter's header is the released document, and task 7 shows the owner one run. Raising simple work off its path exists (`action.mjs:198-210, 278-281`), so the choice for simple work stands on a built way.
+
+The new parts: each of the four scenarios of "The testing standard binds at review" has a task (6.1a, 6.1b, 6.1c; 2.5, 2.6; 1.3a, 3.2a, 5.2). Two gaps:
+
+- Task 6.1b cannot be done as written, and Parts affected is short by it: see finding 1.
+- The tasks that write and read the times do not agree on a shape, and leave open what a project with no reporter records: see finding 2.
+
+Proofs: each is one or a few named test files or one short command; none is the suite except task 7, whose whole purpose is the one run, said so in the plan. Task 6's proof (`text-limits.mjs`, the text-limits and render tests) would not show the break finding 1 names: `check-cards` and the records and delivery-check tests are outside it.
+
+## Are the Tests and Documentation sections sound?
+Tests: each line names the behaviour, the risk and the method, and the decisions are tested in memory, as the new rule asks. Two points, both notes: the project's guide ("Cost review", `tests/TESTING.md`) asks that a new test file expected over 20 s alone be named with its time, and `deliver-times.test.mjs` holds about fifteen cases on a copied repository (the existing delivery-check file runs 27 such cases in 52 s, so about 30 s), with no figure given; and the existing case `deliver.test.mjs:407` asserts that simple work's review does not hold the section on tests, which this change reverses, so that file is changed too (finding 1).
+
+Documentation: each row names its file, reader and point. The reporter's header is released and is the right place for the setting and the variable; it should also say that `check.level` must name Growing or above before the per-file lines appear, since a project that sets only `check.file_limit` will see nothing (note). The rows for the two cards fall with finding 1.
+
+Kit text proof, checked row by row against the placement guide (this project's rule for the plan review): the three rules, the pointer, "What binds" and the change to "Start" are criteria for one kind of work and belong in the standard. The two rows that add ", and do the tests keep the testing standard" to a card's Ask do not pass: what a reviewer judges an answer by is "each section's instruction and the criteria for judging its answer", which the guide gives to the record's template ("What each place holds"), and row 2 of the test stops there before row 4 (a card's step). See finding 1. The growth line is also wrong about the limits: only `card worker review` prints the standard whole; the printed review cards print the Ask, so under the plan as written they grow.
+
+## Are the stated risks true, and what was left out?
+The corrected assumption (the route commits the times file; an untracked file is refused) is true, as above. The risk on Node 20.11 and its way back (revert one command line) is true: the check command is the only place the reporter is loaded. The risk "a fresh reviewer's entry comes back without the line" is met by task 4.2.
+
+Left out:
+- Every other project on this host is at Start by default after it updates (none sets `check.level`), and their checks are set to expect 300 to 600 s (`dagster-etl` 600, `test-offload` 480, `paseo-remote-exec` 300) against a Start figure of 60 s. If the total is recorded without a reporter (finding 2 asks which), each will recommend moving to Growing, with a follow-up, at its third change. That follows from the owner's choice of 60 s and is not a defect, but the plan's "Then" names only this repository; the owner should know it before the release (note).
+- The testing-guide template still asks a project to state its level in the guide ("## Level"), while the standard will say the setting names it. Task 6.7 stops only on "the opposite"; two places for one fact is not the opposite, so a worker will pass over it and a project may hold two levels that differ (note).
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes, once the two findings are corrected. The meaning delivers both requirements of the item and serves the review purpose and the objectives it names. Requirements that stay true: "What the review judges" (`capabilities/review.md:109-111`) still holds, since the reviewer still judges whether the planned tests and documents were made; "Tasks on the simple path" is not made untrue by the delivery review reading simple work's tests, and the item's scenario "Simple work's tests are checked too" adds it. The delivery review of simple work is already given the testing standard when the plan's Tests section is not "none" (`action.mjs:467`), so the step has what it needs.
+
+One mismatch in "How each scenario is shown", harmless but worth a word to the owner: task 7.2 runs with no baseline and no earlier totals, so the one run cannot show "files touched before and now, net seconds" or a recommendation to move up; it will show the baseline as missing and the time against the level's figure. Both rows are confirmed by proof, so nothing rests on it (note).
+
+## Is the research enough to judge the approach?
+For the delivery check, the runner and the three rules: unchanged since entry 2 (research 117 to 119 are enough, and the corrections rest on code the earlier review read).
+
+For the parts added since, no report was made, and two questions that mattered were not asked; each is behind a finding or a note here rather than a finding of its own:
+- Which files hold a review's question, and what moves when a step's Ask or When changes? The answer (the template's heading is the Ask, the template has its own When line, two test files hold both) is finding 1.
+- What do the level setting and the Start figure do to the projects already on the kit at their next update? The answer I could read from this host is the first risk left out above.
+
+The Start figure, three runs in a row and the level as a setting rest on the owner's own words in the approval (entry 3), not on research, and need none.
+
+## Is there a better way the plan did not list?
+For the times, the finding and the guard: unchanged since entry 2; the corrections took the simpler of the ways offered there (times in the stored check, new test files).
+
+For "what binds", one better way, which should change the work (finding 1): put the criterion in the two instructions of the record template and leave both Ask lines as they are. It is where the placement guide puts a criterion, it needs no heading change (so `records.test.mjs` and the heading constants stay), and both card files only shrink.
+
+For the standard's text, a smaller way (note): the paragraph "Start" already opens "Every paragraph above applies at every level." The new paragraph "What binds" says that again with "bind". Changing that one sentence to carry the binding and the finding, instead of adding a paragraph, saves about 100 B.
+
+For the level recommendation: reading the last totals with one `git log` over `plans/*/test-times.json` on the default branch is cheaper than a log for each plan's file as the number of plans grows (note).
+
+What would make the approach fail: reviewers reading "keeps the testing standard" as a prose check of every paragraph on every change, which costs review time on each simple change; the plan's own "Then" accepts findings in the first reviews, and the standard is given only when the Tests section is not "none", so the cost is bounded.
+
+## Is the plan's level right?
+- Risk, middle: agreed. Reverting undoes all of it; a wrong refusal of `passed` or a wrong line is seen at the first delivery review; much rides on it, since every review in every project reads the standard and the check. The floor for "a mistake would affect other projects" was weighed: nothing reaches another project until a release is cut and that project updates, each its own step on the owner's word, so middle holds, as the earlier review found. The change removes no check or guard.
+- Openness, middle: agreed. What binds and how a project learns it has outgrown its level each allowed a few answers, now chosen by the owner.
+- Reach, high: agreed, and the added reason is right: both review cards and the standard are read by every change. Parts affected is short by the record template and two test files (finding 1).
+- Level challenge: right for openness middle.
+
+## What could be improved
+- The plan check could list every size-limit line a planned edit of kit text will raise, the printed-card lines included, since a plan's proof counts the files and misses the cards as printed · why: this plan asked the owner's word for two raises where its edit needed seven · seen: plan small-tests-by-default, kit text proof, against `govkit/bin/lib/text-size.mjs` · for: kit-text
+- The packet of a re-review carries only the first research report the plan cites; the others (here 118 and 119) are read from the records branch by hand · why: a reviewer told to use only the packet and the repository may miss the reports the corrections rest on · seen: this packet, "Research #117" · for: review
+
+## Findings
+- [open] The review question cannot be changed on the two cards alone. A section's heading in the record template is the step's Ask (`govkit/bin/lib/records.mjs:107`; `check-cards.mjs:17-23` fails when the template has no such section), so `govkit/records/plan-ledger.md` lines 96 and 288 must change with the two Ask lines, and its own line 289 ("> When: beyond") must go or simple work's entry still leaves the section out; `tests/govkit/deliver.test.mjs:379,407` asserts that simple work's draft does not hold the section, and `tests/govkit/records.test.mjs:167,170` holds both headings. None of these is in Parts affected, in task 6's files or Read line, or in its proof. The limits are also more than the two the plan asks the owner's word for: `card plan-review check`, `review` and `challenge` (+44 each), `card delivery-review whole` and `file records/plan-ledger.md` (at its limit of 19,033) rise too, and only `card worker review` prints the standard whole, so "the cards that print it shrink" is true of that one line. By the placement guide the criterion belongs in the template's instruction, not the card's step: leave both Ask lines, add the clause to the two instructions in `records/plan-ledger.md`, and remove "When: beyond" from the card's step and from the template. Then name the template and the two test files in Parts affected and task 6, add `node govkit/bin/check-cards.mjs` and the two test files to the proof, and name each limit line raised · evidence: `govkit/bin/lib/records.mjs:105-110`; `govkit/bin/check-cards.mjs:17-23`; `govkit/records/plan-ledger.md:96,288-289`; `tests/govkit/deliver.test.mjs:379,407`; `tests/govkit/records.test.mjs:167,170`; `govkit/bin/lib/text-size.mjs` (`cardSizes`); `govkit/docs/placement.md`, "The test" row 2 and "What each place holds"; plan, Parts affected, kit text proof and task 6.1b · touches: meaning
+- [open] No task states the shape of the times, and five tasks done by separate workers write or read them: the reporter's file (2.1: seconds for each file and a count of tests), the reading function (1.1), the stored check (3.2, 3.2a: also the run's total), `test-times.json` (4.3) and its readers (3.2a, 5.1); task 2's Read line does not hold `govkit/bin/lib/test-times.mjs`. State once, in task 1.1, the two shapes (the reporter's: each file's seconds and tests; the committed file's: the same with the check's total seconds, which only the delivery check knows), and add the module to task 2's Read line. Say also: (a) whether a project whose runner reports no times still has its check's total recorded, since a project at Start is not expected to have a reporter, and without the total the scenario "A move up is recommended" can never hold there, while with it "today's single line" gains a file in the plan's folder; and (b) that "tests added or removed" is counted on the files the change touched, as the seconds are: counted as this run's number less the baseline's, it takes in the tests of every other change merged between the two runs · evidence: plan tasks 1.1, 1.3a, 2.1, 3.1, 3.2a, 4.3, 5.1 and the Read line of task 2; item, scenarios "A move up is recommended" and "No times reported" · touches: tasks
+- [note] Task 6.1 says the rule that a slow run is reported and not failed "is still said once in the standard", while the kit text proof removes its only sentence (-82 B) and counts on that; the standard must end under 7,889 B, so the worker keeps a short clause and trims elsewhere, or the task line goes · evidence: plan task 6.1 and the proof row "A timeout catches a hang…"; `govkit/standards/testing.md`, "Hangs and flaky tests"
+- [note] The executive summary still says the standard "ends about 590 bytes shorter"; the proof now gives about 70 · evidence: plan line 14 against the line "Growth:"
+- [note] "What binds" repeats the first sentence of "Start" ("Every paragraph above applies at every level"); changing that sentence to carry the binding saves about 100 B against a new paragraph · evidence: `govkit/standards/testing.md`, "Start"; plan, kit text proof
+- [note] After the release, each other project on this host is at Start with a check expected at 300 to 600 s against the 60 s figure, so each will recommend Growing at its third change if its total is recorded; the plan's "Then" names only this repository · evidence: `govkit.yaml` of dagster-etl, test-offload and paseo-remote-exec under `~/Dev`; plan, Decision "The level is a setting", Then
+- [note] The testing-guide template still has a "Level" section for the project to fill, a second place for what the standard will say `check.level` names; task 6.7 stops only on "the opposite", so it will pass unnoticed · evidence: `govkit/standards/testing-guide.md:5-7`; plan task 6.7 and "Not included"
+- [note] `deliver-times.test.mjs` will hold about fifteen repository cases, about 30 s by the existing file's 27 cases in 52 s; the project's guide asks that a new file expected over 20 s be named with its time in the Tests section · evidence: `tests/TESTING.md`, "Cost review"; plan tasks 3.4 and 4.4
+- [note] The reporter's header should say that the per-file lines need `check.level` at Growing or above as well as `check.file_limit`; task 6.5 names only `check.file_limit` for `AGENTS.md` · evidence: plan tasks 2.1, 2.5 and 6.5
+- [note] Task 7.2 runs with no baseline and no earlier totals, so the rows of "How each scenario is shown" that promise "files touched before and now, net seconds" and the level recommendation from that run will show "no baseline" and the time against the level's figure only · evidence: plan task 7.2; "How each scenario is shown", rows 2 and 8
+- [note] The last totals for the level recommendation can be read with one `git log` over `plans/*/test-times.json` on the default branch, not one for each plan's file · evidence: plan tasks 3.2a and 5.1
