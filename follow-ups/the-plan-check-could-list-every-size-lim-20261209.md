@@ -29,5 +29,5 @@ none
 - for: kit-text
 - seen-in: small-tests-by-default
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: A — accept, merge, allow the records/plan-ledger.md limit raise, and keep the offered follow-ups
