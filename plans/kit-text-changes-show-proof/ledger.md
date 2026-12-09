@@ -629,3 +629,38 @@ Compared: the "Actions that needed a yes" of entries 5 to 9 (each "none"), every
 - [note] Task 5's proof `grep -c "placement guide" govkit.yaml` printed 0 as planned but exits 1, so the check flags it as failed; the outcome is met · evidence: mechanical check, task 5
 - [note] The served kit-text block in the `govkit start` inputs (`inputsBlock`) has no test of its own; only the packets are tested, as the Tests section planned · evidence: `govkit/bin/lib/inputs.mjs` `inputsBlock`; `tests/govkit/hand-packets.test.mjs`
 - [note] `govkit/design.md` names "the two requirements" of kit-text; still true for placement and size, but not the full list after the merge (offered as a follow-up) · evidence: `govkit/design.md:228-231`
+
+---
+
+entry: 11
+kind: completion
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: completion
+route: not accepted
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: 1
+base: 841327459
+summary: not accepted: When a plan names a card, rule, record template or standard in its parts or tasks, the kit treats it as a kit-text change, whatever capability its
+outcome: not accepted
+
+## Scenarios
+- kit-text-changes-show-proof · A change to kit text proves each sentence's place · A plan that edits a card: confirmed by proof · accepted on the proof: `node --test tests/govkit/text-limits.test.mjs` passes, with the new cases run.
+- kit-text-changes-show-proof · A change to kit text proves each sentence's place · The proof is missing: confirmed by proof · accepted on the proof: `node --test tests/govkit/text-limits.test.mjs` passes, with the new cases run.
+- kit-text-changes-show-proof · A change to kit text proves each sentence's place · The owner is asked: confirmed by owner · observed: "I don't really know what a bite means, so it could be better to maybe say number of words or and/or a percent in the gross of the total. Size."
+- kit-text-changes-show-proof · A change to kit text proves each sentence's place · The reviews: confirmed by proof · accepted on the proof: `node --test tests/govkit/text-limits.test.mjs` passes, with the new cases run.
+- kit-text-changes-show-proof · Whoever changes kit text is given its requirements · A plan filed under another capability: confirmed by proof · accepted on the proof: `node --test tests/govkit/text-limits.test.mjs` passes, with the new cases run.
+- kit-text-changes-show-proof · Whoever changes kit text is given its requirements · A plan that changes no kit text: confirmed by proof · accepted on the proof: `node --test tests/govkit/text-limits.test.mjs` passes, with the new cases run.
+
+## Waived
+none
+
+## Follow-ups raised
+none
+
+## Not accepted
+none
+
+## Integrated
+none: not integrated.
