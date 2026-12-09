@@ -1,0 +1,5 @@
+# The owner's model choices for the change general-hand-over (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "claude-bridge/claude-opus-5-5"
+  thinking: "low"
+  owner: "Yes"
