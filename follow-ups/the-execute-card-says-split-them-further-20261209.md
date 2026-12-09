@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: parallel-research-workers
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
