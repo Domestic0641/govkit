@@ -73,3 +73,109 @@ meaning-unchanged: yes
 - [note] Which question is held is judged by its position in research.question.md. That holds only while the questions draft is appended to and not reordered while workers are out · evidence: hand.mjs researchInputs 145-160
 - [note] The risk reason's "it shows at the next check" is too strong: a lost entry leaves both hand-overs returned. The middle rating stands · evidence: hand.mjs takeIn 652-669
 - [note] PLAN.md 271 ("one worker at a time for a change") and step 7f's "per-target lock" not carried should be squared with the new short lock and research side by side, in the guide's wording or the ask · evidence: govkit/PLAN.md 92, 271; govkit/docs/hand-over.md 863
+
+---
+
+entry: 2
+kind: approval
+record: plan-ledger
+plan: parallel-research-workers
+action: planning
+route: plan approved
+date: 2026-12-09
+session: 01a258fa-15ca-763a-bc67-55d3ab75c72d
+authority: Approve and make sure any changes to kit instructions follow the binding rules and are reviewed by the strong architect
+base: 8345aaceb
+summary: A planner can hand research questions to a second or third worker while the first is still out, as long as no question goes to two workers at once.
+approved: meaning
+checked: 2026-12-09T04:11:57.398Z
+recorded: 2026-12-09T04:14:21.366Z
+
+## Approved
+The plan plans/parallel-research-workers/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint ede2e00693c4; the plan at 8345aaceb).
+## Shown to the owner
+### How it will be built
+
+- A planner can hand research questions to a second or third worker while the first is still out, as long as no question goes to two workers at once.
+- Every report that comes back is kept whole, even when two come back at the same moment: taking a result into the change's research draft is done under a lock.
+- Each research worker's timed check and session are named by its questions, so the two can be told apart in the app, and one worker's check no longer moves the other's timer.
+- A route refused while workers are out names every one of them.
+- Tasks and reviews stay one worker at a time, and none runs beside research.
+- Left out: tasks or reviews side by side, a cap on the number of research workers, handing several workers in one command.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Hand-over gate | `handRun`, the refusal loop | research beside research allowed unless a question is held; every other pair refused as today; reads every checkout; held under a lock per change from the check until the hand-over is written |
+| Take-in | `takeIn`, appending to `research.report.md` | read, append and receipt under one lock of the drafts folder |
+| Names | `timerName`, the worker's session title | a research worker's carry its question numbers, e.g. `check · research 1,2 · <plan>` |
+| Timed check | `checkOne` | moves the timer only of a worker whose own first check has come |
+| Route refusal | `action.mjs` worker-out | names every worker out |
+
+### Simpler alternatives considered
+
+- Only relaxing the gate for research: rejected, because two results taken in by two commands at once can lose one (report #80, point 2), two `hand` calls in one turn race past the check, and two timers would carry the same name; each of those breaks a scenario of the item.
+- One command that hands several workers (which would avoid the race of two `hand` calls): the item leaves it out; a lock is smaller.
+
+### Risks and assumptions
+
+- Assumes: two research workers only read and each writes its own result file in its own folder (checked: report #80, point 6).
+- Assumes: the route, the stop of all workers on giving up, status, the check of every worker and the usage lines already loop over several workers (checked: report #80, point 1).
+- Assumes: Paseo shows two timers and two sessions of one change side by side; the fake launcher stands in for it in the tests, and the owner sees them at acceptance (not checked)
+- Risk: a lock left by a crashed command stops a hand-over or a take-in → a holder whose process is gone loses the lock, and a live one is waited for at most half a minute, then refused as retry-safe with nothing written.
+- Assumes: a question is held by its position in the questions draft, which is appended to and not reordered while workers are out (checked: the card only appends questions; report #80, point 3)
+- Risk: a relaxed gate lets a task or review run beside research → tests for both directions of the refusal.
+
+### The ratings
+
+- Risk: middle: It relaxes the one-worker guard of the hand-over and adds locks to the take-in; a fault could lose a report, but it shows at the next check and the kit's tests cover the paths
+- Openness: low: The item fixes the behaviour scenario by scenario; the research names the one gate and the draft race, so the design follows from them
+- Reach: middle: Four dependent parts in use: the hand command, the take-in and timed check, the route refusal, and one card step with the hand-over guide
+
+After your yes: it is built and checked, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 2 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: The guide's section "The timer" will become untrue: it gives the timer name as check · <kind of work> · <change> and says a check finding the worker running moves its timer, but tasks 3.1 and 3.2 change both, and task 4.2 and the Documentation section name only "One worker at a time" and "Not carried"
+   Corrected: Task 4 and Documentation now cover the guide's timer section and PLAN.md; task 3 reads, edits and runs the tests that pin the session title
+2. Found: Task 3.1 changes the research session title, which hand-packets.test.mjs:44 ('research · p1') and hand-return.test.mjs:46 (worker: research · p1) assert, but task 3 neither reads nor edits hand-packets.test.mjs, step 3.4 names only the timer names, and task 3's proof does not run those tests, so the break would show only at the delivery check
+   Corrected: Task 4 and Documentation now cover the guide's timer section and PLAN.md; task 3 reads, edits and runs the tests that pin the session title
+
+It also left 8 notes for the build, which change nothing you are asked to approve.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- the-start-of-a-delivery-review-runs-ever-20261209 · The start of a delivery review runs every task's proof and the project's check inside one command, for half an hour on a large change, and nothing wakes the session when it ends, so the work stands still until the owner asks (open when the Meaning was checked)
+- any-session-can-start-the-planning-of-th-20261209 · Any session can start the planning of the next item, not only a main session in the project's main folder (open when the Meaning was checked)
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- the-text-a-worker-that-is-out-is-the-sam-20261208 · The text "A worker that is out" is the same in four cards; by the placement guide text that two or more actions judge by belongs in one shared place (a rule, or the preamble every card shares) (open when the Meaning was checked)
+- the-kit-omits-the-background-mark-so-a-w-20261208 · The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-service-call-that-fails-with-no-error-20261208 · A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` (open when the Meaning was checked)
+- a-research-worker-s-valid-result-is-refu-20261208 · A research worker's valid result is refused as not-started by govkit next after planning was started again (open when the Meaning was checked)
+- a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+- a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
