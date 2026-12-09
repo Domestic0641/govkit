@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: parallel-research-workers
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
