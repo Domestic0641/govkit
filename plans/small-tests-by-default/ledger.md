@@ -925,3 +925,186 @@ Commit d0b42df34 against 672214280: the two rows, task 6.4, and a search of the 
 ## Findings
 none
 
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: df55c56e3
+summary: task 1: the test-time decisions are plain functions in govkit/bin/lib/test-times.mjs, with 11 tests
+task: 1
+outcome: done
+worker: tasks-20261209133947 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/test-times.mjs` (new): the two shapes in its header; readers, level and recommendation functions, files over a limit, check lines, baseline and cost, finding and follow-up wording.
+- `tests/govkit/test-times.test.mjs` (new): 11 tests on plain inputs.
+
+## Proof observed
+`node --test tests/govkit/test-times.test.mjs`: 11 pass, 0 fail. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: df55c56e3
+summary: task 2: examples folder (reporter, fake clock, small example) shipped; check.file_limit, start_limit and level read; this repository's check reports file times
+task: 2
+outcome: done
+worker: tasks-20261209133947 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/examples/test-times.mjs`, `clock.mjs`, `small.example.mjs` (new); the reporter header says the per-file lines need `check.level` growing or above and `check.file_limit`.
+- `govkit/install-manifest.txt`: `examples` added.
+- `govkit/bin/lib/config.mjs`: reads `check.file_limit`, `check.start_limit`, `check.level` into `times` (defaults none, 60, start; bad values refused naming the setting).
+- `govkit.yaml`: check command adds the reporter after the spec reporter; `file_limit: 60`, `level: growing`; header comment.
+- `tests/govkit/examples.test.mjs` (new); one case each added to `release.test.mjs` and `integrate.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/examples.test.mjs tests/govkit/release.test.mjs tests/govkit/integrate.test.mjs`: 28 pass, 0 fail. passed
+
+## Differs from the task
+The project check in `govkit.yaml` is no longer a bare `node --test` line: it names `--test-reporter=spec` and the times reporter, each with a destination. The test child process in examples.test.mjs clears NODE_TEST_CONTEXT so the reporter runs as its own runner. The line of JSON read by CI was not run.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] the changed `govkit.yaml` check command was only parsed (7 words), not run as a whole, because the task's proof does not run the suite · evidence: govkit.yaml
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: df55c56e3
+summary: task 3: the delivery check runs the project check with GOVKIT_TEST_TIMES, shows time and each file over its limit, raises the finding and the follow-ups
+task: 3
+outcome: done
+worker: tasks-20261209133947 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: the check is run with `GOVKIT_TEST_TIMES`; times are kept in the stored check (`times`, `over`, `openLines`), nothing written to the worktree; lines sit under the project check line (reused checks carry them; they are made again on reuse); `changeKinds` and `timesHistory` added; `fillDelivery` adds an open Findings line per new or changed file over the limit; `offerSlow` offers one follow-up per old file over and one for a move up a level, each unless one is already offered or open.
+- `tests/govkit/deliver-times.test.mjs` (new): lines, draft finding, accepted file, old file once, no limit, Start level, level follow-up once, clean worktree.
+
+## Proof observed
+`node --test tests/govkit/deliver-times.test.mjs`: 8 pass, 0 fail. passed. `tests/govkit/deliver.test.mjs` was also run once after the change to deliver.mjs: 31 pass.
+
+## Differs from the task
+At Start with `file_limit` set, the Time line (against the Start figure) is shown but no per-file line, so the owner's texts have the figure at every level; with no `file_limit` the line is as today. The accepted-in-ledger case is shown on the `unsettled` function and on the route (task 4), not on a second check run.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The reporter measures a file's time in the run, so a file looks slower when run beside others · why: limits compare one file's time with a figure that moves with load · seen: the task 1 header and the examples reporter · for: testing
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: df55c56e3
+summary: task 4: the delivery review route is refused while a new or changed file is over its limit unsettled; findings writes the line; the times file is committed with the route
+task: 4
+outcome: done
+worker: tasks-20261209133947 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/action.mjs`: `passed` is refused (`slow-file`) naming each file while the stored check lists one over with no `accepted` line in the ledger or draft; on simple work any new or changed file over refuses it, saying to trim it or raise the work off the simple path; `findings` writes the missing line into the entry; the route writes `plans/<name>/test-times.json` (total, files) and commits it with the ledger, and restores the worktree afterwards.
+- cases added to `tests/govkit/deliver-times.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/deliver-times.test.mjs`: 8 pass, 0 fail. passed
+
+## Differs from the task
+The simple-work refusal (an `accepted` line still refused) has code in the route but no test: no cheap simple-work delivery was built in this test file. The times file is written only when the project check ran (stored check holds times); with no project check the route writes none.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A test for the simple-work refusal of a slow file in the delivery review · why: the refusal is written but not shown by a test · seen: action.mjs route code, deliver-times.test.mjs · for: testing
+
+## Findings
+- [open] the simple-work refusal for a slow file has no test, so task 4.4's case "refused on simple work with an `accepted` line" is not shown · evidence: tests/govkit/deliver-times.test.mjs · touches: delivery
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: df55c56e3
+summary: task 5: acceptance text and simple-work report show what the tests cost (time against the level figure, tests added or removed, move up, touched files, net seconds, allowed findings)
+task: 5
+outcome: done
+worker: tasks-20261209133947 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/complete.mjs`: `testsLines` builds the lines from the change's `plans/<name>/test-times.json` and a baseline (latest-last-commit times file on the default branch other than its own; none says no baseline); `## What the tests cost` is in the acceptance text, and `What the tests cost:` in the simple-work report; with no times file they read as today. `changeKinds` is exported from deliver.mjs for it.
+- `tests/govkit/complete-times.test.mjs` (new): acceptance text with a baseline, simple report with no baseline, and no times file.
+
+## Proof observed
+`node --test tests/govkit/complete-times.test.mjs`: 3 pass, 0 fail. passed. All proofs of tasks 1 to 5 run together: 50 pass, 0 fail.
+
+## Differs from the task
+The accepted findings line appears only as `Test files over the limit that your yes allows: …`; its text is matched on the finding line form made by task 1, and no test shows it. The move-up recommendation line is written but not shown by a test here.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] the accepted-findings line and the move-up recommendation line in the owner's texts are not covered by a test · evidence: tests/govkit/complete-times.test.mjs
