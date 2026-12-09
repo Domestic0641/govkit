@@ -50,7 +50,9 @@ the run.
   limit in the review's mechanical check, under the project check line.
 - **Failure reporting.** The delivery check records the names of the
   failing tests and the path of the full output.
-- **Limits list.** No file is allowed over the file limit, and no limit is
+- **Limits list.** One file is allowed over the file limit:
+  `tests/govkit/deliver.test.mjs`, 60.8 s in the run, which the owner
+  allowed in the change small-tests-by-default (2026-12-09). No limit is
   raised. The files over it are those the delivery check reports: one a
   change added or changed is settled at its review, by trimming it or by
   the owner allowing it at acceptance; one the change did not touch gets a

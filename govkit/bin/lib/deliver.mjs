@@ -47,15 +47,16 @@ const ceilingOf = expected => expected * 4;
 const seconds = ms => Math.round(ms / 100) / 10;
 
 // Runs a command in `cwd`, stopped at `ceiling` seconds (a Node timer); its output goes to a file, so a child left behind holds no pipe. `long`: it passed, after more than `expected` seconds.
-function run(cmd, args, cwd, expected, ceiling, env = null) {
-  const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = Date.now();
+// `clock` gives the time in ms (a test passes a fake one).
+function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now) {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = clock();
   try {
     readsChanged();
     const r = spawnSync(cmd, args, {cwd, timeout: ceiling * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd], ...(env ? {env: {...process.env, ...env}} : {})});
     readsChanged();
     closeSync(fd);
     const timedOut = r.error?.code === 'ETIMEDOUT', text = readFileSync(out, 'utf8') + (r.error && !timedOut ? `\n${r.error.message}` : '');
-    const took = seconds(Date.now() - t0);
+    const took = seconds(clock() - t0);
     return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected, tail: r.status === 0 && !timedOut ? tail(text) : kept(text, timedOut)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
@@ -171,7 +172,7 @@ export function timesHistory(repo, exclude = null) {
 // The check. `base`: the commit at which the plan review passed. `tasks`: task numbers, or null for all. `prior`: checks made earlier (the start's, the
 // ledger's); one made on this very code supplies the project's check and each task's proofs (while the Proof line is unchanged), which are then not run again.
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
-export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null}) {
+export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now}) {
   const ran = [];
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
@@ -191,7 +192,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     if (k) { const x = k.by.get(t.n); proofs.push(x.text); flags.push(...x.flags); reusedTasks.push(t.n); from ??= k.p; continue; }
     if (!cmds.length) { proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`); flags.push(`proof is an observation only, task ${t.n}`); }
     for (const cmd of cmds) {
-      const r = run('sh', ['-c', cmd], repo, limit, ceilingOf(limit));
+      const r = run('sh', ['-c', cmd], repo, limit, ceilingOf(limit), null, clock);
       proofs.push(`- task ${t.n} · \`${cmd}\` · ${r.long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}\n${indent(r.tail || '(no output)')}`);
       if (r.long) ran.push({what: `proof \`${cmd}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
       if (r.timedOut || r.code !== 0) flags.push(`proof ${r.timedOut ? 'timed out' : 'failed'}, task ${t.n}`);
@@ -222,7 +223,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
     let r, ok, got = null;
     try {
-      r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), repo, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}));
+      r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), repo, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, clock));
       try { got = readTimes(readFileSync(tfile, 'utf8'), repo); } catch { /* no times file */ }
     } finally { rmSync(tdir, {recursive: true, force: true}); }
     ok = !r.timedOut && r.code === 0;
@@ -260,13 +261,13 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
 
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
-export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, again = false} = {}) {
+export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, clock = ctx?.clock ?? Date.now, again = false} = {}) {
   if (!again && !fresh && held?.head === (commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim())) return held;
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
   // What the ledgered check ran on is the code of the newest delivery review, whose route committed that run's times beside the ledger.
   if (ledgered) ledgered.times = readTimes(readAt(repo, 'HEAD', timesPath(t.name)) ?? '', '/');
-  const dc = deliverCheck(repo, {name: t.name, base: reviewBase(repo, t), tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
+  const dc = deliverCheck(repo, {name: t.name, base: reviewBase(repo, t), tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, clock, prior: fresh ? [] : [held, ledgered]});
   if (ctx && dc.ran.length) offerRanLong(ctx, t.name, dc.ran);
   if (ctx) offerSlow(ctx, t.name, dc);
   return dc;

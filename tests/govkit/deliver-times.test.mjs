@@ -109,12 +109,14 @@ test('the route passed is refused with a line corrected while the file is still 
 test('three runs over the figure in a row offer one follow-up to move up a level, and a second run none', () => inRepo(repo => {
   const wt = delivered(repo);
   for (const n of ['a', 'b']) execMain(repo, n);   // the main checkout stays on the default branch
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "sleep 1.2; echo {} > \\"$GOVKIT_TEST_TIMES\\""]\n  timeout: 20\n  start_limit: 1\n  file_limit: 60\n');
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo {} > \\"$GOVKIT_TEST_TIMES\\""]\n  timeout: 20\n  start_limit: 1\n  file_limit: 60\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
   const mine = () => followUpsOf(repo).filter(f => f.summary.startsWith('Consider moving the project'));
-  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  // a fake clock: each reading is 1.5 s after the last, so every run takes 1.5 s, over the 1 s figure, with no wait
+  let ms = 0; const slowClock = {...ctx(wt), clock: () => (ms += 1500)};
+  start(slowClock, {action: 'delivery-review', name: 'p1'});
   assert.equal(mine().length, 1);
-  start(ctx(wt), {action: 'delivery-review', name: 'p1', fresh: true});
+  start(slowClock, {action: 'delivery-review', name: 'p1', fresh: true});
   assert.equal(mine().length, 1);
 }));
 function execMain(repo, n) {
