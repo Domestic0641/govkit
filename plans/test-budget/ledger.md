@@ -862,3 +862,73 @@ To check: `tests/TESTING.md` sections "Limits", "Limits list" and "Measured time
 - [corrected] The research scope chosen for high openness ("…the options found outside it, and a look for a better way") is no longer asserted by any test: task 6 removed it from action-intent.test.mjs, and the cover it cites, check-route.test.mjs:331, pins the openness-middle sentence, not this one. Restore a narrow assertion of the high-openness branch, for example `/Research goes to [^\n]*a look for a better way\./` · evidence: tests/govkit/action-intent.test.mjs first-look case; govkit/bin/lib/plan.mjs:918-921; check-route.test.mjs:331; evidence entry 10 item 2 · touches: delivery · why: the one narrow assertion of the kit's decision is put back in a delivery correction
 - [note] The `## Cost` heading of the start-completion output and the words "enough. Carry on." / "ask the owner nothing about its model" and "the profile this project takes requests in on, the kit's default" are now pinned by no test; each is wording of printed text, and the behaviour behind it is asserted elsewhere or by the findings above · evidence: evidence entries 7, 8, 10
 - [note] The whole check took 245.4 s against the 180 s now set, and three files are over 60 s alone (complete-merge 89.7 s, complete-clones-and-checks 63.2 s, action-corrections 63.1 s on a loaded host); the plan puts both to the owner at acceptance, and no saving against 2026-12-07 can be claimed from the file times · evidence: mechanical check "Project check"; tests/TESTING.md "Limits list", "Measured times"; evidence entries 11, 12
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: b5d750be3
+summary: Task 4 correction: the narrow `: enough.` verdict assertion is back in both normal-planner cases of the profile test.
+task: 4
+outcome: done
+worker: tasks-20261209060523 · claude-bridge/claude-sonnet-5-5
+
+## Done
+In `tests/govkit/action-corrections.test.mjs`, the profile case ("a planner on the normal planner is not told it is weaker…") now asserts `/: enough\./` on the Profile section in both its first and second sub-case, beside the existing `doesNotMatch`. The long sentences stay out. The verdict is printed by `standingLine` (`govkit/bin/lib/models.mjs:237`).
+
+## Proof observed
+`node --test tests/govkit/action-corrections.test.mjs`: 36 tests, 36 pass, 0 fail (60.2 s on a loaded host). passed
+
+## Differs from the task
+no. Only the delivery-review finding was corrected. Run the task's proof again.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: test-budget
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: b5d750be3
+summary: Task 6 correction: the high-openness research-scope assertion is back in the first-look case.
+task: 6
+outcome: done
+worker: tasks-20261209060523 · claude-bridge/claude-sonnet-5-5
+
+## Done
+In `tests/govkit/action-intent.test.mjs`, the first-look case, which rates openness high, now asserts `/Research goes [^\n]*a look for a better way\./` on the `level` output. This is the `alternatives` branch of `researchLine` (`govkit/bin/lib/plan.mjs:918-921`).
+
+## Proof observed
+`node --test tests/govkit/open.test.mjs tests/govkit/action-intent.test.mjs`: 91 tests, 91 pass, 0 fail (47.5 s). passed
+
+## Differs from the task
+no. Only the delivery-review finding was corrected. Run the task's proof again.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

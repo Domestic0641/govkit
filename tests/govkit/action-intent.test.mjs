@@ -790,6 +790,7 @@ test('the start of planning asks for the three first-look ratings; once given th
   refused('bad-form', () => level(ctx(repo), {name: 'p1', words: ['simple'], why: 'x'}), 'retry-safe');
   const said = level(ctx(repo), {name: 'p1', words: ['risk', 'high', 'openness', 'high', 'reach', 'middle'], why: 'it changes a check'}).output;
   assert.match(said, /First look \(a first guess\): risk high, openness high, reach middle\./);
+  assert.match(said, /Research goes [^\n]*a look for a better way\./);
   assert.deepEqual(JSON.parse(read(join(dir, '.start.json'))).firstLook, {risk: {rating: 'high', reason: 'it changes a check'}, openness: {rating: 'high', reason: 'it changes a check'}, reach: {rating: 'middle', reason: 'it changes a check'}});
   const again = start(ctx(repo), {action: 'planning', name: 'p1'}).output;   // a restart keeps them, and says so
   assert.match(again, /## First look\n\nTell the owner, in one line: First look \(a first guess\): risk high, openness high, reach middle\./);

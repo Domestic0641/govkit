@@ -671,14 +671,14 @@ test('a planner on the normal planner is not told it is weaker and records its p
   inRepo(repo => {
     const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']}), c = ctx(wt, NORMAL);
     const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
-    assert.doesNotMatch(said, /weaker|strong-planner/);
+    assert.doesNotMatch(said, /weaker|strong-planner/); assert.match(said, /: enough\./);
     draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
     assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: execute for plan p1$/m);
   });
   inRepo(repo => {
     const wt = toMeaning(repo), c = ctx(wt, NORMAL);   // risk middle, openness low, reach low: beyond simple, and the planner follows openness and reach only
     const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
-    assert.doesNotMatch(said, /weaker/);
+    assert.doesNotMatch(said, /weaker/); assert.match(said, /: enough\./);
     draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), REVIEW_FIRST());
     assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: plan-review for plan p1$/m);
   });
