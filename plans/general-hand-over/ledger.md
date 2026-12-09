@@ -148,4 +148,4 @@ none
 - When a hand-run `paseo run` is made from inside a session without --workspace, Paseo runs it in the caller's workspace (one stray agent started in the planning worktree during my check; archived at once) · why: easy to start a stray agent when diagnosing a refused start by hand · seen: this task's check · for: sessions
 
 ## Findings
-- [open] A refused start's reason is cut to one line, so a missing model is not named: Paseo's error is "Failed to create agent: Pi RPC process exited…\nWarning: …\nError: Model "…" not found", and paseoReason returns only its first line · evidence: govkit/bin/lib/launch.mjs paseoReason (firstLine(msg)); observed error text in Proof observed · touches: tasks
+- [corrected] A refused start's reason is cut to one line, so a missing model is not named: Paseo's error is "Failed to create agent: Pi RPC process exited…\nWarning: …\nError: Model "…" not found", and paseoReason returns only its first line · evidence: govkit/bin/lib/launch.mjs paseoReason (firstLine(msg)); observed error text in Proof observed · touches: tasks · why: task 3 added: the reason is the message's Error: line; live check of the refused start rerun

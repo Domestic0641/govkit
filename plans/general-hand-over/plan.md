@@ -81,3 +81,13 @@ Actions: none
 - 2.1 (no file): with the changed launcher, one worker started through `startWorker` on this host's Paseo, in a scratch folder under /tmp with its own workspace, starts, replies with that folder, and is archived; a second start with a model the host does not offer fails with Paseo's message naming the model; Paseo's version and both outcomes are written in the delivery entry.
 Proof: a short `node -e` script importing `govkit/bin/lib/launch.mjs` that makes both starts and prints the reference and folder of the first and the error of the second; expected: a reference and the scratch folder, then an error naming the missing model.
 Where: a worker
+
+### 3. A refused start names its cause from Paseo's whole message
+Realizes: A start the host refuses is reported with the host's reason
+Read: `govkit/bin/lib/launch.mjs`, `tests/govkit/launch.test.mjs`
+Actions: none
+- 3.1 `govkit/bin/lib/launch.mjs`: when Paseo's JSON `error.message` has several lines, the reason given is its last line starting `Error:` when there is one, else its first line that does not start with `Warning:`; a one-line message is given as today.
+- 3.2 `tests/govkit/launch.test.mjs`: a JSON message of the shape seen live ("Failed to create agent: …", then `Warning:` lines, then `Error: Model "x" not found …`) gives the `Error:` line; the cases of task 1 still pass.
+- 3.3 (no file): the second half of task 2's live check is run again on this host's Paseo: a start with a model the host does not offer fails with a reason naming that model, and no session is left running.
+Proof: `node --test tests/govkit/launch.test.mjs` passes, and the live start with a missing model prints Paseo's `Error: Model "…" not found` line.
+Where: a worker
