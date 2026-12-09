@@ -1691,3 +1691,42 @@ The plan proposes no Delivered text: not applicable.
 - [note] Simple work raised off its path after its plan was recorded is reviewed first and then put to the owner, also when the raise brought a design choice; the decision "Simple work that turns out bigger" says such work is asked first. The requirement's scenario holds either way (reviewed and approved before more is built), and the rule and the card say what the code does · evidence: `govkit/bin/lib/action.mjs`, `nextOf` (the plan review is next whenever no review has passed); `govkit/rules/ratings.md`, "Who reviews", on a raised rating
 - [note] `govkit/design.md` changes the definition "Simple path" (the owner is asked once, about what is wanted, with no tasks). The definitions are the owner's; the new text follows the requirement the owner approved in the item, and the owner should see it at acceptance · evidence: `git diff cfa6b6118..HEAD -- govkit/design.md`; entry 15, "Differs from the task"
 - [note] The two rounds of the trial made 38 runs, more than the 24 the plan's decision and risk name (the cost, $14.54, is within $60). The second round rests on the owner's words in entry 19 ("Yes to all"), which records no question · evidence: `plans/simple-work-approved-by-its-item/ledger.md`, entry 19; `govkit/audit/four-ways-trial.md`, both totals
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: f29a26d1d
+summary: The check before `plan written` for simple work, and the card's step `write-simple-tasks`, now say that the yes to what is wanted covers a plan only while it stays within the item, and what to do when it does not; one test holds the line.
+task: 15
+outcome: done
+worker: tasks-20261209020031 · claude-bridge/claude-fable-5-2
+
+## Done
+- 15.1 `govkit/bin/lib/action.mjs` (the `itemCovered` branch of `report`, about line 1245): the first line the check prints for simple work now reads: the owner's yes to what is wanted covers this plan of simple work only while the plan stays within the item; the check does not compare them, the planner does, at the card's step compare-with-item; if that comparison found the plan inside the item, no ask is due and the route is taken; if the plan goes outside the item, the route is not taken on that yes: the plan is put to the owner, and on their yes the route is taken with `--owner "<their words>"`; nothing is built before that. It is still one line. The words "no ask; take the route" with no condition are gone. One comment line above it says why.
+- 15.2 `govkit/cards/planning.md`, step `write-simple-tasks`: the planner takes `plan written` with no owner's words and no ask only when both hold: its own comparison in the step `compare-with-item` found the plan, with the tasks as now written, inside the item, and the check says the yes covers it. The step says the check cannot tell whether the plan stays inside the item, and that where the comparison found the plan outside it, or the tasks have taken it there, the check's line does not change that: the plan is put to the owner as `compare-with-item` says and nothing is built before their yes. The rest of the step is unchanged.
+- 15.3 `tests/govkit/action-corrections.test.mjs`: one new test, "simple work by the yes to its item: the check before plan written says the yes covers the plan only while it stays within the item, names the planner's comparison and the way out". It runs the check on a temporary repository and holds, on the first line printed: the condition, the name `compare-with-item`, the way out (put to the owner, `--owner`, nothing built before), and that the old unconditional wording is absent; and that the check records nothing on the branch.
+- `tests/govkit/check-route.test.mjs`: not changed. No test in it pins the old line (searched for "covers this plan" and "no ask; take the route" in `tests/govkit/`: no match before this task), and it passes as it is.
+
+## Proof observed
+`node --test tests/govkit/action-corrections.test.mjs tests/govkit/check-route.test.mjs tests/govkit/framework.test.mjs`: 66 tests, 66 pass, 0 fail (about 70 s), the new test among them (ok 22). Run twice: once after the edits, and once more after the card step's lines were re-wrapped, since the proof covers the card. passed
+
+## Differs from the task
+Step 15.3 says a test in `tests/govkit/check-route.test.mjs` that pins the old line is put right. No test there, or in any other test file, pinned it, so that file is unchanged. Otherwise no.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The message that starts the planner of simple work opens "This is simple work: the owner's yes to the item covers its plan. Write the plan and its tasks and take the route plan written with no --owner", and gives the condition only in its next line ("Before that, compare the plan with the item … A plan that goes outside the item … is put to the owner before anything is built"). The condition is there, so nothing is wrong; the order is the one the check's line had. Task 15 names neither file, so it was left as it is · evidence: `govkit/bin/lib/hand.mjs:949-950`; `tests/govkit/hand-packets.test.mjs:648`
+- [note] The new test asserts wording of the check's line, as step 15.3 asks. By the testing standard ("Text assertions") it shows the line is printed, not that a planner acts on it; only a trial run of the moment "a plan outside its item" would show that · evidence: `tests/govkit/action-corrections.test.mjs`, the new test; `govkit/audit/four-ways-trial.md`, "Second round"

@@ -262,12 +262,18 @@ planner
    outside the item. Put each approved action on the "Actions:" line of the
    task that takes it. Write no Tests or Documentation block: a test or a
    document the work needs is a step of a task. Then check the plan:
-   `govkit route planning <plan name> "plan written" --check`. Where it says
-   that the owner's yes to what is wanted covers the plan, take `plan
-   written` with no owner's words and no ask: it records the plan and its
-   tasks under that yes, and the build is next. Where it prints a text to put
-   to the owner instead, as for an item approved earlier with nothing
-   started, show it and do what the check says.
+   `govkit route planning <plan name> "plan written" --check`. The check
+   cannot tell whether the plan stays inside the item; only your comparison
+   in the step `compare-with-item` can. So take `plan written` with no
+   owner's words and no ask only when both hold: that comparison found the
+   plan, with the tasks as now written, inside the item, and the check says
+   the owner's yes to what is wanted covers it. The route then records the
+   plan and its tasks under that yes, and the build is next. Where the
+   comparison found the plan outside the item, or the tasks have taken it
+   there, the check's line does not change that: put the plan to the owner as
+   the step `compare-with-item` says, and build nothing before their yes.
+   Where the check prints a text to put to the owner instead, as for an item
+   approved earlier with nothing started, show it and do what the check says.
    - When: simple
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks

@@ -477,6 +477,18 @@ test('simple work by the yes to its item: plan written asks no second yes, recor
   assert.equal(nextAction(wt).action, 'execute');
 }));
 
+test('simple work by the yes to its item: the check before plan written says the yes covers the plan only while it stays within the item, names the planner\'s comparison and the way out', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
+  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
+  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output, line = out.split('\n')[0];
+  assert.match(line, /^the owner's yes to what is wanted \("yes, plan it now"\) covers this plan of simple work only while the plan stays within the item\./, out);
+  assert.match(line, /compare-with-item/, 'the comparison the planner makes is named');
+  assert.match(line, /goes outside the item, do not take the route on that yes: put the plan to the owner, and on their yes take it with --owner "<their words>"; nothing is built before that$/, 'the way out');
+  assert.doesNotMatch(out, /covers this plan of simple work: no ask; take the route/, 'never "take the route" without the condition');
+  assert.match(out, /^check passed: planning for plan p1: plan written can be taken\.$/m);
+  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'the check records nothing');
+}));
+
 test('simple work by the yes to its item: the owner\'s words are taken when given, on the ask on a plan as for other work; a plan whose ratings leave the path with a design choice is refused', () => inRepo(repo => {
   const w0 = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
   start(ctx(w0), {action: 'planning', name: 'p1'}); draftPlan(ctx(w0), {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(w0), 'plan.md'), SIMPLE());

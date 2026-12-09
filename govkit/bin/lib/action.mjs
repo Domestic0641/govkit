@@ -1242,7 +1242,8 @@ function routeRun(ctx, opts) {
   const report = (mid = [], more = []) => {
     if (itemCovered) {
       storeCheck();
-      return {output: [`the owner's yes to what is wanted ("${started.itemYes.words}") covers this plan of simple work: no ask; take the route`, `check passed: ${action} for ${t.label}: ${name} can be taken.`,
+      // The kit cannot tell whether a plan stays inside its item, so this line never says "take the route" without the condition and the way out.
+      return {output: [`the owner's yes to what is wanted ("${started.itemYes.words}") covers this plan of simple work only while the plan stays within the item. This check does not compare them: you do, at the card's step compare-with-item. If your comparison found the plan inside the item, no ask is due: take the route. If the plan goes outside the item, do not take the route on that yes: put the plan to the owner, and on their yes take it with --owner "<their words>"; nothing is built before that`, `check passed: ${action} for ${t.label}: ${name} can be taken.`,
         `would commit, on that yes: the plan on ${CHANGE_PREFIX}${t.name}, brought up to ${defaultOrHead(repo)} first, with an approval entry that records the yes to what is wanted`,
         ...[...(intent.notes ?? []), ...(wrote?.notes ?? [])].map(n => `note: ${n}`), `Next: govkit route ${action} ${t.name} "${name}"`].join('\n') + '\n', check: true};
     }
