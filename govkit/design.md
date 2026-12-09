@@ -223,23 +223,27 @@ shows afterwards what was handed on.
 A policy has no place of its own. A guarantee, which the owner would want
 to approve before it changes, is a requirement of a capability. A value
 that another project might choose differently is a setting. Advice on how
-to make a judgment is guidance. `govkit/docs/placement.md` says where each
-kind of guidance goes.
+to make a judgment is guidance.
 
-A guarantee is enforced in this order of preference: a command that does or
-checks it, a fact the command supplies, and prose only where judgment is
-needed.
+Where a sentence of guidance lives, and how much of it there may be, is
+bound by the two requirements of the capability `kit-text`
+(`capabilities/kit-text.md`): "Kit text is placed by its principles" and
+"Kit text cannot grow without the owner's yes". The principles are stated
+there and nowhere else. `govkit/docs/placement.md` holds the test that
+applies them and says how the size limits are kept. What follows explains
+them and binds nothing.
 
-An action's judgments and proofs are stated in its record template, not in a
-rule. A rule exists only in two cases:
-
-- two or more actions must judge by the same policy or criteria, which is
-  then stated once and loaded by the actions that use it; or
-- it stands above every action and governs the kit as a whole. These rules
-  are always loaded, and they are the fewest that these requirements need:
-  only the owner's words are authority and work that changes the project
-  goes through the kit (`authority`), the owner is spoken to in plain words
-  (`owner-approvals`), decisions are committed
+- **Why text is kept small.** Every session pays to read its guidance, and
+  an agent follows a text it can hold whole. A command cannot be skipped or
+  misread, so a guarantee held by one does not rest on a reader.
+- **What "a command" covers.** A command holds a sentence when it does or
+  checks the thing, and also when it supplies the fact to the agent that
+  needs it.
+- **Which rules are always loaded.** Those that stand above every action
+  and govern the kit as a whole. They are the fewest that these
+  requirements need: only the owner's words are authority and work that
+  changes the project goes through the kit (`authority`), the owner is
+  spoken to in plain words (`owner-approvals`), decisions are committed
   (`records`), and noticed work becomes a follow-up (`planning`).
 
 ## What the kit does not guarantee

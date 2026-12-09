@@ -1276,7 +1276,7 @@ function routeRun(ctx, opts) {
       : `Next: ${cmd}${wording !== null ? ` --unchanged ${JSON.stringify(wording)}` : ''}`);
     return {output: out.join('\n') + '\n', check: true};
   };
-  if (action === 'completion' && name === 'accepted') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null});
+  if (action === 'completion' && name === 'accepted') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null, owner});
   if (opts.check) return report([], kept ? [kept] : []);
   const lines = [], gaveUp = [];
   // A step given up stops the worker handed for it first, through the hand-over's stop; its session is left open and its record says it failed.

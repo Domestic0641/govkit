@@ -5,22 +5,23 @@ says where each sentence lives. It is read when a change edits the kit; no
 project session loads it. Adapted from the old kit's placement model and
 its draft of 2026-12-03.
 
-## Principles
+## What binds
 
-1. **Prose only for judgment.** A sentence is prose only when an agent must
-   interpret meaning to act on it. What a program can measure, derive,
-   refuse or write goes in a command.
-2. **Records hold the audit trail.** A decision, a judgment with its basis,
-   and the fact that it was made live in a record. A field a command can
-   fill, the command fills.
-3. **A rule states policy, never mechanics.** It gives the criteria for a
-   judgment. It does not say how a command enforces it or what a record
-   holds.
-4. **Ordered steps go on a card.**
-5. **A judgment one action makes stays with that action.** It becomes a
-   rule only when a second action makes it too.
-6. **Text is kept on evidence.** A sentence stays only if there is evidence
-   that it solves a problem or that its absence causes one.
+The principles of where kit text lives are the requirement "Kit text is
+placed by its principles" of the capability `kit-text`
+(`capabilities/kit-text.md`). They bind there, a sentence that breaks one
+is a finding at any review, and this guide does not state them again. The
+test below is the way to apply them.
+
+## This guide's own advice
+
+No requirement holds these two. They are advice, and a sentence that goes
+against one is not by that alone a finding.
+
+- **A rule states policy, not mechanics.** It gives the criteria for a
+  judgment. It does not say how a command enforces it or what a record
+  holds.
+- **Ordered steps go on a card.**
 
 ## The test
 
@@ -59,6 +60,28 @@ reasons and what was rejected in `docs/ratings-policy.md`; the rule
 | Always-on | what holds outside any action | what one action's session acts on |
 | Records line on a card | the entry, its producing steps, and `when: on <route>` for a record a route requires | conditions a command cannot read, where a route name would do |
 | Notes on a card | what the route's command does; rare cases | instructions the ordinary path needs |
+
+## The size limits
+
+The requirement "Kit text cannot grow without the owner's yes" of `kit-text`
+binds here.
+
+- **The list** is `govkit/text-limits.txt`: one line for each file of kit
+  text and for each card as an action prints it at a stage, with its limit
+  in bytes. A limit equals the size. The project's check fails on an entry
+  over its limit, under it, or with no line, and names it.
+- **Text made smaller:** run `node govkit/bin/text-limits.mjs --lower` in
+  the same change. It lowers each limit to its size and removes the line of
+  a file that is gone. It never raises a limit and never adds a line.
+- **A raise, a new file's first line, or a removed line** needs the
+  owner's yes, so prefer paying for added text by removing other text. A
+  raised or new line is written by hand, copied from what
+  `node govkit/bin/text-limits.mjs` prints. The start of completion prints
+  each such change to put to the owner with the acceptance, and the merge
+  refuses until their words for it are passed.
+- **A clash in the list at a merge:** take the default branch's list whole,
+  then run the lowering command. A line this change itself raises or adds
+  is then written again at its size, and is asked about as above.
 
 ## A change that edits the kit
 

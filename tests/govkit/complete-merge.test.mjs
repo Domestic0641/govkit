@@ -551,3 +551,48 @@ test('done in place: the session that closes it keeps its name, though it runs t
   assert.ok(!/^session: renamed/m.test(out), out);
   assert.deepEqual(calls().filter(x => x[0] === 'agent' && x[1] === 'update'), []);
 }));
+
+// ---- the kit text limits (govkit/text-limits.txt): a raise is shown, refused without the owner's words, and recorded with them
+const LIMITS = {before: 'file a.md 10\nfile b.md 10\n', after: 'file a.md 12\nfile b.md 8\n'}, LIMITS_AT = 'govkit/text-limits.txt', RAISE_WORDS = 'Yes, raise a.md to 12';
+// Simple work whose branch changes the list, with the list on main from before it was cut.
+function simpleWithLimits(repo) {
+  seed(repo); approveIntent(repo, {items: {alpha: {}}});
+  commitOnMain(repo, {[LIMITS_AT]: LIMITS.before}, 'the list of limits');
+  const wt = openAndPlan(repo, {plan: SIMPLE(false)});
+  execute(wt, 'p1', {'search.txt': 'DELIVERED-FILE\n', [LIMITS_AT]: LIMITS.after}); passDeliveryReview(wt);
+  return wt;
+}
+const acceptWith = (wt, owner) => { start(ctx(wt), {action: 'completion', name: 'p1'}); return route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', ...(owner ? {owner} : {})}); };
+
+test('limit: simple work that raises a kit text limit is refused without the owner\'s words, and merged with them, the entry and the report holding the raise and the words', () => inRepo(repo => {
+  const wt = simpleWithLimits(repo), tips = () => ({main: tipOf(repo, 'main'), change: tipOf(repo, 'change/p1'), records: tipOf(repo, 'records')}), s = tips();
+  const shown = start(ctx(wt), {action: 'completion', name: 'p1'}).output;
+  assert.match(shown, /## Kit text limits\n\nKit text limits \(text-limits\.txt\) this change raises, adds or removes:\n- raised: file a\.md, from 10 to 12 bytes\n/);
+  assert.doesNotMatch(shown, /file b\.md/, 'a lowered limit is not shown');
+  throwsWith(() => acceptWith(wt), /^limit-raised \(stop\): [\s\S]*raised: file a\.md, from 10 to 12 bytes[\s\S]*--owner/);
+  assert.deepEqual(tips(), s, 'nothing is merged');
+  const out = acceptWith(wt, RAISE_WORDS).output;
+  assert.match(out, /^merged: /);
+  assert.equal(git(repo, 'show', `main:${LIMITS_AT}`), LIMITS.after);
+  const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+  assert.match(c.body, new RegExp(`- Kit text limit: raised file a\\.md from 10 to 12 bytes, on the owner's words: "${RAISE_WORDS}"\n`));
+  assert.match(reportOf(out), new RegExp(`Kit text limits changed:\n- raised file a\\.md from 10 to 12 bytes, on the owner's words: "${RAISE_WORDS}"`));
+}));
+
+test('limit: work beyond simple shows the raise at the start of completion and records it with the acceptance words; a lowered limit alone is not one', () => {
+  inRepo(repo => {
+    const wt = reviewed(repo, {origin: r => commitOnMain(r, {[LIMITS_AT]: LIMITS.before}), files: {'search.txt': 'DELIVERED-FILE\n', [LIMITS_AT]: LIMITS.after}});
+    const shown = readyCompletion(wt);
+    assert.match(shown, /## Kit text limits\n\nKit text limits \(text-limits\.txt\) this change raises, adds or removes:\n- raised: file a\.md, from 10 to 12 bytes\n\nPut these to the owner with the acceptance/);
+    accept(wt);
+    const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+    assert.equal(hv(c, 'authority'), OWNER);
+    assert.match(c.body, new RegExp(`- Kit text limit: raised file a\\.md from 10 to 12 bytes, on the owner's words: "${OWNER}"\n`));
+  });
+  inRepo(repo => {
+    const wt = reviewed(repo, {origin: r => commitOnMain(r, {[LIMITS_AT]: LIMITS.before}), files: {'search.txt': 'DELIVERED-FILE\n', [LIMITS_AT]: 'file a.md 10\nfile b.md 8\n'}});
+    assert.doesNotMatch(readyCompletion(wt), /Kit text limits/);
+    accept(wt);
+    assert.doesNotMatch(parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1).body, /Kit text limit/);
+  });
+});
