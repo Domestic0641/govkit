@@ -29,5 +29,5 @@ none
 - for: proportion
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Accept
