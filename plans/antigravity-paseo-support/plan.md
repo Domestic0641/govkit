@@ -118,7 +118,7 @@ Note: this repository has no separate testing guide file; `govkit.yaml` sets `ch
 
 - Provider layering across kit/host/project/change/hand-over, defaulting to `pi`, malformed `provider` rejection, `modelsList`/`modelsSet` with `provider`, and `placeSession` provider+model matching · regression risk: provider overrides ignored, `pi` default broken, or same model ID colliding across providers · in-memory unit tests in `tests/govkit/models.test.mjs` need no external process · Task 1.
 - `sessionNow` reading `Provider` from `paseo inspect` (defaulting to `pi` when absent) and returning `provider: 'pi'` for Pi's environment · regression risk: Antigravity sessions misread as Pi or older stubs failing · stubbed launcher unit tests in `tests/govkit/launch.test.mjs` are the cheapest faithful test · Task 1.
-- `sessionOf` recognizing `ANTIGRAVITY_CONVERSATION_ID` and `PASEO_AGENT_ID` (preserving `GOVKIT_SESSION` and `PI_SESSION_ID` precedence), CLI `--provider` parsing on `models set` and `hand`, and `hand` forwarding `provider` and naming provider+model in `no-such-model` refusals · regression risk: Antigravity sessions recorded as `unknown`, CLI rejecting `--provider`, or refusal omitting provider · fast dedicated test file `tests/govkit/provider.test.mjs` avoids slowing already-heavy `hand-packets.test.mjs` · Task 2.
+- `sessionOf` recognizing `ANTIGRAVITY_CONVERSATION_ID` and `PASEO_AGENT_ID` (preserving `GOVKIT_SESSION` and `PI_SESSION_ID` precedence), CLI `--provider` parsing on `models set` and `hand`, `hand` forwarding `provider` (including `handPlannerFor`) and naming provider+model in `no-such-model` refusals, and `action.mjs` `plannerLine` naming provider · regression risk: Antigravity sessions recorded as `unknown`, CLI rejecting `--provider`, `--provider` dropped on `--items` hand-over, or refusal/item-ask omitting provider · fast dedicated test file `tests/govkit/provider.test.mjs` avoids slowing already-heavy `hand-packets.test.mjs`, plus updating the two `plannerLine` assertions in `tests/govkit/check-route.test.mjs` · Task 2.
 
 ### Documentation
 
@@ -134,26 +134,27 @@ Actions: none
 - 1.4 `tests/govkit/models.test.mjs`: replace the old assertion rejecting `provider` with unit tests for `provider` layering, `pi` default, malformed `provider` rejection, `modelsList`/`modelsSet` with `provider`, and `placeSession` provider+model matching (including cross-provider model ID collisions).
 - 1.5 `tests/govkit/launch.test.mjs`: add unit tests for `sessionNow` reading `Provider` from `paseo inspect` (and defaulting to `pi` when omitted) and returning `provider: 'pi'` from Pi's environment.
 Proof: `node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs` exits 0 with 0 failures.
-Where: here: GOVKIT_LAUNCHER=none in this single-session run, as directed by the owner.
+Where: a worker
 
 ### 2. Wire `--provider` through CLI, `hand.mjs`, and `action.mjs`, and recognize Antigravity session IDs
 Realizes: The owner chooses which model each role uses; The ratings pick each role's profile; Every host is reached through the same operations
-Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/inputs.mjs`, `new: tests/govkit/provider.test.mjs`
+Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/inputs.mjs`, `tests/govkit/check-route.test.mjs`, `new: tests/govkit/provider.test.mjs`
 Actions: none
 - 2.1 `govkit/bin/govkit.mjs`: add `'--provider'` to `VALUE`, allow `'provider'` on `hand` and `models set`, forward `provider: flags.provider` to `hand()` and `modelsSet()`, and update `USAGE`.
-- 2.2 `govkit/bin/lib/hand.mjs`: accept `provider` in `hand`, `handPlanningOn`, and `startPlanner`, pass it in `choice` to `resolveRole`, record `providerLevel` in `hand.json`, and include `role.provider` alongside `role.model` in `no-such-model` refusals.
+- 2.2 `govkit/bin/lib/hand.mjs`: accept `provider` in `hand`, `handPlanningOn`, `handPlannerFor`, and `startPlanner`, pass it in `choice` to `resolveRole`, record `providerLevel` in `hand.json`, and include `role.provider` (and `role.providerLevel` when it differs from `role.modelLevel`) alongside `role.model` in `no-such-model` refusals.
 - 2.3 `govkit/bin/lib/action.mjs`: include `provider` in `plannerLine`, `putToOwner` cheaper-planner callout, and `weakerRefusal`, and include `--provider` in `models set` hints.
 - 2.4 `govkit/bin/lib/inputs.mjs`: update `sessionOf` to check `env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? env.ANTIGRAVITY_CONVERSATION_ID ?? env.PASEO_AGENT_ID ?? 'unknown'`.
-- 2.5 `new: tests/govkit/provider.test.mjs`: add fast tests for `sessionOf` precedence (`GOVKIT_SESSION`, `PI_SESSION_ID`, `ANTIGRAVITY_CONVERSATION_ID`, `PASEO_AGENT_ID`, `unknown`), `govkit.yaml` `provider` parsing in `config.mjs`, CLI `--provider` acceptance on `models set` and `hand`, and `hand` forwarding `provider` and naming provider+model in `no-such-model` refusals.
-Proof: `node --test tests/govkit/provider.test.mjs` exits 0 with 0 failures.
-Where: here: GOVKIT_LAUNCHER=none in this single-session run, as directed by the owner.
+- 2.5 `tests/govkit/check-route.test.mjs`: update the `plannerLine` regex assertions to expect the provider alongside model and effort.
+- 2.6 `new: tests/govkit/provider.test.mjs`: add fast tests for `sessionOf` precedence (`GOVKIT_SESSION`, `PI_SESSION_ID`, `ANTIGRAVITY_CONVERSATION_ID`, `PASEO_AGENT_ID`, `unknown`), `govkit.yaml` `provider` parsing in `config.mjs`, CLI `--provider` acceptance on `models set` and `hand`, `hand` forwarding `provider` (including `handPlannerFor`) and naming provider+model in `no-such-model` refusals, and `plannerLine` naming provider.
+Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/check-route.test.mjs` exits 0 with 0 failures.
+Where: a worker
 
 ### 3. Document `provider` and `--provider` in `govkit/docs/hand-over.md`
 Realizes: The owner chooses which model each role uses; The ratings pick each role's profile
 Read: `govkit/docs/hand-over.md`
 Actions: none
 - 3.1 `govkit/docs/hand-over.md`: update the "Models" and "The session that plans" sections to document optional `provider` on profiles/roles/config (default `pi`), `--provider <name>` on `govkit models set` and `govkit hand`, provider-aware model availability refusals, and provider+model matching for session standing.
-Proof: `grep -q -- '--provider' govkit/docs/hand-over.md && grep -q 'provider' govkit/docs/hand-over.md` exits 0.
-Where: here: GOVKIT_LAUNCHER=none in this single-session run, as directed by the owner.
+Proof: Inspect the updated Models and The session that plans sections of govkit/docs/hand-over.md against the implemented config keys and CLI options to confirm accuracy.
+Where: a worker
 
 
