@@ -235,3 +235,33 @@ When the host refuses to start a session, the kit reports the host's own reason 
 - THEN it uses Paseo's current option, Paseo prints no deprecation warning, and the worker starts in the folder it was given
 
 (plan `general-hand-over`)
+
+### Requirement: Several research workers can be out for one change at once (R11)
+A change can have several research workers out at the same time, each holding its own questions, and every report they return is kept.
+
+#### Scenario: A second worker while the first is out
+- WHEN a planner hands research questions while another research worker for the same change is still out, and no question is held by both
+- THEN the second worker starts
+- THEN each worker's report is kept as its own entry in the change's research
+
+#### Scenario: A question already held
+- WHEN a planner hands a question that a research worker still out for the change holds
+- THEN the hand-over is refused, naming that worker, and nothing is started
+
+#### Scenario: Two reports come back together
+- WHEN two research workers of one change end at about the same time and their results are taken in
+- THEN both reports are in the change's research, each whole
+
+#### Scenario: Tasks and reviews stay one at a time
+- WHEN a task or review worker is handed while any worker is out for the change, or a research worker while a task or review worker is out
+- THEN the hand-over is refused as today, naming the worker that is out
+
+#### Scenario: A route waits for every worker
+- WHEN the planner takes a route while research workers are out for the change
+- THEN the route is refused, naming every worker that is out
+
+#### Scenario: Timers told apart
+- WHEN two research workers are out for one change
+- THEN each has its own timed check, whose name says which questions it holds
+
+(plan `parallel-research-workers`)

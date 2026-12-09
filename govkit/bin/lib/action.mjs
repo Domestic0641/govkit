@@ -885,7 +885,7 @@ function routeRun(ctx, opts) {
   // A step cannot be recorded as done while a worker handed for it is out; the three routes that give a step up stop that worker instead (below, before they commit).
   const givingUp = ['blocked', 'findings', 'withdrawn'].includes(name), outNow = outFor(ctx, {target: t.label, action});
   if (outNow.length && !givingUp)
-    throw refuse('worker-out', 'stop', `${name} is refused: the worker ${outNow[0].id} (${outNow[0].unit}) handed for ${action} is still out. Look at it: govkit next ${t.name}; or stop it: govkit hand stop ${outNow[0].id} --why "<reason>". The routes blocked, findings and withdrawn stop it themselves.`);
+    throw refuse('worker-out', 'stop', `${name} is refused: ${outNow.length === 1 ? `the worker ${outNow[0].id} (${outNow[0].unit}) handed for ${action} is still out` : `${outNow.length} workers handed for ${action} are still out: ${outNow.map(o => `${o.id} (${o.unit})`).join(', ')}`}. Look at ${outNow.length === 1 ? 'it' : 'them'}: govkit next ${t.name}; or stop ${outNow.length === 1 ? 'it' : 'each'}: ${outNow.map(o => `govkit hand stop ${o.id} --why "<reason>"`).join('; ')}. The routes blocked, findings and withdrawn stop ${outNow.length === 1 ? 'it' : 'them'} themselves.`);
   if (action === 'planning' && name === PLAN_APPROVED) return planApprovedRun(ctx, opts, {t, stage, branch, doc});
   if (action === 'planning' && name === DONE_IN_PLACE) return doneInPlace(ctx, opts, {t, stage});
   // The plan is drafted in the drafts folder and checked there; the change is opened only on the owner's yes (`govkit open --approved`).

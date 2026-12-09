@@ -104,17 +104,18 @@ planner
    - Produces: `research` › question
 6. delegate `conduct-research` · Have each question answered by a research
    worker, and work from its report: `govkit hand <name> --unit research`.
-   Before the report, this session reads only what the request and the
+   Questions that do not depend on each other may go to several workers at
+   once, each with its own `--questions`. Before the report, this session reads only what the request and the
    records name, and no more files than the number the start printed under
    "Profile". Two exceptions, each answered here in one short note with no
    question entry: a question that only this session can judge, where the
    note says why; and reading within the limit that is cheaper than a
    hand-over. The command does not wait for the worker: tell the owner the
    worker's name and the expected time it printed, never an estimate of
-   your own, and end the turn. The report comes back by itself. Notes, "A
-   worker that is out", says what to do when the host tells you the worker
-   has ended or wakes you to check it, how a worker that is still running
-   is judged, and what holds while a question to the owner is open.
+   your own, and end the turn. Notes, "A worker that is out", says what to
+   do when the host tells you the worker has ended or wakes you to check
+   it, how a worker that is still running is judged, and what holds while a
+   question to the owner is open.
    - When: beyond
    - Invokes: worker
    - Passes: the questions, each with its decision, budget and stop condition

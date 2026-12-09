@@ -245,7 +245,18 @@ none ("Handing planning on", below).
   follow-up of the plan, for the capability the text names or else `new`, and
   listed in the output (`filed follow-up: <id> · offered · for <target>: <summary>`).
   A bullet is `- <summary> · why: … · seen: … · for: <capability>`; a missing part is tolerated.
-- One worker at a time for a target.
+- **One worker at a time for a target, except research.** Research
+  workers may be out side by side, each holding its own questions
+  (`--questions`); a question that a worker already holds is refused, and
+  the refusal names that worker. A hand-over with no `--questions` holds
+  every question. Research only reads, and each report is its own entry, so
+  two workers cannot spoil each other's work; the planner decides which
+  questions do not depend on each other. Tasks and reviews stay one at a
+  time, and none runs beside research: task workers write in the change's
+  one working folder, and a change has one place for the review of its
+  current state. The check of what is out and the writing of the new
+  hand-over's record are made under a lock of the change, held for that
+  moment only, so two hand-overs at the same moment cannot both pass.
 - A start that may have happened is never denied. When Paseo does not
   answer, the hand is kept in the state `unknown` and blocks another hand
   until it is settled; the session can be found in Paseo by its
@@ -317,7 +328,9 @@ how long the card is). It prints nothing when no worker is out.
   planner may be writing them.
 - **Twice changes nothing.** The take-in runs under a lock of the
   hand-over, so the notice and a check, or two checks at one moment, file
-  once.
+  once. Two research workers that end together are two hand-overs: each
+  result is put into the draft under a lock of the drafts, so the second
+  is added to what the first wrote and both reports are kept whole.
 - **A session cannot move on past a worker.** A route is refused while a
   worker handed for its action is out, because the route would remove the
   drafts the result is filed into. `blocked`, `findings` and `withdrawn`
@@ -333,8 +346,11 @@ it when the session is closed (research entry 39).
 
 - **One timer, with a name.** A hand-over has one timer, named for what
   the owner sees in the host: `check · <kind of work> · <change>`, for
-  example `check · tasks · one-readable-timer`. Its record holds the one id,
-  the first check and the time its checks end. It has no limit on its runs.
+  example `check · tasks · one-readable-timer`. A research worker's timer
+  gives its questions with the kind of work, `check · research 1,2 ·
+  <change>`, so that the timers of workers out side by side are told apart.
+  Its record holds the one id, the first check and the time its checks end.
+  It has no limit on its runs.
 - **When.** First at twice the expected time, then every ten minutes while
   they fall in that hour (Paseo takes a list of minutes and no start time,
   so the hour, day and month are part of the line). The timer expires ten
@@ -348,6 +364,9 @@ it when the session is closed (research entry 39).
   finds the worker still running moves the same timer to ten minutes on and
   every ten minutes after, to the end of its hour and no later than its
   expiry (`heartbeat update`, in place: same id, same name, same expiry).
+  A timed check looks at every worker of the change, but moves only the
+  timers that have come due: a worker whose own first check is still ahead
+  keeps its timer, since the firing was another worker's.
   A move is also made by `govkit hand again`. Where the timer cannot be
   moved (it has ended, it belongs to a session that has closed, or the new
   time lies at or past its expiry) it is removed and one new timer is set.
@@ -860,9 +879,15 @@ first, for every change.
 ## Not carried
 
 - Holding, labelling and verifying sessions; packets between
-  sessions (`return`, `send`, `wait`, `branch`); the per-target lock.
-- Several workers out for one change at the same time, and tasks started by
-  a route.
+  sessions (`return`, `send`, `wait`, `branch`); the per-target lock, which
+  a planner session held on a target for as long as it worked. The locks
+  of a hand-over are not that lock: each is held for the moment of one
+  command.
+- Several task or review workers out for one change at the same time, and
+  tasks started by a route. Research workers may be out side by side, each
+  holding its own questions ("`govkit hand`", "One worker at a time for a
+  target, except research"): tasks share the change's one working folder,
+  and a change has one place for the review of its current state.
 - Starting a whole action in a fresh session by command, except the
   planner of a change ("The planner of a change") and planning handed on
   ("Handing planning on"). Every action can be started in any session,

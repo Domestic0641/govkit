@@ -490,6 +490,11 @@ test('route refused while a worker handed for its action is out; blocked, findin
   assert.equal(handJson(wt, t.id).state, 'running');
   const before = git(wt, 'rev-parse', 'HEAD').trim();
   assert.throws(() => route(c, {action: 'execute', ...P, route: 'delivered'}), e => /^worker-out \(stop\): delivered is refused: the worker tasks-\S+ \(tasks\) handed for execute is still out/.test(e.message));
+  // A second worker out for the same action: the refusal names both.
+  const copy = join(wt, '.govkit', 'hand', 'tasks-20261209000000');
+  mkdirSync(copy); writeFileSync(join(copy, 'hand.json'), JSON.stringify({...handJson(wt, t.id), id: 'tasks-20261209000000'}));
+  assert.throws(() => route(c, {action: 'execute', ...P, route: 'delivered'}), e => e.message.includes(t.id) && e.message.includes('tasks-20261209000000') && /2 workers handed for execute are still out/.test(e.message));
+  rmSync(copy, {recursive: true});
   assert.equal(git(wt, 'rev-parse', 'HEAD').trim(), before, 'nothing was committed');
   assert.ok(existsSync(join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md')), 'the draft is still there');
   fillFile(join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md'), {open: true});

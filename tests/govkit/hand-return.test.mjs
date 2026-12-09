@@ -3,14 +3,15 @@
 // and a stub of the local service in the OS temp folder; the real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, readFileSync} from 'node:fs';
+import {writeFileSync, readFileSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {spawnSync} from 'node:child_process';
-import {hand, handWait, handStop, handAgain, handCheck, status, expectedMinutes, STARTING_MINUTES} from '../../govkit/bin/lib/hand.mjs';
+import {spawnSync, spawn} from 'node:child_process';
+import {hand, handWait, handStop, handAgain, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {usageTrailers} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
 import {git, KIT} from './fixtures.mjs';
+import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {fake, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused} from './hand-shared.mjs';
 
 after(cleanup);
@@ -37,16 +38,16 @@ test('a hand-over returns at once: the worker has the notice, one timer named fo
     const firstMinute = t => cronAt(new Date(Math.ceil((t + 20 * 60_000) / 60_000) * 60_000), zone).split(' ')[0];
     assert.ok([before, after].some(t => hb[0][hb[0].indexOf('--cron') + 1].split(' ')[0].split(',')[0] === firstMinute(t)), `the first check is at twice the expected time: ${hb[0].join(' ')}`);
     assert.ok(!hb[0].includes('--max-runs'), 'no limit on its runs'); assert.match(hb[0][hb[0].indexOf('--expires-in') + 1], /^\d+m$/); assert.match(hb[0][2], /govkit next p1 --timed/);
-    assert.equal(hb[0][hb[0].indexOf('--name') + 1], 'check · research · p1');
+    assert.equal(hb[0][hb[0].indexOf('--name') + 1], 'check · research 1 · p1');
     const h = handJson(repo, r.id);
     assert.equal(h.session, 'me'); assert.equal(h.notice, true);
     assert.deepEqual(h.expected, {minutes: STARTING_MINUTES.research, source: 'starting figure', n: 0});
     assert.deepEqual(h.wakeups.ids, ['hb1']); assert.equal(h.wakeups.timeZone, zone); assert.ok(Date.parse(h.wakeups.first) >= before + 19 * 60_000); assert.ok(Date.parse(h.wakeups.expires) >= Date.parse(h.wakeups.times.at(-1)) + 9 * 60_000);
     // What the session is told.
-    assert.match(r.output, /^worker: research · p1$/m);
+    assert.match(r.output, /^worker: research 1 · p1$/m);
     assert.match(r.output, /^expected: 10 minutes \(the starting figure for research; none recorded, five are needed to measure it\)$/m);
     assert.match(r.output, /^notice: set; session me is told within seconds/m);
-    assert.match(r.output, new RegExp(`^first check: \\d\\d:\\d\\d ${zone} \\(twice the expected time\\), then every 10 minutes; the one timer: check · research · p1 \\(hb1\\)`, 'm'));
+    assert.match(r.output, new RegExp(`^first check: \\d\\d:\\d\\d ${zone} \\(twice the expected time\\), then every 10 minutes; the one timer: check · research 1 · p1 \\(hb1\\)`, 'm'));
     assert.match(r.output, /end this turn now\. Do not run govkit hand wait: the host tells this session when the worker ends/);
     assert.ok(!/Then: govkit hand wait/.test(r.output) && !/run: govkit hand wait/.test(r.output), 'no wait command: the session does not wait');
   });
@@ -197,11 +198,11 @@ test('moving the next check moves the one timer in place, to the new time and ev
     assert.ok([before, after].some(t => up[0][up[0].indexOf('--cron') + 1].split(' ')[0].split(',')[0] === at(t + 25 * 60_000)), 'the first is 25 minutes from now');
     const h = handJson(repo, id);
     assert.deepEqual(h.wakeups.ids, ['hb1']); assert.ok(Date.parse(h.wakeups.first) >= before + 24 * 60_000); assert.ok(h.wakeups.times.length >= 1);
-    assert.match(r.output, /next check at \d\d:\d\d .* \(in 25 minutes\), then every 10 minutes; the one timer: check · research · p1 \(hb1\)/);
+    assert.match(r.output, /next check at \d\d:\d\d .* \(in 25 minutes\), then every 10 minutes; the one timer: check · research 1 · p1 \(hb1\)/);
     // A timer past its expiry is removed and one new timer is set, under the same name.
     rec(repo, id, {wakeups: {...h.wakeups, expires: minutesAgo(1)}});
     handAgain(x, {id, minutes: 25});
-    assert.equal(named(calls, 'schedule', 'delete').length, 1); assert.equal(heartbeats(calls).length, 2); assert.equal(heartbeats(calls)[1][heartbeats(calls)[1].indexOf('--name') + 1], 'check · research · p1');
+    assert.equal(named(calls, 'schedule', 'delete').length, 1); assert.equal(heartbeats(calls).length, 2); assert.equal(heartbeats(calls)[1][heartbeats(calls)[1].indexOf('--name') + 1], 'check · research 1 · p1');
     refused('bad-minutes', () => handAgain(x, {id, minutes: 0}), /--minutes/);
     handStop(x, {id});
     refused('not-out', () => handAgain(x, {id, minutes: 5}), /not out/);
@@ -448,5 +449,53 @@ test('a removal of the old timer that fails leaves the old id in the record and 
     assert.equal(heartbeats(calls).length, made, 'no second timer');
     const h = handJson(repo, id);
     assert.deepEqual(h.wakeups.ids, ['a', 'b'], 'the old ids stay in the record'); assert.match(h.wakeupWhy, /could not be removed/);
+  });
+});
+
+// ---- research workers side by side (parallel-research-workers)
+const askedThree = repo => writeFileSync(join(drafts(repo), 'research.question.md'), [1, 2, 3].map(n => question(n, `Q${n}`).replace(/\n$/, '')).join(SEP) + '\n');
+const reportOf = repo => readFileSync(join(drafts(repo), 'research.report.md'), 'utf8');
+
+test('results taken in together: two research results of one change are both whole in the draft; a held drafts lock makes a take-in wait and then append', () => {
+  inRepo(repo => {
+    begin(repo); askedThree(repo);
+    const {l, set} = fake({...HOST, inspect: {out: RUNNING}}), x = () => ctx(repo, {launcher: l});
+    const ids = ['1', '2', '3'].map(q => hand(x(), {name: 'p1', unit: 'research', questions: q}).id);
+    set({...HOST, inspect: {out: IDLE}});
+    ids.slice(0, 2).forEach((id, i) => writeResult(repo, id, {summary: `RESULT-${i + 1}`, outcome: 'answered'}));
+    // Taken in by two commands one after the other from the same state, as two take-ins at once reach it: neither entry is lost.
+    assert.equal(handWait(x(), {id: ids[0]}).state, 'returned'); assert.equal(handWait(x(), {id: ids[1]}).state, 'returned');
+    const two = parseLedger(reportOf(repo)).entries;
+    assert.equal(two.length, 2); assert.ok(/summary: RESULT-1/.test(two[0].raw) && /summary: RESULT-2/.test(two[1].raw), 'both entries whole, in the order taken');
+    // The drafts lock held by a live process: the take-in waits for it, then appends to what is there.
+    writeResult(repo, ids[2], {summary: 'RESULT-3', outcome: 'answered'});
+    const lock = draftsLockPath(drafts(repo)), child = spawn(process.execPath, ['-e', `setTimeout(() => require('fs').rmSync(${JSON.stringify(lock)}, {force: true}), 600)`], {stdio: 'ignore'});
+    writeFileSync(lock, `${child.pid} ${new Date().toISOString()}\n`);
+    try {
+      const t0 = Date.now(), r = handWait(x(), {id: ids[2]});
+      assert.ok(Date.now() - t0 >= 400, 'it waited for the lock'); assert.equal(r.state, 'returned');
+      assert.equal(existsSync(lock), false, 'and released it');
+    } finally { child.kill(); }
+    const three = parseLedger(reportOf(repo)).entries;
+    assert.equal(three.length, 3); assert.ok(/summary: RESULT-1/.test(three[0].raw) && /summary: RESULT-2/.test(three[1].raw) && /summary: RESULT-3/.test(three[2].raw), 'appended, not overwritten');
+    assert.equal(JSON.parse(readFileSync(join(repo, '.govkit', 'hand', ids[0], 'hand.json'), 'utf8')).taking, undefined);
+  });
+});
+
+test('timers told apart: each research worker\'s timer and session carry its questions, and a timed check moves only the timer of a worker whose own first check has come', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    begin(repo); askedThree(repo);
+    const env = {...ME, ...svc.env}, {l, calls} = fake({...HOST, inspect: {out: RUNNING}}), x = ctx(repo, {launcher: l, env});
+    const a = hand(x, {name: 'p1', unit: 'research', questions: '1,2'}).id, b = hand(x, {name: 'p1', unit: 'research', questions: '3'}).id;
+    assert.deepEqual(heartbeats(calls).map(c => c[c.indexOf('--name') + 1]), ['check · research 1,2 · p1', 'check · research 3 · p1']);
+    assert.ok(svc.requests().some(r => /research 1,2 · p1/.test(r.body)) && svc.requests().some(r => /research 3 · p1/.test(r.body)), 'the sessions are titled by their questions');
+    // The first worker's first check has come, the second's has not.
+    rec(repo, a, {started: minutesAgo(12), firstCheck: minutesAgo(1), wakeups: {...handJson(repo, a).wakeups, times: [new Date(Date.now() + 5 * 60_000).toISOString()], expires: new Date(Date.now() + 3 * 3_600_000).toISOString()}});
+    const before = readFileSync(join(repo, '.govkit', 'hand', b, 'hand.json'), 'utf8'), movedFrom = handJson(repo, a).wakeups.times;
+    handCheck(x, {name: 'p1', timed: true});
+    const up = named(calls, 'heartbeat', 'update');
+    assert.equal(up.length, 1, 'one timer moved: the due worker\'s'); assert.notDeepEqual(handJson(repo, a).wakeups.times, movedFrom, 'the due worker\'s own record moved');
+    assert.equal(readFileSync(join(repo, '.govkit', 'hand', b, 'hand.json'), 'utf8'), before, 'the other worker\'s record is as it was');
   });
 });

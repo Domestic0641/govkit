@@ -5,10 +5,10 @@ import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
-import {hand, handWait, status, plannerHolds, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
@@ -41,7 +41,7 @@ test('B packet research: the questions picked, only the report template, the ske
   assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
   assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);
   const run = calls().find(c => c[0] === 'run');
-  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'research · p1']);
+  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'research 2 · p1']);
   assert.ok(!run.includes('--workspace') && !run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
   assert.ok(run.includes('claude-bridge/claude-sonnet-5-5'));
   assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing\./);
@@ -738,4 +738,86 @@ test('planner: every command that writes for the change is refused from the sess
   assert.doesNotMatch(run('third', 'hold', 'p1', '--owner', 'yes').stderr, /planner-holds/, 'a third session');
   set({...DETACH, inspect: {out: {Status: 'closed'}}});
   assert.doesNotMatch(run('me', 'hold', 'p1', '--owner', 'yes').stderr, /planner-holds/, 'once the planner is closed');
+}));
+
+// ---- research workers side by side (parallel-research-workers)
+const threeQuestions = dir => writeFileSync(join(dir, 'research.question.md'), [1, 2, 3].map(n => question(n, `Q${n}`).replace(/\n$/, '')).join(SEP) + '\n');
+const runsOf = calls => calls().filter(c => c[0] === 'run').length;
+// A hand-over record planted as one that is out, for the pairs of units that cannot be reached with real hand-overs from one started action.
+const plant = (repo, id, unit, extra = {}) => {
+  const folder = join(repo, '.govkit', 'hand', id); mkdirSync(folder, {recursive: true});
+  writeFileSync(join(folder, 'hand.json'), JSON.stringify({id, unit, action: unit === 'research' ? 'planning' : 'execute', target: 'plan p1', plan: 'p1', state: 'running', ref: 'a9', started: new Date().toISOString(), ...extra}));
+};
+// A process that removes `lock` after `ms`, and is the lock's live holder until then.
+const heldFor = (lock, ms) => {
+  const child = spawn(process.execPath, ['-e', `setTimeout(() => require('fs').rmSync(${JSON.stringify(lock)}, {force: true}), ${ms})`], {stdio: 'ignore'});
+  writeFileSync(lock, `${child.pid} ${new Date().toISOString()}\n`);
+  return child;
+};
+
+test('side by side: a second research worker on other questions starts; a held question is refused naming its worker, and nothing starts', () => inRepo(repo => {
+  const dir = begin(repo); threeQuestions(dir);
+  const {l, calls} = fake({inspect: {out: {Status: 'running'}}}), x = () => ctx(repo, {launcher: l});
+  const one = hand(x(), {...P, unit: 'research', questions: '1,2'});
+  const two = hand(x(), {...P, unit: 'research', questions: '3'});
+  assert.notEqual(one.id, two.id);
+  assert.equal(handJson(repo, one.id).state, 'running'); assert.equal(handJson(repo, two.id).state, 'running');
+  assert.deepEqual(handJson(repo, two.id).numbers, [3]);
+  assert.equal(runsOf(calls), 2);
+  const folders = readdirSync(join(repo, '.govkit', 'hand')).length;
+  refused('worker-out', () => hand(x(), {...P, unit: 'research', questions: '2,3'}), new RegExp(`worker (${one.id}|${two.id}) \\(research, questions? (1,2|3)\\)`));
+  refused('worker-out', () => hand(x(), {...P, unit: 'research', questions: '1'}), new RegExp(`worker ${one.id} \\(research, questions 1,2\\) .*is still out`));
+  refused('worker-out', () => hand(x(), {...P, unit: 'research'}), /research, questions? /);
+  assert.equal(runsOf(calls), 2, 'nothing started'); assert.equal(readdirSync(join(repo, '.govkit', 'hand')).length, folders, 'and nothing written');
+}));
+
+test('side by side: a question whose result is waiting, or whose start is uncertain, is still held; one whose worker ended with no result is not', () => inRepo(repo => {
+  const dir = begin(repo); threeQuestions(dir);
+  const {l, set} = fake({inspect: {out: {Status: 'running'}}}), x = () => ctx(repo, {launcher: l});
+  const one = hand(x(), {...P, unit: 'research', questions: '1'});
+  hand(x(), {...P, unit: 'research', questions: '2'});
+  set({inspect: {out: {Status: 'idle'}}});
+  writeResult(repo, one.id, {summary: 'WAITING'});
+  refused('worker-out', () => hand(x(), {...P, unit: 'research', questions: '1'}), /result is waiting: run govkit next p1 first/);
+  set({inspect: {err: 'daemon down', code: 1}});
+  refused('worker-out', () => hand(x(), {...P, unit: 'research', questions: '2'}), /unknown \(daemon down\)/);
+  rmSync(join(repo, '.govkit', 'hand', one.id, 'result.md'));
+  set({inspect: {out: {Status: 'idle'}}});
+  const again = hand(x(), {...P, unit: 'research', questions: '1'});
+  assert.equal(handJson(repo, one.id).state, 'failed'); assert.equal(handJson(repo, again.id).state, 'running');
+}));
+
+test('side by side: a task or a review is refused beside research, and research beside a task; nothing starts', () => inRepo(repo => {
+  // Research beside a task, at the stage research is handed from.
+  const dir = begin(repo); threeQuestions(dir);
+  plant(repo, 'tasks-20261209000000', 'tasks', {numbers: [1]});
+  const f = fake({inspect: {out: {Status: 'running'}}});
+  refused('worker-out', () => hand(ctx(repo, {launcher: f.l}), {...P, unit: 'research', questions: '1'}), /worker tasks-20261209000000 \(tasks\)/);
+  assert.equal(runsOf(f.calls), 0);
+}));
+
+test('side by side: a task or a review is refused beside a research worker out for the change', () => inRepo(repo => {
+  const wt = planned(repo);
+  plant(wt, 'research-20261209000000', 'research', {numbers: [1]});
+  const {l, calls} = fake({inspect: {out: {Status: 'running'}}});
+  start(ctx(wt), {action: 'plan-review', ...P});
+  refused('worker-out', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), /worker research-20261209000000 \(research, question 1\)/);
+  rmSync(join(wt, '.govkit', 'hand', 'research-20261209000000'), {recursive: true});
+  fill(join(drafts(wt), 'plan-ledger.plan-review.md')); route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
+  start(ctx(wt), {action: 'execute', ...P});
+  plant(wt, 'research-20261209000000', 'research', {numbers: [1]});
+  refused('worker-out', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /worker research-20261209000000 \(research, question 1\)/);
+  assert.equal(runsOf(calls), 0);
+}));
+
+test('side by side: a second hand-over waits on the change lock held by another process, and then starts', () => inRepo(repo => {
+  const dir = begin(repo); threeQuestions(dir);
+  const {l, calls} = fake({inspect: {out: {Status: 'running'}}}), lock = changeLockPath(repo, 'p1');
+  const child = heldFor(lock, 600);
+  try {
+    const t0 = Date.now(), r = hand(ctx(repo, {launcher: l}), {...P, unit: 'research', questions: '1'});
+    assert.ok(Date.now() - t0 >= 400, 'it waited for the lock');
+    assert.equal(handJson(repo, r.id).state, 'running'); assert.equal(runsOf(calls), 1);
+    assert.equal(existsSync(lock), false, 'and released it');
+  } finally { child.kill(); }
 }));
