@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: general-hand-over
 - project: none
-- status: open
-- note: open: Yes and keep the follow ups
+- status: taken
+- note: taken: kit-suite-within-budget (the owner said: Yes and keep the follow ups)
