@@ -928,3 +928,16 @@ test('the mark of work done in place: taking it off is refused while the change\
   rmSync(join(wt, 'NOTES.md'));
   assert.match(off().output, /taken off plan p1: the work now goes to a planner/);
 }));
+test('the mark of work done in place survives a new start of planning after the first look, and after the yes the next step named is its closing route', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
+  level(c, {name: 'p1', words: ['in-place', 'the read-me shows the line']});
+  start(c, {action: 'planning', name: 'p1'});
+  assert.deepEqual(markedStart(repo), {check: 'the read-me shows the line'});
+  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, edit it'});
+  const said = next(c, {name: 'p1'}).output;
+  assert.match(said, /It is done in place: the session that took it makes the edit in [^\n]+, then closes it: govkit route planning p1 "done in place"\./);
+}));

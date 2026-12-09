@@ -429,7 +429,9 @@ function finish(ctx, t, info) {
   const costed = (() => { try { return planCostLine({...ctx, repo: primary}, t); } catch (e) { return `cost so far: unknown (${firstLine(e)})`; } })();
   // The calling session is renamed `done · <change>` while its folder is still there to name it from; it is not closed.
   // Only the change's planner is renamed: the session runs in the change's folder, or the planner's hand-over names it. A main session that completed simple work keeps its name.
+  // Work done in place has no planner: the session that made the edit is a main session, though it closes the work from the change's folder, and keeps its name.
   const own = (() => {
+    if (info.inPlace) return null;
     try {
       const id = ownSession(ctx.launcher, ctx.env)?.id ?? null;
       return id && isPlannerOf(repo, t, id) ? id : null;

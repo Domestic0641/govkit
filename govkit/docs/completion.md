@@ -87,8 +87,10 @@ follow-ups.
 - **On acceptance the planner is renamed `done · <change>`**, and only the
   planner: the session that runs the route in the change's folder, or the
   one the planning hand-over names. The planner of simple work is renamed
-  like any other. A withdrawal renames nothing. On a host without session
-  names nothing is named.
+  like any other. Work done in place has no planner: the session that
+  made the edit and closed it keeps its name, though it ran the route in
+  the change's folder. A withdrawal renames nothing. On a host without
+  session names nothing is named.
 - **Later commands run from the main folder.** A command that names a
   change runs in that change's checkout wherever it is typed, and after
   the end the main folder is the only checkout. The route's last lines say

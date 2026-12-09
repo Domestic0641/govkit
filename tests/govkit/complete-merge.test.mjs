@@ -18,6 +18,7 @@ import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {PLAN} from './fixtures.mjs';
+import {fake} from './hand-shared.mjs';
 import {commitOnMain, reviewed, state, throwsWith, hv, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
@@ -536,4 +537,17 @@ test('done in place: the mark taken off after the yes sends the work on as simpl
   assert.match(out, /taken off plan p1: the work now goes to a planner/);
   assert.match(out, /\nplanner: not started \([^)]*\); this session carries on as the planner of simple work: cd [^\n]+, then govkit start planning p1\n/);
   refused('not-in-place', () => closeInPlace(wt), 'retry-safe');
+}));
+
+test('done in place: the session that closes it keeps its name, though it runs the route in the change\'s folder', () => inRepo(repo => {
+  const {wt} = inPlaceYes(repo);
+  writeFileSync(join(wt, 'README.md'), 'hello\nEDITED\n');
+  const {l, calls} = fake({'agent update': {out: {}}, inspect: {out: {Name: 'main · readme'}}});
+  const was = process.cwd();
+  process.chdir(wt);   // the session closes the work from the change's folder, as the yes tells it to
+  let out;
+  try { out = closeInPlace(wt, {launcher: l, env: {PASEO_AGENT_ID: 'me1'}}).output; } finally { process.chdir(was); }
+  assert.match(out, /^merged: [0-9a-f]+ into main/);
+  assert.ok(!/^session: renamed/m.test(out), out);
+  assert.deepEqual(calls().filter(x => x[0] === 'agent' && x[1] === 'update'), []);
 }));

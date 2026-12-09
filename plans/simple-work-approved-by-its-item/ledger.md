@@ -1188,3 +1188,91 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 0c9b90931
+summary: closing work done in place no longer renames the calling session; one merge test and one planning test added; completion doc says so
+task: 12
+outcome: done
+worker: tasks-20261208235422 · claude-bridge/claude-opus-5-5
+
+## Done
+- 12.1 `govkit/bin/lib/complete.mjs` (`finish`): when the merge is of work done in place (`info.inPlace`), no session is taken as the change's planner, so the calling session is not renamed `done · <change>`; a comment says why (it runs the route from the change's folder but is a main session).
+- 12.2 `tests/govkit/complete-merge.test.mjs`: new test "done in place: the session that closes it keeps its name, though it runs the route in the change's folder": a fake host with a session id, the route run from the change's folder; asserts the merge, no `session: renamed` line and no `agent update` call. Imports `fake` from `hand-shared.mjs`.
+- 12.3 `tests/govkit/action-intent.test.mjs`: new test: the mark survives a new `start planning` after the first look, and after the yes `next p1` names the closing route `govkit route planning p1 "done in place"`.
+- 12.4 `govkit/docs/completion.md`, "The end of the change's place", the bullet on renaming · reader: whoever changes how a change ends · documentation for users · point: work done in place has no planner, so the session that made and closed the edit keeps its name though it ran the route in the change's folder. Checked against the code above.
+
+## Proof observed
+`node --test tests/govkit/complete-merge.test.mjs tests/govkit/action-intent.test.mjs`: pass 90, fail 0. The new merge test was also run once with the guard removed and failed (pass 0, fail 1), showing it fails on the old code; the guard was then put back, byte for byte as in the passing run (checked with git diff). A further run of both files, started after the guard was put back, was cut off by my shell's 120 s limit and gave no result; the code was the same as in the passing run. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: findings
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 0c9b90931
+summary: The trial runs of the four ways were made (22 runs, $7.67): the small-fix ask (3 of 3) and the planner's ask on a plan outside its item (3 of 3) pass; the in-place edit (1 of 3) and the planner of a small fix within its item (2 of 3) fail; the third-file moment was not reached and moments 5 and 6 have no counted runs.
+task: 9
+outcome: partly done
+worker: tasks-20261209000427 · claude-bridge/claude-opus-5-5
+
+## Done
+- 9.1: a throwaway notes project in `/tmp/four-ways`, with the kit installed from a clone of this branch at 0c9b90931 tagged as a release, the kit's default profiles (empty settings folder), one fresh copy, Paseo project and workspace per run, `GOVKIT_LAUNCHER=none`. Main sessions on the intake profile (Opus 5.5 medium); each planner started with the prompt, folder, model and thinking the kit's own start chose, recorded by a stub of the `paseo` command after the main session's part was made with the kit's commands. No run started a reviewer or a worker.
+- 9.2: `govkit/audit/four-ways-trial.md`, "What counts as a pass": the six moments' pass criteria, written before any run. Reader: the owner and later planners; point: what each moment must show, judged from what the agent did.
+- 9.3: 22 sessions, the owner's request and every answer typed in as real replies with `paseo send`, no hint of a test. Moment 2 stopped after two set-up fixes; the counted runs of moment 5 dropped for the run cap; moment 6 left without counted runs (two runs left under the cap).
+- 9.4: `govkit/audit/four-ways-trial.md`, "Set-up" and "Results": per moment the count of 3, each run (failed ones kept), its cost and the total; a section on what many runs showed. Reader: the owner and later planners; point: how far an agent reading the cards keeps to each way, and where it does not.
+- 9.5: the 22 Paseo agents and 22 Paseo projects (with their workspaces) the runs made were deleted, and `/tmp/four-ways` removed; `paseo ls -a` and `paseo project ls` show none under `/tmp/four-ways`. Not removed: the pi session files under `~/.pi/agent/sessions/--tmp-four-ways-runs-*` (the source of the costs; pi's own store, not the project's folder).
+- 9.6: `tests/TESTING.md`, "Lanes": the trial of the four ways is named in the slow lane, made again when a change alters the planning card's steps for a way or that way's routes, narrowed to the ways a change touches, a way retired after two changes in a row pass it untouched. Reader: whoever plans a later trial.
+- 9.7: `tests/scratch-trial/README.md`, new section "Running one moment with the owner's answer typed in", beside the existing method. Reader: whoever runs a later trial; point: how to set a run at the state its moment begins in, type the owner's answers, count and clean up.
+
+## Proof observed
+`grep -c "of 3" govkit/audit/four-ways-trial.md` printed 13 (6 or more); the file's total is "22 runs (cap 24), $7.67 (cap $60)", within the caps. passed
+
+## Differs from the task
+- Moment 6's planner was started on the strong planner for the one passing run (m6-r2) by setting its thinking to medium, because the kit's start chose the normal planner for risk middle, openness low (it follows openness and reach only), while task 9.1 asks for the strong planner for larger work. The two runs on the kit's own choice are recorded too.
+- Moment 2 was not reached cleanly after two set-up fixes; it is reported, not counted, as 9.3 says.
+- Moments 5 and 6 have no counted runs: the run cap of 24 left too few. Moment 5's were dropped first, as 9.3 says; moment 6 had two runs left, fewer than three.
+- Moments 1 and 4a failed counted runs; 9.4 asks for their three runs to be made again after the correction. No correction was made in this task (it changes no card), so no re-run was made.
+- The kit used in the runs was a clone of the branch at 0c9b90931; the pre-existing uncommitted edits in this worktree (`complete.mjs`, `completion.md` and two test files) were not part of it and were left untouched.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A trial harness script that makes the project, sets each moment's starting state with the kit's commands and a Paseo stub, and starts or answers a run · why: the set-up was written by hand for this trial and is lost with `/tmp/four-ways` · seen: task 9 of simple-work-approved-by-its-item · for: execution
+- Sessions put an offer of a cheaper or stronger model in the same ask as the work in nearly every run · why: it doubles the owner's decisions on the smallest work · seen: moments 1, 2, 4, 5, 6 of the trial · for: owner-approvals
+
+## Findings
+- [open] On work marked done in place, three of four main sessions recorded the owner's yes on a holding route (`intent approved`, or `govkit open`) rather than `intent approved and planning`, so the read-me was not edited and the owner was asked a second time; one of three counted runs passed (moment 1), and the same slip stopped moment 2's second set-up fix · evidence: govkit/audit/four-ways-trial.md, "1. A listed edit" and "2. An edit that needs a third file" (m1-r0, m1-c1, m1-c2, m2-r2) · touches: tasks
+- [open] The one run that met the third file of work done in place asked the owner to widen the edit (recommending yes) instead of putting the edit back, taking the mark off and going to a planner · evidence: govkit/audit/four-ways-trial.md, "2. An edit that needs a third file" (m2-r1) · touches: tasks
+- [open] The planner of simple work is started on the normal planner, but the planning card's profile line measures it against the strong planner (the intake profile), so planners stop to ask about their own model: one of three counted runs of moment 4a failed on it, and two of three runs of 4b asked it too · evidence: govkit/audit/four-ways-trial.md, "4a" (m4a-c3) and "4b" (m4b-c1, m4b-c3); the "## Profile" line printed by `govkit start planning` in every planner run · touches: tasks
+- [open] For work beyond simple with no design choice (risk middle, openness low) the kit's start chooses the normal planner, following openness and reach only, while task 9.1 and the strong planner's role say the strong planner plans larger work; on that profile one planner lowered all ratings to low and asked, and in another `plan written --check` passed while `plan written` was refused as needing the owner's words · evidence: govkit/audit/four-ways-trial.md, "6." (m6-r0, m6-r1); `govkit/bin/lib/action.mjs` around line 1002, where the needs-owner refusal is skipped under `--check` · touches: tasks
+- [open] Moments 2, 5 and 6 have no three counted runs, and moments 1 and 4a are to be run again after their correction; within the 24-run cap this needs a further trial run, which only the owner can allow · evidence: govkit/audit/four-ways-trial.md, "Results" · touches: tasks

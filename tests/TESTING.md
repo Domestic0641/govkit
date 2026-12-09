@@ -22,6 +22,12 @@ the run.
   (`tests/scratch-trial/README.md`), started by the planning session with
   the owner's yes, before a release that changes cards, records or routes.
   A slow-lane failure is filed as a follow-up and blocks no change.
+  The trial of the four ways (`govkit/audit/four-ways-trial.md`) is in the
+  slow lane too: real sessions at the six moments where a way can go wrong.
+  It is made again when a change alters the planning card's steps for a
+  way or the routes of that way, and then only for the ways the change
+  touches. A way is retired from it once two changes in a row pass it
+  without touching it.
 - **Once per change.** The everyday run is made once, by the delivery
   check, on the change merged with `main`. Acceptance and the merge reuse
   that result; it runs once more at the merge only when `main` has moved
