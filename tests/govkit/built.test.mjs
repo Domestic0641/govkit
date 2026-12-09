@@ -1,0 +1,80 @@
+// The helper that copies a built starting state into a case (fixtures.mjs, `built`): a copy is the state a fresh build gives, at the case's own path,
+// and the cached original is never touched by a case and never outlives the process.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readdirSync, readFileSync, existsSync, lstatSync, mkdirSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {inRepo, git, built, builtFolders} from './fixtures.mjs';
+import {begin, buildBegin} from './hand-shared.mjs';
+
+// Every file outside .git/objects, as a sorted list of paths relative to `dir`.
+const files = (dir, rel = '') => readdirSync(join(dir, rel)).flatMap(n => {
+  const r = rel ? `${rel}/${n}` : n;
+  return r === '.git/objects' ? [] : lstatSync(join(dir, r)).isDirectory() ? files(dir, r) : [r];
+}).sort();
+const shape = dir => ({
+  files: files(dir),
+  branches: git(dir, 'branch', '--format=%(refname:short)').split('\n').sort(),
+  worktrees: git(dir, 'worktree', 'list', '--porcelain').split(dir).join('<repo>').split('\n').filter(l => !/^HEAD /.test(l)),
+});
+
+test('a copy of the begin state matches a fresh build, at the copy\'s own path', () => inRepo(fresh => inRepo(copy => {
+  const wantDir = buildBegin(fresh), gotDir = begin(copy);
+  assert.equal(gotDir, join(copy, '.govkit', 'drafts', 'plan-p1'), 'the returned path is the copy\'s');
+  assert.equal(wantDir, join(fresh, '.govkit', 'drafts', 'plan-p1'));
+  const original = builtFolders()[0];
+  assert.deepEqual(shape(copy), shape(fresh));
+  assert.equal(git(copy, 'worktree', 'list').includes(original), false);
+  // the drafts record the copy's path, and no file names the original
+  assert.ok(JSON.stringify(JSON.parse(readFileSync(join(gotDir, '.start.json'), 'utf8'))).includes(copy), 'the start record names the copy');
+  for (const f of files(copy)) if (!f.endsWith('.sample')) assert.ok(!readFileSync(join(copy, f)).includes(original), `${f} names the original`);
+  git(copy, 'fsck', '--no-dangling');
+})));
+
+test('a case that changes its copy leaves the original sound and clean; the next copy is as the first was', () => inRepo(a => inRepo(b => {
+  begin(a); const before = shape(a);
+  const [original] = builtFolders();
+  writeFileSync(join(a, 'README.md'), 'changed\n'); mkdirSync(join(a, 'new')); writeFileSync(join(a, 'new', 'x.txt'), 'x');
+  git(a, 'add', '-A'); git(a, 'commit', '-q', '-m', 'more');
+  git(a, 'branch', 'extra');
+  writeFileSync(join(a, '.govkit', 'drafts', 'plan-p1', '.start.json'), '{}');
+  assert.equal(git(original, 'status', '--porcelain').trim(), '', 'the original is clean');
+  git(original, 'fsck', '--no-dangling');
+  assert.equal(readFileSync(join(original, 'README.md'), 'utf8'), 'hello\n');
+  assert.equal(git(original, 'branch', '--list', 'extra').trim(), '');
+  begin(b);
+  assert.deepEqual(shape(b).files, before.files);
+  assert.equal(git(b, 'branch', '--list', 'extra').trim(), '', 'a change made in one copy is not in the next');
+  assert.notEqual(readFileSync(join(b, '.govkit', 'drafts', 'plan-p1', '.start.json'), 'utf8'), '{}');
+})));
+
+test('a function argument, a temporary path in an argument, or a repository that is not the state it was copied into builds fresh', () => inRepo(repo => {
+  const kept = builtFolders().length, calls = [], make = (r, ...args) => { calls.push(args); writeFileSync(join(r, `f${calls.length}.txt`), 'x'); return r; };
+  assert.equal(built(repo, make, () => 1), repo);
+  assert.equal(built(repo, make, repo), repo);
+  assert.equal(calls.length, 2, 'both built in place');
+  assert.equal(builtFolders().length, kept, 'nothing was cached');
+  // a repository a case changed after a copy is no longer the state that was cached: the next call builds in place
+  inRepo(other => {
+    built(other, function one(r) { writeFileSync(join(r, 'one.txt'), '1'); });
+    writeFileSync(join(other, 'by-hand.txt'), 'h');
+    const cached = builtFolders().length;
+    built(other, function two(r) { writeFileSync(join(r, 'two.txt'), '2'); });
+    assert.equal(builtFolders().length, cached, 'built in place, not cached');
+    assert.ok(existsSync(join(other, 'by-hand.txt')) && existsSync(join(other, 'two.txt')));
+  });
+}));
+
+test('a process that uses the helper leaves no cached original behind, when it ends or when it fails', () => {
+  const code = f => `import {inRepo, built, builtFolders} from ${JSON.stringify(new URL('./fixtures.mjs', import.meta.url).href)};
+import {writeFileSync} from 'node:fs'; import {join} from 'node:path';
+inRepo(repo => { built(repo, function make(r) { writeFileSync(join(r, 'a.txt'), 'a'); }); console.log(JSON.stringify(builtFolders())); ${f} });`;
+  for (const [how, tail] of [['ends', ''], ['fails', "throw new Error('a case failed');"]]) {
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', code(tail)], {encoding: 'utf8'});
+    const dirs = JSON.parse(r.stdout.trim().split('\n')[0]);
+    assert.equal(dirs.length, 1);
+    assert.equal(r.status === 0, how === 'ends');
+    assert.equal(existsSync(dirs[0]), false, `the original is gone when the process ${how}`);
+  }
+});

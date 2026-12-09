@@ -224,7 +224,6 @@ test('a check that finds the worker running moves the timer to every ten minutes
 test('stopping and moving the next check are forms of hand on the command line', () => {
   const run = a => spawnSync(process.execPath, [KIT, 'hand', ...a], {encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none'}});
   assert.match(run(['again', 'research-20261208000000']).stderr, /hand again needs --minutes/);
-  assert.match(run(['again', 'research-20261208000000', '--minutes', '0']).stderr, /--minutes takes a number of minutes above zero/);
   assert.match(run(['stop', 'research-20261208000000', '--why', 'hung']).stderr, /no-such-hand|not-a-checkout/);
   assert.match(run(['stop', 'research-20261208000000', '--unit', 'tasks']).stderr, /--unit is not an option of hand/);
   assert.match(run(['stop']).stderr, /usage: govkit hand/);

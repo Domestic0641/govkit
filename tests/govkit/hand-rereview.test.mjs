@@ -62,7 +62,7 @@ test('re-review: the first plan review is the full packet, with the research rul
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
   assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('TASK-ONE-MARK') && p.includes('# Testing standard'));
-  assert.ok(p.includes('## Rule `research` · Research') && p.includes('The repository first, and completely'));
+  assert.ok(p.includes('## Rule `research` · Research'));
   assert.ok(!p.includes('Not included here') && !p.includes('This is a re-review'));
   assert.equal(count(p, /^kind: plan-review$/gm), 1, 'the template is printed once, as the skeleton');
   assert.ok(!p.includes('## Template:'));

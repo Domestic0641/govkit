@@ -10,8 +10,8 @@ import {draft, items, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {status} from '../../govkit/bin/lib/hand.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {body, add, change, remove, planFor} from './flow.mjs';
-import {checked, firstLook, git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route, researchDraft, toMeaning} from './fixtures.mjs';
+import {body, add, change, remove, planFor, seededIntent} from './flow.mjs';
+import {checked, firstLook, git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route, researchDraft, toMeaning, built} from './fixtures.mjs';
 import {stageOf, targetOf} from '../../govkit/bin/lib/target.mjs';
 import {list as findingList} from '../../govkit/bin/lib/finding.mjs';
 import {deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
@@ -26,11 +26,12 @@ const records = repo => git(repo, 'log', '--format=%s', 'records').trim().split(
 const count = (text, re) => (String(text ?? '').match(re) ?? []).length;
 // planning started for p1 at the intent stage, with item drafts written (id → itemBody options).
 const BEYOND = ['risk', 'middle', 'openness', 'low', 'reach', 'low'];
-function begin(repo, drafted = {}, words) {
+function buildBegin(repo, drafted = {}, words) {
   start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', words);
   for (const [id, o] of Object.entries(drafted)) { draft(ctx(repo), {name: 'p1', kind: 'item', id}); writeItem(join(intentDir(repo), `item.${id}.md`), itemBody(o)); }
   return intentDir(repo);
 }
+const begin = (repo, drafted = {}, words) => built(repo, buildBegin, drafted, words);   // copied from a built state
 const doOpen = (repo, items = 'alpha', extra = {}) => openChange({...ctx(repo), ...extra}, {name: 'p1', items});
 const untouched = (repo, dir, before) => {
   assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
@@ -45,11 +46,12 @@ function writePlan(wt, items = ['alpha'], owner) {
   return takePlan(wt, owner);
 }
 // An approved item alpha, opened and planned: the worktree, with plan-review next.
-function planned(repo) {
-  seed(repo); approveIntent(repo, {name: 'p0'});
-  begin(repo); const wt = doOpen(repo).worktree; writePlan(wt);
+function buildPlanned(repo) {
+  seededIntent(repo, {name: 'p0'});
+  buildBegin(repo); const wt = doOpen(repo).worktree; writePlan(wt);
   return wt;
 }
+const planned = repo => built(repo, buildPlanned);
 const passReview = wt => {
   start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
   fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
@@ -62,7 +64,7 @@ const install = (wt, body) => {
 
 // ---- open
 test('open one wanted item: the branch, the worktree, the plan with its Items line, the drafts moved, the items recorded', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const dir = begin(repo, {}, BEYOND);
   for (const k of ['question', 'report', 'note']) researchDraft(repo, k);
   edit(join(dir, 'research.question.md'), 'summary:', 'summary: touched');
@@ -90,7 +92,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
 }));
 
 test('open two items, one of them a draft only; plan written commits the intent and the meaning in one route', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo, {beta: {add: 'Notes have tags'}});
   const r = doOpen(repo, 'alpha,beta');
   assert.match(r.output, /^items: alpha, beta$/m);
@@ -141,7 +143,7 @@ test('open refuses, each before any write: no planning, bad items, an unknown id
 }));
 
 test('open checks the item drafts as a route would, without the approval; a draft made stale-free is opened', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {old: {change: true}}});
+  seededIntent(repo, {name: 'p0', items: {old: {change: true}}});
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
   git(repo, 'commit', '-q', '-am', 'R1 moved');
   const dir = begin(repo, {bad: {cap: 'nowhere'}});
@@ -155,7 +157,7 @@ test('open checks the item drafts as a route would, without the approval; a draf
 }));
 
 test('a failure after the worktree is made removes the branch and the worktree and leaves the drafts, the plan draft among them', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo);
   const dir = draftChecked(ctx(repo)), before = read(join(dir, '.start.json')), files = readdirSync(dir).sort();
   assert.ok(files.includes('plan.md'));
@@ -170,7 +172,7 @@ test('a failure after the worktree is made removes the branch and the worktree a
 
 // ---- the plan is drafted in scratch; the owner's yes opens the change
 test('before the owner\'s yes only the drafts folder holds the plan: no branch, no worktree, no plan file, no commit; the yes carries the checked draft in', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const dir = begin(repo, {}, BEYOND), tip = git(repo, 'rev-parse', 'records'), head = git(repo, 'rev-parse', 'HEAD');
   const made = draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
   assert.equal(made.path, join(dir, 'plan.md'));
@@ -214,7 +216,7 @@ test('before the owner\'s yes only the drafts folder holds the plan: no branch, 
 }));
 
 test('the plan is checked in scratch for one small item with the intent: the combined ask; the yes opens the change and plan written commits both', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const dir = begin(repo, {beta: {add: 'Notes have tags'}});
   draftPlan(ctx(repo), {name: 'p1', items: 'beta'});
   writeFileSync(join(dir, 'plan.md'), PLAN('p1', ['beta']).replace('| beta | Notes can be searched | A word finds a note |', '| beta | Notes have tags | 1 |').replace('Realizes: Notes can be searched', 'Realizes: Notes have tags'));
@@ -229,7 +231,7 @@ test('the plan is checked in scratch for one small item with the intent: the com
 }));
 
 test('a no before the yes deletes the drafts and nothing else; start planning finds a plan draft and says it is drafted, not approved', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const dir = begin(repo), tip = git(repo, 'rev-parse', 'records');
   draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
   const again = start(ctx(repo, {GOVKIT_SESSION: 's2'}), {action: 'planning', name: 'p1'}).output;
@@ -248,7 +250,7 @@ test('a no before the yes deletes the drafts and nothing else; start planning fi
 
 // ---- plan written
 test('plan written: the plan keeps the items it was opened for; its check; an item another plan holds is not ready', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  seededIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   begin(repo, {}, BEYOND); const wt = doOpen(repo).worktree, nd = draftsIn(wt);
   const planFile = join(wt, 'plans/p1/plan.md'), opened = read(planFile);
   assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}), e => e instanceof Refusal && /^plan-invalid /.test(e.message), 'the owner\'s yes at open stands: no owner is asked for, the template fails the check');
@@ -275,7 +277,7 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
 }));
 
 test('plan written refuses a stale item; intent approved is refused on an open change', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {old: {change: true}}});
+  seededIntent(repo, {name: 'p0', items: {old: {change: true}}});
   begin(repo); const wt = doOpen(repo, 'old').worktree;
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
   git(repo, 'commit', '-q', '-am', 'R1 moved after open');
@@ -286,7 +288,7 @@ test('plan written refuses a stale item; intent approved is refused on an open c
 }));
 
 test('a failed worktree commit leaves the pending state: the retry does not commit on records again', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo, {beta: {add: 'Notes have tags'}});
   const wt = doOpen(repo, 'beta').worktree, nd = draftsIn(wt);
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['beta']).replace('| beta | Notes can be searched | A word finds a note |', '| beta | Notes have tags | 1 |').replace('Realizes: Notes can be searched', 'Realizes: Notes have tags'));
@@ -408,7 +410,7 @@ test('the command writes meaning-unchanged: yes after a Tasks edit, no after a M
 
 // ---- a withdrawn plan (r5 finding 4)
 test('a withdrawn plan holds no item: the item is ready again, can be dropped or opened; status shows the plan as ended with how to remove it', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
+  seededIntent(repo, {name: 'p0', items: {alpha: {}}});
   begin(repo); const wt = doOpen(repo).worktree; writePlan(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'withdrawn', owner: 'drop this plan'});
@@ -453,7 +455,7 @@ test('open and plan written refuse items whose requirement changes cannot all be
 
 // ---- one item, one plan (r5 finding 8)
 test('item-taken: plan written for an item another open plan holds (two opens that raced) is refused; nothing is committed', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
+  seededIntent(repo, {name: 'p0', items: {alpha: {}}});
   begin(repo); const wt = doOpen(repo).worktree;
   // Another open of alpha that raced this one: the branch change/p9, its plan naming alpha.
   const main = git(repo, 'rev-parse', 'main').trim();
@@ -471,7 +473,7 @@ test('item-taken: plan written for an item another open plan holds (two opens th
 }));
 
 test('plan written: a task of more than eight steps is a note in the output, not a refusal; the approval entry is filled from the plan', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo); const wt = doOpen(repo).worktree;
   const steps = Array.from({length: 9}, (_, k) => `- 1.${k + 1} (no file): step ${k + 1}`).join('\n');
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made', steps));
@@ -484,7 +486,7 @@ test('plan written: a task of more than eight steps is a note in the output, not
 }));
 
 test('the owner\'s yes given at open stands for the first plan written while the Meaning is unchanged; open and the check say so', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo); const o = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: PLAN('p1')}), wt = o.worktree, args = {action: 'planning', name: 'p1', route: 'plan written'};
   assert.match(o.output, /\nthe owner's yes is already recorded: take the route, no new ask\n/);
   assert.ok(!/--owner/.test(o.output.split('\n').find(l => l.startsWith('Then: '))));
@@ -497,7 +499,7 @@ test('the owner\'s yes given at open stands for the first plan written while the
 }));
 
 test('a task done here is a one-line note of the plan check', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo); const wt = doOpen(repo).worktree;
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1'));
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
@@ -505,7 +507,7 @@ test('a task done here is a one-line note of the plan check', () => inRepo(repo 
 }));
 
 test('plan written checks the tasks against the repository and the ledger, and lists every problem at once; a finished plan is not re-checked', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo); const wt = doOpen(repo).worktree, d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'};
   fill(join(d, 'plan-ledger.approval.md'));
   const bad = PLAN('p1').replace('Realizes: Notes can be searched\nRead: `README.md`\n', 'Realizes: Decisions\n').replace('- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made', '- 1.1 `govkit/nope.mjs`: it changes as entry 7 says\n- 1.2 `new: govkit/fresh.mjs`: it exists');
@@ -519,7 +521,7 @@ test('plan written checks the tasks against the repository and the ledger, and l
 }));
 
 test('record submit of a drafted plan finds the drafted item, as the route check does', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const dir = begin(repo, {beta: {add: 'Notes have tags'}});
   draftPlan(ctx(repo), {name: 'p1', items: 'beta'});
   writeFileSync(join(dir, 'plan.md'), PLAN('p1', ['beta']).replace('| beta | Notes can be searched | A word finds a note |', '| beta | Notes have tags | 1 |').replace('Realizes: Notes can be searched', 'Realizes: Notes have tags'));
@@ -529,20 +531,20 @@ test('record submit of a drafted plan finds the drafted item, as the route check
 
 
 test('a plan draft for simple work has Where: a worker; for other work it keeps the two-way placeholder', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo);
   const simple = read(draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}).path);
   assert.match(simple, /^Where: a worker$/m);
   assert.doesNotMatch(simple, /^Where: </m);
 }));
 test('a plan draft for other work keeps the placeholder in its Where line', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   begin(repo, {}, BEYOND);
   const text = read(draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}).path);
   assert.match(text, /^Where: <.*>$/m);
 }));
 test('a plan draft that names an item drafted and not submitted is refused with the command that submits it', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'});
   assert.throws(() => draftPlan(ctx(repo), {name: 'p1', items: 'beta'}), e => e instanceof Refusal && /^item-not-submitted \(retry-safe\)/.test(e.message) && e.message.includes('govkit record submit p1 item --id beta'), 'the refusal names its code and the submit command');
@@ -575,7 +577,7 @@ Proof: \`test -f README.md\` shows the file
 Where: a worker
 `;
 test('simple work: the check requires the tasks, with no fingerprint of the whole plan; open and plan written take the one yes', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const dir = begin(repo), file = join(dir, 'plan.md');
   draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
   assert.ok(!/## (Executive summary|Simpler alternatives|Tests|Documentation)/.test(read(file)), 'a simple plan draft holds no Meaning sections, no Tests and no Documentation');
@@ -658,7 +660,7 @@ test('at meaning: draft plan, record new plan and the check run in the change\'s
 }));
 
 test('a change the old kit opened (its approval in the start record, nothing committed yet) reads as open', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'}); begin(repo);
+  seededIntent(repo, {name: 'p0'}); begin(repo);
   const wt = doOpen(repo).worktree;
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'));
   assert.equal(stageOf(repo, T), 'open');
