@@ -187,3 +187,106 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: general-hand-over
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: none needed
+base: 641e6e261
+summary: Delivered as planned: workers start with --no-wait, and a refused start gives Paseo's own reason (the Error: line naming the model); the failed-proof flags for tasks 2 and 3 are observation proofs the runner cannot run, and the live evidence shows both.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs` · exit 0 · 5.2 s
+    # Subtest: a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier
+    ok 42 - a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier
+      ---
+      duration_ms: 166.251241
+      type: 'test'
+      ...
+    1..42
+    # tests 42
+    # suites 0
+    # pass 42
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5178.669261
+- task 2 · `node -e` · exit 9 · 0 s
+    node: -e requires an argument
+- task 3 · `node --test tests/govkit/launch.test.mjs` · exit 0 · 5.2 s
+    # Subtest: a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier
+    ok 35 - a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier
+      ---
+      duration_ms: 160.383049
+      type: 'test'
+      ...
+    1..35
+    # tests 35
+    # suites 0
+    # pass 35
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5106.106116
+- task 3 · `Error: Model "…" not found` · exit 127 · 0 s
+    sh: 1: Error:: not found
+
+## Mechanical check
+- Size: 2 files changed, +18 -1 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 3): Yes. The second half of the proof (an error naming the missing model) is not met, for a reason inside the launcher, not in this task's unit. Not fixed here, as a failed proof outside the unit is returned. A fix is probably to keep the message's useful lines, for example all lines except those starting "Warning:", or at least the "Error:" line, instead of firstLine(msg) in paseoReason (launch.mjs, about line 77). Then the second half of the proof needs running again., task 3 (entry 4): Yes, in the live check only: a model written `claude-bridge/no-such-model-xyz` is accepted by Paseo at start (the session starts and then ends in status error), so it gives no refusal. A bare name (`nosuchmodel`) is refused at start with the live shape, and that was used. Two throw-away check sessions ("live3 check") were created by my trials: the first was stopped by the kit's wrong-folder guard (I passed cwd /tmp), the second I archived by hand; neither remains running.
+- Open or note findings in the evidence: none
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 302.2 s (expected 300 s)
+- Ran long: the project's check took 302.2 s (expected 300 s); it passed, and a follow-up is offered
+- Proof lines: task 1 061edfaf6175; task 2 8beeea768b37; task 3 56fcfc5df871
+- Checked on: code a70dba315456ba9e0f73221a4751bb7a15c308d9 · default branch 8e9f17b27a24711891346d7a09dd435150a391ee · project check passed
+flags: proof failed, task 2; proof failed, task 3; differs from the task, task 2; differs from the task, task 3
+
+## What was read and what the check flagged?
+Read: the mechanical check and the proofs it ran; the plan (three tasks, Parts affected, Actions, scenario table); evidence entries 2, 3 and 4; the item launcher-shows-paseo-errors; the sessions requirements; the whole code diff from the default branch (8e9f17b27..641e6e261) for `govkit/bin/lib/launch.mjs` and `tests/govkit/launch.test.mjs`, and the reviewed range c5e6331cc..641e6e261.
+The check flagged: "proof failed" for task 2 and task 3, and "differs from the task" for task 2 and task 3. The project check passed (302.2 s against 300 s expected; a follow-up is offered by the command). No unnamed changed file, no named file left unchanged, no open or note findings in the evidence.
+The two "proof failed" flags are not failures of the work: task 2's proof is a described `node -e` script (the runner ran `node -e` with no argument, exit 9), and task 3's second proof is the expected output text `Error: Model "…" not found` (run as a shell command, exit 127). Both are observation proofs, judged below from what the evidence names.
+
+## Is each task delivered as planned?
+- Task 1 (current option, real error): delivered. `startWorker` passes `['run', '--no-wait', '--json', …]` with no other argument changed (launch.mjs line 179). `run` now gives `paseoReason(r) || firstLine(stderr) || firstLine(stdout) || …`; `paseoReason` reads JSON `error.message` from stdout then stderr, else the first stderr line not starting `Warning:` or `Using workspace`, else '' so today's fallback holds. Tests pin `--no-wait` and cover JSON-after-notes, plain-line-after-notes and warning-only stderr; the old first-line test is kept. Proof: exit 0, 42 pass.
+- Task 2 (live check): done as an observation. Entry 3 records Paseo 0.20.1, a start through `ensureWorkspace`/`startWorker` in a scratch /tmp folder with ref 7b0624b5…, no deprecation warning, its reply the scratch folder, closed and archived. The second half (an error naming the model) failed against task 1's code; the worker returned it as a finding, which the planner settled `corrected` by adding task 3. The mechanical "proof failed" is the runner's misreading of a described script, not a failed run.
+- Task 3 (cause from the whole message): delivered. `messageReason` gives, for a several-line message, the last line starting `Error:`, else the first non-`Warning:` line; a one-line message goes through `firstLine` as before. The test uses the live shape and the no-`Error:` case; task 1's cases unchanged. Proof `node --test tests/govkit/launch.test.mjs`: exit 0, 35 pass. Live 3.3 (entry 4): `startWorker` with model `nosuchmodel` threw `Error: Model "nosuchmodel" not found. Use --list-models to see available models.`, no session left. The provider-prefixed model the worker tried first is accepted by Paseo and fails later, so it gives no refusal: that is Paseo's behaviour, outside this item, and the worker offered it as a follow-up.
+
+## Did anything unplanned change?
+No. Changed files: `govkit/bin/lib/launch.mjs` (tasks 1, 2, 3), `tests/govkit/launch.test.mjs` (tasks 1, 3), and the change's own records (`plans/general-hand-over/plan.md`, `ledger.md`). Every code change is inside its task: the start argument, `paseoReason` and its use in `run`, `messageReason`, and their tests. The notice start path (`createWithNotice`) is untouched, as the plan says.
+Planned tests: task 1.3 and task 3.2 were written and run, and the project check passed. No document was planned; the comments over `paseoReason` and `messageReason` are true of the code.
+
+## Was every action taken covered by an approval?
+Compared: entries 2, 3 and 4 each say "Actions that needed a yes: none"; every task's "Actions:" line is none; the plan's section says none, and describes the live check as a throwaway Paseo session on this Linux host in a scratch folder, archived. What was taken: throwaway Paseo sessions on this Linux host (task 2: one check session, plus one stray agent started in the planning worktree while diagnosing, archived at once; task 3: two "live3 check" sessions, one stopped by the kit's folder guard, one archived by hand). None is on the always-yes list: no Windows host, no push, no install, nothing deleted outside the change's own work (each archived session was one the worker had just made). More sessions were made than the plan's "one", which is a note, not an uncovered action.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. Against the item: it asks for the current option (done: `--no-wait`) and Paseo's own reason on a refused start (done: JSON message, its `Error:` line, else the first plain line), and "everything else about starting a worker stays as it is" (only the one argument and the error reading changed). Nothing from "Not included" was touched: no general hand-over for a project's own tool, no background mark of a workspace.
+2. The plan's tasks and Parts affected stay inside the item. Reading the error in the shared `run` reaches every Paseo command, not only the start; the plan states this as a decision, and it changes only which line of a failure is given as the reason, so it serves the item's "Paseo's own reason" without adding behaviour the item excludes.
+3. Every changed code file is in Parts affected. Ratings hold: risk low (two small reversible edits, tested), openness low (the research's repair), reach middle (every hand-over's start and error text). No requirement the item did not name is made untrue: R1–R9 do not depend on the start option or the wording of a failure reason; the uncertain-start handling (`timedOut`/`exitedZero`) is unchanged.
+
+## Is each scenario shown by evidence?
+- Paseo refuses a start: shown by the unit test with the live-shaped message and by entry 4's live check, where a start with a model Paseo refuses fails with `Model "nosuchmodel" not found…`, not with the warning or the workspace note.
+To check: run `node --test tests/govkit/launch.test.mjs` in the change's worktree and see "startWorker gives the Error: line of a several-line JSON message" pass; live, a start with the bare model name `nosuchmodel` fails with an error that names that model.
+- A start on Paseo 0.20: shown by entry 3: Paseo 0.20.1, `--no-wait`, no deprecation warning, the worker replied with the scratch folder it was given, then closed and archived.
+To check: hand a worker on this host (any `govkit hand …`) and see it start with no Paseo "Warning:" line about `--background`, in the folder it was given.
+The item's "You will see" for a missing model is true at the launcher, but a real hand-over checks the model first (`hasModel` in hand.mjs) and refuses with the kit's own message naming the model before Paseo is asked; and a provider-style name Paseo does not refuse at start. See the notes.
+
+## What could be improved
+- Proofs that are observations (a described `node -e` script, an expected output line) are run by the mechanical check as shell commands and flagged "proof failed" · why: the flags look like failures and every reviewer must work out they are not · seen: this check, task 2 (`node -e`, exit 9) and task 3 (`Error: Model "…" not found`, exit 127) · for: execution
+- The thrown error for a refused start reads "Error: Error: Model … not found" when printed with its type, since Paseo's own line already begins `Error:` · why: a doubled prefix in what the owner reads · seen: test regex `/^Error: Error: Model "x" not found/` in tests/govkit/launch.test.mjs · for: sessions
+
+## Findings
+- [note] The live checks made more throwaway Paseo sessions than the plan's one (a stray agent in the planning worktree and two "live3 check" sessions), each archived or stopped; none remains · evidence: entries 3 and 4, "Proof observed" and "Differs from the task"
+- [note] A hand-over with a model the host lacks is refused by the kit's own `hasModel` check (naming the model) before Paseo is asked, and a provider-style unknown model is accepted by Paseo at start; Paseo's refusal reason shows only for names Paseo refuses at start · evidence: govkit/bin/lib/hand.mjs lines 378, 483, 973; entry 4 "Differs from the task"
+- [note] Tasks 2 and 3 carry "proof failed" flags from observation proofs the runner cannot run; the live evidence in entries 3 and 4 shows what they name · evidence: Mechanical check, "Proofs run"
