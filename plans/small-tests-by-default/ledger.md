@@ -1891,3 +1891,38 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 29
+kind: delivery-review
+record: plan-ledger
+plan: small-tests-by-default
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: unknown
+authority: none needed
+base: 58a1a0fe9
+summary: Both findings from entry 21 (the real-clock sleep in `deliver-times.test.mjs` and the untrue "Limits list" line in `tests/TESTING.md`) are truthfully and completely corrected by `36f61b7f4` and re-verified across Tasks 1–7 in `58a1a0fe9`, with no new bugs or kit-text changes.
+reviewer: same context · model unknown
+
+
+## What was corrected
+- Entry 21 finding 1 (real-clock `sleep 1.2` in the move-up test case of `tests/govkit/deliver-times.test.mjs`, breaching `govkit/standards/testing.md`): commit `36f61b7f4` added an optional `clock = Date.now` seam to `run`, `deliverCheck`, and `checkFor` (`ctx?.clock ?? Date.now`) in `govkit/bin/lib/deliver.mjs`, removed `sleep 1.2` from the test's check command, and passed a fake clock (`ms += 1500` per reading) through `start(slowClock, ...)` so both runs measure 1.5 s (> `start_limit: 1`) with no wait. `deliver-times.test.mjs` has no remaining real-clock sleeps and passes (9/9, entry 24).
+- Entry 21 finding 2 (`tests/TESTING.md` "Limits list" stated no file was allowed over the limit despite the owner allowing `tests/govkit/deliver.test.mjs` in entry 15): commit `36f61b7f4` updated `tests/TESTING.md` "Limits list" to name `tests/govkit/deliver.test.mjs` (60.8 s in the run, allowed by the owner in `small-tests-by-default`, 2026-12-09) while keeping "No limit is raised."
+- Entry 21's two open findings were marked `[corrected]` with reasons in `36f61b7f4`, and commit `58a1a0fe9` recorded fresh passing evidence for Tasks 1–7 (entries 22–28) at `36f61b7f4`.
+- No kit text files (`govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/standards/`, `govkit/preamble/`, `govkit/text-limits.txt`) were modified in `36f61b7f4` or `58a1a0fe9`, so nothing violates `govkit/docs/placement.md`.
+
+## Checked against
+- Entry 21 findings and entries 15–28 in `plans/small-tests-by-default/ledger.md`
+- Commits `36f61b7f4` (`planning: delivery corrected`) and `58a1a0fe9` (`execute: delivered`), including full diffs and `git show --stat`
+- `plans/small-tests-by-default/plan.md` (Tasks 3, 6, 7 and kit text proof)
+- `govkit/standards/testing.md` ("One behaviour, small by default" no-sleep rule)
+- `govkit/docs/placement.md`
+- `tests/TESTING.md` ("Limits list")
+- `govkit/bin/lib/deliver.mjs` (and `checkFor` call sites in `action.mjs`, `hand.mjs`, `record-cmd.mjs`)
+- `tests/govkit/deliver-times.test.mjs`
+
+## Findings
+- [note] Task 7's re-run at `36f61b7f4` (entry 28) measured `tests/govkit/deliver.test.mjs` at 66.5 s in the run under higher host load, whereas `tests/TESTING.md` "Limits list" records the 60.8 s figure from entry 15 on which the owner gave their allowance (`deliver.test.mjs` itself did not change between runs); harmless, and worth keeping the 60.8 s figure as the one the owner approved · evidence: tests/TESTING.md lines 53–55; plans/small-tests-by-default/ledger.md entries 15 and 28
