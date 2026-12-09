@@ -5387,3 +5387,156 @@ These are what the answers rule in or out; the owner and the planner decide.
 
 ## Supersedes
 none. Entry 13's statements that govkit "has no install or update command yet" and that `govkit.yaml` has four settings are out of date (install, update, release and sweep exist at v0.1.8; the settings are eight); that is a change in the code, not an overturned finding.
+
+---
+
+entry: 76
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: none needed
+base: aab88376a
+summary: Why does the kit's worker start fail on this host's Paseo, by which call path, and what change makes it start in the folder it is given?
+concerns: general-hand-over
+status: open
+
+## Question
+The follow-up worker-launch-fails-with-paseo-0-20-it-p-20261209 says `startWorker` (govkit/bin/lib/launch.mjs:139) threw Paseo's stderr notes ("Warning: --background (-d) is deprecated. Use --no-wait instead.", "Using workspace wks_…") and started no agent, and that `paseo run --no-wait` by hand ignored `--cwd`. Research entries 40 and 42 started workers with the finish notice through the loopback endpoint on 0.20.1 without this fault. Say, with file and line: which call path the kit takes to start a worker today (the plain `paseo run` command, the loopback create request with the notice, or both, and when each is chosen); which flags it passes; how `run` (launch.mjs:71) treats stderr and exit codes; which Paseo version is installed now (`paseo --version`) and what its `run --help` and create request accept for the folder, the workspace and the background mark. Then try it live with throwaway sessions in a scratch folder under /tmp (at most 4 sessions, archived after): start one worker by the kit's own call as it stands, and one with the smallest change that you think fixes it, and say for each whether it started, in which folder it ran (`pwd` in its first reply), whether the finish notice reached the calling session, and what Paseo printed on stderr. Name the tests that pin the launcher's arguments and stderr handling (tests/govkit/launch.test.mjs, launch-contract.test.mjs).
+Decision served: the exact repair to the launcher that the plan's tasks make (flags, stderr handling, folder), and whether the repair also settles the open follow-up the-kit-omits-the-background-mark-so-a-w-20261208 or stays apart from it.
+
+## Where to look
+The repository at the current main (govkit/bin/lib/launch.mjs, hand.mjs where it calls startWorker, tests/govkit/launch*.test.mjs), research entries 30, 40, 42 and 44 (cite, do not redo), the local `paseo` command's help and version, and live trials on this host's Paseo with throwaway sessions only. No outside reading beyond Paseo's own help and https://paseo.sh/docs/cli if the help is unclear. Touch no session, workspace or project that you did not start.
+
+## Budget and stop
+Up to about 40 minutes and 4 throwaway sessions. Stop when the failing call path and a repair that starts a worker in the given folder with the notice are both observed, or when the budget is spent; say which.
+
+## Handed to
+A research worker (govkit hand --unit research): it needs live trials and more files than this session's limit of three.
+
+---
+
+entry: 77
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: none needed
+base: aab88376a
+summary: Where would a hand-over outside any plan keep its state so that wait, stop and again find it by id, what would next and status do with it, and how does a release tell projects that a command's interface changed?
+concerns: general-hand-over
+status: open
+
+## Question
+Research entry 71 found that `hand wait`, `hand stop` and `hand again` work by hand id through `locateHand` (govkit/bin/lib/hand.mjs:107), but did not say where a hand file outside any plan would live or how it would be found. Say, with file and line: (1) where the kit writes a hand's state today (the hand file, `hand.json`, the drafts folder, the timed-check prompt at hand.mjs:631 and :358-:362) and how `locateHand`, `handWait`, `handStop`, `rewake`, `handCheck`/`checkOne`, `next` (action.mjs `nextOf`) and `status` (hand.mjs:889) find hands; what each would do if it met a hand that belongs to no plan, and the smallest place for such a hand's state (for example a folder under the git common directory, or beside the result file the caller names) that all of them could find from the caller's folder, which may be another repository than the kit's. (2) Whether the kit is run from another project's folder at all today (how `bin/govkit` and an installed project's launcher find the kit and the repository), so that dagster-etl's tool can call the command from its own worktree. (3) How a release says what changed today: `govkit release`, any release notes or changelog file, `govkit/docs/install-and-update.md`; is there a place where a change to a command's interface would be announced, and does any test pin a command's options or output lines as a contract (launch-contract.test.mjs and others). (4) What the worker's prompt holds today for a kit worker (the worker card, the packet), and what a plan-free worker given only the caller's card would lack, such as the instruction to write its result to a named file.
+Decision served: where the plan-free hand-over keeps its state and which existing commands it reuses for wait, stop and again; whether next and status must change; and what the plan adds so that the interface holds from one release to the next.
+
+## Where to look
+The repository at the current main (govkit/bin/govkit.mjs, govkit/bin/lib/hand.mjs, action.mjs, launch.mjs, govkit/bin/lib/ for release and install, govkit/docs/install-and-update.md, govkit/docs/hand-over.md, govkit/cards/worker.md, tests/govkit/), research entry 71 (cite, do not redo). An installed project's launcher can be read in /home/ubuntu/Dev/test-offload or dagster-etl, read only. No outside reading needed.
+
+## Budget and stop
+Up to about 40 minutes. Stop when each of the four parts has its files, lines and an answer, with the place for a plan-free hand's state named and its finders listed.
+
+## Handed to
+A research worker (govkit hand --unit research): the answer needs more files read than this session's limit of three.
+
+---
+
+entry: 78
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: none needed
+base: aab88376a
+summary: The worker start fails because run() reports the first stderr line, and Paseo 0.20.1 prints a deprecation warning (and a workspace note) before its real error; a plan-free hand-over needs its state under the git common directory, found by id, and a release has no place today to announce a changed command interface.
+concerns: general-hand-over
+answers: 1, 2
+outcome: answered
+
+## Answer
+
+### Question 1: why the worker start fails, and the repair
+
+**Observed (code, at aab88376a):**
+- Two call paths, both in `startWorker` (`govkit/bin/lib/launch.mjs:139`). (a) The loopback create request with the finish notice: chosen only when `notify` is set (launch.mjs:151-156), and `notify` is set only by `handRun` (`govkit/bin/lib/hand.mjs:409`, used at :414) when the hand-over is made without `--wait`, from inside a session, on a host with `startNotify`. The other two callers, `handPlanningOn` (hand.mjs:488) and `startPlanner` (hand.mjs:972), never pass `notify`. (b) The plain `paseo run` command (launch.mjs:157-171): taken when there is no `notify`, and also as the fallback when the service call returns `{why}` (launch.mjs:155; unreachable, refused, or no address). An uncertain service call throws and never falls back (launch.mjs:153).
+- Flags of the plain path (launch.mjs:157-162): `run --background --json`, then `--workspace <id>` only when a workspace id is given, then `--cwd <cwd> --title --provider --model --thinking`, each label as `--label k=v`, then the prompt. After a good start it checks the folder (`checkWhere`, :144, :168) and, when `child` or `notify`, runs `agent detach` (:170).
+- The notice request (launch.mjs:461-465) takes `title` (cut to 60), `provider` as `provider/model`, `initialPrompt`, `labels`, `settings.thinkingOptionId`, `notifyOnFinish`, and `workspaceId` when given. It takes no folder at all: the folder is the workspace's. The reply's `cwd` is checked (:154).
+- `run` (launch.mjs:71-77): `spawnSync` with a 60 s limit, stdin ignored, stdout and stderr piped. A spawn error or timeout gives `{ok:false, why}`; **any non-zero exit gives `why = firstLine(stderr) || firstLine(stdout) || "<cli> <verb> exited N"`** (:75). Exit 0 is success whatever stderr holds. `startWorker` turns `{ok:false}` into `new Error(why)`, or an `uncertain` error for a timeout or an exit-0 reply with no id (:165-167). `hand.mjs:427-428` then prints it as `launch-failed ... the worker could not be started: <why>`.
+- Installed Paseo: `paseo --version` is **0.20.1**. `paseo run --help` lists `--no-wait`, `--workspace <id>` ("defaults to the caller workspace when agent-scoped"), `--cwd <path>`, `--new-workspace`, `--json`, `--label`; it does **not** list `--background` or `-d` (they still work as a hidden, deprecated alias). `paseo workspace create --help` lists `--background` and `--no-background` ("Create a visible workspace instead of inheriting background"); that is a different flag for a different command.
+
+**Observed (live, 4 throwaway sessions, scratch folder /tmp/gk-scratch/a, all archived afterwards):**
+1. The kit's own call with notice (`startWorker(..., notify: <this session>, workspace: <made by ensureWorkspace>)`): **started**, ran in `/tmp/gk-scratch/a` (its `pwd` reply), the finish notice **reached this session** (a message "Agent … finished" with its reply arrived), result `{ref, kind:'paseo', notice:true}`, nothing on stderr (the call is the service request, not the command).
+2. The kit's own call without notice (`startWorker`, same workspace): **started**, ran in `/tmp/gk-scratch/a`, result `{ref, kind:'paseo'}` (no notice, as designed). Paseo's stderr was not shown to the kit because the exit was 0.
+3. By hand, the same flags as the kit (`paseo run --background --json --cwd /tmp/gk-scratch/a ...`) with **no `--workspace`**, from inside this session: exit 0, stderr `Warning: --background (-d) is deprecated. Use --no-wait instead.`, and the session was created with `cwd` = this session's own folder (the worktree), **not** `/tmp/gk-scratch/a`. So `--cwd` is ignored without `--workspace` when run from inside a session. (This session was started by mistake as an extra probe; it was archived at once.) The kit's `checkWhere` would have archived it and thrown "started the session in …, not in …".
+4. By hand with `--workspace wks_… --cwd /tmp/gk-scratch/a --thinking bogus`: started and ran in `/tmp/gk-scratch/a`; stderr `Warning: --background … deprecated` and `Using workspace wks_…`. A bad thinking id is accepted. With `--workspace` the folder is honoured because it is the workspace's.
+- **Failure reproduced without starting a session** (bad model `nosuch/model`, `--workspace` given): exit 1; stderr holds, in order, `Warning: --background (-d) is deprecated. Use --no-wait instead.`, `Using workspace wks_…`, then a JSON object `{"error":{"code":"AGENT_CREATE_FAILED","message":"Failed to create agent: ... Error: Model \"nosuch/model\" not found ..."}}`; stdout holds the same JSON. `run()` takes `firstLine(stderr)`, so the kit reports only `Warning: --background (-d) is deprecated. Use --no-wait instead.` (or `Using workspace wks_…` once the warning is gone) and hides the real reason. That is exactly the symptom of the follow-up (worker-launch-fails-with-paseo-0-20-it-p-20261209).
+- With `--no-wait` in place of `--background`, the same failing call: the deprecation warning is gone, stderr starts with `Using workspace wks_…` (when a workspace is given) and then the JSON error. So replacing the flag alone does not cure the symptom: the first stderr line is still a note.
+
+**Inferred:**
+- The follow-up's fault is a *masked error*, not a change in how Paseo starts agents: on 0.20.1 a start with a workspace works (trials 2 and 4) and the notice path works (trial 1), as entries 40 and 42 found. What failed on the reporter's run was some real create error (the likely candidates: a model the host does not offer, or a workspace/folder fault) that the kit printed as the warning line. I could not see the reporter's original error, so which one it was is **not observed**.
+- "`--no-wait` by hand ignored `--cwd`" matches trial 3: the folder is the workspace's, and with no `--workspace` it is the caller's workspace (`PASEO_WORKSPACE_ID`). The kit's comment at launch.mjs:158-160 says the same. In `handRun`, `ws` is made only when the change is `open` (hand.mjs:411); before `open` the worker starts in the planning session's own workspace and the folder is the caller's, which is the repository's folder, so `checkWhere` passes. For a hand-over whose folder differs from the caller's, a workspace for that folder must be made first (`ensureWorkspace`, launch.mjs:86), or the start is refused by `checkWhere`.
+- **Smallest repair (inferred; the failure path and the flag change observed, the successful start with `--no-wait` not observed because the 4 sessions were used):** (1) pass `--no-wait` instead of `--background` (launch.mjs:157); (2) in `run()` (launch.mjs:75), for a non-zero exit read the JSON `error.message` from stdout (else stderr), else the last non-empty stderr line, and skip lines starting `Warning:` or `Using workspace `, rather than the first line; (3) keep passing `--workspace` and `--cwd` as now. The notice path needs no change. The decision is the planner's; `paseo run --no-wait` is the only flag the 0.20.1 help documents, and the old flag may go in a later Paseo, so (1) is also forward-safe.
+- **Relation to the follow-up the-kit-omits-the-background-mark-so-a-w-20261208:** separate. That follow-up (read from the records branch) is about the visible/hidden mark of a *workspace*; the kit's `workspace create` call (launch.mjs:104) passes neither `--background` nor `--no-background`, so a workspace inherits the mark. The repair above touches `paseo run` only. A fix for the mark would add `--no-background` at launch.mjs:104; it can be made in the same change but is not needed for this repair.
+
+**Tests that pin the launcher's arguments and stderr handling:**
+- `tests/govkit/launch.test.mjs:110-119` "startWorker passes each option to paseo run" pins the exact argument array, including `'--background'` at position 1 (line 114); it must change with the flag.
+- `launch.test.mjs:163-169` ("stops a session Paseo started in another folder"), `:171-174` "startWorker throws the first line of a failure" (a fake `run` with stderr `no such provider\ndetail`, code 3, expects exactly `no such provider`; this pins the first-line rule, so any new rule must keep that case or change it on purpose), `:176-181` (exit 0 with no id is uncertain; exit 1 with `refused` is a plain error), `:121-131` (detach).
+- `tests/govkit/launch-contract.test.mjs:96` pins the notice request (path, caller, headers, fields), `:123-160` the notice fall-back, uncertainty and wrong-folder cases; `:61` the operation set. Its fake `paseo` writes `err` to stderr and sets the exit code, the same shape the repair needs for a new "warning lines then JSON error" case. No test carries Paseo's real warning lines today.
+
+### Question 2: where a plan-free hand-over keeps its state
+
+**(1) Where state is kept and who finds it (all `govkit/bin/lib/hand.mjs` unless named).**
+- State today: one folder per hand at `<checkout>/.govkit/hand/<id>/` (`HAND = '.govkit/hand'`, `govkit/bin/lib/paths.mjs:6`; folder made at hand.mjs:379-380 and :403), holding `packet.md`, `packet.N.md` parts, `result.md`, `worker.log`, `hand.lock` and `hand.json` (written at hand.mjs:441-447 and :500). `hand.json` holds `id, unit, action, target, plan, numbers, head, role/model, launcher, ref, workspace, state, started, logFile, session, expected, notice, wakeups`. The folder is git-excluded by `ensureExcluded` (called at hand.mjs:402; defined in `govkit/bin/lib/target.mjs`). Drafts (the returned entry, with `hands` noted) are under the *plan's* drafts folder (`draftsOf`, hand.mjs:547-554), not in the hand folder. The id must match `ID` (hand.mjs:34): `<planning|research|tasks|plan-review|delivery-review>-<14 digits>[-n]`.
+- The timed-check prompt is `wakePrompt` (hand.mjs:137): "... Run govkit next <plan> --timed and do what it says." It names a *plan*; it is set at hand.mjs:437-438 and moved by `rewake` (:781, :795). Its timer name is `check · <unit> · <plan>` (`timerName`, :135-136 region, used at :437, :458, :795).
+- Finders, each by *checkout*, not by plan: `handDirs(top)` (:102) reads `<top>/.govkit/hand/*/hand.json`; `checkouts(repo)` (:104-105) = this checkout, the primary checkout and every worktree of the *same* repository. `locateHand` (:107-113) uses `checkouts(ctx.repo)`, so a hand is found by id from any checkout of the repository it was made in, and from nowhere else.
+  - `handWait` (:574): `locateHand` by id, reads the worker's state, then `takeIn` (:614) which calls `draftsOf` → `targetOf(h.plan)` (:548, :621) and needs a started action of that plan (`live`, else refuses `not-started`). A hand with no plan would be refused or crash there.
+  - `handStop` (:741) and `handAgain` (:762): `locateHand` by id; `notOwner` (:733) compares `h.session`; `handAgain` refuses when `h.session` is empty ("made outside any session"); `rewake` (:781) builds the prompt from `h.plan`. `handStop` → `markFailed` (:556) → `draftsOf` inside a try/catch (:560), so stop tolerates a missing plan; `endHands` (:694) skips a hand whose `h.plan !== name`.
+  - `handCheck` (:808) / `checkOne` (:820): reads every hand of `checkouts(ctx.repo)`, filters by `h.plan === name` when a name is given (:811); with no name (the `status` call, govkit.mjs:126) it checks all. It files results through `takeIn` (plan-bound) and sets wake-ups with `wakePrompt(h.plan)`.
+  - `next` (`nextOf`, `govkit/bin/lib/action.mjs:210`) is about a *plan's* next action; hands appear only through `outFor` (hand.mjs:674, used at action.mjs:801) and `handedAtHead` (:683), both filtered by `h.target` (a plan label). `govkit next <plan>` runs `handCheck` before it runs (govkit.mjs:126, :130), again filtered by plan. A plan-free hand is invisible to `next`.
+  - `status` (hand.mjs:889-938), section "Workers" (:915-936): lists every hand in `worktrees(repo)` (or the repo), whatever its plan; it prints `<id>: <unit> for <target> · <state> · session · model`. A plan-free hand with `target` and `unit` fields would be listed without change; its "run: govkit next <plan>" hints (:922, :929) would name an undefined plan.
+- **Smallest place for plan-free state (recommendation, inferred):** `<git common directory>/govkit/hand/<id>/` of the caller's repository, e.g. `git rev-parse --path-format=absolute --git-common-dir` (the same call `bin/govkit` makes at line 9). It is shared by every worktree of the caller's repository, never committed or checked out, needs no `.gitignore` entry, and is found from the caller's folder whichever repository that is (the kit's own, dagster-etl, test-offload). The alternative "beside the result file" cannot be found by id and would leave `wait`/`stop`/`again` with nothing to search. Existing finders to reuse by id: `locateHand` (add the common-dir folder as one more place, after `checkouts`), `handWait`, `handStop`, `handAgain`; to change: `takeIn`/`draftsOf` (skip the plan's drafts when `h.plan` is absent, and leave the result at the file the caller named), `wakePrompt`/`timerName`/`rewake` (use `govkit hand wait <id>` when there is no plan), the `ID` pattern (a unit prefix for a plan-free hand, e.g. `handover-<14 digits>`), `status` (list the common-dir hands and drop the plan hints), and `handCheck` with no name (include them). `next` does not need to change: it is plan-bound and a plan-free hand has no plan; the timed prompt must therefore not say `govkit next <plan>`.
+- **Not observed:** I did not run a plan-free hand to see these refusals; the above is read from the code.
+
+**(2) Is the kit run from another project's folder today?** Yes, by the project's own copy. `bin/govkit` in an installed project (`/home/ubuntu/Dev/dagster-etl/bin/govkit`, 5 lines) is `exec node "$dir/govkit/bin/govkit.mjs" "$@"` with `dir` the project's top folder (in a worktree, that worktree's copy). The kit's own `bin/govkit` (`/…/general-hand-over/bin/govkit`) instead unpacks the committed `govkit/` of the default branch from the git common directory into `~/.cache/govkit/self/<tree>/` (lines 9-23) and runs that. In both, `govkit.mjs:118` takes the repository from `process.cwd()` by `git rev-parse --show-toplevel` (`ctx.repo`, line 123), the kit folder from its own location (`kitRoot`, line 50). So dagster-etl's tool can run `bin/govkit …` from its own worktree and the kit acts on that repository, using the version dagster-etl installed (`govkit/install.json` there: `govkit-v0.1.8`, source `https://github.com/Domestic0641/govkit.git`). It cannot call the kit's *current* main version unless it runs the kit's own `bin/govkit` with the caller's folder as the working directory (`bin/govkit` takes the repository from `cwd`'s git common dir for the *kit's* tree, but `govkit.mjs` then uses `cwd` for the repository; not run).
+
+**(3) How a release says what changed.** `govkit release patch|minor|major` (`govkit/bin/lib/release.mjs:53-63`) runs the project's check, then makes an annotated tag `govkit-v<x.y.z>` whose message is only `govkit <x.y.z>` (line 54) and pushes it. There is no release-notes or changelog file anywhere (searched `govkit/`, `capabilities/`, `README.md` for "changelog" and "release notes": none). `govkit/docs/install-and-update.md` explains the commands and "What an update does" and is not shipped in a release. An update announces nothing about interface changes; a project learns the version with `govkit version` and the file differences only. There is therefore **no place** today where a change to a command's options or output would be announced. Contracts pinned by tests: `tests/govkit/launch-contract.test.mjs` (the launcher's operation set and the notice request to Paseo, pinned against Paseo, not against callers of the kit); `tests/govkit/convenience.test.mjs:29-36` (`help hand` text and a mistyped option prints that verb's usage); `tests/govkit/launch.test.mjs:110` (exact `paseo run` arguments). No test pins `hand`'s own options or output lines as a contract for an outside caller, and none checks that a release's command interface is unchanged from the last.
+
+**(4) What a kit worker's prompt holds.** The first message is built at hand.mjs:415-416: "Read the file <packet> in full and do exactly what it says. Commit nothing. <sizeOf: how many parts> When you are done, write the result file it names and reply with one line." The packet (`packet.md`, hand.mjs:386-404) is the worker card (`govkit/cards/worker.md`, rendered whole by `renderCard`) with a `# Inputs` section (`Target`, `Unit`, `Work in`, `Commit nothing`, **`Write your result to: <resultPath>`**, the entry to fill is the last section), then `## The unit` (the questions or tasks, with their records), and `## Result to fill` (the template skeleton, in a fence). The research rule text is carried whole; standards, only for tasks and reviews. A plan-free worker given only the caller's card would lack: (a) the instruction to write its result to a named file and to answer with one line; (b) "Commit nothing"; (c) the card's rules (findings, follow-ups, research) when it is not a research unit; (d) the result skeleton and its check (`govkit record submit …` for reviews). These come from the packet, not the card; a plan-free hand-over must either build the same packet around the caller's card or carry (a) and (b) in its first message.
+
+**Confidence and limits:** the code reading is certain for what it shows; the live trials are single runs each, on one host and one Paseo version (0.20.1). The cause of the *reported* failure (which real error was masked) is inferred, not seen. The successful start with `--no-wait` was not run.
+
+## Repository surfaces
+- `govkit/bin/lib/launch.mjs` (:71-77 `run`, :86-111 `ensureWorkspace`, :139-184 `startWorker`, :442-486 the loopback create request) · where the start is made and the first stderr line is kept · exists
+- `govkit/bin/lib/hand.mjs` (:34 ID, :102-113 finders, :137 wakePrompt, :318-466 handRun, :469-507 planning on, :547-560, :574 handWait, :614 takeIn, :674-700, :733-780 stop and again, :781 rewake, :808-887 check, :889-938 status, :950-982 planner) · all state and finders of a hand · exists
+- `govkit/bin/lib/action.mjs` (:210 `nextOf`, :801 `outFor`, :508/:763 `handedAtHead`, :1211 `endHands`) · how `next` and the routes see hands · exists
+- `govkit/bin/govkit.mjs` (:50 kitRoot, :118-130 repo, ctx, check, :133-160 dispatch) · how a command finds the repository · exists
+- `govkit/bin/lib/paths.mjs:6` · `HAND = '.govkit/hand'` · exists
+- `bin/govkit`; `/home/ubuntu/Dev/dagster-etl/bin/govkit`; `/home/ubuntu/Dev/dagster-etl/govkit/install.json` · the two launchers and an installed version · exists
+- `govkit/bin/lib/release.mjs:53-63`; `govkit/docs/install-and-update.md` · how a release is cut and described · exists; release notes / changelog · missing
+- `govkit/cards/worker.md`, `govkit/docs/hand-over.md` ("The launcher" :40, "How the finish notice is asked for" :76, "`govkit hand`" :160) · the worker's text and the launcher's design · exists
+- `tests/govkit/launch.test.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/convenience.test.mjs` · what pins the arguments, the notice request and the help · exists
+- Follow-up the-kit-omits-the-background-mark-so-a-w-20261208 (records branch) and the open follow-up worker-launch-fails-with-paseo-0-20-it-p-20261209 · the two follow-ups · exists
+- Plan-free hand state, a changelog, and an interface-contract test for callers · missing
+
+## External sources
+- `paseo --version` → 0.20.1; `paseo run --help`, `paseo workspace create --help`, `paseo project --help` (local, 2026-12-09): the flags and defaults quoted above. No web page was needed.
+
+## What this changes
+- The launcher repair is two small edits (`--no-wait`; report Paseo's real error instead of its first stderr line) plus test changes in `launch.test.mjs:114` and `:171-174`; it does not need the loopback path changed, and does not settle the background-mark follow-up (it stays apart, one flag at launch.mjs:104).
+- A plan-free hand-over cannot reuse `hand wait`/`stop`/`again` unchanged: their finders only look in the checkouts of one repository and `takeIn`/`rewake`/`wakePrompt` assume a plan. The state belongs under the git common directory; `next` does not change, `status` and the timed prompt do.
+- An interface that outside tools call has no release note, no contract test and no version rule today; the plan would need to add one of each if it wants the interface to hold from release to release.
+- A worker for a plan-free hand-over needs the instruction to write its result to a named file and to commit nothing carried in the prompt or the packet.
+
+## Not checked
+- The reporter's original failing command and its real error (not in the follow-up text I was given); the successful start with `--no-wait` (the 4-session budget was spent on the kit's own two calls, one probe started by mistake, and one failure-mode probe that started a session); whether `-d` is still accepted in a later Paseo; a plan-free hand run end to end; the kit's own `bin/govkit` run from another repository's folder; `docs/hand-over.md` read in full (only section headings and the finish-notice section were located).
+- Scratch cleanup: all four sessions and both workspaces archived; the scratch project (`/tmp/gk-scratch/a`) deleted with `paseo project delete`; `/tmp/gk-scratch` files remain.
+
+## Supersedes
+none

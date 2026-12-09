@@ -3428,3 +3428,71 @@ Approve and stop: nothing to plan now. general-hand-over is in planning; public-
 - the-skill-md-error-table-row-for-check-r-20261208, release-when-the-kit-s-check-fails-name-20261208, project-check-runs-without-installed-dep-20261207, follow-ups-filed-by-the-move-are-labelle-20261207, a-change-to-the-move-helper-landed-while-20261207, when-the-fifth-project-has-moved-from-th-20261206, the-project-settings-reader-has-no-test-20261206, the-move-s-survey-could-list-every-place-20261206, the-move-from-the-old-kit-carries-a-proj-20261206, git-store-mjs-and-install-mjs-now-import-20261206, finish-gives-no-account-of-what-it-alrea-20261206, an-update-skips-a-project-whose-main-che-20261206: left; about the move, the release check or the update's own workings, not the public parts.
 - several-research-workers-can-be-out-for-20261208, hand-over-and-cost-recording-work-only-u-20261204, an-escalation-ladder-and-an-inbox-where-20261207, the-scratch-trial-becomes-a-tool-one-com-20261207, for-simple-work-main-session-executor-me-20261208, a-code-design-standard-ownership-of-stat-20261207: left as later SDK pieces; no project asks for them now.
 
+
+---
+
+entry: 36
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: Yes
+base: aab88376a
+summary: A new item narrows this change to the launcher repair for Paseo 0.20; the general hand-over item stays wanted for the wider toolkit planning
+concerns: launcher-shows-paseo-errors (sessions)
+checked: 2026-12-09T03:15:40.676Z
+recorded: 2026-12-09T03:18:17.762Z
+
+## Approved
+- item launcher-shows-paseo-errors
+
+## Shown to the owner
+First look (a first guess): risk middle, openness high, reach middle.
+
+### Item 1 of 1: Workers start on Paseo 0.20, and a failed start says why
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: every hand-over reaches Paseo through its current option, and a start Paseo refuses is reported with Paseo's own reason.
+- Objective: Owner's time: a failed start says what to fix, instead of the owner or an agent starting the worker by hand.
+
+**Why**
+
+On this host the kit's worker start can fail with only Paseo's deprecation warning as the reason, so the real cause is hidden and workers are started by hand. The kit also still uses the option Paseo has deprecated.
+
+**What changes**
+
+- The kit starts workers through Paseo's current option, so Paseo prints no deprecation warning.
+- When Paseo refuses to start a worker, the kit reports Paseo's own reason (such as a model not found), not its warning or workspace note.
+- Everything else about starting a worker stays as it is.
+
+**You will see**
+
+- A hand-over on this host starts its worker and prints no Paseo warning.
+- A hand-over asked to use a model the host does not offer fails with Paseo's own message naming the model.
+
+**Not included**
+
+- The general hand-over for a project's own tool (item general-hand-over): it stays wanted, for the planning of the wider toolkit, with etl-change as its first user.
+- The background mark of a workspace (open follow-up the-kit-omits-the-background-mark-so-a-w-20261208).
+
+Planner: when you say yes, it starts on the strong-planner (claude-bridge/claude-opus-5-5 · low), picked by the ratings: openness high, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Workers start on Paseo 0.20, and a failed start says why (launcher-shows-paseo-errors).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## What it serves
+sessions: a start the host refuses is reported with the host's own reason, and starts use Paseo's current option.
+- worker-launch-fails-with-paseo-0-20-it-p-20261209: taken up by launcher-shows-paseo-errors.
+- the-kit-omits-the-background-mark-so-a-w-20261208: left; a workspace flag, not this item.
+- at-the-meaning-stage-a-planner-in-the-ch-20261209: left; offered to the owner, not this item.
