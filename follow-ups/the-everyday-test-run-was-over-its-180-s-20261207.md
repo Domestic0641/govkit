@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: intake-setting
 - project: none
-- status: open
-- note: open: Yes to all
+- status: taken
+- note: taken: small-tests-by-default (the owner said: Yes and keep the follow ups)
