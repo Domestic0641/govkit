@@ -510,3 +510,14 @@ Actions: none
 Proof: `grep -c "of 3" govkit/audit/four-ways-trial.md` prints 11 or more, and the second round's total is within 20 runs and $15
 Where: a worker
 Profile: strong-planner: it sets up real sessions and judges what they did
+
+### 15. The yes to an item covers a plan only inside the item
+Realizes: The ratings decide which steps are done; An approval is a plain summary
+Read: `govkit/bin/lib/action.mjs`, `govkit/cards/planning.md`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/check-route.test.mjs`, `govkit/audit/four-ways-trial.md`
+Actions: none
+- 15.1 `govkit/bin/lib/action.mjs`: the line the check before `plan written` prints for simple work says that the owner's yes to what is wanted covers the plan only while the plan stays within the item, names the comparison the planner makes (the card's step `compare-with-item`), and says that a plan which goes outside the item is put to the owner with their words before anything is built; it no longer says "no ask; take the route" without that condition
+- 15.2 `govkit/cards/planning.md`: the step `write-simple-tasks` has the planner take the route with no ask only after its own comparison with the item found the plan inside it, whatever the check's line says
+- 15.3 `tests/govkit/action-corrections.test.mjs`: the check's line for simple work holds the condition and the way out; a test in `tests/govkit/check-route.test.mjs` that pins the old line is put right
+Proof: `node --test tests/govkit/action-corrections.test.mjs tests/govkit/check-route.test.mjs tests/govkit/framework.test.mjs` passes
+Where: a worker
+Profile: strong-architect: it writes a fixed line and a card step that a real session misread in the trial
