@@ -3,21 +3,25 @@
 // plan draft, which the planner may set to any rating (a rating set so is firm: the first-guess mark goes). Once it is open an agent's lower is refused, a raise is committed on
 // its own with its reason, and the owner's words set any rating, recorded on its line; the approval of the Meaning stands (the rating lines are not part of it). The commit's
 // trailer `Govkit-Level` names what was set and the words; the routes look for the owner's words there (checkRatingsHeld, action.mjs).
+// `govkit level <plan> in-place "<the look or command that will show the edit right>"` | `govkit level <plan> in-place off`: marks simple work as done in place by this
+// session, or takes the mark off. The mark is kept in the start record of the drafts folder. It is refused unless all three ratings are low, and when an item drafted or
+// wanted for the work adds, changes or removes a requirement. Taking it off is refused while the change's folder holds an edit. A raise of any rating takes it off.
 // `govkit level <plan> <check|review|challenge> [--owner "<words>" | --why "<reason>"]`: for a plan with a Review line, sets the level of the plan review on that line.
 // The owner may change it with one word, up or down, at any stop. An agent may only raise it, and says why. The change is made in the plan's file in the
 // worktree and is committed by the next route; it is not a change of the Meaning, so the owner's approval of it stands. It is recorded in the plan's own
 // Why line (" · set by the owner: <words>" or " · raised: <reason>") and in the commit's trailer `Govkit-Level` which names the new level and the words.
-import {readFileSync, writeFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {LEVELS, RATINGS, FACTORS, parsePlan, withoutLevel, firstLookLine, researchLine, follows} from './plan.mjs';
+import {LEVELS, RATINGS, FACTORS, parsePlan, parseItem, withoutLevel, firstLookLine, researchLine, follows} from './plan.mjs';
+import {itemsHoldText} from './inputs.mjs';
 import {planFile, CHANGE_PREFIX} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
 import {sessionOf} from './inputs.mjs';
 import {standingText} from './models.mjs';
 import {standing} from './models.mjs';
-import {canStartPlanner} from './hand.mjs';
+import {canStartPlanner, startPlanner, plannerNotStarted} from './hand.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
-import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch} from './target.mjs';
+import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder} from './target.mjs';
 
 const oneLine = (s, flag) => { const v = collapse(s); if (v === '' || /[\r\n]/.test(String(s)) || /[<>]/.test(v)) throw refuse('bad-words', 'retry-safe', `${flag} is one line of plain words, with no "<" or ">".`, NOTHING_WRITTEN); return v; };
 
@@ -67,7 +71,7 @@ function rewriteRatings(text, form, reasonOf, words) {
 }
 // The profile the work calls for, the session's, and what follows; a session that cannot be placed is told and not stopped.
 const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The profile the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
-// At the first look of work beyond simple, on a host that can start a planner: the profile the planner will start on, and nothing put to this session (the planner is started at the yes, on that profile).
+// At the first look of work that goes to a planner at the yes (beyond simple, or simple work not done in place), on a host that can start one: the profile the planner will start on, and nothing put to this session (the planner is started at the yes, on that profile).
 const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, ratings), m = st.calledModel; return `The planner starts on the ${st.called} (${m.model} · ${m.thinking}): ${st.calledWhy}. This session is not stopped for it, and nothing is put to the owner from it.`; } catch (e) { return `The profile the planner will start on could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 // A plan with ratings: the plan draft before the change is open, the plan of the change after.
 function setRatings(ctx, t, stage, {words, owner, why}) {
@@ -103,12 +107,19 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   const after = [];
   if (stage === 'open') {
     if (follows(parsePlan(text)).path === 'simple' && follows(parsePlan(out)).path !== 'simple')
-      after.push('This takes the work off the simple path: the plan review is next, by a fresh reviewer, before more is built. Tell the owner now; they accept at the end.');
+      after.push('This takes the work off the simple path: the plan review is next, by a fresh reviewer, and the reviewed plan is put to the owner before more is built. Tell the owner now; they accept at the end.');
     if (todo.some(c => c.factor === 'openness' && RATINGS.indexOf(c.rating) > Math.max(RATINGS.indexOf(k.openness.rating), 0) && c.rating !== 'low') && reviewPassed(ctx.repo, t))
       after.push('A re-check of the plan is due: review it again, answering whether the research is enough and whether a better way exists, and cite a research entry; execute is refused until it is recorded.');
   }
-  after.push(standingTextSafe(ctx, t.name, parsePlan(out).ratings));
-  return finish(ctx, t, stage, file, rel, out, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${reason}`, said: `Ratings of ${t.label}: ${moves}.`, after});
+  const raisedAny = todo.some(c => RATINGS.indexOf(c.rating) > now(c.factor)), dir = draftDir(repo, t, stage);
+  let written = out;
+  if (raisedAny && (parsePlan(out).ratings.path.inPlace || readStart(dir)?.inPlace)) {
+    written = dropPathLine(out);
+    if (readStart(dir)?.inPlace) updateStart(dir, cur => withoutMark(cur));
+    after.unshift(MARK_OFF);
+  }
+  after.push(standingTextSafe(ctx, t.name, parsePlan(written).ratings));
+  return finish(ctx, t, stage, file, rel, written, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${reason}`, said: `Ratings of ${t.label}: ${moves}.`, after});
 }
 // Writes the plan text; before the change is open that is the draft (nothing is committed), after it a commit of its own with the `Govkit-Level` trailer.
 // Whether a plan review has passed on the change's branch.
@@ -132,14 +143,78 @@ function setFirstLook(ctx, t, stage, {words, owner, why}) {
   if (owner === undefined && why === undefined) throw refuse('no-reason', 'retry-safe', 'give the reason for the ratings in one line: --why "<reason>".', NOTHING_WRITTEN);
   const reason = owner !== undefined ? `set by the owner: ${oneLine(owner, '--owner')}` : oneLine(why, '--why');
   const look = Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason}]));
-  updateStart(dir, cur => ({...(cur ?? started), firstLook: look}));
+  const allLow = FACTORS.every(f => look[f].rating === 'low'), unmark = Boolean(started.inPlace) && !allLow;
+  updateStart(dir, cur => { const o = {...(cur ?? started), firstLook: look}; return unmark ? withoutMark(o) : o; });
   const simple = follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}).path === 'simple';
-  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${!simple && canStartPlanner(ctx.launcher) ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
+  // Work that goes to a planner at the yes (beyond simple, or simple and not marked as done in place, before any yes) does not hold this session to the planner's profile;
+  // work done in place, and a session that is itself the planner (the meaning stage, or a host that cannot start one), is held to it.
+  const toPlanner = canStartPlanner(ctx.launcher) && (!simple || (stage === 'intent' && !(allLow && started.inPlace)));
+  return {output: `First look kept in the start record of ${t.label}.\n${unmark ? `${[MARK_OFF, ...plannerAfterMark(ctx, t, stage)].join('\n')}\n` : ''}Tell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${toPlanner ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
+}
+
+// ---- the mark of work done in place
+// When the mark comes off work whose place the owner's yes made with no planner (the meaning stage, its yes to what is wanted recorded), the work goes on as
+// simple work, or beyond it after a raise: its planner is started in the change's folder now, as at a yes to work that is not done in place.
+function plannerAfterMark(ctx, t, stage) {
+  const {repo} = ctx, started = readStart(draftDir(repo, t, stage));
+  if (stage !== 'meaning' || !hasBranch(repo, t.name) || !started?.itemYes?.words || started.inPlace) return [];
+  const look = started.firstLook, wt = changeFolder(repo, t.name), items = started.items ?? [];
+  const simple = !!look && follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple';
+  let p; try { p = startPlanner(ctx, {t, wt, items, firstLook: look, owner: started.itemYes.words, simple}); } catch (e) { p = {ok: false, state: 'failed', why: String(e?.message ?? e).split('\n')[0]}; }
+  if (p.ok) return [...p.lines, `This session writes nothing more for ${t.name}: its planner owns it from here.`];
+  if (p.state === 'cannot') return [`planner: not started (${p.why}); this session carries on as the planner of ${simple ? 'simple work' : 'the work'}: cd ${wt}, then govkit start planning ${t.name}`];
+  return plannerNotStarted(t, wt, items, p);
+}
+const MARK_OFF = 'The mark of work done in place is taken off: the work now goes to a planner, who writes its tasks.';
+const withoutMark = o => { const x = {...(o ?? {})}; delete x.inPlace; return x; };
+// The plan text without its Path line (and the indented lines that run on from it).
+function dropPathLine(text) {
+  const lines = text.split('\n'), end = lines.findIndex(l => /^## /.test(l)), at = lines.findIndex((l, i) => (end < 0 || i < end) && /^Path:/.test(l));
+  if (at < 0) return text;
+  let j = at; while (j + 1 < lines.length && (end < 0 || j + 1 < end) && /^[ \t]+\S/.test(lines[j + 1])) j++;
+  lines.splice(at, j - at + 1);
+  return lines.join('\n');
+}
+// The ids of the items drafted in a drafts folder whose text adds, changes or removes a requirement.
+const draftedWithRequirements = dir => { let names = []; try { names = readdirSync(dir); } catch { /* none */ }
+  return names.filter(n => /^item\.[^.]+\.md$/.test(n)).filter(n => { try { return parseItem(readFileSync(join(dir, n), 'utf8')).capabilities.some(c => c.ops?.length); } catch { return false; } }).map(n => n.slice(5, -3)); };
+// What the change's folder holds that is not the kit's own drafts: the paths of its uncommitted edits.
+const editsIn = folder => (git(folder, ['status', '--porcelain', '--untracked-files=all'], {soft: true}) ?? '').split('\n').filter(Boolean).map(l => l.slice(3)).filter(p => !/^"?\.govkit\//.test(p));
+function markInPlace(ctx, t, stage, {words, owner, why}) {
+  const {repo} = ctx, form = 'in-place "<the look or command that will show the edit right>", or in-place off';
+  if (owner !== undefined || why !== undefined) throw refuse('bad-form', 'retry-safe', `the mark takes no --owner or --why; give ${form}.`, NOTHING_WRITTEN);
+  checkout(repo, t, NOTHING_WRITTEN, stage);
+  const dir = draftDir(repo, t, stage), started = readStart(dir);
+  if (words.length === 1 && String(words[0]).toLowerCase() === 'off') {
+    if (!started?.inPlace) return {output: `${t.label} is not marked as done in place; nothing was written.\n`};
+    if (hasBranch(repo, t.name)) {
+      const folder = changeFolder(repo, t.name), edits = editsIn(folder);
+      if (edits.length) throw refuse('edit-in-folder', 'stop', `the folder of ${t.label} (${folder}) holds an edit (${edits.join(', ')}); put the edit back first (git restore, and remove a new file), so the folder is as it was cut, then take the mark off.`, NOTHING_WRITTEN);
+    }
+    updateStart(dir, cur => withoutMark(cur ?? started));
+    return {output: [MARK_OFF.replace('taken off', `taken off ${t.label}`), ...plannerAfterMark(ctx, t, stage)].map(l => `${l}\n`).join('')};
+  }
+  const check = collapse(words.join(' '));
+  if (!check || /[\r\n]/.test(words.join(' ')) || /[<>]/.test(check)) throw refuse('bad-form', 'retry-safe', `the mark names the look or command that will show the edit right, in one line of plain words with no "<" or ">"; give ${form}.`, NOTHING_WRITTEN);
+  if (!started || started.action !== 'planning' || started.target !== t.label) throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
+  let draft = null; try { draft = readFileSync(join(dir, 'plan.md'), 'utf8'); } catch { /* none */ }
+  const plan = draft === null ? null : parsePlan(draft), look = started.firstLook;
+  const rated = plan?.ratings?.present ? Object.fromEntries(FACTORS.map(f => [f, plan.ratings[f].rating])) : look ? Object.fromEntries(FACTORS.map(f => [f, look[f]?.rating])) : null;
+  if (!rated) throw refuse('no-first-look', 'retry-safe', `${t.label} has no first look; give it first: govkit level ${t.name} risk <rating> openness <rating> reach <rating> --why "<reason>".`, NOTHING_WRITTEN);
+  if (!FACTORS.every(f => rated[f] === 'low')) throw refuse('in-place-not-low', 'stop', `work is done in place only when all three ratings are low, and ${t.label} is rated ${FACTORS.map(f => `${f} ${rated[f] ?? '?'}`).join(', ')}; it goes to a planner.`, NOTHING_WRITTEN);
+  const wanted = [...new Set([...(started.items ?? []), ...(plan?.items ?? [])])], drafted = draftedWithRequirements(dir);
+  if (drafted.length || (wanted.length && itemsHoldText(repo, {items: wanted})))
+    throw refuse('in-place-requirement', 'stop', `the item ${drafted.length ? `drafted (${drafted.join(', ')})` : `wanted (${wanted.join(', ')})`} for ${t.label} adds, changes or removes a requirement, so the work is not done in place; it goes to a planner.`, NOTHING_WRITTEN);
+  if (started.inPlace?.check === check) return {output: `${t.label} is already marked as done in place, shown right by: ${check}.\n`};
+  updateStart(dir, cur => ({...(cur ?? started), inPlace: {check}}));
+  // The session makes the edit itself, with no planner: it is held to the planner's profile the ratings call for.
+  return {output: `${t.label} is marked as done in place by this session, shown right by: ${check}. A raise of any rating takes the mark off; so does: govkit level ${t.name} in-place off\n${canStartPlanner(ctx.launcher) ? `No planner is started for it, so this session is held to the planner's profile: ${standingTextSafe(ctx, t.name, plan?.ratings?.present ? plan.ratings : look)}\n` : ''}`};
 }
 
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).
 export function level(ctx, {name, level: want, words, owner, why}) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t), given = words ?? (want === undefined ? [] : [want]);
+  if (String(given[0] ?? '').toLowerCase() === 'in-place') return markInPlace(ctx, t, stage, {words: given.slice(1), owner, why});
   if (stage !== 'open') {   // intent or meaning: the plan draft, else the first look, in the drafts folder of that stage
     let draft = null; try { draft = readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'); } catch { /* absent */ }
     if (draft !== null && parsePlan(draft).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, stage); return setRatings(ctx, t, stage, {words: given, owner, why}); }

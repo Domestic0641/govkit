@@ -6,7 +6,7 @@
 Every part of a plan and every part of a delivery is checked before it is relied on, and the plan's ledger holds an entry that says so.
 
 #### Scenario: A plan is written
-- WHEN the plan of work beyond the simple path is approved and its tasks are written
+- WHEN the tasks of work beyond the simple path are written
 - THEN the plan is reviewed, and the review is recorded in the ledger, before any task is carried out
 
 #### Scenario: A delivery is made
@@ -15,7 +15,11 @@ Every part of a plan and every part of a delivery is checked before it is relied
 
 #### Scenario: Tasks on the simple path
 - WHEN the tasks of simple work are written
-- THEN no separate review of them is made; the owner sees them in the one ask, and the check of the delivery reads the result against them
+- THEN no separate review of them is made and they are not put to the owner; the check of the delivery reads the result against the item and against them
+
+#### Scenario: Work done in place
+- WHEN simple work is done in place by the session that took the request
+- THEN its check of the delivery is this: that session runs the look or the command that shows it right and the project's check, the kit compares the change with the test for work done in place, and the change and the results are recorded before the merge; no reviewer is started, and the report shows the owner the change itself
 
 #### Scenario: A correction after a review
 - WHEN a plan or a delivery is corrected after a review and the meaning is unchanged
@@ -29,14 +33,14 @@ Every part of a plan and every part of a delivery is checked before it is relied
 - WHEN a correction changes again more than half of the delivered lines
 - THEN the delivery is reviewed as if for the first time
 
-(plan `levels`)
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: A plan beyond the simple path is reviewed by a fresh reviewer (R2)
 A fresh reviewer reviews every plan beyond the simple path, and on an open problem also asks whether a better way exists.
 
 #### Scenario: What every plan review reads
 - WHEN a plan is reviewed, at any level
-- THEN the reviewer reads together the capabilities the change touches and their requirements, the wanted items, the research and the repository surfaces it lists, the approved meaning and the tasks, and the review's record says what was read
+- THEN the reviewer reads together the capabilities the change touches and their requirements, the wanted items, the research and the repository surfaces it lists, the plan's meaning, approved or still to be approved, and the tasks, and the review's record says what was read
 
 #### Scenario: What the review judges
 - WHEN a plan is reviewed
@@ -54,7 +58,11 @@ A fresh reviewer reviews every plan beyond the simple path, and on an open probl
 - WHEN the owner is asked to approve a revised meaning
 - THEN the ask says whether a new fresh review will follow, with the planner's recommendation and its reason, and the owner may change that with a word
 
-(plan `levels`)
+#### Scenario: A plan corrected before the owner's yes
+- WHEN a plan reviewed before the owner approved it is corrected for the review's findings
+- THEN the planner checks the correction in its own context, a fresh reviewer reviews it again only when more than half of the plan's meaning is replaced, and the ask to the owner says what the review found and what was corrected
+
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: Review is in proportion (R3) (removed)
 (plan `levels`)
@@ -92,7 +100,7 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 
 #### Scenario: Who reviews the delivery
 - WHEN a delivery is to be reviewed
-- THEN the planning session reviews it in its own context; a fresh session reviews it instead when the work's risk is rated high, when the planning session carried out the tasks itself, when the mechanical check raises a doubt, or when the change is too large to read without crowding the planning session's context
+- THEN the planning session reviews it in its own context; a fresh session reviews it instead when the work's risk is rated high, when the planning session carried out the tasks itself, when the mechanical check raises a doubt, or when the change is too large to read without crowding the planning session's context; work done in place has no tasks and is checked as its own scenario says, with no reviewer
 
 #### Scenario: A reviewed delivery is corrected
 - WHEN a delivery that a fresh session has reviewed is corrected
@@ -106,7 +114,7 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 - WHEN the owner says who is to review a delivery
 - THEN that is done, and the owner's words are recorded with the review
 
-(plan `levels`)
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: A fresh reviewer sees the work, not the author's account of it (R5)
 A fresh reviewer works in a separate context from whoever wrote the work.

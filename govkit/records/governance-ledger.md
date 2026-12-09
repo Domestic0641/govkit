@@ -28,10 +28,23 @@ recorded: <time the route recorded the entry> (written by the command)
 ## Shown to the owner
 > (written by the command)
 > Written by the command from the items and purposes and the "What comes
-> next" section: each item as a block, a new capability explained once, and
-> "If you say yes" last. Leave it as the template gives it; whatever is
-> written here is replaced. The owner is shown this text, and the check
-> fingerprints its inputs.
+> next" section: the first-look ratings in one line, each item as a block, a
+> new capability explained once, and "If you say yes". It ends with the way
+> the work will go, for the item to begin on, and when the owner is next
+> asked or told: done in place by this session, simple work, or work beyond
+> simple that is asked on its plan before the review (a design choice) or
+> after it (none). For simple work and work done in place it is the one ask
+> the work gets: the item to begin on is shown whole, with each known action
+> that needs a yes, and no plan and no tasks. Leave it as the template gives
+> it; whatever is written here is replaced. The owner is shown this text, and
+> the check fingerprints its inputs.
+
+## Actions that need a yes
+> Optional. Each action that always needs the owner's yes (the always-on
+> rules, rule 1) that the work is already known to need, one bullet each:
+> what it is and where. Leave it empty when none is known: the command then
+> writes "none known" and nothing is asked here. The ask prints each one
+> listed; for simple work and work done in place its yes covers only these.
 
 ## What it serves
 > When: simple

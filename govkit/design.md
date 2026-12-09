@@ -60,11 +60,13 @@ kit.
   to read in the planning session's context.
 - **Simple path:** the path of work rated low for risk, low for openness
   and low or middle for reach, and of work the owner says takes it. The
-  owner is asked once, with what is wanted and the tasks. The plan is not
-  reviewed, the delivery is, and the work is merged on that one yes and
-  ends with a report to the owner. All other work is beyond the simple
-  path: the owner approves what is wanted and the plan, a fresh reviewer
-  reviews the plan, and the owner accepts the change.
+  owner is asked once, about what is wanted. The plan and its tasks are
+  written after that yes and are neither put to the owner nor reviewed; the
+  delivery is checked, and the work is merged on that one yes and ends with
+  a report to the owner. All other work is beyond the simple path: the
+  owner approves what is wanted and the plan, a fresh reviewer reviews the
+  plan, and the owner accepts the change. "The four ways", below, says how
+  each path divides in two.
 - **Record:** what an action commits. Its template names the judgments the
   action must make and the proof it must give. A complete record is what
   lets the action take a route. An **artifact** holds meaning as it stands
@@ -129,19 +131,50 @@ that they are true.
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Planning | approves what is wanted, then the plan's meaning; simple work is asked once, with what is wanted and its tasks | the research and repository scan; each capability's purpose written or changed; each item's outcome, dependencies, and requirements with their scenarios; what to work on next; the approved meaning; tasks that deliver it |
+| Planning | approves what is wanted, then the plan: before its review where it has a design choice, after it where it has none; simple work and work done in place are asked once, about what is wanted | the research and repository scan; each capability's purpose written or changed; each item's outcome, dependencies, and requirements with their scenarios; what to work on next; the approved meaning; tasks that deliver it |
 | Plan review | none | that the capabilities and their requirements, the wanted items, the research, the meaning and the tasks were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
 | Delivery review | none | the mechanical check; each task's delivery compared with the plan and the evidence; the findings |
-| Completion | accepts the change; none for simple work, which is merged on its one yes and reported | each scenario met on observable evidence; then integration, and the requirements changed as the items say |
+| Completion | accepts the change; none for simple work, which is merged on its one yes and reported; work done in place does not come here | each scenario met on observable evidence; then integration, and the requirements changed as the items say |
 
 A sixth card, the worker, does a unit that one of the five hands over and
 returns it. It has no owner stop and no route of its own.
 
-Simple work has no plan review: planning's route goes to execute. Each step
-of a card and each section of a record says when it is due, and an agent is
-shown only what the work's ratings call for (`rules/ratings.md`;
-`docs/ratings-policy.md` gives the reasons).
+Each step of a card and each section of a record says when it is due, and
+an agent is shown only what the work's ratings call for.
+
+## The four ways
+
+Not every piece of work takes all five actions. Its ratings give it one of
+four ways, which say who plans it, who checks it and where the owner is
+asked. Every way starts with one ask about what is wanted, which ends by
+naming the way. The requirement is in `capabilities/proportion.md`, the
+rule an agent follows is `rules/ratings.md`, "Who reviews", and the reasons
+are in `docs/ratings-policy.md`.
+
+- **Work done in place** (all three ratings low): an edit to wording or to
+  the value of a setting, in one or two files on the project's list of
+  files safe to edit in place, that changes no requirement. After the
+  owner's yes the session that took the request makes the edit. Planning's
+  own route checks the edit against the list, runs the project's check,
+  merges and reports. No other action runs and no other session is started.
+- **Simple work** (risk and openness low, reach low or middle): a planner
+  is started at the owner's yes. It writes the plan and its tasks under
+  that yes, with no second ask, and planning's route goes to execute. There
+  is no plan review. The delivery review reads the result against the item,
+  and completion merges and reports without asking.
+- **A plan with a design choice** (beyond simple, openness middle or high):
+  the planner asks the owner on the plan, with the decisions that are
+  theirs first. The tasks are written after that yes, and all five actions
+  follow in order.
+- **A plan with no design choice** (beyond simple, openness low): the
+  planner writes the plan and its tasks and the plan review comes first.
+  The owner is then asked once, on the reviewed plan, and nothing is built
+  before that yes. The other actions follow as for any plan.
+
+Work that outgrows its way takes the next one: work done in place goes to a
+planner as simple work, and simple work whose rating rises has its plan
+reviewed and put to the owner before more is built.
 
 ## Who owns a piece of work
 
@@ -154,18 +187,19 @@ is built are in `docs/hand-over.md`, "The planner of a change".
   takes in a request, has the facts gathered by a research worker, and
   shows the owner the item: what is wanted. It owns the request until the
   owner's yes to it.
-- **One planner for each change.** For work beyond the simple path the
-  kit starts the planner at that yes, in a workspace of the change's own,
-  on the profile the ratings call for. The planner writes the plan and owns
-  the change to its end, and the owner hears from it there. The main
-  session writes nothing more for the change.
+- **One planner for each change.** The kit starts the planner at that
+  yes, for simple work as for work beyond it, in a workspace of the
+  change's own, on the profile the ratings call for. The planner writes the
+  plan and owns the change to its end, and the owner hears from it there.
+  The main session writes nothing more for the change.
 - **Why two sessions and not one.** The session the owner talks to stays
   small and free for the next request, the plan is written on the profile
   the work calls for without a session being asked to switch, and the owner
   knows where to go for each change. A running session cannot be moved to
   another workspace, so the planner is started where it belongs.
-- **Simple work has no separate planner:** the main session plans it and
-  owns it to its end. A second session would mean a second ask.
+- **Work done in place has no planner:** the main session makes the edit
+  and owns the work to its end. A second session would cost more than a
+  two-line edit does.
 - **A session is named for what it is:** `main · <topic>`, `<role> ·
   <change>`, and `done · <change>` for the planner of an accepted change.
 

@@ -32,22 +32,28 @@ low, middle or high, each with one line of reason.
 - Neither urgency, nor small size, nor that the work would be cheaper,
   lowers a rating.
 
-**Who rates, and when.** The session that plans the work rates it, never
-the worker that will carry it out.
+**Who rates, and when.** The session that takes the request gives the
+first look and the session that plans the work makes the ratings firm,
+never the worker that will carry it out.
 
 1. *The first look*, when planning starts for a request: an educated guess
    from the owner's intent and from what the repository, its history and
    its follow-ups show. The owner is told it in one line, marked as a first
-   guess.
-2. *At the ask* the ratings are firm: the parts affected are listed, reach
-   is rated from that list and risk from the way chosen. The ask shows the
-   three ratings, a reason for each, and a line "After your yes: …". The
-   owner's yes covers the ratings.
-3. *After the yes* an agent may only raise a rating, with its reason; what
-   the higher rating calls for is done before the work goes on, and the
-   next ask or report names the raise. A rating that looks too high stays
-   until the owner lowers it. The owner may set any rating with a word, at
-   any time, and may say that a piece of work takes the simple path.
+   guess. The ask about what is wanted shows it and names the way it gives.
+2. *The ratings are firm once the parts affected are listed*: reach is
+   rated from that list and risk from the way chosen. For a plan beyond the
+   simple path that is before the owner is asked on the plan: the ask
+   shows the three ratings, a reason for each, and a line "After your yes:
+   …", and the owner's yes covers the ratings. For simple work it is after
+   the owner's yes, when its planner has listed the parts: ratings that
+   still fit the simple path need no ask, and the report gives them. Work
+   done in place lists no parts and keeps its first look.
+3. *Once the plan is recorded* an agent may only raise a rating, with its
+   reason; what the higher rating calls for is done before the work goes
+   on, and the next ask or report names the raise. A rating that looks too
+   high stays until the owner lowers it. The owner may set any rating with
+   a word, at any time, and may say that a piece of work takes the simple
+   path.
 
 ## What the ratings decide
 
@@ -56,19 +62,35 @@ for reach is simple work and takes the simple path. So does work the owner
 says takes it, for the scope they name; its ratings stay as rated. All
 other work is beyond the simple path.
 
-| | Simple work | Work beyond the simple path |
-|---|---|---|
-| The asks | one: the item (what is wanted, why it is the least, the exact text of any requirement it changes), the parts affected, the tasks, the ratings, and what a yes does | what is wanted; the plan, with the ratings and what follows; acceptance at the end |
-| Review of the plan | none: the owner sees the tasks in the one ask | by a fresh reviewer, before any task is carried out; when openness is middle or high the reviewer also judges whether the research is enough and whether a better way exists |
-| Research | the list of parts affected and of the project's own evidence that was read | the same list, and beyond the repository as far as the lower of openness and risk says: low, nothing; middle, a short look for established practice; high, the alternatives compared from outside sources, or new evidence |
-| The record | the item, a plan of three parts (ratings, parts affected, tasks), the evidence, the review of the delivery, the cost | the item, the full plan, its review, the evidence, the review of the delivery, the acceptance, the cost |
-| Who checks the result | the planning session; it also asks whether the result stayed within its listed parts, its ratings and every requirement the item did not name | the planning session |
-| The end | merged on the one yes when the review of the delivery has no open finding and the project's check passed; then a report | merged on the owner's acceptance |
+**The four ways.** Each path divides in two, and the way says who plans
+the work, who checks it and where the owner is asked. Every way starts
+with one ask about what is wanted, which shows the first-look ratings and
+ends by naming the way and when the owner next hears of the work. Nothing
+is built before the owner's yes: on the simple path the yes to what is
+wanted, beyond it the yes to the plan.
 
-On either path a fresh session reviews the delivery in place of the
-planning session when risk is rated high, when the planning session carried
-out the tasks itself, when the mechanical check has a flag, or when the
-change is too large to read in the planning session's context.
+| | Work done in place | Simple work | A plan with a design choice | A plan with no design choice |
+|---|---|---|---|---|
+| Which work | simple work rated low on all three, marked at the first look: an edit to wording or to the value of a setting, in one or two files on the project's list of files safe to edit in place, that changes no requirement | all other simple work | beyond the simple path, openness middle or high | beyond the simple path, openness low: its risk or reach is what puts it there |
+| The asks | one, about what is wanted: the item whole, the first-look ratings, each known action that needs a yes, and what a yes does | the same one ask; it shows no parts and no tasks | what is wanted; the plan, before its review, with the decisions that are the owner's first; acceptance at the end | what is wanted; the plan, once, after its review, with what the review found and what was corrected; acceptance at the end |
+| Who plans | nobody: the session that took the request makes the edit | a planner of its own, started at the yes; it lists the parts, sets the ratings firm and writes the tasks | its planner, started at the yes to what is wanted | its planner, started at the yes to what is wanted |
+| Review of the plan | none: there is no plan | none, and the tasks are not put to the owner | by a fresh reviewer, after the owner's yes and before any task is carried out; the reviewer also judges whether the research is enough and whether a better way exists | by a fresh reviewer, before the owner is asked |
+| Research | none beyond the edit | the list of parts affected and of the project's own evidence that was read | the same list, and beyond the repository as far as the lower of openness and risk says: low, nothing; middle, a short look for established practice; high, the alternatives compared from outside sources, or new evidence | the same list; nothing beyond the repository, since openness is low |
+| The record | the item; a plan that holds the ratings and the files changed; the owner's words; what the checks showed; the cost | the item, a plan of three parts (ratings, parts affected, tasks), the owner's yes to what is wanted, the evidence, the review of the delivery, the cost | the item, the full plan, its review, the evidence, the review of the delivery, the acceptance, the cost | the same |
+| Who checks the result | the session, by the look or command it named; the kit, which compares the edit with the list and runs the project's check; no reviewer | the planner; it asks first whether the result is what the item asks for and nothing more, then whether its own tasks and listed parts stayed inside the item | the planner | the planner |
+| The end | merged by the route that checked it; a report that shows the change itself | merged on the one yes when the review of the delivery has no open finding and the project's check passed; then a report | merged on the owner's acceptance | merged on the owner's acceptance |
+
+On every way that has tasks a fresh session reviews the delivery in place
+of the planner when risk is rated high, when the planner carried out the
+tasks itself, when the mechanical check has a flag, or when the change is
+too large to read in the planner's context.
+
+**Work that outgrows its way moves up.** Work done in place that needs a
+third file, a file off the list, code or a requirement goes to a planner
+as simple work, and the owner is told. Simple work whose ratings rise
+takes the way they now give: its plan is reviewed and put to the owner
+before more is built. A plan of simple work that goes outside its item is
+put to the owner before anything is built.
 
 **Who runs on what.** A profile is a model and an effort. The kit names
 six, weakest to strongest, and ships a default for each: cheap executor
@@ -96,21 +118,23 @@ The planner follows openness and reach only:
 
 The session that writes the plan is compared with the planner's profile: a
 change's planner from its start, and a main session from the first look on
-when the work is simple or no planner can be started. On a weaker profile it
+when it does the work in place or no planner can be started. On a weaker profile it
 stops and asks the owner: change the session's model (recommended), hand the
 planning on, or carry on. On a stronger one it carries on and offers the
 cheaper planner at its next ask. A main session whose change goes to a
-planner is not compared: the kit starts the planner on that profile at the
-owner's yes to what is wanted.
+planner, simple work included, is not compared: the kit starts the planner
+on that profile at the owner's yes to what is wanted.
 How to set a profile, and the order of what wins, is in
 `docs/hand-over.md`, "Models".
 
 **What stops simple work for the owner.** Besides a question only the owner
-can answer and a third round of findings: a rating rises so that the work
-no longer fits the simple path (its plan is then reviewed by a fresh
-reviewer before more is built, and the owner accepts at the end); a finding
-cannot be settled within what the owner approved; or the work would make
-untrue a requirement its item did not name.
+can answer and a third round of findings: its plan would go outside what
+the item says, or into what it lists as not included (the plan is put to
+the owner before anything is built); a rating rises so that the work no
+longer fits the simple path (its plan is then reviewed by a fresh reviewer
+and approved by the owner before more is built, and the owner accepts at
+the end); a finding cannot be settled within what the owner approved; or
+the work would make untrue a requirement its item did not name.
 
 **What is outside the scheme.** Operational work, which uses what the
 project can already do and changes none of it, and read-only work are done
@@ -124,7 +148,8 @@ wholly as it was approved.
 The evidence for the decisions in this section is in two research entries
 of the project's research record: entry 18 (outside practice, and thirteen pieces of this project's own work
 rated after the fact) and entry 20 (where the review level was set, read
-and acted on in the kit). Entry 18 read the 2015 Amazon shareholder letter
+and acted on in the kit). The decisions on the four ways, at the end of
+this section, name their own entries (62 to 66). Entry 18 read the 2015 Amazon shareholder letter
 on one-way and two-way doors, ITIL 4 change enablement, Ship / Show / Ask,
 DORA on change approval, Anthropic on agent autonomy and on building
 agents, the Knight Institute's levels of autonomy, and the Google SRE
@@ -186,7 +211,10 @@ workbook on canarying.
 - **Why:** direct work left no record and ran out of the owner's sight, and
   which of the two ways a piece of work got was decided by habit. The
   direct batches themselves were cheap to correct. Their mistakes came from
-  their briefs, and the one ask now shows the owner the tasks.
+  their briefs. The one ask showed the owner the tasks for that reason at
+  first; it now shows the item alone, and the review of the delivery reads
+  the result against that item ("The yes to simple work covers the item,
+  not a plan", below).
 - **Rejected:** keeping direct work outside the kit and rating governed
   work only.
 
@@ -231,7 +259,9 @@ workbook on canarying.
 - **Choice:** the first look is kept with the start of planning and decides
   which steps the agent is shown. No draft is refused for want of it; no
   ask is made without it, and no plan is asked while a rating is still a
-  first guess or the parts affected are not listed.
+  first guess or the parts affected are not listed. Simple work is asked
+  on its first look, since its one ask comes before any plan; its planner
+  makes the ratings firm afterwards.
 - **Why:** the first look decides which steps the agent is shown, so it is
   needed before anything is drafted; reach and risk can be rated firmly
   only once the parts are listed and the way is chosen. Holding it at the
@@ -269,7 +299,9 @@ workbook on canarying.
   the research and the "After your yes" line, and every command asks it.
   Each step of a card and each section of a record says in its own text
   when it is due, from a short fixed list of conditions (the simple path;
-  beyond it; openness middle or high; the item holds requirement text).
+  beyond it; openness middle or high; the item holds requirement text;
+  and, for the four ways, done in place, asked before the review, reviewed
+  before the ask).
 - **Why:** the review level was read in about thirty places. One function
   can be tested for all 27 combinations of ratings, and what is due can be
   read, and changed, in the cards and templates alone.
@@ -289,8 +321,8 @@ workbook on canarying.
 
 ### Simple work is merged on its one yes
 
-- **Choice:** the one ask says that a yes has the work built, checked,
-  merged and published as the project's policy says. Completion then
+- **Choice:** the one ask says that a yes has the work planned, built,
+  checked, merged and published as the project's policy says. Completion then
   merges with no second ask and prints a report. Follow-ups the work
   offered do not hold the merge; the next ask about what is wanted puts
   them to the owner.
@@ -302,16 +334,19 @@ workbook on canarying.
 
 ### A raise brings what it calls for, and rewrites nothing the owner approved
 
-- **Choice:** work raised off the simple path has its plan reviewed by a
-  fresh reviewer before more is built and ends with the owner's
-  acceptance; the plan keeps the sections the owner approved. A finding
-  that needs more than was approved, or a requirement made untrue that the
-  item did not name, goes back to the owner on a new ask.
-- **Why:** the steps a higher rating calls for are done before more is
-  built, and the stop that already exists for a changed plan serves.
-- **Rejected:** having the planner add the missing sections first, which
-  would change an approved plan with no approval; a special stop for simple
-  work.
+- **Choice:** work raised off the simple path takes the way its ratings
+  now give: its plan is reviewed by a fresh reviewer and approved by the
+  owner before more is built, and it ends with the owner's acceptance. The
+  yes to what is wanted is not an approval of that plan. A finding that
+  needs more than was approved, or a requirement made untrue that the item
+  did not name, goes back to the owner on a new ask.
+- **Why:** the owner approved a small fix and no plan, and the work is no
+  longer that. The steps a higher rating calls for are done before more is
+  built.
+- **Rejected:** telling the owner and going on to the end, which was the
+  rule until the four ways: the owner then first saw the plan of work that
+  had outgrown their yes when it was built. Having the planner add the
+  missing sections first, with no review.
 
 ### Operational and read-only work is not rated
 
@@ -330,6 +365,177 @@ workbook on canarying.
   project must go on after an update exactly as it was approved.
 - **Rejected:** rewriting old plans to ratings, which would change text the
   owner approved; renaming a label that every filed follow-up holds.
+
+### Four ways, not two paths
+
+Added with the wanted item `simple-work-approved-by-its-item`, as are the
+six decisions after it. Their evidence is in research entries 62 to 66:
+what the code did (62, 63, 65), this project's 18 finished plans with
+their measured costs (63), six outside schemes (64) and the texts that
+stated the two paths (66).
+
+- **Choice:** each path divides in two. On the simple path, the smallest
+  work is done in place by the session that took the request, and the rest
+  goes to a planner of its own. Beyond it, a plan with a design choice is
+  asked before its review, and a plan with none is reviewed before it is
+  asked. One ask about what is wanted opens all four, and ends by naming
+  the way.
+- **Why:** the two paths put two things to the owner that they could not
+  use. Simple work came with a task list, and larger work with a plan no
+  reviewer had read, which the review then often changed. They also sent a
+  two-line edit through a plan, a worker and a review, and had the session
+  the owner talks to, the costliest one, plan all simple work. Each of the
+  four ways removes one ask or one session and adds no stop. The first ask
+  is the same for all work, so there is one thing to learn.
+- **Rejected:** building only the first part (no task list in the simple
+  ask), which leaves the two-line edit on the full path and the unreviewed
+  plan in the owner's ask.
+
+### The lowest way is a list the kit checks
+
+- **Choice:** work is done in place only when all three ratings are low,
+  its item changes no requirement, and the edit is to wording or to the
+  value of a setting in one or two files that match a list in the
+  project's settings. The session marks the work at the first look; the
+  kit applies the test when the work is merged. It reads the list from the
+  default branch as it stood before the edit, and refuses a file under the
+  requirements folder, a file off the list and a third file. An edit that
+  changes the list, the project's check or the publishing setting is never
+  done in place, though the settings file may be on the list. The kit's
+  default list is the read-me, the settings file and the text documents in
+  the documents folder.
+- **Why:** nobody but its author reads this work, so the test has to be
+  one a command can apply. Entry 64 read six schemes that let some changes
+  through with little or no review: ITIL 4's standard changes, Ship / Show
+  / Ask, the Apache commit-then-review policy, the exemptions from a
+  written design in Rust, Kubernetes and Python, Chromium's review rules
+  and the Linux kernel's trivial patches. Five of the six set their lowest
+  tier by a closed list of kinds of change or by a mechanical proof that
+  the change is harmless, applied or owned by someone other than the
+  author. Only Ship / Show / Ask leaves it to the author's judgment, and
+  its own article names the cost: problems that sit unnoticed for weeks.
+  None of the six uses size. Chromium's reviewless tier adds the reason
+  for the last part of the choice: its bot may not also give an owner's
+  approval, so that nobody both proposes a change and passes it. A list
+  the edit could widen, or a check it could switch off, would be no gate.
+- **Rejected:** the session's judgment alone (the one scheme that relies
+  on it warns against it); a limit in changed lines (no scheme uses one,
+  and "Risk asks three questions and has two floors", above, already
+  rejects size as a measure); a default list that names the documents folder whole, which
+  can hold scripts or a site's settings; leaving the settings file off the
+  list, which would shut out the small change of a setting.
+- **What it rests on:** six schemes, all for teams of people. None is for
+  an agent working for one owner, and none reports how often its guard
+  catches work that was rated too low.
+
+### Work done in place is checked by its session and by the kit
+
+- **Choice:** the session names, at the first look, the look or the
+  command that will show the edit right. The closing route runs a named
+  command and the project's check, and its report prints the change
+  itself. No reviewer is started.
+- **Why:** a second session costs more than a two-line edit. The second
+  pair of eyes that matters here is the kit's own comparison with the
+  list, and the owner sees the change in the report. A revert undoes it.
+- **Rejected:** a reviewer on the cheapest profile for every such edit;
+  letting such work ride the simple path with its one task done in the
+  session, which would have the session the owner talks to run about a
+  dozen commands and read three cards for two lines; a merge straight onto
+  the default branch, since nothing in the kit merges without a change
+  branch and a delivered item is read from that branch's merge.
+
+### The yes to simple work covers the item, not a plan
+
+- **Choice:** the one ask of simple work shows the item whole, the
+  first-look ratings and each known action that needs a yes, and no parts
+  and no tasks. At the yes a planner is started on the profile the ratings
+  pick. It lists the parts, sets the ratings firm, writes the tasks and
+  records them with no second ask. The words of the yes are written into
+  the plan's own ledger as an approval of what is wanted, which claims no
+  approval of the plan, and the merge reads them there.
+- **Why:** the owner does not need the task list to decide, and the
+  session they talk to reads no code, so it could not list the parts
+  truthfully. The item's own "What changes" and "Not included" and the
+  ratings are what bound the work. Planning on the main session was also
+  the dear part: in the two simple changes on record it took $4.00 of
+  $5.07 in one and $23.47 of $23.48 in the other (entry 63).
+- **Rejected:** keeping the parts in the ask, which has the costliest
+  session research the code first; a new ask once the planner has listed
+  the parts, which is the second stop this removes; reading the yes from
+  the governance ledger at the merge, which would leave a plan on the
+  change's branch with no approval beside it.
+- **What stands in its place:** nobody reviews the plan, so the review of
+  the delivery asks first whether the result is what the item asks for and
+  nothing more, and then whether the planner's tasks and listed parts
+  stayed inside the item ("The weakest place", below).
+
+### A plan of simple work outside its item comes back to the owner
+
+- **Choice:** before it records its plan the planner compares it with the
+  item: what the item says changes, and what it lists as not included. A
+  plan that goes outside either is put to the owner with the plan's own
+  ask, and nothing is built before their yes.
+- **Why:** the owner approved the item and nothing else. It is the general
+  rule, that a change to what the owner approved needs their approval,
+  said for the one way on which no one else reads the plan.
+- **Rejected:** a mechanical test of "outside the item". An item says what
+  is wanted in words, and no command can compare a plan with it. So this
+  rests on the planning card and on the review of the delivery, and is one
+  of the moments the trial runs test.
+
+### A plan with no design choice is reviewed before the ask
+
+- **Choice:** for work beyond the simple path whose openness is low, the
+  plan and its tasks are written and a fresh reviewer reviews them first.
+  The owner is asked once, on the reviewed plan, and is told what the
+  review found and what was corrected. Until that yes nothing is built and
+  no rating can be lowered, and a no removes the branch. A plan with a
+  design choice is still asked before its review.
+- **Why:** of the 15 finished plans that had a plan review, 10 came back
+  to the owner for a second approval after it (entry 63). Where no choice
+  is open the owner has nothing to decide that a review could not change,
+  so the first of those two asks told them little. A plan review cost
+  between $0.82 and $13.58 on that record, which is what a no after the
+  review wastes.
+- **Why a design choice is asked first:** the outside sources that speak
+  to the order (entry 64: PEP 1, the Rust and Kubernetes design processes,
+  Ship / Show / Ask) put the discussion before the design is reviewed when
+  choices are open. The reasons they give are saved rework, and reviewers
+  who take the chosen answer as given.
+- **How strong this is:** weak. No source read states that a
+  decision-maker should be asked after the review when no choice is open;
+  ITIL points the other way. Our own record cannot show how many second
+  asks the new order removes, since every plan in it was approved before
+  its review, and 15 of the 18 carry no openness rating. The decision is
+  the owner's, on those 10 of 15.
+- **How it is built:** the plan is saved on the change's own branch for
+  its review, with no approval. "Reviewed, not yet approved" is read from
+  the ledger, a passed review and no approval of the plan, and not from a
+  mark of its own.
+- **Rejected:** reviewing a plan from its drafts, so that nothing is saved
+  before the yes: the reviewer and about 15 guards after it read what is
+  saved on the branch, so it is a far larger change for the same result. A
+  mark in the session's start record, which would be a second source
+  beside the ledger. A second fresh review of every correction made before
+  the ask: the planner checks its own correction, as after a revised plan,
+  and a fresh reviewer reads it again only when more than half of the plan
+  was replaced.
+
+### The ask on a plan opens with the owner's decisions
+
+- **Choice:** a decision in a plan may carry one more line, "Ask", with
+  the question in the owner's words. The ask on the plan prints those
+  decisions first, each with the choice recommended, the options rejected
+  and the reason. Decisions without the line stay in the plan.
+- **Why:** most decisions in a plan are the planner's, and printing all of
+  them would bury the owner's.
+- **Rejected:** printing every decision; a separate section for the
+  owner's decisions, which would say each one twice.
+
+Whether an agent that reads the cards keeps to its way is what no test of
+the commands shows. The change that built the four ways ran a real agent
+at the moments where each can go wrong; the log is
+`audit/four-ways-trial.md`.
 
 ## Who runs on what: the decisions, with their evidence
 
@@ -598,17 +804,18 @@ a command after the session ended. Nothing was merged.
 Added with the wanted item `work-has-one-place-and-owner` (the plan
 `one-place-and-owner`); it narrows the decision above.
 
-- **Choice:** for work beyond simple, on a host that can start a session,
+- **Choice:** for work that goes to a planner, which since the four ways
+  is all work but work done in place, on a host that can start a session,
   the main session that takes the request is not compared with the
   planner's profile: not at the first look, and not at either yes to what
   is wanted, "approve and plan now" or "approve and stop". The first look
   names the profile the planner will start on, and the ask about what is
   wanted says it to the owner with its model, its effort and the ratings
   that picked it. The comparison stays for the session that writes the
-  plan: the planner, from its start, and a main session when the work is
-  simple, when the host cannot start a session, or when the place or the
-  planner's profile cannot be had, so that it will carry on as the planner
-  itself.
+  plan: the planner, from its start, and a main session when it does the
+  work in place, when the host cannot start a session, or when the place or
+  the planner's profile cannot be had, so that it will carry on as the
+  planner itself.
 - **Why:** the kit starts the planner on the profile the ratings call for,
   so the stop put a question to the owner whose answer was already given.
   What the main session writes is the item, which the owner reads and
@@ -621,6 +828,11 @@ Added with the wanted item `work-has-one-place-and-owner` (the plan
   when asked);
   leaving the planner's model out of the ask until simple work has its own
   planner (the same ask would be reworked twice).
+- **What the four ways added:** on two ways no ask comes before the plan
+  is written (simple work, and a plan with no design choice). The planner
+  is still held there: `plan written` is refused for a session weaker than
+  the planner's profile, which is all that keeps such a plan from being
+  written on too weak a model.
 - **A gap to know:** the main session still gives the first look, which
   picks the planner's profile. A weak main session that rates low starts a
   normal planner. It is the gap named under "The profile that takes in
@@ -658,13 +870,15 @@ Added with the wanted item `work-has-one-place-and-owner` (the plan
 
 Simple work is planned at low effort (the normal planner), has no plan
 review, and is checked by its own planner, in its own context, at that
-same low effort, which is where a review misses most.
+same low effort, which is where a review misses most. Since the four ways
+the owner does not see its tasks either.
 
 - **What stands against it:** each task's proof and the project's check
   are run by a command, not judged. A flag from the mechanical check, high
   risk or size sends the check of the delivery to a fresh session, which
-  is at least on the strong planner. The owner sees the tasks in the one
-  ask.
+  is at least on the strong planner. The check of the delivery reads the
+  result against the item the owner approved before it reads it against
+  the planner's own tasks, and the report names the tasks done.
 - **Why it is accepted:** simple work is rated low for risk and for
   openness, and a second session for each piece is the cost the simple
   path exists to remove.
@@ -694,7 +908,8 @@ profiles, as entry 18 did for $1.41 to $3.40 a run.
 - A separate writer for what is wanted, profiles for work a person reads
   or uses, profiles a project adds, and retrying a failed task on a
   stronger profile or a higher effort.
-- A review of the plan before the owner's approval, and wanted items folded
-  into the plan as its first section.
+- Wanted items folded into the plan as its first section.
+- This project's own list of files safe to edit in place. The kit's
+  documents are in `govkit/docs/`, which the default list does not cover.
 - A yes for particular risky actions (deleting, publishing, writing into
   another project), and work whose result a person reads or uses.

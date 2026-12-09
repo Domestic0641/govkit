@@ -7,7 +7,7 @@ import {start, next} from '../../govkit/bin/lib/action.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, status} from '../../govkit/bin/lib/hand.mjs';
 import {git, firstLook, openChange, checked, toMeaning} from './fixtures.mjs';
-import {openAndPlan} from './flow.mjs';
+import {openAndPlan, planSimple} from './flow.mjs';
 import {fake, inRepo, ctx, refused, HPLAN, begin, passReview, cleanup, P} from './hand-shared.mjs';
 
 after(cleanup);
@@ -69,8 +69,7 @@ test('hold beyond the simple path: the plan review stays next, then next says he
 }));
 
 test('hold on the simple path: a plan written and then held waits; next says held and execute is refused', () => inRepo(repo => {
-  begin(repo);
-  const wt = openAndPlan(repo, {plan: SIMPLE});
+  const {wt} = planSimple(repo, {plan: SIMPLE});   // by the yes to its item: its plan recorded with no second ask
   assert.match(nextOf(wt), /^next: execute for plan p1\n/);
   hold(ctx(wt), {name: 'p1', owner: 'hold it, I am not ready'});
   assert.match(nextOf(wt), /^held: plan p1 is held by the owner\n/);

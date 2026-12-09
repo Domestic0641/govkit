@@ -31,7 +31,7 @@ Because a command now runs each proof before the delivery review; see `review`, 
 (plan `direct-20261205`)
 
 ### Requirement: A change's work is kept on its own branch (R5)
-From the owner's approval of the plan until the owner accepts the change, its work is kept on a branch of its own.
+A change's work is kept on a branch of its own until it is merged, and nothing is built there before the owner's yes that the work's path calls for.
 
 #### Scenario: The owner approves the plan
 - WHEN the owner approves a plan's meaning
@@ -39,9 +39,21 @@ From the owner's approval of the plan until the owner accepts the change, its wo
 
 #### Scenario: A planner is started before the plan is approved
 - WHEN a change's planner is started at the owner's yes to what is wanted
-- THEN the change has its own branch and folder from that moment, nothing is committed there before the owner approves the plan, and a no removes them
+- THEN the change has its own branch and folder from that moment, and a no removes them; nothing is committed there before the owner approves the plan, except as the next two scenarios say
 
-(plan `one-place-and-owner`)
+#### Scenario: The plan of simple work
+- WHEN the planner of simple work has written its tasks
+- THEN the plan and its ledger are committed on the change's branch on the owner's yes to what is wanted, with no second yes
+
+#### Scenario: A plan reviewed before the owner's yes
+- WHEN a plan with no design choice is reviewed before the owner approves it
+- THEN nothing but the plan, its tasks and its review is committed on the change's branch before that yes, nothing is built, and a no removes all of it
+
+#### Scenario: Work done in place
+- WHEN simple work is done in place
+- THEN the edit is made on a branch of its own and merged from there, as for any change
+
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: A worker returns its result and commits nothing (R6)
 Whoever is handed a piece of work, whether tasks, research or a review, gives it back to the planning session.

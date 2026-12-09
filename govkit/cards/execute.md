@@ -11,8 +11,14 @@ executor
 
 **Procedure:**
 1. observe `read-tasks` · Read the plan's Tasks and, for each task, the
-   lines of the Meaning it realizes. On re-entry by `delivery corrected`,
-   correct only what the settled delivery findings name.
+   lines of the Meaning it realizes. The build starts only after the owner's
+   yes that the work's way calls for: for simple work the yes to what is
+   wanted, beyond it the yes to the plan. A plan with no design choice is
+   reviewed first and approved afterwards, so a passed review alone does not
+   start its build: the command refuses this action until `planning` has put
+   the reviewed plan to the owner and recorded their yes. On re-entry by
+   `delivery corrected`, correct only what the settled delivery findings
+   name.
    A returned action not approved (a worker stopped before an action on the always-yes list that no "Actions:" line names) is a blocker for the planner: take `findings`. The executor never approves it.
    - Blocked if: a task cannot be done as written
 2. delegate `hand-tasks` · Use the fewest workers. Hand the tasks by the

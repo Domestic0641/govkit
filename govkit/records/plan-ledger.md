@@ -1,9 +1,12 @@
 # Plan ledger
 
 One ledger beside each plan, on the change's branch. Everything that
-happens to the plan is an entry in it, in order: the approval of the
-meaning, the plan review, the evidence for each task, the delivery review
-and the completion. Every entry begins with the header in `header.md`, which the command writes.
+happens to the plan is an entry in it, in order: the approval, the plan
+review, the evidence for each task, the delivery review and the completion.
+Where the approval stands follows the way the work goes: before the plan
+review for a plan with a design choice, after it for a plan with none, and
+for simple work and work done in place as the approval of what is wanted,
+with no plan review. Every entry begins with the header in `header.md`, which the command writes.
 An entry is added and never edited. The one exception is the
 status in square brackets on a finding line.
 
@@ -14,26 +17,38 @@ status in square brackets on a finding line.
 route. For a first approval write nothing else: the command fills the entry
 from the plan>
 summary: <the first bullet of the Executive summary> (written by the command)
-approved: <meaning | revised meaning> (written by the command)
+approved: <meaning | revised meaning | what is wanted> (written by the command)
 re-check: <for a revised meaning only: "in context: " and the findings the revision answers (the default); or "fresh reviewer: " and why (over half the meaning replaced, or the revision goes beyond what the findings asked). The owner is shown it and may change it>
 checked: <time of the check> (written by the command)
 recorded: <time the route recorded the entry> (written by the command)
 
 ## Approved
 > (written by the command)
-> The Meaning part of the plan at this commit, for the items it names. The
-> text is not repeated here. The command fills it.
+> What the owner approved, as the `approved:` line names it. The text is not
+> repeated here. The command fills it.
+> `meaning` or `revised meaning`: the Meaning part of the plan at this
+> commit, for the items it names. For a plan with no design choice it is the
+> plan as reviewed, approved after its review.
+> `what is wanted`: the items, as the ask about what is wanted showed them.
+> It stands for simple work and for work done in place. The owner was not
+> shown the plan, and the entry is no approval of its Meaning or its tasks.
 
 ## Shown to the owner
 > (written by the command)
-> Written by the command from the plan: how it will be built (the summary
-> bullets), the What changes where table when it has one, the three ratings
+> Written by the command: the ask as the owner saw it, which differs by the
+> way the work goes.
+> A plan with a design choice, asked before its review: the decisions that
+> are the owner's, when the plan has any; how it will be built (the summary
+> bullets); the What changes where table when it has one; the three ratings
 > with a line of reason each and "After your yes: …" (a plan with a Review
-> line shows how it is reviewed instead), and "If you say yes". For simple
-> work it is the one ask: the item, why it is the least, the exact text of any
-> requirement it changes, the parts affected, the tasks, the ratings and what
-> a yes does (built, checked, merged and published, with no further ask). The
-> owner is shown this text, and the check fingerprints it, the ratings too.
+> line shows how it is reviewed instead); and "If you say yes".
+> A plan with no design choice, asked after its review: the same, and before
+> the choice what the review found and what was done about each point.
+> Simple work and work done in place: the ask about what is wanted. It holds
+> the item whole (why it is the least, and the exact text of any requirement
+> it changes), the first-look ratings, each known action that needs a yes,
+> and the way the work goes; it holds no parts and no tasks.
+> The owner is shown this text, and the check fingerprints it, the ratings too.
 
 ## What changed
 > The command writes it: "first approval", or for a revised meaning the parts
@@ -54,13 +69,16 @@ recorded: <time the route recorded the entry> (written by the command)
 command>
 reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)
 level: <check | review | challenge>
-meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)
+meaning-unchanged: <yes, no, or "wording: " and the reason: whether the Meaning is as the route plan written last recorded it, approved by the owner or not yet> (written by the command)
 
 ## Read
 > What was read, in one or two lines: the commit, and the capabilities the
 > change touches with their requirements, the purposes, items, research,
 > Meaning and Tasks the review relied on. The command wrote the
-> commit and the inputs it printed; add what else you read.
+> commit and the inputs it printed; add what else you read. A plan with no
+> design choice is reviewed before the owner has approved it, and the inputs
+> say so: read the same things and judge it the same way, and read nothing in
+> it as approved.
 > Any section may be answered "not applicable: <why>".
 
 ## Do the tasks carry the whole meaning and nothing more?
@@ -253,10 +271,19 @@ reviewer: written by the command: "same context" or "independent", and the model
 
 ## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
 > When: simple
-> Every changed file is in the plan's Parts affected, the work is still as
-> its ratings say (nothing raised its risk, openness or reach), and it makes
-> untrue no requirement the item did not name. Say what you checked and what
-> it showed.
+> The owner approved the item and saw no parts and no tasks, so judge in this
+> order:
+> 1. The result is what the item asks for and nothing more: it does what the
+>    item says changes, and nothing the item lists as not included. A result
+>    outside the item is a finding, also where a task asked for it.
+> 2. The planner's tasks and its Parts affected stayed inside that item. A
+>    task or a listed part the item does not call for is a finding against
+>    the plan, whatever was built from it.
+> 3. Every changed file is in the plan's Parts affected, the work is still as
+>    its ratings say (nothing raised its risk, openness or reach), and it
+>    makes untrue no requirement the item did not name.
+>
+> Say what you checked for each and what it showed.
 
 ## Were the planned tests and documents made?
 > When: beyond
@@ -309,7 +336,7 @@ rounds they answer, and `route` is the route they were given on>
 ```
 <header, as `header.md`; `authority` is written by the command from the
 route>
-summary: <accepted or not accepted, and the Executive summary's first bullet> (written by the command)
+summary: <accepted or not accepted, and the Executive summary's first bullet; for work done in place, "accepted, done in place" and the plan's name> (written by the command)
 outcome: <accepted | not accepted> (written by the command)
 
 ## Scenarios
@@ -319,6 +346,8 @@ outcome: <accepted | not accepted> (written by the command)
 > without looking, `not observed: <the owner's words accepting>`. A `proof` row already names the proof the plan
 > gives for it (`accepted on the proof: <the proof>`); change it if another
 > test or check showed it. The check lists the rows.
+> Work done in place changes no requirement: the command writes "not
+> applicable", and asks nothing here or in the sections below.
 > Any section may be answered "not applicable: <why>".
 
 ## Waived
@@ -340,6 +369,8 @@ outcome: <accepted | not accepted> (written by the command)
 ## Integrated
 > (written by the command)
 > Written by the command: the commit merged, the requirements added, changed
-> and removed in each capability, and the items delivered. The entry
-> arrives on the default branch in the merge commit itself.
+> and removed in each capability, and the items delivered. For work done
+> in place it says so, with the files changed and what the look named at the
+> first look, the kit's check of the files and the project's check showed.
+> The entry arrives on the default branch in the merge commit itself.
 ```

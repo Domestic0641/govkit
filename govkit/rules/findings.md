@@ -1,7 +1,7 @@
 # Findings
 
 Applies: pasted
-Summary: A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. After two rounds of findings since the owner last answered, the owner is asked.
+Summary: A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. A finding on the meaning of a plan the owner has not approved yet is corrected by the planner, and the one ask on the reviewed plan follows. After two rounds of findings since the owner last answered, the owner is asked.
 
 Shared by every action that raises or settles a finding.
 
@@ -29,6 +29,13 @@ line: `accepted`, `narrowed` (say to what), `rejected`, `dropped` or `corrected`
   - **purpose, wanted items or meaning:** protected meaning. Revise it as a
     whole in `planning`; a meaning change stops for the owner, who is asked
     once. Then update the tasks.
+  - **the meaning of a plan the owner has not approved yet** (a plan with no
+    design choice, reviewed before the owner is asked): there is no approved
+    meaning to protect, so it needs no stop of its own. The planner corrects
+    the plan, its Meaning too, and takes the route `corrected`. The one ask
+    on the reviewed plan follows, and tells the owner what the review found
+    and what was corrected. A finding that touches a purpose or a wanted
+    item still goes to the owner, who approved those.
   - **tasks:** correct the plan in `planning` and take the route
     `corrected`: no owner stop, no new plan review. A Meaning changed only
     in wording goes with `plan written --unchanged "<why>"`.
@@ -60,7 +67,9 @@ route `findings` or `blocked` since the last approval, completion or
 owner-answer entry holding the owner's words, and at three it refuses `plan
 written` without a new approval, `corrected` and `delivery corrected`. `start planning`
 prints the count. Other words from the owner mid-change do not restart it;
-only their answer at a stop does.
+only their answer at a stop does. A plan the owner has not approved yet is
+counted in the same way: its corrections before the ask are rounds like any
+other.
 
 Then stop, show the owner what keeps failing and why, and ask how to go on.
 Pass their answer with `--owner "<their words>"` on the route; the command

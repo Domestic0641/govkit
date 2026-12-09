@@ -7,7 +7,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: An intent to approve
 - WHEN the owner is asked to approve an intent
-- THEN the command composes the ask from the items, after one line with the first-look ratings: for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order and the recommendation of what comes next
+- THEN the command composes the ask from the items, after one line with the first-look ratings: for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order, the recommendation of what comes next, and for the item to begin on, the path its ratings give and when the owner is next asked or told
 
 #### Scenario: A new capability
 - WHEN the intent proposes a new capability
@@ -17,13 +17,21 @@ Every approval planning asks of the owner is a plain summary under plain heading
 - WHEN the owner is asked to approve a meaning
 - THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, what follows from them after a yes, and the actions that need the owner's yes, and ends with what a yes does and the choice
 
+#### Scenario: The decisions that are the owner's
+- WHEN a plan put to the owner before its review rests on design decisions
+- THEN the ask begins with them: each decision with its options, the one recommended and why
+
+#### Scenario: A reviewed plan to approve
+- WHEN the owner is asked to approve a plan that was reviewed first
+- THEN the ask is that of a meaning, and says before the choice what the review found and what was corrected
+
 #### Scenario: One small item with its plan
 - WHEN one small item is asked together with its plan
 - THEN the item comes first, then how it will be built, then what a yes does, once, at the end
 
 #### Scenario: Simple work to approve
-- WHEN the owner is asked to approve simple work
-- THEN the ask gives the item (what is wanted, why this is the least that does it, and the exact text of any requirement added, changed or removed), the parts affected, the tasks, the three ratings and the actions that need the owner's yes, and ends with what a yes does: the work is built, checked, merged and published as the project's policy says, with no further ask; then the choice
+- WHEN the owner is asked to approve what is wanted and the item to begin on is simple work
+- THEN the ask gives that item whole (what is wanted, why this is the least that does it, what is not included, and the exact text of any requirement added, changed or removed), the first-look ratings and each action needing the owner's yes that is known; it holds no plan and no tasks, and what a yes does says that the work is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported; for work small enough to do in place it says instead that the session makes the edit itself
 
 #### Scenario: The actions that need a yes
 - WHEN a plan is put to the owner
@@ -45,7 +53,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 - WHEN the owner is not shown the full record text
 - THEN the summary is recorded with the approval; the owner may ask to see the full text
 
-(plan `risky-effects-and-hold`)
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: A new capability needs a reason (R2) (removed)
 Moved to `planning`, "A new capability needs a reason".
@@ -171,8 +179,8 @@ The owner may approve a plan and hold it, and nothing is built until the owner s
 - THEN its tasks are written and the plan is reviewed, and the work waits before anything is built
 
 #### Scenario: Simple work is held
-- WHEN the owner chooses approve and hold for simple work
-- THEN nothing is built
+- WHEN the owner approves what is wanted for simple work and says to stop there
+- THEN the item is recorded as wanted and nothing is planned or built
 
 #### Scenario: The owner says to go ahead
 - WHEN the owner says to go ahead with held work
@@ -182,4 +190,4 @@ The owner may approve a plan and hold it, and nothing is built until the owner s
 - WHEN the state of the work is shown
 - THEN held work is shown as held
 
-(plan `risky-effects-and-hold`)
+(plan `simple-work-approved-by-its-item`)

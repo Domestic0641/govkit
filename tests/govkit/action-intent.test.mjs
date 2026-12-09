@@ -7,15 +7,16 @@ import {writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} 
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, draftPlan, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
+import {load} from '../../govkit/bin/lib/framework.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
+import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 import {plan, take, draftItem, records, config, findingsOnDelivery} from './action-shared.mjs';
@@ -64,7 +65,8 @@ test('start planning at the intent stage: the three drafts in the primary checko
 test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
   seed(repo);
   const o = plan(repo).output;
-  assert.match(o, /^Intent stage: steps 1-12 of 17\./m);
+  const steps = load(kitRoot).actions.find(a => a.id === 'planning').steps, upTo = steps.findIndex(s => s.produces.some(p => p.id === 'plan'));   // the intent stage ends before the first step that writes the plan
+  assert.match(o, new RegExp(`^Intent stage: steps 1-${upTo} of ${steps.length}\\.`, 'm'), 'the count is the card\'s');
   const stepped = l => new RegExp(`^\\d+\\. \\w+ \`${l}\``, 'm').test(o);   // as a step; the unedited sentences and the withdrawn route still name them
   for (const l of ['read-context', 'understand', 'approve-intent', 'write-intent']) assert.ok(stepped(l), l);
   for (const l of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(!stepped(l), l);
@@ -741,7 +743,7 @@ test('a raise off the simple path names the plan review as next and says the own
   const wt = openAndPlan(repo, {plan: simple}), args = {name: 'p1'};
   assert.equal(next(ctx(wt), args).action, 'execute', 'simple work goes from the plan to the build');
   const said = level(ctx(wt), {...args, words: ['reach', 'high'], why: 'it touches the store too'}).output;
-  assert.match(said, /off the simple path: the plan review is next, by a fresh reviewer, before more is built\. Tell the owner now; they accept at the end\./);
+  assert.match(said, /off the simple path: the plan review is next, by a fresh reviewer, and the reviewed plan is put to the owner before more is built\. Tell the owner now; they accept at the end\./);
   assert.doesNotMatch(said, /re-check/, 'no review had passed, so none is to be checked again');
   assert.equal(next(ctx(wt), args).action, 'plan-review');
   assert.match(next(ctx(wt), args).output, /next: plan-review for plan p1/);
@@ -826,7 +828,7 @@ test('profile: planning\'s start names the intake profile and where the session 
   assert.match(read, /cannot be read.*Nothing is stopped/);
 }));
 
-test('first look, beyond simple on a host that can start a planner: it names the profile the planner starts on and stops nothing, for a weaker and a stronger session; with no launcher, or for simple work, it is as before', () => inRepo(repo => {
+test('first look on a host that can start a planner: it names the profile the planner starts on and stops nothing, for a weaker and a stronger session and for simple work; with no launcher it is as before', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}}});
   const env = {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}, {l} = fake({'agent detach': {out: {}}});
   start(ctx(repo, env), {action: 'planning', name: 'p1'});
@@ -840,8 +842,8 @@ test('first look, beyond simple on a host that can start a planner: it names the
   assert.match(noLauncher, /Stop and ask the owner before anything else is put to them/, 'where no planner can be started, as before');
   assert.doesNotMatch(noLauncher, /planner starts on/);
   const simple = level({...ctx(repo, env), launcher: l}, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'small'}).output;
-  assert.doesNotMatch(simple, /planner starts on/, 'simple work is as before');
-  assert.match(simple, /The work calls for the/);
+  assert.match(simple, /The planner starts on the normal-planner \(.*This session is not stopped for it/, 'simple work goes to a planner too, so this session is not held to its profile');
+  assert.doesNotMatch(simple, /Stop and ask the owner|offers the cheaper planner/);
 }));
 
 // The model check at the yes: a session weaker than the planner's profile is not stopped when the yes starts the planner, and is stopped as before for simple work and where no planner can start.
@@ -867,15 +869,125 @@ test('model check at the yes: a weaker session is stopped as before where the pl
   mkdirP(join(repo, worktreeDir('p1'), 'kept'), {recursive: true});   // a folder with something in it is taken; an empty one counts as absent
   refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
 }));
-test('model check at the yes: a weaker session is stopped as before for simple work, even where a planner could start', () => inRepo(repo => {
+test('model check at the yes: a weaker session is not stopped for simple work where a planner can be started, and is stopped where it carries on as the planner (no launcher, or work done in place)', () => inRepo(repo => {
   const c = weakAtYes(repo, ['risk', 'low', 'openness', 'low', 'reach', 'low']), {l} = fake({'agent detach': {out: {}}});
+  refused('planner-weaker', () => route(c, YES), 'retry-safe');
+  writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));   // an item with no requirement text, so the work may be done in place
+  level(c, {name: 'p1', words: ['in-place', 'the read-me shows the line']});
   refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
+  level(c, {name: 'p1', words: ['in-place', 'off']});
+  assert.doesNotThrow(() => route({...c, launcher: l}, YES), 'the planner is started on its profile, so this session is not stopped for it');
 }));
 test('model check at approve-and-stop: a weaker session is not stopped for the planner when the work is beyond simple and the host can start one (the planner is started later)', () => inRepo(repo => {
   const c = weakAtYes(repo, ['risk', 'middle', 'openness', 'high', 'reach', 'high']), {l} = fake({'agent detach': {out: {}}});
   assert.doesNotThrow(() => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}));
 }));
-test('model check at approve-and-stop: a weaker session is stopped as before for simple work, even where a planner could start', () => inRepo(repo => {
+test('model check at approve-and-stop: a weaker session is not stopped for simple work where a planner can be started, and is stopped where none can', () => inRepo(repo => {
   const c = weakAtYes(repo, ['risk', 'low', 'openness', 'low', 'reach', 'low']), {l} = fake({'agent detach': {out: {}}});
-  refused('planner-weaker', () => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}), 'retry-safe');
+  refused('planner-weaker', () => route(c, {...YES, route: 'intent approved', owner: 'yes'}), 'retry-safe');
+  assert.doesNotThrow(() => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}));
+}));
+
+// ---- the mark of work done in place (govkit level <plan> in-place)
+const markedStart = repo => JSON.parse(read(join(intentDir(repo), '.start.json'))).inPlace;
+test('the mark of work done in place: kept at the first look with its check; refused unless all three ratings are low or when an item holds requirement text; a raise takes it off and says a planner takes the work', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const c = ctx(repo), mark = (...words) => level(c, {name: 'p1', words: ['in-place', ...words]});
+  start(c, {action: 'planning', name: 'p1'});
+  refused('no-first-look', () => mark('the read-me shows the line'), 'retry-safe');
+  level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'middle'], why: 'two files'});
+  refused('in-place-not-low', () => mark('the read-me shows the line'), 'stop');
+  firstLook(c, 'p1');
+  refused('bad-form', () => mark(), 'retry-safe');
+  refused('bad-form', () => level(c, {name: 'p1', words: ['in-place', 'x'], why: 'y'}), 'retry-safe');
+  draft(c, {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({add: 'Notes have tags'}));
+  refused('in-place-requirement', () => mark('the read-me shows the line'), 'stop');
+  writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({noChange: true}));
+  assert.match(mark('the read-me shows the line').output, /marked as done in place by this session, shown right by: the read-me shows the line/);
+  assert.deepEqual(markedStart(repo), {check: 'the read-me shows the line'});
+  assert.match(mark('the read-me shows the line').output, /already marked/);
+  const raised = level(c, {name: 'p1', words: ['risk', 'middle', 'openness', 'low', 'reach', 'low'], why: 'it reaches the check'}).output;
+  assert.match(raised, /The mark of work done in place is taken off: the work now goes to a planner/);
+  assert.equal(markedStart(repo), undefined);
+  firstLook(c, 'p1'); mark('the read-me shows the line');
+  assert.match(mark('off').output, /taken off plan p1: the work now goes to a planner/);
+  assert.equal(markedStart(repo), undefined);
+  assert.match(mark('off').output, /not marked as done in place; nothing was written/);
+}));
+test('the mark of work done in place: taking it off is refused while the change\'s folder holds an edit, and says to put the edit back first', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  level(ctx(repo), {name: 'p1', words: ['in-place', 'the read-me shows the line']});
+  const wt = join(repo, worktreeDir('p1')), drafts = join(wt, '.govkit', 'drafts', 'plan-p1');   // the branch and folder the yes will make (task 5), cut by hand here
+  git(repo, 'worktree', 'add', '-q', '-b', 'change/p1', wt);
+  mkdirP(drafts, {recursive: true}); writeFileSync(join(drafts, '.start.json'), read(join(intentDir(repo), '.start.json')));
+  writeFileSync(join(wt, 'NOTES.md'), 'an edit\n');
+  const off = () => level(ctx(wt), {name: 'p1', words: ['in-place', 'off']});
+  refused('edit-in-folder', off, 'stop');
+  assert.throws(off, e => /holds an edit \(NOTES\.md\); put the edit back first/.test(e.message));
+  rmSync(join(wt, 'NOTES.md'));
+  assert.match(off().output, /taken off plan p1: the work now goes to a planner/);
+}));
+test('the mark of work done in place survives a new start of planning after the first look, and after the yes the next step named is its closing route', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
+  level(c, {name: 'p1', words: ['in-place', 'the read-me shows the line']});
+  start(c, {action: 'planning', name: 'p1'});
+  assert.deepEqual(markedStart(repo), {check: 'the read-me shows the line'});
+  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, edit it'});
+  const said = next(c, {name: 'p1'}).output;
+  assert.match(said, /It is done in place: the session that took it makes the edit in [^\n]+, then closes it: govkit route planning p1 "done in place"\./);
+}));
+// Work marked as done in place, drafted and ready for its ask (the trial runs, moment 1: three of four sessions recorded the yes on a route that holds the work).
+const markedForAsk = repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
+  level(c, {name: 'p1', words: ['in-place', 'the read-me shows the line']});
+  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  return c;
+};
+const startOf = dir => JSON.parse(read(join(dir, '.start.json')));
+test('work done in place: the text at the yes names the one route that opens the change for the edit, and the holding route only for a hold', () => inRepo(repo => {
+  const c = markedForAsk(repo);
+  const asked = route(c, {action: 'planning', name: 'p1', route: 'intent approved', check: true}).output;
+  assert.match(asked, /^Ask the owner\. At their yes take this one route[^\n]*: govkit route planning p1 "intent approved and planning" --owner "<their words>"$/m);
+  assert.match(asked, /^Only when the owner says to hold the work: govkit route planning p1 "intent approved" --owner/m);
+  assert.doesNotMatch(asked, /^Ask the owner, then: /m, 'no second line that names the holding route for a yes');
+  // govkit open records no approval of what is wanted: before the item is approved it names the one route
+  assert.throws(() => open(c, {name: 'p1', items: 'alpha', approved: 'yes'}), e => /^item-not-approved \(owner-action\)/.test(e.message) && /"intent approved and planning"/.test(e.message));
+  assert.equal(existsSync(join(repo, '.govkit', 'worktrees', 'p1')), false, 'nothing was opened');
+}));
+test('work done in place: a yes recorded on the holding route keeps the mark and names the edit as next, with no second ask; govkit open then makes the place for the edit', () => inRepo(repo => {
+  const c = markedForAsk(repo), wt = join(repo, '.govkit', 'worktrees', 'p1');
+  const held = checked(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, fix it now'}).output;
+  assert.match(held, /stays marked as done in place/); assert.match(held, /govkit open p1 --items alpha/);
+  assert.doesNotMatch(held, /What can be planned now|govkit draft/, 'no plan is offered for it');
+  assert.equal(existsSync(wt), false, 'the holding route opens nothing');
+  assert.deepEqual(markedStart(repo), {check: 'the read-me shows the line'});
+  assert.match(next(c, {name: 'p1'}).output, /marked as done in place and the owner's yes to what is wanted is recorded \("yes, fix it now"\): no new ask and no plan[^\n]*govkit open p1 --items alpha/);
+  start(c, {action: 'planning', name: 'p1'});   // a new start keeps the mark and the yes
+  const out = open(c, {name: 'p1', items: 'alpha'}).output;
+  assert.match(out, /^opened for the edit: change\/p1 /m); assert.match(out, /govkit route planning p1 "done in place"/);
+  assert.match(out, /^next: the route done in place for plan p1/m);
+  const st = startOf(join(wt, '.govkit', 'drafts', 'plan-p1'));
+  assert.deepEqual(st.inPlace, {check: 'the read-me shows the line'}); assert.equal(st.itemYes.words, 'yes, fix it now');
+  assert.equal(existsSync(join(wt, 'plans', 'p1', 'plan.md')), false, 'no plan is written');
+  assert.match(next(ctx(wt), {name: 'p1'}).output, /It is done in place: [^\n]*govkit route planning p1 "done in place"\./);
+}));
+test('work done in place: govkit open with the owner\'s words, for an item already wanted, keeps the mark and names the edit and its closing route', () => inRepo(repo => {
+  const c = markedForAsk(repo);
+  checked(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'});
+  rmSync(intentDir(repo), {recursive: true, force: true});   // a session that kept nothing of the yes
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  level(c, {name: 'p1', words: ['in-place', 'the read-me shows the line']});
+  refused('needs-owner', () => open(c, {name: 'p1', items: 'alpha'}), 'owner-action');
+  const out = open(c, {name: 'p1', items: 'alpha', approved: 'yes, go on'}).output;
+  assert.match(out, /stays marked as done in place: no plan is written, and the owner is not asked again/);
+  const st = startOf(join(repo, '.govkit', 'worktrees', 'p1', '.govkit', 'drafts', 'plan-p1'));
+  assert.deepEqual(st.inPlace, {check: 'the read-me shows the line'}); assert.equal(st.itemYes.words, 'yes, go on');
 }));

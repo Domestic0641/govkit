@@ -638,13 +638,20 @@ test('planner: at the yes, work beyond simple gets one independent planner in th
   assert.doesNotMatch(out, /Then: govkit draft p1 plan|## The meaning stage, now/, 'the caller does not carry on');
 }));
 
-test('planner: simple work, and a host that cannot start a session, carry on in the same session as today; intent approved starts nothing', () => inRepo(repo => {
+test('planner: simple work gets its place and its planner at the yes to its item, told that yes covers the plan; a host that cannot start a session carries on as today; intent approved starts nothing', () => inRepo(repo => {
   const {l, calls} = fake(DETACH);
-  const out = yesToPlan(repo, ctx(repo, {launcher: l}), ['risk', 'low', 'openness', 'low', 'reach', 'low']);
-  assert.ok(!calls().some(c => c[0] === 'run'), 'simple work: no planner');
-  assert.match(out, /\nThen: govkit draft p1 plan --items alpha\n$/);
+  const out = yesToPlan(repo, ctx(repo, {launcher: l}), ['risk', 'low', 'openness', 'low', 'reach', 'low']), wt = join(repo, '.govkit', 'worktrees', 'p1');
+  const runs = calls().filter(c => c[0] === 'run');
+  assert.equal(runs.length, 1, 'simple work: one planner');
+  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed on the branch');
+  const msg = runs[0].at(-1);
+  assert.match(msg, /This is simple work: the owner's yes to the item covers its plan/);
+  assert.match(msg, /records them with no second ask/);
+  assert.match(msg, /A plan that goes outside the item, or whose ratings no longer fit the simple path, is put to the owner before anything is built/);
+  assert.equal(JSON.parse(readFileSync(join(drafts(wt), '.start.json'), 'utf8')).itemYes.words, 'yes, plan it now', 'the yes its plan is recorded under');
+  assert.match(out, /^planner: planning · p1 \(session a1\), started for p1$/m);
   inRepo(r2 => {
-    const o2 = yesToPlan(r2, ctx(r2, {launcher: {kind: 'cli', cli: 'pi-not-called'}}));
+    const o2 = yesToPlan(r2, ctx(r2, {launcher: {kind: 'cli', cli: 'pi-not-called'}}), ['risk', 'low', 'openness', 'low', 'reach', 'low']);
     assert.match(o2, /^planner: not started \(this host cannot start a session the owner can talk to\); this session carries on as the planner$/m);
     assert.match(o2, /^Go on in the change's folder: cd /m); assert.match(o2, /\nThen: govkit draft p1 plan --items alpha\n$/);
   });

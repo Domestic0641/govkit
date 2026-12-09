@@ -4,7 +4,9 @@ govkit makes agents change a project the way its owner wants. Every piece
 of work that changes the project is rated for risk, openness and reach, and
 the ratings decide how much process it gets. It goes through up to five
 actions, each with a card that says what to do and a record that shows it
-was done. The owner decides at three points, or at one for simple work. Only
+was done. The ratings give the work one of four ways, which say who plans
+it, who checks it and where the owner is asked: once for simple work, and
+three times for larger work. Only
 the owner's words count as approval, and everything is read from the
 repository, never from memory of a chat. What the kit must guarantee is
 written as requirements in `capabilities/`. `govkit/design.md` explains the
@@ -41,14 +43,33 @@ Five actions, one after the other:
 5. **completion**: the owner accepts, the change is merged, the requirements
    are updated.
 
-The owner is asked at three stops: what is wanted, the plan's meaning, and
-the final acceptance.
+Not all work takes all five. Every piece of work starts with one ask about
+what is wanted, and that ask ends by saying which of four ways the work
+will go and when the owner next hears of it. Nothing is built before the
+owner's yes: for the first two ways the yes to what is wanted, for larger
+work the yes to the plan.
 
-**Simple work** (risk low, openness low, reach low or middle) takes the
-simple path. The owner is asked once, with what is wanted, the parts
-affected and the tasks. There is no plan review and no acceptance ask: the
-work is built by a worker, checked, merged on that one yes, and the owner
-gets a report.
+- **Work done in place** (all three ratings low): an edit to wording or to
+  the value of a setting, in one or two files on the project's list of
+  files safe to edit in place, that changes no requirement. After the yes
+  the session the owner is talking to makes the edit. The kit checks it
+  against the list, runs the project's check, merges it and prints a report
+  that shows the change. No planner, no worker and no reviewer is started.
+- **Simple work** (risk low, openness low, reach low or middle): at the yes
+  a planner is started. It writes the tasks, has a worker build them, checks
+  the result, merges it and reports. The owner sees no task list and is not
+  asked again, unless the plan needs something the item did not say.
+- **Larger work with a design choice** (openness middle or high): the owner
+  is asked on the plan before it is reviewed, with the decisions that are
+  theirs first. The plan is then reviewed by a fresh reviewer, built and
+  checked, and the owner accepts the change at the end.
+- **Larger work with no design choice** (openness low; its risk or reach
+  makes it larger): the plan and its tasks are written and reviewed first.
+  The owner is asked once, on the reviewed plan, with what the review
+  found, and accepts the change at the end.
+
+Work that outgrows its way moves up to the next one, and the owner is told,
+or asked where a plan now needs their yes.
 
 Operational work, which uses what the project can already do (cutting a
 release, for instance), and read-only work need no item and no plan.

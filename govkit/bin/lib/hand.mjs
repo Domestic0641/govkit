@@ -22,7 +22,7 @@ import {checkFor, fillDelivery} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -225,6 +225,9 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const meaningAt = c => approvedOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null, replaced = meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
   const again = known && !replaced, rel = planFile(t.name);
+  // A plan reviewed before the owner's yes (its ledger holds no approval of it): the packet says so, and reads nothing as approved.
+  const unapproved = unit === 'plan-review' && planUnapproved(repo, t);
+  const notApproved = {heading: 'Approval', body: `Not yet approved: this plan is reviewed before the owner is asked. Once this review passes, the planner puts the reviewed plan to the owner, with what the review found and how each finding was settled; nothing is built before their yes. Read nothing in it as approved by the owner.`};
   // A plan with ratings: the steps are those its ratings make due (for the delivery review, with the requirement text of its items read), and the plan review is told the three ratings with their reasons beside its level.
   const holds = plan.ratings?.present ? follows({...plan, requirementText: itemsHoldText(repo, plan)}).holds : undefined;
   const ratingsTold = unit === 'plan-review' && plan.ratings?.present
@@ -266,6 +269,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
       inputs.push({heading: 'Diff stat', body: range ? fence(git(repo, ['diff', '--stat', range]).trimEnd() || 'no changes').join('\n') : 'none'});
     }
   }
+  if (unapproved) inputs.unshift(notApproved);
   if (!known) return {numbers: null, inputs, dc};
   const at = short(from);
   if (replaced) return {numbers: null, inputs, dc, intro: `This is a first review again: more than half of the Meaning changed since the earlier review, which read everything at ${at}. Review everything.`};
@@ -274,14 +278,14 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const settled = [`Entry ${last.number} (${hv(last, 'route')}):`, ...(findingLines(last).length ? findingLines(last) : ['no finding lines'])];
   if (earlier.length > 1) settled.push('', `The findings of the earlier entries ${earlier.slice(0, -1).map(e => e.number).join(', ')} were settled before entry ${last.number}.`);
   // The Meaning: moved since the earlier review, changed in wording only after `--unchanged`, or as approved.
-  const approved = approvedMeaning(repo, t), wording = approved.text !== null && approved.text !== meaningNow && approved.reasons.length ? approved : null, M = [];
+  const approved = approvedMeaning(repo, t), wording = !unapproved && approved.text !== null && approved.text !== meaningNow && approved.reasons.length ? approved : null, M = [];
   if (meaningMoved) M.push('The Meaning changed since the earlier review. Review it where it changed and where the tasks depend on it.', '', ...fence(sinceMeaning.text, 'diff'));
   if (wording) {
     if (M.length) M.push('');
     M.push(`Changed in wording only, as the planner says: ${wording.reasons.join('; ')}. Judge that reason.`);
     if (!meaningMoved || approved.text !== meaningAt(from)) M.push('', 'Against the Meaning the owner last approved:', '', ...fence(lineDiff(approved.text, meaningNow).text, 'diff'));
   }
-  if (!M.length) M.push(`Unchanged since its approval: ${approved.text !== null && approved.text === meaningNow ? 'yes' : 'no'}.`);
+  if (!M.length) M.push(unapproved ? 'Unchanged since the earlier review; the owner has not approved it yet.' : `Unchanged since its approval: ${approved.text !== null && approved.text === meaningNow ? 'yes' : 'no'}.`);
   const lead = [{heading: 'Earlier findings, with their settlements', body: settled.join('\n')}, {heading: 'Meaning', body: M.join('\n')}, ...after];
   if (unit === 'delivery-review') {
     const added = evidence.filter(e => e.number > last.number);
@@ -937,17 +941,20 @@ export {Refusal};
 // Whether the host can start a session the owner can talk to: only Paseo can. On any other host the session that took the yes plans the change, as before.
 export const canStartPlanner = l => !!l && operationsOf(l).workspace === true && operationsOf(l).start === true;
 // The first message of a planner started with no brief: composed from the records (the start record of the change's place and the route's words).
-export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null}) {
+// Simple work (`simple`): the owner's yes to the item covers its plan, which is recorded with no second ask unless it leaves the item or the simple path.
+export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null, simple = false}) {
   const look = firstLook && FACTORS.every(f => firstLook[f]?.rating) ? `The first look rated it risk ${firstLook.risk.rating}, openness ${firstLook.openness.rating}, reach ${firstLook.reach.rating}${firstLook.why ? ` (${firstLook.why})` : ''}.` : '';
   return [`You are the planner of the change ${t.name}, for the item${items.length === 1 ? '' : 's'} ${items.join(', ') || '(see the start record)'}.`,
     ...(owner ? [`The owner approved what is wanted: "${owner}".`] : []), ...(look ? [look] : []),
-    `You own this change to its end, and the owner talks to you here. Work only in its folder, ${wt}; nothing is committed on ${CHANGE_PREFIX}${t.name} until the owner's yes to the plan.`,
+    ...(simple ? [`This is simple work: the owner's yes to the item covers its plan. Write the plan and its tasks and take the route plan written with no --owner: it records them with no second ask, and the work goes to the build.`,
+      `Before that, compare the plan with the item (what it says changes, and what it leaves out) and set the ratings firm. A plan that goes outside the item, or whose ratings no longer fit the simple path, is put to the owner before anything is built.`] : []),
+    `You own this change to its end, and the owner talks to you here. Work only in its folder, ${wt}; nothing is committed on ${CHANGE_PREFIX}${t.name} until ${simple ? 'its plan is recorded' : "the owner's yes to the plan"}.`,
     `Start with: govkit start planning ${t.name}, and do what its card says.`].join('\n') + '\n';
 }
 // Starts the planner of a change: one independent session (not a child of the caller) titled `planning · <change>`, in the change's workspace on its folder,
 // on the profile the ratings call for (or the owner's choice for the plan), with `brief` or a first message composed from the records. The hand-over is
 // recorded in the change's folder with the session that handed it on. Never throws: {ok: true, id, ref, lines} or {ok: false, state, why, id, lines}.
-export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = null, brief = null, model, thinking}) {
+export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = null, brief = null, model, thinking, simple = false}) {
   const {repo, kitRoot, env} = ctx, l = ctx.launcher, title = `planning · ${t.name}`;
   if (!canStartPlanner(l)) return {ok: false, state: 'cannot', why: !l ? 'this call has no launcher' : 'this host cannot start a session the owner can talk to', lines: []};
   const me = ownSession(l, env), handedBy = me?.id ?? sessionOf(env ?? {});
@@ -970,7 +977,7 @@ export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = 
     rec.workspace = ws.id ?? null;
     // Not a child: no notice to the caller, and a session started from inside another is detached so that it stands on its own.
     s = startWorker(l, {child: !!me, workspace: ws.id, cwd: wt, title, provider: role.provider, model: role.model, thinking: role.thinking,
-      labels: {'govkit-plan': t.name, 'govkit-unit': 'planning', 'govkit-hand': id}, prompt: brief ?? plannerBrief(t, {wt, items, firstLook, owner}), logFile, env});
+      labels: {'govkit-plan': t.name, 'govkit-unit': 'planning', 'govkit-hand': id}, prompt: brief ?? plannerBrief(t, {wt, items, firstLook, owner, simple}), logFile, env});
   } catch (e) {
     return fail(e?.uncertain ? 'unknown' : 'failed', e?.uncertain ? `the start may have happened: ${firstLine(e)}; look in Paseo for a session labelled govkit-hand=${id}` : firstLine(e));
   }
@@ -991,8 +998,7 @@ function handPlannerFor(ctx, {t, items, brief, model, thinking}) {
   if (stage === 'intent') checkout(repo, t, NOTHING_WRITTEN, 'intent');
   const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? started.firstLook : null;
   if (!look) throw no('no-first-look', `the first look at the work's ratings was not given, and the planner's profile follows it: run govkit start planning ${t.name}, give the first look (govkit level ${t.name} risk <low|middle|high> openness <low|middle|high> reach <low|middle|high> --why "<one line>"), then hand again.`);
-  if (follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple')
-    throw no('simple-work', `the first look makes ${t.label} simple work, which this session plans itself, with no planner: go on with govkit start planning ${t.name}.`, 'stop');
+  const simple = follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple';
   if (stage === 'intent') {
     const view = projectItems(repo, defaultOrHead(repo), {except: t.name});
     for (const id of wanted) {
@@ -1018,7 +1024,7 @@ function handPlannerFor(ctx, {t, items, brief, model, thinking}) {
     wt = place.wt;
     out.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the owner's yes to the plan)`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
   } else wt = changeFolderOf(repo, t);
-  const p = startPlanner(ctx, {t, wt, items: stage === 'intent' ? wanted : (started.items ?? wanted), firstLook: look, brief: text, model, thinking});
+  const p = startPlanner(ctx, {t, wt, items: stage === 'intent' ? wanted : (started.items ?? wanted), firstLook: look, brief: text, model, thinking, simple});
   if (!p.ok) return {output: [...out, ...plannerNotStarted(t, wt, wanted, p)].join('\n') + '\n', id: p.id ?? null};
   return {output: [...out, ...p.lines, `This session writes nothing more for ${t.name}: its planner owns it from here, in the workspace ${t.name}.`].join('\n') + '\n', id: p.id};
 }

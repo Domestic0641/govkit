@@ -373,7 +373,7 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'rechec
     }
     for (const h of heads) {
       const s = secs.find(x => x.heading === h), a = s ? answerOf(s.lines) : '';
-      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' && h === '## Follow-ups read' && record === 'governance-ledger' && entry === 'approval' ? followUpsStatus(ctx, dir, stage) : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
+      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' && h === '## Follow-ups read' && record === 'governance-ledger' && entry === 'approval' ? followUpsStatus(ctx, dir, stage) : a === '' && h === '## Actions that need a yes' && record === 'governance-ledger' && entry === 'approval' ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
       rows.push({name: `${pre}${h.slice(3)}`, section: h.slice(3), status, ...at});
     }
     const known = new Set(fields), skip = new Set(['authority', 'entry', ...cmd]);

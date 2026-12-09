@@ -19,8 +19,11 @@ test('the kit loads whole and passes the schema checks', () => {
   const doc = load(kit);
   assert.deepEqual(doc.actions.map(a => a.id).sort(), ['completion', 'delivery-review', 'execute', 'plan-review', 'planning', 'worker']);
   const planning = doc.actions.find(a => a.id === 'planning');
-  assert.equal(planning.steps.length, 17);
-  assert.deepEqual(planning.steps.at(-1).produces, [{id: 'plan', entry: 'tasks'}]);
+  assert.equal(planning.steps.length, 21);
+  // The last steps are each way's own: simple work's tasks, the ask on the Meaning and its tasks (a design choice), the tasks written for review and the ask on the reviewed plan (none).
+  assert.deepEqual(planning.steps.slice(-6).map(s => [s.label, s.when]), [['write-simple-tasks', 'simple'], ['write-meaning', 'ask-first'], ['approve-meaning', 'ask-first'], ['write-tasks', 'ask-first'], ['write-tasks-for-review', 'review-first'], ['approve-reviewed-plan', 'review-first']]);
+  for (const l of ['write-simple-tasks', 'write-tasks', 'write-tasks-for-review']) assert.deepEqual(planning.steps.find(s => s.label === l).produces, [{id: 'plan', entry: 'tasks'}], l);
+  assert.equal(planning.routes.find(r => r.name === 'done in place').kind, 'end');
   assert.equal(planning.routes.find(r => r.name === 'withdrawn').kind, 'end');
   assert.equal(planning.routes.find(r => r.name === 'intent approved').kind, 'end');
   assert.ok(doc.rules.find(r => r.id === 'findings').fields.Statement.includes('Two rounds, then the owner'));

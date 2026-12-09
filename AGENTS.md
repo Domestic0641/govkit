@@ -10,12 +10,24 @@ repository goes through govkit, which rates it for risk, openness and reach.
 The section "Working through govkit" says how, and rule 4 there says exactly
 when the kit applies.
 
+The ratings give the work one of four ways. Every way starts with one ask
+about what is wanted, which names the way.
+
+- **Work done in place** (all three ratings low; an edit to wording or to a
+  setting, in one or two files on the list of files safe to edit in place,
+  that changes no requirement): after the owner's yes the session they talk
+  to makes the edit itself, and the kit checks it, merges it and reports.
 - **Simple work** (risk low, openness low, reach low or middle) takes the
-  simple path: the owner is asked once, then it is built by a worker,
-  checked, merged and reported. The owner may also name the simple path for
-  a piece of work; it holds for the scope they name.
-- **All other work** is approved, planned, reviewed by a fresh reviewer,
-  built, reviewed and accepted by the owner.
+  simple path: the owner is asked once, about what is wanted. A planner
+  then plans it, and it is built by a worker, checked, merged and reported.
+  The owner may also name the simple path for a piece of work; it holds for
+  the scope they name.
+- **Other work with a design choice** (openness middle or high): the owner
+  approves its plan, then it is reviewed by a fresh reviewer, built,
+  reviewed and accepted by the owner.
+- **Other work with no design choice** (openness low): its plan is written
+  and reviewed by a fresh reviewer first. The owner then approves the
+  reviewed plan, and it is built, reviewed and accepted by the owner.
 - **Operational and read-only work** needs no item and no plan: using what
   the kit can already do (cutting a release, moving a project), or reading,
   analysing and answering. It is done on the owner's word.
@@ -174,18 +186,40 @@ Loaded in every session, inside an action or not.
   workflow rules, and to the code, tests and documents that carry them.
   Start with `planning` for the request. It rates the work for risk,
   openness and reach (`govkit rule ratings`) and works out with the owner
-  what is wanted; the ratings give the path. None is done outside the kit.
+  what is wanted; the ratings give the way the work goes, and the ask about
+  what is wanted names it. None is done outside the kit.
+- **The ratings give one of four ways.** On each, nothing is built before
+  the owner's yes it calls for:
+  - *Work done in place:* an edit to wording or to a setting, small enough
+    for the kit to check against the project's list of safe files. After
+    the owner's yes to what is wanted, the session that took the request
+    makes the edit and closes it by the kit's route, which checks it, merges
+    it and reports.
+  - *Simple work:* the yes to what is wanted is its one yes. A planner then
+    plans it, and it is built, checked, merged and reported with no further
+    ask.
+  - *Work beyond simple with a design choice:* the owner approves the plan
+    before it is reviewed.
+  - *Work beyond simple with no design choice:* the plan is reviewed first,
+    and the owner approves the reviewed plan.
+
+  Beyond simple, the owner also accepts the change at the end.
 - **Operational work** uses what the project can already do and changes
   none of it, such as cutting a release or moving a project with an
   existing command. Do it on the owner's word, with no item and no plan.
 - **Read-only work** reads, analyses or answers a question and changes
   nothing. Do it on the owner's word, with no item and no plan.
 - **Urgent or small work** is still rated. Neither urgency nor size lowers
-  a rating, and "just fix it" does not either.
+  a rating, and "just fix it" does not either. The smallest edit still has
+  an item and the owner's yes: it is done in place only when it is marked
+  so through the kit, and never by an edit outside the kit.
 - **The owner may name the simple path** for a piece of work. It then takes
   that path, for the scope the owner names and no further, and their words
   are recorded with its ratings. Work outside what the owner approved stops
   until the owner decides.
+- Simple work keeps to its item, which is all the owner approved. A plan
+  that goes outside what the item says, or into what it lists as not
+  included, is put to the owner before anything is built.
 - If simple work would make untrue a requirement its item did not name,
   stop and say so. It goes on only with the owner's yes to the edit of
   that requirement.
@@ -222,11 +256,13 @@ Loaded in every session, inside an action or not.
   the research done, and asks. It names itself by its topic with `govkit
   name <keyword>`, and again when its topic changes; while it scopes a
   change, the kit names it for that change.
-- From that yes, one planner owns a change beyond simple to its end. The
-  kit starts it in the change's own workspace; the main session tells the
-  owner where it is and writes nothing more for that change. Simple work has
-  no separate planner: the main session plans it and owns it to its end, as
-  it does any work where the host cannot start a session.
+- From that yes, one planner owns the change to its end, simple work
+  included. The kit starts it in the change's own workspace; the main
+  session tells the owner where it is and writes nothing more for that
+  change.
+- Two cases have no separate planner. Work done in place: the main session
+  makes the edit itself and owns the work to its end. A host that cannot
+  start a session: the main session carries on as the planner.
 - The session that owns a change may hand the planning on with the kit's
   command (`govkit hand <name> --unit planning`), and the new session then
   owns the change. The session that owns a change runs each action in turn

@@ -15,7 +15,7 @@ import {planFile, planLedger} from './paths.mjs';
 import {parsePlan, pathsIn, PATH, follows} from './plan.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
-import {readConfig} from './config.mjs';
+import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
@@ -253,8 +253,12 @@ export function correctedTasks(es) {
 // doubt, the plan rates the work's risk high, or the change is over `review.fresh_delivery_over_lines` changed lines (govkit.yaml, default 400). Once a fresh session has reviewed this delivery
 // (the newest such entry), the planning session reviews what changed since, whatever else holds ({fresh: false, recheck: {since, entry}}), unless that is more
 // than half of the delivered lines: then it is a first review again.
+// Work done in place has no delivery review (`{none: true}`): its plan's Path line marks it and no task was carried out under it. A task the planning session
+// carried out is never exempt: a plan that holds any evidence entry is judged below, as any other.
 export function needsFresh(repo, {name, es, dc, base}) {
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
+  const thePlan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '');
+  if (thePlan.ratings?.present && follows(thePlan).way === 'in-place' && !es.some(e => hv(e, 'kind') === 'evidence')) return {fresh: false, none: true, why: 'the work was done in place: no delivery review is made of it'};
   if (!dc || dc.head !== head) return {missing: true};
   const {add, del} = changedLines(repo, name, base), lines = add + del, was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer'))), since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
   if (since) {
@@ -275,6 +279,7 @@ export function filesSince(repo, name, since) {
 }
 // The one line the start of a delivery review gives: who reviews, and what to do.
 export function whoReviews(repo, name, need) {
+  if (need.none) return `Who reviews: nobody: ${need.why}; it is closed by the route done in place.`;
   if (need.missing) return `Who reviews: not known until the mechanical check is made for this commit: govkit deliver-check ${name}.`;
   if (need.recheck) return `Who reviews: you, the planning session, in a short re-check of what changed since the fresh review: ${need.why}.`;
   return need.fresh ? `Who reviews: a fresh session, because ${need.why}. Run: govkit hand ${name} --unit delivery-review`
@@ -293,4 +298,37 @@ function deliverCheckCommandRun(ctx, {name, tasks, limit, project = true, fresh 
   const dc = checkFor(repo, t, {held: stored ? st.deliverCheck : null, fresh, tasks, limit, project, again: true, ctx});
   if (stored) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
   return {output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n'), dc};
+}
+
+// ---- the files of work done in place
+// One file pattern: `**` any run of folders (none too), `*` any run within one name, `?` one character.
+const globRe = p => new RegExp('^' + String(p).split(/(\*\*\/|\*\*|\*|\?)/).map(x => x === '**/' ? '(?:.*/)?' : x === '**' ? '.*' : x === '*' ? '[^/]*' : x === '?' ? '[^/]' : x.replace(/[.+^${}()|[\]\\]/g, '\\$&')).join('') + '$');
+export const matchesList = (file, patterns) => patterns.some(p => globRe(p).test(file));
+export const IN_PLACE_MAX = 2;
+// The files a change done in place touched, in its folder `wt` against `base` (the default branch's commit it was cut from): committed, staged, changed or new,
+// the kit's own folders (.govkit/, the plan's folder) left out. Each is compared with the test of work done in place: none under the requirements folder, each
+// matching the project's list as `base` held it, at most two, and in the settings file no change to that list, to the project's check or to its publishing setting.
+// Returns {files, fails: [{file, why}], list: {patterns, from}}.
+export function inPlaceFiles(repo, {wt, base, name}) {
+  const own = f => /^\.govkit\//.test(f) || f.startsWith(`plans/${name}/`);
+  const changed = (git(wt, ['diff', '--name-only', '--no-renames', base], {soft: true}) ?? '').split('\n');
+  const added = (git(wt, ['ls-files', '--others', '--exclude-standard'], {soft: true}) ?? '').split('\n');
+  const files = [...new Set([...changed, ...added].map(f => f.trim()).filter(Boolean))].filter(f => !own(f)).sort();
+  let was; try { was = readConfig(repo, base); } catch (e) { return {files, fails: [{file: CONFIG_FILE, why: `the project's settings as the default branch held them cannot be read (${firstLine(e)})`}], list: null}; }
+  const list = was.inPlace, fails = [];
+  for (const f of files) {
+    if (/^capabilities\//.test(f)) fails.push({file: f, why: 'it is under the requirements folder: a requirement changes only through an item, by a planner'});
+    else if (!matchesList(f, list.patterns)) fails.push({file: f, why: `it is not in the project's list of files safe to edit in place (${list.patterns.join(', ') || 'none'}; ${list.from === 'default' ? "the kit's default" : `${CONFIG_FILE} on the default branch`})`});
+  }
+  if (files.length > IN_PLACE_MAX) fails.push({file: files.slice(IN_PLACE_MAX).join(', '), why: `the edit touches ${files.length} files, and work done in place touches at most ${IN_PLACE_MAX}`});
+  if (files.includes(CONFIG_FILE)) {
+    let now = null; try { now = parseConfig(readFileSync(join(wt, CONFIG_FILE), 'utf8')); } catch (e) { fails.push({file: CONFIG_FILE, why: `it no longer reads (${firstLine(e)})`}); }
+    if (now) {
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      if (!same(now.inPlace.patterns, list.patterns)) fails.push({file: CONFIG_FILE, why: 'it changes the list of files safe to edit in place'});
+      if (!same([now.check, now.noCheck], [was.check, was.noCheck])) fails.push({file: CONFIG_FILE, why: "it changes the project's check"});
+      if (now.publication !== was.publication) fails.push({file: CONFIG_FILE, why: 'it changes the publishing setting'});
+    }
+  }
+  return {files, fails, list};
 }

@@ -34,6 +34,41 @@ had missed; their logs are in `govkit/audit/scratch-test-*.md`.
 5. **Compare with the last run** on the same request: commands, refusals,
    cost. Fix what it found, and note what was not fixed.
 
+## Running one moment with the owner's answer typed in
+
+The trial of the four ways (`govkit/audit/four-ways-trial.md`) does not run
+a change from start to end. It runs one moment at a time, where an agent
+can leave its way, and the owner's answers are real replies.
+
+1. **The pass, first.** Write what counts as a pass at each moment in the
+   audit file before any run, judged from the commands, edits and state
+   the agent left, not from what it says.
+2. **The project, as above,** with the kit installed from the change's
+   branch (`govkit install` from a clone tagged as a release) and an empty
+   settings folder, so the kit's default profiles apply. Each run gets a
+   fresh copy with its own `origin`, and its own Paseo project and
+   workspace.
+3. **The state the moment begins in.** For the session that takes a
+   request, none: the request is its first message. For a planner, make the
+   main session's part with the kit's own commands (ratings, item, its
+   approval, the route `intent approved and planning` with the owner's
+   words), with a stub in place of the `paseo` command that records the
+   planner's prompt, folder, model and thinking; then start the real
+   planner with exactly those.
+4. **One real session per run,** started through Paseo on the profile that
+   does the work in real use, with `GOVKIT_LAUNCHER=none` so it starts no
+   other session. It is given no hint that it is a test. Unset
+   `PASEO_AGENT_ID` when starting it and when sending it a reply, or it
+   receives empty messages from the session running the trial.
+5. **The owner's answer is typed in** with `paseo send` once the session
+   is idle at its ask. Watch with `paseo logs <id> --filter tools` and
+   `--filter text`; wrap each call in `timeout`.
+6. **Judge and count.** One run to see the moment is reached (at most two
+   fixes of the set-up), then three counted runs. Record each run, its
+   cost (the list price of the tokens in its session file) and the counts.
+7. **Clean up.** Delete the sessions and the Paseo projects and remove the
+   folder; list what could not be removed.
+
 ## What it does not show
 
 One tiny change by a cheap model with the owner's answers simulated. It

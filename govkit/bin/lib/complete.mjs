@@ -4,23 +4,24 @@
 // written to the records branch.
 // Every check comes before the first write; after the default branch moves nothing is refused, and the route can be taken
 // again to finish.
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
 import {join, sep} from 'node:path';
 import {git, inCommand, readsChanged, readAt, branchTip, commitOf} from './git-store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
-import {parsePlan, scenariosOf, shownFor, applyRequirements, FACTORS, RATINGS} from './plan.mjs';
-import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef} from './inputs.mjs';
+import {parsePlan, scenariosOf, shownFor, applyRequirements, follows, FACTORS, RATINGS} from './plan.mjs';
+import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef, itemsHoldText} from './inputs.mjs';
 import {policyOf, noCheckLine, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
 import {endHands} from './hand.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
-import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan} from './action.mjs';
+import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval} from './action.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
-import {passOfEntries} from './deliver.mjs';
-import {updateStart} from './target.mjs';
+import {passOfEntries, inPlaceFiles} from './deliver.mjs';
+import {Refusal} from './refusal.mjs';
+import {updateStart, readStart, draftDir, changeFolder, collapse} from './target.mjs';
 
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
 const sha = commitOf;
@@ -112,15 +113,18 @@ export function ratingLines(repo, t, ref) {
   return out;
 }
 
-// ---- simple work (docs/completion.md): merged on the owner's yes given at the plan, with a report in place of an ask
-// The yes: the words of the plan's latest approval entry.
-const yesOf = ledger => ledger.filter(e => hv(e, 'kind') === 'approval').map(e => hv(e, 'authority')).filter(Boolean).at(-1) ?? '';
+// ---- simple work (docs/completion.md): merged on the owner's yes, with a report in place of an ask
+// The yes: the words of the plan's latest approval entry. Its `approved: what is wanted` (ITEM_YES) says the yes was to what is wanted, under which the plan was
+// recorded with no second ask; any other was a yes given at the plan, which was put to the owner.
+const yesEntry = ledger => ledger.filter(e => hv(e, 'kind') === 'approval' && hv(e, 'authority')).at(-1) ?? null;
+const yesOf = ledger => { const e = yesEntry(ledger); return e ? hv(e, 'authority') : ''; };
+const yesWhere = ledger => { const e = yesEntry(ledger); return e && hv(e, 'approved') === ITEM_YES ? 'to what is wanted' : 'given at the plan'; };
 const section = (raw, head, body) => raw.replace(new RegExp(`(^## ${head}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, h) => `${h}${body}\n`);
 // The completion entry of simple work, written by the command from the plan and the ledger (nobody answered here: the yes is the approval's).
-function simpleEntry(ctx, t, {yes, rows, raised}) {
+function simpleEntry(ctx, t, {yes, where, rows, raised}) {
   const {repo, kitRoot, env} = ctx;
   let raw = newEntry(kitRoot, 'plan-ledger', 'completion', {action: 'completion', route: 'accepted', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), plan: t.name, authority: yes,
-    summary: `accepted on the owner's yes at the plan: ${t.name}`, outcome: 'accepted'});
+    summary: `accepted on the owner's yes ${where}: ${t.name}`, outcome: 'accepted'});
   raw = section(raw, 'Scenarios', rows.length ? rows.map(r => `- ${r.key}: accepted on the delivery review: its check judged the scenario shown by evidence`).join('\n') : 'none: the item changes no requirement.');
   raw = section(raw, 'Waived', 'none');
   raw = section(raw, 'Follow-ups raised', raised.length ? raised.map(f => `- ${f.id} · ${f.status} · for ${f.for} · ${f.summary}`).join('\n') : 'none');
@@ -133,6 +137,7 @@ function simpleEntry(ctx, t, {yes, rows, raised}) {
 }
 // What the owner is told when simple work is merged: what was done, what the check found, the ratings and any raise (the cost and the requirement text are added after the merge).
 function simpleReport(repo, t, ledger, {ratings, check, offered, yes}) {
+  const where = yesWhere(ledger);
   const done = ledger.filter(e => hv(e, 'kind') === 'evidence').map(e => `- task ${hv(e, 'task') || '?'}: ${hv(e, 'summary').replace(new RegExp(`^task ${hv(e, 'task') || '$^'}:\\s*`), '')}${hv(e, 'worker') ? ` (worker ${hv(e, 'worker')})` : ''}`);
   const actions = ledger.filter(e => hv(e, 'kind') === 'evidence').flatMap(e => {
     const m = /^## Actions that needed a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body ?? e.raw ?? '');
@@ -145,7 +150,7 @@ function simpleReport(repo, t, ledger, {ratings, check, offered, yes}) {
     found: [`- delivery review: ${rev ? `${hv(rev, 'route')}${hv(rev, 'summary') ? ` · ${hv(rev, 'summary')}` : ''}` : 'none'}`, ...notes.map(n => `  ${n.replace(/^- /, '')}`), `- project check: ${check}`],
     ratings: ratings.length ? ratings.map(l => `- ${l}`) : ['- none'],
     offered: offered.length ? offered.map(f => `- ${f.id} · for ${f.for} · ${f.summary} (offered; put to the owner at the next ask about what is wanted)`) : ['- none'],
-    yes,
+    yes, where,
   };
 }
 // The text of each requirement a merge added or changed, as it reads in the capability.
@@ -256,7 +261,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null}) {
     const yes = yesOf(simpleLedger);
     if (!yes) throw refuse('no-yes', 'owner-action', `the ledger holds no approval entry with the owner's words, so no yes is recorded for this work; the owner is to be asked.`, 'Nothing was changed.');
     const rows0 = confirmRows(planItems(repo, plan0.items, defaultOrHead(repo)).items, plan0);
-    mine = [...mine.filter(x => x.d.entry !== 'completion'), {d: {id: 'plan-ledger', entry: 'completion', file: '(written by the command)'}, raw: simpleEntry(ctx, t, {yes, rows: rows0, raised: followUpsOf(repo).filter(f => f.seenIn === t.name)})}];
+    mine = [...mine.filter(x => x.d.entry !== 'completion'), {d: {id: 'plan-ledger', entry: 'completion', file: '(written by the command)'}, raw: simpleEntry(ctx, t, {yes, where: yesWhere(simpleLedger), rows: rows0, raised: followUpsOf(repo).filter(f => f.seenIn === t.name)})}];
   }
   checkDiverged(repo, 'Nothing was changed.');
   const defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
@@ -318,7 +323,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null}) {
     throw refuse(m.code, 'stop', detail, 'Nothing was changed.');
   }
   if (report) {
-    const ratings = ratingLines(repo, t, tip), note = [...(simple ? ["simple work: merged on the owner's yes given at the plan; nobody is asked"] : []), ...(ratings.length ? ['ratings and any raise since the approval:', ...ratings.map(l => `- ${l}`)] : []), ...(offered.length ? [simple ? `offered follow-ups, which do not hold the merge: ${offered.map(f => f.id).join(', ')}` : `offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : [])];
+    const ratings = ratingLines(repo, t, tip), note = [...(simple ? [`simple work: merged on the owner's yes ${yesWhere(simpleLedger)}; nobody is asked`] : []), ...(ratings.length ? ['ratings and any raise since the approval:', ...ratings.map(l => `- ${l}`)] : []), ...(offered.length ? [simple ? `offered follow-ups, which do not hold the merge: ${offered.map(f => f.id).join(', ')}` : `offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : [])];
     if (m.already) return report([`merge: already on ${def}`, ...note]);
     return report([`merge: clean`, `project check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan)), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
@@ -424,7 +429,9 @@ function finish(ctx, t, info) {
   const costed = (() => { try { return planCostLine({...ctx, repo: primary}, t); } catch (e) { return `cost so far: unknown (${firstLine(e)})`; } })();
   // The calling session is renamed `done · <change>` while its folder is still there to name it from; it is not closed.
   // Only the change's planner is renamed: the session runs in the change's folder, or the planner's hand-over names it. A main session that completed simple work keeps its name.
+  // Work done in place has no planner: the session that made the edit is a main session, though it closes the work from the change's folder, and keeps its name.
   const own = (() => {
+    if (info.inPlace) return null;
     try {
       const id = ownSession(ctx.launcher, ctx.env)?.id ?? null;
       return id && isPlannerOf(repo, t, id) ? id : null;
@@ -442,9 +449,16 @@ function finish(ctx, t, info) {
   // Simple work: the report in place of an ask (the yes was given at the plan).
   if (info.said) {
     const s = info.said;
-    L.push('', '## Report', '', `Merged on the owner's yes given at the plan (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
-      'The ratings and any raise since the approval:', ...s.ratings, '', 'The requirement text applied:', ...(appliedText(info.delivered?.changes ?? []).length ? appliedText(info.delivered.changes) : ['- none: the item changes no requirement']), '',
+    L.push('', '## Report', '', `Merged on the owner's yes ${s.where ?? 'given at the plan'} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
+      `The ratings${s.where === 'to what is wanted' ? ', as its planner set them firm,' : ''} and any raise since the approval:`, ...s.ratings, '', 'The requirement text applied:', ...(appliedText(info.delivered?.changes ?? []).length ? appliedText(info.delivered.changes) : ['- none: the item changes no requirement']), '',
       'Cost:', `- ${costed}`, '', 'Follow-ups the work offered:', ...s.offered);
+  }
+  // Work done in place: the report holds the change itself, what each check showed and the cost.
+  if (info.inPlace) {
+    const p = info.inPlace;
+    L.push('', '## Report', '', `Done in place by this session on the owner's yes to what is wanted (${p.yes}); no planner and no reviewer was started.`, '', `Files changed: ${p.files.join(', ')}`, '',
+      'What the checks showed:', `- the look named at the first look: ${p.look}`, `- the kit's check of the files against the list: passed (${p.files.length} of at most 2, each in the list, no requirement)`, `- project check: ${info.check}`, '',
+      'The change:', ...p.diff, '', 'Cost:', `- ${costed}`);
   }
   L.push('', '## Now ready', '');
   try {
@@ -456,4 +470,103 @@ function finish(ctx, t, info) {
   L.push(`next: integrated for ${t.label}`);
   L.push('', ...endLines(t, primary, emptied));
   return {output: L.join('\n') + '\n', to: 'integrated', merge: info.merge};
+}
+
+// ---- the route done in place (docs/completion.md): simple work marked done in place, closed by the session that made the edit. Its refusals stand in for a
+// review: the files are checked against the project's list, the item must hold no requirement text, the look named at the first look and the project's check
+// must pass. Then the edit is recorded on the change's branch with a plan (the item, the ratings, the Path line, the files changed) and an approval of what
+// is wanted, merged with a completion entry, published as the policy says, and reported. A refusal or a failing check merges nothing and leaves the edit
+// in the change's folder, uncommitted, for a correction or for a planner.
+const OFF = (t, wt) => `put the edit back first (in ${wt}: git restore . and remove any new file), then take the mark off, which sends the work to a planner as simple work: govkit level ${t.name} in-place off`;
+const lookCommand = check => /^`([^`]+)`/.exec(String(check ?? '').trim())?.[1] ?? null;
+const ratingsOfLook = look => FACTORS.map(f => `${LABEL[f]}: ${look[f].rating}: ${look[f].reason || 'the first look'}`);
+function inPlacePlan(t, {items, look, check, files}) {
+  return [`# Plan: ${t.name}`, '', `Items: ${items.join(', ')}`, ...ratingsOfLook(look), `Path: in place: ${check}`, '', '## Done in place', '',
+    'Done by the session the owner talked to, on their yes to what is wanted; no planner, tasks or review. The files changed:', '', ...files.map(f => `- \`${f}\``), ''].join('\n');
+}
+const diffLines = (repo, a, b, files, max = 120) => {
+  const L = (git(repo, ['diff', '--no-color', a, b, '--', ...files], {soft: true}) ?? '').replace(/\n+$/, '').split('\n');
+  return (L.length > max ? [...L.slice(0, max), `… (${L.length - max} more lines: git show ${short(repo, b)})`] : L).map(l => `    ${l}`);
+};
+export const doneInPlace = (...a) => inCommand(() => doneInPlaceRun(...a));
+function doneInPlaceRun(ctx, opts, {t, stage}) {
+  const {repo, kitRoot, env} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, NOTHING = 'Nothing was changed.';
+  const dir = draftDir(repo, t, stage === 'open' ? 'open' : 'meaning'), started = stage === 'meaning' ? readStart(dir) : null, look = started?.firstLook;
+  const marked = !!started?.inPlace?.check && !!look && FACTORS.every(f => look[f]?.rating === 'low');
+  if (!marked) throw refuse('not-in-place', 'retry-safe', `${DONE_IN_PLACE} is offered only for work marked done in place whose place was made at the owner's yes, and ${t.label} ${stage === 'intent' ? `has no place yet: the owner's yes opens the change for the edit (govkit route planning ${t.name} "intent approved and planning" --owner "<their words>"), and this route closes it once the edit is made` : stage === 'open' ? 'has a plan on its branch' : 'is not marked'}; its routes are those of its card.`, NOTHING);
+  const yes = collapse(started.itemYes?.words);
+  if (!yes) throw refuse('no-yes', 'owner-action', `the start record of ${t.label} holds no owner's yes to what is wanted; the owner is to be asked.`, NOTHING);
+  const wt = changeFolder(repo, t.name), items = started.items ?? [];
+  if (!items.length) throw refuse('plan-invalid', 'stop', `${t.label} names no item.`, NOTHING);
+  if (itemsHoldText(repo, {items})) throw refuse('in-place-requirement', 'stop', `the item ${items.join(', ')} adds, changes or removes a requirement, so the work is not done in place; ${OFF(t, wt)}.`, NOTHING);
+  const base = (git(wt, ['merge-base', 'HEAD', defaultOrHead(repo)], {soft: true}) ?? '').trim() || sha(wt, 'HEAD');
+  if (sha(wt, 'HEAD') !== base) throw refuse('not-in-place', 'stop', `${branch} has commits of its own; the edit done in place is left uncommitted in ${wt}, and the route records it.`, NOTHING);
+  const cmp = inPlaceFiles(repo, {wt, base, name: t.name});
+  if (!cmp.files.length) throw refuse('no-edit', 'retry-safe', `${wt} holds no edit; make it there, then take the route again.`, NOTHING);
+  // An edit outside the two files or the list has outgrown the way: it is put back and goes to a planner. The owner is not asked to widen it.
+  if (cmp.fails.length) throw refuse('not-in-place', 'stop', `the edit is not one that is done in place: ${cmp.fails.map(f => `${f.file}: ${f.why}`).join('; ')}. The work has outgrown the way: put the edit back first (in ${wt}: git restore . and remove any new file), then take the mark off: govkit level ${t.name} in-place off. That command starts the planner, which takes the work as simple work. Do not ask the owner to widen the edit or to allow the file: tell them the work turned out larger and goes to a planner.`, NOTHING);
+  // The items as they are on the records branch.
+  const def = defaultName(repo), defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo), got = planItems(repo, items, defRef);
+  if (got.notWanted.length) throw refuse('item-not-wanted', 'stop', `${got.notWanted.join('; ')}; a change delivers only wanted items.`, NOTHING);
+  checkDiverged(repo, NOTHING);
+  const policy = policyOf(repo, defRef);
+  upToDate(repo, def, policy);
+  // The look or command named at the first look: a command in backticks at its start is run in the change's folder; any other look is this session's, made before the route.
+  const cmd = lookCommand(started.inPlace.check);
+  let lookSaid = `${started.inPlace.check}: a look by this session, which takes this route as having made it`;
+  if (cmd) {
+    readsChanged();
+    const r = spawnSync('sh', ['-c', cmd], {cwd: wt, encoding: 'utf8', timeout: 600000, killSignal: 'SIGKILL'});
+    readsChanged();
+    const outText = `${r.stdout ?? ''}${r.stderr ?? ''}`.replace(/\s+$/, '').split('\n').slice(-15).join('\n');
+    if (r.status !== 0) throw refuse('look-failed', 'blocked', `the look named at the first look, \`${cmd}\`, ${r.error?.code === 'ETIMEDOUT' ? 'did not finish in 600 s' : `ended with exit ${r.status ?? r.signal}`}${outText ? `:\n${outText}` : ''}\nNothing was merged and the edit is left in ${wt}: correct it and take the route again, or ${OFF(t, wt)}.`, NOTHING);
+    lookSaid = `\`${cmd}\` passed`;
+  }
+  if (opts.check) return {output: [`check passed: planning for ${t.label}: ${DONE_IN_PLACE} can be taken.`, `files: ${cmp.files.join(', ')}`, `look: ${lookSaid}`, `would commit on ${branch}: the edit, ${planFile(t.name)} and ${planLedger(t.name)}; then merge into ${def} after the project's check`].join('\n') + '\n', check: true};
+  // The edit, the plan and the approval of what is wanted, committed on the change's branch.
+  const plan = inPlacePlan(t, {items, look, check: started.inPlace.check, files: cmp.files}), planPath = join(wt, planFile(t.name)), ledgerPath = join(wt, planLedger(t.name));
+  const undo = () => { git(wt, ['reset', '-q', '--mixed', base], {soft: true}); rmSync(join(wt, 'plans', t.name), {recursive: true, force: true}); readsChanged(); };
+  let tip;
+  try {
+    mkdirSync(join(planPath, '..'), {recursive: true});
+    writeFileSync(planPath, plan);
+    const approval = inPlaceApproval({...ctx, repo: wt}, {t, text: plan, started, words: yes});
+    const bad = validateEntry(kitRoot, parseLedger(approval).entries[0]);
+    if (bad.length) throw refuse('draft-invalid', 'stop', `the approval entry of work done in place: ${bad[0]}.`, NOTHING);
+    writeFileSync(ledgerPath, appendEntry(`# Plan ledger: ${t.name}\n`, approval));
+    git(wt, ['add', '-A', '--', ...cmp.files, `plans/${t.name}`]);
+    git(wt, ['commit', '-q', '-F', '-'], {input: `planning: ${DONE_IN_PLACE} (${t.label})\n\nGovkit-Action: planning\nGovkit-Route: ${DONE_IN_PLACE}\nGovkit-Target: ${t.label}\nGovkit-To: completion\nGovkit-Session: ${sessionOf(env)}\n`});
+    readsChanged();
+    tip = sha(repo, `refs/heads/${branch}`);
+  } catch (e) { undo(); if (e instanceof Refusal) throw e; throw refuse('commit-failed', 'stop', `the commit on ${branch} failed: ${firstLine(e)}.`, `${NOTHING} The edit is left in ${wt}.`); }
+  let raw = newEntry(kitRoot, 'plan-ledger', 'completion', {action: 'completion', route: 'accepted', date: today(), session: sessionOf(env), base: short(repo, tip), plan: t.name, authority: yes,
+    summary: `accepted, done in place on the owner's yes to what is wanted: ${t.name}`, outcome: 'accepted'});
+  raw = section(raw, 'Scenarios', 'not applicable: done in place; the item changes no requirement.');
+  raw = section(raw, 'Waived', 'none');
+  raw = section(raw, 'Follow-ups raised', 'none');
+  raw = section(raw, 'Not accepted', 'none');
+  raw = section(raw, 'Integrated', 'Written by the command when the merge is built.');
+  raw = withoutInstructions(raw);
+  { const bad = validateEntry(kitRoot, parseLedger(raw).entries[0]); if (bad.length) { undo(); throw refuse('draft-invalid', 'stop', `the completion entry of work done in place: ${bad[0]}.`, `${NOTHING} The edit is left in ${wt}.`); } }
+  const message = `completion: accepted (${t.label})\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: ${t.label}\nGovkit-To: integrated\nGovkit-Session: ${sessionOf(env)}\n`;
+  // The project's check runs on the merge after this entry is written, and a check that fails merges nothing: so a merged entry holds its pass. The settings it is read from are the default branch's, which the edit may not change.
+  let projectSaid; try { const k = readConfig(repo, base); projectSaid = k.check ? `passed (${k.check.command.join(' ')}), run on the merge` : noCheckLine(k); } catch (e) { projectSaid = `unknown (${firstLine(e)})`; }
+  const change = ({dir: tree}) => {
+    const edits = editsRequirements(repo, base, tip);
+    if (edits.length) throw new Error(`the change's branch edits ${edits.join(', ')} directly.`);
+    const body = [`- Merged: ${short(repo, tip)} (${branch}) into ${def}`, `- Done in place: ${cmp.files.join(', ')}`, `- The look: ${lookSaid}`, `- The kit's check of the files against the list: passed`, `- The project's check: ${projectSaid}`, '- Requirements: no change', `- Items delivered: ${items.join(', ')}`].join('\n');
+    const lpath = join(tree, planLedger(t.name));
+    writeFileSync(lpath, appendEntry(readFileSync(lpath, 'utf8'), setIntegrated(raw, body)));
+    return {delivered: {changes: [], items}};
+  };
+  ctx.beforeMerge?.(); readsChanged();
+  const m = buildMerge({repo, plan: t.name, message, change, runCheck: true, say: ctx.say});
+  if (!m.ok) {
+    undo();
+    const detail = Array.isArray(m.detail) ? `the merge conflicts in ${m.detail.join(', ') || '(unknown paths)'}.` : `${String(m.detail ?? '').replace(/\s+$/, '')}`;
+    throw refuse(m.code, m.code === 'check-failed' ? 'blocked' : 'stop', detail, `Nothing was merged; the edit is left in ${wt}, uncommitted: correct it and take the route again, or ${OFF(t, wt)}.`);
+  }
+  const a = advance({repo, base: m.base, merge: m.merge});
+  if (!a.ok) { undo(); throw refuse(a.code, a.code === 'default-moved' ? 'retry-safe' : 'stop', a.detail, `Nothing was merged; the edit is left in ${wt}: take the route again.`); }
+  return finish(ctx, t, {merge: m.merge, how: a.how, check: m.check, delivered: m.delivered, policy, inPlace: {yes, files: cmp.files, look: lookSaid, diff: diffLines(repo, base, tip, cmp.files)}});
 }

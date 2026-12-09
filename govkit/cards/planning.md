@@ -2,14 +2,27 @@
 
 **Purpose:**
 Work out with the owner what is wanted (the intent: capability purposes and
-wanted items), then, for the items to be built now, have the owner approve
-the plan's meaning and write its tasks. A main session takes the request,
-has the research done, writes the intent and asks it. For work beyond simple
-the kit starts the change's planner at that yes: the main session writes
-nothing more for the change, and the planner does the rest, to the change's
-end, from the records the start prints and not from the main session's
-conversation. Simple work stays with the main session and its one ask, as
-does all work on a host that cannot start a session.
+wanted items), then plan the items to be built now. A main session takes the
+request, has the research done, writes the intent and asks it. That ask ends
+with the way the work will go, which the ratings give. There are four:
+- Work done in place (all three ratings low, and an edit that passes the
+  test in the first step): the main session makes the edit itself after the
+  yes, and one route checks it, merges it and reports.
+- Simple work (risk and openness low, reach low or middle): the kit starts a
+  planner at the yes. It writes the plan and its tasks and records them with
+  no second ask.
+- Work beyond simple with a design choice (openness middle or high): its
+  planner asks the owner on the plan, then writes the tasks, and the plan is
+  reviewed.
+- Work beyond simple with no design choice (openness low): its planner
+  writes the plan and its tasks and has them reviewed, then asks the owner
+  once, on the reviewed plan.
+
+Where a planner is started, the main session writes nothing more for the
+change, and the planner does the rest, to the change's end, from the records
+the start prints and not from the main session's conversation. On a host
+that cannot start a session the main session carries on as the planner, by
+the same steps.
 
 **Context:**
 same
@@ -25,17 +38,31 @@ planner
    says how each is rated): `govkit level <name> risk <rating> openness
    <rating> reach <rating> --why "<one line>"`. Tell the owner the line the command prints,
    which marks it as a first guess. The command also says how far research
-   goes. The ratings decide which path the work takes: do not ask the owner
-   which path to take. When they make it simple work (risk low, openness
-   low, reach low or middle), start planning again (`govkit start planning
-   <name>`): the card and the drafts then hold only what simple work is due.
+   goes. The ratings decide which way the work goes: do not ask the owner
+   which to take, and never lower a rating so that the work fits a way.
+   When the ratings make it simple work (risk low, openness low, reach low
+   or middle), start planning again (`govkit start planning <name>`): the
+   card and the drafts then hold only what simple work is due.
+   After that start, when all three ratings are low, judge whether the work
+   can be done in place. It can when all of this holds: the item will add,
+   change or remove no requirement; the whole of the work is an edit to
+   wording or to the value of a setting; it touches one or two files, each
+   on the project's list of files safe to edit in place (`in_place` in
+   `govkit.yaml`; with none set, the read-me, the settings file and the text
+   documents under `docs/`); and it changes neither that list, nor the
+   project's check, nor its publishing setting. Then mark it, before the ask
+   about what is wanted, naming the look or the command that will show the
+   edit right: `govkit level <name> in-place '<the look or command>'`, in
+   single quotes. A command is written first, in backticks, and the route
+   that closes the work runs it; any other look is one you make yourself.
+   When in doubt, do not mark it: it goes to a planner as simple work.
    The command ends with the profile the work calls for and where this
    session stands against it. That binds the session that will write the
-   plan: on a weaker profile, stop and ask the owner before anything else is
-   put to them; on a stronger one, carry on and offer the cheaper planner in
-   your next ask. A main session whose work is beyond simple, on a host that
-   can start a session, will not write the plan and does neither (Notes,
-   "The session's profile").
+   plan or make the edit in place: on a weaker profile, stop and ask the
+   owner before anything else is put to them; on a stronger one, carry on
+   and offer the cheaper planner in your next ask. A main session whose work
+   goes to a planner does neither, and a planner the kit started on its
+   profile does not ask about its model (Notes, "The session's profile").
    - Mutates: the start record
 2. observe `read-context` · Read what the command printed: the owner's
    request in their words when there is one; every capability's purpose and
@@ -43,9 +70,12 @@ planner
    on and its state; the open follow-ups; the research entries with their
    summaries (those older than their sources are flagged); the open plans;
    the project's own rules for this action; under "Profile", the profile
-   this project takes requests in on and where this session stands against
-   it, which stops nothing, and the number of files a planning session reads
-   itself before research. On re-entry also the plan as it
+   this session is measured against and where it stands, which stops
+   nothing, and the number of files a planning session reads itself before
+   research. A session that takes in a request is measured against the
+   profile the project takes requests in on; the change's planner against
+   the planner's profile its ratings give, the one the kit started it on.
+   On re-entry also the plan as it
    stands and the open findings in its ledger. Read the research entries
    the summaries show to be relevant.
 3. judge `settle-findings` · On re-entry: list the findings (`govkit finding
@@ -61,11 +91,11 @@ planner
 4. judge `understand` · Runs only when the request is unclear: ask only
    what is unclear, and go on when the owner has answered. A clear request
    goes straight on. With no request, the work is for items that exist.
-   A main session told to work on a wanted item that is beyond simple starts
-   its planner as at a yes: `govkit hand <name> --unit planning --items
+   A main session told to work on a wanted item starts its planner as at a
+   yes, for simple work too: `govkit hand <name> --unit planning --items
    <id>[,<id>]`; it tells the owner the planner's name and workspace the
-   command printed and writes nothing more for the change. Simple work, the
-   planner itself, and a session on a host that cannot start one go on at
+   command printed and writes nothing more for the change. The planner
+   itself, and a session on a host that cannot start one, go on at
    `develop-meaning`.
 5. judge `plan-research` · Write the questions that the intent and the
    meaning depend on, after the owner has said what is wanted.
@@ -119,25 +149,43 @@ planner
    answer the approval draft the start printed.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval
-12. judge `approve-intent` · Approve the intent?
-   - When: beyond
+12. judge `approve-intent` · Approve the intent? For simple work and for
+   work done in place this is the one ask the work gets.
    - Options: approve and plan now / approve and stop / revise / withdraw
    - Stop: when a purpose or an item is new or changed
    - Ask: check the drafts first: `govkit route planning <name> "intent
      approved" --check`. Show the text the check printed under "Put this to
      the owner", unchanged, and ask; show the full text only when the owner asks. "What
-     comes next" holds the recommendation, and the route taken records the
-     owner's choice. On "approve and plan now" for work beyond simple, the
-     route starts the change's planner: tell the owner the planner's name
-     and workspace the route printed, and write nothing more for that change
-     (rule 6). Where the route says it started none, do what it prints. On
-     "approve and stop" nothing is started.
-     When the intent is one small item, the plan is drafted
+     comes next" holds the recommendation, the text ends with the way the
+     work will go and when the owner is next asked or told, and the route
+     taken records the owner's choice. For simple work and for work done in
+     place the text holds the item whole, the first-look ratings and each
+     known action that needs a yes; it holds no plan and no tasks, and none
+     is written for it before this ask.
+     On "approve and plan now" the route starts the change's planner, for
+     simple work too: tell the owner the planner's name and workspace the
+     route printed, and write nothing more for that change (rule 6). Where
+     the route says it started none, do what it prints: this session then
+     plans the work, from `develop-meaning` on. On "approve and stop"
+     nothing is started; that is also how simple work is held.
+     For work marked as done in place, at the owner's yes take this one
+     route, with their words: it records the yes and opens the change for
+     the edit, `govkit route planning <name> "intent approved and planning"
+     --owner "<their words>"`. It makes the change's branch and folder and
+     starts no planner: go on at the next step. Take `intent approved` for
+     such work only when the owner says to hold it, and do not use `govkit
+     open` for a yes. A yes recorded either of those ways keeps the mark:
+     do what the command prints, which is the edit and its closing route,
+     and do not ask again.
+     Where the host can start a planner, no plan is drafted before this
+     ask. Where it cannot, one small item beyond simple whose openness is
+     middle or high may be asked together with its plan: the plan is drafted
      and its Meaning written before this stop, and one check, `plan written
      --check`, is run in place of this one. The intent and the meaning are
      then put as one decision in one ask. The owner's one answer is passed to
      `govkit open`, and the route `plan written` that follows records both
-     approvals.
+     approvals. An item whose openness is low is asked here on its own, and
+     its plan after its review.
      Also at this stop: the inputs list "Offered follow-ups to put to the
      owner", offered follow-ups that no open plan will ask about (seen in
      work that had no plan or in a plan that is no longer open, simple work
@@ -145,45 +193,108 @@ planner
      keep it (`govkit follow-up set <id> open --owner "<their words>"`) or
      drop it (`... dropped --owner "<their words>"`). When there are none,
      say nothing.
-13. judge `develop-meaning` · For the item or items to build now, each with
+13. act `edit-in-place` · Only for work marked as done in place, after the
+   owner's yes; all other work skips this step. Make the edit in the folder
+   the route named, and nowhere else, and keep to what the item says. Make
+   the look you named at the first look. Then close the work from that
+   folder: `govkit route planning <name> "done in place"`. The route checks
+   the edit against the test of the first step, runs a command the mark
+   names and the project's check, records the work, merges it and prints a
+   report that holds the change: give the owner that report. Nothing else is
+   written for it: no plan, no tasks, no further ask.
+   The work has outgrown the test when the edit needs a third file, a file
+   that is not on the list, a requirement, or a rating that is no longer
+   low, or when the route refuses the edit as not one done in place. Then
+   stop: put the edit back (`git restore .`, and remove any new file), take
+   the mark off (`govkit level <name> in-place off`), and tell the owner
+   that the work turned out larger and now goes to a planner as simple work.
+   Do not ask the owner to widen the edit, to allow the file or to change
+   the list: the test gives the way, not a yes.
+   The command starts that planner; where it says this session carries on,
+   go on at the next step. A check that fails leaves the edit in the folder:
+   correct it and take the route again, or send the work to a planner as
+   above.
+   - When: simple
+   - Mutates: the files the item names, in the change's folder
+14. judge `develop-meaning` · For the item or items to build now, each with
    its dependencies delivered, draft the plan: `govkit record new <plan name> plan
    --items <id>[,<id>]`; write its Meaning part and check it with `govkit record
-   submit <plan name> plan`. For simple work no branch or worktree exists until
-   the owner says yes; a planner writes in the change's folder, where nothing
-   is committed until that yes.
+   submit <plan name> plan`. The planner writes in the change's folder, where
+   nothing is committed until the plan is recorded.
    List the parts affected, then make the three ratings firm, each with
    its reason: reach from that list, risk from the way chosen (`govkit level
    <plan name> risk|openness|reach <rating> --why "<reason>"`). Each call
    says again which profile the work calls for; act on it as at the first
-   look. Write the
+   look. A rating says what the work is: it is not lowered to fit a way, to
+   spare an ask or to suit the session's profile. The firm ratings give the
+   way the work goes from here. When they no
+   longer give the way this card was printed for, start planning again
+   (`govkit start planning <plan name>`): the card then prints the steps of
+   their way. Write the
    section "Actions that need a yes": each action on the list that always
    needs the owner's words (rule `always`, rule 1) that the work needs, with
    what, where and why, or none.
+   For work beyond simple, a decision that is the owner's to make carries an
+   "Ask" line with the question in their words, as the plan's template says;
+   the ask on the plan opens with those decisions.
    - Ref: rules `research`, `ratings`
    - Produces: `plan` › meaning
-14. act `write-simple-tasks` · Write the tasks now, in the plan draft, as the
-   template asks: the one ask covers them. Each step names a file inside a
-   listed part. Put each approved action on the "Actions:" line of the task
-   that takes it. Write no Tests or Documentation block: a test or a document
-   the work needs is a step of a task. The work is asked once, at
-   `approve-meaning`: after the owner's yes and `govkit open`, take `plan
-   written` with their words, and write nothing more.
+15. judge `compare-with-item` · Before the plan of simple work is recorded,
+   compare it with the item the owner approved. Does every part listed stay
+   within what the item says changes, and clear of what it lists as not
+   included? Does the plan need no action that needs a yes beyond those the
+   ask showed? Do the firm ratings still fit the simple path? When all three
+   hold, no ask is due: go on. A plan that goes outside the item is put to the
+   owner before anything is built. Ratings that no longer fit mean the
+   owner's yes does not cover the plan: tell the owner, and start planning
+   again, as the step before says; nothing is built before the yes that way
+   calls for.
+   - When: simple
+   - Stop: only if the plan goes outside what the item says or the ask showed
+   - Ask: say in plain words what the plan needs that the item does not
+     say, and why. The options are to go on with the plan as written, to
+     keep to the item, or to withdraw; recommend one. On a yes to the plan
+     as written, write the tasks and check the plan as the next step says,
+     then take `plan written` with `--owner "<their words>"`, which records
+     them as the plan's approval.
+16. act `write-simple-tasks` · Write the tasks in the plan draft, as the
+   template asks. Each step names a file inside a listed part, and none goes
+   outside the item. Put each approved action on the "Actions:" line of the
+   task that takes it. Write no Tests or Documentation block: a test or a
+   document the work needs is a step of a task. Then check the plan:
+   `govkit route planning <plan name> "plan written" --check`. The check
+   cannot tell whether the plan stays inside the item; only your comparison
+   in the step `compare-with-item` can. So take `plan written` with no
+   owner's words and no ask only when both hold: that comparison found the
+   plan, with the tasks as now written, inside the item, and the check says
+   the owner's yes to what is wanted covers it. The route then records the
+   plan and its tasks under that yes, and the build is next. Where the
+   comparison found the plan outside the item, or the tasks have taken it
+   there, the check's line does not change that: put the plan to the owner as
+   the step `compare-with-item` says, and build nothing before their yes.
+   Where the check prints a text to put to the owner instead, as for an item
+   approved earlier with nothing started, show it and do what the check says.
    - When: simple
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
-15. act `write-meaning` · Write the plan-ledger approval entry, if the
+17. act `write-meaning` · Write the plan-ledger approval entry, if the
    meaning was revised. Then run `govkit route
    planning <plan name> "plan written" --check`. It exits 0, prints the text
    to put to the owner, and stores the fingerprint of what they will be shown.
-   For simple work it checks the whole plan, tasks included; for other work
-   it runs before the tasks are written, and says so.
+   It runs before the tasks are written, and says so.
+   - When: ask-first
    - Mutates: the plan-ledger approval entry
    - Produces: `plan-ledger` › approval
-16. judge `approve-meaning` · Approve the meaning?
+18. judge `approve-meaning` · Approve the meaning? The plan has a design
+   choice, so the owner is asked before its tasks are written and before its
+   review.
+   - When: ask-first
    - Options: approve and begin / approve and hold / revise / withdraw
    - Stop: always
    - Ask: show the text the check printed under "Put this to the owner",
-     unchanged, and ask; show the full text only when the owner asks. It ends
+     unchanged, and ask; show the full text only when the owner asks. It
+     opens with the decisions that are the owner's, where the plan has any,
+     and ends
      with the choice: approve and begin (recommended), approve and hold,
      revise, withdraw. On yes, open the change with the owner's words: `govkit open <plan name>
      --items <id>[,<id>] --approved "<their words>"`. It makes the branch
@@ -196,19 +307,58 @@ planner
      until the owner says go ahead (`govkit hold <plan name> go --owner
      "<their words>"`). On no,
      the drafts are deleted and nothing else exists but what the route leaves
-     a planner to answer from (Notes). Simple work has no
-     stop before this one: put each follow-up the inputs list under "Offered
-     follow-ups to put to the owner" in this same ask, with a
-     recommendation: keep it (`govkit follow-up set <id> open --owner
-     "<their words>"`) or drop it (`... dropped --owner "<their words>"`).
-     When there are none, say nothing.
-17. act `write-tasks` · In the worktree, write the plan's Tests and Documentation
+     a planner to answer from (Notes).
+19. act `write-tasks` · In the worktree, write the plan's Tests and Documentation
    sections, then the tasks, as the template asks. Put each approved action
    (the plan's section "Actions that need a yes") on the "Actions:" line of
-   the task that takes it.
-   - When: beyond
+   the task that takes it. Then take `plan written`: a fresh reviewer
+   reviews the plan.
+   - When: ask-first
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
+20. act `write-tasks-for-review` · The plan has no design choice, so no ask
+   comes before its review. In the plan draft, write the plan's Tests and
+   Documentation sections, then the tasks, as the template asks. Put each
+   action the plan names under "Actions that need a yes" on the "Actions:"
+   line of the task that takes it; the owner approves them with the plan.
+   Check the whole plan (`govkit route planning <plan name> "plan written"
+   --check`), then take `plan written` with no owner's words: it records the
+   plan and its tasks on the change's branch with no approval and starts the
+   fresh reviewer. Tell the owner in one line that the plan is being
+   reviewed and that they are asked next, on the reviewed plan. Nothing is
+   built before that yes.
+   - When: review-first
+   - Mutates: the plan's Tasks part
+   - Produces: `plan` › tasks
+21. judge `approve-reviewed-plan` · Approve the reviewed plan? This is the
+   one ask on a plan with no design choice. It comes when the plan review
+   has passed and every finding is settled. A finding on a plan the owner
+   has not approved yet needs no owner, the Meaning's too: correct the plan
+   and take `corrected`, which comes back here. When over half of the
+   Meaning was replaced the command says so, and `plan written` has a fresh
+   reviewer read the plan again.
+   - When: review-first
+   - Options: approve and begin / approve and hold / revise / withdraw
+   - Stop: always
+   - Ask: check first: `govkit route planning <plan name> "plan approved"
+     --check`. Show the text it printed under "Put this to the owner",
+     unchanged, and ask; show the full text only when the owner asks. It
+     holds the plan as it now stands, what the review found and what was
+     done about each point, and ends with the choice. On yes, take `plan
+     approved` with `--owner "<their words>"`: it records the plan's
+     approval, and the build is next. On approve and hold, take the route
+     the same way, then run `govkit hold <plan name> --owner "<their
+     words>"` before anything is built. On revise, correct the plan as for
+     a finding and check again. On no, take `withdrawn` with their words: the branch is
+     removed, with the plan and its review.
+     When openness was raised to middle or high before this ask, the plan
+     is first checked again on the two questions of an open problem, as the
+     rating command says. Each decision that is the owner's then gets its
+     "Ask" line, and the text opens with those decisions.
+     A Meaning revised after this approval comes back to this stop: write
+     the approval entry's `re-check` line and the finding that caused the
+     revision, run `plan written --check`, show its text, and take `plan
+     written` with their words.
 
 **Records:**
 - `research` › question — `plan-research` · when: a question is asked of a worker
@@ -219,15 +369,22 @@ planner
 - `governance-ledger` › approval — `write-intent` · when: a purpose or an item is new or changed
 - `plan` › meaning — `develop-meaning` · when: on plan written
 - `plan-ledger` › approval — `write-meaning` · when: on plan written
-- `plan` › tasks — `write-simple-tasks`, `write-tasks` · when: on plan written
+- `plan` › tasks — `write-simple-tasks`, `write-tasks`, `write-tasks-for-review` · when: on plan written
 
 **Routes:**
 - **plan written** → plan-review
   - Kind: next
   - Decided by:
     - `approve-meaning` → approve
+    - `compare-with-item`
     - `write-simple-tasks`
     - `write-tasks`
+    - `write-tasks-for-review`
+    - `approve-reviewed-plan`
+- **plan approved** → execute
+  - Kind: next
+  - Decided by:
+    - `approve-reviewed-plan` → approve
 - **corrected** → execute
   - Kind: next
   - Decided by:
@@ -244,11 +401,17 @@ planner
   - Kind: next
   - Decided by:
     - `approve-intent` → approve and plan now
+- **done in place** → integrated
+  - Kind: end
+  - Decided by:
+    - `edit-in-place`
 - **withdrawn** → withdrawn
   - Kind: end
   - Decided by:
     - `approve-intent` → withdraw
+    - `compare-with-item`
     - `approve-meaning` → withdraw
+    - `approve-reviewed-plan` → withdraw
 
 **Notes:**
 How the intent is worked out: it is a conversation, approved once at its
@@ -259,18 +422,32 @@ correct it. Use scenarios as the questions: "WHEN X, THEN Y: is that
 right?" Stop when another round would not change what is recorded.
 "revise" returns to the step that developed the text; it is not a route.
 The purposes, the items, their approval and the research are committed on
-the records branch; the plan and its ledger on the change's branch. The
-owner may withdraw a plan at any stop; the items stay wanted. Before the
-owner's yes to the plan nothing is committed on the change's branch, and a no
-removes everything: the route closes the change's workers, removes the branch,
+the records branch; the plan and its ledger on the change's branch. Nothing
+is committed on the change's branch until the plan is recorded: for simple
+work under the owner's yes to what is wanted, for a plan with no design
+choice with no approval, for its review, and for a plan with a design choice
+at the owner's yes to it. The owner may withdraw a plan at any stop; the
+items stay wanted. A no to a plan that holds no approval
+removes everything, a plan recorded for its review too: the route closes the change's workers, removes the branch,
 worktree and drafts, and records their words on the records branch. Where a
 planner had its own folder, the route makes it again, empty, and leaves its
 workspace, so that the planner can still answer the owner; it then runs every
 later command from the main folder, which the route names. A branch that
-holds commits is kept, and the route says how to remove it on their release. A correction that leaves the Meaning as approved goes by
-`corrected`: no owner, no new review. The command names the target. `plan
+holds an approval and commits is kept, and the route says how to remove it on their release. A correction that leaves the Meaning as approved goes by
+`corrected`: no owner, no new review. Before the owner's yes to a reviewed
+plan it takes a corrected Meaning too, and comes back to planning for the
+ask. The command names the target. `plan
 written` is for a changed Meaning and the first tasks; for simple work it
-goes to `execute`, since no plan review is due. A report that stopped at its budget or was blocked does not
+goes to `execute`, since no plan review is due. `plan approved` records the
+owner's yes to a plan that was reviewed before they were asked, and goes to
+`execute`. Such a plan is put to them by that route whatever its ratings are
+by then: simple work raised off its path after its plan was recorded, and a
+plan whose openness was raised after its review, among them; `govkit next`
+names the step. `done in place` checks, records, merges and reports work
+done in place, and no action follows it. A planner that changes its own
+item, or a purpose, puts it to the owner together with the plan: `plan
+written --check` prints the one ask, and the route with their words records
+both approvals. A report that stopped at its budget or was blocked does not
 support an intent or a meaning unless the owner has seen that it did. When
 more than half of an approved meaning is replaced, hand planning to a fresh
 context; the plan is new, and its review is a first review, by a fresh worker.
@@ -314,10 +491,16 @@ The session's profile: `govkit level` names the profile the work calls for
 (`govkit rule ratings`, "Who runs on what") after the first look and whenever a
 rating is set, and says where this session stands against it.
 - This binds the session that writes the plan: the change's planner, and
-  the main session when the work is simple or the host cannot start a
-  session. A main session whose change goes to a planner is not held to the
-  planner's profile and puts none of this to the owner: the kit starts the
-  planner on that profile, and no check refuses the main session for it.
+  the main session when it does the work in place or the host cannot start
+  a session. A main session whose change goes to a planner, simple work
+  included, is not held to the planner's profile and puts none of this to
+  the owner: the kit starts the planner on that profile, and no check
+  refuses the main session for it.
+- A planner the kit started is on the profile its work calls for, the
+  normal planner for simple work and wherever the ratings give it. Its
+  start says so under "Profile", and it puts no question about its model
+  to the owner, alone or with another ask. It stops for its profile only
+  when a rating it raises makes `govkit level` say it is weaker.
 - On a weaker profile, stop and ask the owner before anything else is put
   to them. Three choices, the first recommended: change this session's
   model, which keeps what the session has learned; hand the planning to a

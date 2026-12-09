@@ -58,10 +58,10 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 #### Scenario: One planner
 - WHEN a piece of work is planned
-- THEN the session that took in the request writes what is wanted, and one planner, started on the profile the ratings call for, writes the plan and owns the change from then on; the session that took in the request is not compared with the planner's profile; simple work has no separate planner and is planned by the session that took it in
+- THEN the session that took in the request writes what is wanted, and one planner, started on the profile the ratings call for, writes the plan and owns the change from then on; the session that took in the request is not compared with the planner's profile; simple work small enough to do in place has no planner and is done by the session that took it in
 
 #### Scenario: The planner at the item ask
-- WHEN the owner is asked to approve what is wanted for work beyond simple, on a host that can start a planner
+- WHEN the owner is asked to approve what is wanted for work that will go to a planner, on a host that can start one
 - THEN the ask names the profile the planner will be started on, the model and effort it names, and the ratings that picked it, beside the choice whether to begin planning
 
 #### Scenario: A session on a weaker profile
@@ -87,7 +87,7 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 #### Scenario: The check of the delivery
 - WHEN a delivery is checked
-- THEN the check runs on the planner's profile, whether in the planner's own context or in a fresh session; a fresh session for it is never on a weaker profile than the strong planner
+- THEN the check runs on the planner's profile, whether in the planner's own context or in a fresh session; a fresh session for it is never on a weaker profile than the strong planner; work done in place is checked by the session that did it, on the profile it is on
 
 #### Scenario: A task
 - WHEN a task is handed to a worker
@@ -101,4 +101,4 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 - WHEN the owner asks which models a change uses
 - THEN the kit names each role's profile, the model and effort it names, and the rating or the choice that picked it
 
-(plan `one-place-and-owner`)
+(plan `simple-work-approved-by-its-item`)

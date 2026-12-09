@@ -36,7 +36,7 @@ Every piece of work is rated low, middle or high on three factors, and the owner
 (plan `levels`)
 
 ### Requirement: A rating follows the facts (R2)
-The ratings are a first guess when planning begins, firm when the owner is asked, and after the owner's yes are raised by the agent and lowered only by the owner.
+The ratings are a first guess when planning begins, firm once the parts the work affects are listed, and after the owner's yes are raised by the agent and lowered only by the owner.
 
 #### Scenario: The first look
 - WHEN planning begins for a request
@@ -49,6 +49,10 @@ The ratings are a first guess when planning begins, firm when the owner is asked
 #### Scenario: At the ask
 - WHEN the owner is asked to approve a plan
 - THEN the parts the work affects have been listed, reach is rated from that list and risk from the way chosen, and the ask shows the three ratings, a line of reason for each, and what follows from them after a yes; the owner's yes covers the ratings
+
+#### Scenario: Simple work after the yes
+- WHEN the planner of simple work has listed the parts the work affects
+- THEN it sets the three ratings firm from that list and the way chosen, with a line of reason for each; ratings that still fit the simple path need no ask, and the report at the end gives them
 
 #### Scenario: A new fact
 - WHEN a fact shows after the owner's yes that a rating is too low
@@ -70,26 +74,50 @@ The ratings are a first guess when planning begins, firm when the owner is asked
 - WHEN the owner says to raise or lower a rating
 - THEN it is changed at once, the owner's words are recorded with it, and nothing already approved is approved again
 
-(plan `levels`)
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: The ratings decide which steps are done (R3)
-Which steps a piece of work goes through, how far its research goes and where the owner is asked follow from its ratings.
+Which steps a piece of work goes through, who plans and checks it, how far its research goes and where the owner is asked follow from its ratings.
 
 #### Scenario: Simple work
 - WHEN risk and openness are rated low and reach is rated low or middle
-- THEN the work takes the simple path: one ask that holds what is wanted and the tasks, no review of the plan, a check of the delivery, and a report at the end
+- THEN the work takes the simple path: one ask, about what is wanted; at the owner's yes a planner lists the parts affected and writes the tasks, which are not put to the owner and are not reviewed; the planner checks the delivery, and the work is merged and reported with no further stop unless it is blocked
+
+#### Scenario: Simple work small enough to do in place
+- WHEN simple work is rated low on all three, changes only wording in a document or the value of a setting, in one or two files of the kinds the project lists as safe to edit in place, changes no requirement and no code, and one look or one command shows that it is right
+- THEN after the owner's yes the session that took the request makes the edit itself, with no planner, no tasks and no worker, checks it, merges it and reports
+
+#### Scenario: Work in place turns out larger
+- WHEN work being done in place needs a third file, a file outside the project's list, a change to code or to a requirement, or more than one look or one command to show it right
+- THEN the session stops before it goes further, the work goes to a planner as simple work or by the path its ratings then give, and the owner is told
+
+#### Scenario: The kit checks what was done in place
+- WHEN work done in place is to be merged
+- THEN the kit compares the change with the test, reading the project's list as it stood before the change, and refuses to merge as done in place a change that touches a requirement, a file outside that list or more than two files, or that changes the list itself, the project's check or its publishing setting
+
+#### Scenario: A plan of simple work outside its item
+- WHEN the plan of simple work would do something its item does not say, or something the item lists as not included
+- THEN nothing is built, and the plan is put to the owner for approval
 
 #### Scenario: Other work
 - WHEN any rating is higher than the simple path allows
 - THEN the owner approves what is wanted and its plan, a fresh reviewer reviews the plan before any task is carried out, and the owner accepts the change at the end
 
-#### Scenario: An item on either path
-- WHEN a piece of work is planned, on either path
+#### Scenario: A plan with a design choice
+- WHEN work is beyond the simple path and its openness is rated middle or high
+- THEN the owner is asked to approve the plan before its review, the tasks are written and the plan reviewed after the yes, and the owner is not asked again before acceptance unless the review changes what they approved
+
+#### Scenario: A plan with no design choice
+- WHEN work is beyond the simple path and its openness is rated low
+- THEN the tasks are written and a fresh reviewer reviews the plan first, its findings are settled, and the owner is then asked once to approve the reviewed plan
+
+#### Scenario: An item on every path
+- WHEN a piece of work is planned, on any path
 - THEN it has a wanted item, and the path follows the ratings alone
 
 #### Scenario: Nothing is built before a yes
-- WHEN work is on either path
-- THEN nothing is built before the owner's yes to what is wanted and to how it will be built
+- WHEN work is on any path
+- THEN nothing is built before the owner's yes: on the simple path the yes to what is wanted, beyond it the yes to the plan
 
 #### Scenario: Research beyond the repository
 - WHEN research is planned
@@ -97,16 +125,20 @@ Which steps a piece of work goes through, how far its research goes and where th
 
 #### Scenario: A rating rises on the simple path
 - WHEN a rating rises so that the work no longer fits the simple path
-- THEN the work leaves it: the plan is reviewed before anything more is built, and the owner is told
+- THEN the work leaves it and takes the path its ratings now give: nothing more is built until its plan is reviewed and the owner has approved it
 
-(plan `levels`)
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: Every path leaves the same trace (R4)
-On either path the records hold the owner's words, the ratings, the parts affected, the tasks, the evidence, the check of the delivery and the cost, and nothing the ratings do not call for.
+On every path the records hold the owner's words, the ratings, the parts affected, the tasks, the evidence, the check of the delivery and the cost, and nothing the ratings do not call for; work done in place has no tasks, and its record holds the change made instead.
 
 #### Scenario: The record of simple work
 - WHEN work is done on the simple path
 - THEN its item says what is wanted, with the exact text of any requirement it adds, changes or removes and why this is the least that does it, and its plan lists the parts affected and the tasks; with the evidence, the check and the cost that is its whole record
+
+#### Scenario: The record of work done in place
+- WHEN simple work is done in place
+- THEN its item says what is wanted and why this is the least that does it, and its record holds the owner's words, the ratings, the files changed, what the look or the command and the project's check showed, and the cost; no tasks are written for it, and that is its whole record
 
 #### Scenario: A step that is not due
 - WHEN the ratings do not call for a step, such as research beyond the repository, a comparison of alternatives or a review of the plan
@@ -118,6 +150,6 @@ On either path the records hold the owner's words, the ratings, the parts affect
 
 #### Scenario: A worker on the simple path
 - WHEN a task of simple work is handed to a worker
-- THEN the worker is started through the kit, as on the other path: the owner can see its session, named by its role, and its cost is measured
+- THEN the worker is started through the kit, as for any other work: the owner can see its session, named by its role, and its cost is measured
 
-(plan `levels`)
+(plan `simple-work-approved-by-its-item`)

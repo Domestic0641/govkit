@@ -3,7 +3,8 @@
 **Purpose:**
 Check the whole plan before anything is built: the capabilities the change
 touches and their requirements, the purposes, the wanted items, the research,
-the meaning and the tasks, read together.
+the meaning and the tasks, read together. The review is the same whether the
+owner has approved the plan or is asked after it.
 
 **Context:**
 same
@@ -15,10 +16,10 @@ planner
 by independent-review
 
 **Procedure:**
-1. observe `read-plan` · Read the inputs the command printed. The command says whether the Meaning is unchanged since its approval.
+1. observe `read-plan` · Read the inputs the command printed. The reviewer is told whether the owner has approved the plan yet. A plan with no design choice is reviewed before the owner is asked: the reviewer's packet then says "Not yet approved" under "Approval", and nothing in the plan is read as approved. For an approved plan the command says whether the Meaning is unchanged since its approval. Do every step that is due either way, and judge each by the same criteria.
    - Ref: rules `findings`
    - Produces: `plan-ledger` › plan-review
-   - Blocked if: an input is missing, or the Meaning has changed since its approval, unless the packet gives the reason it was written with `--unchanged`; then judge that reason
+   - Blocked if: an input is missing, or the Meaning of an approved plan has changed since its approval, unless the packet gives the reason it was written with `--unchanged`; then judge that reason
 2. review `check-tasks` · Check the tasks against the meaning, and that Parts affected lists every part the work touches.
    - Ask: do the tasks carry the whole meaning and nothing more
    - Of: `read-plan`
@@ -75,7 +76,7 @@ by independent-review
     - `level-right`
 
 **Notes:**
-Run `govkit record new <plan> plan-review`. It makes one section for each question that is due, each with its criteria; answer each, then `govkit record submit <plan>`. The first review of a plan is made by a worker handed the inputs of `read-plan`, the steps to do and the ratings; it gets the same record. The route that recorded the plan (`plan written`) starts that reviewer, so no hand-over command is run; only where the route says that it could not start one is the command it names run (`govkit hand <name> --unit plan-review`). When the review is back, judge it by its entry and take the route it supports. A plan with a Review line is reviewed at its level (`--level <the plan's level>`): a check here, a review or a challenge by a worker. Notes alone allow `passed`. When the owner asks for an independent review of a purpose or of wanted items, before any plan exists, the `challenge-research`, `review-risks` and `review-meaning` questions are answered on that text and the entry is written to the capability ledger.
+Run `govkit record new <plan> plan-review`. It makes one section for each question that is due, each with its criteria; answer each, then `govkit record submit <plan>`. The first review of a plan is made by a worker handed the inputs of `read-plan`, the steps to do and the ratings; it gets the same record. The route that recorded the plan (`plan written`) starts that reviewer, so no hand-over command is run; only where the route says that it could not start one is the command it names run (`govkit hand <name> --unit plan-review`). When the review is back, judge it by its entry and take the route it supports. For a plan the owner has not approved yet, `passed` goes to `planning`: the planner puts the reviewed plan to the owner, with what this review found, and nothing is built before their yes. A plan with a Review line is reviewed at its level (`--level <the plan's level>`): a check here, a review or a challenge by a worker. Notes alone allow `passed`. When the owner asks for an independent review of a purpose or of wanted items, before any plan exists, the `challenge-research`, `review-risks` and `review-meaning` questions are answered on that text and the entry is written to the capability ledger.
 
 A worker that is out: after a hand-over, made by your command or by a
 route, this session ends its turn and does not wait on the worker with a

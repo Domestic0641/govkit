@@ -130,17 +130,17 @@ A capability is proposed as new only when the items' requirements fit no existin
 (plan `owner-facing-approvals`)
 
 ### Requirement: A plan is only a draft until the owner approves it (R8)
-A plan is drafted without committing anything, so a no costs nothing to undo.
+Until the owner's yes that the work's path calls for, nothing of a plan is built or merged, so a no costs nothing to undo.
 
 #### Scenario: A plan is being drafted
-- WHEN a plan is being drafted and the owner has not yet approved it
-- THEN nothing is committed and no branch exists
+- WHEN a plan is being drafted and the owner has not yet given the yes its path calls for: for simple work the yes to what is wanted, beyond it the yes to the plan
+- THEN nothing is built and nothing is merged; what exists is the plan's draft and, where the kit has made the change's place, its branch, which holds nothing but what the plan's path has committed for its review
 
 #### Scenario: The owner says no
 - WHEN the owner does not approve the plan
-- THEN only drafts are deleted
+- THEN the drafts are deleted, and the change's branch with them where one was made
 
-(plan `direct-20261205`)
+(plan `simple-work-approved-by-its-item`)
 
 ### Requirement: The meaning is measured by what the owner will observe (R9)
 The meaning says, for each scenario, what the owner will see or be able to do, not which test runs.

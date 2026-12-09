@@ -206,8 +206,12 @@ The session that takes in a request owns it until the owner directs work on a ch
 - THEN the planner for it is started at once, as at a yes to what is wanted
 
 #### Scenario: Simple work
-- WHEN the ratings put the work on the simple path, the smallest edits included
-- THEN no planner is started: the session that took in the request plans it, asks the owner once for the item and its plan together, and owns it to its end, as today
+- WHEN the ratings put the work on the simple path
+- THEN its planner is started at the owner's yes to what is wanted, as for other work, and owns it to its end
+
+#### Scenario: Work done in place
+- WHEN simple work is small enough to do in place
+- THEN no planner is started: the session that took in the request does it and owns it to its end
 
 #### Scenario: The session that handed the change on
 - WHEN the session that took in the request tries to write for a change whose planner it handed it to
@@ -217,4 +221,4 @@ The session that takes in a request owns it until the owner directs work on a ch
 - WHEN the host cannot start a session
 - THEN the session that took in the request carries on as the planner, as today
 
-(plan `one-place-and-owner`)
+(plan `simple-work-approved-by-its-item`)

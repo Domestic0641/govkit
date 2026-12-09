@@ -3,7 +3,7 @@
 // This file: the merge route, its refusals, the default branch moving, the publication policy and a bare origin.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync, readdirSync, cpSync} from 'node:fs';
+import {writeFileSync, existsSync, readdirSync, cpSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
@@ -12,12 +12,13 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route} from './fixtures.mjs';
-import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, passPlanReview, execute, passDeliveryReview} from './flow.mjs';
+import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route, itemBody} from './fixtures.mjs';
+import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, planSimple, passPlanReview, execute, passDeliveryReview} from './flow.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {PLAN} from './fixtures.mjs';
+import {fake} from './hand-shared.mjs';
 import {commitOnMain, reviewed, state, throwsWith, hv, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
@@ -329,6 +330,26 @@ test('simple work: the route merges on the yes recorded at the plan, asks nothin
   assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
 }));
 
+test('simple work by the yes to its item: the merge reads that yes and says so in its entry and report, with the firm ratings; no yes recorded is refused', () => inRepo(repo => {
+  const {wt} = planSimple(repo, {plan: SIMPLE()});
+  execute(wt); passDeliveryReview(wt);
+  const out = merge(wt).output;
+  assert.match(out, /^merged: [0-9a-f]+ into main/);
+  const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+  assert.equal(hv(c, 'authority'), 'yes, plan it now'); assert.match(hv(c, 'summary'), /^accepted on the owner's yes to what is wanted: p1$/);
+  const rep = reportOf(out);
+  assert.match(rep, /Merged on the owner's yes to what is wanted \(yes, plan it now\); nobody was asked again\./);
+  assert.match(rep, /The ratings, as its planner set them firm, and any raise since the approval:\n- Risk: low: REASON-OF-RISK/);
+  inRepo(r2 => {
+    const w2 = planSimple(r2, {plan: SIMPLE()}).wt, f = join(w2, 'plans/p1/ledger.md');
+    execute(w2); passDeliveryReview(w2);
+    writeFileSync(f, read(f).replace(/^authority: yes, plan it now$/m, 'authority: '));
+    git(w2, 'commit', '-qa', '--amend', '--no-edit');   // the last route's commit, its trailers kept
+    start(ctx(w2), {action: 'completion', name: 'p1'});
+    refused('no-yes', () => route(ctx(w2), {action: 'completion', name: 'p1', route: 'accepted'}), 'owner-action');
+  });
+}));
+
 for (const [label, summary] of [['the summary starts with it', 'task 1: Add search'], ['the summary does not', 'Add search']]) {
   test(`simple work: the route merges and the report's line for a task holds the task's number once (${label})`, () => inRepo(repo => {
     seed(repo); approveIntent(repo, {items: {alpha: {}}});
@@ -415,4 +436,118 @@ test('work beyond the simple path still asks: the owner\'s words are needed, and
   assert.doesNotMatch(out, /merged on the owner's yes given at the plan/);
   assert.match(finish(wt).output, /^merged: /);
   assert.doesNotMatch(finish(repo).output, /## Report/);
+}));
+
+// ---- work done in place: the yes makes its branch and folder with no planner; the route done in place checks the edit, records it, merges and reports
+const IN_PLACE_YES = 'yes, edit it';
+// Work marked done in place (its item holds no requirement text) taken to the owner's yes; `seedItems`: other items on the records branch. Returns the folder and the yes's output.
+function inPlaceYes(repo, {check = 'the read-me reads right', seedItems = {}} = {}) {
+  seed(repo, {items: seedItems}); const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
+  setLevel(c, {name: 'p1', words: ['in-place', check]});
+  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: IN_PLACE_YES}).output;
+  return {wt: join(repo, '.govkit', 'worktrees', 'p1'), out};
+}
+const closeInPlace = (wt, extra = {}) => route({...ctx(wt), ...extra}, {action: 'planning', name: 'p1', route: 'done in place'});
+const ownCommits = repo => Number(git(repo, 'rev-list', '--count', 'main..change/p1').trim());
+
+test('done in place: the yes makes the branch and folder with no planner and names the route; the route records the edit, merges it and reports the change', () => inRepo(repo => {
+  const {wt, out: yes} = inPlaceYes(repo, {check: '`grep -q EDITED README.md`'});
+  assert.match(yes, /made: change\/p1 \(nothing committed on it until the route done in place records the edit/);
+  assert.match(yes, /No planner is started: the work is done in place, by this session\. Make the edit in [^\n]+; then close it: cd [^\n]+ && govkit route planning p1 "done in place"/);
+  assert.ok(!/^planner: |^Then: govkit draft p1 plan/m.test(yes), yes);
+  assert.equal(ownCommits(repo), 0);
+  writeFileSync(join(wt, 'README.md'), 'hello\nEDITED\n');
+  const out = closeInPlace(wt).output;
+  assert.match(out, /^merged: [0-9a-f]+ into main/);
+  assert.equal(git(repo, 'show', 'main:README.md'), 'hello\nEDITED\n');
+  const plan = git(repo, 'show', 'main:plans/p1/plan.md');
+  assert.match(plan, /^Items: alpha\nRisk: low: .*\nOpenness: low: .*\nReach: low: .*\nPath: in place: `grep -q EDITED README\.md`\n/m);
+  assert.match(plan, /- `README\.md`/);
+  const es = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries;
+  assert.deepEqual(es.map(e => hv(e, 'kind')), ['approval', 'completion']);
+  assert.deepEqual([hv(es[0], 'approved'), hv(es[0], 'authority'), hv(es[0], 'route')], ['what is wanted', IN_PLACE_YES, 'done in place']);
+  assert.match(hv(es[1], 'summary'), /^accepted, done in place/);
+  assert.match(es[1].body, /## Integrated\n- Merged: [0-9a-f]+ \(change\/p1\) into main\n- Done in place: README\.md\n- The look: `grep -q EDITED README\.md` passed\n- The kit's check of the files against the list: passed\n- The project's check: no check named\n/);
+  const rep = reportOf(out);
+  assert.match(rep, /Done in place by this session on the owner's yes to what is wanted \(yes, edit it\); no planner and no reviewer was started\./);
+  assert.match(rep, /Files changed: README\.md/);
+  assert.match(rep, /\n {4}\+EDITED\n/, 'the change itself');
+  assert.match(rep, /- project check: no check named\n/);
+  assert.match(rep, /Cost:\n- cost so far: /);
+  assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '');
+  assert.match(itemsView(ctx(repo), {all: true}).output, /- alpha: .* — delivered/);
+}));
+
+test('done in place refuses a requirement file, a file outside the list, a third file, a change to the list, the check or the publishing setting, and a list widened on the branch; nothing is merged and the way off is named', () => {
+  const cases = [
+    ['a requirement file', {'capabilities/notes.md': 'changed\n'}, /capabilities\/notes\.md: it is under the requirements folder/],
+    ['a file outside the list', {'search.js': 'x\n'}, /search\.js: it is not in the project's list of files safe to edit in place \(README\.md, govkit\.yaml, docs\/\*\*\/\*\.md, docs\/\*\*\/\*\.txt; the kit's default\)/],
+    ['a third file', {'README.md': 'a\n', 'docs/a.md': 'a\n', 'docs/b.md': 'b\n'}, /the edit touches 3 files, and work done in place touches at most 2/],
+    ['the list', {'govkit.yaml': 'in_place:\n  - "**"\n'}, /govkit\.yaml: it changes the list of files safe to edit in place/],
+    ['the check', {'govkit.yaml': 'check:\n  none: no tests here\n'}, /govkit\.yaml: it changes the project's check/],
+    ['the publishing setting', {'govkit.yaml': 'publication: always\n'}, /govkit\.yaml: it changes the publishing setting/],
+    ['a list widened on the branch', {'govkit.yaml': 'in_place:\n  - "**"\n', 'search.js': 'x\n'}, /search\.js: it is not in the project's list[\s\S]*govkit\.yaml: it changes the list/],
+  ];
+  for (const [label, files, why] of cases) inRepo(repo => {
+    const {wt} = inPlaceYes(repo), main = tipOf(repo, 'main');
+    for (const [p, text] of Object.entries(files)) { mkdirSync(join(wt, p, '..'), {recursive: true}); writeFileSync(join(wt, p), text); }
+    assert.throws(() => closeInPlace(wt), e => /^not-in-place \(stop/.test(e.message) && why.test(e.message) && /govkit level p1 in-place off/.test(e.message) && /put the edit back first/i.test(e.message), label);
+    assert.equal(tipOf(repo, 'main'), main, label); assert.equal(ownCommits(repo), 0, label);
+  });
+});
+
+test('done in place refuses an item that holds requirement text, and work not marked done in place', () => {
+  inRepo(repo => {
+    const {wt} = inPlaceYes(repo, {seedItems: {beta: {add: 'Notes have tags'}}});
+    const f = join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), st = JSON.parse(read(f));
+    writeFileSync(f, JSON.stringify({...st, items: ['alpha', 'beta']}));
+    writeFileSync(join(wt, 'README.md'), 'hello\nEDITED\n');
+    assert.throws(() => closeInPlace(wt), e => /^in-place-requirement \(stop/.test(e.message) && /in-place off/.test(e.message));
+    assert.equal(ownCommits(repo), 0);
+  });
+  inRepo(repo => {
+    const {wt} = planSimple(repo, {plan: SIMPLE()});
+    refused('not-in-place', () => closeInPlace(wt), 'retry-safe');
+  });
+});
+
+test('done in place: a failing check, the look or the project\'s, merges nothing and leaves the edit uncommitted on the branch for a correction', () => {
+  inRepo(repo => {
+    const {wt} = inPlaceYes(repo, {check: '`grep -q EDITED README.md`'}), main = tipOf(repo, 'main');
+    writeFileSync(join(wt, 'README.md'), 'hello\nnot yet\n');
+    assert.throws(() => closeInPlace(wt), e => /^look-failed \(blocked/.test(e.message) && /Nothing was merged and the edit is left in/.test(e.message));
+    assert.deepEqual([tipOf(repo, 'main'), ownCommits(repo), read(join(wt, 'README.md'))], [main, 0, 'hello\nnot yet\n']);
+  });
+  inRepo(repo => {
+    commitOnMain(repo, {'govkit.yaml': 'check:\n  command: ["node", "-e", "process.exit(1)"]\n'});
+    const {wt} = inPlaceYes(repo), main = tipOf(repo, 'main');
+    writeFileSync(join(wt, 'README.md'), 'hello\nEDITED\n');
+    assert.throws(() => closeInPlace(wt), e => /^check-failed \(blocked/.test(e.message) && /the edit is left in [^\n]*, uncommitted/.test(e.message));
+    assert.deepEqual([tipOf(repo, 'main'), ownCommits(repo), read(join(wt, 'README.md'))], [main, 0, 'hello\nEDITED\n']);
+    assert.ok(!existsSync(join(wt, 'plans', 'p1')), 'the plan the route wrote is taken back');
+  });
+});
+
+test('done in place: the mark taken off after the yes sends the work on as simple work, with its planner started (here, a host that cannot start one: this session plans it)', () => inRepo(repo => {
+  const {wt} = inPlaceYes(repo);
+  const out = setLevel(ctx(wt), {name: 'p1', words: ['in-place', 'off']}).output;
+  assert.match(out, /taken off plan p1: the work now goes to a planner/);
+  assert.match(out, /\nplanner: not started \([^)]*\); this session carries on as the planner of simple work: cd [^\n]+, then govkit start planning p1\n/);
+  refused('not-in-place', () => closeInPlace(wt), 'retry-safe');
+}));
+
+test('done in place: the session that closes it keeps its name, though it runs the route in the change\'s folder', () => inRepo(repo => {
+  const {wt} = inPlaceYes(repo);
+  writeFileSync(join(wt, 'README.md'), 'hello\nEDITED\n');
+  const {l, calls} = fake({'agent update': {out: {}}, inspect: {out: {Name: 'main · readme'}}});
+  const was = process.cwd();
+  process.chdir(wt);   // the session closes the work from the change's folder, as the yes tells it to
+  let out;
+  try { out = closeInPlace(wt, {launcher: l, env: {PASEO_AGENT_ID: 'me1'}}).output; } finally { process.chdir(was); }
+  assert.match(out, /^merged: [0-9a-f]+ into main/);
+  assert.ok(!/^session: renamed/m.test(out), out);
+  assert.deepEqual(calls().filter(x => x[0] === 'agent' && x[1] === 'update'), []);
 }));
