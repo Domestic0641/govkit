@@ -1216,3 +1216,178 @@ none
 ## Findings
 - [accepted] the test file `tests/govkit/deliver.test.mjs` is changed and took 60.8 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check (`task7-run.log`, `task7-times.json`) · touches: delivery · why: the owner said A: allow deliver.test.mjs at 60.8 s in the run; the change only flipped three assertions, and it took 52 s alone before
 - [note] The run used Node v22.23.3; the reporter's Node 20.11 compatibility (CI pin) is not checked by this task · evidence: `.github/workflows/check.yml`; `govkit/examples/test-times.mjs` header
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 1ac225c8e
+summary: task 1: already built and met; the 11 tests pass; no change made
+task: 1
+outcome: done
+worker: tasks-20261209140224 · claude-bridge/claude-sonnet-5-5
+
+## Done
+govkit/bin/lib/test-times.mjs and tests/govkit/test-times.test.mjs, already built in the earlier rounds (ledger entry 9), were read against task lines 1.1 to 1.4 and found to meet them; no edit was needed. The packet named no finding lines to correct, so the task was checked, not changed.
+
+## Proof observed
+`node --test tests/govkit/test-times.test.mjs` (run together with the proofs of tasks 2 to 5): 11 tests, all pass. passed. One combined run of all six test files: 51 tests, 51 pass, 0 fail, about 16 s.
+
+## Differs from the task
+no (the differences already recorded in the earlier entry for this task stand)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 1ac225c8e
+summary: task 2: already built and met; the proof passes; no change made
+task: 2
+outcome: done
+worker: tasks-20261209140224 · claude-bridge/claude-sonnet-5-5
+
+## Done
+govkit/examples (reporter, fake clock, small.example.mjs), the install manifest, the three settings in config.mjs, govkit.yaml, examples.test.mjs and the cases in release and integrate tests, already built (entry 10), were read against 2.1 to 2.7; no edit was needed. The packet named no finding lines to correct, so the task was checked, not changed.
+
+## Proof observed
+`node --test tests/govkit/examples.test.mjs tests/govkit/release.test.mjs tests/govkit/integrate.test.mjs` (run together with the other proofs): pass. passed. One combined run of all six test files: 51 tests, 51 pass, 0 fail, about 16 s.
+
+## Differs from the task
+no (the differences already recorded in the earlier entry for this task stand)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 1ac225c8e
+summary: task 3: already built and met; the 9 delivery-time tests pass; no change made
+task: 3
+outcome: done
+worker: tasks-20261209140224 · claude-bridge/claude-sonnet-5-5
+
+## Done
+deliver.mjs and tests/govkit/deliver-times.test.mjs, already built (entry 11, plus the simple-work case added by the planner), were read against 3.1 to 3.4; no edit was needed. The packet named no finding lines to correct, so the task was checked, not changed.
+
+## Proof observed
+`node --test tests/govkit/deliver-times.test.mjs`: 9 tests, all pass. passed. One combined run of all six test files: 51 tests, 51 pass, 0 fail, about 16 s.
+
+## Differs from the task
+no (the differences already recorded in the earlier entry for this task stand)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 1ac225c8e
+summary: task 4: already built and met; the same 9 tests pass; no change made
+task: 4
+outcome: done
+worker: tasks-20261209140224 · claude-bridge/claude-sonnet-5-5
+
+## Done
+The route code in action.mjs and the route cases in deliver-times.test.mjs, already built (entry 12 and the planner's added case), were read against 4.1 to 4.4; no edit was needed. The packet named no finding lines to correct, so the task was checked, not changed.
+
+## Proof observed
+`node --test tests/govkit/deliver-times.test.mjs`: 9 tests, all pass. passed. One combined run of all six test files: 51 tests, 51 pass, 0 fail, about 16 s.
+
+## Differs from the task
+no (the differences already recorded in the earlier entry for this task stand)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: small-tests-by-default
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 1ac225c8e
+summary: task 5: already built and met; the 3 tests pass; no change made
+task: 5
+outcome: done
+worker: tasks-20261209140224 · claude-bridge/claude-sonnet-5-5
+
+## Done
+complete.mjs (testsLines) and tests/govkit/complete-times.test.mjs, already built (entry 13), were read against 5.1 to 5.3; no edit was needed. The packet named no finding lines to correct, so the task was checked, not changed.
+
+## Proof observed
+`node --test tests/govkit/complete-times.test.mjs`: 3 tests, all pass. passed. One combined run of all six test files: 51 tests, 51 pass, 0 fail, about 16 s.
+
+## Differs from the task
+no (the differences already recorded in the earlier entry for this task stand)
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] the accepted-files line and the move-up line in the owner's texts are still not covered by a test in complete-times.test.mjs (as in entry 13); the task's one case is met · evidence: tests/govkit/complete-times.test.mjs
