@@ -4,26 +4,6 @@ One file per change, on the change's branch: `plans/<plan>/plan.md`. Its
 approvals, reviews, evidence and completion are in the plan ledger beside
 it; earlier versions are in the history.
 
-Which sections are due follows the way the work goes (rule `ratings`):
-
-- **Work done in place** has no plan to write. The route that closes it
-  writes one: the item, the ratings, the path line and the files changed.
-- **Simple work** holds the Items and rating lines, Parts affected, Actions
-  that need a yes, and the tasks. Its planner writes them after the owner's
-  yes to what is wanted, and they are recorded with no second ask.
-- **Work beyond simple**, with a design choice or with none, holds every
-  section. A section that carries `> When: beyond` is due only for this work;
-  for simple work it is not drafted, asked for or required.
-
-The Meaning is everything from the Items line down to the end of Research
-relied on. For work beyond simple it is the part the owner approves: they
-approve the Executive summary, and the rest of the Meaning is what it rests
-on. With a design choice (openness middle or high) they approve it before
-the tasks are written and the plan is reviewed. With none (openness low) the
-tasks are written and the plan is reviewed first, and they approve the
-reviewed plan. The plan of simple work is put to the owner only when it goes
-outside its item.
-
 ## Entry kind: meaning
 
 ```
@@ -85,6 +65,17 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 | Part | Where | What changes |
 |---|---|---|
 | <part> | <place> | <what changes> |
+
+## Kit text proof
+> When: kit-text
+> One row for each sentence of kit text the tasks add or remove; a changed sentence is a remove row and an add row.
+> Sentence: its exact text, with `\|` for a pipe; a long removal may be its first words … its last words.
+> Place: where the principles of `capabilities/kit-text.md` put it. Why: why no command or record can hold it, or why it goes.
+> Or "not applicable: no kit text changes".
+
+| File | Change | Sentence | Place | Why |
+|---|---|---|---|---|
+| <file> | <add or remove> | <the sentence> | <where it goes> | <why> |
 
 ## Simpler alternatives considered
 > When: beyond

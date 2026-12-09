@@ -473,6 +473,20 @@ export function planPart(text, heading) {
 }
 // The table of "How each scenario is shown": `head` its header and separator lines, `rows` {item, requirement, scenario, text, confirmedBy, raw} for each
 // row of five cells (the scenario is a number or a name; a plan from before the fifth column has four, and an empty confirmedBy), `bad` the rows with another number of cells.
+// The Kit text proof: a table of File, Change (add or remove), Sentence, Place, Why; or "not applicable: <why>". `rows` hold each row's cells (a file in backticks is read
+// without them, `\|` stays in the sentence), `bad` the rows with another number of cells.
+function parseKitProof(text) {
+  const t = String(text ?? '').trim(), rows = [], bad = [];
+  for (const l of t.split('\n')) {
+    const raw = l.trim();
+    if (!raw.startsWith('|')) continue;
+    const cells = raw.replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/).map(c => c.trim());
+    if (cells.every(c => /^:?-+:?$/.test(c)) || /^file$/i.test(cells[0])) continue;
+    if (cells.length !== 5) bad.push(raw);
+    else rows.push({file: cells[0].replace(/^`+|`+$/g, '').trim(), change: cells[1].toLowerCase(), sentence: cells[2], place: cells[3], why: cells[4], raw});
+  }
+  return {present: Boolean(t), notApplicable: /^["“‘']?not applicable\b/i.test(t), rows, bad};
+}
 function parseShown(text) {
   const head = [], rows = [], bad = [];
   for (const l of String(text ?? '').split('\n')) {
@@ -600,7 +614,7 @@ function parseRatings(head) {
 }
 // `in-place`: simple work done in place; `ask-first`: work beyond simple whose owner is asked before the plan review (openness middle or high, or no ratings);
 // `review-first`: work beyond simple with openness low, whose plan is reviewed before the owner is asked.
-export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text', 'in-place', 'ask-first', 'review-first'];
+export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text', 'kit-text', 'in-place', 'ask-first', 'review-first'];
 // The four ways a piece of work goes, from its ratings and its mark: the first two are the simple path, the last two beyond it.
 export const WAYS = ['in-place', 'simple', 'ask-first', 'review-first'];
 // Whether a step or a template section with this `When:` condition is due: it has none, the plan has no ratings (holds is null), or the condition holds.
@@ -610,9 +624,9 @@ export const conditionOk = when => String(when ?? '').split(/\s+or\s+/).every(w 
 const LOWER = (a, b) => RATINGS[Math.min(RATINGS.indexOf(a), RATINGS.indexOf(b))];
 // What follows from the ratings: the one place that says which steps are done. Takes a parsed plan, or {risk, openness, reach, path, level, requirementText}
 // (each rating a word or {rating}; path `'simple'`, true or {simple}, or `'in place'` or {inPlace}; inPlace: the mark of work done in place; level the old review level;
-// requirementText: whether the item holds requirement text).
+// requirementText: whether the item holds requirement text; kitText: whether the project keeps a size list for its kit text, which the caller reads from the repository).
 // Returns {rated, path: 'simple' | 'beyond', way: one of WAYS, inPlace, askFirst, planReview: {due, level: 'review' | 'challenge' | null}, research: 'repository' | 'practice' | 'alternatives' | 'as-today',
-// freshDelivery, afterYes, holds: {simple, beyond, open, 'requirement-text', 'in-place', 'ask-first', 'review-first'}}. A rating that is missing or not low, middle or high is read as high,
+// freshDelivery, afterYes, holds: {simple, beyond, open, 'requirement-text', 'kit-text', 'in-place', 'ask-first', 'review-first'}}. A rating that is missing or not low, middle or high is read as high,
 // so no review is dropped by mistake. Work is done in place only when it is marked, all three ratings are low and its item holds no requirement text; askFirst is null on the simple path.
 // A plan with a Review line and no ratings gives what its level means today: never the simple path, a review at its level (review when it sets none), the owner asked first.
 export function follows(input) {
@@ -620,11 +634,11 @@ export function follows(input) {
   const word = v => String(typeof v === 'object' && v !== null ? v.rating : v ?? '').toLowerCase(), rate = f => RATINGS.includes(word(src[f])) ? word(src[f]) : 'high';
   const pathLine = src.path, said = pathLine === true || (typeof pathLine === 'string' ? /^simple\b/i.test(pathLine) : Boolean(pathLine?.simple));
   const marked = Boolean(src.inPlace ?? x.inPlace) || (typeof pathLine === 'string' ? /^in[ \t-]+place\b/i.test(pathLine) : Boolean(pathLine?.inPlace));
-  const requirementText = Boolean(x.requirementText), hasRatings = isPlan ? Boolean(src.present) : FACTORS.some(f => src[f] !== undefined && src[f] !== '' && src[f] !== null) || said;
+  const requirementText = Boolean(x.requirementText), kitText = Boolean(x.kitText), hasRatings = isPlan ? Boolean(src.present) : FACTORS.some(f => src[f] !== undefined && src[f] !== '' && src[f] !== null) || said;
   if (!hasRatings) {
     const level = (isPlan ? x.review?.level : x.level) || 'review', open = level === 'challenge';
     return {rated: false, path: 'beyond', way: 'ask-first', inPlace: false, askFirst: true, planReview: {due: true, level}, research: 'as-today', freshDelivery: false, afterYes: PLAN_YES,
-      holds: {simple: false, beyond: true, open, 'requirement-text': requirementText, 'in-place': false, 'ask-first': true, 'review-first': false}};
+      holds: {simple: false, beyond: true, open, 'requirement-text': requirementText, 'kit-text': kitText, 'in-place': false, 'ask-first': true, 'review-first': false}};
   }
   const [risk, openness, reach] = FACTORS.map(rate), simple = said || (risk === 'low' && openness === 'low' && reach !== 'high'), open = openness !== 'low';
   const research = {low: 'repository', middle: 'practice', high: 'alternatives'}[LOWER(openness, risk)], freshDelivery = risk === 'high';
@@ -636,10 +650,10 @@ export function follows(input) {
     'review-first': `After your yes: the plan is written and a fresh reviewer reviews it; then you are asked once, on the reviewed plan, with what the review found. Nothing is built before that yes; then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`,
   }[way];
   return {rated: true, path: simple ? 'simple' : 'beyond', way, inPlace, askFirst: simple ? null : open, planReview: simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, research, freshDelivery, afterYes,
-    holds: {simple, beyond: !simple, open, 'requirement-text': requirementText, 'in-place': inPlace, 'ask-first': !simple && open, 'review-first': !simple && !open}};
+    holds: {simple, beyond: !simple, open, 'requirement-text': requirementText, 'kit-text': kitText, 'in-place': inPlace, 'ask-first': !simple && open, 'review-first': !simple && !open}};
 }
 // The conditions that hold for a plan text with ratings (the `holds` of `follows`); null for a plan with none, so that every step and section is due.
-export const holdsOf = text => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows(p).holds : null; };
+export const holdsOf = (text, kitText = false) => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows({...p, kitText}).holds : null; };
 export function parsePlan(text) {
   try {
     text = dropInstructionLines(String(text ?? '').replace(/\r\n/g, '\n'));
@@ -670,6 +684,7 @@ export function parsePlan(text) {
       risks: parseRisks(M('Risks and assumptions')),
       decisions: parseDecisions(M('Decisions')),
       shown: parseShown(M('How each scenario is shown')),
+      kitProof: parseKitProof(M('Kit text proof')),
       affected: parseParts(M('Parts affected')),
       actions: actionsOfMeaning(M(ACTIONS_LABEL)),
       review,
@@ -680,7 +695,7 @@ export function parsePlan(text) {
       tasks: blocks.filter(b => b !== tests && b !== docs && /^(\S+?)\.\s*/.test(b.title)).map(parseTask),
     };
   } catch {
-    return {name: '', items: [], meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], shown: NO_SHOWN, affected: {parts: [], bullets: []}, actions: [], review: parseReview(''), ratings: parseRatings(''), research: {none: false, cited: []},
+    return {name: '', items: [], meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], shown: NO_SHOWN, kitProof: parseKitProof(''), affected: {parts: [], bullets: []}, actions: [], review: parseReview(''), ratings: parseRatings(''), research: {none: false, cited: []},
       tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
   }
 }
@@ -703,7 +718,9 @@ export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?
 
 // `due`: for a plan with ratings, the headings of the Meaning's sections that the template makes due and required (records.mjs `dueSections`); the plan check requires those and no others.
 // Without it a plan with ratings is asked for every section. `blocks`: likewise for the `### ` blocks of the tasks part (records.mjs `dueBlocksOf`).
-export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null} = {}) {
+// `kit`: for a project that keeps a size list for its kit text, `{isText(path), isFolder(path), sizes}` (text-size.mjs `isKitText`, `isKitTextFolder` and `proofSizes` of the plan's rows),
+// given by the caller so that this file does not read the kit's text; without it the proof of kit text is not checked.
+export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   if (!p.name) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
@@ -742,6 +759,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
       out.push(`How each scenario is shown: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items; the scenarios are: ${list || 'none'}`);
     }
   }
+  if (kit) out.push(...kitProofProblems(p, kit));
   if (rated) {
     const k = p.ratings;
     for (const f of FACTORS) {
@@ -820,6 +838,34 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   }
   return out;
 }
+// The problems of a plan's Kit text proof, one line each, naming the file. A plan names kit text in its parts (a file, or a folder that holds some) and in its task steps.
+function kitProofProblems(p, kit) {
+  const out = [], proof = p.kitProof ?? {rows: [], bad: []}, rows = proof.rows ?? [], files = new Set(), folders = new Set();
+  for (const part of p.affected?.parts ?? []) { if (kit.isText(part.path)) files.add(part.path); else if (part.folder && kit.isFolder(`${part.path}/`)) folders.add(part.path); }
+  for (const t of p.tasks ?? []) for (const s of t.steps ?? []) if (s.file && kit.isText(s.file)) files.add(s.file);
+  const named = [...files, ...[...folders].map(f => `${f}/`)];
+  if (named.length && (!proof.present || proof.notApplicable)) out.push(`Kit text proof: the plan names kit text (${named.join(', ')}) but its proof is ${proof.notApplicable ? '"not applicable"' : 'missing'}; give one row for each sentence added or removed`);
+  else if (named.length) {
+    for (const f of files) if (!rows.some(r => r.file === f)) out.push(`Kit text proof: ${f} is named and has no row`);
+    for (const d of folders) if (![...files].some(f => f.startsWith(`${d}/`)) && !rows.some(r => r.file.startsWith(`${d}/`) && kit.isText(r.file))) out.push(`Kit text proof: the part ${d}/ names kit text, so a row is needed on a file inside it`);
+  }
+  for (const b of proof.bad ?? []) out.push(`Kit text proof: the row "${quote(b)}" has not five cells (File, Change, Sentence, Place, Why)`);
+  for (const r of rows) {
+    if (!kit.isText(r.file)) out.push(`Kit text proof: the row for ${r.file} names a file that is not kit text`);
+    if (!['add', 'remove'].includes(r.change)) out.push(`Kit text proof: the row for ${r.file} says "${quote(r.change)}" in Change; it is add or remove`);
+  }
+  for (const n of kit.sizes?.notFound ?? []) out.push(`Kit text proof: the remove row for ${n.file} ("${quote(collapse(n.sentence))}") is not found in the file on the default branch`);
+  return out;
+}
+// The block of the asks for a plan that has proof rows: each file's size before and planned after, the total growth, and each sentence removed to pay for it.
+// `sizes` is what text-size.mjs `proofSizes` gives, passed in by the caller; no block without rows.
+const signed = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`;
+const pct = (change, before) => before > 0 ? `${signed(Math.round(change / before * 1000) / 10).replace(/^([+−]?)(\d+)$/, '$1$2.0')}%` : 'new';
+const wordsFmt = n => `${n} word${n === 1 ? '' : 's'}`;
+export const growthShown = sizes => !sizes?.files?.length ? [] : (all => [['### What this does to the size of kit text', '',
+  `- All kit text: ${wordsFmt(all.wordsBefore)} now, ${wordsFmt(all.wordsAfter)} planned (${signed(all.wordsChange)} words, ${pct(all.wordsChange, all.wordsBefore)})`,
+  ...sizes.files.map(f => `- ${f.file}: ${wordsFmt(f.wordsBefore)} now, ${wordsFmt(f.wordsAfter)} planned (${signed(f.wordsChange)} words, ${pct(f.wordsChange, f.wordsBefore)})`),
+  ...(sizes.removed?.length ? ['', 'Removed to pay for it:', ...sizes.removed.map(r => `- ${r.file}: "${collapse(String(r.sentence).replace(/`/g, ''))}" (${wordsFmt(r.words)})`)] : [])].join('\n')])(sizes.kit ?? {wordsBefore: sizes.total.wordsBefore, wordsAfter: sizes.total.wordsAfter, wordsChange: sizes.total.wordsChange});
 // What the owner is shown of a plan, to approve: how it will be built (the summary bullets, What changes where when it has one, the simpler alternatives, the risks and assumptions, and how it is reviewed),
 // then what a yes sets going. The plan file keeps its own section names; the owner is not shown them.
 const planPartOf = (plan, label) => plan.meaning[Object.keys(plan.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
@@ -873,7 +919,7 @@ export function decisionsShown(plan) {
   if (!mine.length) return [];
   return [[DECISIONS_HEAD, '', DECISIONS_SAID, ...mine.flatMap((d, i) => ['', `**${i + 1}. ${one(d.ask)}**`, '', `- Recommended: ${one(d.choice)}`, `- Other options, not recommended: ${one(d.rejected)}`, `- Why: ${one(d.why)}`])].join('\n')];
 }
-export function planShown(plan) { return [...decisionsShown(plan), planHow(plan), ...asksEnd(plan, [yesOf(plan)])].join('\n\n'); }
+export function planShown(plan, {sizes} = {}) { return [...decisionsShown(plan), planHow(plan), ...growthShown(sizes), ...asksEnd(plan, [yesOf(plan)])].join('\n\n'); }
 // What a plan review found and what was done about each finding, for the ask on a plan that was reviewed first. `review`: {findings: [{status, text}], notes: <a count>}, as the ledger's
 // finding lines are read (`findingsOf`): a line's text is the claim, then ` · evidence: …`, ` · touches: …` and, once settled, ` · why: <the reason>`. The owner is shown the claim and
 // the reason; where the evidence lies and what it touches stay in the ledger.
@@ -887,7 +933,7 @@ export function reviewShown(review) {
     ...(lines.length ? ['', ...lines] : []), ...(notes ? ['', `It also left ${notes === 1 ? 'one note' : `${notes} notes`} for the build, which ${notes === 1 ? 'changes' : 'change'} nothing you are asked to approve.`] : [])].join('\n');
 }
 // The ask on a plan that was reviewed first: the ask on a plan, with what the review found and what was corrected before the actions, what a yes does and the choice. A yes sets the build going.
-export function reviewedShown(plan, review) { return [...decisionsShown(plan), planHow(plan, {reviewed: true}), reviewShown(review), ...asksEnd(plan, [REVIEWED_YES], '', true)].join('\n\n'); }
+export function reviewedShown(plan, review, {sizes} = {}) { return [...decisionsShown(plan), planHow(plan, {reviewed: true}), ...growthShown(sizes), reviewShown(review), ...asksEnd(plan, [REVIEWED_YES], '', true)].join('\n\n'); }
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
 // `items`: [{id, title, capabilities: [names], dependsOn, contributesText, why, whatChanges, see, notIncluded}] (an older item has no contributesText or see: those parts are left out), in the order they are recorded; `newCapabilities`:
@@ -950,9 +996,9 @@ export function intentShown(spec = {}) {
   return [...lookBlock(spec), ...p.blocks, ...known, yesBlock([...p.yes, ...(once ? [ACTIONS_ONLY] : [])], p.next, wayLine(way, (spec.items ?? []).length))].join('\n\n');
 }
 // One small item asked together with its plan: the item blocks, the decisions that are the owner's, how it will be built, then one "If you say yes" holding both parts' lines.
-export function askShown(spec, plan) {
+export function askShown(spec, plan, {sizes} = {}) {
   const p = intentParts(spec);
-  return [...lookBlock(spec), ...p.blocks, ...decisionsShown(plan), planHow(plan), ...asksEnd(plan, [...p.yes, yesOf(plan)], p.next)].join('\n\n');
+  return [...lookBlock(spec), ...p.blocks, ...decisionsShown(plan), planHow(plan), ...growthShown(sizes), ...asksEnd(plan, [...p.yes, yesOf(plan)], p.next)].join('\n\n');
 }
 // Notes about a plan that do not refuse it: a task of more than eight steps, a task kept here (its delivery then needs a fresh reviewer, or the owner's word), and an assumption not checked under the level check.
 export const planNotes = plan => [...(plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`),

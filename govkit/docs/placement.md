@@ -85,10 +85,14 @@ binds here.
 
 ## A change that edits the kit
 
-- **A placement table.** The plan's "What changes where" is a table with
-  one row per sentence or decision: the item, its place by the test, why,
-  and whether it exists already (and where), exists but nothing reaches it,
-  or is missing. A removal names what holds its purpose.
+- **The proof.** A plan that names kit text in its parts or task steps
+  fills its "Kit text proof" section: one row for each sentence added or
+  removed, with its place by the test and why. The plan check refuses the
+  plan while the proof is missing or a named file has no row, and the
+  owner's ask shows from the rows each file's size before and after.
+- **The requirements are given.** The kit gives the requirements of
+  `kit-text` to every session of such a plan (the planner, the task
+  workers and both reviewers), whatever capability its items belong to.
 - **Both reviews check each row** against the test.
 - **Read first.** Read the whole card or rule you would change, and its
   neighbours. Prefer changing existing text to adding text.

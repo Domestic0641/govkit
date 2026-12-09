@@ -556,7 +556,7 @@ const LIMITS = {before: 'file a.md 10\nfile b.md 10\n', after: 'file a.md 12\nfi
 function simpleWithLimits(repo) {
   seed(repo); approveIntent(repo, {items: {alpha: {}}});
   commitOnMain(repo, {[LIMITS_AT]: LIMITS.before}, 'the list of limits');
-  const wt = openAndPlan(repo, {plan: SIMPLE(false)});
+  const wt = openAndPlan(repo, {plan: SIMPLE(false).replace('## Not included', '## Kit text proof\n\nnot applicable: the plan changes no kit text\n\n## Not included')});
   execute(wt, 'p1', {'search.txt': 'DELIVERED-FILE\n', [LIMITS_AT]: LIMITS.after}); passDeliveryReview(wt);
   return wt;
 }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {load} from '../../govkit/bin/lib/framework.mjs';
-import {measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesText} from '../../govkit/bin/lib/text-size.mjs';
+import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 const map = o => new Map(Object.entries(o));
@@ -63,4 +63,60 @@ test('limit: a raise, an added line and a removed line are found between two lis
   assert.equal(changesText(changes(before, map({'file a.md': 9, 'file b.md': 10, 'file c.md': 10, 'file d.md': 10}))), '');
   assert.equal(changesText(changes(null, null)), '');
   assert.equal(changesText(changes(null, map({'file a.md': 1}))), '', 'the start of a list holds no growth');
+});
+
+test('kit text: a path is kit text only as a .md file in the kit\'s text folders; a folder is one that holds them', () => {
+  for (const p of ['govkit/cards/planning.md', 'govkit/rules/a/b.md', 'govkit/preamble/x.md', '`govkit/standards/testing.md`']) assert.ok(isKitText(p), p);
+  for (const p of ['govkit/cards/', 'govkit/cards/x.txt', 'govkit/docs/placement.md', 'govkit/design.md', 'capabilities/kit-text.md', 'tests/govkit/cards/a.md']) assert.ok(!isKitText(p), p);
+  for (const p of ['govkit/', 'govkit', 'govkit/cards/', 'govkit/records']) assert.ok(isKitTextFolder(p), p);
+  for (const p of ['govkit/docs/', 'govkit/bin/', 'tests/', 'govkit/cards/planning.md', 'capabilities/']) assert.ok(!isKitTextFolder(p), p);
+  assert.ok(keepsSizeList(join(kit, '..')) && !keepsSizeList(kit));
+});
+
+test('kit text: proof rows give each file\'s size before, after and change, each removal with its bytes, and the total', () => {
+  const texts = {'govkit/cards/a.md': 'One sentence here. Two sentence here.\nThree.', 'govkit/rules/b.md': 'abc'};
+  const r = proofSizes([
+    {file: 'govkit/cards/a.md', change: 'remove', sentence: 'Two sentence here.'},
+    {file: 'govkit/cards/a.md', change: 'add', sentence: 'New.'},
+    {file: '`govkit/rules/b.md`', change: 'add', sentence: 'a \\| b'},
+    {file: 'govkit/rules/new.md', change: 'add', sentence: 'xyz'}], texts);
+  const a = Buffer.byteLength(texts['govkit/cards/a.md']);
+  assert.deepEqual(r.files.map(({file, before, after, change}) => ({file, before, after, change})), [{file: 'govkit/cards/a.md', before: a, after: a - 18 + 4, change: -14}, {file: 'govkit/rules/b.md', before: 3, after: 8, change: 5}, {file: 'govkit/rules/new.md', before: 0, after: 3, change: 3}]);
+  assert.deepEqual(r.removed.map(({file, sentence, bytes}) => ({file, sentence, bytes})), [{file: 'govkit/cards/a.md', sentence: 'Two sentence here.', bytes: 18}]);
+  assert.deepEqual({before: r.total.before, after: r.total.after, change: r.total.change}, {before: a + 3, after: a - 14 + 8 + 3, change: -6});
+  assert.deepEqual(r.notFound, []);
+});
+
+test('kit text: a span removal runs from its first words to its last words, and a wrapped quoted sentence is found', () => {
+  const text = '# T\n\n> Which sections are due follows\n> the  way the work goes, and more\n> text outside its item.\n\nKept.\n';
+  const r = proofSizes([{file: 'govkit/records/x.md', change: 'remove', sentence: 'Which sections are due follows … outside its item.'},
+    {file: 'govkit/records/x.md', change: 'remove', sentence: 'the way the work goes, and more text'}], {'govkit/records/x.md': text});
+  assert.deepEqual(r.notFound, []);
+  assert.equal(r.removed[0].bytes, text.indexOf('item.') + 5 - text.indexOf('Which'));
+  assert.equal(r.removed[1].bytes, text.indexOf('text outside') - text.indexOf('the  way') + 4);
+  const p = proofSizes([{file: 'govkit/records/x.md', change: 'remove', sentence: 'a \\| b'}], {'govkit/records/x.md': 'x a | b y'});
+  assert.equal(p.removed[0].bytes, 5);
+});
+
+test('kit text: a removal not found in its file is listed and takes nothing off', () => {
+  const r = proofSizes([{file: 'govkit/cards/a.md', change: 'remove', sentence: 'Not here.'}, {file: 'govkit/cards/a.md', change: 'remove', sentence: 'One … nowhere'}, {file: 'govkit/cards/gone.md', change: 'remove', sentence: 'x'}], {'govkit/cards/a.md': 'One sentence.'});
+  assert.deepEqual(r.notFound.map(x => x.sentence), ['Not here.', 'One … nowhere', 'x']);
+  assert.equal(r.total.change, 0);
+  assert.deepEqual(r.removed, []);
+});
+
+test('kit text: words are counted for a file, a removal and the whole of kit text', () => {
+  assert.equal(wordsOf('  a  b\nc\td '), 4);
+  assert.equal(wordsOf(''), 0);
+  const texts = {'govkit/cards/a.md': 'One sentence here. Two sentence here.\nThree.', 'govkit/rules/b.md': 'abc def'};
+  const rows = [{file: 'govkit/cards/a.md', change: 'remove', sentence: 'Two sentence here.'}, {file: 'govkit/cards/a.md', change: 'add', sentence: 'New one.'}, {file: 'govkit/rules/b.md', change: 'add', sentence: 'x'}];
+  const r = proofSizes(rows, texts, 100);
+  assert.deepEqual(r.files.map(f => [f.wordsBefore, f.wordsAfter, f.wordsChange]), [[7, 6, -1], [2, 3, 1]]);
+  assert.equal(r.removed[0].words, 3);
+  assert.deepEqual(r.total, {...r.total, wordsBefore: 9, wordsAfter: 9, wordsChange: 0});
+  assert.deepEqual(r.kit, {wordsBefore: 100, wordsAfter: 100, wordsChange: 0});
+  assert.deepEqual(proofSizes([{file: 'govkit/rules/b.md', change: 'add', sentence: 'a b c'}], texts, 50).kit, {wordsBefore: 50, wordsAfter: 53, wordsChange: 3});
+  assert.equal(proofSizes(rows, texts).kit, undefined, 'no words of all kit text given: none worked out');
+  const q = proofSizes([{file: 'govkit/records/x.md', change: 'remove', sentence: 'the way the work goes'}], {'govkit/records/x.md': '> the way\n> the work goes\nKept.'});
+  assert.equal(q.removed[0].words, 5, 'quote marks are not words');
 });

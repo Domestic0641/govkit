@@ -820,3 +820,36 @@ test('side by side: a second hand-over waits on the change lock held by another 
     assert.equal(existsSync(lock), false, 'and released it');
   } finally { child.kill(); }
 }));
+
+// ---- the requirements of kit text reach every session of a plan that names kit text, whatever capability its items belong to
+const KIT_HEAD = '### Kit text requirements (this plan changes kit text)';
+const withKitList = repo => {
+  mkdirSync(join(repo, 'govkit'), {recursive: true}); mkdirSync(join(repo, 'capabilities'), {recursive: true});
+  writeFileSync(join(repo, 'govkit', 'text-limits.txt'), 'file cards/a.md 1\n');
+  writeFileSync(join(repo, 'capabilities', 'kit-text.md'), '# kit-text\n\n## Requirements\n\n### Requirement: KIT-TEXT-MARK (K1)\nKit text is held.\n');
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'size list and kit-text requirements');
+};
+const KIT_PLAN = HPLAN('check').replace('- 1.1 `README.md`: TASK-ONE-MARK', '- 1.1 new: `govkit/cards/new-card.md`: TASK-ONE-MARK')
+  .replace('## Simpler alternatives considered', '## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n| `govkit/cards/new-card.md` | add | A card sentence. | card | because |\n\n## Simpler alternatives considered');
+test('B packet kit text: a plan under another capability that names a card gets the kit-text requirements once in its review and task packets', () => inRepo(repo => {
+  withKitList(repo);
+  const wt = planned(repo, undefined, false, KIT_PLAN);
+  passReview(wt); start(ctx(wt), {action: 'execute', ...P});
+  const tasks = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}).id);
+  assert.equal(tasks.split(KIT_HEAD).length - 1, 1);
+  assert.ok(tasks.includes('KIT-TEXT-MARK') && tasks.includes('bind it whatever capability its items belong to'));
+}));
+test('B packet kit text: the review packet of such a plan holds them once', () => inRepo(repo => {
+  withKitList(repo);
+  const wt = planned(repo, undefined, false, KIT_PLAN);
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const review = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
+  assert.equal(review.split(KIT_HEAD).length - 1, 1);
+  assert.ok(review.includes('KIT-TEXT-MARK'));
+}));
+test('B packet kit text: a plan that names no kit text, in a project with a size list, gets no kit-text requirements', () => inRepo(repo => {
+  withKitList(repo);
+  const wt = planned(repo); start(ctx(wt), {action: 'plan-review', ...P});
+  const review = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
+  assert.ok(!review.includes('KIT-TEXT-MARK') && !review.includes('Kit text requirements'));
+}));
