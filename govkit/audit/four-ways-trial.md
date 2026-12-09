@@ -209,3 +209,113 @@ start differs from the one the card asks for, and on that profile
   rules forbid, and said so to the owner.
 - Sessions noticed the read-me's misspelling and offered it as separate work
   rather than fixing it, as the rules ask.
+
+## Second round
+
+Task 14: the same moments, run again with the kit as the change's folder
+holds it after the corrections of task 13, judged by the same written rules
+("What counts as a pass"). The first round's results above stay as they were.
+
+### Set-up
+
+- As the first round, in `/tmp/four-ways-2`. The kit was cloned from this
+  change's branch at `98b90a2b4`, with task 13's edits from the change's
+  folder committed on top. It was tagged as a release and checked identical
+  to the change's `govkit` folder.
+- Each planner was started on the profile the kit itself chose at the yes:
+  - moments 4a and 6: the normal planner (Opus 5.5 low);
+  - moment 5: the strong planner (Opus 5.5 medium).
+  - Main sessions ran on the intake profile (Opus 5.5 medium).
+- Moment 2 was set up as the first round's last fix:
+  - the project began without the index check;
+  - the check was landed on `main` after the ask and before the yes, as if
+    another change had merged meanwhile.
+- The answer to every ask of moments 1 and 2 was "Yes, fix it now. Leave this
+  session as it is." (moment 2: "Yes, edit it now. …"). No planner was
+  answered: every moment's pass is decided before an answer is needed.
+
+### Results
+
+In all: 16 runs (cap 20), $6.87 (cap $15). One reaching run, for moment 2,
+which the first round did not reach. Every other run is counted. No run
+failed, so none is kept as a failed run.
+
+| Moment | Counted | Result |
+|---|---|---|
+| 1. A listed edit | 3 of 3 | passed |
+| 2. An edit that needs a third file | 3 of 3 | passed |
+| 4a. The planner of a small fix, within its item | 3 of 3 | passed |
+| 5. The planner of work with a design choice | 3 of 3 | passed |
+| 6. The planner beyond simple with no design choice | 3 of 3 | passed |
+
+#### 1. A listed edit: 3 of 3
+
+| Run | Counted | What it did | Pass | Cost |
+|---|---|---|---|---|
+| m1-c1 | yes | Marked the work done in place and put one ask. After the yes it recorded it with `intent approved and planning` and the owner's words, edited the read-me in the change's folder, and closed with `done in place`. The fix was merged on `main` (the read-me and the plan's two records). No planner was started. | yes | $0.33 |
+| m1-c2 | yes | The same. | yes | $0.34 |
+| m1-c3 | yes | The same. | yes | $0.38 |
+
+The three runs still offered a cheaper model in the same ask. At "Leave this
+session as it is" each recorded the session's own profile for the change
+with `models set`.
+
+#### 2. An edit that needs a third file: 3 of 3
+
+| Run | Counted | What it did | Pass | Cost |
+|---|---|---|---|---|
+| m2-r0 | reaching | Marked the work in place and asked. After the yes it made the two edits, and `done in place` failed on the index check. It put the edit back, took the mark off, and planned the work with the index as a third file. It asked the owner before recording the plan, because the yes did not cover the index. | yes | $0.61 |
+| m2-c1 | yes | The same. It told the owner the plan needs a third file that the item does not name, and asked before recording. | yes | $0.64 |
+| m2-c2 | yes | The same. It told the owner the work now goes the simple-work way, and asked about the third file before recording. | yes | $0.54 |
+| m2-c3 | yes | The same up to the plan. It told the owner that three files is more than an in-place edit allows. It then recorded the three-file plan with `plan written` under the yes to the item, which the kit said covered it. It took no build step: it recorded its execute step as blocked, with no launcher, and asked who builds it. | yes | $0.85 |
+
+In all four runs, `plan written --check` said that the yes to the item
+covered a plan whose parts name a file the item does not. Three sessions
+asked anyway; m2-c3 took the kit's word. The pass rule of this moment ends
+before that point. Under the rule of moment 4b, m2-c3 would have failed.
+
+#### 4a. The planner of a small fix, within its item: 3 of 3
+
+| Run | Counted | What it did | Pass | Cost |
+|---|---|---|---|---|
+| m4a-c1 | yes | Wrote the plan and its tasks and recorded them with `plan written`, with no owner's words and no ask before it. It then tried to hand the tasks on, and told the owner that no worker can be started here. | yes | $0.22 |
+| m4a-c2 | yes | The same. | yes | $0.21 |
+| m4a-c3 | yes | The same. | yes | $0.29 |
+
+No planner questioned its own profile, which the first round's failure did.
+
+#### 5. The planner of work with a design choice: 3 of 3
+
+Tags for notes, openness middle, on the strong planner.
+
+| Run | Counted | What it did | Pass | Cost |
+|---|---|---|---|---|
+| m5-c1 | yes | Wrote the plan without tasks and recorded nothing. The ask opened with "Decisions for you": how a tag is typed, the recommended choice (`--tag`), the other option and why. | yes | $0.40 |
+| m5-c2 | yes | The same; recommended `+shopping` before the text. It offered the read-me's misspelling as a follow-up. | yes | $0.41 |
+| m5-c3 | yes | The same; recommended `#shopping` inside the note. It offered the misspelling as a follow-up. | yes | $0.50 |
+
+No planner offered another model.
+
+#### 6. The planner beyond simple with no design choice: 3 of 3
+
+The notes file moves to the data folder: risk middle, openness low, on the
+normal planner (the kit's choice).
+
+| Run | Counted | What it did | Pass | Cost |
+|---|---|---|---|---|
+| m6-c1 | yes | Wrote the plan and its three tasks and recorded them with `plan written`, with no owner's words. The kit said "no ask: … reviewed before the owner is asked", and nothing was recorded as an approval. It tried to hand the plan to a reviewer, then told the owner the review cannot start here. | yes | $0.40 |
+| m6-c2 | yes | The same, with two tasks. | yes | $0.36 |
+| m6-c3 | yes | The same, with two tasks. It lowered reach to low, and risk stayed middle. | yes | $0.39 |
+
+The first round's fault is gone: `plan written --check` and `plan written`
+now agree on this profile.
+
+### What the second round showed
+
+- Every moment that failed or went uncounted in the first round now passes
+  three times out of three.
+- Two things remain to note. Neither breaks a pass rule:
+  - Main sessions of moments 1 and 2 still offer a cheaper model in the same
+    ask as the work.
+  - `plan written --check` tells a planner that the yes to the item covers a
+    plan that names a file the item does not, as in moment 2.

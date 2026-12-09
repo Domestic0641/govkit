@@ -39,7 +39,7 @@ planner
    <rating> reach <rating> --why "<one line>"`. Tell the owner the line the command prints,
    which marks it as a first guess. The command also says how far research
    goes. The ratings decide which way the work goes: do not ask the owner
-   which to take.
+   which to take, and never lower a rating so that the work fits a way.
    When the ratings make it simple work (risk low, openness low, reach low
    or middle), start planning again (`govkit start planning <name>`): the
    card and the drafts then hold only what simple work is due.
@@ -61,7 +61,8 @@ planner
    plan or make the edit in place: on a weaker profile, stop and ask the
    owner before anything else is put to them; on a stronger one, carry on
    and offer the cheaper planner in your next ask. A main session whose work
-   goes to a planner does neither (Notes, "The session's profile").
+   goes to a planner does neither, and a planner the kit started on its
+   profile does not ask about its model (Notes, "The session's profile").
    - Mutates: the start record
 2. observe `read-context` · Read what the command printed: the owner's
    request in their words when there is one; every capability's purpose and
@@ -69,9 +70,12 @@ planner
    on and its state; the open follow-ups; the research entries with their
    summaries (those older than their sources are flagged); the open plans;
    the project's own rules for this action; under "Profile", the profile
-   this project takes requests in on and where this session stands against
-   it, which stops nothing, and the number of files a planning session reads
-   itself before research. On re-entry also the plan as it
+   this session is measured against and where it stands, which stops
+   nothing, and the number of files a planning session reads itself before
+   research. A session that takes in a request is measured against the
+   profile the project takes requests in on; the change's planner against
+   the planner's profile its ratings give, the one the kit started it on.
+   On re-entry also the plan as it
    stands and the open findings in its ledger. Read the research entries
    the summaries show to be relevant.
 3. judge `settle-findings` · On re-entry: list the findings (`govkit finding
@@ -162,10 +166,17 @@ planner
      simple work too: tell the owner the planner's name and workspace the
      route printed, and write nothing more for that change (rule 6). Where
      the route says it started none, do what it prints: this session then
-     plans the work, from `develop-meaning` on. For work marked as done in
-     place the route makes the change's branch and folder and starts no
-     planner: go on at the next step. On "approve and stop" nothing is
-     started; that is also how simple work is held.
+     plans the work, from `develop-meaning` on. On "approve and stop"
+     nothing is started; that is also how simple work is held.
+     For work marked as done in place, at the owner's yes take this one
+     route, with their words: it records the yes and opens the change for
+     the edit, `govkit route planning <name> "intent approved and planning"
+     --owner "<their words>"`. It makes the change's branch and folder and
+     starts no planner: go on at the next step. Take `intent approved` for
+     such work only when the owner says to hold it, and do not use `govkit
+     open` for a yes. A yes recorded either of those ways keeps the mark:
+     do what the command prints, which is the edit and its closing route,
+     and do not ask again.
      Where the host can start a planner, no plan is drafted before this
      ask. Where it cannot, one small item beyond simple whose openness is
      middle or high may be asked together with its plan: the plan is drafted
@@ -197,6 +208,8 @@ planner
    stop: put the edit back (`git restore .`, and remove any new file), take
    the mark off (`govkit level <name> in-place off`), and tell the owner
    that the work turned out larger and now goes to a planner as simple work.
+   Do not ask the owner to widen the edit, to allow the file or to change
+   the list: the test gives the way, not a yes.
    The command starts that planner; where it says this session carries on,
    go on at the next step. A check that fails leaves the edit in the folder:
    correct it and take the route again, or send the work to a planner as
@@ -212,7 +225,9 @@ planner
    its reason: reach from that list, risk from the way chosen (`govkit level
    <plan name> risk|openness|reach <rating> --why "<reason>"`). Each call
    says again which profile the work calls for; act on it as at the first
-   look. The firm ratings give the way the work goes from here. When they no
+   look. A rating says what the work is: it is not lowered to fit a way, to
+   spare an ask or to suit the session's profile. The firm ratings give the
+   way the work goes from here. When they no
    longer give the way this card was printed for, start planning again
    (`govkit start planning <plan name>`): the card then prints the steps of
    their way. Write the
@@ -475,6 +490,11 @@ rating is set, and says where this session stands against it.
   included, is not held to the planner's profile and puts none of this to
   the owner: the kit starts the planner on that profile, and no check
   refuses the main session for it.
+- A planner the kit started is on the profile its work calls for, the
+  normal planner for simple work and wherever the ratings give it. Its
+  start says so under "Profile", and it puts no question about its model
+  to the owner, alone or with another ask. It stops for its profile only
+  when a rating it raises makes `govkit level` say it is weaker.
 - On a weaker profile, stop and ask the owner before anything else is put
   to them. Three choices, the first recommended: change this session's
   model, which keeps what the session has learned; hand the planning to a

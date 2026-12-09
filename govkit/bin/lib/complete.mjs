@@ -493,7 +493,7 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
   const {repo, kitRoot, env} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, NOTHING = 'Nothing was changed.';
   const dir = draftDir(repo, t, stage === 'open' ? 'open' : 'meaning'), started = stage === 'meaning' ? readStart(dir) : null, look = started?.firstLook;
   const marked = !!started?.inPlace?.check && !!look && FACTORS.every(f => look[f]?.rating === 'low');
-  if (!marked) throw refuse('not-in-place', 'retry-safe', `${DONE_IN_PLACE} is offered only for work marked done in place whose place was made at the owner's yes, and ${t.label} ${stage === 'intent' ? 'has no place yet' : stage === 'open' ? 'has a plan on its branch' : 'is not marked'}; its routes are those of its card.`, NOTHING);
+  if (!marked) throw refuse('not-in-place', 'retry-safe', `${DONE_IN_PLACE} is offered only for work marked done in place whose place was made at the owner's yes, and ${t.label} ${stage === 'intent' ? `has no place yet: the owner's yes opens the change for the edit (govkit route planning ${t.name} "intent approved and planning" --owner "<their words>"), and this route closes it once the edit is made` : stage === 'open' ? 'has a plan on its branch' : 'is not marked'}; its routes are those of its card.`, NOTHING);
   const yes = collapse(started.itemYes?.words);
   if (!yes) throw refuse('no-yes', 'owner-action', `the start record of ${t.label} holds no owner's yes to what is wanted; the owner is to be asked.`, NOTHING);
   const wt = changeFolder(repo, t.name), items = started.items ?? [];
@@ -503,7 +503,8 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
   if (sha(wt, 'HEAD') !== base) throw refuse('not-in-place', 'stop', `${branch} has commits of its own; the edit done in place is left uncommitted in ${wt}, and the route records it.`, NOTHING);
   const cmp = inPlaceFiles(repo, {wt, base, name: t.name});
   if (!cmp.files.length) throw refuse('no-edit', 'retry-safe', `${wt} holds no edit; make it there, then take the route again.`, NOTHING);
-  if (cmp.fails.length) throw refuse('not-in-place', 'stop', `the edit is not one that is done in place: ${cmp.fails.map(f => `${f.file}: ${f.why}`).join('; ')}. ${OFF(t, wt)[0].toUpperCase()}${OFF(t, wt).slice(1)}.`, NOTHING);
+  // An edit outside the two files or the list has outgrown the way: it is put back and goes to a planner. The owner is not asked to widen it.
+  if (cmp.fails.length) throw refuse('not-in-place', 'stop', `the edit is not one that is done in place: ${cmp.fails.map(f => `${f.file}: ${f.why}`).join('; ')}. The work has outgrown the way: put the edit back first (in ${wt}: git restore . and remove any new file), then take the mark off: govkit level ${t.name} in-place off. That command starts the planner, which takes the work as simple work. Do not ask the owner to widen the edit or to allow the file: tell them the work turned out larger and goes to a planner.`, NOTHING);
   // The items as they are on the records branch.
   const def = defaultName(repo), defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo), got = planItems(repo, items, defRef);
   if (got.notWanted.length) throw refuse('item-not-wanted', 'stop', `${got.notWanted.join('; ')}; a change delivers only wanted items.`, NOTHING);

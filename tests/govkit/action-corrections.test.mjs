@@ -651,3 +651,55 @@ test('reviewed first: withdrawn before the yes removes the branch, with the plan
   assert.ok(!git(repo, 'branch', '--list', 'change/*').includes('change/p1'));
   assert.match(git(repo, 'show', 'records:ledger.md'), /No, drop it/);
 }));
+
+// ---- what the trial runs found (moments 4a and 6): a planner the kit started is measured against the profile it was started on, and the check refuses what the route refuses
+const NORMAL = {GOVKIT_SESSION: 's2', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-opus-5-5', PI_REASONING_LEVEL: 'low'};   // the normal planner
+const profileOf = out => /## Profile\n\n([\s\S]*?)(?=\n\n|\n## |$)/.exec(out)?.[1] ?? '';
+test('a planner on the normal planner is not told it is weaker and records its plan: simple work, and work beyond simple whose ratings give that profile', () => {
+  inRepo(repo => {
+    const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']}), c = ctx(wt, NORMAL);
+    const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
+    assert.match(said, /^The work calls for the normal-planner: [^\n]*: enough\. Carry on\.\nThis session is the planner of p1[^\n]*It is on the right profile: ask the owner nothing about its model\./, said);
+    assert.doesNotMatch(said, /weaker|strong-planner/);
+    draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
+    assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: execute for plan p1$/m);
+  });
+  inRepo(repo => {
+    const wt = toMeaning(repo), c = ctx(wt, NORMAL);   // risk middle, openness low, reach low: beyond simple, and the planner follows openness and reach only
+    const said = profileOf(start(c, {action: 'planning', name: 'p1'}).output);
+    assert.match(said, /the work calls for the normal-planner [^\n]*: enough\./, said); assert.doesNotMatch(said, /weaker/);
+    draftPlan(c, {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), REVIEW_FIRST());
+    assert.match(route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: plan-review for plan p1$/m);
+  });
+  // a session that takes in a request is still measured against the intake profile, and a planner weaker than its ratings call for is told so
+  inRepo(repo => {
+    seed(repo);
+    assert.match(profileOf(start(ctx(repo, NORMAL), {action: 'planning', name: 'p1'}).output), /the work calls for the strong-planner \(the profile this project takes requests in on/);
+    const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'low', 'reach', 'high'], seeded: true});
+    assert.match(profileOf(start(ctx(wt, NORMAL), {action: 'planning', name: 'p1'}).output), /the work calls for the strong-planner \(the ratings: openness low, reach high[^\n]*: weaker\.[\s\S]*The route plan written is refused from it until the owner's answer is recorded\./);
+  });
+});
+
+test('plan written --check refuses what plan written refuses: a weaker session, an owner decision drafted on a plan recorded with no ask, and an item drafted beside it', () => {
+  const args = {action: 'planning', name: 'p1', route: 'plan written'};
+  inRepo(repo => {   // the profile: the same refusal from the check and from the route
+    const c = ctx(planReviewFirst(repo, REVIEW_FIRST().replace('Reach: low: one file', 'Reach: high: every project')), NORMAL);
+    refused('planner-weaker', () => route(c, {...args, check: true}), 'retry-safe');
+    refused('planner-weaker', () => route(c, args), 'retry-safe');
+  });
+  inRepo(repo => {   // an approval draft filled in on a plan that is recorded with no ask
+    const wt = planReviewFirst(repo);
+    fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
+    refused('needs-owner-route', () => route(ctx(wt), {...args, check: true}), 'retry-safe');
+    refused('needs-owner-route', () => route(ctx(wt), args), 'retry-safe');
+    assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed');
+  });
+  inRepo(repo => {   // an item drafted beside the plan needs the owner: the check prints the ask and promises no recording without one
+    const wt = planReviewFirst(repo);
+    draft(ctx(wt), {name: 'p1', kind: 'item', id: 'alpha'}); fill(join(draftsIn(wt), 'governance-ledger.approval.md'));
+    const asked = route(ctx(wt), {...args, check: true}).output;
+    assert.doesNotMatch(asked, /with no ask/); assert.match(asked, /^Ask the owner, then: govkit open p1 /m);
+    refused('not-open', () => route(ctx(wt), args), 'retry-safe');
+    assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed');
+  });
+});

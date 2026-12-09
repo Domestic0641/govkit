@@ -308,6 +308,15 @@ completion entry, "none needed" into every other. A record made by `record new` 
 the owner's, a filled approval or completion entry, or a changed capability
 record, is refused. The route `findings` needs at least one open finding.
 
+`plan written --check` refuses whatever `plan written` would refuse for want
+of the owner's words or of the right profile. For a plan that is recorded
+with no ask and reviewed first, the check refuses a filled approval draft
+(`needs-owner-route`), as the route does once the change is open. While an
+item or a purpose is drafted beside such a plan, the plan needs the owner:
+the check prints the ask and promises no recording without one, and the
+route without the owner's words is refused (`not-open`). A session weaker
+than the planner's profile is refused by both (`planner-weaker`).
+
 ## The ratings, from the first look to the report
 
 One function (`follows` in `bin/lib/plan.mjs`) turns the three ratings
@@ -326,12 +335,19 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
   which says when the owner is next asked or told. A plan with a `Review:`
   line and no ratings is `ask-first`, as it always was.
 
-- **The profile.** `start planning` prints a `## Profile` section: the
-  profile the project takes requests in on (`intake` in `govkit.yaml`,
-  else the strong planner) and where the session stands against it; it
-  stops nothing. After the first look and after every rating set, `govkit
-  level` ends with the profile the work calls for, where the session
-  stands and what follows. Once the work has ratings, the routes `intent
+- **The profile.** `start planning` prints a `## Profile` section, which
+  measures the session against the profile its work calls for and stops
+  nothing. A session that takes in a request (the change has no place yet)
+  is measured against the profile the project takes requests in on
+  (`intake` in `govkit.yaml`, else the strong planner). Once the change has
+  its place, the session that starts planning there is its planner, and it
+  is measured against the planner's profile the ratings give: the normal
+  planner for simple work and wherever openness and reach give it, which is
+  the profile the kit started it on. A planner on that profile is told it
+  is on the right one, and it asks the owner nothing about its model. The
+  refusal `planner-weaker` uses the same measure. After the first look and
+  after every rating set, `govkit level` ends with the profile the work
+  calls for, where the session stands and what follows. Once the work has ratings, the routes `intent
   approved`, `intent approved and planning`, `plan written` and `plan
   approved` are refused
   (`planner-weaker`) while the session is weaker than the planner's
@@ -509,6 +525,18 @@ does a raise of any rating. Once the yes was given, taking it off starts
 the planner in the change's place (`hand-over.md`, "The planner of a
 change").
 
+**The yes to work done in place** has one route: `intent approved and
+planning` with the owner's words, which records the yes and opens the
+change for the edit. The check before the ask names that route, and names
+`intent approved` only for an owner who says to hold the work. A yes
+recorded on `intent approved` all the same keeps the mark, the first look
+and the yes in the start record: the route and `next` then name `govkit
+open <name> --items <id>`, which makes the change's place under that yes,
+with no plan and no second ask. `govkit open` with `--approved "<their
+words>"` does the same for marked work whose item is already wanted and
+whose yes the session did not keep. After either, the edit and the route
+`done in place` are next.
+
 **The route `done in place`** of `planning` closes work done in place: it
 checks the edit, records it, merges it and prints the report
 (`completion.md`, "The end of work done in place").
@@ -522,7 +550,8 @@ plan reviewed before they were asked (above).
 | `in-place-requirement` | The item adds, changes or removes a requirement, so the work is not done in place. | At the mark: leave it unmarked. At the route: put the edit back and take the mark off. |
 | `bad-form` (the mark) | The mark was given `--owner` or `--why`, no look, more than one line, or a `<` or `>`. | Name the look or command in one plain line, in single quotes. |
 | `edit-in-folder` | The mark is being taken off while the change's folder holds an edit. | Put the edit back (`git restore .`, and remove any new file), then take the mark off. |
-| `not-in-place` | `done in place` was taken for work that is not marked, has no place yet, or has a plan on its branch; or the edit fails the test, and each file is named with the reason: under `capabilities/`, not on the project's list, a third file, or a change in `govkit.yaml` to the list, the project's check or the publishing setting. | For work that is not marked, take the routes of its card. For an edit that fails: cut the edit back to what passes and take the route again; or put the edit back and take the mark off, and tell the owner the work goes to a planner. |
+| `not-in-place` | `done in place` was taken for work that is not marked, has no place yet, or has a plan on its branch; or the edit fails the test, and each file is named with the reason: under `capabilities/`, not on the project's list, a third file, or a change in `govkit.yaml` to the list, the project's check or the publishing setting. | For work that is not marked, take the routes of its card. For work with no place yet, take the route the refusal names. For an edit that fails: put the edit back and take the mark off with the command the refusal names, and tell the owner the work turned out larger and goes to a planner; an edit that went further than the item says is cut back to it and the route taken again. The owner is not asked to widen the edit, to allow the file or to change the list. |
+| `item-not-approved` | `govkit open` was taken for work marked as done in place whose item is drafted and not approved. `open` records no approval of what is wanted. | Ask the owner, and take the one route that records the yes and opens the change: `intent approved and planning`. |
 | `no-edit` | The change's folder holds no edit. | Make the edit there, then take the route again. |
 | `look-failed` | The command the mark names failed, or did not finish in 600 seconds. Nothing was merged. | Correct the edit and take the route again; or put it back and take the mark off. |
 | `check-failed` (done in place) | The project's check failed on the merge. Nothing was merged, and the edit is back in the folder, uncommitted. | The same two ways on. |

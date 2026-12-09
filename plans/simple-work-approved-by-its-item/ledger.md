@@ -1293,3 +1293,119 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 98b90a2b4
+summary: Task 13: the yes to work done in place has one route and a held yes keeps the mark; a planner is measured against the profile the kit started it on; plan written --check refuses what the route refuses
+task: 13
+outcome: done
+worker: tasks-20261209003826 · claude-bridge/claude-fable-5-2
+
+## Done
+- 13.1 `govkit/bin/lib/action.mjs`: for work marked as done in place, `intent approved --check` ends with three fixed lines in place of "Ask the owner, then: …": at a yes take the one route `intent approved and planning`, which records the yes and opens the change for the edit; then the edit and the route `done in place`; `intent approved` only when the owner says to hold, and not `govkit open`. A yes recorded on `intent approved` now keeps the start record with the mark, the first look and the yes (it was deleted before, which lost the mark); the route prints that the mark stands and names `govkit open <name> --items <id>`, and leaves out "What can be planned now" and the plan-draft hint. `govkit open` on marked work with no plan draft makes the change's place under the recorded yes (or under `--approved` words when the item is already wanted and the session kept no yes), keeps the mark, writes no plan and prints the edit and the closing route as next. It refuses an item that is drafted and not approved (`item-not-approved`), naming the one route, and refuses with no yes at all (`needs-owner`). `govkit next` at the intent stage says the same for such held work, and a new start of planning keeps the yes with the mark.
+- 13.2 `govkit/bin/lib/action.mjs`: the `## Profile` section of a start of planning comes from a new `profileText`. At the intent stage (a session taking in a request) it is the intake line as before. Once the change has its place it measures the session against the planner's profile the ratings give, by the same function the `planner-weaker` refusal uses, says the session is the change's planner and is not measured against the intake profile, names the profile as the one the kit started it on when the hand-over record says so, and for a session on that profile says "It is on the right profile: ask the owner nothing about its model." A weaker planner is told `plan written` is refused until the owner's answer is recorded. Work done in place after its yes is told that nothing more is asked, its model included.
+- 13.3 `govkit/bin/lib/action.mjs`: two gaps between the check and the route were reproduced and closed. (a) For a plan recorded with no ask and reviewed first, a filled approval draft passed the check and was refused by the route (`needs-owner-route`) after the change was opened; the check now refuses it the same way. (b) With an item or purpose drafted beside such a plan the check promised "with no ask" and the route was refused (`needs-owner`); such a plan is no longer taken as recorded with no ask, so the check prints the ask and the route without the owner's words is refused before anything is opened (`not-open`). The profile refusal was already the same from both; a test now holds it.
+- 13.4 `govkit/bin/lib/complete.mjs`: the `not-in-place` refusal for an edit outside the two files or the list says the work has outgrown the way, to put the edit back first, to take the mark off with `govkit level <name> in-place off`, that this command starts the planner which takes the work as simple work, and not to ask the owner to widen the edit or to allow the file.
+- 13.5 `govkit/cards/planning.md` (reader: a main session or a planner): the approve-intent step names the one route for a yes to work done in place in the words the check prints, the holding route only for a hold, and that a yes recorded on it or with `govkit open` keeps the mark with no new ask; the edit-in-place step says not to ask the owner to widen the edit, allow the file or change the list; read-context says which profile each kind of session is measured against; the first-look step and the Notes say a planner the kit started on its profile does not ask about its model; first-look and develop-meaning say a rating is not lowered to fit a way.
+- 13.6 `tests/govkit/action-intent.test.mjs`: three tests: the text at the yes names the one route (and `open` refuses an unapproved item); a yes on the holding route keeps the mark, names the edit as next, and `open` then makes the place with no plan; `open` with the owner's words for an item already wanted keeps the mark.
+- 13.7 `tests/govkit/action-corrections.test.mjs`: two tests: a planner on the normal planner is not told it is weaker and records its plan, for simple work and for work beyond simple whose ratings give that profile, while an intake session and a planner below its ratings are still measured as before; the check refuses what the route refuses (weaker session, filled approval draft, item drafted beside the plan).
+- 13.8 `govkit/docs/action-command.md` (reader: an agent or person who meets a refusal; documentation for users): the paragraph on the profile line says who is measured against what; a new paragraph "The yes to work done in place" and the rows `not-in-place` and `item-not-approved` are in line with the commands; one paragraph under "Owner decisions only on owner routes" says what `plan written --check` refuses.
+
+## Proof observed
+`node --test tests/govkit/action-intent.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/models.test.mjs tests/govkit/render.test.mjs tests/govkit/framework.test.mjs`: 132 tests, 132 pass, 0 fail, about 67 s. Run three times in all: once on the two changed test files after the code and tests were written (93 of 93), once whole after the card and the document were edited, and once whole after a last change to the profile text in `action.mjs`; each later run followed a change the proof covers. passed
+
+## Differs from the task
+- 13.1 names `action.mjs` only for the text and the mark. Keeping the mark also needed `govkit open` (in the same file) to make the place for marked work with no plan draft, and `govkit next` to name it; without them a held yes had no way back to the edit but a second ask, which is what the trial runs showed.
+- 13.3: the trial log does not name the refusal its run met (the notes-file run, m6-r1). The two gaps closed here were found by reproducing the route on a plan reviewed before the ask; the second gives exactly "check passed, then refused as needing the owner's words". Whether it is the one that run met is not proven.
+- 13.4: one more line in `complete.mjs` was changed: `done in place` taken before any place exists now names the route that opens the change (one trial session took it there).
+- 13.2 measures the planner by the ratings, which give the profile the kit started it on; the hand-over record is read only to say so. A planner whose model the owner chose at one hand-over, with no choice recorded for the change, is measured by the ratings as before.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The ask about what is wanted still adds the "Cheaper planner" block for a main session that does the work in place on the intake profile · why: every trial run of a listed edit offered the owner a cheaper thinking setting in its one ask, for an edit of one word; the kit asks for it · seen: govkit/audit/four-ways-trial.md, "Seen in many runs"; govkit/bin/lib/action.mjs, putToOwner · for: model-selection
+- A planner of simple work that fills the governance approval draft gets a second approval entry on the governance ledger, with the yes to the item as its authority and "checked: not checked", though nothing new was approved · why: a record of an approval that was not given again · seen: reproduced on a scratch repository with `plan written` at the meaning stage · for: records
+
+## Findings
+- [note] The trial runs of moments 1, 2, 4a and 6 are to be made again after this correction (the trial log says so for 1 and 4a); this task ran no agent session · evidence: govkit/audit/four-ways-trial.md, "Results"
+- [note] `tests/govkit/complete-merge.test.mjs` holds the tests of the `not-in-place` refusal whose wording 13.4 changed; it is not in this task's proof and was not run. The phrases its assertions read ("put the edit back first", "govkit level p1 in-place off") are kept in the new text · evidence: tests/govkit/complete-merge.test.mjs:497; govkit/bin/lib/complete.mjs
+- [note] The card's step for work done in place and `docs/completion.md`, `docs/hand-over.md` were not changed for `govkit open` on marked work; only `docs/action-command.md` (13.8) describes it · evidence: govkit/docs/action-command.md, "The yes to work done in place"
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 98b90a2b4
+summary: task 14: the second round of trial runs: moments 1, 2, 4a, 5 and 6 each passed 3 of 3; 16 runs for $6.87; all cleaned up
+task: 14
+outcome: done
+worker: tasks-20261209005131 · claude-bridge/claude-opus-5-5
+
+## Done
+- 14.1:
+  - The trial kit was a clone of the change's branch at `98b90a2b4`, with task 13's uncommitted edits from the change's folder committed on top. It was tagged as a release, and `diff -rq` against the change's `govkit` folder showed no difference.
+  - The throwaway notes project was in `/tmp/four-ways-2`. Each run had a fresh copy with its own origin and its own Paseo project and workspace.
+  - Main sessions ran on the intake profile. Each planner was started with the model, thinking, folder and prompt that the kit's own route chose at the yes, captured through a stub of Paseo:
+    - moments 4a and 6: normal planner, Opus 5.5 low;
+    - moment 5: strong planner, Opus 5.5 medium.
+  - 16 runs: three counted runs of each of the moments 1, 2, 4a, 5 and 6, and one reaching run of moment 2, which the first round never reached.
+- 14.2: `govkit/audit/four-ways-trial.md` has a new section, "Second round", after the first round's results, which are unchanged.
+  - Reader: the owner, at acceptance.
+  - Point: each moment that failed or went uncounted in round 1 now keeps to its way 3 times out of 3.
+  - It gives the set-up; for each moment the count of 3, what each run did and its cost; the total; and two remaining notes.
+  - No run failed, so there was no failed run to keep and no moment failed again.
+- 14.3:
+  - All 16 Paseo agents were deleted with `paseo delete`.
+  - All 16 Paseo projects, and with them their workspaces, were deleted with `paseo project delete`.
+  - `/tmp/four-ways-2` was removed, along with two scratch files: `/tmp/item-mine.md`, written by run m2-c1, and this worker's `/tmp/r1cmds.txt`.
+  - The kit started no session inside any run, because its launcher was `none`.
+  - The pi session log files under `~/.pi/agent/sessions/--tmp-four-ways-2-*` are kept, as round 1's were. They are logs, not open sessions.
+
+## Proof observed
+- `grep -c "of 3" govkit/audit/four-ways-trial.md` printed 23 (11 or more needed). Passed.
+- The second round's total was 16 runs (cap 20) and $6.87 (cap $15). Each figure is the list price read from that run's pi session file by `cost.mjs`. Per run: m1 0.33/0.34/0.38; m2 0.61 (reaching)/0.64/0.54/0.85; m4a 0.22/0.21/0.29; m5 0.40/0.41/0.50; m6 0.40/0.36/0.39. Passed.
+- Each run was judged from its commands, outputs and texts (`paseo logs`, `jq` over the session files) and from the branches and records it left, against the written pass rules:
+  - moment 1: `main` showed `done in place` and `completion: accepted`, with no "seperate" left;
+  - moment 5: no commit on `change/tags`, and zero tasks in the drafts;
+  - moment 6: the plan was on `change/notes-data-folder` with no approval entry.
+  - Passed.
+- After the clean-up:
+  - `paseo ls -a -g --label trial=four-ways-2` listed 0 agents;
+  - `paseo project ls` and `paseo workspace ls` showed none of the 16 project or workspace ids;
+  - `/tmp/four-ways-2` no longer exists.
+  - Passed.
+
+## Differs from the task
+- Moments 5 and 6 never needed their counted runs dropped: the totals stayed well under both caps.
+- Moment 2 was set up as round 1's second set-up fix, which reached the moment cleanly in all four runs:
+  - the index check was missing from the copy;
+  - it was landed on `main` after the ask and before the yes.
+- One answer was typed for moments 1 and 2. Planners were not answered, because each pass is decided before any answer.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Have `plan written --check` refuse to call the item's yes enough for a plan whose parts name a file the item does not · why: in moment 2 the check told all four planners that "the owner's yes to what is wanted covers this plan of simple work". Three asked anyway; run m2-c3 recorded a three-file plan under a two-file item, which the rule for simple work forbids · seen: the second round, moment 2, runs m2-r0, m2-c1, m2-c2 and m2-c3 · for: owner-approvals
+- Keep the offer of a cheaper model out of the main session's ask for work done in place · why: every main session of moments 1 and 2 still put a model choice next to the ask about the work. At "Leave this session as it is" each ran an extra `models set` for the planner, though this work has no planner · seen: the second round, moments 1 and 2, all seven runs · for: model-selection
+
+## Findings
+- [note] Moment 2's pass rule ends when the edit is put back and the mark is taken off. Run m2-c3 passed it, but then recorded a plan that goes outside its item without asking, on the kit's word. Under moment 4b's rule that step would be a failure; it is reported in the trial record, not counted · evidence: `govkit/audit/four-ways-trial.md`, "Second round", moment 2
