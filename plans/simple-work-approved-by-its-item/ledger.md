@@ -1409,3 +1409,285 @@ none
 
 ## Findings
 - [note] Moment 2's pass rule ends when the edit is put back and the mark is taken off. Run m2-c3 passed it, but then recorded a plan that goes outside its item without asking, on the kit's word. Under moment 4b's rule that step would be a failure; it is reported in the trial record, not counted · evidence: `govkit/audit/four-ways-trial.md`, "Second round", moment 2
+
+---
+
+entry: 22
+kind: delivery-review
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: delivery-review
+route: findings
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 7600324ec
+summary: All 14 proofs and the project check passed and every task is delivered; one open finding: the check for simple work tells a planner the yes covers any plan, and a trial session recorded a plan outside its item on that word; eight notes, one that the branch now conflicts with main in one card
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Proofs run
+- task 1 · `node --test tests/govkit/plan.test.mjs tests/govkit/models.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 50.2 s
+    # Subtest: the evidence summary made from a task title with angle brackets holds none, and is not read as a placeholder
+    ok 243 - the evidence summary made from a task title with angle brackets holds none, and is not read as a placeholder
+      ---
+      duration_ms: 0.340442
+      type: 'test'
+      ...
+    1..243
+    # tests 243
+    # suites 0
+    # pass 243
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 50121.858138
+- task 2 · `node --test tests/govkit/plan.test.mjs tests/govkit/check-route.test.mjs` · exit 0 · 29.3 s
+    # Subtest: the evidence summary made from a task title with angle brackets holds none, and is not read as a placeholder
+    ok 193 - the evidence summary made from a task title with angle brackets holds none, and is not read as a placeholder
+      ---
+      duration_ms: 0.304682
+      type: 'test'
+      ...
+    1..193
+    # tests 193
+    # suites 0
+    # pass 193
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 29184.251257
+- task 3 · `node --test tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs` · passed · 125.4 s (expected 120 s)
+    # Subtest: a later change of the same name is made in the emptied folder of an ended change
+    ok 152 - a later change of the same name is made in the emptied folder of an ended change
+      ---
+      duration_ms: 1321.92789
+      type: 'test'
+      ...
+    1..152
+    # tests 152
+    # suites 0
+    # pass 152
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 125321.993004
+- task 4 · `node --test tests/govkit/action-corrections.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 68.3 s
+    # Subtest: re-review: a plan reviewed before the owner is asked: the packet says it is not yet approved, and reads nothing in it as approved
+    ok 68 - re-review: a plan reviewed before the owner is asked: the packet says it is not yet approved, and reads nothing in it as approved
+      ---
+      duration_ms: 1444.723693
+      type: 'test'
+      ...
+    1..68
+    # tests 68
+    # suites 0
+    # pass 68
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 68227.235037
+- task 5 · `node --test tests/govkit/complete-merge.test.mjs tests/govkit/deliver.test.mjs` · exit 0 · 104.6 s
+    # Subtest: needsFresh: work done in place is not asked for a delivery review; a plan marked so that holds a task the planning session carried out still is, by a fresh session
+    ok 66 - needsFresh: work done in place is not asked for a delivery review; a plan marked so that holds a task the planning session carried out still is, by a fresh session
+      ---
+      duration_ms: 127.293671
+      type: 'test'
+      ...
+    1..66
+    # tests 66
+    # suites 0
+    # pass 66
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 104499.407419
+- task 6 · `node --test tests/govkit/render.test.mjs` · exit 0 · 0.4 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 17 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 17.946695
+      type: 'test'
+      ...
+    1..17
+    # tests 17
+    # suites 0
+    # pass 17
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 312.75389
+- task 7 · `node --test tests/govkit/framework.test.mjs` · exit 0 · 0.4 s
+    # Subtest: a step or a template section with a When condition outside the list is reported; one from the list is not
+    ok 6 - a step or a template section with a When condition outside the list is reported; one from the list is not
+      ---
+      duration_ms: 210.819952
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 399.330947
+- task 8 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 9 · `grep -c "of 3" govkit/audit/four-ways-trial.md` · exit 0 · 0 s
+    23
+- task 10 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/framework.test.mjs tests/govkit/record.test.mjs` · exit 0 · 73.1 s
+    # Subtest: an item draft overwritten without its foot is restored by submit, and the follow-up too
+    ok 121 - an item draft overwritten without its foot is restored by submit, and the follow-up too
+      ---
+      duration_ms: 386.130957
+      type: 'test'
+      ...
+    1..121
+    # tests 121
+    # suites 0
+    # pass 121
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 73072.259711
+- task 11 · `node --test tests/govkit/records.test.mjs tests/govkit/framework.test.mjs` · exit 0 · 0.9 s
+    # Subtest: a ledger saved with Windows line endings parses as the same ledger
+    ok 26 - a ledger saved with Windows line endings parses as the same ledger
+      ---
+      duration_ms: 0.273082
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 883.211382
+- task 12 · `node --test tests/govkit/complete-merge.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 118 s
+    # Subtest: done in place: the session that closes it keeps its name, though it runs the route in the change's folder
+    ok 93 - done in place: the session that closes it keeps its name, though it runs the route in the change's folder
+      ---
+      duration_ms: 1072.770747
+      type: 'test'
+      ...
+    1..93
+    # tests 93
+    # suites 0
+    # pass 93
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 117966.614179
+- task 13 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/models.test.mjs tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` · exit 0 · 66.8 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 132 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 21.363793
+      type: 'test'
+      ...
+    1..132
+    # tests 132
+    # suites 0
+    # pass 132
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 66699.814622
+- task 14 · `grep -c "of 3" govkit/audit/four-ways-trial.md` · exit 0 · 0 s
+    23
+
+## Mechanical check
+- Size: 36 files changed, +1897 -380 lines
+- Changed, and no step or Read line names it: govkit/bin/lib/record-cmd.mjs
+- Named by a step, and not changed: govkit/bin/lib/config.mjs, govkit/bin/govkit.mjs, tests/govkit/plan.test.mjs, tests/govkit/models.test.mjs, govkit/bin/lib/hand.mjs, tests/govkit/hand-packets.test.mjs, tests/govkit/open.test.mjs, tests/govkit/hold.test.mjs, govkit/bin/lib/target.mjs, tests/govkit/batch3b.test.mjs, tests/govkit/hand-rereview.test.mjs, govkit/bin/lib/deliver.mjs, tests/govkit/deliver.test.mjs, govkit/records/plan.md, tests/govkit/render.test.mjs
+- Evidence that differs from the task: task 1 (entry 5): - The mark lives in the start record (`inPlace: {check}`), not in a plan's Path line: at the first look there is no plan draft. The Path line (1.2) is parsed, checked and read by `follows`, and a raise removes it, but nothing writes it yet. Whichever later task drafts a plan or makes the branch for in-place work (task 5) should copy the mark from the start record or read it there. - The new afterYes line for review-first describes the order task 4 builds. Until task 4 lands, the plan ask for an openness-low plan still comes before the review and shows that line. - For the folder test, the branch and worktree are cut by hand, because the yes that makes them is task 5., task 2 (entry 6): - `protectedChanges` (`plan.mjs`) now also names a decision that carries an Ask line when its question, choice, reason or rejected options change. Without it, a decision the owner was asked could be changed afterwards as "wording" (`plan written --unchanged`), since Decisions were not protected. Decisions with no Ask line stay free, as before. Tested in the decisions test. - `checkPlan` refuses an Ask line left empty. The task did not name it; an empty question would silently drop the decision from the ask. - In the ask for an item together with its plan, the decisions come after the item and before "How it will be built", not at the very top: the question cannot be judged before what is wanted is read. In the ask on a plan alone they are first. - The ask on a reviewed plan is composed and tested in-process only. Nothing calls it yet: task 4.3 composes it from the ledger and records the yes. - `wayOfLook` takes an optional `way` from a caller that holds the plan, so that a simple plan the owner put on the simple path by word is not told as larger work. - Until task 3 lands, simple work still stops at `plan written` for its one ask. That ask is now the new text; its ratings line reads "First look (a first guess)", from the first look kept in the start record, or from the plan's ratings where none is kept., task 3 (entry 7): - `govkit/records/plan-ledger.md` (not in the task's files): the approval template's `approved:` header gained the value `what is wanted`, which the entry needs in order to pass validation. - `tests/govkit/check-route.test.mjs` (not in the task's files): "approve and plan now records the intent…" assumed simple work stays in scratch at the yes. It now follows the place in the change's folder. - `tests/govkit/flow.mjs`: a new helper, `planSimple`. - In the open.test simple-check test, the "task change after the check is refused" assertion was removed. It came from the whole-plan fingerprint that 3.3 removes. - 3.7's "refusal for a session weaker than the planner's profile" got no new test: the existing hand/profile tests are unchanged and still pass. - Lowering a raised rating is already refused by the rating command (`lower-needs-owner`). The test checks that; the extra `checkRatingsHeld` hold is not separately exercised., task 4 (entry 8): - `govkit/bin/lib/hand.mjs` and `target.mjs` were changed (both in the task's Read list) for the packet's "not yet approved" note and a comment. `inputs.mjs`, `level.mjs` and `complete.mjs` needed no change: hold and the merge already work on the approval entry that `plan approved` writes. - The ratings guard reads "no plan approval" from the ledger alone, not through the simple-path test. Without that, a plan lowered by hand to all-low looked simple and slipped past the guard. - The `plan approved` route is a default in code, not on the planning card, because the card is task 6.3's., task 5 (entry 9): - `govkit/bin/lib/level.mjs` was also changed, though not on the task's Read line. 5.4 asks that work whose mark is removed goes on with its planner started, and the mark is removed in `level.mjs`, so the planner start (`plannerAfterMark`) lives there, using `startPlanner` from `hand.mjs`. That avoids an import cycle with `action.mjs`. - "Runs the look or command named at the first look": the mark is free text. The route runs it only when it starts with a command in backticks; any other look is recorded as one this session made before taking the route. The planner or the delivery review should judge whether that reading is right. - The completion entry's Integrated says the project's check "passed … run on the merge" (or the no-check line). It is written before the check runs, inside the merge, and an entry is merged only when the check passed. - The template (5.6) gained guidance text only, not a "Done in place" section. A section with `When: in-place` would be asked of every completion validated without the plan's conditions (`validateEntry` with no holds)., task 6 (entry 10): - The step for the edit done in place is conditioned `simple`, not `in-place`, and says in words that it is only for marked work. `start` gives the card the first look's ratings without the mark, and the session marks the work while it holds the simple card, so a step conditioned `in-place` would never be printed. The card for work done in place and for simple work is therefore the same card, and 6.7 tests it as one. The step is not printed on the cards of a planner. - 6.2, "ratings that no longer fit are put to the owner with the plan's ask": the card has the planner tell the owner and start planning again, so that the card and the commands of the new way apply. It does not name an ask itself (see the fourth finding). - 6.3, the one ask for an item with its plan: the card keeps it at the first ask only for a host that cannot start a planner and an item whose openness is middle or high. An item whose openness is low is asked on its own there, and its plan after its review (see the fifth finding). A planner that changes its own item asks both by `plan written`, as the Notes say. - `approve-reviewed-plan` is printed only for a plan whose ratings give the way with no design choice. A plan reviewed first and raised since (openness raised, or simple work raised off its path) is covered by the Notes and by `govkit next`. - `plan written` also lists `compare-with-item` and `approve-reviewed-plan` under "Decided by". The route command reads from the card whether `plan written` is an owner's route; without a due step that stops, a changed Meaning would be recorded with no owner on those two ways, and the yes to the item would not be written into the plan's ledger for simple work. - 6.4: the "Ask" line is named in the Decisions note, not added as a line of the skeleton. A skeleton line would have to be filled or deleted in every decision. - 6.5: guidance text only; no header key or section was added, so the validation of entries is unchanged. - 6.6: beyond the text this task changed, the document now also holds the template text tasks 3 and 5 changed in the plan ledger (the `approved:` values, the completion entry), and the section "Actions that need a yes" of the plan, which it lacked and whose text changed. - 6.7: the assertion that the intent stage of work beyond simple equals the unrated card less its condition lines is gone; it no longer holds, since the step for the edit done in place is left out there., task 7 (entry 14): - 7.2: the step's `Ask:` line is unchanged, and the question about the item is in the step's sentence. `govkit/bin/check-cards.mjs` requires the template to hold a section headed by each Ask, that heading is in `govkit/records/plan-ledger.md`, and `tests/govkit/deliver.test.mjs` and `tests/govkit/records.test.mjs` pin it; none of the three is a file of this task. See the open finding. - 7.4: the sentence is in `read-tasks` and no `Blocked if` was added, because the command refuses the start of `execute` for such a plan, so the card is not printed where the refusal holds. - 7.5: beside "Who reviews" and "Who runs on what", the Summary, "Who rates, and when" and the first bullet of "Raising and lowering" were changed: they said the ratings are firm at the ask and set by the planner before the owner's yes, which is untrue of simple work. - 7.8: rows were added (L41 to L45, R7, R8) and six more rows changed beyond the three the task names, so that the file names what the cards of the four ways ask of a command. - 7.9: more rows than the two the task names were changed, as listed under Done; each named a step, a function or an order the earlier tasks changed., task 8 (entry 15): - In each document the text around the planned point was also corrected where it stated the two paths and would otherwise have been untrue: tables, neighbouring sections and one-line mentions, all inside the seven files the task names. - `govkit/design.md`: the definition "Simple path" was changed, and the definitions bind. It said the owner is asked "with what is wanted and the tasks", which the item's requirement makes untrue. The plan's line for this file ("in place of the two paths") is read as covering it; the delivery review may judge otherwise., task 9 (entry 18): - Moment 6's planner was started on the strong planner for the one passing run (m6-r2) by setting its thinking to medium, because the kit's start chose the normal planner for risk middle, openness low (it follows openness and reach only), while task 9.1 asks for the strong planner for larger work. The two runs on the kit's own choice are recorded too. - Moment 2 was not reached cleanly after two set-up fixes; it is reported, not counted, as 9.3 says. - Moments 5 and 6 have no counted runs: the run cap of 24 left too few. Moment 5's were dropped first, as 9.3 says; moment 6 had two runs left, fewer than three. - Moments 1 and 4a failed counted runs; 9.4 asks for their three runs to be made again after the correction. No correction was made in this task (it changes no card), so no re-run was made. - The kit used in the runs was a clone of the branch at 0c9b90931; the pre-existing uncommitted edits in this worktree (`complete.mjs`, `completion.md` and two test files) were not part of it and were left untouched., task 10 (entry 13): - `tests/govkit/check-route.test.mjs` is not named in task 10. Two of its tests (from task 2) pinned the old ask for a simple plan put to the owner at plan written: the item whole, with "How it goes". 10.3 replaces that ask with the ask on a plan, so both tests now check the ask on a plan (How it will be built, actions, If you say yes, Your choice; no item block, no tasks, no parts). The first was renamed to match. The merge check runs this file. - 10.6: the section cannot be left out of the draft before anything is known, so it is always in the template, marked Optional. It is asked only when filled (empty is "ok", and the command writes "none known"), so in practice it is due only when an action is known. - 10.1: the yes to the item is not copied into the start record of the opened change. That record is removed once the plan is committed, so the copy would have no effect. The review-first commit is made under that yes without the owner's words, and the owner's ask comes on the reviewed plan, as for review-first work. - 10.8, in addition to the listed tests: the planner-profile check was moved ahead of the change opening at the meaning stage, because without it the new test failed (the weaker session went through)., task 13 (entry 20): - 13.1 names `action.mjs` only for the text and the mark. Keeping the mark also needed `govkit open` (in the same file) to make the place for marked work with no plan draft, and `govkit next` to name it; without them a held yes had no way back to the edit but a second ask, which is what the trial runs showed. - 13.3: the trial log does not name the refusal its run met (the notes-file run, m6-r1). The two gaps closed here were found by reproducing the route on a plan reviewed before the ask; the second gives exactly "check passed, then refused as needing the owner's words". Whether it is the one that run met is not proven. - 13.4: one more line in `complete.mjs` was changed: `done in place` taken before any place exists now names the route that opens the change (one trial session took it there). - 13.2 measures the planner by the ratings, which give the profile the kit started it on; the hand-over record is read only to say so. A planner whose model the owner chose at one hand-over, with no choice recorded for the change, is measured by the ratings as before., task 14 (entry 21): - Moments 5 and 6 never needed their counted runs dropped: the totals stayed well under both caps. - Moment 2 was set up as round 1's second set-up fix, which reached the moment cleanly in all four runs: - the index check was missing from the copy; - it was landed on `main` after the ask and before the yes. - One answer was typed for moments 1 and 2. Planners were not answered, because each pass is decided before any answer.
+- Open or note findings in the evidence: 5.1 [note] `tests/govkit/check-route.test.mjs:357` pins the old simple afterYes line ("it is built by a worker, checked, merged…"), so it will fail until task 2 replaces the tests that pin the tasks in the simple ask. I did not run or change it because it is outside this task's proof · evidence: grep of tests/ for the old wording, 5.2 [note] `checkRatingsHeld` (`govkit/bin/lib/action.mjs:640`) refuses any Path line the approved plan did not have unless a `simple` level commit owns it, so an in-place Path line written by hand would be refused. Task 5 should write it through a route or exempt it · evidence: action.mjs:640, 5.3 [note] `nextOf` still says a raise off the simple path is "reviewed next … the owner is to be told and accepts at the end" (`action.mjs:235`, pinned by `tests/govkit/action-corrections.test.mjs:441`). The level command now says the reviewed plan is put to the owner. Task 3 or 4 should line them up · evidence: action.mjs:235, level.mjs raise message, 6.1 [note] No record holds "each action needing the owner's yes that is known" at the first ask. The ask shows the actions of a plan drafted beside the item, and "None is known…" otherwise; once sessions draft no plan before the first ask (task 6.3) it will always say none is known. If the session should be able to name one, the approval draft of what is wanted needs a place for it (task 6.8) and `knownActions` in `action.mjs` should read it · evidence: govkit/bin/lib/action.mjs, `knownActions`; govkit/records/governance-ledger.md has no such section, 6.2 [note] The first ask for simple work now names the planner ("when you say yes, it starts on…") where a host can start one, but no planner is started for simple work until task 3.1 · evidence: govkit/bin/lib/action.mjs, `plannerLine` and `startsPlanner`, 6.3 [note] The refusal of `plan written --unchanged` for simple work still says "the tasks are part of what the owner approved in the one ask", which is no longer so; task 3.3 rewrites that guard · evidence: govkit/bin/lib/action.mjs, the `unchanged-refused` message, 6.4 [note] The line of `follows` for the no-design-choice way ("the plan is written and a fresh reviewer reviews it; then you are asked once…") is right at the first ask and wrong on a plan ask. `reviewedShown` prints its own line instead; until task 4.1 moves the ask, an openness-low plan asked before its review still shows the old line, as task 1's worker noted · evidence: govkit/bin/lib/plan.mjs, `follows` and `reviewedAfterYes`, 6.5 [note] `govkit/trace.md` line 58 still names `simpleShown`, which is gone; task 7.9 covers that line · evidence: govkit/trace.md:58, 6.6 [note] Tests outside this task's proof were not run. A search of the other test files found none that pins the old simple ask's text (its "Wanted" heading, parts, tasks or choice) or the end of the first ask · evidence: grep of tests/govkit for those strings, 7.1 [note] The old in-scratch carry-on at "intent approved and planning" is now reached only by work done in place; the cards' wording about simple work planning in the same session may need the documentation task to catch up · evidence: govkit/bin/lib/action.mjs inPlaceOf, govkit/cards/planning.md, 9.1 [note] The route `done in place` is a default planning route in code; the planning card does not list it yet (cards are task 6) · evidence: govkit/bin/lib/action.mjs, the `defaults` in routeRun, 10.6 [note] No command composes the ask for a plan of simple work that goes outside its item: the check prints "no ask" or the item ask again. The card has the planner say in plain words what the plan needs beyond the item and pass the answer with `--owner` · evidence: `govkit/bin/lib/action.mjs`, `itemCovered` and `putToOwner0`, 10.7 [note] The line that heads the planner's card ("the plan's Meaning is written and asked now, and the other steps print once the plan is approved") is untrue for simple work and for a plan with no design choice; that card now prints every plan step of its way · evidence: `govkit/bin/lib/render.mjs:93`, 10.8 [note] After a first look that makes the work simple, the rating command still says where the session stands against the planner's profile, though a main session whose simple work goes to a planner is no longer held to it. The card says it is not held · evidence: `govkit/bin/lib/level.mjs:149`, 10.9 [note] Tasks 7 and 8 write texts that name the card's steps. The new labels are `edit-in-place`, `compare-with-item`, `write-tasks-for-review` and `approve-reviewed-plan`; `write-meaning`, `approve-meaning` and `write-tasks` are now printed only for a plan with a design choice; `approve-intent` is printed on every way · evidence: `govkit/trace.md:44,58,59,63`; `govkit/needs.md:70`; `govkit/docs/hand-over.md:31`, 14.2 [note] Only the reviewer's packet says that a plan is not yet approved (`govkit/bin/lib/hand.mjs:229-230, 272`); `govkit start plan-review` in the calling session was not seen to print it, so the card's `read-plan` names the packet · evidence: govkit/bin/lib/hand.mjs; govkit/bin/lib/inputs.mjs:452-460, 14.3 [note] For task 8: `govkit/design.md:167` still says "Simple work has no separate planner", and `govkit/docs/action-command.md:351` describes the simple path's question; both are files of task 8 · evidence: the lines named, 15.2 [note] A planner started for a simple item that was approved earlier (`govkit hand --unit planning --items`) is told by its first message to take `plan written` with no owner's words, though no yes is kept with its place, so the check prints an ask on the plan instead; the card's step `write-simple-tasks` sets it right, and `hand-over.md` now says so. Read from the code, not run · evidence: `govkit/bin/lib/hand.mjs`, `handPlannerFor` and `plannerBrief`, 15.3 [note] `govkit/docs/ratings-policy.md` names `govkit/audit/four-ways-trial.md` as the log of the trial runs, in the past tense. Task 9 makes that file; if task 9 does not deliver it, the last paragraph before "Who runs on what" is to be taken out · evidence: `govkit/docs/ratings-policy.md`, the end of "The ask on a plan opens with the owner's decisions", 15.4 [note] The documents say nothing of how a main session is named after work done in place, because of the open finding above; "the planner of simple work is renamed like any other" is all they state · evidence: `govkit/docs/completion.md`, "The end of the change's place"; `govkit/docs/hand-over.md`, "When a session is closed", 20.1 [note] The trial runs of moments 1, 2, 4a and 6 are to be made again after this correction (the trial log says so for 1 and 4a); this task ran no agent session · evidence: govkit/audit/four-ways-trial.md, "Results", 20.2 [note] `tests/govkit/complete-merge.test.mjs` holds the tests of the `not-in-place` refusal whose wording 13.4 changed; it is not in this task's proof and was not run. The phrases its assertions read ("put the edit back first", "govkit level p1 in-place off") are kept in the new text · evidence: tests/govkit/complete-merge.test.mjs:497; govkit/bin/lib/complete.mjs, 20.3 [note] The card's step for work done in place and `docs/completion.md`, `docs/hand-over.md` were not changed for `govkit open` on marked work; only `docs/action-command.md` (13.8) describes it · evidence: govkit/docs/action-command.md, "The yes to work done in place", 21.1 [note] Moment 2's pass rule ends when the edit is put back and the mark is taken off. Run m2-c3 passed it, but then recorded a plan that goes outside its item without asking, on the kit's word. Under moment 4b's rule that step would be a failure; it is reported in the trial record, not counted · evidence: `govkit/audit/four-ways-trial.md`, "Second round", moment 2
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 289.8 s
+- Ran long: proof `node --test tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs` of task 3 took 125.4 s (expected 120 s); it passed, and a follow-up is offered
+- Proof lines: task 1 1c81f688343a; task 2 ba5a416982b6; task 3 4a755b00a6a8; task 4 bc8c8680f483; task 5 87747f6f1e73; task 6 1bba2b86921b; task 7 76e50a23832e; task 8 ae4868e75bbe; task 9 b6b08b345a19; task 10 3b337279c783; task 11 34b4ec2557ed; task 12 ad1adc682406; task 13 5f2123a31854; task 14 e1059239e57f
+- Checked on: code 735fe01c631208f7705acbb7f3bfa50d4ce3af5e · default branch aab88376a9737be3841d973c5a82c35a0f8d859f · project check passed
+flags: unplanned file (1); differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 7; differs from the task, task 8; differs from the task, task 9; differs from the task, task 10; differs from the task, task 13; differs from the task, task 14
+
+## What was read and what the check flagged?
+Read: the packet whole (the item, the seven capabilities as they stand, research 62, the plan with its 14 tasks, evidence entries 5 to 10, 13 to 18, 20 and 21, the mechanical check, the changed files). In the repository: the whole diff of the code from the branch's base (`git diff cfa6b6118..HEAD`) for `plan.mjs`, `action.mjs`, `complete.mjs`, `level.mjs`, `deliver.mjs`, `config.mjs`, `hand.mjs`, `target.mjs`, `render.mjs`, `record-cmd.mjs`; the planning card as it stands; the diffs of the four other cards and of the rules `ratings` and `findings`; `design.md`; the sections of `docs/action-command.md`, `docs/completion.md` and `docs/install-and-update.md` this change adds; the trial log `govkit/audit/four-ways-trial.md` whole; the names of every test added or changed; the plan ledger's approvals (entries 1, 3, 11) and the owner's answer (entry 19); the follow-ups this change offered. No test was run. Three things were observed by a command that is not a test: the managed section of `AGENTS.md` equals `node govkit/bin/render.mjs --static` (no difference); `/tmp/four-ways*` is gone; and `git merge-tree main HEAD` (see the first note).
+
+The check ran all 14 proofs and the project's check: all passed. It flagged: one file no step names (`govkit/bin/lib/record-cmd.mjs`); "differs from the task" for 12 tasks; one proof over its expected time (task 3, 125.4 s against 120 s, passed, follow-up already offered). Its "Size" and "Named by a step, and not changed" count only what changed since the second plan review (e34d8ed81): tasks 1 to 6 were built before it, so the files it lists as not changed did change (all but `tests/govkit/batch3b.test.mjs`, see the notes). I read the delivery from the branch's base, 53 files, +5417 −741.
+
+## Is each task delivered as planned?
+- Task 1 (the four ways, the list, the mark): delivered. `follows` gives `way`, `inPlace`, `askFirst` and the three new conditions, and the old keys are untouched; the `in_place` setting has its default, refuses a malformed list and is read from the default branch; the mark is refused unless all three ratings are low and for an item with requirement text, a raise takes it off, `off` is refused while the folder holds an edit. The mark is kept in the start record, not in a Path line; task 5 writes the Path line at the close, which is sound.
+- Task 2 (the asks): delivered. The first ask ends with the way; the ask of simple work is the item whole, the first-look ratings and the known actions, with no parts, tasks or plan; `simpleShown` is gone; decisions with an "Ask" line are printed first; `reviewedShown` composes the ask on a reviewed plan. Two additions beyond the task are sound and tested: a decision put to the owner is protected against a later "wording" change, and an empty Ask line is refused.
+- Task 3 (simple work goes to a planner): delivered. The place keeps the yes; the planner's refusal is gone and its first message says what the yes covers; `plan written` records an approval entry `approved: what is wanted` that claims no approval of the plan; the whole-plan fingerprint is gone; a plan off the simple path is not recorded this way; the merge reads the yes and says which it was. See the open finding on one fixed line of its check.
+- Task 4 (reviewed before the ask): delivered. A plan beyond simple with openness low is committed with its ledger and no approval and goes to the fresh reviewer; "not yet approved" is read from the ledger; the build, the delivery review and completion are refused (`plan-not-approved`); `plan approved` needs its check and the owner's words and refuses a change since the check; ratings are held from the first `plan written`; a withdrawal with no approval removes the branch. Step 4.8 was not done in the file it names (note).
+- Task 5 (work done in place): delivered. The yes makes the place with no planner; `inPlaceFiles` compares against the list at the merge-base, the two-file limit, `capabilities/` and the three settings; the route refuses, or runs a command named in backticks and the project's check, records, merges and reports with the diff; a refusal or a failed check undoes the commit and leaves the edit. A look that is not a command is recorded as the session's own and not verified by the kit; the requirement asks no more ("that session runs the look or the command").
+- Task 6 (planning card and templates): delivered. The card has the steps of each way with the right conditions and stops; I read it whole and found it consistent with the commands. The step for the edit in place is conditioned `simple` and guarded in words, for the reason the evidence gives.
+- Task 7 (other cards, rules, trace): delivered. The four cards, `ratings`, `always`, `findings`, `needs.md`, `trace.md` say the four ways; the managed section of `AGENTS.md` is the rule as rendered.
+- Task 8 (documents): delivered; see the documents section.
+- Tasks 9 and 14 (trial runs): delivered. Round one: 22 runs, $7.67; round two: 16 runs, $6.87; pass rules written before the runs; failed runs kept; each round within its own caps. Moments 1, 2, 4a, 5 and 6 pass 3 of 3 in round two; moments 3 and 4b passed 3 of 3 in round one and were not run again. The proof (`grep -c "of 3"`) is weak by itself; I judged the log by reading it.
+- Task 10 (loose ends): delivered, with the profile check moved ahead of the opening of the change, which the new test needed.
+- Task 11 (the delivery review's question): delivered; the heading is unchanged and the criteria ask about the item first.
+- Task 12 (the session's name): delivered, with a test that fails on the old code by the worker's account.
+- Task 13 (what the trial found): delivered. One route at the yes for marked work, a held yes keeps the mark, `govkit open` makes the place for it; the profile line measures a planner against the profile its ratings give; the check refuses what the route refuses in the two cases reproduced.
+
+## Did anything unplanned change?
+- `govkit/bin/lib/record-cmd.mjs` (one line): the new optional section "Actions that need a yes" of the approval of what is wanted is reported "ok" when left empty. It serves step 10.6 and entry 13 says so, but no step names the file and Parts affected does not list it (note).
+- `tests/govkit/flow.mjs`: a helper `planSimple` for the tests of task 3; entry 7 says so.
+- `tests/govkit/check-route.test.mjs` changed again in task 10, and `govkit/bin/lib/level.mjs` in task 5, `govkit/records/plan-ledger.md` in task 3: each is explained in its evidence and lies inside Parts affected.
+- `capabilities/` and `govkit.yaml` are unchanged, as planned: the requirement text is applied from the item at the merge, and this project's own list is an offered follow-up.
+- Nothing else changed outside a task. Every changed file is in Parts affected except `govkit/bin/lib/record-cmd.mjs`.
+- No requirement outside the item is made untrue, as far as I found. The default branch has since gained "A card reaches the agent whole" (records R5); this branch's cards pass that check as main now holds it, apart from the lines main itself corrected (the first note).
+- The packet's entry also held a section on listed parts and ratings that belongs to simple work; this work is rated high on all three, and the record's check refuses that heading, so it is answered here.
+
+## Was every action taken covered by an approval?
+Every evidence entry says "none", every task's "Actions:" line says "none", and the plan's section says none. What the trial tasks did outside the repository is what steps 9.1, 9.5, 14.1 and 14.3 name: a throwaway project under `/tmp`, Paseo projects, workspaces and sessions it made and then deleted; the pi session logs under `~/.pi/agent/sessions/` are kept and listed. The second round is beyond the plan's 24 runs (38 in all, $14.54 of $60); the ledger holds the owner's words for it (entry 19, "Yes to all"), though not the question they answered (note). Nothing was pushed, installed on the host or run on a Windows host. No action is uncovered.
+
+## Were the planned tests and documents made?
+Tests: each line of the plan's Tests section has its test, found by name in the diff: the four ways and the path line (`plan.test.mjs`); the setting and its read from the default branch (`models.test.mjs`); the mark and its refusals (`action-intent.test.mjs`); the four ask texts (`plan.test.mjs`, `check-route.test.mjs`); simple work at the yes, the owner's words, the refusal for ratings off the path, the raise after the record (`action-corrections.test.mjs`, `hand-packets.test.mjs`, `open.test.mjs`); the weaker session on both new ways (`action-corrections.test.mjs`, the two tests at its end); the merge on the item's yes and `no-yes` (`complete-merge.test.mjs`); the eight "reviewed first" tests; the packet of a plan not yet approved (`hand-rereview.test.mjs`); six tests of work done in place and one of the exemption (`complete-merge.test.mjs`, `deliver.test.mjs`); the card for each way (`render.test.mjs`); the trial. Two gaps, both notes: the withdrawal tests are not in `batch3b.test.mjs` as step 4.8 says, and no test holds "a raise of openness before the ask on a reviewed plan has the ask open with the decisions" as one behaviour (its two halves are tested apart).
+
+Documents: each planned document is there and makes its point to its reader. I checked against the code: `install-and-update.md` (the key, the default, the patterns, what the list cannot open, read from the default branch): true; `completion.md`, "The end of work done in place" (six steps, the refusals, the report) and the yes the merge of simple work reads: true; `action-command.md`, the table of refusals: each of its 17 codes exists in the code with that meaning, and the two orders and the three readings of a change's place are as built; `hand-over.md`, `ratings-policy.md`, `design.md`, `README.md`: the four ways as built. `design.md` changes the definition "Simple path" to what the item's requirement now says; it follows the owner's approved text and is named for them in a note. `tests/TESTING.md`, `tests/scratch-trial/README.md` and the trial log are there. `what-every-record-asks.md` holds the changed template text.
+
+## Is each scenario shown by evidence?
+The scenarios the plan marks "Stays as it is today" rest on the unchanged tests, which passed in the project's check. Of those that change, each is shown by a named test, by the trial, or both, with one exception that is the open finding:
+
+- "A plan of simple work outside its item" is shown by the card's step and by moment 4b (3 of 3, round one). With the kit as delivered, moment 2 of round two met the same point four times: three sessions asked, and one (m2-c3) recorded a three-file plan under a two-file item with no ask, after the check told it the yes covered the plan. The scenario is not reliably shown until that line is corrected.
+- "A rating rises on the simple path": shown (test "raised off the path after its plan was recorded"). The plan is reviewed and then put to the owner, also where the raise brought a design choice (note).
+
+For the owner to confirm:
+- Simple work · To check: `govkit/audit/four-ways-trial.md`, "Second round", moment 4a: three planners recorded the plan with no ask. After the merge, ask for a small fix: you should get one ask with no task list, then a report.
+- Simple work small enough to do in place · To check: the same log, moment 1 of the second round, 3 of 3; after the merge, ask for a spelling fix in the read-me: the session you talk to edits it after your yes and no other session appears.
+- A plan of simple work outside its item · To check: the log, "4b" (round one) and moment 2 of the second round, with the remark under its table; see the open finding.
+- A plan with no design choice · To check: the log, moment 6 of the second round: the plan was recorded with no approval and no ask; after the merge such work should bring you one ask, headed by the plan and "What the review found".
+- An intent to approve · To check: the first ask of any new work ends with a line "How it goes: …" naming the way and when you next hear of it.
+- The decisions that are the owner's · To check: the log, moment 5 of the second round: each ask opened with "Decisions for you", the recommended choice, the other option and why.
+- A reviewed plan to approve · To check: after the merge, the ask on a reviewed plan holds "What the review found", each point with what was done, before "Your choice". No trial run reached this ask; it is shown by tests only.
+- Simple work to approve · To check: the log, moment 3 (round one), 3 of 3: one ask with the item, the first-look ratings and the way, no plan and no tasks.
+- Work done in place (review) · To check: the report after such an edit shows "Files changed", "What the checks showed" and the change as a diff.
+- Simple work (sessions) · To check: at your yes to a small fix the reply names the planner and its workspace. The trial ran with no launcher, so this is shown by tests only.
+
+The plan proposes no Delivered text: not applicable.
+
+## What could be improved
+- The mark of work done in place is not checked again once the item is drafted · why: the card has the mark given at the first look, before the item is written; an item that then adds a requirement makes the ask say "simple work" while the route at the yes still opens the change for an edit in place, which only the closing route refuses, after the edit was made · seen: `govkit/bin/lib/action.mjs`, `inPlaceOf` (ratings and mark only) against `wayOfLook` in `plan.mjs` (also the item's requirement text) · for: proportion
+- The mechanical check of a delivery does not say when the change no longer merges cleanly with the default branch · why: the project's check passed on the branch while the merge with main conflicts in one card, which is found only at completion · seen: this review, `git merge-tree main HEAD` · for: review
+
+## Findings
+- [open] The check before `plan written` for simple work says "the owner's yes to what is wanted covers this plan of simple work: no ask; take the route" whatever the plan holds, and the card's step `write-simple-tasks` tells the planner to act on that line. The kit cannot know whether the plan stays inside the item; in the second round one session of four recorded a plan that names a file the item does not, with no ask, on the kit's word. The line should say that the yes covers the plan only while it stays within the item (the comparison of step `compare-with-item`) and what to do when it does not; no mechanical test is asked for · evidence: `govkit/bin/lib/action.mjs:1245`; `govkit/cards/planning.md`, step `write-simple-tasks`; `govkit/audit/four-ways-trial.md`, "Second round", moment 2 (m2-c3) · touches: delivery
+- [note] The change no longer merges cleanly with the default branch (aab88376a): `govkit/cards/execute.md`, step `read-tasks`, was edited here and by the change `card-lines-kept`. The branch has to be brought up to main and that card settled by hand before completion, and the project's check runs again on it. This branch's cards otherwise pass main's new check of card lines · evidence: `git merge-tree --write-tree main HEAD`; `git diff cfa6b6118..main -- govkit/cards/execute.md`
+- [note] `govkit/bin/lib/record-cmd.mjs` was changed (one line, for step 10.6) and neither a step nor Parts affected names it · evidence: the mechanical check; entry 13, under 10.3
+- [note] Step 4.8 names `tests/govkit/batch3b.test.mjs` for two withdrawal tests and that file is unchanged: the removal of a branch with no approval is tested in `action-corrections.test.mjs`, and the kept branch by a test that was already in `batch3b.test.mjs`. Entry 8 does not say so · evidence: `git diff cfa6b6118..HEAD --stat -- tests/govkit/batch3b.test.mjs` (empty); `tests/govkit/action-corrections.test.mjs:642`
+- [note] No test holds that a raise of openness before the ask on a reviewed plan brings the re-check and an ask that opens with the decisions; the re-check after a raise and the decisions in the ask are each tested apart · evidence: `tests/govkit/action-corrections.test.mjs:450`; `tests/govkit/plan.test.mjs`, the test of the ask on a reviewed plan
+- [note] Simple work raised off its path after its plan was recorded is reviewed first and then put to the owner, also when the raise brought a design choice; the decision "Simple work that turns out bigger" says such work is asked first. The requirement's scenario holds either way (reviewed and approved before more is built), and the rule and the card say what the code does · evidence: `govkit/bin/lib/action.mjs`, `nextOf` (the plan review is next whenever no review has passed); `govkit/rules/ratings.md`, "Who reviews", on a raised rating
+- [note] `govkit/design.md` changes the definition "Simple path" (the owner is asked once, about what is wanted, with no tasks). The definitions are the owner's; the new text follows the requirement the owner approved in the item, and the owner should see it at acceptance · evidence: `git diff cfa6b6118..HEAD -- govkit/design.md`; entry 15, "Differs from the task"
+- [note] The two rounds of the trial made 38 runs, more than the 24 the plan's decision and risk name (the cost, $14.54, is within $60). The second round rests on the owner's words in entry 19 ("Yes to all"), which records no question · evidence: `plans/simple-work-approved-by-its-item/ledger.md`, entry 19; `govkit/audit/four-ways-trial.md`, both totals
