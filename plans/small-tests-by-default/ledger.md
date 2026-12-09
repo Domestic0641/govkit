@@ -1391,3 +1391,199 @@ none
 
 ## Findings
 - [note] the accepted-files line and the move-up line in the owner's texts are still not covered by a test in complete-times.test.mjs (as in entry 13); the task's one case is met · evidence: tests/govkit/complete-times.test.mjs
+
+---
+
+entry: 21
+kind: delivery-review
+record: plan-ledger
+plan: small-tests-by-default
+action: delivery-review
+route: findings
+date: 2026-12-09
+session: 01a25ad9-0321-762d-806d-ce009a234432
+authority: none needed
+base: 488246cb5
+summary: Tasks 1 to 7 are delivered as planned and all proofs and the project check pass; two findings for the delivery: a new test sleeps on the real clock against the rule this change adds, and the testing guide says no file is allowed over the limit while the owner allowed deliver.test.mjs
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+
+## Proofs run
+- task 1 · `node --test tests/govkit/test-times.test.mjs` · exit 0 · 0.1 s
+    # Subtest: the totals line says how many tests the change added or removed, or that there is no baseline
+    ok 11 - the totals line says how many tests the change added or removed, or that there is no baseline
+      ---
+      duration_ms: 0.482243
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 100.832963
+- task 2 · `node --test tests/govkit/examples.test.mjs tests/govkit/release.test.mjs tests/govkit/integrate.test.mjs` · exit 0 · 8 s
+        1..8
+    ok 21 - release
+      ---
+      duration_ms: 5016.23382
+      type: 'suite'
+      ...
+    1..21
+    # tests 28
+    # suites 1
+    # pass 28
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7940.980292
+- task 3 · `node --test tests/govkit/deliver-times.test.mjs` · exit 0 · 14.8 s
+    # Subtest: on simple work the route passed is refused while a new file is over, even with a line accepted
+    ok 9 - on simple work the route passed is refused while a new file is over, even with a line accepted
+      ---
+      duration_ms: 2374.039439
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 14765.833348
+- task 4 · `node --test tests/govkit/deliver-times.test.mjs` · exit 0 · 14.1 s
+    # Subtest: on simple work the route passed is refused while a new file is over, even with a line accepted
+    ok 9 - on simple work the route passed is refused while a new file is over, even with a line accepted
+      ---
+      duration_ms: 2180.220076
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 14063.73426
+- task 5 · `node --test tests/govkit/complete-times.test.mjs` · exit 0 · 9.1 s
+    # Subtest: with no times file recorded the acceptance text has no section on the tests
+    ok 3 - with no times file recorded the acceptance text has no section on the tests
+      ---
+      duration_ms: 2981.563542
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9058.703025
+- task 6 · `node govkit/bin/text-limits.mjs` · exit 0 · 0.1 s
+    file records/header.md: 777 bytes, limit 777
+    file records/items.md: 4204 bytes, limit 4204
+    file records/plan-ledger.md: 19119 bytes, limit 19119
+    file records/plan.md: 12204 bytes, limit 12204
+    file records/research.md: 4310 bytes, limit 4310
+    file rules/always.md: 8941 bytes, limit 8941
+    file rules/capabilities.md: 2577 bytes, limit 2577
+    file rules/findings.md: 4219 bytes, limit 4219
+    file rules/follow-ups.md: 4347 bytes, limit 4347
+    file rules/ratings.md: 16138 bytes, limit 16138
+    file rules/research.md: 3066 bytes, limit 3066
+    file standards/documentation.md: 1696 bytes, limit 1696
+    file standards/live-check.md: 1115 bytes, limit 1115
+    file standards/testing-guide.md: 2919 bytes, limit 2919
+    file standards/testing.md: 7711 bytes, limit 7711
+- task 6 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 6 · `node --test tests/govkit/text-limits.test.mjs tests/govkit/records.test.mjs tests/govkit/deliver.test.mjs` · exit 0 · 53.9 s
+    # Subtest: limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+    ok 57 - limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one
+      ---
+      duration_ms: 0.748084
+      type: 'test'
+      ...
+    1..57
+    # tests 57
+    # suites 0
+    # pass 57
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 53869.01975
+- task 7 · observation: not run by the command · Proof: the times file names every `tests/govkit/*.test.mjs` file, checked by one short command that counts its entries against the folder
+
+## Mechanical check
+- Size: 28 files changed, +718 -112 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 16): no (the differences already recorded in the earlier entry for this task stand), task 2 (entry 17): no (the differences already recorded in the earlier entry for this task stand), task 3 (entry 18): no (the differences already recorded in the earlier entry for this task stand), task 4 (entry 19): no (the differences already recorded in the earlier entry for this task stand), task 5 (entry 20): no (the differences already recorded in the earlier entry for this task stand), task 6 (entry 14): - 6.2: only one line is raised, not five. The printed cards `plan-review check`, `review` and `challenge` do not print the template's instructions, so their sizes are unchanged (6946, 8180, 8716) and their lines are untouched; `card delivery-review whole` got smaller (7868 to 7850, the removed "When: beyond") and is lowered. The template's file grows by 86 B, not the "about 60" of the proof: the two added sentences are 45 and 52 B with their spaces and line marks, less the removed line. - 6.1d: the proof's wording for the testing guide's "Level" instruction would have made the file 2,929 B against its limit of 2,922, and the task allows no raise of that line. Written instead as "<Set in `check.level`. Above Start: the owner's decision that set it, with the change and the measurement it rests on.>": the same point, 2,919 B. - 6.1: the standard ends 178 B smaller, against the proof's "about -150". - 6.5: `govkit/needs.md` had no list of checks not built, so the section is new. In `AGENTS.md` the three settings are named under "Project settings", where `govkit.yaml` is described, and the examples folder under "What is where". - 6.6: the "Limits list" no longer names the three files with their times alone; those figures came from the removed table. It says that no file is allowed over and that the delivery check reports the files over., task 7 (entry 15): No. Two points for the reviewer: the added/changed set is taken from the diff against `main` plus the uncommitted working-tree edits, and the wall time is from the shell (258.6 s), where the runner reported 258.5 s. Node used was v22.23.3, not the Node 20.11 that CI pins, so the reporter's Node 20 compatibility is not verified here.
+- Open or note findings in the evidence: 20.1 [note] the accepted-files line and the move-up line in the owner's texts are still not covered by a test in complete-times.test.mjs (as in entry 13); the task's one case is met · evidence: tests/govkit/complete-times.test.mjs, 14.1 [note] The testing-guide template says nothing opposite to the new behaviour outside "Level"; its "Limits list" and "Limits check" lines describe a hand-kept list that the delivery check's report now partly replaces, which is offered as a follow-up above · evidence: `govkit/standards/testing-guide.md`, "Every level" and "Growing", 14.2 [note] `govkit/docs/example-agent-run.md` holds a captured run with the standard's old text ("Hangs and flaky tests", "Cheap checks stay light"); it is a record of a past run and was left as it is · evidence: `govkit/docs/example-agent-run.md`, lines 887 to 891, 15.2 [note] The run used Node v22.23.3; the reporter's Node 20.11 compatibility (CI pin) is not checked by this task · evidence: `.github/workflows/check.yml`; `govkit/examples/test-times.mjs` header
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 283 s (expected 180 s)
+- Ran long: the project's check took 283 s (expected 180 s); it passed, and a follow-up is offered
+- Proof lines: task 1 068d2633efc5; task 2 6b2ea88b9723; task 3 51ab4c78f540; task 4 51ab4c78f540; task 5 7574e7b7a3d5; task 6 45d6d38d4ea1; task 7 a70d19671e09
+- Checked on: code 19339f88e771772c91af8a0ff2fd31696ab10ad7 · default branch af549e8a75aa7d220dbbb6a02d18becc1e04b433 · project check passed
+flags: proof is an observation only, task 7; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 7
+
+## What was read and what the check flagged?
+Read: the packet whole (the review purpose, the item small-tests-by-default, the review and kit-text requirements, research #117, the plan with its Parts affected, Decisions, kit text proof and tasks 1 to 7, evidence entries 9 to 20), the mechanical check, the changed-file list, and the diff df55c56e3..488246cb5 file by file: `test-times.mjs`, `config.mjs`, `deliver.mjs`, `action.mjs`, `complete.mjs`, the three files in `govkit/examples/`, `install-manifest.txt`, `govkit.yaml`, the standard, the testing-guide template, the plan-ledger template, the delivery-review card, `text-limits.txt`, `trace.md`, `needs.md`, `AGENTS.md`, `install-and-update.md`, `tests/TESTING.md`, and the new and changed test files. Also read `.github/workflows/check.yml` to see how CI reads the check command.
+The check flagged: every proof exits 0 (tasks 1 to 6); task 7's proof is an observation, judged from entry 15; no file changed outside a step or Read line, and none named and unchanged; the project check passed in 283 s against 180 s expected (ran long, a follow-up offered); "differs from the task" on every task (entries 16 to 20 point back to the earlier entries; task 6 and 7 have real differences, judged below); four notes (20.1, 14.1, 14.2, 15.2). This delivery's own check runs the kit as it is on main, so it has no per-file lines; the plan expected that and put task 7 in their place.
+
+## Is each task delivered as planned?
+- Task 1: `govkit/bin/lib/test-times.mjs` holds the two shapes in its header and plain functions with no file, git or clock access (reading, relative paths including another worktree, files over a limit marked new/changed/old with "exactly at" not over, check lines, baseline by latest commit, cost on touched files only, the finding line, `unsettled`, follow-up wording, level figure, per-file only from Growing, `recommendMove` never at Large). `test-times.test.mjs` has 11 in-memory cases covering 1.4's list. Proof passed (0.1 s). Delivered.
+- Task 2: the reporter (sums nesting-0 durations per file, counts non-suite tests, writes only when `GOVKIT_TEST_TIMES` is set, prints nothing), the fake clock, `small.example.mjs` (outside the `*.test.*` glob), `examples` in the manifest, the three settings read and refused in `config.mjs` (defaults none, 60, start), `govkit.yaml` with the reporter, `file_limit: 60`, `level: growing` and a header comment. Tests: one child run in `examples.test.mjs`, one case each in release and integrate. Proof passed (8 s). The difference (two reporters each with a destination; `NODE_TEST_CONTEXT` cleared in the child) is needed and harmless; CI joins the JSON array and runs it through `sh`, so the glob still expands there. Delivered.
+- Task 3: `deliverCheck` runs the check with `GOVKIT_TEST_TIMES` naming a temp file outside the repository (removed after), keeps `times`, `over`, `openLines` in the stored check, puts the lines under the project check line (stripped and made again on reuse; a ledgered reuse reads `plans/<name>/test-times.json`), and leaves the line as today with no times file or no limit. `fillDelivery` adds the open line; `offerSlow` files one follow-up per old file and one for a move up, each skipped when an offered or open one names it. Proof passed (14.8 s). The difference (the Time line shown at Start with a limit set) serves the owner's texts and contradicts no scenario. Delivered, except the test finding below.
+- Task 4: the route `passed` is refused (`slow-file`) while this commit's stored check lists a new or changed file over with no `accepted` line in the ledger or draft, and on simple work while any is over, with the right advice; `findings` writes a missing line into the entry; the route writes and commits `plans/<name>/test-times.json` with the ledger and restores it if the commit fails. The simple-work case the worker left untested was added by the planner (entry 12, corrected). The difference (no times file when no project check ran) is recorded and harmless. Proof passed (14.1 s). Delivered.
+- Task 5: `testsLines` in `complete.mjs` builds the block from the change's times file and the latest other plan's times file on the default branch; "## What the tests cost" in the acceptance text, "What the tests cost:" in the simple report, nothing when no times file. Proof passed (9.1 s). The accepted-files and move-up lines have no test (note 20.1); both are built from task 1 functions that are tested. Delivered.
+- Task 6: the standard is 7,711 B (from 7,889), with the three rules, the pointer, the four passages removed, "Flaky tests", and the two changes to "Start"; the plan-ledger template's two sections ask whether tests keep the standard and the delivery one lost "When: beyond", as did the card step; the two test files changed only the named cases; the testing-guide template's "Level" line is shorter than the proof's wording to stay within its limit (same point); limits lowered, and one line raised (`file records/plan-ledger.md` 19,033 to 19,119), not five: the printed plan-review cards do not print the template's instructions, so their sizes did not change. All three proofs passed. Delivered; the raise must be named to the owner at acceptance (note below).
+- Task 7: entry 15 gives one run (258.6 s, 830 tests, load noted), every file's time in the run sorted, and the lines the new code prints (time against 180 s at growing; five files over 60 s: four old, `deliver.test.mjs` changed at 60.8 s; no baseline). The count of 38 entries against the 38 test files matches its proof. The changed file over was settled `accepted` with the owner's words. Delivered.
+
+## Did anything unplanned change?
+No. Every changed file is named by a task's step or Read line (the check says none is unnamed), and every one is in the plan's Parts affected. `plans/small-tests-by-default/ledger.md` is the change's own record. Inside each file the changes stay within their task: `changeKinds` and `timesHistory` exported from `deliver.mjs` serve tasks 3 and 5; the new section "Checks not built" in `needs.md` is what 6.5 asks for in a file that had no such list.
+Against the item, its ratings and the requirements it did not name:
+1. The result is what the item asks: the delivery check reports each file's time against its limit and the run's time against the target; the owner's texts show time, tests and the seconds added or saved; a new or changed file over is settled at review (trim or the owner's allowance); the standard gains the three rules, says what binds and does not grow on balance (-178 B); the level is a setting with a 60 s Start figure adjustable per project, and a move up is recommended after three runs over; an example and helper ship. Nothing on the "Not included" list was built: no change fails for its time (the route refusal is the review's settling, not a failed check), no lanes or test selection, no rework of existing tests, no code-quality rules beyond tests.
+2. The tasks and Parts affected stay inside the item; each part serves one of the two added requirements (as `trace.md` now maps them).
+3. Every changed file is in Parts affected. Ratings hold: risk middle (the check of every change, revertible), openness middle, reach high. Requirements the item did not name: the review requirement "The delivery is checked mechanically" stays true (a project with no times sees today's line; "ran long" still offered); the kit-text requirements stay true (the size check passes, one raise named for the owner, every file over its limit is refused by the check). One sentence of the standard ("The change recommends moving up when the run is over its level's figure in three recorded changes in a row") states what a command now does, which the kit-text principles treat as removable; it was a row of the approved proof, so it is a note, not a finding.
+
+## Was every action taken covered by an approval?
+None taken. Every evidence entry (9 to 20) says "none" under "Actions that needed a yes"; every task's "Actions:" line is "none" and the plan's "Actions that need a yes" is "none". Task 7 ran the check on this host only, which is a test run inside the approved work; nothing was installed, pushed or run on a Windows host.
+
+## Were the planned tests and documents made?
+Tests: all eight planned tests were written and their proofs passed (test-times 11 cases; examples, release and integrate cases; deliver-times 9 cases; complete-times 3 cases; the changed cases in records and deliver tests). New test files in the run: deliver-times 16.0 s, complete-times 9.7 s, examples 0.3 s, test-times 0.0 s, all under 60 s; `deliver.test.mjs` 60.8 s, allowed by the owner. Against the testing standard, which this change makes binding: the case "three runs over the figure in a row offer one follow-up…" in `tests/govkit/deliver-times.test.mjs` runs a check command that sleeps 1.2 s on the real clock to push the measured total over `start_limit: 1`, which breaks the new rule in "One behaviour, small by default" (finding). The two repository-backed new files say what state they use, and the plan's Tests section gives why each needs a repository (the check runs in one); the case "a file already accepted in the ledger is not raised again" mostly repeats the in-memory `unsettled` case of `test-times.test.mjs` (note).
+Documents: the reporter's header says what `GOVKIT_TEST_TIMES` and `check.file_limit` mean, how a project opts in, that `check.level` must be growing or above, and that times are in the run, which is true of the code. The standard, the template, the card, the testing-guide template, `install-and-update.md`, `govkit.yaml`'s comment, `AGENTS.md` and `needs.md` make their planned points and are true. `tests/TESTING.md` makes its point (one source per setting, the check reports files over, times in the run are not alone), but its "Limits list" says "No file is allowed over the file limit", which the owner's allowance of `tests/govkit/deliver.test.mjs` at 60.8 s (entry 15) makes untrue once accepted (finding).
+
+## Is each scenario shown by evidence?
+- Each file is timed (owner): entry 15 shows every file's time in one run and the lines the new code prints from it (time against 180 s, five files over 60 s each marked old or changed); `deliver-times.test.mjs` shows the lines under the project check line.
+  To check: read entry 15 in `plans/small-tests-by-default/ledger.md` ("Per-file times in the run" and the lines under 7.2); after this merges, the next change's delivery review record should show, under "- Project check:", a "Time: … s in the run, against 180 s at growing" line and a "Test files over 60 s:" line.
+- The change's cost is shown (proof): `complete-times.test.mjs` case 1 shows the time, tests and the touched files before and now against a baseline from main, case 2 the simple report with "no baseline"; shown.
+- A new test file over its limit (proof): `deliver-times.test.mjs` shows the open line in the draft, `passed` refused while unsettled or only `corrected`, taken once `accepted` or under the limit, refused on simple work even when accepted; shown.
+- An old file over its limit (proof): the deliver-times case shows no finding for an old file and one follow-up, none on a second run; shown.
+- No times reported (proof): the deliver-times case "no limit set" shows no Time or per-file line; complete-times case 3 shows no block; shown.
+- A test breaks the standard (proof): the standard's "Start" paragraph names what binds; the template's two sections ask; `records.test.mjs` and `check-cards.mjs` pass; shown.
+- The project's level adds its rules (proof): the standard says a level's paragraph binds once `check.level` names it or higher; `govkit.yaml` names growing; the integrate case reads the setting and refuses a bad one; shown.
+- A move up is recommended (proof): `test-times.test.mjs` shows two over / three over / one under between / Large / follow-up open; the deliver-times case shows one follow-up and none on the second run; shown (its sleep is the finding below).
+- Simple work's tests are checked too (proof): the changed deliver and records cases show simple work's draft holds the question on tests and the card shows the step; shown.
+
+## What could be improved
+- Let the delivery check take its run time from a seam (a clock or a given total) so its tests need no real wait · why: the move-up case sleeps 1.2 s to make a run over a figure, and the kit's own new rule forbids it · seen: tests/govkit/deliver-times.test.mjs, deliver.mjs `run` · for: review
+- The testing standard's paragraph label "Flaky tests" now begins with "A slow test or run is reported, never failed", which is not about flaky tests; move the sentence or rename the label in the next trim · why: a reader looking for the slow-test rule will not find it under that label · seen: govkit/standards/testing.md · for: review
+
+## Findings
+- [open] the new case "three runs over the figure in a row offer one follow-up to move up a level, and a second run none" sleeps on the real clock (`sleep 1.2` in its check command) to push the run over `start_limit: 1`, which breaks the testing standard's rule "A test does not sleep on the real clock" in "One behaviour, small by default", which this change makes binding · evidence: tests/govkit/deliver-times.test.mjs, the move-up case; govkit/standards/testing.md · touches: delivery
+- [open] `tests/TESTING.md`, "Limits list", says "No file is allowed over the file limit", but the owner allowed `tests/govkit/deliver.test.mjs` at 60.8 s in the run (entry 15, accepted), so the guide is untrue once the change is accepted; it should name that file and the owner's allowance · evidence: tests/TESTING.md "Limits list"; ledger entry 15 · touches: delivery
+- [note] the raise of `file records/plan-ledger.md` from 19,033 to 19,119 B (+86, against "about 45 to 60" in the plan) is the one limit raised and must be named to the owner with its old and new size at acceptance · evidence: govkit/text-limits.txt; entry 14
+- [note] the standard's sentence "The change recommends moving up when the run is over its level's figure in three recorded changes in a row" states what a command does; it was a row of the approved kit text proof, so it stands for now · evidence: govkit/standards/testing.md, "Start"
+- [note] the deliver-times case "a file already accepted in the ledger is not raised again" builds a repository but asserts mainly on the pure `unsettled`, which `test-times.test.mjs` already proves · evidence: tests/govkit/deliver-times.test.mjs
+- [note] the reporter and the two-reporter command are untried on Node 20.11, which CI uses (as 15.2); the first CI run after the merge shows it · evidence: .github/workflows/check.yml; govkit/examples/test-times.mjs
