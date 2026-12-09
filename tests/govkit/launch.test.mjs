@@ -111,7 +111,7 @@ test('startWorker passes each option to paseo run', () => {
   const {l, calls} = fakePaseo({'run': {out: {agentId: 'ag1'}}});
   const opts = {workspace: 'w1', cwd: '/r/wt', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {change: 'c1', action: 'execute'}, prompt: 'do it'};
   assert.deepEqual(startWorker(l, opts), {ref: 'ag1', kind: 'paseo'});
-  assert.deepEqual(calls()[0], ['run', '--background', '--json', '--workspace', 'w1', '--cwd', '/r/wt', '--title', 'T', '--provider', 'pi', '--model', 'a/m', '--thinking', 'low', '--label', 'change=c1', '--label', 'action=execute', 'do it']);
+  assert.deepEqual(calls()[0], ['run', '--no-wait', '--json', '--workspace', 'w1', '--cwd', '/r/wt', '--title', 'T', '--provider', 'pi', '--model', 'a/m', '--thinking', 'low', '--label', 'change=c1', '--label', 'action=execute', 'do it']);
   startWorker(l, {...opts, workspace: null});
   assert.ok(!calls()[1].includes('--workspace'));
   // With no workspace Paseo runs in the caller's own, and never makes a new one.
@@ -171,6 +171,25 @@ test('startWorker stops a session Paseo started in another folder', () => {
 test('startWorker throws the first line of a failure', () => {
   const {l} = fakePaseo({'run': {err: 'no such provider\ndetail', code: 3}});
   assert.throws(() => startWorker(l, {workspace: null, cwd: '/', title: 'T', provider: 'x', model: 'm', thinking: 'low', labels: {}, prompt: 'p'}), /^Error: no such provider$/);
+});
+
+test('startWorker reports Paseo\'s own error: its JSON message after the warnings, else its first plain line', () => {
+  const o = {workspace: null, cwd: '/', title: 'T', provider: 'x', model: 'm', thinking: 'low', labels: {}, prompt: 'p'};
+  const json = fakePaseo({'run': {err: 'Warning: old flag\nUsing workspace w1\n{"error":{"message":"model m is not offered"}}\n', code: 1}});
+  assert.throws(() => startWorker(json.l, o), /^Error: model m is not offered$/);
+  const plain = fakePaseo({'run': {err: 'Warning: old flag\nUsing workspace w1\nno such provider\n', code: 1}});
+  assert.throws(() => startWorker(plain.l, o), /^Error: no such provider$/);
+  const only = fakePaseo({'run': {err: 'Warning: old flag\n', code: 1}});
+  assert.throws(() => startWorker(only.l, o), /^Error: Warning: old flag$/);
+});
+
+test('startWorker gives the Error: line of a several-line JSON message', () => {
+  const o = {workspace: null, cwd: '/', title: 'T', provider: 'x', model: 'm', thinking: 'low', labels: {}, prompt: 'p'};
+  const msg = 'Failed to create agent: refused\nWarning: old flag\nWarning: other\nError: Model "x" not found in provider pi';
+  const f = fakePaseo({'run': {err: JSON.stringify({error: {message: msg}}), code: 1}});
+  assert.throws(() => startWorker(f.l, o), /^Error: Error: Model "x" not found in provider pi$/);
+  const g = fakePaseo({'run': {err: JSON.stringify({error: {message: 'Warning: w\nplain reason\nmore'}}), code: 1}});
+  assert.throws(() => startWorker(g.l, o), /^Error: plain reason$/);
 });
 
 test('startWorker marks a start that may have happened as uncertain: exit 0 without a readable id', () => {

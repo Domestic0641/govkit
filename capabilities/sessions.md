@@ -222,3 +222,16 @@ The session that takes in a request owns it until the owner directs work on a ch
 - THEN the session that took in the request carries on as the planner, as today
 
 (plan `simple-work-approved-by-its-item`)
+
+### Requirement: A start the host refuses is reported with the host's reason (R10)
+When the host refuses to start a session, the kit reports the host's own reason for it, not a warning or note the host printed first.
+
+#### Scenario: Paseo refuses a start
+- WHEN Paseo prints a warning and a workspace note and then refuses to start a worker with an error
+- THEN the hand-over fails with Paseo's error message, and the warning and the note are not given as the reason
+
+#### Scenario: A start on Paseo 0.20
+- WHEN the kit starts a worker on a host with Paseo 0.20
+- THEN it uses Paseo's current option, Paseo prints no deprecation warning, and the worker starts in the folder it was given
+
+(plan `general-hand-over`)
