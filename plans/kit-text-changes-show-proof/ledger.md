@@ -270,3 +270,35 @@ Say yes to approve and begin.
 ## Follow-ups read
 - widen-the-item-kit-text-changes-show-pro-20261209 · Widen the item kit-text-changes-show-proof: whenever a plan's tasks touch kit text, the kit prints the kit-text principles to the planner, the plan reviewer and the delivery reviewer, whatever capability the change is filed under (open when the Meaning was checked)
 - this-repository-s-own-rules-in-govkit-ya-20261209 · This repository's own rules in `govkit.yaml` for plan-review and delivery-review still tell the reviewers to check kit text "against the placement guide", which no longer states the principles (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: plan-review
+route: passed
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 542fe7692
+summary: Recheck in context of findings 2.1 to 2.5: each is corrected in the plan at 00ec50bf1; no new finding
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- 2.1: the proof rows hold exact text (the removal as a first-words … last-words span); the Decision "How sizes are worked out", the summary, the table rows "Plan check" and "Sizes and ask", and tasks 1.2, 1.3, 3.1, 3.3 and 3.5 say how the kit finds a removal (line breaks, quote marks and spaces ignored, `\|` as a pipe), refuses one it cannot find, and calls the size after planned.
+- 2.2: task 2.2 reads the flag from the project's repository (`govkit/text-limits.txt` there), never the kit folder, false when not given; task 2's proof also runs the record and open tests.
+- 2.3: the ask names each removed sentence with its file and bytes (summary, table row "Sizes and ask", task 3.2).
+- 2.4: Reach is high, with its reason; the way stays ask-first.
+- 2.5: the template sentence "The kit adds each file's size before and after." is gone from the proof rows and from task 2.6, which now allows only the sentences the rows give.
+- Notes 6, 7 and 9 are taken into tasks 2.1, 1.1 and 3.1, and the last risk.
+
+## Checked against
+Findings 2.1 to 2.5 of entry 2, at commit 00ec50bf1: the plan's Executive summary, What changes where, Kit text proof, Decisions, Risks and assumptions, the Reach line, and tasks 1 to 3. The fixture repositories (`tests/govkit/fixtures.mjs`) are temporary repositories with no `govkit/text-limits.txt`, so task 2.2's flag is false for them.
+
+## Findings
+none
