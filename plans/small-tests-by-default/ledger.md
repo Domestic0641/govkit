@@ -1071,7 +1071,7 @@ none
 - A test for the simple-work refusal of a slow file in the delivery review · why: the refusal is written but not shown by a test · seen: action.mjs route code, deliver-times.test.mjs · for: testing
 
 ## Findings
-- [open] the simple-work refusal for a slow file has no test, so task 4.4's case "refused on simple work with an `accepted` line" is not shown · evidence: tests/govkit/deliver-times.test.mjs · touches: delivery
+- [corrected] the simple-work refusal for a slow file has no test, so task 4.4's case "refused on simple work with an `accepted` line" is not shown · evidence: tests/govkit/deliver-times.test.mjs · touches: delivery · why: the planner added the case 'on simple work the route passed is refused while a new file is over, even with a line accepted' to deliver-times.test.mjs (committed in c7771aac1); it passes alone
 
 ---
 
