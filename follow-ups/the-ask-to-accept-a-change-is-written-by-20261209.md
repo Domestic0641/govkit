@@ -29,5 +29,5 @@ none
 - for: completion
 - seen-in: kit-text-principles
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: 1 (accept, merge, keep the four follow-ups, and widen the next item so the principles are served whenever kit text is touched)
