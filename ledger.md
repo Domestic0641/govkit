@@ -3197,3 +3197,102 @@ distribution: a project on the old kit can be moved to govkit even when its igno
 - git-store-mjs-and-install-mjs-now-import-20261206: not applicable
 - finish-gives-no-account-of-what-it-alrea-20261206: not applicable (done by an earlier change; this one keeps the refusal before the commit)
 - an-update-skips-a-project-whose-main-che-20261206: not applicable
+
+---
+
+entry: 34
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: A [to: approve this item now and plan it; then this session scopes the SDK sequence as its own planning]
+base: aab88376a
+summary: One wanted item in sessions: a project's own tool hands work to a worker through the kit, outside any plan, with the Paseo 0.20 start repaired alongside
+concerns: general-hand-over (sessions)
+checked: 2026-12-09T02:00:01.892Z
+recorded: 2026-12-09T02:11:46.330Z
+
+## Approved
+- item general-hand-over
+
+## Shown to the owner
+First look (a first guess): risk middle, openness high, reach middle.
+
+### Item 1 of 1: A project's tool can hand work to a worker through the kit
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: work handed on by a project's own tool comes back to the session that handed it, as the kit's own hand-overs do.
+- Objective: Cost: one way of starting and watching workers serves the kit and the projects' own tools, so it is built and repaired once, with an interface chosen as the first piece of a kit projects build their own agent tools on.
+
+**Why**
+
+dagster-etl's data-change tool lost its way to start workers and reviewers when the old kit was removed. The owner wants it to reuse how govkit starts and watches workers, not keep a second copy of that code.
+
+**What changes**
+
+- A project's own tool can start a worker on instructions it supplies, in a folder and on a model and effort it names, outside any govkit plan.
+- The session that ran the tool is told when the worker ends, and is woken to check it if it has not ended by twice the expected time, as with the kit's own hand-overs.
+- The worker's result lands in a file the tool names, with a line of what the worker cost; the worker's session is then closed.
+- The kit writes nothing into its own records for such a hand-over; the tool keeps its own records and approvals.
+- The hand-over is a documented interface, the first piece of a kit projects build their own agent tools on: a project's code can rely on it from one release to the next, and a change to it is announced in the release.
+- A worker can again be started through Paseo 0.20, which today refuses the kit's start.
+
+**You will see**
+
+- From a scratch folder, with no govkit plan, one command starts a worker on a short instructions file; the session that ran it is told when it ends, the result file holds the worker's answer and the command prints its cost.
+- The same on a host without Paseo: the command says it cannot be told and names the command that waits for the worker.
+
+**Not included**
+
+- A worktree on a branch the tool names (such as `project/<name>`): dagster-etl already makes its own worktree; the hand-over opens the host's workspace for whatever folder it is given.
+- The old kit's planner mark and launch-approval setting: nothing replaces them, as govkit tells the handing session directly and the owner's approval stays in the tool's own records.
+- dagster-etl's tool adopting the command: that is dagster-etl's own work, after a release.
+- Checking the content of the result: the tool judges its own result.
+- The rest of a kit for projects' own agent tools (a project's own governed process, more hosts, several workers at once): recorded as a follow-up to scope as a whole later.
+
+Planner: when you say yes, it starts on the strong-planner (claude-bridge/claude-opus-5-5 · medium), picked by the ratings: openness high, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, A project's tool can hand work to a worker through the kit (general-hand-over).
+
+Recommended next step: Plan general-hand-over now. It depends on nothing; the open change simple-work-approved-by-its-item does not need to finish first. dagster-etl's tool can adopt the command once a release with it is cut and installed there, which is dagster-etl's own work.
+## How it was worked out
+The owner, in the dagster-etl main session on 2026-12-08: "can we have etl change reuse govkit mechanics? the way that govkti orcehstrates workers?", choosing "A" (reuse in three steps: repair dagster-etl's checks, done; add a general hand-over to govkit, this work; dagster-etl's tool adopts it, later); on 2026-12-09: "Start both please". Proposed from the research: a hand-over outside any plan that reuses the kit's start, finish notice, timed check, cost line and close and writes nothing into govkit's records; no worktree command, since dagster-etl already makes its project/<name> worktree; no counterpart of the old planner mark or launch-approval setting; on a host without Paseo, the same wait as the kit's own hand-overs. The Paseo 0.20 start fault is taken in because the new command starts workers through the same code. Asked how this relates to the owner's idea of making the kit an SDK projects build agentic apps on (action framework and session orchestration), the owner chose "A": keep this item small but build it as the SDK's first piece, a documented interface kept across releases, and record the SDK as its own follow-up (an-sdk-projects-use-to-build-their-own-a-20261209) to scope as a whole later. Ruled out: scoping the SDK first, and merging this item with project-defined-processes.
+
+
+## Research relied on
+- 71 (this action's report): the launcher is already shaped for any caller, but the plan-bound hand-over ties its start, take-in and close to an open plan, so the plan-free one is built beside it; dagster-etl needs a card, folder, model, result file, notice and close, keeps its own records and approvals, and already makes its own worktree; the open change shares only the planner functions of the hand-over code.
+- 40 and 42: the finish notice reaches the handing session 1-2 s after a worker ends, and needs no plan.
+
+
+## Capabilities and overlaps
+- sessions (existing): the requirement says how work passes to a worker and comes back to the session that handed it, which is this capability's purpose; it is filed by its THEN (the handing session is told and the result comes back). project-processes was considered: it is about a project declaring a governed process of its own, which this item does not do.
+- The SDK idea: sent on as the follow-up an-sdk-projects-use-to-build-their-own-a-20261209, on the owner's "A".
+- Item project-defined-processes: kept apart. It declares a whole governed process; this item gives only the hand-over a project's tool or such a process could call.
+- Open plan simple-work-approved-by-its-item: kept apart. The boundary: this item adds its own code beside the plan-bound hand-over and changes the launcher's start; that plan changes the planner start and planner brief in the hand-over code and the command list; the two meet only in the command list, a textual merge.
+
+
+## Why these items
+One item: the hand-over and the Paseo 0.20 repair are one outcome for the owner, since the hand-over cannot be shown working on this host without the repair. A worktree command was left out as not needed.
+
+
+## What comes next
+Plan general-hand-over now. It depends on nothing; the open change simple-work-approved-by-its-item does not need to finish first. dagster-etl's tool can adopt the command once a release with it is cut and installed there, which is dagster-etl's own work.
+
+
+## Follow-ups read
+- an-sdk-projects-use-to-build-their-own-a-20261209: left; recorded in this action, to be scoped as a whole later; this item is its first piece.
+- a-general-hand-over-a-project-s-own-tool-20261208: taken up by general-hand-over.
+- worker-launch-fails-with-paseo-0-20-it-p-20261209: taken up by general-hand-over (same start code).
+- for-simple-work-main-session-executor-me-20261208: left; the open change simple-work-approved-by-its-item covers it only in part (it starts a planner for simple work, not an executor as a sub-agent without a workspace).
+- hand-over-and-cost-recording-work-only-u-20261204: left; the new command runs under the same two launchers.
+- the-kit-omits-the-background-mark-so-a-w-20261208: left; touches the same start code, a separate choice.
+- when-govkit-open-and-the-route-that-star-20261208, the-text-a-worker-that-is-out-is-the-sam-20261208, status-shows-whole-minutes-only-a-hand-o-20261208, several-research-workers-can-be-out-for-20261208, govkit-design-md-what-the-kit-does-not-g-20261208, ask-paseo-s-makers-for-a-finish-notice-o-20261208, a-service-call-that-fails-with-no-error-20261208, a-research-worker-s-valid-result-is-refu-20261208, a-planner-whose-change-was-withdrawn-is-20261208, a-planner-on-a-stronger-profile-than-the-20261208, a-later-kit-command-closes-the-workspace-20261208: left; about the kit's own plan-bound sessions, not this item.
+

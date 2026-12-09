@@ -4870,3 +4870,208 @@ The five research reports drafted for this change (in `.govkit/drafts/plan-simpl
 
 ## Answer
 The alternatives are already compared from outside sources for the one choice outside practice bears on (the lowest tier: six schemes, the third report). What stays uncertain is not a design choice but behaviour: whether agents that read the new cards keep to the four ways. No reading settles that; runs do, and they need the cards to exist. So the evidence is gathered as one task of the change, by the live-check standard, before acceptance. Fairly sure; the standard itself is untried here.
+
+---
+
+entry: 68
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: Which govkit surfaces start, watch, take in and cost a worker, and what would a hand-over for a project's own tool, outside any plan, need from each?
+concerns: general-hand-over
+status: open
+
+## Question
+Which repository surfaces relate to this work? For each part of govkit that starts a worker, names its model and effort, gives the finish notice, sets the timed check, takes the result in, writes the cost line and closes the session (govkit/bin/lib/hand.mjs, launch.mjs and whatever they call; `govkit hand`, `hand wait`, `hand stop`, `hand again`, `next`, `status`, `models`), say with file and line: what it does now, what ties it to an open govkit plan and its five fixed units, and what it would need so that a caller outside any plan can name a card file, a folder, a model and effort, a time, a title and a result file, and have the result written to that file (and not into a govkit ledger) with the calling session told when the worker ends. Also: (a) is there any command that makes a worktree on a branch the caller names (such as `project/<name>`), and what the kit's own worktree making (`govkit open`) does that such a command would reuse or avoid; (b) what the kit does today on a host without Paseo (the plain-command form of the launcher, `waiting:` line, `hand wait`); (c) the tests that pin the behaviour of each surface named.
+Decision served: whether the general hand-over is a new form of `govkit hand` or a separate command, what it reuses as is, whether the kit also makes a worktree on a caller-named branch, and how it behaves without Paseo.
+
+## Where to look
+The repository at the current main (govkit/bin/, govkit/bin/lib/, tests/govkit/, govkit/cards/worker.md, govkit/design.md, capabilities/sessions.md, capabilities/execution.md, capabilities/model-selection.md), and research entries 30, 39, 40, 42, 44 and 48 (cite them; do not redo what they found unless the code has moved). No outside reading needed for this question.
+
+## Budget and stop
+Up to about 60 minutes. Stop when every surface named has its file, line, current behaviour and the change it would need, and the four sub-points (a) to (c) and the Paseo-less host are answered.
+
+## Handed to
+A research worker (govkit hand --unit research): the answer needs more files read than this session's limit of three.
+
+---
+
+entry: 69
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: What exactly does dagster-etl's etl-change need from a general hand-over: every call site of the old helpers, what each passed and got back, and what replaces the planner mark, the launch-approval setting and return --work-id?
+concerns: general-hand-over
+status: open
+
+## Question
+What does dagster-etl's etl-change need from a general hand-over? Read only, write nothing in dagster-etl. Start from dagster-etl research entry 4 on its `records` branch (`git -C /home/ubuntu/Dev/dagster-etl show records:research.md`), Questions 1 and 3, and check it against the code now: src/dagster_etl/change/launch.py, card.py, git.py, workers.py, sessions.py, and capabilities/etl-change-batches.md (R11, R20, R25 and the work-card requirement). For each call site of the old kit's helpers (session-handoff.mjs, paseo-workspace.mjs, mark-planner, the launch-approval setting, return --work-id, project worktree start): what it passed, what it got back, what etl-change does with it, and which of these are still needed. Say for each whether it is a need for the hand-over itself (card, folder, model, time, result file, notice), for a worktree on a branch it names (`project/<name>`), or something the caller should keep doing itself (its own records, its own approvals).
+Decision served: which options the govkit command must offer, which stay in dagster-etl, and what replaces the planner mark, the launch-approval setting and return --work-id.
+
+## Where to look
+dagster-etl at its default branch and its `records` branch, read only (git show, cat, grep). The old kit's helpers as they were, from this repository's legacy/bin/ (session-handoff.mjs, paseo-workspace.mjs and the planner mark). No outside reading.
+
+## Budget and stop
+Up to about 40 minutes. Stop when every call site has a row and each of the three old mechanisms (planner mark, launch-approval setting, return --work-id) has a stated replacement need or "no longer needed" with the reason.
+
+## Handed to
+A research worker (govkit hand --unit research): the answer needs more files read than this session's limit of three.
+
+---
+
+entry: 70
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: How do established agent orchestrators let a caller's own tool start a worker on its own instructions and get told when it ends, and which of the open govkit work overlaps this?
+concerns: general-hand-over
+status: open
+
+## Question
+Two parts. (1) A short look at established practice: how do agent orchestrators or job runners expose a general 'start a worker on these instructions, in this folder, on this model, tell me when it ends, put the result here' call to a caller's own tool (for example Paseo's own commands, Claude Code sub-agents or the Agent SDK, CI job runners), and what they leave to the caller (its records, its approvals). Name two or three patterns with their locators and dates. (2) Overlaps in this repository: does the open plan simple-work-approved-by-its-item (read its plan on branch change/simple-work-approved-by-its-item, or its worktree read-only; touch nothing) change any surface this work would change (hand.mjs, launch.mjs, sessions, execution, model-selection)? Does it already cover the open follow-up for-simple-work-main-session-executor-me-20261208 (the main session starts the executor directly as a sub-agent, with no new workspace) fully, partly or not at all? Do the open follow-ups worker-launch-fails-with-paseo-0-20-it-p-20261209, hand-over-and-cost-recording-work-only-u-20261204 and scratch-runs-leave-nothing touch the same code?
+Decision served: the shape of the command (what it leaves to the caller), and whether this work is kept apart from, waits on, or takes in the in-progress change and those follow-ups.
+
+## Where to look
+Outside: current primary documentation, each with locator and date (openness high but risk middle, so a short look at established practice). Inside: the in-progress change's plan, read only, and `bin/govkit follow-up show <id>` for each follow-up named.
+
+## Budget and stop
+Up to about 30 minutes. Stop when two or three outside patterns are named and each overlap has a verdict (none, shares files, covers, conflicts) with the file and the reason.
+
+## Handed to
+A research worker (govkit hand --unit research): the answer needs more files read than this session's limit of three.
+
+---
+
+entry: 71
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: A plan-free hand-over can reuse the launcher, finish notice, timed check and cost line but needs its own command beside hand.mjs; etl-change needs card, folder, model, result file, notice and close, keeps its own records, and already makes its project/ branch worktree itself; the open change only shares hand.mjs.
+concerns: general-hand-over
+answers: 1, 2, 3
+outcome: answered
+
+## Answer
+
+Observed = read in the code at base aab88376a (osgk-minimal), dagster-etl master 40ccdcbae and the plan branch. Inferred = marked "(inferred)".
+
+### Question 1: govkit surfaces, what ties each to a plan, what a plan-free caller needs
+
+| Step | Where | Does now | Tie to a plan and its five units | Needed for a caller outside any plan |
+|---|---|---|---|---|
+| Role, model, effort | `govkit/bin/lib/launch.mjs:18` `resolveRole`; `govkit/bin/lib/models.mjs` `resolveModels` | Maps a workflow to a role and then to model and effort. A role named at the hand-over, change, project or host wins field by field; otherwise the profile applies. | Keyed by a workflow name and the plan's ratings (`plan`, `ratings`, `taskProfile`). `UNITS` at `hand.mjs:28` fixes five units: planning, research, tasks, plan-review, delivery-review. | Accept a model and effort straight from the caller. `hand --model/--thinking` already exist (govkit.mjs usage lines 10-11), so only the plan lookup must be skipped. |
+| Start | `launch.mjs:139` `startWorker`; `launch.mjs:86` `ensureWorkspace`; `hand.mjs:318` `handRun` | `startWorker` takes workspace, cwd, title, provider, model, thinking, labels, prompt, logFile, child, notify. It is already caller-shaped. `handRun` builds the packet and refuses `no-launcher` (`hand.mjs:331`, `:349`), `not-started` (`:342`) and `wrong-unit` (`:347`). | `not-started` needs an action started on a plan target (`t.label`). `wrong-unit` checks `UNITS[unit].includes(action)`. `worker-out` (`:335`-`:362`) blocks while a worker of the same plan is out. Labels are `govkit-plan`, `govkit-unit`, `govkit-hand`. | A second entry point that calls `startWorker` directly with the caller's card text as the prompt, the caller's folder as cwd and the caller's title. No plan target, no unit, no packet splitting (`splitPacket` `hand.mjs:55`). |
+| Name model and effort | `launch.mjs:139` args, `hand.mjs:318` `model, thinking` | Passed through to the launcher (Paseo or `pi -p`). | None of its own. | Nothing new. |
+| Finish notice | `launch.mjs:448` `serviceAddress`, `:461` `createAgentRequest`, `:468` `createWithNotice`; `startWorker` `notify` | The create request carries `notify = true`. Paseo then sends a message to the calling session when the worker ends (research entries 40, 42 on the records branch: 1-2 s, nested under its planner). | The caller session is found with `ownSession` (`launch.mjs:313`) from the host environment. Nothing there depends on a plan. | Reusable as is. The caller is the session that ran the command. A plain program with no session would need the `waiting:` path below. |
+| Timed check | `launch.mjs:374` `wakeTimes`, `:398` `setWakeup`, `:413` `moveWakeup`, `:431` `removeWakeup`; `hand.mjs:303` `expectedMinutes`, `:780` `rewake`, `:808` `handCheck`, `:820` `checkOne` | First check at twice the expected time, then every 10 minutes (govkit.mjs NOTE line 71). `hand again` moves it (`hand.mjs:762`). | The wake-up prompt tells the woken session to run `govkit next <plan>` (`hand.mjs:631`, `:358`-`:362`). `checkOne` reads the plan's hand file. | Reusable machinery. The prompt and `checkOne` need a plan-free form that names the hand id and the result file, not a plan. |
+| Take in the result | `hand.mjs:574` `handWait`, `:601` `afterTakeIn`, `:614` `takeIn` (to about `:662`) | Checks the result (`resultProblem` `:509`, `normalResult` `:39`), appends it to a draft ledger file (`draftsOf` `:547`), sets a `reviewer:` or `worker:` header, writes `hand.json`, files Govkit-Worker-Usage trailers (`action.mjs:700`). | Wholly plan-bound: it needs `started`, `h.action`, `h.target`, a draft path under the plan, and a record template. `takeIn` refuses `not-started` when the action is no longer started (`:631`). | The caller names a result file. The command checks only that the file exists and is non-empty, and optionally `resultProblem`-style shape rules. It copies or leaves it in place. It must not write a govkit ledger. This is new code. |
+| Cost line | `govkit/bin/lib/usage.mjs` (`usageLine`, `parseUsage`, `costOf`, `usageOfTarget`, `costLine`, `resultLine`/`parseResult`, `workerResultsIn`); `govkit/bin/lib/complete.mjs:40` `planCostLine`, `:46` `costBlock`; `launch.mjs:247` `usageOf`, `:260` `workerTimes` | Usage and minutes come from the host session. They are written as trailers per Govkit-Target and summed into the plan's `## Cost` section at completion. | The sum is per plan target. | `usageOf`/`workerTimes` work on any session id. A plan-free call can print a cost line (minutes, tokens, cost) and write it to its own hand file. It cannot use the trailer sum, which belongs to a plan commit. |
+| Close | `launch.mjs:343` `closeSession`, `:354` `stopSession`; `hand.mjs:741` `handStop`, `:694` `endHands` | `hand stop` stops a running worker. Closing a finished worker's session follows when its result is filed (sessions R4). | `endHands` closes the plan's hands at the end of an action. | Close the worker's session when its result file is taken in. It needs its own stop by hand id, and a close that does not wait for a plan action to end. |
+| Commands | `govkit/bin/govkit.mjs:10-11` usage and `:71` NOTE; `hand wait <id>`, `hand stop <id> [--why]`, `hand again <id> --minutes`; `next` (`action.mjs` `nextOf` about `:205`); `status` (`hand.mjs:889`); `models` | `wait`, `stop` and `again` take a hand id. `next <name>` and `status` list hands by plan. | `next` and `status` find hands through the plan. | Wait, stop and again already work by hand id (`locateHand` `hand.mjs:107`), so a plan-free hand could use them if its hand file is found the same way. `next` and `status` would need to list or ignore plan-free hands (inferred). |
+
+**(a) A worktree on a caller-named branch.** No command in osgk-minimal makes one. `govkit open` (`action.mjs`, `readyToPlan` and `folderTaken` about `:1352`) is plan-bound: it makes the branch `CHANGE_PREFIX + name` (`change/<name>`) and a worktree at `worktreeDir(name)` under `primaryTop`. It then moves the plan and drafts into it. A caller-named command could reuse the folder-taken check, the refusal when the folder or branch exists, the move of ignored files (the just-accepted plan move-keeps-ignored-files) and the ensure-workspace step (`launch.mjs:86`). It should avoid the `change/` prefix, the plan and draft move, the plan start record, and the planner start at `action.mjs:616` (`canStartPlanner`). The old kit had `paseo-workspace.mjs`; it is not in `legacy/bin`.
+
+**(b) A host without Paseo.** Observed in `govkit/docs/hand-over.md:433-447` and `hand.mjs:464`. The plain-command launcher (`launcherFor`, `pi -p` detached with output to a file, `launch.mjs:36`) has the same operations. A host that cannot wake a session at a set time prints `waiting: <why>` followed by `Then: govkit hand wait <id>`. `hand wait` blocks (default 540 s, `hand.mjs:574`) and takes the result in. Outside any session (a plain terminal) the same holds. If only the notice is missing, the timed check brings the result back, and the reverse. With no close or stop, a filed worker's session stays and `hand stop` is refused. A plan-free command can use exactly this: print `waiting:` and let the caller run `hand wait <id>`. The caller's own tool needs no session at all in that case. (inferred: the plan-free form needs the same refusal when no launcher exists.)
+
+Tests that pin these surfaces and would need a plan-free case: `tests/govkit/launch.test.mjs`, `launch-contract.test.mjs`, `hand-end.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-return.test.mjs`, `hand-shared.mjs`, `models.test.mjs`, `open.test.mjs`, `usage.test.mjs`. I did not read them in detail.
+
+**Overall for question 1 (inferred):** launch.mjs is already one seam with caller-shaped arguments, so a plan-free hand-over is a new, smaller command in a new file that calls `launch.mjs` and `usage.mjs` directly. It is not a mode of `handRun`. The plan-bound parts are the preconditions in `handRun`, the packet, and `takeIn`/`endHands`/`status`.
+
+### Question 2: what etl-change needs
+
+Observed. `src/dagster_etl/change/launch.py:40` sets `HELPER = ".openspec-kit/bin/session-handoff.mjs"`. That folder is gone (the old files are in git at 9dbffa9a3; `session-handoff.mjs` is 193 lines there). dagster-etl's own research entry 4 (withdrawn, base 81cb00269) already records that three toolkit files call removed helpers, and that `test_launch` passes only because it pins the old strings.
+
+| Call site | Passes | Gets back | etl-change does with it | Still needed? | Kind |
+|---|---|---|---|---|---|
+| `launch.py:77` `approval_setting`: `profile --entry osgk-change-execute` | an entry name | the launch-approval setting | passes it on as `--approval` and stores it as `launch_approval` in the launch record (`:203`-`:215`). A failure is soft. | No. The old kit's approval for starting work; with govkit the owner's yes is in the plan and the work-card requirement R11 does not need it. | Caller's own approvals |
+| `launch.py:100`-`:127` `build`/`_start`: `start --work --task-file F --model/--thinking --workspace W --approval A --work-id ID` (`:113`-`:127`) | task file (a short prompt pointing at the card), provider/model, thinking, workspace, work id | a session id (`_outcome` `:154`) | writes `launches/<time>.json` with `{session_id, work_id, role, workspace, started_at, title}` (`:203`-`:225`). It fails hard (`ok: False`, no record) when the call fails. The only call that starts a session; R11 (`capabilities/etl-change-batches.md:143`). | Yes. | Hand-over itself: card, folder (workspace), model and effort, session id back, title. |
+| `launch.py:203` `mark-planner --work-id` | work id | exit code | R25 (`etl-change-batches.md:450`): the planner marks itself before launching; a refusal is only a warning. Needed because the old kit would not start work for an unmarked planner. | No. Govkit has no such mark; the finish notice goes to the caller session (`launch.mjs:468`). | Hand-over itself, replaced by the notice. |
+| Return: `return --work-id ID --packet-file F` in the work-card return block (`card.py` `return_block`) | work id, a note file | the old kit sent the note to the planner session | R20 (`etl-change-batches.md:365`): the worker ends with a return note, and the planner reads the records rather than the note. | The notice, yes. The note, no: what the worker ends with is the result file. | Hand-over itself: result file plus notice. |
+| `paseo-workspace.mjs --apply --branch project/<name> ...` through `git.py` `PaseoProvider`; `GitProvider.create` (`git worktree add -b branch path base`, path `canonical.parent/WORKTREES_DIR/branch.replace('/','-')`) | change, repository, branch prefix, branch, checkpoint, title, worktree slug | a worktree path and workspace | `_link` symlinks canonical folders into the worktree. 19 local `project/*` branches exist. | Yes, for `project/<name>`. etl-change already has `GitProvider`. Only the Paseo workspace step is lost. | Worktree on a caller-named branch. |
+| `sessions.py` and `workers.py` (`stop_and_archive`) close from the `launches/` allow-list | session ids | | | Yes, a close of a session by id. | Hand-over itself (close); the allow-list stays the caller's. |
+| `launches.py` `launches/<time>.json`; card text (`card.py`, R15/R16); batch notes; owner words (`launch.py:137` `owner_words`) | | | | Yes, all of it. | Caller's own records and approvals. |
+
+So etl-change needs from the hand-over exactly: a card file, a folder, model and effort, a title, a time, a result file, the finish notice, a session id back, and a close. It needs the worktree separately. Everything else stays in etl-change. I did not read `capabilities/etl-change-batches.md` outside R11, R15, R20 and R25.
+
+Limit: the old helper's exact output (what `_outcome` parses) is known only from the old file in git, not run.
+
+### Question 3
+
+**(1) Outside patterns** (no source shows a date; versions are given where shown):
+1. Paseo's own CLI (https://paseo.sh/docs/cli, `#running-agents`, `#waiting-for-agents`; local `paseo` 0.20.1). `paseo run "<prompt>" --cwd --model --thinking --title --label --no-wait`, then `paseo wait <id>`, `--output-schema`, `paseo logs`. It leaves parsing of the result, permissions (`paseo permit`) and stopping to the caller. The caller is told by waiting, not by a notice. This matches the caller-side seam at `launch.mjs:139`. Checked locally with `paseo run --help`: `--no-wait`, `--cwd`, `--env`, `--label`, `--new-workspace worktree`, `--new-branch`, `--base`, `--worktree-slug` exist. So Paseo can itself make a worktree on a named branch.
+2. Claude Code sub-agents and the Agent SDK (https://code.claude.com/docs/en/sub-agents, https://code.claude.com/docs/en/agent-sdk/subagents). The caller supplies instructions (`prompt`), tools, model (per-invocation parameter wins) and, for isolation, `isolation: worktree`; a sub-agent starts in the caller's working folder. By default it runs in the background and the result "reach[es] Claude as a completion notification in a later turn"; only the final message returns. The caller keeps the transcripts, permissions (caller's rules apply; a message from another agent does not count as approval) and spend limits.
+3. A reusable workflow in GitHub Actions (https://docs.github.com/en/actions/using-workflows/reusing-workflows). Named `inputs`/`secrets` in, named `outputs` out, the caller reads them through `needs`; the called workflow sets its own runner. Completion is implicit, with no separate notice. The caller keeps passing the inputs and reading the outputs.
+Common shape: named inputs, one result returned or one place to read it, and the caller keeps its records and approvals. This agrees with leaving the caller's ledger, approvals and cards to the caller.
+
+**(2) Overlaps** (plan read from `change/simple-work-approved-by-its-item`, plan.md, 512 lines; its diff against main is 32 files under `govkit/`, 53 in all):
+- `hand.mjs`: **shares files**. The change edits `plannerBrief` and `startPlanner` (a `simple` flag so a planner is started for simple work), the plan-review packet (`planUnapproved`) and the `simple-work` refusal in `handPlannerFor`. It does not touch `handRun`, `takeIn`, `handWait`, `handStop`, `launch.mjs`, `models.mjs` or `usage.mjs`. The conflict risk is textual at the top import line and the planner functions. The general hand-over would sit in a new file and need only a one-line import in `govkit.mjs`, and `govkit.mjs` is also changed (5 lines).
+- `launch.mjs`, sessions, model selection: **none**. The plan lists `action.mjs`, `plan.mjs`, `hand.mjs`, `complete.mjs`, `deliver.mjs`, `level.mjs`, `config.mjs`, `inputs.mjs`, `target.mjs`, `render.mjs` and `govkit.mjs`. `action.mjs` (463 changed lines) holds the `open`/`nextOf` code a branch command would reuse.
+- `for-simple-work-main-session-executor-me-20261208` (main session starts the executor as a sub-agent, no new workspace): **covers in part**. The change starts a cheaper planner at the owner's yes for simple work (plan.md "What the yes to simple work covers"), and has an "in place" way where the session edits itself. Neither starts an executor as a sub-agent without a workspace; the open change keeps the branch, the worktree and the worker. "A host that cannot start a session" also stays as today. The follow-up's central ask is untouched.
+- `worker-launch-fails-with-paseo-0-20-it-p-20261209` (`--background` deprecated; stderr notes treated as failure): **shares files**. It sits in `launch.mjs:139` `startWorker`/`run` (`launch.mjs:71`), which the general hand-over would reuse. The fix should go first or at the same time, or the new command inherits the fault. The open change does not touch `launch.mjs`.
+- `hand-over-and-cost-recording-work-only-u-20261204` (Paseo or pi only; usage recorded under `PASEO_AGENT_ID`): **shares files**: `launcherFor` (`launch.mjs:36`), `usageOf` (`:247`), `ownSession` (`:313`). A plan-free hand-over would work under the same two launchers; it is not a reason to wait.
+- `scratch-runs-leave-nothing`: **no such follow-up**. `bin/govkit follow-up show scratch-runs-leave-nothing` says there is none. The nearest are `scratch-sessions-live-checks-scratch-tri-20261207` (status taken, so not open) and `the-scratch-trial-becomes-a-tool-one-com-20261207` (open). Both are about trial set-up and Paseo workspace clean-up, not the code this work changes, so **none**.
+- `a-general-hand-over-a-project-s-own-tool-20261208` is this work's own follow-up. Its "Not checked" items are answered above: the change is larger than a flag (new command, new result taking), `next` cannot file a plan-free result without new code, and a non-Paseo host works through `waiting:` and `hand wait`.
+- `the-kit-omits-the-background-mark-so-a-w-20261208`: open, about the `background` mark of a worker under a hidden workspace; touches `startWorker` as well. A sibling `a-worker-s-background-mark-follows-its-h-20261208` is dropped.
+
+**Confidence:** high on the line references and on what `handRun` and `takeIn` require; medium on the size estimate and on how `next` and `status` should treat plan-free hands.
+
+## Repository surfaces
+- `govkit/bin/lib/launch.mjs` (486 lines): the launcher; arguments already caller-shaped; `exists`.
+- `govkit/bin/lib/hand.mjs` (1054 lines): the plan-bound hand-over, its result taking and close; `exists`. A plan-free form is `missing`.
+- `govkit/bin/lib/models.mjs`: `resolveModels`, role and profile choice; `exists`.
+- `govkit/bin/lib/usage.mjs`, `govkit/bin/lib/complete.mjs:40`/`:46`: the cost line and block, per plan target; `exists`.
+- `govkit/bin/govkit.mjs:10-11`, `:71`: the command usage and the check notes; `exists`.
+- `govkit/bin/lib/action.mjs`: `open`, `nextOf`, `readyToPlan`, `folderTaken`, `canStartPlanner` (`:616`); `exists`. A worktree on a caller-named branch is `missing`.
+- `govkit/docs/hand-over.md:40`, `:76`, `:99`, `:160`, `:252`, `:286`, `:325`, `:367`, `:398`, `:433-447`: how each step is meant to work, including a host without Paseo; `exists`.
+- `capabilities/sessions.md` R1-R9 and `capabilities/model-selection.md` R1-R2: what the kit promises; the general hand-over serves R2, R4 and R5; `exists`.
+- `govkit/cards/worker.md`: the card a worker follows; plan-bound; `exists but not used` by a plan-free caller.
+- `tests/govkit/launch.test.mjs`, `launch-contract.test.mjs`, `hand-end.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-return.test.mjs`, `hand-shared.mjs`, `models.test.mjs`, `open.test.mjs`, `usage.test.mjs`: tests that pin the surfaces; `exists`.
+- Branch `change/simple-work-approved-by-its-item`, `plans/simple-work-approved-by-its-item/plan.md` (512 lines), worktree `.govkit/worktrees/simple-work-approved-by-its-item`: the open change; `exists`.
+- Follow-ups listed above, via `bin/govkit follow-up show`: `exists`; `scratch-runs-leave-nothing` is `missing`.
+- Records branch, research entries 30, 39, 40, 42, 44, 48: the live Paseo 0.20.1 findings (one launcher seam; no command-line notify; a plain program can ask for the notice through the loopback endpoint, arriving 1-2 s after the end; a child made with the notice is nested under its planner); `exists`.
+- dagster-etl (read only): `src/dagster_etl/change/launch.py` (`:40`, `:77`, `:100`-`:127`, `:184`-`:228`), `git.py` (`GitProvider`, `PaseoProvider`), `launches.py`, `sessions.py`, `workers.py`, `card.py`, `capabilities/etl-change-batches.md` (R11 `:143`, R15 `:245`, R20 `:365`, R25 `:450`), records `research.md` entry 4: `exists`; the helpers they call (`.openspec-kit/bin/session-handoff.mjs`, `paseo-workspace.mjs`) are `missing`.
+
+## External sources
+- Paseo CLI reference, https://paseo.sh/docs/cli (no date shown), plus local `paseo --version` 0.20.1 and `paseo run --help`, `paseo wait --help`: run, wait, labels, worktree options.
+- Claude Code sub-agents, https://code.claude.com/docs/en/sub-agents (no date; version notes per feature): definition, model order, worktree isolation, notice, transcripts, permissions.
+- Claude Agent SDK subagents, https://code.claude.com/docs/en/agent-sdk/subagents (no date; version notes inline): `agents` option, `AgentDefinition`, final message only, async launch.
+- GitHub Actions reusing workflows, https://docs.github.com/en/actions/using-workflows/reusing-workflows (no date): inputs, outputs, `needs`.
+These came back through a summarising fetch, so the quotes are the tool's and not read from the page text by me. None shows a date, so no source here has one.
+
+## What this changes
+- The shape of the command (inferred): the caller supplies card file, folder, model and effort, time, title and result file. Govkit starts the worker, asks for the finish notice, sets the timed check, checks the result file exists and is sound, writes the cost line (to its own hand file, not a plan ledger) and closes the session. The caller keeps its own records, approvals, cards, launch list and the `project/<name>` worktree logic.
+- Keep it apart from plan-bound `hand`: a new file calling `launch.mjs` and `usage.mjs`. Do not add a mode to `handRun` (preconditions at `hand.mjs:331`-`:362`). This keeps the overlap with the open change to one line in `govkit.mjs`.
+- Whether a worktree command is in the same item is a choice for the owner: Paseo itself can make a worktree on a named branch, and etl-change already has `GitProvider`; only the workspace step is lost.
+- Order: do not wait on `simple-work-approved-by-its-item`; do take in the Paseo 0.20 launch fault first, or in the same change, since the new command depends on `startWorker`.
+- `mark-planner` and the launch-approval setting have no counterpart and are not needed.
+
+## Not checked
+- The tests listed were not read in detail.
+- The old helper `session-handoff.mjs` was read from git history and not run.
+- `capabilities/etl-change-batches.md` was read only at R11, R15, R20, R25 and the scenarios near them.
+- Whether `next` and `status` should list plan-free hands, and how a hand file outside a plan would be found by `locateHand`: not designed.
+- No live Paseo run was made for this report; the notice behaviour relies on earlier research entries 30, 39, 40, 42.
+- The outside pages were read through a summarising fetch, not in full.
+
+## Supersedes
+none
