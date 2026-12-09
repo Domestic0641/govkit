@@ -6513,3 +6513,4202 @@ none needed, because the repository answers the question. (Git's read-only objec
 ## Supersedes
 
 none
+
+---
+
+entry: 93
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: 8e9f17b27
+summary: Which repository surfaces state, deliver, measure or check the kit's own text (cards, rules, templates, standards, always-loaded rules), what does an agent receive at each stage and path today and how large is it, and where is text repeated or misplaced by the placement test?
+concerns: kit-text-principles
+status: open
+
+## Question
+Which repository surfaces relate to making the kit's building principles binding and to a measured size guard on the kit's text? The decision it serves: where the principles are written so that only the owner changes them, what exactly the guard measures, where its limits are held, where it refuses, and where the owner is shown a before-and-after size. Answer every numbered point; where nothing is found, say "not found" and where you looked. Do not stop after the first points.
+
+1. Where each of these seven principles is stated today, with file and line, and whether that place binds (a requirement, the always-on rules, this repository's own part of AGENTS.md) or only explains: command before fact before prose; judgments and proofs live in the record's template; a card shows the minimum relevant to the work in hand; an instruction two or more cards need lives once in a shared rule; a rule not always needed is fetched on demand and the always-loaded set is the fewest needed; text is kept only on evidence; start simple, each addition needs a reason. Include `govkit/design.md`, `govkit/docs/placement.md`, `AGENTS.md` (which part is the project's own and which is replaced by the kit on update), `capabilities/*.md`, and the constitution as it stood at commit f248e7bd5 (`minimal-kit/constitution.md`) and its move at ccc0001cd.
+2. What `govkit/bin/check-cards.mjs` and `govkit/bin/lib/framework.mjs` check today, and every size limit that already exists (for example the 300-byte fact definition and the 350-byte rule summary): where each is defined, where it refuses, and which tests pin it.
+3. How `govkit/bin/lib/render.mjs` decides what an agent is given: by stage (intent, meaning, open), by path (the `When:` lines and `follows`), by level (plan review), `--whole`, the worker packet in `hand.mjs`, and the static block from `render.mjs --static`. Which parts of a card are filtered and which are always printed whole (Notes, Purpose, Routes, Records, Rules).
+4. A table of today's sizes in bytes and lines, measured by running the code, not estimated: each card's source file; each card as an agent is given it for every stage and every path the renderer distinguishes; each rule; each standard; each record template; the two preamble texts; the always-loaded block (`render.mjs --static`); the whole of what `govkit start planning` prints on a first start beyond the card (the inputs). Give the commands used so the figures can be reproduced.
+5. The same sizes for `govkit/cards/planning.md` and `govkit/rules/always.md` at the last commit of each day from 2026-12-04 to 2026-12-09, and which plan added each jump of more than 1 KB.
+6. Text repeated across cards, rules and templates: every passage of three lines or more that appears in two or more of them (the open follow-up `the-text-a-worker-that-is-out-is-the-sam-20261208` names one), with files and lines.
+7. For the planning card's Notes section as it stands: each paragraph or bullet, and by the test in `govkit/docs/placement.md` where it would live (a command's output, a template, a route, a step, a rule, removed). A table; one line of reason per row. This is for sizing the later trim, not for doing it.
+8. Where the project's settings are read (`govkit.yaml`, `bin/lib/config.mjs` and any other reader), which keys are allowed, what happens on an unknown key, and what the open follow-up `a-change-that-adds-a-setting-cannot-use-20261208` means for a change that adds a key for size limits and wants the limit to hold in the same change.
+9. Where a merge is refused today (the project's check in `govkit.yaml`, the route checks in `action.mjs`, `complete.mjs`, `integrate.mjs`): the places a size refusal could live, and what each already runs.
+10. Where the text put to the owner is composed for the ask about what is wanted and the ask on a plan (`plan.mjs` shown functions and their fingerprint): where a before-and-after size of the kit's text could be added, and which tests pin that text.
+11. Every test under `tests/govkit/` that pins the wording, headings or length of a card, rule or template, so that the cost of the later trim is known.
+12. Open follow-ups that bear on this (card text, placement, repeated text, the always-loaded rules, the length of asks): each by id with one line on what it adds.
+
+## Where to look
+The repository at the present commit of `main`, its history from 2026-12-03, and the open follow-ups (`bin/govkit follow-up list`). Run `node govkit/bin/render.mjs` and small scripts against `govkit/bin/lib/render.mjs` for the sizes. Nothing outside the repository for this question.
+
+## Budget and stop
+About 40 minutes. Stop when all twelve points are answered with file and line or with "not found". Depth is proportional: points 4, 6 and 7 are tables and matter most; point 5 needs only the six daily figures.
+
+## Handed to
+A research worker: it is fact-finding across many files, beyond what a planning session reads itself.
+
+---
+
+entry: 94
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: 8e9f17b27
+summary: How do established projects keep a body of text or code from growing past a set size (budgets that fail a build, ratchets that only tighten, line limits on instruction files), and what do they do about limits that are gamed or too tight?
+concerns: kit-text-principles
+status: open
+
+## Question
+What is the established practice for a size limit that a build or check enforces, and what goes wrong with it? The decision it serves: whether the guard is a fixed limit per text, a ratchet that starts at today's size and can only be lowered without the owner's yes, a total budget across everything an agent is given, or a combination; what unit it counts (bytes, lines, tokens); and how a raise is approved. Answer every numbered point.
+
+1. Size budgets that fail a build: how they are declared, where they refuse, and how a raise is made (for example bundle-size budgets such as size-limit and bundlesize, Lighthouse and webpack performance budgets, binary-size checks in Chromium or Android).
+2. Ratchets: checks that record today's figure and refuse anything worse, and how the recorded figure is lowered or raised (for example lint baselines, coverage ratchets, type-error baselines such as betterer).
+3. Limits on instruction or prompt text for agents: any published practice or tool that caps the length of system prompts, agent rule files (AGENTS.md, CLAUDE.md, Cursor rules) or skill files, with the figures they recommend and the reason given; and guidance on loading instructions on demand rather than always.
+4. Known failure modes: text moved elsewhere to pass the limit, limits raised by habit, limits so tight that useful changes are blocked, counting units that reward terse and unclear writing. What each source does about them.
+5. Whether such sources count per file, per unit delivered to the reader, or in total, and why.
+
+## Where to look
+A short look for the established practice: current primary sources (the tools' own documentation, engineering posts by the projects that use them, the agent vendors' own guidance). Record each source with its locator and date. The repository is not needed for this question.
+
+## Budget and stop
+About 25 minutes. Stop when each of the five points has at least two independent sources or a plain "nothing found after looking at <where>". It is a short look, not a survey.
+
+## Handed to
+A research worker: outside reading, apart from the planning session's context.
+
+---
+
+entry: 95
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: 8e9f17b27
+summary: What is known to go wrong with an enforced size limit or ratchet (text moved elsewhere, raises by habit, limits too tight, terse unclear writing), which unit should be counted for text an agent reads, and what do the agent-tool vendors other than Anthropic advise on the length of rule files?
+concerns: kit-text-principles
+status: open
+
+## Question
+This completes the report on size budgets (the second report of this change), which stopped at its budget: its point 4 had one blog source, it found nothing on units, and it could not read Cursor's guidance. The decision it serves: whether the guard counts per text, per what one reader is given, or both; whether it counts bytes, lines or tokens; and what stops a limit being passed by moving text or loosened by habit. Answer every numbered point from pages read in full, not from search summaries; mark any source that was only a summary.
+
+1. Documented accounts of size or length limits being gamed or decaying: code or text moved to another file to pass a per-file limit; limits raised routinely until they mean nothing; ratchet baselines regenerated wholesale; checks disabled because they failed too often. Look at engineering posts and issue trackers of projects that use bundle budgets, lint max-lines or max-statements, coverage ratchets and baseline files (for example betterer, ESLint, RuboCop todo files, Codecov, Chromium binary size, large monorepos), and at writing on Goodhart's law applied to code metrics. What did each project do about it?
+2. Evidence on what a length limit does to prose instructions: does a cap on words or lines make instructions terser and harder to follow, and is there any measured effect of prompt or instruction length on how well a model follows it (for example studies of long system prompts, instruction count against adherence, context-file studies such as arXiv 2602.11988 and work it cites)? Give figures where a source has them.
+3. Which unit sources count for text a model reads (characters, bytes, lines, words, tokens) and any reason given for the choice.
+4. Guidance on the length and on-demand loading of agent rule files from vendors and tools other than Anthropic: Cursor rules, OpenAI Codex and AGENTS.md guidance, GitHub Copilot instruction files, Windsurf, Aider, Gemini CLI. Figures they give, and whether any tool enforces a limit (a hard cap, a truncation, a warning).
+
+## Where to look
+Outside sources only: the tools' own documentation and repositories, engineering posts by projects that run such checks, and papers. Open each page and read it; if a page cannot be fetched, try its repository source or an archived copy before falling back to a summary. Record each source with its locator and date. The repository is not needed.
+
+## Budget and stop
+About 30 minutes. Stop when points 1 and 2 each have two sources read in full, or a plain account of where you looked and found nothing; points 3 and 4 need one source per tool named. Say for each point how sure the answer is.
+
+## Handed to
+A research worker: outside reading, to complete a report that came back short.
+
+---
+
+entry: 96
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Audit, sentence by sentence, of the planning card against the seven principles: which commit added each sentence that survives, why, its verdict by the placement test, its evidence, and the bytes that would remain
+concerns: kit-text-principles
+status: open
+
+## Question
+The owner asked (2026-12-09): "I want every commit that modified agent facing rules or instructions or cards to be audited. Every new line will need to be retroactively justified in relation to the principles." And, on the scope: every sentence that survives today, the original text of 3-4 December included.
+
+The principles (the owner's, 2026-12-09):
+P1 a command does or checks it before a fact states it, and prose is used only for judgment;
+P2 judgments and proofs live in the record's template;
+P3 a card shows the minimum relevant to the work in hand;
+P4 an instruction two or more cards need lives once, in a shared rule;
+P5 a rule not always needed is fetched on demand, and the always-loaded set is the fewest needed;
+P6 text is kept only on evidence that it solves a problem;
+P7 start simple; each addition needs a reason.
+Judge placement by the test in `govkit/docs/placement.md` (rows 0-8 and "What each place holds"); this report's first entry for this change (research entry for question 1, "Repository surfaces" and points 6 and 7) already maps repeated text and the planning card's Notes: build on it, do not redo it.
+
+Method, for each file named below:
+1. Split the file as it stands on main into units: each sentence of prose, each bullet, each step field line. Wrapped lines are not units.
+2. For each unit find the commit that added it: `git blame -w -M -C --line-porcelain main -- <file>` (it follows the move of `minimal-kit/` to `govkit/` at e738f5806); where a unit's lines come from several commits, name the one that added most of its words.
+3. For that commit: the plan it belongs to (the `Govkit-Target` trailer, or "direct work" when none), and the reason given at the time (the plan's "What changes where" row, its item, a finding or a follow-up it answers, or the commit message), from `plans/<name>/plan.md` and `plan-ledger` on main and the records branch.
+4. Give the unit a verdict by the placement test: keep (a judgment this one action needs, here, with evidence) / command (a built command already does or checks it: name it, so the text duplicates it; or one could and is not built) / template (a shape or a judgment to record) / route / shared rule / always (must hold before any action) / standard / duplicate (said elsewhere: name where) / remove (no evidence it solves a problem, or a rare case the ordinary path does not need).
+5. Evidence: the follow-up id, finding, session log, owner's words or test that shows the unit solves a problem or that its absence caused one; or "none found". Do not count the plan that added it as evidence by itself.
+6. The principles it breaks, if any (P1-P7).
+
+Output, in the report's Answer:
+A. One table per file: unit (its first eight words or so, and its line), bytes, commit (short), plan, verdict, home (for any verdict but keep), evidence, principles broken.
+B. A table per commit for these files: commit, date, plan, units added that survive, bytes, how many by verdict; and for a plan's commit, whether its plan had a "What changes where" table that covered this text, and whether its plan review and delivery review said anything about placement or growth (yes with the entry, or no).
+C. Totals for these files: bytes and units by verdict, and the bytes that would remain if every verdict but keep were carried out (counting a move to a command or a template as leaving the card, and a move to a shared rule as one copy).
+D. The five commits that added the most surviving text that is not keep, with one line each on what went wrong.
+Mark what was observed and what is inferred. Where a unit's history is unclear, say so and give your best attribution.
+
+The files for this question: `govkit/cards/planning.md` (533 lines today).
+
+## Where to look
+The repository at the present commit of main, its full history from 2026-12-03, the records branch (`git show records:<path>`), the plans and their ledgers, and the open and closed follow-ups (`bin/govkit follow-up list`, `bin/govkit follow-up show <id>`). Nothing outside the repository.
+
+## Budget and stop
+About 60 minutes. Stop when every unit of every file named has a row; do not sample. If the budget runs out, say exactly which files and lines have no rows, so that a second worker can finish them.
+
+## Handed to
+A research worker on the strong planner's model (Opus), because each verdict is a judgment; one of six workers, one after another, since only one may be out for a change at a time.
+
+---
+
+entry: 97
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Audit, sentence by sentence, of the other five cards (plan review, execute, delivery review, completion, worker) against the seven principles: origin, reason, verdict, evidence and remaining bytes
+concerns: kit-text-principles
+status: open
+
+## Question
+The owner asked (2026-12-09): "I want every commit that modified agent facing rules or instructions or cards to be audited. Every new line will need to be retroactively justified in relation to the principles." And, on the scope: every sentence that survives today, the original text of 3-4 December included.
+
+The principles (the owner's, 2026-12-09):
+P1 a command does or checks it before a fact states it, and prose is used only for judgment;
+P2 judgments and proofs live in the record's template;
+P3 a card shows the minimum relevant to the work in hand;
+P4 an instruction two or more cards need lives once, in a shared rule;
+P5 a rule not always needed is fetched on demand, and the always-loaded set is the fewest needed;
+P6 text is kept only on evidence that it solves a problem;
+P7 start simple; each addition needs a reason.
+Judge placement by the test in `govkit/docs/placement.md` (rows 0-8 and "What each place holds"); this report's first entry for this change (research entry for question 1, "Repository surfaces" and points 6 and 7) already maps repeated text and the planning card's Notes: build on it, do not redo it.
+
+Method, for each file named below:
+1. Split the file as it stands on main into units: each sentence of prose, each bullet, each step field line. Wrapped lines are not units.
+2. For each unit find the commit that added it: `git blame -w -M -C --line-porcelain main -- <file>` (it follows the move of `minimal-kit/` to `govkit/` at e738f5806); where a unit's lines come from several commits, name the one that added most of its words.
+3. For that commit: the plan it belongs to (the `Govkit-Target` trailer, or "direct work" when none), and the reason given at the time (the plan's "What changes where" row, its item, a finding or a follow-up it answers, or the commit message), from `plans/<name>/plan.md` and `plan-ledger` on main and the records branch.
+4. Give the unit a verdict by the placement test: keep (a judgment this one action needs, here, with evidence) / command (a built command already does or checks it: name it, so the text duplicates it; or one could and is not built) / template (a shape or a judgment to record) / route / shared rule / always (must hold before any action) / standard / duplicate (said elsewhere: name where) / remove (no evidence it solves a problem, or a rare case the ordinary path does not need).
+5. Evidence: the follow-up id, finding, session log, owner's words or test that shows the unit solves a problem or that its absence caused one; or "none found". Do not count the plan that added it as evidence by itself.
+6. The principles it breaks, if any (P1-P7).
+
+Output, in the report's Answer:
+A. One table per file: unit (its first eight words or so, and its line), bytes, commit (short), plan, verdict, home (for any verdict but keep), evidence, principles broken.
+B. A table per commit for these files: commit, date, plan, units added that survive, bytes, how many by verdict; and for a plan's commit, whether its plan had a "What changes where" table that covered this text, and whether its plan review and delivery review said anything about placement or growth (yes with the entry, or no).
+C. Totals for these files: bytes and units by verdict, and the bytes that would remain if every verdict but keep were carried out (counting a move to a command or a template as leaving the card, and a move to a shared rule as one copy).
+D. The five commits that added the most surviving text that is not keep, with one line each on what went wrong.
+Mark what was observed and what is inferred. Where a unit's history is unclear, say so and give your best attribution.
+
+The files for this question: `govkit/cards/plan-review.md`, `govkit/cards/execute.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/cards/worker.md` (477 lines in all).
+
+## Where to look
+The repository at the present commit of main, its full history from 2026-12-03, the records branch (`git show records:<path>`), the plans and their ledgers, and the open and closed follow-ups (`bin/govkit follow-up list`, `bin/govkit follow-up show <id>`). Nothing outside the repository.
+
+## Budget and stop
+About 50 minutes. Stop when every unit of every file named has a row; do not sample. If the budget runs out, say exactly which files and lines have no rows, so that a second worker can finish them.
+
+## Handed to
+A research worker on the strong planner's model (Opus), because each verdict is a judgment; one of six workers, one after another, since only one may be out for a change at a time.
+
+---
+
+entry: 98
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Audit, sentence by sentence, of the five shared rules (ratings, findings, follow-ups, research, capabilities) against the seven principles: origin, reason, verdict, evidence and remaining bytes
+concerns: kit-text-principles
+status: open
+
+## Question
+The owner asked (2026-12-09): "I want every commit that modified agent facing rules or instructions or cards to be audited. Every new line will need to be retroactively justified in relation to the principles." And, on the scope: every sentence that survives today, the original text of 3-4 December included.
+
+The principles (the owner's, 2026-12-09):
+P1 a command does or checks it before a fact states it, and prose is used only for judgment;
+P2 judgments and proofs live in the record's template;
+P3 a card shows the minimum relevant to the work in hand;
+P4 an instruction two or more cards need lives once, in a shared rule;
+P5 a rule not always needed is fetched on demand, and the always-loaded set is the fewest needed;
+P6 text is kept only on evidence that it solves a problem;
+P7 start simple; each addition needs a reason.
+Judge placement by the test in `govkit/docs/placement.md` (rows 0-8 and "What each place holds"); this report's first entry for this change (research entry for question 1, "Repository surfaces" and points 6 and 7) already maps repeated text and the planning card's Notes: build on it, do not redo it.
+
+Method, for each file named below:
+1. Split the file as it stands on main into units: each sentence of prose, each bullet, each step field line. Wrapped lines are not units.
+2. For each unit find the commit that added it: `git blame -w -M -C --line-porcelain main -- <file>` (it follows the move of `minimal-kit/` to `govkit/` at e738f5806); where a unit's lines come from several commits, name the one that added most of its words.
+3. For that commit: the plan it belongs to (the `Govkit-Target` trailer, or "direct work" when none), and the reason given at the time (the plan's "What changes where" row, its item, a finding or a follow-up it answers, or the commit message), from `plans/<name>/plan.md` and `plan-ledger` on main and the records branch.
+4. Give the unit a verdict by the placement test: keep (a judgment this one action needs, here, with evidence) / command (a built command already does or checks it: name it, so the text duplicates it; or one could and is not built) / template (a shape or a judgment to record) / route / shared rule / always (must hold before any action) / standard / duplicate (said elsewhere: name where) / remove (no evidence it solves a problem, or a rare case the ordinary path does not need).
+5. Evidence: the follow-up id, finding, session log, owner's words or test that shows the unit solves a problem or that its absence caused one; or "none found". Do not count the plan that added it as evidence by itself.
+6. The principles it breaks, if any (P1-P7).
+
+Output, in the report's Answer:
+A. One table per file: unit (its first eight words or so, and its line), bytes, commit (short), plan, verdict, home (for any verdict but keep), evidence, principles broken.
+B. A table per commit for these files: commit, date, plan, units added that survive, bytes, how many by verdict; and for a plan's commit, whether its plan had a "What changes where" table that covered this text, and whether its plan review and delivery review said anything about placement or growth (yes with the entry, or no).
+C. Totals for these files: bytes and units by verdict, and the bytes that would remain if every verdict but keep were carried out (counting a move to a command or a template as leaving the card, and a move to a shared rule as one copy).
+D. The five commits that added the most surviving text that is not keep, with one line each on what went wrong.
+Mark what was observed and what is inferred. Where a unit's history is unclear, say so and give your best attribution.
+
+The files for this question: `govkit/rules/ratings.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/rules/research.md`, `govkit/rules/capabilities.md` (542 lines in all). For each rule also say which actions load it, and whether each unit is needed by two or more of them (P4) or by one only.
+
+## Where to look
+The repository at the present commit of main, its full history from 2026-12-03, the records branch (`git show records:<path>`), the plans and their ledgers, and the open and closed follow-ups (`bin/govkit follow-up list`, `bin/govkit follow-up show <id>`). Nothing outside the repository.
+
+## Budget and stop
+About 50 minutes. Stop when every unit of every file named has a row; do not sample. If the budget runs out, say exactly which files and lines have no rows, so that a second worker can finish them.
+
+## Handed to
+A research worker on the strong planner's model (Opus), because each verdict is a judgment; one of six workers, one after another, since only one may be out for a change at a time.
+
+---
+
+entry: 99
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Audit, sentence by sentence, of the always-loaded rules, the two default-route texts, the four standards and this repository's own agent rules against the seven principles: origin, reason, verdict, evidence and remaining bytes
+concerns: kit-text-principles
+status: open
+
+## Question
+The owner asked (2026-12-09): "I want every commit that modified agent facing rules or instructions or cards to be audited. Every new line will need to be retroactively justified in relation to the principles." And, on the scope: every sentence that survives today, the original text of 3-4 December included.
+
+The principles (the owner's, 2026-12-09):
+P1 a command does or checks it before a fact states it, and prose is used only for judgment;
+P2 judgments and proofs live in the record's template;
+P3 a card shows the minimum relevant to the work in hand;
+P4 an instruction two or more cards need lives once, in a shared rule;
+P5 a rule not always needed is fetched on demand, and the always-loaded set is the fewest needed;
+P6 text is kept only on evidence that it solves a problem;
+P7 start simple; each addition needs a reason.
+Judge placement by the test in `govkit/docs/placement.md` (rows 0-8 and "What each place holds"); this report's first entry for this change (research entry for question 1, "Repository surfaces" and points 6 and 7) already maps repeated text and the planning card's Notes: build on it, do not redo it.
+
+Method, for each file named below:
+1. Split the file as it stands on main into units: each sentence of prose, each bullet, each step field line. Wrapped lines are not units.
+2. For each unit find the commit that added it: `git blame -w -M -C --line-porcelain main -- <file>` (it follows the move of `minimal-kit/` to `govkit/` at e738f5806); where a unit's lines come from several commits, name the one that added most of its words.
+3. For that commit: the plan it belongs to (the `Govkit-Target` trailer, or "direct work" when none), and the reason given at the time (the plan's "What changes where" row, its item, a finding or a follow-up it answers, or the commit message), from `plans/<name>/plan.md` and `plan-ledger` on main and the records branch.
+4. Give the unit a verdict by the placement test: keep (a judgment this one action needs, here, with evidence) / command (a built command already does or checks it: name it, so the text duplicates it; or one could and is not built) / template (a shape or a judgment to record) / route / shared rule / always (must hold before any action) / standard / duplicate (said elsewhere: name where) / remove (no evidence it solves a problem, or a rare case the ordinary path does not need).
+5. Evidence: the follow-up id, finding, session log, owner's words or test that shows the unit solves a problem or that its absence caused one; or "none found". Do not count the plan that added it as evidence by itself.
+6. The principles it breaks, if any (P1-P7).
+
+Output, in the report's Answer:
+A. One table per file: unit (its first eight words or so, and its line), bytes, commit (short), plan, verdict, home (for any verdict but keep), evidence, principles broken.
+B. A table per commit for these files: commit, date, plan, units added that survive, bytes, how many by verdict; and for a plan's commit, whether its plan had a "What changes where" table that covered this text, and whether its plan review and delivery review said anything about placement or growth (yes with the entry, or no).
+C. Totals for these files: bytes and units by verdict, and the bytes that would remain if every verdict but keep were carried out (counting a move to a command or a template as leaving the card, and a move to a shared rule as one copy).
+D. The five commits that added the most surviving text that is not keep, with one line each on what went wrong.
+Mark what was observed and what is inferred. Where a unit's history is unclear, say so and give your best attribution.
+
+The files for this question: `govkit/rules/always.md` (loaded in every session: judge each unit by P5 first, must it hold before any action starts?), `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md`, `govkit/standards/*.md` (four files), and this repository's own parts of `AGENTS.md` (the lines outside the BEGIN/END GOVKIT markers; the block between them is generated from `always.md` and is not audited twice).
+
+## Where to look
+The repository at the present commit of main, its full history from 2026-12-03, the records branch (`git show records:<path>`), the plans and their ledgers, and the open and closed follow-ups (`bin/govkit follow-up list`, `bin/govkit follow-up show <id>`). Nothing outside the repository.
+
+## Budget and stop
+About 50 minutes. Stop when every unit of every file named has a row; do not sample. If the budget runs out, say exactly which files and lines have no rows, so that a second worker can finish them.
+
+## Handed to
+A research worker on the strong planner's model (Opus), because each verdict is a judgment; one of six workers, one after another, since only one may be out for a change at a time.
+
+---
+
+entry: 100
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Audit, sentence by sentence, of the plan and plan-ledger record templates against the seven principles: origin, reason, verdict, evidence and remaining bytes
+concerns: kit-text-principles
+status: open
+
+## Question
+The owner asked (2026-12-09): "I want every commit that modified agent facing rules or instructions or cards to be audited. Every new line will need to be retroactively justified in relation to the principles." And, on the scope: every sentence that survives today, the original text of 3-4 December included.
+
+The principles (the owner's, 2026-12-09):
+P1 a command does or checks it before a fact states it, and prose is used only for judgment;
+P2 judgments and proofs live in the record's template;
+P3 a card shows the minimum relevant to the work in hand;
+P4 an instruction two or more cards need lives once, in a shared rule;
+P5 a rule not always needed is fetched on demand, and the always-loaded set is the fewest needed;
+P6 text is kept only on evidence that it solves a problem;
+P7 start simple; each addition needs a reason.
+Judge placement by the test in `govkit/docs/placement.md` (rows 0-8 and "What each place holds"); this report's first entry for this change (research entry for question 1, "Repository surfaces" and points 6 and 7) already maps repeated text and the planning card's Notes: build on it, do not redo it.
+
+Method, for each file named below:
+1. Split the file as it stands on main into units: each sentence of prose, each bullet, each step field line. Wrapped lines are not units.
+2. For each unit find the commit that added it: `git blame -w -M -C --line-porcelain main -- <file>` (it follows the move of `minimal-kit/` to `govkit/` at e738f5806); where a unit's lines come from several commits, name the one that added most of its words.
+3. For that commit: the plan it belongs to (the `Govkit-Target` trailer, or "direct work" when none), and the reason given at the time (the plan's "What changes where" row, its item, a finding or a follow-up it answers, or the commit message), from `plans/<name>/plan.md` and `plan-ledger` on main and the records branch.
+4. Give the unit a verdict by the placement test: keep (a judgment this one action needs, here, with evidence) / command (a built command already does or checks it: name it, so the text duplicates it; or one could and is not built) / template (a shape or a judgment to record) / route / shared rule / always (must hold before any action) / standard / duplicate (said elsewhere: name where) / remove (no evidence it solves a problem, or a rare case the ordinary path does not need).
+5. Evidence: the follow-up id, finding, session log, owner's words or test that shows the unit solves a problem or that its absence caused one; or "none found". Do not count the plan that added it as evidence by itself.
+6. The principles it breaks, if any (P1-P7).
+
+Output, in the report's Answer:
+A. One table per file: unit (its first eight words or so, and its line), bytes, commit (short), plan, verdict, home (for any verdict but keep), evidence, principles broken.
+B. A table per commit for these files: commit, date, plan, units added that survive, bytes, how many by verdict; and for a plan's commit, whether its plan had a "What changes where" table that covered this text, and whether its plan review and delivery review said anything about placement or growth (yes with the entry, or no).
+C. Totals for these files: bytes and units by verdict, and the bytes that would remain if every verdict but keep were carried out (counting a move to a command or a template as leaving the card, and a move to a shared rule as one copy).
+D. The five commits that added the most surviving text that is not keep, with one line each on what went wrong.
+Mark what was observed and what is inferred. Where a unit's history is unclear, say so and give your best attribution.
+
+The files for this question: `govkit/records/plan.md` and `govkit/records/plan-ledger.md` (598 lines). Here a template is the right home for a judgment or a proof (P2): the question for each instruction is whether it is a judgment the writer must record, or text a command fills or checks (P1), or policy two actions share (a rule), or not needed.
+
+## Where to look
+The repository at the present commit of main, its full history from 2026-12-03, the records branch (`git show records:<path>`), the plans and their ledgers, and the open and closed follow-ups (`bin/govkit follow-up list`, `bin/govkit follow-up show <id>`). Nothing outside the repository.
+
+## Budget and stop
+About 50 minutes. Stop when every unit of every file named has a row; do not sample. If the budget runs out, say exactly which files and lines have no rows, so that a second worker can finish them.
+
+## Handed to
+A research worker on the strong planner's model (Opus), because each verdict is a judgment; one of six workers, one after another, since only one may be out for a change at a time.
+
+---
+
+entry: 101
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Audit, sentence by sentence, of the remaining record templates (README, capability, follow-ups, governance-ledger, header, items, research) against the seven principles: origin, reason, verdict, evidence and remaining bytes
+concerns: kit-text-principles
+status: open
+
+## Question
+The owner asked (2026-12-09): "I want every commit that modified agent facing rules or instructions or cards to be audited. Every new line will need to be retroactively justified in relation to the principles." And, on the scope: every sentence that survives today, the original text of 3-4 December included.
+
+The principles (the owner's, 2026-12-09):
+P1 a command does or checks it before a fact states it, and prose is used only for judgment;
+P2 judgments and proofs live in the record's template;
+P3 a card shows the minimum relevant to the work in hand;
+P4 an instruction two or more cards need lives once, in a shared rule;
+P5 a rule not always needed is fetched on demand, and the always-loaded set is the fewest needed;
+P6 text is kept only on evidence that it solves a problem;
+P7 start simple; each addition needs a reason.
+Judge placement by the test in `govkit/docs/placement.md` (rows 0-8 and "What each place holds"); this report's first entry for this change (research entry for question 1, "Repository surfaces" and points 6 and 7) already maps repeated text and the planning card's Notes: build on it, do not redo it.
+
+Method, for each file named below:
+1. Split the file as it stands on main into units: each sentence of prose, each bullet, each step field line. Wrapped lines are not units.
+2. For each unit find the commit that added it: `git blame -w -M -C --line-porcelain main -- <file>` (it follows the move of `minimal-kit/` to `govkit/` at e738f5806); where a unit's lines come from several commits, name the one that added most of its words.
+3. For that commit: the plan it belongs to (the `Govkit-Target` trailer, or "direct work" when none), and the reason given at the time (the plan's "What changes where" row, its item, a finding or a follow-up it answers, or the commit message), from `plans/<name>/plan.md` and `plan-ledger` on main and the records branch.
+4. Give the unit a verdict by the placement test: keep (a judgment this one action needs, here, with evidence) / command (a built command already does or checks it: name it, so the text duplicates it; or one could and is not built) / template (a shape or a judgment to record) / route / shared rule / always (must hold before any action) / standard / duplicate (said elsewhere: name where) / remove (no evidence it solves a problem, or a rare case the ordinary path does not need).
+5. Evidence: the follow-up id, finding, session log, owner's words or test that shows the unit solves a problem or that its absence caused one; or "none found". Do not count the plan that added it as evidence by itself.
+6. The principles it breaks, if any (P1-P7).
+
+Output, in the report's Answer:
+A. One table per file: unit (its first eight words or so, and its line), bytes, commit (short), plan, verdict, home (for any verdict but keep), evidence, principles broken.
+B. A table per commit for these files: commit, date, plan, units added that survive, bytes, how many by verdict; and for a plan's commit, whether its plan had a "What changes where" table that covered this text, and whether its plan review and delivery review said anything about placement or growth (yes with the entry, or no).
+C. Totals for these files: bytes and units by verdict, and the bytes that would remain if every verdict but keep were carried out (counting a move to a command or a template as leaving the card, and a move to a shared rule as one copy).
+D. The five commits that added the most surviving text that is not keep, with one line each on what went wrong.
+Mark what was observed and what is inferred. Where a unit's history is unclear, say so and give your best attribution.
+
+The files for this question: `govkit/records/README.md`, `capability.md`, `follow-ups.md`, `governance-ledger.md`, `header.md`, `items.md`, `research.md` (528 lines). As for the other templates: a judgment to record belongs here (P2); text a command fills or checks, shared policy, or unneeded text does not. Say whether `records/README.md` is ever given to an agent.
+
+## Where to look
+The repository at the present commit of main, its full history from 2026-12-03, the records branch (`git show records:<path>`), the plans and their ledgers, and the open and closed follow-ups (`bin/govkit follow-up list`, `bin/govkit follow-up show <id>`). Nothing outside the repository.
+
+## Budget and stop
+About 45 minutes. Stop when every unit of every file named has a row; do not sample. If the budget runs out, say exactly which files and lines have no rows, so that a second worker can finish them.
+
+## Handed to
+A research worker on the strong planner's model (Opus), because each verdict is a judgment; one of six workers, one after another, since only one may be out for a change at a time.
+
+---
+
+entry: 102
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: 8e9f17b27
+summary: Of the seven building principles, only two are stated anywhere in this repository as a rule (placement.md, design.md "How guidance is delivered"), and neither binds: design.md "binds nothing", placement.md ships to no project and is pointed at only by this repo's AGENTS.md. No size limit on the kit's text is enforced today: the 300-byte fact limit is dead code (the kit has no facts) and the 350-byte rule-summary limit is only a comment (always is 507 B, ratings 982 B). Today an agent's first `start planning` is 108,842 B, of which the card is 24 KB (Notes alone 8.2 KB, printed whole in every variant) and the inputs 81 KB; the always-loaded block is 9.6 KB; planning.md grew 21,013 to 32,713 B on 2026-12-09 in one plan; one 2.3 KB block is copied into four cards.
+concerns: kit-text-principles
+answers: 1
+outcome: answered
+
+## Answer
+
+Method. All sizes are bytes (`Buffer.byteLength`) and newline counts, measured by running the code at base 8e9f17b27 (a probe clone for the `start` figure, so nothing was written in this checkout). Scripts are in `/tmp/ktp-measure/` (outside the repository): `cards.mjs` (cards, rules, standards, records, static), `tpl.mjs` (templates, `govkit rule`), `worker.mjs` (packet card), `dups.mjs` / `dupl.mjs` (repeated text), `pins.mjs` (tests that pin kit text). Observed = read or measured; inferred = marked "(inferred)".
+
+### 1. Where the seven principles are stated, and whether the place binds
+
+Who can change what (observed): `AGENTS.md:55` "Only the owner changes a requirement or a definition"; `govkit/design.md:6-10` says it "binds nothing" and that the definitions are the only part fixed by the owner; `capabilities/` holds the requirements. `AGENTS.md` has three parts: lines 1-103 and 285-345 are this repository's own (not shipped); lines 104-284 (between the BEGIN/END GOVKIT markers, 9,689 B) are generated by `node govkit/bin/render.mjs --static` and replaced on every update. `govkit/install-manifest.txt` ships `bin cards records rules standards preamble config design.md`; it does not ship `docs/` (so `placement.md` goes to no project) or `capabilities/`.
+
+| # | Principle | Where stated today (file:line) | Binds? |
+|---|---|---|---|
+| 1 | command before fact before prose | `govkit/design.md:229-231` ("enforced in this order of preference: a command ..., a fact the command supplies, and prose only where judgment is needed"); `govkit/docs/placement.md:10-12` (principle 1) and the test rows 1-2 (`placement.md:30-34`); `govkit/needs.md` lists sentences waiting for a command (placement.md:42-43). At f248e7bd5: `minimal-kit/constitution.md:231-233` (same words, "(cost)" added). | Only explains. design.md says it binds nothing; placement.md is read only "when a change edits the kit" (placement.md:3-6) and `AGENTS.md:322-324` (this repo's own part) points to it. At f248e7bd5 the constitution was binding by its line 6-7 ("Only the owner changes this document"), but this passage was in an unnumbered section after the numbered clauses. Not a requirement. |
+| 2 | judgments and proofs live in the record's template | `design.md:233-234`; `placement.md:13-15` (principle 2), row 2 (`placement.md:34`), "Template" row (`placement.md:55`); `design.md:70-72` (definition of Record: "Its template names the judgments the action must make and the proof it must give"). f248e7bd5: constitution 235-236 and clause 15 (line 162-166, "the template names every judgment and proof"). | Definition at design.md:70 is one of the owner-fixed definitions (binds as a word's meaning); the principle itself only explains. Constitution clause 15 (f248e7bd5:162) bound it; the move to design.md (ccc0001cd) turned it into explanation. Closest requirement today: `capabilities/records.md` R2 "A complete record is what lets an action go on" (line 22) - about completeness, not about where judgments live. |
+| 3 | a card shows the minimum relevant to the work in hand | Not found as a stated principle. Nearest: code comment `govkit/bin/lib/render.mjs:1-5` ("An agent's card prints each thing once and only when needed"); requirement `capabilities/proportion.md:143-145` ("A step that is not due ... the agent is not shown that step"), which covers steps only; `capabilities/planning.md:163` (the read-the-code step is printed at that moment). Pulling the other way: `capabilities/records.md:77-86` R5 "A card reaches the agent whole" (every step line is shown or the card is refused). | The proportion scenario binds (a requirement) for steps. A code comment binds nothing. Notes, Purpose, Routes and rule lines have no stated rule. |
+| 4 | an instruction two or more cards need lives once in a shared rule | `design.md:233-237` ("A rule exists only in two cases: two or more actions must judge by the same policy ... stated once and loaded by the actions that use it"); `placement.md:20-21` (principle 5) and row 6 (`placement.md:38`); f248e7bd5: constitution 235-240. The kit breaks it: see point 6 (the "A worker that is out" block is in four cards). | Only explains. |
+| 5 | a rule not always needed is fetched on demand, the always-loaded set is the fewest needed | `design.md:237-243` (the always-loaded rules "are the fewest that these requirements need", and lists the four concerns: `authority`, `owner-approvals`, `records`, `planning`) and `design.md:249-250` (standards "load on demand"); `placement.md:39` row 7 ("Must it hold before any action starts? `rules/always.md`") and `placement.md:58-59` ("Always-on ... what holds outside any action"); `govkit/rules/always.md:6` "Loaded in every session". f248e7bd5: constitution 241-243 ("fewest that clauses 1, 15, 23 and 24 need"). The mechanism exists in code (`Applies: always|pasted`, `render.mjs:113-114` prints one line per rule and `govkit rule <id>` prints it whole). | Only explains. Nothing limits the size of the always set. `design.md` still names four requirement areas that the always rule now exceeds in scope (it also carries "six actions always need a yes" and rule 6 sessions) - inferred from reading always.md; not checked against the concerns list. |
+| 6 | text is kept only on evidence | `govkit/docs/placement.md:22-24` (principle 6), `placement.md:65-69` ("A change that edits the kit" asks a placement table per sentence); a review note cites it: `govkit/audit/capabilities-conversion-review-20261205.md:325`. Not in design.md, AGENTS.md, a capability or the constitution (grep of all four: no match for "on evidence"/"evidence that"). | Only explains, in a document no project receives. |
+| 7 | start simple, each addition needs a reason | Today: `AGENTS.md:63-64` "Skip what is unproven ... goes on the parked list ... not built until work shows it is needed" (this repo's own part); `AGENTS.md:43-44` objective "Cost". At f248e7bd5: constitution clause 13 (`minimal-kit/constitution.md:144-150`, "Start simple, add only with a reason (cost)") and clause 7 "Minimum sufficiency" (111-114). Clause 13 was not carried into `capabilities/`: grep of `capabilities/*.md` for "start simple" / "with a reason" finds nothing; `capabilities/owner-approvals.md:63-70` R3 and `capabilities/planning.md:30-31` R2 carry the "minimum" idea for intents and items only. | AGENTS.md:63 binds this repo (its own part is the owner's: the objectives were moved there by the owner's words, commit ccc0001cd message). Clause 13 bound at f248e7bd5 and was lost at the capabilities conversion (inferred from the absence). |
+
+The move at ccc0001cd (2026-12-05 20:44, observed in `git show --stat`): `govkit/constitution.md` renamed to `govkit/design.md`, header changed to "It binds nothing"; the definitions stay and are owner-fixed; the objectives moved to this repo's part of AGENTS.md (owner words in the commit message). Result: no principle is now a requirement or in the always rules.
+
+What binds and by whom (observed): requirements in `capabilities/` (owner approves changes); this repo's own part of AGENTS.md (lines 1-103, 285-345); the generated static block (kit's, replaced on update, never edited here); `design.md` definitions only.
+
+### 2. What is checked today and every size limit
+
+`govkit/bin/check-cards.mjs` (28 lines) loads the kit (`load(root)` = `assemble` in `framework.mjs:458-472`) and runs `check(doc)` (`framework.mjs:289-427`) plus three extra checks: every template section has a `> ` instruction line; a template section's `When:` is in the allowed list (`templateConditionProblems`, records.mjs); a review step's Ask has its section in the record template. It prints the problems and exits 1. No test and no part of the project's check runs `check-cards.mjs` itself (grep of `tests/`, `.github/`, `govkit.yaml`: only `AGENTS.md:309` mentions it). `framework.test.mjs:32` and `:79` assert `check(load(kit))` is empty, so the framework checks ride in the project's check; the three extras of check-cards.mjs have only `templateConditionProblems` pinned (`framework.test.mjs:55-68`).
+
+`check()` is structural: step labels and types, step parts, Ref rules exist, routes name real steps, records have a producing step, return actions, `When:` conditions, unkept step lines (`framework.mjs:301`), empty rule Summary (`:404`), linked rules, date/attribution stamps in records (`:398`). Nothing counts bytes or lines of a card, rule, template, standard or Notes.
+
+Size limits that exist:
+- `FACT_DEFINITION_LIMIT = 300` bytes: defined `framework.mjs:67`, refused `framework.mjs:413` ("the Definition is N bytes, over 300 (schema invariant 19)"). Dead for this kit: `assemble` (`framework.mjs:468-472`) builds no Facts section, `doc.facts` is empty (measured: `facts 0`). No test pins it (grep of `tests/govkit` for FACT_DEFINITION, "Definition is", "invariant 19": none).
+- Rule summary "at most 350 bytes": a comment only, `framework.mjs:90`. The code checks only that the Summary is not empty (`framework.mjs:404`; pinned by `framework.test.mjs:52`). Measured Summary bytes: always 507, capabilities 257, findings 331, follow-ups 162, ratings 982, research 317. So two rules already exceed the stated 350 with nothing refusing.
+- Other numeric limits in the kit are not about text: `check.timeout` default 600 s, `ceiling` 4 x timeout (`config.mjs:96-101`), `review.fresh_delivery_over_lines` 400 (`config.mjs:30,104-111`), `planning.read_limit` 3 (`config.mjs:73-76`), `IN_PLACE_MAX` files (`deliver.mjs`, in `inPlaceFiles`), a task of more than 8 steps (`plan.mjs`, `planNotes`). Pinned in `models.test.mjs` (read_limit, profiles, models), `integrate.test.mjs` (check), and elsewhere.
+
+### 3. How the renderer decides what an agent is given (`govkit/bin/lib/render.mjs`, 156 lines)
+
+Observed from the code:
+- Stage (`splitOf`, render.mjs:54-67): only planning has stages. `intent` = steps before the first step that produces a record taking a `next` route (cut); `meaning` = steps up to the last that decides an end route, less intent-only steps; `open` = the findings-settling steps plus steps from the cut on. The stage line says which steps of how many are printed (`:97-99`).
+- Path (`follows`, `plan.mjs:618-641`, and `isDue`, `:608`): given `options.follows` with `rated: true`, a step with a `When:` is printed only if its condition holds (`simple`, `beyond`, `open`, `requirement-text`, `in-place`, `ask-first`, `review-first`; "a or b" allowed). One line names the steps left out (`render.mjs:100`). No `When:` line is printed when conditions are known (`noWhen`). Unrated work (no ratings): every step printed.
+- Level (`inLevel`, `plan.mjs:19`): for plan-review, a step whose label starts with `check-`, `review-` or `challenge-` is printed only up to the plan's level (`render.mjs:88,101`).
+- `start` chooses these (`action.mjs:565-592`): it computes `fol` from the plan or the first look, `oneProcedure` (simple work before its plan is drafted: planning is not cut in two), `cardStage`, `lvl`; if the session already holds this card it prints a one-line notice instead (`:591`); `--full` prints it again.
+- Filtered per variant: Procedure steps, Records lines (only those with a printed step), Routes (only those decided by printed steps; plus the default blocked/findings routes by name). Always printed whole, in every stage, path and level: the title, `## Purpose`, the `Runs in:` line, the sentence "Each draft is printed ...", the whole Notes (`render.mjs:112`), and one line for each rule cited by a printed step (first sentence of its Summary + `govkit rule <id>`) and each standard. Rules and standards are not printed whole in the card; templates are not printed (the draft file holds them).
+- `--whole` (`wholeCard`, render.mjs:121-156): every step, every record line, every route, the Notes, every cited rule in full and every standard in full; templates in full unless `only` limits them.
+- Worker packet (`hand.mjs:381-402`): `renderCard(doc, 'worker', ..., {whole: true, only: [], standards, given})` plus the inputs (target, unit, `Work in:`, question(s)) plus a "Result to fill" skeleton from the template. The research rule is carried whole for research and a first plan review (`given: []`) and named by one summary line for the rest (`given: ['research']`). Standards come only for plan-review, execute and delivery-review (`hand.mjs:381`).
+- Static block (`renderStatic`, render.mjs:35): BLOCK_NOTICE, then each preamble topic (`blocked-route`, `findings-route`), then each rule with `Applies: always` (only `always.md`), each as `## <title>` + Statement.
+
+### 4. Sizes measured by running the code
+
+Reproduce: `node /tmp/ktp-measure/cards.mjs` (uses `load`, `renderCard`, `renderStatic`, `follows`); the no-ratings forms also by `node govkit/bin/render.mjs <action> [--stage intent|open] [--whole] | wc -lc` (verified equal: planning --stage intent 24,113 B/386; planning --whole 86,502/1,614; --static 9,558/179). Variants use `follows({risk,openness,reach})`: simple = low/low/low; in-place = same plus `inPlace:true`; ask-first = low/middle/low; review-first = middle/low/low; reqtext = low/low/high plus `requirementText:true`. Standards add one line each (planning open stage review-first with testing+documentation: 17,050 vs 16,559).
+
+Card source files, and cards as given (bytes / lines). "unrated" = no `follows`.
+
+| Card | Source file | Whole (`--whole`) | As given by variant |
+|---|---|---|---|
+| planning | 32,713 / 533 | 86,502 / 1,614 | intent: unrated 24,113/386; simple 20,830/334; in-place 20,830/334; ask-first 22,506/355; review-first 22,484/355. meaning: unrated 28,225/456; simple 20,136/317; in-place 20,102/317; ask-first 22,792/364; review-first 23,414/372. open: unrated 21,317/359; simple 16,243/272; in-place 16,243/272; ask-first 15,992/273; review-first 16,559/281. no stage, unrated 34,034/552; no stage, simple (one procedure) 25,851/412 |
+| plan-review | 7,160 / 114 | 36,260 / 654 | level check 6,455/101; review 7,689/115 (any path); challenge 8,225/126 unrated, 8,193/124 ask-first, 7,740/115 review-first |
+| delivery-review | 6,880 / 108 | 30,658 / 547 | unrated 7,377/118; simple 6,879/107; ask-first 6,697/112; review-first 6,675/112; requirement-text 6,675/112 |
+| completion | 4,963 / 100 | 15,948 / 338 | unrated 5,567/116; simple 4,160/87; ask-first 5,218/108; review-first 5,196/108 |
+| execute | 6,058 / 111 | 16,718 / 328 | 6,594/124 (no variants) |
+| worker | 2,319 / 44 | 26,579 / 541 | 3,179/61 (packet form, below) |
+
+Worker packet card (`worker` whole, `only: []`): research and first plan review (research rule whole) 13,152 B/273; tasks, rereview, delivery-review (`given: research`) 10,813/212; with standards testing+documentation added 20,413/296 (`/tmp/ktp-measure/worker.mjs`). A real research packet today (this one) is 20,553 B/374 lines including the inputs and the result skeleton; the 16 research packets in `.govkit/hand/` grew from 12,756 B (2026-12-04) to 20,553 B (2026-12-09).
+
+Rules (file bytes/lines; `govkit rule <id>` output; Applies; Summary bytes):
+
+| Rule | File | `govkit rule` prints | Applies | Summary |
+|---|---|---|---|---|
+| always | 8,941/155 | 8,425/152 | always | 507 |
+| capabilities | 2,577/41 | 2,317/38 | pasted | 257 |
+| findings | 4,219/76 | 3,881/73 | pasted | 331 |
+| follow-ups | 4,347/88 | 4,180/85 | pasted | 162 |
+| ratings | 16,138/270 | 15,148/267 | pasted | 982 |
+| research | 3,066/67 | 2,742/64 | pasted | 317 |
+
+Standards: documentation 1,696/38; live-check 1,115/21; testing-guide 2,922/33; testing 7,889/42. Preamble: blocked-route 613/12; findings-route 466/11.
+
+Record templates (file bytes/lines; per-entry template as printed by the command, `/tmp/ktp-measure/tpl.mjs`): files: README 3,209/59; capability 2,278/67; follow-ups 1,569/44; governance-ledger 5,586/134; header 777/13; items 4,204/107; plan-ledger 19,033/376; plan 12,204/222; research 4,310/104. Entries: capability purpose 845, requirements 515; items item 3,276; governance-ledger approval 3,556, review 806, withdrawn 549; research question 1,822, report 1,310, note 499; follow-ups follow-up 1,209; plan meaning 5,720, tasks 5,031; plan-ledger approval 2,764, plan-review 4,841, evidence 2,426, delivery-review 4,576, owner-answer 652, completion 2,102.
+
+Always-loaded block (`node govkit/bin/render.mjs --static`): 9,558 B / 179 lines (9,689 B in AGENTS.md with the two marker lines, AGENTS.md:104-284). Whole this repository's AGENTS.md: 18,753 B / 345 lines (9.1 KB of it this repo's own).
+
+First `govkit start planning size-probe` (clone at base, no earlier session; `GOVKIT_SESSION=probe1 ./bin/govkit start planning size-probe`): 108,842 B / 1,017 lines in all, which is ~28,000 tokens (inferred, 4 B/token). Split by section (measured by line ranges):
+
+| Part of the output | Bytes | Lines |
+|---|---|---|
+| header (read-whole line, next command) | 184 | 3 |
+| `# Inputs` heading + intro | 227 | 8 |
+| Capabilities | 5,990 | 88 |
+| Wanted items | 1,081 | 8 |
+| **Open follow-ups** | **44,651** | 349 |
+| Offered follow-ups | 321 | 4 |
+| **Research entries** | **27,616** | 79 |
+| Open plans, Standards, Drafting, Profile, First look | 21 + 187 + 193 + 280 + 683 | 4+4+7+5+5 |
+| The card (intent stage, unrated, with draft locations) | 24,361 | 387 |
+| `# Drafts` (records to fill) | 3,048 | 67 |
+
+So the inputs beyond the card are about 81 KB (follow-ups and research summaries are 66% of the whole output). A second start in the same session prints the card as a one-line notice and lists changed inputs only (`action.mjs:585-596`, observed in code; not run). Notes alone are 8,160 B in every planning variant: 34% of the intent card (24,113 B), 50% of the open-stage simple card (16,243 B).
+
+### 5. planning.md and always.md at the last commit of each day (first-parent main)
+
+| Day | Last commit | planning.md | always.md |
+|---|---|---|---|
+| 2026-12-04 | b80a089d0 | 7,957 B / 149 L | 3,901 B / 77 L |
+| 2026-12-05 | dcc2295a5 | 8,818 / 161 | 4,892 / 93 |
+| 2026-12-06 | fd81684ec | 9,448 / 173 | 4,964 / 93 |
+| 2026-12-07 | 8bde219f4 | 15,745 / 274 | 6,477 / 117 |
+| 2026-12-08 | aab88376a | 21,013 / 350 | 7,498 / 131 |
+| 2026-12-09 | 8e9f17b27 | 32,713 / 533 | 8,941 / 155 |
+
+Jumps over 1 KB between commits that touched the file (first-parent):
+- planning.md: 6f1d55f45 (2026-12-04, "front half rebuilt", direct work, no plan) +1,961; 2c830bdaf (12-05) -1,487 and 04922241a (12-05) -1,646 (reductions, direct work); plan `levels` (fb10024f2, 12-07) +2,253; plan `risky-effects-and-hold` (3d4d56617) +1,201; plan `profiles` (9a836be87) +2,843; plan `session-orchestration` (6f2bd9a32, 12-08) +2,724; plan `one-place-and-owner` (d01ba68fb) +2,544; plan `simple-work-approved-by-its-item` (8e9f17b27, 12-09) **+11,700** (21,013 to 32,713). The first row in the history window (e738f5806, the rename) is a path move, not a growth. The +11,700 is 36% of today's file.
+- always.md: 350adedec (12-04, direct work, "always-on rules for speaking with the owner and for the planning session owning a change") +1,303; plan `risky-effects-and-hold` (3d4d56617) +1,001; plan `simple-work-approved-by-its-item` +1,443.
+Plan `simple-work-approved-by-its-item` therefore also lifted always.md by 16%.
+
+### 6. Repeated text across cards, rules and templates
+
+Two passes over `govkit/{cards,rules,records,standards,preamble}/*.md` (`dupl.mjs`: three or more identical consecutive trimmed lines; `dups.mjs`: runs of 18 or more identical words, which finds reflowed copies). The static block in `AGENTS.md` is a copy of `rules/always.md` plus the two preamble texts by design (generated) and is not counted.
+
+| Passage | Where (file:lines) | Size | Note |
+|---|---|---|---|
+| "A worker that is out: after a hand-over ..." (the open follow-up `the-text-a-worker-that-is-out-is-the-sam-20261208`) | `cards/planning.md:455-488`, `cards/execute.md:78-111`, `cards/plan-review.md:81-114`, `cards/delivery-review.md:75-108` | 34 lines, 2,279 B each, 9,116 B in all, 439 words, identical | in four of six cards; planning also carries a step-text summary of it at `planning.md:112-117` and execute at `execute.md:30-36` (45 and 29 shared words) |
+| Findings section of an entry: "One line each, or "none": `- [open] <the claim> ...`" with the note line | `records/governance-ledger.md:113-120`, `records/plan-ledger.md:145-149`, `:169-176`, `:217-221`, `:308-312` | 4-8 lines, 5 copies, 50-53 words | same text also in `rules/findings.md:50-51` ("A finding that does not touch the meaning and is harmless ... is a note", 25 words) and again in four of those templates |
+| Default route lines `- **findings** -> planning / Kind: next / Decided by:` | `cards/delivery-review.md:65`, `cards/execute.md:66`, `cards/plan-review.md:73` | 3 lines | route boilerplate (the renderer prints the default blocked/findings routes itself, `render.mjs:107-110`) |
+| "Compare the actions the evidence says were taken (its section 'Actions that needed a yes') ..." | `cards/delivery-review.md:31`, `records/plan-ledger.md:266-268` | 36 words | step text and template criteria say the same |
+| "The test is what it costs in money and in the planning session's context: will the tasks ..." | `rules/ratings.md:185-188`, `records/plan.md:204-206` | 32 words | |
+| "when it does the work in place or the host cannot start a session. A main session whose change goes to a planner ..." | `cards/planning.md:494-496`, `rules/ratings.md:252-253` | 28 words | the profile paragraph of Notes repeats part of "Who runs on what" |
+| Ledger entry header: "checked: <time ...> recorded: <time ...>" | `records/governance-ledger.md:19-23`, `records/plan-ledger.md:22-26` | 26 words | |
+| "Every entry begins with the header in header.md, which the command writes. An entry is added and never edited ..." | `records/governance-ledger.md:6-7`, `records/plan-ledger.md:9-10`, `records/research.md:4-6` | 20-21 words | |
+| "section is not none: to the planner when the section is written, to the worker of each task ..." | `standards/documentation.md:3-4`, `standards/testing.md:3-4` | 19 words | |
+
+### 7. Planning card Notes, paragraph by paragraph (`govkit/cards/planning.md:416-533`, 8,160 B), placed by the test in `govkit/docs/placement.md:27-40`
+
+| Lines (bytes) | Content | Would live in | Reason |
+|---|---|---|---|
+| 417-422 (424) | How the intent is worked out: propose then ask, one thing at a time, say what you assumed, scenarios as questions, stop when another round changes nothing | a step (`scope`/`shape-items`, `planning.md:124-137`), one line | only planning needs it (row 4); judgment, so prose stays |
+| 423 (73) | "revise" returns to the step that developed the text; it is not a route | removed | the approve steps' Options already say revise; a route name would say it too (row 3) |
+| 424-430 (504) | what is committed on the records branch and what on the change's branch, and when | command output (`start` and the routes print where drafts go) | a command does it (row 1); `AGENTS.md` rule 2 already says commit before relying on a decision |
+| 430-436 (625) | withdrawing: owner may withdraw; a no removes everything; the route closes workers, removes branch/worktree/drafts, records the words, remakes the planner's folder, names the main folder; a branch with an approval is kept | command output of the `withdrawn` route | what the route's command does (placement.md:61 says Notes hold exactly this, but the command already prints it; `withdrawnEntry`, `action.mjs:798`) |
+| 436-439 (340) | `corrected` for an unchanged Meaning: no owner, no new review; before the yes it takes a corrected Meaning too | rule `findings` (already there: findings.md "tasks: ... route `corrected`"), plus the start hint | row 6; `action.mjs:582-584` prints it at start |
+| 439-443 (344) | `plan written` is for a changed Meaning and the first tasks; goes to `execute` for simple work; `plan approved` records the yes to a reviewed plan | the card's Routes (the route list at `planning.md:374-415`) | row 3 |
+| 443-446 (301) | a reviewed plan is put to the owner by `plan approved` whatever its ratings are by then; `govkit next` names the step | command output (`govkit next`) | row 1 |
+| 446-447 (145) | `done in place` checks, records, merges and reports; no action follows | the Routes list | row 3 |
+| 447-450 (295) | a planner that changes its own item or a purpose asks with the plan; `plan written --check` prints the one ask | the step `approve-meaning` (one line) / command output | row 4 and row 1 |
+| 450-451 (151) | a report that stopped at its budget or was blocked does not support an intent or meaning unless the owner saw that | rule `research` (shared by planning and plan-review), or a refusal in the route check | row 6 now; row 1 if built (inferred: the report's `outcome` line is machine-readable) |
+| 451-453 (230) | more than half of an approved meaning replaced: hand planning to a fresh context, first review by a fresh worker | removed | `rules/findings.md:45-46` already says "A plan with over half its meaning replaced starts again, with a first review" |
+| 455-459 (305) | "A worker that is out": end the turn, do not wait or poll | one shared rule (row 6: four cards) and the `hand` command's output | duplicated four times (point 6) |
+| 460-461 (129) | tell the owner the worker's name and expected time the command printed | command output of `hand` | the command already prints both |
+| 462-469 (545) | on the host's notice or wake-up run `govkit next <name>`; finish the running turn first | rule `sessions`-style shared text; the same is in the always rule 6 (`AGENTS.md:252-283`, rule 6 "When the host tells this session that a worker has ended") | already in an always rule (row 7), so the card copy is redundant |
+| 470-472 (193) | a worker that stopped for a permission gives no notice; found at the timed check | command output of `next` / `hand` status | row 1 |
+| 473-482 (674) | judging a worker still running at a check: continue, `hand again`, `hand stop`; an hour past the first check only stop or tell the owner | command output of the check (it already names the commands) | row 1 |
+| 483-486 (291) | with a question to the owner open: still run the command, put no new ask, repeat the open question once | one shared rule | judgment all four cards need (row 6) |
+| 487-488 (142) | on a host that cannot wake a session the hand-over says `waiting:` and names the command | command output | row 1 |
+| 490-492 (217) | the session's profile: `govkit level` names it | command output of `govkit level` | row 1 |
+| 493-498 (399) | who the profile rule binds (the planner; the main session when doing the work in place) | rule `ratings` "Who runs on what" (`ratings.md:216`) | one action's judgment but ratings already says it (row 6) |
+| 499-503 (352) | a started planner is on the profile the work calls for; the start says so under "Profile"; no question about its model | command output (the start's Profile section) | row 1 |
+| 504-508 (361) | weaker profile: stop and ask first, three choices; the check refuses until answered | command refusal text and rule `ratings` | the refusal already exists |
+| 509-511 (220) | stronger profile: carry on; the check adds the offer of the cheaper planner | command output (`action.mjs` "Cheaper planner" block) | row 1 |
+| 512-515 (286) | how to change the session's model; `govkit models <name>` | command output | host-specific |
+| 516-519 (271) | record every answer: `govkit models set ...` | the command's refusal message | row 1 |
+| 520-522 (201) | during the build no ask comes before acceptance, so nothing refuses | removed or one line in `ratings` | a rare case |
+| 523-533 (761) | handing the planning on: the brief's contents; record the yes first; write nothing more after | a step of planning (`delegate`) or the `hand --unit planning` output | row 4 / row 1; always rule 6 repeats "write nothing more for that change" |
+
+Totals by home (inferred from the table, bytes of Notes): command output about 4,500; shared rule or already in a rule about 2,300; Routes list 490; step lines about 900; removed about 450. After the move the Notes would be near 900 B.
+
+### 8. Settings: where read, which keys, unknown keys, and the open follow-up
+
+- `govkit.yaml` today (`govkit.yaml:1-7`): `publication: balanced`, `check: {command, timeout: 300, exclusive: host}`, `intake: normal-architect`.
+- Reader: `govkit/bin/lib/config.mjs` `parseConfig` (28-123), `readConfig(repo, ref)` (125-128; reads the file with git at a ref), `readDefaultConfig` (130). Allowed top-level keys, `config.mjs:20`: `publication, check, review, actions, models, profiles, intake, planning, in_place`. Nested allowed: `check` (`none` or `command`, `timeout`, `ceiling`, `exclusive`), `review.fresh_delivery_over_lines`, `planning.read_limit`, `actions.<name>.{rules,read}`, `models.<role>.{model,thinking}`, `profiles.<name>.{model,thinking}`, `intake`, `in_place` (list).
+- Unknown key: refused. `config.mjs:38` throws `ConfigError` "`"<k>" is not a setting; the settings are ...`"; same for nested keys (`:45, :58, :72, :107, :117`). `actions.<name>` accepts any action name, so a typo there is not reported (follow-up `a-project-s-govkit-yaml-accepts-rules-fo-20261209`).
+- Other readers: `action.mjs:91-92` (turns `ConfigError` into refusal `bad-config`); `models.mjs:126,156,252` (profiles, intake, read_limit); `install.mjs:192,296` (notice, update); `integrate.mjs:17-18,97`; `complete.mjs:199,553`; `deliver.mjs:152,268,317,325`. `readConfig(repo, 'HEAD')` in `deliver.mjs` and `readConfig(repo, tree)` in `integrate.mjs:97` read the file of the change's own branch and merge tree, with the code of `main` (`bin/govkit` runs main's committed code, AGENTS.md "Working through govkit").
+- Not found: any size or length setting.
+- Meaning of `a-change-that-adds-a-setting-cannot-use-20261208` (open, for planning; evidence `config.mjs:35`, `deliver.mjs:152`, `integrate.mjs:97`; those lines have moved to :38 and :152/:97): a change that adds a key (such as size limits) to the settings file and to `config.mjs` cannot have its own delivery check or its merge read that key, because main's `parseConfig` refuses it as "not a setting" at `deliver.mjs:152` (the delivery check) and `integrate.mjs:97` (the check on the merge tree, code `check-failed`). So a limit that must hold in the same change cannot be set as a new `govkit.yaml` key (inferred from the code and the follow-up; not run). It can hold if it is read from a file the kit owns and a test reads (a test file runs from the change's tree, so a constant or a file under `govkit/` or `tests/` takes effect in the same change), or if the key is added in one change and its values set in the next.
+
+### 9. Where a merge is refused today
+
+- Project check (`govkit.yaml:3-6`): `node --test tests/govkit/*.test.mjs`, timeout 300 s, `exclusive: host`. Run on the merge tree by `integrate.mjs:93-103` (refusal code `check-failed`, `fail(...)` at :99-102); reused when the same code was already checked (`covered`, :98); `deliver.mjs:147-217` runs it once per state of the code at the delivery check; `complete.mjs:199,553` report it. This is the only place a new check can ride without code in `govkit/bin`: a test file under `tests/govkit/`. It already runs `check(load(kit))` (`framework.test.mjs:32,79`), so a size rule inside `framework.mjs check()` is enforced at every merge, and `render.test.mjs`.
+- Route refusals in `action.mjs`: `bad-config` (:91-92); rounds-limit and owner-answer refusals (findings rule, "Two rounds, then the owner", `start` hint `action.mjs:582`); plan checks (`checkPlan`, `checkPlanRefs`, `protectedChanges`, imported at `action.mjs:14`), draft completeness (`validateEntry`), the owner's yes recorded. None looks at the size of kit text.
+- `complete.mjs` (accepted route): `draft-invalid`, `remote-unreachable`, `default-behind`, `not-next`, `follow-ups-offered`, `dirty-worktree`, `no-yes`, `plan-moved`, `plan-invalid`, `item-not-wanted`, `item-stale`, `default-moved`, `primary-dirty` (lines 135-336); done-in-place: `not-in-place`, `in-place-requirement`, `no-edit`, `look-failed`, `commit-failed` (:496-541).
+- `integrate.mjs`: `merge-conflict`, `check-failed`, `change-failed`, `default-moved`, `primary-dirty`, `git-failed`.
+- `deliver.mjs` mechanical check (`deliverCheck`, :147): runs each task's Proof, compares changed files with those the plan names, the size in changed lines (`changedLines`, default limit 120, `review.fresh_delivery_over_lines` 400 for a fresh review), the project's check; ends with one `flags:` line. It flags, it does not refuse a merge. For work done in place `inPlaceFiles` (:312-330) refuses an edit of `govkit.yaml` that changes the check, the in-place list or the publication setting.
+- Places a size refusal could live (inferred): (a) a test in `tests/govkit/` or inside `check()` - enforced at every merge by the project's check; (b) a new check in `check-cards.mjs` - not run by anything today; (c) the route check that composes the ask (`--check`), where a before/after can be shown, and a refusal on the planning `plan written` route; (d) `deliverCheck` as a flag. Not found: any existing size-measuring code to extend (`grep` for `byteLength`, `_LIMIT`, `MAX_` under `govkit/bin`: only the fact limit and unrelated display truncations).
+
+### 10. Where the owner's ask is composed
+
+- Ask about what is wanted: `intentShown(spec)` (`plan.mjs:946-951`), built from `intentParts` (:898; items, new capabilities, the planner line) with `lookBlock`, the known actions block, `yesBlock` and `wayLine` (`WAY_SAID`, :929-934). Callers in `action.mjs`: `simpleAsk` (:76), the approval entry compose at :1141. The "Cheaper planner" block comes from `plannerLine` (`action.mjs`, see follow-ups).
+- Ask on a plan: `planShown(plan)` (:876; decisions, `planHow` :862-868, actions block, yes block, `choiceBlock`), `reviewedShown(plan, review)` (:890; plan reviewed first), `askShown(spec, plan)` (:953; item and plan together). Callers: `action.mjs:1189` (`--check` prints it), `:1210`, `:1440`, `:1546`.
+- Fingerprint: the owner's "Shown to the owner" text is composed by the command, never written by the agent (`action.mjs:1135,1546-1547`; requirement `capabilities/owner-approvals.md:94-118` R6), and a sha1 of the shown text and of the Meaning and the rating lines is stored with the route so a change after the ask is detected (`action.mjs:1441`, `askKey`; compare `:1708`).
+- Where a before-and-after size could go (inferred): a block in `planHow` (the "How it will be built" section the owner reads; `plan.mjs:862`) and in `intentShown` (for simple work, whose one ask is that), fed by a size measured in `action.mjs` before it calls them (these functions are pure on a spec or plan and have no access to the repository). Because the text is composed by the command and recorded as shown, a size block put there is part of what the approval records. A before-and-after needs the sizes of the default branch and of the change's branch, which only the callers in `action.mjs` can read.
+- Tests that pin this text: `plan.test.mjs` (44 references to "Say yes to", "If you say yes", "Your choice", `intentShown`, `planShown`, `reviewedShown`, "Actions that need your yes"), `check-route.test.mjs` (15), `open.test.mjs` (2), `action-corrections.test.mjs` (2), `move-from-old-kit.test.mjs` (1).
+
+### 11. Tests that pin the wording, headings or length of kit text
+
+Method: every string literal of 20 or more characters in `tests/govkit/*.mjs` that appears verbatim in a card, rule, template, standard or preamble file (`pins.mjs`); number = distinct literals matched (some are short phrases and may be shared by chance), by kit file. Direct pins:
+
+| Test file | Pins (kit file: literals) |
+|---|---|
+| `render.test.mjs` (253 lines) | `cards/planning.md` 7, `cards/execute.md` 5, `rules/always.md`, `rules/findings.md`, `rules/research.md`, `standards/testing.md`, `preamble/blocked-route.md`, plus counts: planning has 21 steps (:32), each step label printed (:33), exact record and rule lines (:34-37), the `findings` rule line "A finding is one line in the ledger entry ..." (:37), the card ends with one newline (:40), `every non-blank line of a card's Procedure source is on the card printed in full` (:241-253), `every field line the card source gives a step ... is one the parser knows` (:205) and the stage tests (:61-142) |
+| `framework.test.mjs` | steps count 21, last six steps with their `When` (:22-23), routes `done in place`, `withdrawn`, `intent approved` kinds, `findings` rule contains "Two rounds, then the owner" (:28), plan-ledger entry names, edits by string replacement in `cards/execute.md`, `cards/completion.md`, `cards/delivery-review.md`, `records/plan.md` |
+| `records.test.mjs` | `records/plan-ledger.md` 18 literals; `plan.test.mjs` `records/plan.md` 13, `records/items.md` 3, `records/plan-ledger.md` 2; `record.test.mjs` `records/plan.md` 6, `records/governance-ledger.md` 4, `records/plan-ledger.md` 3 |
+| `hand-packets.test.mjs` | `cards/plan-review.md` 4 and others; `hand-rereview.test.mjs` pins that a first plan review's packet holds or omits "Not included here" (rule text) |
+| `action-corrections`, `action-intent`, `check-route`, `complete-merge`, `convenience`, `deliver`, `open`, `install`, `fixtures`, `flow`, `follow-up`, `migrate` | 1-5 literals each, from cards, templates or rules |
+
+Cost estimate (inferred): a trim of planning Notes touches the stage and card-print tests only where they quote Notes text (none found quoting the Notes paragraphs; the step count 21 and labels stay). Moving the "A worker that is out" block changes four cards and may change `render.test.mjs` whole-card expectations; no test quotes that block (not found by the literal match). Trimming a record template touches `records.test.mjs`, `plan.test.mjs`, `record.test.mjs`, which quote headings and instruction lines. A new size test would run in the 300 s check that already ran 357.7 s (the open follow-up `the-project-s-check-ran-long-in-plan-sim-20261209`).
+
+### 12. Open follow-ups that bear on this
+
+Repeated text and card text:
+- `the-text-a-worker-that-is-out-is-the-sam-20261208` (sessions): the same block in four cards belongs in one shared place.
+- `at-meaning-the-planning-card-s-route-lis-20261208` (execution): the planning card's route list still shows `approve-intent` -> withdraw at the meaning stage.
+- `the-reader-drops-with-nothing-said-a-lin-20261208` (records): the reader drops a line before a Procedure's first step and unknown lines in Records or Routes without saying so.
+- `a-line-of-a-card-s-step-that-starts-with-20261208` (authority): a "- " line that is not a known field is silently dropped (partly met by plan `card-lines-kept`).
+- `the-planning-card-does-not-say-which-id-20261207` (model-selection): the card does not say which id to use to change the session's model.
+- `stale-texts-after-levels-the-where-here-20261207` (planning): stale lines in the plan template, AGENTS.md, the ratings rule and review R2.
+- `the-planning-only-test-every-field-line-20261208` (records): a render test pins source field lines of the planning card only.
+Placement and documents:
+- `govkit-design-md-what-the-kit-does-not-g-20261208` (sessions) and `the-capability-table-in-govkit-design-md-20261207` (model-selection): design.md has stale statements and a missing table row.
+- `the-hand-copied-guide-to-the-records-has-20261208`, `govkit-docs-what-every-record-asks-md-sa-20261208`, `govkit-docs-what-every-record-asks-md-is-20261208`, `the-guide-what-every-record-asks-has-no-20261207` (records): `govkit/docs/what-every-record-asks.md` is a hand copy of the templates that has drifted and has no generator (a fourth copy of the templates' text).
+- `the-testing-standard-says-agents-never-r-20261208` (review), `the-testing-standard-is-distilled-what-t-20261207` (execution), `the-live-check-standard-says-the-real-ag-20261208`, `the-live-check-standard-asks-that-a-live-20261208`: the standards disagree with `tests/TESTING.md` and each other.
+The always-loaded rules and the length of asks:
+- `the-one-ask-for-simple-work-is-long-for-20261207` (owner-approvals): the ask is long for a small fix and says some things twice.
+- `the-ask-about-what-is-wanted-still-adds-20261209`, `keep-the-offer-of-a-cheaper-model-out-of-20261209`, `sessions-put-an-offer-of-a-cheaper-or-st-20261209`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`: the cheaper-planner block adds length to the ask.
+- `a-revised-meaning-s-ask-shows-only-what-20261208`, `when-an-item-changes-a-requirement-the-t-20261208`, `the-owner-text-for-a-revised-meaning-say-20261209`: what the ask on a revised meaning shows.
+- `the-rating-criteria-do-not-see-that-work-20261208` (proportion): work on text agents act on (cards, rules) is rated too low; relevant to rating a trim of the kit text.
+Settings and merge:
+- `a-change-that-adds-a-setting-cannot-use-20261208` (planning): see point 8.
+- `this-project-s-settings-list-the-kit-s-d-20261208` (proportion) and `a-project-s-govkit-yaml-accepts-rules-fo-20261209` (distribution): settings behaviour.
+- `the-delivery-check-skips-or-narrows-the-20261207` (review): the delivery check narrows the project's check for a change that touches only settings or documents that no test reads.
+- `the-project-s-check-ran-long-in-plan-sim-20261209`, `the-project-s-check-ran-long-in-plan-car-20261208`, `the-project-s-check-ran-long-in-plan-mov-20261208`, `the-everyday-test-run-was-over-its-180-s-20261207`: the check runs over its expected time (357.7 s, 427.2 s, 512.3 s), the cost of adding a test to it.
+
+## Repository surfaces
+
+- `govkit/design.md` (16,026 B): "How guidance is delivered" lines 221-243; binds nothing; shipped to projects. exists
+- `govkit/docs/placement.md` (4,448 B): the six principles and the placement test; not shipped (`govkit/install-manifest.txt`); referenced only by `AGENTS.md:322-324`. exists
+- `AGENTS.md`: own part lines 1-103 and 285-345; generated block 104-284. exists
+- `capabilities/*.md` (12 files): no requirement states any of the seven principles; nearest `proportion.md:143`, `records.md:77-86`, `owner-approvals.md:63-70`, `planning.md:30-31`. exists but not used for these principles
+- `minimal-kit/constitution.md` at f248e7bd5 (14,118 B) and its move at ccc0001cd: clauses 7 and 13 and "How guidance is delivered" (231-249). exists in history
+- `govkit/bin/check-cards.mjs`, `govkit/bin/lib/framework.mjs` (limits at :67, :90, :404, :413). exists; the fact limit exists but not used
+- `govkit/bin/lib/render.mjs`, `govkit/bin/render.mjs`, `govkit/bin/lib/hand.mjs:381-402`, `govkit/bin/lib/action.mjs:565-596`, `govkit/bin/lib/plan.mjs:19,608,618`. exists
+- `govkit/bin/lib/config.mjs`, `govkit.yaml`. exists; a size setting is missing
+- `govkit/bin/lib/integrate.mjs:93-103`, `deliver.mjs:147-217,312-330`, `complete.mjs`. exists
+- `govkit/bin/lib/plan.mjs:862-953`, `action.mjs:76,1135-1210,1440-1441,1546`. exists
+- `govkit/bin/lib/measure.mjs` (`govkit measure`, cost of a plan from session logs): measures tokens and cost, not text size. exists but not used for size
+- `tests/govkit/*.test.mjs`, `tests/TESTING.md`. exists
+- `.govkit/hand/*/packet.md` (16 research packets, 12.7 KB to 23.3 KB). exists
+- Open follow-ups (`bin/govkit follow-up list`, 150 files): see point 12.
+
+## External sources
+
+none needed: the repository answers the question.
+
+## What this changes
+
+- Where the principles can be written so that only the owner changes them (these are options the data supports, not choices): a requirement in a capability (the stage or concern: closest `records` or `proportion`; protected meaning, but `capabilities/` is not shipped, so it binds this repository); this repository's own part of AGENTS.md (owner-controlled, as the objectives were moved at ccc0001cd; not shipped); the generated static block (shipped, but replaced on update from `rules/always.md`, so it adds 9.6 KB-class text to every session). `design.md` and `placement.md` bind nothing today.
+- The guard has nothing to extend: no limit on card, rule, template or standard text exists; the two named limits are dead (facts) or a comment (350-byte summary), and the summary limit is already exceeded by `always` (507) and `ratings` (982), so enforcing 350 needs either a change to those or a different number.
+- What it could measure and where: the printed card per variant (the sizes in point 4 come from `renderCard`, which a test can call), the static block (`renderStatic`), the file sizes of rules, templates and standards, and Notes (8,160 B in every planning variant). A before-and-after to the owner would come from `action.mjs` callers of `intentShown`/`planHow`.
+- Where limits can be held: not as a new `govkit.yaml` key in the same change (point 8); a kit-owned file read by a test works in the same change.
+- Where it refuses: the project's check (a test, or inside `check(load(kit))`) refuses every merge; `check-cards.mjs` refuses only when someone runs it.
+- Size of the later trim: the planning card has about 5,600 B of Notes that a command or an existing rule already holds; the "A worker that is out" block is 9.1 KB across four cards.
+- A trim of planning Notes or the shared block touches few pinned strings (point 11); the first `start` is dominated by the inputs (81 KB), which no card text trim reduces.
+- Rating the work (follow-up `the-rating-criteria-do-not-see-that-work-20261208`): work on cards and rules was rated too low in the previous plan.
+
+## Not checked
+
+- The always rule's own text and every rule, standard and template line were not compared with each of the 150 follow-ups beyond those named in point 12; follow-ups cut at 260 characters in the list were read in the list only (full text read for ten).
+- The claim that main's `parseConfig` refuses a new key during the delivery check and merge was read from code and the follow-up, not run.
+- A second `start` (notice instead of card) and the meaning and open stage outputs of `start` were not run (no change in the probe clone); their cards were measured by `renderCard` with the same options `start` passes.
+- `AGENTS.md` static block equality with `render --static` was compared by size only (9,689 B with markers vs 9,558 B), not byte for byte.
+- Pin counts in point 11 come from literal matching and include short phrases that match by chance; no test was run.
+- Tokens are an estimate at 4 bytes per token.
+- Commands not run: `check-cards.mjs`, any test, `release`, any Windows host action.
+
+## Supersedes
+
+none
+
+---
+
+entry: 103
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: 8e9f17b27
+summary: Size guards in common use are per-artifact limits or a ratchet on a recorded figure. A raise is a visible edit or a stated reason in the change. Agent-instruction guidance sets soft per-file caps and loads the rest on demand. Little published evidence on gaming or on tight limits.
+concerns: kit-text-principles
+answers: 2
+outcome: stopped at the budget
+
+## Answer
+
+Observed (from the sources below) is kept apart from inferred.
+
+1. **Budgets that fail a build.**
+   - Observed: size-limit declares a limit per named entry in `.size-limit.json` (example `"limit": "10 kB"`) and exits with code 1 when any entry is over. A raise is an edit to that file in the same change (the Sentry repo keeps an agent skill, "bump-size-limit", that rebuilds, measures and raises only the limits that failed). webpack `performance.hints: "error"` with `maxAssetSize` and `maxEntrypointSize` (default 250,000 bytes) fails the build per asset and per entrypoint (the entrypoint is the total of what one page loads first); its default in production is only a warning. Lighthouse budgets (`budget.json`) are per resource type and per page. Chromium's android-binary-size trybot checks the growth caused by each change (at most 16 kB on arm32 and 64 kB on arm64; at most 50 added Java/Kotlin methods). A raise there is a `Binary-Size:` footer in the commit message giving the reason. The stated purpose is that large changes "are understood and intentional".
+   - Inferred: three raise styles exist: edit the declared number, write a reason in the change record, or (rarely) a separate approval. All are visible in the change; none needs a second person unless the project's review rules add one.
+
+2. **Ratchets.**
+   - Observed: betterer saves each test's result in a committed `.betterer.results` file, fails when the result gets worse and updates the file by itself only when it improves. Forcing a worse result needs `--update` (`-u`), and the tool prints how to do it when a run fails (`--strict` hides the message). Codecov's `target: auto` compares a pull request with its base commit; `threshold` allows a stated drop. A third blog source (saizulamin.com, zeroexp.dev) advises setting the first limit just above today's size so the check passes on day one, and lowering it deliberately in the change that removes the weight.
+   - Inferred: the ratchet's weak point is the force flag and the allowed threshold. Neither source adds an owner-level approval; the committed results file in the diff is the only trace.
+
+3. **Limits on agent text.**
+   - Observed: Claude Code docs: target under 200 lines per CLAUDE.md ("longer files consume more context and reduce adherence"), and only what Claude could not work out from the code; a multi-step procedure or something for one part of the codebase belongs in a skill or a path-scoped rule. Auto memory loads the first 200 lines or 25 KB of MEMORY.md. The Skill authoring guide: "the context window is a public good"; only the name and description of every skill is always loaded, the body when triggered, other files when needed. Anthropic's skill-creator text gives SKILL.md under 500 lines and the body under about 5k words. No enforcing tool was found; these are written guidance, not checks. The study "Evaluating AGENTS.md" (arXiv 2602.11988) found context files did not improve task success and raised cost by over 20%; instructions were followed but repository overviews did not help, and it advises testing any context file before relying on it.
+   - Inferred: vendor figures are soft and per file; the reason given is attention and cost, not storage. The on-demand mechanism is the main control; the cap only keeps the always-loaded part small.
+
+4. **Failure modes.**
+   - Observed: ESLint `max-lines` (default 300; "most people would agree"; 100 to 500 usually recommended) has `skipBlankLines` and `skipComments` options and "you can turn this rule off", with no text on gaming. The sources above do not discuss text moved elsewhere to pass a limit, raises by habit, or terse writing. Betterer's force flag and Codecov's `threshold` are what a tight limit gets relaxed with. The blog source says aspirational limits fail the first run, "everyone disables the check, and the budget is gone". The Claude guidance's own remedy for a long file is to move content to a skill or rule, which is the same move that gaming would use.
+   - Inferred: gaming by moving text is not prevented by any source found. A per-file cap alone does not stop it; a total over everything loaded, or a count of what each reader is given, would. Unit effects (bytes or lines against tokens) are not discussed by any source found.
+
+5. **Per file, per delivered unit, or total.**
+   - Observed: size-limit, ESLint, and the Claude figures count per file or per entry. webpack's entrypoint limit and Lighthouse's resource-type budgets count what one page load delivers (a total per delivered unit). Chromium counts the total growth of the whole build, per change. Auto memory counts lines or bytes of what is loaded.
+   - Inferred: where the cost falls on the reader (page load, context window), the better-known guards count what the reader is given; per-file limits are the simple, common default for source code, where the cost is maintainability.
+
+Confidence: medium for points 1, 2, 3, 5 (two or more sources each). Low for point 4: only one source gives a failure mode (the blog) and nothing was found on text moved elsewhere or on units.
+
+## Repository surfaces
+None looked at; the question said the repository is not needed.
+
+## External sources
+- ai/size-limit, https://github.com/ai/size-limit (search summary, current page; config example from SevyDevy "Performance Budgets in CI (2026)", https://www.sevydevy.com/learn/performance-budgets-ci, tested with size-limit 14.2.0).
+- Sentry, `.agents/skills/bump-size-limit/SKILL.md`, https://github.com/getsentry/sentry-javascript/blob/develop/.agents/skills/bump-size-limit/SKILL.md (develop, read via search summary only; page body not parsed).
+- webpack Performance, https://webpack.js.org/configuration/performance/ (webpack 5.110+; defaults via web.dev codelab and SevyDevy).
+- Lighthouse budgets, https://web.dev/articles/use-lighthouse-for-performance-budgets (undated).
+- Chromium android-binary-size trybot, https://chromium.googlesource.com/chromium/src/+/main/docs/speed/binary_size/android_binary_size_trybot.md (main, read 2026-12-09).
+- Betterer, https://phenomnomnominal.github.io/betterer/docs/updating-results/ and /results-file/ and /introduction/ (read 2026-12-09).
+- Codecov status checks, https://docs.codecov.com/docs/commit-status (page updated 2025-11-11).
+- Blogs on ratcheting a budget: https://zeroexp.dev/library/performance-budgets-ci and https://saizulamin.com/bundle-size-budget-ci/ (search summaries, secondary).
+- Claude Code memory, https://code.claude.com/docs/en/memory and best practices, https://code.claude.com/docs/en/best-practices (read 2026-12-09); Claude Help Center, https://support.claude.com/en/articles/14553240-give-claude-context-claude-md-and-better-prompts ("under roughly 200 lines").
+- Skill authoring best practices, https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices (read 2026-12-09); anthropics/skills skill-creator SKILL.md (500 lines, 5k words; search summary).
+- Gloaguen et al., "Evaluating AGENTS.md", https://arxiv.org/abs/2602.11988 (v3, read 2026-12-09).
+- ESLint max-lines, https://eslint.org/docs/latest/rules/max-lines (read 2026-12-09).
+
+Options found for the decision: (a) fixed per-text limit (ESLint, size-limit, Claude 200/500 lines); (b) ratchet on a recorded figure (betterer, Codecov auto); (c) total over what one reader is given (webpack entrypoint, Lighthouse); (d) per-change growth cap with a reasoned override (Chromium). Combinations are common (size-limit plus a ratchet by habit).
+
+## What this changes
+- Rules in: a per-text cap with on-demand loading for the rest, matching the vendors' own guidance; a ratchet whose recorded figure is committed and visible in the diff; a raise made by a reason written in the change (Chromium footer) or by an edit to the recorded figure.
+- Points to a total (or per-delivered-unit) count as the only established guard against moving text elsewhere, since per-file counts do not catch it. This is inference, not a source finding.
+- Unsettled by sources: which unit to count (none compared bytes, lines and tokens) and how an owner-level approval of a raise works; no source found requires a second approver. The kit's owner-yes for a raise is therefore its own design choice, not established practice.
+
+## Not checked
+- Cursor's rules guidance (the docs URL returned unrelated content), Android/Gradle size checks, lint-baseline tools beyond betterer, and any published account of gaming or too-tight limits. Several search providers were rate-limited or unconfigured, so some sources are search summaries rather than full page reads (marked above).
+- Whether the arXiv study's figures hold for rule files the size of this kit's cards.
+
+## Supersedes
+none
+
+---
+
+entry: 104
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: 8e9f17b27
+summary: Ratchets and limits decay by re-baselining and are moved around by splitting, and splitting has measured side costs; two studies find no effect of context-file size (25-500 lines; 24-2003 words) on compliance, but wording, instruction count and session length do matter; vendors cap in bytes (Codex 32 KiB), characters (Windsurf 12,000; Copilot code review 4,000, now undocumented) or advise lines (Cursor 500), and nothing counts tokens.
+concerns: kit-text-principles
+answers: 3
+outcome: answered
+
+## Answer
+
+Marks: READ = page opened and read (all of it, or the passages named); SUMMARY = only a search summary or an abstract was seen. Confidence is stated per point.
+
+### Point 1. Limits that are gamed or that decay (confidence: medium-high for the patterns; no source gives a measured rate)
+
+Observed (READ):
+
+1. **Text moved to pass a per-file limit is a known and expected move, and it has measured side costs.** In the Orca repository (`stablyai/orca`, PR 14704, merged 2026-08-16) a shrink-only ratchet baseline (`config/max-lines-baseline.txt`, 341 to 333 entries) is cleared by splitting files. The PR body shows what splitting did: 8 files of 351-614 counted lines against a 300-line budget became many modules; production code grew by a net +299 lines across 68 files (+3927/-3628); two parallel splits each wrote the same one-line helper under different names, and it was collapsed before merge. The author states the guards used against cosmetic moves: neither registrar "became a re-export shim", "No barrel exports anywhere", "No eslint/oxlint-disable directive added anywhere, confirmed by diff grep", a rule in their AGENTS.md "Do Not Disable Max Lines" (quoted by the PR; the current AGENTS.md no longer holds it), and an "adversarial review ... instructed to refute the 'pure move' claim". PR 14728 (merged 2026-08-15) split 83 oversized test files into about 930 and reports: a 25k-line test file had been masking an unbounded promise-chain bug and the split files "can't be freely reordered"; tests that change the process working directory became flakier because ten files now overlap where one did; 12 upstream tests were nearly dropped in the merge and had to be ported by hand. The same PR counts "effective lines" and keeps a lower 300-line budget for shared harness files, so the limit was extended to the new places text went.
+2. **A limit set from the worst current case loosens the limit for everything new.** RuboCop issue 3387 (2016, closed as a duplicate of #3264): `--auto-gen-config` set `Metrics/ClassLength` `Max` to the longest existing class (`Max: 11`), so the limit "is still imposed" on no new file; the reporter asked for an Exclude list instead. RuboCop's own docs now offer `--auto-gen-only-exclude` and `--exclude-limit` (default 15, in the CLI reference, seen in a search listing only: SUMMARY) and state the decay problem plainly: "Regeneration re-baselines: it rewrites the whole file, and in doing so also absorbs any new offenses ... run in CI, it would legitimize every newly introduced offense". Their answer is `--report-unused-todo-entries`, a check that fails when an excluded entry is no longer needed, "safe to run on every CI build as a ratchet that forces the todo list to shrink", with regeneration kept as "a deliberate, local re-baselining step". Entries "outlive their purpose silently" (docs, READ).
+3. **Todo/baseline entries sit forever.** RuboCop issue 7927 (opened 2020, still open): "Our cops in `.rubocop_todo.yml` ... just sit there forever"; the maintainers' reasons for not offering a per-cop count limit are that a global count only works when the whole code base is inspected, and a per-file count makes a huge file. This is an account of decay with no fix after six years.
+4. **A bypass with a written reason is the Chromium answer.** Chromium's android-binary-size trybot fails growth over 16 kb (arm32) or 64 kb (arm64) and 50 dex methods, and adding a `Binary-Size: <any text>` footer "will bypass the bot assertions"; the footer is allowed because "not all checks are perfect", the cost of using it is that most such commits "also result in Telemetry alerts and be reviewed by a binary size sheriff", and "failing to write an adequate justification may lead to the binary size sheriff filing a bug against you". Expectation files are updated by a command the failing step prints (a one-command re-baseline). The page gives no figure for how often the bypass is used.
+5. **A proposed limit that came with an exemption list was dropped.** Cloudflare `workers-sdk` PR 12920 (2026-03-16, closed unmerged 2026-03-25 with "the team didn't seem to on board"): a `max-lines` 500 rule with `skipBlankLines` and `skipComments` set "since I think that it would be bad if this rule could steer people in adding less comments just in order to avoid the size limit", and 144 existing violators given an `eslint-disable max-lines` with a "TODO: split". A reviewer bot noted a generated 4,277-line file got a misleading split TODO. This shows the foreseen gaming (cut comments) and the usual first move (disable comments on all existing violators), not the outcome.
+6. **Goodhart on code metrics (coverage), two sources.** phpunit.expert ("When the metric becomes the target"): once reward or punishment depends on the number, tests are written that "call methods without checking their results"; PHPUnit's response is mechanical (a test with no assertion is "risky" and its coverage is discarded), plus mutation testing, while the author says "no technical measure can solve" the incentive and that a metric the team observes by choice stays honest while one imposed from outside "will be gamed". MinimumCD "Code Coverage Mandates": names the variants (assertion-free test, getter/setter farm, one-assertion integration test) and recommends replacing an absolute gate by a **floor that may only rise** from the measured current value, plus a different measure of the real aim (mutation score, escaped defects). Both are practitioner essays, not measurements. Wikipedia's Goodhart page (READ) gives the sources of the phrase (Goodhart 1975, Strathern 1997) and nothing about code.
+
+Not found: any measured rate of gaming for max-lines or a bundle budget; any account of a checker that stopped a *text move* mechanically other than reviewer instruction and the extra checks in item 1. Codecov's status documentation was fetched but not read for its threshold behaviour (see Not checked). Betterer's own page (introduction, 1.8k chars, READ) only describes the incremental idea; no gaming account found there. Chromium and RuboCop pages are documentation of the tool, not an engineering post about a decay episode.
+
+Inferred (not stated by a source): what stops gaming is (a) a count that cannot be lowered by an edit that moves text rather than removes it, (b) a baseline that can only fall and cannot be regenerated by the same change that needs it, (c) an exemption that needs a written reason a third party reads (Chromium), and (d) the limit applied to the places text moves to (Orca's harness budget).
+
+### Point 2. What a length limit does to prose instructions (confidence: medium that size alone has no measured effect in coding agents; low on terseness, where nothing direct was found)
+
+Measured (READ unless marked):
+
+- **Context file size: no effect found, twice.** arXiv 2602.11988 v3 (Gloaguen et al., v3 29 Sep 2026): context files raise cost by over 20% on average without raising task success; mean context file 641 words (min 24, max 2003) on CTXbench; Appendix B Fig. 13 bins resolution rate and cost by file length and finds "no correlation"; they conclude "the length of context files does not influence our findings" and that the cost rise is explained by agents following the instructions: LLM-generated files raised reasoning tokens by 22% (GPT-5.2) and 10% (GPT-5.1 mini) on SWE-bench, developer files by 20% and 2%. Removing the repository-overview section changed nothing significant. arXiv 2605.10039 (11 May 2026): 1,650 Claude Code sessions, file size 25 to 500 lines, instruction position, split across files and contradictions "none ... produces a detectable contrast", with Bayes factors 0.05-0.10 for size and conflict (abstract only, the full text could not be fetched: SUMMARY for everything but the abstract). Its largest effect is inside a session: each further function generated goes with 5.6% lower odds of compliance (OR 0.944), non-monotonic, found in analysis not pre-specified. Both test whether a single mechanical instruction was followed; neither tests several at once.
+- **Instruction count does matter, in a different setting.** IFScale (arXiv 2507.11538, Jul 2025): 500 keyword-inclusion instructions in one business-report task; the best of 20 models reach 68% at 500; at 500, o3 62.8%, grok-3 61.9%, claude-3.7-sonnet 52.7%, claude-opus-4 44.6%, claude-sonnet-4 42.9%, deepseek-r1 30.9%, qwen3 26.9%; reasoning models hold near-perfect up to about 100-250 instructions, then fall; omission errors dominate at high density (llama-4-scout omits 34.88 times as often as it alters); bias toward earlier instructions peaks around 150-200 instructions. These are keyword lists, not prose rules; the authors list this as a limit. Not comparable to a 10-50 rule file.
+- **Wording matters more than length.** arXiv 2611.04367 (policy wording, 86 tasks, four harness/model pairs): same policy, four styles; on Claude Code with claude-opus-5 compliance was 78.0% (prescriptive) and 77.2% (explanatory) but 64.2% when written as a condition ("if you add or modify ..."); on claude-sonnet-5 the spread was 17.3% to 71.6%; a style chosen for one model "cannot be assumed to transfer". The paper's own limit: the four texts also differ in length and wording, one text per style.
+- **Plain length of the input, with the content held constant.** "Same Task, More Tokens" (arXiv 2402.14848): reasoning accuracy fell from 0.92 to 0.68 on average by 3,000 tokens of padding, the drop starting past about 500 tokens, across five 2023-24 models. This is about irrelevant padding around key facts, not rule files; the models are old.
+- **Efficiency, the other direction.** arXiv 2601.20404 (10 repositories, 124 PRs; SUMMARY of table values beyond the figures read in the text): with an AGENTS.md median wall-clock time fell 28.64% and median output tokens 16.58% with comparable task completion; this disagrees with 2602.11988's +20% cost, and both are small, differently built studies.
+- **Terseness caused by a cap: no direct evidence found.** No source measured whether a length cap on instruction text makes the text harder to follow. The related literature is about caps on model *output* length and disagrees about everything (search summaries only; SUMMARY: one benchmark finds word-limit compliance unrelated to accuracy, another a 26-point gain for large models, a third a quality cliff on a 1.2B model under one phrasing). GitHub's own Copilot page lists "Answer all questions in less than 1000 characters, and words of no more than 12 characters" among instructions that "may not have the intended results" (READ), which is a statement about vague or unverifiable content, not about a cap on the file. Sqlserverscience's account of truncation (below) says the opposite of terseness harm: rules past the cut had no effect at all.
+- **Practitioner-level agreement, not measurement:** Cursor says rules "that are too long or vague may confuse" (in Windsurf's page, READ); Copilot says instructions "are most effective when they are short, self-contained statements" (READ). Neither gives a figure.
+
+### Point 3. Which unit for text a model reads (confidence: high for what vendors do; medium on reasons, since almost none give one)
+
+No source counts tokens for a rule file. Observed units:
+
+| Source | Unit | Reason given |
+|---|---|---|
+| OpenAI Codex `project_doc_max_bytes` (default 32 KiB; page example raises it to 65536) | bytes | none; the file's cap on "combined size" |
+| Windsurf rules | characters (12,000 per file; global file 6,000, the latter only in the zh docs page and search summaries) | none |
+| Copilot code review | characters (4,000 per file, quoted from an archived page) | none |
+| Copilot coding-agent prompt template | "2 pages" | none |
+| Cursor rules | lines (500) | none; the page gives a reason for splitting (focused, composable) and for referencing files rather than inlining them |
+| ESLint `max-lines`, Orca, Cloudflare | lines (non-blank, non-comment where the options say so) | ESLint: large files are "a code smell" |
+| arXiv 2602.11988; 2605.10039 | words; lines | measurement convenience |
+| "How Long Is a Piece of String?" (arXiv 2601.11518, read for the passages on units) | tokens are "not a stable unit of length": counts vary by tokenizer and text domain, "context limits do not correspond to the same length text sequences across models"; the 0.75 words per token heuristic is "an oversimplification"; the paper counts Unicode code points rather than bytes because bytes "are dependent on an underlying encoding (e.g., UTF-8)" | the one stated reason |
+
+Inferred: a token count of an agent file would differ by model and by text kind (prose, tables, paths, code); characters or bytes are model-independent but over-count prose with many multi-byte characters; lines are cheap to read and to check but ignore line width, and tables or long lines slip past them. Text "moved" to a file the check does not count (Point 1) is the same problem under any unit.
+
+### Point 4. Vendor guidance on rule-file length and on-demand loading (confidence: high for what each page says today; pages change fast)
+
+- **OpenAI Codex** (developers.openai.com/codex/guides/agents-md, READ): "Codex skips empty files and stops adding files once the combined size reaches the limit defined by `project_doc_max_bytes` (32 KiB by default)"; one file per directory, concatenated from the root down, nearer files later so they win; troubleshooting entry "Instructions truncated: Raise `project_doc_max_bytes` or split large files across nested directories". So: a hard cap, applied by stopping to add files, with documented raise. The advanced-config page says the knob is "how much to read from each AGENTS.md file". Wording differs on per-file versus combined; not resolved. No stated warning when it truncates.
+- **Cursor** (cursor.com/docs/rules and docs.cursor.com/context/rules, READ). The text served at these URLs on 2026-12-09 is a page branded "Grok Build" with canonical `docs.grok.com/build/agents-window/rules` (a rename or syndication; I could not tell which). It says: "Keep rules under 500 lines; split large rules into multiple, composable rules; reference files instead of copying their contents ... Agent reads a referenced file when it needs it". Four rule types: Always Apply, Apply Intelligently (the agent decides from the description), Apply to Specific Files (glob), Apply Manually (@-mention). No enforcement is stated. The same page says a referenced file's contents "are not inlined into the prompt" and that its Terminal UI "loads each one in full every session".
+- **GitHub Copilot** (docs.github.com Copilot customization page, READ): "short, self-contained statements ... broadly applicable to most requests", because "the instructions are sent with every chat message"; path-specific `.instructions.md` files exist. The coding-agent prompt template tells the generator "Instructions must be no longer than 2 pages". Copilot code review: an archived docs note, quoted by Sqlserverscience (READ, 2026-07-29), said it "only reads the first 4,000 characters of any custom instruction file ... This limit does not apply to Copilot Chat or Copilot cloud agent"; github/docs issue 42761 (READ) shows the note was removed in PR 42361 and the docs team said it "was removed mistakenly ... We're getting it added back in elsewhere" (2026-02-11); a user then reported on 2026-03-04 a review comment drawn from text 6.5k characters into the file. I did not find the note in the current code-review docs page (searched for "4,000" and "4000"). So: a silent truncation for one surface, documented then undocumented, with conflicting reports on whether it still applies. The Sqlserverscience author's workarounds: front-load key rules, move path rules into scoped files, put a canary rule at the end.
+- **Windsurf / Devin Desktop** (docs.devin.ai/windsurf/plugins/cascade/memories, READ): "Rules files are limited to 12000 characters each"; "Keep rules simple, concise, and specific. Rules that are too long or vague may confuse Cascade"; rule activation by glob or natural-language description. The 6,000-character global-file limit and silent dropping come from the zh docs page and third-party summaries in search results (SUMMARY), not from a page I read.
+- **Devin Local** (docs.devin.ai local-customizations page, READ): rule files have `trigger` of `always_on`, `glob`, `model_decision` or `manual`; no size limit found there.
+- **Aider** (aider.chat/docs/usage/conventions.html, READ): a conventions file is loaded with `/read` or `--read` so it is "marked as read-only, and cached if prompt caching is enabled"; no length advice and no limit.
+- **Gemini CLI** (`docs/cli/gemini-md.md`, READ in full): global, workspace (and parent) and "just-in-time" files, the last scanned when a tool touches a path "so the model can discover highly specific instructions ... only when they are needed"; `@file.md` imports to "break down large GEMINI.md files"; the footer shows the number of loaded files. No size figure, no limit.
+
+Tools that enforce a limit: Codex (hard cap, 32 KiB default, configurable), Windsurf (12,000 characters per file, hard), Copilot code review (4,000 characters, truncation, unclear today). Cursor and Copilot chat give advice only; Aider and Gemini CLI state nothing. Tools that load on demand: Cursor (description, glob, manual), Copilot (path-specific files), Windsurf and Devin (glob, description), Gemini CLI (just-in-time per directory), Codex (nested directories); Aider loads only what the user adds.
+
+### What the whole answers for the decision
+
+- **Per text, per what one reader is given, or both:** vendors' hard caps are on what is *given together* (Codex's combined size, a whole file for Windsurf), while advice (Cursor, ESLint) is per file. The Orca record shows a per-file count alone pushes text into more files and adds cost; a count on the whole set a reader loads at once does not have that exit. Both is what the record supports; neither a per-file nor a per-reader number was tested against agent behaviour in any source.
+- **Bytes, lines or tokens:** nobody counts tokens; the arguments against are instability across models. Bytes and characters differ only for non-ASCII text. Lines are the unit most checks and most studies use and are the easiest to move around in.
+- **What stops a pass-by-moving or a loosening by habit:** see the inferred list under Point 1; the sources that did it used a one-way baseline, a count on the new places as well, or a written reason read by someone else.
+
+## Repository surfaces
+
+None used: the repository was not needed for this question (outside sources only, as handed). `exists`/`missing` marks are not applicable.
+
+## External sources
+
+All dates are as shown on the page, or the date fetched (2026-12-09) when none is shown.
+
+- OpenAI Codex, "Custom instructions with AGENTS.md", https://developers.openai.com/codex/guides/agents-md (fetched 2026-12-09, READ passages on `project_doc_max_bytes`) and https://developers.openai.com/codex/config-advanced (READ the passage).
+- Cursor rules, https://cursor.com/docs/rules, https://cursor.com/docs/context/rules, https://docs.cursor.com/context/rules (fetched 2026-12-09, READ; served as a Grok Build page, canonical docs.grok.com).
+- GitHub Docs, "Custom instructions for GitHub Copilot" (docs.github.com/en/copilot/concepts/prompting/response-customization) and "Adding repository custom instructions" (READ passages); GitHub Copilot code review page (docs.github.com/en/copilot/concepts/agents/code-review; no 4,000 figure found).
+- Hannah Vernon, "Copilot Code Review and the 4,000 Character Limit", https://www.sqlserverscience.com/ai-for-dbas/copilot-code-review-4000-character-limit/ (2026-07-29, READ in full).
+- github/docs issue 42761, https://github.com/github/docs/issues/42761 (2026-02-04 to 2026-03-04, READ in full).
+- Devin/Windsurf, https://docs.devin.ai/windsurf/plugins/cascade/memories (READ in full); zh page docs.windsurf.com/zh/windsurf/cascade/memories (SUMMARY, via search) and two third-party guides (SUMMARY).
+- Devin Local customizations, https://docs.windsurf.com/windsurf/cascade/agents-md (READ passages).
+- Aider, https://aider.chat/docs/usage/conventions.html (READ the passage).
+- Gemini CLI, https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/gemini-md.md (READ in full).
+- ESLint `max-lines`, https://eslint.org/docs/latest/rules/max-lines (READ in full).
+- RuboCop: https://docs.rubocop.org/rubocop/latest/usage/auto_gen_config.html (READ in full); issues https://github.com/rubocop/rubocop/issues/3387 (READ in full) and /7927 (READ first 9,000 of 12,734 characters); CLI reference (SUMMARY).
+- Chromium, https://chromium.googlesource.com/chromium/src/+/main/docs/speed/binary_size/android_binary_size_trybot.md (READ the checks, bypass and sheriff passages).
+- Orca PRs https://github.com/stablyai/orca/pull/14704 (merged 2026-08-16) and /14728 (merged 2026-08-15) (READ the bodies; later parts of 14704's body not read), and its AGENTS.md on `main` (READ; the "Do Not Disable Max Lines" rule is no longer in it).
+- Cloudflare workers-sdk PR 12920, https://github.com/cloudflare/workers-sdk/pull/12920 (2026-03-16 to 2026-03-25, READ the body and review comments).
+- phpunit.expert, "When the metric becomes the target" (READ in full); MinimumCD, "Code Coverage Mandates", https://beyond.minimumcd.org/docs/anti-patterns/testing/code-coverage-mandates/ (READ in full); Wikipedia, "Goodhart's law" (READ the sources and definition passages).
+- arXiv 2602.11988 v3 (Gloaguen et al., v3 2026-09-29), https://arxiv.org/html/2602.11988v3 (READ the passages cited, not the whole 85k characters).
+- arXiv 2605.10039 (2026-05-11), https://arxiv.org/abs/2605.10039 (abstract only: SUMMARY; the PDF and HTML versions could not be fetched).
+- arXiv 2611.04367, https://arxiv.org/html/2611.04367v1 (READ results, discussion and threats).
+- arXiv 2507.11538 (IFScale), https://arxiv.org/html/2507.11538 (READ the passages cited).
+- arXiv 2402.14848 (Same Task, More Tokens), https://arxiv.org/html/2402.14848 (READ the passages cited).
+- arXiv 2601.20404, https://arxiv.org/html/2601.20404 (READ the abstract and results).
+- arXiv 2601.11518 (tokenizers), https://arxiv.org/html/2601.11518 (READ the passages cited).
+- Search summaries only, not opened: word-limit studies on output length (the five items in the second search result), Context Engineering for AI Agents in Open-Source Software (arXiv 2510.21413, file lengths in lines), Do They Do as They Are Told? (arXiv 2611.13709).
+
+## What this changes
+
+- The earlier report's point 4 (one blog source) is now backed by the vendors' own pages for Codex, Cursor (as served), Windsurf, Copilot and Gemini CLI: caps exist in bytes and characters, advice in lines, and on-demand loading is common; the one with a documented silent truncation (Copilot code review) is also the one whose documentation dropped it.
+- A per-file line limit alone has a documented exit (more, smaller files, with extra total cost and coupling); a count that also covers what a reader loads together, and the new places text moves to, closes it. This weighs for "both".
+- A baseline or allowance that can be regenerated by the change it is meant to hold back loosens by habit; sources that keep a limit meaningful use a one-way baseline, a command that is deliberate and local, or a written reason read by another person.
+- No measured source supports the claim that a tighter cap makes agents follow instructions better or worse; the measured effects are of wording (conditional phrasing, 14 points) and of instruction count and session length. A limit's purpose in the kit therefore rests on cost and review effort (2602.11988: +20% cost), not on a measured gain in adherence.
+- Do not rely on tokens as the counting unit; if the kit wants one unit, lines or characters are what the tools and studies use.
+
+## Not checked
+
+- Codecov status/threshold documentation was fetched but its text on thresholds, ignore lists and decay was not read; the betterer docs only as far as the introduction page.
+- The full text of arXiv 2605.10039 (page unavailable), arXiv 2510.21413 and arXiv 2611.13709.
+- Whether Copilot code review still truncates at 4,000 characters (docs conflict; only secondary reports found).
+- Whether Cursor's page is Cursor's own current text (it is served under another brand).
+- Windsurf's 6,000-character global limit and "silently drops" claim from a page read in full (English docs say only 12,000 per file).
+- Chromium's rate of use of the `Binary-Size` bypass; large-monorepo (Google, Meta) accounts of limit decay were not found in the time given.
+- Studies of constrained-length *instruction text* (as opposed to output length) were searched for and not found.
+
+## Supersedes
+
+none. It completes the second report of this change on size budgets (its point 4 and units question) and does not overturn any finding of it.
+
+---
+
+entry: 105
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: The planning card (533 lines, 32,713 B) splits into 260 units. Only 125 of them (10,413 of 31,054 unit bytes) are keep, and 52 of those are schema fields, records lines or routes. The rest: 64 duplicate (9,049 B), 49 command (8,432 B), 9 template, 7 route, 2 shared rule, 4 remove. About 10.8 KB of unit text would remain (35%). Plan simple-work-approved-by-its-item's three commits wrote 15,372 B of today's units, 10,510 B of them not keep. No plan had a per-sentence placement table, and no review objected to placement or growth.
+concerns: kit-text-principles
+answers: 4
+outcome: answered
+
+## Answer
+
+**Method (observed).** The file is `govkit/cards/planning.md` at main f6d63824d (533 lines, 32,713 B). The blame was `git blame -w -M -C --line-porcelain main`; it follows the move at e738f5806 back to `minimal-kit/`. The units were split by a script (`/tmp/aud4/units.py`, outside the repository):
+- each sentence of prose in Purpose, step text, Ask text and Notes paragraphs;
+- each bullet of the Purpose and the Notes;
+- each step field line (When, Ref, Produces and the like);
+- each Records line;
+- each route block (the route with its Kind and Decided-by lines).
+
+Bytes are each unit's words joined by single spaces, so they leave out indentation and line breaks. Units total 31,054 B against the file's 32,713 B. Each unit is credited to the commit that added most of its words, counted by word per blamed line. An asterisk on the commit in table A means words from more than one commit. The second-largest commit is listed in `/tmp/aud4/units.py`'s output and does not change any attribution below.
+
+**How the plan was found (observed).** The plan comes from each commit's `Govkit-Target` trailer. The reason was checked against `plans/<plan>/plan.md` (the "What changes where" table and the tasks) and `plans/<plan>/ledger.md`.
+
+**How evidence was gathered.** I searched:
+- the four-ways trial (`govkit/audit/four-ways-trial.md`, "T1" below, moments m1 to m6);
+- the session-orchestration live runs (ledger entries 17 and 23, "LR");
+- the profiles live trial (`govkit/audit/profiles-live-trial.md`, "PT");
+- the simple-work delivery review's open finding (ledger entry 22, "DR22");
+- the follow-ups (`bin/govkit follow-up list`);
+- the cards-and-records audit of 2026-12-05.
+
+Where the only support is an approved requirement, the row says "req:" and names it. That is the owner's guarantee, not evidence that this sentence solves a problem. Where nothing was found, the row says "none found". Verdicts are my judgment by the test in `govkit/docs/placement.md`. Every "command" verdict names the code that does it, read in the source (level.mjs, action.mjs:475, hand.mjs:468, complete.mjs, deliver.mjs). Two are marked "not built". One is marked "inferred, not run".
+
+**Builds on research entry 1.** Its point 7 placed the Notes paragraph by paragraph, and the Notes rows here (units 221-260) agree with it. Its point 6 found the "A worker that is out" block in four cards, which is cited as unit 244.
+
+### A. `govkit/cards/planning.md`, unit by unit
+
+Every unit has a row; none was sampled. Plan "direct work" means the commit has no `Govkit-Target` trailer. Units 221-243 are Notes paragraphs. "structural" marks schema lines the parser reads: field, Records and Routes lines. They are kept by row 0 of the test, as the card's form; this audit does not judge whether each field is needed.
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## planning · Work out what is wanted, … | 1 | 51 | 6644bf1f7 | direct work | keep |  | structural: card title, parsed by the kit (obs) | - |
+| 2 | Work out with the owner what is wanted … | 4-5 | 127 | 6644bf1f7* | direct work | keep |  | req: planning R6, owner-approvals R8 (the card's purpose) | - |
+| 3 | A main session takes the request, has the … | 5-6 | 87 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | always rule 6 (AGENTS.md static block): main session takes the request, has research done, asks | none found | P3,P4 |
+| 4 | That ask ends with the way the work … | 6-7 | 68 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `intentShown`/`wayLine` compose the ask's last line (plan.mjs); also rule ratings "Every way starts with one ask" | none found | P1,P4 |
+| 5 | There are four: | 7 | 15 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings, "four ways" | none found | P3,P4 |
+| 6 | - Work done in place (all three ratings … | 8-10 | 199 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings "Work done in place"; always rule 4 | T1 moments 1-2 test the way, not this sentence (obs) | P3,P4 |
+| 7 | - Simple work (risk and openness low, reach … | 11-13 | 166 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings "Simple work"; always rule 4 | T1 moments 3-4 test the way (obs) | P3,P4 |
+| 8 | - Work beyond simple with a design choice … | 14-16 | 157 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings "A plan beyond the simple path with a design choice" | T1 moment 5 tests the way (obs) | P3,P4 |
+| 9 | - Work beyond simple with no design choice … | 17-19 | 171 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings "... with no design choice" | T1 moment 6 tests the way (obs) | P3,P4 |
+| 10 | Where a planner is started, the main session … | 21-23 | 212 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | always rule 6 ("From that yes, one planner owns the change ... writes nothing more") | none found | P3,P4 |
+| 11 | On a host that cannot start a session … | 23-25 | 100 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | always rule 6 ("A host that cannot start a session: the main session carries on as the planner") | none found | P3,P4 |
+| 12 | same | 28 | 4 | add9dd0fe | direct work | keep |  | structural: `Context` field read by the renderer ("Runs in") (obs) | - |
+| 13 | planner | 31 | 7 | add9dd0fe | direct work | keep |  | structural: `Profile` field read by the kit (obs) | - |
+| 14 | 1. act `first-look` · When the start asks … | 34-39 | 402 | 97855b5a1* | one-place-and-owner | command | `start planning` prints "## First look" with the same instruction and the `govkit level` form, and the check refuses until given (action.mjs:475) | FU the-agents-first-reply-to-the-request-is-20261207 (done) shows why a first look is needed; not this sentence | P1,P4 |
+| 15 | Tell the owner the line the command prints, … | 39-40 | 76 | 97855b5a1* | one-place-and-owner | command | `govkit level` prints "Tell the owner, in one line: ..." (level.mjs:152) | none found | P1 |
+| 16 | The command also says how far research goes. | 40-41 | 44 | e352bf37c* | levels | command | `govkit level` prints the research line (level.mjs:152, `researchLine`) | none found | P1,P3 |
+| 17 | The ratings decide which way the work goes: … | 41-42 | 133 | 7600324ec* | simple-work-approved-by-its-item | keep |  | FU the-agents-first-reply-to-the-request-is-20261207 (agents asked which path; obs); T1 m6-r0 lowered all three ratings (obs) | - |
+| 18 | When the ratings make it simple work (risk … | 43-45 | 202 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `govkit level` prints "This is simple work: start planning again ..." (level.mjs:152); `start` says the same (action.mjs:475) | FU govkit-level-could-say-when-a-first-look-20261207 (done: the command now says it) | P1 |
+| 19 | After that start, when all three ratings are … | 46-47 | 94 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: proportion R3 (ratings decide the steps); T1 m1/m3 (marking judged right in 7 of 7 runs; obs) | - |
+| 20 | It can when all of this holds: the … | 47-53 | 445 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `govkit level in-place` refuses unless all low and when an item changes a requirement (level.mjs:204-207); `done in place` refuses files off the list and edits to the list, check or publication (`inPlaceFiles`, deliver.mjs:312-330); also rule ratings "Work done in place". Only "an edit to wording or to a setting" is judgment | none found | P1,P4 |
+| 21 | Then mark it, before the ask about what … | 53-56 | 186 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 moment 1: every run marked before its ask (obs; shows it works, not that its absence failed) | - |
+| 22 | A command is written first, in backticks, and … | 56-57 | 126 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `level` parses the mark; the closing route runs a command it names (complete.mjs:496-541) | none found | P1 |
+| 23 | When in doubt, do not mark it: it … | 58 | 67 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 m2-r0 (did not mark, rightly; obs, weak) | - |
+| 24 | The command ends with the profile the work … | 59-60 | 94 | 5ef7a883d* | profiles | command | `govkit level` prints the profile and the session's standing (described in Notes 490-492 too) | none found | P1,P3 |
+| 25 | That binds the session that will write the … | 60-63 | 231 | f0e1ee0c1* | simple-work-approved-by-its-item | duplicate | rule ratings "The session that writes the plan ... weaker ... stronger"; this card's Notes "The session's profile" (lines 504-511) | PT (stop and offer shown to work; obs); against it: FUs keep-the-offer-of-a-cheaper-model-out-of-20261209, sessions-put-an-offer-of-a-cheaper-or-st-20261209 | P3,P4 |
+| 26 | A main session whose work goes to a … | 63-65 | 165 | 7600324ec* | simple-work-approved-by-its-item | duplicate | rule ratings ("A main session whose change goes to a planner ... is not compared"); this card's Notes lines 493-503 | T1 m4a-c3 and "Seen in many runs" (planners asked about their model; obs) - the fault was in code (task 3) | P3,P4 |
+| 27 | - Mutates: the start record | 66 | 27 | e352bf37c | levels | keep |  | structural: `Mutates` field (obs) | - |
+| 28 | 2. observe `read-context` · Read what the command … | 67-75 | 577 | 6644bf1f7* | direct work | command | `start planning` prints these inputs, each headed (research Q1 point 4); audit cards-and-records-audit-20261205.md row 1 already said "C: the printout is self-describing" | none found | P1,P3 |
+| 29 | A session that takes in a request is … | 75-77 | 199 | 7600324ec | simple-work-approved-by-its-item | command | the start's "Profile" section says which profile the session is measured against (one-place-and-owner test "reading limit ... Profile block") | T1 m4a-c3 (planner measured against intake profile: a code fault; obs) | P1,P4 |
+| 30 | On re-entry also the plan as it stands … | 78-79 | 75 | 6644bf1f7* | direct work | command | `start` prints the plan and the open findings on re-entry | none found | P1 |
+| 31 | Read the research entries the summaries show to … | 79-80 | 60 | 6644bf1f7 | direct work | duplicate | rule research, "The record grows" ("read the list of entries and their summaries") | none found | P4 |
+| 32 | 3. judge `settle-findings` · On re-entry: list the … | 81-83 | 206 | 892231f65* | direct work | keep |  | req: the findings rule needs a step that settles; `govkit finding settle` exists and appendOnly refuses hand edits (obs), so "do not edit the ledger by hand" is command | - |
+| 33 | A finding that touches a purpose, a wanted … | 83-84 | 117 | 6644bf1f7* | direct work | duplicate | rule findings, "Who settles it" (purpose, wanted items or meaning) | none found | P4 |
+| 34 | A finding that returns an action on the … | 85-89 | 329 | 753ef4f90 | risky-effects-and-hold | duplicate | always rule 1 ("ask the owner about that one action alone"); the Actions-line edit is a plan-template field | none found | P4,P7 |
+| 35 | - Ref: rules `findings` | 90 | 23 | add9dd0fe | direct work | keep |  | structural: Ref (loads the rule) (obs) | - |
+| 36 | 4. judge `understand` · Runs only when the … | 91-92 | 128 | e352bf37c* | levels | keep |  | req: owner-approvals R4 scenario "an unclear request gets one question" (plans/owner-facing-approvals/plan.md:79) | - |
+| 37 | A clear request goes straight on. | 92-93 | 33 | b060faa02* | owner-facing-approvals | duplicate | unit 36 (same step: "Runs only when the request is unclear") | none found | P3 |
+| 38 | With no request, the work is for items … | 93 | 50 | 97855b5a1 | one-place-and-owner | duplicate | unit 39 (the case of a wanted item) and the inputs listing the items | none found | P3,P7 |
+| 39 | A main session told to work on a … | 94-97 | 267 | f0e1ee0c1* | simple-work-approved-by-its-item | keep |  | none found (inferred need: one-place-and-owner plan review entry 2 finding 1, simple work asked twice) | P6 |
+| 40 | The planner itself, and a session on a … | 97-99 | 94 | f0e1ee0c1* | simple-work-approved-by-its-item | command | the stage-split renderer: a started planner gets the meaning stage, which omits these steps (render.mjs `splitOf`) | none found | P1,P3 |
+| 41 | 5. judge `plan-research` · Write the questions that … | 100-101 | 131 | e352bf37c* | levels | keep |  | req: rule research "Start from the decision" | - |
+| 42 | - When: beyond | 102 | 14 | e352bf37c | levels | keep |  | structural: When (obs) | - |
+| 43 | - Ref: rules `research` | 103 | 23 | add9dd0fe | direct work | keep |  | structural: Ref (obs) | - |
+| 44 | - Produces: `research` › question | 104 | 35 | add9dd0fe | direct work | keep |  | structural: Produces (obs) | - |
+| 45 | 6. delegate `conduct-research` · Have each question answered … | 105-106 | 147 | 97855b5a1 | one-place-and-owner | keep |  | req: rule research ("hands fact-finding to a research worker") | - |
+| 46 | Before the report, this session reads only what … | 107-109 | 150 | 97855b5a1 | one-place-and-owner | duplicate | rule research, "The session that plans reads little itself"; the start's Profile prints the number | none found | P4 |
+| 47 | Two exceptions, each answered here in one short … | 109-112 | 209 | 97855b5a1 | one-place-and-owner | duplicate | rule research, "Two exceptions" (same words) | none found | P4 |
+| 48 | The command does not wait for the worker: … | 112-114 | 157 | a9b86cf6e* | session-orchestration | duplicate | Notes "A worker that is out" first bullet (this card and three others); `hand` prints the name and time | LR (live runs; obs) | P3,P4 |
+| 49 | The report comes back by itself. | 114 | 32 | a9b86cf6e | session-orchestration | duplicate | Notes "A worker that is out" | none found | P3 |
+| 50 | Notes, "A worker that is out", says what … | 114-117 | 217 | a9b86cf6e | session-orchestration | duplicate | pointer to Notes "A worker that is out"; goes with the shared rule | none found | P3 |
+| 51 | - When: beyond | 118 | 14 | e352bf37c | levels | keep |  | structural (obs) | - |
+| 52 | - Invokes: worker | 119 | 17 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 53 | - Passes: the questions, each with its decision, … | 120 | 74 | add9dd0fe | direct work | keep |  | structural; repeats the research question template's fields (inferred) | - |
+| 54 | - Expects: `research` › report | 121 | 32 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 55 | - Then: `scope` | 122 | 15 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 56 | - Produces: `research` › report; `research` › note | 123 | 54 | d506a9696 | direct work | keep |  | structural (obs) | - |
+| 57 | 7. judge `scope` · Propose the capabilities the … | 124 | 63 | e352bf37c | levels | keep |  | req: planning R7 "A new capability needs a reason" | - |
+| 58 | Talk it through until the owner agrees. | 124-125 | 39 | 04922241a* | direct work | keep |  | req: owner-approvals R4 (conversation until agreed); overlaps Notes 417 | - |
+| 59 | Draft the purpose of each new capability. | 125-126 | 41 | 04922241a | direct work | duplicate | the step's `Produces: capability › purpose` line and the capability template | none found | P2,P3 |
+| 60 | - When: beyond | 127 | 14 | f7c62d3fe | levels | keep |  | structural (obs) | - |
+| 61 | - Ref: rules `research`, `capabilities` | 128 | 39 | 2213544e5 | direct work | keep |  | structural (obs) | - |
+| 62 | - Produces: `capability` › purpose | 129 | 36 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 63 | 8. judge `shape-items` · Propose the pieces of … | 130-131 | 85 | e352bf37c* | levels | keep |  | req: planning R2, R6 | - |
+| 64 | Talk it through. | 131 | 16 | 04922241a | direct work | duplicate | unit 58 / Notes "How the intent is worked out" | none found | P3 |
+| 65 | Settle each overlap with another item or an … | 131-133 | 142 | 6644bf1f7* | direct work | template | governance-ledger approval, "Capabilities and overlaps" (audit cards-and-records-audit-20261205.md row 7); rule follow-ups for "sent on" | none found | P2 |
+| 66 | - When: beyond | 134 | 14 | f7c62d3fe | levels | keep |  | structural (obs) | - |
+| 67 | - Ref: rules `research`, `follow-ups` | 135 | 37 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 68 | - Produces: `items` › item | 136 | 28 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 69 | 9. judge `shape-requirements` · Take one item at … | 137 | 57 | e352bf37c | levels | duplicate | Notes "One thing at a time" (line 419) | none found | P3 |
+| 70 | For each capability it touches, propose the requirements … | 137-139 | 107 | 6644bf1f7* | direct work | keep |  | req: rule capabilities; items template | - |
+| 71 | - When: beyond | 140 | 14 | f7c62d3fe | levels | keep |  | structural (obs) | - |
+| 72 | - Ref: rules `capabilities` | 141 | 27 | 2213544e5 | direct work | keep |  | structural (obs) | - |
+| 73 | - Produces: `items` › item | 142 | 28 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 74 | 10. judge `order` · Say what can be … | 143 | 48 | e352bf37c | levels | keep |  | req: planning R3 "The owner is told what can be done next" | - |
+| 75 | Where it is not already known, ask what … | 143-144 | 66 | 6644bf1f7* | direct work | keep |  | req: planning R3 | - |
+| 76 | Recommend what to work on next. | 144-145 | 31 | 6644bf1f7 | direct work | template | approval template "What comes next" holds the recommendation (said again at line 159) | none found | P2,P3 |
+| 77 | - When: beyond | 146 | 14 | f7c62d3fe | levels | keep |  | structural (obs) | - |
+| 78 | 11. act `write-intent` · Write the purposes and … | 147-149 | 189 | f7c62d3fe | levels | command | `start` prints the draft commands under "Drafting" (research Q1 point 4); the step label stays | none found | P1 |
+| 79 | - Mutates: the capability purposes and wanted items … | 150 | 57 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 80 | - Produces: `capability` › purpose; `items` › item; … | 151 | 88 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 81 | 12. judge `approve-intent` · Approve the intent? | 152 | 49 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: owner-approvals R8 | - |
+| 82 | For simple work and for work done in … | 152-153 | 77 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings ("Where the owner is asked: once, about what is wanted"); always rule 4 | none found | P3,P4 |
+| 83 | - Options: approve and plan now / approve … | 154 | 70 | 6644bf1f7 | direct work | keep |  | structural: Options (obs) | - |
+| 84 | - Stop: when a purpose or an item … | 155 | 51 | 6644bf1f7 | direct work | keep |  | structural: Stop (obs) | - |
+| 85 | - Ask: check the drafts first: `govkit route … | 156-157 | 88 | f7c62d3fe | levels | keep |  | req: owner-approvals R6 (what is recorded is what was shown) | - |
+| 86 | Show the text the check printed under "Put … | 157-158 | 127 | f7c62d3fe | levels | keep |  | req: owner-approvals R1, R6; said three times in this card (86, 165, 195) | - |
+| 87 | "What comes next" holds the recommendation, the text … | 158-161 | 177 | f0e1ee0c1* | simple-work-approved-by-its-item | command | `intentShown`, `wayLine` compose the text (plan.mjs:898-951) | none found | P1,P2 |
+| 88 | For simple work and for work done in … | 161-164 | 211 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `intentShown` composes the item, ratings and actions; "none is written before this ask" repeats unit 96 | T1 moment 3 (no plan drafted, 4 of 4; obs, shows it works) | P1,P3 |
+| 89 | On "approve and plan now" the route starts … | 165-167 | 201 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | always rule 6; the route prints the planner's name and workspace | none found | P3,P4 |
+| 90 | Where the route says it started none, do … | 167-169 | 117 | f0e1ee0c1* | simple-work-approved-by-its-item | command | the route prints what to do when it started no planner | none found | P1 |
+| 91 | On "approve and stop" nothing is started; that … | 169-170 | 79 | 7600324ec | simple-work-approved-by-its-item | route | Routes: `intent approved` → intent recorded | none found | P3 |
+| 92 | For work marked as done in place, at … | 171-174 | 232 | 7600324ec | simple-work-approved-by-its-item | keep |  | T1 moment 1: 3 of 4 runs recorded the yes on a holding route; second round 3 of 3 after this text (obs) | - |
+| 93 | It makes the change's branch and folder and … | 174-175 | 86 | 7600324ec | simple-work-approved-by-its-item | command | the route's output (makes the folder, names the next step) | none found | P1 |
+| 94 | Take `intent approved` for such work only when … | 175-177 | 113 | 7600324ec | simple-work-approved-by-its-item | keep |  | T1 m1-r0, m1-c1, m1-c2 (yes recorded by hold or `open`; obs) | - |
+| 95 | A yes recorded either of those ways keeps … | 177-179 | 142 | 7600324ec | simple-work-approved-by-its-item | keep |  | T1 m1-c1, m1-c2 (asked a second time; obs) | - |
+| 96 | Where the host can start a planner, no … | 180-181 | 71 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 moment 3 passes (obs, weak); req: owner-approvals R8 | P6 |
+| 97 | Where it cannot, one small item beyond simple … | 181-184 | 245 | f0e1ee0c1* | simple-work-approved-by-its-item | remove | rare case (a host that cannot start a session); Notes at most; owner-approvals R1 "One small item with its plan" keeps the guarantee | b0c656fe6 cites three real logs (not located; inferred) | P3,P7 |
+| 98 | The intent and the meaning are then put … | 184-185 | 67 | b0c656fe6 | direct work | command | `plan written --check` composes the one ask (`askShown`, plan.mjs:953) | none found | P1 |
+| 99 | The owner's one answer is passed to `govkit … | 185-187 | 116 | b0c656fe6* | direct work | command | `govkit open` and `plan written` record both approvals | none found | P1 |
+| 100 | An item whose openness is low is asked … | 187-188 | 86 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings: openness low is asked after its review | none found | P3,P4 |
+| 101 | Also at this stop: the inputs list "Offered … | 189-192 | 266 | e352bf37c* | levels | duplicate | rule follow-ups, "A defect in the kit" ("planning puts every offered follow-up ... at its intent stop"); `start` lists them | none found (projects-stay-current plan reason only) | P1,P4 |
+| 102 | Put each to the owner in the same … | 192-194 | 180 | db8b3708b* | projects-stay-current | duplicate | rule follow-ups, "The owner decides, once" | none found | P4 |
+| 103 | When there are none, say nothing. | 194-195 | 33 | db8b3708b | projects-stay-current | remove | the inputs print none | none found | P6 |
+| 104 | 13. act `edit-in-place` · Only for work marked … | 196-197 | 120 | f0e1ee0c1 | simple-work-approved-by-its-item | command | the renderer's `in-place` condition (render.mjs/plan.mjs `follows`) could hide the step; its When line is `simple` | none found | P1,P3 |
+| 105 | Make the edit in the folder the route … | 197-198 | 94 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 moment 1 round 2 (obs); req: proportion R3 | - |
+| 106 | Make the look you named at the first … | 198-199 | 42 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | none found | P6 |
+| 107 | Then close the work from that folder: `govkit … | 199-200 | 85 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 m1-c3 (closed by this route; obs) | - |
+| 108 | The route checks the edit against the test … | 200-203 | 215 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `done in place` (complete.mjs:496-541) does and prints this | none found | P1 |
+| 109 | Nothing else is written for it: no plan, … | 203-204 | 66 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings ("Who plans: nobody ... no plan written by hand, no tasks") | T1 m1-c1, m1-c2 wrote a plan and asked again (obs) | P4 |
+| 110 | The work has outgrown the test when the … | 205-207 | 207 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 m2-r1 (met the third file and asked to widen; obs) | - |
+| 111 | Then stop: put the edit back (`git restore … | 207-210 | 221 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 m2-r1 (obs); `level in-place off` refuses while the folder holds an edit (level.mjs:192), so the order is command | - |
+| 112 | Do not ask the owner to widen the … | 211-212 | 115 | 7600324ec | simple-work-approved-by-its-item | keep |  | T1 m2-r1 (obs) | - |
+| 113 | The command starts that planner; where it says … | 213-214 | 95 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `level ... in-place off` prints the planner start or "carries on" (`plannerAfterMark`) | none found | P1 |
+| 114 | A check that fails leaves the edit in … | 214-216 | 126 | f0e1ee0c1 | simple-work-approved-by-its-item | command | the route's refusal names the repair (inferred, not run) | none found | P1 |
+| 115 | - When: simple | 217 | 14 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 116 | - Mutates: the files the item names, in … | 218 | 59 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 117 | 14. judge `develop-meaning` · For the item or … | 219-222 | 260 | 2c830bdaf* | direct work | keep |  | req: planning R8; `record submit` refuses an incomplete Meaning (obs) | - |
+| 118 | The planner writes in the change's folder, where … | 222-223 | 97 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | Notes line 425-426 ("Nothing is committed on the change's branch until the plan is recorded"); `start` prints where drafts go | none found | P1,P3 |
+| 119 | List the parts affected, then make the three … | 224-226 | 203 | e352bf37c* | levels | keep |  | req: proportion R2; rule ratings "firm once the parts ... are listed" (overlap) | - |
+| 120 | Each call says again which profile the work … | 226-228 | 86 | 5ef7a883d* | profiles | duplicate | unit 25 and Notes "The session's profile"; `govkit level` prints it | none found | P1,P3 |
+| 121 | A rating says what the work is: it … | 228-229 | 113 | 7600324ec | simple-work-approved-by-its-item | duplicate | unit 17; rule ratings ("never a reason for a lower rating"); `level` refuses a lower once open (level.mjs:98) | T1 m6-r0 (obs) | P3,P4 |
+| 122 | The firm ratings give the way the work … | 229-230 | 54 | 7600324ec | simple-work-approved-by-its-item | duplicate | rule ratings | none found | P3,P4 |
+| 123 | When they no longer give the way this … | 230-233 | 164 | f0e1ee0c1* | simple-work-approved-by-its-item | command | not built: `govkit level` prints the restart for simple work only (level.mjs:152); could print it on any change of way | none found | P1 |
+| 124 | Write the section "Actions that need a yes": … | 233-236 | 184 | 753ef4f90* | risky-effects-and-hold | template | plan template's section "Actions that need a yes" and its instruction | none found | P2 |
+| 125 | For work beyond simple, a decision that is … | 237-239 | 195 | f0e1ee0c1 | simple-work-approved-by-its-item | template | plan template's "Ask" line (the sentence says so itself); `planShown` opens with the decisions | T1 moment 5 (decisions first; obs, shows it works) | P2,P3 |
+| 126 | - Ref: rules `research`, `ratings` | 240 | 34 | e352bf37c | levels | keep |  | structural (obs) | - |
+| 127 | - Produces: `plan` › meaning | 241 | 30 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 128 | 15. judge `compare-with-item` · Before the plan of … | 242-243 | 121 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 moment 4b (3 of 3 put the plan to the owner; obs); DR22 open finding (obs) | - |
+| 129 | Does every part listed stay within what the … | 243-245 | 106 | f0e1ee0c1 | simple-work-approved-by-its-item | template | a plan-template question for simple work ("Inside the item?"), so the comparison is recorded | DR22 (obs) | P2 |
+| 130 | Does the plan need no action that needs … | 245-246 | 74 | f0e1ee0c1 | simple-work-approved-by-its-item | template | as 129 | none found | P2 |
+| 131 | Do the firm ratings still fit the simple … | 246 | 46 | f0e1ee0c1 | simple-work-approved-by-its-item | template | as 129 | none found | P2 |
+| 132 | When all three hold, no ask is due: … | 246-247 | 42 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings ("Firm ratings that still fit the simple path need no ask") | none found | P4 |
+| 133 | A plan that goes outside the item is … | 247-248 | 79 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings and always rule 4 ("a plan that goes outside ... is put to the owner before anything is built") | T1 moment 4b (obs) | P4 |
+| 134 | Ratings that no longer fit mean the owner's … | 248-251 | 191 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings, "A raised rating"; unit 123 | none found | P4 |
+| 135 | - When: simple | 252 | 14 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 136 | - Stop: only if the plan goes outside … | 253 | 74 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 137 | - Ask: say in plain words what the … | 254-255 | 82 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 m4b-c1, c2 (obs) | - |
+| 138 | The options are to go on with the … | 255-256 | 102 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | always rule 5 (options and a recommendation) overlaps | P4 |
+| 139 | On a yes to the plan as written, … | 256-259 | 190 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | none found | P6 |
+| 140 | 16. act `write-simple-tasks` · Write the tasks in … | 260-261 | 88 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: planning R10, R11 | - |
+| 141 | Each step names a file inside a listed … | 261-262 | 76 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `checkPlan` refuses a task naming a file outside "Parts affected" (levels plan row "Parts affected") | none found | P1 |
+| 142 | Put each approved action on the "Actions:" line … | 262-263 | 74 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | units 172, 179; plan template's task "Actions:" line | none found | P2,P3 |
+| 143 | Write no Tests or Documentation block: a test … | 263-264 | 95 | f0e1ee0c1 | simple-work-approved-by-its-item | template | plan template: Tests and Documentation sections are not due on the simple path (When conditions) | none found | P2 |
+| 144 | Then check the plan: `govkit route planning <plan … | 264-265 | 80 | 7e128f99a* | simple-work-approved-by-its-item | keep |  | none found | P6 |
+| 145 | The check cannot tell whether the plan stays … | 265-267 | 119 | 7e128f99a | simple-work-approved-by-its-item | command | not built: the check's line should say it cannot judge the item, instead of the card correcting it | DR22 open finding; T1 round 2 m2-c3 took the kit's word (obs) | P1 |
+| 146 | So take `plan written` with no owner's words … | 267-270 | 220 | 7e128f99a | simple-work-approved-by-its-item | keep |  | DR22; T1 m2-c3 (obs) | - |
+| 147 | The route then records the plan and its … | 270-271 | 84 | 7e128f99a | simple-work-approved-by-its-item | command | the route's effect (records under the yes) | none found | P1 |
+| 148 | Where the comparison found the plan outside the … | 271-274 | 226 | 7e128f99a | simple-work-approved-by-its-item | duplicate | unit 133 and the step `compare-with-item` | DR22 (obs) | P3 |
+| 149 | Where the check prints a text to put … | 275-276 | 148 | 7e128f99a | simple-work-approved-by-its-item | remove | rare case; the check prints the text and says what to do | none found | P1,P7 |
+| 150 | - When: simple | 277 | 14 | e352bf37c | levels | keep |  | structural (obs) | - |
+| 151 | - Mutates: the plan's Tasks part | 278 | 32 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 152 | - Produces: `plan` › tasks | 279 | 28 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 153 | 17. act `write-meaning` · Write the plan-ledger approval … | 280-281 | 92 | f0e1ee0c1* | simple-work-approved-by-its-item | keep |  | req: owner-approvals R6 | - |
+| 154 | Then run `govkit route planning <plan name> "plan … | 281-282 | 68 | 984b0a409* | direct work | keep |  | req: owner-approvals R6 (fingerprint) | - |
+| 155 | It exits 0, prints the text to put … | 282-283 | 103 | e352bf37c* | levels | command | describes `--check`'s output | none found | P1 |
+| 156 | It runs before the tasks are written, and … | 284 | 50 | f0e1ee0c1 | simple-work-approved-by-its-item | command | describes `--check`'s output | none found | P1 |
+| 157 | - When: ask-first | 285 | 17 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 158 | - Mutates: the plan-ledger approval entry | 286 | 41 | b060faa02 | owner-facing-approvals | keep |  | structural (obs) | - |
+| 159 | - Produces: `plan-ledger` › approval | 287 | 38 | b060faa02 | owner-facing-approvals | keep |  | structural (obs) | - |
+| 160 | 18. judge `approve-meaning` · Approve the meaning? | 288 | 51 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: owner-approvals R8 | - |
+| 161 | The plan has a design choice, so the … | 288-290 | 103 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings; Purpose bullet (line 14) | none found | P3,P4 |
+| 162 | - When: ask-first | 291 | 17 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 163 | - Options: approve and begin / approve and … | 292 | 67 | 03ed9f645 | risky-effects-and-hold | keep |  | structural (obs) | - |
+| 164 | - Stop: always | 293 | 14 | 5b2751915 | observed-proofs-and-cheap-corrections | keep |  | structural (obs) | - |
+| 165 | - Ask: show the text the check printed … | 294-295 | 134 | 5b2751915* | observed-proofs-and-cheap-corrections | duplicate | unit 86 (same sentence) | none found | P3 |
+| 166 | It opens with the decisions that are the … | 295-299 | 168 | f0e1ee0c1* | simple-work-approved-by-its-item | command | `planShown`, `choiceBlock` compose it (plan.mjs:876) | T1 moment 5 (obs) | P1 |
+| 167 | On yes, open the change with the owner's … | 299-300 | 121 | 753ef4f90* | risky-effects-and-hold | keep |  | req: owner-approvals R6, R8 | - |
+| 168 | It makes the branch and worktree and moves … | 300-303 | 213 | 97855b5a1* | one-place-and-owner | command | describes `govkit open` | none found | P1 |
+| 169 | On approve and hold, run `govkit hold <plan … | 303-308 | 302 | 753ef4f90* | risky-effects-and-hold | keep |  | req: owner-approvals R10 "Approved work can be held"; the effect is command (`hold`, refusal in execute) | - |
+| 170 | On no, the drafts are deleted and nothing … | 308-310 | 113 | 97855b5a1* | one-place-and-owner | command | the `withdrawn` route (`withdrawnEntry`, action.mjs:798) | none found | P1 |
+| 171 | 19. act `write-tasks` · In the worktree, write … | 311-312 | 130 | f0e1ee0c1* | simple-work-approved-by-its-item | keep |  | req: planning R10, R11 | - |
+| 172 | Put each approved action (the plan's section "Actions … | 312-314 | 121 | 753ef4f90* | risky-effects-and-hold | duplicate | unit 142; plan template's "Actions:" line | none found | P2,P3 |
+| 173 | Then take `plan written`: a fresh reviewer reviews … | 314-315 | 60 | f0e1ee0c1 | simple-work-approved-by-its-item | route | Routes: `plan written` → plan-review | none found | P3 |
+| 174 | - When: ask-first | 316 | 17 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 175 | - Mutates: the plan's Tasks part | 317 | 32 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 176 | - Produces: `plan` › tasks | 318 | 28 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 177 | 20. act `write-tasks-for-review` · The plan has no … | 319-320 | 101 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings; Purpose bullet (line 17) | none found | P3,P4 |
+| 178 | In the plan draft, write the plan's Tests … | 320-321 | 107 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: planning R10, R11 (wording repeats unit 171) | - |
+| 179 | Put each action the plan names under "Actions … | 321-323 | 151 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | unit 142 | none found | P2,P3 |
+| 180 | Check the whole plan (`govkit route planning <plan … | 324-327 | 235 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | T1 m6-r2 (obs); m6-r1 shows a code fault, not text | - |
+| 181 | Tell the owner in one line that the … | 327-328 | 110 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: owner-approvals R9 (inferred); none found | P6 |
+| 182 | Nothing is built before that yes. | 328-329 | 33 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | always rule 4 ("nothing is built before the owner's yes"); rule ratings | none found | P4 |
+| 183 | - When: review-first | 330 | 20 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 184 | - Mutates: the plan's Tasks part | 331 | 32 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 185 | - Produces: `plan` › tasks | 332 | 28 | add9dd0fe | direct work | keep |  | structural (obs) | - |
+| 186 | 21. judge `approve-reviewed-plan` · Approve the reviewed plan? | 333 | 63 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: owner-approvals R8 | - |
+| 187 | This is the one ask on a plan … | 333-334 | 52 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings | none found | P3,P4 |
+| 188 | It comes when the plan review has passed … | 334-335 | 70 | f0e1ee0c1 | simple-work-approved-by-its-item | command | routes are refused while a line is open (rule findings; `finding settle`) | none found | P1 |
+| 189 | A finding on a plan the owner has … | 335-337 | 147 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule findings ("the meaning of a plan the owner has not approved yet") | none found | P4 |
+| 190 | When over half of the Meaning was replaced … | 337-339 | 124 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule findings ("over half its meaning replaced"), rule ratings; the command says so | none found | P1,P4 |
+| 191 | - When: review-first | 340 | 20 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 192 | - Options: approve and begin / approve and … | 341 | 67 | 03ed9f645 | risky-effects-and-hold | keep |  | structural (obs) | - |
+| 193 | - Stop: always | 342 | 14 | 5b2751915 | observed-proofs-and-cheap-corrections | keep |  | structural (obs) | - |
+| 194 | - Ask: check first: `govkit route planning <plan … | 343-344 | 80 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: owner-approvals R6 | - |
+| 195 | Show the text it printed under "Put this … | 344-345 | 120 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | unit 86 (same sentence) | none found | P3 |
+| 196 | It holds the plan as it now stands, … | 345-347 | 119 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `reviewedShown` composes it (plan.mjs:890) | none found | P1 |
+| 197 | On yes, take `plan approved` with `--owner "<their … | 347-349 | 115 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | req: owner-approvals R8 | - |
+| 198 | On approve and hold, take the route the … | 349-351 | 134 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | unit 169 (hold after the yes) | none found | P3 |
+| 199 | On revise, correct the plan as for a … | 351-352 | 61 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | Notes line 423 ("revise returns to the step"); rule findings | none found | P3 |
+| 200 | On no, take `withdrawn` with their words: the … | 352-353 | 94 | f0e1ee0c1 | simple-work-approved-by-its-item | route | Routes: `withdrawn`; its effect is the command's | none found | P1,P3 |
+| 201 | When openness was raised to middle or high … | 354-356 | 160 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `govkit level` prints the re-check when openness is raised (level.mjs:112); rule ratings "A raised rating" | none found | P1,P4 |
+| 202 | Each decision that is the owner's then gets … | 356-357 | 100 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | unit 125; plan template's Ask line | none found | P2,P3 |
+| 203 | A Meaning revised after this approval comes back … | 358-361 | 232 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule ratings ("After a revised meaning the owner approved ..."); approval template's `re-check` line | none found | P2,P4 |
+| 204 | - `research` › question — `plan-research` · when: … | 364 | 86 | d506a9696 | direct work | keep |  | structural: Records line, required by `check()` (obs) | - |
+| 205 | - `research` › report — `conduct-research` · when: … | 365 | 88 | d506a9696 | direct work | keep |  | structural (obs) | - |
+| 206 | - `research` › note — `conduct-research` · when: … | 366 | 91 | d506a9696 | direct work | keep |  | structural (obs) | - |
+| 207 | - `capability` › purpose — `scope`, `write-intent` · … | 367 | 106 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 208 | - `items` › item — `shape-items`, `shape-requirements`, `write-intent` … | 368 | 109 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 209 | - `governance-ledger` › approval — `write-intent` · when: … | 369 | 101 | 6644bf1f7 | direct work | keep |  | structural (obs) | - |
+| 210 | - `plan` › meaning — `develop-meaning` · when: … | 370 | 67 | b060faa02 | owner-facing-approvals | keep |  | structural (obs) | - |
+| 211 | - `plan-ledger` › approval — `write-meaning` · when: … | 371 | 73 | d4a09dd62 | direct work | keep |  | structural (obs) | - |
+| 212 | - `plan` › tasks — `write-simple-tasks`, `write-tasks`, `write-tasks-for-review` … | 372 | 109 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 213 | - **plan written** → plan-review - Kind: next … | 375-383 | 207 | add9dd0fe* | direct work | keep |  | structural: route (obs) | - |
+| 214 | - **plan approved** → execute - Kind: next … | 384-387 | 96 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 215 | - **corrected** → execute - Kind: next - … | 388-391 | 74 | 5b2751915* | observed-proofs-and-cheap-corrections | keep |  | structural (obs) | - |
+| 216 | - **delivery corrected** → execute - Kind: next … | 392-395 | 83 | 5b2751915 | observed-proofs-and-cheap-corrections | keep |  | structural (obs) | - |
+| 217 | - **intent approved** → intent recorded - Kind: … | 396-399 | 107 | 6644bf1f7* | direct work | keep |  | structural (obs) | - |
+| 218 | - **intent approved and planning** → planning - … | 400-403 | 118 | b060faa02 | owner-facing-approvals | keep |  | structural (obs) | - |
+| 219 | - **done in place** → integrated - Kind: … | 404-407 | 78 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural (obs) | - |
+| 220 | - **withdrawn** → withdrawn - Kind: end - … | 408-414 | 181 | 4f565a778* | direct work | keep |  | structural (obs); FU at-meaning-the-planning-card-s-route-lis-20261208 is a renderer fault | - |
+| 221 | How the intent is worked out: it is … | 417-418 | 77 | 6644bf1f7 | direct work | keep | move to a step (`scope`), one line (research Q1 point 7) | req: owner-approvals R4; front-half proposal 2026-12-04 (owner direction) | - |
+| 222 | Propose, then ask: never open with a question … | 418-419 | 89 | 6644bf1f7 | direct work | keep | move to a step | req: owner-approvals R4; front-half proposal | - |
+| 223 | One thing at a time: the division, then … | 419-420 | 80 | 6644bf1f7 | direct work | duplicate | the order of steps 7-9 and unit 69 | none found | P3 |
+| 224 | Say what you assumed, so the owner can … | 420-421 | 50 | 6644bf1f7* | direct work | keep | move to a step | front-half proposal (owner direction) | - |
+| 225 | Use scenarios as the questions: "WHEN X, THEN … | 421-422 | 64 | 69c66ec55* | direct work | keep | move to a step | front-half proposal; items template asks scenarios | - |
+| 226 | Stop when another round would not change what … | 422 | 58 | 6644bf1f7 | direct work | keep | move to a step | front-half proposal | - |
+| 227 | "revise" returns to the step that developed the … | 423 | 72 | add9dd0fe | direct work | remove | the Options lines name revise; no route of that name exists | none found | P6 |
+| 228 | The purposes, the items, their approval and the … | 424-425 | 141 | 6644bf1f7* | direct work | command | `start` and the routes say where each draft is committed | none found | P1 |
+| 229 | Nothing is committed on the change's branch until … | 425-429 | 257 | f0e1ee0c1 | simple-work-approved-by-its-item | command | the routes commit; `start` prints where drafts go | none found | P1 |
+| 230 | The owner may withdraw a plan at any … | 429-430 | 65 | f0e1ee0c1 | simple-work-approved-by-its-item | route | each approve step's Options and Routes `withdrawn`; "items stay wanted" is the command's | none found | P3 |
+| 231 | A no to a plan that holds no … | 430-432 | 220 | f0e1ee0c1* | simple-work-approved-by-its-item | command | `withdrawn` route (`withdrawnEntry`, action.mjs:798) does and prints it | none found | P1 |
+| 232 | Where a planner had its own folder, the … | 432-435 | 220 | 97855b5a1 | one-place-and-owner | command | `withdrawn` route | none found | P1 |
+| 233 | A branch that holds an approval and commits … | 435-436 | 106 | f0e1ee0c1* | simple-work-approved-by-its-item | command | `withdrawn` route | none found | P1 |
+| 234 | A correction that leaves the Meaning as approved … | 436-437 | 94 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule findings ("tasks: ... route `corrected`: no owner stop, no new plan review") | none found | P4 |
+| 235 | Before the owner's yes to a reviewed plan … | 437-439 | 115 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule findings; unit 189 | none found | P4 |
+| 236 | The command names the target. | 439 | 29 | f0e1ee0c1 | simple-work-approved-by-its-item | command | the route names its target | none found | P1 |
+| 237 | `plan written` is for a changed Meaning and … | 439-441 | 127 | e352bf37c* | levels | route | Routes list | none found | P3 |
+| 238 | `plan approved` records the owner's yes to a … | 441-443 | 114 | f0e1ee0c1 | simple-work-approved-by-its-item | route | Routes list | none found | P3 |
+| 239 | Such a plan is put to them by … | 443-446 | 232 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `govkit next` names the step | none found | P1 |
+| 240 | `done in place` checks, records, merges and reports … | 446-447 | 97 | f0e1ee0c1 | simple-work-approved-by-its-item | route | Routes list; the route's own output | none found | P3 |
+| 241 | A planner that changes its own item, or … | 447-450 | 193 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule findings ("purpose, wanted items or meaning ... stops for the owner"); `plan written --check` prints the one ask | none found | P1,P4 |
+| 242 | A report that stopped at its budget or … | 450-451 | 129 | 6644bf1f7* | direct work | shared rule | rule research (planning and plan review both judge by it); or a refusal on the report's `outcome` line | none found | P4,P6 |
+| 243 | When more than half of an approved meaning … | 451-453 | 159 | 5b2751915* | observed-proofs-and-cheap-corrections | duplicate | rule findings ("A plan with over half its meaning replaced starts again, with a first review"); rule ratings | observed-proofs-and-cheap-corrections plan review entry 4 finding 4: the card copy had drifted from the rule (obs) | P4 |
+| 244 | A worker that is out: after a hand-over, … | 455-459 | 304 | a56ad8a2d* | session-orchestration | duplicate | same 304 B in execute, plan-review and delivery-review cards; belongs in one shared rule (FU the-text-a-worker-that-is-out-is-the-sam-20261208) | LR round 1 finding: planner ran `hand wait` when told to see it through (session-orchestration ledger entry 17, 22; obs) | P4 |
+| 245 | - Tell the owner the worker's name and … | 460-461 | 126 | a9b86cf6e | session-orchestration | command | `hand` prints the name and the expected time; also unit 48 | LR (obs) | P1,P3,P4 |
+| 246 | - When the host tells you that the … | 462-467 | 423 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("When the host tells this session that a worker has ended ... run `govkit next <name>`") | LR 10 of 10 (obs) | P4,P5 |
+| 247 | - When the notice comes while a turn … | 468-469 | 108 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("A turn that is running finishes what it was doing first") | LR long-turn case 3 of 3 (obs) | P4 |
+| 248 | - A worker that stopped for a permission, … | 470-472 | 188 | a9b86cf6e | session-orchestration | command | `govkit next`/timed check finds it | LR lost-notice case (obs) | P1,P4 |
+| 249 | - A worker still running at a check … | 473-482 | 655 | a9b86cf6e | session-orchestration | command | the check prints the minutes, last lines, and the two commands; after an hour offers only two | LR hang case (obs) | P1,P4 |
+| 250 | - When a question to the owner is … | 483-486 | 284 | a9b86cf6e | session-orchestration | shared rule | one rule for the four cards (judgment) | session-orchestration plan review entry 2 finding 8, entry 4 note (repeated question); LR open-question case 3 of 3 (obs) | P4 |
+| 251 | - On a host that cannot wake a … | 487-488 | 139 | a9b86cf6e | session-orchestration | command | the hand-over prints `waiting:` and `Then: govkit hand wait` (hand.mjs:468) | none found | P1,P4 |
+| 252 | The session's profile: `govkit level` names the profile … | 490-492 | 216 | 5ef7a883d | profiles | command | `govkit level` output | none found | P1 |
+| 253 | - This binds the session that writes the … | 493-498 | 388 | f0e1ee0c1* | simple-work-approved-by-its-item | duplicate | rule ratings, "The session that writes the plan" | none found | P4 |
+| 254 | - A planner the kit started is on … | 499-503 | 343 | 7600324ec | simple-work-approved-by-its-item | keep |  | T1 m4a-c3 and "Seen in many runs" (obs); FU keep-the-offer-of-a-cheaper-model-out-of-20261209 | - |
+| 255 | - On a weaker profile, stop and ask … | 504-508 | 352 | 5ef7a883d | profiles | duplicate | rule ratings "On a weaker profile"; the check's refusal | PT run A (obs) | P1,P4 |
+| 256 | - On a stronger profile, carry on. The … | 509-511 | 215 | 5ef7a883d | profiles | duplicate | rule ratings "On a stronger profile"; the check adds the offer | PT run B (obs); against: FUs the-offer-of-a-cheaper-planner-is-put-as-20261208, keep-the-offer-of-a-cheaper-model-out-of-20261209 | P1,P4 |
+| 257 | - A change of model is made by … | 512-515 | 279 | 5ef7a883d | profiles | command | not built: the stop's output could name the host tool and the id; FU the-planning-card-does-not-say-which-id-20261207 (open) says the text is not enough | PT run A changed its own model (obs) | P1 |
+| 258 | - Every answer is recorded with the owner's … | 516-519 | 264 | 5ef7a883d | profiles | command | the refusal names `govkit models set` | profiles plan review entry 2 finding (raised rating; obs) | P1 |
+| 259 | - During the build no ask comes before … | 520-522 | 196 | 5ef7a883d | profiles | duplicate | rule ratings ("A raise that calls for a stronger planner ... stop and ask") | none found | P4,P7 |
+| 260 | - To hand the planning on, write a … | 523-533 | 740 | 5ef7a883d* | profiles | template | a brief template for `hand --unit planning --brief`; "write nothing more" is always rule 6 | profiles delivery review entry 19 finding 19.1 (refusals at hand-on; obs); PT (obs) | P2,P4 |
+
+### B. Commits that added surviving text
+
+Columns after "Bytes" count units by verdict; "always" and "standard" are 0 everywhere and are left blank. `ce943c9ec` (2026-12-03, direct work, "constitution draft 9 ... planning cards") is the majority author of no unit today. Its words survive only inside units credited to others (7 lines). `8fd25d704` (card-faults), `8b493c251`, `a4e3ecdf2` and `d9212cd24` are the same: minority words only.
+
+| Commit | Date | Plan | Units | Bytes | keep | command | template | route | shared rule | always | standard | duplicate | remove | Not keep bytes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4f565a778 | 2026-12-03 | direct work | 1 | 181 | 1 |  |  |  |  |  |  |  |  | 0 |
+| add9dd0fe | 2026-12-03 | direct work | 18 | 741 | 17 |  |  |  |  |  |  |  | 1 | 72 |
+| d4a09dd62 | 2026-12-03 | direct work | 1 | 73 | 1 |  |  |  |  |  |  |  |  | 0 |
+| 6644bf1f7 | 2026-12-04 | direct work | 29 | 2773 | 20 | 3 | 2 |  | 1 |  |  | 3 |  | 1352 |
+| 04922241a | 2026-12-05 | direct work | 3 | 96 | 1 |  |  |  |  |  |  | 2 |  | 57 |
+| 2213544e5 | 2026-12-05 | direct work | 2 | 66 | 2 |  |  |  |  |  |  |  |  | 0 |
+| 2c830bdaf | 2026-12-05 | direct work | 1 | 260 | 1 |  |  |  |  |  |  |  |  | 0 |
+| 5b2751915 | 2026-12-05 | observed-proofs-and-cheap-corrections | 6 | 478 | 4 |  |  |  |  |  |  | 2 |  | 293 |
+| 69c66ec55 | 2026-12-05 | direct work | 1 | 64 | 1 |  |  |  |  |  |  |  |  | 0 |
+| 892231f65 | 2026-12-05 | direct work | 1 | 206 | 1 |  |  |  |  |  |  |  |  | 0 |
+| 984b0a409 | 2026-12-05 | direct work | 1 | 68 | 1 |  |  |  |  |  |  |  |  | 0 |
+| b060faa02 | 2026-12-05 | owner-facing-approvals | 5 | 297 | 4 |  |  |  |  |  |  | 1 |  | 33 |
+| d506a9696 | 2026-12-05 | direct work | 4 | 319 | 4 |  |  |  |  |  |  |  |  | 0 |
+| b0c656fe6 | 2026-12-06 | direct work | 2 | 183 |  | 2 |  |  |  |  |  |  |  | 183 |
+| db8b3708b | 2026-12-06 | projects-stay-current | 2 | 213 |  |  |  |  |  |  |  | 1 | 1 | 213 |
+| 03ed9f645 | 2026-12-07 | risky-effects-and-hold | 2 | 134 | 2 |  |  |  |  |  |  |  |  | 0 |
+| 5ef7a883d | 2026-12-07 | profiles | 9 | 2442 |  | 4 | 1 |  |  |  |  | 4 |  | 2442 |
+| 753ef4f90 | 2026-12-07 | risky-effects-and-hold | 5 | 1057 | 2 |  | 1 |  |  |  |  | 2 |  | 634 |
+| e352bf37c | 2026-12-07 | levels | 16 | 1358 | 11 | 2 |  | 1 |  |  |  | 2 |  | 597 |
+| f7c62d3fe | 2026-12-07 | levels | 7 | 460 | 6 | 1 |  |  |  |  |  |  |  | 189 |
+| 97855b5a1 | 2026-12-08 | one-place-and-owner | 9 | 1580 | 1 | 5 |  |  |  |  |  | 3 |  | 1433 |
+| a56ad8a2d | 2026-12-08 | session-orchestration | 1 | 304 |  |  |  |  |  |  |  | 1 |  | 304 |
+| a9b86cf6e | 2026-12-08 | session-orchestration | 10 | 2329 |  | 4 |  |  | 1 |  |  | 5 |  | 2329 |
+| f0e1ee0c1 | 2026-12-08 | simple-work-approved-by-its-item | 106 | 12721 | 37 | 24 | 5 | 5 |  |  |  | 34 | 1 | 9237 |
+| 7600324ec | 2026-12-09 | simple-work-approved-by-its-item | 12 | 1774 | 6 | 2 |  | 1 |  |  |  | 3 |  | 696 |
+| 7e128f99a | 2026-12-09 | simple-work-approved-by-its-item | 6 | 877 | 2 | 2 |  |  |  |  |  | 1 | 1 | 577 |
+
+By plan (observed, summed from the table):
+
+| Plan | Commits | Units | Bytes | Not keep bytes | Its "What changes where" covered this text? | Plan review on placement or growth | Delivery review on placement or growth |
+|---|---|---|---|---|---|---|---|
+| simple-work-approved-by-its-item | f0e1ee0c1, 7600324ec, 7e128f99a | 124 | 15,372 | 10,510 | Part level only: rows "A plan of simple work outside its item: the planning card" and "The words: cards, rules ... say four ways". No row per sentence and no place by the test | no (entry 2's finding 11 is about which profile writes the wording, not where it goes) | no (entries 22 and 24; 24 notes only that the fixed line is tested as text) |
+| profiles | 5ef7a883d (d9212cd24 minority) | 9 | 2,442 | 2,442 | no: the table is the settings YAML; no card row | no | yes, entry 19: the Notes "The session's profile" are "as planned", and "the stop is prose ... held by the command". It accepted prose that the command already holds |
+| session-orchestration | a9b86cf6e, a56ad8a2d | 11 | 2,633 | 2,633 | no: no card row | no | yes, entry 25: "Putting the list in the Notes rather than in the step is sound", and it compared the four copies as "identical" without objecting. The planner filed follow-up the-text-a-worker-that-is-out-is-the-sam-20261208 afterwards |
+| one-place-and-owner | 97855b5a1 | 9 | 1,580 | 1,433 | in part: row "Reading: planning card, research rule" covers units 45-47; the withdraw and folder text (units 168, 170, 232) has no row | no | no |
+| levels | e352bf37c, f7c62d3fe | 23 | 1,818 | 786 | Part level: rows "The first look: action.mjs, planning.md" and "Research: research.md, planning.md" | no | no |
+| risky-effects-and-hold | 753ef4f90, 03ed9f645 | 7 | 1,191 | 634 | no card row (plan, ask, task, hold, evidence, always rule) | no | no |
+| observed-proofs-and-cheap-corrections | 5b2751915 | 6 | 478 | 293 | a "Shown to the owner: what changes where" list, no card placement | yes, entry 4, finding 4: it asked that the card's Notes copy of the findings rule's sentence be kept (unit 243). That asked for a duplicate | yes, entry 10: noted the sentence lives in the card's Notes, the findings rule and the independent-review rule, and did not object |
+| owner-facing-approvals | b060faa02 | 5 | 297 | 33 | no table (task "Do" lines) | yes, entry 6: placement.md asks the wording to be drafted in the plan, and it was not | no |
+| projects-stay-current | db8b3708b | 2 | 213 | 213 | yes at part level: row "Planning in the kit: planning card ... offered follow-ups ... put to the owner at the intent stop" | no | no |
+
+Direct work, on commit messages only (observed):
+- 2026-12-03 `add9dd0fe`, `4f565a778`, `d4a09dd62`: the action schema, mostly fields and routes, 17 of 20 keep.
+- 2026-12-04 `6644bf1f7`, "planning that begins with the intent", from `govkit/docs/front-half-proposal.md` (owner direction, 2026-12-04): 29 units, 2,773 B, 1,352 B not keep.
+- 2026-12-05 and 06: `892231f65` (owner's words "can we maybe do a few direct actions"), `04922241a`, `2c830bdaf`, `984b0a409`, `2213544e5`, `69c66ec55`, `d506a9696`, `b0c656fe6` ("ten small improvements from three real logs"): small amounts each.
+
+None of the 2026-12-03 to 06 direct work cites a placement table.
+
+Observed overall: none of the nine plans had the per-sentence placement table that `govkit/docs/placement.md` ("A change that edits the kit") asks for. Their "What changes where" tables are owner-facing outlines, one row per part. Three reviews spoke about placement, and each time they accepted or asked for text in the card that a command or a rule already held (profiles delivery review 19, session-orchestration delivery review 25, observed-proofs plan review entry 4). No review raised the card's growth. The research report's point 5 shows +11,700 B in one plan.
+
+### C. Totals for `govkit/cards/planning.md`
+
+| Verdict | Units | Bytes |
+|---|---|---|
+| keep | 125 | 10,413 |
+| command | 49 | 8,432 |
+| template | 9 | 1,613 |
+| route | 7 | 636 |
+| shared rule | 2 | 413 |
+| always | 0 | 0 |
+| standard | 0 | 0 |
+| duplicate | 64 | 9,049 |
+| remove | 4 | 498 |
+| all | 260 | 31,054 |
+
+What makes up the duplicates (observed from the Home column):
+- rule `ratings` and the always rules (rules 1, 4, 5, 6) hold about half;
+- rule `findings`, rule `research` and rule `follow-ups` hold most of the rest;
+- about 15 units repeat another unit of this same card: "show the text unchanged" three times, the "Actions:" line three times, "talk it through", "one thing at a time".
+
+**What would remain if every verdict but keep were carried out (computed):**
+- **Unit text:** the 125 keep units (10,413 B) plus the header of the 6 steps whose first sentence leaves (number, type, label and about 30 B of words: 348 B) = **10,761 B, 35% of the unit bytes**.
+- **File size:** in file bytes, with indentation and line breaks, that is about 11.3 KB against today's 32.7 KB (inferred, scaled at 32,713 / 31,054).
+- **Moves out of the card:** the two shared-rule units (413 B) and the Notes block "A worker that is out" (unit 244 and the bullets, which also sit in three other cards). Counted as one copy, they add about 0.4 to 2.3 KB to the kit once. Today they cost 9.1 KB across four cards (research entry 1, point 6).
+- **Within the keep total:** 3,432 B are schema lines (fields, Records, Routes, title, Context, Profile). That leaves about 7 KB of judgment prose.
+- **Notes:** the keep units 221, 222, 224, 225 and 226 (338 B) would move from the Notes into the step `scope` or `shape-items`. That is no change in bytes. Every other Notes unit leaves.
+
+### D. The five commits that added the most surviving text that is not keep
+
+1. **`f0e1ee0c1`, simple-work-approved-by-its-item, 2026-12-08: 9,237 B not keep (106 units).**
+   - What happened: task 6 wrote the four ways into the card's Purpose, its steps and its Notes.
+   - What went wrong: the rule `ratings` (same plan) and the always rule 4 already hold the four ways, the ask contents and the in-place test, and the commands (`level`, `intentShown`, `done in place`, `withdrawn`) describe their own effects.
+   - The plan's table was part level and no review checked placement. Observed: 34 duplicates and 24 command units.
+2. **`5ef7a883d`, profiles, 2026-12-07: 2,442 B, none keep.**
+   - What happened: the Notes "The session's profile" restate rule `ratings` "Who runs on what" and describe `govkit level`, `govkit models` and the check's refusal.
+   - What went wrong: the delivery review read it "as planned" and called the prose stop "held by the command" without asking for the prose to go. Two open follow-ups say the offer it describes adds noise to the ask.
+3. **`a9b86cf6e`, session-orchestration, 2026-12-08: 2,329 B, none keep.**
+   - What happened: the "A worker that is out" bullets were written identically into four cards. The plan's live runs (LR) show the behaviour works, so the problem is placement, not evidence.
+   - What went wrong: two bullets restate always rule 6, four describe `hand` and `next` output, and one is a judgment four cards share (shared rule).
+   - Observed: the delivery review approved the Notes placement. The duplication went in as a follow-up instead.
+4. **`97855b5a1`, one-place-and-owner, 2026-12-08: 1,433 B not keep.**
+   - What happened: it described the effects of `govkit open` and of the `withdrawn` route (folder remade, workspace left) and the profile binding.
+   - What went wrong: all of that is command output. The plan's table had a card row only for the reading limit.
+5. **`6644bf1f7`, direct work, 2026-12-04: 1,352 B not keep.**
+   - What happened: the original intent steps were copied from the front-half proposal.
+   - What went wrong: three pieces have other homes:
+     - the read-context list of inputs: the command prints them, as the 2026-12-05 cards-and-records audit already said;
+     - the overlap ways: a template;
+     - "a report that stopped at its budget": the research rule.
+   - It was written before the placement guide's evidence principle was applied. Inferred: the guide existed (`4f565a778`, 2026-12-03), but no plan process existed yet.
+
+**Observed against inferred, and the limits.**
+- Observed: the attribution, bytes, plans, tables and review quotes.
+- Judgment: verdicts, homes and principles broken.
+- Confidence: high for "command" verdicts that name read code; medium for "duplicate" verdicts, which were matched by reading the rule texts, not by a word diff; lower for the keep/remove line on short judgment sentences (units 39, 96, 106, 139, 144, 181, which are flagged P6 with no evidence).
+- Evidence was searched in the sources listed above. Session logs outside the repository were not read, so "none found" means none in the repository.
+
+## Repository surfaces
+
+- `govkit/cards/planning.md`: the file audited (533 lines). exists
+- `govkit/docs/placement.md`: the test (rows 0-8, "What each place holds", "A change that edits the kit"). No audited plan met its per-sentence table. exists but not used
+- `govkit/rules/ratings.md`: holds the four ways, the first look, raising and lowering, and "Who runs on what". It is the home of most duplicate units. exists
+- `govkit/rules/findings.md`, `govkit/rules/research.md`, `govkit/rules/follow-ups.md`, `AGENTS.md` static block (always rules 1, 4, 5, 6): the homes of the other duplicates. exists
+- `govkit/bin/lib/level.mjs` (lines 98, 112, 152, 183-211): `govkit level`. It prints the line to tell the owner, the research line, "start planning again", the planner start and the in-place refusals. exists
+- `govkit/bin/lib/action.mjs:475`: the start's "First look" instruction, the same as unit 14. `action.mjs:798`: `withdrawnEntry`. exists
+- `govkit/bin/lib/hand.mjs:468`: the hand-over's `waiting:` and `Then: govkit hand wait` lines. exists
+- `govkit/bin/lib/plan.mjs:862-953`: `planShown`, `reviewedShown`, `intentShown` and `askShown` compose the asks that units 87, 88, 166 and 196 describe. exists
+- `govkit/bin/lib/complete.mjs:496-541`, `deliver.mjs:312-330`: done in place and its file checks. exists
+- `plans/*/plan.md`, `plans/*/ledger.md`: the nine plans that wrote this text, their tables and reviews (table B). exists
+- `govkit/audit/four-ways-trial.md`: evidence for units 17, 92-95, 110-112, 128, 145-146 and 254. exists
+- `govkit/audit/profiles-live-trial.md`: evidence for units 255-258 and 260. exists
+- `plans/session-orchestration/ledger.md` entries 17, 22, 23 and 25: the live runs, the "hand wait" finding behind unit 244, and the review that approved the Notes placement. exists
+- `govkit/audit/cards-and-records-audit-20261205.md`: placed the 2026-12-05 planning card step by step. It already said "read-context" is command and the overlap ways are template; those survive. exists
+- `govkit/docs/front-half-proposal.md`: the source of the 6644bf1f7 text, including the Notes "How the conversation is held". exists
+- `capabilities/planning.md`, `capabilities/owner-approvals.md`, `capabilities/proportion.md`: the requirements cited as "req:". exists
+- Follow-ups: the-text-a-worker-that-is-out-is-the-sam-20261208, the-agents-first-reply-to-the-request-is-20261207, govkit-level-could-say-when-a-first-look-20261207, the-planning-card-does-not-say-which-id-20261207, keep-the-offer-of-a-cheaper-model-out-of-20261209, the-offer-of-a-cheaper-planner-is-put-as-20261208, at-meaning-the-planning-card-s-route-lis-20261208. exists
+- The research report for this change, question 1 (`.govkit/drafts/plan-kit-text-principles/research.report.md`, points 5-7): built on, not redone. exists
+
+## External sources
+
+none needed: the repository answers the question.
+
+## What this changes
+
+- A trim of the planning card to about a third of its size is supported unit by unit: about 10.8 KB of unit text kept against 31 KB today. Most of what leaves is already said by a rule or printed by a command. So the trim needs little new code, but it touches the asks (step text) and the Notes.
+- Two "command" verdicts need code first, since a command that is not built does not count (placement.md):
+  - unit 123/145: the check's own line should say it cannot judge whether a plan stays inside its item, and `level` should say to start planning again on any change of way;
+  - unit 257: the stop names the host's tool and model id.
+  Until then they stay as text, listed in `needs.md`.
+- Nine template verdicts move judgments into the plan template (the comparison with the item, the Actions line, the brief for handing on) and the approval template. That makes the templates grow; it is not a net removal.
+- The review process did not catch placement. A placement or size check that rests only on reviewers would have the same record as these nine plans. This is evidence for the guard the change is about.
+- Units with a trial or live-run behind them (in-place route choice, "do not widen", the comparison with the item, the worker-out behaviour) keep their content. What may change is only where they live.
+
+## Not checked
+
+- Session logs outside the repository: "none found" means none in the repository.
+- The three real logs `b0c656fe6` cites were not located.
+- The levels counted runs (levels ledger task 16) were not read for unit-level evidence.
+- Unit 114's claim that the refusal names the repair was inferred, not run. No command or test was run.
+- Duplicates were matched by reading, not by a word diff. A few "duplicate" homes are partial overlaps, which the Home column says.
+- Byte totals are unit bytes. The file-byte figure for what remains is scaled, not measured.
+- The schema fields were kept as structural without judging whether each field (for example `Mutates`, `Passes`) earns its place.
+
+## Supersedes
+
+none
+
+---
+
+entry: 106
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: The five other cards (477 lines, 27,380 B) split into 266 units (25,864 unit bytes). 164 units (10,234 B) are keep, and 5,655 B of those are schema lines. The rest: 44 command (7,932 B), 42 duplicate (5,264 B), 8 remove (1,188 B), 3 shared rule, 2 standard, 2 template, 1 route. About 10.4 KB of unit text would remain (40%), plus one 0.6 KB copy of the "worker that is out" text in a shared rule. Plan session-orchestration's two commits wrote 7,898 B of it, none keep; the same 2,227 B block sits in plan review, execute and delivery review.
+concerns: kit-text-principles
+answers: 5
+outcome: answered
+
+## Answer
+
+**Method (observed).** The files are `govkit/cards/plan-review.md`, `execute.md`, `delivery-review.md`, `completion.md` and `worker.md` at main f6d63824d (114 + 111 + 108 + 100 + 44 = 477 lines, 27,380 B). They were split the same way as research entry 4 (question 4), by scripts outside the repository (`/tmp/aud5/units.py`, `/tmp/aud5/gen.py`):
+- each sentence of prose in Purpose, step text, Ask text and Notes;
+- each Notes bullet;
+- each step field line (When, Ask, Of, Against, Ref, Produces and the like);
+- each Records line;
+- each route block (the route with its Kind and Decided-by lines).
+
+Bytes are each unit's words joined by single spaces. Units total 25,864 B against the files' 27,380 B.
+
+**Attribution (observed).** Each unit is credited by `git blame -w -M -C --line-porcelain main`, which follows the move at e738f5806, to the commit that added most of its words. A second pass searched each card's history, oldest first, for the earliest commit holding the unit's text word for word. Where that commit is older than the one blame names (blame credits a rewrap or a move), the older commit is given and marked † in the Commit column. 47 units carry †. For short field lines ("Against: `plan` › meaning") the word-for-word match may find an older copy of the same line elsewhere in the card; the attribution is then best effort.
+
+**Plans and reasons (observed).** The plan comes from the commit's `Govkit-Target` trailer, else "direct work". The reason was read in `plans/<plan>/plan.md` ("What changes where" and tasks) and `plans/<plan>/ledger.md`, and for direct work in the commit message.
+
+**Evidence searched.** I searched these sources:
+- the follow-ups on the records branch;
+- the four-ways trial (`govkit/audit/four-ways-trial.md`, "T1");
+- the session-orchestration live runs ("LR", ledger entries 17, 22 and 23);
+- the profiles live trial ("PT", `govkit/audit/profiles-live-trial.md`);
+- `govkit/audit/rules-review.md` ("rules-review");
+- the cards-and-records audit of 2026-12-05 ("CRA").
+
+"none found" means none in the repository. The plan that added a unit is not counted as evidence. A "command" verdict names the code that does it, read in the source (hand.mjs, action.mjs, complete.mjs). Verdicts, homes and principles broken are my judgment by the test in `govkit/docs/placement.md`.
+
+**Builds on research entries 1 and 4.** Entry 1, point 6 found the "A worker that is out" block copied into four cards. Here it is the same 2,227 B in plan review (units 70-77), execute (39-46) and delivery review (61-68), and it gets the verdicts entry 4 gave it in the planning card (its units 244-251). The planning copy has two more lines on the session's profile.
+
+"structural" marks schema lines the kit parses (fields, Records, Routes, title, Context, Profile, Isolation). Row 0 of the test keeps them as the card's form; this audit does not judge whether each field earns its place.
+
+### A. The five cards, unit by unit
+
+Every unit has a row; none was sampled.
+
+### A1. `govkit/cards/plan-review.md` (77 units, 6,798 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## plan-review · Review the plan | 1 | 33 | add9dd0fe | direct work | keep |  | structural: card title (obs) | - |
+| 2 | Check the whole plan before anything is built: … | 4-6 | 194 | 2213544e5 | direct work | keep |  | the card's purpose (row 0); no evidence beyond it found | - |
+| 3 | The review is the same whether the owner … | 6-7 | 84 | feb94b478 | simple-work-approved-by-its-item | duplicate | unit 11 ("judge each by the same criteria") | none found | P3,P7 |
+| 4 | same | 10 | 4 | add9dd0fe | direct work | keep |  | structural: Context field (obs) | - |
+| 5 | planner | 13 | 7 | add9dd0fe | direct work | keep |  | structural: Profile field (obs) | - |
+| 6 | by independent-review | 16 | 21 | ec3a675c0 | direct work | keep |  | structural: Isolation field (obs) | - |
+| 7 | 1. observe `read-plan` · Read the inputs the … | 19 | 62 | 2c830bdaf† | direct work | keep |  | step head | - |
+| 8 | The reviewer is told whether the owner has … | 19 | 65 | feb94b478 | simple-work-approved-by-its-item | command | `hand` writes the packet's "Approval" heading, "Not yet approved" (hand.mjs:229-230) | none found | P1 |
+| 9 | A plan with no design choice is reviewed … | 19 | 181 | feb94b478 | simple-work-approved-by-its-item | command | hand.mjs:229-230 (packet "Approval: Not yet approved"); `execute` start refuses an unapproved plan (action.mjs `planUnapproved`); rule ratings, always rule 4 (the way) | none found | P1,P4 |
+| 10 | For an approved plan the command says whether … | 19 | 90 | feb94b478 | simple-work-approved-by-its-item | command | the packet's unchanged-meaning reasons (hand.mjs:254 `unchangedReasons`); `meaning-unchanged` written by the command (plan-ledger template) | none found | P1 |
+| 11 | Do every step that is due either way, … | 19 | 74 | feb94b478 | simple-work-approved-by-its-item | command | `record new`/start makes one section per due step with its criteria (2c830bdaf, action.mjs `autoStart`) | none found | P1,P2 |
+| 12 | - Ref: rules `findings` | 20 | 23 | dff157d43 | direct work | keep |  | structural: Ref field (obs) | - |
+| 13 | - Produces: `plan-ledger` › plan-review | 21 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 14 | - Blocked if: an input is missing, or … | 22 | 194 | feb94b478 | simple-work-approved-by-its-item | keep |  | structural Blocked-if field; the reason clause answers observed-proofs-and-cheap-corrections plan review entry 5 findings 1-2 (obs) | - |
+| 15 | 2. review `check-tasks` · Check the tasks against … | 23 | 122 | e352bf37c | levels | keep |  | four-ways trial: a plan going outside its item (T1 4b, obs) shows Parts affected matters; step head | - |
+| 16 | - Ask: do the tasks carry the whole … | 24 | 60 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 17 | - Of: `read-plan` | 25 | 17 | ec3a675c0 | direct work | keep |  | structural: Of field (obs) | - |
+| 18 | - Against: `plan` › meaning; `plan` › tasks | 26 | 47 | add9dd0fe | direct work | keep |  | structural: Against field (obs) | - |
+| 19 | - Produces: `plan-ledger` › plan-review | 27 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 20 | 3. review `check-documents` · Check the Tests and … | 28 | 74 | 2c830bdaf | direct work | keep |  | none found for the step itself; the testing and documentation standards are fetched by it | P6 |
+| 21 | - Ask: are the Tests and Documentation sections … | 29 | 53 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 22 | - Of: `read-plan` | 30 | 17 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 23 | - Against: `plan` › meaning; `plan` › tasks | 31 | 47 | add9dd0fe | direct work | keep |  | structural: Against field (obs) | - |
+| 24 | - Produces: `plan-ledger` › plan-review | 32 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 25 | 4. review `review-risks` · Review the risks and … | 33 | 61 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 26 | - Ask: are the stated risks true, and … | 34 | 55 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 27 | - Of: `read-plan` | 35 | 17 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 28 | - Against: `research` › report; `research` › note; … | 36 | 73 | d506a9696 | direct work | keep |  | structural: Against field (obs) | - |
+| 29 | - Ref: rules `research` | 37 | 23 | add9dd0fe | direct work | keep |  | structural: Ref field (obs) | - |
+| 30 | - Produces: `plan-ledger` › plan-review | 38 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 31 | 5. review `review-meaning` · Review the meaning against … | 39 | 80 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 32 | - Ask: can the tasks deliver the meaning … | 40 | 63 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 33 | - Of: `read-plan` | 41 | 17 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 34 | - Against: `capability` › purpose; `items` › item; … | 42 | 91 | 77b06b34c | direct work | keep |  | structural: Against field (obs) | - |
+| 35 | - Ref: rules `capabilities` | 43 | 27 | 2213544e5 | direct work | keep |  | structural: Ref field (obs) | - |
+| 36 | - Produces: `plan-ledger` › plan-review | 44 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 37 | 6. review `challenge-research` · Challenge the research. | 45 | 57 | 2c830bdaf | direct work | keep |  | rule research is fetched here; none found for the step | P6 |
+| 38 | - When: open | 46 | 12 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 39 | - Ask: is the research enough to judge … | 47 | 51 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 40 | - Of: `read-plan` | 48 | 17 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 41 | - Against: `research` › question; `research` › report; … | 49 | 98 | d506a9696 | direct work | keep |  | structural: Against field (obs) | - |
+| 42 | - Ref: rules `research` | 50 | 23 | ec3a675c0 | direct work | keep |  | structural: Ref field (obs) | - |
+| 43 | - Produces: `plan-ledger` › plan-review | 51 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 44 | 7. review `challenge-alternatives` · Challenge the alternatives. | 52 | 65 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 45 | - When: open | 53 | 12 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 46 | - Ask: is there a better way the … | 54 | 50 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 47 | - Of: `read-plan` | 55 | 17 | 2ed1e48c6 | direct work | keep |  | structural: Of field (obs) | - |
+| 48 | - Against: `plan` › meaning | 56 | 29 | add9dd0fe† | direct work | keep |  | structural: Against field (obs) | - |
+| 49 | - Produces: `plan-ledger` › plan-review | 57 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 50 | 8. review `level-right` · Confirm the three ratings … | 58 | 124 | e352bf37c | levels | keep |  | T1 m6-r0 lowered all three ratings (obs, via research entry 4) | - |
+| 51 | A rating that is too low is a … | 58 | 38 | e352bf37c | levels | duplicate | rule ratings ("too low raises a finding", ratings.md:44) | none found | P4 |
+| 52 | For a plan with a Review line, confirm … | 58 | 49 | e352bf37c | levels | remove | a Review line exists only in merged plans of 2026-12-03 to 06 (plans/*/plan.md); rated plans have no level to confirm | none found | P3,P7 |
+| 53 | - Ask: is the plan's level right | 59 | 32 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 54 | - Of: `read-plan` | 60 | 17 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 55 | - Against: `plan` › meaning | 61 | 29 | add9dd0fe | direct work | keep |  | structural: Against field (obs) | - |
+| 56 | - Ref: rules `ratings` | 62 | 22 | e352bf37c | levels | keep |  | structural: Ref field (obs) | - |
+| 57 | - Produces: `plan-ledger` › plan-review | 63 | 41 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 58 | - `plan-ledger` › plan-review — `read-plan`, `check-tasks`, `check-documents`, … | 66 | 178 | 77b06b34c | direct work | keep |  | structural: Records line (obs) | - |
+| 59 | - **passed** → execute - Kind: next - … | 69-72 | 67 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 60 | - **findings** → planning - Kind: next - … | 73-76 | 70 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 61 | Run `govkit record new <plan> plan-review`. | 79 | 43 | e352bf37c† | levels | command | the start creates the record drafts (984b0a409, action.mjs `autoStart`) | none found | P1 |
+| 62 | It makes one section for each question that … | 79 | 124 | e352bf37c† | levels | command | the record's sections and `hand` packet "Answer every section ... govkit record submit" (hand.mjs:399) | none found | P1 |
+| 63 | The first review of a plan is made … | 79 | 138 | a9b86cf6e† | session-orchestration | command | Isolation field + `startReviewer` (action.mjs) + packet inputs and ratings (hand.mjs:229-236) | none found | P1 |
+| 64 | The route that recorded the plan (`plan written`) … | 79 | 228 | a9b86cf6e† | session-orchestration | command | the `plan written` route starts the reviewer and prints the fallback (action.mjs:767) | LR (session-orchestration live runs) show the route start works (obs) | P1 |
+| 65 | When the review is back, judge it by … | 79 | 78 | a9b86cf6e† | session-orchestration | duplicate | always rule 6 ("Judge each return when it comes in, by its entry") | none found | P4,P5 |
+| 66 | For a plan the owner has not approved … | 79 | 188 | feb94b478 | simple-work-approved-by-its-item | command | route target set by action.mjs (`planUnapproved` → planning); rule findings ("the one ask on the reviewed plan follows") | none found | P1,P4 |
+| 67 | A plan with a Review line is reviewed … | 79 | 133 | e352bf37c† | levels | remove | Review-line plans only (see unit 52); `hand` prints the review level (hand.mjs:236) | none found | P3,P7 |
+| 68 | Notes alone allow `passed`. | 79 | 27 | 2c830bdaf† | direct work | duplicate | rule findings ("A review with notes and no open line takes the route passed") | none found | P4 |
+| 69 | When the owner asks for an independent review … | 79 | 251 | 2c830bdaf† | direct work | remove | a rare case before any plan; no rule `independent-review` exists in govkit/rules | none found | P3,P6,P7 |
+| 70 | A worker that is out: after a hand-over, … | 81-85 | 304 | a56ad8a2d | session-orchestration | duplicate | one shared rule for the four cards (FU the-text-a-worker-that-is-out-is-the-sam-20261208); always rule 6 | LR round 1: planner ran `hand wait` (session-orchestration ledger entries 17, 22; obs) | P4 |
+| 71 | - Tell the owner the worker's name and … | 86-87 | 126 | a9b86cf6e | session-orchestration | command | `hand` prints the name and the expected time and "end this turn now" (hand.mjs:463) | LR (obs) | P1,P3,P4 |
+| 72 | - When the host tells you that the … | 88-93 | 423 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("When the host tells this session that a worker has ended ... run `govkit next <name>`") | LR 10 of 10 (obs) | P4,P5 |
+| 73 | - When the notice comes while a turn … | 94-95 | 108 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("A turn that is running finishes what it was doing first") | LR long-turn case 3 of 3 (obs) | P4 |
+| 74 | - A worker that stopped for a permission, … | 96-98 | 188 | a9b86cf6e | session-orchestration | command | `govkit next` / the timed check finds it | LR lost-notice case (obs) | P1,P4 |
+| 75 | - A worker still running at a check … | 99-108 | 655 | a9b86cf6e | session-orchestration | command | the check prints minutes, last lines and the two commands | LR hang case (obs) | P1,P4 |
+| 76 | - When a question to the owner is … | 109-112 | 284 | a9b86cf6e | session-orchestration | shared rule | one rule for the four cards (judgment) | session-orchestration plan review entry 2 finding 8; LR open-question case 3 of 3 (obs) | P4 |
+| 77 | - On a host that cannot wake a … | 113-114 | 139 | a9b86cf6e | session-orchestration | command | the hand-over prints `waiting:` and `Then: govkit hand wait` (hand.mjs:468) | none found | P1,P4 |
+
+### A2. `govkit/cards/execute.md` (46 units, 5,731 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## execute · Deliver the tasks | 1 | 31 | add9dd0fe | direct work | keep |  | structural: card title (obs) | - |
+| 2 | Deliver the plan's tasks, each with its proof … | 4 | 55 | add9dd0fe | direct work | keep |  | the card's purpose (row 0) | - |
+| 3 | same | 7 | 4 | 7e630ff63 | direct work | keep |  | structural: Context field (obs) | - |
+| 4 | executor | 10 | 8 | add9dd0fe | direct work | keep |  | structural: Profile field (obs) | - |
+| 5 | 1. observe `read-tasks` · Read the plan's Tasks … | 13-14 | 106 | add9dd0fe | direct work | keep |  | step head; none found beyond it | - |
+| 6 | The build starts only after the owner's yes … | 14-16 | 148 | feb94b478 | simple-work-approved-by-its-item | command | the start of execute refuses without the yes (action.mjs `noPlanApproval`); always rule 4 | none found | P1,P4 |
+| 7 | A plan with no design choice is reviewed … | 16-19 | 234 | feb94b478 | simple-work-approved-by-its-item | command | action.mjs `planUnapproved` refuses execute after a passed review of an unapproved plan | none found | P1 |
+| 8 | On re-entry by `delivery corrected`, correct only what … | 19-21 | 90 | 5b2751915† | observed-proofs-and-cheap-corrections | keep |  | FU delivery-review-findings-that-need-only-20261205 (cheap corrections, obs) | - |
+| 9 | A returned action not approved (a worker stopped … | 22 | 166 | 753ef4f90† | risky-effects-and-hold | duplicate | always rule 1 ("An action on the list that is not approved stops the work"); rule findings (open line goes to planning) | FU a-line-of-a-card-s-step-that-starts-with-20261208 shows the line was not printed for days; no failure recorded from its absence (obs) | P4,P5,P6 |
+| 10 | The executor never approves it. | 22 | 31 | 753ef4f90† | risky-effects-and-hold | duplicate | always rule 1 ("Only the owner decides") | none found | P4 |
+| 11 | - Blocked if: a task cannot be done … | 23 | 46 | add9dd0fe | direct work | keep |  | structural: Blocked if field (obs) | - |
+| 12 | 2. delegate `hand-tasks` · Use the fewest workers. | 24 | 51 | 5ef7a883d | profiles | keep |  | rules-review.md: 203 of 827 executor sessions delivered nothing; FU execute-hands-all-of-a-change-s-tasks-to-20261205 (obs) | - |
+| 13 | Hand the tasks by the profile each calls … | 24-26 | 101 | 5ef7a883d | profiles | command | `hand --unit tasks` reads each task's Profile line (PT: "the task's Profile line reaches the worker's model", obs); rule ratings "Who runs on what" | PT (obs) | P1,P4 |
+| 14 | By default hand all the tasks of one … | 26-30 | 282 | 5ef7a883d | profiles | keep |  | FU execute-hands-all-of-a-change-s-tasks-to-20261205 (obs); its clause on the refusal is command (`hand` refuses mixed profiles) | P1 (clause) |
+| 15 | It does not wait for the worker: tell … | 30-32 | 148 | a9b86cf6e | session-orchestration | command | hand.mjs:463 prints "tell the owner its name and the expected time ... end this turn now"; also the Notes block (unit 40) | LR (obs) | P1,P4 |
+| 16 | The evidence comes back by itself: Notes, "A … | 32-36 | 252 | a9b86cf6e | session-orchestration | remove | a pointer to this card's own Notes (unit 39) | none found | P3,P7 |
+| 17 | Hand the next group when the last one … | 36 | 46 | a9b86cf6e | session-orchestration | command | `hand` refuses a second worker while one is out (`worker-out`, hand.mjs:362-366) | none found | P1 |
+| 18 | Split them further only for tasks that can … | 36-38 | 128 | 5ef7a883d | profiles | remove | contradicted: tasks cannot run at the same time, one worker is out at a time (hand.mjs:362-366, obs) | none found | P6,P7 |
+| 19 | A task whose Where line says why it … | 38-39 | 76 | 2213544e5† | direct work | keep |  | rules-review.md "keep six lines": 394 direct calls (obs, inferred to bear on this line) | - |
+| 20 | A worker never changes a planned test or … | 39 | 69 | 0f10f76d7† | owner-facing-approvals | duplicate | unit 37; standard testing; worker unit 16 | none found | P4 |
+| 21 | The planning session decides the correction. | 40 | 44 | 04922241a | direct work | duplicate | rule findings ("The planner settles every other finding") | none found | P4 |
+| 22 | On re-entry by `delivery corrected`, the planner makes … | 40-43 | 190 | 04922241a | direct work | keep |  | FU delivery-review-findings-that-need-only-20261205 (obs) | - |
+| 23 | - Invokes: worker | 44 | 17 | add9dd0fe | direct work | keep |  | structural: Invokes field (obs) | - |
+| 24 | - Passes: the task or tasks, each with … | 45 | 104 | add9dd0fe | direct work | keep |  | structural: Passes field (obs) | - |
+| 25 | - Expects: `plan-ledger` › evidence | 46 | 37 | add9dd0fe† | direct work | keep |  | structural: Expects field (obs) | - |
+| 26 | - Then: `assess-returns` | 47 | 24 | add9dd0fe | direct work | keep |  | structural: Then field (obs) | - |
+| 27 | - Produces: `plan-ledger` › evidence | 48 | 38 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 28 | 3. judge `assess-returns` · For each returned entry: … | 49-51 | 171 | 5b2751915 | observed-proofs-and-cheap-corrections | duplicate | always rule 6 ("was the proof observed, and does the result match what was asked?"); step head stays | rules-review.md 203 of 827 sessions delivered nothing (obs: the problem, not this place) | P4,P5 |
+| 29 | Correct inside the task; return everything else as … | 51-52 | 76 | add9dd0fe† | direct work | duplicate | rule findings ("A worker corrects only what is inside its own unit ... returns everything else"); worker units 10-11 | none found | P4 |
+| 30 | After the last task has returned and is … | 52-54 | 105 | ec3667981 | direct work | route | Routes list (`delivered` → delivery-review); `govkit next` names it | none found | P3 |
+| 31 | - Ref: rules `findings`, `follow-ups` | 55 | 37 | add9dd0fe | direct work | keep |  | structural: Ref field (obs) | - |
+| 32 | - Produces: `plan-ledger` › evidence | 56 | 38 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 33 | - `plan-ledger` › evidence — `hand-tasks`, `assess-returns` | 59 | 63 | add9dd0fe | direct work | keep |  | structural: Records line (obs) | - |
+| 34 | - **delivered** → delivery-review - Kind: next - … | 62-65 | 81 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 35 | - **findings** → planning - Kind: next - … | 66-69 | 73 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 36 | The planner may run this action here or … | 72-74 | 168 | add9dd0fe | direct work | remove | Context is `same` (owner, 7e630ff63) and step `hand-tasks` is how work leaves; `hand` has no whole-execute unit (inferred from hand.mjs units) | none found | P6,P7 |
+| 37 | A failed proof is retried only with a … | 74-75 | 110 | 9d506e20c† | direct work | standard | standard testing ("Who runs what"); the worker, not the executor, runs proofs | FU plan-model-selection-ran-the-project-s-f-20261206 (blind reruns, obs) | P4 |
+| 38 | A costly or external run gets at most … | 75-76 | 56 | 4f565a778 | direct work | standard | standard testing | none found | P4,P6 |
+| 39 | A worker that is out: after a hand-over, … | 78-82 | 304 | a56ad8a2d | session-orchestration | duplicate | one shared rule for the four cards (FU the-text-a-worker-that-is-out-is-the-sam-20261208); always rule 6 | LR round 1: planner ran `hand wait` (session-orchestration ledger entries 17, 22; obs) | P4 |
+| 40 | - Tell the owner the worker's name and … | 83-84 | 126 | a9b86cf6e | session-orchestration | command | `hand` prints the name and the expected time and "end this turn now" (hand.mjs:463) | LR (obs) | P1,P3,P4 |
+| 41 | - When the host tells you that the … | 85-90 | 423 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("When the host tells this session that a worker has ended ... run `govkit next <name>`") | LR 10 of 10 (obs) | P4,P5 |
+| 42 | - When the notice comes while a turn … | 91-92 | 108 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("A turn that is running finishes what it was doing first") | LR long-turn case 3 of 3 (obs) | P4 |
+| 43 | - A worker that stopped for a permission, … | 93-95 | 188 | a9b86cf6e | session-orchestration | command | `govkit next` / the timed check finds it | LR lost-notice case (obs) | P1,P4 |
+| 44 | - A worker still running at a check … | 96-105 | 655 | a9b86cf6e | session-orchestration | command | the check prints minutes, last lines and the two commands | LR hang case (obs) | P1,P4 |
+| 45 | - When a question to the owner is … | 106-109 | 284 | a9b86cf6e | session-orchestration | shared rule | one rule for the four cards (judgment) | session-orchestration plan review entry 2 finding 8; LR open-question case 3 of 3 (obs) | P4 |
+| 46 | - On a host that cannot wake a … | 110-111 | 139 | a9b86cf6e | session-orchestration | command | the hand-over prints `waiting:` and `Then: govkit hand wait` (hand.mjs:468) | none found | P1,P4 |
+
+### A3. `govkit/cards/delivery-review.md` (68 units, 6,529 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## delivery-review · Review the delivery | 1 | 41 | add9dd0fe | direct work | keep |  | structural: card title (obs) | - |
+| 2 | Check what was built against the plan and … | 4 | 69 | add9dd0fe | direct work | keep |  | the card's purpose (row 0) | - |
+| 3 | same | 7 | 4 | add9dd0fe | direct work | keep |  | structural: Context field (obs) | - |
+| 4 | planner | 10 | 7 | add9dd0fe | direct work | keep |  | structural: Profile field (obs) | - |
+| 5 | by independent-review | 13 | 21 | ec3a675c0 | direct work | keep |  | structural: Isolation field (obs) | - |
+| 6 | 1. observe `read-delivery` · Read the mechanical check … | 16 | 160 | 2c830bdaf† | direct work | keep |  | step head; CRA 2026-12-05 placed it as an input step | - |
+| 7 | Run no test: the check is the proof … | 16 | 46 | 940db06f3† | direct work | duplicate | standard testing line 10 ("Who runs what"); worker units 17-18 | FU plan-model-selection-ran-the-project-s-f-20261206 (about seven full checks, obs) | P4 |
+| 8 | Starting this action runs the proofs and the … | 16 | 126 | 940db06f3† | direct work | command | the start runs `deliver-check` (action.mjs:853 `autoStart`; deliver.mjs); unit 52 says the same | none found | P1,P4 |
+| 9 | - Ask: what was read and what the … | 17 | 47 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 10 | - Ref: rules `findings`, `ratings` | 18 | 34 | e352bf37c | levels | keep |  | structural: Ref field (obs) | - |
+| 11 | - Produces: `plan-ledger` › delivery-review | 19 | 45 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 12 | - Blocked if: an evidence entry is missing … | 20 | 77 | add9dd0fe | direct work | keep |  | structural: Blocked if field (obs) | - |
+| 13 | 2. review `tasks-delivered` · Check each task against … | 21 | 74 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 14 | - Ask: is each task delivered as planned | 22 | 40 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 15 | - Of: `read-delivery` | 23 | 21 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 16 | - Against: `plan` › tasks; `plan-ledger` › evidence | 24 | 55 | add9dd0fe | direct work | keep |  | structural: Against field (obs) | - |
+| 17 | - Produces: `plan-ledger` › delivery-review | 25 | 45 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 18 | 3. review `nothing-unplanned` · Check for unplanned changes. | 26 | 61 | 2c830bdaf | direct work | keep |  | the mechanical check compares changed files (ec3667981); content inside a planned file is judgment; none found | P6 |
+| 19 | - Ask: did anything unplanned change | 27 | 36 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 20 | - Of: `read-delivery` | 28 | 21 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 21 | - Against: `plan` › tasks | 29 | 27 | add9dd0fe | direct work | keep |  | structural: Against field (obs) | - |
+| 22 | - Produces: `plan-ledger` › delivery-review | 30 | 45 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 23 | 4. review `actions-match` · Compare the actions the … | 31 | 290 | 753ef4f90† | risky-effects-and-hold | keep |  | none found; the Actions approval guarantee is req (authority, risky-effects-and-hold) | P6 |
+| 24 | - Ask: was every action taken covered by … | 32 | 52 | 2e3e1151c | risky-effects-and-hold | keep |  | structural: Ask field (obs) | - |
+| 25 | - Of: `read-delivery` | 33 | 21 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 26 | - Against: `plan` › tasks; `plan-ledger` › evidence | 34 | 55 | add9dd0fe | direct work | keep |  | structural: Against field (obs) | - |
+| 27 | - Produces: `plan-ledger` › delivery-review | 35 | 45 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 28 | 5. review `stays-within-plan` · The owner approved the … | 36 | 178 | feb94b478 | simple-work-approved-by-its-item | duplicate | rule ratings "Simple work" and always rule 4 (the yes covers the item only); the reason for the step, not an instruction | none found | P3,P7 |
+| 29 | Read the result against the item, then against … | 36 | 86 | feb94b478 | simple-work-approved-by-its-item | keep |  | T1 4b (outside-item plans exist, obs); none for the review stage | - |
+| 30 | Did the result stay within what the item … | 36 | 98 | feb94b478 | simple-work-approved-by-its-item | duplicate | unit 33 (the step's Ask) | none found | P3 |
+| 31 | A result that goes outside the item is … | 36 | 81 | feb94b478 | simple-work-approved-by-its-item | keep |  | always rule 4 ("Simple work keeps to its item") states the policy; the "also where a task asked" turn is this step's own | - |
+| 32 | - When: simple | 37 | 14 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 33 | - Ask: does the result stay within its … | 38 | 108 | e352bf37c | levels | keep |  | structural: Ask field (obs) | - |
+| 34 | - Of: `read-delivery` | 39 | 21 | e352bf37c | levels | keep |  | structural: Of field (obs) | - |
+| 35 | - Against: `items` › item; `plan` › tasks; … | 40 | 73 | feb94b478 | simple-work-approved-by-its-item | keep |  | structural: Against field (obs) | - |
+| 36 | - Produces: `plan-ledger` › delivery-review | 41 | 45 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 37 | 6. review `tests-and-documents` · Check the planned tests … | 42 | 73 | 2c830bdaf† | direct work | keep |  | none found | P6 |
+| 38 | - When: beyond | 43 | 14 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 39 | - Ask: were the planned tests and documents … | 44 | 48 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 40 | - Of: `read-delivery` | 45 | 21 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 41 | - Against: `plan` › tasks; `plan-ledger` › evidence | 46 | 55 | add9dd0fe | direct work | keep |  | structural: Against field (obs) | - |
+| 42 | - Produces: `plan-ledger` › delivery-review | 47 | 45 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 43 | 7. review `criteria-shown` · Check each scenario against … | 48 | 71 | 2c830bdaf† | direct work | keep |  | none found | P6 |
+| 44 | - When: beyond or requirement-text | 49 | 34 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 45 | - Ask: is each scenario shown by evidence | 50 | 41 | e4dae1602 | direct work | keep |  | structural: Ask field (obs) | - |
+| 46 | - Of: `read-delivery` | 51 | 21 | add9dd0fe | direct work | keep |  | structural: Of field (obs) | - |
+| 47 | - Against: `items` › item; `plan` › meaning; … | 52 | 75 | 6644bf1f7 | direct work | keep |  | structural: Against field (obs) | - |
+| 48 | - Produces: `plan-ledger` › delivery-review | 53 | 45 | add9dd0fe | direct work | keep |  | structural: Produces field (obs) | - |
+| 49 | - `plan-ledger` › delivery-review — `read-delivery`, `tasks-delivered`, `nothing-unplanned`, … | 56 | 174 | 2e3e1151c | risky-effects-and-hold | keep |  | structural: Records line (obs) | - |
+| 50 | - **passed** → completion - Kind: next - … | 59-64 | 113 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 51 | - **findings** → planning - Kind: next - … | 65-70 | 113 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 52 | The command runs the mechanical check when this … | 73 | 191 | 940db06f3† | direct work | command | deliver.mjs / `autoStart` at the start (940db06f3) | none found | P1 |
+| 53 | Who reviews: the start output says which case … | 73 | 67 | 940db06f3† | direct work | command | the start output (action.mjs) names the case | none found | P1,P3 |
+| 54 | When a fresh session is due, the route … | 73 | 249 | a9b86cf6e† | session-orchestration | command | the `delivered` route starts the reviewer and prints the fallback | LR (obs) | P1 |
+| 55 | When the review is back, judge it by … | 73 | 78 | a9b86cf6e† | session-orchestration | duplicate | always rule 6 ("Judge each return ... by its entry") | none found | P4,P5 |
+| 56 | Run `govkit record new <plan> delivery-review` (the start … | 73 | 307 | a4e3ecdf2† | direct work | command | the start creates the draft or the `recheck` record (a4e3ecdf2, `autoStart`) | none found | P1 |
+| 57 | Answer each, then `govkit record submit <plan>`. | 73 | 48 | 2c830bdaf† | direct work | command | hand.mjs:399 and the record's own sections | none found | P1 |
+| 58 | Who reviews: rule `ratings`. | 73 | 28 | e352bf37c† | levels | duplicate | unit 53 and the step's `Ref: rules findings, ratings` | none found | P3,P4 |
+| 59 | Work done in place does not come here: … | 73 | 95 | feb94b478 | simple-work-approved-by-its-item | remove | the ordinary path never reaches it; the `done in place` route never routes here | none found | P3,P7 |
+| 60 | Notes alone allow `passed`. | 73 | 27 | 2c830bdaf† | direct work | duplicate | rule findings ("A review with notes and no open line takes the route passed") | none found | P4 |
+| 61 | A worker that is out: after a hand-over, … | 75-79 | 304 | a56ad8a2d | session-orchestration | duplicate | one shared rule for the four cards (FU the-text-a-worker-that-is-out-is-the-sam-20261208); always rule 6 | LR round 1: planner ran `hand wait` (session-orchestration ledger entries 17, 22; obs) | P4 |
+| 62 | - Tell the owner the worker's name and … | 80-81 | 126 | a9b86cf6e | session-orchestration | command | `hand` prints the name and the expected time and "end this turn now" (hand.mjs:463) | LR (obs) | P1,P3,P4 |
+| 63 | - When the host tells you that the … | 82-87 | 423 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("When the host tells this session that a worker has ended ... run `govkit next <name>`") | LR 10 of 10 (obs) | P4,P5 |
+| 64 | - When the notice comes while a turn … | 88-89 | 108 | a9b86cf6e | session-orchestration | duplicate | always rule 6 ("A turn that is running finishes what it was doing first") | LR long-turn case 3 of 3 (obs) | P4 |
+| 65 | - A worker that stopped for a permission, … | 90-92 | 188 | a9b86cf6e | session-orchestration | command | `govkit next` / the timed check finds it | LR lost-notice case (obs) | P1,P4 |
+| 66 | - A worker still running at a check … | 93-102 | 655 | a9b86cf6e | session-orchestration | command | the check prints minutes, last lines and the two commands | LR hang case (obs) | P1,P4 |
+| 67 | - When a question to the owner is … | 103-106 | 284 | a9b86cf6e | session-orchestration | shared rule | one rule for the four cards (judgment) | session-orchestration plan review entry 2 finding 8; LR open-question case 3 of 3 (obs) | P4 |
+| 68 | - On a host that cannot wake a … | 107-108 | 139 | a9b86cf6e | session-orchestration | command | the hand-over prints `waiting:` and `Then: govkit hand wait` (hand.mjs:468) | none found | P1,P4 |
+
+### A4. `govkit/cards/completion.md` (50 units, 4,657 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## completion · Accept and integrate the change | 1 | 48 | add9dd0fe | direct work | keep |  | structural: card title (obs) | - |
+| 2 | Have the owner accept the change against the … | 4-6 | 184 | 6644bf1f7 | direct work | keep |  | the card's purpose (row 0) | - |
+| 3 | same | 9 | 4 | add9dd0fe | direct work | keep |  | structural: Context field (obs) | - |
+| 4 | planner | 12 | 7 | add9dd0fe | direct work | keep |  | structural: Profile field (obs) | - |
+| 5 | 1. observe `read-evidence` · Read what the command … | 15-18 | 310 | 4f565a778 | direct work | command | the start prints these inputs (CRA 2026-12-05: "read" steps list command output); step head stays | none found | P1,P3 |
+| 6 | - Blocked if: a scenario has no evidence, … | 19 | 144 | 6644bf1f7 | direct work | command | `accepted` is refused while a finding is open (rule findings, action.mjs); `accepted --check` lists missing evidence (inferred for the requirement clause) | none found | P1 |
+| 7 | 2. judge `accept` · Does the owner accept … | 20 | 54 | add9dd0fe | direct work | keep |  | req: the owner accepts work beyond simple (always rule 4) | - |
+| 8 | - When: beyond | 21 | 14 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 9 | - Options: accepted / not accepted | 22 | 34 | add9dd0fe | direct work | keep |  | structural: Options field (obs) | - |
+| 10 | - Stop: always | 23 | 14 | add9dd0fe | direct work | keep |  | structural: Stop field (obs) | - |
+| 11 | - Ask: write the message in plain words, … | 24 | 56 | aa7ac71ba | direct work | keep |  | always rule 5 says "plain words"; the three parts are this ask's own | - |
+| 12 | (1) What was delivered: what is different for … | 24-26 | 148 | e352bf37c | levels | keep |  | none found | P6 |
+| 13 | (2) The proof: what was run and what … | 27-28 | 47 | aa7ac71ba | direct work | keep |  | none found | P6 |
+| 14 | (3) For you to check: a short numbered … | 28-32 | 303 | aa7ac71ba | direct work | keep |  | none found | P6 |
+| 15 | Then every offered follow-up the check listed, and … | 33 | 59 | aa7ac71ba | direct work | duplicate | rule follow-ups ("one ask that lists every offered follow-up") | none found | P4 |
+| 16 | Ask once; one yes accepts, merges and keeps … | 33-34 | 53 | 5b2751915† | observed-proofs-and-cheap-corrections | duplicate | rule follow-ups ("One yes accepts, merges and keeps them all"); always rule 5 | none found | P4 |
+| 17 | - Ref: rules `follow-ups` | 35 | 25 | add9dd0fe | direct work | keep |  | structural: Ref field (obs) | - |
+| 18 | 3. act `record-answer` · Write the completion entry … | 36-37 | 120 | 52e6fbcc9 | direct work | keep |  | step head; the owner's words are recorded by `--owner` | - |
+| 19 | Finish the Scenarios lines the command wrote. | 37-38 | 45 | 04922241a | direct work | template | plan-ledger template, Scenarios (plan-ledger.md:342-357) | none found | P2 |
+| 20 | - When: beyond | 39 | 14 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 21 | - Ref: rules `findings` | 40 | 23 | dff157d43 | direct work | keep |  | structural: Ref field (obs) | - |
+| 22 | - Mutates: the plan ledger's completion entry | 41 | 45 | 52e6fbcc9 | direct work | keep |  | structural: Mutates field (obs) | - |
+| 23 | - Produces: `plan-ledger` › completion | 42 | 40 | add9dd0fe† | direct work | keep |  | structural: Produces field (obs) | - |
+| 24 | 4. act `merge-on-yes` · Take the route `accepted` … | 43-45 | 192 | feb94b478 | simple-work-approved-by-its-item | keep |  | the instruction "no owner words" is this path's; its explanation duplicates rule ratings "Simple work" | P6 |
+| 25 | Show the owner the report the command prints, … | 45-47 | 115 | 97855b5a1† | one-place-and-owner | command | the route prints "## Report" and "Run later commands from the main folder" (complete.mjs:412, 449-456) | none found | P1 |
+| 26 | When the command refuses because a finding is … | 47-48 | 66 | e352bf37c | levels | command | the refusal is `owner-action` and says what to do (complete.mjs) | none found | P1 |
+| 27 | - When: simple | 49 | 14 | e352bf37c | levels | keep |  | structural: When field (obs) | - |
+| 28 | - Ref: rules `follow-ups` | 50 | 25 | e352bf37c | levels | keep |  | structural: Ref field (obs) | - |
+| 29 | 5. act `apply-delivered` · Take the route `accepted`. | 51 | 54 | d8cd74d46† | direct work | keep |  | step head | - |
+| 30 | The command applies the items' requirement changes, merges … | 51-53 | 101 | 6644bf1f7 | direct work | keep |  | "nothing is applied by hand" is the one judgment; none found | P6 |
+| 31 | Run every later command from the main folder … | 53-54 | 135 | 97855b5a1 | one-place-and-owner | command | complete.mjs `endLines` (412) and the rename that keeps the session (430-444) | none found | P1,P4 |
+| 32 | - Mutates: the capability's Delivered file | 55 | 42 | bd0c201c4 | direct work | keep |  | structural: Mutates field (obs) | - |
+| 33 | - Produces: `capability` › requirements | 56 | 41 | 6644bf1f7 | direct work | keep |  | structural: Produces field (obs) | - |
+| 34 | - `plan-ledger` › completion — `record-answer` | 59 | 50 | 52e6fbcc9 | direct work | keep |  | structural: Records line (obs) | - |
+| 35 | - `capability` › requirements — `apply-delivered` · when: … | 60 | 74 | 6644bf1f7 | direct work | keep |  | structural: Records line (obs) | - |
+| 36 | - **accepted** → integrated - Kind: end - … | 63-68 | 116 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 37 | - **not accepted** → planning - Kind: next … | 69-73 | 104 | add9dd0fe | direct work | keep |  | structural: route block (obs) | - |
+| 38 | Every check runs before the owner is asked; … | 76-77 | 123 | 4f565a778 | direct work | duplicate | rule follow-ups ("At the completion ... the order is: the check, one ask ..., then the route") | none found | P4 |
+| 39 | Simple work has no ask here: its one … | 77-80 | 217 | feb94b478 | simple-work-approved-by-its-item | duplicate | rule ratings "Simple work"; always rule 4; rule follow-ups (simple work asked once) | none found | P4 |
+| 40 | The route merges on it when the delivery … | 80-84 | 294 | e352bf37c | levels | command | complete.mjs `acceptedRun` and the report (449-456) | none found | P1 |
+| 41 | Those follow-ups do not hold the merge; they … | 84-85 | 103 | e352bf37c | levels | duplicate | rule follow-ups ("a follow-up it offered does not hold its merge") | none found | P4 |
+| 42 | The command, not the agent, applies the items' … | 85-86 | 67 | 6644bf1f7† | direct work | duplicate | unit 30 | none found | P4 |
+| 43 | A completed plan is never reopened: a fix … | 86-87 | 63 | 4f565a778† | direct work | keep |  | none found | P6 |
+| 44 | Work done in place does not come here: … | 87-89 | 112 | feb94b478 | simple-work-approved-by-its-item | remove | the ordinary path never reaches it; the `done in place` route merges itself | none found | P3,P7 |
+| 45 | The route command of `accepted` first runs the … | 90-91 | 151 | bd0c201c4 | direct work | command | complete.mjs/integrate (the project check before the merge) | none found | P1 |
+| 46 | It then merges the change's branch into the … | 92-93 | 114 | 6644bf1f7 | direct work | command | complete.mjs (merge and completion entry) | none found | P1 |
+| 47 | It then names the wanted items whose dependencies … | 93-94 | 68 | add9dd0fe† | direct work | command | complete.mjs `finish` ("What is now ready", 448) | none found | P1 |
+| 48 | Last it ends the change's place: it closes … | 94-96 | 173 | 97855b5a1 | one-place-and-owner | command | complete.mjs `removeChange`, `endLines` | none found | P1 |
+| 49 | The session that ran the route, the change's … | 97-99 | 189 | 97855b5a1 | one-place-and-owner | command | complete.mjs:430-444 (renamed `done · <change>`, not closed) | none found | P1 |
+| 50 | On "not accepted", the owner's reasons are written … | 99-100 | 63 | add9dd0fe | direct work | duplicate | unit 18 ("or the reasons as findings"); rule findings ("Owner feedback ... is a finding") | none found | P4 |
+
+### A5. `govkit/cards/worker.md` (25 units, 2,149 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## worker · Do one handed unit of … | 1 | 39 | add9dd0fe | direct work | keep |  | structural: card title (obs) | - |
+| 2 | Do one bounded unit that another action handed … | 4-5 | 128 | add9dd0fe | direct work | keep |  | the card's purpose (row 0) | - |
+| 3 | either | 8 | 6 | add9dd0fe | direct work | keep |  | structural: Context field (obs) | - |
+| 4 | worker | 11 | 6 | add9dd0fe | direct work | keep |  | structural: Profile field (obs) | - |
+| 5 | 1. observe `read-packet` · Read the packet and … | 14 | 63 | add9dd0fe | direct work | keep |  | step head | - |
+| 6 | Use nothing else: no summary from whoever handed … | 14-15 | 63 | add9dd0fe† | direct work | keep |  | none found in the repository; a fresh context is req (sessions) | P6 |
+| 7 | A task handed after a delivery review with … | 15-17 | 139 | 892231f65 | direct work | duplicate | execute unit 8; the packet holds the lines (hand.mjs); unit 10 | none found | P4 |
+| 8 | A plan-review packet lists the steps to do; … | 17-18 | 53 | 77b06b34c | direct work | command | the packet's "Review level"/"Steps to do" heading (hand.mjs:236) | none found | P1 |
+| 9 | 2. act `do-unit` · Do the unit and … | 19 | 74 | add9dd0fe | direct work | keep |  | step head | - |
+| 10 | Correct only what is inside the unit. | 20 | 37 | add9dd0fe | direct work | duplicate | rule findings ("A worker corrects only what is inside its own unit") | none found | P4 |
+| 11 | Draft anything else as a finding line or … | 20-21 | 76 | 52e6fbcc9 | direct work | duplicate | rule findings; rule follow-ups ("It writes one bullet ...") | none found | P4 |
+| 12 | A task: the actions on its "Actions:" line … | 22 | 99 | 753ef4f90† | risky-effects-and-hold | keep |  | none found; card-lines-kept plan: the line was lost from the printed card unnoticed (FU a-line-of-a-card-s-step-that-starts-with-20261208, obs) | P6 |
+| 13 | Before any other action on the always-yes list … | 22 | 124 | 753ef4f90† | risky-effects-and-hold | duplicate | always rule 1 (an unapproved listed action stops the work); rule findings (return as open) | none found | P4,P5 |
+| 14 | Write each action taken in the evidence's section … | 22 | 78 | 753ef4f90† | risky-effects-and-hold | template | plan-ledger evidence section "Actions that needed a yes" (plan-ledger.md:204) | none found | P2 |
+| 15 | A task: run its Proof, and run it … | 23 | 124 | 940db06f3† | direct work | duplicate | standard testing line 10, word for word | FU a-worker-s-packet-says-to-run-only-the-n-20261207 (three workers ran the whole suite, obs): the problem is real; the standard already says it | P4 |
+| 16 | A proof that fails for a reason outside … | 23 | 101 | 940db06f3† | direct work | duplicate | rule findings (a worker corrects only its own unit, returns the rest) | none found | P4 |
+| 17 | A review: run no test. | 24 | 22 | 94f7955fc | card-lines-kept | duplicate | standard testing ("Who runs what"); delivery-review unit 7 | FU plan-model-selection-ran-the-project-s-f-20261206 (obs) | P4 |
+| 18 | Judge a proof's size by reading it; the … | 24 | 80 | 940db06f3† | direct work | duplicate | delivery-review unit 7; standard testing | none found | P4 |
+| 19 | - Ref: rules `findings`, `follow-ups`, `research` | 25 | 49 | add9dd0fe | direct work | keep |  | structural: Ref field (obs) | - |
+| 20 | - Mutates: worktree files the unit names; the … | 26 | 59 | add9dd0fe | direct work | keep |  | structural: Mutates field (obs) | - |
+| 21 | 3. judge `result-complete` · Is the drafted entry … | 27-28 | 94 | add9dd0fe | direct work | keep |  | step head (the worker's one judgment) | - |
+| 22 | - **return** → the calling action - Kind: … | 31-39 | 421 | 52e6fbcc9 | direct work | keep |  | structural: route block (obs) | - |
+| 23 | A worker commits nothing and returns no working … | 42 | 55 | add9dd0fe† | direct work | duplicate | always rule 6 ("Every worker returns ... and commits nothing") | FU a-handed-worker-commits-nothing-and-a-ro-20261204 (obs) | P4,P5 |
+| 24 | It runs formatters and fixers only on the … | 42-43 | 82 | 4f565a778 | direct work | keep |  | none found in this repository (from the old kit, 4f565a778) | P6 |
+| 25 | A unit it cannot complete is returned with … | 43-44 | 77 | add9dd0fe | direct work | duplicate | the default blocked route (preamble: the blocker as a finding line, what is missing, who can supply) | none found | P4 |
+
+### B. Commits that added surviving text
+
+Columns after "Bytes" count units by verdict. † attributions are counted under the older commit.
+
+| Commit | Date | Plan | Units | Bytes | keep | command | template | route | shared rule | always | standard | duplicate | remove | Not keep bytes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2ed1e48c6 | 2026-12-03 | direct work | 1 | 17 | 1 |  |  |  |  |  |  |  |  | 0 |
+| 4f565a778 | 2026-12-03 | direct work | 5 | 634 | 2 | 1 |  |  |  |  | 1 | 1 |  | 489 |
+| 52e6fbcc9 | 2026-12-03 | direct work | 5 | 712 | 4 |  |  |  |  |  |  | 1 |  | 76 |
+| 9d506e20c | 2026-12-03 | direct work | 1 | 110 |  |  |  |  |  |  | 1 |  |  | 110 |
+| add9dd0fe | 2026-12-03 | direct work | 88 | 4,134 | 81 | 1 |  |  |  |  |  | 5 | 1 | 544 |
+| bd0c201c4 | 2026-12-03 | direct work | 2 | 193 | 1 | 1 |  |  |  |  |  |  |  | 151 |
+| ec3a675c0 | 2026-12-03 | direct work | 4 | 82 | 4 |  |  |  |  |  |  |  |  | 0 |
+| 6644bf1f7 | 2026-12-04 | direct work | 8 | 800 | 5 | 2 |  |  |  |  |  | 1 |  | 325 |
+| 7e630ff63 | 2026-12-04 | direct work | 1 | 4 | 1 |  |  |  |  |  |  |  |  | 0 |
+| d8cd74d46 | 2026-12-04 | direct work | 1 | 54 | 1 |  |  |  |  |  |  |  |  | 0 |
+| dff157d43 | 2026-12-04 | direct work | 2 | 46 | 2 |  |  |  |  |  |  |  |  | 0 |
+| 04922241a | 2026-12-05 | direct work | 3 | 279 | 1 |  | 1 |  |  |  |  | 1 |  | 89 |
+| 0f10f76d7 | 2026-12-05 | owner-facing-approvals | 1 | 69 |  |  |  |  |  |  |  | 1 |  | 69 |
+| 2213544e5 | 2026-12-05 | direct work | 3 | 297 | 3 |  |  |  |  |  |  |  |  | 0 |
+| 2c830bdaf | 2026-12-05 | direct work | 15 | 1,191 | 11 | 1 |  |  |  |  |  | 2 | 1 | 353 |
+| 5b2751915 | 2026-12-05 | observed-proofs-and-cheap-corrections | 3 | 314 | 1 |  |  |  |  |  |  | 2 |  | 224 |
+| 77b06b34c | 2026-12-05 | direct work | 3 | 322 | 2 | 1 |  |  |  |  |  |  |  | 53 |
+| 892231f65 | 2026-12-05 | direct work | 1 | 139 |  |  |  |  |  |  |  | 1 |  | 139 |
+| aa7ac71ba | 2026-12-05 | direct work | 4 | 465 | 3 |  |  |  |  |  |  | 1 |  | 59 |
+| d506a9696 | 2026-12-05 | direct work | 2 | 171 | 2 |  |  |  |  |  |  |  |  | 0 |
+| e4dae1602 | 2026-12-05 | direct work | 12 | 576 | 12 |  |  |  |  |  |  |  |  | 0 |
+| ec3667981 | 2026-12-05 | direct work | 1 | 105 |  |  |  | 1 |  |  |  |  |  | 105 |
+| 940db06f3 | 2026-12-06 | direct work | 7 | 735 |  | 3 |  |  |  |  |  | 4 |  | 735 |
+| a4e3ecdf2 | 2026-12-06 | direct work | 1 | 307 |  | 1 |  |  |  |  |  |  |  | 307 |
+| 2e3e1151c | 2026-12-07 | risky-effects-and-hold | 2 | 226 | 2 |  |  |  |  |  |  |  |  | 0 |
+| 5ef7a883d | 2026-12-07 | profiles | 4 | 562 | 2 | 1 |  |  |  |  |  |  | 1 | 229 |
+| 753ef4f90 | 2026-12-07 | risky-effects-and-hold | 6 | 788 | 2 |  | 1 |  |  |  |  | 3 |  | 399 |
+| e352bf37c | 2026-12-07 | levels | 25 | 1,610 | 16 | 4 |  |  |  |  |  | 3 | 2 | 878 |
+| 94f7955fc | 2026-12-08 | card-lines-kept | 1 | 22 |  |  |  |  |  |  |  | 1 |  | 22 |
+| 97855b5a1 | 2026-12-08 | one-place-and-owner | 4 | 612 |  | 4 |  |  |  |  |  |  |  | 612 |
+| a56ad8a2d | 2026-12-08 | session-orchestration | 3 | 912 |  |  |  |  |  |  |  | 3 |  | 912 |
+| a9b86cf6e | 2026-12-08 | session-orchestration | 29 | 6,986 |  | 17 |  |  | 3 |  |  | 8 | 1 | 6,986 |
+| feb94b478 | 2026-12-08 | simple-work-approved-by-its-item | 18 | 2,390 | 5 | 7 |  |  |  |  |  | 4 | 2 | 1,764 |
+
+By plan (observed; the "What changes where" and review columns re-read for these five cards, building on research entry 4's reading of the same ledgers):
+
+| Plan | Commits | Units | Bytes | Not keep bytes | Its "What changes where" covered this text? | Plan review on placement or growth | Delivery review on placement or growth |
+|---|---|---|---|---|---|---|---|
+| session-orchestration | a9b86cf6e, a56ad8a2d | 32 | 7,898 | 7,898 | no: rows per mechanism (hand-over, expected time, notice, check, timer); the cards are named only in its tasks | no (entry 2 finding 8 is about a repeated question, not placement) | yes, entry 25: approved the Notes placement and called the four copies "identical" without objecting. The follow-up the-text-a-worker-that-is-out-is-the-sam-20261208 was filed later, in one-place-and-owner's ledger |
+| simple-work-approved-by-its-item | feb94b478 | 18 | 2,390 | 1,764 | part level only: rows "A plan of simple work outside its item: the planning card, the check of the delivery" and "The words: cards, rules, templates, documents" | no | no |
+| levels | e352bf37c | 25 | 1,610 | 878 | yes at part level: its table names all five cards (the When lines, the simple path's routes) | no | no |
+| one-place-and-owner | 97855b5a1 | 4 | 612 | 612 | in substance: row "End: acceptance, withdraw" (workers closed, folder remade, planner kept); no card row | no | no |
+| risky-effects-and-hold | 753ef4f90, 2e3e1151c | 8 | 1,014 | 399 | no card row (rows: Task "Actions:" line, Hold) | no | no |
+| profiles | 5ef7a883d | 4 | 562 | 229 | no: the table is the settings and `models` output | no (entry on docs: "Choosing models" not named, not cards) | yes, entry 19 (research entry 4): accepted prose the command holds, in the planning card |
+| observed-proofs-and-cheap-corrections | 5b2751915 | 3 | 314 | 224 | no table (a "Shown to the owner" list) | yes, entry 4 finding 4 (research entry 4): asked to keep a card copy of a rule sentence | yes, entry 10 (research entry 4): noted the same sentence in three places and let it stand |
+| owner-facing-approvals | 0f10f76d7 | 1 | 69 | 69 | no table | yes, entry 6: placement.md asks the wording to be drafted in the plan, and it was not | no |
+| card-lines-kept | 94f7955fc | 1 | 22 | 22 | yes: rows "The execute card line 17" and "The worker card lines 23-25", wording kept | no | no |
+| direct work (22 commits, 2026-12-03 to 06) | see table | 170 | 11,373 | 3,535 | not applicable: no plan; none of the messages cites a placement table | not applicable | not applicable |
+
+Of the direct work, the 2026-12-03 schema commits (`add9dd0fe` 88 units, `ec3a675c0`, `9d506e20c`, `2ed1e48c6`, `52e6fbcc9`, `bd0c201c4`, `4f565a778`) are mostly fields and routes, and mostly keep. The not-keep direct text comes from:
+- `940db06f3` (2026-12-06, owner: "Every test run should be absolutely essential"): 735 B. It copied the testing standard's "who runs what" into the worker and delivery review cards and described the start's check.
+- `2c830bdaf`, `4f565a778`, `ec3667981` and `892231f65`: small amounts each (Notes alone, the review start, the delivery-corrected scope).
+
+Observed overall:
+- None of the plans had the per-sentence placement table that `govkit/docs/placement.md` ("A change that edits the kit") asks for.
+- Where a review spoke about placement, it accepted the text in the card, or asked for it there. It never asked for a sentence to go to a command or a rule.
+
+### C. Totals for the five cards
+
+| Verdict | Units | Bytes | plan-review | execute | delivery-review | completion | worker |
+|---|---|---|---|---|---|---|---|
+| keep | 164 | 10,234 | 53 / 2,780 | 21 / 1,451 | 47 / 2,764 | 30 / 2,056 | 13 / 1,183 |
+| command | 44 | 7,932 | 13 / 2,239 | 9 / 1,785 | 10 / 2,096 | 11 / 1,759 | 1 / 53 |
+| template | 2 | 123 | | | | 1 / 45 | 1 / 78 |
+| route | 1 | 105 | | 1 / 105 | | | |
+| shared rule | 3 | 852 | 1 / 284 | 1 / 284 | 1 / 284 | | |
+| always | 0 | 0 | | | | | |
+| standard | 2 | 166 | | 2 / 166 | | | |
+| duplicate | 42 | 5,264 | 7 / 1,062 | 9 / 1,392 | 9 / 1,290 | 7 / 685 | 10 / 835 |
+| remove | 8 | 1,188 | 3 / 433 | 3 / 548 | 1 / 95 | 1 / 112 | |
+| all | 266 | 25,864 | 77 / 6,798 | 46 / 5,731 | 68 / 6,529 | 50 / 4,657 | 25 / 2,149 |
+
+What makes up the duplicates (observed from the Home column):
+- 9 units (2,505 B) are the three copies of the "worker that is out" block's duplicate bullets. The block is 8 units and 2,227 B a copy, 6,681 B in all; its other bullets are command or shared rule.
+- Of the other 33, about half repeat the findings rule ("Notes alone allow passed", "correct only inside the unit", "the planner settles", "owner's reasons are findings").
+- The others repeat always rules 1 and 6, the follow-ups rule (the completion ask's order and its one yes), the ratings rule (simple work) or the testing standard ("who runs what", repeated in execute, delivery review and worker).
+
+**What would remain if every verdict but keep were carried out (computed):**
+- **Unit text:** the 164 keep units (10,234 B) plus the headers of the 3 steps whose opening sentence leaves (execute `assess-returns`, delivery review `stays-within-plan`, completion `read-evidence`: 176 B) = **10,410 B, 40% of the unit bytes**. In file bytes that is about 11.0 KB against today's 27.4 KB (inferred, scaled at 27,380 / 25,864).
+- **Moves out of the cards:** the shared-rule bullet (284 B) and the block's lead paragraph (304 B) go to one shared place as one copy, about 0.6 KB once against 6.7 KB in these three cards today. Planning's fourth copy is counted in research entry 4.
+- **Within the keep total:** 5,655 B are schema lines. That leaves about 4.6 KB of judgment prose across the five cards.
+- **By card (unit bytes kept + headers):** plan-review 2,780 (41%), execute 1,508 (26%), delivery-review 2,825 (43%), completion 2,114 (45%), worker 1,183 (55%).
+
+### D. The five commits that added the most surviving text that is not keep
+
+1. **`a9b86cf6e`, session-orchestration, 2026-12-08: 6,986 B not keep (29 units, none keep).**
+   - What happened: the seven "worker that is out" bullets were written word for word into the Notes of plan review, execute and delivery review (and planning), and execute's step `hand-tasks` got two more sentences restating them (units 15, 16).
+   - What went wrong: the behaviour has live-run evidence, but its place does not. Two bullets restate always rule 6, four describe `hand` and `next` output, and one is a judgment the four cards share. The delivery review saw the four identical copies and passed them.
+2. **`feb94b478`, simple-work-approved-by-its-item, 2026-12-08: 1,764 B not keep (18 units).**
+   - What happened: it told each card about the plan reviewed before the owner's yes and about simple work (plan review step 1, execute step 1, completion Notes, delivery review `stays-within-plan`).
+   - What went wrong: the packet (hand.mjs:229-230) and the guards (`planUnapproved`, `noPlanApproval`) already do it, and rule ratings holds the four ways. Two sentences ("Work done in place does not come here") describe a path that never reaches these cards.
+3. **`a56ad8a2d`, session-orchestration, 2026-12-08: 912 B (3 units).**
+   - What happened: the lead paragraph "A worker that is out: …" was written three times here.
+   - What went wrong: it is the same placement fault as item 1; one shared copy would do.
+4. **`e352bf37c`, levels, 2026-12-07: 878 B not keep.**
+   - What happened: it wrote the review start ("Run `govkit record new`", "one section for each question"), the Review-line level, the completion merge report and "too low is a finding".
+   - What went wrong: the start makes the drafts and the route prints the report. Rule ratings already says a rating that is too low raises a finding. The Review-line sentences serve only plans already merged (units 52 and 67).
+5. **`940db06f3`, direct work, 2026-12-06: 735 B not keep.**
+   - What happened: after the owner's "Every test run should be absolutely essential", it put the testing standard's new "who runs what" into the worker and delivery review cards and described the start's check twice in delivery review.
+   - What went wrong: the problem was real (follow-ups plan-model-selection-ran-the-project-s-f-20261206 and a-worker-s-packet-says-to-run-only-the-n-20261207), but the same words then lived in the standard and two cards.
+   - Next by size: `97855b5a1` (one-place-and-owner, 612 B, the end of a change as the command prints it).
+
+**Observed against inferred, and the limits.**
+- Observed: the attribution, bytes, plans, tables, the code named in "command" verdicts, and the follow-ups and trial results named as evidence.
+- Judgment: every verdict, home and principle broken.
+- Inferred:
+  - that `hand` has no whole-execute unit (execute unit 36), read from the unit names in hand.mjs, not run;
+  - that `accepted --check` covers the requirement clause of completion's Blocked-if (unit 6);
+  - that rules-review's 394 direct calls bear on execute unit 19.
+- Confidence: high for "command" verdicts that name read code; medium for "duplicate" verdicts, matched by reading the rules, not by a word diff; lower for keep against remove on short review-step sentences. Nineteen keep units are flagged P6 because no evidence was found: plan-review 20, 25, 31, 37, 44; delivery-review 13, 18, 23, 37, 43; completion 12, 13, 14, 24, 30, 43; worker 6, 12, 24.
+
+## Repository surfaces
+
+- `govkit/cards/plan-review.md`, `execute.md`, `delivery-review.md`, `completion.md`, `worker.md`: the files audited (477 lines). exists
+- `govkit/docs/placement.md`: the test. No plan that wrote these cards made its per-sentence table. exists but not used
+- `govkit/rules/findings.md`, `follow-ups.md`, `ratings.md`, the `AGENTS.md` static block (always rules 1, 4, 5 and 6), `govkit/preamble/` (the default blocked route): the homes of most duplicate units. exists
+- `govkit/standards/testing.md` line 10, "Who runs what, and when": the home of the test-running sentences in execute, delivery review and worker. exists
+- `govkit/records/plan-ledger.md`: the "Actions that needed a yes" section (line 204) and Scenarios (342-357), the template homes of worker unit 14 and completion unit 19. exists
+- `govkit/bin/lib/hand.mjs`:
+  - 229-236 and 254: the packet's Approval, Review level, Steps to do and unchanged-meaning reasons;
+  - 362-366: `worker-out`, one worker out per change;
+  - 399: answer every section and submit;
+  - 463 and 468: name, expected time, end the turn, `waiting:`.
+  exists
+- `govkit/bin/lib/action.mjs`: `autoStart` (823, 853, 946; drafts and the delivery check at the start), `planUnapproved`, `noPlanApproval`, the reviewer start and its fallback (727, 767). exists
+- `govkit/bin/lib/complete.mjs`: `acceptedRun` (244-262; the order of checks, follow-ups-offered), `endLines` (412), `finish` (414-460; merge, publish, remove, rename to `done · <change>`, report). exists
+- `plans/*/plan.md`, `plans/*/ledger.md` for session-orchestration, simple-work-approved-by-its-item, levels, one-place-and-owner, risky-effects-and-hold, profiles, observed-proofs-and-cheap-corrections, owner-facing-approvals and card-lines-kept: table B. exists
+- `plans/correction-rounds-stop`, `install-and-upgrade`, `levels`, `model-selection`, `move-from-old-kit`, `projects-stay-current` (`plan.md`): the only plans with a `Review:` line, all merged. This is the evidence for removing plan-review units 52 and 67. exists
+- `govkit/audit/four-ways-trial.md` (T1 4b), `govkit/audit/profiles-live-trial.md`, `govkit/audit/rules-review.md`, `govkit/audit/cards-and-records-audit-20261205.md`: the evidence cited. The 2026-12-05 audit already sized these cards to shrink by about half, and set out to remove duplicates and command work from completion, execute and worker (its item 8). The cards grew instead. exists
+- Follow-ups: the-text-a-worker-that-is-out-is-the-sam-20261208, a-line-of-a-card-s-step-that-starts-with-20261208, execute-hands-all-of-a-change-s-tasks-to-20261205, delivery-review-findings-that-need-only-20261205, a-worker-s-packet-says-to-run-only-the-n-20261207, plan-model-selection-ran-the-project-s-f-20261206, a-handed-worker-commits-nothing-and-a-ro-20261204. exists
+- Research entries 1 and 4 for this change: built on, not redone. exists
+
+## External sources
+
+none needed: the repository answers the question.
+
+## What this changes
+
+- A trim of these five cards to about 40% of their unit text is supported unit by unit. With planning (research entry 4, 35%), the six cards would go from about 60 KB to about 22 KB.
+- Most of what leaves needs no new code:
+  - 44 command units describe what hand.mjs, action.mjs and complete.mjs already print or refuse;
+  - 42 duplicates have a named home.
+- The largest single saving is one shared place for the "worker that is out" text: 6.7 KB in these three cards and 2.5 KB in planning, against about 0.6 KB once. That supports the open follow-up for it, and a shared rule rather than the always-loaded set, since only a session that hands work needs it (P5).
+- The test-running sentences need one home. The testing standard is fetched only when a plan's Tests section is not "none", but a task worker always runs a Proof. The choice is to fetch the standard's paragraph for every task worker, or keep the one worker sentence (worker unit 15) as keep. This is a decision for the plan, not settled here.
+- Two remove verdicts rest on facts the plan should re-check before cutting:
+  - no open plan holds a `Review:` line (plan-review units 52 and 67);
+  - tasks cannot run side by side while one worker is out (execute unit 18), which contradicts that card's own advice.
+- No review of the nine plans asked for a sentence to leave a card. A guard that rests only on reviewers would have the same record. This is evidence for a mechanical check.
+
+## Not checked
+
+- Session logs outside the repository. "none found" means none in the repository.
+- No command or test was run. The command verdicts rest on reading the code.
+- Whether each schema field (Of, Against, Passes, Mutates) earns its place: kept as structural, not judged.
+- Duplicates were matched by reading, not by a word diff. Some homes overlap only in part, as the Home column says.
+- The plan reviews and delivery reviews of observed-proofs-and-cheap-corrections and profiles were taken from research entry 4's reading. Only these plans' "What changes where" tables were re-read for these cards.
+- File-byte figures for what remains are scaled, not measured.
+
+## Supersedes
+
+none
+
+---
+
+entry: 107
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: The five shared rules (542 lines, 30,347 B) split into 282 units (29,553 unit bytes). Only 67 units (6,752 B, 23%) are keep, and 2,308 B of those are the capabilities rule, which is nearly all keep. The rest: 84 command (10,563 B), 75 duplicate (7,960 B), 40 remove (2,737 B), 12 template (1,244 B), 3 to one card, 1 route. In the ratings rule 99 of 140 units (11.4 KB) serve planning alone, so they fail the shared-rule test (P4). The Summary's later sentences reach no agent. The largest not-keep adders: simple-work-approved-by-its-item (7.3 KB), levels (3.9 KB), profiles (2.4 KB).
+concerns: kit-text-principles
+answers: 6
+outcome: answered
+
+## Answer
+
+**Method (observed).** The files are `govkit/rules/ratings.md`, `findings.md`, `follow-ups.md`, `research.md` and `capabilities.md` at main f6d63824d: 270 + 76 + 88 + 67 + 41 = 542 lines, 30,347 B. Scripts outside the repository split them (`/tmp/aud6/units.py`, `/tmp/aud6/gen.py`) into:
+- the title, the Applies line and the "Shared by" line;
+- each sentence of the Summary;
+- each heading;
+- each sentence of prose;
+- each bullet, split into sentences when it holds more than two (numbered tests are kept whole);
+- a bold label, joined to the sentence it opens.
+
+Bytes are each unit's words joined by single spaces: 29,553 B against the files' 30,347 B.
+
+**Attribution (observed).** Each unit is credited by `git blame -w -M -C --line-porcelain main` to the commit that added most of its words. A second pass searched every snapshot of each rule file, oldest first, for the earliest commit holding the unit word for word. That catches text moved between rule files, such as `independent-review.md` becoming `ratings.md` at e352bf37c. 25 units have an older origin than blame names; they are marked † and counted under the older commit. The plan comes from the commit's `Govkit-Target` trailer, else "direct work". Reasons were read in `plans/<plan>/plan.md` ("What changes where") and `plans/<plan>/ledger.md`, and for direct work in the commit message.
+
+**Who loads each rule (observed).** Cards cite a rule on `Ref:` lines. A card shows only the rule's title and the first sentence of its Summary (`govkit/bin/lib/render.mjs:114`). `govkit rule <id>` prints the title, the "Shared by" line and the body, without the Summary (run: `bin/govkit rule findings`). A research packet gives the research rule whole.
+- ratings: planning, plan review, delivery review; always rule 4 also points to it.
+- findings: all six cards (planning, plan review, execute, delivery review, completion, worker).
+- follow-ups: planning, execute, completion, worker.
+- research: planning, plan review, worker.
+- capabilities: planning, plan review.
+
+So no rule is always loaded (P5 holds for all five). But the Summary's second and later sentences (ratings units 4-9, findings 4-5, follow-ups 4, research 4 as a planner's text) are printed to no agent that needs them.
+
+**Evidence searched.** Abbreviations used in the tables:
+- FU: the follow-ups on the records branch (`bin/govkit follow-up list`, 332 lines);
+- RP: `govkit/docs/ratings-policy.md`, the decisions with their reasons;
+- 4W: `govkit/audit/four-ways-trial.md`;
+- PT: `govkit/audit/profiles-live-trial.md`;
+- 3CR and 2TR: `govkit/audit/third-change-review.md` and `second-trial-review.md`;
+- CCR: `govkit/audit/capabilities-conversion-review-20261205.md`, "Principles for capability boundaries", the source of each capability test and its example;
+- the owner's words quoted in commit messages;
+- plan and delivery review findings in the plans' ledgers.
+
+"none found" means none in the repository. The plan that added a unit is not counted as evidence. RP records decisions with their reasons. It is the owner-approved design behind the ratings, so it is cited as the reason for a criterion, not as proof that the text solved a problem.
+
+**Verdicts.** These are my judgment by the test in `govkit/docs/placement.md`. A "command" verdict names the code, read in the source: `level.mjs`, `profiles.mjs`, `models.mjs`, `deliver.mjs`, `action.mjs`, `finding.mjs`, `follow-up.mjs`, `complete.mjs`, `plan.mjs`, `hand.mjs`. "card" (3 units) means the text serves only one action and moves to that card's step; it is P4 read the other way round. Ten headings whose sections empty once the other verdicts are carried out are marked remove. "structural" is the rule file's form (title, Applies, headings).
+
+**Needed by.** These are the actions that need the unit, judged from the cards' steps (PL planning, PR plan review, DR delivery review, EX execute, CO completion, WK worker; "all six" or "-" for none). A unit needed by one action only fails P4 for a shared rule: it belongs on that card, in a command or in a template.
+
+**Builds on.**
+- Research entry 1, points 6 and 7, on repeated text and the planning card's Notes.
+- Research entries 4 and 5 (the cards). Their homes for card text are cited here as the other side of each duplicate. This report does not redo them.
+
+### A. The five rules, unit by unit
+
+Every unit has a row; none was sampled. "Lines" are line numbers in the file at f6d63824d.
+
+### A1. `govkit/rules/ratings.md` (140 units, 15,693 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks | Needed by |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Rating work | 1 | 13 | `e352bf37c` | levels | keep | structural title | - | - | PL,PR,DR |
+| 2 | Applies: pasted | 3 | 15 | `e352bf37c` | levels | keep | structural field | - | - | PL,PR,DR |
+| 3 | Summary: Every piece of work that changes the … | 4 | 112 | `feb94b478` | simple-work-approved-by-its-item | keep | the line printed beside each citing step (render.mjs:114) | none found | - | PL,PR,DR |
+| 4 | The ratings are a first guess when planning … | 4 | 174 | `feb94b478` | simple-work-approved-by-its-item | remove | printed to no agent: cards print the Summary's first sentence only (render.mjs:114), `govkit rule` omits the Summary, packets give only `research` whole | none found | P5,P6 | - |
+| 5 | The ratings give the work one of four … | 4 | 359 | `feb94b478` | simple-work-approved-by-its-item | remove | as 4; the four ways also in always 4 and design.md | none found | P5,P6 | - |
+| 6 | A plan beyond the simple path is reviewed … | 4 | 62 | `feb94b478` | simple-work-approved-by-its-item | remove | as 4 | none found | P5,P6 | - |
+| 7 | The planning session reviews the delivery in its … | 4 | 164 | `e352bf37c`† | levels | remove | as 4 | none found | P5,P6 | - |
+| 8 | The ratings also pick the profile, a model … | 4 | 81 | `5ef7a883d`† | profiles | remove | as 4 | none found | P5,P6 | - |
+| 9 | Cost alone never lowers a rating. | 4 | 33 | `e352bf37c`† | levels | remove | as 4; always 4 "Neither urgency nor size lowers a rating" | none found | P5,P6 | - |
+| 10 | Shared by `planning`, which rates the work, and … | 6-7 | 104 | `e352bf37c` | levels | remove | the cards' Ref lines say who loads it; it names `execute`, which cites the rule nowhere (execute.md) | none found | P6 | - |
+| 11 | ## The three ratings | 9 | 20 | `e352bf37c` | levels | keep | structural heading | - | - | PL,PR |
+| 12 | Each rating is low, middle or high, with … | 11 | 60 | `e352bf37c` | levels | command | level.mjs refuses a rating that is not low/middle/high (`bad-form`) and one with no reason (`no-reason`); plan template's rating lines | none found | P1 | PL |
+| 13 | Work that adds, changes or removes a requirement … | 11-13 | 138 | `e352bf37c` | levels | keep | - | none found | P6 | PL,PR |
+| 14 | **Risk.** Answer three questions. | 15 | 33 | `e352bf37c` | levels | keep | - | owner: levels item, RP "Risk asks three questions"; FU the-ratings-rule-gives-no-anchor-for-mid-20261207 (open: criteria too thin, so they are used) | - | PL,PR |
+| 15 | The worst answer is the rating. | 15 | 31 | `e352bf37c` | levels | keep | - | as 14 | - | PL,PR |
+| 16 | - Can the work be undone? Low when … | 17 | 65 | `e352bf37c` | levels | keep | - | as 14 | - | PL,PR |
+| 17 | - Would a mistake be noticed at once? … | 18-19 | 86 | `e352bf37c` | levels | keep | - | as 14 | - | PL,PR |
+| 18 | - How much do the project's objectives stand … | 20-21 | 118 | `e352bf37c` | levels | keep | - | as 14 | - | PL,PR |
+| 19 | Two floors hold whatever the answers: | 23 | 37 | `e352bf37c` | levels | keep | - | RP "two floors" | - | PL,PR |
+| 20 | - Work that weakens or removes a check … | 25 | 69 | `e352bf37c` | levels | keep | - | RP; owner (levels item) | - | PL,PR |
+| 21 | - Work that cannot be undone, or whose … | 26-27 | 138 | `e352bf37c` | levels | keep | - | RP; owner (levels item) | - | PL,PR |
+| 22 | **Openness.** Rate the problem as the owner brings … | 29-31 | 193 | `e352bf37c` | levels | keep | - | RP "Three factors, three tiers" | - | PL,PR |
+| 23 | Choosing an answer does not lower it. | 31-32 | 37 | `e352bf37c` | levels | keep | - | none found | P6 | PL,PR |
+| 24 | **Reach.** Count, from the plan's list of parts … | 34-37 | 250 | `e352bf37c` | levels | keep | - | RP "Reach is counted in parts, not lines" | - | PL,PR |
+| 25 | Removing what nothing uses adds no reach. | 37 | 41 | `e352bf37c` | levels | keep | - | none found | P6 | PL,PR |
+| 26 | ## Who rates, and when | 39 | 22 | `e352bf37c` | levels | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL |
+| 27 | - **The session that takes the request gives … | 41-44 | 238 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:34-41 (first-look) and :224-229; always 6; the clause on a reviewer is plan-review.md:58 ("A rating that is too low is a finding") | none found | P4 | PL,PR |
+| 28 | - **The first look** is made when planning … | 45 | 64 | `e352bf37c` | levels | command | the start of planning asks for the first look and `level` refuses without a started planning (level.mjs:140-143); planning.md:34 | none found | P1 | PL |
+| 29 | It is an educated guess, from the owner's … | 45-47 | 150 | `e352bf37c` | levels | duplicate | planning.md:35-37, word for word in substance | FU the-agents-first-reply-to-the-request-is-20261207 (done; fixed on the card) | P4 | PL |
+| 30 | It is marked as a first guess, and … | 47-48 | 68 | `e352bf37c`† | levels | command | `govkit level` prints "Tell the owner, in one line: …" (level.mjs:152, inputs.mjs:401) | none found | P1 | PL |
+| 31 | The ask about what is wanted shows it, … | 48-49 | 82 | `feb94b478` | simple-work-approved-by-its-item | command | the ask is composed by `route … --check` (plan.mjs, Q1 §10) | none found | P1 | PL |
+| 32 | - **The ratings are firm once the parts … | 50 | 70 | `feb94b478` | simple-work-approved-by-its-item | command | level.mjs:3 (a rating set on the draft is firm, the first-guess mark goes); planning.md:224 | none found | P1 | PL |
+| 33 | Reach is rated from that list and risk … | 50-52 | 87 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:224-226; records/plan.md "Parts affected" ("Reach is rated from this list") | none found | P4 | PL |
+| 34 | When this is depends on the way: | 52 | 32 | `feb94b478` | simple-work-approved-by-its-item | remove | lead-in to 35-41 | none found | P6 | PL |
+| 35 | - *A plan beyond the simple path:* before … | 53 | 73 | `feb94b478` | simple-work-approved-by-its-item | command | the check before the ask refuses while ratings are missing (levels plan, "The first look" row; action.mjs) | none found | P1 | PL |
+| 36 | The ask shows the three ratings, a line … | 54-55 | 89 | `feb94b478` | simple-work-approved-by-its-item | command | the ask text is composed by the command (plan.mjs) | none found | P1 | PL |
+| 37 | Their yes covers the ratings. | 55 | 29 | `e352bf37c`† | levels | command | the approval entry records what was shown; level.mjs:3-4 | RP "A first guess, then firm at the ask" | P1 | PL |
+| 38 | - *Simple work:* after the owner's yes to … | 56-57 | 96 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:224-229 (simple path step) | none found | P4 | PL |
+| 39 | Firm ratings that still fit the simple path … | 57-58 | 94 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:246-251 (compare-with-item) and complete.mjs simple report | none found | P4 | PL |
+| 40 | Ratings that no longer fit it are a … | 58-59 | 69 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:248-251; level.mjs:108-110 prints it | none found | P1,P4 | PL |
+| 41 | - *Work done in place:* it has no … | 60-61 | 130 | `feb94b478` | simple-work-approved-by-its-item | command | level.mjs:204 refuses the in-place mark unless all three are low; a raise takes it off (level.mjs:116-119) | none found | P1 | PL |
+| 42 | ## Raising and lowering | 63 | 23 | `e352bf37c` | levels | keep | structural heading | - | - | PL,PR,DR |
+| 43 | - Until the plan is recorded the planner … | 65-67 | 188 | `feb94b478` | simple-work-approved-by-its-item | command | level.mjs:2-3: before the change is open the planner may set any rating | none found | P1 | PL |
+| 44 | - After it, a fact that shows a … | 68-71 | 220 | `e352bf37c` | levels | keep | - | RP "An agent raises, only the owner lowers"; FU the-first-look-only-asks-whether-the-req-20261208 (raise after a first look) | - | PL,PR,DR |
+| 45 | - A rating that looks too high stays. … | 72-73 | 94 | `e352bf37c` | levels | command | level.mjs:98 refuses an agent's lower (`lower-needs-owner`) | RP | P1 | PL |
+| 46 | - That the work would be cheaper is … | 74 | 70 | `e352bf37c` | levels | duplicate | always 4 ("Neither urgency nor size lowers a rating"); planning.md:228-229; summary unit 9 | none found | P4 | PL |
+| 47 | - The owner may set any rating with … | 75-77 | 161 | `e352bf37c` | levels | command | level.mjs:3-4 (owner's words set any rating, recorded on its line and trailer) | none found | P1 | PL |
+| 48 | - The owner may say that a piece … | 78-80 | 191 | `e352bf37c` | levels | duplicate | always 4 ("The owner may name the simple path…"); level.mjs:89 (`simple-needs-owner`) | RP "The owner's word for the simple path" | P1,P4 | PL |
+| 49 | `govkit level` records each of these. | 82 | 37 | `e352bf37c` | levels | remove | names the command whose refusals hold 43-48; true of the code | none found | P1,P6 | PL |
+| 50 | ## Who reviews | 84 | 14 | `e352bf37c` | levels | keep | structural heading | - | - | PL |
+| 51 | Work rated low for risk and for openness, … | 86-87 | 86 | `e352bf37c` | levels | command | `follows()` in plan.mjs derives the path from the ratings; planning.md:42-44 states it | none found | P1 | PL |
+| 52 | It takes the simple path: one ask, no … | 87-88 | 107 | `e352bf37c` | levels | duplicate | always 4 ("Simple work: the yes to what is wanted is its one yes…"); AGENTS.md | none found | P4 | PL |
+| 53 | All other work is beyond the simple path. | 88-89 | 41 | `e352bf37c`† | levels | command | `follows()` (plan.mjs) | none found | P1 | PL |
+| 54 | The ratings give the work one of four … | 91 | 43 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 4 ("The ratings give one of four ways") | none found | P4 | PL |
+| 55 | Every way starts with one ask about what … | 91-93 | 123 | `feb94b478` | simple-work-approved-by-its-item | command | the ask is composed by the command and names the way (plan.mjs); always 4 | 4W (moments 1, 3) | P1 | PL |
+| 56 | Nothing is built before the owner's yes: on … | 93-94 | 117 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 4 ("nothing is built before the owner's yes it calls for") | none found | P4 | PL |
+| 57 | - **Work done in place** is simple work … | 96-99 | 267 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:44-56 (in-place test, fuller); level.mjs:204-207 refuses outside it | 4W moment 1 | P1,P4 | PL |
+| 58 | - *Who plans:* nobody. After the owner's yes … | 100-102 | 147 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 6 ("Work done in place: the main session makes the edit itself"); action.mjs:192 prints it | none found | P1,P4 | PL |
+| 59 | - *Who checks:* that session makes the look, … | 103-104 | 93 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:52-55 (naming the look or command) | none found | P4 | PL |
+| 60 | The kit compares the edit with the list … | 104-106 | 133 | `feb94b478` | simple-work-approved-by-its-item | command | `done in place` route (complete.mjs:496…) compares, checks, merges, reports | none found | P1 | PL |
+| 61 | No reviewer is started. | 106 | 23 | `feb94b478` | simple-work-approved-by-its-item | command | no reviewer is started by the route (deliver.mjs:261) | none found | P1 | PL |
+| 62 | - *Where the owner is asked:* once, about … | 107 | 57 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 4 | none found | P4 | PL |
+| 63 | - Work that outgrows the test goes to … | 108-109 | 86 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:196 step `edit-in-place` (stops, puts the edit back, takes the mark off) | 4W moment 2 (0 of 3, then 3 of 3) | P4 | PL |
+| 64 | - **Simple work** that is not done in … | 110 | 44 | `feb94b478` | simple-work-approved-by-its-item | remove | lead-in | none found | P6 | PL |
+| 65 | - *Who plans:* a planner of its own, … | 111-113 | 156 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 6; ratings 126 | none found | P4 | PL |
+| 66 | - *Who checks:* no one reviews the plan. … | 114-115 | 137 | `feb94b478` | simple-work-approved-by-its-item | duplicate | delivery-review.md:36 `stays-within-plan`; no plan review is due (`follows()`) | none found | P4 | DR |
+| 67 | - *Where the owner is asked:* once, about … | 116 | 57 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 4 | none found | P4 | PL |
+| 68 | That ask shows the item and the first-look … | 116-117 | 78 | `feb94b478` | simple-work-approved-by-its-item | command | the ask is composed by the command (plan.mjs) | none found | P1 | PL |
+| 69 | The work is then merged and reported with … | 117-118 | 79 | `feb94b478` | simple-work-approved-by-its-item | command | complete.mjs:253-254, 326 (simple work merged on its one yes) | none found | P1 | PL |
+| 70 | - A plan that goes outside what its … | 119-120 | 137 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 4 (word for word in substance); planning.md:250-251 | 4W moment 4b | P4 | PL |
+| 71 | - **A plan beyond the simple path with … | 121-122 | 83 | `feb94b478` | simple-work-approved-by-its-item | remove | lead-in | none found | P6 | PL |
+| 72 | - *Who plans:* its planner, started at the … | 123 | 73 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 6 | none found | P4 | PL |
+| 73 | - *Where the owner is asked:* on the … | 124-125 | 140 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 4; planning.md approve-plan step | none found | P4 | PL |
+| 74 | - *Who checks:* after that yes the tasks … | 126-128 | 180 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 4; plan-review.md research and better-way steps | none found | P4 | PL,PR |
+| 75 | - **A plan beyond the simple path with … | 129 | 73 | `feb94b478` | simple-work-approved-by-its-item | remove | lead-in | none found | P6 | PL |
+| 76 | - *Who plans:* its planner, started at the … | 130 | 73 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 6 | none found | P4 | PL |
+| 77 | - *Who checks:* the plan and its tasks … | 131-132 | 113 | `feb94b478` | simple-work-approved-by-its-item | command | `follows()` makes the plan review due before the ask; `plan written` routes to plan review (action.mjs) | none found | P1 | PL |
+| 78 | - *Where the owner is asked:* on the … | 133-135 | 153 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:333-338 (approve-reviewed-plan); the ask text by the command | none found | P1,P4 | PL |
+| 79 | What also holds: | 137 | 16 | `feb94b478` | simple-work-approved-by-its-item | remove | lead-in | none found | P6 | PL |
+| 80 | - A plan with over half its meaning … | 139-140 | 82 | `5b2751915`† | observed-proofs-and-cheap-corrections | command | action.mjs:766, 986 (`meaning-replaced` refusal; first review when over half replaced); findings unit 28 | none found | P1,P4 | PL,PR |
+| 81 | - A plan corrected for its review's findings … | 141-143 | 201 | `feb94b478` | simple-work-approved-by-its-item | command | action.mjs:981-986; planning.md:333-338 | none found | P1,P4 | PL |
+| 82 | - After a revised meaning the owner approved, … | 144-146 | 209 | `cd5275ad5` | direct work | command | action.mjs:1535 requires the `re-check` line; template plan-ledger approval | FU the-owner-text-for-a-revised-meaning-say-20261209 (open: the route hands a fresh review anyway); FU the-kit-should-decide-the-re-check-of-a-20261208 (open) | P1,P2 | PL |
+| 83 | It says `fresh reviewer:` and why only when … | 147-148 | 130 | `cd5275ad5` | direct work | template | plan-ledger approval `re-check` line | FU the-re-check-line-of-a-revised-meaning-n-20261207 (done) | P2 | PL |
+| 84 | The ask says which and why, and the … | 148-149 | 68 | `cd5275ad5` | direct work | command | the ask says which (action.mjs:53-56 recheckSaid) | none found | P1 | PL |
+| 85 | - **A raised rating** brings what it calls … | 150 | 68 | `e352bf37c` | levels | keep | - | RP "A raise brings what it calls for" | - | PL,PR,DR |
+| 86 | Work done in place whose rating rises goes … | 150-151 | 56 | `feb94b478` | simple-work-approved-by-its-item | command | level.mjs:116-119 takes the in-place mark off on a raise (MARK_OFF) | none found | P1 | PL |
+| 87 | Work that no longer fits the simple path … | 151-154 | 219 | `feb94b478` | simple-work-approved-by-its-item | command | level.mjs:108-110 prints it on the raise; planning.md:441-446 | none found | P1 | PL |
+| 88 | The yes to what is wanted is not … | 154-155 | 58 | `feb94b478` | simple-work-approved-by-its-item | keep | - | RP "The yes to simple work covers the item, not a plan" | - | PL |
+| 89 | Openness raised to middle or high after the … | 155-159 | 271 | `feb94b478` | simple-work-approved-by-its-item | command | level.mjs:111-112 prints the re-check; execute refused until recorded; planning.md:354-357 | none found | P1,P4 | PL |
+| 90 | Risk raised to high has a fresh session … | 159-160 | 60 | `e352bf37c`† | levels | command | deliver.mjs:270-271 (risk high makes the delivery review fresh) | none found | P1 | DR |
+| 91 | A raise that calls for a stronger planner … | 160-161 | 128 | `5ef7a883d`† | profiles | command | models.mjs:259-260 (`standingText` says stop on a weaker profile) | PT run A | P1 | PL |
+| 92 | **The delivery review** is made by the planning … | 163 | 75 | `e352bf37c` | levels | command | deliver.mjs:251-273 decides who reviews and prints it (`Who reviews: …`, :284-285) | none found | P1 | DR |
+| 93 | A fresh session makes it when the work's … | 164-168 | 338 | `e352bf37c` | levels | command | deliver.mjs:268-273 (four conditions, setting read from govkit.yaml) | none found | P1 | DR |
+| 94 | Once a fresh session has reviewed the delivery, … | 169-171 | 197 | `a4e3ecdf2` | direct work | command | deliver.mjs:263-266 (re-check of what changed since; more than half is fresh) | none found | P1 | DR |
+| 95 | A fresh reviewer runs on the planner's profile, … | 171-173 | 104 | `5ef7a883d` | profiles | command | profiles.mjs:50-52 (`pickProfile`, delivery reviewer) | RP "No review at low effort" | P1 | DR |
+| 96 | The owner may ask for a fresh review … | 173-175 | 166 | `ec3667981` | direct work | keep | - | owner, commit ec3667981 ("once the execution is done … if those have issues …") | - | PL,DR |
+| 97 | Work done in place has no delivery review: … | 175-176 | 100 | `feb94b478` | simple-work-approved-by-its-item | command | deliver.mjs:261 (`none: true`, in place) | none found | P1 | DR |
+| 98 | Neither review runs tests. | 178 | 26 | `940db06f3` | direct work | duplicate | delivery-review.md:16 ("Run no test"); plan-review card; standards/testing.md | owner, 940db06f3 ("Every test run should be absolutely essential") | P4 | PR,DR |
+| 99 | The reviewer judges a proof's size by reading … | 178-179 | 123 | `940db06f3` | direct work | duplicate | delivery-review.md:16; worker.md:24 ("the check is the proof of record"); worker card; standards/testing.md | as 98 | P4 | PR,DR |
+| 100 | A **small, bounded, low-risk edit** is work small … | 181-183 | 223 | `b060faa02` | owner-facing-approvals | keep | - | none found (only the plan that added it) | P6 | PL,EX |
+| 101 | A task is done by a fresh worker … | 184 | 44 | `2213544e5` | direct work | duplicate | plan template task `Where:` line; planning card task steps | none found | P4 | PL |
+| 102 | It is done in the planning session only … | 184-185 | 88 | `feb94b478` | simple-work-approved-by-its-item | keep | - | none found | P6 | PL |
+| 103 | The test is what it costs in money … | 185-188 | 167 | `2213544e5` | direct work | duplicate | records/plan.md:204-206 (same 32 words, Q1 §6) | none found | P2,P4 | PL |
+| 104 | A task kept here says why it is … | 188 | 63 | `2213544e5` | direct work | template | plan template's `Where:` line | none found | P2 | PL |
+| 105 | A task done in the planning session is … | 190 | 62 | `feb94b478` | simple-work-approved-by-its-item | remove | clarifies a term against another; the path is already decided by the command (`follows()`, deliver.mjs `this session`) | none found | P6 | PL |
+| 106 | It is a task of a plan: it … | 190-192 | 127 | `feb94b478` | simple-work-approved-by-its-item | command | deliver.mjs:269-271 (a task done by this session makes the delivery review fresh) | none found | P1 | PL,DR |
+| 107 | Work done in place is a whole piece … | 192-194 | 161 | `feb94b478` | simple-work-approved-by-its-item | duplicate | units 57-61 above | none found | P6 | PL |
+| 108 | ## What independent means | 196 | 25 | `ec3a675c0` | direct work | keep | structural heading | - | - | PR,DR |
+| 109 | The review is made in a fresh context … | 198-199 | 121 | `ec3a675c0` | direct work | keep | - | owner, ec3a675c0 era ("independent review"); 3CR (re-reviews in the planner's context found nine of ten defects) | - | PL,PR,DR |
+| 110 | It is handed over to a fresh session … | 199-204 | 315 | `a9b86cf6e` | session-orchestration | command | hand.mjs (`--unit plan-review` or `delivery-review`), the route starts it, `next` files it; planning Notes "A worker that is out" | session-orchestration live runs (Q5 "LR") | P1,P4 | PL |
+| 111 | Only on a host that cannot wake a … | 204 | 70 | `a9b86cf6e` | session-orchestration | command | hand.mjs `--wait` | none found | P1 | PL |
+| 112 | The entry is committed as the reviewer wrote … | 205-206 | 86 | `a9b86cf6e` | session-orchestration | command | hand.mjs takes the entry in as written; the route checks it | none found | P1 | PL |
+| 113 | A plan reviewer is told the ratings with … | 206 | 55 | `e352bf37c`† | levels | command | hand.mjs:231-236 prints the ratings with reasons in the plan-review packet | none found | P1 | PL |
+| 114 | ## A plan from before the ratings | 208 | 33 | `e352bf37c` | levels | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL,PR |
+| 115 | A plan that holds a `Review:` line and … | 210-211 | 77 | `e352bf37c` | levels | command | plan.mjs `levelOf` reads a Review line; level.mjs:9-12 | none found | P1,P7 | PL,PR |
+| 116 | Its level is `check`, `review` or `challenge`, each … | 211-213 | 192 | `e352bf37c` | levels | command | plan.mjs `inLevel`, hand.mjs (level filters plan-review steps; render.mjs:88) | none found | P1,P7 | PR |
+| 117 | The owner may change the level with a … | 213-214 | 95 | `e352bf37c` | levels | command | level.mjs:233-235 (owner any, agent raise only) | none found | P1 | PL |
+| 118 | ## Who runs on what | 216 | 19 | `5ef7a883d` | profiles | keep | structural heading | - | - | PL |
+| 119 | A profile is a model and an effort. | 218 | 35 | `5ef7a883d` | profiles | keep | - | RP "Six named profiles" | - | PL,PR,DR |
+| 120 | The kit names six, weakest to strongest: cheap … | 218-220 | 134 | `5ef7a883d` | profiles | command | profiles.mjs:6 (`PROFILES`), printed by `govkit models` and the start's Profile line | none found | P1 | PL |
+| 121 | The ratings pick the profile each role runs … | 220-222 | 136 | `5ef7a883d` | profiles | command | profiles.mjs `pickProfile`; models.mjs | RP; PT | P1 | PL |
+| 122 | A model the owner names for a role … | 222 | 54 | `5ef7a883d` | profiles | command | models.mjs:6 (the narrowest choice wins) | none found | P1 | PL |
+| 123 | - **The planner** follows openness and reach only: … | 224-226 | 195 | `5ef7a883d` | profiles | command | profiles.mjs:27-32 (`plannerProfile`) | RP "The planner follows openness and reach" | P1 | PL |
+| 124 | Risk does not move it. | 226 | 22 | `5ef7a883d` | profiles | command | profiles.mjs:27-32 | as 123 | P1 | PL |
+| 125 | One planner writes the plan. | 227 | 28 | `97855b5a1`† | one-place-and-owner | duplicate | always 6 ("one planner owns the change") | none found | P4 | PL |
+| 126 | The kit starts it on this profile at … | 227-230 | 227 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 6 (word for word in substance); planning.md Notes "The session's profile" | none found | P4 | PL |
+| 127 | Work done in place has no planner: the … | 230-231 | 60 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 6 | none found | P4 | PL |
+| 128 | On a host that cannot start a session … | 231-232 | 81 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always 6 | none found | P4 | PL |
+| 129 | - **The plan's reviewer** is the strong planner … | 233-235 | 157 | `5ef7a883d` | profiles | command | profiles.mjs:45-47 | RP "No review at low effort" | P1 | PL |
+| 130 | - **The check of the delivery** runs on … | 236-237 | 107 | `feb94b478` | simple-work-approved-by-its-item | command | profiles.mjs:48-50; deliver.mjs | none found | P1 | DR |
+| 131 | A fresh reviewer of the delivery runs on … | 237-239 | 169 | `feb94b478` | simple-work-approved-by-its-item | command | profiles.mjs:48-50 (`a review at low effort misses too much` is its message) | RP | P1 | DR |
+| 132 | Work done in place is checked by the … | 239-240 | 82 | `feb94b478` | simple-work-approved-by-its-item | duplicate | unit 61 and planning card in-place step | none found | P4 | PL |
+| 133 | - **A task** runs on the executor, unless … | 241-245 | 312 | `5ef7a883d` | profiles | command | profiles.mjs:37-43 (`pickProfile` worker; Profile line); plan check | RP "A task runs on the executor"; FU a-planner-hands-fact-finding-to-the-chea-20261207 | P1 | PL |
+| 134 | - **Work with no ratings** (a plan from … | 246-248 | 184 | `5ef7a883d` | profiles | command | profiles.mjs:22 (`FIXED`) | none found | P1 | PL |
+| 135 | **The session that writes the plan** is compared … | 250-252 | 211 | `97855b5a1` | one-place-and-owner | duplicate | planning.md:494-496 Notes "The session's profile" (same 28 words, Q1 §6) | none found | P4 | PL |
+| 136 | A main session whose change goes to a … | 252-254 | 155 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:494-499; planning.md:63-64 | FU the-ask-about-what-is-wanted-still-adds-20261209 (open) | P4 | PL |
+| 137 | A session counts as at least a profile … | 255-258 | 257 | `5ef7a883d` | profiles | command | models.mjs `standing` (stronger, weaker, cannot-tell, models.mjs:233-262) | RP "The session that plans is placed by effort"; PT | P1 | PL |
+| 138 | - **On a weaker profile** it stops and … | 260-264 | 327 | `5ef7a883d` | profiles | command | models.mjs:259-260 prints the stop and the three choices; planning.md:504-508 repeats it | PT run A | P1,P4 | PL |
+| 139 | - **On a stronger profile** it carries on, … | 265-266 | 122 | `5ef7a883d` | profiles | command | models.mjs:261 (`stronger`); action.mjs:1193-1198 adds the offer to the ask | PT run B; FU keep-the-offer-of-a-cheaper-model-out-of-20261209 (open: offer misplaced) | P1,P4 | PL |
+| 140 | The models and efforts behind the six names, … | 268-270 | 197 | `5ef7a883d` | profiles | remove | points at docs/hand-over.md and docs/ratings-policy.md, which no release holds (install-manifest.txt:2) | none found | P6 | - |
+
+### A2. `govkit/rules/findings.md` (43 units, 4,096 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks | Needed by |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Findings | 1 | 10 | `9d506e20c` | direct work | keep | structural title | - | - | all six |
+| 2 | Applies: pasted | 3 | 15 | `0857a5c25` | direct work | keep | structural field | - | - | all six |
+| 3 | Summary: A finding is one line in the … | 4 | 119 | `0857a5c25`† | direct work | keep | the line printed beside each citing step (render.mjs:114) | none found | - | all six |
+| 4 | A finding on the meaning of a plan … | 4 | 140 | `feb94b478` | simple-work-approved-by-its-item | remove | printed to no agent (render.mjs:114 prints the first sentence; `govkit rule` omits the Summary; packets give only `research` whole) | none found | P5,P6 | - |
+| 5 | After two rounds of findings since the owner … | 4 | 79 | `892231f65`† | direct work | remove | as 4 | none found | P5,P6 | - |
+| 6 | Shared by every action that raises or settles … | 6 | 56 | `9d506e20c`† | direct work | remove | the cards' Ref lines say who loads it | none found | P6 | - |
+| 7 | A finding is anything a review, a worker … | 8-9 | 78 | `9d506e20c` | direct work | keep | - | none found (definition; also design.md:78, not loaded) | P6 | PR,DR,EX,WK,PL |
+| 8 | A blocker is a finding that stops the … | 9 | 60 | `9d506e20c` | direct work | duplicate | preamble blocked-route (the default blocked route); design.md:79 | none found | P4 | PR,DR,EX,WK |
+| 9 | Owner feedback on written work is a finding … | 9-10 | 65 | `9d506e20c` | direct work | keep | - | none found | P6 | PL,CO |
+| 10 | ## One line, settled once | 12 | 25 | `9d506e20c` | direct work | remove | heading of a section that empties once the other verdicts are carried out | - | - | all six |
+| 11 | A finding is one line in the ledger … | 14 | 71 | `add9dd0fe` | direct work | duplicate | records/plan-ledger.md:145-149, :169-176, :217-221, :308-312; governance-ledger.md:113-120 (each section's instruction) | none found | P2,P4 | PR,DR,EX,WK |
+| 12 | `- [open] <the claim> · evidence: <where> · … | 16 | 109 | `add9dd0fe` | direct work | template | the same five template copies (Q1 §6) | none found | P2 | PR,DR,EX,WK |
+| 13 | Whoever settles it rewrites the bracket and adds … | 18-19 | 153 | `9d506e20c` | direct work | command | `govkit finding settle` rewrites the bracket and writes the reason (finding.mjs:73) | none found | P1 | PL |
+| 14 | `govkit finding settle` does it for the planner. | 20 | 48 | `892231f65` | direct work | command | the refusal of an open line names `govkit finding settle` (finding.mjs:58) | none found | P1 | PL |
+| 15 | No second record is written. | 20 | 28 | `9d506e20c`† | direct work | remove | - | none found | P6 | PL |
+| 16 | ## Who settles it | 22 | 17 | `9d506e20c` | direct work | keep | structural heading | - | - | PL,WK |
+| 17 | - **A worker** corrects only what is inside … | 24-25 | 120 | `add9dd0fe` | direct work | duplicate | worker.md step `do-unit` ("Correct only what is inside the unit. Draft anything else as a finding line") | none found | P4 | WK |
+| 18 | - **The planner** settles every other finding. It … | 26-28 | 194 | `5b2751915` | observed-proofs-and-cheap-corrections | keep | - | commit 5b2751915 (observed-proofs plan, evidence entry 9 on settling) | - | PL,PR,DR |
+| 19 | - **purpose, wanted items or meaning:** protected meaning. | 29 | 58 | `add9dd0fe` | direct work | keep | - | none found | P6 | PL,PR,DR |
+| 20 | Revise it as a whole in `planning`; a … | 29-31 | 92 | `5b2751915` | observed-proofs-and-cheap-corrections | command | `plan written` takes a changed Meaning only with the owner's words (planning Notes, planning.md:436-449; inferred, code not read line by line) | none found | P1,P4 | PL |
+| 21 | Then update the tasks. | 31 | 22 | `5b2751915` | observed-proofs-and-cheap-corrections | card | planning, the step that settles findings | none found | P4 | PL |
+| 22 | - **the meaning of a plan the owner … | 32-34 | 199 | `feb94b478` | simple-work-approved-by-its-item | duplicate | planning.md:333-336 (approve-reviewed-plan); action.mjs:981-986 lets `corrected` take a changed Meaning before the yes | none found | P1,P4 | PL |
+| 23 | The planner corrects the plan, its Meaning too, … | 34-35 | 80 | `feb94b478` | simple-work-approved-by-its-item | duplicate | as 22 | none found | P1,P4 | PL |
+| 24 | The one ask on the reviewed plan follows, … | 35-37 | 107 | `feb94b478` | simple-work-approved-by-its-item | command | the ask is composed by `plan approved --check` with what the review found (planning.md:340-343) | none found | P1 | PL |
+| 25 | A finding that touches a purpose or a … | 37-38 | 94 | `feb94b478` | simple-work-approved-by-its-item | keep | - | plan review entry 2 of simple-work-approved-by-its-item, finding 8 (the text it corrected) | - | PL,PR |
+| 26 | - **tasks:** correct the plan in `planning` and … | 39-41 | 190 | `a4e3ecdf2` | direct work | command | route `corrected`; `plan written --unchanged` (action.mjs:1011-1012) | commit a4e3ecdf2 ("A correction goes straight back … friction from install-and-upgrade") | P1 | PL |
+| 27 | - **delivery:** a finding that needs only the … | 42-44 | 158 | `5b2751915` | observed-proofs-and-cheap-corrections | route | the route `delivery corrected` on the planning card (Routes) | as 26 | P1 | PL |
+| 28 | - A plan with over half its meaning … | 45-46 | 79 | `5b2751915`† | observed-proofs-and-cheap-corrections | command | action.mjs:766, 986 (`meaning-replaced`: the review is a first review); also ratings unit 80 | none found | P1,P4 | PL,PR |
+| 29 | - Something that belongs to other work is … | 47-48 | 95 | `ef85ba4c2` | direct work | duplicate | always 3 ("Noticed work is a follow-up"); follow-ups rule unit 7 | none found | P4 | all six |
+| 30 | A finding that does not touch the meaning … | 50-51 | 137 | `892231f65` | direct work | template | plan-ledger.md:149, :173, :221, :312; governance-ledger.md:117 (the note line and its criterion) | none found | P2,P4 | PR,DR |
+| 31 | A review with notes and no `open` line … | 51-53 | 95 | `892231f65` | direct work | duplicate | plan-ledger.md:149, :312 ("Notes alone allow the route `passed`"); `roundsSince` counts only `findings`/`blocked` (finding.mjs:23) | none found | P2,P4 | PR,DR |
+| 32 | The `findings` route is for `open` lines. | 53 | 41 | `892231f65` | direct work | duplicate | preamble findings-route | none found | P4 | PR,DR |
+| 33 | No route but `findings` is taken while a … | 55 | 56 | `add9dd0fe`† | direct work | duplicate | preamble findings-route ("No other route is taken while a line is `open`"); refused by finding.mjs:56-59 | none found | P1,P4 | all |
+| 34 | `corrected`, `delivery corrected`, `delivered` and `accepted` are refused … | 55-57 | 122 | `892231f65` | direct work | command | finding.mjs:56-59 (`unexplained`) refuses those routes while a line is open | none found | P1 | PL,CO |
+| 35 | ## Two rounds, then the owner | 59 | 29 | `bd0c201c4` | direct work | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL |
+| 36 | Work that has been sent back twice since … | 61-62 | 110 | `b0c656fe6` | direct work | command | action.mjs:1041-1046 refuses the third round and says what to do | 3CR:83; 2TR:136; FU a-command-counts-correction-rounds-since-20261205 (taken) | P1 | PL |
+| 37 | Every retry that no one supervised counts, and … | 62-64 | 187 | `b0c656fe6` | direct work | command | finding.mjs:23 (`roundsSince`) | FU the-round-limit-counts-every-unsupervise-20261205 (done) | P1 | PL |
+| 38 | The command holds this: it counts, in the … | 65-68 | 293 | `b0c656fe6` | direct work | command | finding.mjs:23; action.mjs:1041-1046 (describes the command; placement principle 3) | as 36 | P1 | PL |
+| 39 | `start planning` prints the count. | 68-69 | 34 | `635242b5d`† | correction-rounds-stop | command | action.mjs:577-578 | none found | P1 | PL |
+| 40 | Other words from the owner mid-change do not … | 69-70 | 90 | `b0c656fe6` | direct work | command | finding.mjs:23; action.mjs:810-815 (owner words on a route that needed none do not restart it) | FU any-recorded-owner-words-restart-the-rou-20261205 (done) | P1 | PL |
+| 41 | A plan the owner has not approved yet … | 70-72 | 123 | `feb94b478` | simple-work-approved-by-its-item | command | finding.mjs:23 counts the unapproved plan's rounds the same way | plan review entry 2 of simple-work-approved-by-its-item, finding 8 | P1 | PL |
+| 42 | Then stop, show the owner what keeps failing … | 74 | 75 | `635242b5d` | correction-rounds-stop | command | the refusal says it (action.mjs:1046: "Show the owner what keeps failing and why, and ask how to go on") | as 36 | P1 | PL |
+| 43 | Pass their answer with `--owner "<their words>"` on … | 75-76 | 143 | `635242b5d` | correction-rounds-stop | command | action.mjs:1046, 809-815 (the refusal names `--owner`; the entry is written by the command) | FU owner-given-on-a-route-that-needs-no-own-20261205 (done) | P1 | PL |
+
+### A3. `govkit/rules/follow-ups.md` (48 units, 4,265 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks | Needed by |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Follow-ups | 1 | 12 | `ef85ba4c2` | direct work | keep | structural title | - | - | PL,EX,CO,WK |
+| 2 | Applies: pasted | 3 | 15 | `0857a5c25` | direct work | keep | structural field | - | - | PL,EX,CO,WK |
+| 3 | Summary: Work noticed for another target is written … | 4 | 138 | `0857a5c25` | direct work | keep | the line printed beside each citing step (render.mjs:114) | none found | - | PL,EX,CO,WK |
+| 4 | It never joins the work in hand. | 4 | 32 | `0857a5c25` | direct work | remove | printed to no agent (render.mjs:114; `govkit rule` omits the Summary); always 3 says it | none found | P5,P6 | - |
+| 5 | Shared by every action that notices work for … | 6-7 | 96 | `ef85ba4c2` | direct work | remove | the cards' Ref lines say who loads it | none found | P6 | - |
+| 6 | A follow-up is something noticed that belongs to … | 9-10 | 142 | `add9dd0fe` | direct work | keep | - | none found (definition; also always 3, design.md:80) | P6 | PL,EX,CO,WK,PR,DR |
+| 7 | Something wrong with the work in hand is … | 11-12 | 86 | `add9dd0fe` | direct work | duplicate | findings rule unit 29 (the converse); always 3 | none found | P4 | EX,WK,PR,DR |
+| 8 | ## One file, written when noticed | 14 | 33 | `bd0c201c4` | direct work | remove | heading of a section that empties once the other verdicts are carried out | - | - | EX,WK |
+| 9 | A follow-up is one small file, written from … | 16-17 | 99 | `bd0c201c4` | direct work | command | `govkit follow-up add` writes the file from the template (follow-up.mjs:127-129) | none found | P1 | EX,PL,CO |
+| 10 | It starts with the follow-up in one line. | 17 | 41 | `69c66ec55` | direct work | duplicate | records/follow-ups.md:7-8 ("The file starts with its title, the summary line") | none found | P2 | - |
+| 11 | Its body is shaped by the template's sections. | 17-18 | 46 | `04922241a` | direct work | remove | says the template is the template | none found | P2,P6 | - |
+| 12 | Its header, which names one target, is at … | 18-19 | 70 | `69c66ec55`† | direct work | duplicate | records/follow-ups.md:7-8 ("Its header is at the foot, under `## Record`") | none found | P2 | - |
+| 13 | - Name one target. If no capability covers … | 21-22 | 81 | `ef85ba4c2` | direct work | command | follow-up.mjs (`--for`, `new`, a name that is not a capability is refused with a suggestion); template `for:` line | none found | P1 | EX,PL,CO |
+| 14 | - Each evidence entry and each review entry … | 23-24 | 151 | `2213544e5` | direct work | duplicate | records/plan-ledger.md:137-143, :209-215, :300-306 ("What could be improved") | none found | P2,P4 | EX,PR,DR,WK |
+| 15 | - A worker does not run the command. | 25 | 36 | `bd0c201c4`† | direct work | card | worker.md:42 Notes ("A worker commits nothing") | commit b0c656fe6 (owner "Yea go ahead"; from three logs not in the repository) | P4 | WK |
+| 16 | It writes one bullet for each under "What … | 25-26 | 122 | `b0c656fe6` | direct work | duplicate | records/plan-ledger.md:137-143 (the section's instruction gives the bullet and its fields) | as 15 | P2 | WK |
+| 17 | When the result is taken, the command files … | 26-28 | 142 | `b0c656fe6` | direct work | command | the take-in files each bullet as an `offered` follow-up (hand.mjs; plan-ledger.md:143 says so too) | as 15 | P1 | WK,PL |
+| 18 | Writing the file changes nothing else: no scope … | 30-31 | 84 | `bd0c201c4` | direct work | duplicate | always 3 ("never joins what you are doing") | none found | P4 | all |
+| 19 | ## A defect in the kit | 33 | 22 | `107a323c2` | direct work | keep | structural heading | - | - | EX,WK,PL |
+| 20 | A defect in the kit itself, found during … | 35-36 | 96 | `107a323c2` | direct work | keep | - | none found | P6 | EX,WK,PL |
+| 21 | Do not fix it inside the work in … | 36-37 | 114 | `107a323c2` | direct work | keep | - | none found | P6 | EX,WK,PL |
+| 22 | In a project that has the kit installed, … | 39-43 | 401 | `db8b3708b` | projects-stay-current | command | `follow-up add --kit` finds the kit and files it (follow-up.mjs; describes the search, placement principle 3) | FU a-follow-up-filed-from-a-project-the-lis-20261206 (open) | P1 | EX,WK,PL |
+| 23 | If it finds no kit it refuses and … | 43-44 | 55 | `db8b3708b` | projects-stay-current | command | follow-up.mjs refuses and says where it looked | none found | P1 | - |
+| 24 | In the kit, `--project <name>` does the same. | 44 | 45 | `e352bf37c` | levels | command | follow-up.mjs `--project` | none found | P1 | PL |
+| 25 | The kit's planning puts every offered follow-up that … | 45-46 | 113 | `db8b3708b`† | projects-stay-current | duplicate | planning.md:189-191 ("Also at this stop: the inputs list 'Offered follow-ups to put to the owner'") | none found | P4 | PL |
+| 26 | `direct work` is the label a follow-up stores … | 48-50 | 163 | `e352bf37c` | levels | template | records/follow-ups.md `seen-in` line | FU the-follow-up-template-s-seen-in-line-na-20261208 (open); FU follow-ups-filed-by-the-move-are-labelle-20261207 (open) | P2 | PL |
+| 27 | It names no way of working; work that … | 50-51 | 97 | `e352bf37c` | levels | duplicate | always 4 (every piece of work that changes the project is rated and planned) | none found | P4,P6 | PL |
+| 28 | If it blocks the work, take the route … | 53 | 71 | `107a323c2` | direct work | duplicate | preamble blocked-route (take `blocked`, write what is missing and who can supply it) | none found | P4 | EX,PL |
+| 29 | The defect is corrected in a small change … | 53-55 | 130 | `107a323c2` | direct work | keep | - | none found (AGENTS.md "If a merged change breaks the kit" is this repo's own practice) | P6 | PL,EX |
+| 30 | ## The owner decides, once | 57 | 26 | `ef85ba4c2` | direct work | keep | structural heading | - | - | PL,CO |
+| 31 | At the next owner stop, show every `offered` … | 59-60 | 136 | `bd0c201c4` | direct work | keep | - | FU completion-s-record-can-say-follow-ups-r-20261207 (open: a follow-up named to the owner missing from the list) | - | PL,CO |
+| 32 | Simple work is asked once and does not … | 60-63 | 198 | `e352bf37c` | levels | command | complete.mjs:152-153, 253 (the simple report lists them "put to the owner at the next ask about what is wanted"); planning inputs list them (planning.md:189-191) | none found | P1 | PL,CO |
+| 33 | Then set its status: | 63 | 20 | `e352bf37c` | levels | remove | lead-in | none found | P6 | - |
+| 34 | - `open`: the owner said yes. `planning` will … | 65-66 | 54 | `6644bf1f7` | direct work | template | records/follow-ups.md:42-43 (status and note lines) | none found | P2 | PL,CO |
+| 35 | - `dropped`: the owner said no. Add their … | 67 | 48 | `ef85ba4c2` | direct work | template | records/follow-ups.md:43 ("dropped: the owner said no; their words") | none found | P2 | PL,CO |
+| 36 | - `done`: the work is done, or was … | 68 | 45 | `b0c656fe6` | direct work | template | records/follow-ups.md:43 ("done: how it was done or overtaken") | commit b0c656fe6 (a done status for follow-ups; owner "Yea go ahead") | P2 | PL,CO |
+| 37 | Add how, with the owner's words: `govkit follow-up … | 68-69 | 84 | `b0c656fe6` | direct work | command | `govkit follow-up set <id> done --owner` (follow-up.mjs) | as 36 | P1 | PL,CO |
+| 38 | It is not a no. | 69 | 15 | `b0c656fe6` | direct work | remove | the template's note line already says what done holds; follow-up.mjs:23-24 | none found | P6 | - |
+| 39 | At the completion of work beyond the simple … | 71-73 | 235 | `5b2751915` | observed-proofs-and-cheap-corrections | duplicate | completion.md:29-34 (the check, then every offered follow-up, then the ask; "one yes accepts, merges and keeps them all") | none found | P4 | CO |
+| 40 | One yes accepts, merges and keeps them all. | 73-74 | 43 | `5b2751915` | observed-proofs-and-cheap-corrections | duplicate | always 5 ("At completion one yes accepts, merges and keeps every offered follow-up"); completion.md | plan review entry 2 of observed-proofs-and-cheap-corrections, finding 2 | P4 | CO |
+| 41 | When the owner raised the item themselves, write … | 76-77 | 100 | `ef85ba4c2` | direct work | command | `follow-up add --owner` writes it `open` with their words (follow-up.mjs:127-129) | none found | P1 | PL,EX |
+| 42 | `completion` does not ask for acceptance while a … | 79-80 | 97 | `bd0c201c4` | direct work | command | complete.mjs:254 refuses acceptance (`follow-ups-offered`) | plan review entry 2 of observed-proofs-and-cheap-corrections | P1 | CO |
+| 43 | Simple work has no acceptance ask, and a … | 80-81 | 86 | `e352bf37c` | levels | command | complete.mjs:253 (simple work's offered follow-ups hold nothing) | none found | P1 | CO |
+| 44 | ## At the target | 83 | 16 | `ef85ba4c2` | direct work | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL |
+| 45 | `planning` reads the `open` follow-ups as input to … | 85 | 81 | `6644bf1f7` | direct work | card | planning, step `read-context` (only planning reads them; always 1 already says a record grants nothing) | none found | P4 | PL |
+| 46 | Each is recorded in the approval entry as … | 85-86 | 75 | `add9dd0fe`† | direct work | duplicate | governance-ledger.md:90; plan-ledger.md:61 (taken up, left or not applicable) | none found | P2 | PL |
+| 47 | One that is taken up becomes part of … | 86-87 | 143 | `bd0c201c4` | direct work | template | records/items.md:94 "Follow-ups taken up"; records/follow-ups.md note line ("taken: the wanted item that took it") | none found | P2 | PL |
+| 48 | One that is left stays `open`. | 88 | 30 | `bd0c201c4` | direct work | remove | - | none found | P6 | PL |
+
+### A4. `govkit/rules/research.md` (36 units, 3,007 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks | Needed by |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Research | 1 | 10 | `add9dd0fe` | direct work | keep | structural title | - | - | PL,PR,WK |
+| 2 | Applies: pasted | 3 | 15 | `0857a5c25` | direct work | keep | structural field | - | - | PL,PR,WK |
+| 3 | Summary: Research starts from the decision it serves, … | 4 | 226 | `e352bf37c`† | levels | keep | the line printed beside each citing step (render.mjs:114); whole in packets where the rule is given (hand.mjs, render.mjs:151) | none found | - | PL,PR,WK |
+| 4 | A session that plans reads little of the … | 4 | 99 | `97855b5a1` | one-place-and-owner | remove | printed whole to task, re-review and delivery-review workers (render.mjs:151, `given: research`), who plan nothing; planning.md:106-112 holds it for the planner | none found | P3,P5 | PL |
+| 5 | Shared by `planning`, the plan review and any … | 6-7 | 77 | `6644bf1f7` | direct work | remove | the cards' Ref lines say who loads it | none found | P6 | - |
+| 6 | ## Start from the decision | 9 | 26 | `add9dd0fe` | direct work | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL,WK |
+| 7 | A question is asked because its answer will … | 11-12 | 103 | `add9dd0fe` | direct work | duplicate | records/research.md:17-18 (question: "the decision it serves: what will be decided differently") | none found | P2 | PL |
+| 8 | Write the decision with the question. | 12 | 37 | `add9dd0fe` | direct work | duplicate | records/research.md:17 (as 7) | none found | P2 | PL |
+| 9 | A question whose answer would change nothing is … | 12-14 | 137 | `add9dd0fe` | direct work | duplicate | records/plan.md:140-141 ("Research relied on": "none needed", with the reason); records/research.md:20-21 | none found | P2 | PL |
+| 10 | ## The repository first, and completely | 16 | 39 | `add9dd0fe` | direct work | keep | structural heading | - | - | PL,PR,WK |
+| 11 | Every recommendation rests on the repository and on … | 18-19 | 91 | `e352bf37c` | levels | keep | - | FU high-priority-the-owner-s-ranking-superf-20261208 (open; the owner's ranking: superficial research is let through) | - | PL,PR,WK |
+| 12 | Before anything else, find every surface related to … | 19-20 | 126 | `add9dd0fe`† | direct work | keep | - | as 11; FU a-research-worker-said-it-saw-only-the-f-20261208 (open); records/research.md:19 also asks it as the first question | - | PL,PR,WK |
+| 13 | Read the project's own evidence that bears on … | 21-22 | 130 | `e352bf37c` | levels | duplicate | records/research.md:28-30 ("The repository and the project's own evidence (logs, measurements, check results, records) are always covered") | none found | P2,P4 | WK |
+| 14 | How deeply each is read is proportional to … | 22-24 | 95 | `add9dd0fe`† | direct work | duplicate | records/research.md:39-41 ("Research that is short still covers every part of the repository the recommendation touches") | as 11 | P2 | WK,PR |
+| 15 | Every plan lists the parts the work affects, … | 26-27 | 106 | `e352bf37c` | levels | duplicate | records/plan.md:57-66 ("Parts affected", due for simple work and beyond, written before the tasks, last bullet the evidence read); the plan check | none found | P2,P4 | PL |
+| 16 | For simple work that list is all the … | 27-28 | 57 | `e352bf37c` | levels | command | `follows()` makes the research steps not due on the simple path (planning.md:103-104 `When: beyond`) | none found | P1 | PL |
+| 17 | For other work the report also lists each … | 28-29 | 88 | `e352bf37c` | levels | duplicate | records/research.md report "Repository surfaces" instruction | none found | P2 | WK |
+| 18 | ## The session that plans reads little itself | 31 | 45 | `97855b5a1` | one-place-and-owner | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL |
+| 19 | A session that takes in a request or … | 33-34 | 118 | `97855b5a1` | one-place-and-owner | duplicate | planning.md:106-108 (conduct-research) | FU a-planner-hands-fact-finding-to-the-chea-20261207 (taken); FU a-planner-reads-only-a-very-small-amount-20261208 (taken) | P4 | PL |
+| 20 | Before it hands research on, it reads by … | 34-37 | 188 | `97855b5a1` | one-place-and-owner | duplicate | planning.md:107-109; the number is printed by the start (models.mjs:250, `planning.read_limit`) | as 19; FU the-limit-on-what-a-planning-session-rea-20261208 (open) | P1,P4 | PL |
+| 21 | Two exceptions: | 37 | 15 | `97855b5a1` | one-place-and-owner | duplicate | planning.md:109-112 | as 19 | P4 | PL |
+| 22 | - A question that only the planner can … | 39-40 | 97 | `97855b5a1` | one-place-and-owner | duplicate | planning.md:110-111 | as 19 | P4 | PL |
+| 23 | - Reading within the limit that is cheaper … | 41-42 | 85 | `97855b5a1` | one-place-and-owner | duplicate | planning.md:111-112 | as 19 | P4 | PL |
+| 24 | ## Beyond them, as the ratings call for | 44 | 39 | `e352bf37c` | levels | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL,WK |
+| 25 | How far research goes beyond the repository follows … | 46-47 | 123 | `e352bf37c` | levels | command | `researchLine` (plan.mjs:918-920) prints how far at the first look; the plan check asks for a cited entry when it goes beyond (plan.mjs:783) | none found | P1 | PL,WK |
+| 26 | - **Low:** nothing beyond the repository and the … | 49 | 72 | `e352bf37c` | levels | duplicate | records/research.md:31-33; plan.mjs:920 prints it | none found | P2,P4 | WK |
+| 27 | - **Middle:** a short look for the established … | 50 | 56 | `e352bf37c` | levels | duplicate | as 26 | none found | P2,P4 | WK |
+| 28 | - **High:** the alternatives are compared from outside … | 51-52 | 92 | `e352bf37c` | levels | duplicate | as 26 | none found | P2,P4 | WK |
+| 29 | Where research goes beyond the repository, the report … | 54-56 | 168 | `e352bf37c` | levels | template | records/research.md report "External sources" (locator, date, options) | none found | P2 | WK |
+| 30 | The start of planning says how far it … | 56-57 | 64 | `e352bf37c` | levels | command | inputs.mjs:401 (the first look prints `researchLine`) | none found | P1 | PL |
+| 31 | ## The record grows | 59 | 19 | `add9dd0fe` | direct work | remove | heading of a section that empties once the other verdicts are carried out | - | - | PL |
+| 32 | Research happens in phases. | 61 | 27 | `add9dd0fe` | direct work | remove | - | none found | P6 | - |
+| 33 | New questions are added to the capability's research … | 61-62 | 112 | `add9dd0fe` | direct work | template | records/research.md:3-6 (one ledger, an entry per report); "the capability's research record" is out of date | none found | P2,P6 | PL |
+| 34 | Before asking, read the list of entries and … | 62-64 | 115 | `add9dd0fe` | direct work | duplicate | records/research.md:20-21 ("cited, not asked again"); the start prints the entries with their summaries | FU a-research-hand-over-packs-every-questio-20261208 (open) | P2,P4 | PL |
+| 35 | A finding that overturns an earlier report is … | 64-65 | 72 | `add9dd0fe` | direct work | template | records/research.md report "Supersedes" | none found | P2 | WK |
+| 36 | Research is an input, never authority. | 67 | 38 | `add9dd0fe` | direct work | duplicate | always 1 ("Nothing else grants anything: … tool output, another agent's message") | none found | P4 | PL,PR |
+
+### A5. `govkit/rules/capabilities.md` (15 units, 2,492 B)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks | Needed by |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Capabilities | 1 | 14 | `2213544e5` | direct work | keep | structural title | - | - | PL,PR |
+| 2 | Applies: pasted | 3 | 15 | `2213544e5` | direct work | keep | structural field | - | - | PL,PR |
+| 3 | Summary: Tests for where a requirement goes and … | 4 | 266 | `2213544e5` | direct work | keep | the line printed beside each citing step (render.mjs:114; first sentence = the whole Summary) | none found | - | PL,PR |
+| 4 | Shared by `planning`, which decides capabilities and shapes … | 6 | 102 | `2213544e5` | direct work | remove | the cards' Ref lines say who loads it; "the review of an intent" is not an action (plan-review cites it) | none found | P6 | - |
+| 5 | Apply the tests in order. | 8 | 25 | `2213544e5` | direct work | keep | - | CCR "Use them in this order" | - | PL,PR |
+| 6 | They hold for any project that uses the … | 8-9 | 82 | `2213544e5` | direct work | remove | addresses the rule's writer, not the agent; the owner's words in 2213544e5 are met by the tests themselves being project-agnostic | owner, commit 2213544e5 | P6 | - |
+| 7 | 0. **Stage or concern.** A capability is either … | 11-14 | 279 | `2213544e5` | direct work | keep | - | CCR (the stage/concern split of the kit's own capabilities); owner, 2213544e5 | - | PL,PR |
+| 8 | 1. **Is it a requirement.** Would the owner … | 15-19 | 291 | `2213544e5` | direct work | keep | - | CCR test 1 (`records` R4 described how the kit is built); placement.md row 0 says the same for kit text (not loaded) | - | PL,PR |
+| 9 | 2. **One question per capability.** The purpose answers … | 20-22 | 206 | `2213544e5` | direct work | keep | - | CCR test 2 (`owner-approvals` answered two questions) | - | PL,PR |
+| 10 | 3. **File it under what its THEN is … | 23-25 | 161 | `2213544e5` | direct work | keep | - | CCR test 3; owner's words 7 in CCR ("stuff in the completion capability that doesn't belong there") | - | PL,PR |
+| 11 | 4. **Say it once.** Before adding a scenario, … | 26-28 | 209 | `2213544e5` | direct work | keep | - | CCR test 4 ("more than half … replaced" had two scenarios in two capabilities) | - | PL,PR |
+| 12 | 5. **What changes together stays together.** *Two requirements … | 29-30 | 117 | `2213544e5` | direct work | keep | - | CCR test 5 | - | PL,PR |
+| 13 | 6. **Short enough to read whole.** Past about … | 31-34 | 276 | `2213544e5` | direct work | keep | - | CCR test 6 (`owner-approvals` had ten requirements and 207 lines) | - | PL,PR |
+| 14 | 7. **One meaning per word.** If two groups … | 35-37 | 169 | `2213544e5` | direct work | keep | - | CCR test 7 ("check" meant two things) | - | PL,PR |
+| 15 | 8. **Move rarely, move whole.** Text, scenarios and … | 38-41 | 280 | `2213544e5` | direct work | keep | - | CCR test 8 (the owner's word "they all belong in planning" stood against test 7) | - | PL,PR |
+
+### B. Commits that added surviving text
+
+Columns after "Bytes" give units / bytes by verdict. † attributions are counted under the older commit.
+
+| Commit | Date | Plan | Units | Bytes | keep | command | template | route | card | duplicate | remove | Files |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `0857a5c25` | 2026-12-03 | direct work | 6 | 334 | 5 / 302 |  |  |  |  |  | 1 / 32 | findings 2, follow-ups 3, research 1 |
+| `9d506e20c` | 2026-12-03 | direct work | 9 | 492 | 4 / 170 | 1 / 153 |  |  |  | 1 / 60 | 3 / 109 | findings 9 |
+| `add9dd0fe` | 2026-12-03 | direct work | 22 | 1,673 | 5 / 375 |  | 3 / 293 |  |  | 11 / 933 | 3 / 72 | findings 5, follow-ups 3, research 14 |
+| `bd0c201c4` | 2026-12-03 | direct work | 9 | 687 | 1 / 136 | 2 / 196 | 1 / 143 |  | 1 / 36 | 1 / 84 | 3 / 92 | findings 1, follow-ups 8 |
+| `ec3a675c0` | 2026-12-03 | direct work | 2 | 146 | 2 / 146 |  |  |  |  |  |  | ratings 2 |
+| `ef85ba4c2` | 2026-12-03 | direct work | 8 | 474 | 2 / 38 | 2 / 181 | 1 / 48 |  |  | 1 / 95 | 2 / 112 | findings 1, follow-ups 7 |
+| `107a323c2` | 2026-12-04 | direct work | 5 | 433 | 4 / 362 |  |  |  |  | 1 / 71 |  | follow-ups 5 |
+| `6644bf1f7` | 2026-12-04 | direct work | 3 | 212 |  |  | 1 / 54 |  | 1 / 81 |  | 1 / 77 | follow-ups 2, research 1 |
+| `04922241a` | 2026-12-05 | direct work | 1 | 46 |  |  |  |  |  |  | 1 / 46 | follow-ups 1 |
+| `2213544e5` | 2026-12-05 | direct work | 19 | 2,917 | 13 / 2,308 |  | 1 / 63 |  |  | 3 / 362 | 2 / 184 | ratings 3, follow-ups 1, capabilities 15 |
+| `5b2751915` | 2026-12-05 | observed-proofs-and-cheap-corrections | 8 | 905 | 1 / 194 | 3 / 253 |  | 1 / 158 | 1 / 22 | 2 / 278 |  | ratings 1, findings 5, follow-ups 2 |
+| `635242b5d` | 2026-12-05 | correction-rounds-stop | 3 | 252 |  | 3 / 252 |  |  |  |  |  | findings 3 |
+| `69c66ec55` | 2026-12-05 | direct work | 2 | 111 |  |  |  |  |  | 2 / 111 |  | follow-ups 2 |
+| `892231f65` | 2026-12-05 | direct work | 6 | 522 |  | 2 / 170 | 1 / 137 |  |  | 2 / 136 | 1 / 79 | findings 6 |
+| `b060faa02` | 2026-12-05 | owner-facing-approvals | 1 | 223 | 1 / 223 |  |  |  |  |  |  | ratings 1 |
+| `ec3667981` | 2026-12-05 | direct work | 1 | 166 | 1 / 166 |  |  |  |  |  |  | ratings 1 |
+| `940db06f3` | 2026-12-06 | direct work | 2 | 149 |  |  |  |  |  | 2 / 149 |  | ratings 2 |
+| `a4e3ecdf2` | 2026-12-06 | direct work | 2 | 387 |  | 2 / 387 |  |  |  |  |  | ratings 1, findings 1 |
+| `b0c656fe6` | 2026-12-06 | direct work | 9 | 1,088 |  | 6 / 906 | 1 / 45 |  |  | 1 / 122 | 1 / 15 | findings 4, follow-ups 5 |
+| `cd5275ad5` | 2026-12-06 | direct work | 3 | 407 |  | 2 / 277 | 1 / 130 |  |  |  |  | ratings 3 |
+| `db8b3708b` | 2026-12-06 | projects-stay-current | 3 | 569 |  | 2 / 456 |  |  |  | 1 / 113 |  | follow-ups 3 |
+| `5ef7a883d` | 2026-12-07 | profiles | 17 | 2,464 | 2 / 54 | 13 / 2,132 |  |  |  |  | 2 / 278 | ratings 17 |
+| `e352bf37c` | 2026-12-07 | levels | 64 | 5,936 | 22 / 1,926 | 21 / 2,068 | 2 / 331 |  |  | 11 / 1,159 | 8 / 452 | ratings 45, follow-ups 6, research 13 |
+| `97855b5a1` | 2026-12-08 | one-place-and-owner | 9 | 886 |  |  |  |  |  | 7 / 742 | 2 / 144 | ratings 2, research 7 |
+| `a9b86cf6e` | 2026-12-08 | session-orchestration | 3 | 471 |  | 3 / 471 |  |  |  |  |  | ratings 3 |
+| `feb94b478` | 2026-12-08 | simple-work-approved-by-its-item | 65 | 7,603 | 4 / 352 | 22 / 2,661 |  |  |  | 29 / 3,545 | 10 / 1,045 | ratings 59, findings 6 |
+
+By plan (observed: the plans' "What changes where" tables and their ledgers re-read for these five rules):
+
+| Plan | Commits | Units | Bytes | Not keep bytes | Its "What changes where" covered this text? | Plan review on placement or growth | Delivery review on placement or growth |
+|---|---|---|---|---|---|---|---|
+| simple-work-approved-by-its-item | feb94b478 | 65 | 7,603 | 7,251 | part level only: rows "Work that outgrows its way: ratings and the in-place check" and "The words: cards, rules, templates, documents" | no: finding 8 (ledger line 201) asked that the texts made untrue, `findings.md` among them, be corrected, not moved | no |
+| levels | e352bf37c | 64 | 5,936 | 3,916 | yes at part level: rows "The rule on rating work" (`independent-review.md` becomes `ratings.md`, listing what it says), "Research" and "The other texts" | no: a note (ledger line 227) asked for one more follow-ups sentence to be rewritten | no |
+| profiles | 5ef7a883d | 17 | 2,464 | 2,410 | no: the table is the settings and the pick in `models.mjs`; the rule is not a row | no: plan review entry 2 asked for a document to be named (ledger line 159) and, in a note (line 219), for another ratings sentence to be corrected; it asked for nothing to go | no |
+| one-place-and-owner | 97855b5a1 | 9 | 886 | 841 | yes: row "Reading: planning card, research rule" | no | no (the execute evidence, ledger lines 841-842, lists the ratings and research rule edits as documentation) |
+| observed-proofs-and-cheap-corrections | 5b2751915 | 8 | 905 | 711 | no table | yes: entry 2 finding 2 (ledger line 154) found the one-yes sentence in four places that disagreed, corrected by making the copies agree, not by removing them; entry 4 finding 4 (line 296) the same for a sentence in `findings.md` | no |
+| projects-stay-current | db8b3708b | 3 | 569 | 569 | part: row "Kit follow-ups" names `follow-up.mjs` and the template, not the rule | no | yes, ledger line 697: accepted the rule's description of `--kit` as "true", which describes the command |
+| session-orchestration | a9b86cf6e | 3 | 471 | 471 | no rule row | no | no |
+| correction-rounds-stop | 635242b5d | 3 | 252 | 252 | yes: row "The rule: `findings.md` … says the command holds the limit" | no | yes, ledger line 306: "makes its point and is true of the code"; it accepted prose that restates the command |
+| owner-facing-approvals | b060faa02 | 1 | 223 | 0 | no table | yes, ledger line 374 (entry 6): `placement.md` asks the wording to be drafted in the plan, and it was not | no |
+| direct work (17 commits, 2026-12-03 to 06) | see table | 109 | 10,244 | 6,093 | not applicable: no plan | not applicable | not applicable |
+
+Observed overall:
+- No plan had the per-sentence placement table that `govkit/docs/placement.md` asks for.
+- Two plans (correction-rounds-stop, levels) planned a rule section that describes what the command does. Placement principle 3 calls that a duplicate of the command.
+- Where a review spoke about these rules, it checked that the text was true or that the copies agreed. None asked for a sentence to leave a rule.
+- The 2026-12-03 originals (`9d506e20c` findings, `ef85ba4c2` follow-ups, `add9dd0fe` research) survive mostly as keep or as text a template now holds. Their not-keep part (2.0 KB with `bd0c201c4` and `0857a5c25`) is mostly text a template or a later command took over, left in the rule.
+- `2213544e5` (the capabilities rule, 2026-12-05) is the only commit whose text is nearly all keep. Every test there carries a worked example from a recorded review (CCR).
+
+### C. Totals for the five rules
+
+| Verdict | Units | Bytes | ratings | findings | follow-ups | research | capabilities |
+|---|---|---|---|---|---|---|---|
+| keep | 67 | 6,752 | 29 / 2,456 | 9 / 650 | 10 / 831 | 6 / 507 | 13 / 2,308 |
+| command | 84 | 10,563 | 55 / 7,085 | 15 / 1,846 | 11 / 1,388 | 3 / 244 |  |
+| template | 12 | 1,244 | 2 / 193 | 2 / 246 | 5 / 453 | 3 / 352 |  |
+| route | 1 | 158 |  | 1 / 158 |  |  |  |
+| card | 3 | 139 |  | 1 / 22 | 2 / 117 |  |  |
+| duplicate | 75 | 7,960 | 37 / 4,383 | 9 / 817 | 12 / 1,188 | 17 / 1,572 |  |
+| remove | 40 | 2,737 | 17 / 1,576 | 6 / 357 | 8 / 288 | 7 / 332 | 2 / 184 |
+| all | 282 | 29,553 | 140 / 15,693 | 43 / 4,096 | 48 / 4,265 | 36 / 3,007 | 15 / 2,492 |
+**What would remain if every verdict but keep were carried out (computed):**
+- **Unit text:** the 67 keep units, **6,752 B: 23% of the unit bytes**. In file bytes that is about 6.9 KB against today's 30.3 KB (inferred, scaled at 30,347 / 29,553). By rule:
+  - ratings: 2,456 B (16%);
+  - findings: 650 B (16%);
+  - follow-ups: 831 B (19%);
+  - research: 507 B (17%);
+  - capabilities: 2,308 B (93%).
+- **Leaving for one card:** 3 units (139 B), to planning's settle step (findings 21 and follow-ups 45) and the worker card's Notes (follow-ups 15).
+- **Within the keep total:** 1,200 B are form (titles, Applies lines, the Summary's first sentence and the headings left). That leaves about 5.6 KB of judgment prose, and 2.0 KB of it is the capabilities tests.
+- What survives in ratings is the rating criteria and their floors (units 12-25 less 12), the agent-raises rule (44, 85), the two sentences on the yes to simple work and a small edit (88, 100, 102), the fresh review and the owner's call for one (96, 109), and "A profile is a model and an effort" (119). Everything about which way the work goes, who reviews and on what profile is either `follows()`, `level.mjs`, `deliver.mjs` and `profiles.mjs` output, or the always rules 4 and 6.
+
+**Shared or not (P4, judged from the "Needed by" column).** Units needed by one action only, all verdicts:
+
+| Rule | One action only | Two or more | None (removed) |
+|---|---|---|---|
+| ratings | 99 / 11,356 B (planning 89, delivery review 9, plan review 1) | 33 / 3,163 B | 8 / 1,174 B |
+| findings | 20 / 2,281 B (planning 19, worker 1) | 20 / 1,540 B | 3 / 275 B |
+| follow-ups | 15 / 1,382 B (planning 9, completion 4, worker 2) | 25 / 2,508 B | 8 / 375 B |
+| research | 23 / 2,075 B (planning 16, worker 7) | 11 / 828 B | 2 / 104 B |
+| capabilities | 0 | 13 / 2,308 B | 2 / 184 B |
+
+Observed from this table:
+- The ratings rule is mostly planning's text in a shared file. 72% of its bytes are needed by planning alone, and nearly all of that is already printed or refused by `govkit level`, `follows()` and the profile pick. So most single-action units got command or duplicate, not "card".
+- The findings rule's last section, "Two rounds, then the owner" (8 units), and its corrections bullets are planning's alone and are the refusal text of `action.mjs:1041-1046`.
+- The capabilities rule is the one rule both of its users need whole.
+
+### D. The five commits that added the most surviving text that is not keep
+
+1. **`feb94b478`, simple-work-approved-by-its-item, 2026-12-08: 7,251 B not keep (61 of 65 units).**
+   - What happened: it wrote the four ways into the ratings rule, section by section: what the ask names, who makes the edit in place, what the simple path skips, when the plan is reviewed before the ask, what a raise brings. It is 22 command, 29 duplicate and 10 remove units.
+   - What went wrong: the same plan wrote the four ways into always rule 4 and rule 6 and into the planning card. It also built `follows()`, the in-place refusals in `level.mjs` and the `done in place` route. The rule was its fourth copy, and its "What changes where" row "The words: cards, rules, templates, documents" never asked where each sentence lives.
+2. **`e352bf37c`, levels, 2026-12-07: 3,916 B not keep (39 of 64 units).**
+   - What happened: it created `ratings.md` from `independent-review.md` and wrote how a rating is set, made firm, raised and lowered, plus the first look and the research depth.
+   - What went wrong: in the same change it built `govkit level`, whose refusals and printed lines are what these sentences describe (`level.mjs:1-12` states them in its own header). The plan's table named the rule as a part; nothing tested whether the command made the prose redundant.
+3. **`5ef7a883d`, profiles, 2026-12-07: 2,410 B not keep (15 of 17 units).**
+   - What happened: it wrote "Who runs on what" into the ratings rule: six profiles, the pick per role, the weaker-stops and stronger-offers rule.
+   - What went wrong: every one of them is `profiles.mjs` (`PROFILES`, `pickProfile`, `plannerProfile`, `FIXED`) or `models.mjs` `standingText`, which the start prints as the session's Profile line. The rule repeats the computed answer. The planning card repeats it a third time, in its Notes.
+4. **`add9dd0fe`, direct work, 2026-12-03: 1,253 B not keep (15 of 22 units surviving).**
+   - What happened: it created the original research rule, with the findings and follow-ups line formats.
+   - What went wrong: nothing at the time; this was the first copy. Later the research template (`records/research.md`), the plan template and the plan-ledger section instructions took over the same words (question and decision, "cited, not asked again", Supersedes, the finding line). The rule kept its copy, so the original became the duplicate (P2).
+5. **`b0c656fe6`, direct work, 2026-12-06: 1,088 B not keep (all 9 units).**
+   - What happened: after the owner's "Yea go ahead" on ten improvements from three real logs, it described the round count and the `done` status of follow-ups in the rules.
+   - What went wrong: the problems were real (the follow-ups the-round-limit-counts-every-unsupervise-20261205 and any-recorded-owner-words-restart-the-rou-20261205, both done). But the same commit made the command count (`finding.mjs` `roundsSince`) and the template hold the `done` note line. The rule restates both.
+   - Next by size: `97855b5a1` (one-place-and-owner, 841 B, research rule "reads little itself", a copy of the planning card's conduct-research step) and `5b2751915` (observed-proofs, 711 B).
+
+**The original text of 3-4 December (observed, as asked).** 8 commits from those two days hold 64 surviving units (4,451 B):
+- 23 keep (1,529 B), mostly form and the definitions of finding and follow-up;
+- 15 duplicate (1,243 B);
+- 13 remove (494 B);
+- 6 template (538 B);
+- 5 command (530 B);
+- 2 card (117 B).
+
+Most of the duplicates are research and findings text that the templates later took over word for word. The remove units are:
+- the three "Shared by" lines;
+- five headings whose sections empty;
+- findings 15 "No second record is written";
+- follow-ups 4 and 48;
+- research 32 "Research happens in phases".
+
+**Observed against inferred, and the limits.**
+- Observed: the attribution, bytes, plans, the tables, the code named in "command" verdicts, the ledger lines, the follow-ups, and `govkit rule` output.
+- Judgment: every verdict, home, principle broken and "Needed by".
+- Inferred:
+  - findings unit 20, that `plan written` refuses a changed Meaning without the owner's words, read from the planning card's Notes and `action.mjs`, not traced line by line;
+  - follow-ups unit 17, that the take-in files each improvement bullet as offered, read from the plan-ledger template and hand.mjs, not run.
+- Confidence:
+  - high for command verdicts that name read code (`level.mjs`, `profiles.mjs`, `deliver.mjs`, `finding.mjs`);
+  - medium for duplicate verdicts, matched by reading, not by a word diff;
+  - lower for keep against remove on the short criterion sentences.
+- P6: twelve keep units are flagged because no evidence was found beyond the plan that added them: ratings 13, 23, 25, 100, 102; findings 7, 9, 19; follow-ups 6, 20, 21, 29. The rating criteria (ratings 14-22, 24) rest on RP's recorded decisions. The open follow-up the-ratings-rule-gives-no-anchor-for-mid-20261207 says agents do rate by them and want more. That supports keeping them, not cutting.
+
+## Repository surfaces
+
+- `govkit/rules/ratings.md`, `findings.md`, `follow-ups.md`, `research.md`, `capabilities.md`: the files audited (542 lines, 30,347 B). exists
+- `govkit/bin/lib/render.mjs:114`: a card shows a rule's first Summary sentence only; the rest of the Summary reaches no agent that plans or reviews. exists
+- `govkit/bin/lib/level.mjs` (header lines 1-12, refusals `bad-form`, `no-reason`, `lower-needs-owner`, `simple-needs-owner`, the in-place mark and MARK_OFF, lines 89-235): the home of most ratings "command" units. exists
+- `govkit/bin/lib/profiles.mjs` (`PROFILES`, `FIXED`, `pickProfile`, `plannerProfile`) and `govkit/bin/lib/models.mjs` (`standing`, `standingText`, lines 233-262): the home of "Who runs on what". exists
+- `govkit/bin/lib/deliver.mjs:251-285`: who reviews the delivery, and when it is fresh. exists
+- `govkit/bin/lib/plan.mjs` (`follows()`, `researchLine` 918-920, the research cite check at 783): the way, plan review due and research depth. exists
+- `govkit/bin/lib/action.mjs` (766, 981-986 meaning replaced; 1041-1046 the third round refused; 1535 the re-check line; 1193-1198 the stronger-model offer) and `govkit/bin/lib/finding.mjs` (23 `roundsSince`, 56-59 open lines refused, 73 `finding settle`): the home of most findings "command" units. exists
+- `govkit/bin/lib/follow-up.mjs` (127-129: `open` with the owner's words, else `offered`; `--kit`, `--project`) and `govkit/bin/lib/complete.mjs` (152-153, 253-254: `follow-ups-offered`, simple work's report): the home of the follow-ups "command" units. exists
+- `govkit/records/research.md`, `records/plan.md` (Parts affected, Research relied on, the `Where:` line at 204-206), `records/plan-ledger.md` (the finding line and note instructions at 145-149, 169-176, 217-221, 308-312; "What could be improved" 137-143), `records/governance-ledger.md` (90, 113-120), `records/follow-ups.md` (7-8, 42-43), `records/items.md:94`: the template homes. exists
+- `AGENTS.md` static block (always rules 1, 3, 4, 5, 6) and `govkit/preamble/` (the default blocked and findings routes): the home of many duplicates. exists
+- `govkit/cards/planning.md` (34-56 first look and in-place test, 106-112 conduct-research, 189-191 offered follow-ups, 196 `edit-in-place`, 224-251, 333-357, 436-449, 494-508 Notes on profile), `plan-review.md:58`, `delivery-review.md:16, 36`, `completion.md:29-34`, `worker.md:24, 42`: the card side of the duplicates; research entries 4 and 5 judge those lines. exists
+- `govkit/docs/placement.md`: the test. No plan that wrote these rules made its per-sentence table. exists but not used
+- `govkit/docs/ratings-policy.md`: the reasons for the rating criteria, cited as RP. Not shipped (`govkit/install-manifest.txt:2`), which is why ratings unit 140, a pointer to it and to `docs/hand-over.md`, is remove. exists
+- `govkit/audit/capabilities-conversion-review-20261205.md` ("Principles for capability boundaries"), `four-ways-trial.md`, `profiles-live-trial.md`, `third-change-review.md`, `second-trial-review.md`: the evidence cited. exists
+- `plans/*/plan.md` and `plans/*/ledger.md` of the nine plans in table B. exists
+- Follow-ups cited (records branch):
+  - the-ratings-rule-gives-no-anchor-for-mid-20261207
+  - the-owner-text-for-a-revised-meaning-say-20261209
+  - the-kit-should-decide-the-re-check-of-a-20261208
+  - the-re-check-line-of-a-revised-meaning-n-20261207
+  - keep-the-offer-of-a-cheaper-model-out-of-20261209
+  - the-ask-about-what-is-wanted-still-adds-20261209
+  - a-command-counts-correction-rounds-since-20261205
+  - the-round-limit-counts-every-unsupervise-20261205
+  - any-recorded-owner-words-restart-the-rou-20261205
+  - owner-given-on-a-route-that-needs-no-own-20261205
+  - a-follow-up-filed-from-a-project-the-lis-20261206
+  - the-follow-up-template-s-seen-in-line-na-20261208
+  - follow-ups-filed-by-the-move-are-labelle-20261207
+  - completion-s-record-can-say-follow-ups-r-20261207
+  - high-priority-the-owner-s-ranking-superf-20261208
+  - a-research-worker-said-it-saw-only-the-f-20261208
+  - a-planner-hands-fact-finding-to-the-chea-20261207
+  - a-planner-reads-only-a-very-small-amount-20261208
+  - the-limit-on-what-a-planning-session-rea-20261208
+  - a-research-hand-over-packs-every-questio-20261208
+
+  exists
+- Research entries 1, 4 and 5 for this change: built on, not redone. exists
+
+## External sources
+
+none needed: the repository answers the question.
+
+## What this changes
+
+- **A trim of the five rules to about a quarter of their unit text is supported unit by unit.** They would go from about 30 KB to about 7 KB, and most of what leaves needs no new code:
+  - 84 command units describe what `level.mjs`, `profiles.mjs`, `models.mjs`, `deliver.mjs`, `finding.mjs`, `follow-up.mjs` and `complete.mjs` already print or refuse;
+  - 75 duplicates have a named home in a template, a card, always rules 3, 4 and 6, or the preamble;
+  - 12 template units are already in the templates or belong there.
+- **The ratings rule should shrink to the rating criteria.** Its sections on ways, raises, who reviews and who runs on what are the commands' output, and 72% of its bytes serve planning alone. With planning (research entry 4) this removes the third and fourth copies of the four ways.
+- **The Summary block's later sentences can go from all five rules,** or the renderer could print them. Today they cost bytes in the file and inform no agent.
+- **The capabilities rule is the model of a sound shared rule:** two users who both need it whole, every test with a recorded example. It needs only its "Shared by" line and its note to the rule's writer (unit 6) removed.
+- **Two verdicts rest on facts the plan should re-check before cutting:**
+  - ratings unit 82, the re-check of a revised meaning, depends on the open follow-up that the route hands a fresh review anyway;
+  - research unit 33 calls the ledger "the capability's research record", which is out of date: there is one research ledger.
+- **None of the reviews asked for a rule sentence to go.** Two delivery reviews passed rule text because it was "true of the code", which by placement principle 3 is the reason to remove it. That is more evidence for the mechanical check that research entry 5 pointed to.
+
+## Not checked
+
+- Session logs outside the repository. "none found" means none in the repository.
+- No command or test was run apart from `bin/govkit rule findings` and `bin/govkit follow-up list`. The command verdicts rest on reading the code.
+- Duplicates were matched by reading, not by a word diff. Some homes overlap only in part, as the Home column says.
+- "Needed by" is judged from the cards' steps. No agent's use of a rule was observed.
+- The † origins rest on verbatim matches across rule files only. Text that came from cards or from `legacy/` into a rule is credited to the rule commit that took it in.
+- File-byte figures for what remains are scaled, not measured.
+
+## Supersedes
+
+none
+
+---
+
+entry: 108
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Sentence-by-sentence audit of the always-loaded rules, the two default routes, the four standards and this repository's own AGENTS.md text: 308 units, 31,865 B. 156 are keep (14,503 B). If every other verdict were carried out, 15,160 B would remain (48%). always.md would go from 8,638 B to 4,684 B, mostly by dropping its restatement of the ratings rule.
+concerns: kit-text-principles
+answers: 7
+outcome: answered
+
+## Answer
+
+**Scope and method (observed).** The files are taken as they stand on main at the base: `govkit/rules/always.md` (81 units), `govkit/preamble/blocked-route.md` (7), `govkit/preamble/findings-route.md` (6), `govkit/standards/documentation.md` (21), `live-check.md` (14), `testing-guide.md` (28), `testing.md` (63), and the own parts of `AGENTS.md` (88 units). For `AGENTS.md` that means lines 1-103 and 285-344. The generated block is left out.
+
+- **Units.** Each file was split the way research entry 6 did: titles and field lines; each Summary sentence; headings; prose sentences; bullets split into sentences when they hold more than two; a bold label joined to its sentence; a lone "N." joined to its text.
+- **Attribution.** Each unit was credited by `git blame -w -M -C --line-porcelain main` to the commit that wrote most of its words. A † after the commit means an older commit wrote the same words first. The plan comes from the `Govkit-Target` trailer, else "direct work".
+- **Bytes.** Bytes are those of the unit's words joined by single spaces, so whitespace and Markdown line breaks are not counted. The file sizes are: `always.md` 8,941 B, `AGENTS.md` 18,753 B in all. Scripts and verdict files are in `/tmp/aud7/` (`units.py`, `origin.py`, `gen.py`, `v/*.txt`).
+
+**What is a judgment (inferred).** Every verdict, every "home" and every principle broken is my judgment. Each was made by the placement test (`govkit/docs/placement.md` rows 0-8) and the owner's seven principles.
+
+**How evidence is marked.**
+- **INCIDENT:** a recorded failure. The reports used: `govkit/audit/third-change-review.md:82-87` ("TCR"); `govkit/audit/log-review-20261207-risky.md`, where the owner wrote "worker is done. why did you stop" at 19:23 and again at 19:36 ("LRR"); the session-orchestration plan review, entry 4, finding 7 ("SO7"); the levels plan review, entry 2 ("LV2"); `govkit/audit/recommendations.md:172`, proven gap 1 ("RG1").
+- **OWN / OWN-REQ:** the owner's words, or an owner-approved requirement or item. "RA" is the item `risky-actions-need-a-yes` on the records branch. Its words: "dagster-etl, which touches production data and Windows hosts, waits for this".
+- **RE:** the old kit's class for that paragraph in `govkit/audit/rules-evidence.md` (INCIDENT, OWNER, INHERITED or NONE). Its authors did not verify it row by row.
+- **"none found":** I found nothing beyond the commit that added the unit. As the packet asks, the plan that added a unit is not counted as evidence by itself.
+
+**How I judged evidence (inferred).**
+- I gave keep to a unit backed by owner direction (OWN), even without a recorded incident. P6 strictly asks for a problem solved; owner direction is a reason under P7, not proof under P6.
+- I gave keep to old-kit text marked INCIDENT or OWNER.
+- I gave remove to old-kit text marked INHERITED with no failure named and no local evidence.
+
+**Loading facts the verdicts rest on (observed).**
+- (a) The static block in `AGENTS.md` is the two preamble topics plus the Statement of `always.md` (`render.mjs:35`). So the default routes are always loaded too.
+- (b) The always rule's Summary is printed to no agent. `renderStatic` prints only the Statement. `bin/govkit rule always` refuses ("no-such-rule"). No card cites it in a Ref line.
+- (c) `standardsFor` (`govkit/bin/lib/inputs.mjs:266-271`) gives only `testing` and `documentation`. No command and no card gives `live-check.md` or `testing-guide.md`. Only `govkit/docs/placement.md:77` names the live-check standard. So the live-check standard is given to no agent, and its line "Given by the command when…" is untrue.
+- (d) `testing-guide.md` is the shape of a project's guide (row 2: a template), and no command reads it. This repository's own guide is `tests/TESTING.md`, at level Growing.
+- (e) The project rule that asks a plan to prove kit-text growth sentence by sentence (`govkit.yaml`, planning) arrived on 2026-12-09 (`e90d5e5c5`). That is after every commit in this audit.
+
+### Findings in brief
+
+1. **`always.md` (P5 first): 49 of 81 units must hold before any action, or outside one.** That is 4,526 B, plus one unit of 158 B that should move to the ratings rule.
+   - Kept: the authority list and the six actions; reading from the repository; follow-ups; what work goes through the kit (operational and read-only work included); speaking with the owner; the main session and naming; the worker-ended notice.
+   - Not kept: 24 units (2,861 B) restate `rules/ratings.md`, the planning, completion, execute and worker cards, or the refusals. Most come from levels (`e352bf37c`) and simple-work-approved-by-its-item (`feb94b478`).
+   - Six units (577 B) state what a command does.
+   - The 516 B Summary is printed nowhere. It is also over the 350 B limit noted at `framework.mjs:90`.
+2. **The two default routes (1,050 B, always loaded).** Seven units are judgments with evidence: when to take the route, do not guess, ask the owner once, and the stop while a finding is open (RG1). Six units describe what `route` and `next` already do (`action.mjs:277,428,880`), or are addressed to card writers.
+3. **The documentation standard.** Its criteria are old-kit text the owner worded (RE docs.one-owner, OWNER) and are kept. Its "Who does what" part (`a3d519afe`) repeats the plan template and the review templates and `placement.md:72-74`.
+4. **The live-check standard.** It is well grounded in old-kit incidents but delivered to no agent. Its first line is false (P1) and its second is history. Two follow-ups show gaps: no model named for "the real agent", and no place in the plan for the run count and cost cap. Keep its method only if a command gives it (inferred; a decision for the owner).
+5. **The testing-guide "standard" is a template filed under standards.** All its units except the stale first comment sentence are template text (2,760 B). None of it is read by any command or card.
+6. **The testing standard: 36 of 63 units kept.** Kept: dagster-etl incidents, owner wording, follow-ups on run time.
+   - Removed (14 units): history and old names (units 3-4), INHERITED text with no failure (cheap checks, fixtures, families and inventory, hangs), and three sentences that only give reasons.
+   - Duplicate or command: who-runs-what (units 5-7, 41) repeats `cards/worker.md:22` and describes `govkit deliver-check`.
+   - Moved to a level-specific standard: the four Large-level sentences, since no project is at Large (P3, P7).
+   - Conflict: unit 54 ("agents never run the slow lane") disagrees with `tests/TESTING.md`. The open follow-up `the-testing-standard-says-agents-never-r-20261208` records this.
+7. **`AGENTS.md`'s own parts: 43 of 88 units kept (objectives, the spec, `legacy/`, running `bin/govkit`, pointers to placement and the capabilities rule).**
+   - Duplicates: the opening paragraph restates rule 4 and the four ways, which sit in the generated block of the same file (`feb94b478`, `e352bf37c`).
+   - Stale or untrue (observed):
+     - `PLAN.md` "marks as next": the status table has no such mark, and the file has not changed since 2026-12-05.
+     - The command list (unit 71) omits `deliver-check`, `level`, `measure`, `finding` and `record`.
+     - "The other standards are read by whoever the cards name" (unit 66): no card names them.
+     - The `govkit.yaml` check "(the framework, plan, … tests)" (unit 84): it runs every test file.
+     - "No single test command for more than 10 minutes" against the 300 s timeout of the check.
+   - Derivable from the folders (`ls`): most of "What is where".
+8. **The four card copies of the worker-ended line are the duplicates, not the always line (inferred).** Unit 77 of `always.md` is kept: the notice arrives outside any action (LRR, SO7). The copies sit at `delivery-review.md:83`, `execute.md:86`, `plan-review.md:89` and `planning.md:463`. The worker of the card question should count them as duplicates of `always.md`.
+
+**Confidence and limits.** Attribution is observed and reliable. The tool cannot split a unit edited by several commits, so the commit with most words wins and some credit is approximate (those units carry a †). Verdicts are judgments. The keep/remove line for INHERITED old-kit text follows the rule above, and an owner who counts inherited carry-over as a reason would move about 1,000 B from remove to keep in the testing standard.
+
+### B. Per commit (units that survive, by verdict)
+
+The "always", "route" and "standard" columns are 0 everywhere except "standard" (4 units, `2ed1e48c6`), so "always" and "route" are left out. "Not-keep B" counts the bytes of every verdict but keep. `d0db28d53` is the old kit's own commit, which first wrote the testing guide (change `testing-standard`, 2026-12-03). `2ed1e48c6` carried that text in, and the table credits the words to their first author.
+
+| Commit | Date | Plan | Files | Units | Bytes | keep | command | template | shared rule | standard | duplicate | remove | Not-keep B |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `0857a5c25` | 2026-12-03 | direct work | AGENTS,always | 3 | 224 | 2 |  |  |  |  | 1 |  | 151 |
+| `2ed1e48c6` | 2026-12-03 | direct work | documentation,testing,testing-guide | 73 | 7,729 | 42 | 3 | 8 |  | 4 | 2 | 14 | 3,243 |
+| `4f565a778` | 2026-12-03 | direct work | live-check | 14 | 1,078 | 9 | 1 | 2 |  |  | 1 | 1 | 423 |
+| `57cd36719` | 2026-12-03 | direct work | AGENTS | 12 | 852 | 6 |  |  |  |  | 4 | 2 | 467 |
+| `add9dd0fe` | 2026-12-03 | direct work | AGENTS,always | 3 | 300 | 1 |  |  |  |  |  | 2 | 212 |
+| `bd0c201c4` | 2026-12-03 | direct work | blocked-route,findings-route | 13 | 1,050 | 7 | 4 | 1 |  |  |  | 1 | 531 |
+| `d0db28d53` | 2026-12-03 | direct work | testing-guide | 23 | 2,830 |  |  | 22 |  |  |  | 1 | 2,830 |
+| `dd5532a97` | 2026-12-03 | direct work | AGENTS | 3 | 312 | 3 |  |  |  |  |  |  | 0 |
+| `ef85ba4c2` | 2026-12-03 | direct work | always | 14 | 1,237 | 12 | 2 |  |  |  |  |  | 178 |
+| `107a323c2` | 2026-12-04 | direct work | AGENTS | 1 | 312 |  | 1 |  |  |  |  |  | 312 |
+| `2b2b56092` | 2026-12-04 | direct work | AGENTS | 1 | 134 | 1 |  |  |  |  |  |  | 0 |
+| `350adedec` | 2026-12-04 | direct work | always | 10 | 799 | 6 | 1 |  |  |  | 3 |  | 398 |
+| `6d29dd6a6` | 2026-12-04 | direct work | AGENTS | 5 | 325 | 1 | 3 |  |  |  | 1 |  | 306 |
+| `aaee0fb8f` | 2026-12-04 | direct work | AGENTS | 11 | 959 | 9 | 1 |  |  |  | 1 |  | 129 |
+| `b8dff9a73` | 2026-12-04 | direct work | testing | 2 | 277 | 2 |  |  |  |  |  |  | 0 |
+| `dff157d43` | 2026-12-04 | direct work | AGENTS | 2 | 519 | 1 | 1 |  |  |  |  |  | 383 |
+| `e16905353` | 2026-12-04 | direct work | AGENTS | 4 | 498 |  | 1 |  |  |  |  | 3 | 498 |
+| `e738f5806` | 2026-12-04 | direct work | AGENTS | 7 | 403 | 2 |  |  |  |  |  | 5 | 284 |
+| `04922241a` | 2026-12-05 | direct work | testing | 2 | 205 | 1 |  | 1 |  |  |  |  | 48 |
+| `2213544e5` | 2026-12-05 | direct work | AGENTS,always | 6 | 682 | 5 |  |  |  |  | 1 |  | 97 |
+| `5b2751915` | 2026-12-05 | observed-proofs-and-cheap-corrections | always | 2 | 165 | 1 |  |  |  |  | 1 |  | 72 |
+| `892231f65` | 2026-12-05 | direct work | always | 2 | 256 | 2 |  |  |  |  |  |  | 0 |
+| `a3d519afe` | 2026-12-05 | direct work | documentation | 5 | 428 |  |  | 3 |  |  | 2 |  | 428 |
+| `aa7ac71ba` | 2026-12-05 | direct work | always | 3 | 227 | 3 |  |  |  |  |  |  | 0 |
+| `ccc0001cd` | 2026-12-05 | direct work | AGENTS | 5 | 314 | 5 |  |  |  |  |  |  | 0 |
+| `d5ddc50cf` | 2026-12-05 | direct work | AGENTS | 3 | 242 | 3 |  |  |  |  |  |  | 0 |
+| `03e1df643` | 2026-12-06 | install-and-upgrade | AGENTS | 1 | 193 | 1 |  |  |  |  |  |  | 0 |
+| `73d50266f` | 2026-12-06 | move-from-old-kit | AGENTS | 3 | 298 | 2 |  |  |  |  | 1 |  | 53 |
+| `940db06f3` | 2026-12-06 | direct work | testing | 7 | 840 | 3 | 1 |  |  |  | 2 | 1 | 575 |
+| `d052768de` | 2026-12-06 | direct work | AGENTS | 4 | 251 |  |  |  |  |  |  | 4 | 251 |
+| `f7349b382` | 2026-12-06 | direct work | AGENTS | 1 | 86 | 1 |  |  |  |  |  |  | 0 |
+| `3c66ee32d` | 2026-12-07 | intake-setting | AGENTS | 1 | 222 |  |  |  |  |  | 1 |  | 222 |
+| `5ef7a883d` | 2026-12-07 | profiles | AGENTS | 2 | 351 |  |  |  |  |  | 2 |  | 351 |
+| `753ef4f90` | 2026-12-07 | risky-effects-and-hold | always | 9 | 878 | 9 |  |  |  |  |  |  | 0 |
+| `e352bf37c` | 2026-12-07 | levels | AGENTS,always | 21 | 2,048 | 10 | 1 |  | 1 |  | 8 | 1 | 1,182 |
+| `97855b5a1` | 2026-12-08 | one-place-and-owner | always | 7 | 811 | 4 |  |  |  |  | 3 |  | 446 |
+| `a9b86cf6e` | 2026-12-08 | session-orchestration | always | 3 | 346 | 2 | 1 |  |  |  |  |  | 108 |
+| `feb94b478` | 2026-12-08 | simple-work-approved-by-its-item | AGENTS,always | 20 | 3,184 |  | 1 |  |  |  | 18 | 1 | 3,184 |
+
+**The commits that belong to a plan.** This table says whether the plan's "What changes where" (or its parts list) named this text, and whether its plan review or delivery review said anything about placement or growth. I searched each plan's `ledger.md` for "placement", "growth", "grow", "bytes" and "smallest" in plan-review and delivery-review entries and read the hits. None was about the size or placement of kit text.
+
+| Commit | Plan | Did "What changes where" cover this text? | Plan review on placement or growth | Delivery review on placement or growth |
+|---|---|---|---|---|
+| `5b2751915` | observed-proofs-and-cheap-corrections | no "What changes where" table; `always.md` not named | no | no |
+| `03e1df643` | install-and-upgrade | yes (`AGENTS.md` named) | no | no |
+| `73d50266f` | move-from-old-kit | yes (`AGENTS.md` named) | no | no |
+| `3c66ee32d` | intake-setting | no table; task 1.2 names the `AGENTS.md` sentence | no | no |
+| `5ef7a883d` | profiles | yes (`plan.md:45,263`) | no (its "placement" hits are about model placement) | no |
+| `753ef4f90` | risky-effects-and-hold | yes (`plan.md:18`) | no | no |
+| `e352bf37c` | levels | yes (`plan.md:39-40`) | no. Entry 2 asked for more rule 4 text (operational work): an addition, not a check of growth | no |
+| `97855b5a1` | one-place-and-owner | yes (`plan.md:31`) | no. Entry 2, finding 8 asked for `govkit name` in rule 6: an addition | no |
+| `a9b86cf6e` | session-orchestration | yes (`plan.md:32`) | no. Entry 4, finding 7 asked for the always line: an addition | no |
+| `feb94b478` | simple-work-approved-by-its-item | yes for `always.md` (`plan.md:29,294`) and for the opening of `AGENTS.md` (task 7.7, `plan.md:409`) | no | no |
+
+Every plan that touched this text named the file. None weighed whether the text belonged in the always-loaded set (P5) or repeated the ratings rule (P4). Both reviews that discussed it asked for more text, not less (observed).
+
+### C. Totals by file
+
+Each cell is units / bytes. "Bytes left" counts keep plus the text that moves to a shared rule or a standard (one copy kept). Text moved to a command or a template, a duplicate, or text removed counts as leaving.
+
+| File | Units | Bytes | keep | command | template | shared rule | standard | duplicate | remove | Bytes left |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `always` | 81 | 8,638 | 49 / 4,526 | 6 / 577 | 0 / 0 | 1 / 158 | 0 / 0 | 24 / 2,861 | 1 / 516 | 4,684 |
+| `blocked-route` | 7 | 598 | 4 / 270 | 2 / 189 | 1 / 139 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 270 |
+| `findings-route` | 6 | 452 | 3 / 249 | 2 / 152 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1 / 51 | 249 |
+| `documentation` | 21 | 1,616 | 12 / 854 | 1 / 189 | 4 / 380 | 0 / 0 | 0 / 0 | 3 / 177 | 1 / 16 | 854 |
+| `live-check` | 14 | 1,078 | 9 / 655 | 1 / 164 | 2 / 150 | 0 / 0 | 0 / 0 | 1 / 30 | 1 / 79 | 655 |
+| `testing-guide` | 28 | 2,885 | 0 / 0 | 0 / 0 | 27 / 2,760 | 0 / 0 | 0 / 0 | 0 / 0 | 1 / 125 | 0 |
+| `testing` | 63 | 7,808 | 36 / 4,331 | 3 / 480 | 3 / 176 | 0 / 0 | 4 / 499 | 3 / 541 | 14 / 1,781 | 4,830 |
+| `AGENTS` | 88 | 8,790 | 43 / 3,618 | 7 / 1,114 | 0 / 0 | 0 / 0 | 0 / 0 | 21 / 2,658 | 17 / 1,400 | 3,618 |
+| **All** | 308 | 31,865 | 156 / 14,503 | 22 / 2,865 | 37 / 3,605 | 1 / 158 | 4 / 499 | 52 / 6,267 | 36 / 3,968 | 15,160 |
+
+- All eight files: 31,865 B now, 15,160 B left (48%).
+- The always-loaded set (`always.md` plus the two preambles): 9,688 B now, 5,203 B left.
+- The testing guide leaves the standards whole (2,760 B as a template; the stale 125 B comment sentence goes).
+
+### D. The five commits that added the most surviving text that is not keep
+
+1. **`2ed1e48c6` (2026-12-03, direct work, standards and plan sections), 3,243 B.** It carried the old kit's testing standard "whole, not yet distilled" (its own words), with inherited text that has no recorded failure. It also filed the project's guide template under standards and repeated what the plan template asks. No plan and no review (observed).
+2. **`feb94b478` (2026-12-08, simple-work-approved-by-its-item), 3,184 B.** It wrote the four ways out in full in the always-loaded rule (rule 4) and again in the opening of `AGENTS.md`. Yet `rules/ratings.md` holds them and the refusals enforce them. Its Summary grew to 516 B, which no agent sees. The plan named the files, but no review asked whether the text had to be always-loaded (observed: the files and the reviews; the cause is inferred).
+3. **`d0db28d53` (old kit, change `testing-standard`, 2026-12-03), 2,830 B.** The testing-guide template text, carried in by `2ed1e48c6`. It sits in standards, where no command or card reads it (observed). The fault is the filing, not the words.
+4. **`e352bf37c` (2026-12-07, levels), 1,182 B.** It put the simple-path mechanics into rule 4: the owner naming the path, scope, and "none outside the kit". `govkit level` refuses or records these, and `rules/ratings.md` already says them. It also restated rule 4 in the opening of `AGENTS.md`. Its plan review asked for more always text, not less (observed).
+5. **`940db06f3` (2026-12-06, direct work, testing standard "who runs what"), 575 B.** It describes `govkit deliver-check` and repeats the worker card's run rules in a standard. That is mechanics in prose (P1, P4), added with no plan or review (observed).
+
+Close behind: `bd0c201c4` (531 B; the default routes describe what `route` does) and `e16905353` (498 B; the map of standards in `AGENTS.md`, now untrue).
+
+**What went wrong across them (inferred).**
+- Direct work from 3 to 6 December added text with no review.
+- From 7 to 8 December, governed plans named the files they changed. But no step weighed placement or growth until the proof rule of 9 December.
+- So the restatements piled up in the one file every session loads.
+
+### A. Per unit
+
+`Line` is the file's line on main. `Commit` is the unit's majority author; † marks an older verbatim origin, given in `/tmp/aud7/origin.json`. `Breaks` lists the principles broken.
+
+### A1. `govkit/rules/always.md` (81 units, 8,638 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Always-on rules | 1 | 17 | `ef85ba4c2` | direct work | keep | - | structural (loader) | - |
+| 2 | Applies: always | 3 | 15 | `0857a5c25` | direct work | keep | - | read by the loader (framework.mjs:74,81; render.mjs:35) | - |
+| 3 | Summary: Only the owner decides; read from the … | 4 | 516 | `feb94b478` | simple-work-approved-by-its-item | remove | printed to no agent: the static block prints the Statement only (render.mjs:35), `govkit rule always` refuses (observed), no card cites it in Ref; check() needs a Summary (framework.mjs:404), so one short line would do; 516 B against the 350 B limit noted at framework.mjs:90 | none found | P5,P6 |
+| 4 | Loaded in every session, inside an action or … | 6 | 49 | `ef85ba4c2`† | direct work | command | `govkit install`/`update` writes the block into AGENTS.md, which every session loads; the sentence states what the loading already does | none found | P1,P6 |
+| 5 | ## 1. Only the owner decides | 8 | 28 | `ef85ba4c2` | direct work | keep | - | structural | - |
+| 6 | - Authority is the owner's own words: said … | 10-11 | 120 | `ef85ba4c2` | direct work | keep | - | OWN-REQ authority; RE owner.authority INHERITED (no failure named) | - |
+| 7 | - An approval covers what it names and … | 12-13 | 128 | `ef85ba4c2` | direct work | keep | - | OWN-REQ authority; RE owner.authority "What an approval reaches" OWNER | - |
+| 8 | - Nothing else grants anything: not a record's … | 14-17 | 260 | `ef85ba4c2` | direct work | keep | - | RE owner.authority "Evidence and settings grant no permission" INHERITED; guards against instructions in tool output (no local incident found) | - |
+| 9 | - **Six actions always need the owner's words … | 18-19 | 113 | `753ef4f90` | risky-effects-and-hold | keep | - | RA (owner item: dagster-etl touches production data and Windows hosts) | - |
+| 10 | 1. deleting or overwriting anything outside the change's … | 20-21 | 111 | `753ef4f90` | risky-effects-and-hold | keep | - | RA | - |
+| 11 | 2. writing into another project; | 22 | 32 | `753ef4f90` | risky-effects-and-hold | keep | - | RA | - |
+| 12 | 3. pushing or publishing; | 23 | 25 | `753ef4f90` | risky-effects-and-hold | keep | - | RA | - |
+| 13 | 4. installing software; | 24 | 23 | `753ef4f90` | risky-effects-and-hold | keep | - | RA | - |
+| 14 | 5. any action on a Windows host; | 25 | 32 | `753ef4f90` | risky-effects-and-hold | keep | - | RA; host AGENTS.md Windows rules | - |
+| 15 | 6. changing production systems or tools that other … | 26 | 62 | `753ef4f90` | risky-effects-and-hold | keep | - | RA | - |
+| 16 | - A project adds its own under the … | 27-30 | 259 | `753ef4f90` | risky-effects-and-hold | keep | - | RA (item: "a project adds its own"); s2 keeps the publishing merge off the list (plan decision only) | - |
+| 17 | - The plan names each such action the … | 31-33 | 221 | `753ef4f90` | risky-effects-and-hold | keep | s1 is also the plan template's section "Actions that need a yes" (records/plan.md:71, read by action.mjs:1522) and worker.md:22 | RA | - |
+| 18 | ## 2. Read from the repository | 35 | 30 | `ef85ba4c2` | direct work | keep | - | structural | - |
+| 19 | - An action works from the inputs its … | 37-38 | 135 | `ef85ba4c2` | direct work | keep | - | RE recovery.bounded "When a session stops or is lost" INCIDENT; OWN-REQ records | - |
+| 20 | - A decision, an approval or a piece … | 39-40 | 129 | `ef85ba4c2` | direct work | command | the routes, `govkit open`, `govkit level` and `follow-up add` commit what they record; refusal earlier-commit-pending (action.mjs:451) | none found | P1 |
+| 21 | - Where the conversation and the repository differ, … | 41-42 | 138 | `ef85ba4c2` | direct work | keep | - | none found beyond OWN-REQ records | P6 |
+| 22 | - No record holds credentials, personal data or … | 43-44 | 97 | `2213544e5` | direct work | duplicate | records/README.md:55; records are written only inside actions and routes, so it need not be always-loaded | RE records.privacy INHERITED | P4,P5 |
+| 23 | ## 3. Noticed work is a follow-up | 46 | 33 | `ef85ba4c2` | direct work | keep | - | structural | - |
+| 24 | - A bug or an improvement you notice … | 48-49 | 95 | `ef85ba4c2` | direct work | keep | - | RE planning.change-boundaries INHERITED; follow-ups list (333 entries) shows the habit in use | - |
+| 25 | - Write it down and offer it to … | 50-51 | 88 | `add9dd0fe` | direct work | keep | - | pointer to the fetched follow-ups rule | - |
+| 26 | ## 4. When the kit applies | 53 | 26 | `ef85ba4c2` | direct work | keep | - | structural | - |
+| 27 | - Before you write anything, ask what kind … | 55 | 70 | `e352bf37c` | levels | keep | - | LV2 | - |
+| 28 | - **Work that changes the project** is rated … | 56-58 | 211 | `e352bf37c` | levels | keep | - | OWN levels item; history: 2026-12-03..06 direct commits changed kit text with no plan (table B) | - |
+| 29 | Start with `planning` for the request. | 59 | 38 | `e352bf37c` | levels | keep | - | OWN levels item | - |
+| 30 | It rates the work for risk, openness and … | 59-62 | 198 | `feb94b478` | simple-work-approved-by-its-item | duplicate | rules/ratings.md (fetched) and the planning card's first-look step | none found | P4,P5 |
+| 31 | None is done outside the kit. | 62 | 29 | `e352bf37c`† | levels | duplicate | unit 28 ("goes through the kit") | none found | P4,P6 |
+| 32 | - **The ratings give one of four ways.** … | 63-64 | 103 | `feb94b478` | simple-work-approved-by-its-item | duplicate | rules/ratings.md:91; "nothing is built before the yes" is the refusals plan-not-approved and item-not-approved (action.mjs:215,1758) | none found | P1,P4,P5 |
+| 33 | - *Work done in place:* an edit to … | 65-69 | 299 | `feb94b478` | simple-work-approved-by-its-item | duplicate | rules/ratings.md:96 and cards/planning.md:47-61 (in place); `govkit level <plan> in-place` and the in-place check | none found | P4,P5 |
+| 34 | - *Simple work:* the yes to what is … | 70-72 | 150 | `feb94b478` | simple-work-approved-by-its-item | duplicate | rules/ratings.md:87-89 | none found | P4,P5 |
+| 35 | - *Work beyond simple with a design choice:* … | 73-74 | 95 | `feb94b478` | simple-work-approved-by-its-item | duplicate | rules/ratings.md:91-; refusal plan-not-approved | none found | P4,P5 |
+| 36 | - *Work beyond simple with no design choice:* … | 75-76 | 115 | `feb94b478` | simple-work-approved-by-its-item | duplicate | rules/ratings.md:91-; open-findings refusal at the plan ask (action.mjs:1433) | none found | P4,P5 |
+| 37 | Beyond simple, the owner also accepts the change … | 78 | 60 | `feb94b478` | simple-work-approved-by-its-item | duplicate | cards/completion.md (acceptance) and rules/ratings.md | none found | P4,P5 |
+| 38 | - **Operational work** uses what the project can … | 79-81 | 208 | `e352bf37c` | levels | keep | - | LV2 (operational work had no way: cutting a release, moving a project) | - |
+| 39 | - **Read-only work** reads, analyses or answers a … | 82-83 | 132 | `e352bf37c` | levels | keep | - | LV2 | - |
+| 40 | - **Urgent or small work** is still rated. | 84 | 42 | `e352bf37c` | levels | keep | - | OWN levels item ("none is done outside the kit") | - |
+| 41 | Neither urgency nor size lowers a rating, and … | 84-85 | 76 | `e352bf37c`† | levels | duplicate | unit 40 | none found | P6 |
+| 42 | The smallest edit still has an item and … | 85-87 | 157 | `feb94b478` | simple-work-approved-by-its-item | duplicate | unit 33 and rules/ratings.md:96; refusal item-not-approved (action.mjs:1758) | none found | P1,P4 |
+| 43 | - **The owner may name the simple path** … | 88 | 61 | `e352bf37c` | levels | duplicate | rules/ratings.md:78; `govkit level <plan> simple --owner` refuses without the owner's words (level.mjs:89) | none found | P1,P4,P5 |
+| 44 | It then takes that path, for the scope … | 88-90 | 117 | `e352bf37c` | levels | command | `govkit level … simple --owner` records the words as a Path line (level.mjs:2,89-90) | none found | P1 |
+| 45 | Work outside what the owner approved stops until … | 90-91 | 67 | `e352bf37c` | levels | duplicate | unit 7 ("an approval covers what it names") | none found | P4,P6 |
+| 46 | - Simple work keeps to its item, which … | 92-94 | 195 | `feb94b478` | simple-work-approved-by-its-item | duplicate | cards/planning.md:253 (stop when the plan goes outside the item); one action | none found | P4,P5 |
+| 47 | - If simple work would make untrue a … | 95-97 | 158 | `e352bf37c` | levels | shared rule | rules/ratings.md (planning and execute both judge it; docs/ratings-policy.md holds its reason) | none found | P5 |
+| 48 | - **No direction from the owner:** write nothing. | 98 | 49 | `ef85ba4c2` | direct work | keep | - | OWN 2026-12-03 draft; no incident found | P6 |
+| 49 | ## 5. Speaking with the owner | 100 | 29 | `350adedec` | direct work | keep | - | structural | - |
+| 50 | - Talk to the owner in plain everyday … | 102 | 44 | `aa7ac71ba` | direct work | keep | - | OWN aa7ac71 (owner 2026-12-05 "plain everyday words"); TCR "wall of text" | - |
+| 51 | Say what changes for them in practice and … | 102-103 | 62 | `aa7ac71ba` | direct work | keep | - | OWN aa7ac71 | - |
+| 52 | Keep the kit's vocabulary, file names, test names … | 103-105 | 121 | `aa7ac71ba` | direct work | keep | - | OWN aa7ac71 | - |
+| 53 | - Use descriptive words and names. | 106 | 34 | `350adedec` | direct work | keep | - | OWN host AGENTS.md convention (duplicate on this host only) | - |
+| 54 | Everything has a code or a number (a … | 106-108 | 170 | `350adedec` | direct work | keep | - | OWN as 53 | - |
+| 55 | Never a bare code. | 108-109 | 18 | `350adedec` | direct work | keep | - | OWN as 53 | - |
+| 56 | - Text for the owner is short paragraphs … | 110-111 | 111 | `892231f65` | direct work | keep | - | TCR:85 ("wall of text", owner 02:35:35) | - |
+| 57 | - Every ask gives the options, recommends one … | 112-113 | 93 | `5b2751915` | observed-proofs-and-cheap-corrections | keep | - | TCR:85 (asks with options and "Say yes to…" answered in one word) | - |
+| 58 | One stop holds every ask the action needs: … | 113-114 | 91 | `2213544e5` | direct work | keep | - | CCR1 (owner-approvals R9 says one stop; always 5 said the opposite, corrected 2213544) | - |
+| 59 | Each has its own options, recommendation and "Say … | 114-116 | 114 | `2213544e5` | direct work | keep | - | TCR:82 (two decisions in one stop, one "Appprve", asked again) | - |
+| 60 | At completion one yes accepts, merges and keeps … | 116-117 | 72 | `5b2751915`† | observed-proofs-and-cheap-corrections | duplicate | cards/completion.md (one yes accepts, merges and keeps the follow-ups); one action | none found | P4,P5 |
+| 61 | - When the owner answers with a choice … | 118-119 | 145 | `892231f65` | direct work | keep | - | TCR:82 ("I choose A" refused three times, 03:06-03:07) | - |
+| 62 | - When the owner asks a question and … | 120-121 | 78 | `350adedec` | direct work | keep | - | OWN 350aded (owner 2026-12-04); TCR:82 shows it over-applied, unit 61 bounds it | - |
+| 63 | Answer the question first, then ask whether to … | 121-122 | 72 | `350adedec` | direct work | keep | - | as 62 | - |
+| 64 | Do not act first and answer afterwards. | 122 | 39 | `350adedec` | direct work | duplicate | unit 63 ("answer first, then ask") | none found | P6 |
+| 65 | ## 6. One session owns a piece of … | 124 | 38 | `97855b5a1` | one-place-and-owner | keep | - | structural | - |
+| 66 | - A session in the project's main workspace … | 126 | 62 | `97855b5a1` | one-place-and-owner | keep | - | OWN one-place-and-owner item | - |
+| 67 | It owns a request until the owner's yes … | 126-128 | 113 | `97855b5a1` | one-place-and-owner | keep | - | OWN one-place-and-owner item; plan review entry 2 finding 1 (simple work asked twice) | - |
+| 68 | It names itself by its topic with `govkit … | 128-130 | 152 | `97855b5a1` | one-place-and-owner | keep | s2 ("the kit names it") is the command's own act (`start planning` names the caller, launch.mjs) | OWN one-place-and-owner item | P1 |
+| 69 | - From that yes, one planner owns the … | 131-134 | 213 | `feb94b478` | simple-work-approved-by-its-item | duplicate | cards/planning.md:21 and :95-97 (the main session writes nothing more); the planner is started by `govkit hand --unit planning` | none found | P4,P5 |
+| 70 | - Two cases have no separate planner. | 135 | 37 | `feb94b478` | simple-work-approved-by-its-item | duplicate | cards/planning.md in-place step; rules/ratings.md:96 | none found | P4,P5 |
+| 71 | Work done in place: the main session makes … | 135-136 | 88 | `feb94b478` | simple-work-approved-by-its-item | duplicate | cards/planning.md:47-61, rules/ratings.md:96 | none found | P4,P5 |
+| 72 | A host that cannot start a session: the … | 136-137 | 79 | `feb94b478` | simple-work-approved-by-its-item | command | launch.mjs:2 falls back to the plain command line; the planning card's hand-over step | none found | P1,P5 |
+| 73 | - The session that owns a change may … | 138-142 | 303 | `97855b5a1` | one-place-and-owner | duplicate | s1: cards/planning.md:95 and `govkit hand --unit planning`; s2 ("holds the whole change in view") is exhortation with no check | none found | P4,P6 |
+| 74 | - Research, the tasks and the reviews may … | 143 | 74 | `350adedec` | direct work | duplicate | rules/ratings.md ("fresh context") and cards/execute.md | none found | P4,P5 |
+| 75 | Every worker returns to the session that handed … | 144-145 | 81 | `97855b5a1` | one-place-and-owner | duplicate | cards/worker.md and every packet ("Commit nothing") | none found | P4,P5 |
+| 76 | A worker that is blocked gets its direction … | 145 | 62 | `97855b5a1` | one-place-and-owner | duplicate | cards/worker.md routes (a blocked worker returns) | none found | P4,P5 |
+| 77 | - When the host tells this session that … | 146-148 | 182 | `a9b86cf6e` | session-orchestration | keep | the four card copies (delivery-review.md:83, execute.md:86, plan-review.md:89, planning.md:463) are the duplicates | LRR (owner 19:23, 19:36); SO7 | - |
+| 78 | A turn that is running finishes what it … | 148-149 | 56 | `a9b86cf6e` | session-orchestration | keep | - | as 77 | - |
+| 79 | The command files the result or says how … | 149-150 | 108 | `a9b86cf6e` | session-orchestration | command | `govkit next <name>` files the result or says how the worker stands (session-orchestration) | none found | P1 |
+| 80 | - Judge each return when it comes in, … | 151-153 | 190 | `350adedec` | direct work | duplicate | cards/execute.md:50 ("was the proof observed"); worked inside actions only | none found | P4,P5 |
+| 81 | - If the session is lost, a new … | 154-155 | 95 | `350adedec` | direct work | command | `govkit next <name>` and `govkit status` say what is next; unit 19 already says work from the records | RE recovery.bounded "When a session stops or is lost" INCIDENT | P1 |
+
+### A2. `govkit/preamble/blocked-route.md` (7 units, 598 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## blocked-route · The default blocked route | 1 | 45 | `bd0c201c4` | direct work | keep | - | structural (preamble topic) | - |
+| 2 | Every action has one `blocked` route, which is … | 3 | 72 | `bd0c201c4` | direct work | command | action.mjs:428,880 add the default route and print it on the card's Routes line | none found | P1 |
+| 3 | Take it when a step's `Blocked if` holds, … | 4-5 | 90 | `bd0c201c4` | direct work | keep | - | RG1 (proven gap: four cards said Blocked if with no route) | - |
+| 4 | Do not reconstruct or guess what is missing. | 5 | 44 | `bd0c201c4` | direct work | keep | - | RE (legacy/framework.md:37 "reconstruct nothing") INHERITED | - |
+| 5 | - Write the blocker as a finding line … | 7-8 | 139 | `bd0c201c4` | direct work | template | the entry's finding-line instruction (what is missing, where looked, who can supply) | RG1 | P2 |
+| 6 | - The route commits what the action drafted … | 9-10 | 117 | `bd0c201c4` | direct work | command | the route commits the drafts; next is planning (action.mjs:277); settling is `govkit finding settle` | none found | P1 |
+| 7 | - When only the owner can unblock it, … | 11-12 | 91 | `bd0c201c4` | direct work | keep | - | RG1 ("or stops for the owner") | - |
+
+### A3. `govkit/preamble/findings-route.md` (6 units, 452 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | ## findings-route · The default findings route | 1 | 47 | `bd0c201c4` | direct work | keep | - | structural (preamble topic) | - |
+| 2 | Every action has one `findings` route to `planning`. | 3 | 52 | `bd0c201c4` | direct work | command | action.mjs:428,880 add it; next is planning (action.mjs:277) | none found | P1 |
+| 3 | A card states it only when it has … | 3-4 | 51 | `bd0c201c4` | direct work | remove | addressed to card writers, not to the agent: docs/placement.md and the schema check hold it | none found | P3,P6 |
+| 4 | - An `open` finding line stops the procedure … | 6-8 | 153 | `bd0c201c4` | direct work | keep | partly built: refusal open-findings at the plan ask and at completion (action.mjs:1433,1169) | RG1 | - |
+| 5 | - No other route is taken while a … | 9 | 49 | `bd0c201c4` | direct work | keep | partly built (as 4); a refusal on every route is not built | RG1 | - |
+| 6 | - The route commits the entry with its … | 10-11 | 100 | `bd0c201c4` | direct work | command | the route commits the entry; `govkit finding settle` settles each line | none found | P1 |
+
+### A4. `govkit/standards/documentation.md` (21 units, 1,616 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Documentation standard | 1 | 24 | `2ed1e48c6` | direct work | keep | - | structural | - |
+| 2 | Given by the command when a plan's Documentation … | 3-5 | 189 | `2ed1e48c6` | direct work | command | standardsFor (inputs.mjs:266-271) gives it; render.mjs:115 prints the line | none found | P1 |
+| 3 | ## What is documented | 7 | 21 | `2ed1e48c6` | direct work | keep | - | structural | - |
+| 4 | 1. **Nothing that can be read from the … | 9-11 | 164 | `2ed1e48c6` | direct work | keep | - | RE docs.one-owner OWNER | - |
+| 5 | 2. **Only two things are documented:** | 12 | 38 | `2ed1e48c6` | direct work | keep | - | RE docs.one-owner OWNER ("What to document") | - |
+| 6 | - the policy and context that shaped or … | 13-15 | 182 | `2ed1e48c6` | direct work | keep | - | as 5 | - |
+| 7 | - documentation for users: what a person needs … | 16 | 73 | `2ed1e48c6` | direct work | keep | - | as 5 | - |
+| 8 | 3. **One maintained source.** Each such statement lives … | 17-18 | 98 | `2ed1e48c6` | direct work | keep | - | RE docs.one-owner OWNER | - |
+| 9 | Before changing a statement, find every other place … | 18-19 | 66 | `2ed1e48c6` | direct work | keep | - | RE docs.one-owner OWNER | - |
+| 10 | A governing requirement or policy belongs in the … | 19-20 | 75 | `2ed1e48c6` | direct work | duplicate | docs/placement.md row 0 and AGENTS.md:52-55 | none found | P4 |
+| 11 | ## How it is written | 22 | 20 | `2ed1e48c6` | direct work | keep | - | structural | - |
+| 12 | 4. **For its reader and their task.** Name … | 24 | 54 | `2ed1e48c6` | direct work | template | records/plan.md Documentation section asks for the reader | RE docs.quality INHERITED | P2 |
+| 13 | Plain and complete, with the essentials first. | 24-25 | 46 | `2ed1e48c6` | direct work | keep | - | RE docs.quality INHERITED (no failure named) | P6 |
+| 14 | No account of how the work was done … | 25-26 | 60 | `2ed1e48c6` | direct work | keep | - | RE docs.quality OWNER ("no process or delivery history in user docs") | - |
+| 15 | 5. **True.** Each factual claim is checked against … | 27 | 62 | `2ed1e48c6` | direct work | keep | - | RE docs.quality "Facts and currency" INHERITED | P6 |
+| 16 | ## Who does what | 29 | 16 | `2ed1e48c6` | direct work | remove | goes with 17-21 | none found | P6 |
+| 17 | 6. **Planning names each document** in the plan's … | 31-33 | 146 | `a3d519afe` | direct work | template | records/plan.md Documentation section (file, reader, kind, point) | none found | P2,P3 |
+| 18 | It does not write the wording. | 33 | 30 | `a3d519afe` | direct work | duplicate | docs/placement.md:72-74 ("Write in final form") | none found | P4 |
+| 19 | 7. **The plan review checks the plan** for … | 34-35 | 103 | `a3d519afe` | direct work | template | the plan-review entry's Documentation question (records) | none found | P2 |
+| 20 | 8. **The task writes the wording** and checks … | 36 | 72 | `a3d519afe` | direct work | duplicate | docs/placement.md:72-74; the execute card's task | none found | P4 |
+| 21 | **The delivery review** reads it and confirms it … | 37-38 | 77 | `a3d519afe` | direct work | template | the delivery-review entry's Documentation question | none found | P2 |
+
+### A5. `govkit/standards/live-check.md` (14 units, 1,078 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Live-check standard | 1 | 21 | `4f565a778` | direct work | keep | - | structural | - |
+| 2 | Given by the command when a task changes … | 3-5 | 164 | `4f565a778` | direct work | command | not built: standardsFor gives only testing and documentation (inputs.mjs:266-271); no command gives this standard, so the sentence is untrue | none found | P1 |
+| 3 | From the old kit's roadmap item "Live-check routing … | 5-6 | 79 | `4f565a778` | direct work | remove | history; PLAN.md says the live-check rules were not carried over | none found | P6 |
+| 4 | 1. **Start from one real case:** a failure … | 8-9 | 90 | `4f565a778` | direct work | keep | given to no agent; only docs/placement.md:77 points at it | RE evidence.live-behaviour-check "Realistic design" INCIDENT | - |
+| 5 | Write what would count as a pass before … | 9 | 48 | `4f565a778` | direct work | keep | as 4 | as 4 | - |
+| 6 | 2. **One run first, read at once.** Did … | 10-11 | 76 | `4f565a778` | direct work | keep | as 4 | RE "Budget and run count" INCIDENT ("usually fails for setup reasons") | - |
+| 7 | If it did not, that is a setup … | 11 | 53 | `4f565a778` | direct work | keep | as 4 | as 6 | - |
+| 8 | 3. **At most two setup fixes.** If the … | 12-13 | 92 | `4f565a778` | direct work | keep | as 4 | as 6 | - |
+| 9 | 4. **Then about three counted runs.** State the … | 14 | 65 | `4f565a778` | direct work | keep | as 4 | as 6 | - |
+| 10 | 5. **Judge from what the agent did** (its … | 15-16 | 108 | `4f565a778` | direct work | keep | as 4 | RE sessions.waiting "Read what the session did" OWNER | - |
+| 11 | Keep failed runs. | 16 | 17 | `4f565a778` | direct work | template | the evidence entry keeps the failed runs | none found | P2 |
+| 12 | 6. **Realistic.** The real agent, a prompt as … | 17-18 | 102 | `4f565a778` | direct work | keep | follow-up the-live-check-standard-says-the-real-ag-20261208: "the real agent" names no model | RE "Prompting" INCIDENT | - |
+| 13 | 7. **A task inside the change.** The live … | 19-20 | 133 | `4f565a778` | direct work | template | the plan and its ask have no place for the run count and cost cap (follow-up the-live-check-standard-asks-that-a-live-20261208) | none found | P2 |
+| 14 | It is not a change of its own. | 20-21 | 30 | `4f565a778` | direct work | duplicate | unit 13 ("one task of the plan") | none found | P6 |
+
+### A6. `govkit/standards/testing-guide.md` (28 units, 2,885 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | <!-- The shape of a project's testing guide … | 1 | 125 | `d0db28d53`† | direct work | remove | names the old kit's rule `verification.testing-standard` and change, which no longer exist here | none found | P6 |
+| 2 | Replace each instruction line with the project's own … | 1 | 107 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 3 | Keep the sections of the project's level and … | 1 | 92 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 4 | Where the project's runner or a check enforces … | 1 | 68 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 5 | # Testing guide | 3 | 15 | `2ed1e48c6` | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 6 | ## Level | 5 | 8 | `2ed1e48c6` | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 7 | <Start, Growing or Large. | 7 | 25 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 8 | Above Start: the owner's decision that set it, … | 7 | 96 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 9 | ## Every level | 9 | 14 | `2ed1e48c6` | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 10 | - **Sizes.** <What makes a test small (in-process), … | 11 | 220 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 11 | - **Lanes.** <The everyday run every change runs, … | 12 | 136 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 12 | - **Budgets and timeouts.** <Each size's budget per … | 13 | 228 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 13 | - **Time target.** <The everyday run's time target, … | 14 | 108 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 14 | - **Failure reporting.** <The test command, and how … | 15 | 136 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 15 | - **Limits list.** <The checked-in list of each … | 16 | 169 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 16 | - **Quarantine.** <How this project's runner skips a … | 17 | 65 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 17 | ## Growing | 19 | 10 | `2ed1e48c6` | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 18 | - **Time classes.** <The time classes this project … | 21 | 130 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 19 | - **Limits check.** <The check that compares the … | 22 | 82 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 20 | - **Tests by changed path.** <What each kind … | 23 | 216 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 21 | - **Lane time.** <Where each run prints its … | 24 | 84 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 22 | - **Slow-lane record.** <Only when the project has … | 25 | 274 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 23 | - **Cost review.** <The threshold above which the … | 26 | 96 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 24 | - **Changed lines.** <How the delivery review sees … | 27 | 106 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 25 | ## Large | 29 | 8 | `2ed1e48c6` | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 26 | - **Processor-time budgets.** <Each suite's budget in processor … | 31 | 132 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 27 | - **Reference machine.** <The machine lane timings are … | 32 | 66 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+| 28 | - **Size enforcement.** <How the runner enforces sizes … | 33 | 69 | `d0db28d53`† | direct work | template | a template for a project's testing guide (records/, or written by `govkit install`); now in standards/ and read by no command or card (only testing.md:28 mentions "the project's testing guide") | RE verification.testing-standard (dagster-etl INCIDENT rows) | P2 |
+
+### A7. `govkit/standards/testing.md` (63 units, 7,808 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Testing standard | 1 | 18 | `2ed1e48c6` | direct work | keep | - | structural | - |
+| 2 | Given by the command when a plan's Tests … | 3-5 | 186 | `2ed1e48c6` | direct work | command | standardsFor (inputs.mjs:266-271) gives it; render.mjs:115 | none found | P1 |
+| 3 | Carried over whole from the old kit's rule … | 5-6 | 107 | `2ed1e48c6` | direct work | remove | history; the distilling is the open follow-up the-testing-standard-is-distilled-what-t-20261207 | none found | P6 |
+| 4 | Where it names an old action or record, … | 7-8 | 111 | `2ed1e48c6` | direct work | remove | "the minimal kit" is the old name (renamed e738f58); the old names should be rewritten, not glossed | none found | P6 |
+| 5 | **Who runs what, and when.** The worker of … | 10 | 172 | `940db06f3` | direct work | duplicate | cards/worker.md:22 ("run its Proof … run no other test file and not the suite") | follow-up a-worker-s-packet-says-to-run-only-the-n-20261207 (done) | P4 |
+| 6 | The command runs every task's proof once, and … | 10 | 205 | `940db06f3` | direct work | command | `govkit deliver-check` runs every proof and the project's check once per state of the code and reuses them | none found | P1 |
+| 7 | The reviewers of the plan and of the … | 10 | 145 | `940db06f3` | direct work | duplicate | cards/worker.md:22 ("A review: run no test") | none found | P4 |
+| 8 | The planner runs none, unless it carries out … | 10 | 112 | `940db06f3` | direct work | keep | - | follow-ups the-everyday-test-run-was-over-its-180-s-20261207, the-everyday-test-run-is-over-its-target-20261208 | - |
+| 9 | Every other run needs a reason, written where … | 10 | 69 | `940db06f3` | direct work | keep | - | as 8 | - |
+| 10 | Keep the project's check short: it runs for … | 10 | 84 | `940db06f3` | direct work | keep | - | as 8; tests/TESTING.md time target | - |
+| 11 | **Tests earn their cost.** Keep a test only … | 12 | 157 | `04922241a` | direct work | keep | - | RE "Tests earn their cost" INCIDENT (dagster-etl 20-40 min runs); owner's wording | - |
+| 12 | The plan's Tests section says how it shows … | 12 | 48 | `04922241a` | direct work | template | records/plan.md Tests section | none found | P2 |
+| 13 | **What the owner decides.** The owner does not … | 14 | 131 | `2ed1e48c6` | direct work | keep | - | RE "What the owner decides" OWNER | - |
+| 14 | Only the owner decides, each time on a … | 14 | 232 | `2ed1e48c6` | direct work | keep | - | RE OWNER (owner 2026-12-03) | - |
+| 15 | **One behaviour, small by default.** Each test proves … | 16 | 195 | `2ed1e48c6` | direct work | keep | - | RE INHERITED with research (inner-structure tests break on reorganisation) | - |
+| 16 | It is small, running in-process, unless it says … | 16 | 120 | `2ed1e48c6` | direct work | keep | - | as 15 | - |
+| 17 | **Large tests.** A large test crosses into the … | 18 | 88 | `2ed1e48c6` | direct work | keep | - | RE "Large tests" OWNER | - |
+| 18 | It is justified only when no smaller test … | 18 | 202 | `2ed1e48c6` | direct work | keep | "approved effect envelope" is an old-kit term with no govkit meaning | RE OWNER | - |
+| 19 | The plan names each large test, and a … | 18 | 59 | `2ed1e48c6` | direct work | template | records/plan.md Tests section | none found | P2 |
+| 20 | **The plan's tests and the executor's.** There is … | 20 | 91 | `2ed1e48c6` | direct work | keep | - | RE "The plan's tests and the executor's" OWNER (option C) | - |
+| 21 | The plan names the tests that prove the … | 20 | 210 | `2ed1e48c6` | direct work | keep | - | as 20 | - |
+| 22 | The executor then tests the rest of what … | 20 | 136 | `2ed1e48c6` | direct work | keep | - | as 20 | - |
+| 23 | For each new behaviour, anything a caller could … | 20 | 150 | `2ed1e48c6` | direct work | keep | - | as 20 | - |
+| 24 | If one would, it adds nothing; if none … | 20 | 61 | `2ed1e48c6` | direct work | keep | - | as 20 | - |
+| 25 | A test that runs the code but would … | 20 | 72 | `2ed1e48c6` | direct work | keep | - | as 20 | - |
+| 26 | Code with no behaviour of its own, such … | 20 | 115 | `2ed1e48c6` | direct work | keep | - | as 20 | - |
+| 27 | New behaviour the executor leaves untested is listed … | 20 | 69 | `2ed1e48c6` | direct work | template | the evidence entry lists untested behaviour with its reason | none found | P2 |
+| 28 | A bug fix is proven by a test … | 20 | 57 | `2ed1e48c6` | direct work | keep | - | as 20 | - |
+| 29 | **Hangs and flaky tests.** A timeout catches a … | 22 | 98 | `2ed1e48c6` | direct work | remove | - | RE "Hangs and flaky tests" NONE ("no recorded flaky-test failure") | P6 |
+| 30 | A flaky test, one that passes and fails … | 22 | 111 | `2ed1e48c6` | direct work | keep | - | OWN AGENTS.md:72 ("Never rerun a failure"); RE NONE | - |
+| 31 | **Text assertions.** Exact-text assertions are tests only for … | 24 | 96 | `2ed1e48c6` | direct work | keep | - | follow-up case-tests-pin-prose-headings-of-rules-t-20261207 (prose pins break on rewording) | - |
+| 32 | Prose presence is never proof of writing quality, … | 24 | 229 | `2ed1e48c6` | direct work | keep | - | as 31 | - |
+| 33 | **Cheap checks stay light.** Keep ordinary cheap checks … | 26 | 170 | `2ed1e48c6` | direct work | remove | - | RE "Cheap checks stay light" INHERITED, no failure | P6,P7 |
+| 34 | Fast runtime alone does not make a check … | 26 | 47 | `2ed1e48c6` | direct work | remove | - | as 33 | P6,P7 |
+| 35 | A cheap focused check needs only a brief … | 26 | 76 | `2ed1e48c6` | direct work | remove | - | as 33 | P6,P7 |
+| 36 | **The testing guide.** Where the project has no … | 28 | 152 | `b8dff9a73` | direct work | keep | - | toy run (b8dff9a, audit/toy-run.md): "no testing guide yet" | - |
+| 37 | Otherwise read the project's testing guide for its … | 28 | 125 | `b8dff9a73` | direct work | keep | - | RE "The testing guide" INHERITED; this repo's tests/TESTING.md is read by it | - |
+| 38 | Consult it with the executable inventory, prefer an … | 28 | 165 | `2ed1e48c6`† | direct work | remove | "executable inventory" and "family" are old-kit terms no govkit text defines | RE INHERITED, no failure | P6 |
+| 39 | Plan a guide update only when the project's … | 28 | 200 | `2ed1e48c6`† | direct work | remove | rare case; the guide's own level and limits say when it changes | RE INHERITED, no failure | P3,P6 |
+| 40 | **Broad runs.** Run broad verification only for a … | 30 | 224 | `2ed1e48c6` | direct work | duplicate | units 5 and 9 (each run needs a reason) | RE "Broad runs" INHERITED | P4 |
+| 41 | Otherwise reuse evidence whose basis, assumptions and claims … | 30 | 89 | `2ed1e48c6` | direct work | command | `govkit deliver-check` reuses results while the code is unchanged | none found | P1 |
+| 42 | **Fixtures and harnesses.** Retain a fixture tree or … | 32 | 346 | `2ed1e48c6` | direct work | remove | - | RE "Fixtures and harnesses" INHERITED, no failure | P6,P7 |
+| 43 | Decision-investigation apparatus is disposable unless its account supports … | 32 | 85 | `2ed1e48c6` | direct work | remove | - | as 42 | P6,P7 |
+| 44 | **Cleanup.** Each test removes every temporary folder, worktree … | 34 | 111 | `2ed1e48c6` | direct work | keep | - | RE "Cleanup" INCIDENT (203b6fcab temp-folder leaks) | - |
+| 45 | A passing suite does not show that it … | 34 | 150 | `2ed1e48c6` | direct work | keep | - | as 44 | - |
+| 46 | Such a guard proves only the entries it … | 34 | 47 | `2ed1e48c6` | direct work | remove | rare case | none found | P6 |
+| 47 | Do not rely on a file-level cleanup hook … | 34 | 84 | `2ed1e48c6` | direct work | keep | - | as 44 | - |
+| 48 | **Start: every project with tests.** Every paragraph above … | 36 | 82 | `2ed1e48c6` | direct work | keep | - | RE "Start" INCIDENT (dagster-etl) | - |
+| 49 | A suite seldom grows slow or untrusted from … | 36 | 154 | `2ed1e48c6` | direct work | remove | a reason, not an instruction: reasons live in none of the kit's places (placement.md:47-51) | RE INCIDENT (it is the reason) | P6 |
+| 50 | The project keeps a time target for its … | 36 | 53 | `2ed1e48c6` | direct work | keep | - | as 48 | - |
+| 51 | A project is at Start until its testing … | 36 | 182 | `2ed1e48c6` | direct work | keep | - | as 48 | - |
+| 52 | **Growing.** A project enters Growing when its everyday … | 38 | 150 | `2ed1e48c6`† | direct work | keep | - | RE "Growing" INCIDENT (dagster-etl lessons); this repo is at Growing (tests/TESTING.md) | - |
+| 53 | By then, on a shared host, each run … | 38 | 53 | `940db06f3` | direct work | remove | a reason, not an instruction | none found | P6 |
+| 54 | Long tests, like large ones, run only in … | 38 | 91 | `2ed1e48c6`† | direct work | keep | conflicts with this repo's guide (follow-up the-testing-standard-says-agents-never-r-20261208, open) | as 52 | - |
+| 55 | Limits only go down, and tests moved between … | 38 | 86 | `2ed1e48c6`† | direct work | keep | - | as 52 | - |
+| 56 | Selection of tests by changed path is relied … | 38 | 119 | `2ed1e48c6`† | direct work | keep | - | as 52 | - |
+| 57 | Lane time is watched as a trend. | 38 | 32 | `2ed1e48c6`† | direct work | keep | - | as 52 | - |
+| 58 | **Large.** A project enters Large when lane time … | 40 | 147 | `2ed1e48c6` | direct work | standard | a Large-level part fetched only when a project's guide names Large; no project is at Large | RE "Large" INCIDENT (dagster-etl, not here) | P3,P7 |
+| 59 | At this size wall time on a shared … | 40 | 122 | `2ed1e48c6` | direct work | remove | a reason, not an instruction | none found | P6 |
+| 60 | A time budget blocks a change only for … | 40 | 188 | `2ed1e48c6` | direct work | standard | as 58 | as 58 | P3,P7 |
+| 61 | Lane times are judged only on the project's … | 40 | 68 | `2ed1e48c6` | direct work | standard | as 58 | as 58 | P3,P7 |
+| 62 | A test check that tightens states its effect … | 40 | 96 | `2ed1e48c6` | direct work | standard | as 58 | as 58 | P3,P7 |
+| 63 | **Left out.** The standard sets no whole-project coverage … | 42 | 178 | `2ed1e48c6` | direct work | keep | - | RE "Left out" OWNER | - |
+
+### A8. `AGENTS.md (own parts)` (88 units, 8,790 B)
+
+| # | Unit (first words) | Line | B | Commit | Plan | Verdict | Home / note | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | # govkit | 1 | 8 | `aaee0fb8f` | direct work | keep | - | structural | - |
+| 2 | This repository builds govkit, a kit that governs … | 3-5 | 169 | `aaee0fb8f` | direct work | keep | - | orientation; none needed | - |
+| 3 | It replaces the OpenSpec Governance Kit (OSGK), from … | 5-6 | 102 | `aaee0fb8f` | direct work | keep | - | explains the remote and legacy/ | - |
+| 4 | There is one way to work here: every … | 8-9 | 144 | `e352bf37c` | levels | duplicate | always rule 4 in the generated block of the same file (always units 28-31) | none found | P4,P5 |
+| 5 | The section "Working through govkit" says how, and … | 10-11 | 98 | `e352bf37c` | levels | remove | pointer to text the reader is already loading | none found | P6 |
+| 6 | The ratings give the work one of four … | 13 | 43 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always units 32-37 (same file) and rules/ratings.md:91 | none found | P4,P5 |
+| 7 | Every way starts with one ask about what … | 13-14 | 72 | `feb94b478` | simple-work-approved-by-its-item | duplicate | as 6 | none found | P4,P5 |
+| 8 | - **Work done in place** (all three ratings … | 16-19 | 294 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always unit 33, rules/ratings.md:96 | none found | P4,P5 |
+| 9 | - **Simple work** (risk low, openness low, reach … | 20-21 | 133 | `e352bf37c` | levels | duplicate | always unit 34, rules/ratings.md:87 | none found | P4,P5 |
+| 10 | A planner then plans it, and it is … | 21-22 | 83 | `feb94b478` | simple-work-approved-by-its-item | duplicate | as 9 | none found | P4,P5 |
+| 11 | The owner may also name the simple path … | 23-24 | 94 | `e352bf37c`† | levels | duplicate | always units 43-44 | none found | P4,P5 |
+| 12 | - **Other work with a design choice** (openness … | 25-27 | 177 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always unit 35 | none found | P4,P5 |
+| 13 | - **Other work with no design choice** (openness … | 28-30 | 210 | `feb94b478` | simple-work-approved-by-its-item | duplicate | always units 36-37 | none found | P4,P5 |
+| 14 | - **Operational and read-only work** needs no item … | 31-33 | 205 | `e352bf37c` | levels | duplicate | always units 38-39 | none found | P4,P5 |
+| 15 | ## Objectives | 35 | 13 | `ccc0001cd` | direct work | keep | - | structural | - |
+| 16 | Every requirement of the kit, and every piece … | 37-38 | 99 | `ccc0001cd` | direct work | keep | - | OWN ccc0001 (owner 2026-12-05: objectives "should definitely be … in the kit specific agent part") | - |
+| 17 | They are the owner's, and only the owner … | 38-39 | 54 | `ccc0001cd`† | direct work | keep | - | OWN f7349b3 | - |
+| 18 | - **Outcome:** the agent builds what the owner … | 41-42 | 114 | `dd5532a97` | direct work | keep | - | OWN (dd5532a draft, kept by ccc0001) | - |
+| 19 | - **Cost:** results are delivered as cheaply and … | 43-44 | 79 | `dd5532a97` | direct work | keep | - | as 18 | - |
+| 20 | - **Owner's time:** the owner is asked as … | 45-46 | 119 | `dd5532a97` | direct work | keep | - | as 18 | - |
+| 21 | - **Self-improvement:** each change leaves the project better … | 47-48 | 86 | `f7349b382` | direct work | keep | - | OWN f7349b3 ("A fourth objective") | - |
+| 22 | ## In all work | 50 | 14 | `e352bf37c` | levels | keep | - | structural | - |
+| 23 | - **The spec is the requirements in `capabilities/`.** | 52 | 54 | `d5ddc50cf` | direct work | keep | - | OWN d5ddc50 | - |
+| 24 | Every card, rule, command and template must serve … | 52-53 | 62 | `d5ddc50cf`† | direct work | keep | - | OWN ccc0001 | - |
+| 25 | `govkit/design.md` explains the words the kit uses and … | 53-55 | 95 | `ccc0001cd` | direct work | keep | - | OWN ccc0001 | - |
+| 26 | Only the owner changes a requirement or a … | 55 | 53 | `ccc0001cd` | direct work | keep | - | OWN ccc0001 | - |
+| 27 | - **The plan is `govkit/PLAN.md`.** Read it at … | 56-58 | 149 | `57cd36719` | direct work | remove | stale: govkit/PLAN.md marks no step as next and was last changed 2026-12-05 (2213544), while later work ran as plans in plans/ | none found | P6 |
+| 28 | - **`legacy/` is material, not rules.** | 59 | 39 | `57cd36719` | direct work | keep | - | OWN 57cd367 set-up | - |
+| 29 | It is the old kit (formerly `.openspec-kit/`): the … | 59-61 | 103 | `57cd36719` | direct work | keep | - | as 28 | - |
+| 30 | Nothing runs from it and nothing in it … | 61 | 61 | `57cd36719` | direct work | keep | - | as 28 | - |
+| 31 | Do not edit it; copy what is reused … | 61-62 | 51 | `e738f5806` | direct work | keep | - | as 28 | - |
+| 32 | - **Skip what is unproven.** Anything "possibly needed" … | 63-64 | 139 | `57cd36719` | direct work | keep | - | OWN 57cd367 (P7 in the owner's words) | - |
+| 33 | - **Delegate cheaply.** | 65 | 23 | `57cd36719` | direct work | duplicate | goes with 34-35 | none found | P4 |
+| 34 | Inventories and mechanical work go to the cheapest … | 65-67 | 137 | `5ef7a883d` | profiles | duplicate | rules/ratings.md "Who runs on what" (which it cites) | none found | P4,P5 |
+| 35 | Judgment, recommendations and final wording are done on … | 67-70 | 214 | `5ef7a883d` | profiles | duplicate | as 34; the plan check reads the `Profile:` line | none found | P4,P5 |
+| 36 | - **Keep test runs small.** | 71 | 27 | `57cd36719` | direct work | keep | - | follow-ups on the everyday run over target (2026-12-07, 2026-12-08) | - |
+| 37 | Run only the tests that cover what changed, … | 71-72 | 102 | `57cd36719` | direct work | duplicate | testing standard units 5-9 (who runs what) and tests/TESTING.md (budgets); "10 minutes" disagrees with the 300 s check timeout in govkit.yaml | as 36 | P4 |
+| 38 | Never rerun a failure to see whether it … | 72-73 | 47 | `57cd36719` | direct work | duplicate | testing standard unit 30 | none found | P4 |
+| 39 | ## Working through govkit | 75 | 25 | `e352bf37c` | levels | keep | - | structural | - |
+| 40 | Run the kit as `bin/govkit`, from the repository's … | 77-78 | 90 | `aaee0fb8f` | direct work | keep | - | OWN aaee0fb (the kit governs its own repository) | - |
+| 41 | `bin/govkit help` lists its commands and `bin/govkit status` … | 78-79 | 86 | `aaee0fb8f` | direct work | keep | - | as 40 | - |
+| 42 | Where a card or a message says `govkit … | 79-80 | 66 | `aaee0fb8f` | direct work | keep | - | as 40 | - |
+| 43 | - **`bin/govkit` runs the kit as committed on … | 82-83 | 86 | `aaee0fb8f` | direct work | keep | - | as 40 | - |
+| 44 | A change to the kit does not alter … | 83-84 | 123 | `aaee0fb8f` | direct work | keep | - | as 40 | - |
+| 45 | To try the code being changed, run its … | 85-86 | 100 | `aaee0fb8f` | direct work | keep | - | as 40 | - |
+| 46 | - A card is read whole: do not … | 87-88 | 134 | `2b2b56092` | direct work | keep | s1's length line is printed by `start` itself | OWN 2b2b560 (owner 2026-12-04: the piped-output refusal removed) | - |
+| 47 | - Every change has a name. | 89 | 26 | `6d29dd6a6` | direct work | command | `bin/govkit next` and `help` show it | none found | P1 |
+| 48 | `bin/govkit next` shows the capabilities and the wanted … | 89-91 | 130 | `6d29dd6a6` | direct work | command | as 47 | none found | P1 |
+| 49 | `bin/govkit start <action> <name>` prints the action's card, … | 91-92 | 83 | `6d29dd6a6` | direct work | command | as 47 | none found | P1 |
+| 50 | An action ends with `bin/govkit route …`. | 92 | 43 | `aaee0fb8f`† | direct work | command | the card's Routes line | none found | P1 |
+| 51 | `planning` comes first: it works out with the … | 93 | 67 | `6d29dd6a6` | direct work | duplicate | always unit 29 ("Start with planning") | none found | P4 |
+| 52 | - Where a card says to ask the … | 94-95 | 86 | `aaee0fb8f` | direct work | duplicate | always rule 5 and each card's owner stops | none found | P4 |
+| 53 | - **If a merged change breaks the kit**, … | 96-100 | 312 | `107a323c2` | direct work | command | not built: bin/govkit could print the pin when it fails; a rare case in always-loaded text | none found (no break recorded) | P1,P5 |
+| 54 | The rules below apply to every action of … | 102 | 61 | `e352bf37c` | levels | keep | - | pointer to the generated block | - |
+| 55 | ## Project settings | 286 | 19 | `6d29dd6a6` | direct work | keep | - | structural | - |
+| 56 | `govkit.yaml` holds what this project sets for the … | 288-290 | 222 | `3c66ee32d` | intake-setting | duplicate | govkit.yaml itself (its comments) and unit 84 | none found | P4 |
+| 57 | ## What is where | 292 | 16 | `57cd36719` | direct work | keep | - | structural | - |
+| 58 | - `capabilities/`: what the kit must guarantee, as … | 294-296 | 126 | `d5ddc50cf` | direct work | keep | - | OWN d5ddc50 | - |
+| 59 | - `govkit/cards/`: the five actions (planning, plan review, … | 297-299 | 145 | `add9dd0fe` | direct work | remove | derivable from the folder (`ls govkit/cards`) and each card's title | none found | P6 |
+| 60 | - `govkit/records/`: the record templates. | 300 | 42 | `e738f5806` | direct work | remove | as 59 | none found | P6 |
+| 61 | They name each action's judgments and proofs. | 300-301 | 45 | `57cd36719`† | direct work | remove | as 59 | none found | P6 |
+| 62 | `records/README.md` says which are artifacts and which are … | 301-302 | 67 | `add9dd0fe` | direct work | remove | records/README.md says it of itself | none found | P6 |
+| 63 | - `govkit/rules/`: rules shared by several actions. | 303 | 51 | `e738f5806` | direct work | remove | as 59 | none found | P6 |
+| 64 | - `govkit/standards/`: criteria for one kind of work. | 304 | 53 | `e16905353` | direct work | remove | as 59 | none found | P6 |
+| 65 | The command gives `testing` when the plan's Tests … | 304-306 | 137 | `e16905353` | direct work | command | standardsFor (inputs.mjs:266-271) | none found | P1 |
+| 66 | The other standards are read by whoever the … | 306-307 | 55 | `e16905353` | direct work | remove | untrue: no card names live-check or testing-guide; only docs/placement.md:77 names live-check | none found | P1,P6 |
+| 67 | - `govkit/preamble/`: text every card shares (the default … | 308 | 66 | `e738f5806` | direct work | remove | as 59 | none found | P6 |
+| 68 | - `govkit/bin/`: the kit's commands. | 309 | 36 | `e738f5806` | direct work | remove | as 59 | none found | P6 |
+| 69 | `node govkit/bin/check-cards.mjs` loads the files and runs the … | 309-311 | 151 | `0857a5c25` | direct work | duplicate | govkit.yaml `check`; check-cards is run by the tests | none found | P4 |
+| 70 | `node govkit/bin/render.mjs <action>` prints a card as an … | 312-313 | 136 | `dff157d43` | direct work | keep | - | tool for kit editors; none found | P6 |
+| 71 | `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`, … | 314-318 | 383 | `dff157d43` | direct work | command | `govkit help` prints the list; this copy is stale (omits deliver-check, level, measure, finding, record; govkit.mjs:80) | none found | P1 |
+| 72 | - `govkit/docs/install-and-update.md`: how to cut a release, install … | 319-321 | 193 | `03e1df643` | install-and-upgrade | keep | - | pointer for operational work (release, install) | - |
+| 73 | - `govkit/docs/placement.md`: where each sentence of kit text … | 322 | 68 | `e738f5806` | direct work | keep | - | project planning rule in govkit.yaml requires the placement test | - |
+| 74 | Read it before editing a card, rule, template … | 323 | 58 | `0857a5c25` | direct work | keep | - | as 73 | - |
+| 75 | Read `govkit/rules/capabilities.md` before writing a requirement. | 324 | 65 | `e352bf37c` | levels | keep | - | OWN 2213544 ("the rules for capabilities need to be project agnostic") | - |
+| 76 | That rule is the same for every project. | 324 | 40 | `2213544e5`† | direct work | keep | - | as 75 | - |
+| 77 | For the kit's own capabilities, the stages are … | 324-327 | 233 | `2213544e5` | direct work | keep | - | as 75 ("If there is a kit overlay then it can go in a kit local doc") | - |
+| 78 | - `govkit/audit/`: the inventories of the old kit … | 328-329 | 89 | `e738f5806` | direct work | remove | as 59 | none found | P6 |
+| 79 | - `govkit/needs.md`: what the cards ask of commands. … | 330-331 | 107 | `2213544e5` | direct work | keep | - | placement.md: "listed in needs.md" | - |
+| 80 | - `.agents/skills/move-from-old-kit/`: the skill that moves a project … | 332-334 | 198 | `73d50266f` | move-from-old-kit | keep | - | OWN move-from-old-kit plan | - |
+| 81 | No release holds it, so no project receives … | 334-335 | 47 | `73d50266f` | move-from-old-kit | keep | - | as 80 | - |
+| 82 | It and its tests go once the fifth … | 335 | 53 | `73d50266f` | move-from-old-kit | duplicate | follow-up when-the-fifth-project-has-moved-from-th-20261206 | none found | P4 |
+| 83 | - `legacy/`: the old kit. `legacy/framework.md` is its … | 336-337 | 101 | `57cd36719` | direct work | duplicate | units 28-29 | none found | P4 |
+| 84 | - `bin/govkit`: runs the kit as committed on … | 338-341 | 253 | `e16905353` | direct work | remove | s1 repeats unit 43; s2 is untrue: govkit.yaml's check runs every test file (`node --test tests/govkit/*.test.mjs`), not the nine named | none found | P1,P4 |
+| 85 | - `README.md`: a short introduction. | 342 | 36 | `d052768de` | direct work | remove | as 59 | none found | P6 |
+| 86 | `tests/govkit/`: the kit's tests. | 342 | 33 | `d052768de` | direct work | remove | as 59 | none found | P6 |
+| 87 | `.github/workflows/check.yml`: runs the check from `govkit.yaml` on each … | 343-344 | 88 | `d052768de` | direct work | remove | derivable from .github/workflows | none found | P6 |
+| 88 | The old kit's docs, scripts, other tests and … | 344-345 | 94 | `d052768de` | direct work | remove | history | none found | P6 |
+
+## Repository surfaces
+- `govkit/rules/always.md`: the always-on rule; its Statement goes into the static block of `AGENTS.md`. `exists`
+- `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md`: the default routes, in the static block (`render.mjs:35`); the route command adds the routes (`action.mjs:277,428,880`). `exists`
+- `govkit/standards/testing.md`, `govkit/standards/documentation.md`: given by `standardsFor` (`govkit/bin/lib/inputs.mjs:266-271`). `exists`
+- `govkit/standards/live-check.md`: given by no command; named only by `govkit/docs/placement.md:77`; `govkit/PLAN.md` says the live-check rules were not carried over. `exists but not used`
+- `govkit/standards/testing-guide.md`: the shape of a project's testing guide; read by nothing (this repository's own guide is `tests/TESTING.md`). `exists but not used`
+- `AGENTS.md` (lines 1-103 and 285-344): this repository's own rules. `exists`
+- `govkit/bin/lib/render.mjs` (`renderStatic`, `standardLine`), `govkit/bin/lib/framework.mjs:74-92,404` (the Applies and Summary checks), `govkit/bin/lib/action.mjs:215,451,1169,1433,1758` and `govkit/bin/lib/level.mjs:89`: the refusals that the duplicated text restates. `exists`
+- `govkit/rules/ratings.md:78-100`: the four ways and the simple path, the main home of the text `always.md` repeats. `exists`
+- `govkit/cards/planning.md:21,47-61,95-97,253,463`, `govkit/cards/execute.md:50,86`, `govkit/cards/worker.md:22`, `govkit/cards/completion.md`, `govkit/cards/plan-review.md:89`, `govkit/cards/delivery-review.md:83`: where duplicated units also live. `exists`
+- `govkit/records/plan.md:71`, `govkit/records/README.md:55`: the template homes of always units 17 and 22. `exists`
+- `govkit/docs/placement.md`: the test used. `exists`
+- `govkit.yaml`: the project's proof rule for kit text, added 2026-12-09 (`e90d5e5c5`), and the check command (every test file, 300 s timeout). `exists`
+- `govkit/audit/rules-evidence.md`, `govkit/audit/third-change-review.md`, `govkit/audit/log-review-20261207-risky.md`, `govkit/audit/recommendations.md`, `govkit/audit/capabilities-conversion-review-20261205.md`: the evidence. `exists`
+- `plans/{levels,simple-work-approved-by-its-item,one-place-and-owner,session-orchestration,risky-effects-and-hold,profiles,intake-setting,move-from-old-kit,install-and-upgrade,observed-proofs-and-cheap-corrections}/plan.md` and `ledger.md`: the reasons, and what the reviews said. `exists`
+- `records:items/risky-actions-need-a-yes.md`: the reason for the six actions. `exists`
+- Follow-ups (`bin/govkit follow-up list`): `the-testing-standard-says-agents-never-r-20261208`, `the-live-check-standard-says-the-real-ag-20261208`, `the-live-check-standard-asks-that-a-live-20261208`, `the-testing-standard-is-distilled-what-t-20261207`, `case-tests-pin-prose-headings-of-rules-t-20261207`, `when-the-fifth-project-has-moved-from-th-20261206`, and the everyday-run-over-target follow-ups. `exists`
+- A size limit on always-loaded text: none in code; the 350 B Summary limit is only a comment (`framework.mjs:90`). `missing`
+
+## External sources
+None needed: the repository answers the question.
+
+## What this changes
+- **The always-loaded set.** It can shrink by about half (about 4.5 KB, inferred) with no loss of guarantee. Cut the restatement of the ratings rule and the cards from rule 4 and rule 6, the Summary no agent sees, and the lines that describe commands. Each cut unit names its home in table A.
+- **The default routes.** These could be cut to their four judgments, or printed on each card's Routes line (placement row 3) rather than always loaded. That is a choice for the plan.
+- **The standards.**
+  - The testing guide should move to a template.
+  - Either give the live-check standard by a command (and add the run count and cost cap to the plan template), or park it.
+  - The testing standard sheds its history, its old-kit names, the inherited text with no evidence, and the Large level.
+- **`AGENTS.md`.** Its five untrue or stale sentences need correcting whatever else is decided (units 27, 66, 71, 84 and 37's "10 minutes"). The opening paragraph and most of "What is where" can go.
+- **For the card question.** The four card copies of the worker-ended line are duplicates of `always.md`, not the reverse.
+- **For the guard.** Every plan that grew this text named its files, so naming files is not enough. A check needs to measure the static block and each file's size (the proof rule of 9 December asks for it in prose only).
+
+## Not checked
+- Delivery reviews and plan reviews were searched by keyword, and only the hits were read. A placement remark in other words could be missed.
+- Follow-ups were matched by their one-line text in the list. I did not read every follow-up whole against every unit.
+- The RE classes come from `rules-evidence.md` and were not verified again.
+- Session logs other than the audit reports named were not read. Units marked "none found" may have evidence in a log not summarised in `govkit/audit/`.
+- Whether each refusal named as a home fires in every case the unit covers was read from the code, not run.
+- The byte counts exclude whitespace and line breaks, so they are about 3% under the file sizes.
+
+## Supersedes
+None.
+
+---
+
+entry: 109
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Of the 393 units in the plan and plan-ledger templates (29,989 B of unit text, 31,237 B on disk), 215 are keep (13,543 B; 130 of them headings, fields and marks), 83 restate what a command already writes or checks (7,364 B), 86 repeat a rule, a card, a standard or another unit (8,171 B), 4 should move to one shared line, and 5 have no use. Carrying out every verdict except keep leaves about 14.9 KB, 48% of today's size. Most of the surplus came from one commit for simple work (f0e1ee0c1, 5.3 KB) and the 5 December reworks (2c830bdaf, b0c656fe6, 04922241a).
+concerns: kit-text-principles
+answers: 8
+outcome: answered
+
+## Answer
+**Question 8: audit of `govkit/records/plan.md` and `govkit/records/plan-ledger.md`**
+
+How it was done (observed): each file on main at f6d63824d was split into 393 units: 152 for the plan and 241 for the plan ledger. A unit is a sentence of prose, a bullet, a field line, a heading, a `When:` line or a "(written by the command)" mark. Wrapped lines are not separate units. Each unit is attributed to the commit that wrote most of its lines (`git blame -w -M -C --line-porcelain`); `*` marks a unit whose lines come from several commits. Each verdict comes from the placement test in `govkit/docs/placement.md`, checked against the code that reads the templates:
+- `records.mjs`: `When:` makes a section due; the `(written by the command)` mark; `dueSections`.
+- `render.mjs` `templateOf`: only the fenced block reaches an agent.
+- `record-cmd.mjs`: prefill, `templateNotes`.
+- `plan.mjs` `checkPlan`: lines 700-1032.
+- `action.mjs`: `fillApproval`, `ownerAnswerEntry`, the command-written fields.
+- `complete.mjs`, `deliver.mjs`.
+
+The verdicts, the "home" named for each one, and the call that a sentence repeats a rule or a card are judgments (inferred). Where a command is named, it is the line I read, not a run. The evidence column cites:
+- the scratch-run logs (S1 = `govkit/audit/scratch-test-20261205*-log.md`, S2 = `…20261206…`, S3 and S4 = `…20261207…`; "l." is the log's line or recommendation);
+- follow-ups on the records branch (FU);
+- owner words quoted in commit messages;
+- review findings.
+
+The plan that added a unit is not counted as evidence by itself.
+
+How to read the verdicts:
+- **keep, structural:** a heading, field, mark or placeholder that a command parses or shows. It needs no further evidence.
+- **command:** the sentence states something a command already writes or refuses. The sentence can go; the "(written by the command)" mark stays.
+- **duplicate:** the "home" column names where the text already lives.
+- **shared rule:** the same instruction is repeated within or across templates, so it should live in one shared line.
+
+### A. One table per file
+
+Columns: Lines are the lines on main; Bytes are the unit's text without its line breaks; Plan is the `Govkit-Target` trailer or "direct work"; Breaks lists the principles broken. A keep unit marked P6 has no evidence that it solves a problem.
+
+#### A1. `govkit/records/plan.md` (152 units, 11,760 unit bytes)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Plan | 1 | 6 | a3d519afe | direct work | keep |  | structural: file title | - |
+| 2 | One file per change, on the change's branch: … | 3 | 68 | a3d519afe | direct work | duplicate | `records/README.md` table row `plan`; the file text outside the fences reaches no agent (`render.mjs:15-30` reads only the fence) | none found | P4,P6 |
+| 3 | Its approvals, reviews, evidence and completion are in … | 3-5 | 118 | a3d519afe | direct work | duplicate | `records/README.md` ("Artifacts ... earlier versions are in the history"), `design.md` "Plan" | none found | P4 |
+| 4 | Which sections are due follows the way the … | 7 | 70 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `records.mjs:18-20,136` (`dueSections`, `dueText` read the `When:` lines and leave out what is not due) | none found | P1 |
+| 5 | - **Work done in place** has no plan … | 9-10 | 143 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `complete.mjs:496-541` writes the plan of work done in place; rule `ratings` "Work done in place" | T1 m1-2 test the way, not this sentence | P1,P4 |
+| 6 | - **Simple work** holds the Items and rating … | 11-13 | 214 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `dueSections`/`dueBlocks` (records.mjs); timing is rule `ratings` "Simple work" | none found | P1,P4 |
+| 7 | - **Work beyond simple**, with a design choice … | 14-16 | 206 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `records.mjs:18-19` (When semantics), `plan.mjs:606` `isDue` | none found | P1 |
+| 8 | The Meaning is everything from the Items line … | 18-19 | 84 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | `design.md` "Plan" (meaning and tasks); `plan.mjs` `protectedChanges` fixes what is compared | none found | P4 |
+| 9 | For work beyond simple it is the part … | 19-21 | 142 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule `ratings` (the four ways, who approves what); always rule 4 | none found | P4 |
+| 10 | With a design choice (openness middle or high) … | 21-22 | 117 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule `ratings` "with a design choice"; always rule 4 | none found | P4 |
+| 11 | With none (openness low) the tasks are written … | 22-24 | 114 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule `ratings` "with no design choice"; always rule 4 | none found | P4 |
+| 12 | The plan of simple work is put to … | 24-25 | 79 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | always rule 4 ("A plan that goes outside what the item says ... is put to the owner") | none found | P4 |
+| 13 | ## Entry kind: meaning | 27 | 22 | a3d519afe | direct work | keep |  | structural: entry-kind heading read by `templateOf` | - |
+| 14 | Items: the ids of the items this plan … | 30 | 71 | 04922241a | direct work | command | `plan.mjs` `meaningDraft` writes the Items line | none found | P1 |
+| 15 | One item is the default; several only when … | 30-32 | 95 | 04922241a | direct work | remove | (a planning judgment made before the plan exists; `record new plan --items` already took the ids) | none found | P3,P6 |
+| 16 | Risk, Openness, Reach: the three ratings of the … | 33-34 | 127 | e352bf37c | levels | duplicate | rule `ratings` "The three ratings" (low/middle/high, one line of reason); `checkPlan` refuses a missing reason (plan.mjs:749-751) | none found | P1,P4 |
+| 17 | `(first guess)` stays after a rating until it … | 34-36 | 121 | f0e1ee0c1\* | simple-work-approved-by-its-item | command | `checkPlan` forAsk: "still marked as a first guess; make it firm before the ask" (plan.mjs:752) | none found | P1 |
+| 18 | They decide the way the work goes, the … | 36-37 | 100 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule `ratings` (the whole rule: way, review, research, who checks) | none found | P3,P4 |
+| 19 | Due for simple work and for work beyond … | 37-38 | 43 | f0e1ee0c1 | simple-work-approved-by-its-item | command | a section with no `When:` is always due (`records.mjs:18-19`) | none found | P1 |
+| 20 | The owner sees them and may change one … | 38 | 68 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule `ratings` / `govkit level`; `planHow` shows the ratings in the ask | none found | P4 |
+| 21 | Risk: can it be undone, would a mistake … | 39-40 | 121 | e352bf37c | levels | duplicate | rule `ratings` "Risk. Answer three questions" | none found | P3,P4 |
+| 22 | Openness: how many workable answers the problem allows, … | 40-41 | 80 | e352bf37c | levels | duplicate | rule `ratings` "Openness" | none found | P3,P4 |
+| 23 | Reach: how many parts in use, depending on … | 41-42 | 72 | e352bf37c | levels | duplicate | rule `ratings` "Reach" | none found | P3,P4 |
+| 24 | Items: <item id>[, <item id>] | 43 | 29 | 6644bf1f7 | direct work | keep |  | structural: the Items line `parsePlan` reads | - |
+| 25 | Risk: <low \| middle \| high> (first guess): … | 44 | 73 | e352bf37c | levels | keep |  | structural: the rating line `parsePlan` reads; the reason is the recorded judgment (req: proportion, work is rated) | - |
+| 26 | Openness: <low \| middle \| high> (first guess): … | 45 | 77 | e352bf37c | levels | keep |  | structural, as 25 | - |
+| 27 | Reach: <low \| middle \| high> (first guess): … | 46 | 74 | e352bf37c | levels | keep |  | structural, as 25 | - |
+| 28 | ## Executive summary | 48 | 20 | a3d519afe | direct work | keep |  | structural: section heading | - |
+| 29 | When: beyond | 49 | 12 | e352bf37c | levels | keep |  | structural: `When:` read by records.mjs | - |
+| 30 | Short bullets, one plain sentence each: what will … | 50-51 | 124 | 2c830bdaf | direct work | keep |  | owner, 2026-12-05 (a3d519afe msg): "call it the executive summary. That's what the owner reviews" | - |
+| 31 | It is what the owner reviews and approves, … | 51-53 | 154 | f0e1ee0c1\* | simple-work-approved-by-its-item | duplicate | rule `ratings` / always rule 4 (who approves, before or after review); `planHow` shows it | none found | P4 |
+| 32 | Any section may be answered "not applicable: <why>". | 54 | 52 | 2c830bdaf | direct work | shared rule | once for all templates: `records/header.md` or the `record new` output | none found for eight copies | P4 |
+| 33 | - <what the owner reviews and approves, one … | 55 | 59 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 34 | ## Parts affected | 57 | 17 | e352bf37c | levels | keep |  | structural: heading | - |
+| 35 | Due for simple work and for work beyond … | 58 | 73 | f0e1ee0c1 | simple-work-approved-by-its-item | command | no `When:` = due (`records.mjs`); "before the tasks": planning card step order | none found | P1 |
+| 36 | One bullet for each part of the repository … | 59-61 | 193 | e352bf37c\* | levels | keep |  | the path form `parseParts` reads (plan.mjs:546); S1 l.6 and S2 l.7 show agents guessing path forms (for Read) | - |
+| 37 | The last bullet names the project's own evidence … | 61-63 | 145 | e352bf37c | levels | keep |  | req: rule `research` "Every plan lists the parts ... and the evidence that was read" (the rule text is the copy; this is the template home, P2) | - |
+| 38 | A task may touch only a file inside … | 63-64 | 50 | e352bf37c | levels | command | `plan.mjs:991` refuses a step outside every listed part | none found | P1 |
+| 39 | Reach is rated from this list. | 64 | 30 | e352bf37c | levels | duplicate | rule `ratings` "Reach. Count, from the plan's list of parts affected" | none found | P4 |
+| 40 | - `<path>`: <what changes there> · used by: … | 65 | 59 | e352bf37c | levels | keep |  | structural: placeholder | - |
+| 41 | - Evidence read: <the project's own evidence that … | 66 | 106 | e352bf37c | levels | keep |  | structural: placeholder | - |
+| 42 | ## Actions that need a yes | 68 | 26 | 753ef4f90 | risky-effects-and-hold | keep |  | structural: heading | - |
+| 43 | Due for simple work and for work beyond … | 69 | 43 | f0e1ee0c1 | simple-work-approved-by-its-item | command | no `When:` = due (`records.mjs`) | none found | P1 |
+| 44 | One bullet for each action on the list … | 69-72 | 286 | 753ef4f90\* | risky-effects-and-hold | keep |  | req: item risky-actions-need-a-yes (authority, owner-approvals); `govkit/audit/log-review-20261207-risky.md` | - |
+| 45 | Or `- none`, with the reason. | 73 | 29 | 753ef4f90 | risky-effects-and-hold | keep |  | shape of the empty answer | - |
+| 46 | The merge and push under the project's publishing … | 73-74 | 73 | 753ef4f90 | risky-effects-and-hold | duplicate | always rule 1 ("The merge and push that govkit does under the project's publishing setting is not an action on the list") | none found | P4 |
+| 47 | It is part of what the owner approves, … | 74-75 | 122 | 753ef4f90 | risky-effects-and-hold | duplicate | always rule 1 ("the owner's yes covers those and nothing else"); `protectedChanges` holds the section (plan.mjs, PROTECTED) | none found | P1,P4 |
+| 48 | - <the action: what it is, where it … | 76 | 67 | 753ef4f90 | risky-effects-and-hold | keep |  | structural: placeholder | - |
+| 49 | ## What changes where | 78 | 21 | a3d519afe | direct work | keep |  | structural: heading | - |
+| 50 | When: beyond | 79 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 51 | Optional. | 80 | 9 | 984b0a409 | direct work | keep |  | structural: "Optional" is read by `dueSections`; S1 l.20 ("What changes where is optional; I deleted it by script. Not told how") | - |
+| 52 | The concrete thing the owner is most likely … | 80-81 | 130 | 984b0a409 | direct work | keep |  | owner asked for the plan in the new record style (a3d519afe msg); no observed problem it solved | P6 |
+| 53 | Not a description of it, and it need … | 81-82 | 76 | e352bf37c\* | levels | keep |  | none found (added with Parts affected by levels) | P6 |
+| 54 | With none, answer "not applicable: <why>". | 82-83 | 42 | e352bf37c | levels | duplicate | unit 32 (one copy of "not applicable") | none found | P4 |
+| 55 | \| Part \| Where \| What changes \| | 85 | 31 | a3d519afe | direct work | keep |  | structural: table | - |
+| 56 | \|---\|---\|---\| | 86 | 13 | a3d519afe | direct work | keep |  | structural: table | - |
+| 57 | \| <part> \| <place> \| <what changes> \| | 87 | 37 | a3d519afe | direct work | keep |  | structural: table | - |
+| 58 | ## Simpler alternatives considered | 89 | 34 | 77b06b34c | direct work | keep |  | structural: heading | - |
+| 59 | When: beyond | 90 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 60 | One to three bullets, each a simpler way … | 91-92 | 140 | 2c830bdaf | direct work | keep |  | owner, 2026-12-05 (77b06b34c msg): "the plan names simpler alternatives considered"; `checkPlan` holds the 1-3 count | - |
+| 61 | The owner sees it. | 92-93 | 18 | 2c830bdaf | direct work | command | `planHow` puts it in the ask (plan.mjs) | none found | P1 |
+| 62 | - <a simpler way, and why it was … | 94 | 84 | 77b06b34c | direct work | keep |  | structural: placeholder | - |
+| 63 | ## Decisions | 96 | 12 | a3d519afe | direct work | keep |  | structural: heading | - |
+| 64 | When: beyond | 97 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 65 | Each decision that shapes how it is built, … | 98-99 | 93 | 2c830bdaf\* | direct work | keep |  | `checkPlan` requires Choice/Why/Rejected; the content is judgment | - |
+| 66 | A decision that is the owner's to make … | 99-100 | 119 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | the Ask line `parsePlan` reads (`hasAsk`); req owner-approvals (decisions that are the owner's) | - |
+| 67 | The ask on the plan opens with each … | 100-102 | 129 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `planShown` opens the ask with each asked decision (plan.mjs:862-953) | none found | P1 |
+| 68 | Leave the line out of a decision that … | 102-103 | 90 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | none found | P6 |
+| 69 | ### <decision> | 105 | 14 | a3d519afe | direct work | keep |  | structural: block heading | - |
+| 70 | - **Choice:** <what was chosen> | 106 | 31 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 71 | - **Why:** <why> | 107 | 16 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 72 | - **Rejected:** <the alternative, and why not> | 108 | 46 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 73 | ## Risks and assumptions | 110 | 24 | 77b06b34c | direct work | keep |  | structural: heading | - |
+| 74 | When: beyond | 111 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 75 | One bullet each: `Assumes: <what is taken as … | 112-114 | 195 | bd9ce98cb\* | direct work | keep |  | the form `checkPlan` reads (risks.bad); bd9ce98cb "format rules said in the instruction of the section they govern" (owner: "Yes to record fixes") | - |
+| 76 | The owner sees it. | 114 | 18 | 2c830bdaf | direct work | command | `planHow` puts it in the ask | none found | P1 |
+| 77 | - Assumes: <what is taken as true> (checked: … | 115 | 65 | 77b06b34c | direct work | keep |  | structural: placeholder | - |
+| 78 | - Risk: <what could go wrong> → <what … | 116 | 58 | 77b06b34c | direct work | keep |  | structural: placeholder | - |
+| 79 | ## How each scenario is shown | 118 | 29 | a3d519afe | direct work | keep |  | structural: heading | - |
+| 80 | When: beyond | 119 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 81 | One row for each scenario the items add … | 120 | 50 | 984b0a409 | direct work | command | `meaningDraft` writes one row per scenario; `checkPlan` refuses a missing row | none found | P1 |
+| 82 | The command wrote the first three cells (Item, … | 120-121 | 82 | 984b0a409 | direct work | command | `meaningDraft` writes the three cells; `checkPlan` refuses a row that matches no scenario | none found | P1 |
+| 83 | Fill the other two in every row: "What … | 121-124 | 219 | 984b0a409 | direct work | keep |  | owner, 2026-12-05 (aa7ac71ba msg): "what observations that I should make to confirm human acceptance" | - |
+| 84 | The scenarios the owner would notice in practice … | 124-125 | 61 | 2c830bdaf\* | direct work | keep |  | same owner words | - |
+| 85 | \| Item \| Requirement \| Scenario \| What … | 127 | 74 | aa7ac71ba | direct work | keep |  | structural: table | - |
+| 86 | \|---\|---\|---\|---\|---\| | 128 | 21 | aa7ac71ba | direct work | keep |  | structural: table | - |
+| 87 | \| <item id> \| <requirement name> \| <scenario … | 129 | 99 | aa7ac71ba | direct work | keep |  | structural: table | - |
+| 88 | ## Not included | 131 | 15 | a3d519afe | direct work | keep |  | structural: heading | - |
+| 89 | When: beyond | 132 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 90 | What this change will not do; each boundary … | 133-134 | 78 | 2c830bdaf | direct work | keep |  | none found beyond the plan style (a3d519afe) | P6 |
+| 91 | - <what this change will not do> | 135 | 32 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 92 | ## Research relied on | 137 | 21 | a3d519afe | direct work | keep |  | structural: heading | - |
+| 93 | When: beyond | 138 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 94 | The research entries the Meaning rests on, as … | 139-140 | 121 | 2c830bdaf | direct work | keep |  | `checkPlan` checks `#n` exists and refuses "none" when research goes beyond the repository; the "one thing it settled" is judgment | - |
+| 95 | - <`#n` and the one thing it settled; … | 141 | 72 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 96 | ## Entry kind: tasks | 144 | 20 | a3d519afe | direct work | keep |  | structural: entry-kind heading | - |
+| 97 | ## Tasks | 147 | 8 | f2b05ddf8 | direct work | keep |  | structural: heading | - |
+| 98 | The tests, the documentation, then the tasks. | 148 | 45 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | planning card steps `write-tasks`, `write-tasks-for-review` ("write the plan's Tests and Documentation sections, then the tasks"); the template's own order shows it | none found | P3,P4 |
+| 99 | When they are written follows the way the … | 148-149 | 52 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | planning card steps 19-20 and rule `ratings` | none found | P3,P4 |
+| 100 | For work with a design choice (openness middle … | 149-151 | 123 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | planning card step `write-tasks` (When: ask-first); rule `ratings` | none found | P3,P4 |
+| 101 | For work with no design choice (openness low): … | 151-152 | 109 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | planning card step `write-tasks-for-review`; rule `ratings` | none found | P3,P4 |
+| 102 | For simple work: after the owner's yes to … | 152-155 | 190 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | `dueBlocks` leaves Tests/Documentation out (When: beyond); always rule 4 ("Simple work keeps to its item") | none found | P1,P4 |
+| 103 | Read the code each task changes, at the … | 156 | 74 | 04922241a | direct work | keep |  | none found | P6 |
+| 104 | Hand a task whose feasibility is unclear to … | 157-158 | 94 | 04922241a | direct work | duplicate | rule `research` "The session that plans reads little itself" (hands fact-finding to a research worker) | none found | P4 |
+| 105 | Add no decision about the meaning and omit … | 158 | 48 | 04922241a | direct work | keep |  | none found (the core boundary between meaning and tasks) | - |
+| 106 | A task states outcomes. | 159 | 23 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 107 | Each step names one file and says what … | 159-160 | 96 | 2c830bdaf | direct work | command | `checkPlan`: "names no file; give the file's path, or write (no file)" (plan.mjs:829) | none found | P1 |
+| 108 | Do not prescribe wording: the task writes it. | 160-161 | 45 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 109 | A task of more than about eight steps … | 161 | 51 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 110 | Each task traces to a requirement of the … | 161-162 | 47 | 2c830bdaf | direct work | command | `plan.mjs:985` "no task's Realizes line names the requirement" | none found | P1 |
+| 111 | ### Tests | 164 | 9 | f2b05ddf8 | direct work | keep |  | structural: block heading | - |
+| 112 | When: beyond | 165 | 12 | 372ef5080 | levels | keep |  | structural: `When:` | - |
+| 113 | Always filled, so that the plan shows tests … | 166-169 | 285 | 2c830bdaf\* | direct work | keep |  | `checkPlan` refuses "not filled" and "none has no reason"; the four facts per test are judgment (2ed1e48c6) | - |
+| 114 | A test earns its cost: keep it only … | 169-171 | 217 | 04922241a | direct work | standard | `standards/testing.md` (the command gives it when Tests is not "none") | none found | P4 |
+| 115 | A materially expensive group also states its distinct … | 172-173 | 150 | 04922241a | direct work | standard | `standards/testing.md` | none found | P4 |
+| 116 | - <"none", with the reason: what proves the … | 175 | 59 | 2ed1e48c6 | direct work | keep |  | structural: placeholder | - |
+| 117 | - or, for each test added or changed: … | 176 | 177 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 118 | ### Documentation | 178 | 17 | f2b05ddf8 | direct work | keep |  | structural: block heading | - |
+| 119 | When: beyond | 179 | 12 | 372ef5080 | levels | keep |  | structural: `When:` | - |
+| 120 | Always filled, so that the plan shows documentation … | 180 | 67 | 2c830bdaf | direct work | command | `checkPlan` "Documentation: not filled" | none found | P1 |
+| 121 | Only two things are documented: the policy or … | 180-182 | 119 | 2c830bdaf | direct work | duplicate | `standards/documentation.md` point 2 ("Only two things are documented") | none found | P4 |
+| 122 | Nothing that can be read from the code. | 182 | 39 | 2c830bdaf | direct work | duplicate | `standards/documentation.md` point 1 | none found | P4 |
+| 123 | - <"none", with the reason> | 184 | 27 | 2ed1e48c6 | direct work | keep |  | structural: placeholder | - |
+| 124 | - or, for each document added or changed: … | 185 | 148 | a3d519afe | direct work | keep |  | structural: placeholder | - |
+| 125 | ### <n>. <task> | 187 | 15 | ce943c9ec | direct work | keep |  | structural: task heading | - |
+| 126 | Realizes: the names of the requirements it realizes, … | 188 | 93 | bd9ce98cb | direct work | command | `checkPlan` refuses an unknown name and prints "copy exactly, separated by semicolons: <list>" (plan.mjs:812); placeholder 145 says the rest | none found | P1 |
+| 127 | The draft lists the names of the items' … | 188 | 83 | bd9ce98cb | direct work | command | the draft and the refusal list the names (`prefill`, plan.mjs:812); S4 rec. 3 asked for it | S4 l.26 | P1 |
+| 128 | Read: the files read to write the task: … | 189-190 | 142 | 2c830bdaf\* | direct work | duplicate | placeholder line 215 (unit 146), nearly word for word | none found | P3 |
+| 129 | Write each path in backticks, relative to the … | 190-191 | 73 | 80d9ed6f7 | direct work | command | `plan.mjs:993,1005`: the refusal says "write each path in backticks, relative to the top folder" | S1 l.6, S2 l.7 and rec. 4: agents guessed backticks (the problem was real; the refusal now solves it) | P1 |
+| 130 | For a file the task creates, write `new: … | 191-192 | 55 | 80d9ed6f7 | direct work | command | the same refusal names `new: <path>` (plan.mjs:993) | FU a-task-s-proof-cannot-plainly-name-a-tes-20261206 (done) | P1 |
+| 131 | Actions: the approved actions the task takes, each … | 193-195 | 189 | 753ef4f90 | risky-effects-and-hold | keep |  | req: item risky-actions-need-a-yes; log-review-20261207-risky.md | - |
+| 132 | A task without the line takes none. | 195 | 35 | 753ef4f90 | risky-effects-and-hold | duplicate | always rule 1 ("An action on the list that is not approved stops the work"); worker card `do-unit` | none found | P4 |
+| 133 | Steps: `<n>.<m> <file>: <what becomes true there>`, numbered … | 196-197 | 131 | bd9ce98cb\* | direct work | command | `checkPlan` numbering and file refusals (plan.mjs:826-831); placeholders 148-149 show the form | none found | P1 |
+| 134 | Proof: one named test or one short check, … | 198 | 66 | 04922241a | direct work | duplicate | placeholder line 219 (unit 150), word for word | none found | P3 |
+| 135 | A proof is small: the delivery review can … | 198-199 | 73 | 04922241a | direct work | keep |  | FU the-delivery-review-s-time-limit-on-a-pr-20261205; 39f097ed4 owner words on long runs | - |
+| 136 | A suite or a long job is not … | 199-200 | 78 | 04922241a | direct work | duplicate | `standards/testing.md`; plan-review template (ledger unit 60: "a suite or a long job is a finding") | none found | P4 |
+| 137 | Where: `a worker` is the default, and simple … | 201-202 | 77 | 8fd25d704 | card-faults | command | `checkPlan`: "Where is here; simple work is built by a worker" (plan.mjs:817) | S4 l.12 (agent refused for `here`) | P1 |
+| 138 | Say `here` only for other work, and only … | 202-204 | 155 | 2213544e5\* | direct work | duplicate | rule `ratings` "A small, bounded, low-risk edit ... A task kept here says why it is small enough on its Where line" | none found | P4 |
+| 139 | The test is what it costs in money … | 204-206 | 167 | 2213544e5\* | direct work | duplicate | rule `ratings` (word for word; research entry 1 point 6) | none found | P4 |
+| 140 | A task done here means a fresh session … | 206-207 | 95 | 1d5d5fef0 | direct work | duplicate | rule `ratings` ("a fresh session reviews the delivery because the planner carried it out"); `needs-independent` refusal | S3 l.14 and rec. 2 (agent learned it only from the refusal) | P4 |
+| 141 | A task handed to a worker lets the … | 207-208 | 62 | 1d5d5fef0 | direct work | duplicate | rule `ratings` "The check of the delivery runs on the planner's profile when the planner makes it in its own context" | none found | P4 |
+| 142 | Profile: optional, one line `<profile>: <reason>`. | 209 | 50 | 5ef7a883d | profiles | command | `checkPlan` names an unknown profile or a missing reason (plan.mjs:813-815); placeholder 221 shows the form | none found | P1 |
+| 143 | A task runs on the executor unless it … | 209-210 | 52 | 5ef7a883d | profiles | duplicate | rule `ratings` "A task runs on the executor, unless its Profile: line" | none found | P4 |
+| 144 | Use `cheap-executor` for small mechanical work whose proof … | 210-213 | 244 | 5ef7a883d | profiles | duplicate | rule `ratings` "Who runs on what" (same list) | none found | P4 |
+| 145 | Realizes: <the names of the requirements it realizes, … | 214 | 78 | a3d519afe | direct work | keep |  | structural: field line `parseTask` reads | - |
+| 146 | Read: <the files read to write the task: … | 215 | 143 | a3d519afe | direct work | keep |  | structural: field line | - |
+| 147 | Actions: <the approved actions the task takes, separated … | 216 | 80 | 753ef4f90 | risky-effects-and-hold | keep |  | structural: field line | - |
+| 148 | - <n>.1 <file>: <what becomes true there> | 217 | 41 | a3d519afe | direct work | keep |  | structural: step placeholder | - |
+| 149 | - <n>.2 (no file): <what becomes true> | 218 | 38 | a3d519afe | direct work | keep |  | structural: step placeholder | - |
+| 150 | Proof: <one named test or one short check, … | 219 | 67 | a3d519afe | direct work | keep |  | structural: field line | - |
+| 151 | Where: <a worker, or here: why it is … | 220 | 80 | 2213544e5 | direct work | keep |  | structural: field line (FU stale-texts-after-levels-the-where-here-20261207 open, and levels delivery review 46 say the two-way placeholder misleads simple work) | - |
+| 152 | Profile: <optional: a profile, and why this task … | 221 | 58 | 5ef7a883d | profiles | keep |  | structural: field line | - |
+
+#### A2. `govkit/records/plan-ledger.md` (241 units, 18,229 unit bytes)
+
+| # | Unit (first words) | Lines | Bytes | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | # Plan ledger | 1 | 13 | ec3a675c0 | direct work | keep |  | structural: file title | - |
+| 2 | One ledger beside each plan, on the change's … | 3 | 52 | ec3a675c0 | direct work | duplicate | `records/README.md` table row `plan-ledger`; text outside the fences reaches no agent | none found | P4,P6 |
+| 3 | Everything that happens to the plan is an … | 3-5 | 163 | f0e1ee0c1\* | simple-work-approved-by-its-item | duplicate | `records/README.md` ("A plan, and all that happened to it"); the entry kinds are its table | none found | P4 |
+| 4 | Where the approval stands follows the way the … | 6-9 | 242 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule `ratings` and always rule 4 (where the approval stands on each way) | none found | P4 |
+| 5 | Every entry begins with the header in `header.md`, … | 9 | 76 | f0e1ee0c1 | simple-work-approved-by-its-item | command | header.md; the command writes the header (`record new`, `prefill`) | none found | P1 |
+| 6 | An entry is added and never edited. | 10 | 35 | ec3a675c0 | direct work | duplicate | `records/README.md` "Ledgers ... append-only: an entry is added and never edited" (also governance-ledger.md:7, research.md:5) | none found | P4 |
+| 7 | The one exception is the status in square … | 10-11 | 69 | ec3a675c0 | direct work | duplicate | `records/README.md` (the exceptions); rule `findings` "rewrites the bracket"; `govkit finding settle` | none found | P4 |
+| 8 | ## Entry kind: approval | 13 | 23 | ec3a675c0 | direct work | keep |  | structural: entry-kind heading | - |
+| 9 | <header, as `header.md`; `authority` is written by the … | 16-17 | 78 | 984b0a409 | direct work | command | `authority` is marked "(written by the command)" in header.md | none found | P1 |
+| 10 | For a first approval write nothing else: the … | 17-18 | 83 | 984b0a409 | direct work | command | `fillApproval` (action.mjs:1459,1557) | S3 l.7, toy-run l.32 (agents typed the approval by hand; the fill solved it) | P1 |
+| 11 | summary: <the first bullet of the Executive summary> … | 19 | 77 | 04922241a | direct work | keep |  | structural: field marked "(written by the command)" (`commandKeys`) | - |
+| 12 | approved: <meaning \| revised meaning \| what is … | 20 | 79 | f0e1ee0c1 | simple-work-approved-by-its-item | keep |  | structural: as 11 | - |
+| 13 | re-check: <for a revised meaning only: "in context: … | 21 | 223 | cd5275ad5 | direct work | keep |  | FU the-re-check-line-of-a-revised-meaning-n-20261207 (done); owner words in cd5275ad5 | - |
+| 14 | The owner is shown it and may change … | 21 | 40 | cd5275ad5 | direct work | command | `recheckSaid` puts it in the ask (action.mjs:53-57) | none found | P1 |
+| 15 | checked: <time of the check> (written by the … | 22 | 53 | 5b2751915 | observed-proofs-and-cheap-corrections | keep |  | structural: as 11 | - |
+| 16 | recorded: <time the route recorded the entry> (written … | 23 | 70 | 892231f65 | direct work | keep |  | structural: as 11 | - |
+| 17 | ## Approved | 25 | 11 | 6644bf1f7 | direct work | keep |  | structural: heading | - |
+| 18 | (written by the command) | 26 | 24 | f9955208f | direct work | keep |  | structural: the "(written by the command)" mark `entryDef` reads | - |
+| 19 | What the owner approved, as the `approved:` line … | 27 | 58 | f0e1ee0c1 | simple-work-approved-by-its-item | command | action.mjs:1138 writes Approved "whatever the draft held" | none found | P1,P3 |
+| 20 | The text is not repeated here. | 27-28 | 30 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 19 | none found | P1,P3 |
+| 21 | The command fills it. | 28 | 21 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 19 | none found | P1,P3 |
+| 22 | `meaning` or `revised meaning`: the Meaning part of … | 29-30 | 100 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 19 (the command lists the Meaning) | none found | P1,P3 |
+| 23 | For a plan with no design choice it … | 30-31 | 87 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 19 | none found | P1,P3 |
+| 24 | `what is wanted`: the items, as the ask … | 32 | 73 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 19 (`fillApproval` with `byItem`) | none found | P1,P3 |
+| 25 | It stands for simple work and for work … | 33 | 53 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | rule `ratings` "Simple work"/"Work done in place" (approved by the yes to what is wanted) | none found | P4 |
+| 26 | The owner was not shown the plan, and … | 33-34 | 91 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | always rule 4 / rule `ratings` (simple work's one yes) | none found | P4 |
+| 27 | ## Shown to the owner | 36 | 21 | b060faa02 | owner-facing-approvals | keep |  | structural: heading; FU text-recorded-as-approved-was-not-the-te-20261204 (taken) | - |
+| 28 | (written by the command) | 37 | 24 | f9955208f | direct work | keep |  | structural: mark | - |
+| 29 | Written by the command: the ask as the … | 38-39 | 92 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `planShown`/`reviewedShown`/`intentShown` (plan.mjs:862-953) compose and write it | none found | P1,P3 |
+| 30 | A plan with a design choice, asked before … | 40-44 | 357 | f0e1ee0c1\* | simple-work-approved-by-its-item | command | as 29 (`planHow`, `ratingsShown`, `choiceBlock`) | none found | P1,P3 |
+| 31 | A plan with no design choice, asked after … | 45-46 | 143 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 29 (`reviewedShown`) | none found | P1,P3 |
+| 32 | Simple work and work done in place: the … | 47 | 65 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 29 (`intentShown`) | none found | P1,P3 |
+| 33 | It holds the item whole (why it is … | 47-50 | 215 | f0e1ee0c1 | simple-work-approved-by-its-item | command | as 29 (`intentShown`) | none found | P1,P3 |
+| 34 | The owner is shown this text, and the … | 51 | 77 | f0e1ee0c1 | simple-work-approved-by-its-item | command | the check fingerprints the shown text and the rating lines (`ratingLinesOf`, plan.mjs) | FU text-recorded-as-approved-was-not-the-te-20261204 (the fingerprint solved it, not this sentence) | P1 |
+| 35 | ## What changed | 53 | 15 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 36 | The command writes it: "first approval", or for … | 54-55 | 104 | 1d5d5fef0 | direct work | command | the command writes "first approval" (1d5d5fef0); the submit row is always ok (record-cmd.mjs:376) | S3 l.7 (agent typed it; the fill solved it) | P1 |
+| 37 | For a revised meaning add the finding that … | 55-56 | 90 | 1d5d5fef0\* | direct work | keep |  | none found | P6 |
+| 38 | Any section may be answered "not applicable: <why>". | 57 | 52 | 2c830bdaf | direct work | duplicate | unit 32 of the plan template (one copy of "not applicable") | none found | P4 |
+| 39 | ## Follow-ups read | 59 | 18 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 40 | (written by the command) | 60 | 24 | f9955208f | direct work | keep |  | structural: mark | - |
+| 41 | Each open follow-up that bears on these items: … | 61-62 | 80 | f9955208f | direct work | command | the command fills it (`followUpsStatus`, record-cmd.mjs:510) | S3 l.7 | P1 |
+| 42 | Or "none open". | 62 | 15 | f9955208f | direct work | command | as 41 | none found | P1 |
+| 43 | The command fills it. | 62 | 21 | f9955208f | direct work | command | as 41; the mark above already says it | none found | P1 |
+| 44 | ## Entry kind: plan-review | 65 | 26 | ec3a675c0 | direct work | keep |  | structural: entry-kind heading | - |
+| 45 | <header, as `header.md`; `base` is the commit reviewed, … | 68-69 | 79 | e16905353 | direct work | command | `base` written by the command (start) | none found | P1 |
+| 46 | reviewer: written by the command: "same context" or … | 70 | 124 | b0c656fe6 | direct work | command | the command overwrites it (b0c656fe6; action.mjs:1164); the line can be `reviewer: <...> (written by the command)` | S1 l.12 (garbled reviewer field) | P1 |
+| 47 | level: <check \| review \| challenge> | 71 | 35 | 77b06b34c | direct work | keep |  | structural: enum field (`entryDef`) | - |
+| 48 | meaning-unchanged: <yes, no, or "wording: " and the … | 72 | 185 | f0e1ee0c1 | simple-work-approved-by-its-item | command | written by the command (action.mjs:1142); the mark stays, the description goes | none found | P1 |
+| 49 | ## Read | 74 | 7 | a3d519afe | direct work | keep |  | structural: heading | - |
+| 50 | What was read, in one or two lines: … | 75-77 | 183 | 2b789f5ad | direct work | keep |  | owner, 2026-12-05 (2b789f5ad msg): "the review should also look at the capabilities. And their requirement." | - |
+| 51 | The command wrote the commit and the inputs … | 77-78 | 79 | f0e1ee0c1\* | simple-work-approved-by-its-item | command | the start and packet print the commit and inputs, and `prefill` writes them | none found | P1 |
+| 52 | A plan with no design choice is reviewed … | 78-81 | 181 | f0e1ee0c1 | simple-work-approved-by-its-item | duplicate | plan-review card step `read-plan` ("A plan with no design choice is reviewed before the owner is asked"); the hand packet says so | none found | P4 |
+| 53 | Any section may be answered "not applicable: <why>". | 82 | 52 | 2c830bdaf | direct work | duplicate | unit 32 of the plan template | none found | P4 |
+| 54 | ## Do the tasks carry the whole meaning … | 84 | 57 | 2c830bdaf | direct work | keep |  | structural: question heading (`questionHeading` from the card's Ask) | - |
+| 55 | Level check. | 85 | 12 | e352bf37c | levels | command | `sectionsFor` keeps only the sections of the reviewer's level (records.mjs, `inLevel`) | none found | P1 |
+| 56 | Each scenario of the items has a task … | 85 | 55 | e352bf37c | levels | keep |  | none found (requirement level is checked, scenario level is not) | - |
+| 57 | Parts affected lists every part the work touches: … | 85-87 | 151 | e352bf37c | levels | command | `plan.mjs:991` refuses a step outside the listed parts; completeness of the list stays a judgment | none found | P1 |
+| 58 | The files and entries the tasks name exist. | 87-88 | 43 | 2c830bdaf\* | direct work | command | `checkPlan` refuses paths and entries that do not exist (plan.mjs:993-1010) | none found | P1 |
+| 59 | A cheap executor can do each task as … | 88-89 | 71 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 60 | Each proof would show what it claims and … | 89-90 | 115 | 2c830bdaf | direct work | keep |  | none found | - |
+| 61 | Run no test: judge a proof's size by … | 91 | 48 | 940db06f3 | direct work | duplicate | rule `ratings` ("Neither review runs tests ... judges a proof's size by reading it"); plan-review and worker cards; `standards/testing.md` | owner, 940db06f3: "Every test run should be absolutely essential" (for the rule, not the copy) | P4 |
+| 62 | Each Where line that keeps a task here … | 92-93 | 93 | 2c830bdaf | direct work | keep |  | FU the-execute-card-and-the-plan-s-where-li-20261204 (taken) | - |
+| 63 | Say what you checked and what it showed, … | 93-94 | 81 | 2c830bdaf | direct work | shared rule | one line for every question section of a review (records/header.md or the review cards' shared text); 6 copies in this file | none found | P4 |
+| 64 | ## Are the Tests and Documentation sections sound? | 96 | 50 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 65 | Level check. | 97 | 12 | 2c830bdaf | direct work | command | as 55 | none found | P1 |
+| 66 | The plan's Tests and Documentation sections are sound, … | 97-98 | 114 | 2c830bdaf | direct work | keep |  | none found; the file/reader/point part repeats `standards/documentation.md` | - |
+| 67 | Say what you checked and what it showed. | 98-99 | 40 | 2c830bdaf | direct work | duplicate | unit 63 | none found | P4 |
+| 68 | ## Are the stated risks true, and what … | 101 | 52 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 69 | Level review. | 102 | 13 | 2c830bdaf | direct work | command | as 55 | none found | P1 |
+| 70 | Test each risk and assumption the plan states: … | 102-103 | 116 | 2c830bdaf | direct work | keep |  | owner, 2026-12-05 (77b06b34c msg): review levels "determine the procedure"; risks and assumptions in the plan | - |
+| 71 | Name one the plan leaves out, or say … | 103-104 | 55 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 72 | The research covers every repository surface the meaning … | 104-106 | 134 | 2c830bdaf | direct work | keep |  | none found (rule `research` says the same of the researcher) | - |
+| 73 | ## Can the tasks deliver the meaning and … | 108 | 60 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 74 | Level review. | 109 | 13 | 2c830bdaf | direct work | command | as 55 | none found | P1 |
+| 75 | The tasks can deliver the meaning. | 109 | 34 | 2c830bdaf | direct work | keep |  | none found | - |
+| 76 | The meaning delivers its items and serves their … | 109-110 | 57 | 2b789f5ad\* | direct work | keep |  | owner, 2b789f5ad: "the review should also look at the capabilities" | - |
+| 77 | Every requirement of the capabilities the change touches … | 110-111 | 92 | 2b789f5ad | direct work | keep |  | owner, 2b789f5ad (same words) | - |
+| 78 | Say what you read and what it showed. | 111 | 37 | 2b789f5ad | direct work | duplicate | unit 63 | none found | P4 |
+| 79 | ## Is the research enough to judge the … | 113 | 48 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 80 | When: open | 114 | 10 | e352bf37c | levels | keep |  | structural: `When:` (the card step's `When: open` says it too) | - |
+| 81 | Level challenge. | 115 | 16 | 2c830bdaf | direct work | command | as 55 | none found | P1 |
+| 82 | Say whether the research is enough to judge … | 115-116 | 100 | 2c830bdaf | direct work | keep |  | none found | - |
+| 83 | If it is not, the finding is the … | 116-117 | 86 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 84 | Every decision and claim in the meaning rests … | 117-119 | 106 | 2c830bdaf | direct work | keep |  | none found | - |
+| 85 | ## Is there a better way the plan … | 121 | 47 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 86 | When: open | 122 | 10 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 87 | Level challenge. | 123 | 16 | 2c830bdaf | direct work | command | as 55 | none found | P1 |
+| 88 | Test the plan's "Simpler alternatives considered". | 123 | 50 | 2c830bdaf | direct work | keep |  | owner, 77b06b34c | - |
+| 89 | Look for a simpler or better way that … | 123-125 | 120 | 2c830bdaf | direct work | keep |  | none found | - |
+| 90 | You may read the code and look things … | 125-126 | 60 | 2c830bdaf | direct work | remove | (a permission no other text withholds) | none found | P6 |
+| 91 | Write each alternative under Findings too: as a … | 126-127 | 104 | 2c830bdaf | direct work | keep |  | none found | P6 |
+| 92 | ## Is the plan's level right? | 129 | 29 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 93 | The three ratings (risk, openness and reach), each … | 130-132 | 197 | e352bf37c | levels | keep |  | req: proportion (work is rated); the reviewer rates it again | - |
+| 94 | A rating that is too low is a … | 132-133 | 63 | e352bf37c | levels | duplicate | rule `ratings` ("A worker or a reviewer that finds a rating too low raises a finding"); plan-review card step `level-right` | none found | P4 |
+| 95 | For a plan with a Review line, judge … | 133-135 | 151 | e352bf37c | levels | remove | (plans with a Review line predate levels; none open; plan-review card step 8 says it too) | none found | P6,P7 |
+| 96 | ## What could be improved | 137 | 25 | 2213544e5 | direct work | keep |  | structural: heading | - |
+| 97 | Anything you noticed that could improve the project … | 138 | 72 | 2213544e5 | direct work | keep |  | owner, 2026-12-05 (2213544e5 msg): "a question on what could be improved" | - |
+| 98 | Offer each one as a follow-up with `govkit … | 139-140 | 143 | 2213544e5 | direct work | duplicate | rule `follow-ups` ("written ... through the `follow-up` command"; "Each evidence entry and each review entry asks What could be improved") | none found | P4 |
+| 99 | Or "none". | 141 | 10 | b0c656fe6 | direct work | keep |  | shape of the empty answer | - |
+| 100 | A worker does not run the command: it … | 141-143 | 203 | b0c656fe6 | direct work | duplicate | rule `follow-ups` (word for word) | none found | P4 |
+| 101 | ## Findings | 145 | 11 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 102 | One line each, or "none": `- [open] <the … | 146-147 | 136 | 2c830bdaf | direct work | keep |  | the finding line form `finding.mjs` parses (P2: the shape lives in the template) | - |
+| 103 | A line that does not touch the meaning … | 147-149 | 134 | 2c830bdaf | direct work | duplicate | rule `findings` ("A finding that does not touch the meaning and is harmless if left to the executor is a note") | none found | P4 |
+| 104 | Notes alone allow the route `passed`. | 149-150 | 37 | 2c830bdaf | direct work | duplicate | rule `findings` ("A review with notes and no open line takes the route passed") | none found | P4 |
+| 105 | Work that belongs to other work is a … | 150 | 62 | 2c830bdaf | direct work | duplicate | rule `findings` ("Something that belongs to other work is not a finding. It is a follow-up") | none found | P4 |
+| 106 | A correction that changed the meaning is a … | 151 | 76 | 2c830bdaf | direct work | duplicate | rule `findings` "Who settles it" (purpose, wanted items or meaning), in part | none found | P4 |
+| 107 | A re-check of a correction after a fresh … | 154-155 | 114 | a4e3ecdf2 | direct work | command | the start makes the short entry (action.mjs:493); text outside the fences reaches no agent | none found | P1,P6 |
+| 108 | <header, as the entry above, with `reviewer: same … | 158 | 70 | f9955208f | direct work | command | the command writes `reviewer` (action.mjs) | none found | P1 |
+| 109 | ## What was corrected | 160 | 21 | f9955208f | direct work | keep |  | structural: heading (`SHORT_SECTIONS`) | - |
+| 110 | What the planner changed since the last review, … | 161-162 | 79 | f9955208f | direct work | keep |  | none found | - |
+| 111 | Any section may be answered "not applicable: <why>". | 163 | 52 | 2c830bdaf | direct work | duplicate | unit 32 of the plan template | none found | P4 |
+| 112 | ## Checked against | 165 | 18 | f9955208f | direct work | keep |  | structural: heading | - |
+| 113 | What the corrected text was read against: the … | 166-167 | 112 | f9955208f | direct work | keep |  | none found | - |
+| 114 | ## Findings | 169 | 11 | f9955208f | direct work | keep |  | structural: heading | - |
+| 115 | One line each, or "none": `- [open] <the … | 170-171 | 136 | 2c830bdaf | direct work | keep |  | the finding line form (one per entry kind) | - |
+| 116 | A line that does not touch the meaning … | 171-173 | 134 | 2c830bdaf | direct work | duplicate | rule `findings` (as 103) | none found | P4 |
+| 117 | ## Entry kind: evidence | 176 | 23 | ec3a675c0 | direct work | keep |  | structural: entry-kind heading | - |
+| 118 | <header, as `header.md`; `base` is the commit at … | 179-180 | 83 | e16905353 | direct work | command | `base` written by the command | none found | P1 |
+| 119 | One entry for each task. | 180 | 24 | e16905353 | direct work | keep |  | toy-run (b8dff9a73 "one evidence entry per task") | - |
+| 120 | Several entries in one draft are separated by … | 180-181 | 90 | e16905353\* | direct work | command | `parseLedger` and the route refusal say how entries are separated (action.mjs:1106) | none found | P1 |
+| 121 | task: <the task's number in the plan> | 182 | 37 | add9dd0fe | direct work | keep |  | structural: field | - |
+| 122 | outcome: <done \| partly done \| blocked> | 183 | 39 | add9dd0fe | direct work | keep |  | structural: enum field | - |
+| 123 | worker: <the hand that did the tasks, with … | 184 | 121 | 984b0a409 | direct work | keep |  | the plan-review finding on owner-facing-approvals (entry 2: "each normal task's evidence names the worker" had nothing behind it) | - |
+| 124 | ## Done | 186 | 7 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 125 | What was changed, and where. | 187 | 28 | 2c830bdaf | direct work | keep |  | none needed (the section's question) | - |
+| 126 | For a document, its file, its reader and … | 187-188 | 116 | 2c830bdaf | direct work | duplicate | `standards/documentation.md` point 5 (file, reader, kind, point); rule `documentation` is cited by name | none found | P4 |
+| 127 | Any section may be answered "not applicable: <why>". | 189 | 52 | 2c830bdaf | direct work | duplicate | unit 32 of the plan template | none found | P4 |
+| 128 | ## Proof observed | 191 | 17 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 129 | The check that was run and its actual … | 192-194 | 180 | f9955208f | direct work | keep |  | S1 l.15 ("wrote passed at the end as the instruction says"); req observed-proofs-and-cheap-corrections | - |
+| 130 | A check that was skipped or could not … | 194-195 | 76 | f9955208f | direct work | keep |  | none found (the honesty line that makes "passed" mean something) | - |
+| 131 | ## Differs from the task | 197 | 24 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 132 | How and why, or "no". | 198 | 21 | 04922241a | direct work | keep |  | shape of the empty answer | - |
+| 133 | A planner's correction of a planned test or … | 198-200 | 133 | 04922241a | direct work | keep |  | none found | - |
+| 134 | Neither is a change of meaning, and neither … | 200 | 64 | 04922241a | direct work | duplicate | rule `findings` ("tasks: correct the plan ... no owner stop, no new plan review") | none found | P4 |
+| 135 | A split of the tasks among workers is … | 200-201 | 53 | 04922241a | direct work | remove | (no rule or command splits tasks among workers outside the hand-over, which records it) | none found | P6 |
+| 136 | On a corrected delivery each corrected task gets … | 201-202 | 120 | bd9ce98cb\* | direct work | keep |  | a4e3ecdf2 owner words ("relax the rule for rechecking corrections") | - |
+| 137 | ## Actions that needed a yes | 204 | 28 | 753ef4f90 | risky-effects-and-hold | keep |  | structural: heading | - |
+| 138 | Each action on the list that the task … | 205-206 | 144 | 753ef4f90 | risky-effects-and-hold | keep |  | req: item risky-actions-need-a-yes; the delivery review compares it (unit 178) | - |
+| 139 | Or "none". | 206 | 10 | 753ef4f90 | risky-effects-and-hold | keep |  | shape of the empty answer | - |
+| 140 | An action the task does not name is … | 207 | 78 | 753ef4f90 | risky-effects-and-hold | duplicate | always rule 1; worker card `do-unit` ("Before any other action on the always-yes list stop and return it as an open finding") | none found | P4 |
+| 141 | ## What could be improved | 209 | 25 | 2213544e5 | direct work | keep |  | structural: heading | - |
+| 142 | Anything you noticed that could improve the project … | 210 | 72 | 2213544e5 | direct work | keep |  | as 97 | - |
+| 143 | Offer each one as a follow-up with `govkit … | 211-212 | 143 | 2213544e5 | direct work | duplicate | as 98 | none found | P4 |
+| 144 | Or "none". | 213 | 10 | b0c656fe6 | direct work | keep |  | as 99 | - |
+| 145 | A worker does not run the command: it … | 213-215 | 203 | b0c656fe6 | direct work | duplicate | as 100 | none found | P4 |
+| 146 | ## Findings | 217 | 11 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 147 | One line each, or "none": `- [open] <the … | 218-219 | 136 | 2c830bdaf | direct work | keep |  | as 102 | - |
+| 148 | A line that does not touch the meaning … | 219-221 | 134 | 2c830bdaf | direct work | duplicate | as 103 | none found | P4 |
+| 149 | Work that belongs elsewhere is a follow-up, not … | 222 | 58 | 2c830bdaf | direct work | duplicate | as 105 | none found | P4 |
+| 150 | ## Entry kind: delivery-review | 225 | 30 | ec3a675c0 | direct work | keep |  | structural: entry-kind heading | - |
+| 151 | <header, as `header.md`; `base` is the commit reviewed, … | 228-229 | 79 | e16905353 | direct work | command | `base` written by the command | none found | P1 |
+| 152 | The start prints every changed file with the … | 229-230 | 78 | e16905353 | direct work | command | the start prints the changed files by task (e16905353) | none found | P1 |
+| 153 | reviewer: written by the command: "same context" or … | 231 | 124 | b0c656fe6 | direct work | command | as 46 | S1 l.12 | P1 |
+| 154 | ## Proofs run | 233 | 13 | 5b2751915 | observed-proofs-and-cheap-corrections | keep |  | structural: heading | - |
+| 155 | (written by the command) | 234 | 24 | f9955208f | direct work | keep |  | structural: mark | - |
+| 156 | Written by the command from `govkit deliver-check`: for … | 235-236 | 126 | f9955208f | direct work | command | `govkit deliver-check` writes it (deliver.mjs:159-195) | S1 l.7, rec. 1 (agent filled it by hand; the fill solved it) | P1 |
+| 157 | A Proof that is not a command is … | 236-237 | 81 | f9955208f | direct work | command | as 156 | none found | P1 |
+| 158 | A failing proof is a finding; so is … | 237-238 | 68 | 39f097ed4\* | direct work | duplicate | unit 174 in this entry ("A failing proof is a finding ...") | none found | P4 |
+| 159 | A run that took longer than expected but … | 238 | 72 | 39f097ed4 | direct work | keep |  | owner, 39f097ed4: "time limits were not supposed to be blocking". It sits in a section the reviewer does not answer; it belongs under "Is each task delivered as planned?" | - |
+| 160 | You run no test: this is the proof … | 238-239 | 45 | 39f097ed4\* | direct work | duplicate | delivery-review card step `read-delivery` ("Run no test: the check is the proof of record"); rule `ratings` | none found | P4 |
+| 161 | ## Mechanical check | 241 | 19 | ec3667981 | direct work | keep |  | structural: heading | - |
+| 162 | (written by the command) | 242 | 24 | f9955208f | direct work | keep |  | structural: mark | - |
+| 163 | Written by the command: the size, the files … | 243-245 | 234 | 940db06f3\* | direct work | command | `deliver-check` writes it | none found | P1 |
+| 164 | Judge each flag. | 246 | 16 | 940db06f3 | direct work | duplicate | the next section's question "What was read and what the check flagged?" | none found | P4 |
+| 165 | ## What was read and what the check … | 248 | 44 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 166 | The mechanical check above, the plan, the evidence … | 249-250 | 123 | 2c830bdaf\* | direct work | duplicate | delivery-review card step `read-delivery` (the same four inputs) | none found | P4 |
+| 167 | Say what you read and what the check … | 250-251 | 45 | a4e3ecdf2 | direct work | duplicate | unit 63 | none found | P4 |
+| 168 | Any section may be answered "not applicable: <why>". | 252 | 52 | 2c830bdaf | direct work | duplicate | unit 32 of the plan template | none found | P4 |
+| 169 | ## Is each task delivered as planned? | 254 | 37 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 170 | Read the diff task by task. | 255 | 27 | 2c830bdaf | direct work | keep |  | none found | - |
+| 171 | The proof's result in the mechanical check shows … | 255-256 | 70 | 2c830bdaf\* | direct work | keep |  | none found | - |
+| 172 | Run no test. | 256 | 12 | 940db06f3 | direct work | duplicate | card step `read-delivery`; unit 160 | none found | P4 |
+| 173 | The worker's evidence is its account, not the … | 256-257 | 52 | 2c830bdaf\* | direct work | keep |  | none found | - |
+| 174 | A failing proof is a finding; a run … | 257-259 | 158 | 2c830bdaf | direct work | keep |  | 39f097ed4 (owner words on time limits); req review R4 | - |
+| 175 | ## Did anything unplanned change? | 261 | 33 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 176 | Every changed file no task names is explained, … | 262-263 | 88 | 2c830bdaf | direct work | keep |  | none found | - |
+| 177 | ## Was every action taken covered by an … | 265 | 49 | 2e3e1151c | risky-effects-and-hold | keep |  | structural: question heading | - |
+| 178 | Compare the actions the evidence says were taken … | 266-268 | 218 | 2e3e1151c | risky-effects-and-hold | duplicate | delivery-review card step `actions-match` (word for word; research entry 1 point 6) | none found | P4 |
+| 179 | One that none of them covers is a … | 268-269 | 42 | 2e3e1151c | risky-effects-and-hold | duplicate | as 178 | none found | P4 |
+| 180 | Say what you compared and what it showed, … | 269-270 | 58 | 2e3e1151c | risky-effects-and-hold | duplicate | unit 63 | none found | P4 |
+| 181 | ## Does the result stay within its listed … | 272 | 105 | e352bf37c | levels | keep |  | structural: question heading | - |
+| 182 | When: simple | 273 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 183 | The owner approved the item and saw no … | 274-275 | 82 | 7094d7605 | simple-work-approved-by-its-item | duplicate | delivery-review card step `stays-within-plan` ("The owner approved the item of simple work, and was shown no parts and no tasks") | none found | P4 |
+| 184 | 1. The result is what the item asks … | 276-278 | 209 | 7094d7605 | simple-work-approved-by-its-item | duplicate | card step `stays-within-plan` ("Did the result stay within what the item says changes ... A result that goes outside the item is a finding, also where a task asked for it") | none found | P4 |
+| 185 | 2. The planner's tasks and its Parts affected … | 279-281 | 180 | 7094d7605 | simple-work-approved-by-its-item | keep |  | simple-work delivery review 22's open finding (DR22); T1 four-ways trial | - |
+| 186 | 3. Every changed file is in the plan's … | 282-284 | 195 | 7094d7605 | simple-work-approved-by-its-item | keep |  | DR22, as 185 | - |
+| 187 | Say what you checked for each and what … | 286 | 49 | 7094d7605 | simple-work-approved-by-its-item | duplicate | unit 63 | none found | P4 |
+| 188 | ## Were the planned tests and documents made? | 288 | 45 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 189 | When: beyond | 289 | 12 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 190 | Each planned test was written and run. | 290 | 38 | 2c830bdaf | direct work | keep |  | none found | - |
+| 191 | Each document makes its planned point to its … | 290-291 | 82 | 2c830bdaf | direct work | keep |  | none found (partly `standards/documentation.md`) | - |
+| 192 | ## Is each scenario shown by evidence? | 293 | 38 | 2c830bdaf | direct work | keep |  | structural: question heading | - |
+| 193 | When: beyond or requirement-text | 294 | 32 | e352bf37c | levels | keep |  | structural: `When:` | - |
+| 194 | Each scenario of the requirements the items add … | 295-297 | 147 | 2c830bdaf | direct work | keep |  | req: review (each scenario shown by evidence) | - |
+| 195 | For each scenario the plan has the owner … | 297-298 | 124 | f9955208f\* | direct work | keep |  | owner, aa7ac71ba: "what observations that I should make to confirm human acceptance" | - |
+| 196 | ## What could be improved | 300 | 25 | 2213544e5 | direct work | keep |  | structural: heading | - |
+| 197 | Anything you noticed that could improve the project … | 301 | 72 | 2213544e5 | direct work | keep |  | as 97 | - |
+| 198 | Offer each one as a follow-up with `govkit … | 302-303 | 143 | 2213544e5 | direct work | duplicate | as 98 | none found | P4 |
+| 199 | Or "none". | 304 | 10 | b0c656fe6 | direct work | keep |  | as 99 | - |
+| 200 | A worker does not run the command: it … | 304-306 | 203 | b0c656fe6 | direct work | duplicate | as 100 | none found | P4 |
+| 201 | ## Findings | 308 | 11 | 2c830bdaf | direct work | keep |  | structural: heading | - |
+| 202 | One line each, or "none": `- [open] <the … | 309-310 | 136 | 2c830bdaf | direct work | keep |  | as 102 | - |
+| 203 | A line that does not touch the meaning … | 310-312 | 134 | 2c830bdaf | direct work | duplicate | as 103 | none found | P4 |
+| 204 | Notes alone allow the route `passed`. | 312-313 | 37 | 2c830bdaf | direct work | duplicate | as 104 | none found | P4 |
+| 205 | Work that belongs to other work is a … | 313 | 62 | 2c830bdaf | direct work | duplicate | as 105 | none found | P4 |
+| 206 | A correction that changed the meaning is a … | 314 | 76 | 2c830bdaf | direct work | duplicate | as 106 | none found | P4 |
+| 207 | ## Entry kind: owner-answer | 317 | 27 | 635242b5d | correction-rounds-stop | keep |  | structural: entry-kind heading; req correction-rounds-stop (third-round-stopped-by-command) | - |
+| 208 | <header, as `header.md`; the command writes the whole … | 320-323 | 287 | b0c656fe6\* | direct work | command | the command writes the whole entry (`ownerAnswerEntry`, action.mjs:1159) | none found | P1 |
+| 209 | ## Rounds answered | 325 | 18 | 635242b5d | correction-rounds-stop | keep |  | structural: heading | - |
+| 210 | (written by the command) | 326 | 24 | 635242b5d | correction-rounds-stop | keep |  | structural: mark | - |
+| 211 | Any section may be answered "not applicable: <why>". | 327 | 52 | 2c830bdaf | direct work | remove | (the command writes the whole entry; no writer answers it) | none found | P6 |
+| 212 | The entries with the route findings or blocked … | 328-329 | 102 | b0c656fe6 | direct work | command | `ownerAnswerEntry`; rule `findings` "Two rounds, then the owner" says how the count restarts | none found | P1,P4 |
+| 213 | The count of rounds starts again from this … | 329-330 | 49 | b0c656fe6 | direct work | command | as 212 | none found | P1,P4 |
+| 214 | For words on a route that needs none, … | 330-331 | 77 | b0c656fe6 | direct work | command | as 212 (b0c656fe6) | none found | P1,P4 |
+| 215 | Written by the command. | 331 | 23 | b0c656fe6 | direct work | command | the mark above says it | none found | P1 |
+| 216 | ## Entry kind: completion | 334 | 25 | ec3a675c0 | direct work | keep |  | structural: entry-kind heading | - |
+| 217 | <header, as `header.md`; `authority` is written by the … | 337-338 | 78 | 984b0a409 | direct work | command | `authority` written by the command | none found | P1 |
+| 218 | summary: <accepted or not accepted, and the Executive … | 339 | 173 | f0e1ee0c1 | simple-work-approved-by-its-item | command | written by the command (complete.mjs); the mark stays, the description goes | none found | P1 |
+| 219 | outcome: <accepted \| not accepted> (written by the … | 340 | 59 | 984b0a409 | direct work | keep |  | structural: field with mark | - |
+| 220 | ## Scenarios | 342 | 12 | 6644bf1f7 | direct work | keep |  | structural: heading | - |
+| 221 | The command wrote one line for each scenario … | 343-344 | 111 | 04922241a | direct work | command | the command writes the rows (complete.mjs) | S1 l.21 | P1 |
+| 222 | After `observed:` on an `owner` row, write what … | 344-346 | 173 | 80d9ed6f7\* | direct work | keep |  | S2 l.10 and S3 l.17 (agents unsure what to write for an owner row); owner, 2213544e5 ("waived and not observed") | - |
+| 223 | A `proof` row already names the proof the … | 346-348 | 145 | 984b0a409\* | direct work | keep |  | S1 l.21 ("had to guess to add the test name") | - |
+| 224 | The check lists the rows. | 348 | 25 | 984b0a409 | direct work | command | the check lists them (complete.mjs:91) | none found | P1 |
+| 225 | Work done in place changes no requirement: the … | 349-350 | 127 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `complete.mjs:544` writes "not applicable" for work done in place | none found | P1 |
+| 226 | Any section may be answered "not applicable: <why>". | 351 | 52 | 2c830bdaf | direct work | duplicate | unit 32 of the plan template | none found | P4 |
+| 227 | ## Waived | 353 | 9 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 228 | Each requirement the owner set aside for this … | 354 | 71 | 2213544e5 | direct work | keep |  | owner, 2213544e5 ("waived and not observed") | - |
+| 229 | The command wrote "none"; replace it when there … | 355 | 55 | 2213544e5 | direct work | command | the command writes "none" | S1 l.29 (agent typed the "none" sections) | P1 |
+| 230 | A scenario the owner accepted without looking is … | 355-357 | 132 | 2213544e5 | direct work | keep |  | owner, 2213544e5; S3 l.17 | - |
+| 231 | ## Follow-ups raised | 359 | 20 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 232 | Each follow-up this change raised, with its target … | 360 | 66 | 984b0a409 | direct work | keep |  | none found | - |
+| 233 | The command wrote "none"; replace it when there … | 360-361 | 55 | 984b0a409 | direct work | command | as 229 | S1 l.29 | P1 |
+| 234 | ## Not accepted | 363 | 15 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 235 | The owner's reasons, one line each: `- [open] … | 364-365 | 146 | 2c830bdaf | direct work | keep |  | the finding line form; bd9ce98cb ("not accepted takes the owner's reasons as open lines") | - |
+| 236 | The command wrote "none" for an acceptance; replace … | 366-367 | 103 | 984b0a409 | direct work | command | as 229 | none found | P1 |
+| 237 | ## Integrated | 369 | 13 | ec3a675c0 | direct work | keep |  | structural: heading | - |
+| 238 | (written by the command) | 370 | 24 | f9955208f | direct work | keep |  | structural: mark | - |
+| 239 | Written by the command: the commit merged, the … | 371-372 | 131 | f9955208f\* | direct work | command | `integrate` writes it (complete.mjs) | none found | P1 |
+| 240 | For work done in place it says so, … | 372-374 | 161 | f0e1ee0c1 | simple-work-approved-by-its-item | command | `complete.mjs:496-541` (done in place) | none found | P1 |
+| 241 | The entry arrives on the default branch in … | 375 | 67 | f0e1ee0c1 | simple-work-approved-by-its-item | command | the merge commit carries it (integrate.mjs) | none found | P1 |
+
+### B. Per commit (both files; the units that survive)
+
+| Commit | Date | Plan | Units | Bytes | keep | command | template | route | shared rule | always | standard | duplicate | remove | Not keep bytes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2ed1e48c6 | 2026-12-03 | direct work | 2 | 86 | 2 |  |  |  |  |  |  |  |  | 0 |
+| add9dd0fe | 2026-12-03 | direct work | 2 | 76 | 2 |  |  |  |  |  |  |  |  | 0 |
+| ce943c9ec | 2026-12-03 | direct work | 1 | 15 | 1 |  |  |  |  |  |  |  |  | 0 |
+| ec3a675c0 | 2026-12-03 | direct work | 20 | 456 | 17 |  |  |  |  |  |  | 3 |  | 156 |
+| f2b05ddf8 | 2026-12-03 | direct work | 3 | 34 | 3 |  |  |  |  |  |  |  |  | 0 |
+| 6644bf1f7 | 2026-12-04 | direct work | 3 | 52 | 3 |  |  |  |  |  |  |  |  | 0 |
+| e16905353 | 2026-12-04 | direct work | 6 | 433 | 1 | 5 |  |  |  |  |  |  |  | 409 |
+| 04922241a | 2026-12-05 | direct work | 16 | 1425 | 6 | 2 |  |  |  |  | 2 | 4 | 2 | 999 |
+| 2213544e5 | 2026-12-05 | direct work | 15 | 1380 | 9 | 1 |  |  |  |  |  | 5 |  | 806 |
+| 2b789f5ad | 2026-12-05 | direct work | 4 | 369 | 3 |  |  |  |  |  |  | 1 |  | 37 |
+| 2c830bdaf | 2026-12-05 | direct work | 89 | 6689 | 51 | 11 |  |  | 2 |  |  | 23 | 2 | 2439 |
+| 5b2751915 | 2026-12-05 | observed-proofs-and-cheap-corrections | 2 | 66 | 2 |  |  |  |  |  |  |  |  | 0 |
+| 635242b5d | 2026-12-05 | correction-rounds-stop | 3 | 69 | 3 |  |  |  |  |  |  |  |  | 0 |
+| 77b06b34c | 2026-12-05 | direct work | 6 | 300 | 6 |  |  |  |  |  |  |  |  | 0 |
+| 80d9ed6f7 | 2026-12-05 | direct work | 3 | 301 | 1 | 2 |  |  |  |  |  |  |  | 128 |
+| 892231f65 | 2026-12-05 | direct work | 1 | 70 | 1 |  |  |  |  |  |  |  |  | 0 |
+| 984b0a409 | 2026-12-05 | direct work | 15 | 1303 | 7 | 8 |  |  |  |  |  |  |  | 554 |
+| a3d519afe | 2026-12-05 | direct work | 29 | 1402 | 27 |  |  |  |  |  |  | 2 |  | 186 |
+| aa7ac71ba | 2026-12-05 | direct work | 3 | 194 | 3 |  |  |  |  |  |  |  |  | 0 |
+| b060faa02 | 2026-12-05 | owner-facing-approvals | 1 | 21 | 1 |  |  |  |  |  |  |  |  | 0 |
+| ec3667981 | 2026-12-05 | direct work | 1 | 19 | 1 |  |  |  |  |  |  |  |  | 0 |
+| f9955208f | 2026-12-05 | direct work | 21 | 1289 | 14 | 7 |  |  |  |  |  |  |  | 524 |
+| 1d5d5fef0 | 2026-12-06 | direct work | 4 | 351 | 1 | 1 |  |  |  |  |  | 2 |  | 261 |
+| 39f097ed4 | 2026-12-06 | direct work | 3 | 185 | 1 |  |  |  |  |  |  | 2 |  | 113 |
+| 940db06f3 | 2026-12-06 | direct work | 4 | 310 |  | 1 |  |  |  |  |  | 3 |  | 310 |
+| a4e3ecdf2 | 2026-12-06 | direct work | 2 | 159 |  | 1 |  |  |  |  |  | 1 |  | 159 |
+| b0c656fe6 | 2026-12-06 | direct work | 13 | 1425 | 3 | 7 |  |  |  |  |  | 3 |  | 1395 |
+| bd9ce98cb | 2026-12-06 | direct work | 5 | 622 | 2 | 3 |  |  |  |  |  |  |  | 307 |
+| cd5275ad5 | 2026-12-06 | direct work | 2 | 263 | 1 | 1 |  |  |  |  |  |  |  | 40 |
+| 2e3e1151c | 2026-12-07 | risky-effects-and-hold | 4 | 367 | 1 |  |  |  |  |  |  | 3 |  | 318 |
+| 372ef5080 | 2026-12-07 | levels | 2 | 24 | 2 |  |  |  |  |  |  |  |  | 0 |
+| 5ef7a883d | 2026-12-07 | profiles | 4 | 404 | 1 | 1 |  |  |  |  |  | 2 |  | 346 |
+| 753ef4f90 | 2026-12-07 | risky-effects-and-hold | 13 | 1167 | 9 |  |  |  |  |  |  | 4 |  | 308 |
+| 8fd25d704 | 2026-12-07 | card-faults | 1 | 77 |  | 1 |  |  |  |  |  |  |  | 77 |
+| e352bf37c | 2026-12-07 | levels | 36 | 2248 | 25 | 3 |  |  |  |  |  | 7 | 1 | 899 |
+| 7094d7605 | 2026-12-08 | simple-work-approved-by-its-item | 5 | 715 | 2 |  |  |  |  |  |  | 3 |  | 340 |
+| f0e1ee0c1 | 2026-12-08 | simple-work-approved-by-its-item | 49 | 5623 | 3 | 28 |  |  |  |  |  | 18 |  | 5335 |
+
+For each plan's commit, two further checks:
+- **Covered:** did the plan's "What changes where" table, or its list of parts, name this text?
+- **Reviews:** did its plan review or delivery review say anything about placement or growth?
+
+| Commit | Plan | Covered | Reviews on placement or growth |
+|---|---|---|---|
+| 5b2751915 | observed-proofs-and-cheap-corrections | yes: row "Proofs · delivery-review card and template" | no |
+| 635242b5d | correction-rounds-stop | yes: row "The owner's answer · the plan ledger template" | no |
+| b060faa02 | owner-facing-approvals | no table found. Task 2 names the plan-ledger templates (inferred to cover it) | no. Plan review entry 2 has a corrected finding that template text was untrue, which is about truth, not growth |
+| 2e3e1151c, 753ef4f90 | risky-effects-and-hold | yes: the "What changes where" table and the parts list (`plan.md` new section, evidence entry) | no |
+| 372ef5080, e352bf37c | levels | yes: rows for the three ratings, Parts affected, the `When:` condition, the ask and the plan review | yes: plan review entry 2, "Minimum sufficiency, said plainly", which quotes the owner: "over-engineering is a huge risk". It named refusals to drop, not template text |
+| 5ef7a883d | profiles | yes: the parts list, "the task block's instruction for the Profile: line" | no |
+| 8fd25d704 | card-faults | no table. The parts list names the Where guidance in `plan.md` | no |
+| 7094d7605, f0e1ee0c1 | simple-work-approved-by-its-item | only in general: row "The words · cards, rules, templates, documents · say four ways where they said two paths" | yes on placement, no on growth. Plan review entry 2 raised a follow-up that `govkit/docs/what-every-record-asks.md` is a hand copy of the templates and drifts. Nobody asked whether the per-way sentences belonged in the templates at all |
+
+Every other commit is direct work with no plan. For direct work, the reason given is the owner's words in the commit message. The verdicts for 2 December text (`ec3a675c0`, `2ed1e48c6`, `add9dd0fe`, `ce943c9ec`, `f2b05ddf8`, all dated 2026-12-03 in git) are almost all structural keeps.
+
+### C. Totals
+
+| Verdict | plan.md units | plan.md bytes | plan-ledger.md units | plan-ledger.md bytes | Both: units | Both: bytes |
+|---|---|---|---|---|---|---|
+| keep | 87 | 5,565 | 128 | 7,978 | 215 | 13,543 |
+| — of which structural (headings, fields, marks, placeholders) | 63 | 2,678 | 67 | 1,979 | 130 | 4,657 |
+| — of which judgment text | 24 | 2,887 | 61 | 5,999 | 85 | 8,886 |
+| command | 25 | 2,103 | 58 | 5,261 | 83 | 7,364 |
+| template | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | 0 | 0 | 0 | 0 | 0 | 0 |
+| shared rule | 1 | 52 | 1 | 81 | 2 | 133 |
+| always | 0 | 0 | 0 | 0 | 0 | 0 |
+| standard | 2 | 367 | 0 | 0 | 2 | 367 |
+| duplicate | 36 | 3,578 | 50 | 4,593 | 86 | 8,171 |
+| remove | 1 | 95 | 4 | 316 | 5 | 411 |
+| all units | 152 | 11,760 | 241 | 18,229 | 393 | 29,989 |
+| file on disk | | 12,204 | | 19,033 | | 31,237 |
+
+**What would remain if every verdict except keep were carried out:**
+- Counting rules: a command verdict leaves the file; a standard or duplicate verdict leaves it, because the home already holds the text; a remove leaves it; a shared-rule unit stays as one copy.
+- Plan: about 5,565 + 52 + 444 (blank lines and fences) = **about 6.1 KB** (was 12.2 KB).
+- Plan ledger: about 7,978 + 81 + 804 = **about 8.9 KB** (was 19.0 KB).
+- Both: **about 14.9 KB of 31.2 KB (48%)**.
+- The 2 shared-rule units become one line for all templates: "Any section may be answered 'not applicable: <why>'", and one line for every question section of a review.
+- The "not applicable" line has 8 copies in these two files (plan unit 32 and 7 duplicates). The review-section line ("Say what you checked and what it showed, or point to a finding") has 6 copies (ledger unit 63 and 5 duplicates).
+- Going further: 13 keep units (973 B) have no evidence found (marked P6). Under a strict P6 they would go too, leaving about 13.9 KB.
+
+These figures are inferred: they follow from the verdicts, not from an edit that was made and checked.
+
+### D. The five commits that added the most surviving text that is not keep
+
+1. **f0e1ee0c1** (2026-12-08, simple-work-approved-by-its-item, 5,335 B not keep out of 5,623). The tasks wrote, inside the templates, what each of the four ways does: which sections are due, who approves, what the command writes for work done in place. The `When:` lines, `dueSections`, `complete.mjs` and rule `ratings` already carry this. The plan's only row for it was "say four ways where they said two paths", so no review weighed it. (Observed: blame and the plan's table. Inferred: that the text is redundant.)
+2. **2c830bdaf** (2026-12-05, direct work, 2,439 B). It moved the review criteria into the records, as the owner asked. With them it copied the findings-section text into every review entry (4 copies here), the "not applicable" line, and card sentences, rather than one shared line.
+3. **b0c656fe6** (2026-12-06, direct work, 1,395 B of 1,425). It answered three real logs with fixes in the commands: the owner-answer entry, the reviewer field, the round count. It then also explained those fixes in prose in the templates. Almost every unit restates what the command now writes.
+4. **04922241a** (2026-12-05, direct work, 999 B). It moved criteria from the rules and cards into the section instructions, but left the rules in place. The template now repeats rule `ratings`, `standards/testing.md` and `standards/documentation.md`, and keeps two sentences no one needs.
+5. **e352bf37c** (2026-12-07, levels, 899 B). It wrote the three ratings into the plan template by restating rule `ratings` (risk questions, openness, reach) and the `When:` semantics beside the `When:` lines themselves. Its plan review asked for minimum sufficiency but looked at refusals, not at template text.
+
+The pattern across the five (inferred): each change made a command fill or check the thing, and **also** described it in prose beside the field. Each moved policy into the template without removing it from its rule. That breaks P1 and P4 at once. No review step asks "does a command or a rule already say this?", which is the placement test's first two rows.
+
+### Confidence and limits
+- **Attribution: high.** The blame is mechanical. Where a unit was reworded across several commits (marked `*`), the commit that wrote most of its lines is named. Some 2c830bdaf units were moved there from cards written on 3-4 December, so 2c830bdaf is where they landed rather than where they started.
+- **Verdicts: medium.** About a dozen are close calls, for example plan units 52-53, 90 and 103-109, and ledger units 59-60, 66, 159 and 170-173. Ledger unit 159 is a keep that sits in the wrong section.
+- **Evidence:** "none found" means none in the scratch-run logs, the follow-ups, the commit messages or the review findings of the plans named. A missing citation is not proof that the text was never useful.
+
+## Repository surfaces
+- `govkit/records/plan.md`: the template under audit, 152 units. `exists`
+- `govkit/records/plan-ledger.md`: the template under audit, 241 units. `exists`
+- `govkit/records/README.md`: the records table and the append-only rule; the home for plan units 2-3 and ledger units 2-3 and 6-7. `exists`
+- `govkit/records/header.md`: the header fields; a candidate home for the "not applicable" line. `exists`
+- `govkit/docs/placement.md`: the placement test used for every verdict. `exists`
+- `govkit/bin/lib/records.mjs`: `When:` handling, `dueSections`, the command mark; the reason for the command verdicts on `When:` prose. `exists`
+- `govkit/bin/lib/render.mjs`: `templateOf` shows agents only the fenced block, so prose outside it reaches no agent. `exists`
+- `govkit/bin/lib/record-cmd.mjs`: prefill (Scenarios rows, "none", Read) and `templateNotes`. `exists`
+- `govkit/bin/lib/plan.mjs`: `checkPlan` and `planShown` / `planHow` / `meaningDraft`. These are the checks and composed text behind most plan command verdicts. `exists`
+- `govkit/bin/lib/action.mjs`: `fillApproval`, `ownerAnswerEntry`, the command-written review fields. `exists`
+- `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/deliver.mjs`: the completion rows and the mechanical check of a delivery that the command writes. `exists`
+- `govkit/rules/ratings.md`: the home for the rating, way, where-here and profile duplicates. `exists`
+- `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/rules/research.md`: the homes for the findings, follow-up and parts-affected duplicates. `exists`
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`: the homes for the step duplicates (`write-tasks`, `read-plan`, `read-delivery`, `actions-match`, `stays-within-plan`). `exists`
+- `govkit/standards/testing.md`, `govkit/standards/documentation.md`: the homes for the test and documentation duplicates. `exists`
+- `govkit/audit/scratch-test-2026120*-log.md` and the toy-run log: evidence for the units that fixed observed problems. `exists`
+- Follow-ups on the `records` branch (`follow-ups/`): evidence cited in the tables. `exists`
+- `plans/*/plan.md` and `plans/*/ledger.md` on main: the "What changes where" coverage and the review entries in B. `exists`
+- `govkit/docs/what-every-record-asks.md`: a hand copy of the templates. Every cut made here must also be made there; an open follow-up already flags the drift. `exists`
+- Research entry 1 for this change (`.govkit/drafts/plan-kit-text-principles/research.report.md`, points 6-7): its map of repeated text was reused, not redone. `exists`
+- A check that catches a template sentence restating a rule or a command: `missing` (searched `govkit/bin/check-cards.mjs` and `tests/govkit/`).
+
+## External sources
+None needed: the repository answers the question.
+
+## What this changes
+- **Rules in:** the templates can be cut to about half without losing a judgment or a proof. What stays is headings, fields and marks, plus the roughly 85 judgment sentences the writer must answer (P2).
+- **Rules in:** each template section should keep only its question, and the facts that commands write should be left to the commands (P1).
+- **Rules in:** one shared line for "not applicable" and one for review question sections. Today they have 8 and 6 copies in these two files (P4).
+- **Rules out:** keeping the per-way prose (simple, in place, ask-first, review-first) in the templates. The `When:` lines and rule `ratings` already carry it, so a cut needs no new rule. Plan units 9-12 and 98-102 and ledger units 25-26 and 183-184 are the main candidates.
+- **For the meaning:** a placement check at the plan review and the delivery review, "does a command or a rule already say this?", would have stopped all five commits in D. That is a candidate requirement for the owner, not settled here.
+- **Any cut:** must update `govkit/docs/what-every-record-asks.md`, and the tests that pin template text (for example `tests/govkit/framework.test.mjs` and `open.test.mjs`) as they are found.
+
+## Not checked
+- No cut was tried and no test was run, so the remaining bytes are arithmetic, not a checked edit.
+- The other record templates (`governance-ledger.md`, `research.md`, `items.md`, `capability.md`, `header.md`) were outside this question. The cross-template duplicates named here were seen only where they touch these two files.
+- Session logs outside `govkit/audit/` were not read.
+- Direct-work commits were judged from their messages only; no transcript is kept.
+- Whether each command check fires in every case was read from the code, not exercised.
+
+## Supersedes
+None. This builds on research entry 1, points 6 and 7, and agrees with them: the Findings text is copied five times, and the `actions-match` text is repeated.
+
+---
+
+entry: 110
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: 029ea74bf
+summary: The seven record templates hold 21,708 B in 335 units: 8,800 B (167) are keep, 7,467 B (100) restate what a command does, 4,144 B (48) duplicate text elsewhere, and 1,169 B (19) should go, chiefly the unused governance review entry. About 6.3 kB is never shown to any agent (README and prose outside the template fences). Carrying out the verdicts leaves about 8.9 kB.
+concerns: kit-text-principles
+answers: 9
+outcome: answered
+
+## Answer
+
+### How this was done
+
+Observed unless marked "(inferred)". Each file was split as it stands on main (029ea74bf) into units by a script (`/tmp/q9/units.py`, outside the repository): a heading, a table row, a bullet with its continuation lines, a `key: value` line inside a fence or in `header.md`, a `> When:` line, and each sentence of prose or of a `> ` instruction paragraph. Blank lines and fence lines (225 B) are not units. A line's bytes are shared among the units on it in proportion to their characters, so the units of a file add up to its size less those lines. Each unit's commit is the one that wrote most of its characters, from `git blame -w -M -C --line-porcelain main`. A `*` after a commit means that several commits wrote parts of the unit. Its plan comes from the commit's `Govkit-Target` trailer, else "direct work". Verdicts follow the test in `govkit/docs/placement.md`. This report builds on the first report for this change (its "Repository surfaces" section and points 6 and 7: the repeated header sentence, the Findings block, and the "checked:/recorded:" lines) and does not redo them.
+
+Four facts from the code decide many verdicts:
+
+1. **The agent sees only what is inside the fence.** `templateOf` (`govkit/bin/lib/render.mjs:15-29`) returns the first fenced block after `## Entry kind: <x>`. `record new`, the error rows (`record-cmd.mjs:79-118`) and the worker packet's "Result to fill" all print from it. Prose before or after a fence is never shown to an agent: 41 units, 3,176 B across the six templates.
+2. **`records/README.md` is never given to an agent.** No command prints it. `framework.mjs:452-458` (`recordSections`) and `:471` read only its first table, as data: each record's id, its kind (artifact or ledger) and its entry kinds. `entryDef` (`records.mjs:66-68`) needs those rows. The repository's own `AGENTS.md` points maintainers to the file. Nothing points a project's agent to it. So 3,162 B of it are read only by people. The ten table rows that are data are kept (938 B).
+3. **`header.md` is data the command reads.** `records.mjs:93` takes its keys and `record-cmd.mjs:82` its placeholder text, which is printed only when a field is missing or wrong. The command already writes every header value except `summary` (this packet's own header shows that), and `records.mjs` `REQUIRED` already lists the same keys except `plan`. Its last line (line 13) is never read by any code.
+4. **Many shape rules are refused by a command that names the fix.** In `plan.mjs`, `checkItem` (`:313-375`) refuses a scenario with no name, a colon, a repeated name, other than one WHEN or no THEN, an added requirement with a number (`:262`), a missing "Why this is the least", "You will see" or "Contributes to" bullet, and a "No requirement changes" line with no reason. `itemNotes` (`:309-313`) notes a title over 12 words and a Why over 60 words. `follow-up add` refuses an empty or multi-line summary and placeholders (`follow-up.mjs:119-137`).
+
+Two further observations:
+- **The governance ledger's `review` entry kind is dead.** No card produces `governance-ledger` › review (searched `govkit/cards/`). The records branch's `ledger.md` holds 39 approval entries and no review or withdrawn entry. `record-cmd.mjs:32` still maps `intent-review` to it.
+- **Two sentences are untrue today.**
+  - `research.md:6-7` says a question's status line "is updated when a report answers it". No command does this, and the open follow-up `a-research-report-does-not-close-the-que-20261206` records the failure.
+  - `research.md:18` says a question is "Written after the owner has said what is wanted". The always rule 6 has the main session have the research done before the owner's yes.
+
+Verdict words: keep · command (a built command does it, or "not built") · duplicate (the home names where it is said) · remove · card step (a step's instruction, not a record field; one unit). Template headings, placeholders, `When:` lines, `Optional`, `## Record` and `(written by the command)` markers are kept as shape or data that the commands parse. Their evidence is that parser.
+
+Evidence was searched in the follow-ups (`bin/govkit follow-up list`, and `git show records:follow-ups/<id>.md` for the 12 that bear on these files), the commit messages (owner's words, scratch runs, logs), and the plans and ledgers named in part B. A plan that added a unit does not count as evidence of it.
+
+### A. One table per file
+
+#### `govkit/records/README.md` (3162 B in 33 units)
+
+| Line | Unit | B | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|
+| 1 | # Records | 10 | add9dd0 | direct work | keep |  | file title | - |
+| 3 | Two kinds of record, kept apart. | 33 | add9dd0 | direct work | duplicate | design.md:70-74 (Record: artifact, ledger) | none found | P4,P6 |
+| 5-7 | - **Artifacts** hold meaning as it stands now: | 185 | 6644bf1 | direct work | duplicate | design.md:72-73 | none found | P4,P6 |
+| 8-12 | - **Ledgers** hold what happened: approvals, research, reviews, | 323 | 6644bf1* | direct work | duplicate | design.md:73-74 (append-only); the exceptions are what `finding settle`, `follow-up set`, `item drop` write | none found | P1,P4,P6 |
+| 14 | \| Record \| Kind \| Lives on \| | 54 | ec3a675 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 16 | \| `capability`: purpose \| artifact, one file per | 111 | 6644bf1 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 17 | \| `capability`: requirements \| artifact, one file per | 121 | 6644bf1 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 18 | \| `items` \| one file per wanted item | 80 | 6644bf1 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 19 | \| `governance-ledger` \| ledger, one for the project | 130 | d506a96 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 20 | \| `research` \| ledger, one for the project | 107 | d506a96 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 21 | \| `follow-ups` \| one file per follow-up \| | 93 | bd0c201 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 22 | \| `plan` \| artifact \| the change's branch | 73 | ec3a675 | direct work | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 23 | \| `plan-ledger` \| ledger, one per plan \| | 159 | 635242b | correction-rounds-stop | keep |  | data: framework.mjs:452-458 `recordSections` reads id, kind and entry kinds; `entryDef` (records.mjs:66-68) refuses an unknown kind | - |
+| 25 | Where each thing lives: | 24 | 6644bf1 | direct work | command | git-store / record commands own the paths; maintainers: docs/action-command.md | none found | P1,P6 |
+| 27 | \| What \| File \| Branch \| | 25 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 29 | \| A capability's purpose \| `capabilities/<name>/purpose.md` \| records | 72 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 30 | \| A capability's requirements \| `capabilities/<name>.md` \| default | 69 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 31 | \| A wanted item \| `items/<id>.md` \| records | 46 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 32 | \| Approvals of what is wanted \| `ledger.md` | 56 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 33 | \| Research \| `research.md` \| records \| | 39 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 34 | \| A follow-up \| `follow-ups/<id>.md` \| records \| | 49 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 35 | \| A change's model choice, with the owner's | 140 | 322bfdd | model-selection | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 36 | \| A plan, and all that happened to | 120 | 6644bf1 | direct work | command | the commands that write each file (items, follow-up, models set, open, route); maintainers: docs/action-command.md | none found | P1,P6 |
+| 38 | Three branches: | 16 | bd0c201 | direct work | command | commands (git-store.mjs) | none found | P1,P6 |
+| 40-42 | - **The records branch** is never checked out. | 195 | bd0c201 | direct work | command | commands commit to and read the records branch; the merge carries the plan (complete.mjs) | none found | P1,P6 |
+| 43-44 | - **The default branch** holds each capability's requirements | 135 | 6644bf1 | direct work | command | commands commit to and read the records branch; the merge carries the plan (complete.mjs) | none found | P1,P6 |
+| 45-46 | - **The change's branch** holds the plan and | 110 | bd0c201 | direct work | command | commands commit to and read the records branch; the merge carries the plan (complete.mjs) | none found | P1,P6 |
+| 48-50 | Support files (a table, a log, a captured | 161 | 4f565a7 | direct work | remove | nothing: no code, plan folder or records-branch path uses `evidence/` (searched govkit/bin, plans/, records branch) | none found; the text describes something that does not exist | P6,P7 |
+| 52 | An item's or a plan's state is never | 56 | 4f565a7 | direct work | command | derived by commands (status, items); also items.md:7 | none found | P1,P4 |
+| 52-53 | A command derives it from the entries: what | 91 | 4f565a7 | direct work | command | same | none found | P1 |
+| 55 | No credentials, personal data or raw transcripts in | 64 | 4f565a7 | direct work | duplicate | rules/always.md:43 (rule 2) | none found | P4 |
+| 57-58 | Every ledger entry begins with the header in | 84 | add9dd0 | direct work | command | record-cmd writes the header; said again in governance-ledger.md:6, research.md:4, plan-ledger.md:9 | none found | P1,P4 |
+| 58-59 | The command lists a ledger by printing each | 131 | add9dd0 | direct work | duplicate | rules/research.md "The record grows" (read the list of entries and their summaries) | none found | P1,P4 |
+
+#### `govkit/records/header.md` (776 B in 12 units)
+
+| Line | Unit | B | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|
+| 1 | entry: <number, chronological in this ledger> | 46 | add9dd0 | direct work | command | record-cmd numbers the entry at filing; the key is already in records.mjs REQUIRED | none found | P1 |
+| 2 | kind: <approval \| review \| withdrawn \| question | 165 | 635242b | correction-rounds-stop | command | record-cmd.mjs:34 KINDS and `bad-kind` list the kinds; the list here is kept by hand (635242b5d added owner-answer) | none found | P1 |
+| 3 | record: <governance-ledger \| research \| items \| capability | 87 | 69c66ec | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 4 | plan: <name, for a plan-ledger entry> | 38 | add9dd0 | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 5 | action: <the action that wrote it> | 35 | add9dd0 | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 6 | route: <the route it left by> | 30 | add9dd0 | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 7 | date: <yyyy-mm-dd> | 19 | add9dd0 | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 8 | session: <session id> | 22 | add9dd0 | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 9 | authority: <the owner's words given at the route, | 91 | 984b0a4 | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 10 | base: <commit observed at entry> | 33 | add9dd0 | direct work | command | written by the command when it makes the draft (this packet's own header shows it); key list already in records.mjs REQUIRED | none found | P1 |
+| 11 | summary: <the result, in one line; this is | 73 | add9dd0 | direct work | keep |  | the one field the writer fills; the list commands print it. the-agent-writes-a-placeholder-looking-s-20261207 shows its <…> placeholder made agents retry | - |
+| 13 | In an item, a capability purpose and a | 137 | 69c66ec | direct work | duplicate | the `## Record` foot shown in each template fence; parsed by records.mjs entryDef (FOOT) | none found; never shown (fieldTexts reads key lines only) | P4,P6 |
+
+#### `govkit/records/follow-ups.md` (1550 B in 30 units)
+
+| Line | Unit | B | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|
+| 1 | # Follow-up | 12 | bd0c201 | direct work | keep |  | file title | - |
+| 3 | One file per follow-up, on the records branch. | 47 | bd0c201 | direct work | command | follow-up add / set / list (follow-up.mjs) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 3-4 | The command writes the header and lists follow-ups | 91 | bd0c201 | direct work | command | follow-up add / set / list (follow-up.mjs) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 4-5 | Only the `status` line and the `note` line | 76 | bd0c201 | direct work | command | follow-up add / set / list (follow-up.mjs) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 7 | The file starts with its title, the summary | 50 | 69c66ec | direct work | duplicate | the fence below shows it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 7-8 | Its header is at the foot, under `## | 46 | 69c66ec | direct work | duplicate | the fence below shows it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 10 | ## Entry kind: follow-up | 25 | f2b05dd | direct work | keep |  | data: templateOf locates the entry by this heading | - |
+| 13 | # <the follow-up in one line> | 30 | 69c66ec | direct work | keep |  | shape: the summary line; follow-up add refuses an empty or multi-line summary | - |
+| 15 | ## Why it matters | 18 | add9dd0 | direct work | keep |  | shape: section heading (record-cmd templateNotes) | - |
+| 16-17 | How this bears on the target's purpose or | 83 | 2c830bd* | direct work | keep |  | none found | - |
+| 17 | Write what the reader at the target will | 61 | bd9ce98 | direct work | keep |  | none found | - |
+| 17-18 | In the short form, `--why` is one line, | 61 | bd9ce98 | direct work | command | follow-up add refuses placeholders (commitFollowUp `draft-invalid`); the short form never shows this template, so the place for it is `follow-up add` usage | bd9ce98cb: review of three merged changes ("tripped every agent"); the command refusal now holds it | P1,P3 |
+| 19 | Any section may be answered "not applicable: <why>". | 55 | 2c830bd | direct work | duplicate | 38 copies in records/*.md; once, printed by `record new` for every draft (not built; needs.md) | none found | P3,P4 |
+| 21 | ## What was seen | 17 | add9dd0 | direct work | keep |  | shape: section heading (record-cmd templateNotes) | - |
+| 22 | What happened, with links to the commit, file | 73 | 2c830bd | direct work | keep |  | none found | - |
+| 22-23 | Point to the evidence; do not copy it. | 40 | 2c830bd | direct work | keep |  | none found | - |
+| 25 | ## Owner's words | 17 | add9dd0 | direct work | keep |  | shape: section heading (record-cmd templateNotes) | - |
+| 26-28 | (written by the command) What the owner said | 127 | 2c830bd | direct work | command | commitFollowUp writes the owner's words or "none yet" (follow-up.mjs:139); the marker stays as data | none found | P1 |
+| 30 | ## Possible approach | 21 | add9dd0 | direct work | keep |  | shape: section heading (record-cmd templateNotes) | - |
+| 31 | A likely cause or a possible fix, as | 71 | 2c830bd | direct work | keep |  | none found | - |
+| 31-32 | Or "none". | 12 | 2c830bd | direct work | keep |  | none found | - |
+| 34 | ## Not checked | 15 | add9dd0 | direct work | keep |  | shape: section heading (record-cmd templateNotes) | - |
+| 35 | What was not looked at, or "nothing". | 40 | 2c830bd | direct work | keep |  | none found | - |
+| 37 | ## Record | 10 | 69c66ec | direct work | keep |  | data: records.mjs FOOT | - |
+| 38 | - <header, as `header.md`; `summary` is the follow-up | 67 | 69c66ec | direct work | command | commitFollowUp writes the header from the title | none found | P1 |
+| 39 | - for: <the capability that is the target, | 82 | 2c830bd | direct work | keep |  | the target judgment; also rules/follow-ups.md "Name one target" | - |
+| 40 | - seen-in: <plan, or "direct work"> | 36 | 69c66ec | direct work | command | seenInOf writes it (follow-up.mjs) | the-follow-up-template-s-seen-in-line-na-20261208 (open): the text is already wrong (the move stores move-from-old-kit) | P1 |
+| 41 | - project: <the project it came from, when | 91 | db8b370 | projects-stay-current | command | written by --kit / --project (follow-up.mjs:122) | none found | P1 |
+| 42 | - status: <offered \| open \| dropped \| | 52 | b0c656f | direct work | command | follow-up add / set write status and note (with --owner) | none found | P1 |
+| 43 | - note: <dropped: the owner said no; their | 124 | b0c656f | direct work | command | follow-up add / set write status and note (with --owner) | none found | P1 |
+
+#### `govkit/records/capability.md` (2245 B in 44 units)
+
+| Line | Unit | B | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|
+| 1 | # Capability | 13 | 69c66ec | direct work | keep |  | file title | - |
+| 3-4 | A capability is a spec: its purpose, and | 79 | 6644bf1 | direct work | duplicate | design.md (definitions: capability) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 4 | The purpose is one file on the records | 47 | 6644bf1 | direct work | command | commands write both files (items.mjs purpose; complete.mjs requirements); README.md:29-30 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4,P6 |
+| 4-5 | The requirements are one file on the default | 78 | 6644bf1 | direct work | command | commands write both files (items.mjs purpose; complete.mjs requirements); README.md:29-30 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4,P6 |
+| 5-6 | Both are protected meaning: only the owner changes | 57 | 6644bf1 | direct work | duplicate | rules/always.md rule 1 and AGENTS.md "In all work" (only the owner changes a requirement) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 6-7 | What is wanted next is not here; it | 69 | 6644bf1 | direct work | duplicate | design.md (wanted items) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 9 | Each file starts with its title, the capability's | 56 | 69c66ec | direct work | duplicate | the fence below shows it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 9-10 | The purpose has its header at the foot, | 59 | 69c66ec | direct work | duplicate | the fence below shows it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 12 | ## Entry kind: purpose | 23 | 69c66ec | direct work | keep |  | data: templateOf locates the entry by this heading | - |
+| 15 | # <capability name> | 20 | 69c66ec | direct work | keep |  | shape (parsed by items.mjs / records.mjs FOOT) | - |
+| 17 | ## Purpose | 11 | ce943c9 | direct work | keep |  | shape (parsed by items.mjs / records.mjs FOOT) | - |
+| 18-19 | One bullet for each field, a bold label | 93 | 2c830bd | direct work | keep |  | the one `> ` line check-cards.mjs requires per section; the-project-has-overall-objectives-that-20261204 (done) for "Why it exists" | - |
+| 20 | Why it exists: the owner's objective it serves. | 50 | 2c830bd | direct work | duplicate | the bullets at capability.md:27-31 hold the same placeholders | none found | P4 |
+| 21 | Who uses it, and for what: the intended | 47 | 2c830bd | direct work | duplicate | the bullets at capability.md:27-31 hold the same placeholders | none found | P4 |
+| 22 | Scope: what it covers, then what it leaves | 65 | 2c830bd | direct work | duplicate | the bullets at capability.md:27-31 hold the same placeholders | none found | P4 |
+| 23-24 | Success: how the owner will know the capability | 89 | 2c830bd | direct work | duplicate | the bullets at capability.md:27-31 hold the same placeholders | none found | P4 |
+| 25 | Any section may be answered "not applicable: <why>". | 55 | 2c830bd | direct work | duplicate | 38 copies; once, printed by `record new` (not built) | none found | P3,P4 |
+| 27 | - **What it is:** <one or two sentences> | 41 | ce943c9 | direct work | keep |  | shape; the-project-has-overall-objectives-that-20261204 for Why it exists | - |
+| 28 | - **Why it exists:** <the owner's objective it | 55 | ce943c9 | direct work | keep |  | shape; the-project-has-overall-objectives-that-20261204 for Why it exists | - |
+| 29 | - **Who uses it, and for what:** <the | 52 | ce943c9 | direct work | keep |  | shape; the-project-has-overall-objectives-that-20261204 for Why it exists | - |
+| 30 | - **Scope:** <what it covers/ <what it leaves | 53 | ce943c9 | direct work | keep |  | shape; the-project-has-overall-objectives-that-20261204 for Why it exists | - |
+| 31 | - **Success:** <how the owner will know the | 70 | 2c830bd | direct work | keep |  | shape; the-project-has-overall-objectives-that-20261204 for Why it exists | - |
+| 33 | ## Record | 10 | 69c66ec | direct work | keep |  | shape (parsed by items.mjs / records.mjs FOOT) | - |
+| 34-35 | - <header, as `header.md`; leave `summary` empty; the | 132 | 984b0a4 | direct work | command | items.mjs / the route write summary and authority | none found | P1 |
+| 38 | ## Entry kind: requirements | 28 | 69c66ec | direct work | keep |  | data: templateOf locates the entry by this heading | - |
+| 40-42 | Changed only by `completion`, when the owner accepts | 166 | 5de25e6* | levels | command | completion applies the changes (complete.mjs); no check refuses a hand edit (inferred: none found) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 42 | No one edits this file by hand. | 32 | 5de25e6 | levels | command | completion applies the changes (complete.mjs); no check refuses a hand edit (inferred: none found) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 45 | # <capability name> | 20 | 69c66ec | direct work | command | complete.mjs writes the file; no agent drafts this entry (no `record new` kind for it, record-cmd.mjs:29-34) | none found | P1 |
+| 47 | ## Requirements | 16 | 69c66ec | direct work | command | complete.mjs writes the file; no agent drafts this entry (no `record new` kind for it, record-cmd.mjs:29-34) | none found | P1 |
+| 48-49 | (written by the command) Written by completion when | 132 | 2c830bd | direct work | command | complete.mjs; the marker stays as data | none found | P1 |
+| 49 | A requirement's number never changes and is never | 58 | 2c830bd | direct work | command | complete.mjs numbers requirements; said again at capability.md:65 | none found | P1,P4 |
+| 51 | ### Requirement: <name(R<n>) | 31 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 52 | <One plain sentence: what is true. | 35 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 52 | Not how it is built.> | 22 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 54 | #### Scenario: <short name> | 28 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 55 | - WHEN <a situation> | 21 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 56 | - THEN <what happens> | 22 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 58 | #### Scenario: <another short name, an edge case | 61 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 59 | - WHEN <another situation> | 27 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 60 | - THEN <what happens> | 22 | 69c66ec | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 62 | (plan `<name>`) | 16 | 6644bf1 | direct work | command | the shape complete.mjs writes and plan.mjs:121-123 parses; no agent drafts this entry | none found | P1 |
+| 65 | A requirement's number never changes and is never | 59 | 6644bf1 | direct work | duplicate | capability.md:49 (and complete.mjs) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 65-66 | A removed requirement keeps its heading, with "(removed)" | 76 | 69c66ec* | direct work | command | complete.mjs writes "(removed)"; plan.mjs REQ_HEAD parses it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 66-67 | A scenario name is unique within its requirement. | 49 | 69c66ec | direct work | command | plan.mjs:355 refuses a repeated scenario name | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+
+#### `govkit/records/governance-ledger.md` (5538 B in 80 units)
+
+| Line | Unit | B | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|
+| 1 | # Governance ledger | 20 | 6644bf1 | direct work | keep |  | file title | - |
+| 3 | One ledger for the project, on the records | 66 | 6644bf1 | direct work | duplicate | README.md:19,32 and design.md | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 3-5 | It holds every approval of what is wanted: | 154 | 6644bf1 | direct work | duplicate | README.md:19,32 and design.md | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 6 | Every entry begins with the header in `header.md`, | 77 | 6644bf1 | direct work | duplicate | README.md:57, research.md:4, plan-ledger.md:9 (Q1 point 6); record-cmd writes it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4 |
+| 7 | An entry is added and never edited. | 36 | 6644bf1 | direct work | command | the route appends; README.md:9 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4 |
+| 9-11 | A section that carries `When: simple` is due | 216 | f7c62d3 | levels | command | records.mjs dueText / sectionsFor drop the sections; the `When:` lines are the data | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 13 | ## Entry kind: approval | 24 | 6644bf1 | direct work | keep |  | data: templateOf locates the entry | - |
+| 16-17 | <header, as `header.md`; `authority` is written by the | 79 | 984b0a4 | direct work | command | written by the command (action.mjs route / check) | none found | P1 |
+| 18 | concerns: <the capabilities and items this approval covers, | 101 | 1d5d5fe | direct work | command | written by the command (action.mjs route / check) | none found | P1 |
+| 19 | checked: <time of the check(written by the command) | 54 | 5b27519 | observed-proofs-and-cheap-corrections | command | written by the command (action.mjs route / check) | none found | P1 |
+| 20 | recorded: <time the route recorded the entry(written by | 71 | 892231f | direct work | command | written by the command (action.mjs route / check) | none found | P1 |
+| 22 | ## Approved | 12 | 6644bf1 | direct work | keep |  | data: the command writes into this heading | - |
+| 23-24 | (written by the command) Each purpose and each | 97 | 984b0a4 | direct work | command | the route fills it from the drafts; three sentences say the command writes it | none found | P1,P3 |
+| 24-25 | The text approved is the text of those | 87 | f995520* | direct work | command | the route fills it from the drafts; three sentences say the command writes it | none found | P1,P3 |
+| 26 | The command fills it from the drafts. | 40 | 984b0a4 | direct work | command | the route fills it from the drafts; three sentences say the command writes it | none found | P1,P3 |
+| 28 | ## Shown to the owner | 22 | b060faa | owner-facing-approvals | keep |  | data: action.mjs:47-50 shownOf; text-recorded-as-approved-was-not-the-te-20261204 (taken), the-summary-the-owner-is-shown-is-finger-20261205 (taken) | - |
+| 29-32 | (written by the command) Written by the command | 232 | f0e1ee0* | simple-work-approved-by-its-item | command | action.mjs:1135-1141 intentShown composes it and replaces whatever was written | none found beyond the plan that added it (simple-work-approved-by-its-item, task 6.8) | P1,P3 |
+| 32-36 | It ends with the way the work will | 262 | f0e1ee0 | simple-work-approved-by-its-item | command | action.mjs:1135-1141 intentShown composes it and replaces whatever was written | none found beyond the plan that added it (simple-work-approved-by-its-item, task 6.8) | P1,P3 |
+| 36-38 | For simple work and work done in place | 181 | f0e1ee0 | simple-work-approved-by-its-item | command | action.mjs:1135-1141 intentShown composes it and replaces whatever was written | none found beyond the plan that added it (simple-work-approved-by-its-item, task 6.8) | P1,P3 |
+| 38-39 | Leave it as the template gives it; whatever | 75 | f0e1ee0 | simple-work-approved-by-its-item | command | action.mjs:1135-1141 intentShown composes it and replaces whatever was written | none found beyond the plan that added it (simple-work-approved-by-its-item, task 6.8) | P1,P3 |
+| 39-40 | The owner is shown this text, and the | 71 | f0e1ee0 | simple-work-approved-by-its-item | command | action.mjs:1135-1141 intentShown composes it and replaces whatever was written | none found beyond the plan that added it (simple-work-approved-by-its-item, task 6.8) | P1,P3 |
+| 42 | ## Actions that need a yes | 27 | feb94b4 | simple-work-approved-by-its-item | keep |  | two-things-the-old-kit-showed-the-owner-20261204 (taken): risky effects named one by one | - |
+| 43 | Optional. | 10 | feb94b4 | simple-work-approved-by-its-item | keep |  | data: records.mjs dueSections reads "Optional" | - |
+| 43-45 | Each action that always needs the owner's yes | 160 | feb94b4 | simple-work-approved-by-its-item | keep |  | two-things-the-old-kit-showed-the-owner-20261204 | - |
+| 45-46 | Leave it empty when none is known: the | 102 | feb94b4 | simple-work-approved-by-its-item | command | action.mjs:1518 writes "none known" | none found | P1 |
+| 46-47 | The ask prints each one listed; for simple | 100 | feb94b4 | simple-work-approved-by-its-item | duplicate | rules/always.md rule 1 ("the owner's yes covers those and nothing else"); the ask composition prints them | none found | P1,P4 |
+| 49 | ## What it serves | 18 | f7c62d3 | levels | keep |  | shape: section heading | - |
+| 50 | When: simple | 15 | f7c62d3 | levels | keep |  | data: records.mjs WHEN, read by dueText; one line per section (7 lines) | - |
+| 51 | The capability the item serves, in one line. | 46 | f7c62d3 | levels | keep |  | none found | - |
+| 51-53 | Then each open follow-up for that capability, read: | 119 | f7c62d3 | levels | keep |  | also rules/follow-ups.md:84-87 ("At the target") | - |
+| 55 | ## How it was worked out | 25 | 6644bf1 | direct work | keep |  | shape: section heading | - |
+| 56 | When: beyond | 15 | f7c62d3 | levels | keep |  | data: records.mjs WHEN, read by dueText; one line per section (7 lines) | - |
+| 57-58 | The request in the owner's words, and the | 140 | f995520 | direct work | keep |  | none found | - |
+| 60 | ## Research relied on | 22 | 6644bf1 | direct work | keep |  | shape: section heading | - |
+| 61 | When: beyond | 15 | f7c62d3 | levels | keep |  | data: records.mjs WHEN, read by dueText; one line per section (7 lines) | - |
+| 62-63 | Each research entry the intent rests on, by | 128 | f995520* | direct work | keep |  | none found | - |
+| 63 | Or "none needed: <why>". | 25 | 1d5d5fe | direct work | keep |  | none found | - |
+| 65 | ## Capabilities and overlaps | 29 | 6644bf1 | direct work | keep |  | shape: section heading | - |
+| 66 | When: beyond | 15 | f7c62d3 | levels | keep |  | data: records.mjs WHEN, read by dueText; one line per section (7 lines) | - |
+| 67 | Why each requirement belongs to the capability it | 60 | 0492224 | direct work | keep |  | none found | - |
+| 67-70 | Only the capabilities the request needs: an existing | 209 | 0492224 | direct work | keep |  | the-planning-card-s-scope-step-asks-for-20261204 (taken): the owner wanted only the capabilities the request needs | - |
+| 70-72 | Each overlap with another item or an open | 120 | 0492224* | direct work | keep |  | none found | - |
+| 72 | Or "none found". | 17 | 2213544 | direct work | keep |  | none found | - |
+| 72-73 | Judge it by the rule `capabilities` (`govkit rule | 69 | 2213544 | direct work | duplicate | planning.md:129,142 Ref: rules `capabilities` | none found | P4 |
+| 75 | ## Why these items | 19 | 6644bf1 | direct work | keep |  | shape: section heading | - |
+| 76 | When: beyond | 15 | f7c62d3 | levels | keep |  | data: records.mjs WHEN, read by dueText; one line per section (7 lines) | - |
+| 77 | Why each item is needed, and why no | 54 | 0492224 | direct work | keep |  | minimum-sufficiency-is-always-considered-20261204 (taken) | - |
+| 77-79 | The fewest items that deliver what the owner | 108 | 0492224 | direct work | keep |  | minimum-sufficiency-is-always-considered-20261204 (taken) | - |
+| 81 | ## What comes next | 19 | 6644bf1 | direct work | keep |  | shape: section heading | - |
+| 82 | When: beyond | 15 | f7c62d3 | levels | keep |  | data: records.mjs WHEN, read by dueText; one line per section (7 lines) | - |
+| 83-84 | The recommendation, which is printed last in the | 122 | f995520 | direct work | keep |  | every-ask-to-the-owner-lays-out-the-opti-20261205 (taken): recommend one | - |
+| 84-86 | Also what each item depends on, or that | 111 | f995520 | direct work | keep |  | show-the-wanted-items-as-one-dependency-20261205 (open) bears on it | - |
+| 88 | ## Follow-ups read | 19 | 6644bf1 | direct work | keep |  | shape: section heading | - |
+| 89 | When: beyond | 15 | f7c62d3 | levels | keep |  | data: records.mjs WHEN, read by dueText; one line per section (7 lines) | - |
+| 90-91 | Each open follow-up for these capabilities, read: taken | 103 | 1d5d5fe | direct work | keep |  | also rules/follow-ups.md:84-87 | - |
+| 91-92 | The command writes "none open" when none is | 77 | 1d5d5fe | direct work | command | action.mjs:1514-1519 writes "none open" | none found | P1 |
+| 95 | ## Entry kind: review | 22 | 4f565a7 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 98 | <header, as `header.md`> | 25 | 4f565a7 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 99 | reviewer: <independent· <model> | 35 | 4f565a7 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 100 | concerns: <the capabilities and items reviewed> | 48 | 6644bf1 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 102 | ## What was reviewed | 21 | 6644bf1 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 103 | The purposes and items, the research they cite | 73 | f995520 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 104 | Any section may be answered "not applicable: <why>". | 55 | 2c830bd | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 106 | ## Research sufficient | 23 | 6644bf1 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 107 | Is there enough research and evidence to support | 64 | f995520 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 109 | ## Sound and minimal | 21 | 6644bf1 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 110 | Does it serve the owner's request? | 36 | f995520 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 110 | Could fewer items deliver it? | 31 | f995520 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 110-111 | Is each requirement in the right capability, and | 78 | f995520 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 113 | ## Findings | 12 | 6644bf1 | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 114-115 | One line each, or "none": `- [open] <the | 141 | 2c830bd | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 115-117 | A line that does not touch the meaning | 139 | 2c830bd | direct work | remove | nothing: no card produces `governance-ledger` › review (grep govkit/cards), and the records branch ledger.md holds 39 approvals and no review entry; record-cmd.mjs:32 still maps intent-review | none found; the entry kind is unused | P6,P7 |
+| 120 | ## Entry kind: withdrawn | 25 | d506a96 | direct work | keep |  | data: templateOf locates the entry | - |
+| 123-125 | <header, as `header.md`; the command writes the whole | 191 | d506a96 | direct work | command | action.mjs withdrawnEntry (:798) writes the whole entry; no withdrawn entry exists on the records branch | none found | P1 |
+| 126 | concerns: <the items the plan was for> | 39 | d506a96 | direct work | command | action.mjs withdrawnEntry (:798) writes the whole entry; no withdrawn entry exists on the records branch | none found | P1 |
+| 128 | ## What was withdrawn | 22 | d506a96 | direct work | command | action.mjs withdrawnEntry (:798) writes the whole entry; no withdrawn entry exists on the records branch | none found | P1 |
+| 129-130 | (written by the command) Any section may be | 82 | 2c830bd* | direct work | command | action.mjs withdrawnEntry (:798) writes the whole entry; no withdrawn entry exists on the records branch | none found | P1 |
+| 131 | The plan and its items. | 24 | f995520 | direct work | command | action.mjs withdrawnEntry (:798) writes the whole entry; no withdrawn entry exists on the records branch | none found | P1 |
+| 131-133 | With nothing committed on the change's branch, the | 167 | f995520 | direct work | command | action.mjs withdrawnEntry (:798) writes the whole entry; no withdrawn entry exists on the records branch | none found | P1 |
+| 133 | Written by the command. | 24 | f995520 | direct work | command | action.mjs withdrawnEntry (:798) writes the whole entry; no withdrawn entry exists on the records branch | none found | P1 |
+
+#### `govkit/records/items.md` (4171 B in 66 units)
+
+| Line | Unit | B | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|
+| 1 | # Wanted item | 14 | 6644bf1 | direct work | keep |  | file title | - |
+| 3 | One file per item, on the records branch: | 60 | 6644bf1 | direct work | command | items.mjs commits it; README.md:31 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 3-4 | The wanted items of a project are one | 43 | 6644bf1 | direct work | duplicate | governance-ledger.md:77-79 (one outcome), items.md:36-37 (what, never how), design.md | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 4-5 | An item is one outcome the owner would | 58 | 6644bf1 | direct work | duplicate | governance-ledger.md:77-79 (one outcome), items.md:36-37 (what, never how), design.md | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 5 | It says what is wanted, never how it | 52 | 6644bf1 | direct work | duplicate | governance-ledger.md:77-79 (one outcome), items.md:36-37 (what, never how), design.md | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 7-9 | An item's state is derived, never written: it | 164 | 6644bf1 | direct work | command | derived by commands (inputs, status); `item drop` writes dropped; README.md:52-53 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4,P6 |
+| 9 | Only `dropped` is written, with the owner's words. | 51 | 6644bf1 | direct work | command | derived by commands (inputs, status); `item drop` writes dropped; README.md:52-53 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4,P6 |
+| 9-10 | A delivered item's file stays, as the record | 64 | 6644bf1 | direct work | command | derived by commands (inputs, status); `item drop` writes dropped; README.md:52-53 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4,P6 |
+| 12-14 | The file reads from the top: a title, | 165 | e352bf3 | levels | duplicate | the fence below shows it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 14 | Its header is at the foot, under `## | 46 | e352bf3 | levels | duplicate | the fence below shows it | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 16 | ## Entry kind: item | 20 | 6644bf1 | direct work | keep |  | data: templateOf | - |
+| 19 | # <title: a plain outcome in under twelve | 49 | f8c3593 | direct work | keep |  | f8c3593ee owner: "I still found the items hard to read"; plan.mjs itemNotes checks the twelve words | - |
+| 21 | ## Why | 7 | 69c66ec | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 22-23 | What is wrong today, in the owner's terms, | 95 | 2c830bd | direct work | keep |  | f8c3593ee owner: "long why section"; plan.mjs itemNotes notes over 60 words | - |
+| 23 | What the owner wants instead belongs under What | 58 | 2c830bd | direct work | keep |  | f8c3593ee owner words | - |
+| 24 | Any section may be answered "not applicable: <why>". | 55 | 2c830bd | direct work | duplicate | 38 copies; once, printed by `record new` (not built) | none found | P3,P4 |
+| 26 | ## Contributes to | 18 | f8c3593 | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 27-29 | One bullet for each capability the item touches, | 175 | 2c830bd | direct work | keep |  | f8c3593ee owner: "didn't really explain how this contributes to the capability"; checkItem:323-329 checks the shape | - |
+| 29-31 | Then one Objective bullet: `- Objective: <an objective | 167 | 2c830bd* | direct work | keep |  | the-project-has-overall-objectives-that-20261204 (done) | - |
+| 31-32 | The project's objectives are in its own `AGENTS.md`. | 55 | a4e3ecd | direct work | command | not built: the planning inputs could print the project's objectives | none found | P1 |
+| 34 | ## What changes | 16 | 69c66ec | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 35-36 | Three to five bullets in plain words, with | 136 | 2c830bd | direct work | keep |  | tasks-are-decomposed-into-short-sub-step-20261205 (dropped; owner asked for a friendlier style) | - |
+| 36-37 | An item says what is wanted, never how | 59 | 2c830bd | direct work | keep |  | none found (said again outside the fence at items.md:5) | - |
+| 39 | ## Why this is the least | 25 | e352bf3 | levels | keep |  | minimum-sufficiency-is-always-considered-20261204 (taken) | - |
+| 40-41 | One or two plain sentences: why this is | 127 | e352bf3 | levels | keep |  | minimum-sufficiency-is-always-considered-20261204; checkItem:320 refuses it empty | - |
+| 41-42 | The owner sees it when asked to approve | 52 | e352bf3 | levels | command | the ask composition prints it (plan.mjs / action.mjs) | none found | P1 |
+| 44 | ## You will see | 16 | f8c3593 | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 45 | One to three bullets: what the owner can | 75 | 2c830bd | direct work | keep |  | f8c3593ee owner words; checkItem:321 | - |
+| 47 | ## Not included | 16 | 69c66ec | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 48 | What a reader might expect that this item | 74 | 2c830bd | direct work | keep |  | the always rule 4 and the delivery check read Not included | - |
+| 50 | ## Depends on | 14 | 6644bf1 | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 51-52 | "none", or one line for each item that | 126 | 2c830bd* | direct work | keep |  | a4e3ecdf2 (friction: Depends on with or without backticks) | - |
+| 54 | ## Capability: <name> | 22 | 6644bf1 | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 55-56 | One section for each capability the item touches; | 101 | 2c830bd* | direct work | keep |  | checkItem:340 refuses a section with no block | - |
+| 56-60 | When the item changes the project and no | 310 | e352bf3 | levels | keep |  | checkItem:340-341 refuses a missing reason; levels plan "An item on every path" row | - |
+| 60-61 | The owner accepts a change against the scenarios | 97 | e352bf3* | levels | duplicate | completion card Purpose and `accept` step | none found | P4 |
+| 61-63 | A scenario has a short name, one `- | 142 | 2c830bd | direct work | command | plan.mjs:351-358 refuses each case with its fix; the shape lines below show it | none found | P1,P4 |
+| 63-64 | A requirement is one plain sentence: what will | 85 | 2c830bd* | direct work | keep |  | none found | - |
+| 64-66 | Offer concrete scenarios, the edge cases the research | 128 | 0492224 | direct work | card step | planning card, the step that shapes items (asking the owner is a step, not a record field) | none found | P2 |
+| 66-67 | A changed requirement is written whole, as it | 82 | 0492224* | direct work | duplicate | items.md:83 placeholder ("as it will read, whole") | none found | P4 |
+| 69 | ### Added requirements | 23 | 69c66ec | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 70-71 | An added requirement takes no number: write `#### | 89 | 80d9ed6 | direct work | command | plan.mjs:262 refuses a number on an added requirement and gives the fix | 80d9ed6f7 (second scratch run): agents numbered added requirements; the refusal now holds it | P1 |
+| 71 | The number is given when the change is | 50 | 80d9ed6 | direct work | command | plan.mjs:262 refuses a number on an added requirement and gives the fix | 80d9ed6f7 (second scratch run): agents numbered added requirements; the refusal now holds it | P1 |
+| 73 | #### Requirement: <name> | 25 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 74 | <One plain sentence: what will be true.> | 41 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 76 | ##### Scenario: <short name> | 29 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 77 | - WHEN <a situation> | 21 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 78 | - THEN <what happens> | 22 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 80 | ### Changed requirements | 25 | 69c66ec | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 82 | #### Requirement: <name(R<n>) | 32 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 83 | <The requirement as it will read, whole: its | 75 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 85 | ##### Scenario: <short name> | 29 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 86 | - WHEN <a situation> | 21 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 87 | - THEN <what happens> | 22 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 89 | ### Removed requirements | 25 | 69c66ec | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 91 | #### Requirement: <name(R<n>) | 32 | 69c66ec | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 92 | Because <the reason>. | 22 | 6644bf1 | direct work | keep |  | shape: parsed by plan.mjs:121-140 | - |
+| 94 | ## Follow-ups taken up | 23 | 6644bf1 | direct work | keep |  | shape: section heading, read by plan.mjs:298-299 | - |
+| 95 | Each follow-up this item answers, by id. | 43 | 2c830bd | direct work | keep |  | rules/follow-ups.md "At the target" (taken, naming the item) | - |
+| 95 | Or "none". | 11 | 2c830bd | direct work | keep |  | rules/follow-ups.md "At the target" (taken, naming the item) | - |
+| 97 | ## Record | 10 | 69c66ec | direct work | keep |  | data: records.mjs FOOT | - |
+| 98-99 | - <header, as `header.md`; `summary` and `authority` are | 141 | 1d5d5fe | direct work | command | items.mjs writes summary, authority and status; `item drop` writes dropped and the note | none found | P1 |
+| 100 | - status: <wanted \| dropped> | 29 | 69c66ec | direct work | command | items.mjs writes summary, authority and status; `item drop` writes dropped and the note | none found | P1 |
+| 101 | - note: <dropped: the owner's words> | 37 | 69c66ec | direct work | command | items.mjs writes summary, authority and status; `item drop` writes dropped and the note | none found | P1 |
+| 104 | A plan refers to a scenario by its | 41 | 2c830bd | direct work | command | the plan check matches scenario names (plan.mjs:805) | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 106-107 | Items written before `Contributes to` and `You will | 134 | 2c830bd | direct work | remove | the reader code (plan.mjs) holds it; a rare case no agent needs | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P6,P7 |
+
+#### `govkit/records/research.md` (4266 B in 70 units)
+
+| Line | Unit | B | Commit | Plan | Verdict | Home | Evidence | Breaks |
+|---|---|---|---|---|---|---|---|---|
+| 1 | # Research | 11 | ec3a675 | direct work | keep |  | file title | - |
+| 3 | One ledger for the project, on the records | 68 | d506a96 | direct work | command | record-cmd appends to research.md on the records branch; README.md:20,33 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4,P6 |
+| 3-4 | Questions, reports and notes are entries of the | 93 | d506a96 | direct work | command | record-cmd appends to research.md on the records branch; README.md:20,33 says it too | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4,P6 |
+| 4 | Every entry begins with the header in `header.md`, | 77 | d506a96 | direct work | duplicate | README.md:57, governance-ledger.md:6, plan-ledger.md:9 | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P4 |
+| 5 | An entry is added and never edited. | 36 | ec3a675 | direct work | command | the route appends | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P1,P6 |
+| 6-7 | The one exception is a question's `status` line, | 92 | ec3a675 | direct work | command | not built: no command updates a question's status | a-research-report-does-not-close-the-que-20261206 (open): the sentence is untrue today | P1,P6 |
+| 9 | ## Entry kind: question | 24 | ec3a675 | direct work | keep |  | data: templateOf | - |
+| 12 | <header, as `header.md`; `summary` is the question in | 64 | ec3a675 | direct work | keep |  | the summary judgment; the list commands print it | - |
+| 13 | concerns: <what the answer serves: a capability, item | 97 | b0c656f | direct work | keep |  | b0c656fe6 ("three real logs") | - |
+| 14 | status: open (written by the command) | 38 | 0492224 | direct work | command | the command writes "open" (records.mjs entryDef `fixed`); the line is its data | none found | P1 |
+| 16 | ## Question | 12 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 17-18 | The question, and the decision it serves: what | 103 | f995520* | direct work | keep |  | rules/research.md "Start from the decision" is the policy; this is the field | - |
+| 18 | Written after the owner has said what is | 50 | 0492224 | direct work | remove | nothing: the always rule 6 has research done before the owner's yes, so the sentence contradicts it | none found; contradicted by rules/always.md rule 6 | P6 |
+| 19 | The first question is always: which repository surfaces | 79 | 0492224 | direct work | duplicate | rules/research.md "The repository first, and completely"; the report's "Repository surfaces" section | none found | P4 |
+| 20-21 | A question a report already answers for the | 90 | 0492224 | direct work | duplicate | rules/research.md "The record grows" ("a question already answered is cited, not asked again") | none found | P4 |
+| 22 | One question is one entry. | 27 | a4e3ecd | direct work | keep |  | a4e3ecdf2 (friction from install-and-upgrade); the draft is split on `---` | - |
+| 22-24 | Several questions are several entries in the draft | 149 | a4e3ecd | direct work | keep |  | a4e3ecdf2 (friction from install-and-upgrade); the draft is split on `---` | - |
+| 25 | Any section may be answered "not applicable: <why>". | 55 | 2c830bd | direct work | duplicate | 38 copies; once, printed by `record new` (not built) | none found | P3,P4 |
+| 27 | ## Where to look | 17 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 28-29 | The repository and the project's own evidence (logs, | 115 | e352bf3 | levels | duplicate | rules/research.md "The repository first" and "Beyond them, as the ratings call for"; the start of planning prints how far (inputs.mjs) | none found | P1,P4 |
+| 29-30 | A question whose answer they give needs only | 94 | e352bf3 | levels | duplicate | rules/research.md "The repository first" and "Beyond them, as the ratings call for"; the start of planning prints how far (inputs.mjs) | none found | P1,P4 |
+| 30-33 | How far the answer goes beyond them follows | 249 | e352bf3 | levels | duplicate | rules/research.md "The repository first" and "Beyond them, as the ratings call for"; the start of planning prints how far (inputs.mjs) | none found | P1,P4 |
+| 34 | Prefer current primary sources, and record each with | 77 | e352bf3 | levels | duplicate | research.md:69 (External sources: locator, date or version) | none found | P4 |
+| 36 | ## Budget and stop | 19 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 37-39 | How much effort the answer is worth, and | 192 | 0492224* | direct work | keep |  | none found | - |
+| 39-41 | A small task needs little; a task with | 127 | 2213544 | direct work | duplicate | rules/research.md "Beyond them, as the ratings call for" | none found | P4 |
+| 41-42 | Research that is short still covers every part | 97 | 2213544 | direct work | duplicate | rules/research.md "How deeply each is read is proportional … that none is missed is not negotiable" | none found | P4 |
+| 44 | ## Handed to | 13 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 45 | Answered here, or handed to a worker: which, | 56 | f995520 | direct work | keep |  | rules/research.md "The session that plans reads little itself" | - |
+| 48 | ## Entry kind: report | 22 | ec3a675 | direct work | keep |  | data: templateOf | - |
+| 51 | <header, as `header.md`; `summary` is the answer in | 62 | ec3a675 | direct work | keep |  | the summary judgment; the list commands print it | - |
+| 52 | concerns: <what the answer serves: a capability, item | 97 | b0c656f | direct work | keep |  | b0c656fe6 ("three real logs") | - |
+| 53 | answers: <question entry numbers(written by the command for | 79 | 0fb24c3 | direct work | command | written by the command for a handed report | a-research-worker-s-report-took-answers-20261204 (dropped): a worker wrote the wrong number; the command now writes it | P1 |
+| 54 | outcome: <answered \| stopped at the budget \| | 54 | add9dd0 | direct work | keep |  | data and judgment; the planning Notes read it (a report stopped at its budget) | - |
+| 56 | ## Answer | 10 | add9dd0 | direct work | keep |  | shape: section heading | - |
+| 57 | The answer to each question. | 30 | f995520 | direct work | keep |  | none found | - |
+| 57-58 | What was observed and what was inferred, kept | 55 | f995520 | direct work | keep |  | none found | - |
+| 58 | Confidence and limits. | 24 | f995520 | direct work | keep |  | none found | - |
+| 59 | Any section may be answered "not applicable: <why>". | 55 | 2c830bd | direct work | duplicate | 38 copies; once, printed by `record new` (not built) | none found | P3,P4 |
+| 61 | ## Repository surfaces | 23 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 62-63 | Every related surface found: code, tests, configuration, documents, | 113 | f995520 | direct work | keep |  | high-priority-the-owner-s-ranking-superf-20261208 (open): superficial research passes | - |
+| 63-66 | For each: the path from the repository's top | 179 | f995520 | direct work | keep |  | high-priority-the-owner-s-ranking-superf-20261208 (open): superficial research passes | - |
+| 66 | "None found" is an answer, with where was | 53 | f995520 | direct work | keep |  | high-priority-the-owner-s-ranking-superf-20261208 (open): superficial research passes | - |
+| 68 | ## External sources | 20 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 69 | Each source with its locator, its date or | 74 | 2213544 | direct work | keep |  | none found | - |
+| 69-70 | For a task with real choices, also the | 55 | 2213544 | direct work | keep |  | none found | - |
+| 70-71 | Or "none needed", when the repository answers the | 62 | 2213544 | direct work | keep |  | none found | - |
+| 73 | ## What this changes | 21 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 74-75 | What the answer rules in or out for | 86 | f995520 | direct work | keep |  | none found | - |
+| 77 | ## Not checked | 15 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 78 | What was left unread or untested, and why. | 45 | f995520 | direct work | keep |  | none found | - |
+| 80 | ## Supersedes | 14 | ec3a675 | direct work | keep |  | shape: section heading | - |
+| 81 | An earlier report this one overturns, and the | 68 | f995520 | direct work | keep |  | none found | - |
+| 81 | Or "none". | 11 | f995520 | direct work | keep |  | none found | - |
+| 84 | ## Entry kind: note | 20 | d506a96 | direct work | keep |  | data: templateOf | - |
+| 86-87 | For a question the planner answers itself, having | 94 | d506a96 | direct work | duplicate | rules/research.md "A question that only the planner can judge is answered by the planner, in a note" | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 87 | One entry, with no question entry and no | 49 | d506a96 | direct work | duplicate | rules/research.md "A question that only the planner can judge is answered by the planner, in a note" | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 87-88 | A question that needs a worker is a | 58 | d506a96 | direct work | duplicate | rules/research.md "A question that only the planner can judge is answered by the planner, in a note" | none found; never shown: outside the template fence (templateOf, render.mjs:15-29) | P4,P6 |
+| 91 | <header, as `header.md`; `summary` is the answer in | 62 | ec3a675 | direct work | keep |  | the summary judgment; the list commands print it | - |
+| 92 | concerns: <what the answer serves: a capability, item | 97 | b0c656f | direct work | keep |  | b0c656fe6 ("three real logs") | - |
+| 94 | ## Question | 12 | d506a96 | direct work | keep |  | shape: section heading | - |
+| 95 | The question, and the decision it serves. | 44 | f995520 | direct work | keep |  | none found | - |
+| 95 | One or two lines. | 18 | f995520 | direct work | keep |  | none found | - |
+| 96 | Any section may be answered "not applicable: <why>". | 55 | 2c830bd | direct work | duplicate | 38 copies; once, printed by `record new` (not built) | none found | P3,P4 |
+| 98 | ## What was read | 17 | d506a96 | direct work | keep |  | shape: section heading | - |
+| 99-100 | The code, tests and records read: each path | 94 | f995520 | direct work | keep |  | none found | - |
+| 100 | One or two lines. | 19 | f995520 | direct work | keep |  | none found | - |
+| 102 | ## Answer | 10 | d506a96 | direct work | keep |  | shape: section heading | - |
+| 103 | What the repository shows, and how sure that | 51 | f995520 | direct work | keep |  | none found | - |
+| 103 | One or two lines. | 18 | f995520 | direct work | keep |  | none found | - |
+
+### B. Commits that added surviving text in these files
+
+32 commits. All dates are 2026-12; "direct work" means the commit has no `Govkit-Target` trailer. Every commit before 12-05 22:52 is direct work, and so is most of 12-05 and 12-06.
+
+| Commit | Date | Plan | Units | B | Not keep (B) | keep / command / duplicate / remove / card step |
+|---|---|---|---|---|---|---|
+| 4f565a7 | 12-03 | direct work | 7 | 454 | 454 | 0 / 2 / 1 / 4 / 0 |
+| add9dd0 | 12-03 | direct work | 19 | 706 | 471 | 9 / 8 / 2 / 0 / 0 |
+| bd0c201 | 12-03 | direct work | 8 | 640 | 535 | 2 / 6 / 0 / 0 / 0 |
+| ce943c9 | 12-03 | direct work | 5 | 212 | 0 | 5 / 0 / 0 / 0 / 0 |
+| ec3a675 | 12-03 | direct work | 19 | 654 | 128 | 17 / 2 / 0 / 0 / 0 |
+| f2b05dd | 12-03 | direct work | 1 | 25 | 0 | 1 / 0 / 0 / 0 / 0 |
+| 6644bf1 | 12-04 | direct work | 53 | 3114 | 2498 | 18 / 18 / 12 / 5 / 0 |
+| 0492224 | 12-05 | direct work | 12 | 1210 | 467 | 6 / 1 / 3 / 1 / 1 |
+| 0fb24c3 | 12-05 | direct work | 1 | 79 | 79 | 0 / 1 / 0 / 0 / 0 |
+| 2213544 | 12-05 | direct work | 7 | 501 | 293 | 4 / 0 / 3 / 0 / 0 |
+| 2c830bd | 12-05 | direct work | 42 | 3401 | 1632 | 22 / 6 / 10 / 4 / 0 |
+| 5b27519 | 12-05 | observed-proofs-and-cheap-corrections | 1 | 54 | 54 | 0 / 1 / 0 / 0 / 0 |
+| 635242b | 12-05 | correction-rounds-stop | 2 | 324 | 165 | 1 / 1 / 0 / 0 / 0 |
+| 69c66ec | 12-05 | direct work | 48 | 1639 | 1034 | 25 / 18 / 5 / 0 / 0 |
+| 80d9ed6 | 12-05 | direct work | 2 | 139 | 139 | 0 / 2 / 0 / 0 / 0 |
+| 892231f | 12-05 | direct work | 1 | 71 | 71 | 0 / 1 / 0 / 0 / 0 |
+| 984b0a4 | 12-05 | direct work | 5 | 439 | 439 | 0 / 5 / 0 / 0 / 0 |
+| b060faa | 12-05 | owner-facing-approvals | 1 | 22 | 0 | 1 / 0 / 0 / 0 / 0 |
+| d506a96 | 12-05 | direct work | 16 | 1012 | 691 | 7 / 5 / 4 / 0 / 0 |
+| f8c3593 | 12-05 | direct work | 3 | 83 | 0 | 3 / 0 / 0 / 0 / 0 |
+| f995520 | 12-05 | direct work | 31 | 2152 | 584 | 22 / 4 / 0 / 5 / 0 |
+| 1d5d5fe | 12-06 | direct work | 5 | 447 | 319 | 2 / 3 / 0 / 0 / 0 |
+| 322bfdd | 12-06 | model-selection | 1 | 140 | 140 | 0 / 1 / 0 / 0 / 0 |
+| a4e3ecd | 12-06 | direct work | 3 | 231 | 55 | 2 / 1 / 0 / 0 / 0 |
+| b0c656f | 12-06 | direct work | 5 | 467 | 176 | 3 / 2 / 0 / 0 / 0 |
+| bd9ce98 | 12-06 | direct work | 2 | 122 | 61 | 1 / 1 / 0 / 0 / 0 |
+| db8b370 | 12-06 | projects-stay-current | 1 | 91 | 91 | 0 / 1 / 0 / 0 / 0 |
+| 5de25e6 | 12-07 | levels | 2 | 198 | 198 | 0 / 2 / 0 / 0 / 0 |
+| e352bf3 | 12-07 | levels | 11 | 1357 | 895 | 3 / 1 / 7 / 0 / 0 |
+| f7c62d3 | 12-07 | levels | 11 | 504 | 216 | 10 / 1 / 0 / 0 / 0 |
+| f0e1ee0 | 12-08 | simple-work-approved-by-its-item | 5 | 821 | 821 | 0 / 5 / 0 / 0 / 0 |
+| feb94b4 | 12-08 | simple-work-approved-by-its-item | 5 | 399 | 202 | 3 / 1 / 1 / 0 / 0 |
+
+For the plan commits: whether the plan's "What changes where" table covered the text, and whether its plan review or delivery review said anything about placement or growth. Plans read from `plans/<name>/plan.md` and `ledger.md` on main.
+
+| Commit | Plan | "What changes where" covered this text | Reviews on placement or growth |
+|---|---|---|---|
+| 635242b | correction-rounds-stop | partly: the table names the new plan-ledger entry kind; the README row and the header `kind` line are only in Documentation (plan.md:87) and tasks 1.7-1.8 | no (plan-review entries 2, 3; delivery-review 6) |
+| 322bfdd | model-selection | partly: the "Change choice" row names `models/` on the records branch; the README row is only in Documentation (plan.md:120) | no (entries 2, 8, 16) |
+| db8b370 | projects-stay-current | yes: the "Kit follow-ups" row names the follow-up record template | no (entries 2, 4, 13, 15) |
+| 5de25e6, e352bf3, f7c62d3 | levels | items: yes ("An item on every path"). research.md "Where to look": partly (the "Research" row names the rule and the card; task 11.4 asks the template to "say the same", which made the duplicate on purpose). governance-ledger `When:` sections: partly (the "A condition on a step or a section" row covers the mechanism; the sections are only in task 15.4). capability.md: no (task 12.10 only) | no (plan-review 2, 4; delivery-review 46, 53); task 11.7 asked for "final wording, as placement.md asks", but the reviews did not judge placement |
+| 5b27519 | observed-proofs-and-cheap-corrections | partly: the "Summary checked" row; the `checked:` line is named only in task 1 | no (8 review entries) |
+| f0e1ee0, feb94b4 | simple-work-approved-by-its-item | f0e1ee0: yes ("The first ask … ends with the way the work will go"). feb94b4: partly (Parts affected names the template; the section is task 10.6 only) | no (plan-review 2, 4, 12; delivery-review 22, 24) |
+| b060faa | owner-facing-approvals | no table in that plan (it has a trace-row edit only) | yes: plan-review entry 6 said the wording of the cards and templates was not drafted in the plan, as `placement.md` asks, and let it pass |
+
+### C. Totals for these files
+
+Bytes (units) by verdict. "B left" counts a move to a command and a duplicate as leaving the file, and keeps the single card-step unit as text that moves to the planning card.
+
+| File | B (units) | keep | command | duplicate | remove | card step | B left if carried out |
+|---|---|---|---|---|---|---|---|
+| README | 3162 (33) | 938 (10) | 1327 (17) | 736 (5) | 161 (1) | 0 (0) | 938 |
+| header | 776 (12) | 73 (1) | 566 (10) | 137 (1) | 0 (0) | 0 (0) | 73 |
+| follow-ups | 1550 (30) | 627 (17) | 772 (10) | 151 (3) | 0 (0) | 0 (0) | 627 |
+| capability | 2245 (44) | 469 (12) | 1091 (21) | 685 (11) | 0 (0) | 0 (0) | 469 |
+| governance-ledger | 5538 (80) | 1918 (36) | 2330 (23) | 466 (5) | 824 (16) | 0 (0) | 1918 |
+| items | 4171 (66) | 2336 (43) | 975 (13) | 598 (8) | 134 (1) | 128 (1) | 2336 |
+| research | 4266 (70) | 2439 (48) | 406 (6) | 1371 (15) | 50 (1) | 0 (0) | 2439 |
+| all | 21708 (335) | 8800 (167) | 7467 (100) | 4144 (48) | 1169 (19) | 128 (1) | 8800 (+128 moved to a card) |
+
+- Of the 7,467 B marked command, about 2,000 B are `key: <…>` lines and `(written by the command)` markers that the code reads as data: the header and the foot lines of `follow-ups.md`, `capability.md` and `items.md`, and the approval and withdrawn fields of `governance-ledger.md`. To carry out those verdicts the key names would move into code. `records.mjs` already holds `REQUIRED`, and `KINDS` lists the kinds. The rest of the command bytes is prose that describes what a command does.
+- About 6.3 kB (29%) reaches no agent: README 3,162 B and the 3,176 B of prose outside the fences. That text costs nothing in context today (P3 and P5 are not broken). It breaks P6, it is kept with no evidence, and it is the place where drift starts: for example the false `research.md:6-7` and `README.md:48-50` (an `evidence/` folder that nothing uses).
+- Text from 3-4 December that survives: 112 units, 5,805 B. Of these, 52 are keep, 36 command, 15 duplicate and 9 remove.
+- The sentence "Any section may be answered "not applicable: <why>"." is said 38 times across `govkit/records/*.md`, 7 of them in these files (385 B here). It belongs once, printed by `record new` for every draft, which is not built yet.
+
+### D. The five commits that added most surviving text that is not keep
+
+1. **6644bf1 (12-04, direct work, 2,498 B not keep):** the rewrite of the records for capabilities as specs. It explained the record model in prose that no agent is shown: README's "Where each thing lives" and branch bullets, and the lead paragraphs of `capability.md`, `items.md` and `governance-ledger.md`. That prose restates `design.md` and what the commands do. It also carried the governance review entry, which nothing produces.
+2. **2c830bd (12-05, direct work, 1,632 B):** moved each section's criteria into `> ` instruction lines, as the owner asked ("AGree with all"). With them came the repeated "not applicable" line, field instructions that repeat the placeholders below them (`capability.md:19-24`), descriptions of command-filled sections, and the scenario-format rules that `plan.mjs` now refuses with the fix.
+3. **69c66ec (12-05, direct work, 1,034 B):** the new record style (title first, the header at the foot). It added foot fields and the shape of the requirements file, which only the command writes (`completion` applies it, and no agent drafts that entry). It also added sentences outside the fences that say what the fence already shows.
+4. **e352bf3 (12-07, plan levels, 895 B):** task 11.4 asked the research template to "say the same" as the research rule. The result was a four-sentence copy of "The repository first" and "Beyond them" in `research.md:28-34`. The item's lead paragraph also restates the fence.
+5. **f0e1ee0 (12-08, plan simple-work-approved-by-its-item, 821 B):** five sentences in the "Shown to the owner" instruction say what `intentShown` composes, and that whatever is written there is replaced. The command does it all (`action.mjs:1135-1141`), so the agent is told about mechanics it cannot affect (P1, P3).
+
+Common to all five: no review judged placement, and only one plan's review mentioned it (part B). Each addition answered a real request or run. The explanation of the mechanics came along with it, and nothing measured the growth.
+
+### Confidence and limits
+
+- **Attribution:** `-C` follows text across files. So a sentence reworded inside the 12-04 rewrite (6644bf1) is counted as added there even if an earlier `minimal-kit/` sentence said the same thing in other words. I did not trace further back than the blame result. 22 units marked `*` have mixed authorship and take their majority commit.
+- **Sentence splitting** is mechanical. A few units hold two short sentences joined by a colon, for example `capability.md:18-19`.
+- **Verdicts** are my judgment by the placement test. The ones most open to argument:
+  - The keys and markers marked command (they are data today).
+  - `items.md:64-66` as a card step.
+  - The follow-ups text in `governance-ledger.md:51-53` and `:90-92`, kept here and judged to be the rule's copy that duplicates.
+- **"Evidence: none found"** means none in the follow-ups, commit messages and plan ledgers searched. Session logs outside the repository were not read.
+
+## Repository surfaces
+
+- `govkit/records/README.md`, `header.md`, `follow-ups.md`, `capability.md`, `governance-ledger.md`, `items.md`, `research.md`: the files audited (`exists`).
+- `govkit/bin/lib/render.mjs:15-29` (`templateOf`): only the fenced block reaches an agent (`exists`).
+- `govkit/bin/lib/framework.mjs:452-471`: reads README's first table as the record list (`exists`).
+- `govkit/bin/lib/records.mjs:66-98`: `entryDef` (keys, enums, `When:`, `Optional`, command markers) and `HEADER_KEYS`/`REQUIRED`. The templates' data lines are read here (`exists`).
+- `govkit/bin/lib/record-cmd.mjs:29-34` (`LEDGER`, `KINDS`; `intent-review` still mapped), `:79-118` (instructions printed for wrong rows) (`exists`; the `intent-review` mapping is `exists but not used`).
+- `govkit/bin/lib/plan.mjs:121-140` and `:262` (requirement and scenario parsing, refusals), `:305-375` (`itemNotes`, `checkItem`) (`exists`).
+- `govkit/bin/lib/action.mjs:47-59` (`shownOf`), `:1135-1141` ("Shown to the owner" composed), `:1514-1519` ("none known", "none open"), `:798` (withdrawn entry) (`exists`).
+- `govkit/bin/lib/follow-up.mjs:105-140`: follow-up add writes the header, status, project and seen-in, and refuses a bad summary (`exists`).
+- `govkit/cards/planning.md:129,142,152,370` and `govkit/cards/completion.md:51-60`: what produces which entry. Nothing produces `governance-ledger` › review (`exists`). The completion card's "Mutates: the capability's Delivered file" uses a stale name, noted only.
+- `govkit/rules/research.md` and `govkit/rules/follow-ups.md:84-87`: the homes of the duplicated research and follow-up text (`exists`).
+- `govkit/design.md:70-74`: the definitions of record, artifact and ledger that README repeats (`exists`).
+- `govkit/docs/placement.md`: the test applied (`exists`). `govkit/docs/what-every-record-asks.md`: a fourth hand copy of the templates (first report, point 12; `exists`).
+- `plans/{correction-rounds-stop,model-selection,projects-stay-current,levels,observed-proofs-and-cheap-corrections,simple-work-approved-by-its-item,owner-facing-approvals}/plan.md` and `ledger.md`: the reasons, tables and reviews for part B (`exists`).
+- Records branch `ledger.md` (39 approval entries; no review or withdrawn entries) and `research.md` (47 questions, 32 reports, 9 notes) (`exists`).
+- Follow-ups cited: `a-research-report-does-not-close-the-que-20261206` (open), `the-follow-up-template-s-seen-in-line-na-20261208` (open), `the-agent-writes-a-placeholder-looking-s-20261207`, `a-research-worker-s-report-took-answers-20261204`, `minimum-sufficiency-is-always-considered-20261204`, `two-things-the-old-kit-showed-the-owner-20261204`, `text-recorded-as-approved-was-not-the-te-20261204`, `the-summary-the-owner-is-shown-is-finger-20261205`, `the-planning-card-s-scope-step-asks-for-20261204`, `the-project-has-overall-objectives-that-20261204`, `tasks-are-decomposed-into-short-sub-step-20261205`, `high-priority-the-owner-s-ranking-superf-20261208`, `worker-results-written-as-blockquotes-be-20261208` (open; the `> ` instruction lines in a packet's "Result to fill" are copied by workers and read as empty sections).
+
+## External sources
+
+None needed. The repository answers the question.
+
+## What this changes
+
+- **Rules in** for these templates:
+  - Drop the governance-ledger review entry, with its `intent-review` mapping (824 B).
+  - Drop prose outside the fences, or move what a maintainer needs to `design.md` or `docs/` (3.2 kB). README becomes its data table plus a pointer.
+  - Strip descriptions of command-filled sections and fields down to the marker (about 2.5 kB).
+  - Say "not applicable" once, from the command.
+  - Remove the four copies of `rules/research.md` text in `research.md`.
+  - Correct or remove the two untrue sentences (`research.md:6-7` and `:18`).
+- **Rules out:** cutting the shape lines or the judgment instructions that the owner asked for (item Why, Contributes to, You will see, the least), or the approval sections tied to taken follow-ups. Those are the keep set (8.8 kB).
+- **For the meaning:**
+  - Any size limit on templates should count only the fenced text an agent receives, since about 29% of the file bytes never reach one.
+  - The `(written by the command)` sections show that a template can still carry mechanics after a command takes them over. A check that a command-filled section carries no prose besides its marker would hold that.
+
+## Not checked
+
+- Session logs outside the repository: no evidence was taken from them.
+- The bodies of follow-ups that do not bear on these seven files: read in the list only.
+- Whether removing placeholder text from the requirements fence changes what `templatePlaceholders` (`inputs.mjs:36`, `items.mjs:104`) detects in a purpose draft: not tested (inferred: small).
+- Blame was not followed past the `-C` result into `minimal-kit/` wording that was later reworded.
+- The other templates (plan, plan-ledger) belong to question 8 and were not audited here.
+
+## Supersedes
+
+None.

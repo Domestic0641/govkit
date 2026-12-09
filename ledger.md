@@ -3835,3 +3835,260 @@ Plan `kit-suite-within-budget` now: it is cheap, needs no code change, and depen
 ## Follow-ups read
 - Taken up: the four "check ran long" follow-ups, case-tests-pin-prose-headings-of-rules-t-20261207 and the two "proof ran long" follow-ups (kit-suite-within-budget); the-testing-standard-is-distilled-what-t-20261207 and the-everyday-test-run-was-over-its-180-s-20261207 (small-tests-by-default).
 - Left: at-delivery-a-task-s-proof-is-not-run-on-20261209, the-testing-standard-says-agents-never-r-20261208, a-project-s-slow-lane-runs-apart-from-th-20261206, each-task-s-proof-covers-only-its-own-fi-20261208 (who runs which tests and the slow lane; later work). Other open follow-ups for review are not about test cost: not applicable.
+
+---
+
+entry: 40
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: A
+base: 8e9f17b27
+summary: The principles of kit text bind and its size can only fall without the owner's yes; plans prove new text; the cards, rules and templates are trimmed to what the audit kept; starts show only what their stage needs
+concerns: kit-text-principles-bind (kit-text); kit-text-changes-show-proof (kit-text); cards-trimmed (kit-text); rules-trimmed (kit-text); templates-trimmed (kit-text); starts-show-only-what-is-needed (kit-text); purpose kit-text
+checked: 2026-12-09T04:59:46.250Z
+recorded: 2026-12-09T04:59:52.008Z
+
+## Approved
+- purpose kit-text
+- item kit-text-principles-bind
+- item kit-text-changes-show-proof
+- item cards-trimmed
+- item rules-trimmed
+- item templates-trimmed
+- item starts-show-only-what-is-needed
+
+## Shown to the owner
+First look (a first guess): risk middle, openness middle, reach middle.
+
+### New capability: kit-text
+
+The text the kit gives an agent to read (its cards, rules, record templates, standards and the rules every session loads): where each sentence lives and how much of it there is.
+
+### Item 1 of 6: The principles of kit text bind, and it cannot grow without your yes
+
+- Capability: kit-text (new)
+- Depends on: nothing
+
+**Contributes to**
+
+- kit-text: the principles become requirements, and a size limit holds each file and what each stage shows.
+- Objective: Cost and Outcome: every session reads less, and an agent follows a text it can hold whole.
+
+**Why**
+
+The seven principles of where kit text lives bind nothing today, and the cards and rules alone grew from 29 KB to 96 KB in six days. The audit found that only about 40% of the kit's 175 KB of text has a reason to be where it is.
+
+**What changes**
+
+- The seven principles are requirements of the kit, so a sentence that breaks one is a finding at any review.
+- Each card, rule, record template and standard, and the text each action shows at each stage, has a recorded size limit, and the project's check fails when a change goes over it.
+- A limit can only fall: a change that makes text smaller lowers its limit, and a raise is put to you by name, with the old and new size, and merged only on your yes.
+- A new file of kit text comes with its limit, given with your yes.
+
+**You will see**
+
+- A change that adds a paragraph to a card without lowering anything else fails the project's check, naming the card, its size and its limit.
+- An ask that raises a limit names the file and both sizes.
+
+**Not included**
+
+- Trimming the text: the three trim items do that and lower the limits.
+- Counting tokens: limits are in bytes, as vendors count.
+- The text that commands print.
+
+### Item 2 of 6: The six cards hold only what the audit kept
+
+- Capability: kit-text (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- kit-text: the cards meet the principles, and their limits fall to the new sizes.
+- Objective: Cost and Outcome: each action's card is a third of its size, holding only judgment that action needs.
+
+**Why**
+
+The six cards are 60 KB, and the audit found about 37 KB of it says what a command already does, repeats a rule, or has no reason; the same "worker that is out" block is pasted into four cards.
+
+**What changes**
+
+- Each card keeps only the sentences the audit kept; the planning card goes from about 33 KB to about 11 KB, the other five from about 27 KB to about 11 KB.
+- The "worker that is out" text lives once, in a shared rule, instead of in four cards.
+- Sentences that say what a command does go, and where the audit found the command does not yet say it, the command is made to say it first.
+- Kept sentences with no evidence found are listed in the plan for you to keep or cut.
+
+**You will see**
+
+- The planning card at about 11 KB, and each other card at under half its size.
+- An action run end to end on the trimmed cards, its records complete.
+
+**Not included**
+
+- A change to what the kit requires: only where each sentence lives, and whether it is needed.
+- The text that commands print.
+
+### Item 3 of 6: A plan that changes kit text shows its proof
+
+- Capability: kit-text (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- kit-text: each change to kit text carries its proof, checked by the kit and shown to the owner.
+- Objective: Owner's time and Outcome: you see the growth in the ask instead of finding it later.
+
+**Why**
+
+Nine plans changed kit text and none showed where each new sentence belongs; the three reviews that looked at placement approved text a command or a rule already held. Today's local rule asks for the proof in words only, and nothing checks it is there.
+
+**What changes**
+
+- A plan whose tasks change kit text has a section that gives each added or changed sentence, its place by the principles, and why no command or record can hold it.
+- The kit fills in each file's size before and after, and the total growth, so the planner does not count it.
+- The plan check refuses such a plan when the section is missing or a file it changes has no row.
+- Your ask to approve the plan shows the total growth and what was removed to pay for it.
+- The plan review and delivery review check the proof, replacing today's local rule.
+
+**You will see**
+
+- In the ask for a plan that edits a card: one line with the total growth and the files it changes, with their sizes before and after.
+- A plan that edits a card with no proof is refused before it reaches you.
+
+**Not included**
+
+- A proof for text that commands print.
+- Judging the proof by command: the reviewers judge it.
+
+### Item 4 of 6: The rules and standards hold only what the audit kept
+
+- Capability: kit-text (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- kit-text: the rules and standards meet the principles, and their limits fall to the new sizes.
+- Objective: Cost: every session loads about half as much before it starts.
+
+**Why**
+
+The five shared rules keep only 23% of their text by the audit, and the ratings rule is mostly planning's text that a command already prints. The rules every session loads are 9.7 KB, of which 5.2 KB has a reason.
+
+**What changes**
+
+- The shared rules go from about 30 KB to about 7 KB, the ratings rule from about 16 KB to under 3 KB.
+- The rules every session loads go from about 9.7 KB to about 5.2 KB, and this repository's own rules from about 8.8 KB to about 3.6 KB, with its out-of-date map of the standards corrected.
+- The testing standard keeps what the audit kept, and the testing-guide template moves from the standards to the templates.
+- Kept sentences with no evidence found are listed in the plan for you to keep or cut.
+
+**You will see**
+
+- The rules every session loads at about 5 KB, and the ratings rule at under 3 KB.
+- A change run end to end on the trimmed rules, its records complete.
+
+**Not included**
+
+- A change to what the kit requires: only where each sentence lives, and whether it is needed.
+- The text that commands print.
+
+### Item 5 of 6: The start of an action shows only what its stage needs
+
+- Capability: kit-text (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- kit-text: what an action shows at each stage is held to what that stage needs.
+- Objective: Cost: each start costs a fraction of what it does today.
+
+**Why**
+
+A first start of planning prints about 109 KB, of which the card is 24 KB; the rest is every open follow-up (45 KB) and every research summary (28 KB), whatever the request is about.
+
+**What changes**
+
+- The start shows the follow-ups and research of the capabilities the request touches, and counts the rest, which can be fetched by one command.
+- The start shows only the inputs its stage reads; the rest is named in one line each.
+- The limit on what each stage shows falls to the new size.
+
+**You will see**
+
+- The first start of planning at a fraction of 109 KB for a request about one capability.
+- A follow-up or research entry that the start did not print, fetched by one command.
+
+**Not included**
+
+- What the commands print outside the start of an action.
+
+### Item 6 of 6: The record templates hold only what the audit kept
+
+- Capability: kit-text (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- kit-text: the templates meet the principles, and their limits fall to the new sizes.
+- Objective: Cost and Outcome: an agent filling a record reads only what it must judge.
+
+**Why**
+
+The record templates are 53 KB; the audit found half of it describes what the commands write, and two lines ("not applicable" and what a reviewer says) are copied 8 and 6 times.
+
+**What changes**
+
+- The plan template goes from about 12 KB to about 6 KB, the plan ledger from about 19 KB to about 9 KB, the other templates from about 22 KB to about 9 KB.
+- The lines repeated across sections are said once for all templates.
+- Text no agent is ever shown (outside the part a command prints) goes to the design notes or is cut.
+- Kept sentences with no evidence found are listed in the plan for you to keep or cut.
+
+**You will see**
+
+- The plan template at about 6 KB and the plan ledger at about 9 KB.
+- A change run end to end on the trimmed templates, its records complete.
+
+**Not included**
+
+- A change to what the kit requires: only where each sentence lives, and whether it is needed.
+- The text that commands print.
+
+Planner: when you say yes, it starts on the strong-planner (claude-bridge/claude-opus-5-5 · medium), picked by the ratings: openness middle, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, The principles of kit text bind, and it cannot grow without your yes (kit-text-principles-bind); item 2, The six cards hold only what the audit kept (cards-trimmed); item 3, A plan that changes kit text shows its proof (kit-text-changes-show-proof); item 4, The rules and standards hold only what the audit kept (rules-trimmed); item 5, The start of an action shows only what its stage needs (starts-show-only-what-is-needed); item 6, The record templates hold only what the audit kept (templates-trimmed).
+- New capability recorded: kit-text.
+
+Recommended next step: Work on kit-text-principles-bind first: every other item depends on it, and without it the trims grow back. Then the three trims, which can be planned side by side, then the proof, then the start. The owner said the kit's quality and growth matter most, ahead of the strategy layer.
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner set two priorities on 2026-12-09: governance of the kit's own quality and growth, and self-improvement. The growth assessment found the cards grew from 18 KB to 58 KB and the founding principles were made non-binding on 5 December. The owner chose a local rule now (merged as kit-text-proof-rule) and a durable guard after. The owner then asked (2026-12-09): "I want every commit that modified agent facing rules or instructions or cards to be audited. Every new line will need to be retroactively justified in relation to the principles", for every surviving sentence, the original text included, with the audit done before the items are put. The audit's verdicts shaped the three trim items and their sizes.
+
+## Research relied on
+- Question 1 (repository surfaces): no principle binds; the 350 B summary limit is a comment; a first planning start prints about 109 KB (follow-ups 45 KB, research 28 KB); the "worker that is out" block is in four cards; a change cannot use a setting it adds, so limits start in a kit-owned file read by a test.
+- Questions 2 and 3 (external practice): a ratchet is a figure that can only fall, which the change cannot regenerate, and whose raise needs a reason a person reads; vendors limit bytes, not tokens; size alone is not shown to hurt compliance, instruction count is.
+- Questions 4 to 9 (the audit, every surviving sentence): of about 175 KB of kit text, about 69 KB (39%) has a reason where it is; the planning card keeps 35%, the other cards 40%, the shared rules 23%, the always rules and standards 48%, the templates about half; none of nine plans had a per-sentence placement table and the three reviews that spoke of placement approved misplaced text. This shaped the trim items and the limit's need for a check that does not rest on reviewers.
+
+## Capabilities and overlaps
+kit-text (new): what the kit gives an agent to read, where each sentence lives and how much there is. No existing capability fits: records covers what actions write down, proportion how much process work gets, and planning how work is planned; the principles hold at every stage, so kit-text is a concern. It leaves out the content of any one card or rule (that belongs to the capability it serves) and the messages commands print. records' requirement that a card reaches the agent whole (R5) stays there and stays true. Overlap with the local rule in the settings (kit-text-proof-rule): kit-text-changes-show-proof replaces it. No open plan touches kit text.
+
+## Why these items
+- kit-text-principles-bind: the guard; without it every trim grows back, as the audit shows.
+- kit-text-changes-show-proof: the limit stops growth but cannot tell needed text from misplaced; the proof lets a reviewer judge, and it replaces the local rule.
+- cards-trimmed, rules-trimmed, templates-trimmed: three trims, one per kind of text, each a change the owner can accept and a reviewer can read whole; one trim of 175 KB would be too large to review.
+- starts-show-only-what-is-needed: most of what an action's start prints is not kit text at all but inputs; it needs its own research.
+No two can be one: the guard and the proof are different checks, and each trim and the start stand alone once the guard is in.
+
+## What comes next
+Work on kit-text-principles-bind first: every other item depends on it, and without it the trims grow back. Then the three trims, which can be planned side by side, then the proof, then the start. The owner said the kit's quality and growth matter most, ahead of the strategy layer.
+
+## Follow-ups read
+- the-text-a-worker-that-is-out-is-the-sam-20261208: taken up by cards-trimmed.
+- a-change-that-adds-a-setting-cannot-use-20261208: left; the limits avoid it by living in a kit-owned file.
+- Other open follow-ups for records and planning: left; none bears on where kit text lives or its size.
