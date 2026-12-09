@@ -122,7 +122,8 @@ export function dueSections(kitRoot, record, kind, holds) {
   return sectionsFor(kitRoot, def, undefined, holds).filter(h => !/^Optional\b/.test(def.guidance[h] ?? '')).map(h => h.replace(/^## /, ''));
 }
 // The sections of the Meaning that a parsed plan with ratings must hold, read from the template; null for a plan with none (its check asks as it always did).
-export const dueOf = (kitRoot, plan) => plan?.ratings?.present ? dueSections(kitRoot, 'plan', 'meaning', follows(plan).holds) : null;
+// `kitText`: whether the project keeps a size list for its kit text (the caller reads it from the project's repository); without it, false.
+export const dueOf = (kitRoot, plan, kitText = false) => plan?.ratings?.present ? dueSections(kitRoot, 'plan', 'meaning', follows({...plan, kitText}).holds) : null;
 // The text of a template with the sections that are not due taken out (its other lines stay as they are).
 export function dueText(text, def, holds) {
   const out = []; let on = true;
@@ -139,7 +140,7 @@ export function dueBlocks(kitRoot, record, kind, holds) {
   return templateOf(kitRoot, record, kind).split('\n').filter(l => BLOCK.test(l) && isDue(def.whens?.[l], holds)).map(l => l.replace(/^### /, ''));
 }
 // The blocks of the tasks part that a parsed plan with ratings must hold, read from the template; null for a plan with none.
-export const dueBlocksOf = (kitRoot, plan) => plan?.ratings?.present ? dueBlocks(kitRoot, 'plan', 'tasks', follows(plan).holds) : null;
+export const dueBlocksOf = (kitRoot, plan, kitText = false) => plan?.ratings?.present ? dueBlocks(kitRoot, 'plan', 'tasks', follows({...plan, kitText}).holds) : null;
 // Why a template's `When:` lines are wrong: a condition outside the list (the card check reports them).
 export function templateConditionProblems(kitRoot) {
   const out = [];

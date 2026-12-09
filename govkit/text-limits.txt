@@ -26,7 +26,7 @@ file records/governance-ledger.md 5586
 file records/header.md 777
 file records/items.md 4204
 file records/plan-ledger.md 19119
-file records/plan.md 12204
+file records/plan.md 11582
 file records/research.md 4310
 file rules/always.md 8941
 file rules/capabilities.md 2577

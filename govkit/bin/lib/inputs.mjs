@@ -13,6 +13,7 @@ import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
 import {parsePlan, follows, isDue, firstLookLine, researchLine, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
+import {keepsSizeList, isKitText, isKitTextFolder} from './text-size.mjs';
 
 // The lines that tell a plan review its level, and with `steps` the steps of that level (those of the plan-review card up to it), as a worker is given them.
 // A delivery review has no level: a worker is given all the steps of its card. '' for any other action.
@@ -26,10 +27,24 @@ export function levelText(doc, plan, action, steps = true, holds = undefined) {
 }
 // Whether any item of the plan holds requirement text (an added, changed or removed requirement), read from the items on the records branch.
 export const itemsHoldText = (repo, plan) => (plan?.items ?? []).some(id => NAME.test(id) && (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).some(c => c.ops?.length));
+// Whether the project keeps a size list for its kit text: read from its repository, never from the kit folder. It makes the proof of kit text due in a plan.
+export const kitTextOf = repo => keepsSizeList(repo);
+// Whether a plan's parts or task steps name kit text: a kit text file, or a folder that holds some.
+export const namesKitText = plan => (plan?.affected?.parts ?? []).some(p => isKitText(p.path) || (p.folder && isKitTextFolder(`${p.path}/`))) || (plan?.tasks ?? []).some(t => (t.steps ?? []).some(s => s.file && isKitText(s.file)));
+// The kit-text requirements as the sessions of a plan that changes kit text are given them: {heading, body}, or null when the project keeps no size list for kit text, the plan names none,
+// an item already belongs to kit-text (its requirements are given as the item's own), or the default branch holds none. `caps`: the capabilities the plan's items touch.
+export function kitTextBlock(repo, plan, caps) {
+  if (!kitTextOf(repo) || !namesKitText(plan) || (caps ?? []).includes('kit-text')) return null;
+  const ref = defaultOrHead(repo), req = readAt(repo, ref, requirementsFile('kit-text'));
+  if (req === null) return null;
+  return {heading: 'Kit text requirements (this plan changes kit text)', body: ['This plan names kit text in its parts or steps, so these requirements, from the default branch, bind it whatever capability its items belong to:', '', ...fence(req)].join('\n')};
+}
+// The capabilities the named items touch, drafted or recorded.
+const capsOfItems = (repo, name, ids) => [...new Set(ids.flatMap(id => touches(readItem(NAME.test(id) ? draftedItem(repo, name, id) ?? readRecord(repo, itemFile(id)) : null))))];
 // The conditions that hold for the named plan, with its items' requirement text read; null for a plan with no ratings, so that every step and section is due.
 export function holdsFor(repo, name) {
   const p = parsePlan(planText(repo, name) ?? '');
-  return p.ratings?.present ? follows({...p, requirementText: itemsHoldText(repo, p)}).holds : null;
+  return p.ratings?.present ? follows({...p, requirementText: itemsHoldText(repo, p), kitText: kitTextOf(repo)}).holds : null;
 }
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
@@ -432,6 +447,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     if (o.stage === 'open' || o.plan) {
       planBlock(repo, t.name, o.plan ? o.plan.text : planText(repo, t.name), action, L, o.plan?.path);
       itemsOfPlanBlock(repo, t.name, ids, L);
+      const kt = kitTextBlock(repo, parsePlan((o.plan ? o.plan.text : planText(repo, t.name)) ?? ''), capsOfItems(repo, t.name, ids)); if (kt) L.push(`## ${kt.heading}`, '', kt.body, '');
       findingsBlock(repo, t, L);
       if (o.stage === 'open') roundsLine(repo, t, L);
     }
@@ -449,6 +465,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     L.push(`### ${c}`, '', ...(req === null ? [`none yet (${requirementsFile(c)} is not on the default branch)`] : fence(req)), '');
   }
   if (!caps.length) L.push('none', '');
+  const kt = kitTextBlock(repo, parsePlan(text ?? ''), caps); if (kt) L.push(`## ${kt.heading}`, '', kt.body, '');
   if (action === 'plan-review') {
     L.push('## Research the plan relies on', '');
     const cited = text === null ? [] : parsePlan(text).research.cited, entries = researchEntries(repo) ?? [], start = L.length;

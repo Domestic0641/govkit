@@ -10,7 +10,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS} from './plan.mjs';
-import {levelText, itemsHoldText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere} from './launch.mjs';
@@ -187,6 +187,7 @@ function tasksInputs(repo, t, tasks) {
     throw no(`tasks ${[...new Set(tasks)].join(',')} call for different profiles, so they are not handed together; hand each group on its own: ${[...groups].map(([p, ns]) => `${ns.join(',')} (${p})`).join('; ')}.`);
   }
   const blocks = blocksOf(text, 'Tasks'), inputs = [], rows = [], parts = [];
+  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
   for (const n of tasks) {
     const b = blocks.find(x => new RegExp(`^${n}\\.`).test(x.title));
     if (!b) throw no(`the plan's text has no block "### ${n}." for task ${n}; write its heading as "### ${n}. <title>".`);
@@ -200,6 +201,7 @@ function tasksInputs(repo, t, tasks) {
   if (rows.length) inputs.push({heading: 'Meaning: How each scenario is shown (the rows for the requirements these tasks realize)', body: [...plan.shown.head, ...rows].join('\n')});
   for (const label of parts) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
   for (const name of ['Tests', 'Documentation']) { const b = blocks.find(x => x.title.toLowerCase() === name.toLowerCase()); inputs.push({heading: name, body: b ? fence(b.text).join('\n') : 'none'}); }
+  if (kt) inputs.push(kt);
   const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '', found = findingsOf(ledgerText);
   let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
   const kindOf = n => hv(ledger.find(e => e.number === n) ?? {header: []}, 'kind');
@@ -248,7 +250,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const unapproved = unit === 'plan-review' && planUnapproved(repo, t);
   const notApproved = {heading: 'Approval', body: `Not yet approved: this plan is reviewed before the owner is asked. Once this review passes, the planner puts the reviewed plan to the owner, with what the review found and how each finding was settled; nothing is built before their yes. Read nothing in it as approved by the owner.`};
   // A plan with ratings: the steps are those its ratings make due (for the delivery review, with the requirement text of its items read), and the plan review is told the three ratings with their reasons beside its level.
-  const holds = plan.ratings?.present ? follows({...plan, requirementText: itemsHoldText(repo, plan)}).holds : undefined;
+  const holds = plan.ratings?.present ? follows({...plan, requirementText: itemsHoldText(repo, plan), kitText: kitTextOf(repo)}).holds : undefined;
   const ratingsTold = unit === 'plan-review' && plan.ratings?.present
     ? `\n\nThe plan's ratings, each with its reason. Judge whether the three are right, and whether Parts affected lists every part the work touches:\n\n${FACTORS.map(f => `- ${f[0].toUpperCase()}${f.slice(1)}: ${plan.ratings[f].rating || 'missing'}${plan.ratings[f].guess ? ' (first guess)' : ''}: ${plan.ratings[f].reason || 'no reason given'}`).join('\n')}${plan.ratings.path.line ? `\n- Path: ${plan.ratings.path.line}` : ''}` : '';
   const told = levelText(doc, plan, unit, true, holds);
@@ -261,6 +263,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   for (const it of items) give(`Item: ${it.id}`, it.raw ? fence(it.raw).join('\n') : 'not found on the records branch', `${itemFile(it.id)} on the ${RECORDS_BRANCH} branch`);
   if (!items.length) inputs.push({heading: 'Items', body: 'none'});
   for (const c of caps) { const r = readAt(repo, ref, requirementsFile(c)); give(`Requirements now: ${c}`, r ? fence(r).join('\n') : `none yet (${requirementsFile(c)} is not on the default branch)`, `${requirementsFile(c)} on ${ref}`); }
+  const kt = kitTextBlock(repo, plan, caps); if (kt) give(kt.heading, kt.body, `${requirementsFile('kit-text')} on ${ref}`);
   let research = []; try { research = parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { /* listed as missing */ }
   for (const n of plan.research.cited) { const e = research.find(x => x.number === n); give(`Research #${n}`, e ? fence(e.raw).join('\n') : 'missing', `entry ${n} of ${RESEARCH_FILE} on the ${RECORDS_BRANCH} branch`); }
   give('The plan', fence(text).join('\n'), `${join(repo, rel)} (read it at HEAD)`);

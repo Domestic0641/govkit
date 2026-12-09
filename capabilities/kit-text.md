@@ -39,3 +39,38 @@ Each file of kit text, and the text each action shows at each stage, has a size 
 - THEN it has a limit, given with the owner's yes
 
 (plan `kit-text-principles`)
+
+### Requirement: A change to kit text proves each sentence's place (R3)
+A plan whose tasks change kit text shows, for each sentence added or changed, its place by the principles and why no command or record can hold it, and the kit gives the size of each file before and after.
+
+#### Scenario: A plan that edits a card
+- WHEN a plan's tasks add or change text in a card, rule, record template or standard
+- THEN the plan has a row for each sentence: its place, and why no command or record can hold it
+- THEN the kit fills in each file's size before and after, and the total
+
+#### Scenario: The proof is missing
+- WHEN such a plan has no proof, or a file its tasks change has no row
+- THEN the plan check refuses it, naming the file
+
+#### Scenario: The owner is asked
+- WHEN the owner is asked to approve such a plan
+- THEN the ask shows the total growth, the files and their sizes, and what was removed to pay for it
+
+#### Scenario: The reviews
+- WHEN the plan review or the delivery review reads such a plan
+- THEN it checks each row against the principles, and growth a command or a record could hold is a finding
+
+(plan `kit-text-changes-show-proof`)
+
+### Requirement: Whoever changes kit text is given its requirements (R4)
+Whenever a plan changes kit text, whatever capability its items belong to, the kit gives the kit-text requirements to the planner, the task workers, the plan reviewer and the delivery reviewer.
+
+#### Scenario: A plan filed under another capability
+- WHEN a plan whose items belong to another capability names a file of kit text in its parts or its tasks
+- THEN the planner, each task worker, the plan reviewer and the delivery reviewer are given the kit-text requirements with their inputs
+
+#### Scenario: A plan that changes no kit text
+- WHEN a plan names no file of kit text and its items do not belong to kit-text
+- THEN no one is given the kit-text requirements for it
+
+(plan `kit-text-changes-show-proof`)
