@@ -3296,3 +3296,135 @@ Plan general-hand-over now. It depends on nothing; the open change simple-work-a
 - the-kit-omits-the-background-mark-so-a-w-20261208: left; touches the same start code, a separate choice.
 - when-govkit-open-and-the-route-that-star-20261208, the-text-a-worker-that-is-out-is-the-sam-20261208, status-shows-whole-minutes-only-a-hand-o-20261208, several-research-workers-can-be-out-for-20261208, govkit-design-md-what-the-kit-does-not-g-20261208, ask-paseo-s-makers-for-a-finish-notice-o-20261208, a-service-call-that-fails-with-no-error-20261208, a-research-worker-s-valid-result-is-refu-20261208, a-planner-whose-change-was-withdrawn-is-20261208, a-planner-on-a-stronger-profile-than-the-20261208, a-later-kit-command-closes-the-workspace-20261208: left; about the kit's own plan-bound sessions, not this item.
 
+
+---
+
+entry: 35
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: Yes [to: approve and stop; and record the settings-typo follow-up]
+base: aab88376a
+summary: The SDK sequence: general-hand-over (approved, in planning), then a new item public-interface in distribution, then project-defined-processes, now made to wait on public-interface; no new capability
+concerns: public-interface (distribution); project-defined-processes (project-processes)
+checked: 2026-12-09T02:20:47.692Z
+recorded: 2026-12-09T02:23:12.493Z
+
+## Approved
+- item public-interface
+- item project-defined-processes
+
+## Shown to the owner
+First look (a first guess): risk middle, openness high, reach high.
+
+### Item 1 of 2: A project can rely on the kit's public parts across releases
+
+- Capability: distribution (existing)
+- Depends on: general-hand-over
+
+**Contributes to**
+
+- distribution: a project kept current with the kit keeps working, because what it builds on is named and its changes are announced.
+- Objective: Owner's time: an update of the kit does not break a project's own tool in ways the owner has to chase.
+
+**Why**
+
+A project's own tool can soon call the kit, but nothing says which of the kit's commands, files and layouts a project may build on, its documentation does not ship with a release, and a release does not say what changed. A project cannot tell whether an update will break its tool.
+
+**What changes**
+
+- The kit lists its public parts (the commands, files and folder layouts a project's own code may use), each marked stable or trial; everything else is internal.
+- Every release holds the documentation of its public parts, and the commands a project's code calls can give their answer in a form a program reads.
+- Every release says what changed in its public parts and what a project must do; a stable part is changed only with that notice.
+- A test that ships with the kit checks the public parts, so a project and the kit can both see that they still hold.
+
+**You will see**
+
+- The list of public parts and their documentation inside an installed release, in a project's folder.
+- A release whose notes name a change to a public part and what a project must do.
+- The shipped test run in a project, passing.
+
+**Not included**
+
+- A project's own governed process: the item project-defined-processes, which comes after this.
+- Hosts beyond Paseo and pi, several workers out at once, an inbox for the owner, a shipped trial tool: kept as follow-ups until a project asks for them.
+- Making the kit's internal code a library: the public parts are commands, files and layouts.
+
+### Item 2 of 2: A project can define its own governed process on the kit
+
+- Capability: project-processes (existing)
+- Depends on: release-install-update, item 1
+
+**Contributes to**
+
+- project-processes: is the capability's first item.
+- Objective: Outcome: a project's own repeatable work runs with the same control as a change to the project.
+
+**Why**
+
+A project such as dagster-etl has repeatable work of its own, like a data change with fixed steps. Today it needs a separate toolkit, because a project can add rules to the kit's cards but not a process of its own.
+
+**What changes**
+
+- A project can declare a process of its own: its steps, what each must record, and where it stops for the owner.
+- The kit runs that process with the same guarantees as its own actions.
+- A project's process adds to the kit and never changes the kit's own parts.
+- An update of the kit says whether a project's process still fits.
+
+**You will see**
+
+- A sample project that declares one small process, started and finished through the kit's commands, with its records complete.
+
+**Not included**
+
+- Moving dagster-etl's ETL change onto it: that is dagster-etl's own work.
+- The design: how a process is declared is decided when this item is planned.
+
+Planner: when you say yes, it starts on the strong-architect (claude-bridge/claude-fable-5-2 · medium), picked by the ratings: openness high, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, A project can rely on the kit's public parts across releases (public-interface); item 2, A project can define its own governed process on the kit (project-defined-processes).
+
+Recommended next step: Approve and stop: nothing to plan now. general-hand-over is in planning; public-interface depends on it and is best planned once the hand-over's form is settled, then project-defined-processes. The owner said the SDK should be scoped as a whole, and dagster-etl's wait on the hand-over is what matters first.
+## How it was worked out
+While scoping general-hand-over on 2026-12-09 the owner asked: "Can you consider how this relates to other items and follow ups . For example, the idea of making the kit an sdk that projects can use to build agentic apps using the action framework model inckudifn session orchestration", chose "A" (keep general-hand-over small but build it as the SDK's first piece; record the SDK as a follow-up), then asked "Why not the sequence toward the sdk idea" and chose "A": approve general-hand-over and plan it, then scope the SDK sequence here, as its own intent, expected as a new capability with ordered items with project-defined-processes placed in it. The research found that the three halves already have homes: the hand-over in sessions, the promise that a project's code keeps working across releases in distribution, a project's own process in project-processes; so no new capability is proposed, and the sequence is three items in order. Machine-readable output for the commands a project's code calls was folded into public-interface. Left as follow-ups, since no project asks for them: hosts beyond Paseo and pi, several workers at once, an inbox, a shipped trial tool, authority by surface.
+
+
+## Research relied on
+- 75 (this action's report): the card format, checker and renderer are separable but running an action is tied to govkit's plans and five fixed actions; the launcher is caller-shaped; no documentation, test or release note ships in a release, so general-hand-over's promise of a documented interface kept across releases has no home; only dagster-etl is waiting, and only on the hand-over; outside SDKs grew the run loop first, declared workflows later, and keep one stable layer with marked trial and internal parts, warning against a wide first surface.
+- 71: the plan-free hand-over is built beside the plan-bound one.
+- 13: the old kit's domain-packs idea (a core plus packs that add and never edit, a pinned core version), left at its intent and not taken up in govkit.
+
+
+## Capabilities and overlaps
+- distribution (existing) holds public-interface: its THEN is about what a project sees after an update (its code still works, or the release says what to do), which is the capability's purpose, "kept current there". It leaves out how a part is used (sessions, project-processes).
+- project-processes (existing, purpose approved 2026-12-06) keeps project-defined-processes; its scope already says a project adds its own steps, records and routes and never changes the kit's five actions.
+- sessions (existing) holds general-hand-over, approved and in planning; not changed here.
+- No new capability: test 3 of the capabilities rule files each requirement by its THEN, and each THEN fits one of these three; a capability for "the SDK" would hold no requirement of its own.
+- Overlap with general-hand-over: kept apart. Its item promises its own command is documented, kept across releases and announced when changed; public-interface makes that hold for every public part, with the list, the shipped documentation and test, and the release notice. The boundary: general-hand-over documents and announces its own command in whatever way its plan settles; public-interface makes the general mechanism and lists the hand-over in it. public-interface depends on general-hand-over.
+- Overlap with project-defined-processes: kept apart, now ordered after public-interface (its Depends on gains public-interface).
+- Open plan simple-work-approved-by-its-item: none; it does not touch release, install or the public parts.
+
+
+## Why these items
+- general-hand-over (approved): the orchestration half, what dagster-etl waits for.
+- public-interface (new): makes the promise that a project's code can rely on the kit hold for every public part; neither other item does this, and without it each new public part is a one-off promise.
+- project-defined-processes (existing, changed only in what it depends on): the action-framework half; it is a second, larger public surface, so it comes after the promise exists.
+Three outcomes the owner can accept one at a time; joining any two would make one change carry two unrelated risks.
+
+
+## What comes next
+Approve and stop: nothing to plan now. general-hand-over is in planning; public-interface depends on it and is best planned once the hand-over's form is settled, then project-defined-processes. The owner said the SDK should be scoped as a whole, and dagster-etl's wait on the hand-over is what matters first.
+
+
+## Follow-ups read
+- an-sdk-projects-use-to-build-their-own-a-20261209: taken up by public-interface (its scope now lives in the sequence of three items).
+- a-project-updated-to-a-release-that-know-20261207: left; it bears on public-interface (an older kit refuses newer settings keys) and its planning should read it.
+- windows-change-approval-does-not-recogni-20261207: left; a host extension reads the kit's plan folder layout, which public-interface may list as a public part.
+- the-skill-md-error-table-row-for-check-r-20261208, release-when-the-kit-s-check-fails-name-20261208, project-check-runs-without-installed-dep-20261207, follow-ups-filed-by-the-move-are-labelle-20261207, a-change-to-the-move-helper-landed-while-20261207, when-the-fifth-project-has-moved-from-th-20261206, the-project-settings-reader-has-no-test-20261206, the-move-s-survey-could-list-every-place-20261206, the-move-from-the-old-kit-carries-a-proj-20261206, git-store-mjs-and-install-mjs-now-import-20261206, finish-gives-no-account-of-what-it-alrea-20261206, an-update-skips-a-project-whose-main-che-20261206: left; about the move, the release check or the update's own workings, not the public parts.
+- several-research-workers-can-be-out-for-20261208, hand-over-and-cost-recording-work-only-u-20261204, an-escalation-ladder-and-an-inbox-where-20261207, the-scratch-trial-becomes-a-tool-one-com-20261207, for-simple-work-main-session-executor-me-20261208, a-code-design-standard-ownership-of-stat-20261207: left as later SDK pieces; no project asks for them now.
+

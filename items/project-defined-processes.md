@@ -13,6 +13,9 @@ A project such as dagster-etl has repeatable work of its own, like a data change
 - A project's process adds to the kit and never changes the kit's own parts.
 - An update of the kit says whether a project's process still fits.
 
+## Why this is the least
+One small process declared, run and checked across an update is the least that shows a project can add its own governed work; without the update check a project's process could break silently at the next release.
+
 ## You will see
 - A sample project that declares one small process, started and finished through the kit's commands, with its records complete.
 
@@ -22,6 +25,7 @@ A project such as dagster-etl has repeatable work of its own, like a data change
 
 ## Depends on
 - `release-install-update`: a project's process is declared against an installed release.
+- `public-interface`: a declared process is a part a project relies on across releases, so it comes under the kit's stated promise for its public parts, which must exist first.
 
 ## Capability: project-processes
 
@@ -54,11 +58,11 @@ none
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
-- date: 2026-12-06
-- session: 01a242a3-a700-74e7-a63f-316b45176722
-- authority: Yes
-- base: 1d5d5fef06a359fe5e1c45c45e141a7e21b24ae1
+- route: intent approved
+- date: 2026-12-09
+- session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+- authority: Yes [to: approve and stop; and record the settings-typo follow-up]
+- base: aab88376a9737be3841d973c5a82c35a0f8d859f
 - summary: A project can define its own governed process on the kit
 - status: wanted
 - note:

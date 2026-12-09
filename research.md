@@ -5075,3 +5075,315 @@ These came back through a summarising fetch, so the quotes are the tool's and no
 
 ## Supersedes
 none
+
+---
+
+entry: 72
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: Which govkit surfaces would an SDK for projects' own agent tools expose, how tied is each to govkit's own plan lifecycle, and what do the project-processes item, the old domain-packs idea and the open follow-ups already say?
+concerns: sdk-sequence
+status: open
+
+## Question
+Which repository surfaces relate to this work? Map govkit into the parts a project building its own agent tool would use: (1) the action framework: cards in the action schema, records and templates, routes, findings, the rendering and checking of cards (govkit/bin/framework.mjs, render.mjs, check-cards.mjs, lib/action.mjs, lib/record-cmd.mjs, govkit/cards/, govkit/records/, govkit/preamble/); (2) session orchestration: start, finish notice, timed check, take-in, close, cost (lib/launch.mjs, lib/hand.mjs, lib/usage.mjs, lib/models.mjs), noting that the approved item general-hand-over (records branch items/general-hand-over.md) adds a plan-free hand-over; (3) settings and extension points a project has today (govkit.yaml, lib/config.mjs: per-action rules and reads); (4) distribution: release, install, update, what is the kit's and what the project's (govkit/docs/install-and-update.md, capabilities/distribution.md). For each: what it does, file and line, and how far it is tied to govkit's own plan/change lifecycle (could a project's own process call it without a govkit plan?). Then summarise what the wanted item project-defined-processes (records branch items/project-defined-processes.md), the capability project-processes (in govkit/design.md; it has no file in capabilities/), the old kit's domain-packs idea (legacy/docs/domain-packs.md; ~/Dev/openspec-governance-kit ideas/domain-packs/idea.md and improvements/archive/2026-11-30-domain-packs/, read only) and the follow-ups named in an-sdk-projects-use-to-build-their-own-a-20261209 (`bin/govkit follow-up show <id>`) already propose, and where they agree or conflict.
+Decision served: which capability or capabilities the SDK needs (a new one, or project-processes given requirements), which items it divides into, and in what order they can be built.
+
+## Where to look
+The repository at main and its records branch; research entries 13 (the domain pack idea), 30, 48 and 71 (cite them; do not redo what they found unless the code has moved). Read only in ~/Dev/openspec-governance-kit.
+
+## Budget and stop
+Up to about 60 minutes. Stop when each of the four parts has its surfaces with file and line and a verdict on how tied it is to the plan lifecycle, and the earlier proposals are summarised with their agreements and conflicts.
+
+## Handed to
+A research worker (govkit hand --unit research): the answer needs far more files read than this session's limit of three.
+
+---
+
+entry: 73
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: Which hosted projects would build agent tools on the kit, and what would each need from an SDK beyond the general hand-over?
+concerns: sdk-sequence
+status: open
+
+## Question
+Which projects on this host would build their own agent tools or governed processes on govkit, and what would each need? Read only, write nothing in any project. Start with dagster-etl: its etl-change toolkit (src/dagster_etl/change/, capabilities/etl-change-batches.md and its other capabilities, its records branch research entry 4): what it does beyond starting workers (batches, work cards, its own records and approvals, owner stops, checks), and which of those it would rather take from the kit than keep itself. Then the other projects that have govkit installed or used the old kit (list them from ~/Dev and Paseo's projects; research entry 13 named five): does any have an agent tool or process of its own, or a stated wish for one? For each need: whether it belongs to the action framework, to session orchestration, to distribution (versions, updates) or to something else.
+Decision served: which items the SDK sequence holds, which come first because a project is waiting on them, and which are speculative.
+
+## Where to look
+The hosted projects' repositories and records branches, read only; research entry 13 and this repository's legacy/docs/domain-packs.md for the old overlay that dagster-etl used. No outside reading.
+
+## Budget and stop
+Up to about 40 minutes. Stop when each project has a line (needs, or none found) and dagster-etl's needs are each placed in one part with a note on whether it waits on them now.
+
+## Handed to
+A research worker (govkit hand --unit research): the answer needs far more files read than this session's limit of three.
+
+---
+
+entry: 74
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: How do established agent SDKs and workflow frameworks divide a public interface for orchestration and for declared workflows, how do they keep it stable across releases, and in what order did they build it?
+concerns: sdk-sequence
+status: open
+
+## Question
+A short look at established practice: how do agent SDKs and workflow frameworks (for example the Claude Agent SDK, the OpenAI Agents SDK, LangGraph, Temporal, GitHub Actions' reusable workflows and composite actions) divide what is public: running and orchestrating workers, declaring a workflow or process of steps with checkpoints and human approval, and storing state or records? How do they keep the public part stable across releases (semantic versions, a stability policy, deprecation notices, a contract test), and is there evidence of the order they grew in (orchestration first, or declared workflows first)? Name three or four patterns with locators and dates, and one or two warnings (what such SDKs regretted making public).
+Decision served: how the SDK's capability states its stability promise, how the items are cut, and their order.
+
+## Where to look
+Outside: current primary documentation and changelogs, each with its locator and date (openness high, risk middle: a short look at established practice). Inside: research entry 71's outside patterns (cite, do not redo).
+
+## Budget and stop
+Up to about 30 minutes. Stop when three or four patterns and their stability policies are named and the order question has an answer or is marked unknown.
+
+## Handed to
+A research worker (govkit hand --unit research): the answer needs far more files read than this session's limit of three.
+
+---
+
+entry: 75
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a25855-c6bf-76e1-abb1-6e7f576a1265
+authority: none needed
+base: aab88376a
+summary: The SDK has two halves with opposite ties to the plan lifecycle: the card format, checker and renderer take a folder and are loose, but running an action, its ledgers and its action list are plan-bound; the launcher and cost functions are caller-shaped while hand.mjs is plan-bound; project settings only add text to five fixed cards; install and update are almost plan-free but ship no docs, tests or release notes. Only dagster-etl is waiting (its etl-change launch waits on the general hand-over); other projects show no agent tool of their own. Outside SDKs keep one stable public layer, mark beta and internal parts, and grew lower layers first.
+concerns: sdk-sequence
+answers: 1, 2, 3
+outcome: answered
+
+## Answer
+
+Observed = read at main (aab88376a; `git log` shows no commit since the base of research entry 71, so its line numbers hold; I re-checked the ones cited below). Inferred = marked "(inferred)". The change `general-hand-over` has a worktree (`.govkit/worktrees/general-hand-over`) at the same commit and no plan file yet, so nothing of it is built.
+
+### Question 1: the four parts, with file and line and how far each is tied to a plan
+
+Tie words: **loose** = a caller outside any plan could call it as it is; **partly** = reusable with a new entry point; **tied** = needs a plan, its branch, its ledger or its five actions.
+
+**Part 1. The action framework (cards, records, routes, findings, checking, rendering).**
+
+| Surface | Where | What it does | Tie |
+|---|---|---|---|
+| Card format and parser | `govkit/bin/lib/framework.mjs:123` `parse`, `:223` `serialize`; fields `:50`, step types `:52`, route kinds `:83`, `newAction` `:106` | One document model: actions with steps (observe, judge, act, delegate, review), records, routes. | loose: it names no plan; it reads text. |
+| Assemble and load | `framework.mjs:467` `assemble(root)`, `:473` `load(root)` | Builds one document from `<root>/preamble`, `cards`, `rules`, `records/README.md` and `config/model-roles.yaml`. | loose in the root (any folder with that shape loads); fixed in the folder names. |
+| Schema checks | `framework.mjs:289` `check(doc)`; `govkit/bin/check-cards.mjs:6` takes a root as its first argument | Step labels, route targets, record references, template instructions (`check-cards.mjs:12-27`). | loose. One kit rule is built in: every action's blocked and findings route goes to an action called `planning` (`framework.mjs:99-100` `BLOCKED_TARGET`, `FINDINGS_TARGET`; the default routes are the preamble files `govkit/preamble/blocked-route.md`, `findings-route.md`). A project process would need its own target or the kit's `planning`. |
+| Rendering a card | `govkit/bin/render.mjs:10-19` (`--static`, `--whole`, `--stage`, `--standards`); `govkit/bin/lib/render.mjs:74` `renderCard(doc, actionId, kitRoot, options)`, `:116` `wholeCard`, `:15` `templateOf`, `:35` `renderStatic` | Prints a card as an agent sees it. | loose: the kit root is an argument. `renderStatic` writes the always-on rules into the `AGENTS.md` block. |
+| Records and templates | `govkit/records/*.md` (9 templates, `README.md` table of record, kind, branch); `govkit/bin/lib/records.mjs:47` `parseLedger`, `:65` `entryDef(kitRoot, record, kind)`, `:157` `newEntry`, `:177` `validateEntry(kitRoot, entry)`; `govkit/bin/record.mjs:10-30` (`check <file>`) | Reads and checks one entry against its template. | partly: the functions take a kit root, but the header keys come from the kit's own `records/header.md` at load (`records.mjs:94-95` `OWN_KIT`, `HEADER_KEYS`) and `record.mjs` always checks against the kit's own folder. |
+| Record commands | `govkit/bin/lib/record-cmd.mjs:29-34` (`LEDGER`: kinds map to `plan-ledger`, `governance-ledger`, `research`), `:190` `recordNewRun`, `:559` `recordSubmitRun`, `:601` `gate` | Creates drafts, shows what is missing, refuses an incomplete record (`:615` `gateRefusal`). | tied: the kinds are fixed, and every draft lives under a plan or the intent of one (`record-cmd.mjs:47` `where`). |
+| Running an action | `govkit/bin/lib/action.mjs:383` `startRun`, `:786` `routeRun`, `:210` `nextOf`; `:192` `checkAction`; `govkit/bin/lib/paths.mjs:9` `ACTIONS` (five names) | Starts a card on a plan, validates and commits its records, takes the route, opens the next card. | tied: `start` refuses any action not in `ACTIONS` (`action.mjs:196`, "cannot be started by this command"); the target is a plan name; the commit carries `Govkit-Target` trailers; ledgers live at `plans/<name>/ledger.md` on `change/<name>` (`paths.mjs:25-27`); owner approvals are checked against the plan's ratings. |
+| Findings, follow-ups, the third-round stop | `govkit/bin/lib/finding.mjs`, `follow-up.mjs`; rules in `govkit/rules/` | One line per finding, settled once. | tied to a plan's ledger (follow-ups are not: they sit on the records branch). |
+| Tests that pin it | `tests/govkit/framework.test.mjs`, `render.test.mjs`, `records.test.mjs`, `record.test.mjs` | | `exists`, not shipped (see part 4). |
+
+Verdict part 1 (inferred from the code): the **format, checker and renderer are separable now**, because they take a root folder; the **runtime** (start, record, route, commit, ledger) is wholly plan-bound and has five fixed action names. A project's own process cannot call it without a govkit plan. Making it run a project's own cards needs: an action list that is read from the loaded document and not from `paths.mjs:9`; a target that is not a plan (its own ledger place, not `plans/<name>`); record kinds from templates the project supplies; and a choice about the `planning` target of blocked and findings.
+
+**Part 2. Session orchestration.**
+
+| Step | Where | Tie |
+|---|---|---|
+| Role, model, effort | `govkit/bin/lib/launch.mjs:18` `resolveRole`; `govkit/bin/lib/models.mjs:164` `resolveModels`, `:26` `LEVELS` (kit, host, project, change, hand-over), `:28` `UNIT_WORKFLOW` | partly: keyed by a workflow name and the plan's ratings; a model and effort given straight by the caller already win (`hand --model/--thinking`). |
+| Start | `launch.mjs:139` `startWorker` (workspace, cwd, title, provider, model, thinking, labels, prompt, logFile, child, notify); `:86` `ensureWorkspace`; `:36` `launcherFor` (Paseo or `pi -p`) | loose: caller-shaped arguments, no plan. |
+| The host contract | `launch.mjs:294` `OPERATIONS` (start, startNotify, state, lastWords, usage, name, workspace, close, stop, wakeup, ownSession), `:301` `operationsOf`; `tests/govkit/launch-contract.test.mjs` pins it | loose; this is the nearest thing to a documented host interface, and it is documented in `govkit/docs/hand-over.md`, which a release does not hold. |
+| Finish notice | `launch.mjs:448` `serviceAddress`, `:461` `createAgentRequest`, `:468` `createWithNotice`; caller found by `:313` `ownSession` | loose. Rests on Paseo's local service (research entries 40, 42; follow-up `ask-paseo-s-makers-for-a-finish-notice-o-20261208` asks Paseo for a command-line form). |
+| Timed check | `launch.mjs:374` `wakeTimes`, `:398` `setWakeup`, `:413` `moveWakeup`, `:431` `removeWakeup`; `hand.mjs:780` `rewake`, `:808` `handCheck`, `:820` `checkOne` | machinery loose; the wake prompt and `checkOne` are tied (they tell the session to run `govkit next <plan>`). |
+| Take in the result | `hand.mjs:574` `handWait`, `:601` `afterTakeIn`, `:614` `takeIn`, `:509` `resultProblem`, `:39` `normalResult` | tied: it needs the plan's started action, a draft path and a record template. |
+| Hand-over proper | `hand.mjs:28` `UNITS` (five fixed units), `:317-318` `hand`/`handRun`, preconditions `:331-362` (`no-launcher`, `not-started`, `worker-out`, `wrong-unit`); `hand.mjs:107` `locateHand`; `:741` `handStop`, `:762` `handAgain` | tied; `stop` and `again` already work by hand id. |
+| Close | `launch.mjs:343` `closeSession`, `:354` `stopSession`; `hand.mjs:694` `endHands` | `closeSession` loose; `endHands` ends a plan's hands. |
+| Cost | `govkit/bin/lib/usage.mjs:20` `usageLine`, `:21` `parseUsage`, `:27` `costOf`, `:61` `costLine`, `:76` `resultLine`; `launch.mjs:247` `usageOf`, `:260` `workerTimes`; `govkit/config/prices.yaml`; trailers `action.mjs:691` `usageTrailers`; block `complete.mjs:40`, `:46` | functions loose (they work on any session id); the recording (trailers per `Govkit-Target`) and the sum in a plan's `## Cost` are tied. |
+| Session memory | `govkit/bin/lib/session.mjs:11-30` (`.govkit/sessions/<session>.json`) | loose; remembers what a session was shown. |
+| The command line | `govkit/bin/govkit.mjs:14-47` usage; `--json` exists only for `measure` (`govkit.mjs:18`, `:100`) | The commands are the only entry. No library entry, and no machine-readable output for `hand` today (inferred: a Python caller such as dagster-etl needs one). |
+
+The approved item `general-hand-over` (records branch `items/general-hand-over.md`, entry 1, status wanted) adds a plan-free command for exactly the loose rows above (start, notice, timed check, result file, cost line, close) and states "The hand-over is a documented interface ... a project's code can rely on it from one release to the next, and a change to it is announced in the release." Nothing in the repository today carries either half of that sentence: see part 4. Verdict part 2 (inferred, agrees with entry 71): the launcher, usage and wake-up functions are one reusable seam; `hand.mjs` is not; a plan-free command goes in a new file beside it.
+
+**Part 3. Settings and extension points a project has today.**
+
+- `govkit.yaml`, read at a git ref and never from the working tree: `govkit/bin/lib/config.mjs:12` `TOP` = publication, check, review, actions, models, profiles, intake, planning (entry 13 listed only four of these; the code has moved since); `parseConfig` `:20`, `readConfig` `:112`. Unknown keys are refused (`:27`).
+- Extension of a card: `actions.<action>.rules` (one-line strings) and `actions.<action>.read` (paths) only (`config.mjs:12` `ACTION_KEYS`; `:101-108`). They are printed as "## Project rules for this action" by `govkit/bin/lib/inputs.mjs:296` `rulesBlock`, called at `inputs.mjs:428` and `:462`. They add text to a card; they cannot add a step, a route, a record or an action. The action name is not checked against the kit's actions (inferred from `config.mjs:101-108`: any mapping key is accepted).
+- Model choice: `models` per role and `profiles` per kit profile (`config.mjs:45-67`), but a project "changes a profile, it does not add one" (`config.mjs:61`); it cannot add a role or a workflow.
+- `check` (the command run before a merge), `review`, `intake`, `planning.read_limit`: `config.mjs:70-100`.
+- Not extension points: the standards (`govkit/standards/`, read from the kit's folder), record templates, rules, and preamble: all kit files, which `update` refuses to overwrite once edited (`install.mjs`, see part 4).
+- Tie: loose (settings are read by ref, no plan needed), but they extend only the five plan-bound cards.
+
+**Part 4. Distribution.**
+
+- Release: `govkit/bin/lib/release.mjs:24` `release` (runs the project's check, tags `govkit-vX.Y.Z`, pushes the tag to `origin`; refuses a commit that already holds a tag), `:17` `nextTag`. The file list is `govkit/install-manifest.txt`: `bin cards records rules standards preamble config design.md install-manifest.txt` (no `docs`, no tests, no audit).
+- Install: `govkit/bin/lib/install.mjs:159` `install`, `:86` `readRelease`, `:109` `fetchRelease`, record `govkit/install.json` (`:24` `RECORD`) with the version, source, commit and a sha256 per file and for the launcher; `AGENTS.md` block between markers (`:26-27`, `:72` `withBlock`); launcher `bin/govkit` (`:30` `LAUNCHER_TEXT`).
+- Update: `install.mjs:253` `update` (unpacks the release into a temporary folder and runs that release's own `update --apply`), `:267` `applyUpdate`, `:214` `openChanges`, `:228` `bringAlong` (merges the default branch into each open change's branch); `:346` `versionOf`; the sweep `govkit/bin/lib/sweep.mjs:27`.
+- Kit's and project's: `govkit/docs/install-and-update.md` ("Which files are the kit's and which are the project's"); `capabilities/distribution.md` R1-R6.
+- Tie: **mostly loose**. A project's own process would not touch release or install. The only plan notion is `bringAlong`, which looks at `change/` branches. What does not exist for an SDK: (a) **no documentation ships** (`govkit/docs/` is outside the manifest), so the documented interface that `general-hand-over` promises has no place in a release; (b) **no tests ship**, so a project cannot run the contract test; (c) **no release notes or compatibility record**: `release.mjs` writes a tag and prints; neither `release.mjs` nor `install.mjs` mentions notes, a changelog or a compatibility check (grep found none); (d) **no seam for a project's own files inside the kit's folders**: an edited kit file makes `update` refuse (`capabilities/distribution.md` R3, "A kit file was edited in the project"), so a project's process cards, templates and rules must live outside `govkit/`, and the manifest and the update have no named project-owned folder for them; (e) the item `project-defined-processes` wants "an update says whether a project's process still fits": nothing here does that.
+
+### The earlier proposals and how they agree and conflict
+
+**1. Wanted item `project-defined-processes`** (records branch `items/project-defined-processes.md`, entry 1, 2026-12-06, status wanted; capability `project-processes`, which has a purpose on the records branch, `capabilities/project-processes/purpose.md`, and no file in `capabilities/`; named in `govkit/design.md:107`). Observed content: a project declares a process (steps, what each must record, where it stops for the owner); the kit runs it "with the same guarantees as its own actions"; a project adds and never changes the kit's own parts; an update says whether the process still fits. Four scenarios: process is run (the kit gives each step, creates the records and refuses to go on while one is incomplete), the owner's stops, the kit's own parts untouched, the kit is updated. Not included: moving dagster-etl, and the design ("decided when this item is planned"). Depends on `release-install-update`. Scope: the action-framework half only; it says nothing of session orchestration, cost, hand-overs or an interface promise.
+
+**2. The old kit's domain packs** (`legacy/docs/domain-packs.md`, recorded 2026-10-27 as "not accepted design"; `~/Dev/openspec-governance-kit/ideas/domain-packs/idea.md`, intent approved 2026-11-30, route "left for now"; `improvements/archive/2026-11-30-domain-packs/disposition.md` (Adopted, destination the cutover change) and `improvement.md`). Observed content: a **core** (action schema, pathway, ledgers, generic rules) and **packs**; a pack "adds and binds, never edits"; a pack contract written first, as one governed change; a checker that a pack redeclares no core id; authority by surface (several stakeholders each owning part of a record); the pack pins a core version; a pilot pack for dagster-etl "applying that to an ETL domain" and "its own cards, tooling, and session and routing rules"; open questions on standards as specs, authority granularity, one repository or two. Interim overlay (entry 13): a `.osgk/pack.yaml` bindings table, five rules including "only stable surfaces" and "pinned kit version", never built.
+
+**3. The follow-up `an-sdk-projects-use-to-build-their-own-a-20261209`** (follow-up, status open, for: new capability; owner's words quoted in it: "keep this item small but build it as the SDK's first piece, and record the SDK as a follow-up of its own"). It proposes one capability, scoped after `general-hand-over` sets the first interface, covering: which parts are public, how they are versioned across releases, how a project declares a process (`project-defined-processes`), and which host adapters it offers. Its named neighbours:
+- `several-research-workers-can-be-out-for-20261208` (open, for sessions): several workers out for one plan; today refused at `hand.mjs:335-362` (`worker-out`). A plan-free hand-over would sit beside this limit.
+- `for-simple-work-main-session-executor-me-20261208` (open, for new capability): the main session starts the executor as a sub-agent without opening a workspace. Session shape, not the framework.
+- `ask-paseo-s-makers-for-a-finish-notice-o-20261208` (open, for sessions): the notice depends on Paseo's local service, "open only while no daemon password is set"; a risk to the public hand-over.
+- `hand-over-and-cost-recording-work-only-u-20261204` (open, for new capability): launch and cost only under Paseo or pi; the host adapter question.
+- `an-escalation-ladder-and-an-inbox-where-20261207` (open, for execution): where a blocked worker turns and one place the owner sees what waits; an owner-stop feature that a project process would also want.
+- `the-scratch-trial-becomes-a-tool-one-com-20261207` (open, for new capability): "the method ships with the kit so a hosted project can try its own rules"; a testing aid for a project's process.
+- `a-code-design-standard-ownership-of-stat-20261207` (open, for new capability): "replaceable interfaces" in a code standard, so a public-interface standard has a possible home there.
+
+**Where they agree.** (a) The action framework is the part a project wants to reuse and it must "add and bind, never edit" (the item's scenario "The kit's own parts" and the pack rule). (b) A project process needs its own records and owner stops under the same completeness guarantee (item scenarios; pack "ledgers and header transfer unchanged"). (c) Versioning matters: the pack "pins a core version", the item has "an update says whether a project's process still fits", the SDK follow-up has "versioned across releases", `general-hand-over` has "a change is announced in the release". (d) dagster-etl is the first user in every one of them. (e) What does not transfer is the verification part and the worker profiles; govkit's profiles are fixed to six names (`config.mjs:61`), consistent with the pack idea that profiles are a pack's own.
+
+**Where they conflict or differ.**
+1. **Scope:** the item and the packs cover the framework half only; the SDK follow-up adds session orchestration and a stability promise, and `general-hand-over` already builds the orchestration half first. The item `project-defined-processes` does not mention hand-overs at all, so the capability `project-processes` (purpose: "a project adds its own repeatable, governed process") does not cover orchestration; either the SDK is a new capability or `project-processes` is widened (the owner decides; see "What this changes").
+2. **Order:** the packs idea built the contract first ("design the pack contract in the core ... before the first pack is started") and left the pilot for later; `general-hand-over` builds the orchestration interface first and the process declaration after. These do not collide, but the pack idea assumed a contract is written before use, whereas the first public interface is now written by building one use.
+3. **Authority by surface** (several owners of parts of a record) is in the pack idea only; neither the item nor the follow-up has it; govkit's rules assume one owner (rule 1 of the always-on rules). Unresolved and not needed by dagster-etl (inferred).
+4. **Where the process lives:** the pack idea put a pack as a hosted project outside the kit; the item says "the kit runs that process" and "the design is decided when this item is planned"; the SDK follow-up speaks of "how a project declares a process". They do not agree on whether a process is a folder of cards in the project (part 4(d) above shows `update` refuses edits inside `govkit/`, so it cannot be inside the kit's folders) or something the kit's commands load by name.
+5. **Domain scope:** the packs idea targeted non-software domains (a donor report) with authority by surface; the item's example is a data change with fixed steps, and nothing in the hosted projects asks for a non-software domain today (question 2).
+6. **Authority of the old idea:** it was "left for now" at its intent and never adopted in govkit (research entry 13: nothing about packs on this repository's records branch). The item is the only approved want here.
+
+Confidence: high on the code lines (re-read at the same commit as entry 71; the line numbers I cite from `config.mjs`, `framework.mjs`, `paths.mjs`, `action.mjs`, `install.mjs`, `release.mjs` were read in this session). Medium on the plan-bound verdict for the command `start` (read at `action.mjs:192-202` and the `ACTIONS` uses, not traced through all 1510 lines).
+
+### Question 2: which projects would build agent tools on the kit, and what each needs
+
+Projects with govkit installed (all `govkit-v0.1.8`, from `govkit/install.json`): `dagster-etl`, `adr-delivery`, `adr-production`, `arbor-docs-library`, `paseo-remote-exec`, `test-offload` (six; entry 13 named five on the old kit, and `arbor-docs-library` is new). Others under `~/Dev`: `openspec-governance-kit` (old kit source), `osgk-minimal` (this repository), `alpha-notes`, `discretionary-funds`, `lanyard`, `vps-infra`, `reporting-standards` (Paseo lists it; no git) have no govkit. I read each project's records branch (items and follow-ups, searched for govkit, hand-over, worker, launch, workflow, SDK, escalation) and top folder; nothing was written in any project.
+
+| Project | Own agent tool or process? | Stated wish for one | Needs from an SDK |
+|---|---|---|---|
+| `dagster-etl` | Yes: `etl-change`, 14 commands, `src/dagster_etl/change/` (about 14,750 lines, 50 modules) | Yes: kit follow-up `a-general-hand-over-a-project-s-own-tool-20261208`; its plan `repair-checks-after-move` (plans/repair-checks-after-move/plan.md:70) says "Moving `etl-change` off the old kit: it waits for a general hand-over in govkit"; its own follow-up `first-govkit-change-after-the-move-move-20261208` (owner: "yes") names the launch and worktree start | see below |
+| `adr-delivery` | No tool found; staff-facing release app and flow. One records item set: follow-ups about report wording and test recipients (not about agents) | none found | none found |
+| `adr-production` | No; recipient-list and package QA code | none found | none found |
+| `paseo-remote-exec` | It is itself an agent tool (MCP server, Windows plugin, Pi approval extension), but not a governed process on the kit | Follow-up `make-change-approval-recognise-a-govkit-20261207` (owner: "Yes to all"): its Pi extension grants "allow for this change" only for `openspec/changes/<name>/`; govkit keeps plans at `plans/<name>/` | A stable, documented place and name for "an active change" (the plan layout, `paths.mjs:25-27`) that a host extension can read. Belongs to the framework's public layout and to distribution (a promise about paths), not to orchestration. Not blocking anything it does today. |
+| `test-offload` | It is a tool (`remote-test`), used by agents, not built on the kit | none found (follow-ups are about the old kit wording and speed) | none found |
+| `arbor-docs-library` | Wanted pipelines run by agents and models: items `ocr-ladder-escalation` (cheap OCR escalating to stronger rungs on thresholds set from checked pages), `classify-documents-and-key-facts`, `library-search-and-agent-access` (read-only agent access to captured text) | No wish to build on the kit; the escalation is a processing ladder inside the project's own code | none found; speculative: if the owner later wants its capture runs governed with owner stops, a project process would apply (inferred) |
+| `test`-only or no kit (`alpha-notes`, `discretionary-funds`, `lanyard`, `vps-infra`, `reporting-standards`) | none governed; `vps-infra` is the sign-in gateway for services | none | none found |
+
+**dagster-etl's `etl-change`, beyond starting workers** (read at master 40ccdcbae; its records research entries 3 and 4, both withdrawn on 2026-12-08, and entry 71 here):
+- Code: `src/dagster_etl/change/` (`batch.py`, `card.py`, `job.py`, `launch.py`, `launches.py`, `ledger.py`, `plan.py`, `prepare.py`, `verify.py`, `report.py`, `sessions.py`, `workers.py`, `git.py` and others); skill `.agents/skills/change-etl/SKILL.md` (14 commands: start, prepare, verify, graph, next, status, log, launch, sessions, report, capture, reads, compare, prune).
+- Its requirements (capabilities `etl-change-batches` R1-R27, `etl-change-inputs` R1-R17, `etl-change-proof` R1-R19, `etl-change-rules` R1-R25; 1,503 lines). What each part does and where it would sit:
+
+| etl-change need | Where in etl-change | Part of the SDK | Does dagster-etl wait on it now? |
+|---|---|---|---|
+| Start a worker or reviewer on a card in a folder, model and effort, with a session id back | `launch.py:100-127`, R11 (`etl-change-batches.md:143`) | session orchestration (the general hand-over) | **Yes.** The old helper is gone; `launch` fails hard (entry 4 of its research). |
+| Be told when it ends, and a timed check | R20 (return to the planner), the card's return step (`card.py` `return_block`) | session orchestration (notice, timed check) | **Yes**, with the start. |
+| Result file and a cost line | the batch note and `report.md` | session orchestration (result file, `usage.mjs`) | **Yes**; cost line is new for it. |
+| Close the worker's session by id | R12, R13, `sessions.py`, `workers.py` | session orchestration (close) | **Yes** (today `workers.py` calls `paseo` itself, which works). |
+| A worktree on `project/<name>` | `git.py` `PaseoProvider` (calls the removed `paseo-workspace.mjs`), `GitProvider` | not in the first hand-over (item `general-hand-over` "Not included"); host adapter or its own code | Only the Paseo workspace step is lost; `GitProvider` still works (entry 71). Does not block. |
+| Planner mark and the launch-approval setting | R25, `launch.py:77` | none; the kit has no counterpart and says none is needed | No. |
+| Batches, jobs, checklist, `next`, `status`, dependency graph | R1-R7, R14 | the framework only if the owner wants it re-expressed as a project process (inferred); today it is the project's own code | No. Not asked for. |
+| Work cards, project lessons into every card | R15, R16, `card.py` | the framework (a card is a step list; govkit cards are the same idea) | No; it keeps its own cards. |
+| Its own records: `launches/<time>.json`, ledger lines, `report.md`, `project.yaml` | R9, R10, R18, R22 | the framework (records and completeness), if a project process is built | No. |
+| Owner approvals and stops: plan approved once; "contact the owner only where needed"; owner words quoted at launch | R9 (`etl-change-rules.md:121`), R11 scenarios (`:149-160`) | the framework (owner stops with the owner's words recorded) | No. |
+| Proof, frozen inputs, comparator, checks | `etl-change-proof`, `etl-change-inputs` | none: domain code | No. |
+
+So dagster-etl would take from the kit, in order: the hand-over (the whole of its present block), then, only if the owner chooses, the process framework for its batch cards, records and owner stops. It keeps its batches and proofs. Entry 13 had listed what a framework would have to offer for it to express etl-change as a process (job and batch below a task, machine proofs frozen before work, project-specific actions with their own refusals, project record layouts, a project check that varies per task); I did not re-derive it. I found no statement from dagster-etl or the owner that it wants to move the batch process itself onto the kit: its plan says only that "moving etl-change off the old kit" waits for the hand-over, and the item `project-defined-processes` says "Moving dagster-etl's ETL change onto it: that is dagster-etl's own work."
+
+Limits: dagster-etl's records branch last changed at 02:09 UTC today (a follow-up); I did not read its 68 follow-ups beyond a keyword filter. The projects' working trees were not searched beyond top folders and AGENTS.md headers; no tool of `adr-*` could be hidden in `src/` or `scripts/` that I did not open.
+
+### Question 3: how established agent SDKs divide and stabilise their public interface, and in what order they grew
+
+Every source below was fetched or searched on 2026-12-09; most pages show no calendar date, which I state each time. Entry 71's outside patterns (Paseo CLI, Claude Code sub-agents, GitHub reusable workflows' named inputs and outputs) are cited, not redone.
+
+**Four patterns**
+
+1. **One stable layer, with named tiers for the rest** (LangChain/LangGraph, versioning page https://docs.langchain.com/oss/python/versioning, no date shown). "Our OSS version numbers follow the format: MAJOR.MINOR.PATCH, as defined by Semantic Versioning." "We maintain backward compatibility for stable features and only introduce breaking changes in major releases." Tiers: stable (no prefix), `beta` ("safe for production use but may require small adjustments"), `alpha` ("experimental and subject to significant changes"), internal (leading `_`, "may change"); deprecated APIs "will be removed in future major releases" with the removal version given "when possible"; previous major version gets security and critical fixes "for 12 months after the next major release". Release announcement: "LangChain and LangGraph Agent Frameworks Reach v1.0 Milestones", https://www.langchain.com/blog/langchain-langgraph-1dot0 (alpha announced 2025-09-02, release posts of 2025-10-22 via search results; the page itself shows no date): "no breaking changes until 2.0".
+2. **A pre-1.0 version rule with a beta carve-out** (OpenAI Agents SDK, changelog https://openai.github.io/openai-agents-python/release/, no date shown, latest listed version 0.22.0). "The project follows a slightly modified version of semantic versioning using the form 0.Y.Z." Minor versions are for "breaking changes to any public interfaces that are not marked as beta"; patch versions cover bug fixes, features, "Changes to private interfaces" and "Updates to beta features". "If you don't want breaking changes, we recommend pinning to 0.0.x versions." No deprecation period is stated.
+3. **A stability level per feature, not per package** (Temporal, https://docs.temporal.io/evaluate/product-release-stages, last-updated 2026-10-15). Pre-release: "Experimental; API is subject to change"; Public Preview: "API breaking changes are kept to a minimum"; General Availability: "API is stable"; "There may be exceptions for different features ... Any variation will be documented." Temporal also keeps a second contract that is not an API: workflow code must be deterministic on replay, and a change that breaks replay needs a versioning method (https://docs.temporal.io/develop/typescript/workflows/versioning, no date): "If you make a change to your Workflow code that would cause non-deterministic behavior on Replay, you'll need to use one of our Versioning methods". Server releases follow Semantic Versioning, and "All SDK versions support all server versions" (https://docs.temporal.io/temporal-service/temporal-server, no date). Relevance (inferred): a declared process of steps with stored records is a compatibility surface by itself, apart from the code.
+4. **Declared composition with a pin and a ceiling** (GitHub Actions reusable workflows, https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows, no date). Named `inputs`, `secrets` and `outputs`; "Using the commit SHA is the safest option for stability and security"; a reference may be a SHA, a release tag or a branch; "a maximum of ten levels of workflows"; "permissions can only be maintained or reduced—not elevated—throughout the chain". Matches the item's "adds to the kit and never changes the kit's own parts". Reusable workflows reached general availability on 2021-11-24 (GitHub changelog https://github.blog/changelog/month/11-2021/; GitHub blog post dated 2021-11-29).
+
+(The Claude Agent SDK overview, https://code.claude.com/docs/en/agent-sdk/overview, no date, divides what it offers into built-in tools, subagents, hooks, MCP, permissions and sessions, links plugins ("Package skills, agents, hooks, and MCP servers"), and states no stability policy; its migration guide, https://code.claude.com/docs/en/agent-sdk/migration-guide, no date, says "v0.1.0 introduces breaking changes", and the settings default was "briefly changed in v0.1.0 to load no filesystem settings and then reverted".)
+
+**Order of growth.** Evidence found, all about lower layers before declared ones:
+- LangGraph: announced 2024-01-17 as "module built on top of LangChain to better enable creation of cyclical graphs, often needed for agent runtimes" (https://www.langchain.com/blog/langgraph, via search result), i.e. the run loop; the declared high-level agent (`create_agent` on the LangGraph runtime) came with LangChain 1.0, 2025-10-22, with the earlier `create_react_agent` prebuilt deprecated.
+- OpenAI: Assistants API (hosted state) first; on 2025-03-11 the Responses API and the Agents SDK ("the Agents SDK is having multiple of those atomic units work together"); the Assistants API "was officially sunset on August 26, 2026" (https://openai.com/index/new-tools-for-building-agents/, 2025-03-11; https://platform.openai.com/docs/assistants/migration, no date).
+- Claude: Claude Code SDK renamed to Claude Agent SDK, article dated 2025-09-29 (https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk), with subagents and hooks added to the SDK later.
+- GitHub Actions: actions and steps (and YAML composite actions) came before reusable workflows (beta in 2021, general availability 2021-11-24).
+- Temporal: **unknown**; I did not find a source on whether activities or workflows came first. I make no claim.
+So the pattern in what I found (inferred): the run loop or single unit is built and exposed first, declared composition of units later, and the stability promise (version 1.0) came after the lower layer had been used. Nothing found shows a declared-workflow-first SDK.
+
+**Two warnings**
+1. **A broad surface regretted.** LangChain 1.0: "LangChain's abstractions were sometimes too heavy, the package surface area had grown unwieldy"; it "reduces package scope to essential abstractions. Legacy functionality moves to langchain-classic" (https://www.langchain.com/blog/langchain-langgraph-1dot0, no date shown on the page). The cost of a wide public surface is a legacy package to keep alive.
+2. **A public mechanism regretted and hard to remove.** GitHub deprecated the `save-state` and `set-output` workflow commands for an injection risk ("To avoid untrusted logged data to use save-state and set-output ... we have introduced a new set of environment files"); the removal planned for 2023-05-31 was postponed twice: "Given the number of impacted customers we are postponing the removal" and, on 2023-07-24, "Our telemetry shows significant usage of these commands so we have decided to postpone the removal" (https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/). Also a hosted-state API replaced by a different one: the OpenAI Assistants API (threads and runs) sunset 2026-08-26, mapping threads to conversations and runs to responses, and a Ruby binding removed in SDK 1.0. Lesson (inferred): what is public is used, and a public command or file whose meaning outlives its design is expensive to retire.
+
+Not answered by the pages: how long a deprecated item stays (OpenAI and Claude pages state no period; LangChain says "12 months" of support for the prior major version; Temporal states none), and whether any of them runs a contract test on its public interface (none of the fetched pages says so). I did not find evidence of a contract test in these sources; govkit already has one for the host operations (`tests/govkit/launch-contract.test.mjs`).
+
+Confidence: pattern and quote facts high for the cited pages as returned by the fetch tool; medium on the order of growth because it rests on announcements, not on commit histories; the fetch tool summarised the pages, so quotes are the tool's extraction, not a reading by me of the whole page text.
+
+## Repository surfaces
+- `govkit/bin/lib/framework.mjs` (474 lines; `parse` :123, `check` :289, `BLOCKED_TARGET` :99, `assemble` :467, `load` :473): card model and checker; loose, takes a root; `exists`.
+- `govkit/bin/check-cards.mjs`, `govkit/bin/render.mjs`, `govkit/bin/lib/render.mjs` (:15, :35, :74, :116): checking and rendering a card; loose; `exists`.
+- `govkit/cards/` (6 cards), `govkit/records/` (9 templates and `README.md`), `govkit/preamble/` (2), `govkit/rules/`, `govkit/standards/`: the format a project would imitate; `exists`.
+- `govkit/bin/lib/records.mjs` (:47, :65, :94-95, :157, :177), `govkit/bin/record.mjs`: record reading and validating; partly loose (own kit's header keys); `exists`.
+- `govkit/bin/lib/record-cmd.mjs` (:29-34, :190, :559, :601), `govkit/bin/lib/action.mjs` (:192-202, :210, :383, :786), `govkit/bin/lib/paths.mjs` (:9, :25-27): running an action; plan-bound; `exists`. A runner for a project's own process is `missing`.
+- `govkit/bin/lib/launch.mjs` (:18, :36, :86, :139, :247, :260, :294, :301, :313, :343, :354, :374-431, :448-468): the launcher seam; loose; `exists`.
+- `govkit/bin/lib/hand.mjs` (:28, :107, :317-362, :509, :574-662, :694, :741, :762, :780-889): plan-bound hand-over; `exists`. A plan-free hand-over: `missing` (item `general-hand-over`).
+- `govkit/bin/lib/usage.mjs` (:20-82), `govkit/bin/lib/models.mjs` (:26-28, :164), `govkit/config/prices.yaml`: cost and model choice; functions loose, recording plan-bound; `exists`.
+- `govkit/bin/lib/session.mjs`: session memory; `exists`.
+- `govkit/bin/govkit.mjs` (:14-47, :51, :100): command line; only `measure` has `--json`; `exists`. A library entry or a stable machine-readable output: `missing`.
+- `govkit/bin/lib/config.mjs` (:12, :20-112), `govkit/bin/lib/inputs.mjs` (:296, :428, :462), `govkit.yaml`: settings and the per-action rules and reads; `exists`. A way to add an action, step, route or record: `missing`.
+- `govkit/bin/lib/install.mjs`, `release.mjs`, `sweep.mjs`, `govkit/install-manifest.txt`, `govkit/docs/install-and-update.md`, `capabilities/distribution.md` (R1-R6): distribution; `exists`. Shipped documentation, shipped tests, release notes, a compatibility check for a project's own process: `missing`.
+- `govkit/docs/hand-over.md`: the only description of the launcher's operations and the host without Paseo; not in the release; `exists but not used` by a project.
+- `tests/govkit/launch-contract.test.mjs`, `launch.test.mjs`, `framework.test.mjs`, `render.test.mjs`, `records.test.mjs`, `install.test.mjs`, `release.test.mjs`, `sweep.test.mjs`: pins; `exists`, not shipped.
+- `govkit/design.md:107` (project-processes row), records branch `capabilities/project-processes/purpose.md`, `items/project-defined-processes.md`, `items/general-hand-over.md`: the wanted and approved items; `exists`. `capabilities/project-processes.md`: `missing`.
+- `legacy/docs/domain-packs.md`; `~/Dev/openspec-governance-kit/ideas/domain-packs/idea.md`, `improvements/archive/2026-11-30-domain-packs/disposition.md`, `improvement.md` (read only): `exists`, not taken up by govkit.
+- Follow-ups read: the seven named in `an-sdk-projects-use-to-build-their-own-a-20261209` (all `open`); `exists`.
+- Research entries 13 (install and update, old kit, packs, dagster-etl), 30 (launcher seam), 48 (sessions and placement), 71 (plan-free hand-over): cited; entry 13's statements that govkit "has no install or update command yet" and that `config.mjs` reads four settings are out of date; `exists`.
+- `.govkit/worktrees/general-hand-over` and branch `change/general-hand-over`: at the base commit, no plan file; `exists`.
+- Hosted projects, read only: `~/Dev/dagster-etl` (`src/dagster_etl/change/`, `capabilities/etl-change-*.md`, `.agents/skills/change-etl/SKILL.md`, `plans/repair-checks-after-move/plan.md:70`, records branch `research.md` entries 3 and 4 (withdrawn) and follow-ups `first-govkit-change-after-the-move-move-20261208`, `p2-after-a-launch-is-killed-closed-or-di-20261208`, `s3-cut-only-the-launch-and-network-check-20261208`); `~/Dev/arbor-docs-library` (records items `ocr-ladder-escalation`, `classify-documents-and-key-facts`, `library-search-and-agent-access`, `capture-priority-documents`); `~/Dev/paseo-remote-exec` (follow-up `make-change-approval-recognise-a-govkit-20261207`); `~/Dev/adr-delivery`, `adr-production`, `test-offload` (records items and follow-ups, filtered by keyword); `exists`.
+
+## External sources
+- OpenAI Agents SDK changelog, https://openai.github.io/openai-agents-python/release/ (no date; latest 0.22.0): 0.Y.Z rule, beta carve-out, private-interface rule.
+- LangChain versioning, https://docs.langchain.com/oss/python/versioning (no date): semver, tiers, deprecation, 12-month support, pre-1.0 package note.
+- What's new in LangGraph v1, https://docs.langchain.com/oss/python/releases/langgraph-v1 (no date): "stability-focused release for the agent runtime", `create_react_agent` deprecated.
+- LangChain and LangGraph reach v1.0, https://www.langchain.com/blog/langchain-langgraph-1dot0 (the page shows no date; search results give 2025-10-22); "no breaking changes until 2.0"; surface reduced, `langchain-classic`.
+- LangGraph introduction, https://www.langchain.com/blog/langgraph (2024-01-17, from a search result excerpt only).
+- Temporal product release stages, https://docs.temporal.io/evaluate/product-release-stages (last-updated 2026-10-15); Temporal versioning, https://docs.temporal.io/develop/typescript/workflows/versioning; Temporal Server versions, https://docs.temporal.io/temporal-service/temporal-server (both no date; from search excerpts).
+- GitHub Actions reuse workflows, https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows (no date); GitHub changelog Nov 2021, https://github.blog/changelog/month/11-2021/ (2021-11-24 general availability); set-output deprecation, https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/ (2022-10-11, update 2023-07-24).
+- Claude Agent SDK overview and migration guide, https://code.claude.com/docs/en/agent-sdk/overview and .../migration-guide (no date); announcement article https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk (2025-09-29, from a search result).
+- OpenAI, New tools for building agents, https://openai.com/index/new-tools-for-building-agents/ (2025-03-11, search result); Assistants migration, https://platform.openai.com/docs/assistants/migration (no date; sunset 2026-08-26).
+- Entry 71's patterns cited, not redone: Paseo CLI https://paseo.sh/docs/cli, Claude Code sub-agents https://code.claude.com/docs/en/sub-agents, GitHub reusable workflows https://docs.github.com/en/actions/using-workflows/reusing-workflows.
+- Options found for the SDK's shape (no source decides this): see "What this changes".
+
+## What this changes
+These are what the answers rule in or out; the owner and the planner decide.
+
+- **One capability or two (inferred).** `project-processes` as worded covers the framework half only. The orchestration half (hand-over, notice, timed check, cost, close) and the stability promise do not fit its purpose ("how a project adds its own repeatable, governed process"). The records support: either a new capability for the SDK (the interface, its versioning and host adapters, with `project-processes` kept for the framework half and its requirements), or `project-processes` widened. The follow-up asks for a capability of its own; nothing found contradicts it. A promise of stability applies to both halves and to the plan layout (the paseo-remote-exec follow-up: the plans folder layout), so it fits a capability that spans them.
+- **Items, in the order that the code and the waiting project allow (inferred):**
+  1. `general-hand-over` (approved): the orchestration seam; dagster-etl is waiting on it. Its promise of "a documented interface ... announced in the release" has no home today: docs, tests and release notes are not in a release (part 4). The first piece of the SDK therefore also needs a small distribution piece: which documents and which contract test a release holds, and where a change is announced. That is either part of this item or the first SDK item (the owner's choice).
+  2. A stability statement for the SDK's public surface: which commands, files and layouts are public (the launcher operations at `launch.mjs:294`, the new hand-over command, `govkit/install.json`, `plans/<name>/` and `govkit.yaml` keys), tiers (stable, beta, internal as LangChain and OpenAI name them), a notice in the release, and a contract test that ships. Patterns 1 to 3 above give the shape.
+  3. Machine-readable output for the commands a project's code calls (only `measure` has `--json` today); needed by dagster-etl in Python (inferred).
+  4. `project-defined-processes` (approved): the runtime is plan-bound and has five fixed action names, so this is the largest change; dagster-etl does not wait on it, and its own item says moving etl-change is its own work. It should come after the interface is stated (2), because a declared process is a second compatibility surface (Temporal's replay contract; the pack idea's "pin a core version").
+  5. Update says whether a project's process still fits (item scenario; part 4(e)); depends on 4.
+  6. Speculative: authority by surface and non-software domains (packs idea); several workers out at once (follow-up `several-research-workers-can-be-out-for-20261208`); a host adapter beyond Paseo and `pi` (`hand-over-and-cost-recording-work-only-u-20261204`); a shipped scratch-trial tool; an escalation ladder and inbox. No hosted project asks for these now.
+- **Order argument (inferred):** every outside SDK found grew the run loop or the single unit first and the declared composition later, and promised stability after use; this agrees with building the hand-over first. It also warns against a wide first public surface (the LangChain 1.0 reduction) and against a promise on a thing already in use that cannot be retired (the GitHub `set-output` postponements).
+- **Conflicts for the owner to settle at planning:** where a project's own process lives (outside `govkit/`, since `update` refuses edits inside it, `capabilities/distribution.md` R3); the `planning` target of every blocked and findings route (`framework.mjs:99-100`); whether the SDK's public surface is the command line only (what dagster-etl, in Python, can use) or also the Node modules.
+- **Two kit defects noticed, not fixed here:** (a) entry 13's gap that `.govkit/` is ignored only by `.git/info/exclude` is closed for projects by the install (`install.mjs:24` `IGNORE`); I did not check this repository itself. (b) `config.mjs` accepts an `actions.<name>` for an action that does not exist (inferred from the loop at `:101-108`; not run). Offer as follow-ups if the owner wants them: `- an actions key naming no kit action is accepted silently by govkit.yaml · why: a typo in a project rule is never printed · seen: config.mjs:101-108, read not run · for: distribution`.
+
+## Not checked
+- The kit's own code beyond the lines named; `action.mjs` (1,510 lines) was not read through, only its entry points and the `ACTIONS` uses; no test was run; no live Paseo run.
+- The `change/simple-work-approved-by-its-item` plan and its overlap (done in entry 71).
+- Whether the cards and rules hard-code kit names in text that a project's process would reuse (for example `govkit rule ...` calls in `ruleCalls` at `framework.mjs:68`); only the code was read.
+- Hosted projects: `adr-delivery`, `adr-production`, `test-offload` and `paseo-remote-exec` source trees were not searched beyond folder names and the records branch keyword filter; the records of dagster-etl (68 follow-ups) were filtered by keyword only; `capabilities/etl-change-*.md` were read by requirement headings and R9, R11, R12, R13 (not R15-R27 in full); the contents of etl-change's modules were not read beyond what entries 4 and 71 report.
+- Outside: pages came through a summarising fetch (so quotes are the tool's extraction); no source for Temporal's order of growth or for a contract test on any SDK's public interface; Claude Agent SDK changelogs (TypeScript and Python CHANGELOG.md on GitHub) were not read; GitHub composite actions' own documentation was not fetched (dates come from the changelog); LangChain's separate release-policy page was not fetched.
+- The owner's wishes: nothing said in this session or by the projects beyond what the records quote.
+
+## Supersedes
+none. Entry 13's statements that govkit "has no install or update command yet" and that `govkit.yaml` has four settings are out of date (install, update, release and sweep exist at v0.1.8; the settings are eight); that is a change in the code, not an overturned finding.
