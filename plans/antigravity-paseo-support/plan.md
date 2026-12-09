@@ -4,6 +4,7 @@ Items: antigravity-paseo-support
 Risk: middle: Touches core model resolution, profile standing, session launch, and session identity; reversible and test-covered, but a mistake misroutes or misclassifies sessions
 Openness: middle: Allows a few workable designs for provider config/CLI representation, session matching, and session id fallback
 Reach: middle: Touches seven interdependent modules (models, config, launch, inputs, hand, action, CLI) plus docs and tests
+Path: simple: 1
 
 ## Executive summary
 - Adds an optional `provider` setting (defaulting to `pi`) across all five levels of govkit's model and profile configuration (kit, host, project, change, and single hand-over) and a `--provider` flag on the CLI.
