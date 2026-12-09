@@ -1,0 +1,6 @@
+# The owner's model choices for the change antigravity-paseo-support (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "gemini-4-neon"
+  thinking: "medium"
+  profile: "strong-planner"
+  owner: "1"
