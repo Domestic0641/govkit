@@ -1730,3 +1730,32 @@ none
 ## Findings
 - [note] The message that starts the planner of simple work opens "This is simple work: the owner's yes to the item covers its plan. Write the plan and its tasks and take the route plan written with no --owner", and gives the condition only in its next line ("Before that, compare the plan with the item … A plan that goes outside the item … is put to the owner before anything is built"). The condition is there, so nothing is wrong; the order is the one the check's line had. Task 15 names neither file, so it was left as it is · evidence: `govkit/bin/lib/hand.mjs:949-950`; `tests/govkit/hand-packets.test.mjs:648`
 - [note] The new test asserts wording of the check's line, as step 15.3 asks. By the testing standard ("Text assertions") it shows the line is printed, not that a planner acts on it; only a trial run of the moment "a plan outside its item" would show that · evidence: `tests/govkit/action-corrections.test.mjs`, the new test; `govkit/audit/four-ways-trial.md`, "Second round"
+
+---
+
+entry: 24
+kind: delivery-review
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 8723ac803
+summary: The one finding of the fresh delivery review is corrected and the branch holds the default branch again; the project's check passed on it; no open finding
+reviewer: same context · claude-fable-5-2
+
+
+## What was corrected
+Finding 22.1: the line the check before `plan written` prints for simple work now says the owner's yes covers the plan only while it stays within the item, that the check does not compare them and the planner does at `compare-with-item`, and that a plan outside the item is put to the owner before anything is built (`govkit/bin/lib/action.mjs`); the card's step `write-simple-tasks` takes the route with no ask only when the planner's own comparison found the plan inside the item (`govkit/cards/planning.md`); one test holds the line.
+The reviewer's note on the default branch: main was merged into the change's branch (8723ac803). The one conflict, the step `read-tasks` of `govkit/cards/execute.md`, keeps both edits: this change's sentences on which yes starts the build, and the sentence from the change `card-lines-kept` on a returned action not approved.
+
+## Checked against
+The diff from 7600324ec to 8723ac803 in the kit's code, cards and tests, read whole, against finding 22.1 and task 15; `node govkit/bin/check-cards.mjs` on the merged cards (no problems); the mechanical check of this start: task 15's proof and the project's check passed on the merged code (357.7 s). The files main brought (`trace.md`, the framework and render tests) merged without conflict and are main's own.
+
+## Findings
+- [note] The fixed line is tested as text; that a planner acts on it was shown only by the trial's moment "a plan outside its item" before this wording, and is not run again · evidence: tests/govkit/action-corrections.test.mjs; entry 23
+- [note] The message that starts the planner of simple work gives the same condition in its second line, not its first · evidence: govkit/bin/lib/hand.mjs:949; entry 23
+- [note] The project's check took 357.7 s on a setting of 300 s and passed; the kit offered a follow-up · evidence: the mechanical check of this start
+- [note] The eight notes of the fresh review (entry 22) stand for the owner at acceptance: the changed definition "Simple path" in `govkit/design.md`, the 38 trial runs, the one-line change to `record-cmd.mjs` outside the listed parts, and the tests it names as missing · evidence: ledger entry 22
