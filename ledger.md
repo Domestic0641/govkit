@@ -3592,3 +3592,90 @@ Open follow-ups for planning, read (titles and first lines):
 - work-whose-result-a-person-reads-or-uses-20261206: not applicable, it concerns other parts of planning than the proof for kit text
 - a-follow-up-filed-from-a-project-the-lis-20261206: not applicable, it concerns other parts of planning than the proof for kit text
 - show-the-wanted-items-as-one-dependency-20261205: not applicable, it concerns other parts of planning than the proof for kit text
+
+---
+
+entry: 38
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: Yes
+base: f6d63824d
+summary: Several research workers can be out for one change at once, each on its own questions; tasks and reviews stay one at a time
+concerns: research-workers-run-side-by-side (sessions)
+checked: 2026-12-09T04:02:11.446Z
+recorded: 2026-12-09T04:04:28.407Z
+
+## Approved
+- item research-workers-run-side-by-side
+
+## Shown to the owner
+First look (a first guess): risk middle, openness low, reach middle.
+
+### Item 1 of 1: Several research workers can be out for one change at once
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: work handed to workers comes back whole when several are out for one change at once.
+- Objective: Cost and Owner's time: research finishes sooner, so the owner waits less for a plan, at the same cost.
+
+**Why**
+
+A planner can have only one worker out for a change, so independent research questions are answered one after another. The audit of the kit's text, six questions, would take six hours in a row instead of one or two side by side.
+
+**What changes**
+
+- A planner can hand research questions to a second or third worker while the first is still out, each on its own questions.
+- A question already held by a worker that is still out cannot be handed to another.
+- Every report that comes back is kept, even when two come back together; none is lost or mixed into another.
+- Each worker's check timer says which questions it holds, so the owner can tell them apart in the app.
+- Tasks and reviews still run one worker at a time, and none starts while research is out, nor research while they are.
+
+**You will see**
+
+- Two research workers for one change shown as out at once in the app, each with its own timer named by its questions.
+- Both reports in the change's research when both have come back.
+
+**Not included**
+
+- Tasks or reviews run side by side.
+- A limit on how many research workers may be out at once.
+- Handing several workers in one command.
+
+Planner: when you say yes, it starts on the normal-planner (claude-bridge/claude-opus-5-5 · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Several research workers can be out for one change at once (research-workers-run-side-by-side).
+
+Recommended next step: Work on this item now: it shortens the audit of kit text, which the owner has asked for. It depends on nothing. Its plan is reviewed by a fresh reviewer before the owner approves it.
+
+How it goes: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner, 2026-12-09: "Can we make a quick change to allow multiple research workers at once. This was a kit regression." The old kit did run research and tasks side by side; govkit left it out on purpose on 2026-12-04 (PLAN step 7f, "One worker at a time for a change") and the owner asked again on 2026-12-08 ("can a planning or main session dispatch multipel conurrent workers?", answered "A": research first). The scope is research only, as that follow-up proposed.
+
+## Research relied on
+- The research report for question 1 of this plan (research-20261209035322): one gate refuses any second worker; results are appended to one draft with no lock over the file (a loss is possible when two take-ins run in two processes); nothing marks a question as handed; each worker already has its own timer, but all share one name; tasks share one folder and reviews one slot, so they cannot run side by side safely; no requirement says one at a time.
+
+## Capabilities and overlaps
+sessions: how work passes to workers and comes back; the new requirement is about workers out at once, so it belongs there, beside "A worker that is out can be seen" (R6) and "One session owns a piece of work at a time" (R9), which it leaves true. research: its requirement on handing questions to a worker (R4) stays true. Overlap: the open plan kit-text-principles hands research and will benefit; kept apart. general-hand-over (merged) is untouched.
+
+## Why these items
+One item: research side by side is one outcome the owner can accept on its own. Tasks side by side is a separate, larger outcome, left to a later item if wanted.
+
+## What comes next
+Work on this item now: it shortens the audit of kit text, which the owner has asked for. It depends on nothing. Its plan is reviewed by a fresh reviewer before the owner approves it.
+
+## Follow-ups read
+- several-research-workers-can-be-out-for-20261208: taken up by research-workers-run-side-by-side.
+- only-one-research-worker-can-be-out-for-20261209: taken up by research-workers-run-side-by-side.
+- Other open follow-ups for sessions: left; none bears on workers out at once.

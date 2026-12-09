@@ -5540,3 +5540,167 @@ outcome: answered
 
 ## Supersedes
 none
+
+---
+
+entry: 79
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: Which surfaces hold the rule of one worker at a time for a change, and what breaks if several research workers are out for one change at once?
+concerns: parallel-research-workers
+status: open
+
+## Question
+Which repository surfaces relate to letting several research workers be out for one change at the same time, and what would break? The decision it serves: the item's boundary (research only, or other units too), and what the plan must change so that results are never lost or mixed. Answer every numbered point with file and line, or "not found" and where you looked.
+
+1. Every place that refuses or assumes a second worker for the same target: `worker-out` refusals in `govkit/bin/lib/hand.mjs` (around 339-366) and `govkit/bin/lib/action.mjs` (around 888); `isOut`, `outNow`; any other check of one worker per target. For each, what it protects.
+2. How a returned research result is taken in (`govkit next`, the take-in into `.govkit/drafts/plan-<name>/research.report.md`): what happens when two results are waiting, or two arrive while one is being taken in. Is the drafts file appended to, overwritten, or numbered? Is there a lock?
+3. How the questions are chosen for a hand-over (`--questions`, `researchInputs`): can two workers be given the same question, and is a question marked as handed?
+4. The notice and the timed check ("the one timer" per session, `govkit hand again`, the wake-up): what happens with two workers out for one session; does a second hand-over replace the first's timer?
+5. `govkit status`, `govkit next <name>` and the planning card's "A worker that is out": what they say with two workers out.
+6. The other units (tasks, plan-review, delivery-review): would the same change let them run at once, and what would that break (one worktree, the shared code); give the reasons the old kit allowed parallel units and how it guarded them (`legacy/framework.md`, "No second session for the same work", and the delegate-tasks step).
+7. Why govkit left it out: `govkit/docs/hand-over.md` "Not carried" and "One worker at a time for a target", `govkit/PLAN.md` step 7f, and any record or commit message that gives the reason.
+8. The requirements that state or assume one worker at a time (`capabilities/sessions.md`, `capabilities/execution.md`, `capabilities/research.md`), and which a change would make untrue.
+9. Tests that pin the refusal or the single-worker shape (`tests/govkit/hand-*.test.mjs` and others), and how long those files take to run.
+
+## Where to look
+The repository at the present commit of main and its history. Nothing outside it.
+
+## Budget and stop
+About 30 minutes. Stop when all nine points are answered. Points 2 and 4 matter most.
+
+## Handed to
+A research worker: fact-finding across the hand-over code, beyond what the planning session reads itself.
+
+---
+
+entry: 80
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-09
+session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
+authority: none needed
+base: f6d63824d
+summary: One refusal (hand.mjs 357-366) is the only gate for a second worker; the take-in appends under a lock per hand-over, not per draft, and nothing marks a question as handed.
+concerns: parallel-research-workers
+answers: 1
+outcome: answered
+
+## Answer
+All line numbers are in `govkit/bin/lib/hand.mjs` unless named. "Observed" is read in code or run; "inferred" is my reading.
+
+**1. Where a second worker is refused or assumed.**
+- Observed, the one gate: `handRun` lines 357-366 (`stale` loop). For every hand-over of the same target in the CURRENT checkout (`handDirs(repo)`, not all checkouts) whose state is `running` or `unknown`, it refuses with `worker-out`: `unknown` (362), worker still running (364), state unreadable (365), ended with `result.md` waiting (366). It does not look at the unit or at the questions: any worker for the target blocks any new hand-over, research, tasks or review. It protects: (a) paid work thrown away, (b) the one `drafts` file per unit, (c) an unsettled `unknown` start, (d) a notice and timer addressed to one session. A hand-over whose worker has ended without a result is marked `failed` (line ~372, `stale`), so a new one is allowed.
+- Observed: planning handed on (339) refuses while any worker is out for the target, over ALL checkouts (`checkouts(repo)`). Reason in the comment: the notice and wake-ups go to the session that handed the work.
+- Observed: `action.mjs` 886-888: a route (not `blocked`, `findings`, `withdrawn`) is refused while `outFor(ctx,{target, action})` is non-empty. `outFor` (hand.mjs 678) returns a LIST over all checkouts. The message names only `outNow[0]`. Line 1283: the three giving-up routes stop EVERY worker in the list (`for (const w of outNow) handStop`). So the route layer already handles several.
+- Observed, helpers: `isOut` (116) is true for `running`/`unknown` and not for planning; `outFor` (678); `handCheck` (812) loops over all hand-overs; `endHands` (698) loops over all; `status` (893) lists all. None of them assumes one.
+- Not found: any other one-per-target check. `handedAtHead` (685) is about a review not being handed twice at one commit (reviews only). No per-target lock exists (it was left out on purpose: see point 7).
+- Gap: the 357 loop reads only `handDirs(repo)` (this checkout), while 339 and `outFor` read all checkouts. Research handed at the intent stage lives in the primary checkout; after `open` a hand-over from the worktree would not see it at 357.
+- Also observed: no lock on the `hand` command itself. The loop at 357 is check-then-act, and `hand.json` is written only after `startWorker` and the timer (lines ~418-445). Two `hand` commands run at the same moment (parallel tool calls in one turn) would both pass the check. The id is `unit-stamp` with a `-k` suffix chosen by `existsSync` at 383, so two commands in the same second could also pick the same id.
+
+**2. How a result is taken in (most important).**
+- Observed: `handCheck` (812) loops over every out hand-over of the change and calls `checkOne` (824), which runs `takeIn` (618) inside `withHandLock(folder)` (118). The lock is a file `hand.lock` in EACH hand-over's own folder. It makes a second take-in of the SAME hand-over a no-op. It does not serialise two different hand-overs.
+- Observed, the research draft is APPENDED, not overwritten and not numbered, in `takeIn` 652-662: `draftFile = research.report.md`; if the file is absent or still equal to the draft's recorded `sha1` ("untouched") it is written with the new entry; otherwise the new entry is appended after a `---` separator (`cur + SEP + added`). An entry already present (same text) is not appended again (661). So two results taken one after the other give one file with two entries, each header `entry: ?`, with different `answers:` lines (written from `--questions`, line 388).
+- Observed: numbering happens only at commit. `appendEntry` (`records.mjs` 214) gives each entry "one more than the highest present"; the route loop at `action.mjs` 1292 takes every entry of a draft, and 1106 accepts a draft of several entries. So several reports in one draft are valid input to the route. `receive` (`record-cmd.mjs` 584) rewrites the whole file and stores one receipt per FILE, not per entry.
+- Observed, no lock on the drafts file. The read of `research.report.md`, the `writeFileSync` (662) and the `receive` rewrite are three steps with no lock over the file. `updateStart` (`target.mjs` 77) IS locked and atomic (`.start.lock`, temp file and rename), and `noteHand` uses it, so the list of hands in `.start.json` stays whole.
+- Inferred: inside one process (one `govkit next`, which takes A then B in sequence) there is no collision. A collision needs two PROCESSES filing different hand-overs at once. Who can do that: `handWait` (578) has no owner check, so `govkit hand wait A` and `govkit hand wait B` (or `--wait` with parallel hand-overs) can run together, and a take-over session (checkOne 824) could overlap. A normal handing session cannot: its commands run one at a time, and `checkOne` files only for the owning session (a terminal only shows). The result would be a lost entry (read, then another write, then this write).
+- Observed: the follow-up for this item ("Not checked": whether two take-ins can collide today) is on the records branch (`follow-ups/several-research-workers-can-be-out-for-20261208.md`). Answer: yes, in the two-process case above; no for the normal path.
+- Observed: `writeJson(file, {...h, taking: true})` (653) is only written, never read (grep "taking": lines 653 and 669 only). It is no guard.
+- Observed, what the output says for A filed while B is out: `takeIn` ends with "Read the draft; then go on with planning." The route would still be refused until B is filed (`action.mjs` 888), so the text is early but harmless. Inferred.
+- Observed, cost/usage: `noteHand` appends each hand id to `.start.json` `hands`; `usageTrailers` (`action.mjs` 771-785) loops over all of them, so several workers' usage and `Govkit-Worker-Result` trailers already work.
+- Observed: a result is refused (`not-started`, 633) when the action is no longer started; it stays in the hand folder and is filed once the action is started again.
+
+**3. How questions are chosen and whether they are marked.**
+- Observed: `researchInputs` (145-160) reads `research.question.md` from the drafts folder (parsed as a ledger), `--questions n,m` picks positions (1-based positions in that FILE, not entry numbers); with no flag it takes all. It checks only that the numbers exist.
+- Observed: nothing marks a question as handed. The draft file is not changed. The only record is the hand-over's own `hand.json` `numbers` and the report's `answers:` line. Nothing reads either to refuse a question handed twice.
+- Inferred: today a second worker cannot get the same question only because a second worker is refused at all (point 1). After a worker returns, or is marked failed, the same question can be handed again (that is the intended retry, `retryLine`, 548). If the 357 refusal were relaxed without a question check, two workers could get all the questions (the default with no `--questions`) or overlapping ones.
+- Observed: failed-session closing (line ~446 loop) already matches by `unit` and equal `numbers` ("the same work handed again"), the one place the code compares question sets.
+
+**4. The notice and the timer.**
+- Observed: "the one timer" is one per HAND-OVER, not one per session. `timerName` (133) is `check · <unit> · <plan>`, and `setWakeup` (`launch.mjs` 421) creates a new Paseo heartbeat for `session: me.id` each time, with a name that is NOT unique. A second hand-over makes a second heartbeat; nothing finds or replaces the first. Each `hand.json` holds its own `wakeups.ids`. Two research workers for one change would show two timers with the same name in the app, and two sessions with the same title (`research · <plan>`, 405) in the change's workspace. Requirement R6 of `sessions.md` says "at most one timed check for it (the worker)", which is still true per worker.
+- Observed: the notice (`startWorker` with `notify: tell`, 418) is one per worker to the same session; two workers end as two notices. Each wake-up message (`wakePrompt`, 137) names its worker but gives a PLAN-wide command: `govkit next <plan> --timed`.
+- Observed, a cross-effect: `handCheck` checks every out hand-over of the change, and `checkOne` (874-875) moves the timer of each one still running when `timed` is true (`rewake`, to now + 10 minutes) even if its own timer lies ahead. So A's timed firing pulls or pushes B's next check. `govkit hand again <id>` moves only that hand-over's timer (`handAgain` 766). A non-timed `govkit next` moves a timer only when none lies ahead.
+- Observed: one check run for A also files B when B has finished, and removes B's timer (`afterTakeIn`, 605); `handStop` and `endHands` remove their own hand-over's timers. So several timers are cleaned up correctly; no path leaves a timer for a filed hand-over.
+- Inferred: timers that fire together make two wake messages in one minute; the second finds nothing to do. Harmless but noisy. Not tested live.
+
+**5. `status`, `next <name>` and the card text with two workers.**
+- Observed: every kit command that names a change runs `handCheck` first (`govkit.mjs` 127-132), printing one line per out hand-over (running minutes against expected, last lines, next check) or the take-in output. `status` (893) prints a "Workers" line per hand-over of every state (out, filed, failed). `next <name>` adds no worker text of its own (no `isOut` use in `action.mjs` apart from the route). So with two workers they show two lines, with no count and no summary.
+- Observed, the planning card "A worker that is out" (`cards/planning.md` 455-490, the same 15 lines in the delivery-review, execute and plan-review cards): the wording is singular ("the worker's name and the expected time", "a worker still running", "stop it"). `govkit hand again <id>` and `hand stop <id>` take an id, so the commands fit several. `cards/planning.md` 105-115 (`conduct-research`) and `cards/execute.md` 22-35 ("Hand the next group when the last one is back") say one at a time in prose. The execute card also says "Split them further only for tasks that can run at the same time", which assumes a way not in the code.
+- Observed: the output of the first refusal names only the first worker (`outNow[0]`, `action.mjs` 888).
+
+**6. Other units.**
+- Observed: the 357 gate is unit-blind, so relaxing it for research alone needs a unit test in the gate; relaxing it generally lets all four units run together.
+- tasks: workers run in the one worktree (`cwd: repo`, 418). Observed: `tasksInputs` (170-195) gives each hand its tasks but marks none; there is no task-level `Independent:`/`Isolated:` marker in the plan format or parser (not found: `govkit/bin/lib/*.mjs`, only item `Depends on` in `record-cmd.mjs` 450-476). Inferred breaks: two workers editing the same tree and running proofs in it; a result and its files mixed; the evidence draft (`plan-ledger.evidence.md`) is appended to the same way as research; a later hand for a different profile group would run against a half-changed tree. The follow-up itself says parallel tasks need "a copy of the folder each, and a merge".
+- Reviews: observed `reviewInputs` (215-218) refuses `dirty-worktree`; a review result is refused if `h.head` differs from the branch head (642-646); `.start.json` holds ONE `independent` slot (650), which a second review would overwrite; `handedAtHead` guards a duplicate review at one commit. So two reviews at once are unsafe by construction. A plan review and a delivery review belong to different actions and can never be handed together.
+- Old kit, why parallel was allowed (`legacy/framework.md`): research: "several in parallel for independent questions. Record the choice per question in the plan" (364); execute `next-tasks` (803): "independent tasks in parallel, dependent tasks in order", by the plan's `Independent:`/`Isolated:` notes (a task marked `Isolated:` runs in a fresh worker), and `delegate-tasks` (822): "several units run in parallel when `next-tasks` chose so". Its guard, "No second session for the same work" (2037): refused a start that overlaps an open session, except "units that a plan or an agreed orchestration runs at once ... name the unit in the call"; a per-target lock (`lib/target-lock.mjs`, `audit/session-guards.md` line 16) so one planner is claimed at a time; and `tasks done` refusing with `unit-taken-by-caller` when another session drafts a unit's entries (817). Its parallelism was therefore per NAMED UNIT, with the units declared in the plan and the entries owned by the unit's worker.
+
+**7. Why it was left out.**
+- Observed: `govkit/docs/hand-over.md` 248 ("One worker at a time for a target"), 250-253 (an `unknown` start or an unfiled result also blocks another hand "so that paid work is not thrown away") and "Not carried" (860-863): "Several workers out for one change at the same time, and tasks started by a route", and "the per-target lock". `govkit/PLAN.md` step 7f (line 92): "Not carried, by the owner's decision: the owner-turn check, the per-target lock, session labels as rules, messages between sessions." PLAN.md 266-271 (owner, 2026-12-04): the research on how a planner "parallelises the work it hands over" is a follow-up, "until then ... one worker at a time for a change".
+- Observed in history: the line "One worker at a time for a target" came with commit 934e7b4a2 (7f, 2026-12-04). "Several workers out for one change" was added to Not carried by `a9b86cf6e` (plan session-orchestration, 2026-12-08, listed under Not included). No commit message gives a reason beyond scope; the stated reasons are in the docs: simplicity, and the per-target lock was judged unnecessary because a started action already holds its target.
+- Observed: owner's words on 2026-12-08, in the follow-up file: "and can a planning or main session dispatch multipel conurrent workers?", then "A" (research first). The audit line (`audit/open-follow-ups-20261208-part-1.md` 28) says: "large, and needs a decision on locking of the shared research draft".
+
+**8. Requirements.**
+- Observed: no requirement says "one worker at a time" in so many words. `capabilities/sessions.md`:
+  - 9-10 ("WHEN a session hands work to a worker THEN it tells the owner the worker's name and how long it should take, and its turn ends"): singular wording, still true for each of two hand-overs if they are made in one command or one turn; with two commands in one turn, one line each.
+  - 16-18 (a step is refused while a worker it handed for the step is out) and 20-22 (a step given up stops the worker): true for any number, because the code loops (see 1). The refusal text names one worker.
+  - 134-147 R6 (`A worker that is out can be seen`): "the host shows the worker and at most one timed check for it, each under a name a person can read." Per worker. Two timers with the same name `check · research · <plan>` are two timers, each one for its worker; the names stay unique to a person only if the name carries the worker or the questions. Inferred: this requirement, as the plan `one-readable-timer` meant it, would be strained by two identical names.
+  - 173-185 (a worker of a change in the change's workspace): fine.
+  - 30-75 R2 (the result comes back; "the one command"): "the one command that session then runs files the result" still holds (one `next` files all).
+- `capabilities/research.md` 57-77 (R4): "hands the questions to a research worker and works from the report", singular worker and singular report; not made untrue by more workers, but the scenario "Facts are needed" would gain "workers".
+- `capabilities/execution.md` 5-13 (R1) and 58-66 (R6): a worker per task or group, no limit stated; not made untrue.
+- Inferred: no requirement is made untrue by research-only parallelism. The two to read for rewording are sessions R6 (timer names) and research R4 (singular). The docs `hand-over.md` 248 and "Not carried" would be made untrue and need an edit; so would the card sentences listed in point 5.
+
+**9. Tests.**
+- Observed, pinned by tests: `hand-packets.test.mjs` 169-179 (a running worker blocks a second hand; a stale one is marked failed and a new one is allowed), 409 (running, `govkit next p1`), 422 (`unknown (daemon down)`), 435 ("result is waiting"); `hand-return.test.mjs` 410-415 (planning is not handed on while a worker is out); `hand-return.test.mjs` 188-194 and 440-448 (a moved timer, and a failed removal sets no second timer; they check one timer for one hand-over); `hand-rereview.test.mjs` 492 (the route `delivered` is refused while tasks are out) and 431 (no second reviewer at one commit). `hand-packets.test.mjs` 222 pins "appended to a touched draft; a second wait changes nothing" (two take-ins of the SAME hand-over).
+- Not found: any test with two research workers out, two take-ins into one draft, or two timers for one change.
+- Run once, this session, serially, passing: `hand-end.test.mjs` 8 tests 19.3 s; `hand-packets.test.mjs` 46 tests 94.9 s; `hand-rereview.test.mjs` 27 tests 78.5 s; `hand-return.test.mjs` 26 tests 39.5 s. About 232 s for the four (the project's check is `node --test tests/govkit/*.test.mjs`, timeout 300, exclusive: host, per `govkit.yaml`).
+- Confidence: high on the code paths read; medium on the two-process collision (inferred from the code, not run); low on live app behaviour for two timers (not run).
+
+## Repository surfaces
+- `govkit/bin/lib/hand.mjs` 357-366 · the one gate on a second worker (unit-blind, current checkout only) · exists
+- `govkit/bin/lib/hand.mjs` 339 · planning not handed on while any worker is out (all checkouts) · exists
+- `govkit/bin/lib/hand.mjs` 618-675 (`takeIn`), 118-131 (`withHandLock`) · take-in under a lock of each hand-over's folder; research draft appended; no lock on the draft file; `taking` flag unused · exists
+- `govkit/bin/lib/hand.mjs` 145-160 (`researchInputs`) · questions chosen by position; none marked as handed · exists
+- `govkit/bin/lib/hand.mjs` 133-137, 437-444, 766-805, 812-891 · one timer per hand-over, non-unique name, plan-wide wake-up command, a timed check moves every running worker's timer · exists
+- `govkit/bin/lib/hand.mjs` 678-710 (`outFor`, `endHands`), 893-930 (`status`) · already loop over every hand-over · exists
+- `govkit/bin/lib/launch.mjs` 421-450 · `setWakeup`, `moveWakeup`, `removeWakeup`: one heartbeat each, no name dedup · exists
+- `govkit/bin/lib/action.mjs` 886-888, 1283 · route refusal (names only the first worker) and the stop of all workers on giving up · exists
+- `govkit/bin/lib/action.mjs` 771-785 · usage and result trailers for every hand listed in `.start.json` · exists
+- `govkit/bin/lib/action.mjs` 1106, 1292; `govkit/bin/lib/records.mjs` 214 · a draft of several entries is committed and numbered at the route · exists
+- `govkit/bin/lib/record-cmd.mjs` 584 · `receive`: one receipt per draft file · exists
+- `govkit/bin/lib/target.mjs` 77 · `updateStart`: locked and atomic start record · exists
+- `govkit/docs/hand-over.md` 248-253, 296-360, 860-863 · "One worker at a time for a target", the check, the timer, "Not carried" · exists
+- `govkit/PLAN.md` 92 (step 7f), 266-271 · the owner's decision to leave out the per-target lock and parallelism; the open research follow-up · exists
+- `govkit/cards/planning.md` 105-115, 455-490; `cards/execute.md` 22-35; same note in `delivery-review.md` and `plan-review.md` · singular card wording · exists
+- `capabilities/sessions.md` 9-22, 134-147; `capabilities/research.md` 57-77; `capabilities/execution.md` 5-13, 58-66 · requirements read; none says one at a time · exists
+- records branch `follow-ups/several-research-workers-can-be-out-for-20261208.md` · the owner's wanted item, with "Not checked" on take-in collision · exists
+- `govkit/audit/open-follow-ups-20261208-part-1.md` line 28 · "large, and needs a decision on locking of the shared research draft" · exists
+- `legacy/framework.md` 364, 803-822, 2037; `govkit/audit/session-guards.md` 16, 49, 106 · the old kit's parallel units and their guards · exists but not used
+- Per-draft lock, handed-question mark, task independence markers (`Independent:`/`Isolated:`) in govkit's plan format · searched `govkit/bin/lib/*.mjs`, `govkit/records/*` and `govkit/cards/*` · missing
+- Tests: `tests/govkit/hand-packets.test.mjs`, `hand-return.test.mjs`, `hand-rereview.test.mjs`, `hand-end.test.mjs` (see 9) · exists
+
+## External sources
+none needed: the repository answers the question.
+
+## What this changes
+- Research only is a clean boundary: research workers read and each writes only its own result file in its own hand folder, the route layer, `endHands`, `status`, `handCheck`, the usage trailers and the committed draft (several entries, numbered at commit) already take several. Tasks and reviews cannot be added by the same change: tasks share one worktree and have no independence marker, and reviews have one `independent` slot and a head and clean-tree check.
+- What the plan must change for research (what I found, not a design): (1) the 357-366 gate: per unit, so only research may overlap research, and not tasks or reviews; keep `unknown` and `result waiting` for the same questions; read all checkouts as 339 does; (2) a handed-question check from `hand.json` `numbers` of running or unfiled research hand-overs, since no question is marked, and the default "all questions" must not hand questions already out; (3) a lock over the drafts file (or over take-in per target) for the two-process case, as the follow-up says; the same lock must cover `handWait`, which has no owner check; (4) a way to tell two hand-overs apart where a person reads it (timer name, session title, the refusal naming only `outNow[0]`); (5) decide whether a timed check should move the other workers' timers; (6) the hand command itself has no lock: parallel `hand` calls in one turn race at 357 and at the id; one command taking several question groups avoids that; (7) wording: card "A worker that is out" (4 cards), `conduct-research` step, `hand-over.md` 248/860, and requirement R6 and R4 as noted above.
+- The protected meaning stays whole if the item says "research workers only": a second hand-over of a different unit stays refused.
+
+## Not checked
+- Live Paseo behaviour with two heartbeats of one name and two sessions with one title (the app, notices to a busy session); tests use a fake launcher.
+- A real two-process race on the research draft (inferred from the code only).
+- `launch.mjs` `startWorker` and the notice path beyond what is named; `usage.mjs`; `models.mjs` role choice per hand.
+- Whether Paseo limits concurrent child sessions or the cost of several notices waking one planner (the follow-up's own "Not checked").
+- Legacy `target-lock.mjs` code itself (read only through `session-guards.md`).
+
+## Supersedes
+none
