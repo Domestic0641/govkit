@@ -10,7 +10,7 @@ Reach: high: the plan check, the asks, the start inputs and the worker packets, 
 - For such a plan the kit gives the kit-text requirements to the planner, the task workers, the plan reviewer and the delivery reviewer, with the rest of their inputs.
 - Every plan drafted in this repository has a new section, "Kit text proof": one row per sentence added or removed, saying where the principles put it and why no command or record can hold it.
 - The plan check refuses a kit-text plan whose proof is missing, or that changes a kit text file with no row, and names the file.
-- Each row holds the sentence's exact text, and the kit refuses a removal it cannot find in the file; from the rows it works out each file's planned size, and your ask shows the total growth, the files with their sizes before and after, and the sentences removed to pay for it.
+- Each row holds the sentence's exact text, and the kit refuses a removal it cannot find in the file; from the rows it works out each file's planned size, and your ask shows it in words and as a percent: all kit text now and after with its change, each file's words before and after, and the sentences removed to pay for it with their words; the size limits stay in bytes, out of your sight.
 - The three local rules in this repository's settings that ask for the proof in words are removed, as the kit now does their job.
 - Not included: checking the proof's judgments by command (the reviewers judge them), and a general setting for other projects to serve their own rules by file.
 
@@ -41,7 +41,7 @@ Reach: high: the plan check, the asks, the start inputs and the worker packets, 
 | Served requirements | inputs of planning, plan review, execute, delivery review; review and task packets | a block "Kit text (this plan changes it)" with the kit-text requirements, left out when an item already belongs to kit-text |
 | Proof section | plan template, Meaning | table: File, Change (add or remove), Sentence, Place, Why; drafted in every plan of a project with a size list, answered "not applicable" when no kit text changes |
 | Plan check | plan check | refuses: the section missing or "not applicable" on a kit-text plan; a kit text file in parts or steps with no row; a row on a file that is not kit text; a remove row whose text is not in the file on the default branch |
-| Sizes and ask | plan check output and the three asks | per file: size on the default branch, planned size after the rows, change; the total; each remove row (file, sentence, bytes) |
+| Sizes and ask | plan check output and the three asks | the ask: all kit text on the default branch in words, now and planned after, with the change as a percent; per file the same; each remove row (file, sentence, words); the check's output keeps bytes |
 | Local rules | `govkit.yaml` | the three kit-text rules removed |
 
 ## Kit text proof
@@ -78,7 +78,7 @@ Sizes, counted by hand until the kit does it: `govkit/records/plan.md` 12,204 by
 - **Rejected:** Drafting it only when the parts name kit text: it would arrive after the planner had already planned the text.
 
 ### How sizes are worked out
-- **Choice:** Each row's Sentence holds the exact text (a long removal may be given as its first words … its last words). Before is the file's size on the default branch; the planned size after is before plus the bytes of the added sentences less those removed, found in the file with line breaks and quote marks ignored; a change is a remove row and an add row. The check refuses a remove row it cannot find. The ask calls the size after planned.
+- **Choice:** Each row's Sentence holds the exact text (a long removal may be given as its first words … its last words). Before is the file's size on the default branch; the planned size after is before plus the bytes of the added sentences less those removed, found in the file with line breaks and quote marks ignored; a change is a remove row and an add row. The check refuses a remove row it cannot find. The ask calls the size after planned, and shows words, not bytes: words are counted as runs of characters between spaces, and the total is all kit text on the default branch, so the percent says how much the whole grows or shrinks. The limits stay in bytes.
 - **Why:** The kit fills in the numbers the planner counted by hand, and a removal it cannot find cannot pay for anything; the real size after the build is still held by the limits at completion.
 - **Rejected:** Measuring after the build only: the owner is asked before the build, and the ask must show the growth.
 
@@ -127,7 +127,7 @@ Sizes, counted by hand until the kit does it: `govkit/records/plan.md` 12,204 by
 - Which paths are kit text, and the sizes worked out from proof rows · a path outside the five folders counted, or a sum off by a remove row · pure functions, tested in memory with no repository · task 1, in `tests/govkit/text-limits.test.mjs`.
 - The proof section is drafted and due only where a size list is kept · an installed project suddenly asked for a proof, or this repository not asked · one draft each way from the existing plan fixtures · task 2, in `tests/govkit/plan.test.mjs`.
 - The plan check refuses a kit-text plan with no proof, with "not applicable", or with a kit text file that has no row, naming the file; and passes a plan with full rows · the refusal that makes the rule bind silently stops firing, or refuses good plans · `checkPlan` on in-memory plan texts, no git · task 3, in `tests/govkit/plan.test.mjs`.
-- The ask on a kit-text plan shows the growth block with sizes before and after and the bytes removed · the owner asked without seeing growth · `planShown` on an in-memory plan with sizes given · task 3, in `tests/govkit/plan.test.mjs`.
+- The ask on a kit-text plan shows the growth block in words and percent, all kit text and each file, before and after, with the words removed · the owner asked without seeing growth · `planShown` on an in-memory plan with sizes given · task 3, in `tests/govkit/plan.test.mjs`.
 - The kit-text requirements are in the inputs and packets of a plan under another capability that names kit text, once, and absent for a plan that names none · the sessions that write and review kit text never see the principles, or every plan gets 2 KB more · one case each in the existing packet fixtures, which already build a plan on a repository · task 4, in `tests/govkit/hand-packets.test.mjs`.
 - The size list still matches the text (the existing `tests/govkit/text-limits.test.mjs`, run by the project's check) shows the template got smaller and its limit was lowered; no new test.
 
@@ -200,3 +200,16 @@ Actions: none
 Proof: `node govkit/bin/check-cards.mjs` exits 0, and `grep -c "placement guide" govkit.yaml` prints 0.
 Where: a worker
 Profile: strong-architect: final wording of documents agents act on.
+
+### 6. The ask shows words and percent, not bytes
+Realizes: A change to kit text proves each sentence's place
+Read: `govkit/bin/lib/text-size.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/text-limits.test.mjs`, `tests/govkit/plan.test.mjs`
+Actions: none
+- 6.1 `govkit/bin/lib/text-size.mjs`: the function of task 1.2 also gives words (runs of characters between spaces) wherever it gives bytes: each file before and planned after, the total, and each remove row; and it takes, as an optional input, the words of all kit text on the default branch, from which it gives that total before and planned after.
+- 6.2 `govkit/bin/lib/action.mjs`: the proof sizes are given the words of every kit text file on the default branch (the paths at that ref that task 1.1's test calls kit text).
+- 6.3 `govkit/bin/lib/plan.mjs`: the growth block in the asks shows no bytes: all kit text in words now and planned after, with the change in words and as a percent to one decimal; each file the same; each removed sentence with its words. The check's output line for the planner keeps bytes.
+- 6.4 `tests/govkit/text-limits.test.mjs`: words counted for a file, a removal and the whole of kit text.
+- 6.5 `tests/govkit/plan.test.mjs`: the growth block shows words and a percent, and the word "bytes" nowhere.
+Proof: `node --test tests/govkit/text-limits.test.mjs tests/govkit/plan.test.mjs` passes, with the new cases run.
+Where: a worker
+Profile: executor: a second unit beside the existing one, proved by in-memory tests.
