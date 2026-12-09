@@ -932,3 +932,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 16
+kind: delivery-review
+record: plan-ledger
+plan: test-budget
+action: delivery-review
+route: passed
+date: 2026-12-09
+session: 01a2591b-c551-72a0-87ae-a8bf10a80d34
+authority: none needed
+base: 4512b0782
+summary: Both findings of the fresh delivery review are corrected by three narrow assertions; proofs and the project check pass
+reviewer: same context · claude-opus-5-5
+
+
+## What was corrected
+Finding 13.1: `tests/govkit/action-corrections.test.mjs` asserts `/: enough\./` again in both normal-planner profile cases. Finding 13.2: `tests/govkit/action-intent.test.mjs` asserts `/Research goes [^\n]*a look for a better way\./` in the first-look case (the high-openness branch). Commit 4512b0782.
+
+## Checked against
+Findings 13.1 and 13.2 in `plans/test-budget/ledger.md`; the diff since 3758ba0eb (5 lines, these two files only); the mechanical check at this start: task 4 proof exit 0 (59.8 s), task 6 proof exit 0 (45.6 s), project check passed in 276.2 s against 180 s expected (ran long, put to the owner at acceptance as the plan says).
+
+## Findings
+none
