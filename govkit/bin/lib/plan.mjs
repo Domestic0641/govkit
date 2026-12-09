@@ -860,10 +860,12 @@ function kitProofProblems(p, kit) {
 // The block of the asks for a plan that has proof rows: each file's size before and planned after, the total growth, and each sentence removed to pay for it.
 // `sizes` is what text-size.mjs `proofSizes` gives, passed in by the caller; no block without rows.
 const signed = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`;
-export const growthShown = sizes => !sizes?.files?.length ? [] : [['### What this does to the size of kit text', '',
-  `- Total: ${sizes.total.before} bytes now, ${sizes.total.after} planned (${signed(sizes.total.change)} bytes)`,
-  ...sizes.files.map(f => `- ${f.file}: ${f.before} bytes now, ${f.after} planned (${signed(f.change)})`),
-  ...(sizes.removed?.length ? ['', 'Removed to pay for it:', ...sizes.removed.map(r => `- ${r.file}: "${collapse(String(r.sentence).replace(/`/g, ''))}" (${r.bytes} bytes)`)] : [])].join('\n')];
+const pct = (change, before) => before > 0 ? `${signed(Math.round(change / before * 1000) / 10).replace(/^([+−]?)(\d+)$/, '$1$2.0')}%` : 'new';
+const wordsFmt = n => `${n} word${n === 1 ? '' : 's'}`;
+export const growthShown = sizes => !sizes?.files?.length ? [] : (all => [['### What this does to the size of kit text', '',
+  `- All kit text: ${wordsFmt(all.wordsBefore)} now, ${wordsFmt(all.wordsAfter)} planned (${signed(all.wordsChange)} words, ${pct(all.wordsChange, all.wordsBefore)})`,
+  ...sizes.files.map(f => `- ${f.file}: ${wordsFmt(f.wordsBefore)} now, ${wordsFmt(f.wordsAfter)} planned (${signed(f.wordsChange)} words, ${pct(f.wordsChange, f.wordsBefore)})`),
+  ...(sizes.removed?.length ? ['', 'Removed to pay for it:', ...sizes.removed.map(r => `- ${r.file}: "${collapse(String(r.sentence).replace(/`/g, ''))}" (${wordsFmt(r.words)})`)] : [])].join('\n')])(sizes.kit ?? {wordsBefore: sizes.total.wordsBefore, wordsAfter: sizes.total.wordsAfter, wordsChange: sizes.total.wordsChange});
 // What the owner is shown of a plan, to approve: how it will be built (the summary bullets, What changes where when it has one, the simpler alternatives, the risks and assumptions, and how it is reviewed),
 // then what a yes sets going. The plan file keeps its own section names; the owner is not shown them.
 const planPartOf = (plan, label) => plan.meaning[Object.keys(plan.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';

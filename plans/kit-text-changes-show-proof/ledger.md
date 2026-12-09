@@ -791,3 +791,42 @@ The owner's words in completion entry 11 and the revised plan at commit b961e1d9
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: kit-text-changes-show-proof
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2595f-1ed2-7136-b005-b3f25fb637d1
+authority: none needed
+base: 0bec3f1cb
+summary: Task 6 done: the proof sizes now give words (per file, per removal, total, and all kit text on the default branch), and the ask shows words and a percent with no bytes.
+task: 6
+outcome: done
+worker: tasks-20261209132559 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/text-size.mjs`: new `wordsOf` (runs between whitespace). `proofSizes(rows, texts, allWords?)` now also gives `wordsBefore/wordsAfter/wordsChange` on each file and on the total, `words` on each removed row (counted on the squashed text, so quote marks `>` at line starts are not counted), and `kit: {wordsBefore, wordsAfter, wordsChange}` when `allWords` is given. Bytes fields unchanged.
+- `govkit/bin/lib/action.mjs`: `kitProofOf` sums `wordsOf` over every file under `govkit` at the default ref that `isKitText` accepts, and passes it to `proofSizes`. The check's output line (`sizesLine`) still shows bytes.
+- `govkit/bin/lib/plan.mjs`: `growthShown` shows all kit text in words now and planned with change in words and percent (one decimal), each file the same, each removed sentence with its words; no bytes. Without `kit` it falls back to the total of the named files.
+- `tests/govkit/text-limits.test.mjs`: new words test (file, removal, whole kit text, no `kit` without allWords, quote marks); the existing proof test now compares the bytes fields it always checked.
+- `tests/govkit/plan.test.mjs`: the growth-block test now asserts words and percent and that "bytes" appears nowhere.
+
+## Proof observed
+`node --test tests/govkit/text-limits.test.mjs tests/govkit/plan.test.mjs`: 188 tests, 188 pass, 0 fail, new cases included. passed
+
+## Differs from the task
+No. One detail: the percent shows "new" when a file has no words now, and the quote marks `>` in a file count as words when a file is counted (runs between spaces), but not inside a removed sentence's count.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] 6. `kitProofOf` reads every kit text file at the default ref (about 100 file reads) on each call; the ask and the check call it several times per command. Harmless now; cache it if the commands slow down · evidence: `govkit/bin/lib/action.mjs` `kitProofOf`

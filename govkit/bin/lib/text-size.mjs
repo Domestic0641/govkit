@@ -11,6 +11,8 @@ export const LIST_FILE = 'text-limits.txt';
 export const LIST_PATH = `govkit/${LIST_FILE}`;   // where the list is in this repository (a project that installs the kit has none)
 const FOLDERS = ['cards', 'rules', 'records', 'standards', 'preamble'];
 const bytes = text => Buffer.byteLength(String(text), 'utf8');
+// Words: runs of characters between spaces (any whitespace).
+export const wordsOf = text => String(text ?? '').split(/\s+/).filter(Boolean).length;
 
 // The ways a card can be printed: the work's ratings (and whether its items hold requirement text) change which steps a card holds.
 const PATHS = [{}, {risk: 'low', openness: 'low', reach: 'middle'}, {risk: 'low', openness: 'low', reach: 'low', inPlace: true},
@@ -151,20 +153,23 @@ function findSpan(text, sentence) {
 // What a plan's proof rows ({file, change: 'add' | 'remove', sentence}) do to the size of each file they name. `texts` gives each file's text on
 // the default branch (a Map or an object; a file missing from it is new and has size 0). Per file: its size before, planned after and the
 // change; the total of those; each remove row found with its bytes; and the remove rows not found in their file (they take nothing off).
-export function proofSizes(rows, texts) {
+export function proofSizes(rows, texts, allWords = null) {
   const get = f => texts instanceof Map ? texts.get(f) : texts?.[f], files = new Map(), removed = [], notFound = [];
   for (const row of rows ?? []) {
     const file = clean(row.file), kind = String(row.change ?? '').trim().toLowerCase();
-    if (!files.has(file)) { const before = bytes(get(file) ?? ''); files.set(file, {file, before, after: before, change: 0}); }
+    if (!files.has(file)) { const before = bytes(get(file) ?? ''), wb = wordsOf(get(file)); files.set(file, {file, before, after: before, change: 0, wordsBefore: wb, wordsAfter: wb, wordsChange: 0}); }
     const f = files.get(file);
-    if (kind === 'add') f.change += bytes(String(row.sentence).replace(/\\\|/g, '|'));
+    if (kind === 'add') { const t = String(row.sentence).replace(/\\\|/g, '|'); f.change += bytes(t); f.wordsChange += wordsOf(t); }
     else if (kind === 'remove') {
       const span = findSpan(get(file) ?? '', row.sentence);
       if (!span) notFound.push({file, sentence: row.sentence});
-      else { const n = bytes(String(get(file)).slice(span.start, span.end)); f.change -= n; removed.push({file, sentence: row.sentence, bytes: n}); }
+      else { const cut = String(get(file)).slice(span.start, span.end), n = bytes(cut), w = wordsOf(squash(cut).text); f.change -= n; f.wordsChange -= w; removed.push({file, sentence: row.sentence, bytes: n, words: w}); }
     }
-    f.after = f.before + f.change;
+    f.after = f.before + f.change; f.wordsAfter = f.wordsBefore + f.wordsChange;
   }
   const list = [...files.values()], sum = k => list.reduce((n, f) => n + f[k], 0);
-  return {files: list, total: {before: sum('before'), after: sum('after'), change: sum('change')}, removed, notFound};
+  const out = {files: list, total: {before: sum('before'), after: sum('after'), change: sum('change'), wordsBefore: sum('wordsBefore'), wordsAfter: sum('wordsAfter'), wordsChange: sum('wordsChange')}, removed, notFound};
+  // All kit text on the default branch, in words, now and planned after (given `allWords`, the words of every kit text file there).
+  if (Number.isFinite(allWords)) out.kit = {wordsBefore: allWords, wordsAfter: allWords + out.total.wordsChange, wordsChange: out.total.wordsChange};
+  return out;
 }

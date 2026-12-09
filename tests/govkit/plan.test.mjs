@@ -1187,15 +1187,15 @@ test('kit text proof: a plan with a row for each file, its remove rows found, pa
   assert.deepEqual(checkKit(ok), []);
   assert.deepEqual(checkPlan(parsePlan(kitPlan()), planCtx()), [], 'no kit given: not checked');
 });
-test('kit text proof: the asks show each file\'s size before and after, the total growth and each sentence removed, and none for a plan with no rows', () => {
-  const p = parsePlan(kitPlan(PROOF(ROW(CARD, 'remove', 'Remove this wrapped sentence now.'), ROW(CARD, 'add', 'Added words here.')))), sizes = proofSizes(p.kitProof.rows, {[CARD]: CARD_TEXT});
-  const before = Buffer.byteLength(CARD_TEXT), cut = sizes.removed[0].bytes;
-  assert.equal(sizes.removed.length, 1);
+test('kit text proof: the asks show words and a percent, not bytes: all kit text, each file, and each sentence removed with its words; none for a plan with no rows', () => {
+  const p = parsePlan(kitPlan(PROOF(ROW(CARD, 'remove', 'Remove this wrapped sentence now.'), ROW(CARD, 'add', 'Added words here.')))), sizes = proofSizes(p.kitProof.rows, {[CARD]: CARD_TEXT}, 200);
+  // CARD_TEXT has 11 words (the two quote marks count); 5 removed, 3 added.
   for (const shown of [planShown(p, {sizes}), reviewedShown(p, {findings: [], notes: 0}, {sizes})]) {
     assert.ok(shown.includes('### What this does to the size of kit text'), shown);
-    assert.ok(shown.includes(`- ${CARD}: ${before} bytes now, ${before - cut + 17} planned (${17 - cut < 0 ? '−' : '+'}${Math.abs(17 - cut)})`), shown);
-    assert.ok(shown.includes(`- Total: ${before} bytes now, ${before - cut + 17} planned`), shown);
-    assert.ok(shown.includes(`Removed to pay for it:\n- ${CARD}: "Remove this wrapped sentence now." (${cut} bytes)`), shown);
+    assert.ok(shown.includes('- All kit text: 200 words now, 198 words planned (−2 words, −1.0%)'), shown);
+    assert.ok(shown.includes(`- ${CARD}: 11 words now, 9 words planned (−2 words, −18.2%)`), shown);
+    assert.ok(shown.includes(`Removed to pay for it:\n- ${CARD}: "Remove this wrapped sentence now." (5 words)`), shown);
+    assert.ok(!/bytes/i.test(shown), shown);
   }
   assert.ok(!planShown(p).includes('size of kit text') && !planShown(parsePlan(kitPlan())).includes('size of kit text'));
 });

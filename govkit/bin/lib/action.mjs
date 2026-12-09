@@ -14,7 +14,7 @@ import {intakeText, standing, standingLine, standingText, readingLimitLine, choi
 import {follows, holdsOf, isDue, RATINGS, FACTORS, firstLookLine, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
-import {isKitText, isKitTextFolder, proofSizes} from './text-size.mjs';
+import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
@@ -1565,7 +1565,9 @@ export function inPlaceApproval(ctx, {t, text, started, words}) {
 export function kitProofOf(repo, plan) {
   if (!kitTextOf(repo)) return null;
   const ref = defaultOrHead(repo), rows = plan?.kitProof?.rows ?? [], texts = Object.fromEntries([...new Set(rows.map(r => r.file))].map(f => [f, readAt(repo, ref, f)]));
-  return {isText: isKitText, isFolder: isKitTextFolder, sizes: proofSizes(rows, texts)};
+  // The words of every kit text file on the default branch (the paths at that ref that `isKitText` calls kit text).
+  const allWords = listAt(repo, ref, 'govkit').filter(isKitText).reduce((n, f) => n + wordsOf(readAt(repo, ref, f)), 0);
+  return {isText: isKitText, isFolder: isKitTextFolder, sizes: proofSizes(rows, texts, allWords)};
 }
 // The sizes of the proof as one line for the check's output; none for a plan with no rows.
 const sizesLine = kit => { const z = kit?.sizes; return z?.files.length ? `kit text sizes on the default branch, now and planned: ${z.files.map(f => `${f.file} ${f.before} -> ${f.after} (${f.change >= 0 ? '+' : ''}${f.change})`).join('; ')}; total ${z.total.before} -> ${z.total.after} (${z.total.change >= 0 ? '+' : ''}${z.total.change}) bytes` : null; };

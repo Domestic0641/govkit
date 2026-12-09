@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {load} from '../../govkit/bin/lib/framework.mjs';
-import {measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
+import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 const map = o => new Map(Object.entries(o));
@@ -81,9 +81,9 @@ test('kit text: proof rows give each file\'s size before, after and change, each
     {file: '`govkit/rules/b.md`', change: 'add', sentence: 'a \\| b'},
     {file: 'govkit/rules/new.md', change: 'add', sentence: 'xyz'}], texts);
   const a = Buffer.byteLength(texts['govkit/cards/a.md']);
-  assert.deepEqual(r.files, [{file: 'govkit/cards/a.md', before: a, after: a - 18 + 4, change: -14}, {file: 'govkit/rules/b.md', before: 3, after: 8, change: 5}, {file: 'govkit/rules/new.md', before: 0, after: 3, change: 3}]);
-  assert.deepEqual(r.removed, [{file: 'govkit/cards/a.md', sentence: 'Two sentence here.', bytes: 18}]);
-  assert.deepEqual(r.total, {before: a + 3, after: a - 14 + 8 + 3, change: -6});
+  assert.deepEqual(r.files.map(({file, before, after, change}) => ({file, before, after, change})), [{file: 'govkit/cards/a.md', before: a, after: a - 18 + 4, change: -14}, {file: 'govkit/rules/b.md', before: 3, after: 8, change: 5}, {file: 'govkit/rules/new.md', before: 0, after: 3, change: 3}]);
+  assert.deepEqual(r.removed.map(({file, sentence, bytes}) => ({file, sentence, bytes})), [{file: 'govkit/cards/a.md', sentence: 'Two sentence here.', bytes: 18}]);
+  assert.deepEqual({before: r.total.before, after: r.total.after, change: r.total.change}, {before: a + 3, after: a - 14 + 8 + 3, change: -6});
   assert.deepEqual(r.notFound, []);
 });
 
@@ -103,4 +103,20 @@ test('kit text: a removal not found in its file is listed and takes nothing off'
   assert.deepEqual(r.notFound.map(x => x.sentence), ['Not here.', 'One … nowhere', 'x']);
   assert.equal(r.total.change, 0);
   assert.deepEqual(r.removed, []);
+});
+
+test('kit text: words are counted for a file, a removal and the whole of kit text', () => {
+  assert.equal(wordsOf('  a  b\nc\td '), 4);
+  assert.equal(wordsOf(''), 0);
+  const texts = {'govkit/cards/a.md': 'One sentence here. Two sentence here.\nThree.', 'govkit/rules/b.md': 'abc def'};
+  const rows = [{file: 'govkit/cards/a.md', change: 'remove', sentence: 'Two sentence here.'}, {file: 'govkit/cards/a.md', change: 'add', sentence: 'New one.'}, {file: 'govkit/rules/b.md', change: 'add', sentence: 'x'}];
+  const r = proofSizes(rows, texts, 100);
+  assert.deepEqual(r.files.map(f => [f.wordsBefore, f.wordsAfter, f.wordsChange]), [[7, 6, -1], [2, 3, 1]]);
+  assert.equal(r.removed[0].words, 3);
+  assert.deepEqual(r.total, {...r.total, wordsBefore: 9, wordsAfter: 9, wordsChange: 0});
+  assert.deepEqual(r.kit, {wordsBefore: 100, wordsAfter: 100, wordsChange: 0});
+  assert.deepEqual(proofSizes([{file: 'govkit/rules/b.md', change: 'add', sentence: 'a b c'}], texts, 50).kit, {wordsBefore: 50, wordsAfter: 53, wordsChange: 3});
+  assert.equal(proofSizes(rows, texts).kit, undefined, 'no words of all kit text given: none worked out');
+  const q = proofSizes([{file: 'govkit/records/x.md', change: 'remove', sentence: 'the way the work goes'}], {'govkit/records/x.md': '> the way\n> the work goes\nKept.'});
+  assert.equal(q.removed[0].words, 5, 'quote marks are not words');
 });
