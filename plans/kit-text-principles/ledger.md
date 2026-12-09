@@ -393,3 +393,126 @@ Nothing that changes the work.
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: kit-text-principles
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: dd4343e51
+summary: task 1: kit text measured and held to a list of limits
+task: 1
+outcome: done
+worker: tasks-20261209052114 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/text-size.mjs` (new): `measure` gives the bytes of every `.md` under cards, rules, records, standards and preamble (`file <path>`), and of each card as `renderCard` prints it (`card <action> <stage>`): planning intent, meaning, open and simple; plan-review check, review and challenge; delivery-review, completion and execute (each `whole`); worker research and worker review (whole form, both standards); and `card always block`. Each card entry is the largest over the paths (unrated, simple, in place, ask first, review first, each with and without requirement text); the plan-review, execute and delivery-review cards carry both standards. It also reads and writes the list (`<name> <bytes>`, sorted by name), and has `compare`, `lower`, `describe`.
+- `govkit/bin/text-limits.mjs` (new): prints each entry with size and limit, then each entry with no line in the list's own form; `--lower` lowers limits and removes lines with no entry, never raises or adds, and names what it left for the owner's yes.
+- `govkit/text-limits.txt` (new): 40 lines, today's sizes, made by copying the command's own output of lines with no entry. Not added to `govkit/install-manifest.txt`.
+- `tests/govkit/text-limits.test.mjs` (new): the kit matches its list; over, under, missing and stale entries each reported with size and limit; the lowering never writes a larger figure or a new line; sorting and parsing; a doc loaded in memory with one sentence added to the execute card's Purpose is reported over its limit.
+
+## Proof observed
+`node --test --test-name-pattern="limit" tests/govkit/text-limits.test.mjs tests/govkit/complete-merge.test.mjs`: 8 tests, 8 passed (6 of them in text-limits.test.mjs, all passing; the file's own proof `node --test tests/govkit/text-limits.test.mjs` is the same 6 cases). passed
+
+## Differs from the task
+- The in-memory test changes the parsed kit (`load(kit)`, then a field of the card), so the file entries stay as on disk; it reports the `card execute whole` entry over its limit, and no file entry, because the file on disk is not changed. The task asked for "the card's file and its card entries"; a file entry cannot be over without a file change in memory, which `measure` does not take.
+- `card always block` names the always-loaded block; `card planning simple` is measured on the simple path only, as the task's wording gives one procedure for simple work.
+- Sizes today: planning.md is 32794 B, as the plan review's note says.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: kit-text-principles
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: dd4343e51
+summary: task 2: a limit raise is put to the owner and recorded at the merge
+task: 2
+outcome: done
+worker: tasks-20261209052114 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/text-size.mjs`: `changes(before, after)` returns raised (both sizes), added and removed entries; no old list gives none (so the first list is not growth), and no list on either side gives none; helpers `changesBetween`, `changesText`, `changeLines`, `LIST_PATH` (`govkit/text-limits.txt`).
+- `govkit/bin/lib/complete.mjs`: the start of completion prints a "Kit text limits" section (branch tip against the merge-base with the default branch, both sizes) with a line to put it to the owner with the acceptance, and nothing when there is none. The route `accepted`, inside the merge's change step (so on every path that builds a merge), compares the default tip's list with the merged tree's; with any raise, added line or removed line and no owner's words it refuses `limit-raised` before the project check, naming each entry and both sizes and `--owner`, and nothing is merged. With the words it merges and writes each change, with both sizes and the words, into the completion entry's Integrated section (`- Kit text limit: …`); the simple-work report has a "Kit text limits changed" part; under `--check` the report notes it and does not refuse.
+- `govkit/bin/lib/action.mjs`: the route `accepted` passes `owner` (the `--owner` words, or for larger work the acceptance words) to the merge step.
+- `tests/govkit/complete-merge.test.mjs`: two cases: simple work refused without words (tips unchanged) and merged with them, entry and report holding the raise and words; work beyond simple shows it at start and records it with the acceptance words, and a lowered limit alone shows and records nothing.
+- The pure cases of 2.6 are in `tests/govkit/text-limits.test.mjs` (task 1's entry).
+
+## Proof observed
+`node --test --test-name-pattern="limit" tests/govkit/text-limits.test.mjs tests/govkit/complete-merge.test.mjs`: tests 8, pass 8, fail 0, skipped 0; the new cases ran. passed
+
+## Differs from the task
+- A list that exists only on the merged side (the default branch has none) is the start of the list and counts as no growth; otherwise the very change that adds the list would be refused. A list removed whole is reported as removals.
+- For work beyond simple the route already needs the owner's words (`needs-owner`), so `limit-raised` can only be reached on simple work; the larger-work case is tested as the words being recorded, not refused.
+- Done-in-place merging does not run the comparison (its files are on a safe list that excludes the limits list).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The whole everyday run and the other complete-merge cases were not run (the task says run only its Proof); the added code is inside the shared merge path of `accepted`, so the delivery check should show them · evidence: `govkit/bin/lib/complete.mjs` change step
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: kit-text-principles
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a2592c-4775-70d0-9499-2b26c047f1b5
+authority: none needed
+base: dd4343e51
+summary: task 3: the design notes, the placement guide, the trace and this repository's rules point to the kit-text requirements and name the list of limits
+task: 3
+outcome: done
+worker: tasks-20261209052519 · claude-bridge/claude-fable-5-2
+
+## Done
+- `govkit/design.md`, "How guidance is delivered" · reader: agents and the owner reading why the kit is built as it is · policy and context. It keeps the three kinds (guarantee, setting, guidance), then says that where guidance lives and how much there may be is bound by the two requirements of `kit-text` (`capabilities/kit-text.md`), stated there and nowhere else. The order of preference for enforcing a guarantee, "judgments and proofs are stated in the record template" and "a rule exists only in two cases" are removed, as the first requirement states them. Kept as explanation that binds nothing: why text is kept small, what "a command" covers (it also supplies a fact), and which rules are always loaded and for which capabilities.
+- `govkit/docs/placement.md` · reader: an agent that edits kit text · documentation for users. "Principles" (six numbered) is replaced by "What binds" (the principles are the requirement of `kit-text`, a breach is a finding at any review, the test is the way to apply them) and "This guide's own advice" (a rule states policy, not mechanics; ordered steps go on a card; marked as advice that no requirement holds). The test and the other sections are unchanged. New section "The size limits": the list `govkit/text-limits.txt` and what the check fails on, the lowering command `node govkit/bin/text-limits.mjs --lower`, that a raise, a new line or a removed line needs the owner's yes at the merge, and how a clash is settled (take the default branch's list whole, then lower; a line the change itself raises or adds is written again).
+- `govkit/trace.md` · reader: whoever checks that every part serves a requirement · policy and context. New section `kit-text`, between `execution` and `model-selection`, with one row for each of the two requirements, naming the parts that serve it.
+- `AGENTS.md`, "What is where" · reader: every session in this repository · documentation for users. One new bullet for `govkit/text-limits.txt`: what it limits, that the project's check enforces it, the printing and lowering command, that a raise, a new line or a removed line is put to the owner at acceptance and refused at the merge without their words, and a pointer to the placement guide. The generated block is untouched.
+- Claims checked against `govkit/bin/lib/text-size.mjs`, `govkit/bin/text-limits.mjs`, the uncommitted change to `govkit/bin/lib/complete.mjs` and `govkit.yaml`.
+
+## Proof observed
+- `node --test tests/govkit/text-limits.test.mjs`: 6 tests, 6 passed, 0 failed (no measured file changed size: the four documents are outside the measured folders).
+- The lines between the BEGIN and END GOVKIT STATIC RULES markers of `AGENTS.md`, compared with `cmp` against the output of `node govkit/bin/render.mjs --static`: identical, 9558 bytes each.
+passed
+
+## Differs from the task
+- No. One point for the delivery review: `capabilities/kit-text.md`, which the four documents name, does not exist on the branch; the plan writes it at acceptance, so the pointers hold from the merge.
+- In the placement guide the old principles 1, 2, 5 and 6 are removed without a restatement, as the requirement holds them; the test's rows carry their application.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- This repository's own rules in `govkit.yaml` for plan-review and delivery-review still tell the reviewers to check kit text "against the placement guide", which no longer states the principles · why: once the requirement is live the reviewers should be pointed to it, or to the proof item that replaces these rules · seen: `govkit.yaml`, `actions`; `govkit/docs/placement.md`, "What binds" · for: kit-text
+
+## Findings
+- [note] The merge reports every removed line of the list, also the line of a file the change deleted (which the lowering command removes itself), so deleting a file of kit text needs the owner's words at the merge; the placement guide and `AGENTS.md` say "a removed line" to match the code, which is wider than the plan's "a limit taken off a file" · evidence: `changes` in `govkit/bin/lib/text-size.mjs`; `acceptedRun` in `govkit/bin/lib/complete.mjs`

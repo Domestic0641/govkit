@@ -325,6 +325,15 @@ own for an action, and the profile that takes in new requests (`intake`: the nor
   capabilities, the stages are `planning`, `execution`, `review` and
   `completion`, and the concerns that hold at every stage are `authority`,
   `model-selection`, `owner-approvals`, `records`, `research` and `sessions`.
+- `govkit/text-limits.txt`: the size limit, in bytes, of each file of kit
+  text (cards, rules, record templates, standards, default-route texts) and
+  of each card as printed at each stage. The project's check enforces it: an
+  entry over its limit, under it or with no line fails.
+  `node govkit/bin/text-limits.mjs` prints each size against its limit, and
+  with `--lower` lowers the list after text gets smaller; it never raises a
+  limit. A raise, a new line or a removed line is put to the owner at
+  acceptance, and the merge refuses it without their words.
+  `govkit/docs/placement.md`, "The size limits", says how to work with it.
 - `govkit/audit/`: the inventories of the old kit and the
   recommendations made from them.
 - `govkit/needs.md`: what the cards ask of commands. `govkit/trace.md`:
