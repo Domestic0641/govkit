@@ -29,5 +29,5 @@ none
 - for: research
 - seen-in: kit-text-principles
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: research-workers-run-side-by-side (the owner said: Yes)
