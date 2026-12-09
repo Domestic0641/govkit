@@ -149,3 +149,41 @@ none
 
 ## Findings
 - [corrected] A refused start's reason is cut to one line, so a missing model is not named: Paseo's error is "Failed to create agent: Pi RPC process exited…\nWarning: …\nError: Model "…" not found", and paseoReason returns only its first line · evidence: govkit/bin/lib/launch.mjs paseoReason (firstLine(msg)); observed error text in Proof observed · touches: tasks · why: task 3 added: the reason is the message's Error: line; live check of the refused start rerun
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: general-hand-over
+action: execute
+route: delivered
+date: 2026-12-09
+session: 01a25892-7c2a-769f-982f-7a4750b69cc9
+authority: none needed
+base: c5e6331cc
+summary: A refused start now names its cause from the last Error: line of Paseo's multi-line JSON message; live check on Paseo 0.20.1 shows Model "nosuchmodel" not found.
+task: 3
+outcome: done
+worker: tasks-20261209032117 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/launch.mjs`: new `messageReason` used by `paseoReason`. For a JSON `error.message` of several lines it gives the last line starting `Error:`, else the first line not starting `Warning:`; a one-line message is given as before (first line).
+- `tests/govkit/launch.test.mjs`: new test with the live-shaped message ("Failed to create agent: …", `Warning:` lines, then `Error: Model "x" not found …`) giving the `Error:` line, and a case with no `Error:` line giving the first non-warning line. Task 1's cases are unchanged and pass.
+
+## Proof observed
+- `node --test tests/govkit/launch.test.mjs`: 35 tests, 35 pass, 0 fail.
+- Live (3.3), Paseo 0.20.1 on this host: `startWorker` with model `nosuchmodel` threw `Error: Model "nosuchmodel" not found. Use --list-models to see available models.` No session was left: `paseo ls` shows none named for the check.
+- passed
+
+## Differs from the task
+Yes, in the live check only: a model written `claude-bridge/no-such-model-xyz` is accepted by Paseo at start (the session starts and then ends in status error), so it gives no refusal. A bare name (`nosuchmodel`) is refused at start with the live shape, and that was used. Two throw-away check sessions ("live3 check") were created by my trials: the first was stopped by the kit's wrong-folder guard (I passed cwd /tmp), the second I archived by hand; neither remains running.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A model with a provider-style prefix that the host does not offer is accepted by `paseo run` and fails only afterwards (status error), so the kit's start reports success · why: `hasModel` is the only guard and a caller who skips it sees no refusal · seen: live check, paseo run --model claude-bridge/no-such-model-xyz gave exit 0 and a session in status error · for: new
+
+## Findings
+none

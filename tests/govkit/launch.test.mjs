@@ -183,6 +183,15 @@ test('startWorker reports Paseo\'s own error: its JSON message after the warning
   assert.throws(() => startWorker(only.l, o), /^Error: Warning: old flag$/);
 });
 
+test('startWorker gives the Error: line of a several-line JSON message', () => {
+  const o = {workspace: null, cwd: '/', title: 'T', provider: 'x', model: 'm', thinking: 'low', labels: {}, prompt: 'p'};
+  const msg = 'Failed to create agent: refused\nWarning: old flag\nWarning: other\nError: Model "x" not found in provider pi';
+  const f = fakePaseo({'run': {err: JSON.stringify({error: {message: msg}}), code: 1}});
+  assert.throws(() => startWorker(f.l, o), /^Error: Error: Model "x" not found in provider pi$/);
+  const g = fakePaseo({'run': {err: JSON.stringify({error: {message: 'Warning: w\nplain reason\nmore'}}), code: 1}});
+  assert.throws(() => startWorker(g.l, o), /^Error: plain reason$/);
+});
+
 test('startWorker marks a start that may have happened as uncertain: exit 0 without a readable id', () => {
   const o = {workspace: null, cwd: '/', title: 'T', provider: 'x', model: 'm', thinking: 'low', labels: {}, prompt: 'p'};
   for (const run of [{out: 'not json'}, {out: {nothing: 1}}])

@@ -67,6 +67,14 @@ export function paseoProjectFolders(env = process.env) {
   return {ok: true, folders: r.json.map(p => p?.path).filter(c => typeof c === 'string' && c && c !== '/').map(c => expand(c, env))};
 }
 
+// The reason in a JSON message of several lines: its last line starting 'Error:', else its first line that is not a 'Warning:'; a
+// one-line message is given as it is.
+function messageReason(msg) {
+  const lines = msg.split('\n').map(x => x.trim()).filter(Boolean);
+  if (lines.length <= 1) return firstLine(msg);
+  return [...lines].reverse().find(x => x.startsWith('Error:')) ?? lines.find(x => !x.startsWith('Warning:')) ?? lines[0];
+}
+
 // Paseo's own reason for a refused command: the JSON error.message in its stdout or stderr (the JSON may follow its warnings), else the
 // first stderr line that is not a warning or a workspace note. '' when it gave none.
 function paseoReason(r) {
@@ -75,7 +83,7 @@ function paseoReason(r) {
     if (from < 0 || to < from) continue;
     try {
       const msg = JSON.parse(s.slice(from, to + 1))?.error?.message;
-      if (typeof msg === 'string' && msg.trim()) return firstLine(msg);
+      if (typeof msg === 'string' && msg.trim()) return messageReason(msg);
     } catch { /* not JSON: try the next */ }
   }
   return String(r.stderr ?? '').split('\n').map(x => x.trim()).find(x => x && !/^(Warning:|Using workspace)/.test(x)) ?? '';
