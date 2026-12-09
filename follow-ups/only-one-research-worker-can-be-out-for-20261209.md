@@ -29,5 +29,5 @@ none
 - for: research
 - seen-in: kit-text-principles
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
