@@ -1724,3 +1724,27 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 32
+kind: delivery-review
+record: plan-ledger
+plan: planning-redesign
+action: delivery-review
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: fea5f14e4
+summary: Task 15 fixed hand-end.test.mjs (8/8 passed); one remaining test in complete-clones-and-checks.test.mjs calls aliased draftPlan (openPlan) without Phase 1 ratings
+reviewer: same context · model unknown
+
+## What was corrected
+- Finding 29.1: Task 15 updated `draftChecked` in `tests/govkit/fixtures.mjs` to set Phase 1 ratings before drafting; `tests/govkit/hand-end.test.mjs` now passes (8/8).
+
+## Checked against
+Finding 29.1, commit `fea5f14e4`, mechanical check output (task 15 proof and full project check), and a repository-wide grep for `draftPlan` and `firstLook` across `tests/govkit/`.
+
+## Findings
+- [open] Project check fails on `tests/govkit/complete-clones-and-checks.test.mjs:136,163` because the test imports `draftPlan as openPlan` and calls it without setting Phase 1 ratings first (`no-phase-one-ratings`) · evidence: Mechanical check project check output (`tests/govkit/complete-clones-and-checks.test.mjs:11,136,163`) · touches: delivery
