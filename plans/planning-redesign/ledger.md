@@ -902,3 +902,38 @@ none
 
 ## Findings
 - [accepted] The integration proof remains incomplete and the named test file fails in eight existing cases after planning projection and rating changes; the planner must arrange correction and complete review-first revision coverage · evidence: tests/govkit/open.test.mjs and /tmp/open-proof-20261210c.log · touches: delivery · why: Re-handing Task 7 on top of a51357db6 so the worker fixes the remaining 8 obsolete assertions in open.test.mjs and adds the review-first revision check
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 754228640
+summary: Partially updated revision integration coverage; proof failed on existing integration expectations
+task: 7
+outcome: partly done
+worker: tasks-20261210194605 · openai-codex/gpt-6.1-terra
+
+## Done
+Removed the obsolete pre-intent combined-ask test and strengthened the meaning-stage item revision test in tests/govkit/open.test.mjs: both record submission and route checking reject the original scenario and accept the revision, and the ask includes the revised item before the plan.
+
+## Proof observed
+`node --test tests/govkit/open.test.mjs`: 24 passed, 8 failed, 26.5 seconds; the revision test passed. The failures include outdated phase-output assertions, missing ratings in older fixtures, and a plan-moved assertion. not verified
+
+## Differs from the task
+The open-stage and review-first revision/commit cases were not added; the proof did not pass. The obsolete first-look setups and other existing failures remain for the planner to settle. Full output: /tmp/planning-redesign-open-test.log.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The targeted integration proof has eight failing existing cases and the open-stage and review-first revision paths remain unproved; the planner must coordinate correction of the stale fixtures and any underlying behaviour before delivery · evidence: tests/govkit/open.test.mjs and /tmp/planning-redesign-open-test.log · touches: delivery
