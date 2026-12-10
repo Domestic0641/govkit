@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: direct work
 - project: arbor-docs-library
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: completed-session-starts-planning (the owner said: i approve this. use deepseek provider but sounds good.)
