@@ -240,15 +240,15 @@ Reach: high: Touches the planning card, renderer, parser, action/level/plan/reco
 - Pure `projectPlanning` phase/path/findings/route-decider/record-producer projection across Phase 1, all four Phase 2 paths, research in both phases, open vs settled findings, Phase 2 item-revision records, and direct in-place output · risk: leaked steps, stale `approve-intent` withdrawal deciders, dropped revision records, or blocked correction routes after settling findings · cheapest: in-memory unit tests against loaded kit doc · Task 1 (`tests/govkit/render.test.mjs`)
 - Four-key `text-size` mapping across all reachable Phase 1 and Phase 2 render variants · risk: unmeasured render variant or accidental limit-key add/remove · cheapest: in-memory `text-size` measurement test · Task 3 (`tests/govkit/text-limits.test.mjs`)
 - Per-factor `--why` validation, multi-item `in-place` eligibility, `--start`-keyed `intentParts`/`wayLine`, and `intentShown` ratings-with-reasons formatting · risk: single reason copied across factors or requirement-bearing item bypassing in-place check · cheapest: in-memory unit tests on pure `plan.mjs` / `models.mjs` functions · Task 4 (`tests/govkit/plan.test.mjs`, `tests/govkit/models.test.mjs`)
-- Parity between `record submit` and `route --check` on Phase 2 item revisions (when committed item and drafted revision disagree on scenarios) in `meaning`, `open`, and `review-first`, plus end-to-end sequence approval (`--start` on both intent routes), pre-ask `in-place` refusal + `--items` scoping, direct rendered in-place Phase 2 output, already-wanted item start, and live Phase 2 re-render + non-destructive draft update on `govkit level` path switch · risk: broken atomic records commit, stale check fingerprint, `itemsMoved` on `review-first`, or lost authored plan sections · cheapest: bounded repo integration tests with fake launcher, updating existing cases rather than adding to already-over-limit files · Task 6 (`tests/govkit/record.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/check-route.test.mjs`)
+- Parity between `record submit` and `route --check` on Phase 2 item revisions (when committed item and drafted revision disagree on scenarios) in `meaning`, `open`, and `review-first`, plus end-to-end sequence approval (`--start` on both intent routes), pre-ask `in-place` refusal + `--items` scoping, direct rendered in-place Phase 2 output, already-wanted item start, and live Phase 2 re-render + non-destructive draft update on `govkit level` path switch · risk: broken atomic records commit, stale check fingerprint, `itemsMoved` on `review-first`, or lost authored plan sections · cheapest: bounded repo integration tests with fake launcher, one test file per task · Tasks 6–9 (`tests/govkit/record.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/check-route.test.mjs`)
 
 ### Documentation
-- `govkit/design.md` · kit users and maintainers · policy/context · replace upfront first-look description with two-phase path-driven planning and end-of-Phase-1 ratings · Task 10
-- `govkit/docs/action-command.md` · maintainers and command authors · user documentation · document Phase 1 / Phase 2 rendering, `--start` on intent routes, per-factor `--why` and `--items` on `level`, and live Phase 2 re-render · Task 10
-- `govkit/docs/ratings-policy.md` · maintainers · policy/context · update current rating-timing policy to end of Phase 1 while preserving dated trial observations as history · Task 10
-- `govkit/docs/hand-over.md` · maintainers · policy/context · update planner selection, pre-rating research fallback, and brief inputs to Phase 1 ratings with per-factor reasons · Task 10
-- `govkit/docs/completion.md` · maintainers · policy/context · update in-place completion proof description from "at the first look" to the recorded Phase 1 look · Task 10
-- `govkit/docs/what-every-record-asks.md` · users and maintainers · user documentation · sync record-template descriptions with the updated `plan.md`, `governance-ledger.md`, and `plan-ledger.md` templates · Task 10
+- `govkit/design.md` · kit users and maintainers · policy/context · replace upfront first-look description with two-phase path-driven planning and end-of-Phase-1 ratings · Task 13
+- `govkit/docs/action-command.md` · maintainers and command authors · user documentation · document Phase 1 / Phase 2 rendering, `--start` on intent routes, per-factor `--why` and `--items` on `level`, and live Phase 2 re-render · Task 13
+- `govkit/docs/ratings-policy.md` · maintainers · policy/context · update current rating-timing policy to end of Phase 1 while preserving dated trial observations as history · Task 13
+- `govkit/docs/hand-over.md` · maintainers · policy/context · update planner selection, pre-rating research fallback, and brief inputs to Phase 1 ratings with per-factor reasons · Task 13
+- `govkit/docs/completion.md` · maintainers · policy/context · update in-place completion proof description from "at the first look" to the recorded Phase 1 look · Task 13
+- `govkit/docs/what-every-record-asks.md` · users and maintainers · user documentation · sync record-template descriptions with the updated `plan.md`, `governance-ledger.md`, and `plan-ledger.md` templates · Task 13
 
 ### 1. Card schema and planning projection engine
 Realizes: Planning runs in two code-rendered phases; The ratings decide which steps are done
@@ -313,55 +313,76 @@ Actions: none
 Proof: `node --test tests/govkit/built.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
-### 6. Core integration proofs for sequence approval, in-place re-check, live re-render, and Phase 2 item revisions
-Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; The ratings pick each role's profile; An approval is a plain summary
-Read: `tests/govkit/record.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/check-route.test.mjs`
+### 6. Integration proofs in record.test.mjs
+Realizes: Planning runs in two code-rendered phases; An approval is a plain summary
+Read: `tests/govkit/record.test.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/records/governance-ledger.md`
 Actions: none
-- 6.1 `tests/govkit/record.test.mjs`: add a test where a committed item and its Phase 2 draft revision disagree on scenarios and prove `record submit` validates against the revision in both `meaning` and `open` (and keep `What it serves` + `What comes next` checks current).
-- 6.2 `tests/govkit/open.test.mjs`: update the removed pre-intent combined ask test and prove `plan written --check` and `review-first` `plan approved` agree with `record submit` on a revised item's scenarios, include the revision in the owner ask, and commit it cleanly without `itemsMoved`.
-- 6.3 `tests/govkit/action-intent.test.mjs`: update upfront first-look assertions to Phase 1, and add targeted proofs for pre-ask `in-place` refusal after a requirement-bearing draft (and `--items` scoping when a queued item has requirements), direct rendered in-place Phase 2 output at approval and `openInPlace`, already-wanted item start, and live Phase 2 card re-render + non-destructive draft update when `govkit level` switches paths.
-- 6.4 `tests/govkit/check-route.test.mjs`: add targeted proofs for `--start` sequence approval on both intent routes recording all drafted items with dependencies while starting Phase 2 only for the selected item(s) (single-item and multi-item starts).
-Proof: `node --test --test-concurrency=2 tests/govkit/record.test.mjs tests/govkit/open.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs` exits 0 with all cases passing.
+- 6.1 `tests/govkit/record.test.mjs`: update obsolete upfront first-look / `What comes next` setup assertions, and add a test where a committed item and its Phase 2 draft revision disagree on scenarios proving `record submit` validates against the revision in both `meaning` and `open`.
+Proof: `node --test tests/govkit/record.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
-### 7. Align fast and medium integration test setup with end-of-Phase-1 ratings
+### 7. Integration proofs in open.test.mjs
+Realizes: Planning runs in two code-rendered phases; The ratings decide which steps are done; An approval is a plain summary
+Read: `tests/govkit/open.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`
+Actions: none
+- 7.1 `tests/govkit/open.test.mjs`: update the removed pre-intent combined ask test and any obsolete upfront first-look setup, and prove `plan written --check` and `review-first` `plan approved` agree with `record submit` on a revised item's scenarios, include the revision in the owner ask, and commit it cleanly without `itemsMoved`.
+Proof: `node --test tests/govkit/open.test.mjs` exits 0 with all cases passing.
+Where: a worker
+
+### 8. Integration proofs in action-intent.test.mjs
+Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; The ratings pick each role's profile
+Read: `tests/govkit/action-intent.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/level.mjs`
+Actions: none
+- 8.1 `tests/govkit/action-intent.test.mjs`: update upfront first-look assertions to Phase 1, and ensure targeted proofs pass for pre-ask `in-place` refusal after a requirement-bearing draft (and `--items` scoping when a queued item has requirements), direct rendered in-place Phase 2 output at approval and `openInPlace`, already-wanted item start, and live Phase 2 card re-render + non-destructive draft update when `govkit level` switches paths.
+Proof: `node --test tests/govkit/action-intent.test.mjs` exits 0 with all cases passing.
+Where: a worker
+
+### 9. Integration proofs in check-route.test.mjs
+Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; An approval is a plain summary
+Read: `tests/govkit/check-route.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`
+Actions: none
+- 9.1 `tests/govkit/check-route.test.mjs`: update obsolete upfront first-look assertions to Phase 1 per-factor ratings, and add targeted proofs for `--start` sequence approval on both intent routes recording all drafted items with dependencies while starting Phase 2 only for the selected item(s) (single-item and multi-item starts).
+Proof: `node --test tests/govkit/check-route.test.mjs` exits 0 with all cases passing.
+Where: a worker
+
+### 10. Align fast and medium integration test setup with end-of-Phase-1 ratings
 Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; The ratings pick each role's profile
 Read: `tests/govkit/provider.test.mjs`, `tests/govkit/hold.test.mjs`, `tests/govkit/usage.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
 Actions: none
-- 7.1 `tests/govkit/provider.test.mjs`: update setup calls that depended on upfront `firstLook`.
-- 7.2 `tests/govkit/hold.test.mjs`: update setup calls that depended on upfront `firstLook`.
-- 7.3 `tests/govkit/usage.test.mjs`: update setup calls that depended on upfront `firstLook`.
-- 7.4 `tests/govkit/hand-rereview.test.mjs`: update setup calls that depended on upfront `firstLook`.
+- 10.1 `tests/govkit/provider.test.mjs`: update setup calls that depended on upfront `firstLook`.
+- 10.2 `tests/govkit/hold.test.mjs`: update setup calls that depended on upfront `firstLook`.
+- 10.3 `tests/govkit/usage.test.mjs`: update setup calls that depended on upfront `firstLook`.
+- 10.4 `tests/govkit/hand-rereview.test.mjs`: update setup calls that depended on upfront `firstLook`.
 Proof: `node --test tests/govkit/provider.test.mjs tests/govkit/hold.test.mjs tests/govkit/usage.test.mjs tests/govkit/hand-rereview.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
-### 8. Align action-corrections and hand-packets test setup
+### 11. Align action-corrections and hand-packets test setup
 Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; The ratings pick each role's profile
 Read: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/hand-packets.test.mjs`
 Actions: none
-- 8.1 `tests/govkit/action-corrections.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and `projectPlanning`, without adding slow cases.
-- 8.2 `tests/govkit/hand-packets.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and planner hand-off briefs, without adding slow cases.
+- 11.1 `tests/govkit/action-corrections.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and `projectPlanning`, without adding slow cases.
+- 11.2 `tests/govkit/hand-packets.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and planner hand-off briefs, without adding slow cases.
 Proof: `node --test --test-concurrency=2 tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
-### 9. Align complete-merge test setup
+### 12. Align complete-merge test setup
 Realizes: Planning runs in two code-rendered phases; The ratings decide which steps are done
 Read: `tests/govkit/complete-merge.test.mjs`
 Actions: none
-- 9.1 `tests/govkit/complete-merge.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and in-place completion wording, without adding slow cases.
+- 12.1 `tests/govkit/complete-merge.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and in-place completion wording, without adding slow cases.
 Proof: `node --test tests/govkit/complete-merge.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
-### 10. Update governing docs and design notes for two-phase planning
+### 13. Update governing docs and design notes for two-phase planning
 Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; The ratings pick each role's profile
 Read: `govkit/design.md`, `govkit/docs/action-command.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/docs/what-every-record-asks.md`
 Actions: none
-- 10.1 `govkit/design.md`: update the planning and four-ways overview from upfront first-look to two-phase path-driven planning and end-of-Phase-1 ratings.
-- 10.2 `govkit/docs/action-command.md`: document Phase 1 / Phase 2 rendering, `--start` on intent routes, per-factor `--why` and `--items` on `level`, and live Phase 2 re-render.
-- 10.3 `govkit/docs/ratings-policy.md`: update current rating-timing policy to end of Phase 1 while keeping dated trial observations clearly labelled as history.
-- 10.4 `govkit/docs/hand-over.md`: update planner selection, pre-rating research fallback, and brief inputs to Phase 1 ratings with per-factor reasons.
-- 10.5 `govkit/docs/completion.md`: update in-place completion proof description from "at the first look" to the recorded Phase 1 look.
-- 10.6 `govkit/docs/what-every-record-asks.md`: sync the record-template descriptions with the updated `plan.md`, `governance-ledger.md`, and `plan-ledger.md` templates.
+- 13.1 `govkit/design.md`: update the planning and four-ways overview from upfront first-look to two-phase path-driven planning and end-of-Phase-1 ratings.
+- 13.2 `govkit/docs/action-command.md`: document Phase 1 / Phase 2 rendering, `--start` on intent routes, per-factor `--why` and `--items` on `level`, and live Phase 2 re-render.
+- 13.3 `govkit/docs/ratings-policy.md`: update current rating-timing policy to end of Phase 1 while keeping dated trial observations clearly labelled as history.
+- 13.4 `govkit/docs/hand-over.md`: update planner selection, pre-rating research fallback, and brief inputs to Phase 1 ratings with per-factor reasons.
+- 13.5 `govkit/docs/completion.md`: update in-place completion proof description from "at the first look" to the recorded Phase 1 look.
+- 13.6 `govkit/docs/what-every-record-asks.md`: sync the record-template descriptions with the updated `plan.md`, `governance-ledger.md`, and `plan-ledger.md` templates.
 Proof: `! grep -rnE "first[- ]look|no-first-look" govkit/design.md govkit/docs/action-command.md govkit/docs/hand-over.md govkit/docs/completion.md govkit/docs/what-every-record-asks.md` exits 0.
 Where: a worker
 Profile: strong-architect: writes final documentation wording

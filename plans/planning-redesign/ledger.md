@@ -831,4 +831,4 @@ none
 none
 
 ## Findings
-- [open] The remaining integration proofs and updates are unfinished, and the specified four-file proof fails; they need completion and diagnosis by the planner or a worker. · evidence: tests/govkit/action-intent.test.mjs and /tmp/planning-redesign-task6-proof.log · touches: delivery
+- [corrected] The remaining integration proofs and updates are unfinished, and the specified four-file proof fails; they need completion and diagnosis by the planner or a worker. · evidence: tests/govkit/action-intent.test.mjs and /tmp/planning-redesign-task6-proof.log · touches: tasks (the reviewer said delivery) · why: Split the four-file integration test task into four single-file tasks (Tasks 6-9) so each terra medium worker has a focused single-file scope
