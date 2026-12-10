@@ -1748,3 +1748,38 @@ Finding 29.1, commit `fea5f14e4`, mechanical check output (task 15 proof and ful
 
 ## Findings
 - [corrected] Project check fails on `tests/govkit/complete-clones-and-checks.test.mjs:136,163` because the test imports `draftPlan as openPlan` and calls it without setting Phase 1 ratings first (`no-phase-one-ratings`) · evidence: Mechanical check project check output (`tests/govkit/complete-clones-and-checks.test.mjs:11,136,163`) · touches: delivery · why: Added Task 16 to rate starting items before aliased draftPlan (openPlan) in complete-clones-and-checks.test.mjs
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: delivered
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 03a125528
+summary: Set Phase 1 ratings before drafting the plan in the clone divergence test.
+task: 16
+outcome: done
+worker: tasks-20261210212738 · openai-codex/gpt-6.1-terra
+
+## Done
+In tests/govkit/complete-clones-and-checks.test.mjs, set the starting item ratings before the first direct openPlan call; both calls share those ratings.
+
+## Proof observed
+node --test tests/govkit/complete-clones-and-checks.test.mjs: exit 0, 17 passed, 0 failed; standalone duration 61.7 s (above the 60 s per-file figure; the delivery check measures file time in the everyday run). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

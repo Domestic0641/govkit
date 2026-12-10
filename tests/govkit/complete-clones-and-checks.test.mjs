@@ -14,7 +14,7 @@ import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route} from './fixtures.mjs';
+import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
 import {tmp, commitOnMain, ITEMS, reviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
@@ -153,6 +153,7 @@ test('in a clone whose local and remote default diverged: delivered items come f
   const all = itemsView(ctx(repo), {all: true}).output;
   assert.match(all, /^- alpha: .* — delivered/m); assert.match(all, /^- beta: .* — ready/m);
   start(ctx(repo), {action: 'planning', name: 'p3'});
+  rateStartingItems(ctx(repo), 'p3');
   throwsWith(() => openPlan(ctx(repo), {name: 'p3', items: 'beta'}), /^default-diverged \(owner-action\): the local main and origin\/main have each moved on; bring them together \(git pull, or publish main\), then run it again\. Nothing was written\.$/);
   readyCompletion(wt2, 'p2');
   const before = {main: tipOf(repo, 'main'), change: tipOf(repo, 'change/p2')};
