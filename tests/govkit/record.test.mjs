@@ -8,7 +8,7 @@ import {newEntry, validateEntry, parseLedger, dueSections, dueOf} from '../../go
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordShow, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill} from './fixtures.mjs';
+import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN} from './fixtures.mjs';
 import {openAndPlan, draftsIn} from './flow.mjs';
 import {add, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -305,15 +305,15 @@ test('the plan check and record submit ask a plan with ratings for exactly the M
   assert.doesNotMatch(r.output, /Executive summary|Decisions|Not included|Research relied on|How each scenario/, 'no section that is not due is asked');
 }));
 
-test('for work whose first look is on the simple path the approval of what is wanted is drafted and asked with only the sections due there', () => inRepo(repo => {
+test('the approval draft follows the Phase 1 ratings and keeps the common sections', () => inRepo(repo => {
   seed(repo);
   const c = ctx(repo), file = join(intentDir(repo), 'governance-ledger.approval.md'), heads = () => [...read(file).matchAll(/^## (.+)$/gm)].map(m => m[1]);
-  const BEYOND = ['How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items', 'What comes next', 'Follow-ups read'];
-  assert.match(start(c, {action: 'planning', name: 'p1'}).output, /When they make it simple work, start planning again/);
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND], 'before the first look the draft is that of work beyond the simple path');
+  const BEYOND = ['How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items', 'Follow-ups read'];
+  start(c, {action: 'planning', name: 'p1'});
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND.slice(0, 4), 'What comes next', ...BEYOND.slice(4)], 'before ratings the draft includes all conditional sections');
   firstLook(c);
   const again = start(c, {action: 'planning', name: 'p1'}).output;
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', 'What it serves'], 'the untouched draft is made again for simple work');
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', 'What it serves', 'What comes next'], 'the untouched draft is made again for simple work');
   assert.ok(!read(file).includes('When:'), 'the condition line is not left in the draft');
   assert.ok(/^\d+\. \w+ `approve-intent`/m.test(again) && !/^\d+\. \w+ `approve-(meaning|reviewed-plan)`/m.test(again) && !/^(Intent|Open) stage:/m.test(again), 'the card of simple work holds the ask about what is wanted, and no ask on a plan');
   assert.match(again, /check the drafts\. [^\n]* govkit route planning p1 "intent approved" --check\n/, 'the check before its one ask is the check of the ask about what is wanted');
@@ -322,14 +322,14 @@ test('for work whose first look is on the simple path the approval of what is wa
   assert.match(asked, /\nWhat it serves: missing\n/);
   assert.match(asked, /\nActions that need a yes: ok\n/, 'left empty, it asks nothing: none is known');
   for (const h of BEYOND) assert.ok(!asked.includes(`${h}: `), `${h} is not asked`);
-  answer(file, {'What it serves': 'notes; none open'}, {summary: 'a summary'});
+  answer(file, {'What it serves': 'notes; none open', 'What comes next': 'Start alpha; no dependencies.'}, {summary: 'a summary'});
   assert.equal(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).complete, true);
   // a first look given again that leaves the simple path: the short draft is asked for what the ratings now call for, and an untouched one is made again
   firstLook(c, 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
   assert.match(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).output, /How it was worked out/);
 }));
 
-test('an approval of what is wanted drafted before the first look was given is asked as it was drafted', () => inRepo(repo => {
+test('an answered approval draft is preserved when planning is restarted', () => inRepo(repo => {
   seed(repo);
   const c = ctx(repo), file = join(intentDir(repo), 'governance-ledger.approval.md');
   start(c, {action: 'planning', name: 'p1'}); firstLook(c);
@@ -341,6 +341,29 @@ test('an approval of what is wanted drafted before the first look was given is a
   assert.match(read(file), /^## What comes next$/m, 'a draft that holds answers is kept as it is');
   assert.equal(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).complete, true);
 }));
+
+test('plan submission checks the revised item scenarios in meaning and open stages', () => {
+  for (const stage of ['meaning', 'open']) inRepo(repo => {
+    const wt = toMeaning(repo), c = ctx(wt), dir = draftsIn(wt);
+    start(c, {action: 'planning', name: 'p1'});
+    if (stage === 'open') {
+      openChange(c, {plan: PLAN()});
+      start(c, {action: 'planning', name: 'p1'});
+    }
+    recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'});
+    const item = join(dir, 'item.alpha.md');
+    writeItem(item, itemBody().replace('A word finds a note', 'A revised scenario'));
+    if (stage === 'meaning') recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+    const plan = stage === 'meaning' ? join(dir, 'plan.md') : join(wt, 'plans', 'p1', 'plan.md');
+    writeFileSync(plan, PLAN());
+    let result = recordSubmit(c, {name: 'p1', kind: 'plan'});
+    assert.equal(result.complete, false, `${stage}: committed scenario must not suffice`);
+    assert.match(result.output, /A revised scenario/);
+    writeFileSync(plan, PLAN().replace('A word finds a note', 'A revised scenario'));
+    result = recordSubmit(c, {name: 'p1', kind: 'plan'});
+    assert.equal(result.complete, true, `${stage}: ${result.output}`);
+  });
+});
 
 test('a plan with ratings that put it beyond the simple path is drafted and asked with every section', () => inRepo(repo => {
   seed(repo);

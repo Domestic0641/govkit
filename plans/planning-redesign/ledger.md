@@ -832,3 +832,73 @@ none
 
 ## Findings
 - [corrected] The remaining integration proofs and updates are unfinished, and the specified four-file proof fails; they need completion and diagnosis by the planner or a worker. · evidence: tests/govkit/action-intent.test.mjs and /tmp/planning-redesign-task6-proof.log · touches: tasks (the reviewer said delivery) · why: Split the four-file integration test task into four single-file tasks (Tasks 6-9) so each terra medium worker has a focused single-file scope
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: bc3fe7578
+summary: Updated record integration tests for phase ratings and revised item validation.
+task: 6
+outcome: done
+worker: tasks-20261210174135 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/record.test.mjs` approval setup assertions and added scenario disagreement checks for plan submission in meaning and open stages. A temporary repository is needed to exercise the committed item and draft overlay across the change lifecycle.
+
+## Proof observed
+`node --test tests/govkit/record.test.mjs`: 23 tests passed, 0 failed, 10.34 s. The first run found one fixture missing the newly common next-step answer; corrected it and ran the proof after that change. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: bc3fe7578
+summary: Partially updated the open integration proof; further coverage and repairs remain.
+task: 7
+outcome: partly done
+worker: tasks-20261210174311 · openai-codex/gpt-6.1-terra
+
+## Done
+Replaced the obsolete pre-intent combined ask case in tests/govkit/open.test.mjs with a Phase 2 revision case checking record submit, plan written --check, and the revision in the ask.
+
+## Proof observed
+node --test tests/govkit/open.test.mjs: exit 1; 25 passed, 8 failed, 29.8 seconds. Full output: /tmp/open-proof-20261210c.log. not verified
+
+## Differs from the task
+The review-first plan approved path, clean revision commit, itemsMoved check, and remaining obsolete setup were not completed. The test currently checks the revised scenario only on the accepting path; it does not yet prove rejection of the old scenario. No commits were made.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The integration proof remains incomplete and the named test file fails in eight existing cases after planning projection and rating changes; the planner must arrange correction and complete review-first revision coverage · evidence: tests/govkit/open.test.mjs and /tmp/open-proof-20261210c.log · touches: delivery

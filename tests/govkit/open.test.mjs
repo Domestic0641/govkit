@@ -215,19 +215,21 @@ test('before the owner\'s yes only the drafts folder holds the plan: no branch, 
   assert.equal(records(repo).length, before);
 }));
 
-test('the plan is checked in scratch for one small item with the intent: the combined ask; the yes opens the change and plan written commits both', () => inRepo(repo => {
-  seededIntent(repo, {name: 'p0'});
-  const dir = begin(repo, {beta: {add: 'Notes have tags'}});
-  draftPlan(ctx(repo), {name: 'p1', items: 'beta'});
-  writeFileSync(join(dir, 'plan.md'), PLAN('p1', ['beta']).replace('| beta | Notes can be searched | A word finds a note |', '| beta | Notes have tags | 1 |').replace('Realizes: Notes can be searched', 'Realizes: Notes have tags'));
-  fill(join(dir, 'governance-ledger.approval.md'));
-  const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.match(out, /Put this to the owner:\n\nFirst look \(a first guess\): risk low, openness low, reach low\.\n\n### Item 1 of 1: /);
-  assert.match(out, /### How it will be built[\s\S]*### Actions that need your yes[\s\S]*### If you say yes\n\n- The wanted item is recorded[\s\S]*- The plan's tasks are written next[\s\S]*### Your choice[\s\S]*Say yes to approve and begin\./);
-  assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
-  const wt = open(ctx(repo), {name: 'p1', items: 'beta', approved: 'both, as shown'}).worktree;
-  const done = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'both, as shown'}).output;
-  assert.match(done, /^commit: [0-9a-f]+ on records: items\/beta\.md, ledger\.md\ncommit: [0-9a-f]+ on change\/p1: plans\/p1\/ledger\.md, plans\/p1\/plan\.md\n/);
+test('a Phase 2 item revision is checked against its revised scenarios and included in the plan ask', () => inRepo(repo => {
+  // A repository is needed to check the drafted item, route and records together.
+  const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'middle', 'reach', 'low']});
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  draft(ctx(wt), {name: 'p1', kind: 'item', id: 'alpha'});
+  const item = join(draftsIn(wt), 'item.alpha.md');
+  writeItem(item, itemBody().replace('A word finds a note', 'A revised word finds a note').replace('- It works.\n\n## Why this is the least', '- The revised search works.\n\n## Why this is the least'));
+  fill(join(draftsIn(wt), 'governance-ledger.approval.md'));
+  draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+  const plan = join(draftsIn(wt), 'plan.md');
+  writeFileSync(plan, PLAN('p1').replace('A word finds a note', 'A revised word finds a note'));
+  assert.doesNotMatch(recordSubmit(ctx(wt), {name: 'p1', kind: 'plan'}).output, /no row|missing.*scenario/i);
+  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
+  assert.match(out, /The revised search works/);
+  assert.ok(out.indexOf('The revised search works') < out.indexOf('How it will be built'));
 }));
 
 test('a no before the yes deletes the drafts and nothing else; start planning finds a plan draft and says it is drafted, not approved', () => inRepo(repo => {
