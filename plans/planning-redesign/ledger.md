@@ -1645,3 +1645,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 29
+kind: delivery-review
+record: plan-ledger
+plan: planning-redesign
+action: delivery-review
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: dc4734089
+summary: Both prior findings (27.1, 27.2) are fixed; one remaining test in hand-end.test.mjs fails in openChange/draftChecked for missing Phase 1 ratings
+reviewer: same context · model unknown
+
+## What was corrected
+- Finding 27.1: updated `tests/govkit/render.test.mjs` for the two-phase `projectPlanning` card and step order.
+- Finding 27.2: restored `reviewFirst` with Phase 2 item revisions in `govkit/bin/lib/action.mjs` and aligned `tests/govkit/action-corrections.test.mjs`. Task 14's proof passed (92/92 tests).
+
+## Checked against
+Findings 27.1 and 27.2, commit `dc4734089`, and the mechanical check output (task 14 proof and full project check).
+
+## Findings
+- [open] Project check fails on one test in `tests/govkit/hand-end.test.mjs:90` (`end: a withdrawal leaves the change's workspace...`) because `openChange` -> `draftChecked` in `tests/govkit/fixtures.mjs:328,340` calls `draftPlan` without setting Phase 1 ratings first (`no-phase-one-ratings`) · evidence: Mechanical check project check output (`tests/govkit/hand-end.test.mjs:90-93`, `tests/govkit/fixtures.mjs:328-340`) · touches: delivery
