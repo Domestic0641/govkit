@@ -1747,4 +1747,4 @@ reviewer: same context · model unknown
 Finding 29.1, commit `fea5f14e4`, mechanical check output (task 15 proof and full project check), and a repository-wide grep for `draftPlan` and `firstLook` across `tests/govkit/`.
 
 ## Findings
-- [open] Project check fails on `tests/govkit/complete-clones-and-checks.test.mjs:136,163` because the test imports `draftPlan as openPlan` and calls it without setting Phase 1 ratings first (`no-phase-one-ratings`) · evidence: Mechanical check project check output (`tests/govkit/complete-clones-and-checks.test.mjs:11,136,163`) · touches: delivery
+- [corrected] Project check fails on `tests/govkit/complete-clones-and-checks.test.mjs:136,163` because the test imports `draftPlan as openPlan` and calls it without setting Phase 1 ratings first (`no-phase-one-ratings`) · evidence: Mechanical check project check output (`tests/govkit/complete-clones-and-checks.test.mjs:11,136,163`) · touches: delivery · why: Added Task 16 to rate starting items before aliased draftPlan (openPlan) in complete-clones-and-checks.test.mjs

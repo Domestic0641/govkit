@@ -410,3 +410,11 @@ Actions: none
 - 15.1 `tests/govkit/fixtures.mjs`: ensure `draftChecked` / `openChange` sets Phase 1 ratings before calling `draftPlan` when ratings are not yet recorded so `hand-end.test.mjs:90` passes.
 Proof: `node --test tests/govkit/hand-end.test.mjs` exits 0 with all cases passing.
 Where: a worker
+
+### 16. Align complete-clones-and-checks.test.mjs with Phase 1 ratings
+Realizes: Planning runs in two code-rendered phases; A rating follows the facts
+Read: `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/fixtures.mjs`
+Actions: none
+- 16.1 `tests/govkit/complete-clones-and-checks.test.mjs`: set Phase 1 ratings before calling aliased `draftPlan` (`openPlan`) at line 163 (and any other direct `openPlan` call in that file) so all cases pass.
+Proof: `node --test tests/govkit/complete-clones-and-checks.test.mjs` exits 0 with all cases passing.
+Where: a worker
