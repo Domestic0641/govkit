@@ -452,3 +452,368 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Added model-change agent-ID and fallback guidance
+task: 1
+outcome: done
+worker: tasks-20261210230948 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated models.mjs, action.mjs and models.test.mjs; extracted the stronger-profile prompt for direct testing.
+
+## Proof observed
+`node --test tests/govkit/models.test.mjs` exited 0: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Added in-place proof reminder
+task: 2
+outcome: done
+worker: tasks-20261210230948 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated level.mjs and action-intent.test.mjs.
+
+## Proof observed
+`node --test tests/govkit/action-intent.test.mjs` exited 0: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Added worker-rule and running-worker command reminders
+task: 3
+outcome: done
+worker: tasks-20261210230948 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated hand.mjs and hand-return.test.mjs.
+
+## Proof observed
+`node --test tests/govkit/hand-return.test.mjs` exited 0: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Batch leading contiguous worker profiles
+task: 4
+outcome: done
+worker: tasks-20261210230948 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated action.mjs and added command-reminders.test.mjs for ordered batching and default profile.
+
+## Proof observed
+`node --test tests/govkit/command-reminders.test.mjs` exited 0: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Added completion report and non-closure reminders
+task: 5
+outcome: done
+worker: tasks-20261210230948 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated complete.mjs and command-reminders.test.mjs; extracted report heading for in-process testing.
+
+## Proof observed
+`node --test tests/govkit/command-reminders.test.mjs tests/govkit/hand-end.test.mjs` exited 0: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Created rules/workers.md, moved the incomplete-research caveat to rules/research.md, and trimmed plan-review, execute, delivery-review, completion, and worker cards.
+task: 6
+outcome: done
+worker: tasks-20261210231324 · gemini-4-neon
+
+## Done
+- Created `govkit/rules/workers.md` (1,147 B, `Applies: pasted`, `Summary:` under 350 B) for agents running `planning`, `plan-review`, `execute`, and `delivery-review`, holding the four Kit text proof rules for a worker that is out: turn-ending without waiting unless `waiting:` is printed, permission-pause/self-message finish-notice caveat, stuck-vs-moving timed-check judgment, and open-owner-question handling.
+- Updated `govkit/rules/research.md` (3,066 B → 3,196 B) to add the one-sentence incomplete-research caveat moved from `govkit/cards/planning.md` Notes before the closing line.
+- Trimmed `govkit/cards/plan-review.md` (7,160 B → 3,196 B): removed `read-plan` approval-status restatements, legacy `Review:` level note in `level-right`, and all Notes (command restatements, legacy/unused independent-review notes, and pasted worker-out block); added `workers` to `Ref: rules` on `read-plan`; preserved all step headers and schema fields.
+- Trimmed `govkit/cards/execute.md` (6,058 B → 2,203 B): removed approval-gate restatement in `read-tasks`, command profile-grouping/non-waiting restatements, false parallel-task split line, and duplicate proof-change prose in `hand-tasks`, duplicate template/route prose in `assess-returns`, and duplicate hand-whole and pasted worker-out Notes; kept sequential contiguous profile-group batching and the two-extra-attempt retry cap; added `Ref: rules \`workers\`` to `hand-tasks`.
+- Trimmed `govkit/cards/delivery-review.md` (6,862 B → 3,355 B): removed check-reuse restatement in `read-delivery` and all Notes (command restatements and pasted worker-out block); preserved unconditional `tests-and-documents` and all step headers; added `workers` to `Ref: rules` on `read-delivery`.
+- Trimmed `govkit/cards/completion.md` (4,963 B → 2,452 B): removed input inventory in `read-evidence`, duplicate once-ask line in `accept`, duplicate template line in `record-answer`, repeated rationale/relay prose in `merge-on-yes` and `apply-delivered`, and command-mechanics Notes; kept scenario-evidence blocked criterion, three-part acceptance ask, `merge-on-yes` no-owner-words instruction, no-hand-apply rule, and the single Notes rule "A completed plan is never reopened: a fix is a new wanted item."
+- Trimmed `govkit/cards/worker.md` (2,319 B → 1,354 B): removed packet-supplied instructions in `read-packet`, duplicate finding/follow-up/`Actions:`/proof-failure/review-test prose in `do-unit`, and duplicate rule-6/blocked-route prose in Notes; kept fresh-context, proof-running, and formatter-scope rules.
+
+## Proof observed
+Ran `node govkit/bin/check-cards.mjs` after completing the Task 6 edits (and once more after tightening `govkit/rules/workers.md`): exited 0 with output `6 actions, 7 rules, 7 records, 2 topics, 9 profiles: no problems`. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Trimmed govkit/cards/planning.md from 26,577 B to 12,756 B per the Kit text proof table and wired the shared workers rule.
+task: 7
+outcome: done
+worker: tasks-20261210231324 · gemini-4-neon
+
+## Done
+- Trimmed `govkit/cards/planning.md` (26,577 B → 12,756 B) per every row of the Kit text proof table:
+  - Shortened `read-context`, `understand`, `conduct-research`, `rate-starting`, `approve-intent`, `develop-meaning`, `compare-with-item`, `write-simple-tasks`, `write-meaning`, `approve-meaning`, `write-tasks`, `write-tasks-for-review`, and `approve-reviewed-plan` by removing command restatements, duplicate rule/template prose, and obsolete pointers to removed Notes blocks.
+  - Added `Ref: rules \`workers\`` to `conduct-research`.
+  - Preserved all 21 steps, all `Phase` and `When` fields, `Records`, `Routes`, the three `compare-with-item` check questions, `approve-meaning` hold and withdraw instructions, the four proven no-evidence path invocations (`understand` wanted-item planner hand-off, `approve-intent` in-place route command, `edit-in-place` `in-place off` / `done in place`, and `approve-meaning` `govkit hold` / `govkit open`), and the Notes sections on working out intent and hand-on brief contents (including recording a yes by its route before handing on).
+  - Removed the duplicate Notes paragraph, pasted "A worker that is out" block, "The session's profile" block, and the trailing rule-6 sentence.
+
+## Proof observed
+Ran `node govkit/bin/check-cards.mjs && test $(wc -c < govkit/cards/planning.md) -lt 13000`: exited 0 with `6 actions, 7 rules, 7 records, 2 topics, 9 profiles: no problems` and `govkit/cards/planning.md` at 12,756 bytes (< 13,000 bytes). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Updated documentation pointers to shared rules and current command locations.
+task: 8
+outcome: done
+worker: tasks-20261210231852 · openai-codex/gpt-6.1-terra
+
+## Done
+- `govkit/trace.md`, for kit maintainers: points worker hand-over and profile references to the shared rules, and session closure to current command output.
+- `govkit/needs.md`, for kit maintainers: points worker hand-over and profile needs to the shared rules.
+- `govkit/docs/hand-over.md`, for maintainers: points hand-over procedure to the workers rule.
+
+## Proof observed
+`! grep -En 'Notes.*A worker that is out|The session.s profile' govkit/trace.md govkit/needs.md govkit/docs/hand-over.md` exited 0; passed
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+None.
+
+## What could be improved
+None.
+
+## Findings
+None.
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Lowered measured text limits and checked schema, render, equality and installation.
+task: 9
+outcome: done
+worker: tasks-20261210231852 · openai-codex/gpt-6.1-terra
+
+## Done
+- `govkit/text-limits.txt`: lowered measured limits and recorded exact sizes for the research and workers rules.
+- `tests/govkit/install.test.mjs`: checks the release installs the workers rule and excludes it from the always-loaded block.
+- Existing framework mutation anchors, render projection assertions and checkout equality test remained valid; no edits were needed to those files.
+
+## Proof observed
+`node govkit/bin/text-limits.mjs` reported all measured sizes equal to their limits; passed
+`node --test tests/govkit/text-limits.test.mjs tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/install.test.mjs` exited 0, 63 passed, 0 failed; passed
+
+## Differs from the task
+No test anchor required re-anchoring; the existing negative and projection assertions passed unchanged.
+
+## Actions that needed a yes
+None.
+
+## What could be improved
+None.
+
+## Findings
+None.
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 032a18524
+summary: Live checks blocked before setup: realistic disposable fixtures and the execute proof require commits, but the instruction says to commit nothing.
+task: 10
+outcome: blocked
+worker: tasks-20261210232039 · openai-codex/gpt-6.2-sol
+
+## Done
+Read the packet, live-check standard, five named cards and workers rule. Checked worktree status and the install documentation. Created no temporary checkouts, Paseo workspaces or live-check sessions, so there was nothing to clean up.
+
+## Proof observed
+Planning: 0 of 0; execute and workers: 0 of 0; fresh review: 0 of 0; completion: 0 of 0. Zero setup runs, zero counted runs and $0 live-check cost. No live-agent tool calls, committed records or run failures to inspect. The changed kit is uncommitted, the documented install procedure requires committing the installed files on the disposable checkout's default branch, and execute requires complete committed evidence. With no permission to create even disposable commits: not verified
+
+## Differs from the task
+Stopped before setup. Did not substitute direct invocation of the working-tree kit or uncommitted evidence for the required realistic runs.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The no-commit instruction prevents the fixture and evidence commits required by the live checks. The owner can unblock the task by explicitly allowing commits made by the setup and agents only inside disposable local checkouts, while forbidding commits in the change worktree · evidence: packet.md Inputs and Task 10.1(b); govkit/docs/install-and-update.md:39–40 · touches: tasks

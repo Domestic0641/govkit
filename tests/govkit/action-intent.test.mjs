@@ -853,7 +853,9 @@ test('the mark of work done in place: kept at the first look with its check; ref
   draft(c, {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({add: 'Notes have tags'}));
   refused('in-place-requirement', () => mark('the read-me shows the line'), 'stop');
   writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({noChange: true}));
-  assert.match(mark('the read-me shows the line').output, /marked as done in place by this session, shown right by: the read-me shows the line/);
+  const marked = mark('the read-me shows the line').output;
+  assert.match(marked, /marked as done in place by this session, shown right by: the read-me shows the line/);
+  assert.match(marked, /command first in backticks.*manual look before closing/);
   assert.deepEqual(markedStart(repo), {check: 'the read-me shows the line'});
   assert.match(mark('the read-me shows the line').output, /already marked/);
   const raised = level(c, {name: 'p1', words: ['risk', 'middle', 'openness', 'low', 'reach', 'low'], why: ['it reaches the check', 'clear scope', 'local reach']}).output;

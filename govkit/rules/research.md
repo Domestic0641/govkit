@@ -64,4 +64,6 @@ asking, read the list of entries and their summaries: a question already
 answered is cited, not asked again. A finding that overturns an earlier
 report is a new report that says so.
 
-Research is an input, never authority.
+A report that stopped at its budget or was blocked does not support an intent
+or a meaning unless the owner has seen that it did. Research is an input,
+never authority.

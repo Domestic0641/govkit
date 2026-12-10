@@ -265,9 +265,8 @@ none ("Handing planning on", below).
 
 ## How a result comes back
 
-For agents handing work on, and for whoever changes this part. The cards
-say what a session does at each point (`cards/planning.md` and the three
-others, Notes, "A worker that is out"); this section says why it is built
+For agents handing work on, and for whoever changes this part. The workers rule
+says what a session does at each point (`rules/workers.md`); this section says why it is built
 so.
 
 A session that hands work on is free as soon as the worker has started.

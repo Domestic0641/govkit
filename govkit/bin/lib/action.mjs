@@ -385,8 +385,22 @@ export function nameCommand(ctx, {keyword}) {
   return {output: `${nameLine(ctx, title) ?? `session: already named ${title}`}\n`};
 }
 
+export function cheaperPlannerPrompt(called, call, name) {
+  return ['Cheaper planner (offer this with the rest):', `This session is stronger than the work calls for (the ${called}: ${call}). Offer the owner a cheaper planner, two ways, and carry on as it is if they decline:`,
+      `- Change this session's model to ${call} (recommended: it keeps what has been learned; the agent changes it itself where its host has a tool for it, then runs govkit models ${name}; Paseo's agent tool takes the Paseo agent ID, not the printed session ID; on a host without a model-change tool, tell the owner how to change it).`,
+      `- Hand the planning to a new session on that profile: govkit hand ${name} --unit planning --brief <file>.`,
+      `Record the answer with their words, carry on included: govkit models set ${name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>". Say yes to changing the model.`].join('\n');
+}
+
 // The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
 // or challenge, an execute whose tasks all name a worker in Where, a delivery review that needs a fresh session.
+export function leadingWorkerTasks(tasks) {
+  if (!tasks.length) return {tasks: [], remaining: false};
+  const profile = tasks[0].profile?.name ?? 'executor';
+  const end = tasks.findIndex(x => (x.profile?.name ?? 'executor') !== profile);
+  return {tasks: end < 0 ? tasks : tasks.slice(0, end), remaining: end >= 0};
+}
+
 function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (stage !== 'open') return null;
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
@@ -401,7 +415,8 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (action === 'execute') {
     const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), tasks = all.filter(x => !done.has(x.n));
     if (all.length && !tasks.length) return {what: 'nothing: every task is already delivered', none: true};
-    return tasks.length && tasks.every(x => !/^here\b/i.test(x.where.trim())) ? {what: `${tasks.length === 1 ? 'task' : 'tasks'} ${tasks.map(x => x.n).join(', ')}, each with a worker in its Where line`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${tasks.map(x => x.n).join(',')}`} : null;
+    const batch = leadingWorkerTasks(tasks), group = batch.tasks;
+    return group.length && tasks.every(x => !/^here\b/i.test(x.where.trim())) ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`} : null;
   }
   return null;
 }
@@ -1262,10 +1277,7 @@ function routeRun(ctx, opts) {
     const text = putToOwner0(list);
     if (planning?.st.state !== 'stronger' || planning.covered) return text;
     const m = planning.st.calledModel, call = `${m.provider && m.provider !== 'pi' ? `${m.provider} · ` : ''}${m.model} · ${m.thinking}`;
-    return `${text}\n\n${['Cheaper planner (offer this with the rest):', `This session is stronger than the work calls for (the ${planning.st.called}: ${call}). Offer the owner a cheaper planner, two ways, and carry on as it is if they decline:`,
-      `- Change this session's model to ${call} (recommended: it keeps what has been learned; the agent changes it itself where its host has a tool for it, then runs govkit models ${t.name}).`,
-      `- Hand the planning to a new session on that profile: govkit hand ${t.name} --unit planning --brief <file>.`,
-      `Record the answer with their words, carry on included: govkit models set ${t.name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>". Say yes to changing the model.`].join('\n')}`;
+    return `${text}\n\n${cheaperPlannerPrompt(planning.st.called, call, t.name)}`;
   };
   // The text to put to the owner, written under the drafts folder so that it can be shown as it is.
   const askFile = list => { const ask = join(dir, 'owner-text.md'); mkdirSync(dir, {recursive: true}); writeFileSync(ask, putToOwner(list) + '\n'); return `the text to show: ${shownPath(ctx, ask)}`; };
