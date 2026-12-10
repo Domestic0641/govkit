@@ -4951,3 +4951,131 @@ Build `two-phase-path-driven-planning` now with this plan; the rest of the appro
 
 ## Follow-ups read
 No new follow-ups beyond those already read at intent approval (`the-first-look-takes-one-reason-for-all-20261207` is already taken up by `two-phase-path-driven-planning`).
+
+---
+
+entry: 48
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-10
+session: a3ff4e65-e517-40f3-a2bc-f8826a00db7e
+authority: a
+base: 781201562
+summary: Approve two ordered items for atomic task slicing and a visible Paseo mechanical execution loop with bounded retry and one-step executor escalation.
+concerns: atomic-task-slicing (planning); mechanical-execution-loop (execution, sessions)
+checked: 2026-12-10T21:47:44.486Z
+recorded: 2026-12-10T22:03:48.090Z
+
+## Approved
+- item atomic-task-slicing
+- item mechanical-execution-loop
+
+## Shown to the owner
+First look (a first guess): risk middle, openness high, reach middle.
+
+### Item 1 of 2: Small, self-contained tasks for cheap executors
+
+- Capability: planning (existing)
+- Depends on: two-phase-path-driven-planning
+
+**Contributes to**
+
+- planning: Ensures tasks are scoped as small, self-contained behaviors with explicit write boundaries and direct proofs so cheap executors succeed on the first try.
+- Objective: Cost and Owner's time — lowers execution cost and eliminates unnecessary planner wake-ups by making tasks fit cheap models cleanly.
+
+**Why**
+
+Cheap executors currently stop halfway or return partial results when handed wide multi-file tasks or test-only units that hit bugs outside their allowed files. Each partial return wakes the expensive planning agent to re-slice and re-dispatch.
+
+**What changes**
+
+- Tasks that change behavior with a direct test pair the code change and its direct test in the same unit unless the plan states why they must stay separate.
+- Each task lists the exact files the worker is allowed to edit separately from the files it only reads, so write boundaries can be checked mechanically.
+- Tasks scoped to one small behavior with a short command proof and no judgment or final wording are marked eligible for cheap mechanical execution; exceptions state why they are excluded.
+
+**You will see**
+
+- New plans list allowed edit files separately from read files on each task and pair code changes with their direct tests by default.
+- Eligible tasks are clearly marked for cheap mechanical execution, while tasks needing judgment or wider scope state their reason.
+
+**Not included**
+
+- A hard-coded numerical file-count cap per task (to be evaluated after piloting).
+- The mechanical execution loop runner itself (covered by the dependent item `mechanical-execution-loop`).
+- Changes to how delivery review or owner acceptance work.
+
+### Item 2 of 2: Mechanical execution loop for cheap executors
+
+- Capability: execution (existing), sessions (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- execution: Runs eligible tasks serially through a deterministic, code-owned loop that checks write boundaries, runs proofs, handles bounded retries and one-step model escalation, and stops only on genuine blockers.
+- sessions: Runs the loop as a visible Paseo background task with visible worker sessions and live status monitoring, keeping the planning agent asleep until a blocker occurs or all tasks finish.
+- Objective: Cost and Owner's time — shifts routine task execution and proof verification out of the planning agent onto cheap executors, maximizing small subscriptions.
+
+**Why**
+
+During execution, the planning agent currently acts as a token-heavy loop—waking up after every worker finishes to check results, handle partial failures, and dispatch the next task. This burns frontier quota on routine execution.
+
+**What changes**
+
+- Eligible tasks run serially in a code-owned mechanical loop launched as a visible Paseo background task after the planner's turn ends, with each worker session also visible and live status monitorable.
+- Each worker receives only its task scope, allowed edit files, read files, and proof command—not the full plan, ledger, or conversation history.
+- After each attempt, code verifies that only allowed files were changed and runs the task's approved proof command itself rather than trusting the worker's claim.
+- On an in-scope proof failure, the loop runs at most one automatic retry on the cheap executor with bounded failure output; if the cheap executor is still blocked or fails in scope, the loop escalates one step to the standard executor profile automatically.
+- The loop stops, preserves the failed state for diagnosis without advancing, and wakes the planning agent once only when a genuine blocker occurs (escalated attempt fails, out-of-scope edit, dirty workspace, timeout, or spec/authority question) or when all eligible tasks finish.
+
+**You will see**
+
+- When execution starts on eligible tasks, the planner's turn ends and a visible Paseo background task runs the loop, with each worker session visible and status monitorable.
+- Routine passes, single retries, and one-step executor escalations complete without waking the planning agent; every attempt is recorded in the plan ledger.
+- Genuine blockers stop the loop cleanly and wake the planning agent once with the recorded diff, failure output, and reason.
+
+**Not included**
+
+- Parallel workers editing the same workspace simultaneously.
+- Escalation beyond the standard executor profile (e.g., auto-promoting to an architect or changing approved scope).
+- A general-purpose software factory or SDK for outside projects.
+- Changes to independent delivery review or owner acceptance gates.
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness high, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Small, self-contained tasks for cheap executors (atomic-task-slicing); item 2, Mechanical execution loop for cheap executors (mechanical-execution-loop).
+
+Recommended next step: Wait for `two-phase-path-driven-planning` (currently in delivery review) to merge, then start with `atomic-task-slicing`, followed by `mechanical-execution-loop`. Because both items wait on `two-phase-path-driven-planning`, the recommendation is to approve and record both items now (stop here until `planning-redesign` lands), or start planning `atomic-task-slicing` immediately if you want to prepare it in parallel.
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to push more work safely to cheap executors (haiku/terra class) with tighter atomic task slicing and a minimal mechanical execution loop that dispatches atomic tasks, runs proof commands deterministically, handles bounded retries, and only wakes the planning agent when genuinely blocked.
+
+In conversation, the owner settled:
+- Keep everything in the existing capabilities (`planning`, `execution`, `sessions`) as two ordered items (`atomic-task-slicing`, then `mechanical-execution-loop`), scheduled after `two-phase-path-driven-planning` merges.
+- For `atomic-task-slicing`: pair code and direct test by default, separate allowed edit files from read files, and mark eligibility for cheap mechanical execution, with no hard-coded file-count cap yet.
+- For `mechanical-execution-loop`: run as a visible Paseo background task after the planner's turn ends, with visible worker sessions and live status monitoring; allow automatic one-step escalation from the cheap executor (haiku/terra) to the standard executor (sonnet/sol) when blocked or failing in scope, while still stopping for the planner on genuine blockers (out-of-scope edits, spec/authority questions, dirty workspace, or escalated failure).
+
+## Research relied on
+- Entry 129 (report answering questions 1 and 2): surveyed `planning-redesign` and other recent plan ledgers, mapped all affected capabilities, cards, and code seams (`plan.mjs`, `hand.mjs`, `deliver.mjs`, `launch.mjs`), and reviewed established practice (Anthropic's *Building effective agents*, Aider's test-fix loop, and *Super Simple Software Factory*). Shaped the two-item split, the strict write-boundary and code-owned proof check, and the ordering after `two-phase-path-driven-planning`.
+
+## Capabilities and overlaps
+- `planning` (existing): covers how tasks are sliced, scoped, and marked eligible for cheap execution.
+- `execution` (existing): covers the serial, code-owned execution loop, minimal packets, mechanical diff/proof checks, bounded retry, one-step executor escalation, and blocker stops.
+- `sessions` (existing): covers running the loop as a visible Paseo background task with visible worker sessions, status monitoring, and waking the planner only at completion or blockers.
+- Overlaps: `two-phase-path-driven-planning` (open plan `planning-redesign`) touches the same planning, action, and hand-over surfaces; kept apart by making `atomic-task-slicing` depend on `two-phase-path-driven-planning`. `general-hand-over` (ready item) is for outside-plan project tools; kept apart as a separate boundary.
+
+## Why these items
+Two items are the fewest that let the owner get value and pilot atomic task slicing immediately (Item 1) before building the mechanical background loop (Item 2) that depends on that stricter task contract. Combining them would delay the slicing improvements and make the change much larger and riskier.
+
+## What comes next
+Wait for `two-phase-path-driven-planning` (currently in delivery review) to merge, then start with `atomic-task-slicing`, followed by `mechanical-execution-loop`. Because both items wait on `two-phase-path-driven-planning`, the recommendation is to approve and record both items now (stop here until `planning-redesign` lands), or start planning `atomic-task-slicing` immediately if you want to prepare it in parallel.
+
+## Follow-ups read
+Open follow-ups for `planning`, `execution`, and `sessions` (including escalation ladder/inbox, worker return formatting, re-handing delivered tasks, and showing pinning tests) were reviewed in research entry 129 and left separate so this first slice stays minimal and focused.

@@ -11803,3 +11803,124 @@ No tests, CLI trials, or timing runs were executed; timings came from the saved 
 
 ## Supersedes
 None.
+
+---
+
+entry: 129
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-10
+session: a3ff4e65-e517-40f3-a2bc-f8826a00db7e
+authority: none needed
+base: 781201562
+summary: Which repository surfaces, requirements, open items/plans, and project evidence relate to atomic task slicing and a mechanical execution loop for cheap executors?
+concerns: mechanical-execution-loop
+status: open
+
+## Question
+Which repository surfaces (code, cards, rules, templates, capabilities, tests), wanted items, open plans (especially `planning-redesign`), and project evidence (ledgers from `planning-redesign` and other recent plans) relate to:
+1. Slicing tasks into small atomic units (e.g., pairing code + direct test, capping file count/scope) so cheap executors (haiku/terra class) succeed on the first try; and
+2. A minimal mechanical execution loop that dispatches atomic tasks to cheap workers with minimal context, runs each task's proof command deterministically, feeds failures back for bounded retries without waking the planner, and escalates to the planner only when genuinely blocked?
+
+Decision this serves: which capabilities and wanted items to propose (and how to split or order them alongside `planning-redesign` and `general-hand-over`), and what requirements are added or changed.
+
+## Where to look
+- `capabilities/execution.md`, `capabilities/planning.md`, `capabilities/sessions.md`, `capabilities/model-selection.md`
+- `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/cards/planning.md`
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/deliver.mjs`
+- Open plans and wanted items (notably `planning-redesign` worktree/ledger and `general-hand-over`)
+- Open follow-ups for `execution`, `planning`, `sessions`, `model-selection`
+
+## Budget and stop
+Focused survey of all relevant repo surfaces and recent ledger evidence. Stop once every affected surface, requirement, overlap, and failure pattern for cheap executors is identified clearly enough to shape the capabilities and wanted items.
+
+## Handed to
+Handed to a research worker (`govkit hand mechanical-execution-loop --unit research`), because surveying code, cards, capabilities, and ledgers exceeds the 3-file reading limit of a planning session.
+
+---
+
+entry: 130
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-10
+session: a3ff4e65-e517-40f3-a2bc-f8826a00db7e
+authority: none needed
+base: 781201562
+summary: What is the established practice for deterministic mechanical execution loops with cheap executors, bounded test-fix retries, and planner escalation?
+concerns: mechanical-execution-loop
+status: open
+
+## Question
+What is the established practice outside this repository for a "two spheres" / "software factory" execution model where deterministic code owns the task loop, dispatches atomic tasks with minimal context to cheap/fast models, runs proof commands deterministically, feeds failures back into bounded retries, and escalates to an interactive planner only when blocked? Specifically: what minimal design works best, and what are the common failure modes (e.g., retry loops spinning, context drift, silent spec bending, dirty working trees)?
+
+Decision this serves: shaping the requirements and boundaries of the minimal mechanical execution loop (what it must guarantee and what to leave out for now).
+
+## Where to look
+Short look at established practice (lower of risk=middle and openness=high is middle): primary sources such as `disler/super-simple-software-factory` (IndyDevDan), Anthropic's "Building effective agents" (evaluator-optimizer / orchestrator-workers), and similar deterministic coding-agent loops (e.g., Aider/SWE-agent/Ralph-style test-fix loops). Record each source with its locator and date.
+
+## Budget and stop
+Short look: 2-4 primary sources, enough to identify the core pattern and key failure modes. Stop once the minimal guarantees and pitfalls are clear.
+
+## Handed to
+Handed to a research worker (`govkit hand mechanical-execution-loop --unit research`).
+
+---
+
+entry: 131
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-10
+session: a3ff4e65-e517-40f3-a2bc-f8826a00db7e
+authority: none needed
+base: 781201562
+summary: Pair bounded implementation slices with direct proofs, then reuse the existing hand and proof machinery for a serial, bounded execution loop.
+concerns: mechanical-execution-loop
+answers: 1, 2
+outcome: answered
+
+## Answer
+**Question 1 — observed.** Govkit already has task-to-scenario mapping, named files and proofs, task profiles, one change workspace, hand/result filing with duplicate and timed notice handling, and a mechanical delivery proof runner. But the planner currently groups same-profile tasks by default, receives worker notices, assesses results, and chooses what to send back. Workers run proofs themselves and return an account; the independent mechanical runner checks at delivery, not as a gate that advances each task or returns bounded diagnostic feedback. An aggregate changed-file report is not a per-attempt write boundary; the current report even considers Read paths among named files. Existing protections against changing approved meaning, bypassing owner stops, and changing planned proofs must survive.
+
+**Project evidence.** The two-phase planning ledger records a broken size proof even on Sol (entries 6–7); broad intake, phase, handoff, and fixture changes returned partial on Terra and needed a follow-on Sol implementation (entries 10–12); Terra also returned partial results on integration proofs and existing expectations (entries 13, 15–16, 18, 20, 23). Terra completed several bounded fixes (entries 14, 17, 22, 25, 31, 33), including the late Phase 1 ratings fixture fixes. Delivery review surfaced failures missed by prior task proofs: render expectations and a review-first regression (entry 27), then separate missing-ratings callers in hand-end and clone checks (entries 29, 32). The owner answered after three finding rounds (entry 30). This supports smaller slices and explicit affected-check mapping, not a claim that model strength or file count caused the failures. A one-file proof can still fail due to cross-task dependencies or a false baseline. The small-tests ledger shows the other direction: green proofs and project check still missed testing-policy/documentation faults (entry 21), and many later returns just confirmed already-built tasks (entries 16–20, 22–27). Haiku's recorded full check there (entry 15) was an observation task, not evidence of first-pass coding ability. Profile sets paired implementation and a direct test, then separated documentation, with both delivered and review passed (entries 2–4); Antigravity/Paseo support had green task proofs but an unrelated environment failure in the project check (entry 5). No controlled first-pass success rate or safe universal file cap follows from these records.
+
+**Question 2 — observed and inferred.** The sources converge on code owning the transition and using actual command output as feedback; none proves the best retry count or model here. Start with one active task per change and opt in only tasks with a committed scope and short command proof. Give each worker the approved slice, exact write paths, relevant read paths, direct test or existing regression target, expected result, and explicit exclusions; add only the bounded last failure and current candidate on retry. Use fresh context rather than relying on conversation memory. Code records the task, attempt, baseline and candidate identity, command/cwd, outcome, duration and bounded diagnostic output. Check the actual diff (including staged/untracked paths) before proof and again before promotion; never treat a worker's claim as proof. Keep the proof command and acceptance criteria fixed; distinguish an explicitly planned test edit from weakening its assertion to pass. Independent review and the project check remain the backstop for semantics and integration. Deterministic sequencing does not imply deterministic test outcomes.
+
+**Recommended minimum.** At most one automatic repair attempt at first, only for a known in-scope failure with a changed candidate and the same approved proof; stop on unchanged/repeated failure, timeout, unknown launch status, dirty/unowned state, out-of-scope patch, missing/malformed return, bad baseline or environment, authority question, or exhausted attempts. Report one actionable blocker with the attempt record, diff, failure and reason it cannot proceed; don't reset or overwrite unrelated changes, auto-promote the model, change scope, or advance to another task. Use durable attempt identifiers and serialize start/collect/promote; prove duplicate return, interrupted controller, and uncertain start cannot dispatch or accept twice. Preserve failed patches for diagnosis, without letting them leak to later tasks. Reuse an observed pass only for the same proof and verified relevant code identity (whole snapshot initially if uncertain). Completion hands back to the existing delivery path; no planner wake on ordinary proof-fix cycles. Record all automatic attempts and settle explicitly how internal attempts relate to the existing change-wide owner-stop rule before enabling them; do not conceal an execute findings/blocked round as a retry. High confidence in the gap and existing reuse seams; moderate in this starting policy, which needs a pilot.
+
+## Repository surfaces
+- `capabilities/planning.md` — exists. Tasks written from code and feasibility checked (R10), scenario and proof per task (R11); separate one-outcome items and dependency ordering (R2–R3, R6), no new capability without a gap (R7); distinguish observable meaning from proof detail (R9). Add slicing/eligibility here, not an implementation-specific model name or hard-coded cap.
+- `capabilities/execution.md` — exists. Fresh workers/small exception (R1), approval and own branch (R5), no worker commits and blocked return (R6). Earlier task-from-code and proof requirements are marked removed here; don't revive their duplicate headings. Add mechanical task acceptance/retry and stop semantics here.
+- `capabilities/sessions.md` — exists. Nonblocking hand, wake/return, mandatory next hand, close, adapters, visibility, workspace, owner and serialization (R1–R11). Amend who consumes eligible task returns and when the planner wakes; preserve research/review notices, host fallback and one session's ownership.
+- `capabilities/model-selection.md` — exists. Owner overrides and rating-selected profiles (R1–R2); eligibility uses approved/resolved cheap executor, not a vendor slug; judgment and final wording stay outside the fast path. No new model policy needed unless escalation changes profiles.
+- `capabilities/review.md`, `capabilities/authority.md`, `capabilities/owner-approvals.md`, `capabilities/records.md`, `capabilities/completion.md` — exist. Independent review, approved scope/always-yes actions, truthful evidence and acceptance remain separate gates; source attempt evidence must feed those records, not substitute for approval.
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/records/plan.md`, `govkit/rules/ratings.md`, `govkit/standards/testing.md` — exist. Task feasibility, Read/steps/Proof/Where/Profile and test mapping already have homes. Distinguish read inputs from actual allowed writes; keep one small behavior and its direct proof together where practical; cap scope by default, justify exceptions, account for neighboring integration checks. Don't conflate test-file duration limits with task file-count limits.
+- `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/cards/delivery-review.md`, `govkit/rules/findings.md`, `govkit/records/plan-ledger.md`, `AGENTS.md` — exist. Execute batches same-profile tasks and interprets returns; workers run only named proofs and commit nothing. The changed path must replace these instructions only for mechanically eligible tasks and preserve the human path and global correction stop.
+- `govkit/bin/lib/plan.mjs` — exists. Task parser/plan checker and refs; natural place to identify explicit edit locations, proof and scope, but current task shape is not a strict per-attempt contract. `govkit/bin/lib/action.mjs`, `govkit/bin/lib/finding.mjs` — exist. Action eligibility, review/route checks and correction rounds; keep approval/hold enforcement at entry and resumption.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/govkit.mjs` — exist. Per-unit packet/role, validation and filing, locks, hand wait and next, host and wake operations, CLI and settings. Reuse the lifecycle rather than create a parallel launcher; select only task-specific context, not every plan section or old chat. Caller-supplied hand/results alone are not proof validation.
+- `govkit/bin/lib/deliver.mjs` — exists. `commandsOf`, `deliverCheck`, `checkFor`, and `deliveredTasks` give command execution, timeout/output, same-code/proof reuse and freshness machinery. Current changed-file check is aggregate and accepts Read paths; current proof extraction accepts several command snippets and observations, so qualify a stricter fast-path subset. A serial dispatch–proof–retry state machine with per-attempt write isolation is missing in the inspected path.
+- `tests/govkit/plan.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/provider.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/deliver-times.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/action-corrections.test.mjs` — exist. Extension points for plan eligibility, compact packets, host lifecycle/idempotence, proof key/timeouts, delivery scope and correction guards. Loop transition tests with fake worker/clock are missing as a distinct unit.
+- `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/docs/what-every-record-asks.md`, `govkit/trace.md`, `govkit/needs.md`, `govkit/PLAN.md`, `govkit.yaml`, `.github/workflows/check.yml` — exist. Document current hand/route/result/proof and test-check surfaces; update names and linkage when the behavior lands. Leave overall project check and publication policy unchanged.
+- `plans/planning-redesign/plan.md`, `plans/planning-redesign/ledger.md` (change/planning-redesign, worktree `.govkit/worktrees/planning-redesign`) — exist. Two rendered phases, ratings and dependency/approval changes; changes planning card/templates and action/hand and shared fixtures in areas this proposal needs. The plan already separates multiple integration proofs but the core phase change and several fix tasks spanned multiple files/checks; read against the ledger, not as evidence of completed delivery. `items/two-phase-path-driven-planning.md`, `items/phase-one-follow-up-hygiene.md` (records) — exist; first is in progress, second waits on it. Don't add a loop to either item.
+- `items/general-hand-over.md`, `items/sessions-run-themselves.md`, `items/proofs-observed-by-review.md`, `items/small-tests-by-default.md`, `items/profile-sets.md` (records) — exist. General hand-over is ready: starts/watches workers outside plans and returns caller-owned result, cost and notice; content, worktree and approvals remain caller-owned. Public interface waits on it. Sessions-run-themselves explicitly left planner-commanded task dispatch and wider escalation out. Observed proofs and small tests are reuse, not new work; profile sets allow cheap models without changing workflow.
+- `plans/profile-sets/ledger.md`, `plans/antigravity-paseo-support/ledger.md`, `plans/small-tests-by-default/ledger.md` — exist, merged comparative evidence as above. `follow-ups/` on records — exists; relevant open entries include escalation ladder/inbox, a worker result with an extra blank line that cannot be retaken, re-handing a delivered task when a later task edits a read file, showing planners tests that pin each changed file, adding/revising one task, measuring profile performance by replay, task-model reason vs owner's words, and a later item for model/context boundaries. Consider them inputs, not approved scope; keep general inbox, profile calibration and edit-command ergonomics separate. No existing ready item specifically promises this governed loop in `bin/govkit items`.
+
+## External sources
+- Anthropic, *Building effective agents* (2024-12-19), https://www.anthropic.com/research/building-effective-agents — “What are agents?”, “Prompt chaining”, “Orchestrator-workers”, “Evaluator-optimizer”, “Agents”. Predefined code paths for predictable work, fixed subtasks plus programmatic gates when decomposition is known; dynamic decomposition for less predictable work, iterative evaluation when criteria are clear, stopping conditions for autonomous runs. Here use the fixed path, not model-owned orchestration.
+- Aider, *Linting and testing*, https://aider.chat/docs/usage/lint-test.html#testing (live docs; embedded example labels v0.43.5-dev; consulted 2026-12-10) — configured `--test-cmd`/`--auto-test`, nonzero exit plus stdout/stderr drives repair. Evidence for the narrow command-feedback interface, not proof of a retry cap, isolation or governance.
+- disler, *Super Simple Software Factory*, https://github.com/disler/super-simple-software-factory/blob/main/README.md (main README, consulted 2026-12-10; not pinned to a release) — code owns sequencing, retries and acceptance; agents own bounded phases; structured result and event trace avoid relying on transcripts. Useful alternative is a generic multi-phase factory, but its breadth and autonomous pipeline are not necessary here. A cold restart can lose useful failure context; pass explicit bounded evidence rather than replaying the full chat. Neither this example nor Aider establishes that passing tests rules out spec bending or workspace contamination.
+
+## What this changes
+1. Propose one independently useful planning item: scope small tasks by behavior, pair code and direct proof where possible, name allowed writes and affected tests, and identify manual exceptions. Pilot the default on recent comparable work and measure first-pass success, repeat proof cost, scope refusals, planner wakes and later integration misses. Don't legislate a numerical cap before the pilot; reject or split tasks that can't give a coherent proof within the bounds.
+2. Propose a dependent execution item: eligible tasks go through a serial code-owned loop with guarded state, observed proof and at most one automatic repair initially. Escalate exceptions only and leave review/acceptance as they are. Touch sessions for return routing and records for audit; reuse current model selection. Plan against the settled redesign or explicitly coordinate its shared task/card/action/hand surfaces before parallel changes. Coordinate internal lifecycle with general hand-over, but do not make the public outside-plan interface a dependency unless it actually supplies a missing primitive. No new capability is necessary. Leave parallel writers, a general factory/SDK, new host adapters, unattended model escalation, maximum file-count policy, broad escalation inbox and arbitrary project tools out of the first slice.
+
+## Not checked
+No tests or live handovers run; no changes to either branch. Evidence was focused on local committed ledgers, plan/record templates and implementation seams; no raw agent transcripts or token-level cost comparisons, no controlled model replay, no exhaustive historical ledger or legacy audit, and no executable verification of external examples. Working-tree activity after the sampled planning-redesign ledger may change its status, not the observed entries.
+
+## Supersedes
+none
