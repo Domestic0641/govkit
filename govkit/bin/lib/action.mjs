@@ -946,8 +946,7 @@ function routeRun(ctx, opts) {
   // The plan review sees the drafted revisions, but they stay drafts until the reviewed plan's approval.
   const reviewFirst = meaning && opts.owner === undefined
     && followsOf(readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'))?.way === 'review-first'
-    && (stage === 'meaning' || !canStartPlanner(ctx.launcher))
-    && !Object.keys(readStart(draftDir(repo, t, stage))?.drafts ?? {}).some(f => f.startsWith('item.') && DRAFT_FILE.test(f) && existsSync(join(draftDir(repo, t, stage), f)));
+    && (stage === 'meaning' || !canStartPlanner(ctx.launcher));
   if (reviewFirst && !opts.check) {
     routeRun(ctx, {...opts, check: true});   // the whole plan, its tasks too, as the route on the branch will check it; nothing is written yet
     const st = readStart(draftDir(repo, t, stage)), draftPath = join(draftDir(repo, t, stage), 'plan.md'), planDraft = readFileSync(draftPath, 'utf8');

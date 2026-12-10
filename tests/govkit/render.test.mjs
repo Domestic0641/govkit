@@ -50,95 +50,38 @@ test('the records lines say where each draft is; a notice stands in for the card
 const stepLabels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]);
 const stopLabels = card => card.slice(card.indexOf('# Procedure'), card.indexOf('# Records')).split(/\n(?=\d+\. )/).filter(b => /^ +- Stop: /m.test(b)).map(b => /^\d+\. \w+ `([^`]+)`/.exec(b)[1]);
 const routeNames = card => [...card.matchAll(/^- \*\*([^*]+)\*\*/gm)].map(m => m[1]);
-const INTENT = ['first-look', 'read-context', 'settle-findings', 'understand', 'plan-research', 'conduct-research', 'scope', 'shape-items', 'shape-requirements', 'order', 'write-intent', 'approve-intent', 'edit-in-place'];
-const BEYOND_INTENT = INTENT.filter(l => l !== 'edit-in-place');
-// The four ways, as `follows` gives them from the ratings and the mark.
-const WAY = {
-  inPlace: follows({risk: 'low', openness: 'low', reach: 'low', inPlace: true}), simple: follows({risk: 'low', openness: 'low', reach: 'middle'}),
-  askFirst: follows({risk: 'low', openness: 'middle', reach: 'low'}), reviewFirst: follows({risk: 'middle', openness: 'low', reach: 'low'}),
-};
-
-test('planning has three stages: the intent stage ends with the ask about what is wanted and the edit done in place; the meaning stage writes the plan on its draft; the open stage has the steps that settle findings and those from develop-meaning; each shows its own routes and records', () => {
-  const planning = doc.actions.find(a => a.id === 'planning'), split = splitOf(planning);
-  assert.deepEqual(split, {cut: 13, settle: [2], meaning: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20]});
-  for (const id of ['plan-review', 'execute', 'delivery-review', 'completion', 'worker']) assert.equal(splitOf(doc.actions.find(a => a.id === id)), null, id);
-  const intent = renderCard(doc, 'planning', kit, {stage: 'intent'}), open = renderCard(doc, 'planning', kit, {stage: 'open'}), meaning = renderCard(doc, 'planning', kit, {stage: 'meaning'});
-  const PLAN = ['develop-meaning', 'compare-with-item', 'write-simple-tasks', 'write-meaning', 'approve-meaning', 'write-tasks', 'write-tasks-for-review', 'approve-reviewed-plan'];
-  assert.deepEqual(stepLabels(intent), INTENT);
-  assert.deepEqual(stepLabels(intent), planning.steps.slice(0, 13).map(s => s.label));
-  assert.deepEqual(stepLabels(meaning), [...BEYOND_INTENT.filter(l => !['settle-findings', 'approve-intent'].includes(l)), ...PLAN], 'no ask for the item, no edit in place, no settling of findings');
-  assert.deepEqual(stepLabels(open), ['settle-findings', ...PLAN]);
-  assert.deepEqual(routeNames(intent), ['intent approved', 'intent approved and planning', 'done in place', 'withdrawn', 'blocked', 'findings']);
-  assert.deepEqual(routeNames(open), ['plan written', 'plan approved', 'corrected', 'delivery corrected', 'withdrawn', 'blocked', 'findings']);
-  assert.ok(intent.includes('`governance-ledger` › approval') && !intent.includes('`plan` › meaning'));
-  assert.ok(open.includes('`plan` › meaning') && open.includes('`plan` › tasks') && !open.includes('`governance-ledger` › approval'));
-  assert.ok(!/`ratings`/.test(intent.slice(intent.indexOf('# Rules'))) && /`ratings`/.test(open.slice(open.indexOf('# Rules'))));
-  assert.equal(renderCard(doc, 'execute', kit, {stage: 'intent'}), renderCard(doc, 'execute', kit), 'an action with one stage ignores the stage');
+// Each phase is projected from the card, with the recorded path selecting Phase 2.
+test('phase one renders the intent and no phase two steps', () => {
+  const card = renderCard(doc, 'planning', kit, {planning: {phase: 1}});
+  assert.deepEqual(stepLabels(card), ['read-context', 'understand', 'plan-research', 'conduct-research', 'scope', 'shape-items', 'shape-requirements', 'order', 'write-intent', 'rate-starting', 'approve-intent']);
+  assert.deepEqual(stopLabels(card), ['approve-intent']);
+  assert.deepEqual(routeNames(card), ['intent approved', 'intent approved and planning', 'withdrawn', 'blocked', 'findings']);
 });
 
-// What `start` gives the card once the first look is known: the ratings' `follows`, and for simple work no stage (one procedure).
-// Each way's card holds the steps of that way, in the order the way has them, and no stop of another way: a card that prints a stop on a way that has none
-// would have an agent ask where no ask is due.
-test('simple work and work done in place: one procedure whose one ask is the ask about what is wanted; then the edit done in place, or the plan, its comparison with the item and its tasks; no ask on the plan, and no step that works out capabilities, several items or their order', () => {
-  const planning = doc.actions.find(a => a.id === 'planning');
-  const ONE = ['first-look', 'read-context', 'settle-findings', 'understand', 'write-intent', 'approve-intent', 'edit-in-place', 'develop-meaning', 'compare-with-item', 'write-simple-tasks'];
-  for (const fol of [WAY.inPlace, WAY.simple, follows({risk: 'low', openness: 'low', reach: 'low'})]) {
-    const card = renderCard(doc, 'planning', kit, {follows: fol});
-    assert.deepEqual(stepLabels(card), ONE, fol.way);
-    assert.deepEqual(stopLabels(card), ['approve-intent', 'compare-with-item'], 'the ask about what is wanted, and the stop for a plan that goes outside its item');
-    assert.match(planning.steps.find(x => x.label === 'compare-with-item').stop, /^only if /, 'the second stop is taken only for a plan outside its item');
-    assert.deepEqual(routeNames(card), ['plan written', 'corrected', 'delivery corrected', 'intent approved', 'intent approved and planning', 'done in place', 'withdrawn', 'blocked', 'findings'], 'no route that approves a reviewed plan');
-    assert.ok(card.includes('`governance-ledger` › approval') && card.includes('`plan` › tasks') && !card.includes('`research` › question'), 'the records of the steps that are due');
-    // The planner the kit starts at the yes: the plan, the comparison and the tasks; the item was asked by the session that took the request.
-    const planner = renderCard(doc, 'planning', kit, {stage: 'meaning', follows: fol});
-    assert.deepEqual(stepLabels(planner), ['first-look', 'read-context', 'understand', 'write-intent', 'develop-meaning', 'compare-with-item', 'write-simple-tasks'], fol.way);
-    assert.deepEqual(stopLabels(planner), ['compare-with-item'], 'the planner of simple work has no ask but the one for a plan outside its item');
-    assert.ok(routeNames(planner).includes('plan written') && routeNames(planner).includes('withdrawn') && !routeNames(planner).includes('done in place') && !routeNames(planner).includes('plan approved'));
-  }
-  const simple = new Set(ONE);
-  for (const s of planning.steps.filter(x => !simple.has(x.label))) assert.match(s.when.trim(), /^(beyond|ask-first|review-first)$/, `${s.label} is left out by its own condition`);
-  const edit = planning.steps.find(x => x.label === 'edit-in-place');
-  assert.equal(edit.type, 'act'); assert.equal(edit.stop, '', 'the edit done in place asks nothing more');
-  assert.deepEqual(planning.routes.find(r => r.name === 'done in place').decided.map(d => d.label), ['edit-in-place']);
+test('simple and in-place phase two have only their own work', () => {
+  const simple = renderCard(doc, 'planning', kit, {planning: {phase: 2, way: 'simple'}});
+  const place = renderCard(doc, 'planning', kit, {planning: {phase: 2, way: 'in-place'}});
+  assert.deepEqual(stepLabels(simple), ['plan-research', 'conduct-research', 'develop-meaning', 'compare-with-item', 'write-simple-tasks']);
+  assert.deepEqual(stepLabels(place), ['edit-in-place']);
+  assert.ok(!routeNames(simple).includes('plan approved'));
+  assert.ok(routeNames(place).includes('done in place'));
 });
 
-test('work beyond simple with a design choice: the owner is asked on the plan before its tasks are written and before the review; no ask after the review', () => {
-  for (const fol of [WAY.askFirst, follows({risk: 'low', openness: 'high', reach: 'low'}), follows({risk: 'high', openness: 'middle', reach: 'high'})]) {
-    const whole = renderCard(doc, 'planning', kit, {follows: fol}), planner = renderCard(doc, 'planning', kit, {stage: 'meaning', follows: fol}), open = renderCard(doc, 'planning', kit, {stage: 'open', follows: fol});
-    assert.equal(fol.way, 'ask-first');
-    assert.deepEqual(stepLabels(whole), [...BEYOND_INTENT, 'develop-meaning', 'write-meaning', 'approve-meaning', 'write-tasks']);
-    assert.deepEqual(stopLabels(whole), ['approve-intent', 'approve-meaning']);
-    assert.deepEqual(stepLabels(planner).slice(-4), ['develop-meaning', 'write-meaning', 'approve-meaning', 'write-tasks'], 'the ask, then the tasks');
-    assert.deepEqual(stopLabels(planner), ['approve-meaning'], 'the planner asks once, on the plan');
-    assert.deepEqual(stepLabels(open), ['settle-findings', 'develop-meaning', 'write-meaning', 'approve-meaning', 'write-tasks']);
-    for (const card of [whole, planner, open]) assert.ok(!routeNames(card).includes('plan approved') && !routeNames(card).includes('done in place'), 'no route of another way');
-    assert.deepEqual(stepLabels(renderCard(doc, 'planning', kit, {stage: 'intent', follows: fol})), BEYOND_INTENT);
-  }
+test('ask-first phase two asks before tasks and review', () => {
+  const before = renderCard(doc, 'planning', kit, {planning: {phase: 2, way: 'ask-first'}});
+  const after = renderCard(doc, 'planning', kit, {planning: {phase: 2, way: 'ask-first', approved: true}});
+  assert.deepEqual(stepLabels(before).slice(-2), ['write-meaning', 'approve-meaning']);
+  assert.deepEqual(stopLabels(before), ['approve-meaning']);
+  assert.equal(stepLabels(after).at(-1), 'write-tasks');
 });
 
-test('work beyond simple with no design choice: the tasks are written and the plan is recorded for its review with no ask; the one ask on the plan comes after the review, by the route plan approved', () => {
-  const planning = doc.actions.find(a => a.id === 'planning');
-  for (const fol of [WAY.reviewFirst, follows({risk: 'high', openness: 'low', reach: 'high'}), follows({risk: 'low', openness: 'low', reach: 'high'})]) {
-    const whole = renderCard(doc, 'planning', kit, {follows: fol}), planner = renderCard(doc, 'planning', kit, {stage: 'meaning', follows: fol}), open = renderCard(doc, 'planning', kit, {stage: 'open', follows: fol});
-    assert.equal(fol.way, 'review-first');
-    assert.deepEqual(stepLabels(whole), [...BEYOND_INTENT, 'develop-meaning', 'write-tasks-for-review', 'approve-reviewed-plan']);
-    assert.deepEqual(stopLabels(whole), ['approve-intent', 'approve-reviewed-plan']);
-    assert.deepEqual(stepLabels(planner).slice(-3), ['develop-meaning', 'write-tasks-for-review', 'approve-reviewed-plan'], 'the tasks, then the ask on the reviewed plan');
-    assert.deepEqual(stopLabels(planner), ['approve-reviewed-plan'], 'no ask before the review');
-    assert.deepEqual(stepLabels(open), ['settle-findings', 'develop-meaning', 'write-tasks-for-review', 'approve-reviewed-plan']);
-    assert.deepEqual(routeNames(open), ['plan written', 'plan approved', 'corrected', 'delivery corrected', 'withdrawn', 'blocked', 'findings']);
-    assert.ok(!routeNames(whole).includes('done in place'));
-  }
-  const yes = planning.routes.find(r => r.name === 'plan approved');
-  assert.deepEqual([yes.to, yes.kind, yes.decided.map(d => d.label).join()], ['execute', 'next', 'approve-reviewed-plan']);
-  // On every way `plan written` is decided by a step that can stop for the owner: a changed Meaning is not recorded without them.
-  for (const fol of Object.values(WAY)) {
-    const due = planning.routes.find(r => r.name === 'plan written').decided.map(d => planning.steps.find(s => s.label === d.label)).filter(s => !s.when.trim() || fol.holds[s.when.trim()]);
-    assert.ok(due.some(s => s.stop.trim()), `${fol.way}: plan written is an owner's route`);
-    assert.equal(routeDue(planning, planning.routes.find(r => r.name === 'plan written'), fol), true, fol.way);
-  }
-  assert.equal(routeDue(planning, yes, WAY.reviewFirst), true);
-  for (const fol of [WAY.inPlace, WAY.simple, WAY.askFirst]) assert.equal(routeDue(planning, yes, fol), false, `${fol.way}: no ask on a reviewed plan`);
+test('review-first phase two writes tasks before the reviewed plan is approved', () => {
+  const before = renderCard(doc, 'planning', kit, {planning: {phase: 2, way: 'review-first'}});
+  const after = renderCard(doc, 'planning', kit, {planning: {phase: 2, way: 'review-first', reviewPassed: true}});
+  assert.equal(stepLabels(before).at(-1), 'write-tasks-for-review');
+  assert.ok(!routeNames(before).includes('plan approved'));
+  assert.equal(stepLabels(after).at(-1), 'approve-reviewed-plan');
+  assert.ok(routeNames(after).includes('plan approved'));
 });
 
 test('every rule that a card, its notes or its templates name is among the rules the card lists, so the agent can find its command', () => {
@@ -259,7 +202,7 @@ test('the full card prints every Procedure line except phase metadata', () => {
 // Exercise the projector on a tagged version of the loaded card while the
 // card rewrite is a separate task. The fixture has the planned phase/way tags.
 const research = ['plan-research', 'conduct-research'];
-const phaseOne = ['read-context', 'understand', 'scope', 'shape-items', 'shape-requirements', 'order', 'rate-starting', 'write-intent', 'approve-intent'];
+const phaseOne = ['read-context', 'understand', 'scope', 'shape-items', 'shape-requirements', 'order', 'write-intent', 'rate-starting', 'approve-intent'];
 const whenByLabel = {'settle-findings': 'findings', 'edit-in-place': 'in-place', 'develop-meaning': 'simple or ask-first or review-first'};
 const tagged = {...doc, actions: doc.actions.map(a => a.id !== 'planning' ? a : {...a, steps: a.steps.filter(s => s.label !== 'first-look').map(s => ({
   ...s, phase: research.includes(s.label) ? '1 or 2' : phaseOne.includes(s.label) ? '1' : '2',

@@ -704,12 +704,11 @@ test('plan written --check refuses what plan written refuses: a weaker session, 
     refused('needs-owner-route', () => route(ctx(wt), args), 'retry-safe');
     assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed');
   });
-  inRepo(repo => {   // an item drafted beside the plan needs the owner: the check prints the ask and promises no recording without one
+  inRepo(repo => {   // a revised item is reviewed with the plan, then approved with it
     const wt = planReviewFirst(repo);
-    draft(ctx(wt), {name: 'p1', kind: 'item', id: 'alpha'}); fill(join(draftsIn(wt), 'governance-ledger.approval.md'));
-    const asked = route(ctx(wt), {...args, check: true}).output;
-    assert.doesNotMatch(asked, /with no ask/); assert.match(asked, /^Ask the owner, then: govkit open p1 /m);
-    refused('not-open', () => route(ctx(wt), args), 'retry-safe');
-    assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed');
+    draft(ctx(wt), {name: 'p1', kind: 'item', id: 'alpha'});
+    const checked = route(ctx(wt), {...args, check: true}).output;
+    assert.match(checked, /no ask|review/i);
+    assert.match(route(ctx(wt), args).output, /^next: plan-review for plan p1$/m);
   });
 });

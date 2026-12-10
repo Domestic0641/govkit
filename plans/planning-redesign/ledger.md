@@ -1610,3 +1610,38 @@ none
 ## Findings
 - [corrected] Task 1 proof and the project check fail in tests/govkit/render.test.mjs (5 failures): tests 13–16 still assert the removed first-look card, splitOf(), and oneProcedure simple-work rendering, and test 27 expects rate-starting before write-intent whereas govkit/cards/planning.md puts step 9 write-intent before step 10 rate-starting · evidence: tests/govkit/render.test.mjs:61-142,262,272-279; govkit/cards/planning.md:84-98; Mechanical check (task 1 exit 1, project check exit 1) · touches: delivery · why: Added Task 14 to update render.test.mjs for the two-phase planning card and reconcile review-first item revisions across action.mjs, open.test.mjs, and action-corrections.test.mjs
 - [corrected] Task 7 proof and the project check fail in tests/govkit/open.test.mjs test 7 (review-first checks a revised item and commits its approval without moving reviewed items): Task 11 disabled reviewFirst in govkit/bin/lib/action.mjs:949-950 whenever any item.*.md draft exists in order to satisfy the pre-redesign check at tests/govkit/action-corrections.test.mjs:707-714, breaking Phase 2 item revisions on the review-first path · evidence: govkit/bin/lib/action.mjs:945-950; tests/govkit/open.test.mjs:199-226; tests/govkit/action-corrections.test.mjs:707-714; Mechanical check (task 7 exit 1, project check exit 1) · touches: delivery · why: Added Task 14 to update render.test.mjs for the two-phase planning card and reconcile review-first item revisions across action.mjs, open.test.mjs, and action-corrections.test.mjs
+
+---
+
+entry: 28
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: delivered
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 722e0f496
+summary: Updated two-phase rendering tests and restored review-first item revisions.
+task: 14
+outcome: done
+worker: tasks-20261210204103 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated phase and path assertions and step order in tests/govkit/render.test.mjs. Removed the revision-draft exclusion from review-first routing in govkit/bin/lib/action.mjs. Updated the review-first revision check in tests/govkit/action-corrections.test.mjs.
+
+## Proof observed
+node --test --test-concurrency=2 tests/govkit/render.test.mjs tests/govkit/open.test.mjs tests/govkit/action-corrections.test.mjs: exit 0, 92 passed, 0 failed; total 63.0 s. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
