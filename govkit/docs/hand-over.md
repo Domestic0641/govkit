@@ -607,6 +607,14 @@ for, whatever model the owner named for the planner.
   also keeps the profile the work called for when it was made. It refuses,
   committing nothing, without the words, without `--provider`, `--model` or
   `--thinking`, or for a role the kit lacks.
+- `govkit models use <set>` sets `active_set` in the host's `model-roles.yaml`
+  to a named set defined under `profile_sets:` (each set maps any of the six
+  profiles to a `provider`, `model` and/or `thinking`, and may mix providers).
+  `govkit models use default` clears `active_set` so top-level `profiles:` or
+  the kit's defaults apply. An unknown set name is refused without changing the
+  file. Both the host file and `govkit.yaml` support `profile_sets:` and
+  `active_set:` (top-level `profiles:` at the same level layer on top of the
+  active set).
 - `govkit hand <name> --unit <unit> [--provider <name>] [--model <id>]
   [--thinking <effort>]` applies to that one hand-over, for the role of its
   unit. The hand record keeps the levels, the profile and what picked it beside

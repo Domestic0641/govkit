@@ -5,7 +5,7 @@
 // above the kit's still wins over the pick, for the model and the effort separately; the profiles themselves are read from the kit's file, the host's
 // `profiles` and the project's `profiles` in govkit.yaml, the narrowest winning. Only the kit's file maps workflows to roles. A choice that cannot be read throws an Error naming the place and the fault; nothing
 // is skipped or replaced. `govkit models` lists the result; `govkit models set` writes a change's choice.
-import {readFileSync, existsSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, renderReadableYaml, inlineMapAt} from './yaml.mjs';
 import {readConfig} from './config.mjs';
@@ -96,10 +96,16 @@ export function kitRoles(kitRoot) {
 }
 const lacks = (roles, role, where) => { if (!(role in roles)) throw new Error(`${where} names the role "${role}", which the kit lacks; the roles are ${Object.keys(roles).join(', ')}`); };
 
-// The host's settings {roles: {role: {model?, thinking?}}, profiles: {profile: {model?, thinking?}}}, both empty when the file is absent.
-// Only `default` per role, as model and/or thinking; `profiles` changes a profile and names only the six.
+// Merges two profile maps (e.g. an active profile set and top-level `profiles`), with `over` winning per field.
+function mergeProfiles(base, over) {
+  const out = {};
+  for (const name of PROFILES) if (base?.[name] || over?.[name]) out[name] = {...(base?.[name] ?? {}), ...(over?.[name] ?? {})};
+  return out;
+}
+// The host's settings {roles, profiles, profileSets, activeSet}, all empty when the file is absent.
+// Only `default` per role, as provider, model and/or thinking; `profiles` and `profile_sets.<name>` change profiles and name only the six.
 function hostSettings(env, roles) {
-  const file = hostFile(env), none = {roles: {}, profiles: {}};
+  const file = hostFile(env), none = {roles: {}, profiles: {}, profileSets: {}, activeSet: null};
   if (!file) return none;
   let source;
   try { source = readFileSync(file, 'utf8'); } catch (e) {
@@ -107,8 +113,22 @@ function hostSettings(env, roles) {
     throw new Error(`${file} cannot be read: ${e.code ?? e.message}`);
   }
   const doc = parse(source, file);
-  for (const k of Object.keys(doc)) if (!['version', 'roles', 'profiles'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, profiles and roles`);
-  const out = {roles: {}, profiles: profilesOf(doc.profiles, file)};
+  for (const k of Object.keys(doc)) if (!['version', 'roles', 'profiles', 'profile_sets', 'active_set'].includes(k)) throw new Error(`${file}: "${k}" is not a setting; the host file has version, active_set, profile_sets, profiles and roles`);
+  const directProfiles = profilesOf(doc.profiles, file), profileSets = {};
+  if (doc.profile_sets !== undefined) {
+    if (!isMap(doc.profile_sets)) throw new Error(`${file}: profile_sets is not a mapping`);
+    for (const [setName, setBlock] of Object.entries(doc.profile_sets)) {
+      if (setName === 'default') throw new Error(`${file}: profile_sets.default is reserved (use "govkit models use default" to clear active_set)`);
+      profileSets[setName] = profilesOf(setBlock, `${file}: profile_sets.${setName}`);
+    }
+  }
+  let activeSet = null;
+  if (doc.active_set !== undefined) {
+    if (!text(doc.active_set)) throw new Error(`${file}: active_set is not a non-empty string`);
+    if (!(doc.active_set in profileSets)) throw new Error(`${file}: active_set is "${doc.active_set}", which is not in profile_sets (${Object.keys(profileSets).join(', ') || 'none defined'})`);
+    activeSet = doc.active_set;
+  }
+  const out = {roles: {}, profiles: activeSet ? mergeProfiles(profileSets[activeSet], directProfiles) : directProfiles, profileSets, activeSet};
   if (doc.roles === undefined) return out;
   if (!isMap(doc.roles)) throw new Error(`${file}: roles is not a mapping`);
   for (const [role, spec] of Object.entries(doc.roles)) {
@@ -121,13 +141,13 @@ function hostSettings(env, roles) {
   }
   return out;
 }
-// The project's settings {models, profiles, intake}: `models`, `profiles` and `intake` in govkit.yaml at the default branch.
+// The project's settings {models, profiles, profileSets, activeSet, intake}: from govkit.yaml at the default branch.
 function projectSettings(repo, roles) {
-  if (!repo) return {models: {}, profiles: {}, intake: null};
+  if (!repo) return {models: {}, profiles: {}, profileSets: {}, activeSet: null, intake: null};
   const ref = defaultOrHead(repo), where = `govkit.yaml (at ${String(ref).replace(/^refs\/heads\//, '')})`;
   const c = readConfig(repo, ref);   // a ConfigError already names the file and the fault
   for (const role of Object.keys(c.models)) lacks(roles, role, `${where}: models`);
-  return {models: c.models, profiles: c.profiles, intake: c.intake};
+  return {models: c.models, profiles: c.activeSet ? mergeProfiles(c.profileSets[c.activeSet], c.profiles) : c.profiles, profileSets: c.profileSets, activeSet: c.activeSet, intake: c.intake};
 }
 // The change's file text and choices ({role: {model?, thinking?, owner?}}); `file` is the path on the records branch.
 export function changeChoices(repo, plan, roles) {
@@ -270,7 +290,9 @@ export function standingText(ctx, plan, ratings, roles = kitRoles(ctx.kitRoot)) 
 // `govkit models [<plan>]`: each role with its profile, provider, model, effort, what decided each, and the work it covers; with a plan, the session at work too.
 export function modelsList(ctx, {plan} = {}) {
   const ratings = plan ? ratingsOf(ctx.repo, plan) : null, roles = resolveModels({kitRoot: ctx.kitRoot, repo: ctx.repo, env: ctx.env, plan, ratings});
+  const kit = kitRoles(ctx.kitRoot), hostActive = hostSettings(ctx.env, kit).activeSet, projActive = projectSettings(ctx.repo, kit).activeSet;
   const lines = [plan ? `Models for each role, with the choices of the change ${plan}${ratings ? ` and its ratings (openness ${ratings.openness}, reach ${ratings.reach})` : ' (it has no ratings yet)'}:` : 'Models for each role:'];
+  if (projActive || hostActive) lines.push(`Active profile set: ${[projActive ? `${projActive} (project)` : null, hostActive ? `${hostActive} (host)` : null].filter(Boolean).join(', ')}.`);
   for (const r of Object.values(roles)) {
     const covers = coverOf(roles, r.role), by = r.named.length ? r.named.map(n => `your ${n.field} at the ${n.level} level`).join(' and ') : null;
     const why = r.profile === null ? 'the role has no profile; its model is the kit\'s' : by ? `decided by ${by}${r.named.length < FIELDS.length ? `; the rest by ${r.profileWhy}` : `; the profile it would pick is ${r.profile}`}` : r.profileWhy;
@@ -279,6 +301,31 @@ export function modelsList(ctx, {plan} = {}) {
   lines.push(`Levels, narrowest first: hand-over (one hand-over's option), change, project, host, kit.`);
   if (plan) lines.push(standingLine(standing(ctx, ratings)));
   return {output: lines.join('\n') + '\n', roles};
+}
+
+// `govkit models use <set>`: sets `active_set` in the host's model-roles.yaml (`default` clears it). Refuses an unknown set without touching the file.
+export function modelsUse(ctx, {set}) {
+  const no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, 'Nothing was changed.');
+  const want = String(set ?? '').trim();
+  if (!want) throw no('no-choice', 'give a profile set name, or "default" to clear active_set.');
+  const file = hostFile(ctx.env);
+  if (!file) throw no('no-host-file', 'no host config path (neither XDG_CONFIG_HOME nor HOME is set).', 'stop');
+  if (!existsSync(file)) throw no('no-host-file', `the host file ${file} does not exist; define profile_sets there first.`, 'stop');
+  let roles, host, doc;
+  try {
+    roles = kitRoles(ctx.kitRoot);
+    host = hostSettings(ctx.env, roles);
+    doc = parse(readFileSync(file, 'utf8'), file);
+  } catch (e) { throw no('unreadable-choice', e.message, 'stop'); }
+  const names = Object.keys(host.profileSets);
+  if (want !== 'default' && !(want in host.profileSets))
+    throw no('no-such-set', `the host file has no profile set "${want}"${didYouMean(want, [...names, 'default'])}; the defined sets are ${names.length ? names.join(', ') : 'none'} (or "default" to clear active_set).`);
+  const next = {...doc};
+  if (want === 'default') delete next.active_set;
+  else next.active_set = want;
+  const content = `# Host choice of models for govkit (docs/hand-over.md, "Models").\n${renderReadableYaml(next)}`;
+  writeFileSync(file, content);
+  return {output: want === 'default' ? `active profile set cleared in ${file} (using default profiles)\n` : `active profile set: ${want} (updated ${file})\n`};
 }
 
 // Whether planning has started for the plan (its start record names it), before a plan is drafted.

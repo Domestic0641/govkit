@@ -152,3 +152,76 @@ first approval
 - the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
 - a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
 - a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: profile-sets
+action: execute
+route: delivered
+date: 2026-12-10
+session: d8259f38-e420-4b7f-9075-28332328839f
+authority: none needed
+base: 6bd909278
+summary: Added profile_sets and active_set to config.mjs and models.mjs, added modelsUse and govkit models use, and added tests in provider.test.mjs.
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- `govkit/bin/lib/config.mjs`: added `profile_sets` and `active_set` to `TOP`, validated sets and `active_set`, returned `profileSets` and `activeSet`.
+- `govkit/bin/lib/models.mjs`: added `profile_sets` and `active_set` support to `hostSettings` and `projectSettings` (layering top-level `profiles` on top of the active set), displayed active profile set in `modelsList`, and exported `modelsUse(ctx, {set})` to set or clear (`default`) `active_set` in the host file.
+- `govkit/bin/govkit.mjs`: wired `govkit models use <set>` in CLI parsing, dispatch, and `USAGE`.
+- `tests/govkit/provider.test.mjs`: added test covering `profile_sets` and `active_set` (including mixed `pi` + `antigravity` sets), top-level `profiles` layering, `modelsList` active-set display, and `govkit models use <set>` / `default` / unknown-set refusal.
+
+## Proof observed
+Ran `node --test tests/govkit/provider.test.mjs tests/govkit/models.test.mjs`: 23/23 tests passed (0 failures, 2.9 s): passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: profile-sets
+action: execute
+route: delivered
+date: 2026-12-10
+session: d8259f38-e420-4b7f-9075-28332328839f
+authority: none needed
+base: 6bd909278
+summary: Documented profile_sets, active_set, and govkit models use in govkit/docs/hand-over.md.
+task: 2
+outcome: done
+worker: this session
+
+## Done
+- `govkit/docs/hand-over.md` (reader: owners and agents configuring govkit models; kind: user documentation): documented `profile_sets`, `active_set`, and `govkit models use <set>` / `default` under "Models".
+
+## Proof observed
+Inspected the updated Models section of `govkit/docs/hand-over.md` against `govkit/bin/lib/models.mjs`, `govkit/bin/lib/config.mjs`, and `govkit/bin/govkit.mjs`: all keys, layering rules, and CLI forms match the implementation: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
