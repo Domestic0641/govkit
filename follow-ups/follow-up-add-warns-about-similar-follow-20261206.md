@@ -28,5 +28,5 @@ none
 - summary: Follow-up add warns about similar follow-ups, and an existing follow-up can take more evidence
 - for: records
 - seen-in: model-selection
-- status: open
-- note:
+- status: taken
+- note: taken: phase-one-follow-up-hygiene (the owner said: i approve this. use deepseek provider but sounds good.)
