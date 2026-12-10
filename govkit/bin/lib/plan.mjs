@@ -614,7 +614,7 @@ function parseRatings(head) {
 }
 // `in-place`: simple work done in place; `ask-first`: work beyond simple whose owner is asked before the plan review (openness middle or high, or no ratings);
 // `review-first`: work beyond simple with openness low, whose plan is reviewed before the owner is asked.
-export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text', 'kit-text', 'in-place', 'ask-first', 'review-first'];
+export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text', 'kit-text', 'in-place', 'ask-first', 'review-first', 'findings'];
 // The four ways a piece of work goes, from its ratings and its mark: the first two are the simple path, the last two beyond it.
 export const WAYS = ['in-place', 'simple', 'ask-first', 'review-first'];
 // Whether a step or a template section with this `When:` condition is due: it has none, the plan has no ratings (holds is null), or the condition holds.

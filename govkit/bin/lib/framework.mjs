@@ -52,7 +52,7 @@ export const BOTTOM = ['Notes'];
 export const STEP_TYPES = ['observe', 'judge', 'act', 'delegate', 'review'];   // review: checks earlier steps' output and leaves a line in the action's review entry (schema §3a, owner 2026-10-26)
 // Step fields in file order: key, label, which types may carry it.
 export const STEP_PARTS = [
-  ['when', 'When', STEP_TYPES], ['options', 'Options', ['judge']], ['ref', 'Ref', STEP_TYPES], ['stop', 'Stop', STEP_TYPES], ['ask', 'Ask', STEP_TYPES],
+  ['phase', 'Phase', STEP_TYPES], ['when', 'When', STEP_TYPES], ['options', 'Options', ['judge']], ['ref', 'Ref', STEP_TYPES], ['stop', 'Stop', STEP_TYPES], ['ask', 'Ask', STEP_TYPES],
   ['produces', 'Produces', STEP_TYPES], ['mutates', 'Mutates', ['act']], ['blocked', 'Blocked if', ['act', 'delegate', 'observe', 'review']],
   ['invokes', 'Invokes', ['delegate']], ['passes', 'Passes', ['delegate']], ['expects', 'Expects', ['delegate']], ['then', 'Then', ['delegate']],
   ['of', 'Of', ['review']], ['against', 'Against', ['review']]];
@@ -198,12 +198,13 @@ const refText = ref => REF_KINDS.filter(k => ref?.[k]?.length).map(k => `${k} ${
 const entriesText = xs => (xs ?? []).map(x => '`' + x.id + '` › ' + x.entry).join('; ');
 const infoText = xs => (xs ?? []).map(x => '`' + x.id + '`' + (x.detail ? ': ' + one(x.detail) : '')).join('; ');
 
-// One step as the lines serialize writes (also used by the card renderer). `opts.noWhen`: leave out its When line (the card printer, for known conditions).
+// One step as Markdown. `keepPhase` is for serialization; cards hide phase metadata.
+// `noWhen` hides conditions when the card already selected the steps.
 export function stepLines(s, i, opts = {}) {
   const out = [], [first, ...rest] = String(s.text ?? '').trim().split('\n');
   out.push(`${i + 1}. ${STEP_TYPES.includes(s.type) ? s.type : 'judge'} \`${s.label || 'step-' + (i + 1)}\`${first ? ' · ' + first : ''}`, ...rest.map(l => '   ' + l));
   for (const [k, name] of STEP_PARTS) {
-    if (k === 'when' && opts.noWhen) continue;
+    if ((k === 'phase' && !opts.keepPhase) || (k === 'when' && opts.noWhen)) continue;
     let v = k === 'ref' ? refText(s.ref) : k === 'produces' || k === 'against' ? entriesText(s[k]) : k === 'of' ? (s.of ?? []).map(x => '`' + x + '`').join(', ') : k === 'passes' || k === 'expects' ? infoText(s[k]) : k === 'invokes' ? (s.invokes ? '`' + s.invokes + '`' : '') : String(s[k] ?? '').trim();
     if (!v) continue;
     const [f1, ...fr] = v.split('\n'); out.push(`   - ${name}: ${f1}`.trimEnd(), ...fr.map(l => '     ' + l));
@@ -226,7 +227,7 @@ export function serialize(doc) {
     out.push(`## ${a.id} · ${a.title}`, '');
     for (const f of FIELDS) if (!BOTTOM.includes(f) && (f !== 'Isolation' || String(a.fields[f] ?? '').trim())) out.push(...block(f, a.fields[f]));
     out.push('**Procedure:**');
-    (a.steps ?? []).forEach((s, i) => out.push(...stepLines(s, i)));
+    (a.steps ?? []).forEach((s, i) => out.push(...stepLines(s, i, {keepPhase: true})));
     out.push('', '**Records:**');
     for (const r of a.records ?? []) out.push(recordLine(r));
     out.push('', '**Routes:**');
@@ -297,6 +298,7 @@ export function check(doc) {
       else if (labels.filter(x => x === s.label).length > 1) out.push(`${a.id}: step label \`${s.label}\` is used twice`);
       // A label cut from its question (an earlier tool kept four words) ends on a joining word; name the step instead.
       else if (/-(and|or|but|the|a|an|of|in|on|to|for|with|is|are|be|does|do|can|this|that|each|it)$/.test(s.label)) out.push(`${a.id}: step label \`${s.label}\` ends on "${s.label.split('-').pop()}" and reads as cut off; name what the step settles`);
+      if (s.phase !== undefined && !['1', '2', '1 or 2'].includes(String(s.phase).trim())) out.push(`${a.id}: step \`${s.label}\` has Phase: ${String(s.phase).trim()}, which is not one of 1, 2, 1 or 2`);
       if (String(s.when ?? '').trim() && !conditionOk(String(s.when).trim())) out.push(`${a.id}: step \`${s.label}\` has When: ${String(s.when).trim()}, which is not one of ${CONDITIONS.join(', ')}`);
       for (const l of s.unkept ?? []) out.push(`${a.id}: step \`${s.label}\` has a line the reader does not keep: "${l.length > 60 ? l.slice(0, 60) + '…' : l}"`);
       if (!STEP_TYPES.includes(s.type)) out.push(`${a.id}: step \`${s.label}\` has type ${s.type}; one of ${STEP_TYPES.join(', ')}`);

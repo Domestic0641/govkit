@@ -503,3 +503,79 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: f36d31b84
+summary: Added step phase metadata and the shared planning projection.
+task: 1
+outcome: done
+worker: tasks-20261210170554 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/bin/lib/framework.mjs` parses and validates `Phase:`, preserves it on serialization, and omits it from cards. `govkit/bin/lib/plan.mjs` recognizes `findings` as a condition.
+- `govkit/bin/lib/render.mjs` projects the planning action by phase, path, findings, and approval and review progress. It prunes route deciders and record producers, retains item revision records for planners, and keeps due correction routes after settlement. `renderCard` accepts the projection state as its `planning` option.
+- `govkit/bin/render.mjs` accepts `--phase` and `--way` for diagnostic rendering. The production card tags and command integration remain with the tasks that own those files.
+- `tests/govkit/framework.test.mjs` and `tests/govkit/render.test.mjs` cover the schema and projection, including direct in-place rendering. The projection tests use a tagged copy of the loaded card in memory.
+
+## Proof observed
+`node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` exited 0: 31 tests, no failures — passed
+
+## Differs from the task
+No. The allowed conditions list lives in `govkit/bin/lib/plan.mjs`; the framework already checks against it. Existing stage callers retain their behavior until the separate wiring tasks switch them to the projection.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: f36d31b84
+summary: Rewrote planning kit text for two phases; schema passed and the assigned size proof could not complete.
+task: 2
+outcome: partly done
+worker: tasks-20261210171015 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/cards/planning.md`: tagged steps by phase and path, moved rating to the end of Phase 1, enabled research in both phases, removed the combined pre-intent shortcut, and updated in-place execution, path changes and hand-off guidance.
+- `govkit/records/plan.md`, `govkit/records/governance-ledger.md`, and `govkit/records/plan-ledger.md`: aligned the templates with Phase 1 ratings and reasons; made “What comes next” unconditional.
+- `govkit/rules/ratings.md`: replaced first-look policy with end-of-Phase-1 ratings, keeping firming and profile rules aligned. No limits changed; lowering belongs to the text-size mapping task.
+
+## Proof observed
+- `node govkit/bin/check-cards.mjs`: exits 0, no problems — passed
+- The assigned size command calls `compare()` with no arguments and exits 1 (`TypeError: sizes is not iterable`); the rendered-card size comparison did not run — not verified
+
+## Differs from the task
+No change to the planned edits. The assigned size proof needs its inputs supplied by the planner's correction.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The assigned size proof calls `compare()` without the measured sizes or limits; the planner can correct it to use `compare(measure('govkit'), readList('govkit'))` · evidence: `plans/planning-redesign/plan.md` (planning text task proof), `govkit/bin/lib/text-size.mjs:39,63–69` · touches: tasks

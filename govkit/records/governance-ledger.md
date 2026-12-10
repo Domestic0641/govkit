@@ -27,9 +27,9 @@ recorded: <time the route recorded the entry> (written by the command)
 
 ## Shown to the owner
 > (written by the command)
-> Written by the command from the items and purposes and the "What comes
-> next" section: the first-look ratings in one line, each item as a block, a
-> new capability explained once, and "If you say yes". It ends with the way
+> Written by the command from the items, purposes, "What comes next" and
+> the Phase 1 ratings for what starts now (each with its reason). It ends
+> with the way
 > the work will go, for the item to begin on, and when the owner is next
 > asked or told: done in place by this session, simple work, or work beyond
 > simple that is asked on its plan before the review (a design choice) or
@@ -79,7 +79,6 @@ recorded: <time the route recorded the entry> (written by the command)
 > its own.
 
 ## What comes next
-> When: beyond
 > The recommendation, which is printed last in the text the owner is shown:
 > the item or items to work on next, and why. Also what each item depends
 > on, or that nothing depends on anything, and what the owner said matters

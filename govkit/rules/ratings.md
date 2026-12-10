@@ -1,7 +1,7 @@
 # Rating work
 
 Applies: pasted
-Summary: Every piece of work that changes the project is rated low, middle or high for risk, openness and reach. The ratings are a first guess when planning starts and firm once the parts the work affects are listed; after that an agent may only raise one, and only the owner lowers one. The ratings give the work one of four ways, which say who plans it, who checks it and where the owner is asked: work done in place by the session that took the request; simple work, planned by its own planner and asked once, about what is wanted; a plan with a design choice, asked before its review; a plan with no design choice, asked once after its review. A plan beyond the simple path is reviewed by a fresh reviewer. The planning session reviews the delivery in its own context, unless risk is high, it did the tasks itself, the mechanical check has a flag, or the change is large. The ratings also pick the profile, a model and an effort, that each role runs on. Cost alone never lowers a rating.
+Summary: Every piece of work that changes the project is rated low, middle or high for risk, openness and reach. What starts now is rated at the end of Phase 1 and made firm once the parts affected are listed; after the owner's yes an agent may only raise a rating, and only the owner lowers one. The ratings give the work one of four ways, which say who plans it, who checks it and where the owner is asked: work done in place by the session that took the request; simple work, planned by its own planner and asked once, about what is wanted; a plan with a design choice, asked before its review; a plan with no design choice, asked once after its review. A plan beyond the simple path is reviewed by a fresh reviewer. The planning session reviews the delivery in its own context, unless risk is high, it did the tasks itself, the mechanical check has a flag, or the change is large. The ratings also pick the profile, a model and an effort, that each role runs on. Cost alone never lowers a rating.
 
 Shared by `planning`, which rates the work, and the two reviews and
 `execute`, which act on the ratings.
@@ -38,15 +38,11 @@ for a part that everything uses. Removing what nothing uses adds no reach.
 
 ## Who rates, and when
 
-- **The session that takes the request gives the first look, and the
-  session that plans the work makes the ratings firm**; never the worker
-  that will carry the work out. A worker or a reviewer that finds a rating
-  too low raises a finding.
-- **The first look** is made when planning starts for a request. It is an
-  educated guess, from the owner's intent as far as it can be surmised and
-  from what the records and the follow-ups show, without reading code. It is
-  marked as a first guess, and the owner is told it in one line. The ask
-  about what is wanted shows it, and names the way it gives ("Who reviews").
+- **The Phase 1 session rates what starts now** after items are shaped and
+  ordered, each factor with its own reason. The ask shows those ratings and
+  the path they give; queued items need not be rated yet. The Phase 2 planner
+  makes ratings firm once the parts affected are listed. A worker or reviewer
+  that finds a rating too low raises a finding.
 - **The ratings are firm once the parts the work affects are listed.** Reach
   is rated from that list and risk from the way chosen, each with a line of
   reason. When this is depends on the way:
@@ -57,8 +53,8 @@ for a part that everything uses. Removing what nothing uses adds no reach.
     has listed the parts. Firm ratings that still fit the simple path need no
     ask, and the report at the end gives them. Ratings that no longer fit it
     are a raise ("A raised rating", below).
-  - *Work done in place:* it has no list of parts, and keeps its first look.
-    It stays in place only while all three ratings are low.
+  - *Work done in place:* it has no list of parts and keeps its Phase 1
+    ratings; it stays in place only while all three ratings are low.
 
 ## Raising and lowering
 
@@ -93,8 +89,8 @@ about what is wanted, which ends by naming the way and when the owner next
 hears of the work. Nothing is built before the owner's yes: on the simple
 path the yes to what is wanted, beyond it the yes to the plan.
 
-- **Work done in place** is simple work rated low on all three, marked at
-  the first look because the whole of it is an edit to wording or to the
+- **Work done in place** is simple work rated low on all three and marked
+  at the end of Phase 1 because the whole of it is an edit to wording or to the
   value of a setting, in one or two files on the project's list of files
   safe to edit in place, that changes no requirement.
   - *Who plans:* nobody. After the owner's yes the session that took the
@@ -114,7 +110,7 @@ path the yes to what is wanted, beyond it the yes to the plan.
   - *Who checks:* no one reviews the plan. The delivery review reads the
     result against the item and against the planner's tasks and parts.
   - *Where the owner is asked:* once, about what is wanted. That ask shows
-    the item and the first-look ratings, and no parts and no tasks. The work
+    the item and its Phase 1 ratings with reasons, and no parts or tasks. The work
     is then merged and reported with no further ask, unless it is blocked.
   - A plan that goes outside what its item says, or into what the item
     lists as not included, is put to the owner before anything is built.
@@ -190,8 +186,8 @@ wasteful. A task kept here says why it is small enough on its Where line.
 A task done in the planning session is not work done in place. It is a task
 of a plan: it has its evidence entry, and a fresh session reviews the
 delivery because the planner carried it out. Work done in place is a whole
-piece of work with no plan written by hand and no task, marked at the first
-look and checked by the kit against the project's list.
+piece of work with no plan written by hand and no task, marked at the end
+of Phase 1 and checked by the kit against the project's list.
 
 ## What independent means
 
@@ -243,12 +239,12 @@ happens to be on. A model the owner names for a role wins over the pick.
   mechanical work whose proof a command runs, the normal planner for work
   that needs judgment, any other profile for the reason the line gives.
   Research runs on the executor.
-- **Work with no ratings** (a plan from before them, research before the
-  first look) runs on fixed profiles: the strong planner, the strong
+- **Work with no ratings** (a plan from before ratings, or Phase 1 research
+  before ratings are set) runs on fixed profiles: the strong planner, the strong
   architect for the plan review, the executor.
 
 **The session that writes the plan** is compared with the planner's
-profile: a planner from its start, and a main session from the first look on
+profile: a planner from its start, and a main session once Phase 1 ratings are set
 when it does the work in place or the host cannot start a session. A main
 session whose change goes to a planner, simple work included, is not compared
 with the planner's profile, at the yes to what is wanted or before it.

@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {load, STEP_PARTS} from '../../govkit/bin/lib/framework.mjs';
 import {follows} from '../../govkit/bin/lib/plan.mjs';
 import {routeDue} from '../../govkit/bin/lib/action.mjs';
-import {renderCard, renderStatic, templateOf, splitOf, standardNames} from '../../govkit/bin/lib/render.mjs';
+import {renderCard, renderStatic, templateOf, splitOf, standardNames, projectPlanning} from '../../govkit/bin/lib/render.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 const doc = load(kit);
@@ -240,7 +240,7 @@ test('a card step with a When condition is printed only when it holds, one line 
 });
 
 // Compared by form: a step opener by its label, a field line by its field name, any other line by its text with the indent removed.
-test('every non-blank line of a card\'s Procedure source is on the card printed in full', () => {
+test('the full card prints every Procedure line except phase metadata', () => {
   for (const a of doc.actions) {
     const src = readFileSync(join(kit, 'cards', a.id + '.md'), 'utf8'), from = src.indexOf('**Procedure:**'), rest = src.slice(from + 14), end = rest.search(/^\*\*[A-Za-z ]+:\*\*\s*$/m);
     const printed = renderCard(doc, a.id, kit, {whole: true}), printedLines = printed.split('\n').map(l => l.trim());
@@ -248,8 +248,75 @@ test('every non-blank line of a card\'s Procedure source is on the card printed 
     for (const line of (end < 0 ? rest : rest.slice(0, end)).split('\n').filter(l => l.trim())) {
       const opener = line.match(/^\d+\. \w+ `([^`]+)`/), field = line.match(/^ {3}- ([A-Za-z ]+?):/);
       if (opener) assert.ok(printed.includes('`' + opener[1] + '`'), `${a.id}: step ${opener[1]} is not printed`);
+      else if (field?.[1] === 'Phase') assert.ok(!printedLines.some(l => l.startsWith('- Phase:')), a.id);
       else if (field) assert.ok(printedLines.some(l => l.startsWith('- ' + field[1] + ':')), `${a.id}: field ${field[1]} is not printed`);
       else assert.ok(printed.includes(line.trim()), `${a.id}: line not printed: ${line.trim()}`);
     }
   }
+});
+
+
+// Exercise the projector on a tagged version of the loaded card while the
+// card rewrite is a separate task. The fixture has the planned phase/way tags.
+const research = ['plan-research', 'conduct-research'];
+const phaseOne = ['read-context', 'understand', 'scope', 'shape-items', 'shape-requirements', 'order', 'rate-starting', 'write-intent', 'approve-intent'];
+const whenByLabel = {'settle-findings': 'findings', 'edit-in-place': 'in-place', 'develop-meaning': 'simple or ask-first or review-first'};
+const tagged = {...doc, actions: doc.actions.map(a => a.id !== 'planning' ? a : {...a, steps: a.steps.filter(s => s.label !== 'first-look').map(s => ({
+  ...s, phase: research.includes(s.label) ? '1 or 2' : phaseOne.includes(s.label) ? '1' : '2',
+  when: phaseOne.includes(s.label) || research.includes(s.label) ? '' : whenByLabel[s.label] ?? s.when,
+}))})};
+const project = state => projectPlanning(tagged, state);
+const labelsOf = a => a.steps.map(s => s.label);
+const decidersOf = (a, name) => a.routes.find(r => r.name === name)?.decided.map(d => d.label);
+
+test('phase one keeps the intent steps and shared research regardless of the eventual way', () => {
+  const a = project({phase: 1, way: 'simple'});
+  assert.deepEqual(labelsOf(a).filter(l => !research.includes(l)), phaseOne.filter(l => l !== 'rate-starting' || tagged.actions.find(a => a.id === 'planning').steps.some(s => s.label === l)));
+  assert.ok(research.every(l => labelsOf(a).includes(l)));
+  assert.deepEqual(a.routes.map(r => r.name), ['intent approved', 'intent approved and planning', 'withdrawn']);
+  assert.deepEqual(decidersOf(a, 'withdrawn'), ['approve-intent']);
+  assert.ok(!a.records.some(r => r.id === 'plan'));
+});
+
+test('phase two selects the steps of each way and the current approval or review stop', () => {
+  const plan = [...research, 'develop-meaning'];
+  assert.deepEqual(labelsOf(project({phase: 2, way: 'simple'})), [...plan, 'compare-with-item', 'write-simple-tasks']);
+  assert.deepEqual(labelsOf(project({phase: 2, way: 'ask-first'})), [...plan, 'write-meaning', 'approve-meaning']);
+  assert.deepEqual(labelsOf(project({phase: 2, way: 'ask-first', approved: true})), [...plan, 'write-tasks']);
+  const preReview = project({phase: 2, way: 'review-first'});
+  assert.deepEqual(labelsOf(preReview), [...plan, 'write-tasks-for-review']);
+  assert.equal(decidersOf(preReview, 'plan approved'), undefined);
+  const reviewed = project({phase: 2, way: 'review-first', reviewPassed: true});
+  assert.deepEqual(labelsOf(reviewed), [...plan, 'approve-reviewed-plan']);
+  assert.deepEqual(decidersOf(reviewed, 'plan approved'), ['approve-reviewed-plan']);
+  assert.deepEqual(labelsOf(project({phase: 2, way: 'in-place'})), ['edit-in-place']);
+});
+
+test('settling findings disappears after settlement without losing due correction routes', () => {
+  const state = {phase: 2, way: 'review-first', correctionDue: true};
+  const open = project({...state, hasOpenFindings: true}), settled = project(state);
+  assert.ok(labelsOf(open).includes('settle-findings'));
+  assert.deepEqual(decidersOf(open, 'corrected'), ['settle-findings']);
+  assert.ok(!labelsOf(settled).includes('settle-findings'));
+  for (const name of ['corrected', 'delivery corrected']) {
+    assert.deepEqual(decidersOf(settled, name), []);
+    assert.equal(decidersOf(project({...state, correctionDue: false}), name), undefined);
+  }
+});
+
+test('projection prunes stale producers and deciders but preserves the phase two item revision records', () => {
+  const a = project({phase: 2, way: 'simple'});
+  assert.deepEqual(decidersOf(a, 'withdrawn'), ['compare-with-item']);
+  assert.deepEqual(decidersOf(a, 'plan written'), ['compare-with-item', 'write-simple-tasks']);
+  assert.deepEqual(a.records.filter(r => r.id === 'plan').map(r => [r.entry, r.steps]), [['meaning', ['develop-meaning']], ['tasks', ['write-simple-tasks']]]);
+  assert.deepEqual(a.records.filter(r => ['items', 'governance-ledger'].includes(r.id)).map(r => [r.id, r.entry, r.steps]), [['items', 'item', []], ['governance-ledger', 'approval', []]]);
+  const intent = project({phase: 1});
+  assert.deepEqual(intent.records.find(r => r.id === 'items').steps, ['shape-items', 'shape-requirements', 'write-intent']);
+});
+
+test('the direct in-place card has just the edit step and its terminal route', () => {
+  const card = renderCard(tagged, 'planning', kit, {planning: {phase: 2, way: 'in-place'}});
+  assert.deepEqual(stepLabels(card), ['edit-in-place']);
+  assert.deepEqual(routeNames(card), ['done in place', 'blocked', 'findings']);
+  assert.doesNotMatch(card, /^ +- (Phase|When):/m);
 });

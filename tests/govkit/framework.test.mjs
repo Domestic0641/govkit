@@ -5,7 +5,7 @@ import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {load, check} from '../../govkit/bin/lib/framework.mjs';
+import {load, check, parse, serialize, stepLines} from '../../govkit/bin/lib/framework.mjs';
 import {templateConditionProblems} from '../../govkit/bin/lib/records.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -77,4 +77,20 @@ test('a step line the reader does not keep is reported with the card and the ste
   const under = withEdit('cards/execute.md', ref, ref.replace('\n   - Produces', '\n     carried on under a list field\n   - Produces'));
   assert.ok(under.some(m => m.includes('execute') && m.includes('assess-returns') && m.includes('carried on under a list field')), under.join('\n'));
   assert.deepEqual(check(load(kit)), []);
+});
+
+
+test('phase tags round-trip as schema metadata but do not print on a card', () => {
+  const src = serialize(load(kit)), prefix = '   - Blocked if: a task cannot be done as written';
+  const tagged = phase => parse(src.replace(prefix, `   - Phase: ${phase}\n   - When: findings\n${prefix}`));
+  for (const phase of ['1', '2', '1 or 2']) {
+    const doc = tagged(phase), step = doc.actions.find(a => a.id === 'execute').steps.find(s => s.label === 'read-tasks');
+    assert.equal(step.phase, phase);
+    assert.equal(step.when, 'findings');
+    assert.deepEqual(check(doc), []);
+    assert.match(serialize(doc), new RegExp(`Phase: ${phase}\n`));
+    assert.doesNotMatch(stepLines(step, 0, {noWhen: true}).join('\n'), /- (Phase|When):/);
+  }
+  assert.ok(check(tagged('3')).some(e => /execute: step `read-tasks` has Phase: 3/.test(e)));
+  assert.ok(check(tagged('')).some(e => /execute: step `read-tasks` has Phase:/.test(e)));
 });
