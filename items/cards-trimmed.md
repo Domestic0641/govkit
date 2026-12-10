@@ -26,6 +26,8 @@ Cutting only the repeated block would leave two thirds of each card's excess in 
 
 ## Depends on
 - kit-text-principles-bind: its limits are lowered to the new sizes, so the text cannot grow back.
+- two-phase-path-driven-planning: reshapes the planning card into two code-rendered phases first, so the trim is not done twice.
+- phase-one-follow-up-hygiene: updates Phase 1 follow-up steps in the planning card before the card's final trim.
 
 ## Capability: kit-text
 No requirement changes: it carries out the verdicts of the audit against the principles that kit-text-principles-bind makes requirements.
@@ -39,10 +41,10 @@ No requirement changes: it carries out the verdicts of the audit against the pri
 - record: items
 - action: planning
 - route: intent approved and planning
-- date: 2026-12-09
-- session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
-- authority: A
-- base: 029ea74bff23c4ea103f13c53d1ad148a2141c1f
+- date: 2026-12-10
+- session: 7c7d76a9-2881-4e5f-b00d-41a038202192
+- authority: i approve this. use deepseek provider but sounds good.
+- base: 781201562f13a05d3c34860db3270472ef81db2b
 - summary: The six cards hold only what the audit kept: about 23 KB instead of 60 KB
 - status: wanted
 - note:

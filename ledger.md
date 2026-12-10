@@ -4625,3 +4625,238 @@ none known
 - `model-selection` (existing): lets the owner keep named profile sets side by side and switch the active set in one command.
 - `support-per-provider-profile-sets-and-an-20261210`: taken up by `profile-sets`.
 - Other open `model-selection` follow-ups (`the-ask-about-what-is-wanted-still-adds-20261209`, `keep-the-offer-of-a-cheaper-model-out-of-20261209`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `when-risk-is-rated-high-the-plan-s-revie-20261207`, `the-planning-card-does-not-say-which-id-20261207`, `the-capability-table-in-govkit-design-md-20261207`, `test-the-profile-rules-by-replaying-fini-20261207`, `setting-a-model-for-one-task-takes-the-p-20261207`, `govkit-models-and-the-session-reading-de-20261207`, `after-the-first-look-two-outputs-still-n-20261207`, `the-live-check-has-no-fixed-default-mode-20261206`, `a-relative-xdg-config-home-is-silently-i-20261206`, `a-model-named-for-one-hand-over-is-recor-20261206`): left — unrelated to named profile sets.
+
+---
+
+entry: 46
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-10
+session: 7c7d76a9-2881-4e5f-b00d-41a038202192
+authority: i approve this. use deepseek provider but sounds good.
+base: 781201562
+summary: Approve three planning redesign items and defer card/template trims until they land
+concerns: two-phase-path-driven-planning (planning, proportion, model-selection, research); phase-one-follow-up-hygiene (planning); completed-session-starts-planning (sessions); cards-trimmed (kit-text); templates-trimmed (kit-text)
+checked: 2026-12-10T16:01:50.446Z
+recorded: 2026-12-10T16:21:23.501Z
+
+## Approved
+- item two-phase-path-driven-planning
+- item phase-one-follow-up-hygiene
+- item completed-session-starts-planning
+- item cards-trimmed
+- item templates-trimmed
+
+## Shown to the owner
+First look (a first guess): risk middle, openness middle, reach high.
+
+### Item 1 of 5: Planning runs in two code-rendered phases driven by ratings
+
+- Capability: planning (existing), proportion (existing), model-selection (existing), research (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: establishes a clear two-phase planning workflow where item shaping and ordering happen on every path before path-specific planning begins.
+- proportion: removes upfront first-look guessing and makes code enforce all four paths, including re-rendering the card whenever ratings change the path.
+- model-selection: shifts intake rating to the end of Phase 1, right before the planner is picked and started.
+- research: removes the upfront first-look rule while keeping the reading limit before research hand-over.
+- Objective: Owner's time and Outcome: every change starts with well-situated, ordered items and only the stops and steps its ratings actually call for.
+
+**Why**
+
+The planning card has grown to 21 steps full of path-branching prose, opens with a blind first-look rating before reading context, and hides item shaping and ordering on simple work. As a result, agents skip sequencing items cleanly and must interpret path rules by hand instead of having the kit enforce them.
+
+**What changes**
+
+- Planning splits into two code-rendered phases in one concise card: Phase 1 (situate the request, research proportionally, shape and order items, rate what starts now, and stop for owner approval) runs on every path, with no upfront first-look step.
+- Phase 2 renders only the steps, routes, and record sections for the recorded path (in-place, simple, review-first, or ask-first), and removes path-branching prose from the card's purpose and steps.
+- When a rating changes during planning and switches the path, the rating command immediately prints the re-rendered Phase 2 card for the new path and updates the required plan sections.
+- A planner in Phase 2 can revise its own item draft without leaving the Phase 2 card, and the record check validates the plan against the drafted item revision.
+- When the owner approves a sequence of items and picks the first to work on now, the whole sequence is recorded as wanted items.
+
+**You will see**
+
+- Starting planning shows a short Phase 1 card with no first-look step, and item shaping and ordering appear even for simple work.
+- Approving items on the in-place path prints only the single edit-and-close step; simple work never sees the in-place step; beyond-simple paths see only their own stop order.
+- Raising a rating mid-planning prints the re-rendered Phase 2 card for the new path immediately.
+
+**Not included**
+
+- Follow-up merging, duplicate warnings, and Phase 1 follow-up cleanup commands (separate item: `phase-one-follow-up-hygiene`).
+- Running Phase 1 planning from a completed change's leftover session (separate item: `completed-session-starts-planning`).
+- Trimming the other five cards and the remaining templates from the kit-text audit (`cards-trimmed`, `templates-trimmed`).
+
+### Item 2 of 5: Follow-ups are leveraged, merged and cleaned up in Phase 1
+
+- Capability: planning (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- planning: makes follow-ups a first-class input to Phase 1 on every path and adds merge, duplicate-warning, and cleanup support at the single Phase 1 stop.
+- Objective: Self-improvement and Owner's time: noticed improvements reliably feed new items and duplicates are cleaned up without extra owner stops.
+
+**Why**
+
+Today, follow-ups are skipped on simple and in-place work, there is no way to merge duplicate follow-ups into one, and open follow-ups pile up instead of actively feeding and cleaning up the planning queue.
+
+**What changes**
+
+- Phase 1 planning always reads and accounts for open follow-ups on every path (including simple and in-place work), pulling relevant ones into the proposed items and order.
+- A follow-up can be merged into another follow-up, recording where it went and preserving what it added on the kept follow-up.
+- Adding a follow-up warns when a similar open follow-up already exists, and a follow-up raised by the owner keeps its owner-raised mark.
+- Offered follow-ups and duplicate or obsolete open follow-ups are put to the owner for keep, merge, or drop in the same Phase 1 approval stop.
+
+**You will see**
+
+- Every Phase 1 approval accounts for open follow-ups, even for simple or in-place work, and bundles keep/merge/drop recommendations into the same ask.
+- Merging a duplicate follow-up records its target and folds its extra detail into the kept follow-up.
+- Adding a follow-up similar to an existing open one prints a warning naming the similar follow-up.
+
+**Not included**
+
+- Filtering which follow-ups `start` prints by capability or on-demand fetching (already covered by `starts-show-only-what-is-needed`).
+- Project-local custom follow-up kinds (`project-local-kinds-of-follow-up-for-exa-20261209`).
+
+### Item 3 of 5: The six cards hold only what the audit kept
+
+- Capability: kit-text (existing)
+- Depends on: kit-text-principles-bind, item 1, item 2
+
+**Contributes to**
+
+- kit-text: the cards meet the principles, and their limits fall to the new sizes.
+- Objective: Cost and Outcome: each action's card is a third of its size, holding only judgment that action needs.
+
+**Why**
+
+The six cards are 60 KB, and the audit found about 37 KB of it says what a command already does, repeats a rule, or has no reason; the same "worker that is out" block is pasted into four cards.
+
+**What changes**
+
+- Each card keeps only the sentences the audit kept; the planning card goes from about 33 KB to about 11 KB, the other five from about 27 KB to about 11 KB.
+- The "worker that is out" text lives once, in a shared rule, instead of in four cards.
+- Sentences that say what a command does go, and where the audit found the command does not yet say it, the command is made to say it first.
+- Kept sentences with no evidence found are listed in the plan for you to keep or cut.
+
+**You will see**
+
+- The planning card at about 11 KB, and each other card at under half its size.
+- An action run end to end on the trimmed cards, its records complete.
+
+**Not included**
+
+- A change to what the kit requires: only where each sentence lives, and whether it is needed.
+- The text that commands print.
+
+### Item 4 of 5: A completed change session can plan the next item
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: lets a finished change's session run Phase 1 planning and hand off the chosen item to a new planning workspace.
+- Objective: Owner's time: the owner can roll straight from completing one item into planning the next in the same conversation.
+
+**Why**
+
+After a change finishes, its session is stranded in an emptied folder and cannot rename itself or hand off research cleanly, forcing the owner to switch back to a main workspace session to plan the next item.
+
+**What changes**
+
+- A session that just completed a change can run Phase 1 planning (taking in a new request, researching, and getting item and sequence approval) without switching back to a main workspace session.
+- Research workers started during Phase 1 from a completed change's session run in the project's primary checkout rather than the emptied folder of the finished change.
+- Once the owner approves an item and chooses to work on it now, the kit hands Phase 2 off to a fresh planner in the new change's own workspace (or runs in-place from the primary checkout when rated in-place).
+- The leftover session's name updates cleanly to reflect the new Phase 1 planning topic.
+
+**You will see**
+
+- In a session whose change was just accepted, starting planning for a new request or the next wanted item works directly without asking you to switch to the main workspace.
+- Any Phase 1 research worker starts cleanly against the repository, and approving an item to build opens a new planning workspace for that change.
+
+**Not included**
+
+- Allowing an active, unfinished change's session to take in unrelated requests while its own change is still in progress.
+- Automatic closing of idle finished workspaces (`a-later-kit-command-closes-the-workspace-20261208`).
+
+### Item 5 of 5: The record templates hold only what the audit kept
+
+- Capability: kit-text (existing)
+- Depends on: kit-text-principles-bind, item 1, item 2
+
+**Contributes to**
+
+- kit-text: the templates meet the principles, and their limits fall to the new sizes.
+- Objective: Cost and Outcome: an agent filling a record reads only what it must judge.
+
+**Why**
+
+The record templates are 53 KB; the audit found half of it describes what the commands write, and two lines ("not applicable" and what a reviewer says) are copied 8 and 6 times.
+
+**What changes**
+
+- The plan template goes from about 12 KB to about 6 KB, the plan ledger from about 19 KB to about 9 KB, the other templates from about 22 KB to about 9 KB.
+- The lines repeated across sections are said once for all templates.
+- Text no agent is ever shown (outside the part a command prints) goes to the design notes or is cut.
+- Kept sentences with no evidence found are listed in the plan for you to keep or cut.
+
+**You will see**
+
+- The plan template at about 6 KB and the plan ledger at about 9 KB.
+- A change run end to end on the trimmed templates, its records complete.
+
+**Not included**
+
+- A change to what the kit requires: only where each sentence lives, and whether it is needed.
+- The text that commands print.
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Planning runs in two code-rendered phases driven by ratings (two-phase-path-driven-planning); item 2, Follow-ups are leveraged, merged and cleaned up in Phase 1 (phase-one-follow-up-hygiene); item 3, The six cards hold only what the audit kept (cards-trimmed); item 4, A completed change session can plan the next item (completed-session-starts-planning); item 5, The record templates hold only what the audit kept (templates-trimmed).
+
+Recommended next step: Start with `two-phase-path-driven-planning` (no dependencies). Next, do `phase-one-follow-up-hygiene` (depends on `two-phase-path-driven-planning`) and `completed-session-starts-planning` (no dependencies; can run in parallel or right after). Once `two-phase-path-driven-planning` and `phase-one-follow-up-hygiene` are delivered, `cards-trimmed` and `templates-trimmed` become ready, followed by `starts-show-only-what-is-needed`. The owner prioritized fixing the planning card's structure, path enforcement, follow-up handling, and session continuation before trimming the cards.
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner noted that the planning card has grown too long and drifted from its core function: it puts an upfront first-look step first, spells out all four paths in prose, hides item shaping and ordering on simple work, under-emphasizes follow-ups, and forces a finished change's session back to the main workspace to plan the next item. Through discussion, the owner settled four points:
+1. Keep one planning card rendered by code in two phases (Phase 1: decide what is wanted, leverage and clean up follow-ups, order items, rate what starts now, universal stop; Phase 2: path-specific card in the change's own workspace or 1-step in-place), while letting a Phase 2 planner revise its own item without leaving the card.
+2. Drop upfront `first-look`; determine ratings at the end of Phase 1 once items are shaped, enforce all four paths in code, and have `govkit level` immediately re-render and print the Phase 2 card whenever a rating change switches the path.
+3. Make follow-ups a first-class part of Phase 1 on every path, including merging, duplicate warnings, and cleanup at the same Phase 1 stop.
+4. Let a completed change's leftover session run Phase 1 planning and hand off the chosen item to a new planning workspace, and hold `cards-trimmed` and `templates-trimmed` until the planning redesign lands.
+
+## Research relied on
+- `#122` (answering `#121`): mapped every affected capability requirement (`planning`, `proportion`, `model-selection`, `research`, `sessions`), code surface (`render.mjs`, `action.mjs`, `level.mjs`, `plan.mjs`, `follow-up.mjs`, `record-cmd.mjs`, `complete.mjs`, `launch.mjs`, `hand.mjs`, `target.mjs`), card/template `When:` conditions, overlapping wanted items (`cards-trimmed`, `templates-trimmed`, `starts-show-only-what-is-needed`, `wanted-items-compatible`), and open follow-ups; confirmed that deterministic phase/path state in code with progressive disclosure is established practice.
+
+## Capabilities and overlaps
+- `planning` (existing): covers how work is planned, wanted items, their order, and follow-ups. Gets the new two-phase planning requirement (`two-phase-path-driven-planning`) and updated R5 for Phase 1 follow-up hygiene (`phase-one-follow-up-hygiene`).
+- `proportion` (existing): covers ratings and how ratings decide steps and paths. Gets updated R2 (ratings at end of Phase 1, no upfront first-look) and R3 (code-enforced paths and live re-render on level change).
+- `model-selection` (existing): covers how ratings pick profiles. Gets updated R2 (`Intake` and `The planner` scenarios aligned with end-of-Phase-1 rating).
+- `research` (existing): covers research and the planner's reading limit. Gets updated R4 (removes the upfront `first-look` scenario while keeping the reading limit).
+- `sessions` (existing): covers session naming, workspaces, and ownership. Gets updated R7, R8, R9 so completed change sessions can run Phase 1 and hand off Phase 2 to the new change's workspace.
+- `kit-text` (existing): `cards-trimmed` and `templates-trimmed` overlap directly with `planning.md` and the plan/approval templates; both are updated to depend on `two-phase-path-driven-planning` and `phase-one-follow-up-hygiene` so trimming happens once on the redesigned files.
+- `wanted-items-compatible` (existing ready item): kept apart; our three new items touch disjoint requirements so all wanted items remain compatible.
+- `starts-show-only-what-is-needed` (existing waiting item): kept apart; already waits on `cards-trimmed` and `templates-trimmed` and complements Phase 1 follow-up hygiene by scoping start inputs.
+
+## Why these items
+- `two-phase-path-driven-planning`: one outcome—planning becomes two code-rendered phases with no upfront first-look, path-driven rendering/checks, and live re-render on level change. Dropping first-look, fixing `When:` conditions, and rendering the two phases all touch the same card and state machine and cannot be cleanly delivered apart.
+- `phase-one-follow-up-hygiene`: one outcome—follow-ups become a first-class input and cleanup pass in Phase 1 on every path, with merge and duplicate-warning commands. Separate from the card/path engine because it owns `follow-up.mjs` and `planning` R5 and can be accepted on its own.
+- `completed-session-starts-planning`: one outcome—a completed change's session can run Phase 1 planning and hand off the chosen item to a new planning workspace. Fully independent of the planning card and follow-up changes, touching only `sessions` and session/hand-off plumbing.
+- `cards-trimmed` and `templates-trimmed` (updated): existing items updated only to depend on `two-phase-path-driven-planning` and `phase-one-follow-up-hygiene` so the audit trims run after the planning card and templates are reshaped.
+
+## What comes next
+Start with `two-phase-path-driven-planning` (no dependencies). Next, do `phase-one-follow-up-hygiene` (depends on `two-phase-path-driven-planning`) and `completed-session-starts-planning` (no dependencies; can run in parallel or right after). Once `two-phase-path-driven-planning` and `phase-one-follow-up-hygiene` are delivered, `cards-trimmed` and `templates-trimmed` become ready, followed by `starts-show-only-what-is-needed`. The owner prioritized fixing the planning card's structure, path enforcement, follow-up handling, and session continuation before trimming the cards.
+
+## Follow-ups read
+- Taken up by `two-phase-path-driven-planning`: `the-first-look-only-asks-whether-the-req-20261208`, `addition-to-the-first-look-follow-up-the-20261208`, `the-first-look-takes-one-reason-for-all-20261207`, `the-mark-of-work-done-in-place-is-not-ch-20261209`, `after-the-first-look-two-outputs-still-n-20261207`, `planning-takes-one-of-two-paths-an-optio-20261208`, `on-the-simple-path-the-plan-draft-s-task-20261207`, `record-submit-checks-a-plan-s-scenario-t-20261208`, `at-meaning-the-planning-card-s-route-lis-20261208`, `when-the-owner-approves-the-first-item-o-20261209`.
+- Taken up by `phase-one-follow-up-hygiene`: `a-follow-up-can-be-merged-into-another-i-20261207`, `follow-up-add-warns-about-similar-follow-20261206`, `a-follow-up-the-owner-raised-is-marked-a-20261209`.
+- Taken up by `completed-session-starts-planning`: `any-session-can-start-the-planning-of-th-20261209`, `after-completion-the-done-planner-cannot-20261209`, `when-a-hand-run-paseo-run-is-made-from-i-20261209`.
+- Left open (separate scope / not applicable to this redesign): other open follow-ups for `planning`, `proportion`, `sessions`, `model-selection`, `research`, and `kit-text` (such as dependency graph display, live-check cost caps, test-file pin lists, task-editing commands, background check runs, and auto-closing idle finished workspaces).

@@ -26,6 +26,8 @@ The templates are where judgments belong, so only their explanations of the comm
 
 ## Depends on
 - kit-text-principles-bind: its limits are lowered to the new sizes, so the text cannot grow back.
+- two-phase-path-driven-planning: aligns plan and approval template conditions with all four paths before trimming.
+- phase-one-follow-up-hygiene: makes follow-ups read unconditional in the approval template before trimming.
 
 ## Capability: kit-text
 No requirement changes: it carries out the verdicts of the audit against the principles that kit-text-principles-bind makes requirements.
@@ -39,10 +41,10 @@ none
 - record: items
 - action: planning
 - route: intent approved and planning
-- date: 2026-12-09
-- session: 01a258bc-93b8-71b7-b9bf-d8c8e380cfd2
-- authority: A
-- base: 029ea74bff23c4ea103f13c53d1ad148a2141c1f
+- date: 2026-12-10
+- session: 7c7d76a9-2881-4e5f-b00d-41a038202192
+- authority: i approve this. use deepseek provider but sounds good.
+- base: 781201562f13a05d3c34860db3270472ef81db2b
 - summary: The record templates hold only what the audit kept: about 24 KB instead of 53 KB
 - status: wanted
 - note:

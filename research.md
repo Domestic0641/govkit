@@ -11290,3 +11290,149 @@ Which govkit surfaces assume Pi as the sole Paseo provider, what does live Paseo
 
 ## Answer
 Certain (verified in code and live Paseo 0.20). `startWorker` and `hasModel` already pass `provider` to Paseo (`--provider`, `provider/<model>` in `create_agent`, `paseo provider models <provider>`), and `kitRoles` reads `provider ?? 'pi'`. Three gaps block Antigravity: (1) `models.mjs` (`FIELDS`) and `config.mjs` (`MODEL_KEYS`) allow only `model` and `thinking` (`models.test.mjs:64-65` pins rejecting `provider`), and `resolveProfiles`, `resolveModels`, `modelsList`, `modelsSet`, `hand.mjs`, and `govkit.mjs` lack configurable `provider`/`--provider`; (2) `inputs.mjs:53` (`sessionOf`) checks only `GOVKIT_SESSION` and `PI_SESSION_ID`, returning `unknown` when `ANTIGRAVITY_CONVERSATION_ID` or `PASEO_AGENT_ID` is set; (3) `launch.mjs:241-251` (`sessionNow`) drops `o.Provider` from `paseo inspect` and `models.mjs:214-222` (`placeSession`) matches only `model`, which collides across providers (e.g. `antigravity` offers `claude-opus-5-5`).
+
+---
+
+entry: 121
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-10
+session: 7c7d76a9-2881-4e5f-b00d-41a038202192
+authority: none needed
+base: 781201562
+summary: Which repository surfaces, requirements, wanted items, and open follow-ups relate to two-phase code-rendered planning, dropping upfront first-look, path-driven live re-rendering, Phase 1 follow-up hygiene, and Phase 1 planning from completed sessions?
+concerns: planning-redesign
+status: open
+
+## Question
+Which repository surfaces, existing requirements, wanted items, and open follow-ups relate to redesigning planning around four changes:
+1. Two code-rendered phases in one planning card (Phase 1: situate request, leverage/clean/dedupe follow-ups, shape/order items, rate what starts now, universal stop; Phase 2: path-specific card in the change's workspace or 1-step in-place after Phase 1 approval, while still allowing Phase 2 item revisions without leaving the card).
+2. Dropping upfront `first-look` as step 1; enforcing all four paths (`in-place`, `simple`, `review-first`, `ask-first`) in code (card steps, routes, template sections, route checks), with `govkit level` immediately printing the re-rendered Phase 2 card whenever a rating change switches the path.
+3. Making follow-ups a first-class part of Phase 1 on every path (leveraging open follow-ups into items/order, plus cleaning up/deduping/merging offered and open follow-ups at the same Phase 1 stop).
+4. Allowing a completed change's leftover session to run Phase 1 planning (intake, research, item/sequence approval) and hand off the chosen item to its own planning workspace, without forcing a return to the main workspace.
+
+Specifically, determine:
+- Every requirement across `capabilities/` (`planning`, `proportion`, `sessions`, `owner-approvals`, `records`, `model-selection`, `kit-text`, `research`) that would be added, changed, or conflicted with by each of (1)-(4).
+- Every code surface (`govkit/bin/lib/action.mjs`, `render.mjs`, `plan.mjs`, `hand.mjs`, `follow-up.mjs`, `record-cmd.mjs`, `launch.mjs`, `complete.mjs`, `inputs.mjs`, etc.), card (`govkit/cards/planning.md`), and template (`govkit/records/plan.md`, `items.md`, `follow-ups.md`, `governance-ledger.md`) involved, and what each currently does for (1)-(4) (especially: why `edit-in-place` is `When: simple`, why steps 5-10 are `When: beyond`, what `govkit level` prints on path change, what `govkit follow-up` supports for dedupe/merge/cleanup, and what stops a completed change's session from running Phase 1 planning or handing off research/planning).
+- Which existing wanted items (`cards-trimmed`, `rules-trimmed`, `templates-trimmed`, `starts-show-only-what-is-needed`, `wanted-items-compatible`) overlap or need dependency updates, and which open follow-ups on the records branch are taken up by each piece.
+- A brief note on established practice (since ratings give middle) for phase-gated/progressive agent workflow prompts and backlog triage, only where it informs how to keep the card minimal and follow-up triage low-friction.
+
+Decision this serves: how to divide this redesign into the fewest independent wanted items, their dependency order (including relative to `cards-trimmed`), the exact requirements each item adds or changes, and which open follow-ups each item takes up.
+
+## Where to look
+- `capabilities/*.md` (all capability files, especially `planning.md`, `proportion.md`, `sessions.md`, `owner-approvals.md`, `records.md`, `model-selection.md`, `kit-text.md`, `research.md`).
+- `govkit/cards/planning.md`, `govkit/records/plan.md`, `govkit/records/items.md`, `govkit/records/follow-ups.md`, `govkit/records/governance-ledger.md`.
+- `govkit/bin/lib/` (`action.mjs`, `render.mjs`, `plan.mjs`, `hand.mjs`, `follow-up.mjs`, `record-cmd.mjs`, `complete.mjs`, `launch.mjs`, `inputs.mjs`).
+- Open follow-ups on the records branch (`bin/govkit follow-up list`) and existing wanted items (`bin/govkit items`, `bin/govkit item show cards-trimmed`, `templates-trimmed`, `starts-show-only-what-is-needed`).
+- Prior research reports on the records branch where relevant (e.g., reports 48, 49, 62, 63, 66, 105) — cite them rather than repeating work.
+- Brief check of established practice for progressive/state-driven agent workflow prompts (only if web/known primary sources add something concrete).
+
+## Budget and stop
+Short, focused survey (about 10 minutes). Stop once every affected capability requirement, code surface, overlapping wanted item, and directly relevant open follow-up is mapped accurately enough to split into clean wanted items and write exact requirement changes.
+
+## Handed to
+Handed to a research worker (`govkit hand planning-redesign --unit research`) because this spans multiple capability files, core command modules, and open follow-ups beyond the 3-file reading limit for a planning session.
+
+---
+
+entry: 122
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-10
+session: 7c7d76a9-2881-4e5f-b00d-41a038202192
+authority: none needed
+base: 781201562
+summary: Mapped all capability requirements, code surfaces, card/template conditions, overlapping wanted items, and open follow-ups for the four-part planning redesign, and proposed a minimal item split ordered before cards-trimmed.
+concerns: planning-redesign
+answers: 121
+outcome: answered
+
+## Answer
+Marks: **observed** = read directly in repository files, `records` branch, or `bin/govkit` output at `781201562`; **inferred** = design synthesis from observed code and requirements. (Report written by research worker `research-20261210155612`, cleaned of markdown horizontal rules that broke ledger parsing.)
+
+### 1. Current code, card, and template surfaces for (1)-(4)
+
+#### (1) Two code-rendered phases in one planning card (`render.mjs`, `action.mjs`, `planning.md`)
+- **Card splitting (`govkit/bin/lib/render.mjs:54-73, 86-105`):** `splitOf(a)` splits `planning` at the first step producing a record whose `When:` names a `next` route (`cut`), yielding three rendered stages: `intent` (`all.slice(0, split.cut)`), `meaning` (`split.meaning`), and `open` (`[...split.settle, ...all.slice(split.cut)]`). In `action.mjs:574-576`, `oneProcedure` disables splitting on `intent` when `!planDrafted && fol?.path === 'simple'`, printing the whole unsplit card instead of a Phase 1 / Phase 2 split.
+- **Why `edit-in-place` is `When: simple` and steps 5-10 are `When: beyond` (`govkit/cards/planning.md:100-148, 218`):**
+  - Steps 5-10 (`plan-research`, `conduct-research`, `scope`, `shape-items`, `shape-requirements`, `order`) all carry `When: beyond`. Because `follows()` (`plan.mjs:653`) sets `beyond: !simple`, all six steps are suppressed on `simple` and `in-place` once the first look rates the work simple—even though Phase 1 still needs scoping, item shaping, and ordering on every path, and `in-place` / `simple` still need repository research.
+  - Step 13 (`edit-in-place`, `planning.md:218`) carries `When: simple` rather than `When: in-place`, so it is printed for `simple` work too (which goes to a planner, not in-place) instead of only for `in-place`. Meanwhile `compare-with-item` (`planning.md:253`) and `write-simple-tasks` (`planning.md:278`) also carry `When: simple` (so they print on `in-place` too unless gated by `simple` vs `in-place`).
+- **Phase 2 item revisions:** `action.mjs:524-535` preserves `item.<id>.md` and `purpose.<cap>.md` drafts across restarts, and `record-cmd.mjs:515-524` (`draftedItems`) overlays drafted items in `meaning`/`open` before `open` commits them. However, `intentOnly` steps in `render.mjs:64` are excluded from `meaning` and `open` stages, and `record submit` checks a plan's scenario table against committed items rather than drafted item revisions (`record-submit-checks-a-plan-s-scenario-t-20261208`).
+
+#### (2) Dropping upfront `first-look` and enforcing all four paths (`level.mjs`, `plan.mjs`, `action.mjs`, `record-cmd.mjs`)
+- **Upfront `first-look` (`planning.md:34-66`, `action.mjs:477-478`, `level.mjs:138-153`):** `startRun` injects `## First look` before anything is drafted when `stage !== 'open' && action === 'planning' && !look`. `setFirstLook` (`level.mjs:138-153`) writes `firstLook` to `.start.json`, prints `This is simple work: start planning again...` when `simple`, and checks `canStartPlanner`.
+- **Four paths in `plan.mjs` (`617-654`):** `CONDITIONS` already includes all four ways (`in-place`, `simple`, `ask-first`, `review-first`) alongside `simple`, `beyond`, `open`, `requirement-text`, `kit-text`. `follows()` computes `way` and `holds` for all four.
+- **What `govkit level` prints on path change (`level.mjs:77-153`):**
+  - `setRatings` (`level.mjs:109-122`) prints `Ratings of <t.label>: ...` and, when `stage === 'open'`, adds a line if moving off `simple` or raising `openness` after a passed plan review. When `stage !== 'open'` (`level.mjs:130`), it prints `Written in the plan draft; check it again before the owner is asked.` plus `standingTextSafe`. It **never** re-renders or prints the updated Phase 2 card when a rating change switches the path.
+  - `markInPlace` (`level.mjs:183-212`) prints confirmation and standing text, but does not re-render the card either.
+- **Route & template enforcement (`action.mjs`, `record-cmd.mjs`, `records/plan.md`, `records/governance-ledger.md`):**
+  - `govkit/records/plan.md` only uses `> When: beyond` and `> When: kit-text` (lines 29-170); `govkit/records/governance-ledger.md` only uses `> When: simple` and `> When: beyond` (lines 50-89). Neither uses `in-place`, `ask-first`, or `review-first`.
+  - `action.mjs:990-1075` and `record-cmd.mjs:522-533` (`analysePlan` / `dueOf`) distinguish `simple`, `in-place`, `reviewFirst`, and `beyond`, but `renderCard` (`render.mjs:94`) relies on `deciding` steps and `isDue` to filter routes, which currently breaks down when `edit-in-place` is `When: simple` and steps 5-10 are `When: beyond`.
+
+#### (3) Follow-ups as a first-class part of Phase 1 (`follow-up.mjs`, `governance-ledger.md`, `record-cmd.mjs`)
+- **Template gating (`govkit/records/governance-ledger.md:88-89`):** `## Follow-ups read` has `> When: beyond`, so `simple` and `in-place` approvals are never required to record follow-ups read (`followUpsStatus` in `record-cmd.mjs:510-513` is bypassed when `> When: beyond` excludes the section).
+- **Commands (`govkit/bin/lib/follow-up.mjs:23-26, 186-233`):** `govkit follow-up` only has `add`, `set`, `list`, `show`. `STATUSES` are `offered`, `open`, `taken`, `dropped`, `done`; `MOVES` are `{offered: ['open', 'dropped', 'done'], open: ['taken', 'dropped', 'done'], dropped: ['done']}`.
+- **Missing hygiene/dedupe/merge:** `follow-up.mjs` has **no** `merge` or `dedupe` subcommand, no similarity warning on `add`, and no disposition for merging one follow-up into another.
+
+#### (4) Phase 1 planning from a completed change's leftover session (`complete.mjs`, `govkit.mjs`, `target.mjs`, `launch.mjs`, `hand.mjs`)
+- **What completion leaves (`complete.mjs:424-432, 451`):** `removeChange` removes the worktree, recreates `<primary>/.govkit/worktrees/<name>` as an **empty directory**, keeps the Paseo workspace `<name>` (`leave: [wtPath]`), and `endLines` prints `Run later commands from the main folder: <primary>.`.
+- **What actually happens/blocks when that session runs Phase 1:**
+  - Because `.govkit/` is gitignored, `git rev-parse --show-toplevel` (`govkit.mjs:119`) and `bin/govkit:9` walk up from the empty `.govkit/worktrees/<name>` directory to `<primary>`, so git commands resolve `top` to `<primary>`.
+  - However, **three things block or misroute it**:
+    1. `launch.mjs:144` (`renameSession`): `if (name.startsWith('main · ') && has.some(x => /^(planning|done) · /.test(x))) return {ok: true, same: true, kept: true};` — a `done · <old>` session is refused renaming to `main · <new>`.
+    2. `hand.mjs:452-454` (`handRun` for `research` before `open`): passes `workspace: ws.id` (`null`) to `startWorker`, which runs `paseo run` without `--workspace`; Paseo starts the worker in the caller's workspace (`done · <old>`, whose cwd is the empty folder) rather than `<primary>`.
+    3. `target.mjs:68-69` (`checkout`): any session currently in an open change's worktree (`change/*` branch) is refused `wrong-checkout` on intent-stage calls, rather than letting `planCheckout` / `primaryTop` handle Phase 1 before `open` makes the new change's workspace.
+
+### 2. Affected requirements across `capabilities/`
+- **`proportion.md`:** R2 (`The first look`, `The ask about what is wanted`), R3 (four paths aligned with two-phase planning and live card re-rendering on `govkit level`), R4 (already supports path-filtered cards/templates).
+- **`planning.md`:** R5 (`New work is planned` updated for Phase 1 on every path plus merge/dedupe/cleanup at the Phase 1 stop), R8 (Phase 2 item revisions without leaving the card; two-phase rendering).
+- **`model-selection.md`:** R2 (`Intake`, `The planner` — drop upfront first-look, rate at end of Phase 1 before Phase 2 planner start).
+- **`research.md`:** R4 (`The first look` scenario removed/updated since upfront first-look is dropped; 3-file reading limit before research hand-over stays).
+- **`sessions.md`:** R7 (`A main session`, `A finished change`), R8 (`Research before the change exists`), R9 (`One session owns a piece of work at a time`) — allow a completed change's leftover session to run Phase 1 planning and hand off the chosen item to its own planning workspace.
+- **`kit-text.md`:** R2 & R3 apply when editing `planning.md` and record templates.
+
+### 3. Overlapping wanted items and relevant open follow-ups
+- **Overlapping wanted items:** `cards-trimmed` and `templates-trimmed` (both ready) directly touch `govkit/cards/planning.md` and `govkit/records/plan.md` / `governance-ledger.md`. They should depend on the planning redesign items so we do not trim prose we are about to replace. `starts-show-only-what-is-needed` waits on those trims. `wanted-items-compatible` requires our new items to touch disjoint requirements.
+- **Relevant open follow-ups:**
+  - Two-phase path-driven planning: `the-first-look-only-asks-whether-the-req-20261208`, `addition-to-the-first-look-follow-up-the-20261208`, `the-first-look-takes-one-reason-for-all-20261207`, `the-mark-of-work-done-in-place-is-not-ch-20261209`, `after-the-first-look-two-outputs-still-n-20261207`, `planning-takes-one-of-two-paths-an-optio-20261208`, `on-the-simple-path-the-plan-draft-s-task-20261207`, `record-submit-checks-a-plan-s-scenario-t-20261208`, `at-meaning-the-planning-card-s-route-lis-20261208`, `when-the-owner-approves-the-first-item-o-20261209`.
+  - Phase 1 follow-up hygiene: `a-follow-up-can-be-merged-into-another-i-20261207`, `follow-up-add-warns-about-similar-follow-20261206`, `a-follow-up-the-owner-raised-is-marked-a-20261209`.
+  - Completed session starts planning: `any-session-can-start-the-planning-of-th-20261209`, `after-completion-the-done-planner-cannot-20261209`, `when-a-hand-run-paseo-run-is-made-from-i-20261209`.
+
+### 4. Established practice note
+- Deterministic workflow state/transitions (Phase 1 vs Phase 2, four paths, live re-render on level change) belong in code, while localized judgment belongs in the prompt (Anthropic "Building Effective Agents", LangGraph state-machine patterns). Progressive disclosure of only the current phase's steps, records, and routes prevents prompt bloat and premature Phase 2 actions.
+
+## Repository surfaces
+- `govkit/cards/planning.md`: steps 1 (`first-look`, lines 34-66), 5-10 (`When: beyond`, lines 100-148), 13 (`edit-in-place` has `When: simple`, line 218), 15-16 (`When: simple`, lines 253, 278); `exists`.
+- `govkit/bin/lib/render.mjs`: `splitOf` (54-67), `meaningWay` (69-72), `renderCard` (79-117); `exists`.
+- `govkit/bin/lib/action.mjs`: `startRun` (`## First look` 477-478, `oneProcedure` 574-576), `renameLine`/`plannerTitle` (356-374), `routeRun` (873-1449); `exists`.
+- `govkit/bin/lib/plan.mjs`: `CONDITIONS` & `WAYS` (617-619), `isDue` (622), `follows` (632-654); `exists`.
+- `govkit/bin/lib/level.mjs`: `setRatings` (77-123), `setFirstLook` (138-153), `markInPlace` (183-212); `exists`.
+- `govkit/bin/lib/follow-up.mjs`: `STATUSES`/`MOVES` (23-26), `set` (186-219), `list`/`show` (222-233); `merge`/`dedupe` `missing`.
+- `govkit/bin/lib/record-cmd.mjs`: `followUpsStatus` (510-513), `draftedItems` (515-520), `analysePlan` (522-533); `exists`.
+- `govkit/bin/lib/complete.mjs`: `removeChange` (414-434, recreates empty `wtPath`), `endLines` (451); `exists`.
+- `govkit/bin/lib/launch.mjs`: `renameSession` (137-147, blocks `main ·` over `done ·`); `exists`.
+- `govkit/bin/lib/hand.mjs`: `handRun` (345-456, research before `open` passes `workspace: null`), `handPlannerFor` (1034-1072); `exists`.
+- `govkit/bin/lib/target.mjs`: `checkout` (62-71); `exists`.
+- `govkit/bin/govkit.mjs`: `top` resolution (119-124); `exists`.
+- `govkit/records/plan.md`: `When: beyond` / `When: kit-text` (29-170); `exists`.
+- `govkit/records/governance-ledger.md`: `When: simple` / `When: beyond` (50-89, including `Follow-ups read` at 89); `exists`.
+- `govkit/records/items.md`, `govkit/records/follow-ups.md`: item and follow-up templates; `exists`.
+- `capabilities/proportion.md`, `capabilities/planning.md`, `capabilities/owner-approvals.md`, `capabilities/sessions.md`, `capabilities/model-selection.md`, `capabilities/research.md`, `capabilities/records.md`, `capabilities/kit-text.md`: requirement surfaces; `exists`.
+- `records` branch: `items/` (`cards-trimmed`, `rules-trimmed`, `templates-trimmed`, `starts-show-only-what-is-needed`, `wanted-items-compatible`), `follow-ups/`, `research.md` (entries 48, 62, 63, 66, 105 cited); `exists`.
+
+## External sources
+- Anthropic "Building Effective Agents" & LangGraph progressive/state-machine workflow patterns (2026-12-10): keep workflow state/gating in code, localized judgment in prompts, and progressively disclose only active-phase steps.
+
+## What this changes
+Gives the complete requirement, code, template, follow-up, and item-dependency map needed to split `planning-redesign` into three clean, non-overlapping wanted items (`two-phase-path-driven-planning`, `phase-one-follow-up-hygiene`, `completed-session-starts-planning`) and update `cards-trimmed` and `templates-trimmed` to depend on them.
+
+## Not checked
+- `govkit/bin/lib/inputs.mjs` `inputsBlock` details beyond `defaultOrHead`/`worktreeOf`/`deliveredIds` (covered by `starts-show-only-what-is-needed` and report 48).
+- Test files under `tests/govkit/` (not needed for scoping the item split).
+
+## Supersedes
+none
