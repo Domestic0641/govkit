@@ -398,3 +398,57 @@ Findings 2.1 and 2.2 from plan review: added the remaining card removal rows to 
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: cards-trimmed
+action: plan-review
+route: passed
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 6689c442c
+summary: In-context re-check confirms all six findings (2.1–2.6) and actionable notes from the first review are resolved cleanly.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 6689c442c: plans/cards-trimmed/plan.md; items cards-trimmed; purposes kit-text; settled findings 2.1–2.6 and notes 2.7–2.11 from entry 2; research reports #103–#106 and #135–#137.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Checked all 10 tasks against Parts affected and settled findings 2.1–2.6:
+- Finding 2.1: `Kit text proof` now lists all removed sentences across all six cards; `proofSizes` projects 25,339 B combined (down from 53,939 B), matching the Meaning's ~25.3 KB summary, `What changes where`, and Task 7's `< 13000` B proof.
+- Finding 2.2: `planning.md` removal rows preserve `compare-with-item`'s three check questions, `approve-meaning`'s `govkit hold` and `On no` instructions, and lines 446–455 (hand-on brief contents).
+- Finding 2.3: Task 3 now adds `(see govkit rule workers)` to both `hand.mjs:500` async hand-over output and `checkOne`.
+- Finding 2.4: Task 4 takes only the leading contiguous profile group in `handedWork`, preserving task order on interleaved-profile plans.
+- Finding 2.5: Task 1 updates both `models.mjs:standingText` and `action.mjs:1266` (`putToOwner` stronger-profile prompt).
+- Finding 2.6: Task 10 specifies concrete pre-run pass criteria for all four behaviours, installed-kit disposable checkouts (`bin/govkit`), a consistent 12-counted / 24-total / $12 cap, and full cleanup.
+- Notes 2.7–2.10: Tasks 4–5 use a fast new unit file `tests/govkit/command-reminders.test.mjs` instead of touching over-limit files, Task 5 keeps `Run later commands from the main folder:` last, and Task 8 drops `action-command.md` and covers `needs.md:90` and `trace.md:61,151`.
+
+## Are the Tests and Documentation sections sound?
+Yes. Every test protects a named behaviour by the cheapest faithful method, avoids growing already-over-limit test files (`hand-packets.test.mjs`, `complete-merge.test.mjs`), and states the live-check group's distinct value, run schedule, retirement condition, and cleanup per `standards/testing.md` and `standards/live-check.md`. Each documentation entry (`trace.md`, `needs.md`, `docs/hand-over.md`) names its file, reader, kind, and point.
+
+## Are the stated risks true, and what was left out?
+Yes. All three assumptions (`install-manifest.txt` includes `rules`, `framework.mjs`/`render.mjs` auto-discover rules referenced by `Ref`, no code parses worker-out Notes prose) were checked in research reports #136 and #137, and the mitigations for schema preservation, command-output pins, and rendered-stage byte limits hold.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. The 10 tasks deliver `cards-trimmed` under `kit-text` R1–R4: command reminders land first (Tasks 1–5), `rules/workers.md`, `rules/research.md`, and the six cards are trimmed next (Tasks 6–7), doc pointers and exact byte limits/test anchors follow (Tasks 8–9), and the four bounded live checks verify real agent execution on the trimmed cards (Task 10).
+
+## Is the research enough to judge the approach?
+Yes. Reports #103–#106 plus base-delta reports #135–#137 cover every card line, command module, test pin, and kit-text check at `main` (`70d902fc3`).
+
+## Is there a better way the plan did not list?
+No better way beyond what the owner already approved (including Decision 4's four targeted live checks, noted in entry 2.11).
+
+## Is the plan's level right?
+Yes: risk middle (trims all six cards and adds five small command reminders; reversible and verified by schema checks, tests, and live checks), openness middle (owner settled the four design choices), reach high (six cards, two shared rules, five command modules, limits, docs, and tests).
+
+## What could be improved
+none
+
+## Findings
+none
