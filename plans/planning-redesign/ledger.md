@@ -723,4 +723,4 @@ none
 none
 
 ## Findings
-- [open] The phase action flow and sequence approval remain unimplemented, and revised item handling is only partly wired; complete the remaining task work before delivery · evidence: govkit/bin/lib/action.mjs, govkit/bin/lib/record-cmd.mjs, govkit/bin/lib/hand.mjs, tests/govkit/flow.mjs · touches: delivery
+- [accepted] The phase action flow and sequence approval remain unimplemented, and revised item handling is only partly wired; complete the remaining task work before delivery · evidence: govkit/bin/lib/action.mjs, govkit/bin/lib/record-cmd.mjs, govkit/bin/lib/hand.mjs, tests/govkit/flow.mjs · touches: delivery · why: Re-handing Task 5 on top of commit eb0c743e9 so the worker completes the remaining action.mjs, hand.mjs, and flow.mjs wiring
