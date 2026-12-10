@@ -1783,3 +1783,30 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 34
+kind: delivery-review
+record: plan-ledger
+plan: planning-redesign
+action: delivery-review
+route: passed
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 457c4d2e2
+summary: Delivery review re-check passed: all 870 tests across 32 files pass; owner allowed the 4 pre-existing >60 s test files
+reviewer: same context · model unknown
+
+## What was corrected
+- Finding 32.1: Task 16 updated `tests/govkit/complete-clones-and-checks.test.mjs` (+2/-1) to set Phase 1 ratings before calling aliased `draftPlan` (`openPlan`).
+
+## Checked against
+Finding 32.1, commit `457c4d2e2`, mechanical check output (870/870 tests across 32 files, 252.3 s, `flags: none`), and two bounded live agent trials on `terra medium`.
+
+## Findings
+- [accepted] `tests/govkit/action-corrections.test.mjs` ran 65.8 s in the run (over 60 s limit; pre-existing, was 61.8 s on main) · evidence: Mechanical check · touches: delivery · why: owner allowed pre-existing slow test files to stand as-is ("1" / "yes")
+- [accepted] `tests/govkit/complete-clones-and-checks.test.mjs` ran 60.7 s in the run (over 60 s limit; pre-existing, was 63.2 s on main) · evidence: Mechanical check · touches: delivery · why: owner allowed pre-existing slow test files to stand as-is ("1" / "yes")
+- [accepted] `tests/govkit/complete-merge.test.mjs` ran 104.6 s in the run (over 60 s limit; pre-existing, was 106.7 s on main) · evidence: Mechanical check · touches: delivery · why: owner allowed pre-existing slow test files to stand as-is ("1" / "yes")
+- [accepted] `tests/govkit/hand-packets.test.mjs` ran 68.4 s in the run (over 60 s limit; pre-existing, was 67.7 s on main) · evidence: Mechanical check · touches: delivery · why: owner allowed pre-existing slow test files to stand as-is ("1" / "yes")

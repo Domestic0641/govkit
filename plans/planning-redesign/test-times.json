@@ -1,12 +1,12 @@
 {
-  "total": 258.8,
+  "total": 252.3,
   "files": {
     "tests/govkit/action-corrections.test.mjs": {
-      "seconds": 64.5,
+      "seconds": 65.8,
       "tests": 36
     },
     "tests/govkit/action-intent.test.mjs": {
-      "seconds": 44.7,
+      "seconds": 45.9,
       "tests": 59
     },
     "tests/govkit/batch3b.test.mjs": {
@@ -14,43 +14,43 @@
       "tests": 6
     },
     "tests/govkit/built.test.mjs": {
-      "seconds": 2.5,
+      "seconds": 2.7,
       "tests": 4
     },
     "tests/govkit/check-route.test.mjs": {
-      "seconds": 31.2,
+      "seconds": 34.3,
       "tests": 28
     },
     "tests/govkit/complete-clones-and-checks.test.mjs": {
-      "seconds": 61.1,
+      "seconds": 60.7,
       "tests": 17
     },
     "tests/govkit/complete-merge.test.mjs": {
-      "seconds": 108.6,
+      "seconds": 104.6,
       "tests": 37
     },
     "tests/govkit/complete-times.test.mjs": {
-      "seconds": 9.1,
+      "seconds": 9.6,
       "tests": 3
     },
     "tests/govkit/convenience.test.mjs": {
-      "seconds": 3.2,
+      "seconds": 3.3,
       "tests": 5
     },
     "tests/govkit/deliver-times.test.mjs": {
-      "seconds": 13.4,
+      "seconds": 13.1,
       "tests": 9
     },
     "tests/govkit/deliver.test.mjs": {
-      "seconds": 56.1,
+      "seconds": 55.7,
       "tests": 31
     },
     "tests/govkit/examples.test.mjs": {
-      "seconds": 0.4,
+      "seconds": 0.3,
       "tests": 1
     },
     "tests/govkit/follow-up.test.mjs": {
-      "seconds": 24.9,
+      "seconds": 21.9,
       "tests": 24
     },
     "tests/govkit/foot.test.mjs": {
@@ -58,67 +58,67 @@
       "tests": 6
     },
     "tests/govkit/framework.test.mjs": {
-      "seconds": 0.7,
+      "seconds": 0.5,
       "tests": 8
     },
     "tests/govkit/git-store.test.mjs": {
-      "seconds": 1.9,
+      "seconds": 1.8,
       "tests": 20
     },
     "tests/govkit/hand-end.test.mjs": {
-      "seconds": 17.1,
+      "seconds": 17,
       "tests": 8
     },
     "tests/govkit/hand-packets.test.mjs": {
-      "seconds": 68.2,
+      "seconds": 68.4,
       "tests": 54
     },
     "tests/govkit/hand-rereview.test.mjs": {
-      "seconds": 55.6,
+      "seconds": 57.8,
       "tests": 27
     },
     "tests/govkit/hand-return.test.mjs": {
-      "seconds": 25.5,
+      "seconds": 24.5,
       "tests": 28
     },
     "tests/govkit/hold.test.mjs": {
-      "seconds": 4.8,
+      "seconds": 4.5,
       "tests": 3
     },
     "tests/govkit/install.test.mjs": {
-      "seconds": 28,
+      "seconds": 28.3,
       "tests": 20
     },
     "tests/govkit/integrate.test.mjs": {
-      "seconds": 7.6,
+      "seconds": 7.9,
       "tests": 19
     },
     "tests/govkit/launch-contract.test.mjs": {
-      "seconds": 2.8,
+      "seconds": 2.7,
       "tests": 7
     },
     "tests/govkit/launch.test.mjs": {
-      "seconds": 5.5,
+      "seconds": 5.6,
       "tests": 35
     },
     "tests/govkit/migrate.test.mjs": {
-      "seconds": 1,
+      "seconds": 0.9,
       "tests": 9
     },
     "tests/govkit/models.test.mjs": {
-      "seconds": 2,
+      "seconds": 1.9,
       "tests": 18
     },
     "tests/govkit/move-from-old-kit.test.mjs": {
-      "seconds": 21.1,
+      "seconds": 20.3,
       "tests": 21
     },
     "tests/govkit/open.test.mjs": {
-      "seconds": 40.9,
+      "seconds": 34.4,
       "tests": 33
     },
     "tests/govkit/plan.test.mjs": {
-      "seconds": 1.8,
+      "seconds": 1.9,
       "tests": 180
     },
     "tests/govkit/provider.test.mjs": {
@@ -126,7 +126,7 @@
       "tests": 6
     },
     "tests/govkit/record.test.mjs": {
-      "seconds": 13,
+      "seconds": 11.1,
       "tests": 23
     },
     "tests/govkit/records.test.mjs": {
@@ -134,7 +134,7 @@
       "tests": 20
     },
     "tests/govkit/release.test.mjs": {
-      "seconds": 5.6,
+      "seconds": 5.8,
       "tests": 8
     },
     "tests/govkit/render.test.mjs": {
@@ -142,7 +142,7 @@
       "tests": 23
     },
     "tests/govkit/sweep.test.mjs": {
-      "seconds": 7.5,
+      "seconds": 7.8,
       "tests": 3
     },
     "tests/govkit/test-times.test.mjs": {
@@ -154,7 +154,7 @@
       "tests": 12
     },
     "tests/govkit/usage.test.mjs": {
-      "seconds": 4,
+      "seconds": 4.3,
       "tests": 8
     }
   }
