@@ -29,5 +29,5 @@ Whether the ten closed on 2026-12-07 should be re-marked once this exists; how a
 - for: planning
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: phase-one-follow-up-hygiene (the owner said: i approve this. use deepseek provider but sounds good.)
