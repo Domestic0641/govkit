@@ -18,14 +18,25 @@ export const wordsOf = text => String(text ?? '').split(/\s+/).filter(Boolean).l
 const PATHS = [{}, {risk: 'low', openness: 'low', reach: 'middle'}, {risk: 'low', openness: 'low', reach: 'low', inPlace: true},
   {risk: 'low', openness: 'middle', reach: 'low'}, {risk: 'middle', openness: 'low', reach: 'low'}]
   .flatMap(p => [false, true].map(requirementText => ({...p, requirementText})));
-const SIMPLE = PATHS.filter(p => p.risk === 'low' && p.openness === 'low' && p.reach === 'middle');
+const FLAGS = [false, true];
+const phaseTwo = (...ways) => ways.flatMap(way => FLAGS.flatMap(hasOpenFindings => FLAGS.flatMap(correctionDue =>
+  (way === 'review-first' ? FLAGS : [false]).flatMap(reviewPassed =>
+    (way === 'ask-first' || (reviewPassed && !hasOpenFindings && !correctionDue) ? FLAGS : [false])
+      .map(approved => ({phase: 2, way, hasOpenFindings, correctionDue, reviewPassed, approved}))))));
+const planningVariants = {
+  intent: FLAGS.map(hasOpenFindings => ({phase: 1, hasOpenFindings})),
+  simple: phaseTwo('simple', 'in-place'),
+  meaning: phaseTwo('ask-first'),
+  open: phaseTwo('review-first'),
+};
 const STANDARDS = ['testing', 'documentation'];
 
 // The card entries: [name, the sizes of the card over each of its paths]. The largest of them is the entry's size.
 function cardSizes(doc, kitRoot) {
   const size = (action, o, paths = PATHS) => Math.max(...paths.map(p => bytes(renderCard(doc, action, kitRoot, {...o, follows: p.risk ? follows(p) : (p.requirementText ? follows({requirementText: true}) : undefined)})))), out = new Map();
-  for (const stage of ['intent', 'meaning', 'open']) out.set(`card planning ${stage}`, size('planning', {stage}));
-  out.set('card planning simple', size('planning', {}, SIMPLE));
+  for (const [key, variants] of Object.entries(planningVariants)) {
+    out.set(`card planning ${key}`, Math.max(...variants.map(planning => bytes(renderCard(doc, 'planning', kitRoot, {planning})))));
+  }
   for (const level of LEVELS) out.set(`card plan-review ${level}`, size('plan-review', {level, standards: STANDARDS}));
   out.set('card delivery-review whole', size('delivery-review', {standards: STANDARDS}));
   out.set('card completion whole', size('completion', {}));

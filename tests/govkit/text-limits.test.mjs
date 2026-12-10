@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {wordsOf, measure, readList, parseList, formatList, compare, lower, describe, isClean, changes, changesText, isKitText, isKitTextFolder, keepsSizeList, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 
@@ -12,6 +13,26 @@ const map = o => new Map(Object.entries(o));
 test('limit: the kit\'s text matches its list of limits', () => {
   const r = compare(measure(kit), readList(kit));
   assert.ok(isClean(r), `\n${describe(r)}\n`);
+});
+
+test('limit: the four planning keys cover the projected variants', () => {
+  const doc = load(kit), measured = measure(kit, doc), candidates = {intent: [], simple: [], meaning: [], open: []};
+  const sample = (key, planning) => candidates[key].push(Buffer.byteLength(renderCard(doc, 'planning', kit, {planning})));
+  for (const hasOpenFindings of [false, true]) {
+    sample('intent', {phase: 1, hasOpenFindings});
+    for (const correctionDue of [false, true]) {
+      const state = {phase: 2, hasOpenFindings, correctionDue};
+      for (const way of ['simple', 'in-place']) sample('simple', {...state, way});
+      for (const approved of [false, true]) {
+        sample('meaning', {...state, way: 'ask-first', approved});
+        for (const reviewPassed of [false, true]) {
+          if (!approved || (reviewPassed && !hasOpenFindings && !correctionDue)) sample('open', {...state, way: 'review-first', reviewPassed, approved});
+        }
+      }
+    }
+  }
+  assert.deepEqual(Object.fromEntries([...measured].filter(([key]) => key.startsWith('card planning '))),
+    Object.fromEntries(Object.entries(candidates).map(([key, sizes]) => [`card planning ${key}`, Math.max(...sizes)])));
 });
 
 test('limit: the comparison names each entry over, under, with no line and with no entry, with its size and limit', () => {

@@ -16,7 +16,7 @@ const draftsBefore = (repo, t) => draftDir(repo, t, stageOf(repo, t) === 'meanin
 import {readRecord, commitRecords} from './store.mjs';
 import {ConflictError, readAt} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, CHANGE_PREFIX, modelsFile, planFile} from './paths.mjs';
-import {parsePlan} from './plan.mjs';
+import {parsePlan, phaseOneRatingsOf, FACTORS, RATINGS} from './plan.mjs';
 import {PROFILES, EFFORTS, profileRank, pickProfile, plannerProfile, ratingWords} from './profiles.mjs';
 import {sessionNow} from './launch.mjs';
 import {refuse, NOTHING_COMMITTED} from './refusal.mjs';
@@ -214,6 +214,10 @@ const coverOf = (roles, role) => Object.entries(UNIT_WORKFLOW).filter(([, w]) =>
 // ---- the ratings of the work, and where a session stands against the profile they call for
 // The ratings of a change as words, or null when it has none yet: the committed plan on the change's branch, else the plan draft, else the first look in the
 // start record of the planning. `plan` is the plan's name.
+export function phaseOneRatingWords(started) {
+  const ratings = phaseOneRatingsOf(started);
+  return FACTORS.every(f => RATINGS.includes(ratings?.[f]?.rating)) ? ratingWords(ratings) : null;
+}
 export function ratingsOf(repo, plan) {
   if (!repo || typeof plan !== 'string' || !NAME.test(plan)) return null;
   const t = {name: plan, kind: 'plan', label: `plan ${plan}`};
@@ -224,7 +228,7 @@ export function ratingsOf(repo, plan) {
     let draft = null; try { draft = readFileSync(join(dir, 'plan.md'), 'utf8'); } catch { /* none */ }
     if (draft !== null) { const k = ratingWords(parsePlan(draft).ratings); if (k) return k; }
     const started = readStart(dir);
-    if (started?.target === t.label && started.firstLook) return ratingWords(started.firstLook);
+    if (started?.target === t.label) return phaseOneRatingWords(started);
   } catch { /* no drafts folder */ }
   return null;
 }

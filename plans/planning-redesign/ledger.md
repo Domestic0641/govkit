@@ -579,3 +579,109 @@ none
 
 ## Findings
 - [corrected] The assigned size proof calls `compare()` without the measured sizes or limits; the planner can correct it to use `compare(measure('govkit'), readList('govkit'))` · evidence: `plans/planning-redesign/plan.md` (planning text task proof), `govkit/bin/lib/text-size.mjs:39,63–69` · touches: tasks · why: Supplied measure('govkit') and readList('govkit') to compare() in Task 2 Proof
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 86f593ab3
+summary: The planning text rewrite is in the base commit, and its corrected proof passed.
+task: 2
+outcome: done
+worker: tasks-20261210171347 · openai-codex/gpt-6.2-sol
+
+## Done
+- Confirmed the base commit already contains the two-phase planning card, Phase 1 ratings and reasons in the plan and ledger templates, the unconditional What comes next section, and the revised ratings rule. No source edits were needed for this retry.
+
+## Proof observed
+- Ran the corrected proof: `check-cards.mjs` reported no problems, and `compare(measure("govkit"), readList("govkit"))` printed `no-over`. The compound command exited 0 — passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 86f593ab3
+summary: Measured projected planning cards under the existing limit keys.
+task: 3
+outcome: done
+worker: tasks-20261210171445 · openai-codex/gpt-6.2-sol
+
+## Done
+`govkit/bin/lib/text-size.mjs` measures Phase 1 (intent), simple and in-place Phase 2 (simple), ask-first (meaning), and review-first (open). Each key uses the largest applicable rendered variant. `govkit/text-limits.txt` lowered nine limits without adding, raising or removing keys. `tests/govkit/text-limits.test.mjs` independently measures the variant groups.
+
+## Proof observed
+`node --test tests/govkit/text-limits.test.mjs`: exit 0, 12/12 passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 86f593ab3
+summary: Added selected-item eligibility, per-factor rating reasons, and Phase 2 path-switch rendering.
+task: 4
+outcome: partly done
+worker: tasks-20261210171445 · openai-codex/gpt-6.2-sol
+
+## Done
+`govkit/bin/govkit.mjs` parses and forwards `--start`, `--items`, and repeated `--why`. `govkit/bin/lib/plan.mjs` adds selected-item eligibility and due-heading helpers and formats selected items and per-factor Phase 1 reasons in the ask. `govkit/bin/lib/level.mjs` records Phase 1 ratings, checks selected drafted or wanted items, and re-renders the Phase 2 card and invalidates stale checks on a path switch. `govkit/bin/lib/records.mjs` inserts newly due draft sections without replacing authored text. `govkit/bin/lib/models.mjs` uses completed Phase 1 ratings with a fallback for legacy start records. The focused cases in `tests/govkit/plan.test.mjs` and `tests/govkit/models.test.mjs` passed.
+
+## Proof observed
+`node --test tests/govkit/plan.test.mjs tests/govkit/models.test.mjs`: exit 1, 196/198 passed; two existing tests stopped in their shared fixture because it sends one reason for three factors. Full output: `/tmp/govkit-tasks-34-proof.log`. Task proof not verified
+
+## Differs from the task
+End-to-end wiring of the pre-ask helper and selection belongs in the approval route changes; those files were not assigned in this unit. Use `phaseOneRatingsOf(started)` for reads, `phaseOneRatings` and `start` in the ask spec, and `inPlaceEligible(ratings, startingItems(spec))` to re-check the mark before showing the ask.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The shared test fixture still sends one reason for three factors, so the plan and model proofs are not green; update the fixture with separate reasons when migrating the approval routes · evidence: tests/govkit/fixtures.mjs:251; /tmp/govkit-tasks-34-proof.log · touches: delivery
+- [open] The intent route still reads `started.firstLook` directly and does not yet consume the selected-item eligibility helper; the approval-route worker must wire up the new fields before the Phase 1 ask is reachable with new ratings · evidence: govkit/bin/lib/action.mjs:950,1144 · touches: delivery
