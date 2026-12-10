@@ -901,4 +901,4 @@ none
 none
 
 ## Findings
-- [open] The integration proof remains incomplete and the named test file fails in eight existing cases after planning projection and rating changes; the planner must arrange correction and complete review-first revision coverage · evidence: tests/govkit/open.test.mjs and /tmp/open-proof-20261210c.log · touches: delivery
+- [accepted] The integration proof remains incomplete and the named test file fails in eight existing cases after planning projection and rating changes; the planner must arrange correction and complete review-first revision coverage · evidence: tests/govkit/open.test.mjs and /tmp/open-proof-20261210c.log · touches: delivery · why: Re-handing Task 7 on top of a51357db6 so the worker fixes the remaining 8 obsolete assertions in open.test.mjs and adds the review-first revision check
