@@ -29,5 +29,5 @@ none
 - for: model-selection
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: profile-sets (the owner said: Yes)
