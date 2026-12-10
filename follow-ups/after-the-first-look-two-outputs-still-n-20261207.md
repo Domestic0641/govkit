@@ -29,5 +29,5 @@ none
 - for: model-selection
 - seen-in: profiles
 - project: none
-- status: open
-- note: open: yes [to: accept and merge, keep the eleven follow-ups open, and remove the host's four role lines after the merge]
+- status: taken
+- note: taken: two-phase-path-driven-planning (the owner said: i approve this. use deepseek provider but sounds good.)
