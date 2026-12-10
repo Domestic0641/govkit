@@ -392,3 +392,13 @@ Actions: none
 Proof: `! grep -rnE "first[- ]look|no-first-look" govkit/design.md govkit/docs/action-command.md govkit/docs/hand-over.md govkit/docs/completion.md govkit/docs/what-every-record-asks.md` exits 0.
 Where: a worker
 Profile: strong-architect: writes final documentation wording
+
+### 14. Fix delivery-review findings in render.test.mjs and review-first item revisions
+Realizes: Planning runs in two code-rendered phases; The ratings decide which steps are done; An approval is a plain summary
+Read: `tests/govkit/render.test.mjs`, `govkit/cards/planning.md`, `govkit/bin/lib/action.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/action-corrections.test.mjs`
+Actions: none
+- 14.1 `tests/govkit/render.test.mjs`: update tests 13–16 from the removed first-look/`splitOf()`/`oneProcedure` assertions to the two-phase `projectPlanning` card, and align test 27 with `govkit/cards/planning.md`'s step order (`write-intent` before `rate-starting`).
+- 14.2 `govkit/bin/lib/action.mjs`: re-enable `reviewFirst` at lines 945–950 when a Phase 2 item revision draft exists on the review-first path so the revised item goes through review and is approved in `plan approved` (restoring `open.test.mjs` test 7).
+- 14.3 `tests/govkit/action-corrections.test.mjs`: align the pre-redesign check at lines 707–714 with `review-first` item revisions (or `ask-first` where `plan written --check` asks the owner) so both `open.test.mjs` and `action-corrections.test.mjs` pass cleanly.
+Proof: `node --test --test-concurrency=2 tests/govkit/render.test.mjs tests/govkit/open.test.mjs tests/govkit/action-corrections.test.mjs` exits 0 with all cases passing.
+Where: a worker
