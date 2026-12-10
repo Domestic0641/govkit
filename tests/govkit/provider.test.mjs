@@ -1,14 +1,16 @@
 import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {writeFileSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {sessionOf} from '../../govkit/bin/lib/inputs.mjs';
 import {parseConfig} from '../../govkit/bin/lib/config.mjs';
+import {resolveProfiles, resolveModels, modelsList, modelsUse} from '../../govkit/bin/lib/models.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {KIT as kitRoot, inRepo, git, ctx, seed, firstLook, itemBody, writeItem, fill, intentDir, route} from './fixtures.mjs';
+import {KIT as kitRoot, kitRoot as kitDir, inRepo, git, ctx, seed, firstLook, itemBody, writeItem, fill, intentDir, route} from './fixtures.mjs';
 import {fake, cleanup} from './hand-shared.mjs';
 
 after(cleanup);
@@ -93,4 +95,80 @@ test('action.mjs plannerLine names configured non-default provider alongside mod
   firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
   const out = route({...ctx(repo), launcher: fake({}).l}, {action: 'planning', name: 'p1', route: 'intent approved', check: true}).output;
   assert.match(out, /Planner: when you say yes, it starts on the normal-planner \(antigravity · gemini-4-neon · medium\), picked by/);
+}));
+
+test('profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)', () => inRepo(repo => {
+  // Project config parsing & validation
+  const cfg = parseConfig('profile_sets:\n  hybrid:\n    cheap-executor:\n      provider: pi\n      model: deepseek/deepseek-flash\n      thinking: low\n    strong-planner:\n      provider: antigravity\n      model: gemini-4-neon\n      thinking: medium\nactive_set: hybrid\n');
+  assert.equal(cfg.activeSet, 'hybrid');
+  assert.equal(cfg.profileSets.hybrid['cheap-executor'].provider, 'pi');
+  assert.equal(cfg.profileSets.hybrid['strong-planner'].provider, 'antigravity');
+  assert.throws(() => parseConfig('active_set: missing\n'), /active_set is "missing", which is not in profile_sets/);
+  assert.throws(() => parseConfig('profile_sets:\n  default:\n    executor:\n      model: m\n'), /profile_sets\.default is reserved/);
+
+  // Host file with two sets (including a mixed-provider set) + top-level profiles layering
+  const xdg = mkdtempSync(join(tmpdir(), 'govkit-sets-'));
+  try {
+    mkdirSync(join(xdg, 'govkit'), {recursive: true});
+    const hostPath = join(xdg, 'govkit', 'model-roles.yaml');
+    writeFileSync(hostPath, [
+      'version: 1',
+      'active_set: hybrid',
+      'profile_sets:',
+      '  hybrid:',
+      '    cheap-executor:',
+      '      provider: pi',
+      '      model: deepseek/deepseek-flash',
+      '      thinking: low',
+      '    executor:',
+      '      provider: antigravity',
+      '      model: gemini-4-hydrogen',
+      '      thinking: medium',
+      '    strong-planner:',
+      '      provider: antigravity',
+      '      model: gemini-4-neon',
+      '      thinking: medium',
+      '  antigravity:',
+      '    cheap-executor:',
+      '      provider: antigravity',
+      '      model: gemini-4-hydrogen',
+      '      thinking: low',
+      'profiles:',
+      '  strong-planner:',
+      '    thinking: high',
+      '',
+    ].join('\n'));
+    const env = {...process.env, XDG_CONFIG_HOME: xdg, GOVKIT_LAUNCHER: 'none'};
+
+    // Active set applies, and top-level profiles layer on top
+    const P = resolveProfiles({kitRoot: kitDir, repo, env});
+    assert.deepEqual([P['cheap-executor'].provider, P['cheap-executor'].model], ['pi', 'deepseek/deepseek-flash']);
+    assert.deepEqual([P.executor.provider, P.executor.model], ['antigravity', 'gemini-4-hydrogen']);
+    assert.deepEqual([P['strong-planner'].provider, P['strong-planner'].model, P['strong-planner'].thinking], ['antigravity', 'gemini-4-neon', 'high']);
+
+    // modelsList prints the active profile set
+    const listed = modelsList({...ctx(repo, env), env}).output;
+    assert.match(listed, /Active profile set: hybrid \(host\)\./);
+
+    // govkit models use switches to antigravity via CLI
+    const sw = spawnSync(process.execPath, [CLI, 'models', 'use', 'antigravity'], {cwd: repo, encoding: 'utf8', env});
+    assert.equal(sw.status, 0, sw.stderr);
+    assert.match(sw.stdout, /active profile set: antigravity/);
+    assert.equal(resolveProfiles({kitRoot: kitDir, repo, env})['cheap-executor'].provider, 'antigravity');
+
+    // Unknown set name is refused without modifying the file
+    const before = readFileSync(hostPath, 'utf8');
+    const bad = spawnSync(process.execPath, [CLI, 'models', 'use', 'nope'], {cwd: repo, encoding: 'utf8', env});
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /no-such-set/);
+    assert.equal(readFileSync(hostPath, 'utf8'), before);
+
+    // govkit models use default clears active_set
+    const clr = spawnSync(process.execPath, [CLI, 'models', 'use', 'default'], {cwd: repo, encoding: 'utf8', env});
+    assert.equal(clr.status, 0, clr.stderr);
+    assert.match(clr.stdout, /active profile set cleared/);
+    assert.equal(resolveModels({kitRoot: kitDir, repo, env}).worker.provider, 'pi');
+  } finally {
+    rmSync(xdg, {recursive: true, force: true});
+  }
 }));

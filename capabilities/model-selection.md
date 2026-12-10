@@ -52,6 +52,14 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 - WHEN the kit is used in a project
 - THEN it offers six profiles, from weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect and strong architect, each naming a provider (defaulting to `pi`), a model and an effort that the owner can set for the host or for the project
 
+#### Scenario: Named profile sets
+- WHEN the host or project settings define `profile_sets` and name an `active_set`
+- THEN the active set's profiles apply at that level (with any top-level `profiles` entries at that level layered on top), `govkit models` names the active set, and an `active_set` that names no defined set is refused
+
+#### Scenario: Switching the active profile set
+- WHEN the owner runs `govkit models use <set>` (or `govkit models use default` to clear it)
+- THEN the host's `model-roles.yaml` is updated to that `active_set` (or cleared on `default`) and the new active set is reported; an unknown set name is refused and the file is left unchanged
+
 #### Scenario: Intake
 - WHEN a session takes in a new request
 - THEN the kit tells it which profile the project names for intake, the strong planner unless the project names another, and the session gives the first-look ratings
@@ -105,4 +113,4 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 - WHEN the owner asks which models a change uses
 - THEN the kit names each role's profile, the provider, model and effort it names, and the rating or the choice that picked it
 
-(plan `antigravity-paseo-support`)
+(plan `profile-sets`)
