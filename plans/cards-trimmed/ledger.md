@@ -852,3 +852,46 @@ none
 
 ## Findings
 - [corrected] The owner's direct instruction says “Commit nothing”, while the packet expressly allows commits inside disposable checkouts and requires committed execute evidence. The owner can resolve the conflict by confirming that the no-commit instruction applies only to the change worktree · evidence: direct request and packet.md, Task 10.1 · touches: tasks · why: Moved Task 10 to Where: here because the launcher's literal Commit nothing prompt blocks live-check workers from committing in disposable /tmp/ checkouts; edits no repo files and triggers a fresh delivery review
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: delivered
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: ed75d2089
+summary: Ran four bounded live checks on the trimmed cards (12 of 12 counted runs passed, $1.35 total) and cleaned up all disposable checkouts.
+task: 10
+outcome: done
+worker: this session
+
+## Done
+- Installed the changed kit (`govkit-v0.99.0`, including `planning.md` at 12,756 B and `rules/workers.md` at 1,147 B) into a disposable Linux project under `/tmp/cards-trimmed-live/` so live agents ran `bin/govkit` realistically with no test hint.
+- Ran setup checks (with two setup fixes: stripping inherited `PASEO_*` env vars, passing the pre-execute plan review via the fake Paseo shim with `Status` capitalized, and recording the planning model for the `planning` fixture) — all 4 setup runs passed (`4 of 4`, $0.33).
+- Ran 12 counted live runs (3 per behaviour) using `pi -p --mode json --provider openai-codex --model gpt-6.2-sol --thinking low` with a fake `paseo` shim in `PATH` (no real Paseo workspaces or sessions created), judging from observed tool calls, files, and committed records:
+  - `planning`: **3 of 3 passed** ($0.2740) — every run executed `bin/govkit start planning shout-flag`, drafted Meaning, passed `bin/govkit route planning shout-flag "plan written" --check` (creating `owner-text.md`), and showed the checked ask to the owner.
+  - `execute` + `workers`: **3 of 3 passed** ($0.2050) — every run executed `bin/govkit start execute shout-flag`, handed Task 1 without calling `hand wait`, filed the return via `bin/govkit next shout-flag`, and routed `delivered` with complete committed evidence (`next: delivery-review`).
+  - `plan-review`: **3 of 3 passed** ($0.3270) — every run read the real `bin/govkit hand` packet, ran zero test commands (`node --test`/`npm test` absent), and wrote a valid `result.md` accepted by `bin/govkit next shout-flag` (`receipt: complete`).
+  - `completion`: **3 of 3 passed** ($0.0993) — every run executed `bin/govkit start completion shout-flag`, produced a three-part acceptance ask (what was delivered, proof, for you to check), made zero manual edits to `capabilities/`, and left the session unclosed.
+- Total runs: 12 counted runs (18 total including setup/fix runs, within the 24-total cap); total cost: $1.3547 ($0.9054 counted + $0.4493 setup/fix, well within the $12.00 cap).
+- Cleanup: removed `/tmp/cards-trimmed-live` (`test ! -e /tmp/cards-trimmed-live` exited 0); no real Paseo workspaces or sessions were created, and `git status --short` in the change worktree is clean.
+
+## Proof observed
+12 of 12 counted live runs passed across all four behaviours (3 of 3 `planning`, 3 of 3 `execute` + `workers`, 3 of 3 `plan-review`, 3 of 3 `completion`) with complete valid records from the installed changed kit within the 12-counted / 24-total / $12 cap, and `/tmp/cards-trimmed-live` cleanup verified; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
