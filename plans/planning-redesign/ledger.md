@@ -936,4 +936,4 @@ none
 none
 
 ## Findings
-- [open] The targeted integration proof has eight failing existing cases and the open-stage and review-first revision paths remain unproved; the planner must coordinate correction of the stale fixtures and any underlying behaviour before delivery · evidence: tests/govkit/open.test.mjs and /tmp/planning-redesign-open-test.log · touches: delivery
+- [corrected] The targeted integration proof has eight failing existing cases and the open-stage and review-first revision paths remain unproved; the planner must coordinate correction of the stale fixtures and any underlying behaviour before delivery · evidence: tests/govkit/open.test.mjs and /tmp/planning-redesign-open-test.log · touches: tasks (the reviewer said delivery) · why: Added step 7.1 for action.mjs correctionDue/re-entry hint fixes so Task 7 can fix both the action.mjs bug and the remaining open.test.mjs assertions

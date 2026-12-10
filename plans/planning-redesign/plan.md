@@ -325,7 +325,8 @@ Where: a worker
 Realizes: Planning runs in two code-rendered phases; The ratings decide which steps are done; An approval is a plain summary
 Read: `tests/govkit/open.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`
 Actions: none
-- 7.1 `tests/govkit/open.test.mjs`: update the removed pre-intent combined ask test and any obsolete upfront first-look setup, and prove `plan written --check` and `review-first` `plan approved` agree with `record submit` on a revised item's scenarios, include the revision in the owner ask, and commit it cleanly without `itemsMoved`.
+- 7.1 `govkit/bin/lib/action.mjs`: ensure `correctionDue` admits `delivery corrected` on delivery-review re-entry and `startRun` keeps the re-entry hint (`The Meaning is unchanged since its approval...` / `plan written --check`) when re-entering open planning.
+- 7.2 `tests/govkit/open.test.mjs`: update the remaining obsolete Phase 1 / `firstLook` / stage-heading assertions and already-wanted rating calls in `open.test.mjs`, and prove `plan written --check` and `review-first` `plan approved` agree with `record submit` on a revised item's scenarios, include the revision in the owner ask, and commit it cleanly without `itemsMoved`.
 Proof: `node --test tests/govkit/open.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
