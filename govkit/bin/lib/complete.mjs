@@ -10,7 +10,7 @@ import {join, sep} from 'node:path';
 import {git, inCommand, readsChanged, readAt, branchTip, commitOf} from './git-store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
-import {parsePlan, scenariosOf, shownFor, applyRequirements, follows, FACTORS, RATINGS} from './plan.mjs';
+import {parsePlan, scenariosOf, shownFor, applyRequirements, follows, FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef, itemsHoldText} from './inputs.mjs';
 import {policyOf, noCheckLine, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {readConfig} from './config.mjs';
@@ -520,7 +520,7 @@ function finish(ctx, t, info) {
 // in the change's folder, uncommitted, for a correction or for a planner.
 const OFF = (t, wt) => `put the edit back first (in ${wt}: git restore . and remove any new file), then take the mark off, which sends the work to a planner as simple work: govkit level ${t.name} in-place off`;
 const lookCommand = check => /^`([^`]+)`/.exec(String(check ?? '').trim())?.[1] ?? null;
-const ratingsOfLook = look => FACTORS.map(f => `${LABEL[f]}: ${look[f].rating}: ${look[f].reason || 'the first look'}`);
+const ratingsOfLook = look => FACTORS.map(f => `${LABEL[f]}: ${look[f].rating}: ${look[f].reason || 'the recorded Phase 1 rating'}`);
 function inPlacePlan(t, {items, look, check, files}) {
   return [`# Plan: ${t.name}`, '', `Items: ${items.join(', ')}`, ...ratingsOfLook(look), `Path: in place: ${check}`, '', '## Done in place', '',
     'Done by the session the owner talked to, on their yes to what is wanted; no planner, tasks or review. The files changed:', '', ...files.map(f => `- \`${f}\``), ''].join('\n');
@@ -532,7 +532,7 @@ const diffLines = (repo, a, b, files, max = 120) => {
 export const doneInPlace = (...a) => inCommand(() => doneInPlaceRun(...a));
 function doneInPlaceRun(ctx, opts, {t, stage}) {
   const {repo, kitRoot, env} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, NOTHING = 'Nothing was changed.';
-  const dir = draftDir(repo, t, stage === 'open' ? 'open' : 'meaning'), started = stage === 'meaning' ? readStart(dir) : null, look = started?.firstLook;
+  const dir = draftDir(repo, t, stage === 'open' ? 'open' : 'meaning'), started = stage === 'meaning' ? readStart(dir) : null, look = phaseOneRatingsOf(started);
   const marked = !!started?.inPlace?.check && !!look && FACTORS.every(f => look[f]?.rating === 'low');
   if (!marked) throw refuse('not-in-place', 'retry-safe', `${DONE_IN_PLACE} is offered only for work marked done in place whose place was made at the owner's yes, and ${t.label} ${stage === 'intent' ? `has no place yet: the owner's yes opens the change for the edit (govkit route planning ${t.name} "intent approved and planning" --owner "<their words>"), and this route closes it once the edit is made` : stage === 'open' ? 'has a plan on its branch' : 'is not marked'}; its routes are those of its card.`, NOTHING);
   const yes = collapse(started.itemYes?.words);
@@ -552,7 +552,7 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
   checkDiverged(repo, NOTHING);
   const policy = policyOf(repo, defRef);
   upToDate(repo, def, policy);
-  // The look or command named at the first look: a command in backticks at its start is run in the change's folder; any other look is this session's, made before the route.
+  // The recorded look or command: a command in backticks at its start is run in the change's folder; any other look is this session's, made before the route.
   const cmd = lookCommand(started.inPlace.check);
   let lookSaid = `${started.inPlace.check}: a look by this session, which takes this route as having made it`;
   if (cmd) {

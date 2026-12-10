@@ -724,3 +724,38 @@ none
 
 ## Findings
 - [accepted] The phase action flow and sequence approval remain unimplemented, and revised item handling is only partly wired; complete the remaining task work before delivery · evidence: govkit/bin/lib/action.mjs, govkit/bin/lib/record-cmd.mjs, govkit/bin/lib/hand.mjs, tests/govkit/flow.mjs · touches: delivery · why: Re-handing Task 5 on top of commit eb0c743e9 so the worker completes the remaining action.mjs, hand.mjs, and flow.mjs wiring
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 3115febe3
+summary: Partial Phase 1 ratings hand-off and in-place completion updates; approval flow remains unfinished.
+task: 5
+outcome: partly done
+worker: tasks-20261210172414 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `govkit/bin/lib/hand.mjs` to read Phase 1 ratings with legacy fallback and require each factor's reason before handing planning on. Updated `govkit/bin/lib/complete.mjs` to read those ratings and refer to the recorded look. Existing `effectiveItems` and plan receipt invalidation were observed in `govkit/bin/lib/record-cmd.mjs`.
+
+## Proof observed
+`node --test tests/govkit/built.test.mjs`: exit 0, 4 tests passed; this proof does not establish the unfinished approval flow. passed
+
+## Differs from the task
+The action flow, sequence approval and item-revision integration, shared flow helpers, and remaining hand-off scoping were not completed. The proof alone does not exercise those changes. Further implementation and the planned integration proofs are needed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The Phase 1/Phase 2 approval flow and item revision integration remain incomplete; a worker must finish the task before delivery can be checked · evidence: `govkit/bin/lib/action.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs` · touches: delivery

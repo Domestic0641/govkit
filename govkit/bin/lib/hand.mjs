@@ -9,7 +9,7 @@ import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS} from './plan.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
 import {levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
@@ -1030,7 +1030,7 @@ export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = 
     `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`]};
 }
 // `hand <change> --unit planning --items <id>[,<id>]`: an item already wanted is planned as at a yes: the change's place is made (or the one made earlier
-// is used) and its planner started. The ratings are the first look in the start record of `govkit start planning <change>`.
+// is used) and its planner started. The ratings are the Phase 1 ratings in the start record of `govkit start planning <change>`.
 function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   const {repo} = ctx, l = ctx.launcher, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_WRITTEN);
   const wanted = String(items).split(',').map(s => s.trim()).filter(Boolean);
@@ -1038,8 +1038,8 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   const stage = stageOf(repo, t);
   if (stage === 'open') throw no('plan-exists', `${CHANGE_PREFIX}${t.name} is open, so its planner was started before; to hand its planning on, give a brief instead: govkit hand ${t.name} --unit planning --brief <file>.`, 'stop');
   if (stage === 'intent') checkout(repo, t, NOTHING_WRITTEN, 'intent');
-  const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? started.firstLook : null;
-  if (!look) throw no('no-first-look', `the first look at the work's ratings was not given, and the planner's profile follows it: run govkit start planning ${t.name}, give the first look (govkit level ${t.name} risk <low|middle|high> openness <low|middle|high> reach <low|middle|high> --why "<one line>"), then hand again.`);
+  const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? phaseOneRatingsOf(started) : null;
+  if (!look || !FACTORS.every(f => look[f]?.rating && look[f]?.reason)) throw no('no-first-look', `the Phase 1 ratings and their reasons are needed to choose the planner: run govkit start planning ${t.name}, then rate the starting items with a separate --why for each factor, and hand again.`);
   const simple = follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple';
   if (stage === 'intent') {
     const view = projectItems(repo, defaultOrHead(repo), {except: t.name});
