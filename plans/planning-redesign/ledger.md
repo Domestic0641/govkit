@@ -578,4 +578,4 @@ none
 none
 
 ## Findings
-- [open] The assigned size proof calls `compare()` without the measured sizes or limits; the planner can correct it to use `compare(measure('govkit'), readList('govkit'))` · evidence: `plans/planning-redesign/plan.md` (planning text task proof), `govkit/bin/lib/text-size.mjs:39,63–69` · touches: tasks
+- [corrected] The assigned size proof calls `compare()` without the measured sizes or limits; the planner can correct it to use `compare(measure('govkit'), readList('govkit'))` · evidence: `plans/planning-redesign/plan.md` (planning text task proof), `govkit/bin/lib/text-size.mjs:39,63–69` · touches: tasks · why: Supplied measure('govkit') and readList('govkit') to compare() in Task 2 Proof

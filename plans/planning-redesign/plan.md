@@ -271,7 +271,7 @@ Actions: none
 - 2.3 `govkit/records/governance-ledger.md`: update `Shown to the owner` per `Kit text proof` and remove `> When: beyond` from `## What comes next` (keeping `## What it serves` `When: simple` and `> When: beyond` on the remaining beyond-only sections).
 - 2.4 `govkit/records/plan-ledger.md`: replace the two `first-look` phrases in `Shown to the owner` and `Integrated` per `Kit text proof`.
 - 2.5 `govkit/rules/ratings.md`: apply every `ratings.md` row in `Kit text proof` (including the newline-wrapped `marked at the first look` at lines 193-194; do not add command-output prose for live re-render).
-Proof: `node govkit/bin/check-cards.mjs && node -e "import('./govkit/bin/lib/text-size.mjs').then(m => { const d = m.compare(); if (d.over.length) { console.error(d.over); process.exit(1); } console.log('no-over'); })"` exits 0.
+Proof: `node govkit/bin/check-cards.mjs && node -e "import('./govkit/bin/lib/text-size.mjs').then(m => { const d = m.compare(m.measure('govkit'), m.readList('govkit')); if (d.over.length) { console.error(d.over); process.exit(1); } console.log('no-over'); })"` exits 0.
 Where: a worker
 Profile: strong-architect: writes kit-text card, record templates, and shared rule wording
 
