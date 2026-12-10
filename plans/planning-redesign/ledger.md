@@ -758,4 +758,4 @@ none
 none
 
 ## Findings
-- [open] The Phase 1/Phase 2 approval flow and item revision integration remain incomplete; a worker must finish the task before delivery can be checked · evidence: `govkit/bin/lib/action.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs` · touches: delivery
+- [accepted] The Phase 1/Phase 2 approval flow and item revision integration remain incomplete; a worker must finish the task before delivery can be checked · evidence: `govkit/bin/lib/action.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs` · touches: delivery · why: Owner chose sol low for Task 5's remaining action.mjs and flow.mjs wiring, returning to terra medium for Tasks 6-10
