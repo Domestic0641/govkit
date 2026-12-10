@@ -8,6 +8,7 @@ The planning card has grown to 21 steps full of path-branching prose, opens with
 - proportion: removes upfront first-look guessing and makes code enforce all four paths, including re-rendering the card whenever ratings change the path.
 - model-selection: shifts intake rating to the end of Phase 1, right before the planner is picked and started.
 - research: removes the upfront first-look rule while keeping the reading limit before research hand-over.
+- owner-approvals: updates the intent and simple-work ask summaries to show the end-of-Phase-1 ratings for what starts now (each with its reason) instead of upfront first-look ratings.
 - Objective: Owner's time and Outcome: every change starts with well-situated, ordered items and only the stops and steps its ratings actually call for.
 
 ## What changes
@@ -249,6 +250,61 @@ A session that takes in a request or plans a change hands fact-finding to a rese
 - WHEN the reading is within the limit and a hand-over would cost more than the reading
 - THEN the session reads it itself and no worker is started
 
+## Capability: owner-approvals
+
+### Changed requirements
+
+#### Requirement: An approval is a plain summary (R1)
+Every approval planning asks of the owner is a plain summary under plain headings, composed by the command from the records, and the summary is what is recorded as approved.
+
+##### Scenario: An intent to approve
+- WHEN the owner is asked to approve an intent
+- THEN the command composes the ask from the items, with the ratings for what starts now (each with its reason): for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order, the recommendation of what comes next, and for the item or items to begin on, the path their ratings give and when the owner is next asked or told
+
+##### Scenario: A new capability
+- WHEN the intent proposes a new capability
+- THEN it is explained once, before the items, with what it is
+
+##### Scenario: A meaning to approve
+- WHEN the owner is asked to approve a meaning
+- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, what follows from them after a yes, and the actions that need the owner's yes, and ends with what a yes does and the choice
+
+##### Scenario: The decisions that are the owner's
+- WHEN a plan put to the owner before its review rests on design decisions
+- THEN the ask begins with them: each decision with its options, the one recommended and why
+
+##### Scenario: A reviewed plan to approve
+- WHEN the owner is asked to approve a plan that was reviewed first
+- THEN the ask is that of a meaning, and says before the choice what the review found and what was corrected
+
+##### Scenario: One small item with its plan
+- WHEN one small item is asked together with its plan
+- THEN the item comes first, then how it will be built, then what a yes does, once, at the end
+
+##### Scenario: Simple work to approve
+- WHEN the owner is asked to approve what is wanted and the item to begin on is simple work
+- THEN the ask gives that item whole (what is wanted, why this is the least that does it, what is not included, and the exact text of any requirement added, changed or removed), the ratings for what starts now (each with its reason) and each action needing the owner's yes that is known; it holds no plan and no tasks, and what a yes does says that the work is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported; for work small enough to do in place it says instead that the session makes the edit itself
+
+##### Scenario: The actions that need a yes
+- WHEN a plan is put to the owner
+- THEN the ask has a numbered block of the actions on the list that the work needs, one line each with what, where and why, or one line saying there are none, and what a yes does says that only those are taken
+
+##### Scenario: The choice at the end
+- WHEN a plan is put to the owner
+- THEN the ask ends with one recommended choice, approve and begin, that a yes takes, and lists the others: approve and hold, revise and withdraw, each with what it does
+
+##### Scenario: No record names in the ask
+- WHEN the ask is printed
+- THEN it holds no record file names and no section names such as "Executive summary"
+
+##### Scenario: A summary written by hand
+- WHEN the agent has written its own text where the summary goes
+- THEN the command replaces it with the composed text, and that is what the check prints and the approval records as shown
+
+##### Scenario: The full text is not shown
+- WHEN the owner is not shown the full record text
+- THEN the summary is recorded with the approval; the owner may ask to see the full text
+
 ## Follow-ups taken up
 - the-first-look-only-asks-whether-the-req-20261208
 - addition-to-the-first-look-follow-up-the-20261208
@@ -266,10 +322,10 @@ A session that takes in a request or plans a change hands fact-finding to a rese
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-10
-- session: 7c7d76a9-2881-4e5f-b00d-41a038202192
-- authority: i approve this. use deepseek provider but sounds good.
+- session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+- authority: approve.
 - base: 781201562f13a05d3c34860db3270472ef81db2b
 - summary: Planning runs in two code-rendered phases driven by ratings
 - status: wanted

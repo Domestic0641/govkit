@@ -4860,3 +4860,94 @@ Start with `two-phase-path-driven-planning` (no dependencies). Next, do `phase-o
 - Taken up by `phase-one-follow-up-hygiene`: `a-follow-up-can-be-merged-into-another-i-20261207`, `follow-up-add-warns-about-similar-follow-20261206`, `a-follow-up-the-owner-raised-is-marked-a-20261209`.
 - Taken up by `completed-session-starts-planning`: `any-session-can-start-the-planning-of-th-20261209`, `after-completion-the-done-planner-cannot-20261209`, `when-a-hand-run-paseo-run-is-made-from-i-20261209`.
 - Left open (separate scope / not applicable to this redesign): other open follow-ups for `planning`, `proportion`, `sessions`, `model-selection`, `research`, and `kit-text` (such as dependency graph display, live-check cost caps, test-file pin lists, task-editing commands, background check runs, and auto-closing idle finished workspaces).
+
+---
+
+entry: 47
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: approve.
+base: 781201562
+summary: Revise two-phase-path-driven-planning to align owner-approvals R1 with end-of-Phase-1 ratings
+concerns: two-phase-path-driven-planning (planning, proportion, model-selection, research, owner-approvals)
+checked: 2026-12-10T16:43:18.461Z
+recorded: 2026-12-10T16:43:34.315Z
+
+## Approved
+- item two-phase-path-driven-planning
+
+## Shown to the owner
+First look (a first guess): risk middle, openness middle, reach high.
+
+### Item 1 of 1: Planning runs in two code-rendered phases driven by ratings
+
+- Capability: planning (existing), proportion (existing), model-selection (existing), research (existing), owner-approvals (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: establishes a clear two-phase planning workflow where item shaping and ordering happen on every path before path-specific planning begins.
+- proportion: removes upfront first-look guessing and makes code enforce all four paths, including re-rendering the card whenever ratings change the path.
+- model-selection: shifts intake rating to the end of Phase 1, right before the planner is picked and started.
+- research: removes the upfront first-look rule while keeping the reading limit before research hand-over.
+- owner-approvals: updates the intent and simple-work ask summaries to show the end-of-Phase-1 ratings for what starts now (each with its reason) instead of upfront first-look ratings.
+- Objective: Owner's time and Outcome: every change starts with well-situated, ordered items and only the stops and steps its ratings actually call for.
+
+**Why**
+
+The planning card has grown to 21 steps full of path-branching prose, opens with a blind first-look rating before reading context, and hides item shaping and ordering on simple work. As a result, agents skip sequencing items cleanly and must interpret path rules by hand instead of having the kit enforce them.
+
+**What changes**
+
+- Planning splits into two code-rendered phases in one concise card: Phase 1 (situate the request, research proportionally, shape and order items, rate what starts now, and stop for owner approval) runs on every path, with no upfront first-look step.
+- Phase 2 renders only the steps, routes, and record sections for the recorded path (in-place, simple, review-first, or ask-first), and removes path-branching prose from the card's purpose and steps.
+- When a rating changes during planning and switches the path, the rating command immediately prints the re-rendered Phase 2 card for the new path and updates the required plan sections.
+- A planner in Phase 2 can revise its own item draft without leaving the Phase 2 card, and the record check validates the plan against the drafted item revision.
+- When the owner approves a sequence of items and picks the first to work on now, the whole sequence is recorded as wanted items.
+
+**You will see**
+
+- Starting planning shows a short Phase 1 card with no first-look step, and item shaping and ordering appear even for simple work.
+- Approving items on the in-place path prints only the single edit-and-close step; simple work never sees the in-place step; beyond-simple paths see only their own stop order.
+- Raising a rating mid-planning prints the re-rendered Phase 2 card for the new path immediately.
+
+**Not included**
+
+- Follow-up merging, duplicate warnings, and Phase 1 follow-up cleanup commands (separate item: `phase-one-follow-up-hygiene`).
+- Running Phase 1 planning from a completed change's leftover session (separate item: `completed-session-starts-planning`).
+- Trimming the other five cards and the remaining templates from the kit-text audit (`cards-trimmed`, `templates-trimmed`).
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Planning runs in two code-rendered phases driven by ratings (two-phase-path-driven-planning).
+
+Recommended next step: Build `two-phase-path-driven-planning` now with this plan; the rest of the approved sequence (`phase-one-follow-up-hygiene`, `completed-session-starts-planning`, `cards-trimmed`, `templates-trimmed`) remains wanted in its approved order.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+During Phase 2 planning of `two-phase-path-driven-planning`, research report #126 found that `capabilities/owner-approvals.md` R1 ("An approval is a plain summary") still names "first-look ratings" in its two intent-ask scenarios (`An intent to approve` and `Simple work to approve`). Because this item removes the upfront first-look and rates what starts now at the end of Phase 1 (each rating with its own line of reason), `two-phase-path-driven-planning` is revised to include that two-scenario update to `owner-approvals` R1 so no unnamed requirement is made untrue.
+
+## Research relied on
+- #126: identified the two `first-look ratings` references in `capabilities/owner-approvals.md` lines 10 and 34 not yet covered by the item.
+- #127: confirmed `plan.mjs` `intentShown` currently prints ratings without per-factor reasons and needs to show end-of-Phase-1 ratings with reasons.
+
+## Capabilities and overlaps
+- `owner-approvals` (existing): covers what the owner is shown at approval stops. Updating R1's two intent-ask scenarios belongs here (by its THEN: what the ask summary shows) and keeps `owner-approvals` consistent with `proportion` R2 and `planning`. No overlap with other wanted items (`phase-one-follow-up-hygiene`, `completed-session-starts-planning`, `cards-trimmed`, `templates-trimmed` do not touch `owner-approvals` R1).
+
+## Why these items
+`two-phase-path-driven-planning` is the single item removing upfront first-look; updating `owner-approvals` R1 belongs in the same item so the requirements stay true at merge.
+
+## What comes next
+Build `two-phase-path-driven-planning` now with this plan; the rest of the approved sequence (`phase-one-follow-up-hygiene`, `completed-session-starts-planning`, `cards-trimmed`, `templates-trimmed`) remains wanted in its approved order.
+
+## Follow-ups read
+No new follow-ups beyond those already read at intent approval (`the-first-look-takes-one-reason-for-all-20261207` is already taken up by `two-phase-path-driven-planning`).
