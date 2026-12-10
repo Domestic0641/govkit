@@ -1669,4 +1669,23 @@ reviewer: same context · model unknown
 Findings 27.1 and 27.2, commit `dc4734089`, and the mechanical check output (task 14 proof and full project check).
 
 ## Findings
-- [open] Project check fails on one test in `tests/govkit/hand-end.test.mjs:90` (`end: a withdrawal leaves the change's workspace...`) because `openChange` -> `draftChecked` in `tests/govkit/fixtures.mjs:328,340` calls `draftPlan` without setting Phase 1 ratings first (`no-phase-one-ratings`) · evidence: Mechanical check project check output (`tests/govkit/hand-end.test.mjs:90-93`, `tests/govkit/fixtures.mjs:328-340`) · touches: delivery
+- [corrected] Project check fails on one test in `tests/govkit/hand-end.test.mjs:90` (`end: a withdrawal leaves the change's workspace...`) because `openChange` -> `draftChecked` in `tests/govkit/fixtures.mjs:328,340` calls `draftPlan` without setting Phase 1 ratings first (`no-phase-one-ratings`) · evidence: Mechanical check project check output (`tests/govkit/hand-end.test.mjs:90-93`, `tests/govkit/fixtures.mjs:328-340`) · touches: delivery · why: Added Task 15 to set Phase 1 ratings in draftChecked/openChange (fixtures.mjs) so hand-end.test.mjs passes
+
+---
+
+entry: 30
+kind: owner-answer
+record: plan-ledger
+plan: planning-redesign
+action: planning
+route: corrected
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: 2
+base: 80543bdfd
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 5
+- entry 27
+- entry 29

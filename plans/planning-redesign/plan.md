@@ -402,3 +402,11 @@ Actions: none
 - 14.3 `tests/govkit/action-corrections.test.mjs`: align the pre-redesign check at lines 707–714 with `review-first` item revisions (or `ask-first` where `plan written --check` asks the owner) so both `open.test.mjs` and `action-corrections.test.mjs` pass cleanly.
 Proof: `node --test --test-concurrency=2 tests/govkit/render.test.mjs tests/govkit/open.test.mjs tests/govkit/action-corrections.test.mjs` exits 0 with all cases passing.
 Where: a worker
+
+### 15. Fix openChange Phase 1 ratings in fixtures.mjs for hand-end.test.mjs
+Realizes: Planning runs in two code-rendered phases; A rating follows the facts
+Read: `tests/govkit/fixtures.mjs`, `tests/govkit/hand-end.test.mjs`
+Actions: none
+- 15.1 `tests/govkit/fixtures.mjs`: ensure `draftChecked` / `openChange` sets Phase 1 ratings before calling `draftPlan` when ratings are not yet recorded so `hand-end.test.mjs:90` passes.
+Proof: `node --test tests/govkit/hand-end.test.mjs` exits 0 with all cases passing.
+Where: a worker
