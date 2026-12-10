@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {dueBlocksOf, dueOf} from '../../govkit/bin/lib/records.mjs';
+import {ratingReasons} from '../../govkit/bin/lib/level.mjs';
+import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/records.mjs';
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
@@ -1198,4 +1199,32 @@ test('kit text proof: the asks show words and a percent, not bytes: all kit text
     assert.ok(!/bytes/i.test(shown), shown);
   }
   assert.ok(!planShown(p).includes('size of kit text') && !planShown(parsePlan(kitPlan())).includes('size of kit text'));
+});
+
+test('Phase 1 requires a separate agent reason per factor', () => {
+  const changes = [{factor: 'risk'}, {factor: 'reach'}];
+  assert.throws(() => ratingReasons(changes, ['one reason']), /one --why for each factor/);
+  assert.deepEqual(ratingReasons(changes, ['local writes', 'two modules']), {risk: 'local writes', reach: 'two modules'});
+});
+
+test('Phase 1 uses selected items for whole-item text, the way line, and in-place eligibility', () => {
+  const phaseOneRatings = Object.fromEntries([['risk', 'local writes'], ['openness', 'decided'], ['reach', 'one file']].map(([f, reason]) => [f, {rating: 'low', reason}]));
+  const items = [wanted(), wanted({id: 'item-b', least: 'Second is minimal.', capabilityOps: []}), wanted({id: 'item-c', least: 'Third is minimal.', capabilityOps: []})];
+  const spec = {items, start: ['item-b', 'item-c'], phaseOneRatings, inPlace: true};
+  assert.equal(wayOfLook(spec), 'in-place');
+  assert.equal(wayOfLook({...spec, start: [items[0].id, 'item-b']}), 'simple');
+  assert.equal(inPlaceEligible(phaseOneRatings, []), false);
+  assert.deepEqual(intentParts({...spec, whole: true}).blocks.map(block => block.includes('Why this is the least')), [false, true, true]);
+  const shown = intentShown(spec);
+  assert.match(shown, /Risk: low: local writes\n- Openness: low: decided\n- Reach: low: one file/);
+  assert.match(shown, /How items 2, 3 go, the ones to begin on:/);
+});
+
+test('a broader path seeds missing sections without replacing authored text', () => {
+  const draft = '## Parts affected\n\nAuthored parts.\n\n## Tasks\n\n### 1. Authored task\n\nTask details.\n';
+  const holds = {beyond: true};
+  const broadened = seedDuePlanSections(dirnameKit, draft, holds);
+  assert.match(broadened, /## Parts affected\n\nAuthored parts\./);
+  assert.match(broadened, /## Risks and assumptions[\s\S]*## Tasks[\s\S]*### Tests[\s\S]*### 1\. Authored task\n\nTask details\./);
+  assert.equal(seedDuePlanSections(dirnameKit, broadened, holds), broadened);
 });

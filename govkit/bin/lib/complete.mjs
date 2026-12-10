@@ -10,7 +10,7 @@ import {join, sep} from 'node:path';
 import {git, inCommand, readsChanged, readAt, branchTip, commitOf} from './git-store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
-import {parsePlan, scenariosOf, shownFor, applyRequirements, follows, FACTORS, RATINGS} from './plan.mjs';
+import {parsePlan, scenariosOf, shownFor, applyRequirements, follows, FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef, itemsHoldText} from './inputs.mjs';
 import {policyOf, noCheckLine, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {readConfig} from './config.mjs';
@@ -498,7 +498,7 @@ function finish(ctx, t, info) {
   if (info.inPlace) {
     const p = info.inPlace;
     L.push('', '## Report', '', `Done in place by this session on the owner's yes to what is wanted (${p.yes}); no planner and no reviewer was started.`, '', `Files changed: ${p.files.join(', ')}`, '',
-      'What the checks showed:', `- the look named at the first look: ${p.look}`, `- the kit's check of the files against the list: passed (${p.files.length} of at most 2, each in the list, no requirement)`, `- project check: ${info.check}`, '',
+      'What the checks showed:', `- the recorded look: ${p.look}`, `- the kit's check of the files against the list: passed (${p.files.length} of at most 2, each in the list, no requirement)`, `- project check: ${info.check}`, '',
       'The change:', ...p.diff, '', 'Cost:', `- ${costed}`);
   }
   L.push('', '## Now ready', '');
@@ -514,13 +514,13 @@ function finish(ctx, t, info) {
 }
 
 // ---- the route done in place (docs/completion.md): simple work marked done in place, closed by the session that made the edit. Its refusals stand in for a
-// review: the files are checked against the project's list, the item must hold no requirement text, the look named at the first look and the project's check
+// review: the files are checked against the project's list, the item must hold no requirement text, the recorded look and the project's check
 // must pass. Then the edit is recorded on the change's branch with a plan (the item, the ratings, the Path line, the files changed) and an approval of what
 // is wanted, merged with a completion entry, published as the policy says, and reported. A refusal or a failing check merges nothing and leaves the edit
 // in the change's folder, uncommitted, for a correction or for a planner.
 const OFF = (t, wt) => `put the edit back first (in ${wt}: git restore . and remove any new file), then take the mark off, which sends the work to a planner as simple work: govkit level ${t.name} in-place off`;
 const lookCommand = check => /^`([^`]+)`/.exec(String(check ?? '').trim())?.[1] ?? null;
-const ratingsOfLook = look => FACTORS.map(f => `${LABEL[f]}: ${look[f].rating}: ${look[f].reason || 'the first look'}`);
+const ratingsOfLook = look => FACTORS.map(f => `${LABEL[f]}: ${look[f].rating}: ${look[f].reason || 'the recorded Phase 1 rating'}`);
 function inPlacePlan(t, {items, look, check, files}) {
   return [`# Plan: ${t.name}`, '', `Items: ${items.join(', ')}`, ...ratingsOfLook(look), `Path: in place: ${check}`, '', '## Done in place', '',
     'Done by the session the owner talked to, on their yes to what is wanted; no planner, tasks or review. The files changed:', '', ...files.map(f => `- \`${f}\``), ''].join('\n');
@@ -532,7 +532,7 @@ const diffLines = (repo, a, b, files, max = 120) => {
 export const doneInPlace = (...a) => inCommand(() => doneInPlaceRun(...a));
 function doneInPlaceRun(ctx, opts, {t, stage}) {
   const {repo, kitRoot, env} = ctx, branch = `${CHANGE_PREFIX}${t.name}`, NOTHING = 'Nothing was changed.';
-  const dir = draftDir(repo, t, stage === 'open' ? 'open' : 'meaning'), started = stage === 'meaning' ? readStart(dir) : null, look = started?.firstLook;
+  const dir = draftDir(repo, t, stage === 'open' ? 'open' : 'meaning'), started = stage === 'meaning' ? readStart(dir) : null, look = phaseOneRatingsOf(started);
   const marked = !!started?.inPlace?.check && !!look && FACTORS.every(f => look[f]?.rating === 'low');
   if (!marked) throw refuse('not-in-place', 'retry-safe', `${DONE_IN_PLACE} is offered only for work marked done in place whose place was made at the owner's yes, and ${t.label} ${stage === 'intent' ? `has no place yet: the owner's yes opens the change for the edit (govkit route planning ${t.name} "intent approved and planning" --owner "<their words>"), and this route closes it once the edit is made` : stage === 'open' ? 'has a plan on its branch' : 'is not marked'}; its routes are those of its card.`, NOTHING);
   const yes = collapse(started.itemYes?.words);
@@ -552,7 +552,7 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
   checkDiverged(repo, NOTHING);
   const policy = policyOf(repo, defRef);
   upToDate(repo, def, policy);
-  // The look or command named at the first look: a command in backticks at its start is run in the change's folder; any other look is this session's, made before the route.
+  // The recorded look or command: a command in backticks at its start is run in the change's folder; any other look is this session's, made before the route.
   const cmd = lookCommand(started.inPlace.check);
   let lookSaid = `${started.inPlace.check}: a look by this session, which takes this route as having made it`;
   if (cmd) {
@@ -560,7 +560,7 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
     const r = spawnSync('sh', ['-c', cmd], {cwd: wt, encoding: 'utf8', timeout: 600000, killSignal: 'SIGKILL'});
     readsChanged();
     const outText = `${r.stdout ?? ''}${r.stderr ?? ''}`.replace(/\s+$/, '').split('\n').slice(-15).join('\n');
-    if (r.status !== 0) throw refuse('look-failed', 'blocked', `the look named at the first look, \`${cmd}\`, ${r.error?.code === 'ETIMEDOUT' ? 'did not finish in 600 s' : `ended with exit ${r.status ?? r.signal}`}${outText ? `:\n${outText}` : ''}\nNothing was merged and the edit is left in ${wt}: correct it and take the route again, or ${OFF(t, wt)}.`, NOTHING);
+    if (r.status !== 0) throw refuse('look-failed', 'blocked', `the recorded look, \`${cmd}\`, ${r.error?.code === 'ETIMEDOUT' ? 'did not finish in 600 s' : `ended with exit ${r.status ?? r.signal}`}${outText ? `:\n${outText}` : ''}\nNothing was merged and the edit is left in ${wt}: correct it and take the route again, or ${OFF(t, wt)}.`, NOTHING);
     lookSaid = `\`${cmd}\` passed`;
   }
   if (opts.check) return {output: [`check passed: planning for ${t.label}: ${DONE_IN_PLACE} can be taken.`, `files: ${cmp.files.join(', ')}`, `look: ${lookSaid}`, `would commit on ${branch}: the edit, ${planFile(t.name)} and ${planLedger(t.name)}; then merge into ${def} after the project's check`].join('\n') + '\n', check: true};

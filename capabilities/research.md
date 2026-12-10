@@ -64,10 +64,6 @@ A session that takes in a request or plans a change hands fact-finding to a rese
 - WHEN a session that plans reads the repository itself before it hands research on
 - THEN it reads only what the request and the records name, up to three files unless the project sets another number
 
-#### Scenario: The first look
-- WHEN a session gives the first-look ratings
-- THEN it gives them from the request, the records and the follow-ups, without reading code
-
 #### Scenario: Research that needs judgment
 - WHEN a question can only be answered with the judgment of the session that plans
 - THEN that session answers it itself and says why in its note
@@ -76,4 +72,4 @@ A session that takes in a request or plans a change hands fact-finding to a rese
 - WHEN the reading is within the limit and a hand-over would cost more than the reading
 - THEN the session reads it itself and no worker is started
 
-(plan `one-place-and-owner`)
+(plan `planning-redesign`)

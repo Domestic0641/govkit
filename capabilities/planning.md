@@ -215,3 +215,28 @@ A follow-up about the kit, noticed in a project that uses it, is offered in the 
 - THEN the follow-up is refused, the refusal says where it looked, and nothing is written
 
 (plan `projects-stay-current`)
+
+### Requirement: Planning runs in two code-rendered phases (R15)
+Planning is one card rendered in two phases: Phase 1 works out and approves what is wanted on every path, and Phase 2 renders only the steps, routes and record sections that the recorded path requires.
+
+#### Scenario: Phase 1 runs on every path
+- WHEN planning begins for a request
+- THEN the card shows only Phase 1 steps (read context, clarify, research proportionally, shape and order items, rate what starts now, and ask for approval), with no upfront first-look step and no Phase 2 steps
+
+#### Scenario: Approving a sequence of items
+- WHEN the owner approves a proposed sequence of items and chooses what to work on now
+- THEN the whole sequence is recorded as wanted items with its dependencies, not only the item starting now
+
+#### Scenario: Phase 2 is shaped by the path
+- WHEN Phase 1 ends with approval to work on an item
+- THEN Phase 2 renders only the steps, routes and record sections for that item's path: in-place shows only edit, verify and close (printed directly at approval); simple shows parts affected, item-fit check and tasks without the in-place step; review-first and ask-first show only their own stop order
+
+#### Scenario: Revising an item during Phase 2
+- WHEN a planner in Phase 2 revises its own item draft
+- THEN it stays in the Phase 2 card, the record check validates the plan against the drafted item revision, and the next owner ask includes the item change with the plan
+
+#### Scenario: Findings step only on re-entry
+- WHEN planning starts with no open findings on the change
+- THEN the settle-findings step is not shown
+
+(plan `planning-redesign`)

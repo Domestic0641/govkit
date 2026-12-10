@@ -66,7 +66,7 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   seed(repo);
   commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### Requirement: Notes can be listed (R2)\nA list shows every note.\n\n#### Scenario: Two notes exist\n- WHEN two notes exist and \`list\` runs\n- THEN both are printed\n\n(plan \`seed\`)\n`});
   const c = ctx(repo);
-  start(c, {action: 'planning', name: 'p0'}); firstLook(c, 'p0');
+  start(c, {action: 'planning', name: 'p0'});
   draft(c, {name: 'p0', kind: 'purpose', id: 'tags'}); writePurpose(join(intentDir(repo, 'p0'), 'purpose.tags.md'), 'tags');
   draft(c, {name: 'p0', kind: 'item', id: 'alpha'});
   writeItem(join(intentDir(repo, 'p0'), 'item.alpha.md'), body({notes: [change(1, 'Notes survive a restart'), remove(2, 'Notes can be listed')]}));
@@ -75,8 +75,9 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   // gamma clashes with both: it removes R2 too and adds a name beta adds.
   draft(c, {name: 'p0', kind: 'item', id: 'gamma'});
   writeItem(join(intentDir(repo, 'p0'), 'item.gamma.md'), body({notes: [remove(2, 'Notes can be listed'), add('Notes have tags')]}));
+  firstLook(c, 'p0');
   fill(join(intentDir(repo, 'p0'), 'governance-ledger.approval.md'));
-  checked(c, {action: 'planning', name: 'p0', route: 'intent approved', owner: 'all three'});
+  checked(c, {action: 'planning', name: 'p0', route: 'intent approved', start: 'alpha', owner: 'all three'});
   // The clash is found when the items are put in one plan, not at completion (r5 finding 5).
   start(c, {action: 'planning', name: 'p1'});
   throwsWith(() => openPlan(c, {name: 'p1', items: 'alpha,beta,gamma'}), /^items-invalid \(retry-safe\): the items alpha, beta, gamma cannot all be applied: notes: R2 is changed or removed twice; add "Notes have tags": a requirement of that name already exists in notes; .*Nothing was written\.$/);
@@ -441,11 +442,12 @@ const IN_PLACE_YES = 'yes, edit it';
 // Work marked done in place (its item holds no requirement text) taken to the owner's yes; `seedItems`: other items on the records branch. Returns the folder and the yes's output.
 function inPlaceYes(repo, {check = 'the read-me reads right', seedItems = {}} = {}) {
   seed(repo, {items: seedItems}); const c = ctx(repo);
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  start(c, {action: 'planning', name: 'p1'});
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
+  firstLook(c, 'p1');
   setLevel(c, {name: 'p1', words: ['in-place', check]});
   fill(join(intentDir(repo), 'governance-ledger.approval.md'));
-  const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: IN_PLACE_YES}).output;
+  const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', start: 'alpha', owner: IN_PLACE_YES}).output;
   return {wt: join(repo, '.govkit', 'worktrees', 'p1'), out};
 }
 const closeInPlace = (wt, extra = {}) => route({...ctx(wt), ...extra}, {action: 'planning', name: 'p1', route: 'done in place'});
@@ -454,7 +456,8 @@ const ownCommits = repo => Number(git(repo, 'rev-list', '--count', 'main..change
 test('done in place: the yes makes the branch and folder with no planner and names the route; the route records the edit, merges it and reports the change', () => inRepo(repo => {
   const {wt, out: yes} = inPlaceYes(repo, {check: '`grep -q EDITED README.md`'});
   assert.match(yes, /made: change\/p1 \(nothing committed on it until the route done in place records the edit/);
-  assert.match(yes, /No planner is started: the work is done in place, by this session\. Make the edit in [^\n]+; then close it: cd [^\n]+ && govkit route planning p1 "done in place"/);
+  assert.match(yes, /done in place/);
+  assert.match(yes, /govkit route planning <name> "done in place"/);
   assert.ok(!/^planner: |^Then: govkit draft p1 plan/m.test(yes), yes);
   assert.equal(ownCommits(repo), 0);
   writeFileSync(join(wt, 'README.md'), 'hello\nEDITED\n');

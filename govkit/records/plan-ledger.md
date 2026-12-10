@@ -46,7 +46,7 @@ recorded: <time the route recorded the entry> (written by the command)
 > the choice what the review found and what was done about each point.
 > Simple work and work done in place: the ask about what is wanted. It holds
 > the item whole (why it is the least, and the exact text of any requirement
-> it changes), the first-look ratings, each known action that needs a yes,
+> it changes), the Phase 1 ratings with reasons, each known action that needs a yes,
 > and the way the work goes; it holds no parts and no tasks.
 > The owner is shown this text, and the check fingerprints it, the ratings too.
 
@@ -370,7 +370,7 @@ outcome: <accepted | not accepted> (written by the command)
 > (written by the command)
 > Written by the command: the commit merged, the requirements added, changed
 > and removed in each capability, and the items delivered. For work done
-> in place it says so, with the files changed and what the look named at the
-> first look, the kit's check of the files and the project's check showed.
+> in place it says so, with the files changed and what the recorded look,
+> the kit's check of the files and the project's check showed.
 > The entry arrives on the default branch in the merge commit itself.
 ```

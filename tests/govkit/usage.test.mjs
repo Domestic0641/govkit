@@ -9,7 +9,7 @@ import {execFileSync} from 'node:child_process';
 import {usageLine, parseUsage, costOf, costLine, usageOfTarget, loadPrices} from '../../govkit/bin/lib/usage.mjs';
 import {start, open} from '../../govkit/bin/lib/action.mjs';
 import {hand, handWait} from '../../govkit/bin/lib/hand.mjs';
-import {firstLook, intentDir, fill, seed, itemBody, writeItem, checked, route} from './fixtures.mjs';
+import {rateStartingItems, intentDir, fill, seed, itemBody, writeItem, checked, route} from './fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {SEP, newEntry} from '../../govkit/bin/lib/records.mjs';
 
@@ -108,10 +108,11 @@ function fillText(text, extra = {}) {
 const lastBody = (repo, ref) => git(repo, 'log', '-1', '--format=%B', ref);
 // planning at the intent stage with one drafted item, ready for `intent approved`.
 function draftIntent(c, repo) {
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  start(c, {action: 'planning', name: 'p1'});
   const dir = intentDir(repo, 'p1');
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   fill(join(dir, 'governance-ledger.approval.md'));
+  rateStartingItems(c, 'p1');
   return dir;
 }
 

@@ -11,7 +11,7 @@ import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, firstLook, writeItem, itemBody, toMeaning, PLAN} from './fixtures.mjs';
+import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN} from './fixtures.mjs';
 import {draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {openAndPlan, passPlanReview, draftsIn} from './flow.mjs';
@@ -325,6 +325,7 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
   assert.match(r.output, /^workspace: the planning session's own$/m);
   const none = start(ctx(repo, {launcher: fake().l}), {action: 'planning', name: 'p1'});
   assert.ok(!none.output.includes('session:'), 'no session id, no rename line');
+  rateStartingItems(ctx(repo), 'p1');
   const o = openChange(ctx(repo, {launcher: l, env}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: p1 \(w1\)$/m);
   assert.match(o.output, /^The change's workspace is p1; this session cannot be moved into it and stays where it is/m);
@@ -336,9 +337,10 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
 test('C sessions at the yes: the caller is not renamed planning and is told the planner; the planner it started opens the change in its own folder and is not told it stays where it is', () => inRepo(repo => {
   seed(repo);
   const {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}}), me = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
-  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
   const d = join(repo, '.govkit', 'drafts', 'plan-p1');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fillFile(join(d, 'governance-ledger.approval.md'));
+  rateStartingItems(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
   route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', check: true});
   const out = route(ctx(repo, {launcher: l, env: me}), {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes'}).output;
   assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'update' && c[2] === 'me'), 'the caller is not renamed');
@@ -368,7 +370,7 @@ const ME = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
 const runs = calls => calls().filter(c => c[0] === 'run');
 // The plan opened and written up to its `plan written` route, which is taken by the caller. Returns the worktree.
 function readyToWrite(repo, review) {
-  begin(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  begin(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
   return openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: HPLAN(review)}).worktree;
 }
 const planWritten = (wt, extra) => checked(ctx(wt, extra), {action: 'planning', ...P, route: 'plan written', owner: 'the meaning, yes'});

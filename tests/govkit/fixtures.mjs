@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start, route as realRoute, open, draftPlan, targetOf, stageOf, draftDir, readStart} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
-import {approvedOf} from '../../govkit/bin/lib/plan.mjs';
+import {approvedOf, phaseOneRatingsOf} from '../../govkit/bin/lib/plan.mjs';
 import {sha1, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {scenarioRows} from '../../govkit/bin/lib/complete.mjs';
@@ -248,16 +248,18 @@ export const withBody = (id, base, text, o = {}) => { const r = itemRecord(id, {
 // An owner route as the card asks: the check first (it stores the fingerprints), then the route with the owner's words.
 export const checked = (c, args) => { route(c, {...args, check: true}); return route(c, args); };
 // The first look at the work's ratings, given after `start planning` as the card asks.
-export const firstLook = (c, name = 'p1', words = ['risk', 'low', 'openness', 'low', 'reach', 'low']) => level(c, {name, words, why: 'a small change to one file'});
+export const rateStartingItems = (c, name = 'p1', words = ['risk', 'low', 'openness', 'low', 'reach', 'low']) => level(c, {name, words, why: words.filter((_, i) => i % 2 === 0).map(f => `${f} assessed for this fixture`)});
+export const firstLook = rateStartingItems; // older fixtures use this name
 // planning at the intent stage, with drafted items (id → itemBody options) and purposes, then intent approved.
 export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes = [], owner = 'yes, as shown', env} = {}) {
   const c = env ? ctx(repo, env) : ctx(repo);
-  start(c, {action: 'planning', name}); firstLook(c, name);
+  start(c, {action: 'planning', name});
   const dir = intentDir(repo, name);
   for (const p of purposes) { draft(c, {name, kind: 'purpose', id: p}); writePurpose(join(dir, `purpose.${p}.md`), p); }
   for (const [id, o] of Object.entries(items)) { draft(c, {name, kind: 'item', id}); writeItem(join(dir, `item.${id}.md`), itemBody(o)); }
+  rateStartingItems(c, name);
   fill(join(dir, 'governance-ledger.approval.md'));
-  return checked(c, {action: 'planning', name, route: 'intent approved', owner});
+  return checked(c, {action: 'planning', name, route: 'intent approved', ...(Object.keys(items).length ? {start: Object.keys(items)[0]} : {}), owner});
 }
 // The plan for one item `alpha` that adds "Notes can be searched": passes checkPlan.
 export const PLAN = (name = 'p1', items = ['alpha']) => `# Plan: ${name}
@@ -323,6 +325,12 @@ Where: here
 // The plan drafted in the drafts folder and checked, as the card has it. `plan` is the plan draft's text (the template's when none is given: its
 // check cannot pass; then the check is recorded by hand, for the Meaning as it stands). Returns the drafts folder.
 export function draftChecked(c, {name = 'p1', items = 'alpha', plan} = {}) {
+  const t = targetOf(name), stage = stageOf(c.repo, t);
+  if (stage === 'intent') {
+    const ratings = phaseOneRatingsOf(readStart(draftDir(c.repo, t, stage)));
+    const missing = ['risk', 'openness', 'reach'].filter(f => !ratings?.[f]?.rating);
+    if (missing.length) rateStartingItems(c, name, missing.flatMap(f => [f, 'low']));
+  }
   draftPlan(c, {name, items});
   const dir = join(c.repo, '.govkit', 'drafts', `plan-${name}`), file = join(dir, 'plan.md');
   if (plan !== undefined) writeFileSync(file, plan);
@@ -343,10 +351,11 @@ export function openChange(c, {name = 'p1', items = 'alpha', plan, approved = 'y
 export function toMeaning(repo, {name = 'p1', words = ['risk', 'middle', 'openness', 'low', 'reach', 'low'], seeded = false} = {}) {
   if (!seeded) seed(repo);
   const c = ctx(repo);
-  start(c, {action: 'planning', name}); firstLook(c, name, words);
+  start(c, {action: 'planning', name});
   const dir = intentDir(repo, name);
   draft(c, {name, kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  rateStartingItems(c, name, words);
   fill(join(dir, 'governance-ledger.approval.md'));
-  checked(c, {action: 'planning', name, route: 'intent approved and planning', owner: 'yes, plan it now'});
+  checked(c, {action: 'planning', name, route: 'intent approved and planning', start: 'alpha', owner: 'yes, plan it now'});
   return join(repo, '.govkit', 'worktrees', name);
 }

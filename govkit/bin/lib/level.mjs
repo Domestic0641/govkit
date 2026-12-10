@@ -12,10 +12,15 @@
 // Why line (" · set by the owner: <words>" or " · raised: <reason>") and in the commit's trailer `Govkit-Level` which names the new level and the words.
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {LEVELS, RATINGS, FACTORS, parsePlan, parseItem, withoutLevel, firstLookLine, researchLine, follows} from './plan.mjs';
-import {itemsHoldText} from './inputs.mjs';
-import {planFile, CHANGE_PREFIX} from './paths.mjs';
+import {LEVELS, RATINGS, FACTORS, parsePlan, parseItem, withoutLevel, phaseOneRatingsLine, phaseOneRatingsOf, inPlaceEligible, researchLine, follows} from './plan.mjs';
+import {itemsHoldText, kitTextOf, standardsFor, readItem} from './inputs.mjs';
+import {load} from './framework.mjs';
+import {renderCard} from './render.mjs';
+import {seedDuePlanSections} from './records.mjs';
+import {findingsOf, readLedger, draftFindings} from './finding.mjs';
+import {planFile, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
+import {readRecord} from './store.mjs';
 import {sessionOf} from './inputs.mjs';
 import {standingText} from './models.mjs';
 import {standing} from './models.mjs';
@@ -53,6 +58,16 @@ function readForm(words) {
   }
   return {changes};
 }
+// A multi-factor rating never copies a single agent reason to every factor.
+export function ratingReasons(changes, why, owner) {
+  const supplied = why === undefined ? [] : [].concat(why);
+  if (supplied.length !== changes.length && !(owner !== undefined && supplied.length === 0))
+    throw refuse('no-reason', 'retry-safe', 'give one --why for each factor, in the same order as the factors.', NOTHING_WRITTEN);
+  const said = owner === undefined ? '' : `set by the owner: ${oneLine(owner, '--owner')}`;
+  return Object.fromEntries(changes.map(({factor}, i) => [factor,
+    [supplied.length ? oneLine(supplied[i], '--why') : '', said].filter(Boolean).join(' · ')]));
+}
+
 // The plan text with the rating lines of `changes` set (each rewritten as one line; `reasonOf(factor, old)` gives its reason) or, for `simple`, a Path line after the last of them.
 function rewriteRatings(text, form, reasonOf, words) {
   const lines = text.split('\n'), end = lines.findIndex(l => /^## /.test(l)), top = i => end < 0 || i < end, parsed = parsePlan(text).ratings;
@@ -84,22 +99,22 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   }
   const k = parsePlan(text).ratings;
   if (owner === undefined && why === undefined) throw refuse('no-reason', 'retry-safe', 'give --owner "<their words>" for the owner\'s change, or --why "<reason>" as the agent.', NOTHING_WRITTEN);
-  const ownerWords = owner === undefined ? undefined : oneLine(owner, '--owner'), reason = why === undefined ? undefined : oneLine(why, '--why');
+  const ownerWords = owner === undefined ? undefined : oneLine(owner, '--owner');
   if (form.simple) {
     if (ownerWords === undefined) throw refuse('simple-needs-owner', 'stop', 'only the owner says that work takes the simple path; ask them, and give their words with --owner.', NOTHING_WRITTEN);
     if (k.path.simple && k.path.words === ownerWords) return {output: `${t.label} already takes the simple path on those words.\n`};
     const out = rewriteRatings(text, form, null, ownerWords);
     if (out === null) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no rating lines to put the Path line after.`, NOTHING_WRITTEN);
-    return finish(ctx, t, stage, file, rel, out, {head: 'simple', note: `${OWNER_MARK}${ownerWords}`, said: `Path of ${t.label}: simple, on the owner's words; the ratings are as they were.`});
+    return finish(ctx, t, stage, file, rel, out, {before: text, head: 'simple', note: `${OWNER_MARK}${ownerWords}`, said: `Path of ${t.label}: simple, on the owner's words; the ratings are as they were.`});
   }
+  const reasons = ratingReasons(form.changes, why, owner);
   const now = f => RATINGS.indexOf(k[f].rating), todo = form.changes.filter(c => stage !== 'open' ? (k[c.factor].rating !== c.rating || k[c.factor].guess) : k[c.factor].rating !== c.rating);
   for (const c of form.changes) if (!k[c.factor].line) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no ${LABEL[c.factor]} line to change.`, NOTHING_WRITTEN);
   if (stage === 'open' && ownerWords === undefined)
     for (const c of todo) if (RATINGS.indexOf(c.rating) < now(c.factor)) throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${k[c.factor].rating}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
   if (!todo.length) return {output: `${form.changes.map(c => `${c.factor} is already ${c.rating}`).join('; ')} for ${t.label}.\n`};
-  const reasonOf = (f, old) => stage !== 'open'
-    ? [reason, ownerWords === undefined ? '' : `set by the owner: ${ownerWords}`].filter(Boolean).join(' · ')
-    : [old, ownerWords !== undefined ? `set by the owner: ${ownerWords}` : `raised: ${reason}`].filter(Boolean).join(' · ');
+  const reasonOf = (f, old) => stage !== 'open' ? reasons[f]
+    : [old, ownerWords !== undefined ? reasons[f] : `raised: ${reasons[f]}`].filter(Boolean).join(' · ');
   const out = rewriteRatings(text, {changes: todo}, reasonOf);
   if (out === null) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no rating line to change.`, NOTHING_WRITTEN);
   const moves = todo.map(c => `${c.factor} ${k[c.factor].rating || 'none'} → ${c.rating}`).join(', ');
@@ -119,13 +134,24 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
     after.unshift(MARK_OFF);
   }
   after.push(standingTextSafe(ctx, t.name, parsePlan(written).ratings));
-  return finish(ctx, t, stage, file, rel, written, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${reason}`, said: `Ratings of ${t.label}: ${moves}.`, after});
+  return finish(ctx, t, stage, file, rel, written, {before: text, head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${todo.map(c => `${c.factor}: ${reasons[c.factor]}`).join('; ')}`, said: `Ratings of ${t.label}: ${moves}.`, after});
 }
 // Writes the plan text; before the change is open that is the draft (nothing is committed), after it a commit of its own with the `Govkit-Level` trailer.
 // Whether a plan review has passed on the change's branch.
 const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--all-match', '--grep=^Govkit-Action: plan-review$', '--grep=^Govkit-Route: passed$', `--grep=^Govkit-Target: ${t.label}$`, 'HEAD'], {soft: true}) ?? '').trim();
-function finish(ctx, t, stage, file, rel, out, {head, note, said, after = []}) {
+function finish(ctx, t, stage, file, rel, out, {before, head, note, said, after = []}) {
   const {repo} = ctx;
+  const dir = draftDir(repo, t, stage), started = readStart(dir), plan = parsePlan(out);
+  const options = {requirementText: itemsHoldText(repo, plan), kitText: kitTextOf(repo)};
+  const next = follows({...plan, ...options}), {way} = next;
+  const switched = follows({...parsePlan(before), ...options}).way !== way;
+  if (stage !== 'intent' && switched) {
+    if (stage !== 'open') out = seedDuePlanSections(ctx.kitRoot, out, next.holds);
+    if (started?.check) updateStart(dir, cur => { const next = {...cur}; delete next.check; return next; });
+    const passed = way === 'review-first' && reviewPassed(repo, t);
+    const hasOpenFindings = [...findingsOf(readLedger(repo, t.name)), ...draftFindings(dir)].some(f => f.status === 'open');
+    after.push(renderCard(load(ctx.kitRoot), 'planning', ctx.kitRoot, {planning: {phase: 2, way, reviewPassed: passed, hasOpenFindings}, standards: standardsFor(out)}));
+  }
   writeFileSync(file, out);
   if (stage !== 'open') return {output: `${said} Written in the plan draft; check it again before the owner is asked.\n${after.map(l => l + '\n').join('')}`};
   const message = `level: ${head} (${t.label})\n\nGovkit-Level: ${head}${note}\nGovkit-Session: ${sessionOf(ctx.env)}\n`;
@@ -134,22 +160,25 @@ function finish(ctx, t, stage, file, rel, out, {head, note, said, after = []}) {
   return {output: `${said} Committed on its own; the Meaning's approval is not touched.\n${after.map(l => l + '\n').join('')}`};
 }
 
-// The first look, when planning starts for a request and no plan is drafted: all three ratings with one reason, kept in the start record with the drafts.
-function setFirstLook(ctx, t, stage, {words, owner, why}) {
+// Phase 1 ratings go in the start record until a plan draft exists.
+function setPhaseOneRatings(ctx, t, stage, {words, owner, why}) {
   const {repo} = ctx, dir = draftDir(repo, t, stage), started = readStart(dir);
   if (!started || started.action !== 'planning' || started.target !== t.label) throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
   const form = readForm(words);
-  if (form.simple || form.changes.length !== 3) throw refuse('bad-form', 'retry-safe', 'the first look gives all three: risk, openness and reach, each low, middle or high.', NOTHING_WRITTEN);
-  if (owner === undefined && why === undefined) throw refuse('no-reason', 'retry-safe', 'give the reason for the ratings in one line: --why "<reason>".', NOTHING_WRITTEN);
-  const reason = owner !== undefined ? `set by the owner: ${oneLine(owner, '--owner')}` : oneLine(why, '--why');
-  const look = Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason}]));
-  const allLow = FACTORS.every(f => look[f].rating === 'low'), unmark = Boolean(started.inPlace) && !allLow;
-  updateStart(dir, cur => { const o = {...(cur ?? started), firstLook: look}; return unmark ? withoutMark(o) : o; });
-  const simple = follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}).path === 'simple';
-  // Work that goes to a planner at the yes (beyond simple, or simple and not marked as done in place, before any yes) does not hold this session to the planner's profile;
-  // work done in place, and a session that is itself the planner (the meaning stage, or a host that cannot start one), is held to it.
-  const toPlanner = canStartPlanner(ctx.launcher) && (!simple || (stage === 'intent' && !(allLow && started.inPlace)));
-  return {output: `First look kept in the start record of ${t.label}.\n${unmark ? `${[MARK_OFF, ...plannerAfterMark(ctx, t, stage)].join('\n')}\n` : ''}Tell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${toPlanner ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
+  if (form.simple) throw refuse('bad-form', 'retry-safe', 'Phase 1 rates risk, openness and reach.', NOTHING_WRITTEN);
+  const reasons = ratingReasons(form.changes, why, owner);
+  const look = {...phaseOneRatingsOf(started), ...Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason: reasons[c.factor]}]))};
+  const complete = FACTORS.every(f => look[f]?.rating), allLow = FACTORS.every(f => look[f]?.rating === 'low');
+  const unmark = Boolean(started.inPlace) && !allLow;
+  updateStart(dir, cur => {
+    const next = {...(cur ?? started), phaseOneRatings: look};
+    if (unmark) delete next.inPlace;
+    delete next.check;
+    return next;
+  });
+  const profile = complete ? stage === 'intent' ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look) : '';
+  return {output: [phaseOneRatingsLine(look), ...(complete ? [researchLine(look), profile] : []),
+    ...(unmark ? [MARK_OFF, ...plannerAfterMark(ctx, t, stage)] : [])].join('\n') + '\n'};
 }
 
 // ---- the mark of work done in place
@@ -158,7 +187,7 @@ function setFirstLook(ctx, t, stage, {words, owner, why}) {
 function plannerAfterMark(ctx, t, stage) {
   const {repo} = ctx, started = readStart(draftDir(repo, t, stage));
   if (stage !== 'meaning' || !hasBranch(repo, t.name) || !started?.itemYes?.words || started.inPlace) return [];
-  const look = started.firstLook, wt = changeFolder(repo, t.name), items = started.items ?? [];
+  const look = phaseOneRatingsOf(started), wt = changeFolder(repo, t.name), items = started.items ?? [];
   const simple = !!look && follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple';
   let p; try { p = startPlanner(ctx, {t, wt, items, firstLook: look, owner: started.itemYes.words, simple}); } catch (e) { p = {ok: false, state: 'failed', why: String(e?.message ?? e).split('\n')[0]}; }
   if (p.ok) return [...p.lines, `This session writes nothing more for ${t.name}: its planner owns it from here.`];
@@ -175,12 +204,13 @@ function dropPathLine(text) {
   lines.splice(at, j - at + 1);
   return lines.join('\n');
 }
-// The ids of the items drafted in a drafts folder whose text adds, changes or removes a requirement.
-const draftedWithRequirements = dir => { let names = []; try { names = readdirSync(dir); } catch { /* none */ }
-  return names.filter(n => /^item\.[^.]+\.md$/.test(n)).filter(n => { try { return parseItem(readFileSync(join(dir, n), 'utf8')).capabilities.some(c => c.ops?.length); } catch { return false; } }).map(n => n.slice(5, -3)); };
+// Item drafts override committed items for the pre-ask check.
+const draftedItems = dir => { let names = []; try { names = readdirSync(dir); } catch { /* none */ }
+  return new Map(names.filter(n => /^item\.[^.]+\.md$/.test(n)).map(n => [n.slice(5, -3), parseItem(readFileSync(join(dir, n), 'utf8'))])); };
+
 // What the change's folder holds that is not the kit's own drafts: the paths of its uncommitted edits.
 const editsIn = folder => (git(folder, ['status', '--porcelain', '--untracked-files=all'], {soft: true}) ?? '').split('\n').filter(Boolean).map(l => l.slice(3)).filter(p => !/^"?\.govkit\//.test(p));
-function markInPlace(ctx, t, stage, {words, owner, why}) {
+function markInPlace(ctx, t, stage, {words, owner, why, items}) {
   const {repo} = ctx, form = 'in-place "<the look or command that will show the edit right>", or in-place off';
   if (owner !== undefined || why !== undefined) throw refuse('bad-form', 'retry-safe', `the mark takes no --owner or --why; give ${form}.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
@@ -198,13 +228,16 @@ function markInPlace(ctx, t, stage, {words, owner, why}) {
   if (!check || /[\r\n]/.test(words.join(' ')) || /[<>]/.test(check)) throw refuse('bad-form', 'retry-safe', `the mark names the look or command that will show the edit right, in one line of plain words with no "<" or ">"; give ${form}.`, NOTHING_WRITTEN);
   if (!started || started.action !== 'planning' || started.target !== t.label) throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
   let draft = null; try { draft = readFileSync(join(dir, 'plan.md'), 'utf8'); } catch { /* none */ }
-  const plan = draft === null ? null : parsePlan(draft), look = started.firstLook;
+  const plan = draft === null ? null : parsePlan(draft), look = phaseOneRatingsOf(started);
   const rated = plan?.ratings?.present ? Object.fromEntries(FACTORS.map(f => [f, plan.ratings[f].rating])) : look ? Object.fromEntries(FACTORS.map(f => [f, look[f]?.rating])) : null;
-  if (!rated) throw refuse('no-first-look', 'retry-safe', `${t.label} has no first look; give it first: govkit level ${t.name} risk <rating> openness <rating> reach <rating> --why "<reason>".`, NOTHING_WRITTEN);
+  if (!rated) throw refuse('no-phase-one-ratings', 'retry-safe', `${t.label} has no ratings yet; rate risk, openness and reach with one --why per factor before marking the work in place.`, NOTHING_WRITTEN);
   if (!FACTORS.every(f => rated[f] === 'low')) throw refuse('in-place-not-low', 'stop', `work is done in place only when all three ratings are low, and ${t.label} is rated ${FACTORS.map(f => `${f} ${rated[f] ?? '?'}`).join(', ')}; it goes to a planner.`, NOTHING_WRITTEN);
-  const wanted = [...new Set([...(started.items ?? []), ...(plan?.items ?? [])])], drafted = draftedWithRequirements(dir);
-  if (drafted.length || (wanted.length && itemsHoldText(repo, {items: wanted})))
-    throw refuse('in-place-requirement', 'stop', `the item ${drafted.length ? `drafted (${drafted.join(', ')})` : `wanted (${wanted.join(', ')})`} for ${t.label} adds, changes or removes a requirement, so the work is not done in place; it goes to a planner.`, NOTHING_WRITTEN);
+  const drafted = draftedItems(dir);
+  const wanted = items === undefined ? (started.items?.length ? started.items : plan?.items?.length ? plan.items : [...drafted.keys()]) : items.split(',').map(id => id.trim());
+  const selected = wanted.map(id => drafted.get(id) ?? (NAME.test(id) ? readItem(readRecord(repo, itemFile(id)))?.parsed : null));
+  if (selected.some(item => !item)) throw refuse('unknown-starting-item', 'retry-safe', 'Each starting item must be drafted or already wanted.', NOTHING_WRITTEN);
+  if (selected.length && !inPlaceEligible(rated, selected))
+    throw refuse('in-place-requirement', 'stop', 'Select the items starting now with --items; none may add, change or remove a requirement.', NOTHING_WRITTEN);
   if (started.inPlace?.check === check) return {output: `${t.label} is already marked as done in place, shown right by: ${check}.\n`};
   updateStart(dir, cur => ({...(cur ?? started), inPlace: {check}}));
   // The session makes the edit itself, with no planner: it is held to the planner's profile the ratings call for.
@@ -212,13 +245,13 @@ function markInPlace(ctx, t, stage, {words, owner, why}) {
 }
 
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).
-export function level(ctx, {name, level: want, words, owner, why}) {
+export function level(ctx, {name, level: want, words, owner, why, items}) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t), given = words ?? (want === undefined ? [] : [want]);
-  if (String(given[0] ?? '').toLowerCase() === 'in-place') return markInPlace(ctx, t, stage, {words: given.slice(1), owner, why});
+  if (String(given[0] ?? '').toLowerCase() === 'in-place') return markInPlace(ctx, t, stage, {words: given.slice(1), owner, why, items});
   if (stage !== 'open') {   // intent or meaning: the plan draft, else the first look, in the drafts folder of that stage
     let draft = null; try { draft = readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'); } catch { /* absent */ }
     if (draft !== null && parsePlan(draft).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, stage); return setRatings(ctx, t, stage, {words: given, owner, why}); }
-    if (draft === null) { checkout(repo, t, NOTHING_WRITTEN, stage); return setFirstLook(ctx, t, stage, {words: given, owner, why}); }
+    if (draft === null) { checkout(repo, t, NOTHING_WRITTEN, stage); return setPhaseOneRatings(ctx, t, stage, {words: given, owner, why}); }
   } else {
     const text = (() => { try { return readFileSync(join(repo, planFile(t.name)), 'utf8'); } catch { return ''; } })();
     if (parsePlan(text).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, 'open'); return setRatings(ctx, t, 'open', {words: given, owner, why}); }
@@ -234,7 +267,7 @@ export function level(ctx, {name, level: want, words, owner, why}) {
   if (now === want) return {output: `The level of ${t.label} is already ${want}.\n`};
   const lower = LEVELS.indexOf(want) < LEVELS.indexOf(now);
   if (owner === undefined && lower) throw refuse('lower-needs-owner', 'stop', `the level is ${now}; only the owner may lower it to ${want}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
-  const note = owner !== undefined ? ` · set by the owner: ${oneLine(owner, '--owner')}` : ` · raised: ${oneLine(why, '--why')}`;
+  const note = owner !== undefined ? ` · set by the owner: ${oneLine(owner, '--owner')}` : ` · raised: ${oneLine([].concat(why).join('; '), '--why')}`;
   const out = rewrite(text, want, note);
   if (out === null) throw refuse('no-review-line', 'stop', `the plan of ${t.label} has no Review line to change.`, NOTHING_WRITTEN);
   writeFileSync(file, out);

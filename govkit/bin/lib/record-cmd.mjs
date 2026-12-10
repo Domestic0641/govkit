@@ -4,7 +4,7 @@
 import {existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync} from 'node:fs';
 import {join} from 'node:path';
 import {load} from './framework.mjs';
-import {templateOf} from './render.mjs';
+import {templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {planFile, itemFile} from './paths.mjs';
@@ -235,8 +235,8 @@ function recordNewRun(ctx, o) {
 }
 // ---- what `start` prints of the records: each draft the command made, with its fields and sections (the instructions once for each kind in a
 // session), the records that wait on a choice with the exact line that makes them, and the one submit command.
-export function startRecords(ctx, t, dir, started) {
-  const {kitRoot} = ctx, name = t.name, a = load(kitRoot).actions.find(x => x.id === started.action);
+export function startRecords(ctx, t, dir, started, planning) {
+  const {kitRoot} = ctx, name = t.name, doc = load(kitRoot), a = planning ? projectPlanning(doc, planning) : doc.actions.find(x => x.id === started.action);
   const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && f !== 'plan.md' && existsSync(join(dir, f))), out = ['# Drafts', ''];
   if (!files.length) out.push('The command made no draft for this action.', '');
   for (const f of files) {
@@ -244,7 +244,7 @@ export function startRecords(ctx, t, dir, started) {
     out.push(describe(ctx, {name, kind: k.kind, id: k.id, path: join(dir, f), instr: firstTime(ctx, k.kind, k.kind === 'recheck' ? undefined : e && hv(e, 'level') || undefined), submit: false}).replace(/\n+$/, ''), '');
   }
   const made = new Set(Object.keys(started.drafts ?? {})), kindOfRecord = r => Object.entries(LEDGER).find(([, v]) => v[0] === r.id && v[1] === r.entry)?.[0] ?? r.entry;
-  const later = (a?.records ?? []).filter(r => !made.has(`${r.id}.${r.entry}.md`) && !(r.id === 'plan-ledger' && started.stage !== 'open') && !(r.id === 'plan' && started.stage === 'open') && !(r.id === 'governance-ledger' && started.stage === 'open')).map(r => {
+  const later = (a?.records ?? []).filter(r => !made.has(`${r.id}.${r.entry}.md`) && !(r.id === 'plan-ledger' && started.stage !== 'open') && !(r.id === 'plan' && started.stage === 'open') && !(r.id === 'governance-ledger' && started.stage === 'open' && planning?.phase !== 2)).map(r => {
     const k = kindOfRecord(r);
     return r.entry === 'purpose' ? `- a purpose: govkit record new ${name} purpose --id <capability>` : r.entry === 'item' ? `- an item: govkit record new ${name} item --id <id>`
       : r.id === 'plan' ? (r.entry === 'meaning' ? `- the plan: govkit record new ${name} plan --items <id>[,<id>]` : null) : r.id === 'research' ? `- research ${r.entry}: govkit record new ${name} ${r.entry}`
@@ -511,16 +511,28 @@ function followUpsStatus(ctx, dir, stage) {
   const open = openFor(ctx.repo, intentCapabilities(dir, stage));
   return open.length ? `missing: ${open.length} open follow-up${open.length > 1 ? 's' : ''} to answer: ${open.map(f => f.id).join(', ')}` : 'ok';
 }
-// The items drafted in this action (`item.<id>.md`) before the plan is approved (intent or meaning), as the route check reads them: {id: item}.
+// The item drafts in planning, as the route check reads them: {id: item}.
 function draftedItems(dir, stage) {
   const out = {};
-  if (stage === 'open' || !dir) return out;   // intent or meaning: the drafts folder holds them
+  if (!dir) return out;
   let files = []; try { files = readdirSync(dir); } catch { /* none */ }
-  for (const f of files) { const id = /^item\.(.+)\.md$/.exec(f)?.[1], it = id && readItem(readFileSync(join(dir, f), 'utf8')); if (it) out[id] = it; }
+  const base = readStart(dir)?.drafts ?? {};
+  for (const f of files) {
+    const id = /^item\.(.+)\.md$/.exec(f)?.[1];
+    if (!id) continue;
+    const text = readFileSync(join(dir, f), 'utf8');
+    if (base[f]?.sha1 === sha1(text)) continue;
+    const it = readItem(text);
+    if (it) out[id] = it;
+  }
   return out;
 }
+export function effectiveItems(repo, t, stage, dir, ids) {
+  const view = projectItems(repo, defaultOrHead(repo), {overlay: draftedItems(dir, stage), except: t.name});
+  return Object.fromEntries(ids.filter(id => view.wanted[id]).map(id => [id, view.wanted[id]]));
+}
 function analysePlan(ctx, {t, stage, text, dir}) {
-  const {repo, kitRoot} = ctx, plan = parsePlan(text), ref = defaultOrHead(repo), view = projectItems(repo, ref, {overlay: draftedItems(dir, stage), except: t.name}), items = Object.fromEntries(plan.items.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
+  const {repo, kitRoot} = ctx, plan = parsePlan(text), items = effectiveItems(repo, t, stage, dir, plan.items);
   const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
@@ -590,7 +602,12 @@ export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   text = withoutInstructions(text);
   writeFileSync(path, text);
   const rows = a.rows, left = rows.filter(r => r.status !== 'ok'), complete = left.length === 0;
-  updateStart(dir, cur => ({...cur, receipts: {...(cur.receipts ?? {}), [file]: {kind, label, ...(id ? {id} : {}), at: new Date().toISOString(), sha1: sha1(text), complete, left}}}));
+  updateStart(dir, cur => {
+    const receipts = {...(cur.receipts ?? {})};
+    if (kind === 'item') delete receipts['plan.md'];
+    receipts[file] = {kind, label, ...(id ? {id} : {}), at: new Date().toISOString(), sha1: sha1(text), complete, left};
+    return {...cur, receipts};
+  });
   return {rows, label, complete, notes: [...notes, ...(a.notes ?? [])], text};
 }
 

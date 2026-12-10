@@ -62,10 +62,10 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 #### Scenario: Intake
 - WHEN a session takes in a new request
-- THEN the kit tells it which profile the project names for intake, the strong planner unless the project names another, and the session gives the first-look ratings
+- THEN the kit tells it which profile the project names for intake, the strong planner unless the project names another, and the session rates what is starting now at the end of Phase 1
 
 #### Scenario: The planner
-- WHEN the first-look ratings are given
+- WHEN the Phase 1 ratings are given for what is starting now
 - THEN the planner is picked from the ratings for openness and reach: the normal planner when both are low or when one is middle and the other low, the strong architect when both are high, and the strong planner otherwise; an executor profile never plans
 
 #### Scenario: One planner
@@ -113,4 +113,4 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 - WHEN the owner asks which models a change uses
 - THEN the kit names each role's profile, the provider, model and effort it names, and the rating or the choice that picked it
 
-(plan `profile-sets`)
+(plan `planning-redesign`)

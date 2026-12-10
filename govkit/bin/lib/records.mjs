@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
 import {FOOT} from './foot.mjs';
-import {inLevel, LEVELS, CONDITIONS, conditionOk, isDue, follows} from './plan.mjs';
+import {inLevel, LEVELS, CONDITIONS, conditionOk, isDue, follows, dueHeadings} from './plan.mjs';
 
 export const SEP = '\n\n---\n\n';
 const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
@@ -111,7 +111,7 @@ export const questionsOf = (kitRoot, kind) => new Map((load(kitRoot).actions.fin
 // The sections an entry of this level holds, in the template's order.
 // With `holds`, the sections whose `When:` does not hold are left out.
 export function sectionsFor(kitRoot, def, level, holds) {
-  const due = def.sections.filter(h => isDue(def.whens?.[h], holds));
+  const due = dueHeadings(def.sections, def.whens, holds);
   if (def.record !== 'plan-ledger' || !['plan-review', 'delivery-review'].includes(def.kind)) return due;
   const q = questionsOf(kitRoot, def.kind), at = levelOfEntry(def.kind, level);
   return due.filter(h => !q.has(h) || inLevel(q.get(h), at));
@@ -134,6 +134,30 @@ export function dueText(text, def, holds) {
   }
   return out.join('\n');
 }
+// Add only missing template sections/blocks; never replace an authored section.
+export function seedDuePlanSections(kitRoot, text, holds) {
+  const template = kind => dueText(templateOf(kitRoot, 'plan', kind), entryDef(kitRoot, 'plan', kind), holds);
+  const blocks = (source, boundary) => source.split(boundary).slice(1);
+  const add = (source, candidates, before) => {
+    const headings = candidates.map(block => block.split('\n', 1)[0]);
+    for (const [i, block] of candidates.entries()) {
+      const lines = source.split('\n');
+      if (lines.includes(headings[i])) continue;
+      const following = new Set(headings.slice(i + 1)), next = lines.findIndex(line => following.has(line));
+      const at = next < 0 ? source.search(before) : lines.slice(0, next).reduce((offset, line) => offset + line.length + 1, 0);
+      const prefix = at < 0 ? source : source.slice(0, at);
+      const suffix = at < 0 ? '' : source.slice(at);
+      source = `${prefix}${!prefix || prefix.endsWith('\n\n') ? '' : prefix.endsWith('\n') ? '\n' : '\n\n'}${block.trimEnd()}\n${suffix ? `\n${suffix}` : ''}`;
+    }
+    return source;
+  };
+  const meaning = blocks(template('meaning'), /(?=^## )/m).filter(b => !b.startsWith('## Entry kind:'));
+  const out = add(text, meaning, /^## Tasks\s*$/m);
+  if (!/^## Tasks\s*$/m.test(out)) return out;
+  const tasks = blocks(template('tasks'), /(?=^### )/m).filter(b => !b.startsWith('### <'));
+  return add(out, tasks, /^### (?:<n>|\d+)\./m);
+}
+
 // The `### ` blocks of a template that are due for a plan with these `holds` (headings without `### `); a block with no `When:` is always due.
 export function dueBlocks(kitRoot, record, kind, holds) {
   const def = entryDef(kitRoot, record, kind);

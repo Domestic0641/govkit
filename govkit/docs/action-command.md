@@ -19,7 +19,7 @@ comes from its card, so adding or changing a card needs no code.
 | `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `add` says the follow-up is `offered` and will be put to the owner at acceptance. `set <id> [<id>…]` or `set --plan <name>` (each follow-up that plan raised) moves several in one commit; `taken --item <id>` names the wanted item that took it; `open`, `dropped` and `done` need `--owner`; `done` (the work is done or overtaken; the note reads `done: <how>`, the owner's words) moves an offered, open or dropped follow-up and is not a no. `intent approved` sets taken, with the item's id, each follow-up an approved item lists under "Follow-ups taken up"; one marked "(answered …)" is left, and the output says so. |
 | `govkit finding list <plan>` and `govkit finding settle <plan> <entry>.<n> <corrected\|accepted\|dropped> --touches <meaning\|tasks\|delivery> --why "<one line>"` | `list` prints the open and note lines of the plan's ledger and its drafts, numbered `<entry>.<n>`. `settle` rewrites that one `open` line in the ledger in the worktree, in the form the findings rule gives, and prints it; the next route commits it. It refuses an unknown or an already settled line. |
 | `govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh]` | The mechanical delivery check: runs each task's Proof command in the worktree (expected 120 s each, stopped at 4 ×), lists the files changed since the plan review passed that no step or Read line names, the step files that did not change, the evidence that differs from the task or holds an open or note finding, the size, and the project's declared check; ends with a line `- Checked on: code <id> · default branch <commit> · project check <state>` and `flags: none` or the flags. The code id is the git tree of HEAD without `plans/<plan>`, so it does not change when only the plan's records do. Before it runs anything it prints, flushed, one line with what, the time expected and the longest it may take (`running 1 proof and the project's check: 420 s expected, stopped at 1680 s at most`). On code an earlier check covered, it reuses that check's proofs and project check and says so; `--fresh` runs them again. `start delivery-review` runs it, writes it into the draft's `## Proofs run` and `## Mechanical check` (the line `Checked on` is how the completion route knows the pass), and stores it for `route` and `hand`. |
-| `govkit level <plan> risk\|openness\|reach <low\|middle\|high> […] --why "<reason>" \| --owner "<their words>"`, `govkit level <plan> simple --owner "<their words>"` and `govkit level <plan> in-place '<the look or command>' \| in-place off` | Sets the work's ratings (rule `ratings`); one call may set one, two or all three. **The first look:** when planning has started and no plan is drafted, it takes all three with one line of reason, keeps them in the start record, and prints the line to tell the owner (`First look (a first guess): risk …, openness …, reach ….`) and the line saying how far research goes. **Until the plan is recorded** (at the owner's yes to a plan asked before its review, and before any yes to the plan on the other ways) it writes the rating lines of the plan draft; the planner may set any rating, or write the three lines in the draft itself, and nothing is committed. **After it** an agent may only raise a rating, with `--why`: the raise is committed on its own, with a `Govkit-Level` trailer, and its reason is added to the rating's line (` · raised: <reason>`); a lower without `--owner` is refused (`lower-needs-owner`). The owner's words set any rating, up or down, and are recorded on its line (` · set by the owner: <words>`). The rating lines are not part of the Meaning that is compared with the approval, so the approval stands. It is refused (`plan-changed`) when the plan holds other uncommitted changes. When a raise takes the work off the simple path, or raises openness after the plan review passed, the output says what is due next. **`simple`** records the owner's word that the work takes the simple path as a line `Path: simple: <their words>`; the ratings stay as they were rated, and it is refused without the owner's words (`simple-needs-owner`). **`in-place`** marks work as done in place by the calling session, or takes the mark off ("The four ways: the routes, the mark and the refusals", below). **A plan with a `Review:` line** and no ratings is set as before: `govkit level <plan> <check\|review\|challenge> --owner "<their words>" \| --why "<reason>"` rewrites its Review line on an open change, the owner up or down, an agent only up. |
+| `govkit level <plan> risk\|openness\|reach <low\|middle\|high> […] --why "<reason>" […] [--items <id>,…]`, `govkit level <plan> simple --owner "<words>"`, `govkit level <plan> in-place '<look>'` | Rate the starting items at the end of Phase 1; supply a separate `--why` for each factor, in factor order, and use `--items` to scope the starting items. The owner can set ratings with `--owner`; only the owner can lower a rating after approval. The `simple` choice records the owner's path choice without changing the ratings; `in-place` records the look for an eligible edit. A Phase 2 path change immediately prints the new card and updates required plan sections without deleting authored sections. |
 | `govkit status` | One screen: the capabilities with their live requirement counts, the wanted items, the open plans and the workers. It checks the workers of every change first. |
 | `govkit name <keyword>` | Run inside a session: names that session `main · <keyword>`. A session named as a planner or for a finished change keeps its name. On a host that cannot name sessions, or outside any session, it says so and names nothing. It names no plan and writes nothing in the repository. |
 
@@ -119,46 +119,19 @@ When the work will be handed, `start` prints the short form described under the 
    delivery review, the Meaning (from the Items line to the end of Research
    relied on) for completion, the Tasks part for execute, and the path
    alone for planning at the open stage.
-2. The card, as `render` builds it for an agent: the purpose; the steps of
-   the stage (`planning` has an intent stage, which prints the steps up to
-   writing the intent, an open stage, which prints the step that
-   settles findings and the steps from developing the meaning on, and a
-   meaning stage for a planner whose plan is not approved yet, which prints
-   the steps of both less the ask for the item, answered at the yes that
-   made the place, and the settling of findings, which needs the plan's
-   ledger; the first look is kept from the start record; the
-   routes and records shown are those of the printed steps); one line per
-   record (the entry, when it is written, and the path of its draft file or
-   the `govkit record new …` command that makes it; each draft is then printed once, under
-   Drafts, with its fields and sections); the notes; one line per rule the
-   printed steps cite (its name, its first sentence, `govkit rule <name>`);
-   one line per standard the plan calls for (`govkit standard <name>`).
-   For a plan with ratings, and at the intent stage for the first look's
-   ratings, a step whose `When:` condition does not hold is not printed,
-   and one line names the steps left out and why; the routes shown are
-   those the printed steps decide. A plan with a `Review:` line is given
-   every step of its level, as before.
+2. The card: planning renders Phase 1 for every request, covering context,
+   clarification, proportionate research, item ordering, ratings and the
+   intent ask. Phase 2 renders only the steps, routes and record sections for
+   the recorded way. Research is available in both phases; settling findings
+   appears on re-entry only when findings are open. Other actions render
+   their applicable steps and records.
 3. The path of each draft file it wrote.
 
-When planning starts for a request and no first look has been given, the
-inputs end with "First look": the agent is asked for the three ratings as
-an educated guess, before anything is drafted, with the `govkit level` line
-that gives them. A later `start` prints the first look with the inputs.
-
-For simple work, planning is started again after the first look
-(`start planning` once more, now that the ratings are known): that start
-prints the short card and the short drafts, with the steps and sections
-the ratings do not call for left out.
-
-The card's steps carry the way they belong to (`When: simple`, `ask-first`
-or `review-first`, beside `beyond`), so a planner is printed the steps of
-its own way and no stop of another. At the meaning stage the line that
-heads the card says what that way does there: the Meaning is asked now (a
-design choice); the plan is written whole and reviewed before the one ask
-(no design choice); the yes to what is wanted covers the plan (simple
-work); or the session does the work in place. When the firm ratings no
-longer give the way the card was printed for, `start planning` again
-prints the steps of the new way.
+The intent approval routes accept `--start <id>[,<id>]` to select what
+starts now: the approved sequence and its dependencies are recorded in full,
+but Phase 2 starts only for the selected items. The in-place approval prints
+its Phase 2 card directly. A rating change that switches paths during Phase 2
+prints the new card immediately and preserves authored plan sections.
 
 Once per session. The command keeps, for each session (`GOVKIT_SESSION` or
 `PI_SESSION_ID`), the file `.govkit/sessions/<session>.json` in the primary
@@ -317,7 +290,7 @@ the check prints the ask and promises no recording without one, and the
 route without the owner's words is refused (`not-open`). A session weaker
 than the planner's profile is refused by both (`planner-weaker`).
 
-## The ratings, from the first look to the report
+## The ratings, from Phase 1 to the report
 
 One function (`follows` in `bin/lib/plan.mjs`) turns the three ratings
 into what follows: the path, the way, whether a plan review is due, how
@@ -345,7 +318,7 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
   planner for simple work and wherever openness and reach give it, which is
   the profile the kit started it on. A planner on that profile is told it
   is on the right one, and it asks the owner nothing about its model. The
-  refusal `planner-weaker` uses the same measure. After the first look and
+  refusal `planner-weaker` uses the same measure. After the Phase 1 ratings and
   after every rating set, `govkit level` ends with the profile the work
   calls for, where the session stands and what follows. Once the work has ratings, the routes `intent
   approved`, `intent approved and planning`, `plan written` and `plan
@@ -358,7 +331,7 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
   `hand-over.md`, "The session that plans", says how a session is placed.
 - **A main session whose change goes to a planner** is left out of that
   comparison: for all work but work done in place, where the planner can
-  be started, the first look ends with the profile the planner will start on, the two
+  be started, the Phase 1 ratings name the profile the planner will start on, the two
   intent routes refuse nothing for the session's profile and add no
   "Cheaper planner" block, and the ask about what is wanted carries a line
   naming the planner's profile, its model and effort and the ratings that
@@ -367,12 +340,10 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
   cannot be worked out, the session will carry on as the planner and is
   compared as above (`ratings-policy.md`, "A main session is not compared
   with the planner's profile").
-- **The first look.** `start planning` for a request asks for it (above).
-  The routes `intent approved`, `intent approved and planning` and `plan
-  written` are refused at the intent stage while it is missing
-  (`no-first-look`): nothing is put to the owner unrated. The ask about
-  what is wanted begins with the first-look line, and a plan draft starts
-  with the three ratings marked `(first guess)`.
+- **Phase 1 ratings.** Rate the item or items starting now at the end of
+  Phase 1, with a separate reason for each factor. The intent routes refuse
+  an unrated ask. The plan draft keeps these as first guesses until made
+  firm from the parts affected.
 - **The check before an ask.** `plan written --check` refuses a plan whose
   rating is missing, malformed or still marked a first guess, one that
   holds both ratings and a `Review:` line, and one whose Parts affected is
@@ -381,8 +352,7 @@ it; none reads a rating itself. `rules/ratings.md` is the policy and
 - **The simple path.** For work rated low for risk and openness and low or
   middle for reach, or named simple by the owner, the ask about what is
   wanted is the one ask. It shows the item whole (what is wanted, why it is
-  the least, what is not included, any requirement text), the first-look
-  ratings and each action needing the owner's yes that is known, with no
+  the least, what is not included, any requirement text), the Phase 1 ratings with their reasons and each action needing the owner's yes that is known, with no
   parts, no tasks and no file or section names. The route `intent approved
   and planning` makes the change's place, keeps the owner's words and the
   ask as shown with it, and starts the planner. The planner lists the
@@ -516,10 +486,10 @@ nothing and names the next command; this says what each means.
 
 **The mark `in-place`.** `govkit level <name> in-place '<the look or
 command>'` marks work as done in place by the calling session, after the
-first look and before the ask about what is wanted. It names, in one line,
+Phase 1 ratings and before the ask about what is wanted. It names, in one line,
 what will show the edit right. A command written first, in backticks, is
 run by the route that closes the work; any other look is one the session
-makes itself. The mark is kept with the first look, also when planning is
+makes itself. The mark is kept with the Phase 1 ratings, also when planning is
 started again. `govkit level <name> in-place off` takes it off, and so
 does a raise of any rating. Once the yes was given, taking it off starts
 the planner in the change's place (`hand-over.md`, "The planner of a
@@ -529,7 +499,7 @@ change").
 planning` with the owner's words, which records the yes and opens the
 change for the edit. The check before the ask names that route, and names
 `intent approved` only for an owner who says to hold the work. A yes
-recorded on `intent approved` all the same keeps the mark, the first look
+recorded on `intent approved` all the same keeps the mark, the Phase 1 ratings
 and the yes in the start record: the route and `next` then name `govkit
 open <name> --items <id>`, which makes the change's place under that yes,
 with no plan and no second ask. `govkit open` with `--approved "<their

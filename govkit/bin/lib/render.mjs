@@ -6,7 +6,7 @@
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {stepLines, recordLine, routeLines, rulesOf, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
-import {inLevel, isDue} from './plan.mjs';
+import {inLevel, isDue, WAYS} from './plan.mjs';
 
 const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body, f]; };
 const appliesOf = r => String(r.fields.Applies).trim();
@@ -48,6 +48,46 @@ export const firstSentence = text => { const t = String(text ?? '').replace(/\s+
 // The first sentence of a standard's opening paragraph: when it is given.
 const standardLine = (kitRoot, id) => firstSentence(standardText(kitRoot, id).split(/\n\s*\n/).slice(1).find(p => !/^(#|<!--)/.test(p.trim())) ?? '');
 
+// Project a planning action without changing the source document.
+export function projectPlanning(doc, {phase, way, hasOpenFindings = false, correctionDue = false, reviewPassed = false, approved = false, hasRevisionDraft = true}) {
+  phase = String(phase);
+  if (!['1', '2'].includes(phase)) throw new Error('planning phase must be 1 or 2');
+  if (phase === '2' && !WAYS.includes(way)) throw new Error(`planning Phase 2 needs a way: ${WAYS.join(', ')}`);
+  const a = doc.actions.find(x => x.id === 'planning');
+  if (!a) throw new Error('no action planning');
+  const inPlace = phase === '2' && way === 'in-place';
+  const holds = {[way]: true, simple: way === 'simple', beyond: ['ask-first', 'review-first'].includes(way), findings: hasOpenFindings};
+  const readyForReviewedAsk = reviewPassed && !hasOpenFindings && !correctionDue;
+  const steps = a.steps.filter(s => {
+    if (s.phase?.trim() !== phase && s.phase?.trim() !== '1 or 2') return false;
+    if (inPlace) return s.label === 'edit-in-place';
+    if (!isDue(s.when?.trim(), phase === '1' ? {findings: hasOpenFindings} : holds)) return false;
+    if (phase === '1') return true;
+    if (s.label === 'settle-findings') return hasOpenFindings;
+    if (way === 'ask-first') {
+      if (s.label === 'write-tasks') return approved;
+      if (['write-meaning', 'approve-meaning'].includes(s.label)) return !approved;
+    }
+    if (way === 'review-first') {
+      if (s.label === 'write-tasks-for-review') return !reviewPassed || correctionDue;
+      if (s.label === 'approve-reviewed-plan') return readyForReviewedAsk && !approved;
+    }
+    return true;
+  });
+  const labels = new Set(steps.map(s => s.label));
+  const records = a.records.flatMap(r => {
+    const producers = r.steps.filter(l => labels.has(l));
+    const itemRevision = phase === '2' && !inPlace && (r.id === 'items' && r.entry === 'item' || r.id === 'governance-ledger' && r.entry === 'approval' && hasRevisionDraft);
+    return producers.length || !r.steps.length || itemRevision ? [{...r, steps: producers}] : [];
+  });
+  const routes = a.routes.flatMap(r => {
+    const decided = r.decided.filter(d => labels.has(d.label));
+    const correction = phase === '2' && !inPlace && correctionDue && ['corrected', 'delivery corrected'].includes(r.name);
+    return decided.length || !r.decided.length || correction ? [{...r, decided}] : [];
+  });
+  return {...a, steps, records, routes};
+}
+
 // An action that works at two stages (planning): its records name a `next` route that only the open stage takes, and an `end` route is decided
 // before that. The open stage begins at the first step that produces such a record; the intent stage is the steps before it. The steps that
 // cite the findings rule (settling them) belong to the open stage too. null when the action has no such split.
@@ -77,6 +117,11 @@ const ranges = ns => ns.reduce((r, n, i) => (n === ns[i - 1] + 1 ? r[r.length - 
 // where ({'<record> › <entry>': where its draft is}),
 // standards (ids of the standards the command gave), notice (a line printed instead of the card), whole (the old form, below).
 export function renderCard(doc, actionId, kitRoot, options = {}) {
+  if (actionId === 'planning' && options.planning) {
+    const a = projectPlanning(doc, options.planning);
+    doc = {...doc, actions: doc.actions.map(x => x.id === actionId ? a : x)};
+    options = {...options, stage: undefined, follows: undefined};
+  }
   if (options.whole) return wholeCard(doc, actionId, kitRoot, options);
   const a = doc.actions.find(x => x.id === actionId);
   if (!a) throw new Error(`no action ${actionId}`);
@@ -99,7 +144,7 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
   if (notDue.length) out.push(`Not due for this work, left out: ${notDue.map(i => `step ${i + 1} (When: ${a.steps[i].when.trim()})`).join(', ')}; ${options.follows.source === 'look' ? 'the first look put the work on' : "the plan's ratings put it on"} the ${options.follows.path} path${holds.open ? ', with an open problem' : ''}.`, '');
   if (atLevel.length < staged.length) out.push(`Level ${options.level}: steps ${ranges(atLevel.map(i => i + 1))} of ${a.steps.length}. The others belong to a deeper level.`, '');
-  out.push(...idx.flatMap(i => stepLines(a.steps[i], i, {noWhen: !!holds})), '', '# Records', '');
+  out.push(...idx.flatMap(i => stepLines(a.steps[i], i, {noWhen: !!holds || !!options.planning})), '', '# Records', '');
   if (returning) out.push(...returnedOf(a).map(x => `- \`${x.id}\` › ${x.entry}`));
   else out.push(...a.records.filter(r => (!split && !holds) || r.steps.some(l => labels.has(l)) || (holds && !r.steps.length)).map(r => recordLine(options.level || holds ? {...r, steps: r.steps.filter(l => labels.has(l))} : r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
   out.push('', 'Each draft is printed with its fields and sections under Drafts below; its fields are the judgments to make.', '', '# Routes', '',
@@ -130,7 +175,7 @@ function wholeCard(doc, actionId, kitRoot, options = {}) {
   const returning = a.routes.length === 1 && a.routes[0].kind === 'return';
   const f = a.fields, out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
     `Runs in: ${f.Context} · role: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, ''];
-  out.push('# Procedure', '', ...a.steps.flatMap((s, i) => stepLines(s, i)), '');
+  out.push('# Procedure', '', ...a.steps.flatMap((s, i) => stepLines(s, i, {noWhen: !!options.planning})), '');
 
   let shown = returning ? returnedOf(a) : a.records;
   if (options.only) shown = shown.filter(r => options.only.some(o => o.id === r.id && o.entry === r.entry));

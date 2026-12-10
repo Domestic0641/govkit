@@ -36,15 +36,15 @@ Every piece of work is rated low, middle or high on three factors, and the owner
 (plan `levels`)
 
 ### Requirement: A rating follows the facts (R2)
-The ratings are a first guess when planning begins, firm once the parts the work affects are listed, and after the owner's yes are raised by the agent and lowered only by the owner.
+The ratings for what is starting now are given at the end of Phase 1 once items are shaped, made firm once the parts the work affects are listed, and after the owner's yes are raised by the agent and lowered only by the owner.
 
-#### Scenario: The first look
-- WHEN planning begins for a request
-- THEN the work is rated from the owner's intent, as far as it can be surmised, and from what the repository, its history and its follow-ups show; the ratings are marked as a first guess, and the owner is told them in one line
+#### Scenario: Rating at the end of Phase 1
+- WHEN Phase 1 has situated the request and shaped the items
+- THEN the item or items recommended to start now are rated for risk, openness and reach, each with its own line of reason, before the owner is asked to approve what is wanted; future queued items need not be rated yet
 
 #### Scenario: The ask about what is wanted
-- WHEN the owner is asked about what is wanted before a plan exists
-- THEN the ask shows the first-look ratings in one line, marked as a first guess
+- WHEN the owner is asked to approve what is wanted before a plan exists
+- THEN the ask shows the ratings for what is starting now, each with its reason, and what follows from them after a yes
 
 #### Scenario: At the ask
 - WHEN the owner is asked to approve a plan
@@ -74,10 +74,10 @@ The ratings are a first guess when planning begins, firm once the parts the work
 - WHEN the owner says to raise or lower a rating
 - THEN it is changed at once, the owner's words are recorded with it, and nothing already approved is approved again
 
-(plan `simple-work-approved-by-its-item`)
+(plan `planning-redesign`)
 
 ### Requirement: The ratings decide which steps are done (R3)
-Which steps a piece of work goes through, who plans and checks it, how far its research goes and where the owner is asked follow from its ratings.
+Which steps a piece of work goes through, who plans and checks it, how far its research goes and where the owner is asked follow from its ratings and are enforced by code in the rendered card, templates and route checks.
 
 #### Scenario: Simple work
 - WHEN risk and openness are rated low and reach is rated low or middle
@@ -85,7 +85,7 @@ Which steps a piece of work goes through, who plans and checks it, how far its r
 
 #### Scenario: Simple work small enough to do in place
 - WHEN simple work is rated low on all three, changes only wording in a document or the value of a setting, in one or two files of the kinds the project lists as safe to edit in place, changes no requirement and no code, and one look or one command shows that it is right
-- THEN after the owner's yes the session that took the request makes the edit itself, with no planner, no tasks and no worker, checks it, merges it and reports
+- THEN after the owner's yes the session that took the request makes the edit itself, with no planner, no tasks and no worker, checks it, merges it and reports; the in-place mark is re-checked against the drafted item before the ask
 
 #### Scenario: Work in place turns out larger
 - WHEN work being done in place needs a third file, a file outside the project's list, a change to code or to a requirement, or more than one look or one command to show it right
@@ -123,11 +123,11 @@ Which steps a piece of work goes through, who plans and checks it, how far its r
 - WHEN research is planned
 - THEN the lower of the ratings for openness and risk decides it: at low, none; at middle, a short look for established practice; at high, the alternatives are compared from outside sources, or new evidence is gathered
 
-#### Scenario: A rating rises on the simple path
-- WHEN a rating rises so that the work no longer fits the simple path
-- THEN the work leaves it and takes the path its ratings now give: nothing more is built until its plan is reviewed and the owner has approved it
+#### Scenario: A rating changes the path
+- WHEN a rating change during planning switches the work to a different path
+- THEN the rating command immediately prints the re-rendered Phase 2 card for the new path and updates the required plan sections; nothing more is built until any newly required review and owner approval are done
 
-(plan `simple-work-approved-by-its-item`)
+(plan `planning-redesign`)
 
 ### Requirement: Every path leaves the same trace (R4)
 On every path the records hold the owner's words, the ratings, the parts affected, the tasks, the evidence, the check of the delivery and the cost, and nothing the ratings do not call for; work done in place has no tasks, and its record holds the change made instead.

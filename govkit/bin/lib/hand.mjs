@@ -9,8 +9,8 @@ import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS} from './plan.mjs';
-import {levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
+import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere} from './launch.mjs';
@@ -255,7 +255,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
     ? `\n\nThe plan's ratings, each with its reason. Judge whether the three are right, and whether Parts affected lists every part the work touches:\n\n${FACTORS.map(f => `- ${f[0].toUpperCase()}${f.slice(1)}: ${plan.ratings[f].rating || 'missing'}${plan.ratings[f].guess ? ' (first guess)' : ''}: ${plan.ratings[f].reason || 'no reason given'}`).join('\n')}${plan.ratings.path.line ? `\n- Path: ${plan.ratings.path.line}` : ''}` : '';
   const told = levelText(doc, plan, unit, true, holds);
   if (told) inputs.push({heading: unit === 'plan-review' ? 'Review level' : 'Steps to do', body: told + ratingsTold});
-  const items = plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) : null}));
+  const items = plan.items.map(id => ({id, raw: NAME.test(id) ? (unit === 'plan-review' ? draftedItem(repo, t.name, id) : null) ?? readRecord(repo, itemFile(id)) : null}));
   for (const it of items) for (const c of touches(readItem(it.raw))) if (!caps.includes(c)) caps.push(c);
   // By name only in a bounded re-review; the text otherwise.
   const give = (heading, body, name) => inputs.push({heading, body: again ? name : body});
@@ -985,7 +985,7 @@ export const canStartPlanner = l => !!l && operationsOf(l).workspace === true &&
 // The first message of a planner started with no brief: composed from the records (the start record of the change's place and the route's words).
 // Simple work (`simple`): the owner's yes to the item covers its plan, which is recorded with no second ask unless it leaves the item or the simple path.
 export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null, simple = false}) {
-  const look = firstLook && FACTORS.every(f => firstLook[f]?.rating) ? `The first look rated it risk ${firstLook.risk.rating}, openness ${firstLook.openness.rating}, reach ${firstLook.reach.rating}${firstLook.why ? ` (${firstLook.why})` : ''}.` : '';
+  const look = firstLook && FACTORS.every(f => firstLook[f]?.rating) ? `The Phase 1 ratings for what starts now: ${FACTORS.map(f => `${f} ${firstLook[f].rating}: ${firstLook[f].reason}`).join('; ')}.` : '';
   return [`You are the planner of the change ${t.name}, for the item${items.length === 1 ? '' : 's'} ${items.join(', ') || '(see the start record)'}.`,
     ...(owner ? [`The owner approved what is wanted: "${owner}".`] : []), ...(look ? [look] : []),
     ...(simple ? [`This is simple work: the owner's yes to the item covers its plan. Write the plan and its tasks and take the route plan written with no --owner: it records them with no second ask, and the work goes to the build.`,
@@ -1030,7 +1030,7 @@ export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = 
     `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`]};
 }
 // `hand <change> --unit planning --items <id>[,<id>]`: an item already wanted is planned as at a yes: the change's place is made (or the one made earlier
-// is used) and its planner started. The ratings are the first look in the start record of `govkit start planning <change>`.
+// is used) and its planner started. The ratings are the Phase 1 ratings in the start record of `govkit start planning <change>`.
 function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   const {repo} = ctx, l = ctx.launcher, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_WRITTEN);
   const wanted = String(items).split(',').map(s => s.trim()).filter(Boolean);
@@ -1038,8 +1038,8 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
   const stage = stageOf(repo, t);
   if (stage === 'open') throw no('plan-exists', `${CHANGE_PREFIX}${t.name} is open, so its planner was started before; to hand its planning on, give a brief instead: govkit hand ${t.name} --unit planning --brief <file>.`, 'stop');
   if (stage === 'intent') checkout(repo, t, NOTHING_WRITTEN, 'intent');
-  const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? started.firstLook : null;
-  if (!look) throw no('no-first-look', `the first look at the work's ratings was not given, and the planner's profile follows it: run govkit start planning ${t.name}, give the first look (govkit level ${t.name} risk <low|middle|high> openness <low|middle|high> reach <low|middle|high> --why "<one line>"), then hand again.`);
+  const dir = draftDir(repo, t, stage), started = readStart(dir), look = started?.action === 'planning' && started.target === t.label ? phaseOneRatingsOf(started) : null;
+  if (!look || !FACTORS.every(f => look[f]?.rating && look[f]?.reason)) throw no('no-first-look', `the Phase 1 ratings and their reasons are needed to choose the planner: run govkit start planning ${t.name}, then rate the starting items with a separate --why for each factor, and hand again.`);
   const simple = follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple';
   if (stage === 'intent') {
     const view = projectItems(repo, defaultOrHead(repo), {except: t.name});
@@ -1048,6 +1048,8 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
       if (view.states?.[id] !== 'ready') throw no('item-not-ready', `the item ${id} is not ready: ${view.states?.[id] ?? 'unknown'}.`, 'stop');
     }
   } else {
+    if (wanted.length !== (started.items ?? []).length || wanted.some(id => !(started.items ?? []).includes(id)))
+      throw no('bad-items', 'Use only the starting items recorded for this change.');
     // At the meaning stage the place was made before: a planner already there, or one that may have started, is not started twice.
     for (const d of handDirs(changeFolderOf(repo, t))) {
       const h = readJson(join(d, 'hand.json'));
@@ -1066,7 +1068,7 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
     wt = place.wt;
     out.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the owner's yes to the plan)`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
   } else wt = changeFolderOf(repo, t);
-  const p = startPlanner(ctx, {t, wt, items: stage === 'intent' ? wanted : (started.items ?? wanted), firstLook: look, brief: text, provider, model, thinking, simple});
+  const p = startPlanner(ctx, {t, wt, items: wanted, firstLook: look, brief: text, provider, model, thinking, simple});
   if (!p.ok) return {output: [...out, ...plannerNotStarted(t, wt, wanted, p)].join('\n') + '\n', id: p.id ?? null};
   return {output: [...out, ...p.lines, `This session writes nothing more for ${t.name}: its planner owns it from here, in the workspace ${t.name}.`].join('\n') + '\n', id: p.id};
 }

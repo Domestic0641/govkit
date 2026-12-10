@@ -11,7 +11,7 @@ import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
 import {parseConfig, readConfig, readDefaultConfig, IN_PLACE_DEFAULT} from '../../govkit/bin/lib/config.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, kitRoot, toMeaning} from './fixtures.mjs';
-import {ratingsOf} from '../../govkit/bin/lib/models.mjs';
+import {ratingsOf, phaseOneRatingWords, standing} from '../../govkit/bin/lib/models.mjs';
 
 // Runs fn({repo, host, env}): a scratch repository on main and a scratch host folder, `env` pointing at it. `host(text)` writes the host file.
 function scratch(fn) {
@@ -285,3 +285,16 @@ test('files safe to edit in place: read from the default branch, not from a chan
   assert.deepEqual(readDefaultConfig(wt).inPlace.patterns, ['README.md'], 'read from the change\'s worktree too');
   assert.deepEqual(readDefaultConfig(repo).inPlace.patterns, ['README.md'], 'the default branch stands');
 }));
+
+test('model and standing use the finished Phase 1 ratings, with legacy read compatibility', () => {
+  const low = {rating: 'low', reason: 'one part'}, high = {rating: 'high', reason: 'several parts'};
+  const phaseOneRatings = {risk: low, openness: high, reach: high};
+  const firstLook = {risk: low, openness: low, reach: low};
+  const calls = record => {
+    const ratings = phaseOneRatingWords(record);
+    return [pickProfile('planner', {ratings}).profile, standing(ctx(undefined), ratings).called];
+  };
+  assert.deepEqual(calls({phaseOneRatings: {risk: low}}), ['strong-planner', 'strong-planner']);
+  assert.deepEqual(calls({firstLook, phaseOneRatings}), ['strong-architect', 'strong-architect']);
+  assert.deepEqual(calls({firstLook}), ['normal-planner', 'normal-planner']);
+});

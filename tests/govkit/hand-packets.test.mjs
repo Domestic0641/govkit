@@ -299,6 +299,7 @@ test('C workspaces: start makes none; open prints the workspace line on the work
   const s = start(ctx(repo, {launcher: l}), {action: 'planning', name: 'p1'});
   assert.ok(!s.output.includes('workspace:'));
   assert.equal(calls().length, 0);
+  firstLook(ctx(repo), 'p1');
   const o = openChange(ctx(repo, {launcher: fake({'workspace create': {err: 'no daemon', code: 1}}).l}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: not made \(no daemon\)$/m);
   assert.ok(existsSync(o.worktree));
@@ -306,6 +307,7 @@ test('C workspaces: start makes none; open prints the workspace line on the work
 
 test('C withdrawn archives the plan\'s workspace on the primary and leaves the one on the change\'s folder', () => inRepo(repo => {
   begin(repo);
+  firstLook(ctx(repo), 'p1');
   const o = openChange(ctx(repo), {name: 'p1', items: 'alpha'}), wt = o.worktree;
   const list = [{workspaceId: 'wA', name: 'p1', cwd: repo}, {workspaceId: 'wB', name: 'p1', cwd: wt}, {workspaceId: 'wC', name: 'other', cwd: repo}, {workspaceId: 'wD', name: 'p1', cwd: '/elsewhere'}];
   const {l, calls} = fake({'project ls': {out: [{projectId: 'p1', path: repo}]}, 'workspace ls': {out: list}, 'workspace archive': {out: ''}, 'workspace archive wB': {err: 'busy', code: 1}});
@@ -318,6 +320,7 @@ test('C withdrawn archives the plan\'s workspace on the primary and leaves the o
 
 test('C open with a launcher names the plan workspace on the worktree; status lists capabilities, wanted items, open plans and workers', () => inRepo(repo => {
   begin(repo);
+  firstLook(ctx(repo), 'p1');
   const {l, calls} = fake(), o = openChange(ctx(repo, {launcher: l}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: p1 \(w1\)$/m);
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(o.worktree) && c.includes('p1')));
@@ -475,6 +478,7 @@ test('research handed at the intent stage is taken in the primary checkout; once
   // A second question handed at the intent stage; the change is opened before the worker returns.
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q2'));
   const r2 = hand(ctx(repo, {launcher: l}), {...P, unit: 'research'});
+  firstLook(ctx(repo), 'p1');
   const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
   writeResult(repo, r2.id, {summary: 'AFTER-OPEN', outcome: 'answered'});
   const w = handWait(ctx(repo, {launcher: l}), {id: r2.id});
@@ -570,7 +574,7 @@ test('profile: a plan\'s ratings pick the reviewer\'s profile at the hand-over (
 
 test('profile: planning is handed on to one session on the planner\'s profile, in the change\'s workspace, titled for planning, with the brief as its first message; it is recorded and not waited for', () => inRepo(repo => {
   const wt = planned(repo, undefined, false, ratedHplan('low', 'high')), {l, calls} = fake(), brief = join(wt, '.govkit', 'brief.md');
-  writeFileSync(brief, 'BRIEF-MARK: the owner wants search; the first look is risk low, openness high, reach low.\n');
+  writeFileSync(brief, 'BRIEF-MARK: the owner wants search; the Phase 1 ratings are risk low, openness high, reach low.\n');
   start(ctx(wt), {action: 'planning', ...P});
   refused('no-brief', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'planning'}), /--brief/);
   refused('no-brief', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief: join(wt, 'nope.md')}), /cannot be read/);
@@ -578,7 +582,7 @@ test('profile: planning is handed on to one session on the planner\'s profile, i
   assert.match(r.id, /^planning-\d{14}$/);
   const run = calls().find(c => c[0] === 'run');
   assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'planning · p1']);
-  assert.equal(run.at(-1), 'BRIEF-MARK: the owner wants search; the first look is risk low, openness high, reach low.\n', 'the brief is the first message');
+  assert.equal(run.at(-1), 'BRIEF-MARK: the owner wants search; the Phase 1 ratings are risk low, openness high, reach low.\n', 'the brief is the first message');
   assert.ok(run.includes('--workspace') && calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt)), 'the change\'s workspace');
   assert.ok(run.includes('claude-bridge/claude-opus-5-5') && run[run.indexOf('--thinking') + 1] === 'medium', 'openness high, reach low: the strong planner');
   const h = handJson(wt, r.id);
@@ -626,7 +630,7 @@ test('planner: at the yes, work beyond simple gets one independent planner in th
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')), 'the change\'s workspace, on its folder');
   assert.ok(calls().some(c => c[0] === 'agent' && c[1] === 'detach' && c[2] === 'a1'), 'not a child of the caller: detached');
   assert.match(run.at(-1), /planner of the change p1, for the item alpha/); assert.match(run.at(-1), /"yes, plan it now"/);
-  assert.match(run.at(-1), /risk middle, openness low, reach low/); assert.match(run.at(-1), /govkit start planning p1/);
+  assert.match(run.at(-1), /risk middle: risk assessed for this fixture; openness low: openness assessed for this fixture; reach low: reach assessed for this fixture/); assert.match(run.at(-1), /govkit start planning p1/);
   assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'update' && c[2] === 'me'), 'the caller is not renamed planning');
   const [id] = handsIn(wt), h = handJson(wt, id);
   assert.deepEqual([h.unit, h.state, h.ref, h.handedBy, h.workspace, h.profile], ['planning', 'handed-on', 'a1', 'me', 'w1', 'normal-planner']);

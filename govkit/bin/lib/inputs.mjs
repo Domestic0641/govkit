@@ -11,7 +11,7 @@ import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, follows, isDue, firstLookLine, researchLine, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
+import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 import {keepsSizeList, isKitText, isKitTextFolder} from './text-size.mjs';
 
@@ -320,11 +320,11 @@ export function rulesBlock(repo, ref, config, action) {
 }
 // The item files of a plan: as they are on the records branch, or, when the item was drafted and changed since the draft was made
 // (an item not yet approved, or one revised), the draft in the drafts folder, as the route's check reads it.
-function draftedItem(repo, name, id) {
+export function draftedItem(repo, name, id) {
   const file = `item.${id}.md`, dir = join(repo, draftsDir(name));
   try {
     const text = readFileSync(join(dir, file), 'utf8'), made = JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')).drafts?.[file]?.sha1;
-    return createHash('sha1').update(text).digest('hex') === made ? null : text;
+    return typeof made !== 'string' || createHash('sha1').update(text).digest('hex') === made ? null : text;
   } catch { return null; }
 }
 function itemsOfPlanBlock(repo, name, ids, L) {
@@ -412,8 +412,6 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
   if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
   const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
   if (action === 'planning') {
-    // The first look, once given: the line to tell the owner, and how far research goes.
-    if (o.firstLook) L.push('## First look', '', `Tell the owner, in one line: ${firstLookLine(o.firstLook)}`, researchLine(o.firstLook), '');
     capabilitiesBlock(repo, ref, L);
     const view = projectItems(repo, ref, {except: t.name}), lines = itemLines(view);
     L.push('## Wanted items', '', ...(lines.length ? lines : ['none']), '');

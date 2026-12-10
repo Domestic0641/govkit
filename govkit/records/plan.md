@@ -11,9 +11,8 @@ it; earlier versions are in the history.
 > item is the default; several only when the owner says so or they cannot be
 > delivered apart.
 > Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each
-> `low`, `middle` or `high`, with one line of reason. `(first guess)` stays
-> after a rating until it is made firm, which is due before the plan is
-> recorded or put to the owner. They decide the way the work goes, the plan
+> `low`, `middle` or `high`, with one line of reason. Phase 1 ratings stay `(first guess)`
+> until made firm from the parts affected, before recording or asking. They decide the way the work goes, the plan
 > review, how far research goes and who checks the result. Due for simple
 > work and for work beyond it. The owner sees them and may change one with a word (`govkit level`).
 > Risk: can it be undone, would a mistake show at once, how much do the
