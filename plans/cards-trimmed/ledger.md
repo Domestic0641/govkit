@@ -223,14 +223,178 @@ Rated independently by `govkit/rules/ratings.md`:
 - parsePlan reads only the first bullet of Research relied on, omitting all other cited research entries from review packets · why: plan reviewers only receive the first cited report when a plan lists multiple research entries as bullets · seen: govkit/bin/lib/plan.mjs:677 and plan-review packet for cards-trimmed (cited #103-#106, packet received only #103) · for: review
 
 ## Findings
-- [open] Kit text proof leaves planning.md at 14,920 B, execute.md at 2,681 B, completion.md at 2,891 B, and worker.md at 2,061 B (29.2 KB combined), contradicting the Meaning's ~22-24 KB target, the item's under-half-size outcome, Task 7's <12500 B proof, and kit-text R3 (every removed sentence must appear in the proof table) · evidence: proofSizes on plans/cards-trimmed/plan.md against main (70d902fc3), What changes where, Task 7.1 & Proof, capabilities/kit-text.md R3 · touches: meaning
-- [open] Two coarse removal spans in Kit text proof for govkit/cards/planning.md delete required workflow instructions with no command or template replacement: Row 12 (L239-249) deletes approve-meaning's `govkit hold` and `On no` instructions (not printed by action.mjs:1295,1343), and Row 9 (L179-186) deletes compare-with-item's three semantic simple-work checks (absent from records/plan.md) · evidence: plans/cards-trimmed/plan.md Kit text proof rows 9 and 12, govkit/cards/planning.md:179-186,239-249, govkit/bin/lib/action.mjs:1295,1343, govkit/records/plan.md, research #135 · touches: meaning
-- [open] govkit/rules/workers.md is unreachable on execute short starts and route-launched reviewers until a timed check fires, because action.mjs:614-620 omits # Rules on short start and Task 3 adds `govkit rule workers` only to checkOne, not to asynchronous hand-over output in hand.mjs:500 · evidence: govkit/bin/lib/action.mjs:614-620, govkit/bin/lib/hand.mjs:500, plans/cards-trimmed/plan.md Task 3, research #136 · touches: tasks
-- [open] Task 4.1 groups all remaining worker tasks by profile without preserving task order, which on interleaved-profile plans (including cards-trimmed itself: tasks 1-5 cheap-executor, 6-7 strong-architect, 8-9 cheap-executor) would suggest handing later dependent tasks ahead of earlier ones instead of taking only the leading contiguous run of the first profile · evidence: govkit/bin/lib/action.mjs:401-405, plans/cards-trimmed/plan.md Task 4.1 and Tasks 1-10 · touches: tasks
-- [open] Task 1 adds Paseo agent-ID and host-without-tool guidance only to models.mjs:standingText (weaker-profile stop) and misses the stronger-profile "Cheaper planner" model-change prompt in action.mjs:1266, which still says only "where its host has a tool for it" once planning.md profile Notes are removed · evidence: govkit/bin/lib/action.mjs:1266, govkit/cards/planning.md:435-437, plans/cards-trimmed/plan.md Task 1 · touches: tasks
-- [open] Task 10 and ### Tests do not meet govkit/standards/live-check.md (#1, #6) and govkit/standards/testing.md (Cleanup, expensive-group schedule/retirement): Task 10 lacks concrete pre-run pass criteria per behaviour, instructs live agents to run `node govkit/bin/govkit.mjs` instead of installing the changed kit into disposable checkouts so agents run `bin/govkit` realistically, states an inconsistent run cap (12 counted / up to 24 total runs vs "within the 12-run cap"), and omits cleanup of Paseo sessions, workspaces, and temp folders · evidence: plans/cards-trimmed/plan.md ### Tests and Task 10, govkit/standards/live-check.md:8-21, govkit/standards/testing.md, govkit/audit/four-ways-trial.md:56-68 · touches: tasks
+- [corrected] Kit text proof leaves planning.md at 14,920 B, execute.md at 2,681 B, completion.md at 2,891 B, and worker.md at 2,061 B (29.2 KB combined), contradicting the Meaning's ~22-24 KB target, the item's under-half-size outcome, Task 7's <12500 B proof, and kit-text R3 (every removed sentence must appear in the proof table) · evidence: proofSizes on plans/cards-trimmed/plan.md against main (70d902fc3), What changes where, Task 7.1 & Proof, capabilities/kit-text.md R3 · touches: meaning · why: Added all remaining card removal rows to Kit text proof so every removed sentence is listed and projected sizes meet the ~22-24 KB and under-half-size targets
+- [corrected] Two coarse removal spans in Kit text proof for govkit/cards/planning.md delete required workflow instructions with no command or template replacement: Row 12 (L239-249) deletes approve-meaning's `govkit hold` and `On no` instructions (not printed by action.mjs:1295,1343), and Row 9 (L179-186) deletes compare-with-item's three semantic simple-work checks (absent from records/plan.md) · evidence: plans/cards-trimmed/plan.md Kit text proof rows 9 and 12, govkit/cards/planning.md:179-186,239-249, govkit/bin/lib/action.mjs:1295,1343, govkit/records/plan.md, research #135 · touches: meaning · why: Narrowed planning.md Kit text proof rows to preserve compare-with-item check questions, approve-meaning hold/withdraw instructions, and hand-on brief contents
+- [corrected] govkit/rules/workers.md is unreachable on execute short starts and route-launched reviewers until a timed check fires, because action.mjs:614-620 omits # Rules on short start and Task 3 adds `govkit rule workers` only to checkOne, not to asynchronous hand-over output in hand.mjs:500 · evidence: govkit/bin/lib/action.mjs:614-620, govkit/bin/lib/hand.mjs:500, plans/cards-trimmed/plan.md Task 3, research #136 · touches: tasks · why: Updated Task 3 to include (see govkit rule workers) in hand.mjs async hand-over output as well as checkOne
+- [corrected] Task 4.1 groups all remaining worker tasks by profile without preserving task order, which on interleaved-profile plans (including cards-trimmed itself: tasks 1-5 cheap-executor, 6-7 strong-architect, 8-9 cheap-executor) would suggest handing later dependent tasks ahead of earlier ones instead of taking only the leading contiguous run of the first profile · evidence: govkit/bin/lib/action.mjs:401-405, plans/cards-trimmed/plan.md Task 4.1 and Tasks 1-10 · touches: tasks · why: Updated Task 4 to take only the leading contiguous profile group in handedWork with fast in-process tests in command-reminders.test.mjs
+- [corrected] Task 1 adds Paseo agent-ID and host-without-tool guidance only to models.mjs:standingText (weaker-profile stop) and misses the stronger-profile "Cheaper planner" model-change prompt in action.mjs:1266, which still says only "where its host has a tool for it" once planning.md profile Notes are removed · evidence: govkit/bin/lib/action.mjs:1266, govkit/cards/planning.md:435-437, plans/cards-trimmed/plan.md Task 1 · touches: tasks · why: Updated Task 1 to add Paseo agent-ID and host-without-tool guidance to action.mjs:1266 stronger-profile prompt as well as models.mjs:standingText
+- [corrected] Task 10 and ### Tests do not meet govkit/standards/live-check.md (#1, #6) and govkit/standards/testing.md (Cleanup, expensive-group schedule/retirement): Task 10 lacks concrete pre-run pass criteria per behaviour, instructs live agents to run `node govkit/bin/govkit.mjs` instead of installing the changed kit into disposable checkouts so agents run `bin/govkit` realistically, states an inconsistent run cap (12 counted / up to 24 total runs vs "within the 12-run cap"), and omits cleanup of Paseo sessions, workspaces, and temp folders · evidence: plans/cards-trimmed/plan.md ### Tests and Task 10, govkit/standards/live-check.md:8-21, govkit/standards/testing.md, govkit/audit/four-ways-trial.md:56-68 · touches: tasks · why: Updated Tests and Task 10 with per-behaviour pre-run pass criteria, installed-kit disposable checkouts, consistent 12-counted/24-total run budget, retirement policy, and full Paseo/temp cleanup
 - [note] tests/govkit/hand-packets.test.mjs (68.4 s) and tests/govkit/complete-merge.test.mjs (104.6 s) are already above govkit.yaml's 60 s file_limit; under tests/TESTING.md ("Limits list"), touching them flags them at delivery review, so Tasks 4 and 5 should keep new assertions pure and in-process (or in a fast unit test file) rather than growing slow integration suites · evidence: govkit.yaml:8, tests/TESTING.md:53-59, plans/planning-redesign/test-times.json:28-31,72-75
 - [note] govkit/docs/action-command.md has no "A worker that is out" Notes pointer (making Task 8.4 a no-op), while govkit/needs.md:90 and govkit/trace.md:61,151 reference removed planning.md/completion.md Notes blocks not checked by Task 8's grep proof · evidence: git grep across govkit/docs/, govkit/needs.md:90, govkit/trace.md:61,151, plans/cards-trimmed/plan.md Task 8
 - [note] Task 5 should place the non-closure reminder on the `kept:` line of endLines and the report-relay reminder inside `## Report` so `Run later commands from the main folder:` remains the final line and tests/govkit/hand-end.test.mjs:138 stays green · evidence: govkit/bin/lib/complete.mjs:451,489-513, tests/govkit/hand-end.test.mjs:138
 - [note] Parts affected attributes weaker-profile Paseo agent-ID output to govkit/bin/lib/level.mjs (which delegates to models.mjs:standingText), and Kit text proof Row 17 removes planning.md:446-456 (hand-on brief contents and "record that yes by its route first, then hand on") where hand.mjs:513 only prints a one-line refusal hint · evidence: govkit/bin/lib/level.mjs:88, govkit/bin/lib/hand.mjs:513, govkit/cards/planning.md:446-456
 - [note] Alternative not listed in Simpler alternatives considered: chaining the live checks into two realistic multi-action lifecycles instead of four isolated disposable setups could cut setup overhead and test cross-action hand-offs under the same $12 cap (left as a note since the owner approved four targeted checks in Decision 4) · evidence: plans/cards-trimmed/plan.md Decision 4 & Task 10, govkit/audit/four-ways-trial.md:54-85
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: cards-trimmed
+action: planning
+route: plan written
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: yes
+base: db9a2e372
+summary: Trim all six action cards (`planning`, `plan-review`, `execute`, `delivery-review`, `completion`, `worker`) to keep only the judgment, schema, and workflow tran
+approved: revised meaning
+re-check: in context: findings 2.1 and 2.2 (complete Kit text proof rows and narrow two planning.md removal spans)
+checked: 2026-12-10T23:03:21.521Z
+recorded: 2026-12-10T23:09:03.651Z
+
+## Approved
+The Meaning part of plans/cards-trimmed/plan.md as checked (fingerprint f61e1a7a77b3).
+## Shown to the owner
+### How it will be built
+
+- Trim all six action cards (`planning`, `plan-review`, `execute`, `delivery-review`, `completion`, `worker`) to keep only the judgment, schema, and workflow transitions each action needs, cutting their combined size by more than half (from ~53.9 KB on `main` to ~25.3 KB, with the five larger cards each under half their size and `worker.md` at ~1.36 KB of schema and three safety rules).
+- Add the five small missing reminders to command output first (Paseo agent ID / host fallback for weaker and stronger model-change prompts, `level in-place` backtick/manual-look reminder, `govkit rule workers` on async hand-overs plus `hand again`/`hand stop` in timed checks before 1 hour, leading contiguous profile-grouped `execute` short-start hint, and `completion` finish relay/non-closure reminder), then remove their card prose.
+- Replace the four identical copies of the "worker that is out" block with one new shared rule (`workers`, ~0.8–1.1 KB) referenced by the four actions that hand off workers, and move the one-sentence incomplete-research caveat from the planning card into the shared `research` rule (+~131 B).
+- Keep only the 22 no-evidence sentences that cannot live in a command, record template, or shared rule (10 required review step headers, 8 completion/worker safety rules, 4 unique planning path commands) — trimming repeated rationale from `merge-on-yes` — and cut the 2 redundant ones.
+- Verify the trimmed cards with schema, size-limit, card/render, and fast in-process command tests plus four targeted live checks (`planning`, `execute` + `workers` rule, `plan-review`/`delivery-review`, and `completion`; 1 setup run + 3 counted runs each, 12 counted runs / up to 24 total runs with setup fixes, $12 cost cap), and lower `govkit/text-limits.txt` to the new measured sizes.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| `planning.md` | Procedure & Notes (26,577 B → ~12.6 KB) | Cut command restatements, duplicate rule prose, and the worker-out and profile Notes blocks; keep all Phase/When fields, `compare-with-item` checks, `approve-meaning` hold/withdraw instructions, hand-on brief contents, and unique path invocations; add `Ref: rules \`workers\`` |
+| `plan-review.md` | `read-plan`, `level-right`, Notes (7,160 B → ~3.2 KB) | Cut command restatements, legacy `Review:` line notes, unused independent-review note, and pasted worker-out block; add `Ref: rules \`workers\`` |
+| `execute.md` | `read-tasks`, `hand-tasks`, `assess-returns`, Notes (6,058 B → ~2.3 KB) | Cut command restatements, false parallel-task split line, duplicate proof-return/route prose, and pasted worker-out block; keep sequential batching and retry cap; add `Ref: rules \`workers\`` |
+| `delivery-review.md` | `read-delivery`, `stays-within-plan`, Notes (6,862 B → ~3.4 KB) | Cut command restatements and pasted worker-out block; preserve unconditional `tests-and-documents`; add `Ref: rules \`workers\`` |
+| `completion.md` | `read-evidence`, `accept`, `record-answer`, `merge-on-yes`, `apply-delivered`, Notes (4,963 B → ~2.5 KB) | Cut input inventory, command mechanics in Notes, and repeated rationale/relay prose; keep scenario-evidence blocked criterion, acceptance summary parts, simple-work `merge-on-yes` command, and no-hand-apply/no-reopen rules |
+| `worker.md` | `read-packet`, `do-unit`, Notes (2,319 B → ~1.4 KB) | Cut prose duplicated by packets, rules, and templates (including duplicate `Actions:` line); keep fresh-context, proof-running, and formatter-scope rules |
+| `new: govkit/rules/workers.md` | New shared rule (0 B → ~0.8–1.1 KB) | Single home (`Applies: pasted`) for worker-out turn ending, permission-pause caveat, stuck-vs-moving judgment, and open-owner-question handling |
+| `govkit/rules/research.md` | Use of research in decisions (3,066 B → ~3,197 B) | Receive the one-sentence incomplete-research caveat moved from `planning.md` Notes |
+| Five command modules | `models.mjs`, `level.mjs`, `hand.mjs`, `action.mjs`, `complete.mjs` | Add the five small missing reminders to command output so card prose can be removed cleanly |
+| `govkit/text-limits.txt` | Card, stage, and rule entries | Lower all six card files and shrunken rendered stages with `--lower`; add `file rules/workers.md` and raise `file rules/research.md` |
+
+### Simpler alternatives considered
+
+- **Only deduplicate the "worker that is out" block:** leaves ~30 KB of duplicate and command-restating prose across all six cards, failing the item's outcome of cutting each card to under half its size.
+- **Leave the five missing command reminders in prose:** violates `kit-text` R1 ("a command does or checks it before a sentence states it") and leaves avoidable text in the cards and `workers` rule.
+
+### Risks and assumptions
+
+- Assumes: `govkit/install-manifest.txt` already includes `rules`, so `govkit/rules/workers.md` is released with no installer change (checked: research report 2 read `install.mjs` and `install-manifest.txt`).
+- Assumes: `framework.mjs`, `render.mjs`, and `check-cards.mjs` discover and serve a new rule in `govkit/rules/` automatically when referenced by step `Ref: rules` (checked: research report 2 read `framework.mjs`, `render.mjs`, and `govkit.mjs`).
+- Assumes: No code parses the prose inside the four "worker that is out" Notes blocks (checked: research report 3 scanned `govkit/bin/` and `tests/govkit/`).
+- Risk: Trimming a card could drop a step label, `Phase`/`When` field, or `Ask:` heading that `render.mjs`, `action.mjs`, or `check-cards.mjs` depends on → All schema metadata is preserved verbatim, `check-cards.mjs` and the card/render/packet tests run on the trimmed cards, and the four targeted live checks verify real agent execution.
+- Risk: Adding the five command reminders could break existing exact-output assertions in tests → Place `endLines` non-closure text on the `kept:` line (leaving `Run later commands from the main folder:` last), keep new command tests pure and in-process, and run the targeted test files for those five modules.
+- Risk: Adding `Ref: rules \`workers\`` to a step could increase a rendered compact/whole variant even as raw files shrink → Measure every raw file and rendered stage with `node govkit/bin/text-limits.mjs` after edits and lower all shrunken entries in the same change.
+
+### The ratings
+
+- Risk: middle: Trims all six action cards, adds five small missing reminders to command output, and moves shared guidance into rules; cutting needed guidance could cause agents to drift, though changes are reversible and verified by schema checks, tests, and four targeted live checks.
+- Openness: middle: Audit reports 105 and 106 give verdicts, and the owner settled the four design choices (updating the five missing command messages, adding rules/workers.md and moving the research caveat, keeping only proven no-evidence sentences, and running four targeted live checks).
+- Reach: high: Touches all six action cards, two shared rules (new workers.md and research.md), five command modules for missing reminders, text-limits.txt, documentation pointers, and card/render/command/limit tests across the kit.
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### What this does to the size of kit text
+
+- All kit text: 28229 words now, 23233 words planned (−4996 words, −17.7%)
+- govkit/cards/planning.md: 4530 words now, 2041 words planned (−2489 words, −54.9%)
+- govkit/cards/plan-review.md: 1193 words now, 470 words planned (−723 words, −60.6%)
+- govkit/cards/execute.md: 1060 words now, 356 words planned (−704 words, −66.4%)
+- govkit/cards/delivery-review.md: 1129 words now, 493 words planned (−636 words, −56.3%)
+- govkit/cards/completion.md: 814 words now, 376 words planned (−438 words, −53.8%)
+- govkit/cards/worker.md: 390 words now, 212 words planned (−178 words, −45.6%)
+- govkit/rules/workers.md: 0 words now, 146 words planned (+146 words, new)
+- govkit/rules/research.md: 520 words now, 546 words planned (+26 words, +5.0%)
+
+Removed to pay for it:
+- govkit/cards/planning.md: "the owner's request in their words when there is one … the research entries the summaries show to be relevant." (144 words)
+- govkit/cards/planning.md: "A clear request goes straight on. With no request, the work is for items that exist." (16 words)
+- govkit/cards/planning.md: "Before the report, this session reads only what the request and the records name … and what holds while a question to the owner is open." (138 words)
+- govkit/cards/planning.md: "For simple work and for work done in place this is the one ask the work gets." (17 words)
+- govkit/cards/planning.md: ""What comes next" holds the recommendation … and each known action needing a yes." (60 words)
+- govkit/cards/planning.md: "On "approve and plan now" the route starts the change's planner … It makes the change's branch and folder and starts no planner." (119 words)
+- govkit/cards/planning.md: "A yes recorded either of those ways keeps the mark: do what the command prints, which is the edit and its closing route, and do not ask again." (28 words)
+- govkit/cards/planning.md: "Also at this stop: the inputs list "Offered follow-ups to put to the owner" … When there are none, say nothing." (87 words)
+- govkit/cards/planning.md: "The planner writes in the change's folder, where nothing is committed until the plan is recorded." (16 words)
+- govkit/cards/planning.md: "Each call says which profile the work calls for … the ask on the plan opens with those decisions." (120 words)
+- govkit/cards/planning.md: "When all three hold, no ask is due: go on. … nothing is built before the yes that path calls for." (60 words)
+- govkit/cards/planning.md: "Each step names a file inside a listed part, and none goes outside the item. … a test or a document the work needs is a step of a task." (49 words)
+- govkit/cards/planning.md: "The check cannot tell whether the plan stays inside the item … show it and do what the check says." (147 words)
+- govkit/cards/planning.md: "It exits 0, prints the text to put to the owner, and stores the fingerprint of what they will be shown. It runs before the tasks are written, and says so." (31 words)
+- govkit/cards/planning.md: "It makes the branch and worktree and moves the plan draft and the drafts there … and first brings the branch up to the default branch." (42 words)
+- govkit/cards/planning.md: "the drafts are deleted and nothing else exists but what the route leaves a planner to answer from (Notes)." (19 words)
+- govkit/cards/planning.md: "Put each approved action (the plan's section "Actions that need a yes") on the "Actions:" line of the task that takes it." (22 words)
+- govkit/cards/planning.md: "The plan has no design choice, so no ask comes before its review." (13 words)
+- govkit/cards/planning.md: "Put each action the plan names under "Actions that need a yes" on the "Actions:" line of the task that takes it; the owner approves them with the plan." (29 words)
+- govkit/cards/planning.md: "it records the plan and its tasks on the change's branch with no approval and starts the fresh reviewer. Tell the owner in one line that the plan is being reviewed and that they are asked next, on the reviewed plan. Nothing is built before that yes." (47 words)
+- govkit/cards/planning.md: "This is the one ask on a plan with no design choice … has a fresh reviewer read the plan again." (75 words)
+- govkit/cards/planning.md: "It holds the plan as it now stands, what the review found and what was done about each point, and ends with the choice." (24 words)
+- govkit/cards/planning.md: "it records the plan's approval, and the build is next. On approve and hold, take the route the same way, then run govkit hold <plan name> --owner "<their words>" before anything is built. On revise, correct the plan as for a finding and check again." (45 words)
+- govkit/cards/planning.md: "the branch is removed, with the plan and its review. When openness was raised to middle or high before this ask … and take plan written with their words." (96 words)
+- govkit/cards/planning.md: ""revise" returns to the step that developed the text; it is not a route. … and its review is a first review, by a fresh worker." (191 words)
+- govkit/cards/planning.md: "A worker that is out: after a hand-over, made by your command or by a route … and names the command that waits for the worker: run it." (430 words)
+- govkit/cards/planning.md: "The session's profile: govkit level names the profile the work calls for … ask the owner the same three choices." (410 words)
+- govkit/cards/planning.md: "After the command, write nothing more for that work: the new session owns the change (rule 6)." (17 words)
+- govkit/cards/plan-review.md: "The reviewer is told whether the owner has approved the plan yet … and judge each by the same criteria." (74 words)
+- govkit/cards/plan-review.md: "For a plan with a Review line, confirm its level." (10 words)
+- govkit/cards/plan-review.md: "Run govkit record new <plan> plan-review. … and the entry is written to the capability ledger." (213 words)
+- govkit/cards/plan-review.md: "A worker that is out: after a hand-over, made by your command or by a route … and names the command that waits for the worker: run it." (430 words)
+- govkit/cards/execute.md: "The build starts only after the owner's yes that the work's way calls for … until planning has put the reviewed plan to the owner and recorded their yes." (71 words)
+- govkit/cards/execute.md: "the command starts the worker on that profile's model, and refuses tasks of different profiles in one hand, naming which go together." (22 words)
+- govkit/cards/execute.md: "It does not wait for the worker: tell the owner the worker's name and the expected time it printed … and what holds while a question to the owner is open." (80 words)
+- govkit/cards/execute.md: "Split them further only for tasks that can run at the same time, or for a gain in time, cost or quality; the evidence states it." (26 words)
+- govkit/cards/execute.md: "A worker never changes a planned test or proof itself: it returns it. The planning session decides the correction." (19 words)
+- govkit/cards/execute.md: "the evidence records what the worker ran, as its account;" (10 words)
+- govkit/cards/execute.md: "After the last task has returned and is assessed, the next step is the delivery review: take delivered." (18 words)
+- govkit/cards/execute.md: "The planner may run this action here or hand it whole to an executor in a fresh context, which returns the evidence entries and findings and none of its working detail." (31 words)
+- govkit/cards/execute.md: "A worker that is out: after a hand-over, made by your command or by a route … and names the command that waits for the worker: run it." (430 words)
+- govkit/cards/delivery-review.md: "Starting this action runs the proofs and the project's check (up to their limits) unless the code is unchanged since they ran." (22 words)
+- govkit/cards/delivery-review.md: "The command runs the mechanical check when this action starts … Notes alone allow passed." (189 words)
+- govkit/cards/delivery-review.md: "A worker that is out: after a hand-over, made by your command or by a route … and names the command that waits for the worker: run it." (430 words)
+- govkit/cards/completion.md: "the wanted items' requirements and scenarios, the plan's "How each scenario is shown" rows, the evidence, both reviews, the follow-ups this change raised, and whether each Delivered line the plan changes or removes still reads as the plan quotes it." (40 words)
+- govkit/cards/completion.md: "Ask once; one yes accepts, merges and keeps them all." (10 words)
+- govkit/cards/completion.md: "Finish the Scenarios lines the command wrote." (7 words)
+- govkit/cards/completion.md: "the work is merged on the owner's yes to what is wanted, the one ask simple work gets, and the owner is not asked again. Show the owner the report the command prints, and run every later command from the main folder its last line names. When the command refuses because a finding is open, ask the owner." (58 words)
+- govkit/cards/completion.md: "Run every later command from the main folder the route's last line names, and close nothing yourself: this session stays for the owner." (23 words)
+- govkit/cards/completion.md: "Every check runs before the owner is asked … the owner's reasons are written as findings." (313 words)
+- govkit/cards/worker.md: "A task handed after a delivery review with findings is given the lines to fix in its packet, and corrects only what they name for the task. A plan-review packet lists the steps to do; do those." (37 words)
+- govkit/cards/worker.md: "Correct only what is inside the unit. Draft anything else as a finding line or a follow-up line inside that entry." (21 words)
+- govkit/cards/worker.md: "A task: the actions on its "Actions:" line are approved work, and a task without the line has none. Before any other action on the always-yes list (rule always, rule 1) stop and return it as an open finding; never take it. Write each action taken in the evidence's section "Actions that needed a yes"." (55 words)
+- govkit/cards/worker.md: "A proof that fails for a reason outside your change is not yours to fix: return the unit and say why. A review: run no test. Judge a proof's size by reading it; the mechanical check is the proof of record." (41 words)
+- govkit/cards/worker.md: "A worker commits nothing and returns no working detail." (9 words)
+- govkit/cards/worker.md: "A unit it cannot complete is returned with what was tried and what is needed." (15 words)
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+Findings 2.1 and 2.2 from plan review: added the remaining card removal rows to `Kit text proof` so projected sizes match the ~22–24 KB and under-half-size targets, and narrowed two coarse `planning.md` removal spans to preserve `compare-with-item` check questions, `approve-meaning` hold/withdraw instructions, and hand-on brief contents. Also aligned `Parts affected` and `What changes where` with tasks 1–10.
+
+## Follow-ups read
+- govkit-bin-text-limits-mjs-exits-0-even-20261210 · govkit/bin/text-limits.mjs exits 0 even when kit-text entries are over, under, missing, or stale (open when the Meaning was checked)
+- the-plan-check-could-list-every-size-lim-20261209 · The plan check could list every size-limit line a planned edit of kit text will raise, the printed-card lines included, since a plan's proof counts the files and misses the cards as printed (open when the Meaning was checked)
+- the-kit-text-requirements-reach-the-plan-20261209 · The kit-text requirements reach the planner only once the plan names kit text, after the proof rows are first written (open when the Meaning was checked)
+- the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
+- govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
+- count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
