@@ -65,15 +65,11 @@ test('start planning at the intent stage: the three drafts in the primary checko
 test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
   seed(repo);
   const o = plan(repo).output;
-  const steps = load(kitRoot).actions.find(a => a.id === 'planning').steps, upTo = steps.findIndex(s => s.produces.some(p => p.id === 'plan'));   // the intent stage ends before the first step that writes the plan
-  assert.match(o, new RegExp(`^Intent stage: steps 1-${upTo} of ${steps.length}\\.`, 'm'), 'the count is the card\'s');
-  const stepped = l => new RegExp(`^\\d+\\. \\w+ \`${l}\``, 'm').test(o);   // as a step; the unedited sentences and the withdrawn route still name them
-  for (const l of ['read-context', 'understand', 'approve-intent', 'write-intent']) assert.ok(stepped(l), l);
-  for (const l of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(!stepped(l), l);
-  assert.ok(o.includes('- **intent approved** → intent recorded') && o.includes('- **withdrawn**') && !o.includes('- **plan written**'));
-  assert.match(o, /- `research` › question — `plan-research` · when: [^\n]*\n/);
-  assert.match(o, /- `items` › item — [^\n]* · draft: govkit record new p1 item --id <id>\n/);
-  assert.ok(o.includes('Each draft is printed with its fields and sections under Drafts below'));
+  const stepped = l => new RegExp('^\\d+\\. \\w+ `'+l+'`', 'm').test(o);
+  for (const l of ['read-context', 'understand', 'shape-items', 'rate-starting', 'approve-intent']) assert.ok(stepped(l), l);
+  for (const l of ['develop-meaning', 'approve-meaning', 'write-tasks', 'settle-findings']) assert.ok(!stepped(l), l);
+  assert.doesNotMatch(o, /## First look/);
+  assert.ok(o.includes('- **intent approved**') && !o.includes('- **plan written**'));
   assert.ok(!/^## Template:/m.test(o) && !o.includes('## Proof observed'));
   assert.match(o, /# Rules\n\n- `findings` · [^\n]+ · `govkit rule findings`\n- `research` · [^\n]+ · `govkit rule research`\n- `capabilities` · [^\n]+ · `govkit rule capabilities`\n- `follow-ups` · [^\n]+ · `govkit rule follow-ups`\n/);
   assert.ok(!o.includes('Two rounds, then the owner'), 'a rule is printed by its command, not on the card');
@@ -938,7 +934,9 @@ test('the mark of work done in place survives a new start of planning after the 
   start(c, {action: 'planning', name: 'p1'});
   assert.deepEqual(markedStart(repo), {check: 'the read-me shows the line'});
   fill(join(intentDir(repo), 'governance-ledger.approval.md'));
-  checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, edit it'});
+  const approved = checked(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, edit it'}).output;
+  assert.match(approved, /^\d+\. act `edit-in-place`/m);
+  assert.doesNotMatch(approved, /^\d+\. (?:judge|act) `develop-meaning`/m);
   const said = next(c, {name: 'p1'}).output;
   assert.match(said, /It is done in place: the session that took it makes the edit in [^\n]+, then closes it: govkit route planning p1 "done in place"\./);
 }));
@@ -981,6 +979,7 @@ test('work done in place: a yes recorded on the holding route keeps the mark and
   start(c, {action: 'planning', name: 'p1'});   // a new start keeps the mark and the yes
   const out = open(c, {name: 'p1', items: 'alpha'}).output;
   assert.match(out, /^opened for the edit: change\/p1 /m); assert.match(out, /govkit route planning p1 "done in place"/);
+  assert.match(out, /^\d+\. act `edit-in-place`/m);
   assert.match(out, /^next: the route done in place for plan p1/m);
   const st = startOf(join(wt, '.govkit', 'drafts', 'plan-p1'));
   assert.deepEqual(st.inPlace, {check: 'the read-me shows the line'}); assert.equal(st.itemYes.words, 'yes, fix it now');

@@ -433,7 +433,7 @@ function planningViewOf(repo, t, stage, started, text) {
   const hasOpenFindings = [...findingsOf(readLedger(repo, t.name)), ...draftFindings(draftDir(repo, t, stage))].some(f => f.status === 'open');
   const reviewPassed = stage === 'open' && Boolean(reviewedPlan(repo, t));
   const approved = stage === 'open' && (Boolean(started?.approved) || hasApproval(repo, t));
-  const correctionDue = stage === 'open' && (hasOpenFindings || Boolean(correctable(repo, t)) || (planUnapproved(repo, t) && !reviewPassed && reviewedSinceWritten(repo, t)) || (reviewPassed && Boolean(recheckDue(repo, t))));
+  const correctionDue = stage === 'open' && (hasOpenFindings || Boolean(correctable(repo, t)) || (planUnapproved(repo, t) && !reviewPassed && reviewedSinceWritten(repo, t)) || (reviewPassed && (approved || Boolean(recheckDue(repo, t)))));
   return {phase, way, hasOpenFindings, correctionDue, reviewPassed, approved};
 }
 const phaseCard = (doc, kitRoot, planning) => renderCard(doc, 'planning', kitRoot, {planning}).replace(SLOT, '');
@@ -601,7 +601,7 @@ function startRun(ctx, opts) {
   const key = `${action}:${planningView ? `${planningView.phase}:${planningView.way}` : cardStage}${lvl ? ':' + lvl : ''}`;
   const hash = sha1(renderCard(doc, action, kitRoot, cardOptions)), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
   const a0 = planningView ? projectPlanning(doc, planningView) : doc.actions.find(x => x.id === action);
-  const owned = ownerRoutes(a0, planningView ? null : fol)[0];
+  const owned = ownerRoutes(a0, planningView ? null : fol)[0] ?? (action === 'planning' && stage === 'open' ? 'plan written' : undefined);
   const free = action === 'planning' && stage === 'open' ? correctable(repo, t) : null;
   let hint = '';
   let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }

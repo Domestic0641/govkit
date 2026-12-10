@@ -937,3 +937,73 @@ none
 
 ## Findings
 - [corrected] The targeted integration proof has eight failing existing cases and the open-stage and review-first revision paths remain unproved; the planner must coordinate correction of the stale fixtures and any underlying behaviour before delivery · evidence: tests/govkit/open.test.mjs and /tmp/planning-redesign-open-test.log · touches: tasks (the reviewer said delivery) · why: Added step 7.1 for action.mjs correctionDue/re-entry hint fixes so Task 7 can fix both the action.mjs bug and the remaining open.test.mjs assertions
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: d0cab3661
+summary: Updated planning re-entry and integration proofs for revised items.
+task: 7
+outcome: done
+worker: tasks-20261210194845 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `govkit/bin/lib/action.mjs` to retain correction routes and the approval-check hint on open planning re-entry. Updated `tests/govkit/open.test.mjs` for phase-one ratings and rendered steps; proved revision validation, owner asks and record commits on both ask-first and review-first paths, including the reviewed-item guard.
+
+## Proof observed
+`node --test tests/govkit/open.test.mjs`: 33 passed, 0 failed, 34.2 seconds; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: d0cab3661
+summary: Partially updated integration assertions; the named proof fails.
+task: 8
+outcome: partly done
+worker: tasks-20261210195323 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated Phase 1 step assertions and added direct in-place card assertions in tests/govkit/action-intent.test.mjs. Existing test checks refusal after a drafted item gains a requirement.
+
+## Proof observed
+node --test tests/govkit/action-intent.test.mjs: exit 1, 42 passed and 17 failed in 42 seconds; full output /tmp/planning-redesign-task8-proof.log. not verified
+
+## Differs from the task
+The remaining old first-look and per-factor-reason assertions, queued-item scoping, already-wanted item and live path-switch coverage remain to be updated. The proof also shows the held in-place open output lacks the expected closing-route command; the implementation is outside this task. No commit was made.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The held in-place open output does not print the expected closing-route command, blocking its integration proof; inspect the in-place open implementation and its card rendering · evidence: /tmp/planning-redesign-task8-proof.log, test 58; govkit/bin/lib/action.mjs · touches: delivery
