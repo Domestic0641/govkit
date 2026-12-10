@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: profile-sets
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: i approve this. use deepseek provider but sounds good.
