@@ -683,5 +683,5 @@ none
 none
 
 ## Findings
-- [open] The shared test fixture still sends one reason for three factors, so the plan and model proofs are not green; update the fixture with separate reasons when migrating the approval routes · evidence: tests/govkit/fixtures.mjs:251; /tmp/govkit-tasks-34-proof.log · touches: delivery
-- [open] The intent route still reads `started.firstLook` directly and does not yet consume the selected-item eligibility helper; the approval-route worker must wire up the new fields before the Phase 1 ask is reachable with new ratings · evidence: govkit/bin/lib/action.mjs:950,1144 · touches: delivery
+- [accepted] The shared test fixture still sends one reason for three factors, so the plan and model proofs are not green; update the fixture with separate reasons when migrating the approval routes · evidence: tests/govkit/fixtures.mjs:251; /tmp/govkit-tasks-34-proof.log · touches: delivery · why: Covered by Task 5 (5.3 wires action.mjs to the new ratings/eligibility helpers and 5.6 updates fixtures.mjs with per-factor reasons)
+- [accepted] The intent route still reads `started.firstLook` directly and does not yet consume the selected-item eligibility helper; the approval-route worker must wire up the new fields before the Phase 1 ask is reachable with new ratings · evidence: govkit/bin/lib/action.mjs:950,1144 · touches: delivery · why: Covered by Task 5 (5.3 wires action.mjs to the new ratings/eligibility helpers and 5.6 updates fixtures.mjs with per-factor reasons)
