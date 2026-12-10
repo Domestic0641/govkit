@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {start, next} from '../../govkit/bin/lib/action.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, status} from '../../govkit/bin/lib/hand.mjs';
-import {git, firstLook, openChange, checked, toMeaning} from './fixtures.mjs';
+import {git, rateStartingItems, openChange, checked, toMeaning} from './fixtures.mjs';
 import {openAndPlan, planSimple} from './flow.mjs';
 import {fake, inRepo, ctx, refused, HPLAN, begin, passReview, cleanup, P} from './hand-shared.mjs';
 
@@ -43,7 +43,7 @@ const nextOf = (wt, o = {}) => next(ctx(wt), {name: 'p1'}).output;
 
 test('hold beyond the simple path: the plan review stays next, then next says held; execute, the tasks hand refuse, status shows held; the go-ahead lets execute start', () => inRepo(repo => {
   begin(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo));
+  start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo));
   const wt = openChange(ctx(repo), {plan: HPLAN('check')}).worktree;
   refused('owner-needed', () => hold(ctx(wt), {name: 'p1'}));
   const head = git(wt, 'rev-parse', 'HEAD').trim(), said = hold(ctx(wt), {name: 'p1', owner: 'yes, but hold it'}).output;

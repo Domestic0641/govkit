@@ -10,7 +10,7 @@ import {resolveProfiles, resolveModels, modelsList, modelsUse} from '../../govki
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {KIT as kitRoot, kitRoot as kitDir, inRepo, git, ctx, seed, firstLook, itemBody, writeItem, fill, intentDir, route} from './fixtures.mjs';
+import {KIT as kitRoot, kitRoot as kitDir, inRepo, git, ctx, seed, rateStartingItems, itemBody, writeItem, fill, intentDir, route} from './fixtures.mjs';
 import {fake, cleanup} from './hand-shared.mjs';
 
 after(cleanup);
@@ -55,13 +55,13 @@ test('hand forwards --provider (including --unit planning --items) and names pro
   draft(ctx(repo), {name: 'p0', kind: 'item', id: 'alpha'});
   writeItem(join(dir0, 'item.alpha.md'), itemBody());
   fill(join(dir0, 'governance-ledger.approval.md'));
-  firstLook(ctx(repo), 'p0', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  rateStartingItems(ctx(repo), 'p0', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
   route(ctx(repo), {action: 'planning', name: 'p0', route: 'intent approved', check: true});
   route(ctx(repo), {action: 'planning', name: 'p0', route: 'intent approved', owner: 'yes'});
 
-  // Start planning for p1 and give first look
+  // Start planning for p1 and rate the starting item
   start(ctx(repo), {action: 'planning', name: 'p1'});
-  firstLook(ctx(repo), 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  rateStartingItems(ctx(repo), 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
 
   // Fake Paseo where antigravity offers gemini-4-neon, not claude-bridge/claude-opus-5-5
   const {l, calls} = fake({
@@ -92,7 +92,7 @@ test('action.mjs plannerLine names configured non-default provider alongside mod
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   writeItem(join(dir, 'item.alpha.md'), itemBody());
   fill(join(dir, 'governance-ledger.approval.md'));
-  firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
+  rateStartingItems(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
   const out = route({...ctx(repo), launcher: fake({}).l}, {action: 'planning', name: 'p1', route: 'intent approved', check: true}).output;
   assert.match(out, /Planner: when you say yes, it starts on the normal-planner \(antigravity · gemini-4-neon · medium\), picked by/);
 }));

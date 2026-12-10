@@ -1077,3 +1077,110 @@ none
 
 ## Findings
 - [corrected] The stronger-session planner-profile check does not show the expected cheaper-planner offer in the integration test; the task's proof cannot pass until its cause is settled. · evidence: tests/govkit/check-route.test.mjs, the stronger-session profile test; node --test tests/govkit/check-route.test.mjs (27 passed, 1 failed) · touches: tasks (the reviewer said delivery) · why: Added step 9.1 for action.mjs cheaper-planner offer so Task 9 fixes the remaining stronger-session profile test
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: b7951b856
+summary: Restored the cheaper-planner offer and verified integration proofs
+task: 9
+outcome: done
+worker: tasks-20261210200706 · openai-codex/gpt-6.1-terra
+
+## Done
+Restored the stronger-session cheaper-planner offer in `govkit/bin/lib/action.mjs` for Phase 1 approval when this session carries on as planner. Existing integration cases cover separate rating reasons and sequence approval on both intent routes.
+
+## Proof observed
+`node --test tests/govkit/check-route.test.mjs`: exit 0, 28 passed, 0 failed, approximately 30 seconds. passed
+
+## Differs from the task
+No test changes were necessary: the existing 28 cases already cover the specified integration proofs.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: b7951b856
+summary: Aligned the four integration test setups with ratings at the end of Phase 1.
+task: 10
+outcome: done
+worker: tasks-20261210200832 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated provider, hold, usage and hand-rereview test setups to use rateStartingItems, rate drafted items after drafting, and rate the already-wanted item before opening its plan.
+
+## Proof observed
+`node --test tests/govkit/provider.test.mjs tests/govkit/hold.test.mjs tests/govkit/usage.test.mjs tests/govkit/hand-rereview.test.mjs`: 44 passed, 0 failed. The first run exposed a missing rating before open; after correcting that setup the proof was rerun. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: b7951b856
+summary: Updated hand-packet ratings setup and brief assertions; correction tests remain failing
+task: 11
+outcome: partly done
+worker: tasks-20261210201144 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/hand-packets.test.mjs` to record ratings before opening and to check the planner brief's per-factor reasons. No change to `tests/govkit/action-corrections.test.mjs`.
+
+## Proof observed
+`node --test --test-concurrency=2 tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs`: exit 1, 86 passed, 4 failed, 67.9 s; full output `/tmp/task11-proof-final.log`. The four failures are in action-corrections, not the changed hand-packets cases. not verified
+
+## Differs from the task
+The required all-passing proof was not achieved. Stopped rather than changing code outside the assigned files or weakening correction-route checks.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] After a finding is settled, correction routes are refused as not due in two cases; the projection needs investigation and correction outside this test unit · evidence: `tests/govkit/action-corrections.test.mjs:88`, reviewed-first corrections test, `/tmp/task11-proof-final.log` · touches: delivery
+- [open] Planning start lists an intent approval record on automatic re-entry despite not drafting it; the intended projection and assertion need reconciliation · evidence: `tests/govkit/action-corrections.test.mjs:275`, `/tmp/task11-proof-final.log` · touches: delivery
+- [open] The item-revision check test expects an approval ask but receives a no-owner-route refusal; the revised workflow and test setup need reconciliation · evidence: `tests/govkit/action-corrections.test.mjs:710`, `/tmp/task11-proof-final.log` · touches: delivery

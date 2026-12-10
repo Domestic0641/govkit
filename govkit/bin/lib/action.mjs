@@ -980,7 +980,7 @@ function routeRun(ctx, opts) {
   if (!started || started.action !== action || started.target !== t.label)
     throw refuse('not-started', 'retry-safe', `${action} was not started for ${t.label}; run: govkit start ${action} ${t.name}.`);
   const look = phaseOneRatingsOf(started);
-  const planning = action === 'planning' && !phaseOneApproval && name === 'plan written' ? plannerStanding(ctx, t) : null;
+  const planning = action === 'planning' && ((!phaseOneApproval && name === 'plan written') || (phaseOneApproval && !inPlaceOf(started) && (!canStartPlanner(ctx.launcher) || folderTaken(join(primaryTop(repo), worktreeDir(t.name))) || hasBranch(repo, t.name)))) ? plannerStanding(ctx, t) : null;
   if (planning?.st.state === 'weaker' && !planning.covered) throw weakerRefusal(planning, t, name);
   if (REVIEWED_ACTIONS.includes(action) || (action === 'planning' && name === 'delivery corrected')) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
   if (stage === 'open') checkRatingsHeld(repo, t, NOTHING_COMMITTED);
