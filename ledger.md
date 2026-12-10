@@ -5079,3 +5079,98 @@ Wait for `two-phase-path-driven-planning` (currently in delivery review) to merg
 
 ## Follow-ups read
 Open follow-ups for `planning`, `execution`, and `sessions` (including escalation ladder/inbox, worker return formatting, re-handing delivered tasks, and showing pinning tests) were reviewed in research entry 129 and left separate so this first slice stays minimal and focused.
+
+---
+
+entry: 49
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-10
+session: d7615447-bcf5-4e23-8fa7-56a3d4f4fd99
+authority: approve.
+base: 70d902fc3
+summary: Drop the dependency on phase-one-follow-up-hygiene from cards-trimmed and start planning cards-trimmed
+concerns: cards-trimmed (kit-text)
+checked: 2026-12-10T22:30:41.245Z
+recorded: 2026-12-10T22:32:25.426Z
+
+## Approved
+- item cards-trimmed
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Trims all six action cards that govern every agent stage; cutting needed guidance could cause actions to drift, though changes are reversible and checked.
+- Openness: middle: Audit reports 105 and 106 give sentence verdicts, but kept sentences with no evidence need owner choices and moving shared text / command messages involves design judgment.
+- Reach: high: Touches all six cards, a shared rule, commands that print missing guidance, text-limits.txt, and tests across the kit.
+
+### Item 1 of 1: The six cards hold only what the audit kept
+
+- Capability: kit-text (existing)
+- Depends on: kit-text-principles-bind, two-phase-path-driven-planning
+
+**Contributes to**
+
+- kit-text: the cards meet the principles, and their limits fall to the new sizes.
+- Objective: Cost and Outcome: each action's card is a third of its size, holding only judgment that action needs.
+
+**Why**
+
+The six cards are 60 KB, and the audit found about 37 KB of it says what a command already does, repeats a rule, or has no reason; the same "worker that is out" block is pasted into four cards.
+
+**What changes**
+
+- Each card keeps only the sentences the audit kept; the planning card goes from about 33 KB to about 11 KB, the other five from about 27 KB to about 11 KB.
+- The "worker that is out" text lives once, in a shared rule, instead of in four cards.
+- Sentences that say what a command does go, and where the audit found the command does not yet say it, the command is made to say it first.
+- Kept sentences with no evidence found are listed in the plan for you to keep or cut.
+
+**You will see**
+
+- The planning card at about 11 KB, and each other card at under half its size.
+- An action run end to end on the trimmed cards, its records complete.
+
+**Not included**
+
+- A change to what the kit requires: only where each sentence lives, and whether it is needed.
+- The text that commands print.
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · medium), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The six cards hold only what the audit kept (cards-trimmed).
+
+Recommended next step: Start `cards-trimmed` now. Its remaining dependencies (`kit-text-principles-bind` and `two-phase-path-driven-planning`) are already delivered, and the owner explicitly chose to drop the dependency on `phase-one-follow-up-hygiene` to trim the six cards now.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to "work on cards trimmed." Because `cards-trimmed` was waiting on `phase-one-follow-up-hygiene`, the owner was offered three options: start `phase-one-follow-up-hygiene` first, work on `rules-trimmed`, or drop the dependency on `phase-one-follow-up-hygiene` and trim the six cards now. The owner chose option C: drop the dependency on `phase-one-follow-up-hygiene` and start `cards-trimmed` now.
+
+## Research relied on
+- 105: Sentence-by-sentence audit of the planning card showing what can be kept, cut, or moved.
+- 106: Sentence-by-sentence audit of the other five cards showing what can be kept, cut, or moved, including the repeated "worker that is out" block.
+
+## Capabilities and overlaps
+- `kit-text` (existing): covers where each sentence of kit text lives and its size limits; leaves out the requirements of other capabilities. `cards-trimmed` changes no requirements and carries out the audit verdicts on the six cards.
+- Overlap with `phase-one-follow-up-hygiene`: kept apart; `phase-one-follow-up-hygiene` will update Phase 1 follow-up steps in the planning card later when it is built.
+- Overlap with `rules-trimmed`, `templates-trimmed`, and `starts-show-only-what-is-needed`: kept apart; `cards-trimmed` covers only the six action cards (plus moving the repeated "worker that is out" block to a shared rule).
+
+## Why these items
+`cards-trimmed` is an existing wanted item; only its dependency on `phase-one-follow-up-hygiene` is removed so it can start now as the owner chose.
+
+## What comes next
+Start `cards-trimmed` now. Its remaining dependencies (`kit-text-principles-bind` and `two-phase-path-driven-planning`) are already delivered, and the owner explicitly chose to drop the dependency on `phase-one-follow-up-hygiene` to trim the six cards now.
+
+## Follow-ups read
+- `govkit-bin-text-limits-mjs-exits-0-even-20261210`: left (about `text-limits.mjs` exit code, outside card trimming).
+- `the-plan-check-could-list-every-size-lim-20261209`: left (about plan check output, outside card trimming).
+- `the-kit-text-requirements-reach-the-plan-20261209`: left (about when kit-text requirements are printed, outside card trimming).
+- `the-ask-on-a-kit-text-plan-counts-growth-20261209`: left (about growth counting in plan asks, outside card trimming).
+- `govkit-design-md-how-guidance-is-deliver-20261209-2`: left (about `govkit/design.md`, outside card trimming).
+- `count-a-removal-s-words-the-same-way-as-20261209`: left (about word counting for removed quoted blocks, outside card trimming).
