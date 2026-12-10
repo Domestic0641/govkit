@@ -147,8 +147,10 @@ an agent is shown only what the work's ratings call for.
 
 Not every piece of work takes all five actions. Its ratings give it one of
 four ways, which say who plans it, who checks it and where the owner is
-asked. Every way starts with one ask about what is wanted, which ends by
-naming the way. The requirement is in `capabilities/proportion.md`, the
+asked. Every way starts with Phase 1: context, clarification, proportionate research,
+shaping and ordering items, then rating what starts now with a reason for
+each factor before the ask about what is wanted. Phase 2 shows only the
+steps and records for the resulting way; research remains available in both phases. The requirement is in `capabilities/proportion.md`, the
 rule an agent follows is `rules/ratings.md`, "Who reviews", and the reasons
 are in `docs/ratings-policy.md`.
 
@@ -207,7 +209,7 @@ is built are in `docs/hand-over.md`, "The planner of a change".
 (`capabilities/research.md`; `rules/research.md`). It hands fact-finding
 to a research worker and works from the report; before that it reads at
 most three files, or the number the project sets (`planning.read_limit`),
-and it gives the first look without reading code. Planners read a median
+and rates the starting work at the end of Phase 1. Planners read a median
 of 18 files before research (research entry 48), and each one stays in the
 session's context for every later turn of a long change.
 

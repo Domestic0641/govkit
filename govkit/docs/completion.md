@@ -177,7 +177,7 @@ does this, in order, and merges nothing unless every step passes:
    publishing setting. The list is read from the default branch as it stood
    when the branch was cut. An item that holds requirement text is refused
    too (`in-place-requirement`), and a folder with no edit (`no-edit`).
-3. **Runs the look named at the first look.** A command written first in
+3. **Runs the look recorded in Phase 1.** A command written first in
    the mark, in backticks, is run in the change's folder, with 600 seconds
    to finish; a failure refuses (`look-failed`). Any other look is the
    session's own: the route records that the session took it as made.

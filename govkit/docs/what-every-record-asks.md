@@ -210,7 +210,11 @@ Template: `govkit/records/governance-ledger.md`
 
 **Shown to the owner**
 
-(written by the command) Written by the command from the items and purposes and the "What comes next" section: the first-look ratings in one line, each item as a block, a new capability explained once, and "If you say yes". It ends with the way the work will go, for the item to begin on, and when the owner is next asked or told: done in place by this session, simple work, or work beyond simple that is asked on its plan before the review (a design choice) or after it (none). For simple work and work done in place it is the one ask the work gets: the item to begin on is shown whole, with each known action that needs a yes, and no plan and no tasks. Leave it as the template gives it; whatever is written here is replaced. The owner is shown this text, and the check fingerprints its inputs.
+(written by the command) Written by the command from the items and purposes and the "What comes next" section: the Phase 1 ratings for what starts now, each with its reason, each item as a block, a new capability explained once, and "If you say yes". It ends with the way the work will go, for the item to begin on, and when the owner is next asked or told: done in place by this session, simple work, or work beyond simple that is asked on its plan before the review (a design choice) or after it (none). For simple work and work done in place it is the one ask the work gets: the item to begin on is shown whole, with each known action that needs a yes, and no plan and no tasks. Leave it as the template gives it; whatever is written here is replaced. The owner is shown this text, and the check fingerprints its inputs.
+
+**Actions that need a yes**
+
+Optional. List each known action needing the owner’s yes and where; leave empty if none is known. The ask includes each listed action.
 
 **What it serves**
 
@@ -291,7 +295,7 @@ Template: `govkit/records/plan.md`
 
 ### Entry: meaning
 
-Items: the ids of the items this plan delivers, written by the command. One item is the default; several only when the owner says so or they cannot be delivered apart. Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each `low`, `middle` or `high`, with one line of reason. `(first guess)` stays after a rating until it is made firm, which is due before the plan is recorded or put to the owner. They decide the way the work goes, the plan review, how far research goes and who checks the result. Due for simple work and for work beyond it. The owner sees them and may change one with a word (`govkit level`). Risk: can it be undone, would a mistake show at once, how much do the objectives stand to gain or lose; the worst answer. Openness: how many workable answers the problem allows, as the owner brought it. Reach: how many parts in use, depending on each other, the work touches.
+Items: the ids of the items this plan delivers, written by the command. One item is the default; several only when the owner says so or they cannot be delivered apart. Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each `low`, `middle` or `high`, with one line of reason. Phase 1 ratings stay `(first guess)` until made firm, which is due before the plan is recorded or put to the owner. They decide the way the work goes, the plan review, how far research goes and who checks the result. Due for simple work and for work beyond it. The owner sees them and may change one with a word (`govkit level`). Risk: can it be undone, would a mistake show at once, how much do the objectives stand to gain or lose; the worst answer. Openness: how many workable answers the problem allows, as the owner brought it. Reach: how many parts in use, depending on each other, the work touches.
 
 - `Items: <item id>[, <item id>]`
 - `Risk: <low | middle | high> (first guess): <one line: why it is rated so>`
@@ -425,7 +429,7 @@ Template: `govkit/records/plan-ledger.md`
 
 **Shown to the owner**
 
-(written by the command) Written by the command: the ask as the owner saw it, which differs by the way the work goes. A plan with a design choice, asked before its review: the decisions that are the owner's, when the plan has any; how it will be built (the summary bullets); the What changes where table when it has one; the three ratings with a line of reason each and "After your yes: …" (a plan with a Review line shows how it is reviewed instead); and "If you say yes". A plan with no design choice, asked after its review: the same, and before the choice what the review found and what was done about each point. Simple work and work done in place: the ask about what is wanted. It holds the item whole (why it is the least, and the exact text of any requirement it changes), the first-look ratings, each known action that needs a yes, and the way the work goes; it holds no parts and no tasks. The owner is shown this text, and the check fingerprints it, the ratings too.
+(written by the command) Written by the command: the ask as the owner saw it, which differs by the way the work goes. A plan with a design choice, asked before its review: the decisions that are the owner's, when the plan has any; how it will be built (the summary bullets); the What changes where table when it has one; the three ratings with a line of reason each and "After your yes: …" (a plan with a Review line shows how it is reviewed instead); and "If you say yes". A plan with no design choice, asked after its review: the same, and before the choice what the review found and what was done about each point. Simple work and work done in place: the ask about what is wanted. It holds the item whole (why it is the least, and the exact text of any requirement it changes), the Phase 1 ratings with reasons, each known action that needs a yes, and the way the work goes; it holds no parts and no tasks. The owner is shown this text, and the check fingerprints it, the ratings too.
 
 **What changed**
 
@@ -621,7 +625,7 @@ The owner's reasons, one line each: `- [open] <the claim> · evidence: <where> �
 
 **Integrated**
 
-(written by the command) Written by the command: the commit merged, the requirements added, changed and removed in each capability, and the items delivered. For work done in place it says so, with the files changed and what the look named at the first look, the kit's check of the files and the project's check showed. The entry arrives on the default branch in the merge commit itself.
+(written by the command) Written by the command: the commit merged, the requirements added, changed and removed in each capability, and the items delivered. For work done in place it says so, with the files changed and what the look recorded in Phase 1, the kit's check of the files and the project's check showed. The entry arrives on the default branch in the merge commit itself.
 
 ## Follow-up
 

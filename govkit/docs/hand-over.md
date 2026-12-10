@@ -490,7 +490,7 @@ change a profile's model or its effort, and may not add or remove one.
 The ratings pick the profile for each role. The rule is in
 `rules/ratings.md`, "Who runs on what", and its reasons are in
 `docs/ratings-policy.md`. Work with no ratings (a plan from before them,
-research before the first look) runs on the profile the kit's file names
+research before the Phase 1 ratings) runs on the profile the kit's file names
 as the role's `default`: the strong planner for the planner and the
 delivery reviewer, the strong architect for the plan reviewer, the executor
 for the worker.
@@ -647,7 +647,7 @@ of model made inside a session shows on the next command.
 `govkit start planning` says where the session stands against the project's
 intake profile, and stops nothing. What follows holds for the session that
 writes the plan: a change's planner, and a main session when it does the
-work in place or no planner can be started. After the first look, and after
+work in place or no planner can be started. After the Phase 1 ratings, and after
 every rating set with `govkit level`, the output names the profile the work
 calls for and where the session stands. From then on, while the session is
 weaker and no choice of planner the owner made for the change covers that
@@ -666,7 +666,7 @@ owner ends with a block that offers the cheaper planner, until a choice of
 planner is recorded.
 
 A main session whose change goes to a planner, simple work included, is not
-compared with the planner's profile. Its first look names the profile the
+compared with the planner's profile. Its Phase 1 ratings name the profile the
 planner will start on, the ask about what is wanted has a line that names
 that profile, its model and effort and the ratings that picked it, and
 neither intent route refuses it as weaker or offers a cheaper planner
@@ -711,7 +711,7 @@ approved and planning` does it, in this order:
   children, in the same workspace. Workers are shown in the host's list of
   what is running by the change `one-readable-timer`, not by this.
 - **Its first message is written by the kit from the records:** the change,
-  the items, the owner's words, the first look, the folder, and the command
+  the items, the owner's words, the Phase 1 ratings with a reason for each factor, the folder, and the command
   to start with. A planner works from the approved records
   (`rules/always.md`, 2), and a brief written by the main session at every
   yes could drift from them.
@@ -733,9 +733,8 @@ approved and planning` does it, in this order:
   the place.
 - **An item that is already wanted** is started the same way by `govkit
   hand <name> --unit planning --items <id>[,<id>]`, from a main session
-  that has started planning for the name and given the first look. The
-  profile follows the first look, so without one the command refuses
-  (`no-first-look`). It also refuses an item that is not wanted or not
+  that has started planning for the name and recorded Phase 1 ratings for the starting items. The
+  profile follows those ratings, so without them the command refuses. It also refuses an item that is not wanted or not
   ready, a host that cannot start a session (`no-launcher`), and a planner
   that is there or may have started (`planner-exists`,
   `planner-uncertain`). Simple work is started this way too.
@@ -743,7 +742,7 @@ approved and planning` does it, in this order:
   folder, no workspace. The items stay wanted. For simple work this is the
   hold: the item is wanted and nothing is planned or built.
 - **Work done in place has no planner.** When the main session marked the
-  work as done in place at the first look (`govkit level <name> in-place
+  work as done in place in Phase 1 (`govkit level <name> in-place
   '<the look or command>'`), the route makes the place with the owner's yes
   kept in it and starts nobody. Its output names the folder to make the
   edit in and the route that closes the work (`completion.md`, "The end of
@@ -811,7 +810,7 @@ Nothing is waited for and nothing returns: the hand is recorded as
 `handed-on` with the session that made it, the new session owns the change
 to its end (`rules/always.md`, 6), and the first session writes nothing
 more for it: it is refused as above while the new session is there. The
-first look and the drafts stay where they are for the new session, which
+Phase 1 ratings and the drafts stay where they are for the new session, which
 runs `govkit next <name>` to see which action is next. Without `--items`
 the command refuses without a brief, or with one that is empty or cannot
 be read (`no-brief`); `--brief` with another unit is refused

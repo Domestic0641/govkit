@@ -1184,3 +1184,113 @@ none
 - [corrected] After a finding is settled, correction routes are refused as not due in two cases; the projection needs investigation and correction outside this test unit · evidence: `tests/govkit/action-corrections.test.mjs:88`, reviewed-first corrections test, `/tmp/task11-proof-final.log` · touches: tasks (the reviewer said delivery) · why: Added steps 11.1 and 11.2 for action.mjs and render.mjs to fix correctionDue on settled findings, open re-entry governance-ledger record listing, and item-revision approval ask
 - [corrected] Planning start lists an intent approval record on automatic re-entry despite not drafting it; the intended projection and assertion need reconciliation · evidence: `tests/govkit/action-corrections.test.mjs:275`, `/tmp/task11-proof-final.log` · touches: tasks (the reviewer said delivery) · why: Added steps 11.1 and 11.2 for action.mjs and render.mjs to fix correctionDue on settled findings, open re-entry governance-ledger record listing, and item-revision approval ask
 - [corrected] The item-revision check test expects an approval ask but receives a no-owner-route refusal; the revised workflow and test setup need reconciliation · evidence: `tests/govkit/action-corrections.test.mjs:710`, `/tmp/task11-proof-final.log` · touches: tasks (the reviewer said delivery) · why: Added steps 11.1 and 11.2 for action.mjs and render.mjs to fix correctionDue on settled findings, open re-entry governance-ledger record listing, and item-revision approval ask
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: delivered
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 834037f2e
+summary: Aligned planning correction routes, item-revision approval checks and draft rendering; both specified test files pass.
+task: 11
+outcome: done
+worker: tasks-20261210201604 · openai-codex/gpt-6.1-terra
+
+## Done
+Changed `govkit/bin/lib/action.mjs` to project correction routes after reviews, use the planning projection for route admission, recognize item drafts at the approval check, and pass draft availability to rendering. Changed `govkit/bin/lib/render.mjs` to omit a nonexistent Phase 2 approval draft. Existing tests required no assertion changes.
+
+## Proof observed
+`node --test --test-concurrency=2 tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs`: 90 passed, 0 failed, 66.6 seconds; passed
+
+## Differs from the task
+No test assertions needed updating; the existing tests cover the failures.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: delivered
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 834037f2e
+summary: Aligned completion test setup and in-place card assertion with two-phase planning.
+task: 12
+outcome: done
+worker: tasks-20261210202130 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated tests/govkit/complete-merge.test.mjs to rate after drafting, select starting items, and check the rendered in-place route in place of the former static instructions. No slow cases added.
+
+## Proof observed
+node --test tests/govkit/complete-merge.test.mjs: 37 passed, 0 failed; 97.8 seconds standalone, above the 60-second per-file target (the delivery check measures file time in the suite). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: delivered
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 834037f2e
+summary: Updated planning, ratings, hand-over and record documentation for two phases.
+task: 13
+outcome: done
+worker: tasks-20261210202448 · openai-codex/gpt-6.1-terra
+
+## Done
+- `govkit/design.md`, for kit users and maintainers: two-phase planning and end-of-Phase-1 ratings.
+- `govkit/docs/action-command.md`, for maintainers and command authors: phase rendering, selected starts, factor reasons and live path changes.
+- `govkit/docs/ratings-policy.md`, for maintainers: current rating timing and historical decision context.
+- `govkit/docs/hand-over.md`, for maintainers: planner selection, pre-rating research and recorded rating reasons.
+- `govkit/docs/completion.md`, for maintainers: the recorded Phase 1 look.
+- `govkit/docs/what-every-record-asks.md`, for users and maintainers: rating and approval descriptions aligned with templates.
+
+## Proof observed
+`! grep -rnE "first[- ]look|no-first-look" govkit/design.md govkit/docs/action-command.md govkit/docs/hand-over.md govkit/docs/completion.md govkit/docs/what-every-record-asks.md` exited 0 with no matches: passed
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+None.
+
+## What could be improved
+None.
+
+## Findings
+None.

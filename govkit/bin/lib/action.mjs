@@ -433,7 +433,7 @@ function planningViewOf(repo, t, stage, started, text) {
   const hasOpenFindings = [...findingsOf(readLedger(repo, t.name)), ...draftFindings(draftDir(repo, t, stage))].some(f => f.status === 'open');
   const reviewPassed = stage === 'open' && Boolean(reviewedPlan(repo, t));
   const approved = stage === 'open' && (Boolean(started?.approved) || hasApproval(repo, t));
-  const correctionDue = stage === 'open' && (hasOpenFindings || Boolean(correctable(repo, t)) || (planUnapproved(repo, t) && !reviewPassed && reviewedSinceWritten(repo, t)) || (reviewPassed && (approved || Boolean(recheckDue(repo, t)))));
+  const correctionDue = stage === 'open' && (hasOpenFindings || Boolean(correctable(repo, t)) || reviewedSinceWritten(repo, t) || (reviewPassed && (approved || Boolean(recheckDue(repo, t)))));
   return {phase, way, hasOpenFindings, correctionDue, reviewPassed, approved};
 }
 const phaseCard = (doc, kitRoot, planning) => renderCard(doc, 'planning', kitRoot, {planning}).replace(SLOT, '');
@@ -591,6 +591,7 @@ function startRun(ctx, opts) {
   const reviewUnit = handed && handed.cmd ? (action === 'plan-review' ? 'plan-review' : action === 'delivery-review' ? 'delivery-review' : null) : null, was = reviewUnit ? handedAtHead(ctx, {target: t.label, unit: reviewUnit}) : null;
   if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true};
   remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto || handed ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
+  if (planningView) planningView.hasRevisionDraft = Boolean(record.drafts['governance-ledger.approval.md']);
   if (opts.auto) return {output: '', drafts: paths, dir, records: startRecords(ctx, t, dir, record, planningView)};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
   // At the intent stage, with no plan drafted yet, the first look's ratings say which steps are due (a step of research beyond the repository is not, for simple work).
@@ -945,7 +946,8 @@ function routeRun(ctx, opts) {
   // The plan review sees the drafted revisions, but they stay drafts until the reviewed plan's approval.
   const reviewFirst = meaning && opts.owner === undefined
     && followsOf(readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'))?.way === 'review-first'
-    && (stage === 'meaning' || !canStartPlanner(ctx.launcher));
+    && (stage === 'meaning' || !canStartPlanner(ctx.launcher))
+    && !Object.keys(readStart(draftDir(repo, t, stage))?.drafts ?? {}).some(f => f.startsWith('item.') && DRAFT_FILE.test(f) && existsSync(join(draftDir(repo, t, stage), f)));
   if (reviewFirst && !opts.check) {
     routeRun(ctx, {...opts, check: true});   // the whole plan, its tasks too, as the route on the branch will check it; nothing is written yet
     const st = readStart(draftDir(repo, t, stage)), draftPath = join(draftDir(repo, t, stage), 'plan.md'), planDraft = readFileSync(draftPath, 'utf8');
@@ -971,7 +973,7 @@ function routeRun(ctx, opts) {
     const projected = action === 'planning' ? projectPlanning(doc, planningViewOf(repo, t, stage, readStart(dir), planNow())) : a;
     if (action === 'planning' && !['blocked', 'findings', 'withdrawn'].includes(name) && !projected.routes.some(x => x.name === name))
       throw refuse('route-not-due', 'retry-safe', `"${name}" is not due; the routes are: ${routesOf(projected, null)}.`);
-    if (!routeDue(a, r, fol)) throw refuse('route-not-due', 'retry-safe', `"${name}" is decided only by steps that are not due for this work (the plan's ratings put it on the ${fol.path} path); the routes offered are: ${routes.filter(x => routeDue(a, x, fol)).map(x => x.name).join(', ')}.`);
+    if (action !== 'planning' && !routeDue(a, r, fol)) throw refuse('route-not-due', 'retry-safe', `"${name}" is decided only by steps that are not due for this work (the plan's ratings put it on the ${fol.path} path); the routes offered are: ${routes.filter(x => routeDue(a, x, fol)).map(x => x.name).join(', ')}.`);
   }
   let started = readStart(dir), auto = null;
   if (!started || started.action !== action || started.target !== t.label) { auto = opts.check ? null : autoStart(ctx, t, [action]); started = auto ? auto[0] : null; }

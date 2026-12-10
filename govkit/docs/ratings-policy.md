@@ -32,28 +32,18 @@ low, middle or high, each with one line of reason.
 - Neither urgency, nor small size, nor that the work would be cheaper,
   lowers a rating.
 
-**Who rates, and when.** The session that takes the request gives the
-first look and the session that plans the work makes the ratings firm,
-never the worker that will carry it out.
+**Who rates, and when.** The session taking the request rates only the
+item or items proposed to start now at the end of Phase 1, after context,
+clarification, proportionate research and item shaping. It gives a separate
+reason for risk, openness and reach before the ask; queued items need not
+be rated yet. The planner firms the ratings from the parts affected before
+recording or asking on a plan. On simple work this follows the one yes; the
+report gives the firm ratings. In-place work keeps the recorded Phase 1 look.
 
-1. *The first look*, when planning starts for a request: an educated guess
-   from the owner's intent and from what the repository, its history and
-   its follow-ups show. The owner is told it in one line, marked as a first
-   guess. The ask about what is wanted shows it and names the way it gives.
-2. *The ratings are firm once the parts affected are listed*: reach is
-   rated from that list and risk from the way chosen. For a plan beyond the
-   simple path that is before the owner is asked on the plan: the ask
-   shows the three ratings, a reason for each, and a line "After your yes:
-   …", and the owner's yes covers the ratings. For simple work it is after
-   the owner's yes, when its planner has listed the parts: ratings that
-   still fit the simple path need no ask, and the report gives them. Work
-   done in place lists no parts and keeps its first look.
-3. *Once the plan is recorded* an agent may only raise a rating, with its
-   reason; what the higher rating calls for is done before the work goes
-   on, and the next ask or report names the raise. A rating that looks too
-   high stays until the owner lowers it. The owner may set any rating with
-   a word, at any time, and may say that a piece of work takes the simple
-   path.
+After a yes, an agent may raise a rating with its reason, and the new steps
+run before work continues; the next ask or report names the raise. Only the
+owner may lower a rating or choose the simple path, without changing the
+underlying ratings.
 
 ## What the ratings decide
 
@@ -64,15 +54,15 @@ other work is beyond the simple path.
 
 **The four ways.** Each path divides in two, and the way says who plans
 the work, who checks it and where the owner is asked. Every way starts
-with one ask about what is wanted, which shows the first-look ratings and
+with one ask about what is wanted, which shows the Phase 1 ratings with reasons and
 ends by naming the way and when the owner next hears of the work. Nothing
 is built before the owner's yes: on the simple path the yes to what is
 wanted, beyond it the yes to the plan.
 
 | | Work done in place | Simple work | A plan with a design choice | A plan with no design choice |
 |---|---|---|---|---|
-| Which work | simple work rated low on all three, marked at the first look: an edit to wording or to the value of a setting, in one or two files on the project's list of files safe to edit in place, that changes no requirement | all other simple work | beyond the simple path, openness middle or high | beyond the simple path, openness low: its risk or reach is what puts it there |
-| The asks | one, about what is wanted: the item whole, the first-look ratings, each known action that needs a yes, and what a yes does | the same one ask; it shows no parts and no tasks | what is wanted; the plan, before its review, with the decisions that are the owner's first; acceptance at the end | what is wanted; the plan, once, after its review, with what the review found and what was corrected; acceptance at the end |
+| Which work | simple work rated low on all three, marked in Phase 1: an edit to wording or to the value of a setting, in one or two files on the project's list of files safe to edit in place, that changes no requirement | all other simple work | beyond the simple path, openness middle or high | beyond the simple path, openness low: its risk or reach is what puts it there |
+| The asks | one, about what is wanted: the item whole, the Phase 1 ratings with reasons, each known action that needs a yes, and what a yes does | the same one ask; it shows no parts and no tasks | what is wanted; the plan, before its review, with the decisions that are the owner's first; acceptance at the end | what is wanted; the plan, once, after its review, with what the review found and what was corrected; acceptance at the end |
 | Who plans | nobody: the session that took the request makes the edit | a planner of its own, started at the yes; it lists the parts, sets the ratings firm and writes the tasks | its planner, started at the yes to what is wanted | its planner, started at the yes to what is wanted |
 | Review of the plan | none: there is no plan | none, and the tasks are not put to the owner | by a fresh reviewer, after the owner's yes and before any task is carried out; the reviewer also judges whether the research is enough and whether a better way exists | by a fresh reviewer, before the owner is asked |
 | Research | none beyond the edit | the list of parts affected and of the project's own evidence that was read | the same list, and beyond the repository as far as the lower of openness and risk says: low, nothing; middle, a short look for established practice; high, the alternatives compared from outside sources, or new evidence | the same list; nothing beyond the repository, since openness is low |
@@ -117,7 +107,7 @@ The planner follows openness and reach only:
 | Taking in a request | the profile the project names as `intake`, else the strong planner; it is said to the session and stops nothing |
 
 The session that writes the plan is compared with the planner's profile: a
-change's planner from its start, and a main session from the first look on
+change's planner from its start, and a main session after the Phase 1 ratings
 when it does the work in place or no planner can be started. On a weaker profile it
 stops and asks the owner: change the session's model (recommended), hand the
 planning on, or carry on. On a stronger one it carries on and offers the
@@ -144,6 +134,9 @@ on the owner's word, with no item, no plan and no ratings.
 wholly as it was approved.
 
 ## The decisions, with their reasons
+
+Historical decisions and dated trial observations below describe the policy
+at the time; the current rating timing is given above and supersedes them.
 
 The evidence for the decisions in this section is in two research entries
 of the project's research record: entry 18 (outside practice, and thirteen pieces of this project's own work
@@ -447,7 +440,7 @@ stated the two paths (66).
 ### The yes to simple work covers the item, not a plan
 
 - **Choice:** the one ask of simple work shows the item whole, the
-  first-look ratings and each known action that needs a yes, and no parts
+  Phase 1 ratings with reasons and each known action that needs a yes, and no parts
   and no tasks. At the yes a planner is started on the profile the ratings
   pick. It lists the parts, sets the ratings firm, writes the tasks and
   records them with no second ask. The words of the yes are written into

@@ -49,7 +49,7 @@ export const firstSentence = text => { const t = String(text ?? '').replace(/\s+
 const standardLine = (kitRoot, id) => firstSentence(standardText(kitRoot, id).split(/\n\s*\n/).slice(1).find(p => !/^(#|<!--)/.test(p.trim())) ?? '');
 
 // Project a planning action without changing the source document.
-export function projectPlanning(doc, {phase, way, hasOpenFindings = false, correctionDue = false, reviewPassed = false, approved = false}) {
+export function projectPlanning(doc, {phase, way, hasOpenFindings = false, correctionDue = false, reviewPassed = false, approved = false, hasRevisionDraft = true}) {
   phase = String(phase);
   if (!['1', '2'].includes(phase)) throw new Error('planning phase must be 1 or 2');
   if (phase === '2' && !WAYS.includes(way)) throw new Error(`planning Phase 2 needs a way: ${WAYS.join(', ')}`);
@@ -77,7 +77,7 @@ export function projectPlanning(doc, {phase, way, hasOpenFindings = false, corre
   const labels = new Set(steps.map(s => s.label));
   const records = a.records.flatMap(r => {
     const producers = r.steps.filter(l => labels.has(l));
-    const itemRevision = phase === '2' && !inPlace && (r.id === 'items' && r.entry === 'item' || r.id === 'governance-ledger' && r.entry === 'approval');
+    const itemRevision = phase === '2' && !inPlace && (r.id === 'items' && r.entry === 'item' || r.id === 'governance-ledger' && r.entry === 'approval' && hasRevisionDraft);
     return producers.length || !r.steps.length || itemRevision ? [{...r, steps: producers}] : [];
   });
   const routes = a.routes.flatMap(r => {
