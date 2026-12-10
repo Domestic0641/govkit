@@ -362,10 +362,12 @@ Where: a worker
 
 ### 11. Align action-corrections and hand-packets test setup
 Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; The ratings pick each role's profile
-Read: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/hand-packets.test.mjs`
+Read: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/render.mjs`
 Actions: none
-- 11.1 `tests/govkit/action-corrections.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and `projectPlanning`, without adding slow cases.
-- 11.2 `tests/govkit/hand-packets.test.mjs`: update only setup/assertions affected by end-of-Phase-1 ratings and planner hand-off briefs, without adding slow cases.
+- 11.1 `govkit/bin/lib/action.mjs`: ensure `correctionDue` admits `corrected` and `delivery corrected` whenever findings have been settled (including on `review-first` re-entry), and allow the item-revision approval ask at `action-corrections.test.mjs:710` without refusing `no-owner-route`.
+- 11.2 `govkit/bin/lib/render.mjs`: only print `governance-ledger › approval` in Phase 2 `Records` when an item/purpose draft is present (or keep it on-demand without falsely listing a non-existent draft on automatic open re-entry at `action-corrections.test.mjs:275`).
+- 11.3 `tests/govkit/action-corrections.test.mjs`: update any remaining obsolete assertions affected by end-of-Phase-1 ratings and `projectPlanning`, without adding slow cases.
+- 11.4 `tests/govkit/hand-packets.test.mjs`: verify all cases continue to pass.
 Proof: `node --test --test-concurrency=2 tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
