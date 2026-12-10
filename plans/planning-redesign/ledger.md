@@ -456,3 +456,50 @@ Say yes to approve and begin.
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: planning-redesign
+action: plan-review
+route: passed
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 3c34eeb16
+summary: In-context re-check passed: all six prior findings (2.1-2.6) and actionable notes are resolved
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 3c34eeb16: plans/planning-redesign/plan.md; items two-phase-path-driven-planning; purposes planning, proportion, model-selection, research, owner-approvals; kit-text requirements; prior review findings 2.1-2.6 and notes 2.7-2.10.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Every file touched by Tasks 1-10 is now listed in Parts affected (2.5 resolved: `govkit/bin/lib/records.mjs` and `govkit/bin/render.mjs` added). Kit text proof has verbatim remove/add rows for every edited passage in `planning.md`, `plan.md`, `governance-ledger.md`, `plan-ledger.md`, and `ratings.md` (2.1 resolved). Tasks 1-10 are ordered so each task's Proof passes immediately after that task completes, exits non-zero on failure, stays under 2 minutes, and exercises every test file edited in that task (2.6 resolved). Phase 2 item revisions (2.3) and `--start` / `--items` / already-wanted edges (2.4) are wired end to end.
+
+## Are the Tests and Documentation sections sound?
+Yes. Tests follow `govkit/standards/testing.md` (Growing level, in-memory unit tests for decisions in Tasks 1, 3, and 4; bounded repo integration proofs in Task 6; isolated setup alignment in Tasks 7-9 without adding slow cases to over-limit files). Documentation names each file, reader, kind, and point in Task 10, with a strengthened negative grep proof (note 2.9).
+
+## Are the stated risks true, and what was left out?
+Yes. Legacy `.start.json` compatibility, kit-text byte limits, `settle-findings` vs `correctionDue` separation, and shared fixture churn are accurately stated with concrete mitigations. No new unmitigated risk was introduced by the revision.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Keeping `## What it serves` (`When: simple`) while making `## What comes next` unconditional in `governance-ledger.md` (2.2 resolved) preserves `comesNextOf` on every path without forcing beyond-only sections on simple/in-place work. Every requirement of `planning`, `proportion`, `model-selection`, `research`, `owner-approvals`, and `kit-text` is satisfied.
+
+## Is the research enough to judge the approach?
+Yes. Reports #122, #126, #127, and #128 plus the prior fresh challenge review (entry 2) cover every repository surface, follow-up, and edge case.
+
+## Is there a better way the plan did not list?
+No. The cut-based alternative to `Phase:` tags (note 2.7) is now weighed in Simpler alternatives considered, and `stepLines` omits `Phase:` from rendered agent cards so it adds zero byte overhead.
+
+## Is the plan's level right?
+Yes. Risk middle (core planning gates and route checks, reversible with full test coverage), Openness middle (two-phase model fixed with settled design choices), Reach high (touches planning card, renderer, parser, core commands, templates, ratings rule, and test suite).
+
+## What could be improved
+none
+
+## Findings
+none
