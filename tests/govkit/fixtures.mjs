@@ -248,7 +248,8 @@ export const withBody = (id, base, text, o = {}) => { const r = itemRecord(id, {
 // An owner route as the card asks: the check first (it stores the fingerprints), then the route with the owner's words.
 export const checked = (c, args) => { route(c, {...args, check: true}); return route(c, args); };
 // The first look at the work's ratings, given after `start planning` as the card asks.
-export const firstLook = (c, name = 'p1', words = ['risk', 'low', 'openness', 'low', 'reach', 'low']) => level(c, {name, words, why: words.filter((_, i) => i % 2 === 0).map(f => `${f} assessed for this fixture`)});
+export const rateStartingItems = (c, name = 'p1', words = ['risk', 'low', 'openness', 'low', 'reach', 'low']) => level(c, {name, words, why: words.filter((_, i) => i % 2 === 0).map(f => `${f} assessed for this fixture`)});
+export const firstLook = rateStartingItems; // older fixtures use this name
 // planning at the intent stage, with drafted items (id → itemBody options) and purposes, then intent approved.
 export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes = [], owner = 'yes, as shown', env} = {}) {
   const c = env ? ctx(repo, env) : ctx(repo);
@@ -256,9 +257,9 @@ export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes 
   const dir = intentDir(repo, name);
   for (const p of purposes) { draft(c, {name, kind: 'purpose', id: p}); writePurpose(join(dir, `purpose.${p}.md`), p); }
   for (const [id, o] of Object.entries(items)) { draft(c, {name, kind: 'item', id}); writeItem(join(dir, `item.${id}.md`), itemBody(o)); }
-  firstLook(c, name);
+  rateStartingItems(c, name);
   fill(join(dir, 'governance-ledger.approval.md'));
-  return checked(c, {action: 'planning', name, route: 'intent approved', owner});
+  return checked(c, {action: 'planning', name, route: 'intent approved', ...(Object.keys(items).length ? {start: Object.keys(items)[0]} : {}), owner});
 }
 // The plan for one item `alpha` that adds "Notes can be searched": passes checkPlan.
 export const PLAN = (name = 'p1', items = ['alpha']) => `# Plan: ${name}
@@ -347,8 +348,8 @@ export function toMeaning(repo, {name = 'p1', words = ['risk', 'middle', 'openne
   start(c, {action: 'planning', name});
   const dir = intentDir(repo, name);
   draft(c, {name, kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
-  firstLook(c, name, words);
+  rateStartingItems(c, name, words);
   fill(join(dir, 'governance-ledger.approval.md'));
-  checked(c, {action: 'planning', name, route: 'intent approved and planning', owner: 'yes, plan it now'});
+  checked(c, {action: 'planning', name, route: 'intent approved and planning', start: 'alpha', owner: 'yes, plan it now'});
   return join(repo, '.govkit', 'worktrees', name);
 }

@@ -952,6 +952,13 @@ const markedForAsk = repo => {
   fill(join(intentDir(repo), 'governance-ledger.approval.md'));
   return c;
 };
+test('in-place eligibility is checked again before the owner ask if the starting item gains a requirement', () => inRepo(repo => {
+  const c = markedForAsk(repo), file = join(intentDir(repo), 'item.alpha.md');
+  writeItem(file, itemBody({add: 'Notes have tags'}));
+  const args = {action: 'planning', name: 'p1', route: 'intent approved and planning'};
+  refused('in-place-requirement', () => route(c, {...args, check: true}), 'stop');
+  refused('in-place-requirement', () => route(c, {...args, owner: 'yes'}), 'stop');
+}));
 const startOf = dir => JSON.parse(read(join(dir, '.start.json')));
 test('work done in place: the text at the yes names the one route that opens the change for the edit, and the holding route only for a hold', () => inRepo(repo => {
   const c = markedForAsk(repo);

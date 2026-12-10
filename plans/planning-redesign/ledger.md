@@ -759,3 +759,76 @@ none
 
 ## Findings
 - [accepted] The Phase 1/Phase 2 approval flow and item revision integration remain incomplete; a worker must finish the task before delivery can be checked · evidence: `govkit/bin/lib/action.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs` · touches: delivery · why: Owner chose sol low for Task 5's remaining action.mjs and flow.mjs wiring, returning to terra medium for Tasks 6-10
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 6160d614c
+summary: Connected Phase 1 sequence approval, Phase 2 planning, and revised-item validation.
+task: 5
+outcome: done
+worker: tasks-20261210172948 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/bin/lib/action.mjs`: projected planning cards, cache and route availability; scoped `--start` to selected items while recording the whole sequence; fingerprinted the selection, ratings and in-place mark; rendered Phase 2 directly for in-place work and for an already-wanted item drafted on a host without a launcher.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`: shared effective item validation, kept revisions out of the simple item approval, and retained review-first revisions through review for the combined approval on records. Refreshed the item versions at that approval.
+- `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/hand.mjs`: kept intake separate from planner standing, scoped hand-off to the starting items, and included retained revisions in the plan review inputs. Verified the inherited removal of the upfront prompt and the recorded-look wording in `govkit/bin/lib/complete.mjs`.
+- `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`: used separate reasons when rating the starting items after drafting and passed the starting selection on sequence approval.
+
+## Proof observed
+`node --test tests/govkit/built.test.mjs` exited 0, with four tests passing. This proof covers the shared fixtures and flows; the focused sequence and item revision integration cases belong to the next test task. passed
+
+## Differs from the task
+No. This hand completed the remaining work on top of the earlier partial edits.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 6160d614c
+summary: Added one in-place re-check integration proof; the rest of the task remains unfinished.
+task: 6
+outcome: partly done
+worker: tasks-20261210173833 · openai-codex/gpt-6.1-terra
+
+## Done
+Added an integration case in tests/govkit/action-intent.test.mjs checking that both the pre-ask check and approval refuse an in-place item that gains a requirement after marking.
+
+## Proof observed
+Ran `node --test --test-concurrency=2 tests/govkit/record.test.mjs tests/govkit/open.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs`: exit 1, 97 passed and 41 failed, 138 total; the added case passed. Output: /tmp/planning-redesign-task6-proof.log. The complete planned proof is not verified.
+
+## Differs from the task
+Only the pre-ask in-place re-check case was added. The other requested tests and updates remain to be written; existing cases also fail against the changing implementation, including obsolete Phase 1 and rating assertions. The shared implementation and fixtures were already being changed in the worktree and were not edited by this worker.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The remaining integration proofs and updates are unfinished, and the specified four-file proof fails; they need completion and diagnosis by the planner or a worker. · evidence: tests/govkit/action-intent.test.mjs and /tmp/planning-redesign-task6-proof.log · touches: delivery

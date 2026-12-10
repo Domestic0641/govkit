@@ -320,11 +320,11 @@ export function rulesBlock(repo, ref, config, action) {
 }
 // The item files of a plan: as they are on the records branch, or, when the item was drafted and changed since the draft was made
 // (an item not yet approved, or one revised), the draft in the drafts folder, as the route's check reads it.
-function draftedItem(repo, name, id) {
+export function draftedItem(repo, name, id) {
   const file = `item.${id}.md`, dir = join(repo, draftsDir(name));
   try {
     const text = readFileSync(join(dir, file), 'utf8'), made = JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')).drafts?.[file]?.sha1;
-    return createHash('sha1').update(text).digest('hex') === made ? null : text;
+    return typeof made !== 'string' || createHash('sha1').update(text).digest('hex') === made ? null : text;
   } catch { return null; }
 }
 function itemsOfPlanBlock(repo, name, ids, L) {
