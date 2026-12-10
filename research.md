@@ -11924,3 +11924,390 @@ No tests or live handovers run; no changes to either branch. Evidence was focuse
 
 ## Supersedes
 none
+
+---
+
+entry: 132
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 70d902fc3
+summary: Planning card audit delta against main, missing command guidance, and kept sentences with no evidence
+concerns: cards-trimmed
+status: open
+
+## Question
+Which repository surfaces relate to trimming `govkit/cards/planning.md`, how does today's `govkit/cards/planning.md` (at commit `70d902fc3`, after `two-phase-path-driven-planning`) compare against audit report 105, which commands still lack guidance before a "command"-verdict sentence can be cut, and which kept sentences have no evidence found?
+
+Decision this serves: What exact edits `cards-trimmed` makes to `govkit/cards/planning.md` and to commands that print or check planning guidance, and which kept-with-no-evidence sentences to put to the owner in the Meaning's Decisions.
+
+## Where to look
+- Research report 105 on the `govkit/records` branch (`git show govkit/records:research.md` or the research record file holding entry 105).
+- Current `govkit/cards/planning.md` on `main` (`70d902fc3`), noting every line added, removed, or changed since report 105 (especially from `two-phase-path-driven-planning` and `kit-text-changes-show-proof`).
+- Every command file under `govkit/bin/` referenced by report 105's "command" verdicts (e.g. `action.mjs`, `record-cmd.mjs`, `plan.mjs`, `level`, `open`, `hand.mjs`, `models.mjs`, `hold`), checking whether each command ALREADY prints/checks the guidance or still needs an edit before the card sentence can be removed.
+- Any open follow-ups touching `planning.md` (such as `the-planning-card-does-not-say-which-id-20261207`).
+- Byte counts: current size of `govkit/cards/planning.md` and projected size after applying the verdicts (both with and without the no-evidence kept sentences).
+- Established practice: reports 103 and 104 already cover outside practice on instruction-file size and ratchets; no further outside search needed here.
+
+## Budget and stop
+Medium budget. Stop once every unit of current `govkit/cards/planning.md` is mapped to its verdict, every "command" verdict is verified against current code (already handled vs needs command edit), and every kept sentence with no evidence is listed with its exact text, byte size, and origin/purpose.
+
+## Handed to
+Handed to a research worker (`--unit research`), because reading report 105, the full planning card, and multiple command files exceeds the planner's 3-file pre-research limit.
+
+---
+
+entry: 133
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 70d902fc3
+summary: Other five cards audit delta against main, missing command guidance, kept sentences with no evidence, and shared rule placement for worker-that-is-out
+concerns: cards-trimmed
+status: open
+
+## Question
+For the other five cards (`plan-review.md`, `execute.md`, `delivery-review.md`, `completion.md`, `worker.md`), how does each card at commit `70d902fc3` compare against audit report 106, which commands still lack guidance before a "command"-verdict sentence can be cut, which kept sentences have no evidence found, and where and how should the shared "worker that is out" rule (and any other shared-rule moves from reports 105 and 106) live and be wired into cards, `render.mjs`, `check-cards.mjs`, `text-limits.txt`, and `install.mjs`?
+
+Decision this serves: What exact edits `cards-trimmed` makes to the five cards, whether to create a new shared rule file (e.g. `govkit/rules/workers.md`) or place the text in an existing rule, which commands need edits first, and which kept-with-no-evidence sentences to put to the owner in the Meaning's Decisions.
+
+## Where to look
+- Research report 106 on the `govkit/records` branch.
+- Current `govkit/cards/plan-review.md`, `execute.md`, `delivery-review.md`, `completion.md`, and `worker.md` on `main` (`70d902fc3`).
+- Every command file under `govkit/bin/` referenced by report 106's "command" verdicts, checking whether each command ALREADY prints/checks the guidance or still needs an edit first.
+- `govkit/rules/` (all existing rules), `govkit/bin/lib/framework.mjs`, `govkit/bin/lib/render.mjs`, `govkit/bin/check-cards.mjs`, `govkit/bin/text-limits.mjs`, `govkit/text-limits.txt`, and `govkit/bin/lib/install.mjs` (to see how a new shared rule is declared, referenced by cards via `Ref:` or `# Rules`, rendered, released, and limit-checked).
+- Open follow-ups `the-text-a-worker-that-is-out-is-the-sam-20261208` and `the-execute-card-says-split-them-further-20261209` (and any other open follow-ups mentioning these five cards).
+- Byte counts: current size and projected size of each of the five cards and of the new/updated shared rule.
+
+## Budget and stop
+Medium budget. Stop once every unit of the five cards is mapped to its verdict, every "command" verdict is verified against current code, every kept sentence with no evidence is listed with its exact text and byte size, and the exact wiring for the shared rule (and any limit raise/new limit it implies under `kit-text` R2) is established.
+
+## Handed to
+Handed to a research worker (`--unit research`), because reading report 106, five cards, existing rules, and the command/renderer/installer files exceeds the planner's 3-file pre-research limit.
+
+---
+
+entry: 134
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 70d902fc3
+summary: Code, tests, kit-text proof checks, text-limits, and end-to-end verification surfaces affected by trimming the six cards
+concerns: cards-trimmed
+status: open
+
+## Question
+Which code surfaces, `text-limits.txt` entries, kit-text proof checks, and tests under `tests/govkit/` read, assert, or pin the six cards, rules, or rendered card output; what does `govkit/docs/placement.md` and the kit-text proof checker require of a plan that trims cards and adds a shared rule; and how do existing tests cover the item's "You will see: An action run end to end on the trimmed cards, its records complete"?
+
+Decision this serves: The complete Parts affected list, firm Risk/Openness/Reach ratings, Tests section, kit-text proof design, and whether a new test or live check is needed for end-to-end verification on the trimmed cards.
+
+## Where to look
+- `govkit/docs/placement.md`, `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`, `govkit/bin/check-cards.mjs`.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/record-cmd.mjs`, and `govkit/bin/lib/action.mjs` for how `kit-text` R2/R3/R4 checks work (specifically: how a plan proves edited/added/removed kit-text sentences, how `text-limits.txt` raises/new lines are handled at plan check and acceptance, and whether moving text into a new shared rule triggers a new-file limit ask).
+- All test files under `tests/govkit/` that read `govkit/cards/*.md`, call `render.mjs`/`check-cards.mjs`/`text-limits.mjs`, or assert specific wording from any of the six cards or rendered cards.
+- Check whether any command or card-parser code depends on specific step IDs, section headings, or `Notes` / `Ref:` / `Routes` lines in the six cards.
+- Check how end-to-end action runs are tested today in `tests/govkit/` (and whether `govkit/standards/live-check.md` applies or if an existing integration test proves an action run end to end on the trimmed cards).
+
+## Budget and stop
+Medium budget. Stop once every test file and code file that pins card text/structure is listed with file and line numbers, every kit-text R2/R3 check constraint is documented, and the end-to-end verification options are clear.
+
+## Handed to
+Handed to a research worker (`--unit research`), because scanning `tests/govkit/` and the kit-text enforcement code exceeds the planner's 3-file pre-research limit.
+
+---
+
+entry: 135
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 70d902fc3
+summary: Planning card delta, remaining command gaps and five no-evidence keep decisions
+concerns: cards-trimmed
+answers: 1
+outcome: answered
+
+## Answer
+
+**Observed baseline.** The branch is `records`, not `govkit/records`; `records:research.md` holds the planning-card audit (entry 105, base `f6d63824d`). Its card was 533 lines, 32,713 B; main `70d902fc3` has 456 lines, 26,577 B (−6,136 B, −18.8%). `git diff f6d63824d 70d902fc3 -- govkit/cards/planning.md` is the exact line delta: 89 insertions, 166 deletions. `git log` on that path attributes it to `d68ac4118` (parallel research workers) and `8af32cc90` (planning redesign, implementing two-phase path-driven planning). The proof-row change (`af549e8a7`) changed no card lines; it changes the evidence the trim must supply.
+
+**Complete current-card crosswalk.** Line numbers below are at `70d902fc3`; numeric unit references identify rows of the earlier audit. K=keep or retain a minimal imperative; D=duplicate; C=command (including conditional cuts below); T=template; R=route; S=shared rule; X=remove. Headings, whitespace, step labels, and still-used fields stay as structure. Inserted `Phase` fields all stay, as do new `When` fields; these are renderer inputs, not explanatory text. Ranges containing several verdicts list units in reading order.
+
+| Current lines | Verdict and audit correspondence / delta |
+|---|---|
+| 1–13 | K title, purpose, context, profile (1–2, 12–13); purpose replaced by two-phase description. Old purpose explanations and ownership paragraphs (3–11) gone. |
+| 14–28 | K step shell; C inventory, profile, re-entry (28–30), D research follow-through (31); new Phase 1 field. |
+| 29–36 | K unclear-request instruction (36); D clear/no-request cases (37–38); K rewritten existing-item hand-off (39), now rates first and has explicit Phase 2 fallback. Old planner-step explanation (40) gone. |
+| 37–41 | K research question and fields (41, 43–44); Phase 1 or 2 replaces beyond-only (42), and timing changed from after intent to whenever needed. |
+| 42–60 | K hand-off (45), including new parallel disjoint questions with `--questions` (K invocation, not another explanation of timers); D reading limit/exceptions and worker-out pointer (46–48, 50); old “comes back by itself” (49) gone; Phase 1 or 2 replaces beyond-only (51); fields K (52–54, 56), old `Then: scope` (55) gone. |
+| 61–66 | K proposal/conversation (57–58); D purpose draft (59), K fields (61–62), Phase replaces beyond (60). |
+| 67–73 | K shape items (63); D talk it through (64); T overlap disposition (65), K fields (67–68), Phase replaces beyond (66). |
+| 74–79 | D one-at-a-time (69), but retain one copy of the sequencing judgment if deleting its Notes copy too; K requirements/scenarios and fields (70, 72–73); Phase replaces beyond (71). |
+| 80–83 | K order / ask priorities (74–75), T recommendation (76); Phase replaces beyond (77). |
+| 84–89 | C exact draft syntax (78), K shell and fields (79–80), new Phase field. Do not delete the instruction to draft merely because usage exists. |
+| 90–98 | New `rate-starting` replaces removed `first-look` (14–27). K sequencing, starting-item scope, three separate reasons and mark invocation (new; overlaps 17, 19, 21, 27); D eligibility details/profile pointer (20, 23–26, ratings rule/command); C backtick convention (22 remnant; see gap below). |
+| 99–117 | K approval, options, stop and check (81, 83–86); D one ask and ownership (82, 89); C ask content and fallback (87–88, 90; now Phase 1 reasons and Phase 2 fallback); R hold (91); new Phase field. |
+| 118–133 | K in-place yes/hold/no second ask (92, 94–95); C place creation (93, shortened); old no-plan-before-ask and combined-ask fallback (96–100) gone. D offered follow-up handling (101–102), X none line (103), but preserve actual command forms once at the rule/stop if needed. |
+| 134–145 | Move of findings step without prose change: K settle instruction and Ref (32, 35); D repeated findings/always-yes material (33–34) only after safeguarding the task Actions/reference and `corrected` sequence. New Phase 2 and findings predicate. |
+| 146–155 | C old gating (104) now structural; K edit/look/close (105–107); C old report mechanics (108) gone except K imperative to give report; D no-plan prose (109) gone; K condensed outgrowing/revert instruction (110–112), C fallback (113) now omitted, and check failure (114); trial-backed no-widen wording is absent here but in complete's refusal. K fields (115–116), with `When: in-place` replacing `simple`. |
+| 156–177 | K draft/submit and firm ratings (117, 119), D location/profile/lowering (118, 120–122, some now shortened or absent), C path-switch re-render (123, rewritten), T actions and owner Ask lines (124–125), K fields (126–127, plus Phase and path predicate). |
+| 178–195 | K comparison and stop/ask (128, 135–139); T three questions (129–131), D no ask/outside item/raised ratings (132–134, re-render wording replaces restart); Phase added. Ensure the semantic comparison actually survives in the template or card. |
+| 196–216 | K tasks/check (140, 144), C parts check and simple-scope disclaimer/route effects (141, 145, 147); D actions and repeated outside-item instruction (142, 148); T no separate test/doc blocks (143); K conditional use of existing yes (146); X held-item exceptional wording (149) after output check; K fields (150–152), plus Phase. |
+| 217–225 | K revised approval draft and check (153–154); C fingerprint/status and tasks not yet written (155–156); K fields (157–159), plus Phase. |
+| 226–249 | K question, options, stop, open and hold (160, 162–164, 167, 169); D path explanation and repeated show-unchanged instruction (161, 165); C ask composition/open effects/withdrawal effects (166, 168, 170); new Phase field. Keep an actionable withdrawal answer, not the stale Notes pointer. |
+| 250–258 | K write tasks & fields (171, 174–176), D actions (172), R next/reviewer (173: keep actionable route invocation once); Phase added. |
+| 259–273 | D path explanation and repeated Actions/no-build (177, 179, 182), K draft/check/route/owner update and fields (178, 180–181, 183–185); Phase added. |
+| 274–303 | K question, fields, check and approval invocation (186, 191–194, 197); D one ask, corrections, repeated ask/hold/revise/Ask lines/re-check (187, 189–190, 195, 198–199, 202–203); C eligibility, composition and raised openness (188, 196, 201); R withdraw (200; retain owner words and an actionable route), plus Phase. |
+| 305–357 | K Records and Routes (204–220), unchanged. |
+| 358–377 | K move conversation judgments into Phase 1 steps (221–222, 224–226); D sequencing (223, keep one copy), X revise (227); C commit seats (228); R withdrawal/right to keep items and done in place (230, 240); D correction/reapproval/large revision (234–235, 241, 243), somewhat shortened; S incomplete research limit (242). Old expanded commit/withdrawal/route paragraphs (229, 231–233, 236–239) gone. |
+| 379–412 | D worker waiting/notice/long turn (244, 246–247: shared home plus always rule 6); C name/expected time and timer/fallback mechanics (245, 248–249, 251); S open-owner-question judgment (250). No textual delta. |
+| 414–456 | C profile output, host-tool model change and recording choices (252, 257–258); D binding/weaker/stronger/build (253, 255–256, 259); K avoid unnecessary ask for started planners (254, retain effect via rules/output); T brief and shared ownership (260). Only wording deltas: “whenever ratings are set”, “Phase 1 ratings” replace first-look references. |
+
+**Command verification, by audit unit.** Read at the stated base; “present” is source evidence, not execution. Retired means there is no corresponding sentence left to cut; do not restore old instructions to preserve an audit row. References to files in this subsection are relative to `govkit/bin/lib/`.
+
+| Units | Status at base and practical consequence |
+|---|---|
+| 4, 87–88 | Present: `plan.mjs:1008` `intentShown`/way line compose the recommendation, next owner contact, eligible item, ratings and known actions; `action.mjs` commits the selected route. Unit 4 retired in Purpose. |
+| 14–16, 18, 20, 22, 24 | Old first-look block retired. `level.mjs:159–181` stores separate Phase 1 reasons and prints research/profile; `:214–244` checks eligibility/rating/requirements; `deliver.mjs` checks safe files; `complete.mjs:522,555–566` parses and runs a leading backticked command. **Partial for surviving 22:** parsing is not guidance to put the command first, nor instruction to perform a non-command look. Keep these or deliberately surface them at marking/opening; a closure refusal is too late to correct a skipped manual look. |
+| 28–30 | Present as inputs: `action.mjs:499–500` profile/projected context; `inputs.mjs:301–320,351–431` named headings, research recency, plan/findings. Reduce the inventory, not the instruction to read the inputs. Verified emitted sections, not that every phase emits an identical inventory. |
+| 40 | Retired; equivalent projection is built (`render.mjs:52–87` and `action.mjs` planning projection); existing-item hand-off still needs its own rating and failure/fallback guidance. |
+| 78 | Present: `action.mjs:338–344` drafting commands and generated approval draft; `record-cmd.mjs:548–591` submit usage/receipts and actual item/capability ID checks. Preserve the step's required output and minimal drafting action. |
+| 90, 93 | Present: `action.mjs:1432–1482` opens work, reports location, names planner/ownership or no-planner continuation, marks next edit. Keep the approval route invocation (not just the report it returns). |
+| 98–99 | Retired, not a mandate to resurrect the one-ask-before-planning exception. `plan.mjs:1015` still composes combined text where used; `action.mjs` checks/records revisions and plan approval, distinct from former Phase 1 timing. |
+| 104 | **Resolved:** `render.mjs:52–75` and current `When: in-place` project only the in-place edit on that way. |
+| 108, 113–114 | Present: `complete.mjs:497–505,537–566,598–612` reports/checks, preserves failed edit and prints retry or hand-off; `level.mjs` `plannerAfterMark` reports started/fallback. Unit 113 retired; 114 no longer merely inferred from a comment: both recorded-look and project-check failure strings name the repair. Delivering the report to the owner remains a human action. |
+| 123 | **Resolved:** `level.mjs:121–154` emits a re-rendered Phase 2 card when path changes while planning, and explicit next review/re-check instructions after approval. Keep requirement not to build before the newly applicable yes; do not claim it reprints on every rating change. |
+| 141 | Present for parsed file references: `plan.mjs:1051–1053` checks each named step file against Parts affected; retain the requirement to name a file via the task template/check, not infer this predicate catches omitted paths on its own. |
+| 145, 147 | **Resolved:** `action.mjs:1314` explicitly says the check does not compare plan/item, identifies the planner judgment and both outcomes; `:925–945,1386ff` applies existing yes when recording. Keep comparison and responsibility; remove duplicate disclaimer. |
+| 155–156, 166 | Present: `action.mjs:1272–1295` stores fingerprint and says tasks not yet written; `plan.mjs:893–936` puts decisions first and choices last. Do not remove check invocation, `open --approved` or unconditional instruction to show the checked text unchanged unless there is another actionable home. |
+| 168 | Partial if exact mechanics are needed: `action.mjs:1819–1849` reuses and advances existing worktree; printed `opened`, worktree, plan and draft paths cover the operational need, but don't say the branch was advanced. Keep the `open` call, drop the mechanical story unless explicit advance notice is desired. |
+| 170, 231–233 | `action.mjs:825–832,1466–1482` prints removed/kept paths and retained-branch removal guidance; 231–233 retired. Remaining refusal/withdrawal consequences can go; 170's “(Notes)” no longer points to those details. Route tables show a route, not when to invoke it or pass owner words: preserve an explicit no/withdraw action. |
+| 188, 196, 201 | Present: renderer suppresses reviewed ask until ready, `action.mjs:1495ff` guards approved route, `plan.mjs:927–936` composes review response and choice; `level.mjs:121–127` names two re-check questions and required citation after raised openness. |
+| 228–229 | Route shows actual commit seats (`action.mjs:1380–1407`); `inputs.mjs:410` shows stage and uncommitted status, not a full up-front commit-seat inventory. Unit 229 retired; 228 can go as a description of effects, not on the claim that start prints the sentence verbatim. |
+| 236, 239 | Retired; `action.mjs:1482` emits next target, and `next` finds reviewed approval/re-check status in the route/state logic. |
+| 245, 248, 251 | Present: `hand.mjs:473–505` prints expected time, tell/end/no-wait, twice-expected first check, or `waiting:`/`hand wait`; `:885–930` checks worker state. No need for separate timing prose. |
+| 249 | Partial: `hand.mjs:908–940` prints elapsed/expected, available last lines, stop/reschedule and hour cap; `:586,784ff` handles retry/failed records. **Not emitted:** how to distinguish progress from stuck (same step/no new lines/unavailable answer). Keep this judgment once in the shared rule, not four cards; if moving it into output, add it before cutting. |
+| 252, 257–258 | `level.mjs` and `models.mjs:259–305` print current/called profile, exact called model/provider/effort and model commands; `action.mjs:1268,1577` prints choice/recording forms. **Still missing (257):** a host-specific tool/identifier instruction (Paseo **agent ID**, not the printed session ID) and actionable fallback for hosts without a model setter. The generic “your host's tool” is not enough. Do not confuse the model ID already printed with the agent ID used to target the tool. |
+
+**Adjacent dependencies (not a stealth expansion of the old command verdicts).** `level.mjs:283ff` and action's reviewed approval check/result print hold/resume; ask-first `plan written --check` at `action.mjs:1295` gives an open/write/take sequence, not the hold-at-once instruction. Keep that instruction at the Meaning stop if output is unchanged. `hand.mjs:345ff` enforces disjoint questions, and `:509–545` accepts a planning brief, but is not a template for its required contents. `govkit/records/plan.md` carries many template moves already; verify a real home for the three semantic simple comparisons, the hand-on brief and unapproved re-check/action-reference details before deleting. In particular don't treat the keep-only estimate as proof every T or D move is already implemented. `approve-intent` offered-list text can use `inputs.mjs:424–427` and the follow-up rule, but retain usable keep/drop commands in the chosen home. The early phase/method timing and approval stops belong in executable paths and their checks; don't reintroduce old first-look text.
+
+**Keep decisions with no evidence found.** Byte counts below are UTF-8 after joining wrapped lines with single spaces, excluding surrounding step syntax and indentation unless included in the quote. They describe units, not exact subtraction from a rendered card. “No evidence” means the earlier audit found no direct evidence for keeping this exact sentence here, not that the underlying behavior is optional.
+
+| Audit unit, current lines | Exact current text or surviving fragment | Bytes now (audit bytes) | Origin and reason to reconsider placement |
+|---|---|---:|---|
+| 39, 32–35 | A main session told to work on a wanted item rates it at `rate-starting` and starts its planner (`govkit hand <name> --unit planning --items <id>[,<id>]`); on a host that cannot start one, it continues into Phase 2 after rating. | 228 (267) | `f0e1ee0c1` plus planning redesign `8af32cc90`; selects an already-wanted item's hand-off rather than repeating approval. Audit inferred need from double-ask finding, not observed benefit from this wording. The redesign and `hand.mjs:1042` now independently support rating before hand-off; fallback still needs an actionable home. |
+| 106, 147 | perform the recorded look | 25 (42) | `f0e1ee0c1` plus `8af32cc90`; now a clause in the edit/close sentence, replacing “Make the look you named at the first look.” The manual obligation survives in current code's assumption, not necessarily its output. Keep or move the instruction; don't silently erase a manual proof. |
+| 139, 192–195 | On a yes to the plan as written, write the tasks and check the plan as the next step says, then take `plan written` with `--owner "<their words>"`, which records them as the plan's approval. | 190 (190) | `f0e1ee0c1` mixed authorship; tells the planner how to record widened simple work. Current check names owner words for an outside-item plan; preserve sequence if cut. |
+| 144, 200–201 | Then check the plan: `govkit route planning <plan name> "plan written" --check`. | 80 (80) | `7e128f99a` mixed authorship; starts the check whose answer determines whether the existing yes applies. No direct evidence for this wording; do not remove the only practical check invocation for this path. |
+| 181, 267–268 | Tell the owner in one line that the plan is being reviewed and that they are asked next, on the reviewed plan. | 110 (110) | `f0e1ee0c1`; progress expectation at review hand-off. Owner-approval requirement link inferred, not direct evidence; standard hand-off update plus explicit next ask is plausible replacement. |
+
+The old no-draft-before-ask sentence (unit 96, 71 B, `f0e1ee0c1`, “Where the host can start a planner, no plan is drafted before this ask.”) had weak trial evidence, not literally none, and has no live wording to decide on. Do not re-add it. New Phase/rating/research text did not exist in the audit; use redesign/parallel-research checks and records for those additions, not a no-evidence label by default.
+
+**Projection (estimate, not ratchet values).** A line-splice scaffold retaining schema, short step shells, kept prose, Phase fields, shared-rule/template moves and conservative placeholders for gaps was 11,593 source bytes (including the five keep decisions, 633 normalized B). A pure subtraction gives about 10,960 B without them, before reflow and restoring any invocation that loses its only home. Round to **about 11.6 KB with / 11.0 KB without**; allow several hundred bytes for final wording and placement of the fallback/hold/model/brief instructions. These are current-base estimates rather than the old audit's scaled 11.3 KB target. Do not set file or printed-card limits from projections: count the actual file and rendered views after edits. Source length checked directly with `wc -lc`; no production card or command was edited to make the scaffold.
+
+## Repository surfaces
+
+- `govkit/cards/planning.md`, `govkit/cards/{execute,plan-review,delivery-review}.md` — exists; current unit map and the other copies of the worker-out notes.
+- `govkit/docs/placement.md`, `govkit/text-limits.txt`, `govkit/bin/{text-limits,check-cards,render}.mjs`, `govkit/bin/lib/{framework,render,text-size}.mjs`, `govkit.yaml` — exists; placement, schema, per-file and printed bounds, plan-proof checks, and project verification. Current raw planning file bound is 26,577 B; raw and rendered bounds differ.
+- `govkit/bin/lib/{action,inputs,record-cmd,plan,level,complete,deliver,finding,follow-up,hand,models,launch}.mjs` and `govkit/bin/lib/usage.mjs` — exists; all command homes above, `open`/`next`/`route` in action, `hold` in level and held-state routing, help, launcher-specific model capabilities, checks and results. `govkit/needs.md`, `govkit/trace.md`, `govkit/docs/{action-command,hand-over}.md` — exists; command/requirement trace and documented behavior to keep consistent if moves change the home.
+- `govkit/records/{plan,items,governance-ledger,plan-ledger,research}.md`, `govkit/rules/{ratings,research,findings,follow-ups,always}.md`, `AGENTS.md` — exists; primary homes for procedural duplicates, draft fields and comparison/approval evidence. A planning hand-on brief template with all current Notes content was not established by the inspected command/template references — missing as a verified destination.
+- `capabilities/{planning,proportion,owner-approvals,research,model-selection,sessions,kit-text,records}.md` — exists; guarantees, not a reason to repeat command effects. `govkit/PLAN.md` — missing at this base (checked the worktree/main tree; earlier history/follow-ups refer to it).
+- `tests/govkit/{render,framework,plan,record,check-route,open,models,hand-packets,hand-return,hand-end,text-limits,usage}.test.mjs` — exists; relevant regression surfaces for projection and visible stops, syntax, approval and withdrawal, model/output and byte bounds. Select only tests covering the actual moves.
+- `research.md` on `records` (entries 103–105); `items/cards-trimmed.md` on `records`; `plans/{planning-redesign,parallel-research-workers,kit-text-changes-show-proof,kit-text-principles,simple-work-approved-by-its-item,profiles,session-orchestration}/{plan,ledger}.md` — exists; prior evidence, incoming intent, introduction of Phase gates/parallel research and proof of additions/removals, history of the audit's principal wording. `govkit/audit/{four-ways-trial,profiles-live-trial,cards-and-records-audit-20261205}.md`, `govkit/docs/front-half-proposal.md` — exists; source and trial evidence inherited from audit, not new live runs.
+- `follow-ups/` on `records` — exists; checked statuses and planning-card/worker-out mentions. Direct open dependency: `the-planning-card-does-not-say-which-id-20261207`. The duplicate worker block (`the-text-a-worker-that-is-out-is-the-sam-20261208`), route projection (`at-meaning-the-planning-card-s-route-lis-20261208`) and scope question (`the-planning-card-s-scope-step-asks-for-20261204`) are taken; the “also at this stop” and first reply are done. The redundant parser test (`the-planning-only-test-every-field-line-20261208`) is open but separate from prose. Open cheaper-model ask issues (`keep-the-offer-of-a-cheaper-model-out-of-20261209`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `sessions-put-an-offer-of-a-cheaper-or-st-20261209`) concern policy/noise, not authority to change those choices here. Open-ended exploration and the unrequested constitution-change ask are orthogonal; leave them open, not bundled. No separate live command-gap implementation was identified in open local change worktrees; do not treat follow-up status as proof of implementation.
+
+## External sources
+
+None needed. Repository reports 103 and 104 already cover established practice. No new external search.
+
+## What this changes
+
+- Plan from the current two-phase map, not from the audit's old 533-line card. Preserve predicates, human judgments and actionable transitions; only delete prose where the verified home is sufficient. The new path re-render and simple-check disclaimer require no new implementation for the audit's original gaps.
+- A safe trim without changing output keeps the model-tool/ID and in-place proof guidance (or moves them into one applicable rule), the hold sequencing until it has a home at the Meaning stop, and puts the stuck-worker judgment into the shared rule. If changing output to enable further removals, name the exact lines/hosts, the manual-look/backtick instruction and their proofs. The wanted item both asks to make missing commands say it first and excludes “The text that commands print”; resolve this scope conflict explicitly in Meaning before changing any output. Limit the decision to placement, not changing which profile or approval applies.
+- Put the five surviving no-evidence items to the owner as keep or move/cut options. Recommend retaining or relocating the underlying instructions, and trimming the standalone review progress wording if standard hand-off already tells the owner when they are next asked. Record additions/removals and homes under the new kit-text proof requirement; lower limits from actual file/render sizes after verification.
+
+## Not checked
+
+No live command/route/host, agent model change, or test execution. Trial observations are inherited unless a current source branch is cited above; external session logs and audit scratch files were not consulted. No final trim was drafted/validated; byte projections are not proof that the proposed card parses or every template move is safe. Other cards were considered only as sharing the worker-out rule; their separate unit audits are outside this question.
+
+## Supersedes
+
+Updates planning-card audit report 105 for the new base: its raw size and first-look/combined-ask text are obsolete, its two command blockers for path re-render and the simple check disclaimer are implemented, and its in-place failure-message inference is supported by current refusal text. It remains the source for historical attribution and evidence; the model-tool/agent-ID gap remains open.
+
+---
+
+entry: 136
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 70d902fc3
+summary: Mapped the five cards, verified the command handoffs, and found guidance that must stay or move before cutting; use a dedicated worker-out rule.
+concerns: cards-trimmed
+answers: 2
+outcome: answered
+
+## Answer
+
+### Base delta and unit map
+
+Observed with `git diff f6d63824d 70d902fc3 -- govkit/cards/...`: four files are identical. Delivery review alone lost the `When: beyond` field on `tests-and-documents` (audit unit 38; 18 file bytes); the review is now due on simple work too. Do not restore that field. The audit's unit bytes collapse whitespace; its file bytes and unit bytes are not interchangeable. Here is its exhaustive map carried forward, with that deletion and qualifications below. Numbers are the report's card-local unit identifiers. Within each row all units not otherwise listed are keep, including schema; preserve the typed step heads of mixed units.
+
+| Card | Current file bytes | Command | Duplicate | Remove | Other moves |
+|---|---:|---|---|---|---|
+| Plan review | 7160 | 8–11, 61–64, 66, 71, 74–75, 77 | 3, 51, 65, 68, 70, 72–73 | 52, 67, 69 | 76 shared; 70 supplies its lead |
+| Execute | 6058 | 6–7, 13, 15, 17, 40, 43–44, 46 | 9–10, 20–21, 28–29, 39, 41–42 | 16, 18, 36 | 30 route; 37–38 standard (verify coverage); 45 shared; 39 supplies its lead |
+| Delivery review | 6862 | 8, 52–54, 56–57, 62, 65–66, 68 | 7, 28, 30, 55, 58, 60–61, 63–64 | 59 | 67 shared; 61 supplies its lead; 38 absent |
+| Completion | 4963 | 5–6, 25–26, 31, 40, 45–49 | 15–16, 38–39, 41–42, 50 | 44 | 19 template |
+| Worker | 2319 | 8 | 7, 10–11, 13, 15–18, 23, 25 | none | 14 template |
+
+Legacy Review-line removals (plan review 52/67): `git grep` at base finds only the six historical files audit 106 lists; the only local `change/` branch is this change at base. Keep the legacy parser and runtime guidance (`plan.mjs` and `action.mjs`), not the card restatement. The standalone independent-review note (69) names a missing rule; removing it does not change the supported review flow. Execute 18: remove the parallel-task suggestion; the current hand gate does allow *disjoint research questions* alongside each other, but no second task hand. The performance/quality rationale clause need not be removed merely because of the parallelism finding: if owners still want that discretion made explicit, retain it as a sequential batching judgment, not parallel execution.
+
+### Command verdicts, checked at base
+
+- **Plan review (8–11, 61–64, 66):** `hand.mjs:reviewInputs` prints explicit pre-approval instructions and the due review questions (`inputs.mjs:levelText`), ratings and supplied `--unchanged` reasons. It omits the reasons heading when there are none or the packet is bounded; silence is not an explicit affirmation that Meaning is approved/unchanged. Retain the separate blocked criterion (14); do not infer approval from silence. `action.mjs:start`, `record-cmd.mjs:startRecords`, and the packet skeleton/submit instructions cover draft creation, sections and submission; the old manual `record new` instruction is unnecessary. `action.mjs:handedWork`, `planNeedsFresh`, `startReviewer` and the route's `toAsk` branching cover fresh first review, the hand fallback, and return to planning for the owner ask; the findings rule covers explaining findings at that ask. 11's same-criteria wording has no separate assertion in output, but the same due-step generator applies on both approval paths; keep that invariant when changing output. If removing 10 is intended to transfer an explicit positive status rather than just remove an overstatement, first make `reviewInputs` explicitly distinguish approved/no change, approved with reason, and no approval, without guessing at bounded history.
+- **Execute (6–7, 13, 15, 17):** `action.mjs:checkReviewedPlan`/`planUnapproved` and the resolved next action hold the approval gate; always rule 4 explains the two paths. `hand.mjs:tasksInputs` derives and enforces profile groups, prints grouping on refusal, then picks the profile for launch. **However**, `action.mjs:handedWork` suggests one all-task hand on the short-start path without grouping profiles. If command guidance is to replace the card's profile hand instruction even on short start, make that suggestion group by `profileOf` first, with the next group handed after filing the current one; otherwise keep the default batching guidance (14), with its enforcement clause cut. The sequential gate is real (`hand.mjs` stale/out loop); it checks every checkout of this change and rejects running/unknown/unfiled task hand-overs. `hand.mjs` prints the worker's expected time, says to tell the owner and end the turn, and says not to run `hand wait` on an asynchronous hand. Preserve the “never an estimate of your own” obligation once, not in four cards.
+- **Delivery review (8, 52–54, 56–57):** `action.mjs:start` calls `deliver.mjs:checkFor`, adds the check and `whoReviews`, and creates the regular or short recheck draft; `deliver.mjs:deliverCheck` prints reuse and `--fresh` and supplies the draft sections; `action.mjs:startReviewer` launches after `delivered` when fresh review is due and supplies fallback (with no launcher, start first to learn whether a fresh review is needed). `record-cmd.mjs:startRecords` names submission for direct starts; `hand.mjs` gives the reviewer the packet submit command. Remove the explanatory commands, keeping the instruction to read the mechanical check and the rule not to rerun it, with an unconditional home for the latter. The old note about what to run when no check could be made is not a normal start fallback: start computes the check, and the no-check guard gives `govkit deliver-check <name>` if no proof of record exists. Don't promise a successful start after an exception in the check.
+- **Worker-out common commands (plan review 71/74/75/77; execute 40/43/44/46 plus 15; delivery review 62/65/66/68):** `hand.mjs` already prints the owner update/end-turn instruction and `waiting:`/`Then: govkit hand wait` fallback, including when hand was called through a route. It schedules the first timed check at twice expected time and `checkOne` handles stopped workers independently of a finish notice. The timer mechanism need not remain card prose; it does **not** itself teach that a permission pause or a worker message is not a finish notice. Keep that qualification in the shared rule if still wanted; or add it to hand output first. `checkOne` prints elapsed/expected, last lines and (when scheduled) next check, but **does not** print the ordinary `hand again`/`hand stop` choices before the one-hour cutoff. At the cutoff it prints stop-or-tell-owner only. It also cannot judge whether work is moving/stuck or whether to hand again or do it locally. Preserve that judgment in the rule; add the ordinary concrete commands to `checkOne` before cutting them from the block, or include them once in the rule. Preserve the distinction between a failed hand and a worker session kept for inspection (`handStop`). Always rule 6 already covers notice priority, finishing the current turn, and judging by the filed entry, not the notice.
+- **Completion (5–6, 25–26, 31, 40, 45–49):** `complete.mjs:completionBlocks` and `action.mjs:splitInputs/start` print evidence, reviews, scenarios, plan confirmation rows, follow-ups and requirement applicability. Keep the read step. `action.mjs` explicitly refuses open findings (the simple-work `open-findings` refusal tells the agent to ask the owner; audit's attribution to `complete.mjs:owner-action` is wrong). `complete.mjs:acceptedRun` checks stale items before merging and again against the actual merge base. **Missing scenario evidence is not the same as missing Scenarios fields:** `record-cmd.mjs` validates the latter and delivery review judges the former; `accepted --check` is not a general detector of unsupported scenarios. Keep the completion blocked criterion for that human judgment unless an approved replacement explicitly preserves it. `acceptedRun`/merge integration run the pre-merge project check and record the merge; `finish` prints the simple-work report, ready items, cleanup and main-folder guidance, and attempts to retain/rename the planner where applicable. Remove the mechanical story, but keep “Show the owner the report” and “close nothing yourself” unless the success output tells the caller to do them; merely printing a report/location is not the same as instructing relay/non-closure. No change to publication policy. For steps that formerly described checks, retain their structural heads and route selections.
+- **Worker (8):** `reviewInputs` prints due steps/criteria and the review skeleton says to answer each section; that is the operative packet, not the overview on the worker card. `tasksInputs` also already states the Actions-line authority/stop rule (relevant to keep 12), and templates say where actions are recorded. Review templates expressly prohibit reviewer test runs. Retain the task Proof instruction (15) unless `hand.mjs` unconditionally supplies it in task packets; `standardsFor` is conditional on plan Tests/Documentation and bounded reviews omit standards. Avoid moving unconditional instructions into optional material. Execute 37–38 are not fully matched by `testing.md` (“Who runs what” covers retry after a change and no other runs; no expressly matching two-extra-attempt cap). Keep any live retry cap in a place that reaches the relevant task/planner even when Tests is none, or request an explicit decision to change it. Do not treat those units as mechanically safe duplicate cuts.
+
+### Kept units for the Meaning decision
+
+The following are the nineteen P6 keep units in audit 106; quoted with line wraps normalized, sizes in the audit's UTF-8 unit convention (including typed head where audited as part of the unit). Absence of empirical evidence is not evidence that a step can go. Recommend retaining judgment and safety-bearing units on this pass; offer removing or shortening only where the Ask/template/command demonstrably carries the same obligation. “No evidence” here means no operational evidence specific to the unit, not no requirement or no observed related evidence.
+
+- Plan review 20 (74 B): `3. review \`check-documents\` · Check the Tests and Documentation sections.`
+- Plan review 25 (61 B): `4. review \`review-risks\` · Review the risks and assumptions.`
+- Plan review 31 (80 B): `5. review \`review-meaning\` · Review the meaning against the items and purposes.`
+- Plan review 37 (57 B): `6. review \`challenge-research\` · Challenge the research.`
+- Plan review 44 (65 B): `7. review \`challenge-alternatives\` · Challenge the alternatives.`
+- Delivery review 13 (74 B): `2. review \`tasks-delivered\` · Check each task against its diff and proof.`
+- Delivery review 18 (61 B): `3. review \`nothing-unplanned\` · Check for unplanned changes.` (mechanical file coverage, not judgment within a file).
+- Delivery review 23 (290 B): `4. review \`actions-match\` · Compare the actions the evidence says were taken (its section "Actions that needed a yes") with the tasks' "Actions:" lines, the plan's section "Actions that need a yes" and the owner's later yes on the ledger's lines; one that none of them covers is a finding.` (authority requirement).
+- Delivery review 37 (73 B): `6. review \`tests-and-documents\` · Check the planned tests and documents.` (now all paths).
+- Delivery review 43 (71 B): `7. review \`criteria-shown\` · Check each scenario against the evidence.`
+- Completion 12 (148 B): `(1) What was delivered: what is different for the owner now, with the work's three ratings and any raise since the approval (the check prints them).`
+- Completion 13 (47 B): `(2) The proof: what was run and what it showed.`
+- Completion 14 (303 B): `(3) For you to check: a short numbered list from the \`owner\` rows the check (\`accepted --check\`) printed (the delivery review's \`To check:\` lines say what to look at), each one concrete thing to look at or run and what the owner should see, with anything that can be shown printed in the message itself.`
+- Completion 24 (192 B): `4. act \`merge-on-yes\` · Take the route \`accepted\` with no owner words: the work is merged on the owner's yes to what is wanted, the one ask simple work gets, and the owner is not asked again.` (unique no-owner-words instruction; rationale repeated).
+- Completion 30 (101 B): `The command applies the items' requirement changes, merges and publishes; nothing is applied by hand.` (keep no hand application; publication is conditional).
+- Completion 43 (63 B): `A completed plan is never reopened: a fix is a new wanted item.`
+- Worker 6 (63 B): `Use nothing else: no summary from whoever handed the work over.` (fresh context requirement).
+- Worker 12 (99 B): `A task: the actions on its "Actions:" line are approved work, and a task without the line has none.` (current packet independently carries it; the lost-card-line episode is not evidence that the extra copy helps).
+- Worker 24 (82 B): `It runs formatters and fixers only on the files its unit names, never on a folder.`
+
+Outside the P6 set, audit 106 also qualifies plan review's purpose (2, 194 B), execute's read-tasks step head (5, 106 B), and delivery review's simple scope instruction (29, 86 B) as supported by purpose/head or non-review-stage evidence only, and gives a policy rather than empirical evidence for delivery review's out-of-item finding (31, 81 B). These need no separate proposed deletion: keep the purpose, typed head and scope checks. Other keep rows marked structural stay by schema rather than field-by-field empirical evidence.
+
+### Shared rule and wiring
+
+Recommend `govkit/rules/workers.md`, title `A worker that is out`, `Applies: pasted`; summary `While a handed worker is out, end the turn and handle its return or timed check without reopening an owner stop.` Existing `always` is broader than the four handing actions; ratings is about which profile and which reviewer; research is not for task/review return handling; findings, follow-ups and capabilities cover other decisions. A default preamble would unnecessarily reach completion and the receiving worker. Keep the lead paragraph and the owner-question bullet once (760 file bytes with this title, metadata and original execute wraps); if no `hand.mjs` changes, keep the ordinary running/stuck bullet, the permission/no-notice qualification and the command-time-not-estimate qualifier in the single rule. Using the complete current execute bullets for those three additions, including the tell-owner duplicate already printed by hand, budgets about 1.8 KB total; trim overlap in the drafted wording. For example, exact size with original wraps and all three bullets, without inserting extra blank lines, is given by the sum of the 760 B version and execute lines 83–84 and 93–105.
+
+- In source add `Ref: rules \`workers\`` to execute `hand-tasks` and planning `conduct-research` (augment any existing Ref); add the reference to the always-due input step of each review (`read-plan` and `read-delivery`), augmenting existing refs. Remove all four Notes copies and fix execute/planning's intra-card pointers. Do not add Workers to the worker or completion card. For planning, refs on research alone do not reach all later starts/routes: also ensure the plan-writing/reviewer-launch view reaches it, or have hand/route output name `govkit rule workers` at every successful asynchronous hand. The latter also covers short start, which does not print the full card/ref list. For actionable guidance on timed/manual checks, include the rule command in the running-worker output or ensure the owning session is directed to read it when handing. These are delivery seams, not new worker procedures.
+- `framework.mjs:files/ruleSection/load` discovers rule Markdown, checks the existing metadata, and derives use from step `Ref` (`rulesOf`). Source `# Rules` is not the action's reference mechanism. `bin/lib/render.mjs` emits the generated `# Rules` link/summary for visible steps in compact form and full cited rules in whole form; `renderStatic` omits pasted rules. `bin/govkit.mjs` already serves `rule workers` through the catalogue. No framework, `bin/render.mjs`, `bin/lib/render.mjs` or `bin/check-cards.mjs` production changes needed for a normal referenced rule. Check all planning projections and review levels for a surviving reference, and short starts/route launches separately; a valid catalogue reference does not guarantee visibility in a particular projection.
+- `bin/lib/install.mjs` archives the manifest's paths and walks archived directories; `govkit/install-manifest.txt` already lists `rules`. No installer/manifest change for Workers. `text-limits.txt` is not currently in that manifest, independently of this recommendation; no distribution change proposed. Release/install coverage should assert the rule is delivered and not added to the always block.
+- Planning's separate budget/blocked-report rule (audit 105 unit 242) belongs in `rules/research.md`, under the use of research in decisions, not Workers. Keep the exact caveat that the owner must have seen the status before the report supports intent/Meaning; merely routing or listing the report is not equivalent. No matching outcome-based semantic gate found in the action/record path. Reviewers of a plan must receive the rule even on paths where `challenge-research` is not due; use existing `review-risks` Ref or an always-due review Ref, and ensure handed/ bounded packets either carry it or name `govkit rule research` (already named via worker `given` when omitted). The other audit 105 shared-rule unit (250) is the same owner-question bullet as audit 106, not a second rule. The planning-only profile paragraph is outside this worker rule; use the ratings/level guidance per the separate planning mapping.
+- `bin/lib/text-size.mjs`/`bin/text-limits.mjs` measure file and rendered-stage bytes independently and check each entry against `govkit/text-limits.txt`. Add `file rules/workers.md <measured bytes>` with owner approval. Moving the research line verbatim as a new paragraph projects `rules/research.md` from 3066 to 3197 B; ask openly for that raise and check projected worker whole variants that receive the Research rule (some omit it), and planning projections. Use `--lower` for shrinks, not for new/raised/removed entries; state them at acceptance with the owner's words per the kit text growth requirement (R2, `capabilities/kit-text.md`). Compact card refs add summaries/links, not full rule text; a change in which rules appear in an earlier stage can affect that stage even as the file gets smaller.
+
+### Projected sizes
+
+Audit-only kept unit bytes including retained step heads: plan review 2780; execute 1508; delivery review 2811 after the already-removed field; completion 2114; worker 1183. These are lower-bound content figures, not proposed file limits. Estimated UTF-8 file budgets under the recommendations above (keep the 19, including dependent wording; restore incomplete command transfers as noted; retain step structure, normalize wraps, add rule refs): plan review 3.0–3.2 KB (from 7160 B); execute 1.8–2.1 KB (6058 B); delivery review 3.0–3.3 KB (6862 B); completion 2.4–2.7 KB (4963 B); worker 1.4–1.6 KB (2319 B). Worker-out rule 760 B for the lead/owner-question version alone or about 1.8 KB for the no-command-edit variant described above; Research 3197 B with the added paragraph unchanged. Ranges allow headers, spacing, conditions and safeguards; they are not measurements of an edited candidate, nor exact rendered stage sizes. Measure the planned final source and each rendered variant before proposing actual limits.
+
+## Repository surfaces
+
+- `research.md` on local `records`: audits of planning and the other five cards (105/106), plus the original concurrency survey (80). Status: exists. The packet's named `govkit/records` ref does not exist; local `records` contains the entries. `govkit/audit/four-ways-trial.md`, `profiles-live-trial.md`, `rules-review.md`, `cards-and-records-audit-20261205.md` and `open-follow-ups-20261208-fullread.md` exist; the former four are audit evidence, not new run evidence for this answer.
+- `govkit/cards/{planning,plan-review,execute,delivery-review,completion,worker}.md`: assessed locations and explicit base delta. Status: exists. `plans/*/plan.md`: six historical legacy review lines; no other local open change branch at inspection. Status: exists. `govkit/docs/placement.md`, `govkit/PLAN.md`, `govkit/trace.md`, `govkit/needs.md`, `govkit/docs/hand-over.md` and `govkit/docs/action-command.md`: placement/check context and cross-references to retarget from old Notes to the rule; the latter docs/trace not fully audited for unrelated details. Status: exists.
+- `govkit/rules/{always,capabilities,findings,follow-ups,ratings,research}.md`, `govkit/preamble/`, `govkit/standards/testing.md`, `govkit/records/plan-ledger.md`: existing homes for duplicated instructions. Status: exists. `govkit/rules/workers.md` and an independent-review rule under `govkit/rules/`: missing.
+- `govkit/bin/lib/{action,hand,deliver,complete,inputs,plan,record-cmd,framework,render,install,text-size}.mjs`, `govkit/bin/{govkit,render,check-cards,text-limits}.mjs`, `govkit/install-manifest.txt`, `govkit/text-limits.txt`: runtime, catalogue, delivery and limit seams described above. Status: exists. `capabilities/{kit-text,execution,sessions,authority,review,research,completion}.md`: relevant guarantees, not targets for incidental redesign. Status: exists.
+- `follow-ups/the-text-a-worker-that-is-out-is-the-sam-20261208.md` on `records`: already **taken** by this change at the inspected tip (not open as the question assumed). `follow-ups/the-execute-card-says-split-them-further-20261209.md`: **open**, task concurrency premise remains wrong at base. Status: exists. `follow-ups/` on `records` also contains related packet/re-review, lost-card-line, unnecessary-run, profile batching, delivery check and completed-session records; those are follow-up inputs or other work, not extra scope. The needless full-check and scope-correction records cited in audit 106 support keeping a reachable instruction rather than a particular card copy.
+- `tests/govkit/{hand-packets,hand-rereview,hand-return,render,text-limits,install,deliver,record,complete-merge}.test.mjs`: checks to target if the plan changes their surfaces; test files exist but not used as run evidence.
+
+## External sources
+
+None needed: repository and records only.
+
+## What this changes
+
+Adopt the audit's cuts where existing instructions actually reach the actor, not by treating every command verdict as a verified replacement. Ask the owner about the worker-rule placement and its new limit, the Research move/raise, keeping or simplifying the no-evidence prose, and any change in meaning of batching or retry guidance. Decide whether to make small command output changes to reduce the rule further or retain the missing guidance once. Preserve delivery review's newly unconditional tests/documents judgment and the human scenario-evidence gate at completion.
+
+## Not checked
+
+No action, merge, release or test run. No exact final file/printed-stage limits because the candidate wording and command-vs-rule choice are not settled. Unrelated historical follow-ups and session logs outside the repository were not reread in full; the supplied audit is the evidence inventory, not a fresh empirical audit. No claim about legacy plans outside this repository or uninspected remote change refs.
+
+## Supersedes
+
+None. Supplements the five-card audit (106) at the new base and qualifies its inferences about existing command guidance.
+
+---
+
+entry: 137
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 70d902fc3
+summary: Card dependencies and proof gates mapped; scratch tests cover command routing, but a live run must show an agent can finish on the trimmed cards.
+concerns: cards-trimmed
+answers: 3
+outcome: answered
+
+## Answer
+
+**Observed — placement and sentence proof.** The placement guide applies the binding placement principles (R1): prefer a built command that already does/checks/refuses the duty and tells the agent what to do; judgments and proofs go in templates, route outcomes in Routes, one-action guidance on its step, specialist guidance in standards, shared judgment in a rule, and pre-action policy in always-on text. If a command is not built, retain the guidance and name the need. Keep evidence for retained text and record why any addition is needed. A shared rule needs an applicable `Ref: rules` on the steps/slices where agents need it; Notes are optional, but should not carry instructions needed on the ordinary path. Read whole cards/rules and their neighbours before and after editing. Documentation names the file, reader and point; write final wording in place. Both reviews inspect every proof row for correct placement and reason, including why a command or record cannot hold it. Do not treat the mechanical pass as review of the prose.
+
+**Observed — what the checker actually proves.** In a project with the size list, the sentence proof (R3) scans exact kit-text paths in Parts affected and task steps; recognized Markdown folders are `govkit/{cards,rules,records,standards,preamble}/`. A kit-text folder part needs at least one exact named file inside it or a proof row on a kit-text file inside it; each exact named file needs a row. Name the six files and destination rule explicitly rather than relying on folder coverage. Use a five-cell table (`File | Change | Sentence | Place | Why`), one row per sentence added or removed; an edit or move is remove at the old location and add at the new one. Use `new:` for a new task-step path. The checker refuses missing or not-applicable proof when text is named, malformed rows, paths outside kit text, operations other than case-insensitive add/remove, and remove rows that cannot be found on default branch. Escape literal pipes as `\|`; removal matching normalizes whitespace and line-leading quotation marks and accepts a `first … last` span (first matching occurrences). Prefer full, unambiguous sentences and avoid overlapping spans: the calculation works row by row, does not deduplicate spans, and is not a diff. It does not enforce a meaningful Place/Why, sentence coverage beyond one row per exact file, or correspondence of additions with the eventual patch. Section/placeholder checks also apply according to the plan's due blocks. Current checker uses default-branch source, zero for new files, and estimates per-file and total deltas; the owner ask actually shows **words** (all kit text and per-file, signed deltas/percentages, payment removals), while the size ceiling uses actual UTF-8 bytes. The requirements-in-inputs gate (R4) is not automatic for an arbitrary Markdown change: the size list must exist, the plan must name kit text, and the default branch must hold the capability; if a plan item already belongs to kit-text, normal capability inputs supply it without a second copy. This item belongs to kit-text.
+
+**Observed — actual limits (R2) are a separate gate.** Measure exact bytes on the changed checkout. The list must equal actual size, both raw files and the largest measured render for each entry. Lower shrinking entries with `node govkit/bin/text-limits.mjs --lower` in the same change; this may also remove stale lines but never adds or raises a line. Compare after the edit and use the reported exact value for any manual addition/raise. Completion previews branch changes and the accepted check reports them; actual merge compares the current default list with the merged list and refuses any raise, added line or removed line without the owner's words, recording them. The plan checker shows estimated prose growth, not approval of limit changes. Moving guidance into a **new** rule necessarily adds a `file rules/<id>.md` limit requiring a named acceptance ask even if the six cards shrink overall. An existing rule avoids that first-line ask but still needs a named yes if its byte limit rises. Test rendered entries too: worker whole packets expand rules, ordinary cards list them, and shared guidance can redistribute text rather than reduce every entry. Do not infer byte targets from the proof's word estimates.
+
+**Observed — verification.** The scratch fixture path starts planning and review, executes, passes delivery review and accepts/merges; helpers build records and assert command/file state, not a model reading card guidance. Because fixtures use the checkout's `govkit` root, these are useful mechanical checks with changed cards; they do not show whether the remaining sentences are sufficient. The placement guide calls for the live-check standard where agent actions change, and the item explicitly promises a run with complete records. The actual `standardsFor` helper auto-selects testing/documentation only; explicitly name and fetch the live-check standard in the plan task. Earlier four-way trials provide a method and prior evidence, not proof on the trimmed cards.
+
+**Inference / recommendation.** Keep workflow metadata unless its removal is separately shown safe; trim prose around it. Include a bounded live task in a disposable Linux checkout using the **changed** entrypoint (`node govkit/bin/govkit.mjs`, not the governing `bin/govkit` pinned to main). Choose a realistic small case that hands off work, e.g. execute from start through result return and accepted `delivered`, then inspect actual tool calls, valid committed evidence and next action. A full lifecycle through completion is a stronger optional demonstration, not necessary to prove one action end to end. State pass criteria up front: changed card actually received, worker return/recovery instructions reachable, required records complete by govkit validation, correct route and durable state, no manual fixture-fill or hint. Start with one run read promptly, at most two setup fixes, then about three counted runs (agree run count and cost cap in plan), report n/m and keep failures. Use existing tests as regression evidence; add/adjust tests only for changed schema anchors or any command that must actually take on a duty, not a second fixture lifecycle just to meet the live promise. No Windows, real publication or outside-project writes needed for the proposed checks.
+
+Reach is high (all six working actions plus shared guidance and dependent checks). Recommend middle openness if the remaining keep/cut or rule-placement choices genuinely change agent guidance; low only if those are already decided, not merely because the audit exists. Recommend at least middle risk if any guard is weakened/removed or its substitute is not established; keeping control metadata and demonstrating the same safeguards limits exposure. Do not silently settle a scope conflict: the wanted item both asks that missing command guidance be supplied first and excludes changes to command output. If an actual output change is needed, bring the specific conflict to the owner rather than treating the exclusion as permission. This unit did not judge each audit sentence (the other questions cover that).
+
+## Repository surfaces
+
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/execute.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/cards/worker.md` — all six action sources; duplicated worker Notes at planning:379, plan-review:81, execute:78 and delivery-review:74, with pointers at planning:52 and execute:33. `exists`. Destination `govkit/rules/workers.md` (example name) `missing`; plan must choose destination. `govkit/rules/always.md` §6 already covers return on host notice; avoid a second copy. `exists`.
+- `govkit/docs/placement.md`:10–92; `capabilities/kit-text.md`:5–73; `govkit/records/plan.md`:68 onwards; `govkit/rules/ratings.md`:11–45 — placement, the four requirements, proof format and rating criteria. `exists`.
+- `govkit/text-limits.txt`:2–19 — candidate affected entries: completion/delivery-review/execute whole; plan-review challenge/check/review; planning intent/meaning/open/simple; worker research/review; six raw card files. Rule files at lines 31–36 and new-rule entry if chosen. Static always block at line 1 is measured too, but should not change for a fetched non-always rule. `exists`.
+- `govkit/bin/text-limits.mjs`:1 onwards; `govkit/bin/lib/text-size.mjs`:10–52, 56–136, 138–188 — size variants, lower/compare/diff, kit-text recognition and proof estimates. `govkit/bin/lib/complete.mjs`:219–222,332–337,363–370 — display, merge gate and record. `govkit.yaml`:4–9 and `.github/workflows/check.yml` — project and CI tests include mechanical checks. `exists`.
+- `govkit/bin/lib/plan.mjs`:478–489,617–656,687,721–762,842–870,1053–1061 — proof parser, due predicate, checks and owner prompt; `govkit/bin/lib/action.mjs`:1256–1277,1524,1645,1662–1705,1816 — sizes from default, calls at check and ask; `govkit/bin/lib/record-cmd.mjs`:536–541 — record-check/receive validation via same plan checker. `govkit/bin/lib/inputs.mjs`:31–47,448,466 and `govkit/bin/lib/hand.mjs`:190,253–266 — capability-input conditions and delivery. `exists`.
+- `govkit/bin/lib/framework.mjs`:24–92,123–188,214–264,290–420,439–472 — Markdown schema is executable: recognizes typed steps, their fields and headings, Records, Routes, standard rule metadata and optional Notes; validates refs, producers/records, known conditions and route deciders, return contract, and provenance. New rule must parse with Summary, Applies and Statement and be referenced; do not strip typed fields as if mere prose. `govkit/bin/check-cards.mjs`:9–27 additionally checks template conditions and review Ask headings against record sections; an Ask text edit can therefore require a matching template change or retention of the heading. `exists`.
+- `govkit/bin/lib/render.mjs`:37–106,119–201 — worker templates derived from return-route `drafts` info (fallback step Produces); planning uses phase/when, step labels `edit-in-place`, `settle-findings`, `write-tasks`, `write-meaning`, `approve-meaning`, `write-tasks-for-review`, `approve-reviewed-plan`, and route/record projection. Legacy stage split depends on record producers, route kinds and findings refs. Notes printed if present; rule list from visible step refs (full rule statements in whole packet unless already given). `govkit/bin/lib/plan.mjs`:14–19 uses label prefixes `check-`, `review-`, `challenge-` for review depth. `govkit/bin/lib/inputs.mjs`:20–29 omits `read-plan` from the compact review instructions and extracts prose from due review steps. `govkit/bin/lib/action.mjs`:252,302–345,439–454,459–623,898–998,1295,1790,1849,1876 uses step order/type, stop, when, labels, Records and Routes for draft/approval/start/route decisions; specifically extracts `write-tasks` text for the ask/next step. Route names also dispatch real behavior. `govkit/bin/lib/hand.mjs`:346–440 assembles packets; `govkit/bin/lib/level.mjs`:153 reprints phase two; `govkit/bin/lib/session.mjs`:39 onward serves rules/standards; `govkit/bin/render.mjs`:9–21 renders CLI; `govkit/bin/lib/install.mjs`:101–105 renders static rules from release. No code found matching the worker Notes prose itself. `exists`.
+- `tests/govkit/framework.test.mjs`:13–95 — actual six actions, exact planning count/tail/producer/route relationships; literal mutation anchors in execute (`Ref`, `Blocked if`, evidence producer), completion (`Produces: capability`), delivery review (`Against`/`Produces`) and research rule Summary. Re-anchor mutation tests if the anchors change, preserving the negative checks. `tests/govkit/render.test.mjs`:16–127,138–264 — action roles, headings, steps/labels/order, phase and route variants, records and rules, worker evidence and no fallback routes, full/source Procedure preservation except phase metadata, `When`/`Ref` handling and projection pruning. `tests/govkit/text-limits.test.mjs`:13–76,90–145 — real checkout equality and planning render maxima; synthetic over/under/new/stale/diff/proof cases. `exists`.
+- `tests/govkit/action-intent.test.mjs`:65–114,390–394,563,605–628,891–892,935,969 — labels and card presence/absence, line framing, rule/standard API, plan-review depth and task projection. `tests/govkit/open.test.mjs`:234,310–313,339,366–379,614–619 — planning steps/stage and start output. `tests/govkit/action-corrections.test.mjs`:256–266 — held/full card detection. `tests/govkit/check-route.test.mjs`:193–195,268–275,297–306 — task step marker, phase two labels and projection after the ask. `tests/govkit/record.test.mjs`:167–176,268–288,312–318 — review draft/card questions, copied kit fixture and approval shape. `tests/govkit/records.test.mjs`:167–194 and `tests/govkit/plan.test.mjs`:636–638 — review entry/level labels. `exists`.
+- `tests/govkit/hand-packets.test.mjs`:23–106,510–529,832–859 — worker all/selected templates, real packet composition/review inputs, kit-text capability injection positive and negative. `tests/govkit/hand-rereview.test.mjs`:276–298,368–470 — short/full starts and review hand-over. `tests/govkit/hand-return.test.mjs`:395–410 — CLI card framing and hand check; useful with the worker guidance change. `tests/govkit/hand-end.test.mjs`:105–149 — completion closes workers and wake-ups, not planner. `tests/govkit/plan.test.mjs`:1057,1127 onwards — copied kit fixture and kit-text proof/check/ask/estimates. `tests/govkit/complete-merge.test.mjs`:26–56,82–89,257–264,556–595 — merged records, apply/record/ask plumbing, exact limit display/refusal and approval. `tests/govkit/deliver.test.mjs`:106–157,197–230,395–421 — review handling and complete delivery-check evidence. These are direct or adjacent checks, not all test edits. `exists`.
+- `tests/govkit/fixtures.mjs`:16,94 and `tests/govkit/flow.mjs`:67–126 — scratch project is driven using checkout kit, with injected evidence/review/acceptance text. `govkit/standards/live-check.md`:1–19 and `govkit/bin/lib/inputs.mjs`:281–287 — standard applies, no auto-selection in regular plan standard selection; `govkit/bin/lib/models.mjs` / `tests/govkit/models.test.mjs`:119,153 — no kit-started hand-over for live-check. `exists`.
+- `items/cards-trimmed.md` (records branch) — wanted scope, excluded requirement/output changes, end-to-end promise; `follow-ups/the-text-a-worker-that-is-out-is-the-sam-20261208.md` (records branch) — evidence for consolidation. `govkit/audit/cards-and-records-audit-20261205.md`:9–75 audits each of the six; `govkit/audit/open-follow-ups-20261208-fullread.md`:12 confirms duplication; `govkit/audit/four-ways-trial.md`:8–98,213–313 is historical live verification. `govkit/trace.md`:148–149, `govkit/needs.md`:31–34 and `govkit/docs/hand-over.md`:270 have prose pointers to moved Notes; include narrow pointer updates if they would otherwise point nowhere. `exists`. `govkit/PLAN.md` named by AGENTS is `missing` in this checkout; the item on records and packet supplied the relevant scope. No additional related open plan used; records also contains the dependency items `items/kit-text-principles-bind.md` and `items/two-phase-path-driven-planning.md`.
+
+## External sources
+none needed — repository answers the question.
+
+## What this changes
+Plan the six exact card paths, the selected shared-rule path and byte list; include only verified command/test/template/pointer edits. Keep the sentence proof and final limit approvals separate. Preserve steps/fields/routing semantics by default. Verify limits and schema against the changed checkout, run the smallest relevant tests once, and make the owner-visible complete-record run a bounded live task, not a claim inferred from fixtures. Check whether the item's size targets refer to rendered text versus raw files: the baseline planning source is 26,577 bytes, current projected renders 13,170–16,032 bytes, neither 33 KB; specify like-for-like measurements before claiming the target was met. Existing runtime evidence does not authorize changing command output or a requirement.
+
+## Not checked
+No tests, live model runs, or mutations of source/list/records; this is static research at the packet base, not proof of a patch. Exact changed limits, whether each audit sentence still matches after planning redesign, and whether a given command must change depend on the actual edits. No legacy audit replication or external research.
+
+## Supersedes
+none
