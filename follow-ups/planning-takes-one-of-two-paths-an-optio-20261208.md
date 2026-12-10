@@ -29,5 +29,5 @@ How it meets the approval requirements that put the owner's yes before the plan 
 - for: owner-approvals
 - seen-in: one-place-and-owner
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: two-phase-path-driven-planning (the owner said: i approve this. use deepseek provider but sounds good.)
