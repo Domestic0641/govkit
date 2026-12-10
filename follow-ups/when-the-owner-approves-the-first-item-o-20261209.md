@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: direct work
 - project: dagster-etl
-- status: open
-- note:
+- status: taken
+- note: taken: two-phase-path-driven-planning (the owner said: i approve this. use deepseek provider but sounds good.)
