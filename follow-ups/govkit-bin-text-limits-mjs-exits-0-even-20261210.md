@@ -29,5 +29,5 @@ none
 - for: kit-text
 - seen-in: planning-redesign
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: yes
