@@ -851,4 +851,4 @@ none
 none
 
 ## Findings
-- [open] The owner's direct instruction says “Commit nothing”, while the packet expressly allows commits inside disposable checkouts and requires committed execute evidence. The owner can resolve the conflict by confirming that the no-commit instruction applies only to the change worktree · evidence: direct request and packet.md, Task 10.1 · touches: tasks
+- [corrected] The owner's direct instruction says “Commit nothing”, while the packet expressly allows commits inside disposable checkouts and requires committed execute evidence. The owner can resolve the conflict by confirming that the no-commit instruction applies only to the change worktree · evidence: direct request and packet.md, Task 10.1 · touches: tasks · why: Moved Task 10 to Where: here because the launcher's literal Commit nothing prompt blocks live-check workers from committing in disposable /tmp/ checkouts; edits no repo files and triggers a fresh delivery review

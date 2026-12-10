@@ -305,5 +305,4 @@ Actions: none
   Run 1 setup check (at most 2 setup fixes if setup fails) + 3 counted runs per behaviour (12 counted runs, up to 24 total runs including setup/fixes, $12 total cost cap).
 - 10.2 (no file): Record pass counts (n of m), observed tool calls, committed record validity, total cost, and any failures (kept, not hidden) in the task's evidence entry, then clean up all temporary checkouts, disposable Paseo workspaces, and live-check sessions.
 Proof: Evidence entry reports pass counts (n of m) for all four behaviours with complete valid records within the 12-counted-run / 24-total-run / $12 cost cap and confirms cleanup of all temp checkouts, workspaces, and sessions.
-Where: a worker
-Profile: executor: orchestrates bounded live-check sessions in disposable checkouts, inspects observed tool calls and state, and cleans up after the run without editing repository files (excluded from cheap-executor because live-check judgment inspects agent transcripts and state).
+Where: here: handed workers receive a literal "Commit nothing." prompt from the launcher that conflicts with creating disposable /tmp/ git checkouts for live checks; orchestrating Task 10 here edits no repository files and triggers a fresh delivery review.
