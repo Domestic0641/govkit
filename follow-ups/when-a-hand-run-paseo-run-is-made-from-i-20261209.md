@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: general-hand-over
 - project: none
-- status: open
-- note: open: Yes and keep the follow ups
+- status: taken
+- note: taken: completed-session-starts-planning (the owner said: i approve this. use deepseek provider but sounds good.)
