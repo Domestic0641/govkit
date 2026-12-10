@@ -985,7 +985,7 @@ export const canStartPlanner = l => !!l && operationsOf(l).workspace === true &&
 // The first message of a planner started with no brief: composed from the records (the start record of the change's place and the route's words).
 // Simple work (`simple`): the owner's yes to the item covers its plan, which is recorded with no second ask unless it leaves the item or the simple path.
 export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null, simple = false}) {
-  const look = firstLook && FACTORS.every(f => firstLook[f]?.rating) ? `The first look rated it risk ${firstLook.risk.rating}, openness ${firstLook.openness.rating}, reach ${firstLook.reach.rating}${firstLook.why ? ` (${firstLook.why})` : ''}.` : '';
+  const look = firstLook && FACTORS.every(f => firstLook[f]?.rating) ? `The Phase 1 ratings for what starts now: ${FACTORS.map(f => `${f} ${firstLook[f].rating}: ${firstLook[f].reason}`).join('; ')}.` : '';
   return [`You are the planner of the change ${t.name}, for the item${items.length === 1 ? '' : 's'} ${items.join(', ') || '(see the start record)'}.`,
     ...(owner ? [`The owner approved what is wanted: "${owner}".`] : []), ...(look ? [look] : []),
     ...(simple ? [`This is simple work: the owner's yes to the item covers its plan. Write the plan and its tasks and take the route plan written with no --owner: it records them with no second ask, and the work goes to the build.`,
@@ -1066,7 +1066,7 @@ function handPlannerFor(ctx, {t, items, brief, provider, model, thinking}) {
     wt = place.wt;
     out.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the owner's yes to the plan)`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
   } else wt = changeFolderOf(repo, t);
-  const p = startPlanner(ctx, {t, wt, items: stage === 'intent' ? wanted : (started.items ?? wanted), firstLook: look, brief: text, provider, model, thinking, simple});
+  const p = startPlanner(ctx, {t, wt, items: wanted, firstLook: look, brief: text, provider, model, thinking, simple});
   if (!p.ok) return {output: [...out, ...plannerNotStarted(t, wt, wanted, p)].join('\n') + '\n', id: p.id ?? null};
   return {output: [...out, ...p.lines, `This session writes nothing more for ${t.name}: its planner owns it from here, in the workspace ${t.name}.`].join('\n') + '\n', id: p.id};
 }

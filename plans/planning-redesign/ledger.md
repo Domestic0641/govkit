@@ -685,3 +685,42 @@ none
 ## Findings
 - [accepted] The shared test fixture still sends one reason for three factors, so the plan and model proofs are not green; update the fixture with separate reasons when migrating the approval routes · evidence: tests/govkit/fixtures.mjs:251; /tmp/govkit-tasks-34-proof.log · touches: delivery · why: Covered by Task 5 (5.3 wires action.mjs to the new ratings/eligibility helpers and 5.6 updates fixtures.mjs with per-factor reasons)
 - [accepted] The intent route still reads `started.firstLook` directly and does not yet consume the selected-item eligibility helper; the approval-route worker must wire up the new fields before the Phase 1 ask is reachable with new ratings · evidence: govkit/bin/lib/action.mjs:950,1144 · touches: delivery · why: Covered by Task 5 (5.3 wires action.mjs to the new ratings/eligibility helpers and 5.6 updates fixtures.mjs with per-factor reasons)
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 9c91261c0
+summary: Partial intake, item overlay, hand-off and fixture updates; phase routing and sequence approval remain unfinished.
+task: 5
+outcome: partly done
+worker: tasks-20261210172142 · openai-codex/gpt-6.1-terra
+
+## Done
+- Removed the upfront first-look prompt in `govkit/bin/lib/inputs.mjs` and `govkit/bin/lib/action.mjs`.
+- Added `effectiveItems` for plan submission, including open-stage item drafts, and invalidate plan receipts on item submission in `govkit/bin/lib/record-cmd.mjs`.
+- Added a partial compatibility bridge for Phase 1 ratings in route handling in `govkit/bin/lib/action.mjs`.
+- Updated the planner brief and selected hand-off items in `govkit/bin/lib/hand.mjs`, and in-place completion wording in `govkit/bin/lib/complete.mjs`.
+- Updated shared fixture rating reasons and moved ratings after drafting in `tests/govkit/fixtures.mjs`.
+
+## Proof observed
+`node --test tests/govkit/built.test.mjs`: 4 passed, 0 failed; passed.
+
+## Differs from the task
+The task is incomplete. Projection integration, sequence approval and fingerprints, in-place card rendering and rechecking, already-wanted start, route-side effective items and revised item commits, hand-off rating reads, and `tests/govkit/flow.mjs` changes remain. The passing proof does not cover those missing behaviors. The partial compatibility bridge and item overlay still require integration review.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The phase action flow and sequence approval remain unimplemented, and revised item handling is only partly wired; complete the remaining task work before delivery · evidence: govkit/bin/lib/action.mjs, govkit/bin/lib/record-cmd.mjs, govkit/bin/lib/hand.mjs, tests/govkit/flow.mjs · touches: delivery

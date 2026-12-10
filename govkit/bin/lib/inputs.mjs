@@ -11,7 +11,7 @@ import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, follows, isDue, firstLookLine, researchLine, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
+import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 import {keepsSizeList, isKitText, isKitTextFolder} from './text-size.mjs';
 
@@ -412,8 +412,6 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
   if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
   const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
   if (action === 'planning') {
-    // The first look, once given: the line to tell the owner, and how far research goes.
-    if (o.firstLook) L.push('## First look', '', `Tell the owner, in one line: ${firstLookLine(o.firstLook)}`, researchLine(o.firstLook), '');
     capabilitiesBlock(repo, ref, L);
     const view = projectItems(repo, ref, {except: t.name}), lines = itemLines(view);
     L.push('## Wanted items', '', ...(lines.length ? lines : ['none']), '');

@@ -514,13 +514,17 @@ function followUpsStatus(ctx, dir, stage) {
 // The items drafted in this action (`item.<id>.md`) before the plan is approved (intent or meaning), as the route check reads them: {id: item}.
 function draftedItems(dir, stage) {
   const out = {};
-  if (stage === 'open' || !dir) return out;   // intent or meaning: the drafts folder holds them
+  if (!dir) return out;
   let files = []; try { files = readdirSync(dir); } catch { /* none */ }
   for (const f of files) { const id = /^item\.(.+)\.md$/.exec(f)?.[1], it = id && readItem(readFileSync(join(dir, f), 'utf8')); if (it) out[id] = it; }
   return out;
 }
+export function effectiveItems(repo, t, stage, dir, ids) {
+  const view = projectItems(repo, defaultOrHead(repo), {overlay: draftedItems(dir, stage), except: t.name});
+  return Object.fromEntries(ids.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
+}
 function analysePlan(ctx, {t, stage, text, dir}) {
-  const {repo, kitRoot} = ctx, plan = parsePlan(text), ref = defaultOrHead(repo), view = projectItems(repo, ref, {overlay: draftedItems(dir, stage), except: t.name}), items = Object.fromEntries(plan.items.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
+  const {repo, kitRoot} = ctx, plan = parsePlan(text), items = effectiveItems(repo, t, stage, dir, plan.items);
   const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
@@ -590,7 +594,12 @@ export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   text = withoutInstructions(text);
   writeFileSync(path, text);
   const rows = a.rows, left = rows.filter(r => r.status !== 'ok'), complete = left.length === 0;
-  updateStart(dir, cur => ({...cur, receipts: {...(cur.receipts ?? {}), [file]: {kind, label, ...(id ? {id} : {}), at: new Date().toISOString(), sha1: sha1(text), complete, left}}}));
+  updateStart(dir, cur => {
+    const receipts = {...(cur.receipts ?? {})};
+    if (kind === 'item') delete receipts['plan.md'];
+    receipts[file] = {kind, label, ...(id ? {id} : {}), at: new Date().toISOString(), sha1: sha1(text), complete, left};
+    return {...cur, receipts};
+  });
   return {rows, label, complete, notes: [...notes, ...(a.notes ?? [])], text};
 }
 

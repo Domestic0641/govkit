@@ -473,9 +473,6 @@ function startRun(ctx, opts) {
   // The start of planning says which profile this session is measured against and where it stands: the profile the project takes requests in on for a session that
   // takes in a request, the planner's profile the ratings give for the change's planner (profileText); it stops nothing.
   if (action === 'planning') { let line; try { line = profileText(ctx, t, stage); } catch (e) { line = `The profile this project takes requests in on could not be worked out: ${firstLine(e)}.`; } inputs = inputs.replace(/\n+$/, '\n\n') + `## Profile\n\n${line}\n`; }
-  // No first look yet: the start asks for it, before anything is drafted.
-  if (stage !== 'open' && action === 'planning' && !look)
-    inputs = inputs.replace(/\n+$/, '\n\n') + `## First look\n\nBefore you draft anything, give your first look at the work: the three ratings (risk, openness, reach), each low, middle or high. They are an educated guess from the owner's intent and from what the repository, its history and its follow-ups show; read them first. Give them with one line of reason: govkit level ${t.name} risk <rating> openness <rating> reach <rating> --why "<one line>". They are kept in the start record with the drafts; the check before any ask about what is wanted refuses until they are given. When they make it simple work, start planning again, as the card's first step says: the card and the drafts are then the short ones of simple work.\n`;
   if (action === 'plan-review' && unchangedReasons(repo, t).length) inputs = inputs.replace(/\n+$/, '\n\n') + `Written with --unchanged since the last plan review: ${unchangedReasons(repo, t).join('; ')}\n`;
   const told = isReviewEntry(action) ? levelText(doc, parsePlan(planText(repo, t.name) ?? ''), action, false) : '';
   if (told) inputs = inputs.replace(/\n+$/, '\n\n') + `${told}\n`;
@@ -947,6 +944,7 @@ function routeRun(ctx, opts) {
   }
   let started = readStart(dir), auto = null;
   if (!started || started.action !== action || started.target !== t.label) { auto = opts.check ? null : autoStart(ctx, t, [action]); started = auto ? auto[0] : null; }
+  if (started?.phaseOneRatings) started = {...started, firstLook: started.phaseOneRatings};
   if (action === 'planning' && stage !== 'open' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name) && started?.action === action && started.target === t.label && !started.firstLook)
     throw refuse('no-first-look', 'retry-safe', `the first look at the work's ratings was not given, and nothing is put to the owner unrated: govkit level ${t.name} risk <low|middle|high> openness <low|middle|high> reach <low|middle|high> --why "<one line>".`, NOTHING_WRITTEN);
   if (!started || started.action !== action || started.target !== t.label)
