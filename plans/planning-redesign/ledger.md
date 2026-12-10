@@ -1006,4 +1006,4 @@ none
 none
 
 ## Findings
-- [open] The held in-place open output does not print the expected closing-route command, blocking its integration proof; inspect the in-place open implementation and its card rendering · evidence: /tmp/planning-redesign-task8-proof.log, test 58; govkit/bin/lib/action.mjs · touches: delivery
+- [corrected] The held in-place open output does not print the expected closing-route command, blocking its integration proof; inspect the in-place open implementation and its card rendering · evidence: /tmp/planning-redesign-task8-proof.log, test 58; govkit/bin/lib/action.mjs · touches: tasks (the reviewer said delivery) · why: Added steps 8.1 and 8.2 for action.mjs (planner-weaker, openInPlace card) and level.mjs (markInPlace scoping) so Task 8 fixes all three integration bugs and action-intent.test.mjs

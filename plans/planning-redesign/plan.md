@@ -334,7 +334,9 @@ Where: a worker
 Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; The ratings pick each role's profile
 Read: `tests/govkit/action-intent.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/level.mjs`
 Actions: none
-- 8.1 `tests/govkit/action-intent.test.mjs`: update upfront first-look assertions to Phase 1, and ensure targeted proofs pass for pre-ask `in-place` refusal after a requirement-bearing draft (and `--items` scoping when a queued item has requirements), direct rendered in-place Phase 2 output at approval and `openInPlace`, already-wanted item start, and live Phase 2 card re-render + non-destructive draft update when `govkit level` switches paths.
+- 8.1 `govkit/bin/lib/action.mjs`: restore `planner-weaker` refusal at `intent approved` / `intent approved and planning` whenever the session carries on as planner (no launcher, place unavailable, or work done in place), and ensure `openInPlace` prints the rendered in-place Phase 2 card containing `govkit route planning <name> "done in place"`.
+- 8.2 `govkit/bin/lib/level.mjs`: allow `markInPlace` to check already-wanted or drafted starting items without refusing when no drafted item exists yet (only refusing when a selected starting item holds requirement text).
+- 8.3 `tests/govkit/action-intent.test.mjs`: update upfront first-look / single-`--why` / cache-key / `findings`-rule assertions to Phase 1, and ensure targeted proofs pass for pre-ask `in-place` refusal after a requirement-bearing draft (and `--items` scoping when a queued item has requirements), direct rendered in-place Phase 2 output at approval and `openInPlace`, already-wanted item start, and live Phase 2 card re-render + non-destructive draft update when `govkit level` switches paths.
 Proof: `node --test tests/govkit/action-intent.test.mjs` exits 0 with all cases passing.
 Where: a worker
 
