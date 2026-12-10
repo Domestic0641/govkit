@@ -344,7 +344,8 @@ Where: a worker
 Realizes: Planning runs in two code-rendered phases; A rating follows the facts; The ratings decide which steps are done; An approval is a plain summary
 Read: `tests/govkit/check-route.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`
 Actions: none
-- 9.1 `tests/govkit/check-route.test.mjs`: update obsolete upfront first-look assertions to Phase 1 per-factor ratings, and add targeted proofs for `--start` sequence approval on both intent routes recording all drafted items with dependencies while starting Phase 2 only for the selected item(s) (single-item and multi-item starts).
+- 9.1 `govkit/bin/lib/action.mjs`: restore the stronger-session cheaper-planner offer in the ask check when the session carries on as planner on a stronger profile than the Phase 1 ratings call for.
+- 9.2 `tests/govkit/check-route.test.mjs`: verify all 28 cases pass, including per-factor Phase 1 ratings and `--start` sequence approval on both intent routes (single-item and multi-item starts).
 Proof: `node --test tests/govkit/check-route.test.mjs` exits 0 with all cases passing.
 Where: a worker
 

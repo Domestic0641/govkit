@@ -1076,4 +1076,4 @@ none
 none
 
 ## Findings
-- [open] The stronger-session planner-profile check does not show the expected cheaper-planner offer in the integration test; the task's proof cannot pass until its cause is settled. · evidence: tests/govkit/check-route.test.mjs, the stronger-session profile test; node --test tests/govkit/check-route.test.mjs (27 passed, 1 failed) · touches: delivery
+- [corrected] The stronger-session planner-profile check does not show the expected cheaper-planner offer in the integration test; the task's proof cannot pass until its cause is settled. · evidence: tests/govkit/check-route.test.mjs, the stronger-session profile test; node --test tests/govkit/check-route.test.mjs (27 passed, 1 failed) · touches: tasks (the reviewer said delivery) · why: Added step 9.1 for action.mjs cheaper-planner offer so Task 9 fixes the remaining stronger-session profile test
