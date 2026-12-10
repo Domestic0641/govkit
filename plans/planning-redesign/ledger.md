@@ -1294,3 +1294,319 @@ None.
 
 ## Findings
 None.
+
+---
+
+entry: 27
+kind: delivery-review
+record: plan-ledger
+plan: planning-redesign
+action: delivery-review
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: ac3185a54
+summary: Delivery review of planning-redesign: two open delivery findings block passing (5 failures in render.test.mjs after the planning card rewrite and 1 regression in open.test.mjs test 7 from Task 11's reviewFirst guard).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` · exit 1 · 0.6 s
+    not ok 13 - planning has three stages: the intent stage ends with the ask about what is wanted and the edit done in place; the meaning stage writes the plan on its draft; the open stage has the steps that settle findings and those from develop-meaning; each shows its own routes and records
+      ---
+      duration_ms: 3.987621
+      type: 'test'
+    not ok 14 - simple work and work done in place: one procedure whose one ask is the ask about what is wanted; then the edit done in place, or the plan, its comparison with the item and its tasks; no ask on the plan, and no step that works out capabilities, several items or their order
+      ---
+      duration_ms: 2.475533
+      type: 'test'
+    not ok 15 - work beyond simple with a design choice: the owner is asked on the plan before its tasks are written and before the review; no ask after the review
+      ---
+      duration_ms: 3.051417
+      type: 'test'
+    not ok 16 - work beyond simple with no design choice: the tasks are written and the plan is recorded for its review with no ask; the one ask on the plan comes after the review, by the route plan approved
+      ---
+      duration_ms: 3.272498
+      type: 'test'
+    not ok 27 - phase one keeps the intent steps and shared research regardless of the eventual way
+      ---
+      duration_ms: 1.448328
+      type: 'test'
+    …
+    # Subtest: the direct in-place card has just the edit step and its terminal route
+    ok 31 - the direct in-place card has just the edit step and its terminal route
+      ---
+      duration_ms: 0.557323
+      type: 'test'
+      ...
+    1..31
+    # tests 31
+    # suites 0
+    # pass 26
+    # fail 5
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 593.177718
+- task 2 · `node govkit/bin/check-cards.mjs && node -e "import('./govkit/bin/lib/text-size.mjs').then(m => { const d = m.compare(m.measure('govkit'), m.readList('govkit')); if (d.over.length) { console.error(d.over); process.exit(1); } console.log('no-over'); })"` · exit 0 · 0.3 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+    no-over
+- task 3 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.3 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 12 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.799884
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 271.161741
+- task 4 · `node --test tests/govkit/plan.test.mjs tests/govkit/models.test.mjs` · exit 0 · 2.2 s
+    # Subtest: a broader path seeds missing sections without replacing authored text
+    ok 198 - a broader path seeds missing sections without replacing authored text
+      ---
+      duration_ms: 26.964825
+      type: 'test'
+      ...
+    1..198
+    # tests 198
+    # suites 0
+    # pass 198
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2132.920299
+- task 5 · `node --test tests/govkit/built.test.mjs` · exit 0 · 2.3 s
+    # Subtest: a process that uses the helper leaves no cached original behind, when it ends or when it fails
+    ok 4 - a process that uses the helper leaves no cached original behind, when it ends or when it fails
+      ---
+      duration_ms: 361.183948
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2243.508655
+- task 6 · `node --test tests/govkit/record.test.mjs` · exit 0 · 11.3 s
+    # Subtest: an item draft overwritten without its foot is restored by submit, and the follow-up too
+    ok 23 - an item draft overwritten without its foot is restored by submit, and the follow-up too
+      ---
+      duration_ms: 304.976605
+      type: 'test'
+      ...
+    1..23
+    # tests 23
+    # suites 0
+    # pass 23
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 11298.353112
+- task 7 · `node --test tests/govkit/open.test.mjs` · exit 1 · 36.5 s
+    not ok 7 - review-first checks a revised item and commits its approval without moving reviewed items
+      ---
+      duration_ms: 1026.541934
+      type: 'test'
+    …
+    # Subtest: a later change of the same name is made in the emptied folder of an ended change
+    ok 33 - a later change of the same name is made in the emptied folder of an ended change
+      ---
+      duration_ms: 1258.564945
+      type: 'test'
+      ...
+    1..33
+    # tests 33
+    # suites 0
+    # pass 32
+    # fail 1
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 36405.985023
+- task 8 · `node --test tests/govkit/action-intent.test.mjs` · exit 0 · 42 s
+    # Subtest: changing the path renders the new Phase 2 card without erasing the plan draft
+    ok 59 - changing the path renders the new Phase 2 card without erasing the plan draft
+      ---
+      duration_ms: 769.86139
+      type: 'test'
+      ...
+    1..59
+    # tests 59
+    # suites 0
+    # pass 59
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 41997.910995
+- task 9 · `node --test tests/govkit/check-route.test.mjs` · exit 0 · 34.5 s
+    # Subtest: the item ask names the planner's profile, model and the ratings that picked it where a planner can start: for work beyond simple and for simple work; not for work done in place or without one
+    ok 28 - the item ask names the planner's profile, model and the ratings that picked it where a planner can start: for work beyond simple and for simple work; not for work done in place or without one
+      ---
+      duration_ms: 590.495303
+      type: 'test'
+      ...
+    1..28
+    # tests 28
+    # suites 0
+    # pass 28
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 34416.097554
+- task 10 · `node --test tests/govkit/provider.test.mjs tests/govkit/hold.test.mjs tests/govkit/usage.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 53.5 s
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 44 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 1.015566
+      type: 'test'
+      ...
+    1..44
+    # tests 44
+    # suites 0
+    # pass 44
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 53465.69958
+- task 11 · `node --test --test-concurrency=2 tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs` · exit 0 · 66.5 s
+    # Subtest: B packet kit text: a plan that names no kit text, in a project with a size list, gets no kit-text requirements
+    ok 90 - B packet kit text: a plan that names no kit text, in a project with a size list, gets no kit-text requirements
+      ---
+      duration_ms: 1818.723755
+      type: 'test'
+      ...
+    1..90
+    # tests 90
+    # suites 0
+    # pass 90
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 66407.821847
+- task 12 · `node --test tests/govkit/complete-merge.test.mjs` · exit 0 · 104.4 s
+    # Subtest: limit: work beyond simple shows the raise at the start of completion and records it with the acceptance words; a lowered limit alone is not one
+    ok 37 - limit: work beyond simple shows the raise at the start of completion and records it with the acceptance words; a lowered limit alone is not one
+      ---
+      duration_ms: 7104.564108
+      type: 'test'
+      ...
+    1..37
+    # tests 37
+    # suites 0
+    # pass 37
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 104338.484984
+- task 13 · `! grep -rnE "first[- ]look|no-first-look" govkit/design.md govkit/docs/action-command.md govkit/docs/hand-over.md govkit/docs/completion.md govkit/docs/what-every-record-asks.md` · exit 0 · 0 s
+    (no output)
+
+## Mechanical check
+- Size: 43 files changed, +997 -711 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/action-corrections.test.mjs
+- Evidence that differs from the task: task 1 (entry 5): No. The allowed conditions list lives in `govkit/bin/lib/plan.mjs`; the framework already checks against it. Existing stage callers retain their behavior until the separate wiring tasks switch them to the projection., task 4 (entry 9): End-to-end wiring of the pre-ask helper and selection belongs in the approval route changes; those files were not assigned in this unit. Use `phaseOneRatingsOf(started)` for reads, `phaseOneRatings` and `start` in the ask spec, and `inPlaceEligible(ratings, startingItems(spec))` to re-check the mark before showing the ask., task 5 (entry 12): No. This hand completed the remaining work on top of the earlier partial edits., task 8 (entry 19): The in-place card was already rendered at approval and at open; the latter needed its concrete closing command alongside it. No other deviation., task 9 (entry 21): No test changes were necessary: the existing 28 cases already cover the specified integration proofs., task 11 (entry 24): No test assertions needed updating; the existing tests cover the failures.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 269.5 s
+      
+          at TestContext.<anonymous> (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/planning-redesign/tests/govkit/render.test.mjs:274:10)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+          at Test.postRun (node:internal/test_runner/test:1173:19)
+          at Test.run (node:internal/test_runner/test:1101:12)
+          at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: [ 'read-context', 'understand', 'scope', 'shape-items', 'shape-requirements', 'order', 'write-intent', 'rate-starting', 'approve-intent' ],
+        expected: [ 'read-context', 'understand', 'scope', 'shape-items', 'shape-requirements', 'order', 'rate-starting', 'write-intent', 'approve-intent' ],
+        operator: 'deepStrictEqual',
+        diff: 'simple'
+      }
+- Proof lines: task 1 27b683caad70; task 2 615ea072090f; task 3 7700232434ac; task 4 5c70c4dc8b92; task 5 797d2e95f2f1; task 6 c2cb4a22209b; task 7 159032d9172f; task 8 a79956bea270; task 9 64f01074d6cf; task 10 5d57c9335f98; task 11 0090b3f00454; task 12 3ef14ad26556; task 13 0dff15513619
+- Checked on: code 957e6f76d85c3fd88201ea36f7166dde07fdb0de · default branch 781201562f13a05d3c34860db3270472ef81db2b · project check failed
+flags: proof failed, task 1; proof failed, task 7; differs from the task, task 1; differs from the task, task 4; differs from the task, task 5; differs from the task, task 8; differs from the task, task 9; differs from the task, task 11; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check above, the item `two-phase-path-driven-planning`, the five capability purposes and current requirements (`planning`, `proportion`, `model-selection`, `research`, `owner-approvals`) plus `kit-text` R1–R4, the plan `planning-redesign`, evidence entries 5–26, the changed-file list, and the git diff across `f36d31b84..ac3185a54` (cards, templates, ratings rule, text limits, library modules, docs, and failing tests).
+
+The mechanical check flagged:
+- `proof failed, task 1`: 5 failures in `tests/govkit/render.test.mjs` (tests 13–16 and 27).
+- `proof failed, task 7`: 1 failure in `tests/govkit/open.test.mjs` (test 7).
+- `project check failed`: exit 1 in 269.5 s, failing on the same tests.
+- `Named by a step, and not changed`: `tests/govkit/action-corrections.test.mjs` (Task 11 left it untouched and instead changed `action.mjs:949-950`, which broke `open.test.mjs` test 7).
+- `differs from the task` on tasks 1, 4, 5, 8, 9, and 11 (tasks 1, 4, 5, 8, and 9 are benign implementation notes; task 11 reflects the unresolved conflict between `action-corrections.test.mjs:707-714` and `open.test.mjs:199-226`).
+
+## Is each task delivered as planned?
+- Task 1 (Card schema and planning projection engine): **Not passing.** `framework.mjs`, `plan.mjs`, `render.mjs`, and `govkit/bin/render.mjs` implement `Phase:`, `When: findings`, and `projectPlanning` as planned, and `framework.test.mjs` passes. However, `tests/govkit/render.test.mjs` fails 5 cases at `ac3185a54`: tests 13–16 (`render.test.mjs:61-142`) still assert the pre-redesign `first-look` card, `splitOf(planning)`, and removed `oneProcedure` simple-work rendering, and test 27 (`render.test.mjs:262,274`) expects `rate-starting` before `write-intent` while `govkit/cards/planning.md:84-98` places step 9 `write-intent` before step 10 `rate-starting`. Raised as an open delivery finding.
+- Task 2 (Planning card, templates, and ratings rule rewrite): **Delivered.** `govkit/cards/planning.md`, `govkit/records/plan.md`, `govkit/records/governance-ledger.md`, `govkit/records/plan-ledger.md`, and `govkit/rules/ratings.md` match every row of `Kit text proof` and `kit-text` R1–R4. Proof passed (`check-cards.mjs` no problems, `text-size` `no-over`).
+- Task 3 (Text-size four-key mapping and limit lowering): **Delivered.** `govkit/bin/lib/text-size.mjs` maps the four existing planning keys to all reachable Phase 1 and Phase 2 `projectPlanning` variants; `govkit/text-limits.txt` lowered 9 limits with zero added, raised, or removed keys. Proof passed (12/12).
+- Task 4 (Per-factor ratings, pre-ask in-place re-check, and live Phase 2 path re-render): **Delivered.** `govkit.mjs`, `plan.mjs`, `records.mjs`, `level.mjs`, and `models.mjs` implement repeated `--why` per factor, `--start` and `--items` parsing, `seedDuePlanSections`, and live Phase 2 card re-render on path switch. Proof passed (198/198).
+- Task 5 (Phase 1/Phase 2 action flow, sequence approval, Phase 2 item revisions, and shared test helpers): **Delivered** (aside from the Task 11 regression in `action.mjs:949-950` noted under Task 7/11). Proof passed (4/4).
+- Task 6 (Integration proofs in `record.test.mjs`): **Delivered.** Proof passed (23/23).
+- Task 7 (Integration proofs in `open.test.mjs`): **Not passing.** Test 7 (`review-first checks a revised item and commits its approval without moving reviewed items`, `tests/govkit/open.test.mjs:199-226`) fails at `ac3185a54` because Task 11 added an `item.*.md` draft exclusion to `reviewFirst` in `govkit/bin/lib/action.mjs:949-950`, preventing a `review-first` plan with a drafted Phase 2 item revision from proceeding to review and then committing the revision at `plan approved`. Raised as an open delivery finding.
+- Task 8 (Integration proofs in `action-intent.test.mjs`): **Delivered.** Proof passed (59/59).
+- Task 9 (Integration proofs in `check-route.test.mjs`): **Delivered.** Proof passed (28/28).
+- Task 10 (Align `provider`, `hold`, `usage`, `hand-rereview` test setup): **Delivered.** Proof passed (44/44).
+- Task 11 (Align `action-corrections` and `hand-packets` test setup): **Delivered with regression.** Its own proof passes (90/90), and `render.mjs` cleanly omits a nonexistent `governance-ledger › approval` draft in Phase 2, but `action.mjs:949-950` broke `open.test.mjs` test 7 by disabling `reviewFirst` whenever any `item.*.md` draft exists instead of reconciling `action-corrections.test.mjs:707-714` (where `governance-ledger.approval.md` is explicitly filled) with `review-first` item revisions.
+- Task 12 (Align `complete-merge.test.mjs`): **Delivered.** Proof passed (37/37); no slow cases were added.
+- Task 13 (Update governing docs and design notes): **Delivered.** All six documents updated accurately; proof exited 0 with no stale `first-look`/`no-first-look` references.
+
+## Did anything unplanned change?
+No. The mechanical check reports zero files changed outside task steps or Read lines (`Changed, and no step or Read line names it: none`), every changed file is in `Parts affected`, every edit belongs to its planned task and stays within `two-phase-path-driven-planning` (none of the excluded items were touched), ratings remain accurate, and `kit-text` R1–R4 checks pass with only lowered limits.
+
+## Was every action taken covered by an approval?
+None taken. Every evidence entry (entries 5–26) records `none` under `Actions that needed a yes`, matching the plan's `Actions that need a yes: none` and every task's `Actions: none`.
+
+## Were the planned tests and documents made?
+- **Tests:** All planned test files were updated and executed by the mechanical check, following `tests/TESTING.md` (in-memory unit tests for `framework`, `render`, `text-limits`, `plan`, `models`; bounded temporary-repo integration proofs for `record`, `open`, `action-intent`, `check-route`, `provider`, `hold`, `usage`, `hand-rereview`, `action-corrections`, `hand-packets`, `complete-merge`). However, `tests/govkit/render.test.mjs` (5 failures) and `tests/govkit/open.test.mjs` (1 failure) do not currently pass, so the planned test suite is not yet green.
+- **Documents:** All six planned documents (`govkit/design.md`, `govkit/docs/action-command.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/docs/what-every-record-asks.md`) were updated for their stated readers, make their planned points, and match what was built.
+
+## Is each scenario shown by evidence?
+Most scenarios are shown by passing proofs in `framework.test.mjs`, `text-limits.test.mjs`, `plan.test.mjs`, `models.test.mjs`, `built.test.mjs`, `record.test.mjs`, `action-intent.test.mjs`, `check-route.test.mjs`, `provider.test.mjs`, `hold.test.mjs`, `usage.test.mjs`, `hand-rereview.test.mjs`, `action-corrections.test.mjs`, `hand-packets.test.mjs`, `complete-merge.test.mjs`, and `check-cards.mjs`. However, the scenarios below are not yet completely proven while the two open findings remain:
+- `Planning runs in two code-rendered phases` (`Phase 1 runs on every path`, `Phase 2 is shaped by the path`, `Revising an item during Phase 2`) and `The ratings decide which steps are done` (`A plan with no design choice`): blocked by the 5 failures in `tests/govkit/render.test.mjs` and the 1 failure in `tests/govkit/open.test.mjs` test 7.
+
+Owner-confirmed scenarios:
+- `Planning runs in two code-rendered phases` · `Phase 1 runs on every path`:
+  To check: run `node govkit/bin/render.mjs planning --phase 1` (or start planning for a new request) and confirm only Phase 1 steps (`read-context` through `approve-intent`, plus shared research) appear, with no `first-look` step and no Phase 2 steps.
+- `Planning runs in two code-rendered phases` · `Approving a sequence of items`:
+  To check: draft two dependent items, run `govkit route planning <name> "intent approved and planning" --start <first-id> --check` and then approve; confirm both items and their dependency are recorded on `records` while Phase 2 starts only for `<first-id>`.
+- `Planning runs in two code-rendered phases` · `Phase 2 is shaped by the path`:
+  To check: run `node govkit/bin/render.mjs planning --phase 2 --way in-place`, `--way simple`, `--way ask-first`, and `--way review-first` and confirm each shows only its own steps and stop order (with `in-place` showing only `edit-in-place` and `done in place`).
+- `A rating follows the facts` · `Rating at the end of Phase 1`:
+  To check: run `govkit level <name> risk low openness low reach low --why "one" --why "two" --why "three"` after drafting items (and verify a single `--why` for three factors is refused) and confirm only what starts now is rated with one reason per factor.
+- `A rating follows the facts` · `The ask about what is wanted`:
+  To check: run `govkit route planning <name> "intent approved" --check` and confirm the summary prints the three Phase 1 ratings for what starts now, each with its reason, and explains what follows after a yes.
+- `The ratings decide which steps are done` · `Simple work small enough to do in place`:
+  To check: mark an all-low no-requirement item with `govkit level <name> in-place "<check>"`, run the intent check and approval, and confirm the pre-ask check re-validates eligibility and approval prints the direct `edit-in-place` card.
+- `The ratings decide which steps are done` · `A rating changes the path`:
+  To check: raise a rating with `govkit level <name> openness middle --why "<reason>"` on a Phase 2 draft so the path switches, and confirm the command immediately prints the re-rendered Phase 2 card for the new path and adds newly due sections without erasing authored text.
+- `An approval is a plain summary` · `An intent to approve`:
+  To check: run `govkit route planning <name> "intent approved" --check` for a multi-item sequence and confirm the plain summary shows the Phase 1 ratings with reasons for what starts now, each item block, the sequence order, and what a yes does.
+- `An approval is a plain summary` · `Simple work to approve`:
+  To check: run `govkit route planning <name> "intent approved" --check` for a simple item and confirm the summary prints the item whole, its Phase 1 ratings with reasons, known always-ask actions, no plan or tasks, and how the work finishes without another ask.
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 1 proof and the project check fail in tests/govkit/render.test.mjs (5 failures): tests 13–16 still assert the removed first-look card, splitOf(), and oneProcedure simple-work rendering, and test 27 expects rate-starting before write-intent whereas govkit/cards/planning.md puts step 9 write-intent before step 10 rate-starting · evidence: tests/govkit/render.test.mjs:61-142,262,272-279; govkit/cards/planning.md:84-98; Mechanical check (task 1 exit 1, project check exit 1) · touches: delivery
+- [open] Task 7 proof and the project check fail in tests/govkit/open.test.mjs test 7 (review-first checks a revised item and commits its approval without moving reviewed items): Task 11 disabled reviewFirst in govkit/bin/lib/action.mjs:949-950 whenever any item.*.md draft exists in order to satisfy the pre-redesign check at tests/govkit/action-corrections.test.mjs:707-714, breaking Phase 2 item revisions on the review-first path · evidence: govkit/bin/lib/action.mjs:945-950; tests/govkit/open.test.mjs:199-226; tests/govkit/action-corrections.test.mjs:707-714; Mechanical check (task 7 exit 1, project check exit 1) · touches: delivery
