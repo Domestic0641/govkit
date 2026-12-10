@@ -1,0 +1,6 @@
+# The owner's model choices for the change planning-redesign (govkit models set). Each role's entry is replaced whole.
+worker:
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "low"
+  owner: "approve but please use sol low for execution. medium is too much usage. also carbon and astra are WAY too much usage."
