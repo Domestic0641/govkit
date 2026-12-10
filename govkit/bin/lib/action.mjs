@@ -1126,6 +1126,10 @@ function routeRun(ctx, opts) {
     throw refuse('record-missing', 'retry-safe', `a purpose or an item is drafted, so the approval is required: fill governance-ledger.approval.md (${join(dir, 'governance-ledger.approval.md')}).`);
   if (action === 'planning' && name.startsWith('intent approved') && !wants)
     throw refuse('nothing-drafted', 'retry-safe', `intent approved records purposes and items, and no item or purpose draft was changed; draft them first: govkit draft ${t.name} item <id> or govkit draft ${t.name} purpose <capability>.`);
+  if (phaseOneApproval && (!canStartPlanner(ctx.launcher) || inPlaceOf(started) || folderTaken(join(primaryTop(repo), worktreeDir(t.name))) || hasBranch(repo, t.name))) {
+    const planning = plannerStanding(ctx, t);
+    if (planning?.st.state === 'weaker' && !planning.covered) throw weakerRefusal(planning, t, name);
+  }
   const selected = phaseOneApproval ? (opts.start === undefined ? intentSpec(repo, intent).items.slice(0, 1).map(x => x.id) : itemsOf({items: opts.start})) : [];
   if (phaseOneApproval) {
     if (name === 'intent approved and planning' && !selected.length) throw refuse('bad-start', 'retry-safe', 'Select an item to start planning.', NOTHING_WRITTEN);
@@ -1868,7 +1872,7 @@ function openInPlace(ctx, t, wanted, words) {
   const place = makePlace(ctx, t, {dir, started, items: wanted, record: {itemYes: yes}});
   return {output: [`opened for the edit: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the route done in place records the edit, under the owner's yes to what is wanted: "${collapse(yes.words)}")`,
     `items: ${wanted.join(', ')}`, `worktree: ${place.wt}`, ...(place.ws ? [place.ws] : []), `${t.label} stays marked as done in place: no plan is written, and the owner is not asked again.`,
-    phaseCard(load(ctx.kitRoot), ctx.kitRoot, {phase: 2, way: 'in-place'}), inPlaceLocation(place.wt), inPlaceNext(t)].join('\n') + '\n', worktree: place.wt, branch: CHANGE_PREFIX + t.name, drafts: []};
+    phaseCard(load(ctx.kitRoot), ctx.kitRoot, {phase: 2, way: 'in-place'}), inPlaceLocation(place.wt), `Close: govkit route planning ${t.name} "${DONE_IN_PLACE}"`, inPlaceNext(t)].join('\n') + '\n', worktree: place.wt, branch: CHANGE_PREFIX + t.name, drafts: []};
 }
 
 // Removes a place this call made: the worktree, its folder and the branch.

@@ -1007,3 +1007,73 @@ none
 
 ## Findings
 - [corrected] The held in-place open output does not print the expected closing-route command, blocking its integration proof; inspect the in-place open implementation and its card rendering · evidence: /tmp/planning-redesign-task8-proof.log, test 58; govkit/bin/lib/action.mjs · touches: tasks (the reviewer said delivery) · why: Added steps 8.1 and 8.2 for action.mjs (planner-weaker, openInPlace card) and level.mjs (markInPlace scoping) so Task 8 fixes all three integration bugs and action-intent.test.mjs
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 019c55e49
+summary: Restored planner standing checks and in-place handling; updated phase integration proofs.
+task: 8
+outcome: done
+worker: tasks-20261210195615 · openai-codex/gpt-6.1-terra
+
+## Done
+Restored the weaker-planner refusal when the intake session must carry on, allowed an in-place mark before items are drafted, and supplied the concrete closing command alongside the rendered in-place card. Updated phase-one ratings, profile and card assertions and added scoped in-place and live path-switch proofs in the assigned files.
+
+## Proof observed
+`node --test tests/govkit/action-intent.test.mjs`: 59 passed, 0 failed, 42.3 seconds; passed
+
+## Differs from the task
+The in-place card was already rendered at approval and at open; the latter needed its concrete closing command alongside it. No other deviation.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: findings
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: 019c55e49
+summary: Updated Phase 1 ratings and sequence approval integration proofs; one existing profile test fails.
+task: 9
+outcome: partly done
+worker: tasks-20261210200240 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated tests/govkit/check-route.test.mjs for per-factor Phase 1 ratings, phase-specific steps, and approval of a three-item dependent sequence through both intent routes with single and multiple starting items. Verified all sequence items and the dependency are recorded, and only selected items enter Phase 2 on the planning route.
+
+## Proof observed
+node --test tests/govkit/check-route.test.mjs: 27 passed, 1 failed in 41.97 seconds. The cheaper-planner offer assertion fails because the expected offer is absent. not verified
+
+## Differs from the task
+The proof did not exit 0. The existing planner-profile assertion was retained rather than weakened; its failure concerns code outside this test-only unit. The approval-only route records the sequence without starting Phase 2.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The stronger-session planner-profile check does not show the expected cheaper-planner offer in the integration test; the task's proof cannot pass until its cause is settled. · evidence: tests/govkit/check-route.test.mjs, the stronger-session profile test; node --test tests/govkit/check-route.test.mjs (27 passed, 1 failed) · touches: delivery

@@ -236,7 +236,7 @@ function markInPlace(ctx, t, stage, {words, owner, why, items}) {
   const wanted = items === undefined ? (started.items?.length ? started.items : plan?.items?.length ? plan.items : [...drafted.keys()]) : items.split(',').map(id => id.trim());
   const selected = wanted.map(id => drafted.get(id) ?? (NAME.test(id) ? readItem(readRecord(repo, itemFile(id)))?.parsed : null));
   if (selected.some(item => !item)) throw refuse('unknown-starting-item', 'retry-safe', 'Each starting item must be drafted or already wanted.', NOTHING_WRITTEN);
-  if (!inPlaceEligible(rated, selected))
+  if (selected.length && !inPlaceEligible(rated, selected))
     throw refuse('in-place-requirement', 'stop', 'Select the items starting now with --items; none may add, change or remove a requirement.', NOTHING_WRITTEN);
   if (started.inPlace?.check === check) return {output: `${t.label} is already marked as done in place, shown right by: ${check}.\n`};
   updateStart(dir, cur => ({...(cur ?? started), inPlace: {check}}));
