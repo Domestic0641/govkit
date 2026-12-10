@@ -29,5 +29,5 @@ How the mark for work done in place, now given at the first look, moves to the r
 - for: proportion
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: two-phase-path-driven-planning (the owner said: i approve this. use deepseek provider but sounds good.)
