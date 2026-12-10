@@ -817,3 +817,38 @@ none
 
 ## Findings
 - [corrected] The no-commit instruction prevents the fixture and evidence commits required by the live checks. The owner can unblock the task by explicitly allowing commits made by the setup and agents only inside disposable local checkouts, while forbidding commits in the change worktree · evidence: packet.md Inputs and Task 10.1(b); govkit/docs/install-and-update.md:39–40 · touches: tasks · why: Clarified in Task 10.1 that commits inside disposable /tmp/ live-check checkouts are allowed and expected, while no commits or tags are made in this repository's change worktree
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: findings
+date: 2026-12-10
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: d46a0ebe4
+summary: Live verification blocked before setup by conflicting commit instructions.
+task: 10
+outcome: blocked
+worker: tasks-20261210232200 · openai-codex/gpt-6.2-sol
+
+## Done
+Read the packet, the live-check standard, the five action cards and the shared workers rule. No changes to project files and no commits.
+
+## Proof observed
+No setup or counted runs were started. Planning 0 of 0; execute and workers 0 of 0; fresh review 0 of 0; completion 0 of 0. No live tool calls or committed records to assess; total live-run cost $0; no temporary checkouts, Paseo workspaces or live-check sessions were created. The direct no-commit instruction conflicts with the disposable commits required by setup and the execute proof — not verified
+
+## Differs from the task
+Stopped before setup rather than making or arranging a commit under the direct instruction to commit nothing.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The owner's direct instruction says “Commit nothing”, while the packet expressly allows commits inside disposable checkouts and requires committed execute evidence. The owner can resolve the conflict by confirming that the no-commit instruction applies only to the change worktree · evidence: direct request and packet.md, Task 10.1 · touches: tasks
