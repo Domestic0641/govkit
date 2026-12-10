@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start, route as realRoute, open, draftPlan, targetOf, stageOf, draftDir, readStart} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
-import {approvedOf} from '../../govkit/bin/lib/plan.mjs';
+import {approvedOf, phaseOneRatingsOf} from '../../govkit/bin/lib/plan.mjs';
 import {sha1, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {scenarioRows} from '../../govkit/bin/lib/complete.mjs';
@@ -325,6 +325,12 @@ Where: here
 // The plan drafted in the drafts folder and checked, as the card has it. `plan` is the plan draft's text (the template's when none is given: its
 // check cannot pass; then the check is recorded by hand, for the Meaning as it stands). Returns the drafts folder.
 export function draftChecked(c, {name = 'p1', items = 'alpha', plan} = {}) {
+  const t = targetOf(name), stage = stageOf(c.repo, t);
+  if (stage === 'intent') {
+    const ratings = phaseOneRatingsOf(readStart(draftDir(c.repo, t, stage)));
+    const missing = ['risk', 'openness', 'reach'].filter(f => !ratings?.[f]?.rating);
+    if (missing.length) rateStartingItems(c, name, missing.flatMap(f => [f, 'low']));
+  }
   draftPlan(c, {name, items});
   const dir = join(c.repo, '.govkit', 'drafts', `plan-${name}`), file = join(dir, 'plan.md');
   if (plan !== undefined) writeFileSync(file, plan);

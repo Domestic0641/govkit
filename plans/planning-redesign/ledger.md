@@ -1689,3 +1689,38 @@ summary: the owner answered 3 rounds of findings
 - entry 5
 - entry 27
 - entry 29
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: planning-redesign
+action: execute
+route: delivered
+date: 2026-12-10
+session: 8fe193f8-f804-44cd-af33-bebc3610d4b9
+authority: none needed
+base: fd5c19149
+summary: Set missing Phase 1 ratings in the plan-drafting fixture.
+task: 15
+outcome: done
+worker: tasks-20261210212029 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/fixtures.mjs` so `draftChecked` sets missing Phase 1 ratings before drafting, without replacing recorded ratings.
+
+## Proof observed
+`node --test tests/govkit/hand-end.test.mjs` exited 0: eight cases passed, none failed. passed
+
+## Differs from the task
+No. Re-run the assigned proof for the corrected delivery.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
