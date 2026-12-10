@@ -816,4 +816,4 @@ none
 none
 
 ## Findings
-- [open] The no-commit instruction prevents the fixture and evidence commits required by the live checks. The owner can unblock the task by explicitly allowing commits made by the setup and agents only inside disposable local checkouts, while forbidding commits in the change worktree · evidence: packet.md Inputs and Task 10.1(b); govkit/docs/install-and-update.md:39–40 · touches: tasks
+- [corrected] The no-commit instruction prevents the fixture and evidence commits required by the live checks. The owner can unblock the task by explicitly allowing commits made by the setup and agents only inside disposable local checkouts, while forbidding commits in the change worktree · evidence: packet.md Inputs and Task 10.1(b); govkit/docs/install-and-update.md:39–40 · touches: tasks · why: Clarified in Task 10.1 that commits inside disposable /tmp/ live-check checkouts are allowed and expected, while no commits or tags are made in this repository's change worktree
