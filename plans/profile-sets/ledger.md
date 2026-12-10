@@ -225,3 +225,90 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 4
+kind: delivery-review
+record: plan-ledger
+plan: profile-sets
+action: delivery-review
+route: passed
+date: 2026-12-10
+session: d8259f38-e420-4b7f-9075-28332328839f
+authority: none needed
+base: 9233e0930
+summary: Delivery matches item profile-sets and both planned tasks; proofs and project check passed with no open findings.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/provider.test.mjs tests/govkit/models.test.mjs` · exit 0 · 2.9 s
+    # Subtest: profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+    ok 23 - profile_sets and active_set work in config.mjs, host settings, modelsList, and govkit models use (including mixed providers)
+      ---
+      duration_ms: 397.900683
+      type: 'test'
+      ...
+    1..23
+    # tests 23
+    # suites 0
+    # pass 23
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2861.152407
+- task 2 · observation: not run by the command · Proof: Inspect the updated Models section of govkit/docs/hand-over.md against models.mjs, config.mjs, and govkit.mjs to confirm accuracy.
+
+## Mechanical check
+- Size: 5 files changed, +180 -26 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 242.9 s (expected 180 s)
+    Time: 242.9 s in the run, against 180 s at growing; 853 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 61.8 s in the run (old); tests/govkit/complete-clones-and-checks.test.mjs 62.9 s in the run (old); tests/govkit/complete-merge.test.mjs 106.7 s in the run (old); tests/govkit/hand-packets.test.mjs 67.7 s in the run (old)
+- Ran long: the project's check took 242.9 s (expected 180 s); it passed, and a follow-up is offered
+- Proof lines: task 1 980d8950a3e0; task 2 7e6489199c90
+- Checked on: code 867c06c8c4a3eeef4dad89f1725b7976d25c75fb · default branch 5bf23eda15b69b0ee45975dcfc6881f8b3c9caa8 · project check passed
+flags: proof is an observation only, task 2
+
+## What was read and what the check flagged?
+Read the mechanical check (range `6bd909278..9233e0930`), the `profile-sets` item and plan, the `model-selection` capability requirements, evidence entries 2 and 3, the full diff of all five changed files (`govkit/bin/govkit.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/docs/hand-over.md`, `tests/govkit/provider.test.mjs`) alongside their surrounding code, and the testing and documentation standards.
+
+The mechanical check flagged:
+- `proof is an observation only, task 2` (inspecting `govkit/docs/hand-over.md` against the implementation).
+- `Ran long`: the project check took 242.9 s against 180 s expected (four pre-existing test files over 60 s, all marked `(old)`), passed all 853 tests, and offered a follow-up.
+- No unplanned files, no unchanged planned files, no evidence differing from tasks, and no findings in evidence.
+
+## Is each task delivered as planned?
+- **Task 1 (`Add profile_sets, active_set, and govkit models use`):** Delivered as planned. `govkit/bin/lib/config.mjs` adds `profile_sets` and `active_set` to `TOP`, validates profile sets (rejecting inline maps, reserved `default`, unknown profiles, and invalid fields) and `active_set` (must be a non-empty string present in `profile_sets`), and returns `profileSets` and `activeSet`. `govkit/bin/lib/models.mjs` adds `mergeProfiles`, supports `profile_sets` and `active_set` in `hostSettings` and `projectSettings` (layering top-level `profiles` on top of the active set at each level), displays active sets in `modelsList`, and exports `modelsUse(ctx, {set})` to set or clear (`default`) `active_set` in the host file while refusing unknown sets without writing. `govkit/bin/govkit.mjs` wires `govkit models use <set>` in argument parsing, dispatch, and `USAGE`. `tests/govkit/provider.test.mjs` adds tests covering these behaviours. Proof in mechanical check: `node --test tests/govkit/provider.test.mjs tests/govkit/models.test.mjs` exited 0 (23/23 passed, 2.9 s).
+- **Task 2 (`Document profile_sets, active_set, and govkit models use`):** Delivered as planned. `govkit/docs/hand-over.md` adds a bullet under "Models -> The commands" documenting `govkit models use <set>`, `govkit models use default`, `profile_sets:`, `active_set:`, unknown-set refusal, and top-level `profiles:` layering in both host and project configs. Observation proof verified directly against `config.mjs`, `models.mjs`, and `govkit.mjs`: all keys, layering rules, refusals, and CLI forms match the implementation.
+
+## Did anything unplanned change?
+No. All five changed files (`govkit/bin/govkit.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/models.mjs`, `govkit/docs/hand-over.md`, `tests/govkit/provider.test.mjs`) are named by tasks 1 and 2, and every diff hunk is inside its task (the only other file in the commit range is `plans/profile-sets/ledger.md`).
+
+## Was every action taken covered by an approval?
+None taken. Compared evidence entries 2 and 3 ("Actions that needed a yes": `none`), tasks 1 and 2 (`Actions: none`), and the plan's "Actions that need a yes" (`none`); no action on the always-needs-a-yes list was taken.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. **Against the item (`profile-sets`):** The result delivers exactly what the item says changes — `profile_sets` and `active_set` in host and project settings with top-level `profiles` layering, `govkit models use <set>` / `default` with unknown-set refusal leaving the file unchanged, and `govkit models` displaying the active set and refusing malformed `profile_sets` or unknown `active_set`. Neither excluded item (automatic fallback on rate limit/quota error; per-change `active_set` overrides on the records branch) was added.
+2. **Planner's tasks and Parts affected against the item:** Both tasks and all five entries in Parts affected (`config.mjs`, `models.mjs`, `govkit.mjs`, `govkit/docs/hand-over.md`, `tests/govkit/provider.test.mjs`) stay strictly inside the item.
+3. **Changed files, ratings, and unnamed requirements:** Every changed file is listed in Parts affected. Risk, openness, and reach remain low (additive config keys, host-file switcher, docs, and tests). Unnamed requirements in `model-selection` (R1 role precedence, R2 intake/planner/session/review/task profiles and owner overrides) remain unchanged and true: without `active_set`, profile resolution and `modelsList` output are unchanged, and all 853 tests in the project check passed.
+
+## Were the planned tests and documents made?
+- **Tests:** The planned test in `tests/govkit/provider.test.mjs` was written and passed in the mechanical check (398 ms for the new subtest). It tests through public interfaces (`parseConfig`, `resolveProfiles`, `modelsList`, `resolveModels`, and CLI `govkit models use`), uses no sleeps or network calls, and cleans up its temporary `xdg` directory in a `finally` block, keeping the testing standard.
+- **Documents:** `govkit/docs/hand-over.md` was updated under "Models -> The commands", the single maintained user-documentation source for model settings. It is concise, aimed at owners and agents configuring models, and factually matches `config.mjs`, `models.mjs`, and `govkit.mjs`.
+
+## Is each scenario shown by evidence?
+- **Named profile sets (R2):** Shown by `tests/govkit/provider.test.mjs` subtest 23 (passed in mechanical check): verifies `parseConfig` with `profile_sets` and `active_set` (mixed `pi` and `antigravity`), refusal of undefined `active_set` and reserved `default`, host `profile_sets` + `active_set` with top-level `profiles` layering via `resolveProfiles`, and `Active profile set: hybrid (host).` in `modelsList`.
+- **Switching the active profile set (R2):** Shown by `tests/govkit/provider.test.mjs` subtest 23 (passed in mechanical check): exercises CLI `govkit models use antigravity` (updates host file, reports new active set, changes resolved profiles), `govkit models use nope` (refused with `no-such-set`, host file byte-identical), and `govkit models use default` (clears `active_set`, reports cleared, reverts to default `pi` provider).
+- **Existing scenarios of R2:** Unchanged; verified by the passing `models.test.mjs` / `provider.test.mjs` proof (23/23) and the full project check (853 tests passed).
+
+## What could be improved
+none
+
+## Findings
+- [note] `active_set` membership checks use `in` on plain objects (`doc.active_set in out.profileSets` in `config.mjs`, `doc.active_set in profileSets` and `want in host.profileSets` in `models.mjs`) rather than `Object.hasOwn(...)`, so inherited `Object.prototype` names like `toString` would not be rejected as missing sets · evidence: `govkit/bin/lib/config.mjs` line 85, `govkit/bin/lib/models.mjs` lines 128 and 321
+- [note] `tests/govkit/provider.test.mjs` imports `modelsUse` without calling it directly (the test exercises `govkit models use` via `spawnSync`), and tests project-level `profile_sets`/`active_set` through `parseConfig` rather than `resolveProfiles`/`modelsList` · evidence: `tests/govkit/provider.test.mjs` lines 8 and 97–106
