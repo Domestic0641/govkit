@@ -40,13 +40,13 @@ none: no scenarios are added or changed.
 ## Research relied on
 none needed: the generated prompt, its existing checks and the recorded delivery provide the evidence.
 
-## Tests
+## Tasks
+
+### Tests
 - The existing fake-launcher cases for review-first and simple work capture the actual outgoing prompt and guard against duplicate workflow instructions and the loss of scope or the planning command. Task 1 uses those existing cases rather than launching a real planner. The changed file’s measured exception applies to this change only.
 
-## Documentation
+### Documentation
 - none: the planning card already gives the procedure; the handoff does not need a second description.
-
-## Tasks
 
 ### 1. Defer planner workflow to the planning card
 Realizes: review-first-plan-commits

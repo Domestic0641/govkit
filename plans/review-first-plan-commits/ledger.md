@@ -278,4 +278,23 @@ Risk: the reversible wording edit alone is low, with no guard weakened; middle s
 None additional. The earlier review already offered the separate misleading branch-created notices as a follow-up; those notices are outside this item.
 
 ## Findings
-- [open] The reviewed-plan approval text still tells the owner that saying yes starts a build even though the plan says the build has already happened and no more implementation is planned. Settle how the owner can receive a consistent ask before sending it, without silently rewriting the required text or expanding this handoff change into an approval-renderer change · evidence: the rendered reviewed-plan ask repeats future-build language in After your yes, If you say yes and Approve and begin (`govkit/bin/lib/plan.mjs`, `reviewedShown`), `govkit/cards/planning.md` requires showing that text unchanged, and `deliveredTasks` recognizes the existing evidence · touches: meaning
+- [corrected] The reviewed-plan approval text still tells the owner that saying yes starts a build even though the plan says the build has already happened and no more implementation is planned. Settle how the owner can receive a consistent ask before sending it, without silently rewriting the required text or expanding this handoff change into an approval-renderer change · evidence: the rendered reviewed-plan ask repeats future-build language in After your yes, If you say yes and Approve and begin (`govkit/bin/lib/plan.mjs`, `reviewedShown`), `govkit/cards/planning.md` requires showing that text unchanged, and `deliveredTasks` recognizes the existing evidence · touches: meaning · why: The separate approval-form fix merged on main and now renders the already-delivered path from task evidence; no change to this plan’s scope.
+
+---
+
+entry: 6
+kind: owner-answer
+record: plan-ledger
+plan: review-first-plan-commits
+action: planning
+route: corrected
+date: 2026-12-11
+session: 01a2653a-60f8-7576-9cad-b731630bb474
+authority: Ok now finish this chnage
+base: 6a7a07fc7
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 3
+- entry 4
+- entry 5
