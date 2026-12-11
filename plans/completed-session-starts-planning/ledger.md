@@ -900,3 +900,38 @@ summary: the owner answered 3 rounds of findings
 - entry 3
 - entry 11
 - entry 15
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 8224750fb
+summary: Restored the held-item readiness fixture with a distinct second session.
+task: 10
+outcome: done
+worker: tasks-20261211200406 · openai-codex/gpt-6.1-terra
+
+## Done
+Changed `tests/govkit/open.test.mjs` to start and open the second plan using session `s2`, preserving the held-item assertion and ownership guards.
+
+## Proof observed
+`node --test --test-name-pattern='plan written: the plan keeps the items it was opened for' tests/govkit/open.test.mjs`: one test passed, including the held-item assertion; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

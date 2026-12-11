@@ -264,8 +264,9 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   rmSync(join(wt, 'plans/p1/plan.md'));
   refused('no-plan-file', () => takePlan(wt), 'retry-safe');
   // alpha is in progress in p1 (from its start record, before the plan is committed): another plan cannot open it
-  start(ctx(repo), {action: 'planning', name: 'p2'});
-  assert.throws(() => openChange(ctx(repo), {name: 'p2', items: 'alpha'}), e => e instanceof Refusal && /^item-not-ready \(stop\): the item alpha is not ready: in progress: plan p1\./.test(e.message));
+  const secondPlanner = ctx(repo, {GOVKIT_SESSION: 's2'});
+  start(secondPlanner, {action: 'planning', name: 'p2'});
+  assert.throws(() => openChange(secondPlanner, {name: 'p2', items: 'alpha'}), e => e instanceof Refusal && /^item-not-ready \(stop\): the item alpha is not ready: in progress: plan p1\./.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1'));
   takePlan(wt);
   assert.match(next(ctx(wt), {name: 'p1'}).output, /^next: plan-review for plan p1\n/);
