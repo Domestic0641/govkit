@@ -1,0 +1,7 @@
+# The owner's model choices for the change review-first-plan-commits (govkit models set). Each role's entry is replaced whole.
+planner:
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "low"
+  profile: "normal-planner"
+  owner: "Yes use solmlow for planning , sol medium for review and terra medium for execution"
