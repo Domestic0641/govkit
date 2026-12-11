@@ -1177,3 +1177,38 @@ Read the ownership finding, the correction evidence at 0a396285f, and the retain
 
 ## Findings
 - [accepted] Restore the approval draft comparison fixture without weakening the ownership guard: avoid starting the second plan with the first plan still owned by the same session, and preserve the comparisons and withdrawal assertion. · evidence: project check at 0a396285f; `tests/govkit/check-route.test.mjs:186–210` · touches: tasks · why: Add a fixture-only correction that keeps both comparison cases and uses valid ownership.
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a266c9-bc11-7591-9f07-eb0e0ff011d8
+authority: none needed
+base: 575de2f7c
+summary: Restored the owner-route comparison fixture
+task: 15
+outcome: done
+worker: tasks-20261211204522 · openai-codex/gpt-6-luna
+
+## Done
+Gave the second plan in the owner-route comparison test a distinct session (`s2`), so the first plan's still-owned session does not block its intake. Preserved the first-plan, draft-comparison, and withdrawal assertions. No production code changed.
+
+## Proof observed
+`node --test --test-name-pattern='an owner route records unchanged drafts' tests/govkit/check-route.test.mjs` passed (1 test, 0 failures). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

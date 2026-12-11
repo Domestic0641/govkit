@@ -110,7 +110,7 @@ test('start: the hint for the owner route at each stage, and the number of the n
 
 // A plan whose Meaning is written and whose tasks are not.
 const MEANING_ONLY = () => PLAN().replace(/## Tasks[\s\S]*/, '## Tasks\n');
-const planAt = (repo, name = 'p1', item = 'alpha') => { start(ctx(repo), {action: 'planning', name}); firstLook(ctx(repo), name); return openChange(ctx(repo), {name, items: item}).worktree; };
+const planAt = (repo, name = 'p1', item = 'alpha', session = 's1') => { const c = ctx(repo, {GOVKIT_SESSION: session}); start(c, {action: 'planning', name}); firstLook(c, name); return openChange(c, {name, items: item}).worktree; };
 
 test('an owner route refuses a draft changed since the check, and names it', () => inRepo(repo => {
   seed(repo);
@@ -199,7 +199,7 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   writeFileSync(plan, PLAN());
   assert.match(route(ctx(wt), {...args, owner: 'the meaning, yes'}).output, /^commit: /);
   // a Meaning edited after the check is refused, naming the Meaning; withdrawing is never refused
-  const wt2 = planAt(repo, 'p2', 'beta'), d2 = draftsIn(wt2, 'p2'), plan2 = join(wt2, 'plans/p2/plan.md');
+  const wt2 = planAt(repo, 'p2', 'beta', 's2'), d2 = draftsIn(wt2, 'p2'), plan2 = join(wt2, 'plans/p2/plan.md');
   writeFileSync(plan2, PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
   fill(join(d2, 'plan-ledger.approval.md')); fill(join(d2, 'governance-ledger.approval.md'));
   const args2 = {...args, name: 'p2'};
