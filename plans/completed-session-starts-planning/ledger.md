@@ -935,3 +935,33 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 18
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 32b483110
+summary: Held-item fixture passes; uncertain-launch fixture still checks obsolete output.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+
+The held-item fixture uses a distinguishable second session and the original assertion passes, addressing the previous delivery finding.
+
+## Checked against
+
+Checked the fixture correction and evidence at 32b483110; the focused proof passed. The full check still fails in an uncertain-launch fixture that expects outdated output.
+
+## Findings
+
+Read the current mechanical check, task evidence and retained failure output; the held-item proof passed and the project check failed.
+
+- [open] Update the uncertain-planner fixture to verify the current uncertainty receipt and refusal to retry or continue locally rather than the obsolete phrase recorded as unknown. Do not weaken launch uncertainty handling. · evidence: retained project failure at 32b483110 and tests/govkit/hand-packets.test.mjs:672–684 · touches: tasks
