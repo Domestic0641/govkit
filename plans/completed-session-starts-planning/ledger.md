@@ -462,3 +462,222 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 6d9040e55
+summary: Findings: focused proofs passed, but the project check failed and the intake guard misses active and withdrawn caller cases.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern='intake caller origin' tests/govkit/git-store.test.mjs` · exit 0 · 1.1 s
+    # Subtest: intake caller origin: git fixture and CLI routing enforce receipt, retired, reused and active boundaries
+    ok 2 - intake caller origin: git fixture and CLI routing enforce receipt, retired, reused and active boundaries
+      ---
+      duration_ms: 946.898815
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1091.224911
+- task 2 · `node --test --test-name-pattern='Phase 1 research placement' tests/govkit/launch.test.mjs` · exit 0 · 1 s
+    # Subtest: Phase 1 research placement leaves role titles alone except for the validated retired caller’s new topic
+    ok 3 - Phase 1 research placement leaves role titles alone except for the validated retired caller’s new topic
+      ---
+      duration_ms: 349.707721
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 951.186278
+- task 3 · `node --test --test-name-pattern='completed session intake' tests/govkit/hand-end.test.mjs` · exit 0 · 7.8 s
+    # Subtest: completed session intake: the fixture cleans up even when a step throws
+    ok 2 - completed session intake: the fixture cleans up even when a step throws
+      ---
+      duration_ms: 109.65351
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7743.981466
+- task 4 · `node --test --test-name-pattern='intake continuation' tests/govkit/action-intent.test.mjs` · exit 0 · 15.7 s
+    # Subtest: intake continuation keeps local ownership until the matching receipt and preserves fresh handoffs
+    ok 1 - intake continuation keeps local ownership until the matching receipt and preserves fresh handoffs
+      ---
+      duration_ms: 15495.417209
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 15656.943198
+- task 5 · `node govkit/bin/text-limits.mjs` · exit 0 · 0.1 s
+    file records/items.md: 4204 bytes, limit 4204
+    file records/plan-ledger.md: 19114 bytes, limit 19114
+    file records/plan.md: 11564 bytes, limit 11564
+    file records/research.md: 4310 bytes, limit 4310
+    file rules/always.md: 8586 bytes, limit 8586
+    file rules/capabilities.md: 2577 bytes, limit 2577
+    file rules/findings.md: 4219 bytes, limit 4219
+    file rules/follow-ups.md: 4347 bytes, limit 4347
+    file rules/ratings.md: 15923 bytes, limit 15923
+    file rules/research.md: 3196 bytes, limit 3196
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/documentation.md: 1696 bytes, limit 1696
+    file standards/live-check.md: 1115 bytes, limit 1115
+    file standards/testing-guide.md: 2919 bytes, limit 2919
+    file standards/testing.md: 7711 bytes, limit 7711
+- task 6 · `node --test --test-name-pattern='Phase 1 research uses verified primary placement' tests/govkit/hand-packets.test.mjs` · exit 0 · 1.1 s
+    # Subtest: Phase 1 research uses verified primary placement
+    ok 1 - Phase 1 research uses verified primary placement
+      ---
+      duration_ms: 896.571344
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1068.105346
+- task 7 · `node --test tests/govkit/command-reminders.test.mjs` · exit 0 · 0.2 s
+    # Subtest: completion offers new intake only from a verified retained folder and keeps the main launcher location
+    ok 3 - completion offers new intake only from a verified retained folder and keeps the main launcher location
+      ---
+      duration_ms: 1.79061
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 140.430396
+
+## Mechanical check
+- Size: 23 files changed, +853 -170 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 4): No. The task proof ran test-first without a commit, as the packet required. No other test file was run., task 6 (entry 9): No. The placement regression already had the requested name, so it was updated in place rather than renamed or duplicated.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 258.5 s
+    test at tests/govkit/open.test.mjs:424:1
+    ✖ open and plan written refuse items whose requirement changes cannot all be applied; an add of a name now live makes an item stale (1276.283543ms)
+      Refusal: active-change (stop): this session owns active change p1 and cannot take unrelated intake Nothing was written.
+          at refuse (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/refusal.mjs:6:70)
+          at continuationFor (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:395:9)
+          at checkIntakeCaller (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:407:24)
+          at startRun (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:541:3)
+          at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:537:48
+          at inCommand (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/git-store.mjs:29:16)
+          at start (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:537:32)
+          at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/tests/govkit/open.test.mjs:448:3
+          at inRepo (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/tests/govkit/fixtures.mjs:34:32)
+          at TestContext.<anonymous> (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/tests/govkit/open.test.mjs:424:145) {
+        exit: 1
+      }
+- Proof lines: task 1 d26e261b6883; task 2 12607ae8c53b; task 3 fa38aca2996e; task 4 e28ecf902f17; task 5 62097a969d6a; task 6 ed0b569980f8; task 7 b6a9d21e034b
+- Checked on: code e98f59e9fcade3a4014fb012725514223a6b0641 · default branch e1de7eb62d3f6f29e48edb85c2b2d5fe4b73c964 · project check failed
+flags: differs from the task, task 2; differs from the task, task 6; project check failed
+
+## What was read and what the check flagged?
+Read the whole packet, the plan and approval ledger, the execute evidence, the changed-file list and the delivery diff. All seven named proofs passed. The project check failed in the stale-item test; it never reached the stale-item assertion. The check flagged two nonliteral “Differs from the task” answers: the placement worker reports a test-first run without a worker commit, and the fixture worker updated the existing, already-named regression. Neither answer describes a change in functional scope. The earlier partly delivered fixture work was superseded by the completed fixture entry. No tests were run by this reviewer.
+
+## Is each task delivered as planned?
+- Guard intake by its caller (task 1): the pure classifier, Git receipt lookup, CLI guard and scoped naming are present; the focused Git/CLI proof covers canonical retired folders, active worktrees and stale receipts. It does not establish the approved ownership boundary for an independently started planner operating from primary, and the physical-origin path does not recognize committed withdrawals. See findings.
+- Place research and rename the retired session (task 2): both Paseo transports use a verified primary workspace, with cwd/inspection verification and no blind launch fallback on uncertain placement. The narrow done-title exception protects unrelated role titles. The three focused fake-host checks passed; the CLI spawn still receives explicit cwd.
+- Verify the complete intake and handoff path (task 3): the lifecycle diff proves actual acceptance, retained cwd, title change, primary research and return, one new planner, and refusal of the original conversation's write while that planner is present. The test verifies cleanup on success and injected failure. The existing Phase 2 approval/launch paths are reused and the capability diff matches the item wording. The refusal case exercises the active session only while standing in its worktree.
+- Protect same-session continuation and handoff variants (task 4): the diff records a local continuation token, retains it over unrelated and older receipts, and releases it on matching termination or confirmed transfer. The focused proof covers the local ownership and handoff variants, including unknown launch retained on wait. The new guard prevents the project stale-item fixture from reaching its intended assertion because the fixture reuses the active owner's ID for a second planner. The local-continuation proof is not proof for separately started planners.
+- Align intake guidance (task 5): the rule, static copy, planning instruction, help and hand-over guide were updated and the four affected limits lowered. The byte-limit proof passed. The per-sentence placement proof is incomplete; see findings.
+- Align existing Phase 1 research fixtures (task 6): the opt-in fake supplies verified primary workspace and placement data without weakening explicit bad-placement or Phase 2 cases. The named packet proof passed in the check; the final worker record also reports a focused rereview pass with an assertion on the notice workspace. The temporary brief was moved inside the disposable repository for fixture hygiene.
+- Correct the completion reminder (task 7): the accepted retained-caller path offers the primary launcher from the old folder, while unverified callers and withdrawals retain the general direction. The reminder proof passed, and the associated report and cleanup assertions were adjusted without removing the original checks.
+
+## Did anything unplanned change?
+The 23 changed product/test files are covered by the final tasks and fit their purposes. The other two files in the range are the plan and ledger, carrying the governed fixture, help and reminder corrections and the work records. No workspace migration, automatic closing of completed workspaces, or unrelated planning redesign was delivered.
+
+Scope, ratings and unchanged requirements: The advertised accepted-session flow is present, including new intake, verified research placement, a separate planner at approval and isolated in-place edits. The active-session exception in practice extends beyond the item: changing shell cwd lets a separately started active planner pass as primary despite available ownership evidence. This is a delivery gap, not a reason to expand the approved work. The changes and corrected tasks are within the listed parts and still fit middle risk, low openness and middle reach; no new live trial or worktree migration was introduced. Established worker return, no-workspace fallback and cleanup paths remain, but the kit-text placement-proof requirement is not fully satisfied. The project check failure precludes an overall regression pass.
+
+## Was every action taken covered by an approval?
+None taken. Compared every evidence entry's “Actions that needed a yes” with every task's “Actions: none”, the plan's no-special-action section and the recorded “Approve current change” approval. The shown test activity uses local scratch Git and fake hosts. Historical live trials were research inputs, not delivery actions.
+
+## Were the planned tests and documents made?
+The named tests exist and ran according to the mechanical check; the recorded focused rereview also passed. The strongest lifecycle proof covers Git/checkout routing, fake host handoff and failure cleanup; it runs the Node kit directly, not through the primary shell launcher named by the reminder. The in-memory classifier and fake transports avoid real Git/service dependencies for the narrow decisions. The ownership integration fixture exercises cases that depend on Git receipts and cwd. The project run is red, not a clean-checkout pass. The committed history bundles the planned regressions with their implementation even where the worker observed red before green, so it does not give the required committed test-before-code record. The user guide makes the planned placement and title points and keeps the primary-checkout direction for general commands. The new planning-card instruction changes more than the already-wanted sentence listed in the placement proof; the rule also has rewritten ownership instructions not accounted for individually.
+
+## Is each scenario shown by evidence?
+Naming:
+- A main session: the accepted-session lifecycle proves done-to-main on new intake; the launch proof also covers explicit topic changes and protected titles.
+  To check: In the accepted planner conversation, start intake on a different topic; its title should become main followed by that topic.
+- A session of a change: the lifecycle and launch proofs show role titles for the new planner and research worker; existing worker roles are preserved by the scoped rename logic.
+- A finished change: the lifecycle shows the done title after acceptance, with the next rename only when intake starts. The approved wording for a session after its change ended is not demonstrated for committed withdrawals; see findings.
+  To check: Accept a change while talking to its planner; the title should stay done followed by the change until you give that conversation a new topic or start another change.
+- A host without session names: the no-launcher caller proof exercises a successful name command without setting a title; the existing rereview case checks that plain CLI planning continues without naming.
+
+Workspace placement:
+- The planner of a change: the lifecycle proof observes the new planner's title, workspace ID and cwd on the launch call and the approved item in the new worktree’s start record.
+  To check: Say to plan the next approved item now; look for its planner in the new change's workspace, not in the old one.
+- A worker of a change: the focused rereview case confirms the pre-open notice uses primary and the post-open worker still uses the change's workspace.
+- Research before the change exists: the lifecycle, packet, launch and rereview evidence show verified primary placement, no new change workspace, and a returned research report and timer removal.
+  To check: Ask for research on a new request from the old conversation before approving it; the worker should be in the project's primary checkout, the answer should return to that conversation, and no workspace for the new change should appear yet.
+- A host without workspaces: the existing launch checks show the CLI adapter starts a worker at the supplied cwd without a workspace, and the hand output still reports none. No live host needed.
+
+Ownership:
+- The owner approves what is wanted and says to plan now: the lifecycle checks one fresh planner with the selected item and refusal of the original caller's write.
+  To check: Approve a new item and say to plan now in the finished conversation; it should tell you where the new planner is, and that planner should pick up the approved item.
+- The owner approves and stops: the continuation proof records the item and sees neither a planner launch nor a change folder.
+  To check: Approve a different request but say to stop there; the item should remain wanted, with no planner or new workspace.
+- An item that is already wanted: the continuation proof directs the retired caller to plan a wanted item and sees one planner start and take ownership.
+  To check: From the finished conversation, ask to work on an item that is already wanted and ready; after the starting ratings, its planner should open directly without a second item approval.
+- Simple work: the continuation proof observes one fresh planner at the item's yes and refusal of a write from the original session.
+  To check: Approve an item marked simple and say to proceed; its planner should start at that yes without a separate ask to approve a plan.
+- Work done in place: the continuation proof observes no planner launch, blocks unrelated work while the intake session owns the change, and completes an edit made in the temporary worktree.
+  To check: Approve an eligible in-place edit; the same conversation should keep the work, open no separate planner, and make the edit in the temporary change folder.
+- The session that handed the change on: lifecycle and continuation proofs show the refusal while a fresh planner is present; the existing planner-holds lookup still lifts it when the host confirms the planner is gone or closed. This guard is separate from refusing unrelated requests by the fresh planner itself.
+- A host that cannot start a session: the continuation proof uses no launcher and demonstrates that the old caller keeps ownership and can still work on the matching change.
+
+## What could be improved
+none
+
+## Findings
+- [open] The project check fails before testing stale-item refusal: the fixture leaves its first locally owned change active and uses the same session ID to start the second plan. Preserve the stale-item assertion with a genuinely distinct session or valid end of the first ownership, without weakening the guard. · evidence: project check above; tests/govkit/open.test.mjs:424–449; tests/govkit/fixtures.mjs:94 · touches: delivery
+- [open] A separately launched planner can start unrelated intake by running from primary. Only same-session continuations acquire a session-keyed claim; the primary decision does not compare the current session against an active planner's recorded ref or verified host origin. Test a fresh planner using its unchanged session ID from primary as well as from the change folder. · evidence: govkit/bin/lib/action.mjs:378–415; govkit/bin/lib/git-store.mjs:511–524; govkit/bin/lib/hand.mjs:1033–1034; tests/govkit/hand-end.test.mjs active refusal loop · touches: delivery
+- [open] A planner in its withdrawn change's retained folder cannot start new intake even when a committed withdrawal establishes closure. The origin decision sees a retained branch as active or requires acceptance for a removed branch; matching withdrawal only releases a local continuation claim, after which the physical-origin decision still rejects the withdrawn folder. · evidence: govkit/bin/lib/action.mjs:378–415 and withdrawn route; govkit/bin/lib/git-store.mjs:511–524; plan's Caller eligibility decision · touches: delivery
+- [open] The kit-text placement table does not account for every changed sentence, including the new name-command and continuing-owner instructions in the always-on rule and the changed clarification instruction in the planning card. The byte-limit check does not prove placement. · evidence: Kit text proof table versus govkit/rules/always.md section 6 and govkit/cards/planning.md understand step; Kit text placement proof requirement · touches: tasks
+- [open] The planned regression tests and the code they prove were committed together, so the testing standard's committed test-before-code proof is missing. A test-first worker run without a commit is useful evidence but does not establish that order in history. · evidence: commits 4c0601d07, c8bc5e1bc and 6d9040e55; testing standard, The plan's tests and the executor's · touches: tasks
