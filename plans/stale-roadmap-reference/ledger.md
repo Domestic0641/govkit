@@ -95,3 +95,42 @@ first approval
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: stale-roadmap-reference
+action: execute
+route: delivered
+date: 2026-12-11
+session: 2ee832fb-242b-49c6-bd64-3fef059269ef
+authority: none needed
+base: 624fe0f38
+summary: Replaced the stale govkit/PLAN.md startup bullet in AGENTS.md with guidance to run bin/govkit next
+task: 1
+outcome: done
+worker: tasks-20261211040710 · gemini-4-neon
+
+## Done
+Replaced lines 56-58 of `AGENTS.md` under `## In all work` (previously pointing sessions to read and update the removed `govkit/PLAN.md`) with a bullet directing new sessions to start from `bin/govkit next` to view the live work queue (wanted items, active changes and what is next) and `bin/govkit next <name>` for a change in progress. All other instructions in `AGENTS.md` were left unchanged.
+
+- File: `AGENTS.md`
+- Reader: agents starting or working in a session on the govkit repository
+- Point: direct sessions to `bin/govkit next` as the live work queue instead of the removed `govkit/PLAN.md`
+
+## Proof observed
+Ran `! grep -q "govkit/PLAN.md" AGENTS.md && grep -q "bin/govkit next" AGENTS.md` in `/home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/stale-roadmap-reference`; command exited 0 (`PROOF_EXIT=0`). Verified via `git diff AGENTS.md` that only lines 56-58 changed (+3/-3 lines). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Remove stale "parked list in the plan" reference in `AGENTS.md` · why: lines 63-64 under `## In all work` ("Anything 'possibly needed' goes on the parked list in the plan and is not built until work shows it is needed.") still refer to the parked list from the removed `govkit/PLAN.md` · seen: `AGENTS.md` lines 63-64 while editing lines 56-58 · for: planning
+
+## Findings
+none
