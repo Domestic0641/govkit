@@ -195,5 +195,5 @@ Scenario evidence is not applicable: no requirement or scenario changed, no Deli
 None additional. The mechanical check already offers a follow-up for the overall runtime; the changed file over budget is a finding on this delivery.
 
 ## Findings
-- [open] the test file `tests/govkit/hand-packets.test.mjs` is changed and took 71.4 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
+- [accepted] the test file `tests/govkit/hand-packets.test.mjs` is changed and took 71.4 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery · why: Yes
 - [note] The planned regression assertions and implementation were first committed together rather than recording the assertions first; inspection still shows the review-first assertion rejects the old handoff · evidence: the delivered commit (1e57e6a5e) and its parent (270042e81).
