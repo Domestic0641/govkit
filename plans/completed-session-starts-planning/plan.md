@@ -13,6 +13,11 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 - `govkit/bin/`: resolve caller origin and guard intake before dispatch; reuse terminal receipts, update naming and explicitly place Phase 1 research; preserve the existing Phase 2 paths · used by: the CLI and host adapters
 - `capabilities/sessions.md`: apply only the three approved requirement changes · used by: planners and reviewers
 - `tests/govkit/`: bounded caller, launcher and lifecycle regressions · used by: the change and delivery checks
+- `govkit/rules/always.md`: define intake by eligibility rather than physical workspace · used by: sessions in every project
+- `govkit/cards/planning.md`: keep immediate wanted-item planning available to every eligible intake session · used by: Phase 1 agents
+- `AGENTS.md`: synchronize generated static rules · used by: this project’s agents
+- `govkit/docs/hand-over.md`: correct placement and naming guidance · used by: users and maintainers
+- `govkit/text-limits.txt`: lower only affected limits when text shrinks · used by: framework check
 - Evidence read: the current research worker report in the planning drafts, prior session placement and completion trials, the approved item and its three taken-up follow-ups, and the merged research-filing fix.
 
 ## Actions that need a yes
@@ -22,11 +27,16 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 | Part | Where | What changes |
 |---|---|---|
 | Intake | CLI boundary | Resolve caller separately from the requested plan; refuse unrelated mutations by an active caller before side effects. |
-| Research | Host adapter | Explicitly select a primary-checkout workspace for retired-caller Phase 1 research on both start paths. |
+| Research | Host adapter | Explicitly select a primary-checkout workspace for eligible Phase 1 research on both start paths. |
 | Handoff | Existing change launch | Reuse approve-and-stop, fresh planner, already-wanted and in-place paths with existing ownership checks. |
 
 ## Kit text proof
-not applicable: no kit text changes; the approved capability scenarios are updated as specification. Completion's existing primary-launcher direction remains usable.
+| File | Change | Sentence | Place | Why |
+|---|---|---|---|---|
+| govkit/rules/always.md | remove | A session in the project's main workspace is a main session. | always-on rule | Workspace alone is no longer the boundary. |
+| govkit/rules/always.md | add | Main sessions take requests; finished planners can too. | always-on rule | Intake responsibility applies across conversations. |
+| govkit/cards/planning.md | remove | A main session told to work on a wanted item … continues into Phase 2 after rating. | planning card | Replace workspace-role ambiguity at the immediate handoff. |
+| govkit/cards/planning.md | add | For a wanted item, an intake session rates it at `rate-starting` and starts its planner (`govkit hand <name> --unit planning --items <id>[,<id>]`); without a launcher it continues into Phase 2. | planning card | The decision and next action belong at intake. |
 
 ## Simpler alternatives considered
 - A title-only fix still leaves research in the wrong workspace; routing by target alone can let unfinished sessions start unrelated work.
@@ -34,11 +44,13 @@ not applicable: no kit text changes; the approved capability scenarios are updat
 ## Decisions
 ### Caller eligibility
 - **Choice:** Use canonical caller origin and recorded terminal state for the exact change; an active or ambiguous incarnation wins over a stale receipt. Accept finished changes and only recognize a withdrawal where a durable terminal record confirms a previously owned change ended.
+- **Ownership precedence:** Match the current caller session ID against repository-local ownership evidence written when in-place or no-launcher continuation takes responsibility, keyed by plan and place incarnation. Acquire before returning control, release only on matched terminal receipt or confirmed transfer; hold, refusal and findings are not release. On hosts without stable session ID use the current owning worktree context and direct the caller there before continuation; never grant unrelated intake to conflicting or unproven callers. Known owners in the primary shell or retired folder can still run their own plan.
 - **Why:** A title, missing worktree or stopped action does not establish that an owning session is free.
 - **Rejected:** Infer permission from title, folder emptiness or requested target alone.
 
 ### Workspace and ownership
 - **Choice:** Keep actual caller cwd for relative inputs; use primary context for Phase 1, explicitly select the primary research workspace, and keep existing Phase 2 placement and write guards. In-place edits remain isolated in their temporary worktree.
+- **Placement proof:** Resolve a workspace whose reported canonical folder is the primary checkout and bind both Paseo launch paths to its ID; use returned cwd or verify agent workspace identity by inspection when cwd is absent. Refuse before launch if no primary workspace can be selected; if verification after launch is inconclusive, preserve the uncertain receipt and do not retry blindly. Plain spawn uses explicit cwd.
 - **Why:** This fixes inherited workspace placement without weakening approvals or moving any existing session.
 - **Rejected:** Implicit host workspace inheritance, editing the default checkout directly, or moving existing sessions.
 
@@ -70,7 +82,7 @@ not applicable: no kit text changes; the approved capability scenarios are updat
 - Unrelated intake from active changes, automatic workspace closure, session migration, arbitrary non-project directory recovery, or redesign of planning phases.
 
 ## Research relied on
-- #48: session naming and placement constraints; #49: completed workspaces and folder retention; #122: scope boundaries for planning changes. The submitted current report verifies the relevant paths at the packet base.
+- #48: session naming and placement constraints; #49: completed workspaces and folder retention; #122: scope boundaries for planning changes. #139: current repository paths for retired origin, placement and handoff.
 
 ## Tasks
 
@@ -78,10 +90,11 @@ not applicable: no kit text changes; the approved capability scenarios are updat
 - Caller and receipt decision, stale receipt, ambiguous and active refusals, normal primary and own-change paths · prevents unintended writes or loss of normal planning · in-memory cases at decision seam, plus one existing Git fixture to exercise actual CLI routing · caller task.
 - Retired caller research placement, both host start paths, fallback refusal and title protection · prevents inheritance and active-role rename · fake host, no network · host task.
 - Accepted session to new intake and existing handoff outcomes, including approve-only, already-wanted, in-place and no-host · prevents stale-path integration failures or duplicate ownership · reuse bounded Git lifecycle fixture because the receipt, retired cwd and real dispatch must agree; use existing proofs where unchanged · lifecycle task.
+- Same-session continuation and alternate handoffs · prevents idle-looking but still owning sessions from taking unrelated work · shared in-process decision inputs and existing Git fixture only for committed receipts · continuation task.
 - No new large tests; the project's growing-level file limit applies. Use named runs and clean up every fixture on failure as well as success.
 
 ### Documentation
-- none: requirements capture the approved policy; existing guidance for invoking the primary launcher remains valid.
+- `govkit/docs/hand-over.md` · owners and maintainers · user guidance · how finished sessions take another request, where Phase 1 research starts and when the done title changes · guidance task.
 
 ### 1. Guard intake by its caller
 Realizes: A session is named by its role and what it works on; One session owns a piece of work at a time
@@ -92,7 +105,7 @@ Actions: none
 - 1.3 `govkit/bin/lib/git-store.mjs`: distinguish actual origin from a primary Git top discovered from a retired child.
 - 1.4 `govkit/bin/govkit.mjs`: apply the eligibility guard ahead of mutating pre-dispatch and named intake, retaining actual cwd and own-change access.
 - 1.5 `govkit/bin/lib/action.mjs`: carry the validated intake context into naming and planning without granting authority based on target alone.
-Proof: named caller-origin case in git-store.test.mjs passes and rejects an active or conflicting caller.
+Proof: `node --test --test-name-pattern='intake caller origin' tests/govkit/git-store.test.mjs` passes; active and conflicting callers are rejected.
 Where: a worker
 Profile: normal-planner: caller and receipt boundaries need judgment.
 
@@ -102,9 +115,9 @@ Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/ac
 Actions: none
 - 2.1 `tests/govkit/launch.test.mjs`: prove the explicit Phase 1 placement and scoped rename on a fake host before implementation.
 - 2.2 `govkit/bin/lib/launch.mjs`: resolve or select the primary workspace without using the new change name, forward it on both launch paths, and permit contextual retired-role rename only.
-- 2.3 `govkit/bin/lib/hand.mjs`: require the validated primary placement from retired intake and keep notification and return ownership intact.
+- 2.3 `govkit/bin/lib/hand.mjs`: require validated primary placement for all Phase 1 research and keep notification and return ownership intact.
 - 2.4 `govkit/bin/lib/action.mjs`: switch the retired title only on a new topic or valid new intake.
-Proof: named retired-intake host case in launch.test.mjs passes; no old workspace inheritance or active role replacement.
+Proof: `node --test --test-name-pattern='Phase 1 research placement' tests/govkit/launch.test.mjs` passes for both start paths, missing cwd and unsafe placement.
 Where: a worker
 
 ### 3. Verify the complete intake and handoff path
@@ -115,6 +128,30 @@ Actions: none
 - 3.2 `govkit/bin/lib/hand.mjs`: preserve or wire already-wanted handoff to use primary intake without changing Phase 2 workspace or ownership.
 - 3.3 `govkit/bin/lib/action.mjs`: preserve or wire approve-only, approve-and-plan and in-place dispatch from the eligible retired caller without changing existing guards.
 - 3.4 `capabilities/sessions.md`: apply the approved scenario updates for naming, placement and ownership.
-Proof: named accepted-to-new-intake lifecycle case in hand-end.test.mjs passes with one new planner and no unrelated active-caller writes.
+Proof: `node --test --test-name-pattern='completed session intake' tests/govkit/hand-end.test.mjs` passes: new intake, return receipt, fresh planner and unchanged refs, drafts, launch and timer logs on refusal. Assert the fixture root, registrations and fake resources are gone in a finally block on both passing and injected-failure paths.
 Where: a worker
 Profile: strong-architect: reconcile lifecycle evidence with the approved requirement wording.
+
+### 4. Protect same-session continuation and handoff variants
+Realizes: One session owns a piece of work at a time
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/govkit.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/open.test.mjs`
+Actions: none
+- 4.1 `tests/govkit/action-intent.test.mjs`: before continuation changes, exercise approve-only, already-wanted, simple and local continuation using the same eligible caller context; assert owned-plan operations succeed and unrelated intake is refused from primary and retired origins until the matching terminal receipt.
+- 4.2 `govkit/bin/lib/action.mjs`: bind local continuation ownership before returning from in-place or no-launcher dispatch.
+- 4.3 `govkit/bin/lib/hand.mjs`: preserve existing fresh planner transfer and surface uncertain launch without double start.
+- 4.4 `govkit/bin/govkit.mjs`: use the new ownership evidence ahead of physical-origin fallback.
+Proof: `node --test --test-name-pattern='intake continuation' tests/govkit/action-intent.test.mjs` passes. Reuse existing open.test.mjs simple one-yes and action-intent.test.mjs approve-and-stop/model-gating cases for unchanged approval and profile policy.
+Where: a worker
+
+### 5. Align intake guidance
+Realizes: A session is named by its role and what it works on; A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
+Read: `govkit/rules/always.md`, `govkit/cards/planning.md`, `AGENTS.md`, `govkit/docs/hand-over.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`
+Actions: none
+- 5.1 `govkit/rules/always.md`: describe eligibility rather than equating intake with a physical workspace.
+- 5.2 `govkit/cards/planning.md`: apply the already-wanted instruction to any eligible intake session.
+- 5.3 `AGENTS.md`: regenerate the static rules from their maintained source.
+- 5.4 `govkit/docs/hand-over.md`: correct the research placement and done-title claims without duplicating the requirement.
+- 5.5 `govkit/text-limits.txt`: lower changed limits only; no raises, additions or removals.
+Proof: `node govkit/bin/text-limits.mjs` exits successfully with no over-limit or stale limits.
+Where: a worker
+Profile: strong-architect: final wording and placement need judgment.
