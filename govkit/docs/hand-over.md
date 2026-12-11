@@ -23,10 +23,9 @@ Status: approved by the owner on 2026-12-04; built (step 7f).
    them"). The time the owner is told is taken from evidence ("the
    estimated time should be realistic and based on evidence").
 6. A change has one place and one owning session (the wanted item
-   `work-has-one-place-and-owner`, 2026-12-08). The session the owner talks
-   to in the main workspace is a main session: it takes the request and
-   shows the item. The kit starts one planner at the owner's yes to what is
-   wanted, in the change's own workspace, and that planner owns the change
+   `work-has-one-place-and-owner`, 2026-12-08). The intake session takes
+   the request and shows the item. At the owner's yes to what is wanted,
+   the kit starts a planner in the change's own workspace, to own the change
    to its end ("The planner of a change", below). Simple work stayed with
    the main session at first; the wanted item
    `simple-work-approved-by-its-item` (2026-12-08) gave it a planner too,
@@ -109,9 +108,8 @@ The place is made at the owner's yes to what is wanted, so that the planner
 can be started in it ("The planner of a change"), and for work done in
 place, so that the main session has a branch to make its edit on. Where the
 place could not be made then, `govkit open` makes it at the yes to the
-plan. Before the place exists a hand-over
-(the research a main session asks for) starts its session in the calling
-session's own workspace and makes none.
+plan. Look for Phase 1 research in the primary checkout, even when the
+request comes from a finished change's workspace.
 
 A running session cannot be moved to another workspace (tried live and
 read from Paseo's source, research entry 48). That is why the planner is
@@ -149,8 +147,10 @@ an accepted change.
 - **A main session on any other topic** names itself with `govkit name
   <keyword>` (`rules/always.md`, 6). It is a kit command and not the host's
   own rename, so that the rule reads the same on every host.
-- **A `main ·` name never replaces `planning ·` or `done ·`**: those say
-  who owns a change, or that it ended.
+- **To reuse a finished planner conversation**, give it the new request
+  there. The `done ·` title is for the old change; it changes when the
+  session starts intake for another change or takes up a new topic with
+  `govkit name <keyword>`. See `govkit help name` for who can use it.
 - With no Paseo nothing is named, and a rename that fails is said in one
   line. Neither stops the work.
 
@@ -448,8 +448,8 @@ evidence.
 - **The owner closes the planner and its workspace**, in one step in the
   host. Until then one empty folder and one listed workspace stay for each
   ended change. Tidying them was left out.
-- **After the end the main folder is the only checkout**, so the planner
-  runs every later command from there; the route's last lines name it.
+- **For work that needs a checkout after the change ends**, use the
+  primary checkout named in the finish message.
 
 ### A host that cannot tell or wake a session
 
@@ -731,10 +731,11 @@ approved and planning` does it, in this order:
   that item was not given for this start, and its words are not kept with
   the place.
 - **An item that is already wanted** is started the same way by `govkit
-  hand <name> --unit planning --items <id>[,<id>]`, from a main session
-  that has started planning for the name and recorded Phase 1 ratings for the starting items. The
-  profile follows those ratings, so without them the command refuses. It also refuses an item that is not wanted or not
-  ready, a host that cannot start a session (`no-launcher`), and a planner
+  hand <name> --unit planning --items <id>[,<id>]`, from an intake session
+  that has started planning for the name and rated the starting items in
+  Phase 1. The profile follows those ratings, so without them the command
+  refuses. It also refuses an item that is not wanted or not ready, a
+  host that cannot start a session (`no-launcher`), and a planner
   that is there or may have started (`planner-exists`,
   `planner-uncertain`). Simple work is started this way too.
 - **"Approve and stop"** (`intent approved`) starts nothing: no planner, no

@@ -269,3 +269,83 @@ none
 
 ## Findings
 - [corrected] The CLI help for `name` still says a finished planner always keeps its title, although an eligible retired caller can explicitly take a new topic. The help text is outside this unit's write scope. · evidence: `govkit/bin/govkit.mjs`, `NOTE.name`, versus `govkit/bin/lib/action.mjs`, `nameCommand` and `retiredForTopic` · touches: tasks (the reviewer said delivery) · why: Added the stale name help to the pending guidance task; no behavior or approved Meaning changes.
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: dc95d8192
+summary: Same-session continuation keeps ownership across checkout origins until the change ends or transfers, and an uncertain planner launch cannot be retried blindly.
+task: 4
+outcome: done
+worker: tasks-20261211140513 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/bin/lib/action.mjs`: records stable-session ownership for in-place and same-session fallback, tied to the change's place and the default tip at acquisition. Older or unrelated acceptance receipts do not release it; a committed withdrawal carries the matching place token. Without a stable ID the owning worktree remains the context.
+- `govkit/bin/govkit.mjs`: supplies the actual caller session context to the intake guard before target checkout redirection. The caller can continue its own work from the primary or retired origin, but it cannot open unrelated intake while responsible for the change.
+- `govkit/bin/lib/hand.mjs`: confirmed transfer releases local continuation ownership and preserves the existing refusal for the handing session. Both handoff forms refuse duplicate launches when a planner might already have started. Waiting reports that uncertainty without treating an absent worker result as proof that an independent planner did not start.
+- `tests/govkit/action-intent.test.mjs`: one disposable Git fixture and fake launcher cover refusal and own-change access from both origins, a stale same-name receipt and an unrelated receipt, matching withdrawal and in-place completion, approve-only, already-wanted and simple handoffs, confirmed transfer, and uncertain retry refusal after a wait. Cleanup checks the worktree registrations and the absence of the fixture and launcher folders.
+
+## Proof observed
+- The new focused test failed before the implementation because unrelated intake returned exit 0 from the primary checkout while the caller owned the local continuation.
+- `node --test --test-name-pattern='intake continuation' tests/govkit/action-intent.test.mjs` — one test, zero failures, about 16 seconds total — passed
+- `git diff --check` — passed
+- Reused the existing simple one-yes, approve-and-stop and model-gating cases as coverage of unchanged policy; those cases were not rerun by this worker.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Add a way to reconcile an uncertain planner hand with confirmed host evidence · why: an absent result cannot settle an independent planner launch, so the kit safely refuses retries but cannot yet attach a found session to the hand or record a confirmed non-start · seen: `govkit/bin/lib/hand.mjs`, uncertain planner launch and wait · for: sessions
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: dc95d8192
+summary: Aligned intake guidance with reuse of an accepted change's planner.
+task: 5
+outcome: done
+worker: tasks-20261211141140 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/rules/always.md` and the regenerated static block in `AGENTS.md` now describe who can take a request and who keeps or hands on the work, without defining intake by its workspace.
+- `govkit/cards/planning.md` directs any intake session to rate and hand off an already-wanted item, or continue if the host cannot start a planner.
+- `govkit/docs/hand-over.md` tells owners and maintainers where to find Phase 1 research, how to reuse a finished conversation, and when its done title changes.
+- `govkit/bin/govkit.mjs` explains the eligible rename in `govkit help name`; no naming logic or live-role protection changed in this task.
+- `govkit/text-limits.txt` lowers the always-on block, the Phase 1 planning card, and their two source file limits; no raises, additions, or removals.
+
+## Proof observed
+`node govkit/bin/text-limits.mjs` exited 0; every reported size equalled its limit, with no missing or stale entries — passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The completion message still directs all later commands to the main folder, contrary to the newly supported intake from the retained planner folder. Its source and existing assertions are outside this task. · evidence: `endLines` in `govkit/bin/lib/complete.mjs`; `tests/govkit/command-reminders.test.mjs` asserts the old instruction · touches: delivery
