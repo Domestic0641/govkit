@@ -1212,3 +1212,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 27
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a266c9-bc11-7591-9f07-eb0e0ff011d8
+authority: none needed
+base: fa1a4193c
+summary: Approval fixture passes; item-readiness fixture still conflicts with session ownership.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The second plan in the approval-comparison fixture now uses a distinct session. Draft comparison and withdrawal checks were preserved and the named proof passed.
+
+## Checked against
+Read the named proof and the mechanical check at fa1a4193c. The project check still fails: the item-readiness fixture reuses the session that owns the active holding plan, causing an ownership refusal before the item-readiness assertion.
+
+## Findings
+- [open] Restore the item-readiness fixture so the caller testing a held item is distinct from its active owner. Preserve the refusal for delivered, dropped and held items and the no-write checks. Inspect the remaining suite for the same fixture pattern before another project check. · evidence: project check at fa1a4193c; `tests/govkit/action-intent.test.mjs:489–497` · touches: tasks
