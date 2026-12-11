@@ -86,3 +86,40 @@ first approval
 - after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
 - a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: accurate-reviewed-approval
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a2655f-3ff5-7612-b2e6-815b1a109fd7
+authority: none needed
+base: 375414301
+summary: Describe the remaining work accurately in the reviewed-plan ask
+task: 1
+outcome: done
+worker: tasks-20261211135911 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/bin/lib/action.mjs` uses the existing delivery-evidence check to select the already-built form only when at least one numbered task exists and every current numbered task is covered. The check and approval output both use the matching hold instructions. Approval checks, fingerprints, routing and timing policy are unchanged.
+- `govkit/bin/lib/plan.mjs` uses consistent already-built wording across the heading, ratings, review notes, effect of approval and choices. It makes clear that no further build is planned and approval moves toward final acceptance without merging or granting a timing exception. The future-build form is unchanged.
+- `tests/govkit/action-corrections.test.mjs` exercises the actual checked and recorded ask after a delivered simple change is raised off the simple path, and checks the existing unbuilt ask. The delivered case verifies no merge and that execute hands out no work before delivery review.
+
+## Proof observed
+`node --test --test-name-pattern='reviewed first: the ask on the reviewed plan' tests/govkit/action-corrections.test.mjs` — two tests, zero failures; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Check the outcome of evidence before reusing it · why: the shared check can count evidence marked partly done or blocked if the code and task text still match; this task kept the shared rules unchanged · seen: `deliveredTasks` in `govkit/bin/lib/deliver.mjs` · for: execution
+
+## Findings
+none

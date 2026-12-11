@@ -1506,10 +1506,16 @@ function routeRun(ctx, opts) {
 
 // ---- plan approved: the owner's yes to a plan reviewed before they were asked (a plan with no design choice). `--check` composes the ask from the plan and the
 // ledger's review entries, with each finding and how it was settled, and stores what was shown; the route, with the owner's words after that check, writes the
-// plan's approval entry and goes to the build. "Approve and hold" is the same yes followed by `govkit hold`, which the output names.
+// plan's approval entry and goes to execute, which reuses delivery evidence when it still holds. "Approve and hold" is the same yes followed by `govkit hold`.
 const reviewOf = (repo, t) => {
   let es = []; try { es = parseLedger(readLedger(repo, t.name)).entries; } catch { /* none */ }
   return {findings: es.filter(e => hv(e, 'kind') === 'plan-review').flatMap(e => findingsOf(e.raw).map(f => ({status: f.status, text: f.text})))};
+};
+const allTasksDelivered = (repo, name, plan) => {
+  const tasks = plan.tasks.filter(x => x.n !== null);
+  if (!tasks.length) return false;
+  const done = deliveredTasks(repo, name);
+  return tasks.every(x => done.has(x.n));
 };
 const askKey = 'the ask on the reviewed plan';
 function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
@@ -1535,7 +1541,8 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
   if ((revisionFiles.length || reviewed?.['item-drafts']) && reviewed?.['item-drafts'] !== revision)
     throw refuse('plan-moved', 'stop', 'The drafted item revisions were not reviewed as they now stand; route the plan for review again.', NOTHING_COMMITTED);
   if (revisionFiles.length) checkPlanWritten(ctx, {t, started, intent, text, entries: []});
-  const reviewedText = reviewedShown(plan, reviewOf(repo, t), {sizes: kitProofOf(repo, plan)?.sizes});
+  const delivered = allTasksDelivered(repo, t.name, plan), holdWhen = delivered ? 'before moving forward' : 'before anything is built';
+  const reviewedText = reviewedShown(plan, reviewOf(repo, t), {sizes: kitProofOf(repo, plan)?.sizes, delivered});
   const shown = intent.items.length ? [...intentParts(intentSpec(repo, intent)).blocks, reviewedText].join('\n\n') : reviewedText;
   const prints = {[`${planFile(t.name)} (Meaning)`]: sha1(approvedOf(text) ?? ''), [ratingsKey(t)]: sha1(ratingLinesOf(text) ?? ''), [askKey]: sha1(shown), 'the commit reviewed': head, ...Object.fromEntries(intent.items.map(x => [x.file, sha1(x.text)]))};
   const cmd = `govkit route planning ${t.name} "${name}"`;
@@ -1545,7 +1552,7 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
     updateStart(dir, cur => ({...(cur ?? started), check: {group: name, at, drafts: prints}}));
     return {output: [`check passed: planning for ${t.label}: ${name} can be taken.`, `would commit on ${branch}: ${planLedger(t.name)} (the plan's approval entry, with the owner's words)`,
       `the text to show: ${shownPath(ctx, ask)}`, '', 'Put this to the owner:', '', shown, '',
-      `Ask the owner, then: ${cmd} --owner "<their words>"`, `If they choose to approve and hold, take the route with their words, then hold it before anything is built: govkit hold ${t.name} --owner "<their words>".`].join('\n') + '\n', check: true};
+      `Ask the owner, then: ${cmd} --owner "<their words>"`, `If they choose to approve and hold, take the route with their words, then hold it ${holdWhen}: govkit hold ${t.name} --owner "<their words>".`].join('\n') + '\n', check: true};
   }
   const owner = collapse(opts.owner);
   if (!owner) throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner; check it (${cmd} --check), put the reviewed plan to them, then pass their words: --owner "<their words>".`, NOTHING_COMMITTED);
@@ -1582,7 +1589,7 @@ function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {
   catch (e) { writeFileSync(abs, original); git(repo, ['reset', '-q', '--', rel], {soft: true}); throw refuse('commit-failed', 'stop', `the commit on ${branch} failed: ${firstLine(e)}.`, recordsCommit ? 'The ledger file was put back; the approved item revisions are on records. Repeat the route with the same words to finish.' : 'The ledger file was put back.'); }
   rmSync(dir, {recursive: true, force: true});
   const out = [...(recordsCommit ? [`commit: ${shortOf(repo, recordsCommit)} on ${RECORDS_BRANCH}: ${pathsOf(repo, recordsCommit)}`] : []), `commit: ${shortOf(repo, id)} on ${branch}: ${pathsOf(repo, id)}`, ...publishAlways(repo, intent.items.length ? [RECORDS_BRANCH, branch] : [branch]), `the owner approved the reviewed plan ("${owner}")`,
-    `If they chose to approve and hold, hold it now, before anything is built: govkit hold ${t.name} --owner "<their words>".`, `next: execute for ${t.label}`, runLine('execute', t)];
+    `If they chose to approve and hold, hold it now, ${holdWhen}: govkit hold ${t.name} --owner "<their words>".`, `next: execute for ${t.label}`, runLine('execute', t)];
   return {output: (auto ? `${auto[1]}\n` : '') + out.join('\n') + '\n', commits: out.filter(line => line.startsWith('commit: ')), to: 'execute'};
 }
 // The refusal for a session weaker than the planner's profile: nothing is put to the owner from it.

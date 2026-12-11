@@ -400,10 +400,12 @@ const recheck = (wt, sections) => {
   return route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
 };
 // A first review of rated work is a fresh reviewer's: this commits one as an earlier route would have, so the reviews that follow may be made in context.
-const independentFirst = wt => {
+const independentFirst = (wt, note) => {
   start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
   const file = join(draftsIn(wt), 'plan-ledger.plan-review.md'), ledger = join(wt, 'plans/p1/ledger.md'); fill(file);
-  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+  let entry = read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings');
+  if (note) entry = entry.replace('## Findings\nFilled in.', `## Findings\n- [note] ${note} · evidence: plan`);
+  writeFileSync(ledger, appendEntry(read(ledger), entry));
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an independent review');
 };
 
@@ -598,11 +600,18 @@ test('reviewed first: tasks not written are refused before anything is committed
 test('reviewed first: the ask on the reviewed plan names what the review found; plan approved needs the check and the owner\'s words, writes the approval and goes to the build', () => inRepo(repo => {
   const wt = planReviewFirst(repo);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
-  independentFirst(wt); passPlanReview(wt);
+  independentFirst(wt, 'Keep the search file short'); passPlanReview(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
   refused('no-check', () => route(ctx(wt), {...yesArgs, owner: 'yes'}), 'stop');
   const chk = route(ctx(wt), {...yesArgs, check: true}).output;
   assert.match(chk, /### What the review found\n\nA fresh reviewer reviewed this plan before you were asked/);
+  assert.match(chk, /^### How it will be built$/m);
+  assert.match(chk, /After your yes: it is built and checked/);
+  assert.match(chk, /It also left one note for the build/);
+  assert.match(chk, /### If you say yes\n\n- It is built next, then checked/);
+  assert.match(chk, /Approve and begin \(recommended\): it is built now/);
+  assert.match(chk, /Say yes to approve and begin\./);
+  assert.match(chk, /hold it before anything is built: govkit hold/);
   assert.match(chk, /4\. Withdraw: the change is dropped, and its plan and its review with it\./);
   assert.match(chk, /Ask the owner, then: govkit route planning p1 "plan approved" --owner "<their words>"/);
   refused('needs-owner', () => route(ctx(wt), yesArgs), 'owner-action');
@@ -615,6 +624,35 @@ test('reviewed first: the ask on the reviewed plan names what the review found; 
   assert.equal(nextAction(wt).action, 'execute');
   assert.doesNotThrow(() => checkReviewedPlan(wt, T, ''));
   refused('not-due', () => route(ctx(wt), {...yesArgs, check: true}), 'retry-safe');
+}));
+
+test('reviewed first: the ask on the reviewed plan says no further build is planned when all tasks were delivered before a rating was raised', () => inRepo(repo => {
+  const {wt} = planSimple(repo, {plan: SIMPLE()}), c = ctx(wt);
+  execute(wt);
+  raise(wt, ['reach', 'high']);
+  independentFirst(wt, 'Keep the search file short'); passPlanReview(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const chk = route(c, {...yesArgs, check: true}).output;
+  assert.match(chk, /^### How it was built$/m);
+  assert.match(chk, /After your yes: the work is already built and no further build is planned/);
+  assert.match(chk, /It also left one note, which changes nothing you are asked to approve/);
+  assert.match(chk, /### If you say yes\n\n- The work is already built and no further build is planned; it is checked and moves toward your final acceptance\. This approval does not merge the change or grant a timing exception\./);
+  assert.match(chk, /Approve and continue \(recommended\): no further build is planned/);
+  assert.match(chk, /Approve and hold: your yes is recorded and nothing moves forward/);
+  assert.match(chk, /Say yes to approve and continue\./);
+  assert.match(chk, /hold it before moving forward: govkit hold/);
+  const futureBuild = /will be built|it is built (?:and checked|next|now)|approve and begin|for the build|anything is built|nothing is built/i;
+  assert.doesNotMatch(chk, futureBuild);
+
+  const main = git(repo, 'rev-parse', 'main');
+  const out = route(c, {...yesArgs, owner: 'yes, continue'}).output;
+  assert.match(out, /hold it now, before moving forward: govkit hold/);
+  assert.equal(git(repo, 'rev-parse', 'main'), main, 'plan approval does not merge');
+  const approval = approvals(wt).at(-1).raw;
+  assert.match(approval, /## Shown to the owner\n[\s\S]*### How it was built/);
+  assert.doesNotMatch(approval, futureBuild);
+  assert.match(start(c, {action: 'execute', name: 'p1'}).output, /nothing: every task is already delivered/);
+  assert.match(route(c, {action: 'execute', name: 'p1', route: 'delivered'}).output, /^next: delivery-review for plan p1$/m);
 }));
 
 test('reviewed first: approve and hold holds the build', () => inRepo(repo => {
