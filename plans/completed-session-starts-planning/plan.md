@@ -271,3 +271,12 @@ Actions: none
 Proof: `node --test --test-name-pattern='in a clone whose local and remote default diverged|delivery ownership correction' tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/hand-end.test.mjs` passes; both divergence refusals and pull recovery are asserted by the clone test.
 Where: a worker
 Profile: executor: narrow ownership correction with existing red evidence and runnable proofs.
+
+### 15. Restore the approval draft comparison fixture
+Realizes: One session owns a piece of work at a time
+Read: `tests/govkit/check-route.test.mjs`, `tests/govkit/fixtures.mjs`
+Actions: none
+- 15.1 `tests/govkit/check-route.test.mjs`: correct the setup of the second plan in the owner-route comparison test so the first plan does not block intake. Preserve all first-plan, draft-comparison and withdrawal assertions. Change no production code.
+Proof: `node --test --test-name-pattern='an owner route records unchanged drafts' tests/govkit/check-route.test.mjs` passes.
+Where: a worker
+Profile: cheap-executor: fixture-only correction with a named proof.
