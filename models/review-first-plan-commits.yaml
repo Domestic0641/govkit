@@ -15,3 +15,8 @@ delivery-reviewer:
   model: "openai-codex/gpt-6.2-sol"
   thinking: "medium"
   owner: "Yes use solmlow for planning , sol medium for review and terra medium for execution"
+worker:
+  provider: "pi"
+  model: "openai-codex/gpt-5.6-terra"
+  thinking: "medium"
+  owner: "Yes use solmlow for planning , sol medium for review and terra medium for execution"
