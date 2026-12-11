@@ -96,6 +96,7 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 - Fresh-planner caller origin, recorded withdrawal and stale-item fixture · guards session ownership without stranding finished sessions · extend existing narrow fixture cases, committing new regressions before the corresponding code · delivery correction tasks.
 - Existing held-item readiness fixture · prevents test setup from tripping ownership before item readiness is checked · keep the existing test and give the second plan its own session · held-item fixture correction.
 - Existing uncertain-launch fixture · keeps protection against duplicate launches while checking durable evidence rather than obsolete wording · correct the existing case only · uncertain-launch fixture task.
+- Existing diverged-clone fixture · tests branch divergence, not session ownership · retain the existing scenario with separate callers · clone fixture task.
 - No new large tests; the project's growing-level file limit applies. Use named runs and clean up every fixture on failure as well as success.
 
 ### Documentation
@@ -241,3 +242,12 @@ Actions: none
 Proof: `node --test --test-name-pattern='planner: a failed or uncertain start leaves the place' tests/govkit/hand-packets.test.mjs` passes.
 Where: a worker
 Profile: cheap-executor: fixture-only correction with a named proof.
+
+### 12. Restore the diverged-clone fixture
+Realizes: One session owns a piece of work at a time
+Read: `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/fixtures.mjs`
+Actions: none
+- 12.1 `tests/govkit/complete-clones-and-checks.test.mjs`: assign a distinct session to the third plan's intake and preserve both divergence refusals and pull recovery. Change no production code; report if the focused test identifies a real implementation defect.
+Proof: `node --test --test-name-pattern='in a clone whose local and remote default diverged' tests/govkit/complete-clones-and-checks.test.mjs` passes.
+Where: a worker
+Profile: cheap-executor: a small fixture correction with a named proof.

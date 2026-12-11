@@ -1027,4 +1027,4 @@ The named proof passed at 838c92a86. The project failure retained in the mechani
 
 ## Findings
 
-- [open] Give the p3 intake in the diverged-clone test a separate session while preserving both default-diverged assertions and pull recovery. Inspect whether any ownership ambiguity remains after separating the callers; do not weaken guards. · evidence: project check at 838c92a86, tests/govkit/complete-clones-and-checks.test.mjs:136–165 · touches: tasks
+- [corrected] Give the p3 intake in the diverged-clone test a separate session while preserving both default-diverged assertions and pull recovery. Inspect whether any ownership ambiguity remains after separating the callers; do not weaken guards. · evidence: project check at 838c92a86, tests/govkit/complete-clones-and-checks.test.mjs:136–165 · touches: tasks · why: Add a fixture-only task that preserves divergence and recovery assertions.
