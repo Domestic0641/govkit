@@ -895,3 +895,197 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: delivery-review
+record: plan-ledger
+plan: cards-trimmed
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 7047cc550
+summary: All ten tasks match the plan and kit-text principles, but adding rules/workers.md broke an existing rule-list assertion in tests/govkit/action-intent.test.mjs:113, failing Task 2's proof and the project check.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs` · exit 0 · 2 s
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 19 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 54.024408
+      type: 'test'
+      ...
+    1..19
+    # tests 19
+    # suites 0
+    # pass 19
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1909.945039
+- task 2 · `node --test tests/govkit/action-intent.test.mjs` · exit 1 · 38.9 s
+    not ok 5 - rule and standard print one text whole every time and note it for the session; an unknown name is refused with the names
+      ---
+      duration_ms: 146.304141
+      type: 'test'
+    …
+    # Subtest: changing the path renders the new Phase 2 card without erasing the plan draft
+    ok 59 - changing the path renders the new Phase 2 card without erasing the plan draft
+      ---
+      duration_ms: 756.33224
+      type: 'test'
+      ...
+    1..59
+    # tests 59
+    # suites 0
+    # pass 58
+    # fail 1
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 38850.859229
+- task 3 · `node --test tests/govkit/hand-return.test.mjs` · exit 0 · 22.2 s
+    # Subtest: timers told apart: each research worker's timer and session carry its questions, and a timed check moves only the timer of a worker whose own first check has come
+    ok 28 - timers told apart: each research worker's timer and session carry its questions, and a timed check moves only the timer of a worker whose own first check has come
+      ---
+      duration_ms: 755.266914
+      type: 'test'
+      ...
+    1..28
+    # tests 28
+    # suites 0
+    # pass 28
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 22190.225034
+- task 4 · `node --test tests/govkit/command-reminders.test.mjs` · exit 0 · 0.2 s
+    # Subtest: completion retains the planner and relays reports
+    ok 2 - completion retains the planner and relays reports
+      ---
+      duration_ms: 0.368322
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 135.695685
+- task 5 · `node --test tests/govkit/command-reminders.test.mjs tests/govkit/hand-end.test.mjs` · exit 0 · 14.7 s
+    # Subtest: end: an acceptance from a main session that is not the change's planner leaves its name alone
+    ok 10 - end: an acceptance from a main session that is not the change's planner leaves its name alone
+      ---
+      duration_ms: 3343.340698
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 14661.30299
+- task 6 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 7 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 7 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 7 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 7 · `test $(wc -c < govkit/cards/planning.md) -lt 13000` · exit 0 · 0 s
+    (no output)
+- task 8 · `! grep -En 'Notes.*A worker that is out|The session.s profile' govkit/trace.md govkit/needs.md govkit/docs/hand-over.md` · exit 0 · 0 s
+    (no output)
+- task 9 · `node --test tests/govkit/text-limits.test.mjs tests/govkit/framework.test.mjs tests/govkit/render.test.mjs tests/govkit/install.test.mjs` · exit 0 · 26 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 47 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.900525
+      type: 'test'
+      ...
+    1..47
+    # tests 63
+    # suites 4
+    # pass 63
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 25975.540834
+- task 10 · observation: not run by the command · Proof: Evidence entry reports pass counts (n of m) for all four behaviours with complete valid records within the 12-counted-run / 24-total-run / $12 cost cap and confirms cleanup of all temp checkouts, workspaces, and sessions.
+
+## Mechanical check
+- Size: 22 files changed, +228 -516 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/framework.test.mjs, tests/govkit/render.test.mjs, tests/govkit/text-limits.test.mjs
+- Evidence that differs from the task: task 9 (entry 13): No test anchor required re-anchoring; the existing negative and projection assertions passed unchanged.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 248 s
+        actual: Refusal: no-such-rule (retry-safe): "nope" is not a rule; the rules are capabilities, findings, follow-ups, ratings, research, workers. Nothing was written.
+            at refuse (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/cards-trimmed/govkit/bin/lib/refusal.mjs:6:70)
+            at print (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/cards-trimmed/govkit/bin/lib/session.mjs:33:36)
+            at rule (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/cards-trimmed/govkit/bin/lib/session.mjs:40:10)
+            at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/cards-trimmed/tests/govkit/action-intent.test.mjs:113:23
+            at getActual (node:assert:609:5)
+            at Function.throws (node:assert:757:24)
+            at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/cards-trimmed/tests/govkit/action-intent.test.mjs:113:10
+            at inRepo (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/cards-trimmed/tests/govkit/fixtures.mjs:34:32)
+            at TestContext.<anonymous> (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/cards-trimmed/tests/govkit/action-intent.test.mjs:104:136)
+            at Test.runInAsyncScope (node:async_hooks:214:14),
+        expected: /the rules are capabilities, findings, follow-ups, ratings, research\./,
+        operator: 'throws',
+        diff: 'simple'
+      }
+- Proof lines: task 1 8ee2c9bde64f; task 2 7c44a0dcf84c; task 3 ef35608c9b99; task 4 8823f97b9a89; task 5 ec9480261020; task 6 55bee28a6553; task 7 9ebccf20f9fa; task 8 acb9dc6fc092; task 9 be7d2fd8dae3; task 10 9ce99e314004
+- Checked on: code 1dde42502eda55c4ec8dd3f7b76e5cb75df73891 · default branch 70d902fc3c3ab9366be6f1cab2d3f2db7bb0309f · project check failed
+flags: proof failed, task 2; proof is an observation only, task 10; differs from the task, task 9; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check above, the plan (`plans/cards-trimmed/plan.md`), the `kit-text` capability purpose and requirements (R1–R4), the wanted item `cards-trimmed`, evidence entries 5–16, the changed-file list (22 code/kit/doc/test files), and the full `git diff 032a18524..7047cc550`.
+
+The mechanical check flagged four items:
+- `proof failed, task 2`: `node --test tests/govkit/action-intent.test.mjs` exited 1 (58 passed, 1 failed at line 113: expected `/the rules are capabilities, findings, follow-ups, ratings, research\./`, actual includes `, workers.`).
+- `project check failed`: same single failure in `tests/govkit/action-intent.test.mjs:113` (248 s).
+- `proof is an observation only, task 10`: bounded live checks judged from evidence entry 16.
+- `differs from the task, task 9`: `tests/govkit/framework.test.mjs`, `tests/govkit/render.test.mjs`, and `tests/govkit/text-limits.test.mjs` needed no edits and passed unchanged.
+
+## Is each task delivered as planned?
+- **Task 1 (`models.mjs`, `action.mjs`, `models.test.mjs`):** Delivered. `standingText` (weaker profile) and extracted `cheaperPlannerPrompt` (stronger profile) both include Paseo agent-ID and host-without-tool fallback guidance, covered by a new in-process test. Proof exited 0 (19/19, 2 s).
+- **Task 2 (`level.mjs`, `action-intent.test.mjs`):** Code and new assertion in `markInPlace` / line 856 match the task, but the task's proof failed in the mechanical check (`exit 1`) because adding `govkit/rules/workers.md` in Task 6 broke the existing rule-list assertion at `tests/govkit/action-intent.test.mjs:113`. Open finding (`touches: delivery`).
+- **Task 3 (`hand.mjs`, `hand-return.test.mjs`):** Delivered. Async hand-over output appends `(see govkit rule workers)` and `checkOne` before 1 hour (when `mayAct`) prints `hand again` / `hand stop` commands and `(see govkit rule workers)`, with matching assertions. Proof exited 0 (28/28, 22.2 s).
+- **Task 4 (`action.mjs`, `command-reminders.test.mjs`):** Delivered. Extracted `leadingWorkerTasks` groups only the leading contiguous profile run (defaulting to `executor`), appends `; further tasks remain` when more follow, and is covered by pure in-process tests for default, multi-profile, and interleaved plans. Proof exited 0 (0.2 s).
+- **Task 5 (`complete.mjs`, `command-reminders.test.mjs`):** Delivered. `endLines` adds `; close nothing yourself` on the `kept:` line while keeping `Run later commands from the main folder:` last, and extracted `reportHeading` adds `Show the owner this report.` inside `## Report` for both `info.said` and `info.inPlace`. Proof exited 0 (10/10, 14.7 s).
+- **Task 6 (`rules/workers.md`, `rules/research.md`, five cards):** Delivered. Created `govkit/rules/workers.md` (1,147 B, `Applies: pasted`) with the four planned rules, moved the one-sentence incomplete-research caveat to `govkit/rules/research.md` (+130 B), trimmed `plan-review.md` (3,196 B), `execute.md` (2,203 B), `delivery-review.md` (3,355 B), `completion.md` (2,452 B), and `worker.md` (1,354 B) per the Kit text proof table, and wired `Ref: rules \`workers\`` into the three handing cards. Every row of the Kit text proof table matches the diff and satisfies `kit-text` R1/R3 (no added sentence can live in a command or record template). Proof exited 0.
+- **Task 7 (`cards/planning.md`):** Delivered. Trimmed `planning.md` from 26,577 B to 12,756 B (< 13,000 B) per the Kit text proof table, preserving all 21 steps, `Phase`/`When` fields, `Records`, `Routes`, `compare-with-item`, `approve-meaning` hold/withdraw instructions, the 4 proven path invocations, and hand-on brief Notes, and wiring `Ref: rules \`workers\`` on `conduct-research`. Proof exited 0.
+- **Task 8 (`trace.md`, `needs.md`, `docs/hand-over.md`):** Delivered. All targeted lines were updated to point to `rules/workers.md`, `rules/ratings.md`, and `endLines` in `complete.mjs`. Proof exited 0.
+- **Task 9 (`text-limits.txt`, `install.test.mjs`):** Delivered. Lowered all 6 card file limits and all 12 rendered stage limits to exact measured bytes, added `file rules/workers.md 1147`, raised `file rules/research.md` to `3196` (+130 B), and added release/non-static-block checks in `install.test.mjs`. `framework.test.mjs`, `render.test.mjs`, and `text-limits.test.mjs` passed unchanged (63/63, 26 s).
+- **Task 10 (bounded live checks):** Delivered. Evidence entry 16 reports 12 of 12 counted live runs passed (3 of 3 each for `planning`, `execute` + `workers`, `plan-review`, `completion`) on the installed changed kit in `/tmp/cards-trimmed-live/`, 18 total runs (within 24 cap), $1.3547 total cost (within $12 cap), valid committed records, and verified cleanup of `/tmp/cards-trimmed-live/` with no real Paseo sessions/workspaces created.
+
+## Did anything unplanned change?
+No. The mechanical check reports zero changed files unnamed by a task or `Read` line, and every diff hunk across all 22 changed files falls within its assigned task and listed `Parts affected`. The three files named in Task 9 that were not changed (`framework.test.mjs`, `render.test.mjs`, `text-limits.test.mjs`) are explained in entry 13 (existing assertions passed unchanged). The change stays within item `cards-trimmed` and approved plan decisions (net kit-text reduction -27,346 B after `workers.md` and `research.md`), keeps its ratings accurate, and satisfies `kit-text` R1–R4.
+
+## Was every action taken covered by an approval?
+None taken. Compared all evidence entries (5–16, each recording `Actions that needed a yes: none`), all task `Actions:` lines (Tasks 1–10, all `none`), and the plan's `Actions that need a yes` section (`none`). No action on the always-yes list was taken.
+
+## Were the planned tests and documents made?
+- **Tests:** Every planned test was written and follows the testing standard (small, in-process, single-behaviour, clean, leaving `hand-packets.test.mjs` and `complete-merge.test.mjs` untouched; Task 10 live checks bounded and cleaned up). However, `tests/govkit/action-intent.test.mjs:113` was not updated for the new `workers` rule and fails both Task 2's proof and the project check.
+- **Documents:** `govkit/trace.md`, `govkit/needs.md`, and `govkit/docs/hand-over.md` make their planned points for kit maintainers and accurately reflect the moved rules/reminders. One minor note: `govkit/trace.md:150` still cites `the Notes of cards/plan-review.md and cards/delivery-review.md`, and several untouched rows in `govkit/needs.md` (e.g., L21, L30–L32, R4, R7, E2, D4, C7–C13, W2) still cite `card Notes` removed by this change.
+
+## Is each scenario shown by evidence?
+Not applicable: the item `cards-trimmed` adds or changes no capability requirement (`How each scenario is shown` is empty and no `Delivered` text is proposed). For the existing `kit-text` requirements (R1–R4), the Kit text proof table, `text-limits.test.mjs` (passing), and the Task 10 live checks (12/12 passed) confirm the behaviour, subject to fixing the failing test in `tests/govkit/action-intent.test.mjs:113`.
+
+## What could be improved
+none
+
+## Findings
+- [open] Adding `govkit/rules/workers.md` updated the `no-such-rule` refusal list to include `workers`, breaking the existing assertion in `tests/govkit/action-intent.test.mjs:113` and causing both Task 2's proof and the project check to fail · evidence: Mechanical check (`tests/govkit/action-intent.test.mjs:113` expects `/the rules are capabilities, findings, follow-ups, ratings, research\./`, actual includes `, workers.`) · touches: delivery
+- [note] Untouched rows in `govkit/trace.md` (line 150, citing removed Notes of `plan-review.md` and `delivery-review.md`) and `govkit/needs.md` (e.g., lines 57, 83–85, 101, 104, 112, 125, 140–146, 153 citing `card Notes`) still point to card Notes blocks removed by this change · evidence: `govkit/trace.md:150`, `govkit/needs.md`
