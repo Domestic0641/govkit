@@ -3,5 +3,10 @@ planner:
   provider: "pi"
   model: "openai-codex/gpt-6.2-sol"
   thinking: "low"
+  owner: "Yes use solmlow for planning , sol medium for review and terra medium for execution"
   profile: "normal-planner"
+plan-reviewer:
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "medium"
   owner: "Yes use solmlow for planning , sol medium for review and terra medium for execution"
