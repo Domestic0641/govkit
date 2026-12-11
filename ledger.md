@@ -5174,3 +5174,96 @@ Start `cards-trimmed` now. Its remaining dependencies (`kit-text-principles-bind
 - `the-ask-on-a-kit-text-plan-counts-growth-20261209`: left (about growth counting in plan asks, outside card trimming).
 - `govkit-design-md-how-guidance-is-deliver-20261209-2`: left (about `govkit/design.md`, outside card trimming).
 - `count-a-removal-s-words-the-same-way-as-20261209`: left (about word counting for removed quoted blocks, outside card trimming).
+
+---
+
+entry: 50
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-11
+session: 01a26344-3664-7418-acb3-7f1119cac740
+authority: Yes
+base: 4e8488ecd
+summary: Approve the standalone wording fix for the stale roadmap reference
+concerns: stale-roadmap-reference (planning)
+checked: 2026-12-11T04:04:41.472Z
+recorded: 2026-12-11T04:04:46.912Z
+
+## Approved
+- item stale-roadmap-reference
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: One documentation reference; no runtime effects.
+- Openness: low: Use the existing live queue command as agreed.
+- Reach: low: One instruction in one repository file.
+
+### Item 1 of 1: Point new sessions to the live work queue
+
+- Capability: planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: tells new sessions where to find the current work queue.
+- Objective: Owner's time — avoids confusion about where the next work is listed.
+
+**Why**
+
+The repository instructions point new sessions to a roadmap file that was removed, wasting time on a lookup that cannot succeed.
+
+**What changes**
+
+- The repository's startup instructions point to the existing command that shows the live queue.
+- The instructions no longer ask agents to read or update the removed roadmap.
+- All other instructions stay as they are.
+
+**Why this is the least that does it**
+
+Replace the stale startup instruction rather than restoring a second source of work status.
+
+**You will see**
+
+- A new session can find the live work queue from the repository instructions.
+
+**Not included**
+
+- Changes to commands, requirements, queue ordering, or session handoff.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Point new sessions to the live work queue (stale-roadmap-reference).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Start the standalone wording fix now; it has no dependencies.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked "Ok can u fix it too" after identifying the stale instruction, and answered "Yes" to the standalone wording fix on the simple path.
+
+## Research relied on
+none needed: the stale local reference and live queue command were verified directly.
+
+## Capabilities and overlaps
+Existing planning capability: the startup instruction points to the existing queue; no requirement changes. Keep the broader rules cleanup and completed-session handoff separate.
+
+## Why these items
+One item corrects one stale instruction.
+
+## What comes next
+Start the standalone wording fix now; it has no dependencies.
+
+## Follow-ups read
+No follow-up is taken up by this wording correction.
