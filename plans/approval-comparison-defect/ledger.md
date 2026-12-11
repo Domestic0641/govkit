@@ -452,4 +452,4 @@ Not applicable to added or changed requirement scenarios: the item changes no re
 None additional. The overall run and untouched slow files are handled by the delivery check's existing follow-up mechanism. The independent review packet issue was already raised at plan review.
 
 ## Findings
-- [open] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 74 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
+- [accepted] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 74 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery · why: The owner said "Yes" to the one-time exception for the measured 74 s against 60 s; the project limit stays unchanged.
