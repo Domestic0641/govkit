@@ -1,0 +1,6 @@
+# The owner's model choices for the change approval-comparison-defect (govkit models set). Each role's entry is replaced whole.
+planner:
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "low"
+  owner: "Use sol 6.2 low for planning"
