@@ -5360,3 +5360,88 @@ Fix report filing first, then return to the blocked finished-conversation change
 
 ## Follow-ups read
 Take up both reports of the pre-approval research-filing failure, as listed in the item.
+
+---
+
+entry: 52
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-11
+session: 01a26522-87ab-7676-b8f2-2065c458ddf9
+authority: Yes
+base: de8ab7657
+summary: Compare task corrections with the plan the owner approved
+concerns: approval-comparison-defect (owner-approvals)
+checked: 2026-12-11T12:47:26.982Z
+recorded: 2026-12-11T12:50:54.971Z
+
+## Approved
+- item approval-comparison-defect
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: A mistake in the comparison could let an unapproved change through or block work.
+- Openness: low: The approved version is the baseline; no design choice is needed.
+- Reach: middle: The comparison serves a few planning routes and needs focused regression coverage.
+
+### Item 1 of 1: Compare task corrections with the plan the owner approved
+
+- Capability: owner-approvals (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- owner-approvals: keeps the decision based on what the owner actually approved.
+- Objective: Owner's time: avoids asking again when only tasks changed.
+
+**Why**
+
+After the owner approves a plan corrected during review, a later task-only correction can be rejected as a change to what they approved, blocking execution.
+
+**What changes**
+
+- A task-only correction after approval is checked against the approved version of the plan, even when review changed that version before approval.
+- A task-only correction can go ahead without another approval when the existing review checks pass.
+- A real change to what the owner approved still takes the existing approval route.
+
+**You will see**
+
+- A regression check exercises review, correction, approval, and a later task-only correction.
+
+**Not included**
+
+- Changes to the approval or review rules, or to the completed-session planning change itself.
+
+Planner: when you say yes, it starts on the normal-planner (pi · openai-codex/gpt-6.2-sol · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Compare task corrections with the plan the owner approved (approval-comparison-defect).
+
+Recommended next step: Start the approval comparison fix. It has no dependency.
+
+How it goes: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked where the defect came from and then said “Ok fix it” to using the version actually approved, with a regression test. They said “Use sol 6.2 low for planning”; that selection is recorded separately.
+
+## Research relied on
+none needed: the recorded follow-up and repository history show the failure, and the code already identifies the approval commit for other checks.
+
+## Capabilities and overlaps
+Existing owner-approvals: the approved version supplies the scope boundary. Keep apart from completed-session planning: that change exposed this defect and edits session intake, not this comparison.
+
+## Why these items
+One comparison fix and its regression, with no change to requirements.
+
+## What comes next
+Start the approval comparison fix. It has no dependency.
+
+## Follow-ups read
+- task-corrections-must-use-the-plan-versi-20261211: taken up by approval-comparison-defect.
+- planner-handoffs-should-defer-approval-s-20261211: left; this fix does not change handoffs.
