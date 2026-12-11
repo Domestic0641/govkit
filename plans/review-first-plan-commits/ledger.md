@@ -298,3 +298,89 @@ summary: the owner answered 3 rounds of findings
 - entry 3
 - entry 4
 - entry 5
+
+---
+
+entry: 7
+kind: approval
+record: plan-ledger
+plan: review-first-plan-commits
+action: planning
+route: plan approved
+date: 2026-12-11
+session: 01a2653a-60f8-7576-9cad-b731630bb474
+authority: Appprve
+base: a5ff9e700
+summary: The generated planner handoff keeps the item, owner’s words, ratings and working folder, and tells the planner to read the brief and start the planning card. Th
+approved: meaning
+checked: 2026-12-11T19:35:53.009Z
+recorded: 2026-12-11T19:38:21.095Z
+
+## Approved
+The plan plans/review-first-plan-commits/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint 94e0d5470f59; the plan at a5ff9e700).
+## Shown to the owner
+### How it was built
+
+The generated planner handoff keeps the item, owner’s words, ratings and working folder, and tells the planner to read the brief and start the planning card. The card governs when to record a review-first plan, when to ask, and when implementation may begin. Approval and review rules, supplied briefs and other notices are unchanged.
+
+The wording and its focused checks were already delivered under the original simple-path approval; both focused cases and all 874 project tests passed. No further implementation is planned. The changed test file took 71.4 seconds against its 60-second limit. The owner allowed that one-time exception for this file on this change only; it is carried forward to final acceptance. The limit itself is unchanged.
+
+### Simpler alternatives considered
+
+- Remove the stale commit sentence alone: that would leave the simple-path route instructions duplicating the card.
+
+### Risks and assumptions
+
+- Risk: a stale instruction could make a planner stop unnecessarily → the outgoing prompt checks cover both paths.
+- Risk: the changed test file took 71.4 s against 60 s → the owner allowed a one-time exception; the limit remains in force for other changes.
+
+### The ratings
+
+- Risk: middle: Reversible handoff wording; verified at the outgoing prompt with no changes to approval or review guards. · The changed test file measured 71.4 s against its 60 s limit; the owner approved moving off the simple path to apply a one-time exception without widening scope. · set by the owner: Yes
+- Openness: low: The owner chose the planning card as the only source of stops and routes.
+- Reach: middle: One generated planner handoff and its existing focused checks.
+
+After your yes: the work is already built and no further build is planned; it is checked and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 2 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: The reviewed-plan ask does not show the actual handoff change and implies implementation is next even though it is already delivered. Put a concise account in the plan for the owner: what the handoff now does, what stays unchanged, what already ran under the simple-path approval, and that the measured exception is for this file on this change only and still goes to acceptance. Make clear no further implementation is planned
+   Corrected: Added the delivered scope, unchanged boundaries, observed checks and one-time exception to the owner-facing summary; no new implementation.
+2. Found: The reviewed-plan approval text still tells the owner that saying yes starts a build even though the plan says the build has already happened and no more implementation is planned. Settle how the owner can receive a consistent ask before sending it, without silently rewriting the required text or expanding this handoff change into an approval-renderer change
+   Corrected: The separate approval-form fix merged on main and now renders the already-delivered path from task evidence; no change to this plan’s scope.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The work is already built and no further build is planned; it is checked and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): no further build is planned; the already-built work is checked and moves toward your final acceptance (this approval does not merge the change or grant a timing exception).
+2. Approve and hold: your yes is recorded and nothing moves forward until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped without merging.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- the-thrown-error-for-a-refused-start-rea-20261209 · The thrown error for a refused start reads "Error: Error: Model … not found" when printed with its type, since Paseo's own line already begins `Error:` (open when the Meaning was checked)
+- the-start-of-a-delivery-review-runs-ever-20261209 · The start of a delivery review runs every task's proof and the project's check inside one command, for half an hour on a large change, and nothing wakes the session when it ends, so the work stands still until the owner asks (open when the Meaning was checked)
+- tests-govkit-move-from-old-kit-test-mjs-20261209 · tests/govkit/move-from-old-kit.test.mjs fails under GOVKIT_LAUNCHER=none (open when the Meaning was checked)
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- the-kit-omits-the-background-mark-so-a-w-20261208 · The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-service-call-that-fails-with-no-error-20261208 · A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` (open when the Meaning was checked)
+- a-research-worker-s-valid-result-is-refu-20261208 · A research worker's valid result is refused as not-started by govkit next after planning was started again (open when the Meaning was checked)
+- a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+- a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
