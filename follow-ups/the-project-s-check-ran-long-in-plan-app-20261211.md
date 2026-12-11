@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: approval-comparison-defect
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
