@@ -1028,3 +1028,38 @@ The named proof passed at 838c92a86. The project failure retained in the mechani
 ## Findings
 
 - [corrected] Give the p3 intake in the diverged-clone test a separate session while preserving both default-diverged assertions and pull recovery. Inspect whether any ownership ambiguity remains after separating the callers; do not weaken guards. · evidence: project check at 838c92a86, tests/govkit/complete-clones-and-checks.test.mjs:136–165 · touches: tasks · why: Add a fixture-only task that preserves divergence and recovery assertions.
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 19226803a
+summary: Assigned a distinct session to the third intake; focused proof exposed an ownership refusal.
+task: 12
+outcome: partly done
+worker: tasks-20261211202443 · openai-codex/gpt-6.1-terra
+
+## Done
+Changed `tests/govkit/complete-clones-and-checks.test.mjs` to use session s3 consistently for the third plan's intake and recovery. Both divergence refusal assertions and pull recovery remain unchanged. No production code was changed.
+
+## Proof observed
+`node --test --test-name-pattern='in a clone whose local and remote default diverged' tests/govkit/complete-clones-and-checks.test.mjs` failed: `ambiguous-origin` at `readyCompletion(wt2, 'p2')`, before the second divergence refusal and recovery could execute. not verified
+
+## Differs from the task
+The requested proof does not pass; the ownership refusal needs investigation outside this fixture-only task.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The focused divergence fixture encounters an unexpected ownership refusal when starting completion for the second plan after the third intake starts, preventing verification of the second refusal and pull recovery; this may indicate an implementation defect. · evidence: `tests/govkit/complete-clones-and-checks.test.mjs:159` and `govkit/bin/lib/action.mjs:426`, focused proof failure · touches: delivery
