@@ -5545,3 +5545,114 @@ Plan this item now; it has no dependencies.
 
 - planner-handoffs-should-defer-approval-s-20261211: taken up by review-first-plan-commits.
 - make-the-planner-handoff-describe-when-r-20261211: taken up by review-first-plan-commits for the handoff.
+
+---
+
+entry: 54
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-11
+session: 01a26554-c226-73cc-b1b4-04c7d6f1aacc
+authority: Approve
+base: f9b09c87d
+summary: Correct the reviewed-plan approval form after delivery
+concerns: accurate-reviewed-approval (owner-approvals)
+checked: 2026-12-11T13:41:08.155Z
+recorded: 2026-12-11T13:47:10.053Z
+
+## Approved
+- item accurate-reviewed-approval
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Reversible wording fix; focused regression checks expose a wrong message without changing approval gates.
+- Openness: low: The requested distinction follows existing valid task evidence.
+- Reach: middle: The approval command and its wording renderer are affected.
+
+### Item 1 of 1: Reviewed-plan approval reflects work already built
+
+- Capability: owner-approvals (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- owner-approvals: The reviewed-plan form accurately describes what a yes does.
+- Objective: Outcome, by making clear what the owner is approving.
+
+**Why**
+
+The reviewed-plan form promises a build even when every current task already has valid delivery evidence.
+
+**What changes**
+
+- With valid evidence for every current task, the form says the work is already built and no further build is planned.
+- Approval lets the work proceed toward final acceptance; it does not itself merge the change or grant a timing exception.
+- The existing future-build wording stays when implementation remains.
+
+**Why this is the least that does it**
+
+Only the reviewed-plan form needs to distinguish the two states; changing just one line would leave contradictory wording.
+
+**You will see**
+
+- Focused regression checks for the already-delivered and not-yet-delivered forms.
+
+**Not included**
+
+- Changes to approval guards or comparisons, timing limits, or handoffs.
+- Changes to the original handoff branch.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Reviewed-plan approval reflects work already built (accurate-reviewed-approval).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Start accurate-reviewed-approval on the simple path; it has no dependencies.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+
+The owner asked for a separate wording-only fix and both regression cases; the handoff branch and approval, handoff, and timing logic stay untouched.
+
+## Research relied on
+
+none needed: read-only reproduction from the committed handoff ledger confirmed valid evidence for its only current task while the reviewed form promised a build.
+
+## Capabilities and overlaps
+
+Existing owner-approvals: the form states what approval does. Keep separate from the handoff and completed-session changes and the merged approval-comparison fix; no guard changes.
+
+## Why these items
+
+One wording defect with two cases to verify.
+
+## What comes next
+
+Start accurate-reviewed-approval on the simple path; it has no dependencies.
+
+## Follow-ups read
+
+- show-an-accurate-approval-ask-when-a-sim-20261211: taken up by accurate-reviewed-approval.
+- sessions-put-an-offer-of-a-cheaper-or-st-20261209: left open; outside this wording fix.
+- have-plan-written-check-refuse-to-call-t-20261209: left open; outside this wording fix.
+- when-an-item-changes-a-requirement-the-t-20261208: left open; outside this wording fix.
+- what-the-agent-says-to-the-owner-at-the-20261207: left open; outside this wording fix.
+- the-one-ask-for-simple-work-is-long-for-20261207: left open; outside this wording fix.
+- restarting-an-action-on-an-open-change-d-20261207: left open; outside this wording fix.
+- count-how-often-a-plan-review-sends-an-a-20261207: left open; outside this wording fix.
+- after-the-owner-s-feedback-on-an-ask-the-20261207: left open; outside this wording fix.
+- a-one-word-yes-is-recorded-with-a-long-a-20261207: left open; outside this wording fix.
+- a-change-to-the-constitution-that-the-re-20261205: left open; outside this wording fix.
+
