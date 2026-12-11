@@ -375,3 +375,40 @@ The project check already offers a follow-up for the long run. The earlier evide
 
 ## Findings
 - [corrected] The corrective code commit also extends the planned future-build regressions with three assertions (the heading, recommended choice, and hold instruction), with no recorded plan correction for the test edit. The four baseline cases were committed first, but these later checks did not form part of that baseline · evidence: `git diff 0d1c3ac5c bff20f0d6 -- tests/govkit/reviewed-approval-form.test.mjs`; `govkit/standards/testing.md`, “The plan’s tests and the executor’s” · touches: delivery · why: Restored the dedicated regression file exactly to the test-first baseline. The four planned cases and their original assertions remain; the three later assertions are removed.
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: accurate-reviewed-approval
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a2655f-3ff5-7612-b2e6-815b1a109fd7
+authority: none needed
+base: dfb3b3ad5
+summary: Verified the reviewed approval form against the restored test-first baseline.
+task: 1
+outcome: done
+worker: tasks-20261211185743 · openai-codex/gpt-6.2-sol
+
+## Done
+- Verified that the existing correction in `govkit/bin/lib/action.mjs` uses the shared delivery check and requires committed `done` evidence for every current numbered task, with at least one task, before selecting the already-built form and hold wording. It does not change shared delivery behavior, approval checks, fingerprints, routing or timing policy.
+- Verified that `govkit/bin/lib/plan.mjs` keeps “Approve and begin” and the future-build wording. For already-built work it says no further build is planned and approval moves toward final acceptance without merging or granting a timing exception.
+- Verified that `tests/govkit/action-corrections.test.mjs` is identical to `main` and that `tests/govkit/reviewed-approval-form.test.mjs` is byte-for-byte identical to test-first commit `0d1c3ac5c`. The three assertions added with the production fix had already been removed by `dfb3b3ad5`; the four baseline cases and their original assertions remain. The baseline commit records the pre-fix failures for complete, partly done and blocked evidence. No tracked edits or commits were needed for this hand-off.
+
+## Proof observed
+`node --test tests/govkit/reviewed-approval-form.test.mjs` ran once against the restored baseline: all four cases passed, zero failed (9.5 s) — passed
+
+## Differs from the task
+No. Re-ran only the dedicated approval-form proof after the test restoration already present at the handed base.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
