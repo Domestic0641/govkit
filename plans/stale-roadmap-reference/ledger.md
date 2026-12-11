@@ -134,3 +134,63 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: stale-roadmap-reference
+action: delivery-review
+route: passed
+date: 2026-12-11
+session: 2ee832fb-242b-49c6-bd64-3fef059269ef
+authority: none needed
+base: 5c5603e98
+summary: Delivery review passed: AGENTS.md startup instruction updated to point to bin/govkit next with no findings
+reviewer: same context · model unknown
+
+## Proofs run
+- task 1 · `! grep -q "govkit/PLAN.md" AGENTS.md && grep -q "bin/govkit next" AGENTS.md` · exit 0 · 0 s
+    (no output)
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 5c5603e98; not run again: the proofs of task 1 and the project's check (--fresh runs everything again).
+- Size: 1 file changed, +3 -3 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 245.9 s (expected 180 s)
+    Time: 245.9 s in the run, against 180 s at growing; 873 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 64.5 s in the run (old); tests/govkit/complete-clones-and-checks.test.mjs 61.3 s in the run (old); tests/govkit/complete-merge.test.mjs 100.9 s in the run (old); tests/govkit/hand-packets.test.mjs 67.5 s in the run (old)
+- Proof lines: task 1 c1b3ec6a5b05
+- Checked on: code 5196ca841aefd79d077e01d4f8447c83b7b8f46c · default branch 4e8488ecd42473e614608bc4a0abf41f2a53ea58 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the mechanical check above, the plan, the item `stale-roadmap-reference`, the evidence entry for task 1, and `git diff main...HEAD -- AGENTS.md`. The mechanical check flagged nothing (`flags: none`): 1 file changed (`+3 -3` lines), task 1's proof exited 0, and the project check passed (873 tests; 245.9 s in the run against 180 s expected at growing, with four pre-existing old test files over 60 s).
+
+## Is each task delivered as planned?
+Yes. Task 1 replaced lines 56-58 of `AGENTS.md` under `## In all work` so new sessions are directed to run `bin/govkit next` to see the live work queue (wanted items, active changes and what is next) and `bin/govkit next <name>` for a change in progress, removing the reference to reading and updating `govkit/PLAN.md`. Task 1's proof (`! grep -q "govkit/PLAN.md" AGENTS.md && grep -q "bin/govkit next" AGENTS.md`) exited 0 in the mechanical check.
+
+## Did anything unplanned change?
+No. Only `AGENTS.md` changed (`+3 -3` lines, lines 56-58), and no other file was modified.
+
+## Was every action taken covered by an approval?
+none taken: task 1's `Actions:` line, the plan's "Actions that need a yes" section, and the evidence's "Actions that needed a yes" section all state `none`.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes:
+1. Against the item `stale-roadmap-reference`: the diff updates only the startup instruction in `AGENTS.md` to point to `bin/govkit next` and removes the instruction to read/update `govkit/PLAN.md`, leaving all other instructions unchanged and touching none of the excluded areas (commands, requirements, queue ordering, or session handoff).
+2. Against the plan's tasks and Parts affected: both name only `AGENTS.md` and stay strictly within the item.
+3. Every changed file (`AGENTS.md`) is in Parts affected; the work remains low risk, low openness, and low reach; and it makes no requirement untrue.
+
+## Were the planned tests and documents made?
+Yes. No tests were planned (simple documentation change). The updated instruction in `AGENTS.md` makes its planned point to agents starting a session in this repository and is true of the existing `bin/govkit next` command.
+
+## What could be improved
+none (the worker already filed `remove-stale-parked-list-in-the-plan-ref-20261211` for the stale "parked list in the plan" wording on lines 63-64 of `AGENTS.md`).
+
+## Findings
+none
