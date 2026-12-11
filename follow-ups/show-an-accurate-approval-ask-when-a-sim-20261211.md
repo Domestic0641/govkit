@@ -29,5 +29,5 @@ none
 - for: owner-approvals
 - seen-in: review-first-plan-commits
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: accurate-reviewed-approval (the owner said: Approve)
