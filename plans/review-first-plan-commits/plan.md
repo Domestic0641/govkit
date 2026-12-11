@@ -1,7 +1,7 @@
 # Plan: review-first-plan-commits
 
 Items: review-first-plan-commits
-Risk: low: Reversible handoff wording; verified at the outgoing prompt with no changes to approval or review guards.
+Risk: middle: Reversible handoff wording; verified at the outgoing prompt with no changes to approval or review guards. · The changed test file measured 71.4 s against its 60 s limit; the owner approved moving off the simple path to apply a one-time exception without widening scope. · set by the owner: Yes
 Openness: low: The owner chose the planning card as the only source of stops and routes.
 Reach: middle: One generated planner handoff and its existing focused checks.
 
