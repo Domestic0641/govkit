@@ -57,8 +57,9 @@ not applicable: no kit text changes.
 
 ### Tests
 - Task-only correction after review changed Meaning before approval · the old baseline wrongly blocks execution · use the existing review-first temporary repo fixture because the route depends on commit history · task 1.
-- Reverting approved Meaning to the initial draft · the old baseline can misclassify the rollback as task-only · reuse the same bounded fixture path, with a separate named assertion case · task 2.
-- No project-specific filled testing guide found; the project check uses a 60-second per-file limit. Use named selectors and no new waits, services, or test lanes.
+- Reverting approved Meaning to the initial draft · the old baseline can misclassify the rollback as task-only · copy the same approved starting state through `built`, with a separate named assertion case · task 2.
+- Task-only correction after a reviewed wording-only write followed by an equivalent unmarked write · an approval-only or latest-trailer-only implementation could lose the wording baseline · extend the existing bounded wording case rather than adding another repository setup · task 3.
+- Apply `tests/TESTING.md` (Growing): the two new medium tests share the approved review-first state through `built` in `tests/govkit/fixtures.mjs`. The file limit is 60 seconds in the everyday run. Use named selectors and no new waits, services, or lanes.
 
 ### Documentation
 - none: this restores documented behaviour without changing policy or user instructions.
@@ -67,7 +68,7 @@ not applicable: no kit text changes.
 Realizes: approval-comparison-defect
 Read: `govkit/bin/lib/action.mjs`, `tests/govkit/action-corrections.test.mjs`
 Actions: none
-- 1.1 `tests/govkit/action-corrections.test.mjs`: add a named case using the review-first fixture to amend Meaning during review, approve the amended plan, then settle an execution finding by changing tasks alone. Assert the plan-written check directs the planner to corrected, and corrected check and route resume execution without adding an approval or plan review. Keep the shared setup usable by the rollback case. Record the targeted failure on old code before the fix.
+- 1.1 `tests/govkit/action-corrections.test.mjs`: add a named case using the review-first fixture to amend Meaning during review and approve the amended plan. Cache that approved starting state through `built` for both cases, then settle an execution finding by changing tasks alone. Assert the plan-written check directs the planner to corrected, and corrected check and route resume execution without adding an approval or plan review. Keep the shared setup usable by the rollback case. Record the targeted failure on old code before the fix.
 Proof: `node --test --test-name-pattern='approved revision allows task-only correction' tests/govkit/action-corrections.test.mjs` passes once the fix is in place; before it, fails at the baseline-dependent route assertion.
 Where: a worker
 
@@ -75,14 +76,30 @@ Where: a worker
 Realizes: approval-comparison-defect
 Read: `govkit/bin/lib/action.mjs`, `tests/govkit/action-corrections.test.mjs`
 Actions: none
-- 2.1 `tests/govkit/action-corrections.test.mjs`: add a separate named case using the revised approval setup, restoring the original Meaning after approval. Assert corrected refuses with meaning-changed and plan written still requires the owner. Record the targeted failure on old code before the fix.
+- 2.1 `tests/govkit/action-corrections.test.mjs`: add a separate named case using the revised approval setup, restoring the original Meaning after approval. Assert corrected refuses with meaning-changed and plan written still requires the owner and identifies the actual approval commit, not the initial draft. Record the targeted failure on old code before the fix.
 Proof: `node --test --test-name-pattern='approved revision rejects rollback to initial Meaning' tests/govkit/action-corrections.test.mjs` passes once the fix is in place; before it, fails at the baseline-dependent route assertion.
 Where: a worker
 
-### 3. Fix the planning comparison
+### 3. Pin wording-only compatibility
 Realizes: approval-comparison-defect
 Read: `govkit/bin/lib/action.mjs`, `tests/govkit/action-corrections.test.mjs`
 Actions: none
-- 3.1 `govkit/bin/lib/action.mjs`: compare the worktree's existing approved-Meaning projection with the snapshot for the latest recorded approval, retaining the latest written wording-only snapshot when recorded after that approval. Without an approval or readable baseline, do not report unchanged. Leave review gating, protected wording checks, and approval fingerprints intact.
-Proof: `node --test --test-name-pattern='approved revision|wording' tests/govkit/action-corrections.test.mjs` passes both regression cases and the existing wording-only case.
+- 3.1 `tests/govkit/action-corrections.test.mjs`: extend the existing wording-only case after its marked write, equivalent unmarked write, and passing review. Correct tasks and assert the route resumes execution without adding an approval or plan review.
+Proof: `node --test --test-name-pattern='plan written with --unchanged records the reason' tests/govkit/action-corrections.test.mjs` passes, including the post-review correction.
+Where: a worker
+
+### 4. Fix the planning comparison
+Realizes: approval-comparison-defect
+Read: `govkit/bin/lib/action.mjs`, `tests/govkit/action-corrections.test.mjs`
+Actions: none
+- 4.1 `govkit/bin/lib/action.mjs`: compare the worktree's existing approved-Meaning projection with the snapshot for the latest recorded approval, retaining a later recorded wording-only snapshot even if it was followed by an equivalent unmarked write. Without an approval or readable baseline, do not report unchanged. Leave review gating, protected wording checks, and approval fingerprints intact.
+Proof: `node --test --test-name-pattern='approved revision allows task-only correction|plan written with --unchanged records the reason' tests/govkit/action-corrections.test.mjs` passes the task-only and wording-only cases.
+Where: a worker
+
+### 5. Correct the owner-stop reference
+Realizes: approval-comparison-defect
+Read: `govkit/bin/lib/action.mjs`, `tests/govkit/action-corrections.test.mjs`
+Actions: none
+- 5.1 `govkit/bin/lib/action.mjs`: when plan written refuses a real Meaning change without owner approval, identify the commit that added the last approval, not the earlier draft; do not claim a commit was approved when no approval exists.
+Proof: `node --test --test-name-pattern='approved revision rejects rollback to initial Meaning' tests/govkit/action-corrections.test.mjs` passes after the routing and reference fixes.
 Where: a worker
