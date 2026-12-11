@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: completed-session-starts-planning
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: review-first-plan-commits (the owner said: Yes use solmlow for planning , sol medium for review and terra medium for execution)
