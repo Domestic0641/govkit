@@ -268,4 +268,4 @@ none
 none
 
 ## Findings
-- [open] The CLI help for `name` still says a finished planner always keeps its title, although an eligible retired caller can explicitly take a new topic. The help text is outside this unit's write scope. · evidence: `govkit/bin/govkit.mjs`, `NOTE.name`, versus `govkit/bin/lib/action.mjs`, `nameCommand` and `retiredForTopic` · touches: delivery
+- [corrected] The CLI help for `name` still says a finished planner always keeps its title, although an eligible retired caller can explicitly take a new topic. The help text is outside this unit's write scope. · evidence: `govkit/bin/govkit.mjs`, `NOTE.name`, versus `govkit/bin/lib/action.mjs`, `nameCommand` and `retiredForTopic` · touches: tasks (the reviewer said delivery) · why: Added the stale name help to the pending guidance task; no behavior or approved Meaning changes.

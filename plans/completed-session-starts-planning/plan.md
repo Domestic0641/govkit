@@ -146,13 +146,14 @@ Where: a worker
 
 ### 5. Align intake guidance
 Realizes: A session is named by its role and what it works on; A change's sessions sit in the change's own workspace; One session owns a piece of work at a time
-Read: `govkit/rules/always.md`, `govkit/cards/planning.md`, `AGENTS.md`, `govkit/docs/hand-over.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`
+Read: `govkit/bin/govkit.mjs`, `govkit/rules/always.md`, `govkit/cards/planning.md`, `AGENTS.md`, `govkit/docs/hand-over.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`
 Actions: none
 - 5.1 `govkit/rules/always.md`: describe eligibility rather than equating intake with a physical workspace.
 - 5.2 `govkit/cards/planning.md`: apply the already-wanted instruction to any eligible intake session.
 - 5.3 `AGENTS.md`: regenerate the static rules from their maintained source.
 - 5.4 `govkit/docs/hand-over.md`: correct the research placement and done-title claims without duplicating the requirement.
 - 5.5 `govkit/text-limits.txt`: lower changed limits only; no raises, additions or removals.
+- 5.6 `govkit/bin/govkit.mjs`: align name help with the eligible retired caller behavior without relaxing live-role protection.
 Proof: `node govkit/bin/text-limits.mjs` exits successfully with no over-limit or stale limits.
 Where: a worker
 Profile: strong-architect: final wording and placement need judgment.
