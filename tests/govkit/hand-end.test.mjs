@@ -189,6 +189,74 @@ function withIntakeFixture(fn) {
 }
 
 const flag = (args, key) => args[args.indexOf(key) + 1];
+
+function runAs(cli, cwd, agent, ...args) {
+  const r = cli(cwd, agent, ...args);
+  assert.equal(r.status, 0, `${args.join(' ')}: ${r.error ?? r.stderr}\n${r.stdout}`);
+  return r.stdout;
+}
+
+function preparePlannerLaunch(repo, host, agent) {
+  const wt = wtOf(repo, 'p1');
+  host.set({...ANSWERS, run: {out: {id: agent, cwd: wt}}, 'agent detach': {out: {}},
+    [`inspect ${agent}`]: {out: {Status: 'idle', cwd: wt, Name: 'planning · p1'}}});
+}
+
+function handWanted(repo, host, cli, agent) {
+  const intake = (...args) => runAs(cli, repo, 'intake', ...args);
+  preparePlannerLaunch(repo, host, agent);
+  intake('start', 'planning', 'p1');
+  intake('level', 'p1', 'risk', 'middle', 'openness', 'low', 'reach', 'low', '--why', 'fixture risk', '--why', 'fixture openness', '--why', 'fixture reach');
+  assert.match(intake('hand', 'p1', '--unit', 'planning', '--items', 'alpha'), /its planner owns it from here/);
+  const wt = wtOf(repo, 'p1'), {planner} = read(join(intentDir(wt), '.start.json'));
+  assert.equal(planner.ref, agent);
+  assert.equal(handJson(wt, planner.hand).state, 'handed-on');
+  assert.equal(flag(host.calls().findLast(c => c[0] === 'run'), '--cwd'), wt);
+  return wt;
+}
+
+test('delivery ownership correction: a launched planner keeps its own change but cannot take unrelated intake from primary', () => withIntakeFixture((repo, host, cli) => {
+  begin(repo);
+  const planner = 'launched-planner', wt = handWanted(repo, host, cli, planner);
+  for (const cwd of [wt, repo]) runAs(cli, cwd, planner, 'start', 'planning', 'p1');
+  for (const cwd of [wt, repo]) {
+    const r = cli(cwd, planner, 'start', 'planning', 'unrelated', '--request', 'Unrelated work');
+    assert.equal(r.status, 1, `unrelated intake from ${cwd}: ${r.error ?? r.stderr}\n${r.stdout}`);
+    assert.match(r.stderr, /^active-change /);
+    assert.ok(!existsSync(intentDir(repo, 'unrelated')));
+  }
+}));
+
+test('delivery ownership correction: a recorded withdrawal frees its retained folder but not a reused place', () => withIntakeFixture((repo, host, cli) => {
+  begin(repo);
+  const planner = 'withdrawn-planner', wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: HPLAN()}).worktree;
+  checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'the meaning, yes'});
+  preparePlannerLaunch(repo, host, planner);
+  runAs(cli, wt, 's1', 'start', 'planning', 'p1');
+  assert.match(runAs(cli, wt, 's1', 'hand', 'p1', '--unit', 'planning', '--brief', join(wt, 'README.md')), /the new session owns this change/);
+  runAs(cli, wt, planner, 'start', 'planning', 'p1');
+  assert.match(runAs(cli, wt, planner, 'route', 'planning', 'p1', 'withdrawn', '--owner', 'drop this plan'), /^kept: change\/p1 and its worktree/m);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /^Govkit-Route: withdrawn$/m);
+  const receipt = git(repo, 'rev-parse', 'records').trim();
+  assert.match(git(repo, 'show', '-s', '--format=%B', receipt), /^Govkit-Route: withdrawn$/m);
+  const retired = cli(wt, planner, 'start', 'planning', 'next-topic', '--request', 'A new topic');
+
+  // The same name and folder can be reused, but the old withdrawal is still on records.
+  git(repo, 'worktree', 'remove', '--force', wt);
+  git(repo, 'branch', '-D', 'change/p1');
+  const replacement = 'replacement-planner';
+  assert.equal(handWanted(repo, host, cli, replacement), wt);
+  assert.equal(git(repo, 'rev-parse', 'records').trim(), receipt);
+  runAs(cli, wt, replacement, 'start', 'planning', 'p1');
+  const reused = cli(wt, replacement, 'start', 'planning', 'unrelated', '--request', 'Unrelated work');
+  assert.equal(reused.status, 1, reused.error ?? reused.stdout);
+  assert.match(reused.stderr, /^active-change /);
+  assert.ok(!existsSync(intentDir(repo, 'unrelated')));
+
+  assert.equal(retired.status, 0, retired.error ?? retired.stderr);
+  assert.ok(existsSync(join(intentDir(repo, 'next-topic'), '.start.json')), 'new intake drafts belong in primary');
+}));
+
 const draftSnapshot = top => readdirSync(join(top, '.govkit', 'drafts'), {recursive: true, withFileTypes: true})
   .map(e => [join(e.parentPath, e.name), e.isFile() ? readFileSync(join(e.parentPath, e.name), 'utf8') : null])
   .sort(([a], [b]) => a.localeCompare(b));

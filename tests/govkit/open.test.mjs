@@ -445,8 +445,9 @@ test('open and plan written refuse items whose requirement changes cannot all be
   // Another plan delivered "Notes are tidy" since c was approved: c is stale.
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')) + '\n### Requirement: Notes are tidy (R2)\nThey are tidy.\n\n#### Scenario: A\n- WHEN a\n- THEN b\n\n(plan `other`)\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'another plan delivered');
-  start(ctx(repo), {action: 'planning', name: 'p2'});
-  assert.throws(() => openChange(ctx(repo), {name: 'p2', items: 'c'}), e => e instanceof Refusal && /^item-stale \(owner-action\): the item c is stale: notes already has a requirement "Notes are tidy" \(R2\); /.test(e.message));
+  const secondPlanner = ctx(repo, {GOVKIT_SESSION: 's2'});
+  start(secondPlanner, {action: 'planning', name: 'p2'});
+  assert.throws(() => openChange(secondPlanner, {name: 'p2', items: 'c'}), e => e instanceof Refusal && /^item-stale \(owner-action\): the item c is stale: notes already has a requirement "Notes are tidy" \(R2\); /.test(e.message));
 }));
 
 // ---- one item, one plan (r5 finding 8)
