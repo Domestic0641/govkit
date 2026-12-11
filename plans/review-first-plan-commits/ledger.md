@@ -238,3 +238,44 @@ Risk: the wording edit alone is low (easy to undo and directly checked, with gua
 
 ## Findings
 - [corrected] The reviewed-plan ask does not show the actual handoff change and implies implementation is next even though it is already delivered. Put a concise account in the plan for the owner: what the handoff now does, what stays unchanged, what already ran under the simple-path approval, and that the measured exception is for this file on this change only and still goes to acceptance. Make clear no further implementation is planned · evidence: `plans/review-first-plan-commits/plan.md` has no Executive summary; `govkit/bin/lib/plan.mjs` (`planHow`, `reviewedShown`) uses that summary and the standard future-build language; delivery and timing are already recorded in `plans/review-first-plan-commits/ledger.md` · touches: meaning · why: Added the delivered scope, unchanged boundaries, observed checks and one-time exception to the owner-facing summary; no new implementation.
+
+---
+
+entry: 5
+kind: plan-review
+record: plan-ledger
+plan: review-first-plan-commits
+action: plan-review
+route: findings
+date: 2026-12-11
+session: 01a2653a-60f8-7576-9cad-b731630bb474
+authority: none needed
+base: 4d055ad1b
+summary: The handoff and bounded proof match the item, but the reviewed-plan ask still contradicts the already-delivered plan.
+reviewer: independent · openai-codex/gpt-6.2-sol
+level: review
+meaning-unchanged: yes
+
+## Read
+At `4d055ad1b`, read the sessions purpose and requirements, wanted item, plan Meaning and Tasks, earlier review and delivery ledger, and timings; no separate research was relied on. Cross-checked the original delivery diff, planner launch and fake-launcher cases, planning and execute cards, approval rendering and task reuse, ratings, testing standard, repository test guide and check settings. The original item was approved for simple work; this reviewed plan is not approved.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes for the handoff itself. The sole bounded worker task names both existing files and accounts for both planning paths, preserving the item, owner words, ratings and workspace and giving the runnable planning command without a second procedure. The branch diff adds only governance records beyond those two parts. The instructions are actionable from the repository. The filtered proof selects two existing cases at the actual launch boundary with a fake launcher; the old prompt fails the new negative assertions. Both passed in the recorded 2.8 s. No tests were run in this review. The task text and code have not changed since delivery; the kit's delivered-task lookup still recognizes the existing evidence.
+
+## Are the Tests and Documentation sections sound?
+The existing medium-sized fixture exercises the actual route, workspace and launch message without a real agent; a pure string check alone could not show that this is the prompt passed to launch. The assertions protect the command, inputs and known conflicting wording without pinning replacement prose. The file's time in the everyday check is distinct from the focused proof; the recorded owner words are for one measured exception, not a change to the limit or lane. The original delivery review already noted that the regression assertions and implementation were first committed together, although the plan lists the regression step first. No separate document is needed: the receiving planner is sent to the existing planning card, which remains authoritative.
+
+## Are the stated risks true, and what was left out?
+The small prompt edit is reversible and both paths are checked at launch; the diff does not change approval, review, the supplied-brief branch or sender notices. The delivery record and timing file support 71.4 s against the configured 60 s; the suite passed and no budget setting changed. The omitted risk is an internally contradictory owner ask after the late rating raise: the new summary correctly says the build is done, but the generated approval still says a yes starts a build. I rendered the actual reviewed-plan text and checked the planning card's instruction to show it unchanged. See the open finding.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The generated handoff now has one source for procedure and avoids an unnecessary stop, serving the sessions purpose and the owner's time. It preserves planner ownership and placement and does not change who starts or files a review, how workers and sessions are managed, or any other sessions requirement. The card and existing guards still distinguish draft recording for independent review from authorization to implement. The old simple-path delivery remains evidenced; this plan does not call for repeating it. The reviewed-plan ask needs to reflect that distinction before it goes to the owner.
+
+## Is the plan's level right?
+Risk: the reversible wording edit alone is low, with no guard weakened; middle stands on the owner's recorded decision after the measured overrun. No evidence supports high risk. Openness: low, because the request itself specifies one authority for stops and routes, not a choice among procedures. Reach: middle, because one shared outgoing handoff serves both planning paths and changes one existing proof surface without changing the wider workflow. These ratings call for independent review before the plan ask, no further build before that yes, and final acceptance separately. The original simple-path yes covered the existing delivery, not approval of this reviewed plan.
+
+## What could be improved
+None additional. The earlier review already offered the separate misleading branch-created notices as a follow-up; those notices are outside this item.
+
+## Findings
+- [open] The reviewed-plan approval text still tells the owner that saying yes starts a build even though the plan says the build has already happened and no more implementation is planned. Settle how the owner can receive a consistent ask before sending it, without silently rewriting the required text or expanding this handoff change into an approval-renderer change · evidence: the rendered reviewed-plan ask repeats future-build language in After your yes, If you say yes and Approve and begin (`govkit/bin/lib/plan.mjs`, `reviewedShown`), `govkit/cards/planning.md` requires showing that text unchanged, and `deliveredTasks` recognizes the existing evidence · touches: meaning
