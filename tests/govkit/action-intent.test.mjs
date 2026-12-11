@@ -110,7 +110,7 @@ test('rule and standard print one text whole every time and note it for the sess
   const held = JSON.parse(read(join(repo, '.govkit', 'sessions', 's1.json')));
   assert.deepEqual([Object.keys(held.rules), Object.keys(held.standards)], [['findings'], ['testing']]);
   refused('no-such-rule', () => rule(ctx(repo), {name: 'nope'}), 'retry-safe');
-  assert.throws(() => rule(ctx(repo), {name: 'nope'}), /the rules are capabilities, findings, follow-ups, ratings, research\./);
+  assert.throws(() => rule(ctx(repo), {name: 'nope'}), /the rules are capabilities, findings, follow-ups, ratings, research, workers\./);
   assert.throws(() => standard(ctx(repo), {name: 'nope'}), /no-such-standard.*the standards are documentation, live-check, testing, testing-guide\./);
   assert.throws(() => rule(ctx(repo), {name: 'always'}), /no-such-rule/);
   const cli = (...args) => spawnSync('node', [KIT, ...args], {cwd: repo, env: {...NOLAUNCH, GOVKIT_SESSION: 's3'}, encoding: 'utf8'});

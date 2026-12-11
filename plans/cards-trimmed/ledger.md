@@ -1089,3 +1089,38 @@ none
 ## Findings
 - [corrected] Adding `govkit/rules/workers.md` updated the `no-such-rule` refusal list to include `workers`, breaking the existing assertion in `tests/govkit/action-intent.test.mjs:113` and causing both Task 2's proof and the project check to fail · evidence: Mechanical check (`tests/govkit/action-intent.test.mjs:113` expects `/the rules are capabilities, findings, follow-ups, ratings, research\./`, actual includes `, workers.`) · touches: delivery · why: Update tests/govkit/action-intent.test.mjs:113 to include workers in the expected rule list and re-verify Task 2 proof
 - [note] Untouched rows in `govkit/trace.md` (line 150, citing removed Notes of `plan-review.md` and `delivery-review.md`) and `govkit/needs.md` (e.g., lines 57, 83–85, 101, 104, 112, 125, 140–146, 153 citing `card Notes`) still point to card Notes blocks removed by this change · evidence: `govkit/trace.md:150`, `govkit/needs.md`
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: cards-trimmed
+action: execute
+route: delivered
+date: 2026-12-11
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: b7b87be79
+summary: Updated no-such-rule assertion in tests/govkit/action-intent.test.mjs:113 to include workers (delivery finding 17.1)
+task: 2
+outcome: done
+worker: this session
+
+## Done
+- Updated `tests/govkit/action-intent.test.mjs:113` to expect `workers` in the `no-such-rule` refusal list (`capabilities, findings, follow-ups, ratings, research, workers.`), resolving delivery-review finding 17.1.
+
+## Proof observed
+`node --test tests/govkit/action-intent.test.mjs` exited 0 (59 passed, 0 failed); passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
