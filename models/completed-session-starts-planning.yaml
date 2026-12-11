@@ -1,0 +1,7 @@
+# The owner's model choices for the change completed-session-starts-planning (govkit models set). Each role's entry is replaced whole.
+planner:
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "low"
+  profile: "normal-planner"
+  owner: "Use got sol 6.2 low for planning , with medium for review ."
