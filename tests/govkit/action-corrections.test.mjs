@@ -12,7 +12,7 @@ import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle, list as listFindings, roundsSince} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
-import {KIT, NOLAUNCH, firstLook, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, writeItem, approveIntent, checked, openChange, route, toMeaning} from './fixtures.mjs';
+import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, read, edit, fill, seed, itemBody, writeItem, approveIntent, checked, openChange, route, toMeaning} from './fixtures.mjs';
 import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryReview, execute, draftsIn, add} from './flow.mjs';
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {level, hold} from '../../govkit/bin/lib/level.mjs';
@@ -54,6 +54,16 @@ test('plan written with --unchanged records the reason and needs no owner; the n
   start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
   route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
   assert.match(ledger(), /^meaning-unchanged: wording: the Decisions wording is plainer$/m);
+  // After the wording-only write and its unmarked equivalent were reviewed, a task correction stays free.
+  execute(wt); findingsOnDelivery(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  settle(ctx(wt), {name: 'p1', ref: '5.1', status: 'corrected', touches: 'tasks', why: 'the task is clearer'});
+  writeFileSync(p, read(p).replace('the search file is made', 'the search file is made, with a line'));
+  const kinds = () => [...ledger().matchAll(/^kind: (\S+)$/gm)].map(m => m[1]);
+  const before = kinds();
+  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'}).output, /\nnext: execute for plan p1\n/);
+  assert.deepEqual(kinds(), before, 'no new approval or plan review');
+  assert.match(start(ctx(wt), {action: 'execute', name: 'p1'}).output, /execute/);
   // a plan whose ledger holds no approval needs the owner
   start(ctx(repo), {action: 'planning', name: 'p2'}); firstLook(ctx(repo), 'p2');
   const wt2 = openChange(ctx(repo), {name: 'p2', items: 'beta'}).worktree;
@@ -640,6 +650,71 @@ test('reviewed first: corrections before the yes need no owner and go back to pl
   assert.match(chk, /It raised one point[\s\S]*1\. Found: [\s\S]*Corrected: worded again/);
   writeFileSync(p, read(p).replace('A sample, plainer.', 'A sample, plainest.')); git(wt, 'commit', '-qam', 'edit');
   assert.throws(() => route(ctx(wt), {...yesArgs, owner: 'yes'}), /plan-moved|changed-since-check/);
+}));
+
+// Shared approved revision: the review changes Meaning before the owner's first approval.
+function approvedRevision(repo) {
+  const wt = planReviewFirst(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  route(c, {action: 'planning', name: 'p1', route: 'plan written'});
+  start(c, {action: 'plan-review', name: 'p1', fresh: true});
+  const f = join(draftsIn(wt), 'plan-ledger.plan-review.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  fill(f, {open: true});
+  writeFileSync(ledger, appendEntry(read(ledger), read(f).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'Govkit-Action: plan-review\nGovkit-Route: findings\nGovkit-Target: plan p1\nGovkit-To: planning');
+  start(c, {action: 'planning', name: 'p1', fresh: true});
+  settle(c, {name: 'p1', ref: '1.1', status: 'corrected', touches: 'meaning', why: 'the summary is clearer'});
+  writeFileSync(p, read(p).replace('A sample.', 'A sample, plainer.'));
+  route(c, {action: 'planning', name: 'p1', route: 'corrected'});
+  start(c, {action: 'planning', name: 'p1'});
+  checked(c, {...yesArgs, owner: 'yes, build the revised plan'});
+  return wt;
+}
+
+test('approved revision allows task-only correction', () => inRepo(repo => {
+  const wt = built(repo, approvedRevision), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  start(c, {action: 'execute', name: 'p1'});
+  const f = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(f, {open: true, extra: {summary: 'task finding', outcome: 'partly done', task: '1', worker: 'w1 · test'}});
+  route(c, {action: 'execute', name: 'p1', route: 'findings'});
+  start(c, {action: 'planning', name: 'p1'});
+  const findings = listFindings(c, {name: 'p1'}).output;
+  const ref = /^(\d+\.\d+) - \[open\]/m.exec(findings)?.[1];
+  assert.ok(ref, findings);
+  settle(c, {name: 'p1', ref, status: 'corrected', touches: 'tasks', why: 'the task is clearer'});
+  writeFileSync(p, read(p).replace('the search file is made', 'the search file is made, with a line'));
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  const kinds = () => parseLedger(read(ledger)).entries.map(e => /^kind: (.*)$/m.exec(e.raw)?.[1]);
+  const before = kinds();
+  const approvalDraft = join(draftsIn(wt), 'plan-ledger.approval.md'), blankApproval = read(approvalDraft);
+  fill(approvalDraft);
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true}), /use-corrected/);
+  writeFileSync(approvalDraft, blankApproval);
+  const args = {action: 'planning', name: 'p1', route: 'corrected'};
+  assert.match(route(c, {...args, check: true}).output, /task 1 still needs work, so the target is execute/);
+  assert.match(route(c, args).output, /next: execute for plan p1/);
+  assert.deepEqual(kinds(), before, 'no new approval or plan review');
+  assert.match(start(c, {action: 'execute', name: 'p1'}).output, /execute/);
+}));
+
+test('approved revision rejects rollback to initial Meaning', () => inRepo(repo => {
+  const wt = built(repo, approvedRevision), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  const approval = git(wt, 'rev-parse', '--short', 'HEAD').trim();
+  const initial = git(wt, 'log', '--reverse', '--format=%h', '--grep=^Govkit-Route: plan written$', 'HEAD').trim().split('\n')[0];
+  assert.notEqual(approval, initial);
+  start(c, {action: 'execute', name: 'p1'});
+  const f = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(f, {open: true, extra: {summary: 'rollback finding', outcome: 'partly done', task: '1', worker: 'w1 · test'}});
+  route(c, {action: 'execute', name: 'p1', route: 'findings'});
+  start(c, {action: 'planning', name: 'p1'});
+  const findings = listFindings(c, {name: 'p1'}).output;
+  const ref = /^(\d+\.\d+) - \[open\]/m.exec(findings)?.[1];
+  assert.ok(ref, findings);
+  settle(c, {name: 'p1', ref, status: 'corrected', touches: 'meaning', why: 'the original summary is restored'});
+  writeFileSync(p, read(p).replace('A sample, plainer.', 'A sample.'));
+  refused('meaning-changed', () => route(c, {action: 'planning', name: 'p1', route: 'corrected'}), 'retry-safe');
+  fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), e =>
+    e.message.startsWith('needs-owner (owner-action): ') && e.message.includes(approval) && !e.message.includes(initial));
 }));
 
 test('reviewed first: no rating can be lowered before the yes', () => inRepo(repo => {
