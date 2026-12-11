@@ -68,7 +68,10 @@ for (const outcome of ['absent', 'partly done', 'blocked']) {
     independentFirst(wt); passPlanReview(wt);
     start(c, {action: 'planning', name: 'p1'});
     const shown = route(c, {...yesArgs, check: true}).output;
+    assert.match(shown, /^### How it will be built$/m);
     assert.match(shown, /### If you say yes\n\n- It is built next, then checked/);
+    assert.match(shown, /Approve and begin \(recommended\): it is built now/);
+    assert.match(shown, /hold it before anything is built: govkit hold/);
     assert.doesNotMatch(shown, /no further build is planned/i);
   }));
 }

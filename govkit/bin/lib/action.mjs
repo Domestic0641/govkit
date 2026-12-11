@@ -1514,8 +1514,12 @@ const reviewOf = (repo, t) => {
 const allTasksDelivered = (repo, name, plan) => {
   const tasks = plan.tasks.filter(x => x.n !== null);
   if (!tasks.length) return false;
-  const done = deliveredTasks(repo, name);
-  return tasks.every(x => done.has(x.n));
+  const valid = deliveredTasks(repo, name);
+  if (!tasks.every(x => valid.has(x.n))) return false;
+  // Reusable evidence can still describe incomplete work. Only a done outcome supports this wording.
+  const done = new Set(parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries
+    .filter(e => hv(e, 'kind') === 'evidence' && hv(e, 'outcome') === 'done').map(e => e.number));
+  return tasks.every(x => done.has(valid.get(x.n)));
 };
 const askKey = 'the ask on the reviewed plan';
 function planApprovedRun(ctx, opts, {t, stage, branch, doc}) {

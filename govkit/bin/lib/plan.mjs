@@ -902,10 +902,10 @@ const REVIEWED_DELIVERED_YES = 'The work is already built and no further build i
 const choiceBlock = (plan, reviewed = false, delivered = false) => {
   const simple = plan?.ratings?.present && follows(plan).path === 'simple';
   if (reviewed && delivered) return ['### Your choice', '',
-    '1. Approve and continue (recommended): no further build is planned; the already-built work is checked and moves toward your final acceptance (this approval does not merge the change or grant a timing exception).',
+    '1. Approve and begin (recommended): no further build is planned; the already-built work is checked and moves toward your final acceptance (this approval does not merge the change or grant a timing exception).',
     '2. Approve and hold: your yes is recorded and nothing moves forward until you say to go ahead.',
     '3. Revise: nothing is recorded; tell me what to change.',
-    '4. Withdraw: the change is dropped without merging.', '', 'Say yes to approve and continue.'].join('\n');
+    '4. Withdraw: the change is dropped without merging.', '', 'Say yes to approve and begin.'].join('\n');
   if (reviewed) return ['### Your choice', '',
     '1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.',
     '2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.',

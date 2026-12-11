@@ -263,3 +263,40 @@ revised meaning; changed since the last approval: Parts affected
 - after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
 - a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: accurate-reviewed-approval
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a2655f-3ff5-7612-b2e6-815b1a109fd7
+authority: none needed
+base: 0d1c3ac5c
+summary: task 1: Describe the remaining work accurately in the reviewed-plan ask
+task: 1
+outcome: done
+worker: tasks-20261211184831 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/bin/lib/action.mjs`: The reviewed approval form and hold instructions select the already-built wording only when there is at least one current numbered task and the existing delivery check identifies committed evidence with outcome `done` for each. Shared delivery behavior, approval checks, fingerprints, routing and timing policy were not changed.
+- `govkit/bin/lib/plan.mjs`: Restored the required “Approve and begin” label and closing ask in the already-built form. It says no further build is planned and the work moves toward final acceptance without merging or granting a timing exception. The future-build form is unchanged.
+- `tests/govkit/action-corrections.test.mjs` is identical to `main`; the baseline commit had already restored it and isolated the regressions in `tests/govkit/reviewed-approval-form.test.mjs`. The dedicated tests cover complete, absent, partly done and blocked evidence, the required label, and both hold wordings.
+
+## Proof observed
+Before the fix, the absent-evidence case passed. The complete-evidence case failed on the renamed approval label, and the partly done and blocked cases failed because they showed the already-built wording. After the fix, `node --test tests/govkit/reviewed-approval-form.test.mjs` ran all four cases: 4 passed, 0 failed (9.9 s) — passed
+
+## Differs from the task
+No delivery differences. The proof ran a second time on the unchanged baseline inadvertently when an edit command failed before the proof in the same shell invocation; the same three assertions failed. No other test file or suite was run, and no repository commit was made.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Review whether execute should reuse incomplete task evidence · why: the shared validity check can return partly done or blocked entries, which execute may count as already delivered; this change deliberately restricts its outcome filter to approval wording · seen: `govkit/bin/lib/deliver.mjs` and `govkit/bin/lib/action.mjs` · for: execution
+
+## Findings
+none
