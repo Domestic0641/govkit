@@ -300,3 +300,78 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: delivery-review
+record: plan-ledger
+plan: accurate-reviewed-approval
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a2655f-3ff5-7612-b2e6-815b1a109fd7
+authority: none needed
+base: bff20f0d6
+summary: Approval wording and timing corrections verified; the test-first baseline does not include three assertions added with the fix.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test tests/govkit/reviewed-approval-form.test.mjs` · exit 0 · 10.5 s
+    # Subtest: reviewed approval keeps future-build wording with blocked evidence
+    ok 4 - reviewed approval keeps future-build wording with blocked evidence
+      ---
+      duration_ms: 2468.221768
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 10455.155829
+
+## Mechanical check
+- Size: 3 files changed, +85 -4 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/action-corrections.test.mjs
+- Evidence that differs from the task: task 1 (entry 5): No delivery differences. The proof ran a second time on the unchanged baseline inadvertently when an edit command failed before the proof in the same shell invocation; the same three assertions failed. No other test file or suite was run, and no repository commit was made.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 252.3 s (expected 180 s)
+    Time: 252.3 s in the run, against 180 s at growing; 880 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 69.9 s in the run (old); tests/govkit/complete-merge.test.mjs 103.3 s in the run (old); tests/govkit/hand-packets.test.mjs 64.9 s in the run (old)
+- Ran long: the project's check took 252.3 s (expected 180 s); it passed, and a follow-up is offered
+- Proof lines: task 1 f39998e54618
+- Checked on: code 926bd72cc99a9432b4d600e8e985609b15bf2d2e · default branch f9b09c87da50fef6e649fafd7e9a637d95582f02 · project check passed
+flags: differs from the task, task 1
+
+## What was read and what the check flagged?
+Read the approved item and capability purpose and requirements, the revised Meaning and task at HEAD, the ledger, the correction diff and test commit history, the testing standard and guide, and the mechanical check and changed-file list. All four focused cases passed in 10.5 s; the project check passed all 880 tests in 252.3 s against 180 s expected. The three files over 60 s are unchanged from main. The evidence difference flag is for the disclosed accidental repeat on the unchanged baseline; it did not change the code or the observed failures. The named corrections suite is unchanged because the task explicitly restores it to main. I ran no tests.
+
+## Is each task delivered as planned?
+The approval-form implementation meets the revised task: it requires at least one current numbered task and a valid committed evidence entry marked `done` for each, without changing shared delivery behavior. The corrected form and closing ask use “Approve and begin” and state that the already-built work moves toward final acceptance without merging or granting a timing exception. Absent, partly done and blocked evidence retain the future-build form. The corrections suite is byte-for-byte identical to main and the isolated proof passed. The baseline contains all four cases and records the three pre-fix failures, but the correction also extends the planned future-build tests without a recorded plan correction; see Findings.
+
+## Did anything unplanned change?
+No unplanned product change or source file. The two approval modules and the dedicated regression file are listed in the revised task and Parts affected. The old corrections suite was restored to main as planned; the other tracked differences are governance records in the plan folder. The three late assertions are within the subject of the task but not delivered in the required test-first sequence.
+
+## Was every action taken covered by an approval?
+unchanged since entry 3
+
+The new evidence again lists none, matching the unchanged task Actions line and plan actions section. The later approval is for revised Meaning and grants no additional actions; none were taken.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes for the delivered behavior and scope. The approved item calls for accurate wording in both states and focused tests; isolating those tests in a dedicated file serves that same item. The revised task and Parts affected stay within it, and each changed product or test file is listed. The work remains low risk, low openness and middle reach. No approval guards or comparisons, timing limits, handoffs, or the original handoff branch were changed. Restoring “Approve and begin” preserves the choice-at-the-end scenario of the plain-summary requirement (R1).
+
+## Were the planned tests and documents made?
+The separate file covers complete, absent, partly done and blocked evidence and passed both recorded checks. It exercises the real reviewed approval route and committed evidence reuse; testing only the renderer would not show that the route chooses and records the right form. The existing scratch-repository fixture removes the test repository and its worktrees in `finally`. Commit `0d1c3ac5c` isolates the four cases and records the expected pre-fix failures, before the corrective production diff. But commit `bff20f0d6` also adds three assertions to the planned future-build cases without a plan correction, so those assertions are not covered by the test-first record. The planned proof was accidentally repeated without a covered change, as disclosed in the evidence; the recorded delivery check is the proof of record. No documents were planned or changed.
+
+Scenario evidence: unchanged since entry 3. Not applicable: the item adds or changes no requirement scenario and proposes no Delivered text or owner confirmation.
+
+## What could be improved
+The project check already offers a follow-up for the long run. The earlier evidence already offered `check-the-outcome-of-evidence-before-reu-20261211` for shared reuse of incomplete evidence; no duplicate offered.
+
+## Findings
+- [open] The corrective code commit also extends the planned future-build regressions with three assertions (the heading, recommended choice, and hold instruction), with no recorded plan correction for the test edit. The four baseline cases were committed first, but these later checks did not form part of that baseline · evidence: `git diff 0d1c3ac5c bff20f0d6 -- tests/govkit/reviewed-approval-form.test.mjs`; `govkit/standards/testing.md`, “The plan’s tests and the executor’s” · touches: delivery
