@@ -1,11 +1,12 @@
 // The guarded commit onto a branch that is never checked out, and the record store on top of it.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync, readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname, relative} from 'node:path';
-import {git, inCommand, readsChanged, commitOf, branchNow, commonDir, worktreesOf, defaultResolution, remoteHead, commitFiles, publishBranch, readAt, branchTip, ConflictError, GitError} from '../../govkit/bin/lib/git-store.mjs';
+import {git, inCommand, readsChanged, commitOf, branchNow, commonDir, worktreesOf, defaultResolution, remoteHead, commitFiles, publishBranch, readAt, branchTip, ConflictError, GitError, classifyCallerOrigin, decideIntakeCaller, inspectCallerOrigin} from '../../govkit/bin/lib/git-store.mjs';
+import {hasAcceptedCompletion} from '../../govkit/bin/lib/complete.mjs';
 import {commitRecords, readRecord, listRecords} from '../../govkit/bin/lib/store.mjs';
 import {RECORDS_BRANCH} from '../../govkit/bin/lib/paths.mjs';
 
@@ -256,4 +257,121 @@ test('a repository whose config names another ref storage is left to Git', () =>
   assert.notEqual(commonDir(repo), undefined);
   writeFileSync(join(repo, '.git', 'config'), readFileSync(join(repo, '.git', 'config'), 'utf8') + '[extensions]\n\trefstorage = reftable\n');
   assert.equal(commonDir(repo), undefined);
+}));
+
+test('intake caller origin: in-memory decisions cover current, retired, same-name reused, active and ambiguous origins', () => {
+  const primary = '/repo';
+  const baseWts = [{path: primary, branch: 'main'}];
+
+  // Current primary checkout (root and subdir)
+  const cur = classifyCallerOrigin({cwd: primary, top: primary, primary, branch: 'main', worktrees: baseWts});
+  assert.equal(cur.kind, 'primary');
+  assert.deepEqual(decideIntakeCaller({origin: cur, target: 'new-plan'}), {allowed: true, mode: 'primary', origin: cur});
+  const sub = classifyCallerOrigin({cwd: '/repo/src', top: primary, primary, branch: 'main', worktrees: baseWts});
+  assert.equal(sub.kind, 'primary');
+  assert.equal(decideIntakeCaller({origin: sub, target: null}).allowed, true);
+
+  // Retired child: empty dir under .govkit/worktrees/<old> where Git walked up to primary
+  const ret = classifyCallerOrigin({cwd: '/repo/.govkit/worktrees/old-plan', top: primary, primary, branch: 'main', worktrees: baseWts});
+  assert.equal(ret.kind, 'retired-child');
+  assert.equal(ret.name, 'old-plan');
+  const retOk = decideIntakeCaller({origin: ret, target: 'new-plan', hasBranch: false, hasReceipt: true});
+  assert.equal(retOk.allowed, true);
+  assert.equal(retOk.mode, 'retired');
+  assert.equal(retOk.retiredChange, 'old-plan');
+
+  // Retired child without accepted completion receipt (stale/unverified)
+  const retNoReceipt = decideIntakeCaller({origin: ret, target: 'new-plan', hasBranch: false, hasReceipt: false});
+  assert.equal(retNoReceipt.allowed, false);
+  assert.equal(retNoReceipt.code, 'retired-unverified');
+
+  // Same-name reused: retired folder still exists, receipt exists, but change/old-plan is active again
+  const retReused = decideIntakeCaller({origin: ret, target: 'new-plan', hasBranch: true, hasReceipt: true});
+  assert.equal(retReused.allowed, false);
+  assert.equal(retReused.code, 'retired-reused');
+
+  // Active worktree: own-change allowed, unrelated target and nameless intake rejected
+  const activeWts = [...baseWts, {path: '/repo/.govkit/worktrees/active-plan', branch: 'change/active-plan'}];
+  const act = classifyCallerOrigin({cwd: '/repo/.govkit/worktrees/active-plan', top: '/repo/.govkit/worktrees/active-plan', primary, branch: 'change/active-plan', worktrees: activeWts});
+  assert.equal(act.kind, 'active');
+  assert.equal(act.name, 'active-plan');
+  const own = decideIntakeCaller({origin: act, target: 'active-plan'});
+  assert.equal(own.allowed, true);
+  assert.equal(own.mode, 'own-change');
+  const other = decideIntakeCaller({origin: act, target: 'other-plan'});
+  assert.equal(other.allowed, false);
+  assert.equal(other.code, 'active-change');
+  const nameless = decideIntakeCaller({origin: act, target: null});
+  assert.equal(nameless.allowed, false);
+  assert.equal(nameless.code, 'active-change');
+
+  // Ambiguous origins: worktrees root, invalid name, detached HEAD in worktree, linked non-change worktree
+  const wtRoot = classifyCallerOrigin({cwd: '/repo/.govkit/worktrees', top: primary, primary, branch: 'main', worktrees: baseWts});
+  assert.equal(wtRoot.kind, 'ambiguous');
+  assert.equal(decideIntakeCaller({origin: wtRoot, target: 'new-plan'}).allowed, false);
+
+  const badName = classifyCallerOrigin({cwd: '/repo/.govkit/worktrees/NOT_VALID', top: primary, primary, branch: 'main', worktrees: baseWts});
+  assert.equal(badName.kind, 'ambiguous');
+  assert.equal(decideIntakeCaller({origin: badName, target: 'new-plan'}).allowed, false);
+
+  const detached = classifyCallerOrigin({cwd: '/repo/.govkit/worktrees/active-plan', top: '/repo/.govkit/worktrees/active-plan', primary, branch: null, worktrees: [...baseWts, {path: '/repo/.govkit/worktrees/active-plan', branch: null}]});
+  assert.equal(detached.kind, 'ambiguous');
+  assert.equal(decideIntakeCaller({origin: detached, target: 'active-plan'}).allowed, false);
+
+  const linked = classifyCallerOrigin({cwd: '/other-wt', top: '/other-wt', primary, branch: 'feature', worktrees: [...baseWts, {path: '/other-wt', branch: 'feature'}]});
+  assert.equal(linked.kind, 'ambiguous');
+  assert.equal(decideIntakeCaller({origin: linked, target: 'new-plan'}).allowed, false);
+});
+
+test('intake caller origin: git fixture and CLI routing enforce receipt, retired, reused and active boundaries', () => scratch(repo => {
+  const cli = join(import.meta.dirname, '../../govkit/bin/govkit.mjs');
+  const run = (cwd, ...args) => spawnSync(process.execPath, [cli, ...args], {cwd, encoding: 'utf8'});
+
+  // Record an accepted completion receipt for old-plan on main
+  sh(repo, 'commit', '-q', '--allow-empty', '-m', 'completion: accepted (plan old-plan)\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan old-plan\nGovkit-To: integrated\n');
+  assert.equal(hasAcceptedCompletion(repo, 'old-plan'), true);
+  assert.equal(hasAcceptedCompletion(repo, 'never-done'), false);
+
+  // Retired child with receipt: inspectCallerOrigin sees retired-child, CLI allows `name` (host cannot name, exits 0)
+  const retiredDir = join(repo, '.govkit', 'worktrees', 'old-plan');
+  mkdirSync(retiredDir, {recursive: true});
+  const origRet = inspectCallerOrigin(retiredDir, repo);
+  assert.equal(origRet.kind, 'retired-child');
+  assert.equal(origRet.name, 'old-plan');
+  const okName = run(retiredDir, 'name', 'next-topic');
+  assert.equal(okName.status, 0, okName.stderr);
+
+  // Retired child without receipt: CLI refuses
+  const unverifiedDir = join(repo, '.govkit', 'worktrees', 'never-done');
+  mkdirSync(unverifiedDir, {recursive: true});
+  const badUnverified = run(unverifiedDir, 'name', 'next-topic');
+  assert.notEqual(badUnverified.status, 0);
+  assert.match(badUnverified.stderr, /retired-unverified|no accepted completion/);
+
+  // Same-name reused: branch change/old-plan exists again -> CLI refuses from retiredDir
+  sh(repo, 'branch', 'change/old-plan');
+  const badReused = run(retiredDir, 'name', 'next-topic');
+  assert.notEqual(badReused.status, 0);
+  assert.match(badReused.stderr, /retired-reused|active again/);
+  sh(repo, 'branch', '-D', 'change/old-plan');
+
+  // Active worktree: unrelated intake refused, own-change access not blocked by caller guard
+  const activeDir = join(repo, '.govkit', 'worktrees', 'active-plan');
+  sh(repo, 'worktree', 'add', '-q', '-b', 'change/active-plan', activeDir);
+  try {
+    const origAct = inspectCallerOrigin(activeDir, activeDir);
+    assert.equal(origAct.kind, 'active');
+    assert.equal(origAct.name, 'active-plan');
+    const badActName = run(activeDir, 'name', 'other');
+    assert.notEqual(badActName.status, 0);
+    assert.match(badActName.stderr, /active-change|active change/);
+    const badActStart = run(activeDir, 'start', 'planning', 'other-plan');
+    assert.notEqual(badActStart.status, 0);
+    assert.match(badActStart.stderr, /active-change|active change/);
+    // Read-only next still works from active worktree
+    const okNext = run(activeDir, 'next');
+    assert.equal(okNext.status, 0, okNext.stderr);
+  } finally {
+    sh(repo, 'worktree', 'remove', '--force', activeDir);
+  }
 }));

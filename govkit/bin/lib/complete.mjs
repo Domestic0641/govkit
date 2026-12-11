@@ -299,7 +299,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   const policy = policyOf(repo, defRef);
   upToDate(repo, def, policy);
   // The items as they are on the records branch, unless the merge is already on the default branch (then a later call finishes).
-  const merged = !!trailersWhere(repo, defRef, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
+  const merged = hasAcceptedCompletion(repo, t, defRef);
   const got = planItems(repo, plan.items, defRef);
   if (!merged) {
     const reviewed = reviewedPlan(repo, t), moved = reviewed ? itemsMoved(repo, reviewed, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
@@ -380,8 +380,17 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
 }
 
 // ---- the route accepted, when the merge is already on the default branch
+// Read-only receipt predicate: the accepted completion commit on the default branch for a plan (by name or target), or null.
+export function acceptedCompletionOf(repo, nameOrTarget, ref = null) {
+  const name = typeof nameOrTarget === 'string' ? nameOrTarget : nameOrTarget?.name;
+  if (!name || !NAME.test(name)) return null;
+  const label = `plan ${name}`;
+  const at = ref ?? (() => { const local = `refs/heads/${defaultName(repo)}`; return sha(repo, local) ? local : defaultOrHead(repo); })();
+  return trailersWhere(repo, at, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === label);
+}
+export const hasAcceptedCompletion = (repo, nameOrTarget, ref = null) => !!acceptedCompletionOf(repo, nameOrTarget, ref);
 export function finishedCompletion(ctx, t) {
-  const local = `refs/heads/${defaultName(ctx.repo)}`, c = trailersWhere(ctx.repo, sha(ctx.repo, local) ? local : defaultOrHead(ctx.repo), '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
+  const c = acceptedCompletionOf(ctx.repo, t);
   return c ? finish(ctx, t, {merge: c.commit, already: true}) : null;
 }
 

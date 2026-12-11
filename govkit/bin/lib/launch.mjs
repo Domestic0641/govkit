@@ -4,7 +4,7 @@
 import {resolve} from 'node:path';
 import {homedir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {readFileSync, openSync, closeSync, existsSync, statSync} from 'node:fs';
+import {readFileSync, openSync, closeSync, existsSync, statSync, realpathSync} from 'node:fs';
 import {join, delimiter} from 'node:path';
 import {resolveModels} from './models.mjs';
 import {readsChanged} from './git-store.mjs';
@@ -132,16 +132,40 @@ export function ensureWorkspace(l, {repo, path, title}) {
   }
 }
 
+const PRIMARY_WORKSPACE = 'govkit · primary';
+const canonicalFolder = path => {
+  try { return realpathSync(path); } catch { return resolve(path); }
+};
+const sameFolder = (reported, expected) => typeof reported === 'string' && reported.startsWith('/') && canonicalFolder(reported) === canonicalFolder(expected);
+
+function primaryWorkspace(l, cwd) {
+  const find = (id = null) => {
+    const r = runJson(l, ['workspace', 'ls', '--json']);
+    if (!r.ok || !Array.isArray(r.json)) return null;
+    for (const w of r.json) {
+      const ref = idOf(w, ['workspaceId', 'id']);
+      if (ref && (id ? ref === id : w.name === PRIMARY_WORKSPACE) && sameFolder(w.cwd, cwd)) return ref;
+    }
+    return null;
+  };
+  const found = find();
+  if (found) return found;
+  const made = ensureWorkspace(l, {repo: cwd, path: cwd, title: PRIMARY_WORKSPACE});
+  const verified = made.id && find(made.id);
+  if (!verified) throw new Error(`no verified primary workspace for ${cwd}${made.why ? ` (${made.why})` : ''}`);
+  return verified;
+}
+
 // Names a running session `name`, once: {ok, why}. Never throws. A session already so named is left alone.
 export const WORKER_ROLES = ['research', 'plan review', 'execution', 'delivery review'];
-export function renameSession(l, ref, name) {
+export function renameSession(l, ref, name, {retiredChange = null} = {}) {
   if (!l || l.kind !== 'paseo' || !ref) return {ok: false, why: l ? 'only Paseo names sessions' : 'no launcher'};
   const now = runJson(l, ['inspect', String(ref), '--json']).json ?? {};
   const has = [now.Name, now.Title, now.name, now.title].filter(x => typeof x === 'string');
-  // A session the kit started for a role keeps that role's name: only the planning session is renamed.
-  if (has.includes(name) || has.some(x => WORKER_ROLES.some(r => x.startsWith(`${r} · `)))) return {ok: true, same: true};
-  // A main session's name never replaces a planner's or a finished change's title: those stay as the kit named them.
-  if (name.startsWith('main · ') && has.some(x => /^(planning|done) · /.test(x))) return {ok: true, same: true, kept: true};
+  // Role titles are protected, including research titles with question numbers.
+  const worker = x => WORKER_ROLES.some(r => x.startsWith(`${r} · `)) || /^research [\d,]+ · /.test(x);
+  if (has.includes(name) || has.some(worker)) return {ok: true, same: true};
+  if (name.startsWith('main · ') && has.some(x => x.startsWith('planning · ') || (x.startsWith('done · ') && (!retiredChange || x !== `done · ${retiredChange}`)))) return {ok: true, same: true, kept: true};
   const r = run(l, ['agent', 'update', String(ref), '--name', name]);
   return r.ok ? {ok: true} : {ok: false, why: r.why};
 }
@@ -158,22 +182,35 @@ export function hasModel(l, {provider, model}) {
 // local service, as a child of that session and not detached, because a detached worker gives no notice; the answer says `notice: true`. When the
 // service refuses or cannot be reached, the plain start is used and the answer says `notice: false` and why. Without `notify` nothing changes:
 // a worker started from inside a session (`child`) is detached as before.
-export function startWorker(l, {workspace, cwd, title, provider, model, thinking, labels = {}, prompt, logFile, child = false, notify = null, env = process.env}) {
+export function startWorker(l, {workspace, cwd, primaryResearch = false, title, provider, model, thinking, labels = {}, prompt, logFile, child = false, notify = null, env = process.env}) {
   if (l.kind === 'paseo') {
     // A run that timed out, or exited 0 without a readable id, may have started the agent: the error says so.
     const uncertain = why => Object.assign(new Error(why), {uncertain: true});
-    // The session must be in the folder asked for. If Paseo says otherwise, stop it: it would work on the wrong files.
+    if (primaryResearch) workspace = primaryWorkspace(l, cwd);
+    // Only Phase 1 needs positive evidence: its worker can never inherit the caller's workspace.
     const checkWhere = (ref, where) => {
-      if (where && resolve(where) !== resolve(cwd)) {
-        runJson(l, ['archive', ref, '--force', '--json']);
-        throw new Error(`paseo started the session in ${where}, not in ${cwd}; it was stopped and archived`);
+      let actual = where;
+      if (primaryResearch && !actual) {
+        const inspected = runJson(l, ['inspect', ref, '--json']);
+        actual = inspected.json?.cwd ?? inspected.json?.Cwd;
+        if (!actual) {
+          const id = idOf(inspected.json, ['workspaceId', 'WorkspaceId']);
+          if (id === workspace) return;
+          if (!id) throw uncertain(`placement of session ${ref} could not be verified in ${cwd}`);
+        }
+      }
+      if (primaryResearch ? !sameFolder(actual, cwd) : actual && resolve(actual) !== resolve(cwd)) {
+        const archived = runJson(l, ['archive', ref, '--force', '--json']);
+        const why = actual ? `paseo started the session in ${actual}, not in ${cwd}` : `paseo started session ${ref} in another workspace, not in ${cwd}`;
+        if (primaryResearch && !archived.ok) throw uncertain(`${why}; it could not be confirmed archived`);
+        throw new Error(`${why}; it was stopped and archived`);
       }
     };
     let noticeWhy = null;
     if (notify) {
-      const made = createWithNotice({env, caller: notify, workspace, title, provider, model, thinking, labels, prompt});
+      const made = createWithNotice(l, {env, caller: notify, workspace, title, provider, model, thinking, labels, prompt});
       if (made.uncertain) throw uncertain(made.why);
-      if (made.ref) { checkWhere(made.ref, made.cwd); return {ref: made.ref, kind: 'paseo', notice: true}; }
+      if (made.ref) { checkWhere(made.ref, made.cwd); return {ref: made.ref, kind: 'paseo', notice: true, ...(primaryResearch ? {workspace} : {})}; }
       noticeWhy = made.why;
     }
     const args = ['run', '--no-wait', '--json'];
@@ -190,7 +227,7 @@ export function startWorker(l, {workspace, cwd, title, provider, model, thinking
     checkWhere(ref, r.json?.cwd ?? r.json?.Cwd);
     // Started from inside a session it is that session's subagent, hidden in the GUI: detach it so it stands on its own.
     const det = child || notify ? run(l, ['agent', 'detach', ref]) : {ok: true};
-    return {ref, kind: 'paseo', ...(notify ? {notice: false, noticeWhy} : {}), ...(det.ok ? {} : {detachFailed: det.why})};
+    return {ref, kind: 'paseo', ...(primaryResearch ? {workspace} : {}), ...(notify ? {notice: false, noticeWhy} : {}), ...(det.ok ? {} : {detachFailed: det.why})};
   }
   // Command line: a session of its own, so it outlives this process; its output goes to the log for lastWords.
   const fd = openSync(logFile, 'a');
@@ -487,11 +524,11 @@ export function createAgentRequest({workspace, title, provider, model, thinking,
 }
 // {ref, cwd} when the session was made with the notice; {why} when nothing was made (the caller falls back to the plain start); {uncertain: true, why}
 // when a session may have been made, so nothing is started twice.
-function createWithNotice({env, caller, workspace, title, provider, model, thinking, labels, prompt}) {
+function createWithNotice(l, {env, caller, workspace, title, provider, model, thinking, labels, prompt}) {
   const at = serviceAddress(env);
   if (!at.ok) return {why: at.why};
   const body = JSON.stringify(createAgentRequest({workspace, title, provider, model, thinking, labels, prompt}));
-  const r = spawnSync(process.execPath, ['-e', CALL, `${at.url}?callerAgentId=${encodeURIComponent(caller)}`, body], {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe']});
+  const r = (l.callService ?? spawnSync)(process.execPath, ['-e', CALL, `${at.url}?callerAgentId=${encodeURIComponent(caller)}`, body], {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe']});
   readsChanged();
   if (r.error) return r.error.code === 'ETIMEDOUT' ? {uncertain: true, why: 'the service did not answer in time'} : {why: `the service call could not be made (${firstLine(r.error.message)})`};
   let got; try { got = JSON.parse(r.stdout); } catch { return {why: `the service call gave no answer (${firstLine(r.stderr) || 'exit ' + r.status})`}; }

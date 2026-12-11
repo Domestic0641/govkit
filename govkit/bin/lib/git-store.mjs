@@ -3,7 +3,7 @@
 // execFileSync with an argument array, never a shell string, and GIT_TERMINAL_PROMPT=0. Node built-ins only.
 import {execFileSync, spawnSync} from 'node:child_process';
 import {readdirSync, statSync, readFileSync, mkdtempSync, rmSync, realpathSync} from 'node:fs';
-import {join, dirname, basename, isAbsolute, resolve} from 'node:path';
+import {join, dirname, basename, isAbsolute, resolve, relative, sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {locateBlock} from './install.mjs';
 
@@ -455,4 +455,74 @@ export function publishBranch({repo, branch, remote, tries = 3, beforePush}) {
     }
     throw new GitError(`could not publish "${branch}" in ${tries} attempts; the local commits stay on the local branch`);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+}
+
+// ---- caller origin classification (distinguishing primary checkout, active worktree, retired child and ambiguous origins)
+const PLAN_NAME = /^[a-z0-9][a-z0-9-]*$/;
+const normPath = p => p ? resolve(p) : '';
+const realOrResolve = p => { if (!p) return ''; try { return realpathSync(p); } catch { return resolve(p); } };
+const isUnder = (path, dir) => !!path && !!dir && (path === dir || path.startsWith(dir.endsWith(sep) ? dir : dir + sep));
+
+// Pure classification of a caller's actual origin from its cwd, Git top, primary checkout, branch and registered worktrees.
+export function classifyCallerOrigin({cwd, top, primary, branch = null, worktrees = [], worktreeRel = '.govkit/worktrees'}) {
+  const c = normPath(cwd), t = normPath(top), p = normPath(primary || top);
+  if (!c || !t || !p) return {kind: 'ambiguous', reason: 'missing-path', cwd: c, top: t, primary: p};
+  const wtBase = resolve(p, worktreeRel);
+  const wts = (worktrees ?? []).map(w => ({path: normPath(w.path), branch: w.branch ?? null}));
+
+  if (isUnder(c, wtBase)) {
+    const rel = relative(wtBase, c);
+    if (!rel) return {kind: 'ambiguous', reason: 'worktrees-root', cwd: c, top: t, primary: p};
+    const child = rel.split(sep)[0];
+    if (!PLAN_NAME.test(child)) return {kind: 'ambiguous', reason: 'invalid-worktree-name', name: child, cwd: c, top: t, primary: p};
+    const childDir = resolve(wtBase, child);
+    const activeWt = wts.find(w => w.path === childDir);
+    if (activeWt) {
+      const b = branch ?? activeWt.branch;
+      if (b === `change/${child}`) return {kind: 'active', name: child, branch: b, cwd: c, top: t, primary: p};
+      return {kind: 'ambiguous', reason: 'unexpected-branch', name: child, branch: b ?? null, cwd: c, top: t, primary: p};
+    }
+    if (t === p) return {kind: 'retired-child', name: child, cwd: c, top: t, primary: p};
+    return {kind: 'ambiguous', reason: 'unregistered-worktree', name: child, cwd: c, top: t, primary: p};
+  }
+
+  if (t === p) {
+    if (typeof branch === 'string' && branch.startsWith('change/')) {
+      const name = branch.slice(7);
+      if (PLAN_NAME.test(name)) return {kind: 'active', name, branch, cwd: c, top: t, primary: p};
+      return {kind: 'ambiguous', reason: 'invalid-change-branch', branch, cwd: c, top: t, primary: p};
+    }
+    return {kind: 'primary', branch: branch ?? null, cwd: c, top: t, primary: p};
+  }
+
+  if (typeof branch === 'string' && branch.startsWith('change/')) {
+    const name = branch.slice(7);
+    if (PLAN_NAME.test(name)) return {kind: 'active', name, branch, cwd: c, top: t, primary: p};
+  }
+  return {kind: 'ambiguous', reason: 'linked-worktree', branch: branch ?? null, cwd: c, top: t, primary: p};
+}
+
+// Pure intake eligibility decision from a classified caller origin, optional target plan name, and receipt/branch facts.
+export function decideIntakeCaller({origin, target = null, hasBranch = false, hasReceipt = false}) {
+  if (!origin) return {allowed: false, code: 'ambiguous-origin', reason: 'caller origin is unknown', origin: null};
+  if (origin.kind === 'primary') return {allowed: true, mode: 'primary', origin};
+  if (origin.kind === 'retired-child') {
+    if (hasBranch) return {allowed: false, code: 'retired-reused', reason: `this folder belonged to retired change ${origin.name}, whose branch change/${origin.name} is active again`, origin};
+    if (!hasReceipt) return {allowed: false, code: 'retired-unverified', reason: `this folder belonged to ${origin.name}, which has no accepted completion on the default branch`, origin};
+    return {allowed: true, mode: 'retired', retiredChange: origin.name, origin};
+  }
+  if (origin.kind === 'active') {
+    if (target !== null && target === origin.name) return {allowed: true, mode: 'own-change', change: origin.name, origin};
+    return {allowed: false, code: 'active-change', reason: `this session is in active change ${origin.name} and cannot take unrelated intake`, origin};
+  }
+  return {allowed: false, code: 'ambiguous-origin', reason: `caller origin is ambiguous (${origin.reason ?? 'unknown'})`, origin};
+}
+
+// Inspects the actual caller origin on disk and in Git, distinguishing a retired child from a primary checkout.
+export function inspectCallerOrigin(cwd, top) {
+  const realCwd = realOrResolve(cwd), realTop = realOrResolve(top);
+  const wts = worktreesOf(realTop).map(w => ({path: realOrResolve(w.path), branch: w.branch}));
+  const primary = wts[0]?.path ?? realTop;
+  const branch = branchNow(realTop);
+  return classifyCallerOrigin({cwd: realCwd, top: realTop, primary, branch, worktrees: wts});
 }

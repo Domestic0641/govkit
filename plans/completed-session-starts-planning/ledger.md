@@ -156,3 +156,79 @@ first approval, on the plan as reviewed
 - a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
 - a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: df80abc7c
+summary: task 1: guarded intake by caller origin across primary, retired, reused, active and ambiguous origins
+task: 1
+outcome: done
+worker: tasks-20261211044658 · gemini-4-neon
+
+## Done
+- `tests/govkit/git-store.test.mjs`: added in-memory tests for `classifyCallerOrigin` and `decideIntakeCaller` covering current primary, retired with receipt, retired without receipt, same-name reused, active (own-change vs unrelated/nameless), and ambiguous origins, plus a bounded Git/CLI fixture test verifying `inspectCallerOrigin`, `hasAcceptedCompletion` and CLI routing.
+- `govkit/bin/lib/complete.mjs`: exposed read-only `acceptedCompletionOf` and `hasAcceptedCompletion` and shared them in `acceptedRun` and `finishedCompletion`.
+- `govkit/bin/lib/git-store.mjs`: added `classifyCallerOrigin`, `decideIntakeCaller`, and `inspectCallerOrigin` to distinguish actual caller origin from a primary Git top discovered from a retired child.
+- `govkit/bin/govkit.mjs`: applied `checkIntakeCaller` ahead of mutating pre-dispatch (`refuseWhilePlanner`, `doCheck`) and named intake (`writes` and `name`), retaining actual `cwd`, `intake` on `ctx`, and own-change access.
+- `govkit/bin/lib/action.mjs`: added `checkIntakeCaller` and wired it into `nameCommand`, `startRun`, and `plannerTitle` so validated intake context is carried into naming and planning without granting authority from target alone.
+
+## Proof observed
+`node --test --test-name-pattern='intake caller origin' tests/govkit/git-store.test.mjs`: 2 tests, 2 pass, 0 fail (1070.5 ms); active and conflicting callers rejected: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: df80abc7c
+summary: Phase 1 research uses verified primary placement; validated finished sessions can take a new topic title.
+task: 2
+outcome: done
+worker: tasks-20261211045314 · openai-codex/gpt-6.2-sol
+
+## Done
+In `govkit/bin/lib/launch.mjs` and `govkit/bin/lib/hand.mjs`, Phase 1 research binds both Paseo launch paths to a workspace verified against the primary checkout, independent of the new change name. When launch omits cwd, inspection supplies placement evidence; inconclusive starts remain uncertain without falling back. The CLI path uses explicit cwd. Notification recipient and result ownership are unchanged.
+
+In `govkit/bin/lib/action.mjs` and `govkit/bin/lib/launch.mjs`, a validated retired caller can replace only its own matching done title when it names a new topic or starts new intake. Active planner and worker titles remain protected, including numbered research titles.
+
+## Proof observed
+`node --test --test-name-pattern='Phase 1 research placement' tests/govkit/launch.test.mjs` first failed on all three new tests before implementation, then passed all three. The cases cover both transports, missing and wrong placement, fail-closed behavior, and scoped title changes. Final result: passed
+
+## Differs from the task
+No. The task proof ran test-first without a commit, as the packet required. No other test file was run.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] Align existing Phase 1 research fixtures with explicit primary placement before delivery: the packet test still asserts no workspace flag, and other fake-host research cases may need verified workspace and cwd data. These files are outside this task’s write scope. · evidence: `tests/govkit/hand-packets.test.mjs` expects no `--workspace` at line 45; also inspect Phase 1 research cases in `hand-return.test.mjs`, `hand-end.test.mjs`, `hand-rereview.test.mjs`, and `usage.test.mjs` · touches: tasks

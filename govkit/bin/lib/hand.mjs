@@ -439,7 +439,8 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
   const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
   const body = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n')).replace(/\n*$/, '\n\n'), packet = body + result;
-  const wsTitle = t.name, open = stageOf(repo, t) === 'open';
+  const stage = stageOf(repo, t), open = stage === 'open', primaryResearch = unit === 'research' && stage === 'intent';
+  const wsTitle = primaryResearch ? 'primary checkout' : t.name;
   const title = `${unit === 'tasks' ? `execution · tasks ${got.numbers.join(',')}` : unit === 'research' && got.numbers?.length ? `research ${got.numbers.join(',')}` : unit.replace('-', ' ')} · ${t.name}`;
   writeFileSync(packetPath, packet);
   const parts = splitPacket(body, result), partPaths = parts.length > 1 ? parts.map((_, k) => join(folder, `packet.${k + 1}.md`)) : [];
@@ -449,12 +450,12 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const me = ownSession(l, env), tell = !wait && me && operationsOf(l).startNotify === true ? me.id : null;
   let ws = {id: null}, ref, started0;
   try {
-    // Before `open` the change has no workspace: the session starts in the planning session's own. After it, in the change's one.
     if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
-    started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
+    started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
       prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile, env});
     ref = started0.ref;
+    if (primaryResearch) ws.id = started0.workspace ?? null;
   } catch (e) {
     if (e?.uncertain) {
       writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
@@ -490,7 +491,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     else if (!c.cannot) closedNow.push(`the session of the failed hand-over ${p.id} (${p.ref}) was not closed: ${c.why}`);
   }
   const noticeSet = record.notice === true, timerSet = timer?.ok === true;
-  const common = [...(auto ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
+  const common = [...(auto ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !primaryResearch && !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
     ...(started0.detachFailed ? [`not detached: the session is a subagent of this one (${started0.detachFailed})`] : []),
     `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`, `packet: ${shownPath(ctx, packetPath)}`, ...closedNow];
   if (!wait && (noticeSet || timerSet)) {

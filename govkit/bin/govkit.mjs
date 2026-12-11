@@ -35,7 +35,7 @@ import {level, hold} from './lib/level.mjs';
 import {deliverCheckCommand} from './lib/deliver.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 import {git} from './lib/git-store.mjs';
-import {Refusal, next, start, route, open, draftPlan, nameCommand} from './lib/action.mjs';
+import {Refusal, next, start, route, open, draftPlan, nameCommand, checkIntakeCaller} from './lib/action.mjs';
 import {draft, items, itemShow, itemDrop} from './lib/items.mjs';
 import {recordNew, recordShow, recordSubmit} from './lib/record-cmd.mjs';
 import {hand, handWait, handStop, handAgain, handCheck, status, refuseWhilePlanner} from './lib/hand.mjs';
@@ -121,12 +121,14 @@ try {
   if (!top && !reads) throw new Refusal('not-a-checkout (stop): this folder is not inside a git checkout. Nothing was written or committed.');
   // A call that names a plan runs in that plan's checkout, whichever one it was typed in (the worktree once the change is open).
   const named = {next: pos[0], start: pos[1], route: pos[1], draft: pos[0], open: pos[0], hand: handForm ? undefined : pos[0], finding: pos[1], record: pos[1], level: pos[0], hold: pos[0], 'deliver-check': pos[0], measure: pos[0]}[verb];
-  const ctx = {repo: top && named ? planCheckout(top, named) : top ?? null, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env), say: line => writeSync(1, `${line}\n`)};
+  // A change its planner holds is written for by the planner alone: the session that handed it on is refused first, by every command that writes for a named change.
+  const writes = {route: pos[1], record: ['new', 'submit'].includes(pos[0]) ? pos[1] : undefined, open: pos[0], draft: pos[0], level: pos[0], hold: pos[0], models: pos[0] === 'set' ? pos[1] : undefined, finding: pos[0] === 'settle' ? pos[1] : undefined, hand: handForm ? undefined : pos[0], start: pos[1]}[verb];
+  // Guard intake and mutating named commands by the caller's actual origin ahead of pre-dispatch and target redirection, retaining actual cwd and own-change access.
+  const intake = top && (writes !== undefined || verb === 'name') ? checkIntakeCaller({cwd, repo: top}, verb === 'name' ? null : writes, {top}) : null;
+  const ctx = {repo: top && named ? planCheckout(top, named) : top ?? null, cwd, intake, env: process.env, kitRoot, launcher: launcherFor(process.env), say: line => writeSync(1, `${line}\n`)};
   // The check of a change's workers (hand-over.md, "The check"): every verb that takes a change's name, and status. `start` prints it after the card's first line, once
   // the action is started; the others print it before they run, so that a result it files is there for them.
   const doCheck = () => ctx.repo && (verb === 'status' || named !== undefined) ? handCheck(ctx, {name: verb === 'status' ? undefined : named, verb, timed: flags.timed === true}).output : '';
-  // A change its planner holds is written for by the planner alone: the session that handed it on is refused first, by every command that writes for a named change.
-  const writes = {route: pos[1], record: ['new', 'submit'].includes(pos[0]) ? pos[1] : undefined, open: pos[0], draft: pos[0], level: pos[0], hold: pos[0], models: pos[0] === 'set' ? pos[1] : undefined, finding: pos[0] === 'settle' ? pos[1] : undefined, hand: handForm ? undefined : pos[0], start: pos[1]}[verb];
   if (writes !== undefined) refuseWhilePlanner(ctx, writes);
   if (verb !== 'start') { const c = doCheck(); if (c) writeSync(1, c); }
   let r;

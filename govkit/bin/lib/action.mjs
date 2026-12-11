@@ -8,7 +8,7 @@ import {renderCard, templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
-import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
+import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {intakeText, standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary} from './plan.mjs';
@@ -19,7 +19,7 @@ import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHold
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner} from './hand.mjs';
-import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace} from './complete.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, hasAcceptedCompletion} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
@@ -353,36 +353,57 @@ export function workspaceLine(ctx, {path, title}) {
   } catch (e) { return `workspace: not made (${firstLine(e)})`; }
 }
 
+// Validates caller origin for intake / mutating named work, carrying the validated decision without granting authority from target alone.
+export function checkIntakeCaller(ctx, target = null, {top = null, tail = NOTHING_WRITTEN} = {}) {
+  if (ctx?.intake) {
+    if (!ctx.intake.allowed) throw refuse(ctx.intake.code ?? 'caller-refused', 'stop', `${ctx.intake.reason}.`, tail);
+    return ctx.intake;
+  }
+  const repoTop = top ?? ctx?.repo;
+  if (!repoTop || !ctx?.cwd) return null;
+  const origin = inspectCallerOrigin(ctx.cwd, repoTop);
+  const branchExists = origin.kind === 'retired-child' ? hasBranch(repoTop, origin.name) : false;
+  const receiptExists = origin.kind === 'retired-child' ? hasAcceptedCompletion(repoTop, origin.name) : false;
+  const decision = decideIntakeCaller({origin, target, hasBranch: branchExists, hasReceipt: receiptExists});
+  if (!decision.allowed) throw refuse(decision.code, 'stop', `${decision.reason}.`, tail);
+  return decision;
+}
+
 // The name of the session a planning route is called from: `planning · <change>` in the change's folder, `main · <change>` anywhere else
-// (the main checkout, or a session outside the change's folder).
+// (the main checkout, a retired change folder, or a session outside the change's folder).
 export function plannerTitle(ctx, t) {
+  if (ctx.intake?.mode === 'retired') return `main · ${t.name}`;
   const wt = ctx.repo ? worktreeOf(ctx.repo, CHANGE_PREFIX + t.name) : null;
   const inFolder = !!wt && !!ctx.cwd && (ctx.cwd === wt || ctx.cwd.startsWith(wt + '/'));
   return `${inFolder ? 'planning' : 'main'} · ${t.name}`;
 }
 
 // Names the calling session `name` when it runs under Paseo: one line says what happened, or null when it is no session or is already so named.
-export function nameLine(ctx, name) {
+export function nameLine(ctx, name, {retiredChange = null} = {}) {
   const id = ownSession(ctx.launcher, ctx.env)?.id;
   if (!id) return null;
   try {
-    const r = renameSession(ctx.launcher, id, name);
+    const r = renameSession(ctx.launcher, id, name, {retiredChange});
     if (r.ok && r.kept) return 'session: not renamed (it keeps its own name)';
     return r.ok ? (r.same ? null : `session: renamed to ${name}`) : `session: not renamed (${r.why ?? 'failed'})`;
   } catch (e) { return `session: not renamed (${firstLine(e)})`; }
 }
 
 // The calling session, named for a planning route (plannerTitle).
-export function renameLine(ctx, t) { return nameLine(ctx, plannerTitle(ctx, t)); }
+const retiredForTopic = (intake, topic) => intake?.allowed && intake.mode === 'retired' && intake.retiredChange !== topic ? intake.retiredChange : null;
+export function renameLine(ctx, t, {phaseOne = false} = {}) {
+  return nameLine(ctx, plannerTitle(ctx, t), {retiredChange: phaseOne ? retiredForTopic(ctx.intake, t.name) : null});
+}
 
 // `govkit name <keyword>`: names the calling session `main · <keyword>`. A host that cannot name sessions says so and names nothing.
 export function nameCommand(ctx, {keyword}) {
   const words = String(keyword ?? '').trim();
   if (!words) throw refuse('no-name', 'retry-safe', 'name takes a keyword: govkit name <keyword>.', NOTHING_WRITTEN);
+  const intake = checkIntakeCaller(ctx, null);
   const title = `main · ${words}`, ops = operationsOf(ctx.launcher);
   if (ops.name !== true || ops.ownSession !== true) return {output: `session: not named: this host cannot name sessions, so ${title} was not set.\n`};
   if (!ownSession(ctx.launcher, ctx.env)) return {output: `session: not named: this command is not run inside a session, so ${title} was not set.\n`};
-  return {output: `${nameLine(ctx, title) ?? `session: already named ${title}`}\n`};
+  return {output: `${nameLine(ctx, title, {retiredChange: retiredForTopic(intake, words)}) ?? `session: already named ${title}`}\n`};
 }
 
 export function cheaperPlannerPrompt(called, call, name) {
@@ -473,6 +494,7 @@ export const start = (...a) => inCommand(() => startRun(...a));
 function startRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action} = opts, doc = load(kitRoot);
   const t = targetOf(opts.name), stage = stageOf(repo, t);
+  checkIntakeCaller(ctx, t.name);
   checkAction(doc, action, t, stage, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
   const config = configOf(repo, NOTHING_WRITTEN);
@@ -644,7 +666,7 @@ function startRun(ctx, opts) {
     const shown = (before?.sections || given.length) && !opts.full && !opts.fresh ? changedInputs(parts, known, sha1, {action, name: t.name}) : inputs;
     full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + drafted + hint;
   }
-  const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t) : null;
+  const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t, {phaseOne: action === 'planning' && stage === 'intent'}) : null;
   if (named) full = `${named}\n\n${full}`;   // first, so the last lines stay the next command
   // A long output names the next command in its first lines too: the drafts' submit, then the route its last lines give.
   const route1 = /govkit route [^\n]*?(?= *\n|$)/m.exec(hint)?.[0], nextLine = full.split('\n').length > LONG_START ? `Next command: govkit record submit ${t.name} (after you answer the drafts)${route1 ? `; then ${route1}` : ''}\n` : '';
