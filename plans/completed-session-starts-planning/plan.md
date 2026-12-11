@@ -93,6 +93,7 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 - Same-session continuation and alternate handoffs · prevents idle-looking but still owning sessions from taking unrelated work · shared in-process decision inputs and existing Git fixture only for committed receipts · continuation task.
 - Existing Phase 1 fake-host research fixtures · prevents testing obsolete workspace inheritance and preserves return evidence · adjust existing cases, no duplicate fixture · research fixture task.
 - Completion reminder distinguishes eligible intake from general command location · existing reminder case · completion hint task.
+- Fresh-planner caller origin, recorded withdrawal and stale-item fixture · guards session ownership without stranding finished sessions · extend existing narrow fixture cases, committing new regressions before the corresponding code · delivery correction tasks.
 - No new large tests; the project's growing-level file limit applies. Use named runs and clean up every fixture on failure as well as success.
 
 ### Documentation
@@ -184,3 +185,39 @@ Actions: none
 Proof: `node --test tests/govkit/command-reminders.test.mjs` passes and verifies the reminder tells an accepted planner how to take another request.
 Where: a worker
 Profile: strong-architect: concise user-facing wording and policy distinction.
+
+### 8. Prove the delivery corrections before changing behavior
+Realizes: One session owns a piece of work at a time
+Read: `tests/govkit/open.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-end.test.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
+Actions: none
+- 8.1 `tests/govkit/open.test.mjs`: use distinct session identities in the stale-item fixture; preserve the original stale-item assertion.
+- 8.2 `tests/govkit/hand-end.test.mjs`: use an actually launched planner identity to refuse unrelated intake from primary while allowing own-change calls; test a legitimate recorded withdrawal with retained folder and reject a stale terminal record for a reused place.
+- 8.3 (no file): record the expected pre-fix failures and commit these tests alone on the change branch before implementation starts; do not rewrite earlier commits, as the owner approved. Disclose the earlier test ordering gap in delivery.
+Proof: `node --test --test-name-pattern='delivery ownership correction' tests/govkit/hand-end.test.mjs` exposes only the two reported gaps before the fix; task 9 proves the same tests pass afterward.
+Where: a worker
+
+### 9. Repair launched ownership and recorded withdrawal
+Realizes: One session owns a piece of work at a time
+Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/git-store.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/open.test.mjs`
+Actions: none
+- 9.1 `govkit/bin/lib/hand.mjs`: honor current launched planner ownership from its validated session identity and existing launch records, not cwd alone; transfer and release only on matching evidence.
+- 9.2 `govkit/bin/lib/action.mjs`: allow the verified withdrawn planner to take intake from its retained folder after matching terminal withdrawal; keep current ownership ahead of old receipts.
+- 9.3 `govkit/bin/lib/git-store.mjs`: distinguish current canonical places and stale receipts from verified terminal withdrawal.
+- 9.4 `govkit/bin/govkit.mjs`: enforce on the same explicit and implicit dispatch boundaries as existing intake guards.
+Proof: `node --test --test-name-pattern='delivery ownership correction' tests/govkit/hand-end.test.mjs` passes the previously failing regressions. Run the corrected stale-item case by name once as well.
+Where: a worker
+
+### Supplemental kit-text placement evidence
+The following reconciles what was delivered with the approved guidance task; it records placement, not a change to approved behavior. Generated `AGENTS.md` mirrors the rule and is not a second source.
+
+| File | Removed or changed sentence | Delivered replacement and placement reason |
+|---|---|---|
+| always.md | Summary … a main session owns a request and one planner owns a change, and only work done in place stays with the main session … | Summary … one session owns intake and one owns the change …; overview of the ownership rule, not a separate instruction. |
+| always.md | A session in the project's main workspace is a main session. | A main session or a planner whose change was accepted can take a new request. Eligibility is an ongoing cross-action rule. |
+| always.md | It owns a request until the owner's yes to what is wanted: it takes the request, has the research done, and asks. | That session owns intake until the owner directs work on a change. Cross-action authority boundary. |
+| always.md | It names itself by its topic … the kit names it for that change. | Use `govkit name <keyword>` when taking up a new topic. Voluntary naming needs an agent instruction; automatic naming stays with code. |
+| always.md | From that yes, one planner owns the change to its end, simple work included. | From then on, one planner owns the change to its end, simple work included. Connects the ongoing owner rule to the preceding intake boundary. |
+| always.md | The kit starts it in the change's own workspace; the main session tells the owner where it is and writes nothing more for that change. | The intake session tells the owner where the planner is and writes nothing more for that change. Placement is enforced by the command; the handoff and reporting duty needs to remain with the session. |
+| always.md | Two cases have no separate planner. Work done in place: the main session makes the edit itself and owns the work to its end. A host that cannot start a session: the main session carries on as the planner. | The intake session keeps the work if it is done in place or the host cannot start a planner. One cross-action ownership exception replaces three sentences. |
+| planning.md | Runs only when the request is unclear: ask only what is unclear, and go on when the owner has answered. | Ask only what is unclear; wait for the answer. The intake judgment belongs at this step. |
+| planning.md | A main session told to work on a wanted item … continues into Phase 2 after rating. | If intake starts from a wanted item, rate it at `rate-starting` and start its planner (`govkit hand <name> --unit planning --items <id>[,<id>]`); if the host cannot start one, continue into Phase 2. The immediate handoff applies to all eligible callers and stays at the step that makes the decision. |

@@ -676,8 +676,25 @@ Ownership:
 none
 
 ## Findings
-- [open] The project check fails before testing stale-item refusal: the fixture leaves its first locally owned change active and uses the same session ID to start the second plan. Preserve the stale-item assertion with a genuinely distinct session or valid end of the first ownership, without weakening the guard. · evidence: project check above; tests/govkit/open.test.mjs:424–449; tests/govkit/fixtures.mjs:94 · touches: delivery
-- [open] A separately launched planner can start unrelated intake by running from primary. Only same-session continuations acquire a session-keyed claim; the primary decision does not compare the current session against an active planner's recorded ref or verified host origin. Test a fresh planner using its unchanged session ID from primary as well as from the change folder. · evidence: govkit/bin/lib/action.mjs:378–415; govkit/bin/lib/git-store.mjs:511–524; govkit/bin/lib/hand.mjs:1033–1034; tests/govkit/hand-end.test.mjs active refusal loop · touches: delivery
-- [open] A planner in its withdrawn change's retained folder cannot start new intake even when a committed withdrawal establishes closure. The origin decision sees a retained branch as active or requires acceptance for a removed branch; matching withdrawal only releases a local continuation claim, after which the physical-origin decision still rejects the withdrawn folder. · evidence: govkit/bin/lib/action.mjs:378–415 and withdrawn route; govkit/bin/lib/git-store.mjs:511–524; plan's Caller eligibility decision · touches: delivery
-- [open] The kit-text placement table does not account for every changed sentence, including the new name-command and continuing-owner instructions in the always-on rule and the changed clarification instruction in the planning card. The byte-limit check does not prove placement. · evidence: Kit text proof table versus govkit/rules/always.md section 6 and govkit/cards/planning.md understand step; Kit text placement proof requirement · touches: tasks
-- [open] The planned regression tests and the code they prove were committed together, so the testing standard's committed test-before-code proof is missing. A test-first worker run without a commit is useful evidence but does not establish that order in history. · evidence: commits 4c0601d07, c8bc5e1bc and 6d9040e55; testing standard, The plan's tests and the executor's · touches: tasks
+- [corrected] The project check fails before testing stale-item refusal: the fixture leaves its first locally owned change active and uses the same session ID to start the second plan. Preserve the stale-item assertion with a genuinely distinct session or valid end of the first ownership, without weakening the guard. · evidence: project check above; tests/govkit/open.test.mjs:424–449; tests/govkit/fixtures.mjs:94 · touches: delivery · why: Planned isolated failing regressions, fixture repair, and launcher and withdrawal guard corrections.
+- [corrected] A separately launched planner can start unrelated intake by running from primary. Only same-session continuations acquire a session-keyed claim; the primary decision does not compare the current session against an active planner's recorded ref or verified host origin. Test a fresh planner using its unchanged session ID from primary as well as from the change folder. · evidence: govkit/bin/lib/action.mjs:378–415; govkit/bin/lib/git-store.mjs:511–524; govkit/bin/lib/hand.mjs:1033–1034; tests/govkit/hand-end.test.mjs active refusal loop · touches: delivery · why: Planned isolated failing regressions, fixture repair, and launcher and withdrawal guard corrections.
+- [corrected] A planner in its withdrawn change's retained folder cannot start new intake even when a committed withdrawal establishes closure. The origin decision sees a retained branch as active or requires acceptance for a removed branch; matching withdrawal only releases a local continuation claim, after which the physical-origin decision still rejects the withdrawn folder. · evidence: govkit/bin/lib/action.mjs:378–415 and withdrawn route; govkit/bin/lib/git-store.mjs:511–524; plan's Caller eligibility decision · touches: delivery · why: Planned isolated failing regressions, fixture repair, and launcher and withdrawal guard corrections.
+- [corrected] The kit-text placement table does not account for every changed sentence, including the new name-command and continuing-owner instructions in the always-on rule and the changed clarification instruction in the planning card. The byte-limit check does not prove placement. · evidence: Kit text proof table versus govkit/rules/always.md section 6 and govkit/cards/planning.md understand step; Kit text placement proof requirement · touches: tasks · why: Added sentence-level delivery reconciliation and an explicit test-only checkpoint for new regressions; the owner agreed to preserve previous commit history.
+- [corrected] The planned regression tests and the code they prove were committed together, so the testing standard's committed test-before-code proof is missing. A test-first worker run without a commit is useful evidence but does not establish that order in history. · evidence: commits 4c0601d07, c8bc5e1bc and 6d9040e55; testing standard, The plan's tests and the executor's · touches: tasks · why: Added sentence-level delivery reconciliation and an explicit test-only checkpoint for new regressions; the owner agreed to preserve previous commit history.
+
+---
+
+entry: 12
+kind: owner-answer
+record: plan-ledger
+plan: completed-session-starts-planning
+action: planning
+route: corrected
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: Yes
+base: 0ac063499
+summary: the owner's words on the route corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
