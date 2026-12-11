@@ -965,3 +965,38 @@ Checked the fixture correction and evidence at 32b483110; the focused proof pass
 Read the current mechanical check, task evidence and retained failure output; the held-item proof passed and the project check failed.
 
 - [corrected] Update the uncertain-planner fixture to verify the current uncertainty receipt and refusal to retry or continue locally rather than the obsolete phrase recorded as unknown. Do not weaken launch uncertainty handling. · evidence: retained project failure at 32b483110 and tests/govkit/hand-packets.test.mjs:672–684 · touches: tasks · why: Added a narrow fixture-only correction that checks current durable uncertainty and preserves the guard.
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 6edae2f95
+summary: Corrected the uncertain-launch fixture to check durable state and safety guidance.
+task: 11
+outcome: done
+worker: tasks-20261211201207 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/hand-packets.test.mjs` to check the retained worktree and branch, recorded unknown state and hand-over identifier, and prohibition on retrying or continuing locally while unverified. No production code changed.
+
+## Proof observed
+`node --test --test-name-pattern='planner: a failed or uncertain start leaves the place' tests/govkit/hand-packets.test.mjs`: 1 test passed, 0 failed; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

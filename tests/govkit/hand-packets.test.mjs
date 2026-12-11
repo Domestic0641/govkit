@@ -680,8 +680,11 @@ test('planner: a failed or uncertain start leaves the place, records the hand-ov
   inRepo(r2 => {
     const {l: l2} = fake({...DETACH, run: {out: {}}});
     const o2 = yesToPlan(r2, ctx(r2, {launcher: l2})), wt2 = join(r2, '.govkit', 'worktrees', 'p1');
-    assert.equal(handJson(wt2, handsIn(wt2)[0]).state, 'unknown');
-    assert.match(o2, /recorded as unknown/);
+    assert.ok(existsSync(wt2) && git(r2, 'branch', '--list', 'change/p1').trim(), 'the place stays');
+    const [id2] = handsIn(wt2);
+    assert.equal(handJson(wt2, id2).state, 'unknown');
+    assert.ok(o2.includes(id2), 'the recorded hand-over is identified');
+    assert.match(o2, /Do not retry or continue locally while the launch is unverified/);
   });
 }));
 
