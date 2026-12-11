@@ -53,9 +53,9 @@ them.
   command and template must serve one of them. `govkit/design.md`
   explains the words the kit uses and what each part is for; it binds
   nothing. Only the owner changes a requirement or a definition.
-- **The plan is `govkit/PLAN.md`.** Read it at the start of a session,
-  work on the step it marks as next, and update its status when a step
-  finishes.
+- **Start from `bin/govkit next`.** Run it at the start of a session to see
+  the live work queue (wanted items, active changes and what is next), and
+  run `bin/govkit next <name>` for a change in progress.
 - **`legacy/` is material, not rules.** It is the old kit (formerly
   `.openspec-kit/`): the source to reuse and the reference for the gap
   check. Nothing runs from it and nothing in it binds this repository. Do
