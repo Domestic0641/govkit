@@ -261,3 +261,13 @@ Actions: none
 Proof: `node --test --test-name-pattern='in a clone whose local and remote default diverged' tests/govkit/complete-clones-and-checks.test.mjs` passes with all original divergence and recovery assertions.
 Where: a worker
 Profile: executor: ownership diagnosis precedes the bounded fixture correction.
+
+### 14. Keep locally accepted ownership retired across divergence
+Realizes: One session owns a piece of work at a time
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/git-store.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/hand-end.test.mjs`
+Actions: none
+- 14.1 `govkit/bin/lib/action.mjs`: for continuation ownership, recognize matching accepted completion on the local default as well as on the currently selected default when the two differ. Check the same claim base and existing worktree and branch ancestry constraints against each receipt, so an old or reused place does not gain authority. Do not change general default selection, the divergence refusals, or unrelated intake checks.
+- 14.2 (no file): use the existing diverged-clone regression as the red proof already observed in entry 23 and the green proof after the change; keep the first two plans on the same session. Run the focused ownership correction cases once as well.
+Proof: `node --test --test-name-pattern='in a clone whose local and remote default diverged|delivery ownership correction' tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/hand-end.test.mjs` passes; both divergence refusals and pull recovery are asserted by the clone test.
+Where: a worker
+Profile: executor: narrow ownership correction with existing red evidence and runnable proofs.
