@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: review-first-plan-commits
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Accept
