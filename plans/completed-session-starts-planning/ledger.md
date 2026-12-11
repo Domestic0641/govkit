@@ -383,4 +383,4 @@ none
 none
 
 ## Findings
-- [open] The remaining Phase 1 research fixtures still need verified primary workspace data before the task is complete · evidence: tests/govkit/hand-shared.mjs and tests/govkit/hand-rereview.test.mjs · touches: delivery
+- [corrected] The remaining Phase 1 research fixtures still need verified primary workspace data before the task is complete · evidence: tests/govkit/hand-shared.mjs and tests/govkit/hand-rereview.test.mjs · touches: tasks (the reviewer said delivery) · why: Added the shared fake-host helper to the fixture alignment scope and required proof of an affected return or rereview case.

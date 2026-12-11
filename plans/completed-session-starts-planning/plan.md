@@ -161,14 +161,15 @@ Profile: strong-architect: final wording and placement need judgment.
 
 ### 6. Align existing Phase 1 research fixtures
 Realizes: A change's sessions sit in the change's own workspace
-Read: `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/usage.test.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`
+Read: `tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/usage.test.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`
 Actions: none
 - 6.1 `tests/govkit/hand-packets.test.mjs`: assert explicit verified primary placement rather than no workspace flag for Phase 1.
 - 6.2 `tests/govkit/hand-return.test.mjs`: update fake host primary workspace data where needed, preserving result and ownership assertions.
 - 6.3 `tests/govkit/hand-end.test.mjs`: update fake host primary workspace data where needed, preserving cleanup assertions.
 - 6.4 `tests/govkit/hand-rereview.test.mjs`: update fake host primary workspace data where needed, preserving non-placement assertions.
 - 6.5 `tests/govkit/usage.test.mjs`: update only Phase 1 research fixtures that depended on workspace inheritance, if any.
-Proof: `node --test --test-name-pattern='Phase 1 research uses verified primary placement' tests/govkit/hand-packets.test.mjs` passes and proves the explicit workspace reaches the launch call; rename the existing regression to match rather than duplicate it.
+- 6.6 `tests/govkit/hand-shared.mjs`: supply verified primary workspace metadata for shared Phase 1 fixtures while preserving optional misplacement cases and explicit change workspace behavior.
+Proof: `node --test --test-name-pattern='Phase 1 research uses verified primary placement' tests/govkit/hand-packets.test.mjs` passes and proves the explicit workspace reaches the launch call; rename the existing regression to match rather than duplicate it. Verify an affected return or rereview case by name as well, against the corrected shared fixture.
 Where: a worker
 Profile: cheap-executor: mechanical fixture alignment with a runnable proof.
 
