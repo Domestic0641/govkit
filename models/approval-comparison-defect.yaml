@@ -4,3 +4,8 @@ planner:
   model: "openai-codex/gpt-6.2-sol"
   thinking: "low"
   owner: "Use sol 6.2 low for planning"
+plan-reviewer:
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "medium"
+  owner: "And sol medium for review"
