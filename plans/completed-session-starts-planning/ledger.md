@@ -1152,3 +1152,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 25
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a266c9-bc11-7591-9f07-eb0e0ff011d8
+authority: none needed
+base: 0a396285f
+summary: The ownership correction passes; the project check found a conflicting approval fixture.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The divergence fixture now reaches both divergence refusals and confirms recovery after pulling. The follow-up diagnostics in the diverged-clone fixture correction and diagnosis tasks did not pass initially; the production ownership correction resolves the recorded deviation without weakening the ownership guard.
+
+## Checked against
+Read the ownership finding, the correction evidence at 0a396285f, and the retained mechanical check. All three named delivery proofs passed. The project check failed in the approval draft comparison test: the test reuses the first active plan's session for the second intake, so the expected ownership guard prevents reaching the draft comparison and withdrawal assertions.
+
+## Findings
+- [open] Restore the approval draft comparison fixture without weakening the ownership guard: avoid starting the second plan with the first plan still owned by the same session, and preserve the comparisons and withdrawal assertion. · evidence: project check at 0a396285f; `tests/govkit/check-route.test.mjs:186–210` · touches: tasks
