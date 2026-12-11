@@ -880,4 +880,23 @@ none
 
 ## Findings
 
-- [open] In the held-item readiness fixture, use a different session for the second plan so it reaches the item-held refusal rather than the unrelated-intake ownership guard; keep the asserted item readiness behavior. Confirm whether the project check reports any other failures before resubmission. · evidence: project check at 578f6dd7e, tests/govkit/open.test.mjs:247–267 · touches: delivery
+- [corrected] In the held-item readiness fixture, use a different session for the second plan so it reaches the item-held refusal rather than the unrelated-intake ownership guard; keep the asserted item readiness behavior. Confirm whether the project check reports any other failures before resubmission. · evidence: project check at 578f6dd7e, tests/govkit/open.test.mjs:247–267 · touches: tasks (the reviewer said delivery) · why: Add a fixture-only task preserving the original held-item assertion.
+
+---
+
+entry: 16
+kind: owner-answer
+record: plan-ledger
+plan: completed-session-starts-planning
+action: planning
+route: corrected
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: Yes
+base: bd5c0d93a
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 3
+- entry 11
+- entry 15

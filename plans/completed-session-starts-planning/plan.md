@@ -94,6 +94,7 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 - Existing Phase 1 fake-host research fixtures · prevents testing obsolete workspace inheritance and preserves return evidence · adjust existing cases, no duplicate fixture · research fixture task.
 - Completion reminder distinguishes eligible intake from general command location · existing reminder case · completion hint task.
 - Fresh-planner caller origin, recorded withdrawal and stale-item fixture · guards session ownership without stranding finished sessions · extend existing narrow fixture cases, committing new regressions before the corresponding code · delivery correction tasks.
+- Existing held-item readiness fixture · prevents test setup from tripping ownership before item readiness is checked · keep the existing test and give the second plan its own session · held-item fixture correction.
 - No new large tests; the project's growing-level file limit applies. Use named runs and clean up every fixture on failure as well as success.
 
 ### Documentation
@@ -221,3 +222,12 @@ The following reconciles what was delivered with the approved guidance task; it 
 | always.md | Two cases have no separate planner. Work done in place: the main session makes the edit itself and owns the work to its end. A host that cannot start a session: the main session carries on as the planner. | The intake session keeps the work if it is done in place or the host cannot start a planner. One cross-action ownership exception replaces three sentences. |
 | planning.md | Runs only when the request is unclear: ask only what is unclear, and go on when the owner has answered. | Ask only what is unclear; wait for the answer. The intake judgment belongs at this step. |
 | planning.md | A main session told to work on a wanted item … continues into Phase 2 after rating. | If intake starts from a wanted item, rate it at `rate-starting` and start its planner (`govkit hand <name> --unit planning --items <id>[,<id>]`); if the host cannot start one, continue into Phase 2. The immediate handoff applies to all eligible callers and stays at the step that makes the decision. |
+
+### 10. Restore the held-item readiness fixture
+Realizes: One session owns a piece of work at a time
+Read: `tests/govkit/open.test.mjs`, `tests/govkit/fixtures.mjs`
+Actions: none
+- 10.1 `tests/govkit/open.test.mjs`: use a genuinely distinct session for the second plan in the held-item readiness case, preserving the existing assertion. Do not change production code or relax ownership guards.
+Proof: `node --test --test-name-pattern='plan written: the plan keeps the items it was opened for' tests/govkit/open.test.mjs` passes and reaches the held-item assertion.
+Where: a worker
+Profile: cheap-executor: mechanical fixture correction with a named proof.
