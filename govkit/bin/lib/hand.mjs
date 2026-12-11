@@ -2,7 +2,7 @@
 // the launcher in ctx.launcher; nothing here picks a launcher itself. Each function takes {repo, cwd, env, kitRoot, launcher, ...}
 // and returns {output, ...} or throws Refusal. Every check comes before the first write.
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, openSync, writeSync, closeSync} from 'node:fs';
-import {join} from 'node:path';
+import {basename, join} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, SEP} from './records.mjs';
@@ -22,7 +22,7 @@ import {checkFor, fillDelivery} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -527,8 +527,9 @@ function handPlanningOn(ctx, {t, action, brief, provider, model, thinking}) {
   const handedBy = ownSession(l, env)?.id ?? sessionOf(env ?? {});
   ensureExcluded(repo);
   mkdirSync(folder, {recursive: true});
-  let ws = {id: null}, started0;
+  let ws = {id: null}, started0, place = null;
   try {
+    if (stageOf(repo, t) !== 'intent') place = ensurePlaceToken(repo);
     if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: t.name});
     started0 = startWorker(l, {child: !!ownSession(l, env), workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': 'planning', 'govkit-hand': id}, prompt: text, logFile});
@@ -541,7 +542,7 @@ function handPlanningOn(ctx, {t, action, brief, provider, model, thinking}) {
     rmSync(folder, {recursive: true, force: true});
     throw refuse('launch-failed', 'stop', `the session could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
-  writeJson(join(folder, 'hand.json'), {id, unit: 'planning', action, target: t.label, plan: t.name, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel,
+  writeJson(join(folder, 'hand.json'), {id, unit: 'planning', place, action, target: t.label, plan: t.name, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel,
     thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref: started0.ref, workspace: ws.id ?? null, state: 'handed-on', started: new Date().toISOString(), logFile, handedBy});
   releaseContinuation(ctx, t.name);
   return {output: [`handed planning on: ${id}`, `session: ${started0.ref}`, `workspace: ${ws.id ? `${t.name} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
@@ -1022,6 +1023,7 @@ export function startPlanner(ctx, {t, wt, items = [], firstLook = null, owner = 
   if (hasModel(l, role) === false) return fail('failed', noSuchModelWhy(role));
   let ws = {id: null}, s;
   try {
+    rec.place = ensurePlaceToken(wt);
     ws = ensureWorkspace(l, {repo: primaryTop(repo), path: wt, title: t.name});
     rec.workspace = ws.id ?? null;
     // Not a child: no notice to the caller, and a session started from inside another is detached so that it stands on its own.
@@ -1099,6 +1101,27 @@ function refuseUncertainPlanner(ctx, name, {callerOnly = false} = {}) {
       throw refuse('planner-uncertain', 'stop', `the planner ${h.id} of ${name} may have started; look in Paseo for govkit-hand=${h.id} and settle the launch before going on.`, NOTHING_WRITTEN);
   }
 }
+// A confirmed planning hand in a registered change worktree survives action draft renewal.
+// Pick the latest successful transfer, not an older hand, launch attempt or host title.
+export function currentPlannerHands(repo, tokenOf) {
+  const planners = new Map();
+  for (const {path, branch} of worktreesOf(repo)) {
+    if (!branch?.startsWith(CHANGE_PREFIX)) continue;
+    const name = branch.slice(CHANGE_PREFIX.length);
+    if (!NAME.test(name)) continue;
+    const token = tokenOf(path);
+    const latest = handDirs(path).map(dir => {
+      const h = readJson(join(dir, 'hand.json'));
+      return h?.id === basename(dir) ? h : null;
+    }).filter(h => h?.unit === 'planning' && h.id.startsWith('planning-') && ID.test(h.id) &&
+      h.plan === name && h.target === `plan ${name}` && h.state === 'handed-on' &&
+      typeof h.ref === 'string' && h.ref && (!h.place || h.place === token))
+      .sort((a, b) => b.id.localeCompare(a.id, 'en', {numeric: true}))[0];
+    if (latest) planners.set(name, {...latest, token});
+  }
+  return planners;
+}
+
 // The session that handed the change's planning on is not to write for it while the planner's session is there (hand-over.md, "The planner"). Returns the
 // planner's hand-over {id, title, ref, workspace, folder} when the calling session handed the change's planning on and that session is running or idle,
 // else null: a planner closed, gone, never started or failed, a caller that cannot be named, a host that cannot say, and a record that cannot be read all

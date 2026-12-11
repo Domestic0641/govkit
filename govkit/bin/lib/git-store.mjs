@@ -479,7 +479,7 @@ export function classifyCallerOrigin({cwd, top, primary, branch = null, worktree
     const activeWt = wts.find(w => w.path === childDir);
     if (activeWt) {
       const b = branch ?? activeWt.branch;
-      if (b === `change/${child}`) return {kind: 'active', name: child, branch: b, cwd: c, top: t, primary: p};
+      if (t === childDir && b === `change/${child}` && activeWt.branch === b) return {kind: 'active', name: child, branch: b, cwd: c, top: t, primary: p};
       return {kind: 'ambiguous', reason: 'unexpected-branch', name: child, branch: b ?? null, cwd: c, top: t, primary: p};
     }
     if (t === p) return {kind: 'retired-child', name: child, cwd: c, top: t, primary: p};
@@ -502,16 +502,17 @@ export function classifyCallerOrigin({cwd, top, primary, branch = null, worktree
   return {kind: 'ambiguous', reason: 'linked-worktree', branch: branch ?? null, cwd: c, top: t, primary: p};
 }
 
-// Pure intake eligibility decision from a classified caller origin, optional target plan name, and receipt/branch facts.
-export function decideIntakeCaller({origin, target = null, hasBranch = false, hasReceipt = false}) {
+// Pure intake eligibility decision from a classified caller origin, optional target plan name, and verified terminal/branch facts.
+export function decideIntakeCaller({origin, target = null, hasBranch = false, hasReceipt = false, verifiedWithdrawal = false}) {
   if (!origin) return {allowed: false, code: 'ambiguous-origin', reason: 'caller origin is unknown', origin: null};
   if (origin.kind === 'primary') return {allowed: true, mode: 'primary', origin};
   if (origin.kind === 'retired-child') {
     if (hasBranch) return {allowed: false, code: 'retired-reused', reason: `this folder belonged to retired change ${origin.name}, whose branch change/${origin.name} is active again`, origin};
-    if (!hasReceipt) return {allowed: false, code: 'retired-unverified', reason: `this folder belonged to ${origin.name}, which has no accepted completion on the default branch`, origin};
+    if (!hasReceipt && !verifiedWithdrawal) return {allowed: false, code: 'retired-unverified', reason: `this folder belonged to ${origin.name}, which has no accepted completion on the default branch`, origin};
     return {allowed: true, mode: 'retired', retiredChange: origin.name, origin};
   }
   if (origin.kind === 'active') {
+    if (verifiedWithdrawal) return {allowed: true, mode: 'retired', retiredChange: origin.name, origin};
     if (target !== null && target === origin.name) return {allowed: true, mode: 'own-change', change: origin.name, origin};
     return {allowed: false, code: 'active-change', reason: `this session is in active change ${origin.name} and cannot take unrelated intake`, origin};
   }

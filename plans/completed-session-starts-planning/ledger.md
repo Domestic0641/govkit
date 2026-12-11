@@ -698,3 +698,78 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: fcc933d8c
+summary: Isolated both ownership failures before the fix and separated the stale-item fixture's session identities.
+task: 8
+outcome: done
+worker: tasks-20261211193541 · openai-codex/gpt-6.2-sol
+
+## Done
+- `tests/govkit/open.test.mjs`: uses a separate session for the second plan and leaves the original stale-item assertion intact.
+- `tests/govkit/hand-end.test.mjs`: uses real Git and the fake host to launch a planner and exercise the same identity from both checkouts. Commits a legitimate retained withdrawal in the scratch repository, then recreates the same name and folder while leaving the old receipt on the records branch. The replacement planner can work on its own change and refuses unrelated intake.
+
+## Proof observed
+`node --test --test-name-pattern='delivery ownership correction' tests/govkit/hand-end.test.mjs` exited 1, with exactly two expected failures in 7.6 s. The launched planner could work on its own change from both checkouts and was refused unrelated intake from the change folder, but primary admitted it (status 0). The recorded withdrawal kept the folder, and the reused place still refused unrelated intake; the legitimately withdrawn planner was incorrectly refused `active-change` from the retained folder (status 1). Pre-fix proof that exposes both gaps: passed
+
+## Differs from the task
+No worker commit, as instructed. The planner must commit the two test files alone before starting the ownership and withdrawal fix. Earlier commits were not rewritten; disclose the earlier test ordering gap in delivery. The stale-item case is left for its named verification in the implementation task; it was not run here.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 3ea3d882e
+summary: Guard launched planner ownership from primary and allow verified withdrawal to reopen intake.
+task: 9
+outcome: done
+worker: tasks-20261211193809 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/bin/lib/hand.mjs`: Bind planning launches to the current place; resolve the latest confirmed planning hand in each registered change worktree independently of the caller's directory.
+- `govkit/bin/lib/action.mjs`: Match the host's session ID to the current hand. Record the withdrawing hand and place with the route, require matching terminal evidence before releasing intake, and check active ownership before using old receipts. For a retained branch require the terminal branch tip as well as the records receipt.
+- `govkit/bin/lib/git-store.mjs`: Require the caller's checkout and registration to agree and let the intake decision recognize a verified withdrawal without admitting a reused or ambiguous folder.
+- `govkit/bin/govkit.mjs`: Keep the shared ownership decision ahead of checkout redirection and automatic dispatch for guarded commands, including naming.
+
+## Proof observed
+- `node --test --test-name-pattern='delivery ownership correction' tests/govkit/hand-end.test.mjs` — both cases passed after tightening launch-record matching (2 tests, 0 failures); passed
+- `node --test --test-name-pattern='open and plan written refuse items whose requirement changes cannot all be applied; an add of a name now live makes an item stale' tests/govkit/open.test.mjs` — the corrected fixture reached the stale-item refusal (1 test, 0 failures); passed
+
+## Differs from the task
+No. The stale-item fixture was already corrected in the handed base and was verified without editing it.
+
+## Actions that needed a yes
+None.
+
+## What could be improved
+None.
+
+## Findings
+None.

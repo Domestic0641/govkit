@@ -125,7 +125,8 @@ try {
   const writes = {route: pos[1], record: ['new', 'submit'].includes(pos[0]) ? pos[1] : undefined, open: pos[0], draft: pos[0], level: pos[0], hold: pos[0], models: pos[0] === 'set' ? pos[1] : undefined, finding: pos[0] === 'settle' ? pos[1] : undefined, hand: handForm ? undefined : pos[0], start: pos[1]}[verb];
   // Guard intake and mutating named commands by the caller's actual origin ahead of pre-dispatch and target redirection, retaining actual cwd and own-change access.
   const originCtx = {repo: top, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env)};
-  const intake = top && (writes !== undefined || verb === 'name') ? checkIntakeCaller(originCtx, verb === 'name' ? null : writes, {top}) : null;
+  const intakeTarget = verb === 'name' ? null : writes;
+  const intake = top && intakeTarget !== undefined ? checkIntakeCaller(originCtx, intakeTarget) : null;
   const ctx = {...originCtx, repo: top && named ? planCheckout(top, named) : top ?? null, intake, say: line => writeSync(1, `${line}\n`)};
   // The check of a change's workers (hand-over.md, "The check"): every verb that takes a change's name, and status. `start` prints it after the card's first line, once
   // the action is started; the others print it before they run, so that a result it files is there for them.

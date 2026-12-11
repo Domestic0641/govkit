@@ -19,7 +19,7 @@ import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
-import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner} from './hand.mjs';
+import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands} from './hand.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
@@ -96,7 +96,7 @@ export function configOf(repo, tail) {
 }
 
 // ---- trailers
-const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged|Continuation): (.*)$/;
+const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged|Continuation|Planner-Hand): (.*)$/;
 // The trailers of the newest commit reachable from `ref` whose message matches `grep` and that `wanted` accepts, or null.
 // With `oldest`, the oldest such commit.
 export function trailersWhere(repo, ref, grep, wanted, oldest = false) {
@@ -362,36 +362,69 @@ function placeToken(wt) {
   try { return readFileSync(continuationFile(wt), 'utf8').trim(); }
   catch (e) { if (e.code === 'ENOENT') return null; throw e; }
 }
+export function ensurePlaceToken(wt) {
+  const existing = placeToken(wt);
+  if (existing) return existing;
+  const token = randomUUID();
+  try { writeFileSync(continuationFile(wt), `${token}\n`, {flag: 'wx'}); }
+  catch (e) { if (e.code === 'EEXIST') return placeToken(wt); throw e; }
+  return token;
+}
 export function bindContinuation(ctx, t, wt) {
   const id = sessionOf(ctx.env ?? {});
   if (!id || id === 'unknown') return; // Without an ID the actual worktree is the only ownership evidence.
-  const token = placeToken(wt) ?? randomUUID();
-  writeFileSync(continuationFile(wt), `${token}\n`);
+  const token = ensurePlaceToken(wt);
   const base = commitOf(ctx.repo, defaultOrHead(ctx.repo));
   remember(ctx, 'continuations', t.name, {token, base});
 }
 export function releaseContinuation(ctx, name) {
   if (heldBy(ctx).continuations?.[name]) remember(ctx, 'continuations', name, null);
 }
-function continuationFor(ctx, repo, origin, target, tail) {
-  const active = [];
+const plannerProof = hand => `${hand.id} ${hand.ref}`;
+const recordedPlanner = c => /^planning-\d{14}(?:-\d+)? (.+)$/.exec(c['planner-hand'] ?? '')?.[1];
+function withdrawalOf(repo, name, tip, matches) {
+  const terminal = c => c.action === 'planning' && c.route === 'withdrawn' && c.to === 'withdrawn' &&
+    c.target === `plan ${name}` && !!c.continuation && matches(c);
+  // A records commit alone is not terminal for a retained branch: the branch commit may have failed,
+  // or the place may have moved on since an older withdrawal.
+  if (tip && !trailersWhere(repo, tip, '^Govkit-Route: withdrawn$', c => c.commit === tip && terminal(c))) return null;
+  return trailersWhere(repo, RECORDS_BRANCH, '^Govkit-Route: withdrawn$', terminal);
+}
+function ownershipFor(ctx, repo, origin, target, tail) {
+  const active = new Map(), withdrawn = new Set();
+  const env = ctx.env ?? {}, session = sessionOf(env), host = ownSession(ctx.launcher, env);
+  const hands = host ? currentPlannerHands(repo, placeToken) : new Map();
   for (const [name, claim] of Object.entries(heldBy({...ctx, repo}).continuations ?? {})) {
     if (!claim || !NAME.test(name)) continue;
-    const {token, base} = claim, branch = `refs/heads/${CHANGE_PREFIX}${name}`, label = `plan ${name}`;
+    const {token, base} = claim, branch = `refs/heads/${CHANGE_PREFIX}${name}`;
     const wt = worktreeOf(repo, CHANGE_PREFIX + name), matches = !!token && placeToken(wt) === token;
     const tip = commitOf(repo, branch);
     const acceptance = base && acceptedCompletionOf(repo, name, `${base}..${defaultOrHead(repo)}`);
     if (acceptance && (!matches || !tip || git(repo, ['merge-base', '--is-ancestor', tip, acceptance.commit], {soft: true}) !== null)) continue;
-    const isWithdrawal = c => c.action === 'planning' && c.route === 'withdrawn' && c.target === label && c.continuation === token;
-    if (token && (trailersWhere(repo, RECORDS_BRANCH, '^Govkit-Route: withdrawn$', isWithdrawal)
-      || (matches && tip && trailersWhere(repo, tip, '^Govkit-Route: withdrawn$', isWithdrawal)))) continue;
-    active.push({name, matches});
+    if (token && (!tip || (matches && !hands.has(name))) && withdrawalOf(repo, name, tip, c => c.continuation === token && c.session === session)) {
+      withdrawn.add(name);
+      continue;
+    }
+    active.set(name, {name, matches});
   }
-  if (!active.length) return null;
-  const [claim] = active;
-  if (active.length !== 1 || origin.kind === 'ambiguous' || (origin.kind === 'active' && origin.name !== claim.name))
+  for (const [name, hand] of hands) {
+    if (hand.launcher !== ctx.launcher.kind || hand.ref !== host.id) continue;
+    const tip = commitOf(repo, `refs/heads/${CHANGE_PREFIX}${name}`);
+    if (tip && hand.token && withdrawalOf(repo, name, tip, c => c.continuation === hand.token && c['planner-hand'] === plannerProof(hand))) {
+      withdrawn.add(name);
+      continue;
+    }
+    active.set(name, {name, matches: !!tip});
+  }
+  if (!active.size) {
+    if (host && origin.kind === 'retired-child' && !hasBranch(repo, origin.name) &&
+        withdrawalOf(repo, origin.name, null, c => recordedPlanner(c) === host.id)) withdrawn.add(origin.name);
+    return {verifiedWithdrawal: withdrawn.has(origin.name)};
+  }
+  const [claim] = active.values();
+  if (active.size !== 1 || origin.kind === 'ambiguous' || (origin.kind === 'active' && origin.name !== claim.name))
     throw refuse('ambiguous-origin', 'stop', 'the caller origin and its current ownership do not establish one change', tail);
-  if (target === claim.name && claim.matches) return {allowed: true, mode: 'own-change', change: claim.name, origin};
+  if (target === claim.name && claim.matches) return {decision: {allowed: true, mode: 'own-change', change: claim.name, origin}};
   throw refuse('active-change', 'stop', `this session owns active change ${claim.name} and cannot take unrelated intake`, tail);
 }
 
@@ -404,11 +437,11 @@ export function checkIntakeCaller(ctx, target = null, {top = null, tail = NOTHIN
   const repoTop = top ?? ctx?.repo;
   if (!repoTop || !ctx?.cwd) return null;
   const origin = inspectCallerOrigin(ctx.cwd, repoTop);
-  const continuation = continuationFor(ctx, repoTop, origin, target, tail);
-  if (continuation) return continuation;
+  const {decision: owned, verifiedWithdrawal} = ownershipFor(ctx, repoTop, origin, target, tail);
+  if (owned) return owned;
   const branchExists = origin.kind === 'retired-child' ? hasBranch(repoTop, origin.name) : false;
   const receiptExists = origin.kind === 'retired-child' ? hasAcceptedCompletion(repoTop, origin.name) : false;
-  const decision = decideIntakeCaller({origin, target, hasBranch: branchExists, hasReceipt: receiptExists});
+  const decision = decideIntakeCaller({origin, target, hasBranch: branchExists, hasReceipt: receiptExists, verifiedWithdrawal});
   if (!decision.allowed) throw refuse(decision.code, 'stop', `${decision.reason}.`, tail);
   return decision;
 }
@@ -1379,8 +1412,12 @@ function routeRun(ctx, opts) {
   const simpleWritten = onWritten && followsOf(planNow())?.path === 'simple';
   const reviewedItems = (action === 'plan-review' && name === 'passed') || corrects ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n`
     : simpleWritten ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(planNow()).items))}\n` : '';
-  const withdrawnPlace = withdrawing ? placeToken(worktreeOf(repo, CHANGE_PREFIX + t.name)) : null;
-  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + (withdrawnPlace ? `Govkit-Continuation: ${withdrawnPlace}\n` : '') + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
+  const withdrawalFolder = withdrawing ? worktreeOf(repo, CHANGE_PREFIX + t.name) : null;
+  const host = withdrawalFolder && ownSession(ctx.launcher, env);
+  const hand = host && currentPlannerHands(repo, placeToken).get(t.name);
+  const withdrawnHand = hand && hand.launcher === ctx.launcher.kind && hand.ref === host.id ? plannerProof(hand) : null;
+  const withdrawnPlace = withdrawnHand && !opts.check ? ensurePlaceToken(withdrawalFolder) : placeToken(withdrawalFolder);
+  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + (withdrawnPlace ? `Govkit-Continuation: ${withdrawnPlace}\n` : '') + (withdrawnHand ? `Govkit-Planner-Hand: ${withdrawnHand}\n` : '') + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
   const artifacts = deferredItems ? [] : [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: commitText(p.text, {route: name, owner, base, session}), draft: p})),
     ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session}), draft: x}))];
