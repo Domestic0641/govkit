@@ -8,9 +8,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {hand, handWait, handStop, handAgain, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath} from '../../govkit/bin/lib/hand.mjs';
-import {usageTrailers} from '../../govkit/bin/lib/action.mjs';
+import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
-import {git, KIT} from './fixtures.mjs';
+import {git, KIT, toMeaning} from './fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {fake, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused} from './hand-shared.mjs';
 
@@ -502,3 +502,21 @@ test('timers told apart: each research worker\'s timer and session carry its que
     assert.equal(readFileSync(join(repo, '.govkit', 'hand', b, 'hand.json'), 'utf8'), before, 'the other worker\'s record is as it was');
   });
 });
+
+test('research returned at meaning is filed in the started change workspace, and a mismatched action is refused', () => inRepo(repo => {
+  const wt = toMeaning(repo), t = {kind: 'plan', name: 'p1', label: 'plan p1'};
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  assert.equal(stageOf(wt, t), 'meaning');
+  asked(wt);
+  const {l} = fake(), x = ctx(wt, {launcher: l}), id = hand(x, {name: 'p1', unit: 'research', wait: true}).id;
+  writeResult(wt, id, {summary: 'meaning-stage report', outcome: 'answered'});
+  const startFile = join(drafts(wt), '.start.json'), original = readFileSync(startFile, 'utf8');
+  writeFileSync(startFile, JSON.stringify({...JSON.parse(original), action: 'execute'}));
+  refused('not-started', () => handWait(x, {id}), /planning is no longer started/);
+  assert.equal(handJson(wt, id).state, 'running');
+  writeFileSync(startFile, original);
+  assert.equal(handWait(x, {id}).state, 'returned');
+  assert.match(reportOf(wt), /summary: meaning-stage report/);
+  assert.equal(JSON.parse(readFileSync(startFile, 'utf8')).action, 'planning');
+  assert.equal(stageOf(wt, t), 'meaning');
+}));
