@@ -773,3 +773,111 @@ None.
 
 ## Findings
 None.
+
+---
+
+entry: 15
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: d4160bb92
+summary: Ownership regressions pass; project check still fails on a second reused-session fixture.
+reviewer: same context · gpt-6.2-sol
+
+## Proofs run
+- task 8 · `node --test --test-name-pattern='delivery ownership correction' tests/govkit/hand-end.test.mjs` · exit 0 · 9.8 s
+    # Subtest: delivery ownership correction: a recorded withdrawal frees its retained folder but not a reused place
+    ok 2 - delivery ownership correction: a recorded withdrawal frees its retained folder but not a reused place
+      ---
+      duration_ms: 5681.906585
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9766.99789
+- task 9 · `node --test --test-name-pattern='delivery ownership correction' tests/govkit/hand-end.test.mjs` · exit 0 · 9.7 s
+    # Subtest: delivery ownership correction: a recorded withdrawal frees its retained folder but not a reused place
+    ok 2 - delivery ownership correction: a recorded withdrawal frees its retained folder but not a reused place
+      ---
+      duration_ms: 5138.924086
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9620.475616
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 578f6dd7e; not run again: the proofs of tasks 8, 9 and the project's check (--fresh runs everything again).
+- Size: 24 files changed, +990 -176 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 8 (entry 13): No worker commit, as instructed. The planner must commit the two test files alone before starting the ownership and withdrawal fix. Earlier commits were not rewritten; disclose the earlier test ordering gap in delivery. The stale-item case is left for its named verification in the implementation task; it was not run here., task 9 (entry 14): No. The stale-item fixture was already corrected in the handed base and was verified without editing it.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 257.8 s
+    test at tests/govkit/open.test.mjs:247:1
+    ✖ plan written: the plan keeps the items it was opened for; its check; an item another plan holds is not ready (2193.218982ms)
+      Refusal: active-change (stop): this session owns active change p1 and cannot take unrelated intake Nothing was written.
+          at refuse (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/refusal.mjs:6:70)
+          at ownershipFor (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:428:9)
+          at checkIntakeCaller (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:440:49)
+          at startRun (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:574:3)
+          at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:570:48
+          at inCommand (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/git-store.mjs:29:16)
+          at start (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/govkit/bin/lib/action.mjs:570:32)
+          at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/tests/govkit/open.test.mjs:267:3
+          at inRepo (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/tests/govkit/fixtures.mjs:34:32)
+          at TestContext.<anonymous> (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/completed-session-starts-planning/tests/govkit/open.test.mjs:247:124) {
+        exit: 1
+      }
+- Proof lines: task 8 c864934daba5; task 9 948894633600
+- Checked on: code d96a16280a4af98e852dbb21ddd6bc029f429857 · default branch d4160bb922373e9479245cb9d9d82e13f91a8b8a · project check failed
+flags: differs from the task, task 8; differs from the task, task 9; project check failed
+
+## What was read and what the check flagged?
+
+Reviewed the correction plan, evidence, changed-file list and mechanical results. Both ownership cases pass; the full project check rejects the second intake in another open.test.mjs fixture.
+
+## Is each task delivered as planned?
+
+The new regression files were committed before the behavior fix. The worker evidence flags describe the planner-owned test commit and the fixture being already present, not omitted work. The earlier test commit-order gap is disclosed and history preserved as authorized.
+
+## Did anything unplanned change?
+
+No extra paths in the correction diff; the six changed code and test files are named by the correction tasks.
+
+## Was every action taken covered by an approval?
+
+No special actions were reported or approved for the correction tasks.
+
+## Were the planned tests and documents made?
+
+Both new ownership cases passed in mechanical verification and were committed separately before their fixes. The supplemental guidance accounting is in the plan; no additional guidance files changed in the correction.
+
+## Is each scenario shown by evidence?
+
+The two corrected ownership cases have passing focused evidence. The full stale/held-item verification remains blocked by the reused-session fixture and project verification has not passed.
+
+## What could be improved
+
+none
+
+## Findings
+
+- [open] In the held-item readiness fixture, use a different session for the second plan so it reaches the item-held refusal rather than the unrelated-intake ownership guard; keep the asserted item readiness behavior. Confirm whether the project check reports any other failures before resubmission. · evidence: project check at 578f6dd7e, tests/govkit/open.test.mjs:247–267 · touches: delivery
