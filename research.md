@@ -12311,3 +12311,86 @@ No tests, live model runs, or mutations of source/list/records; this is static r
 
 ## Supersedes
 none
+
+---
+
+entry: 138
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 4e8488ecd
+summary: Which surfaces need to change for Phase 1 intake from a completed session?
+concerns: completed-session-starts-planning
+status: open
+
+## Question
+Which current repository surfaces affect completed-session Phase 1 intake, naming, research placement, ownership and all exit paths? Identify the reliable finished-versus-active signal and exact seams for routing from a stale or retired folder without changing Phase 2 or allowing active sessions to take unrelated work. Include requirements, guidance and regression cases.
+
+## Where to look
+Current repository, history and project evidence only; use earlier session naming and placement research (48–52) and planning redesign inventory (122) as leads, not current proof. Check launcher, Git/workspace context, planning, handoff, in-place, completion, docs, tests and related follow-ups. Read only; no tracked changes, commits or live trials.
+
+## Budget and stop
+One focused pass, up to ten minutes. Stop once each affected surface and regression seam is named with evidence or explicit uncertainty.
+
+## Handed to
+Research worker for current repository fact-finding.
+
+---
+
+entry: 139
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 4e8488ecd
+summary: Committed terminal routes identify finished changes; caller context, naming and explicit research workspace are the Phase 1 seams, not the Phase 2 pipeline.
+concerns: completed-session-starts-planning
+answers: 1
+outcome: answered
+
+## Answer
+
+**Observed at the packet base.** Completion (regular, simple, and in-place merge) writes `completion / accepted / integrated` for the exact `plan <name>` on the local default branch. `finishedCompletion` finds that commit even when the change branch/worktree has been removed, or cleanup failed after acceptance. `removeChange` recreates the removed worktree directory empty, leaves its workspace for conversation, and `endLines` sends later commands to the main folder. The empty directory ordinarily remains inside the primary Git checkout, so an absolute invocation of the primary launcher can discover the project; the retired directory itself no longer contains `bin/govkit`. The live symptom has a separate cause: Phase 1 hands research with a primary `cwd` but no explicit workspace; Paseo can inherit the caller's workspace instead, and the wrong-folder check then rejects it. Independently, `renameSession` expressly keeps `done` and `planning` when asked for a `main` title. Finally, `planCheckout` dispatches by **target**, not caller: a new intent can already be mapped from an active linked checkout to primary, so existing routing alone does not enforce the approved active-session exclusion.
+
+**Inference for the plan.** Resolve physical caller origin before named-target dispatch (and before `handCheck`, which can file results); preserve actual cwd for relative inputs/display and use a separate effective repository and caller classification. Primary means actual primary/default context, not merely that `git rev-parse --show-toplevel` reports primary. Recognize canonical retired `.govkit/worktrees/<name>` ancestry with boundary-safe paths and confirm repository/plan association; for a surviving registered linked worktree use the Git worktree path and `change/<name>` identity. Confirm an accepted terminal receipt for that exact plan on local default, using the same read-only trailer predicate as `finishedCompletion` (do not call the mutating finishing routine for classification). If a live worktree/current start or newer incarnation conflicts with an older terminal receipt, fail closed, while permitting the matching already-integrated branch with cleanup pending; do not grant intake on title, missing branch, empty folder, ancestry/exit-zero alone, a held/null next action, or lack of a running worker. `stageOf` describes placement/approval, not lifecycle. `endedOn` and `nextOf` give a separate withdrawal seam: a retained withdrawn branch can have a terminal trailer there, and an unapproved removed place can leave its withdrawal only on records. Decide explicitly whether withdrawal qualifies; the witnessed and promised path is acceptance, while the approved requirement text also says “after its change has ended.” Do not silently treat a records-only Phase 1 stop, findings, blocked, held, failed launch, pending merge or merely uncommitted work as a retired change.
+
+Separate eligibility (caller is allowed to take unrelated intake) from target routing (Phase 1 in primary, Phase 2 goes to its own branch/worktree). For a finished caller allow `name` and new Phase 1 start/continuation, with explicit contextual permission to replace the retired title; don't remove role-name protection globally. For an active caller preserve own-change calls, including `next`/notifications; block unrelated intake writes before any worker check, draft, rename or launch. Check more than `start`: direct/auto-start `hand`, `draft`, `record`, `level`, approval routes and already-wanted start/open can bypass a start-only guard. Physical/workspace origin is enough to distinguish the normal leftover from the normal active worktree; it does not prove global session ownership when an active agent runs `cd`/`git -C`, a retained folder was removed outside the canonical tree, or the caller remains in an old workspace after taking a no-launcher/in-place fallback. If enforcing across such contexts, use trusted host workspace/session identity plus current start/hand ownership evidence where available; current `plannerHolds` is intentionally only a guard on the handing session for the named plan, not a general active-owner lookup. No universal host-independent session-to-workspace mapping was established.
+
+For Phase 1 research select a primary-checkout workspace explicitly on Paseo for the retired caller, without creating the **new change's** workspace. Both notification-service creation and CLI fallback must get that choice; preserve parent/return/wake-up handling and validate returned cwd. When explicit placement cannot be established, report a clear refusal rather than silently launching into the old workspace; CLI-style workers can use the explicit spawn cwd. Leave normal Phase 2 workspace handling, approval checks, ratings and ownership unchanged.
+
+**Exit paths.** Approve and stop: record wanted items and launch nobody; later intake remains possible. Approve and plan: existing `makePlace`/`startPlanner` makes a fresh place and hands off once, keeping the handing-session write guard; simple takes the same path with the item yes carried forward. Already wanted: `hand --unit planning --items` has its own ratings/readiness, no-host, and duplicate/uncertain-start guards. No host: carry on in the same session under existing rules; where a place exists point at its actual folder and do not advertise the session as free for unrelated intake while it owns this work. Launch refusal/uncertainty: keep the place and existing diagnostics/retry rules (no blind double start). In place, including held-then-open and already-wanted `open`: no separate planner, intake/approval from primary; current edit and check run in the new change's temporary worktree, never on the primary default branch itself. Read “from the primary checkout” as intake/dispatch unless owner explicitly changes the existing edit-isolation requirement. Findings/blocked return to the same planning, not a fresh unrelated intake; withdrawal and completion cleanup, completion retry, worker settlements and handling of held items remain separate. Preserve `done · old` after acceptance until the session voluntarily names a new topic or starts valid new intake.
+
+## Repository surfaces
+
+- `bin/govkit` (exists): the self launcher resolves Git common dir from cwd before loading main's cached kit. `govkit/bin/lib/install.mjs` (exists): installed launcher resolves kit relative to the script but leaves invocation cwd; generated usage and launcher hash/known-older-launcher handling matter if changing it. Prefer proving primary launcher invocation from a still-existing retired folder before widening discovery to arbitrary non-Git folders. Truly missing cwd cannot reliably start the process; a path outside the project needs a validated explicit project entry, not guessed ancestor search.
+- `govkit/bin/govkit.mjs` (exists): cwd/top setup, named-verb map, `refuseWhilePlanner` and pre-dispatch `handCheck`, `name` and unnamed `next`/`status`/`items`, named/ID hand forms, request/record inputs and `models` (separate parsing) are the dispatch boundary. Do not relocate update/install/release or ordinary read-only commands by a blanket rewrite. `govkit/bin/lib/git-store.mjs`, `inputs.mjs`, `target.mjs`, `paths.mjs` (exists): Git dirs, refs/worktree list, primary/default resolution, terminal trailers, target checkout/stage/drafts and canonical folder conventions. `openPlans`/`inProgressOf` serve queue state, not caller identity. `govkit/bin/lib/install.mjs` already distinguishes ended/merged changes for update; not an intake policy.
+- `govkit/bin/lib/action.mjs` (exists): `nextOf`, `startRun`/`autoStart`, `plannerTitle`/`nameLine`/`nameCommand`, `routeRun` intent check and yes/hold/research-only exits, `readyToPlan`, `makePlace`, `openRun`/`openInPlace`; phase rendering and owner-ask fingerprints already distinguish Phase 1 and Phase 2. `level.mjs`, `record-cmd.mjs`, `items.mjs`, `follow-up.mjs`, `models.mjs` under `govkit/bin/lib/` (exists): ratings/in-place mark, research/questions/drafts, ready queue and request evidence, role/profile selection; verify they see the intended repository and preserve owner checks. `session.mjs` (exists): per-session card/inputs memory is not lifecycle authority.
+- `govkit/bin/lib/hand.mjs` (exists): `handRun` chooses packet/hand directory and workspace; before a place it uses primary target dispatch and deliberately leaves workspace unset, after open it calls `ensureWorkspace`; `draftsOf`/`takeIn`, `handCheck`/`notOwner`, `endHands`, `handPlannerFor`/`handPlanningOn`/`startPlanner` and `plannerHolds` preserve return routing and ownership. Research return uses primary until change opens (existing transition tests); do not re-home packets to the old workspace. Generic `--unit planning --brief` is a hand-on, not the already-wanted `--items` path; do not redefine Phase 2 hand-on or leave a bypass.
+- `govkit/bin/lib/launch.mjs` (exists): `renameSession`, `ensureWorkspace`, `startWorker`, `createWithNotice`/`createAgentRequest`, `ownSession` and `sessionThere`. Workspace lookup is currently by folder **and title**; avoid inventing a workspace named for the new plan during Phase 1. Notice request carries workspace rather than a cwd override; fallback only supplies `--workspace` when an ID is set; wrong-cwd guard currently acts when response reports cwd. Handle unsupported/non-Paseo hosts through the existing adapter, not a new mandatory host.
+- `govkit/bin/lib/complete.mjs`, `integrate.mjs` (exists): committed default acceptance receipt, retry/cleanup, empty folder, retained workspace and done name; in-place commits the edit before merge and emits the same acceptance marker only on integration. `action.mjs` has distinct retained and removed withdrawal branches. Preserve cleanup ownership and nonfatal retention; automatic archive/close of retired workspaces is excluded.
+- `capabilities/sessions.md` (exists): approved names, workspace and ownership changes are scoped to those three requirements (R7–R9); keep end-of-change closure, launcher/host support, return and parallel workers intact (R1–R6, R10–R11). `capabilities/planning.md`, `proportion.md`, `model-selection.md`, `research.md`, `owner-approvals.md`, `completion.md`, `authority.md` (exists): adjacent phase, evidence, approval, ownership boundaries, not new requirements by inference.
+- `AGENTS.md`, `govkit/rules/always.md`, `govkit/bin/lib/install.mjs` generated agent preamble, `govkit/cards/planning.md`, `govkit/rules/ratings.md`, `govkit/docs/hand-over.md`, `govkit/docs/action-command.md`, `govkit/docs/completion.md` (exists): update main-workspace-only assumptions, “main never replaces done,” caller-workspace research, and “later commands from main” guidance to distinguish physical cwd and role. `govkit/docs/ratings-policy.md`, `govkit/docs/install-and-update.md`, `README.md`, `govkit/trace.md`, `govkit/needs.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`, `govkit.yaml` (exists): check references, generated rules and limits; change only stale claims/trace as necessary, keep the policy and check settings. `govkit/PLAN.md` (missing): stale roadmap reference is separate, not an intake dependency.
+- Records branch `items/completed-session-starts-planning.md`, `ledger.md`, `follow-ups/any-session-can-start-the-planning-of-th-20261209.md`, `follow-ups/after-completion-the-done-planner-cannot-20261209.md`, `follow-ups/when-a-hand-run-paseo-run-is-made-from-i-20261209.md` (exists): approved scope and three taken follow-ups, including arbor-docs-library placement failure and actual caller-workspace inheritance. `follow-ups/a-later-kit-command-closes-the-workspace-20261208.md` (exists but not used): explicitly excluded. `research.md` on `records`, `plans/one-place-and-owner/ledger.md`, `plans/general-hand-over/`, `plans/planning-redesign/` (exists): earlier naming/placement research (48–52) and redesign map (122) are leads, not evidence of current code. Related `records:items/phase-one-follow-up-hygiene.md` and `two-phase-path-driven-planning.md` (exists but not used): separate scope. Git history for launch includes general hand-over and Antigravity support after earlier naming research; do not revert adapter behavior.
+- `tests/govkit/hand-end.test.mjs`, `complete-merge.test.mjs`, `integrate.test.mjs`, `open.test.mjs`, `action-intent.test.mjs`, `action-corrections.test.mjs`, `check-route.test.mjs`, `render.test.mjs` (exists): cleanup/done rename and cwd hint, interrupted merge, in-place checks/hold/open/recovery, withdrawal, Phase 1 drafts/ratings/check fingerprint and Phase 2 rendering. Add CLI-from-retired fixture for `name`, queue and full intake chain, including relative input, subdir, accepted with retained cleanup, unrelated directory/detached/wrong project and active meaning/open/held/blocked callers with no side effects; add explicit decision case for withdrawal and same-name reuse. Keep exact completion retry and ordinary current-worktree calls working.
+- `tests/govkit/hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-return.test.mjs`, `launch.test.mjs`, `launch-contract.test.mjs`, `git-store.test.mjs`, `install.test.mjs` (exists): faked launch, workspace reuse, notify/fallback, hand taking/ownership, Git resolution and installed launcher integrity. Add fake stale caller that actually inherits cwd when workspace omitted, test both service and fallback receive the primary workspace and return to same owner, missing workspace outcome, worker-role title preservation, done-to-main rename and protection of active titles. At yes test approve-only, ordinary/simple and already-wanted fresh place, in-place/no-host fallback, failed/uncertain launch without duplicate, and originating-session write refusal until new planner closes. A focused cross-layer regression exercising accept then new Phase 1 from the same old cwd/session is missing from the located cases; direct library fixtures alone skip CLI origin/launcher resolution.
+
+## External sources
+none needed: repository and project records only.
+
+## What this changes
+
+Keep this as an intake and caller-context change with targeted guidance and proofs. A rename-only fix or a `cwd`-only fix cannot deliver it. Reuse the existing Phase 2 handoff and edit isolation, with no owner/workspace migration or changed acceptance/check policy. Settle scope on withdrawn sessions and unavailable/unknown caller identity before promising those cases; no active-session exception for unrelated intake.
+
+## Not checked
+
+No tests, builds, live trials, remote calls or tracked edits. Historical Paseo behavior was read, not reproduced; exact workspace selection when multiple primary workspaces exist, whether a host can reliably identify a caller after arbitrary shell cwd changes, and removed noncanonical workspace bootstrap were not proven. The evidence is static at the packet base plus the separately maintained project records; confidence high on observed command paths, conditional on host placement and the stated edge-case decisions.
+
+## Supersedes
+none: earlier reports describe earlier bases; their observations are leads, not overturned measurements.
