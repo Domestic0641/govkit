@@ -44,3 +44,115 @@ none
 - [corrected] Require primary research placement for every eligible Phase 1 caller that might otherwise inherit a different workspace, and specify how placement is established or refused when the host provides no cwd or cannot select a primary workspace. Preserve unsupported-host fallback and do not make a workspace for the new change. · evidence: approved item’s Research before the change exists scenario; plan What changes where and task 2.3 limit explicit placement to retired callers; hand.mjs handRun passes a null workspace before open; launch.mjs startWorker only compares cwd when returned · touches: meaning · why: Defined ownership precedence and release, and verifiable primary placement for all Phase 1 research.
 - [corrected] Include the binding and user guidance that currently defines a main session by its physical workspace and promises caller-workspace research; list the files/readers/purpose, matching generated copies and text-size implications. The existing primary-launcher advice can stay. · evidence: govkit/rules/always.md rule 6, generated AGENTS.md, govkit/cards/planning.md intake, and govkit/docs/hand-over.md roles, workspace and naming sections contradict or omit the new route; plan Parts affected, Documentation and Kit text proof omit them · touches: tasks · why: Specified explicit and implicit guards, synchronized guidance and named test-first proofs with cleanup.
 - [corrected] Name short runnable proofs and identify the existing cases being reused for unaffected paths; the single lifecycle proof as stated does not cover approve-and-stop, already-wanted and simple launches, no-launcher/in-place ownership, or worker result return from the retired caller. Put each new regression before the code it proves, say which check shows no side effects on refusal, and mechanically verify temporary-resource cleanup on failure as well as success. · evidence: plan Tests and tasks 1–3; hand-end.test.mjs acceptance tests exercise cleanup and done naming through direct helpers rather than retired-cwd CLI dispatch; shared fake uses after(cleanup); testing standard · touches: tasks · why: Specified explicit and implicit guards, synchronized guidance and named test-first proofs with cleanup.
+
+---
+
+entry: 2
+kind: approval
+record: plan-ledger
+plan: completed-session-starts-planning
+action: planning
+route: plan approved
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: Approve current change
+base: b7e8b78d5
+summary: After accepting a change, use the same conversation to start planning the next one and see its title follow the new topic.
+approved: meaning
+checked: 2026-12-11T04:37:34.467Z
+recorded: 2026-12-11T04:46:52.090Z
+
+## Approved
+The plan plans/completed-session-starts-planning/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint 72458c9795e1; the plan at b7e8b78d5).
+## Shown to the owner
+### How it will be built
+
+- After accepting a change, use the same conversation to start planning the next one and see its title follow the new topic.
+- Research for the new request runs in the primary checkout; when you say to continue, the next planner opens in a fresh workspace unless the work is in place or the host cannot start a planner.
+- An unfinished planner cannot take unrelated work; completed workspaces still remain readable.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Intake | CLI boundary | Resolve caller separately from the requested plan; refuse unrelated mutations by an active caller before side effects. |
+| Research | Host adapter | Explicitly select a primary-checkout workspace for eligible Phase 1 research on both start paths. |
+| Handoff | Existing change launch | Reuse approve-and-stop, fresh planner, already-wanted and in-place paths with existing ownership checks. |
+
+### Simpler alternatives considered
+
+- A title-only fix still leaves research in the wrong workspace; routing by target alone can let unfinished sessions start unrelated work.
+
+### Risks and assumptions
+
+- Assumes: a retained canonical folder can reach the primary launcher (checked: completion cleanup and launcher paths in the worker report).
+- Risk: older receipts or changed cwd could misclassify a live planner → use current ownership and verified host origin where available, reject conflicts, test reuse and leave own-change operations alone.
+- Risk: the host could ignore placement or return an uncertain launch → validate the placement and retain existing return and retry guards.
+
+### The ratings
+
+- Risk: middle: Changing session placement and ownership can strand an active planner if the boundary is wrong.
+- Openness: low: The wanted item fixes the finished-session behavior and excludes unfinished sessions.
+- Reach: middle: The change spans session naming, research placement, and handoff to a fresh workspace.
+
+After your yes: it is built and checked, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What this does to the size of kit text
+
+- All kit text: 23294 words now, 23282 words planned (−12 words, −0.1%)
+- govkit/rules/always.md: 1616 words now, 1613 words planned (−3 words, −0.2%)
+- govkit/cards/planning.md: 2066 words now, 2057 words planned (−9 words, −0.4%)
+
+Removed to pay for it:
+- govkit/rules/always.md: "A session in the project's main workspace is a main session." (11 words)
+- govkit/cards/planning.md: "A main session told to work on a wanted item … continues into Phase 2 after rating." (39 words)
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 5 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: Specify how current ownership overrides a retired origin after in-place or no-launcher continuation, and when it ends; the old acceptance receipt and cwd do not change when the same session takes ownership of a new change. Define how a known owner using the primary shell and a caller with ambiguous evidence are treated without blocking their own change.
+   Corrected: Defined ownership precedence and release, and verifiable primary placement for all Phase 1 research.
+2. Found: Enumerate the intake mutations and how the guard treats implicit writes, rather than leaving coverage to the target-name/write maps; protect valid own-change checks and retired research returns.
+   Corrected: Specified explicit and implicit guards, synchronized guidance and named test-first proofs with cleanup.
+3. Found: Require primary research placement for every eligible Phase 1 caller that might otherwise inherit a different workspace, and specify how placement is established or refused when the host provides no cwd or cannot select a primary workspace. Preserve unsupported-host fallback and do not make a workspace for the new change.
+   Corrected: Defined ownership precedence and release, and verifiable primary placement for all Phase 1 research.
+4. Found: Include the binding and user guidance that currently defines a main session by its physical workspace and promises caller-workspace research; list the files/readers/purpose, matching generated copies and text-size implications. The existing primary-launcher advice can stay.
+   Corrected: Specified explicit and implicit guards, synchronized guidance and named test-first proofs with cleanup.
+5. Found: Name short runnable proofs and identify the existing cases being reused for unaffected paths; the single lifecycle proof as stated does not cover approve-and-stop, already-wanted and simple launches, no-launcher/in-place ownership, or worker result return from the retired caller. Put each new regression before the code it proves, say which check shows no side effects on refusal, and mechanically verify temporary-resource cleanup on failure as well as success.
+   Corrected: Specified explicit and implicit guards, synchronized guidance and named test-first proofs with cleanup.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- planner-handoffs-should-defer-approval-s-20261211 · Planner handoffs should defer approval stops to the planning card (open when the Meaning was checked)
+- the-thrown-error-for-a-refused-start-rea-20261209 · The thrown error for a refused start reads "Error: Error: Model … not found" when printed with its type, since Paseo's own line already begins `Error:` (open when the Meaning was checked)
+- the-start-of-a-delivery-review-runs-ever-20261209 · The start of a delivery review runs every task's proof and the project's check inside one command, for half an hour on a large change, and nothing wakes the session when it ends, so the work stands still until the owner asks (open when the Meaning was checked)
+- tests-govkit-move-from-old-kit-test-mjs-20261209 · tests/govkit/move-from-old-kit.test.mjs fails under GOVKIT_LAUNCHER=none (open when the Meaning was checked)
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- the-kit-omits-the-background-mark-so-a-w-20261208 · The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-service-call-that-fails-with-no-error-20261208 · A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` (open when the Meaning was checked)
+- a-research-worker-s-valid-result-is-refu-20261208 · A research worker's valid result is refused as not-started by govkit next after planning was started again (open when the Meaning was checked)
+- a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+- a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
