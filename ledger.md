@@ -5445,3 +5445,103 @@ Start the approval comparison fix. It has no dependency.
 ## Follow-ups read
 - task-corrections-must-use-the-plan-versi-20261211: taken up by approval-comparison-defect.
 - planner-handoffs-should-defer-approval-s-20261211: left; this fix does not change handoffs.
+
+---
+
+entry: 53
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-11
+session: 01a26534-63a3-754a-ad17-80e97e375c0d
+authority: Yes use solmlow for planning , sol medium for review and terra medium for execution
+base: de8ab7657
+summary: Let the planning card drive planner handoffs
+concerns: review-first-plan-commits (sessions)
+checked: 2026-12-11T13:09:05.216Z
+recorded: 2026-12-11T13:10:42.142Z
+
+## Approved
+- item review-first-plan-commits
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Reversible wording fix, checked at the outgoing prompt; no guard changes.
+- Openness: low: The owner named the card as the source of stops and routes.
+- Reach: middle: One handoff path and its focused checks.
+
+### Item 1 of 1: Let the planning card drive planner handoffs
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: starts the planner with consistent instructions.
+- Objective: Owner's time: avoids an unnecessary approval stop.
+
+**Why**
+
+The handoff wrongly says nothing can be committed before plan approval, causing a review-first planner to stop and ask for permission it does not need.
+
+**What changes**
+
+- The receiving planner reads the brief and runs the command that shows the planning card.
+- The brief carries scope and explicit owner restrictions; the card gives the stops and routes.
+- Review-first work can record the draft and review before the approval ask, but implementation still waits for the owner's yes.
+
+**Why this is the least that does it**
+
+Remove competing workflow instructions rather than maintain another description of each path.
+
+**You will see**
+
+- A focused check of the outgoing planner handoff.
+
+**Not included**
+
+- Changes to approval or review rules, or to notices outside the handoff.
+
+Planner: when you say yes, it starts on the normal-planner (pi · openai-codex/gpt-6.2-sol · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Let the planning card drive planner handoffs (review-first-plan-commits).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Plan this item now; it has no dependencies.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+
+The owner directed the receiving agent to read the brief and run the command for the card, which supplies stops and routes. The owner said “Yes” to the card-driven handoff fix.
+
+## Research relied on
+
+none needed: the two filed follow-ups identify the same misleading line and the focused tests verify the approval sequence.
+
+## Capabilities and overlaps
+
+Sessions covers the planner handoff. The task-correction approval comparison is separate; this item does not change approval checks.
+
+## Why these items
+
+One handoff wording fix answers both reports.
+
+## What comes next
+
+Plan this item now; it has no dependencies.
+
+## Follow-ups read
+
+- planner-handoffs-should-defer-approval-s-20261211: taken up by review-first-plan-commits.
+- make-the-planner-handoff-describe-when-r-20261211: taken up by review-first-plan-commits for the handoff.
