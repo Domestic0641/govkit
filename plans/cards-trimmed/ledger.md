@@ -1124,3 +1124,27 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 19
+kind: delivery-review
+record: plan-ledger
+plan: cards-trimmed
+action: delivery-review
+route: passed
+date: 2026-12-11
+session: afb4bd72-0d5a-4c1c-a225-baadc9159aec
+authority: none needed
+base: 8c75e8c65
+summary: Re-check confirms finding 17.1 is fixed and the full 873-test project check passed with no flags.
+reviewer: same context · model unknown
+
+## What was corrected
+Updated `tests/govkit/action-intent.test.mjs:113` (+1 -1) to include `workers` in the expected `no-such-rule` refusal list, resolving delivery-review finding 17.1.
+
+## Checked against
+Read commit `8c75e8c65`, finding 17.1, Task 2's proof (`tests/govkit/action-intent.test.mjs`, 59 passed, 0 failed), and the mechanical check at `8c75e8c65` (all 873 tests in the project check passed, `flags: none`, no unplanned files).
+
+## Findings
+none
