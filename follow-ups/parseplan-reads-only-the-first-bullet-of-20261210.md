@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: cards-trimmed
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Accept
