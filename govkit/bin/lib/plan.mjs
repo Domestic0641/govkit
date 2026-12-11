@@ -877,17 +877,19 @@ export const SIMPLE_YES = 'It is built by a worker you can see, checked, merged 
 // What a yes sets going for a plan: a plan on the simple path is built, checked, merged and published; any other is written out, reviewed, then built.
 export const yesOf = plan => plan?.ratings?.present && follows(plan).path === 'simple' ? SIMPLE_YES : PLAN_YES;
 // The three ratings, a line of reason each, and what follows after the yes: what the owner is shown where a plan with a Review line shows how it is reviewed.
-// For a plan that was reviewed before the ask (`reviewed`), what follows the yes is the build: the plan is written and reviewed already.
-export const reviewedAfterYes = plan => `After your yes: it is built and checked${follows(plan).freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it. The plan is written and was reviewed before this ask.`;
-const ratingsShown = (plan, reviewed = false) => {
+// For a plan that was reviewed before the ask (`reviewed`), what follows the yes is the build, or, when every current task already has valid delivery evidence (`delivered`), checking the already-built work toward final acceptance.
+export const reviewedAfterYes = (plan, {delivered = false} = {}) => delivered
+  ? `After your yes: the work is already built and no further build is planned; it is checked${follows(plan).freshDelivery ? ' by a fresh session' : ''} and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.`
+  : `After your yes: it is built and checked${follows(plan).freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it. The plan is written and was reviewed before this ask.`;
+const ratingsShown = (plan, reviewed = false, delivered = false) => {
   const k = plan.ratings, cap = f => f[0].toUpperCase() + f.slice(1);
-  return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), ...(k.path.inPlace ? [`- Path: done in place, shown right by: ${k.path.check}`] : []), '', reviewed ? reviewedAfterYes(plan) : follows(plan).afterYes];
+  return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), ...(k.path.inPlace ? [`- Path: done in place, shown right by: ${k.path.check}`] : []), '', reviewed ? reviewedAfterYes(plan, {delivered}) : follows(plan).afterYes];
 };
-export function planHow(plan, {reviewed = false} = {}) {
+export function planHow(plan, {reviewed = false, delivered = false} = {}) {
   const part = (head, label) => { const t = planPartOf(plan, label); return t ? ['', `### ${head}`, '', t] : []; };
   const r = plan.review ?? parseReview(''), how = LEVEL_HOW[r.level] ? `${LEVEL_HOW[r.level]}.${r.why ? ` Why: ${r.why}` : ''}` : planPartOf(plan, 'Review');
-  return ['### How it will be built', '', planPartOf(plan, 'Executive summary'), ...part('What changes where', 'What changes where'), ...part('Simpler alternatives considered', 'Simpler alternatives considered'),
-    ...part('Risks and assumptions', 'Risks and assumptions'), '', ...(plan.ratings?.present ? ratingsShown(plan, reviewed) : [reviewed ? reviewedAfterYes(plan) : `How it is reviewed: ${how}`])].join('\n');
+  return [delivered ? '### How it was built' : '### How it will be built', '', planPartOf(plan, 'Executive summary'), ...part('What changes where', 'What changes where'), ...part('Simpler alternatives considered', 'Simpler alternatives considered'),
+    ...part('Risks and assumptions', 'Risks and assumptions'), '', ...(plan.ratings?.present ? ratingsShown(plan, reviewed, delivered) : [reviewed ? reviewedAfterYes(plan, {delivered}) : `How it is reviewed: ${how}`])].join('\n');
 }
 const yesBlock = (lines, next, way = '') => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : []), ...(way ? ['', way] : [])].join('\n');
 // The actions of the plan that need the owner's yes, numbered, one line each (or one line saying none are needed), and the end of every plan ask: what the yes covers, then the choice.
@@ -896,8 +898,14 @@ export const ACTIONS_ONLY = 'Only the actions listed above are taken; any other 
 const actionsBlock = plan => { const list = (plan?.actions ?? []).map(a => collapse(a.replace(/`/g, ''))).filter(Boolean); return ['### Actions that need your yes', '', ...(list.length ? list.map((a, i) => `${i + 1}. ${a}`) : [NO_ACTIONS])].join('\n'); };
 // "Your choice": approve and begin (recommended, with what it does on the plan's path), approve and hold, revise, withdraw.
 export const REVIEWED_YES = 'It is built next, then checked, and you are asked to accept it.';
-const choiceBlock = (plan, reviewed = false) => {
+const REVIEWED_DELIVERED_YES = 'The work is already built and no further build is planned; it is checked and moves toward your final acceptance. This approval does not merge the change or grant a timing exception.';
+const choiceBlock = (plan, reviewed = false, delivered = false) => {
   const simple = plan?.ratings?.present && follows(plan).path === 'simple';
+  if (reviewed && delivered) return ['### Your choice', '',
+    '1. Approve and begin (recommended): no further build is planned; the already-built work is checked and moves toward your final acceptance (this approval does not merge the change or grant a timing exception).',
+    '2. Approve and hold: your yes is recorded and nothing moves forward until you say to go ahead.',
+    '3. Revise: nothing is recorded; tell me what to change.',
+    '4. Withdraw: the change is dropped without merging.', '', 'Say yes to approve and begin.'].join('\n');
   if (reviewed) return ['### Your choice', '',
     '1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.',
     '2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.',
@@ -909,7 +917,7 @@ const choiceBlock = (plan, reviewed = false) => {
     '3. Revise: nothing is recorded; tell me what to change.',
     '4. Withdraw: the change is dropped and nothing is recorded.', '', 'Say yes to approve and begin.'].join('\n');
 };
-const asksEnd = (plan, lines, next, reviewed = false) => [actionsBlock(plan), yesBlock([...lines, ACTIONS_ONLY], next), choiceBlock(plan, reviewed)];
+const asksEnd = (plan, lines, next, reviewed = false, delivered = false) => [actionsBlock(plan), yesBlock([...lines, ACTIONS_ONLY], next), choiceBlock(plan, reviewed, delivered)];
 // The decisions that are the owner's: each decision of the plan that carries an "Ask" line, printed before everything else of the plan, with the question, the choice
 // recommended, the options rejected and the reason. Empty for a plan with none, which is shown as before.
 export const DECISIONS_HEAD = '### Decisions for you';
@@ -924,16 +932,16 @@ export function planShown(plan, {sizes} = {}) { return [...decisionsShown(plan),
 // finding lines are read (`findingsOf`): a line's text is the claim, then ` · evidence: …`, ` · touches: …` and, once settled, ` · why: <the reason>`. The owner is shown the claim and
 // the reason; where the evidence lies and what it touches stay in the ledger.
 const SETTLED_SAID = {corrected: 'Corrected', accepted: 'Accepted', narrowed: 'Narrowed', rejected: 'Not taken up', dropped: 'Dropped', open: 'Still open'};
-export function reviewShown(review) {
+export function reviewShown(review, {delivered = false} = {}) {
   const part = (text, key) => new RegExp(` · ${key}: (.*?)(?= · (?:evidence|touches|why): |$)`).exec(text)?.[1] ?? '', clean = s => collapse(String(s ?? '').replace(/`/g, ''));
   const found = (review?.findings ?? []).filter(f => f.status !== 'note'), notes = Number(review?.notes ?? (review?.findings ?? []).filter(f => f.status === 'note').length) || 0;
   const lines = found.flatMap((f, i) => { const text = String(f.text ?? ''), why = clean(part(text, 'why'));
     return [`${i + 1}. Found: ${clean(text.split(' · evidence: ')[0].split(' · touches: ')[0].split(' · why: ')[0])}`, `   ${SETTLED_SAID[f.status] ?? clean(f.status)}${why ? `: ${why}` : '.'}`]; });
   return ['### What the review found', '', `A fresh reviewer reviewed this plan before you were asked. ${found.length ? `It raised ${found.length === 1 ? 'one point' : `${found.length} points`}; what was done about ${found.length === 1 ? 'it' : 'each'} is below, and the plan above is the plan as it now stands.` : 'It found nothing to put right.'}`,
-    ...(lines.length ? ['', ...lines] : []), ...(notes ? ['', `It also left ${notes === 1 ? 'one note' : `${notes} notes`} for the build, which ${notes === 1 ? 'changes' : 'change'} nothing you are asked to approve.`] : [])].join('\n');
+    ...(lines.length ? ['', ...lines] : []), ...(notes ? ['', `It also left ${notes === 1 ? 'one note' : `${notes} notes`}${delivered ? '' : ' for the build'}, which ${notes === 1 ? 'changes' : 'change'} nothing you are asked to approve.`] : [])].join('\n');
 }
-// The ask on a plan that was reviewed first: the ask on a plan, with what the review found and what was corrected before the actions, what a yes does and the choice. A yes sets the build going.
-export function reviewedShown(plan, review, {sizes} = {}) { return [...decisionsShown(plan), planHow(plan, {reviewed: true}), ...growthShown(sizes), reviewShown(review), ...asksEnd(plan, [REVIEWED_YES], '', true)].join('\n\n'); }
+// The ask on a plan that was reviewed first: the ask on a plan, with what the review found and what was corrected before the actions, what a yes does and the choice.
+export function reviewedShown(plan, review, {sizes, delivered = false} = {}) { return [...decisionsShown(plan), planHow(plan, {reviewed: true, delivered}), ...growthShown(sizes), reviewShown(review, {delivered}), ...asksEnd(plan, [delivered ? REVIEWED_DELIVERED_YES : REVIEWED_YES], '', true, delivered)].join('\n\n'); }
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
 // `items`: [{id, title, capabilities: [names], dependsOn, contributesText, why, whatChanges, see, notIncluded}] (an older item has no contributesText or see: those parts are left out), in the order they are recorded; `newCapabilities`:
