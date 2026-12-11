@@ -16,7 +16,7 @@ delivery-reviewer:
   thinking: "medium"
   owner: "No use open ai models only . Sollow for planning , sol meidum for review , Terra meidum for execution . Be sure to decompose the tasks as much as possible ."
 worker:
-  provider: "openai-codex"
-  model: "gpt-6.2-terra"
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-terra"
   thinking: "medium"
   owner: "No use open ai models only . Sollow for planning , sol meidum for review , Terra meidum for execution . Be sure to decompose the tasks as much as possible ."
