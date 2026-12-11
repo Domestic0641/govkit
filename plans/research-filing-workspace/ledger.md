@@ -88,3 +88,38 @@ first approval
 - a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
 - a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: research-filing-workspace
+action: execute
+route: delivered
+date: 2026-12-11
+session: c95ca915-ac26-4b4a-ab13-51d51ab84cac
+authority: none needed
+base: 4f8c05697
+summary: Correct research return lookup at meaning stage and cover filing and refusal
+task: 1
+outcome: done
+worker: tasks-20261211041621 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `govkit/bin/lib/hand.mjs` to locate drafts in the change worktree at meaning and open, retaining the matching-action guard. Added a meaning-stage research return regression in `tests/govkit/hand-return.test.mjs`, including refusal for a mismatched action.
+
+## Proof observed
+`node --test tests/govkit/hand-return.test.mjs`: 29 tests passed, 0 failed; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

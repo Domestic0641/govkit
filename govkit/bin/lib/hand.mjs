@@ -584,11 +584,11 @@ function costText(cost, fromLog) {
 }
 // What to do after a hand failed: hand the unit again, or do it here; blocked when it keeps failing.
 const retryLine = h => `Next: hand it again: govkit hand ${h.plan} --unit ${h.unit}${h.unit === 'tasks' && h.numbers?.length ? ` --tasks ${h.numbers.join(',')}` : h.unit === 'research' && h.numbers?.length ? ` --questions ${h.numbers.join(',')}` : ''}; or do the work in this session; if it fails again, take the route blocked.`;
-// The drafts of the action that handed a hand-over: in the worktree once the change is open (research handed at the intent stage is
-// taken there when the change was opened meanwhile), else in the primary checkout.
+// The drafts of the action that handed a hand-over: in the change worktree at meaning or open (including research handed at intent
+// before the place was made), else in the primary checkout.
 function draftsOf(repo, h) {
   const t = targetOf(h.plan, NOTHING_WRITTEN);
-  const top = stageOf(repo, t) === 'open' ? worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? repo : primaryTop(repo), dir = join(top, draftsDir(t.name)), started = readStart(dir);
+  const top = stageOf(repo, t) !== 'intent' ? worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? repo : primaryTop(repo), dir = join(top, draftsDir(t.name)), started = readStart(dir);
   const live = !!started && started.action === h.action && started.target === h.target;
   const noteHand = () => updateStart(dir, cur => { const now = cur ?? started; return (now.hands ?? []).includes(h.id) ? now : {...now, hands: [...(now.hands ?? []), h.id]}; });
   return {t, dir, started, live, noteHand};
