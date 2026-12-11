@@ -29,5 +29,5 @@ Whether the open change simple-work-approved-by-its-item already changes draftsO
 - for: sessions
 - seen-in: general-hand-over
 - project: none
-- status: open
-- note: open: Yes and keep the follow ups
+- status: taken
+- note: taken: research-filing-workspace (the owner said: Yes)
