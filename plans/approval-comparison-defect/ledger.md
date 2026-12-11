@@ -136,3 +136,178 @@ first approval, on the plan as reviewed
 - after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
 - a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: approval-comparison-defect
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: 6af2fef7a
+summary: Added the approved-revision task correction regression and reusable starting state.
+task: 1
+outcome: partly done
+worker: tasks-20261211131055 · openai-codex/gpt-6.1-terra
+
+## Done
+Added the named regression and reusable built approved-revision state in tests/govkit/action-corrections.test.mjs. The case checks the plan-written and corrected routes, no new approval or review, and resumption of execution.
+
+## Proof observed
+The named node --test selector failed on old code at the baseline-dependent assertion: plan written --check did not refuse with use-corrected. The initial run instead encountered an incomplete approval draft; filling it exposed the intended failure. Afterward the test was adjusted to restore the draft before the corrected route; that final adjustment and the passing proof await the fix: not verified
+
+## Differs from the task
+The passing proof cannot be observed before the production fix. The shared setup is in the named test file and can be reused by the rollback case.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: approval-comparison-defect
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: 6af2fef7a
+summary: Added rollback regression test and observed its failure on old code.
+task: 2
+outcome: partly done
+worker: tasks-20261211131220 · openai-codex/gpt-6.1-terra
+
+## Done
+Added the separate rollback case in tests/govkit/action-corrections.test.mjs, sharing the approved revision through built. It checks the corrected refusal and that plan written requires the owner and identifies the approval commit rather than the initial draft.
+
+## Proof observed
+node --test --test-name-pattern='approved revision rejects rollback to initial Meaning' tests/govkit/action-corrections.test.mjs: failed on old code at the expected baseline-dependent assertion: missing meaning-changed exception. The subsequent owner and commit assertions have not run. Passing proof awaits the implementation fix: not verified
+
+## Differs from the task
+The requested passing run cannot be observed before the fix; the planner must run the proof after the fix.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: approval-comparison-defect
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: 6af2fef7a
+summary: Pinned wording-only compatibility through a post-review task correction.
+task: 3
+outcome: done
+worker: tasks-20261211131324 · openai-codex/gpt-6.1-terra
+
+## Done
+Extended `tests/govkit/action-corrections.test.mjs` to correct a task after the marked wording-only write, an unmarked write, and a passing review; asserts execution resumes without another approval or plan review.
+
+## Proof observed
+`node --test --test-name-pattern='plan written with --unchanged records the reason' tests/govkit/action-corrections.test.mjs`: one test passed, zero failed, 5.26 seconds · passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: approval-comparison-defect
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: 3cbdb616c
+summary: Compare corrections with the approved plan and later recorded wording-only revision
+task: 4
+outcome: done
+worker: tasks-20261211131429 · openai-codex/gpt-6.1-terra
+
+## Done
+Changed `govkit/bin/lib/action.mjs` to compare the worktree Meaning against the latest approval snapshot or the latest subsequent recorded wording-only snapshot, refusing an unchanged result without a readable baseline. Review gating, protected wording checks and approval fingerprints remain unchanged.
+
+## Proof observed
+`node --test --test-name-pattern='approved revision allows task-only correction|plan written with --unchanged records the reason' tests/govkit/action-corrections.test.mjs`: 2 tests passed; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: approval-comparison-defect
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: 3cbdb616c
+summary: Corrected the owner-stop approval reference.
+task: 5
+outcome: done
+worker: tasks-20261211131538 · openai-codex/gpt-6.1-terra
+
+## Done
+Changed `govkit/bin/lib/action.mjs` to identify the commit adding the latest approval in the owner-stop refusal; when no approval exists it omits the approval reference.
+
+## Proof observed
+`node --test --test-name-pattern='approved revision rejects rollback to initial Meaning' tests/govkit/action-corrections.test.mjs`: one test passed, zero failed, with the shared routing fix present; passed
+
+## Differs from the task
+No. The routing fix in the same file was made separately by another worker and was present during the proof.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

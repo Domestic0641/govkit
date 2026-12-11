@@ -673,14 +673,16 @@ export function unchangedReasons(repo, t, all = false) {
     return m.action === 'planning' && m.route === 'plan written' && m.target === t.label && m['meaning-unchanged'] ? [m['meaning-unchanged']] : [];
   });
 }
-// The newest `plan written` commit when the plan's ledger holds an approval and the Meaning in the worktree is the Meaning that commit holds
-// (each `plan written` since the approval kept it so), else null.
+// Compare with the latest approval, or a later recorded wording-only revision of it.
 const hasApproval = (repo, t) => { try { return parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries.some(e => hv(e, 'kind') === 'approval'); } catch { return false; } };
 function approvedMeaning(repo, t) {
-  const written = writtenPlan(repo, t), text = planText(repo, t.name);
-  if (!written || text === null) return null;
-  const approved = hasApproval(repo, t), then = approvedOf(readAt(repo, written.commit, planFile(t.name)) ?? '');
-  return approved && then !== null && approvedOf(text) === then ? written.commit : null;
+  const approval = approvalCommit(repo, t), text = planText(repo, t.name);
+  if (!approval || text === null || readAt(repo, approval, planFile(t.name)) === null) return null;
+  const wording = trailersWhere(repo, `${approval}..HEAD`, '^Govkit-Meaning-Unchanged: ', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label && c['meaning-unchanged']);
+  const baseline = wording?.commit ?? approval, saved = readAt(repo, baseline, planFile(t.name));
+  if (saved === null) return null;
+  const then = approvedOf(saved);
+  return then !== null && approvedOf(text) === then ? baseline : null;
 }
 // yes when a plan review (passed or findings) was routed after the newest `plan written`: the Meaning as written has been reviewed.
 const reviewedSinceWritten = (repo, t) => {
@@ -1081,8 +1083,8 @@ function routeRun(ctx, opts) {
     && started.yesFor === sha1(approvedOf(planNow()) ?? '') ? collapse(started.approved) : '';
   const owner = collapse(opts.owner) || yes;
   if (stopped && !owner && !opts.check) {
-    const was = action === 'planning' && name === 'plan written' ? writtenPlan(repo, t) : null;
-    throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner${was ? ` (the Meaning is not as it was when it was approved, ${shortOf(repo, was.commit)})` : ''}; ask them, then pass their words: --owner "<their words>".`);
+    const was = action === 'planning' && name === 'plan written' ? approvalCommit(repo, t) : null;
+    throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner${was ? ` (the Meaning is not as it was when it was approved, ${shortOf(repo, was)})` : ''}; ask them, then pass their words: --owner "<their words>".`);
   }
   // The third round: a correction that needs no new approval (the Meaning unchanged, a wording change, a corrected delivery) needs the owner's words first.
   let answered = null;
