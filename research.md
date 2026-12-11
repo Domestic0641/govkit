@@ -12394,3 +12394,86 @@ No tests, builds, live trials, remote calls or tracked edits. Historical Paseo b
 
 ## Supersedes
 none: earlier reports describe earlier bases; their observations are leads, not overturned measurements.
+
+---
+
+entry: 140
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: de8ab7657
+summary: Map the approval comparison defect and its smallest regression proofs
+concerns: owner-approvals
+status: open
+
+## Question
+Which repository surfaces relate to comparing a post-approval task correction to a plan revised during review? Identify the wrong baseline, authoritative approved baseline, affected callers, and smallest independent proofs for accepting task-only changes and still requiring approval for changes to approved meaning. This decides the files, task boundaries, and verification.
+
+## Where to look
+Repository and project evidence only: owner-approvals requirements, route and approval code, tests and fixtures, the taken-up follow-up, related plans and history. Confirm whether other callers or paths need coverage. No code changes or test runs.
+
+## Budget and stop
+Four minutes; stop when the baseline and affected paths are traced, the recorded failure is located, and test selectors or fixtures are identified. Flag gaps.
+
+## Handed to
+Research worker: trace repository facts for the plan.
+
+---
+
+entry: 141
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: de8ab7657
+summary: Traced review-first approval baseline, dependent routes and focused regression proofs
+concerns: owner-approvals
+answers: 1
+outcome: answered
+
+## Answer
+Observed: `approvedMeaning` in `govkit/bin/lib/action.mjs` compares the worktree's `approvedOf` projection with the newest `planning: plan written` commit, merely checking that some approval exists. On review-first work, `corrected` can commit changes to Meaning before `plan approved` adds the approval; no newer `plan written` is necessary. The actual approved version is the plan in the commit adding the latest approval entry, already located by `approvalCommit` and read by `approvedPlan`. The recorded case has initial writing 301b8d389, review findings b79eef55e, correction b7e8b78d5, approval df80abc7c, then execution findings 4c0601d07. The diff from writing to approval includes substantial Meaning changes. The taken follow-up records `corrected --check` refusing after Tests and a fixture task alone changed; the refusal itself was not independently reproduced.
+
+Observed callers: `approvedMeaning` drives the planning start hint, `correctable` and `corrected`, the `plan written` use-corrected guard and ownerless decision, and planning-view routing. `meaningUnchanged` separately compares committed HEAD to latest written and populates review ledger `meaning-unchanged`. `hand.mjs` has another independently implemented approved-meaning reconstruction using only plan-written commits, including special handling of wording-only trailers; bounded re-review packet text can therefore also report the wrong approved baseline. `approvedPlan` is already used for protected wording-change checks and approval summaries. `reviewedSinceWritten` independently checks for review after writing; retain that guard. `approvedOf` excludes rating/review-level details and tasks; use the same projection rather than raw full-plan equality.
+
+Inference: a solution must distinguish actual last approval from subsequent reviewed `--unchanged` wording-only writes; replacing every last-written comparison blindly with an approval-commit comparison can break their existing semantics. Missing approval, multiple approvals, unreviewed changes, worktree versus HEAD, and both review-first and approval-first paths need deliberate handling. Confidence high in traced mismatch and callers; medium on the exact smallest implementation, especially wording-only behavior.
+
+Small independent proofs: (1) extend the review-first fixture in `tests/govkit/action-corrections.test.mjs`: write, review findings, correct Meaning, approve, make a task-only correction with settled findings; assert `corrected --check` and route succeed, no extra approval/review, and correct next action; verify `plan written` instead gives `use-corrected`. (2) independently after the same approved revision change protected Meaning: `corrected` refuses, `plan written` needs owner's words; retain no-review refusal and check/approval fingerprint protections. (3) focused review-ledger and bounded re-review packet cases verify the corrected approved baseline and the `--unchanged` trailer/reason behavior, not just route success. Existing selectors and fixtures below are starting points, not observed test results.
+
+## Repository surfaces
+- `capabilities/owner-approvals.md` — exists; approval summary and checked drafts bind what owner approved, especially requirements R1 and R4.
+- `capabilities/review.md` — exists; review-first correction and unchanged-meaning correction rules, notably R7.
+- `capabilities/authority.md`, `capabilities/planning.md` — exists; authority boundary and planning/task context.
+- `govkit/bin/lib/action.mjs` — exists; baseline functions, independent review guard, routes, review ledger header, check fingerprints and approval-commit lookup. `standingPlan`/`checkReviewedPlan` protect delivery separately; not evidence that review gate may be removed.
+- `govkit/bin/lib/plan.mjs` — exists; `approvedOf` projects Meaning; `protectedChanges` constrains wording-only changes.
+- `govkit/bin/lib/hand.mjs` — exists; separate historical reconstruction in bounded review packet, requires coverage or explicit exclusion based on observed behavior.
+- `govkit/bin/lib/git-store.mjs` — exists; repository/ref reads backing historical lookup.
+- `tests/govkit/action-corrections.test.mjs` — exists; `planReviewFirst`, `REVIEW_FIRST`, `yesArgs`, the 'reviewed first: corrections before the yes' fixture and wording-only cases provide focused scaffolding.
+- `tests/govkit/open.test.mjs` — exists; 'corrected after findings on the tasks' covers approval-first negative and positive cases; 'the command writes meaning-unchanged' covers ledger projection.
+- `tests/govkit/hand-rereview.test.mjs` — exists; bounded packet and `--unchanged` diff tests cover separate caller.
+- `tests/govkit/action-intent.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs` — exists; meaning comparison, approval-check and shared fixtures. `tests/govkit/plan.test.mjs` tests projection exclusions.
+- `govkit/cards/planning.md`, `govkit/rules/findings.md` — exists; reviewed-first and correction flow, including wording-only route and retry limit.
+- `govkit.yaml` — exists; project check configuration; no proposed change identified.
+- `follow-ups/task-corrections-must-use-the-plan-versi-20261211.md` on `records` — exists; observed refusal, owner request, taken status and original failure base.
+- `items/approval-comparison-defect.md` on `records` — exists; approved scope includes task-only correction and real-meaning guard, excludes rule changes and changes to the originating plan.
+- `plans/completed-session-starts-planning/plan.md` and its ledger on `change/completed-session-starts-planning` — exists; commits 301b8d389, b7e8b78d5, df80abc7c and 4c0601d07 trace the failure sequence; compared plan at writing and approval. Search included branch history and records tree.
+- Other related open plans: originating completed-session plan above is active; exhaustive review of unrelated open plans was not needed for this bounded trace.
+
+## External sources
+none needed: repository-only question.
+
+## What this changes
+Include route baseline and independently reconstructed review reporting in the affected-surface decision; preserve review gating, check fingerprints, protected wording and owner approval for genuine changes. The approved item does not call for requirement changes or editing the originating plan. Separate focused behavioral proofs can expose a routing fix that leaves review reporting wrong.
+
+## Not checked
+No code changed, no tests run, and no refusal reproduced, as instructed. Did not inspect every history entry, every unrelated active plan, or all tests in full. The follow-up is evidence of the reported invocation, not a captured command transcript. Exact behavior after wording-only writes needs a targeted test before final implementation choice.
+
+## Supersedes
+none
