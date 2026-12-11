@@ -412,3 +412,76 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: accurate-reviewed-approval
+action: delivery-review
+route: passed
+date: 2026-12-11
+session: 01a2655f-3ff5-7612-b2e6-815b1a109fd7
+authority: none needed
+base: 627ebc80e
+summary: Restored test-first baseline verified; all four focused cases and the project check passed, with no open findings.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test tests/govkit/reviewed-approval-form.test.mjs` · exit 0 · 9.1 s
+    # Subtest: reviewed approval keeps future-build wording with blocked evidence
+    ok 4 - reviewed approval keeps future-build wording with blocked evidence
+      ---
+      duration_ms: 2300.8952
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9055.856246
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 627ebc80e; not run again: the proofs of task 1 and the project's check (--fresh runs everything again).
+- Size: 3 files changed, +82 -4 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/action-corrections.test.mjs
+- Evidence that differs from the task: task 1 (entry 7): No. Re-ran only the dedicated approval-form proof after the test restoration already present at the handed base.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 246.9 s (expected 180 s)
+    Time: 246.9 s in the run, against 180 s at growing; 880 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 65.4 s in the run (old); tests/govkit/complete-merge.test.mjs 103.3 s in the run (old); tests/govkit/hand-packets.test.mjs 66.5 s in the run (old)
+- Proof lines: task 1 f39998e54618
+- Checked on: code 0eb38c17052e1e44c6749a0c285633d0133b3186 · default branch f9b09c87da50fef6e649fafd7e9a637d95582f02 · project check passed
+flags: differs from the task, task 1
+
+## What was read and what the check flagged?
+Read the recorded check, current plan and ledger (including the latest evidence), changed-file list, approved item, capability purpose and requirements. Compared the correction with the earlier review base and the test-first commit. The reused focused proof passed all four cases in 9.1 s; the reused project check passed all 880 tests in 246.9 s against 180 s expected, with three unchanged files over 60 s and no new or changed file over the limit. The check flags the latest evidence because its answer is longer than “no”; it describes only running the named proof on the restored baseline, not a departure from the task. The named corrections suite remains identical to `main`, as planned. I ran no tests.
+
+## Is each task delivered as planned?
+Yes. For the task to describe the remaining work accurately, the production diff is unchanged since the previous review. The correction removes only the three late assertions. The restored proof still distinguishes complete evidence from absent, partly done and blocked evidence, checks the required approval label in the already-built form, and verifies that approval does not merge. The mechanical proof passed all four cases.
+
+## Did anything unplanned change?
+No. The only substantive change since the previous review is the test restoration. The other tracked differences are the review and evidence ledger entries and the recorded test times. Every changed product or test file remains named by the task; the old corrections suite remains identical to `main`.
+
+## Was every action taken covered by an approval?
+None taken. The latest evidence lists no actions needing a yes, matching the task and the plan. The later approval covers the revised Meaning and adds no permission for other actions; none were reported.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+unchanged since entry 6
+
+## Were the planned tests and documents made?
+Yes. The dedicated test file is byte-for-byte identical to the test-first commit `0d1c3ac5c`. That commit records pre-fix failures with complete, partly done and blocked evidence; absent evidence already passed. The removal leaves all four cases and their original assertions intact. The tests exercise the actual approval route and committed evidence, which a renderer-only check could not prove, using the existing scratch-repository fixture. The recorded proof passed on the restored file. No documents were planned or changed.
+
+Scenario evidence: unchanged since entry 6. The item changes no requirement scenario.
+
+## What could be improved
+unchanged since entry 6
+
+## Findings
+none
