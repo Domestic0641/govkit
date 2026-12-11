@@ -349,3 +349,38 @@ none
 
 ## Findings
 - [corrected] The completion message still directs all later commands to the main folder, contrary to the newly supported intake from the retained planner folder. Its source and existing assertions are outside this task. · evidence: `endLines` in `govkit/bin/lib/complete.mjs`; `tests/govkit/command-reminders.test.mjs` asserts the old instruction · touches: tasks (the reviewer said delivery) · why: Added a completion reminder task with focused proof while keeping existing primary launcher advice.
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: e88358c1b
+summary: Verified primary placement regression updated; remaining fixture alignment is incomplete.
+task: 6
+outcome: partly done
+worker: tasks-20261211141530 · openai-codex/gpt-6.1-terra
+
+## Done
+Renamed and updated the existing Phase 1 research regression in tests/govkit/hand-packets.test.mjs to supply a verified primary workspace, assert its explicit launch flag and recorded workspace, and preserve the packet assertions.
+
+## Proof observed
+- `node --test --test-name-pattern='Phase 1 research uses verified primary placement' tests/govkit/hand-packets.test.mjs` · one test passed, zero failed · passed
+
+## Differs from the task
+Only the named regression was aligned. Other Phase 1 fake-host research fixtures in the assigned files remain to be updated; the shared fake defaults in tests/govkit/hand-shared.mjs do not provide a verified primary workspace, and that shared file is not named for mutation by this task. No other test was run.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The remaining Phase 1 research fixtures still need verified primary workspace data before the task is complete · evidence: tests/govkit/hand-shared.mjs and tests/govkit/hand-rereview.test.mjs · touches: delivery

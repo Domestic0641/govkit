@@ -27,8 +27,8 @@ test('render: only keeps the templates listed; without it the worker card shows 
   assert.deepEqual(templates(renderCard(doc, 'worker', kitRoot, {whole: true, only: []})), [], 'a packet prints its template once, as the skeleton');
 });
 
-test('B packet research: the questions picked, only the report template, the skeleton; the worker started in the workspace', () => inRepo(repo => {
-  const dir = begin(repo), {l, calls} = fake();
+test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
+  const dir = begin(repo), {l, calls} = fake({'workspace ls': {out: [{workspaceId: 'primary', name: 'govkit · primary', cwd: repo}]}, run: {out: {id: 'a1', cwd: repo}}});
   writeFileSync(join(dir, 'research.question.md'), question(1, 'QUESTION-ONE') .replace(/\n$/, '') + SEP + question(2, 'QUESTION-TWO'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research', questions: '2'});
   assert.match(r.id, /^research-\d{14}$/);
@@ -42,13 +42,14 @@ test('B packet research: the questions picked, only the report template, the ske
   assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);
   const run = calls().find(c => c[0] === 'run');
   assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'research 2 · p1']);
-  assert.ok(!run.includes('--workspace') && !run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
+  assert.equal(run[run.indexOf('--workspace') + 1], 'primary');
+  assert.ok(!run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
   assert.ok(run.includes('claude-bridge/claude-sonnet-5-5'));
   assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing\./);
-  assert.ok(!calls().some(c => c[0] === 'workspace'), 'before open, no workspace is made: the session runs in the planning session\'s own');
-  assert.match(r.output, /^workspace: the planning session's own$/m);
+  assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'), 'the verified primary workspace is reused');
+  assert.match(r.output, /^workspace: primary checkout \(primary\)$/m);
   const h = handJson(repo, r.id);
-  assert.equal(h.state, 'running'); assert.equal(h.ref, 'a1'); assert.equal(h.workspace, null); assert.deepEqual(h.numbers, [2]); assert.equal(h.action, 'planning');
+  assert.equal(h.state, 'running'); assert.equal(h.ref, 'a1'); assert.equal(h.workspace, 'primary'); assert.deepEqual(h.numbers, [2]); assert.equal(h.action, 'planning');
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
 }));
 
