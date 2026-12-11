@@ -5267,3 +5267,96 @@ Start the standalone wording fix now; it has no dependencies.
 
 ## Follow-ups read
 No follow-up is taken up by this wording correction.
+
+---
+
+entry: 51
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-11
+session: 01a26344-3664-7418-acb3-7f1119cac740
+authority: Yes
+base: 4e8488ecd
+summary: Take up the separate research-filing workspace fix
+concerns: research-filing-workspace (sessions)
+checked: 2026-12-11T04:13:39.585Z
+recorded: 2026-12-11T04:13:50.584Z
+
+## Approved
+- item research-filing-workspace
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Localized checkout lookup repair, preserving the matching-action guard; test with isolated drafts.
+- Openness: low: The hand-over must use the same started action location as planning; no new behavior to choose.
+- Reach: low: One local hand-over lookup and a targeted regression test.
+
+### Item 1 of 1: File research in the planner’s change workspace
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: returns research to the change workspace where its planner is already working.
+- Objective: Owner's time — prevents planning from getting stuck waiting for a report that already arrived.
+
+**Why**
+
+Before a plan is approved, Govkit can reject a valid worker report because it looks for the planning record in the main checkout rather than the change workspace. Restarting planning does not fix this.
+
+**What changes**
+
+- A valid research report for a change whose planner has started work before plan approval is taken into that change's planning drafts.
+- Research started from the main checkout before a change exists continues to file as before.
+- Filing still refuses a report if the matching action really is not started.
+
+**Why this is the least that does it**
+
+Correct where Govkit looks for the started action without changing how workers launch or which reports it accepts.
+
+**You will see**
+
+- A targeted regression check shows a finished report being taken into the change workspace before plan approval, without restarting planning.
+
+**Not included**
+
+- Changing session placement, relaxing report validation, or editing the blocked change's drafts manually.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, File research in the planner’s change workspace (research-filing-workspace).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Fix report filing first, then return to the blocked finished-conversation change. This fix has no dependencies.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner reported that a valid report could not be filed and restarting planning did not help, then answered "Yes" to taking up a separate research-filing fix first.
+
+## Research relied on
+none needed: both existing follow-ups record the same failure and the local take-in code confirms the wrong checkout selection.
+
+## Capabilities and overlaps
+Existing sessions capability: correct the report destination without changing requirements. Keep the finished-conversation change separate; its research can be filed after this fix lands.
+
+## Why these items
+One defect and one regression proof, covering the two reports of the same failure.
+
+## What comes next
+Fix report filing first, then return to the blocked finished-conversation change. This fix has no dependencies.
+
+## Follow-ups read
+Take up both reports of the pre-approval research-filing failure, as listed in the item.
