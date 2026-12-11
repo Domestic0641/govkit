@@ -195,7 +195,71 @@ Scenario evidence is not applicable: the item adds or changes no requirement sce
 - Make handed delivery-review packets use the same required headings as submission · why: this packet asked for a scenario-evidence heading that submission rejected for an item with no requirement changes; I kept the scenario answer under the tests and documents heading and removed the rejected heading · seen: `packet.2.md` and `record submit` for this delivery review · for: sessions
 
 ## Findings
-- [open] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 94.7 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
-- [open] The new form can say the work is already built when a current task is only partly done or blocked: the selector counts matching evidence without checking its outcome, so the future-build form is not reliably preserved when implementation remains · evidence: `allTasksDelivered` in `govkit/bin/lib/action.mjs`, `deliveredTasks` in `govkit/bin/lib/deliver.mjs`, and the allowed evidence outcomes in `govkit/records/plan-ledger.md` · touches: delivery
-- [open] The already-built form replaces the required recommended choice “Approve and begin” with “Approve and continue”; the item authorized correcting what approval does, not changing the prescribed choice · evidence: `choiceBlock` in `govkit/bin/lib/plan.mjs` and the choice-at-the-end scenario of the plain-summary requirement in `capabilities/owner-approvals.md` · touches: delivery
-- [open] The planned approval-form regressions were committed with the code they prove, not before it as required; the passing delivery proof does not establish a test-first baseline · evidence: `govkit/standards/testing.md` and the only commit in 375414301..80e82f67f, which changes both the test and the production code · touches: delivery
+- [corrected] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 94.7 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: tasks (the reviewer said delivery) · why: The revised task isolates the regressions in a small file and requires the new failing cases to be recorded before the correction.
+- [corrected] The new form can say the work is already built when a current task is only partly done or blocked: the selector counts matching evidence without checking its outcome, so the future-build form is not reliably preserved when implementation remains · evidence: `allTasksDelivered` in `govkit/bin/lib/action.mjs`, `deliveredTasks` in `govkit/bin/lib/deliver.mjs`, and the allowed evidence outcomes in `govkit/records/plan-ledger.md` · touches: tasks (the reviewer said delivery) · why: The revised task requires completed evidence for the wording alone and restores the required choice label.
+- [corrected] The already-built form replaces the required recommended choice “Approve and begin” with “Approve and continue”; the item authorized correcting what approval does, not changing the prescribed choice · evidence: `choiceBlock` in `govkit/bin/lib/plan.mjs` and the choice-at-the-end scenario of the plain-summary requirement in `capabilities/owner-approvals.md` · touches: tasks (the reviewer said delivery) · why: The revised task requires completed evidence for the wording alone and restores the required choice label.
+- [corrected] The planned approval-form regressions were committed with the code they prove, not before it as required; the passing delivery proof does not establish a test-first baseline · evidence: `govkit/standards/testing.md` and the only commit in 375414301..80e82f67f, which changes both the test and the production code · touches: tasks (the reviewer said delivery) · why: The revised task isolates the regressions in a small file and requires the new failing cases to be recorded before the correction.
+
+---
+
+entry: 4
+kind: approval
+record: plan-ledger
+plan: accurate-reviewed-approval
+action: planning
+route: plan written
+date: 2026-12-11
+session: 01a2655f-3ff5-7612-b2e6-815b1a109fd7
+authority: Yes
+base: 031487459
+summary: Reviewed-plan approval reflects work already built
+approved: revised meaning
+re-check: in context: the four delivery findings in entry 3
+checked: 2026-12-11T18:47:16.674Z
+recorded: 2026-12-11T18:47:27.893Z
+
+## Approved
+The Meaning part of plans/accurate-reviewed-approval/plan.md as checked (fingerprint 19fde95ffc69).
+## Shown to the owner
+### How it will be built
+
+
+
+### The ratings
+
+- Risk: low: Reversible wording-only correction with focused regressions and unchanged gates.
+- Openness: low: The two states follow directly from existing valid task evidence.
+- Reach: middle: The approval command and its shared wording renderer are affected.
+
+After your yes: a planner writes the tasks and has them built by a worker; the result is checked, merged and published as the project's policy says, and you get a report. You are not asked again unless the plan needs something you did not approve.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built by a worker you can see, checked, merged and published as the project's policy says; no further ask is made.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): a worker builds it now, it is checked, merged and published as the project's policy says, and you get a report.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+revised meaning; changed since the last approval: Parts affected
+## Follow-ups read
+- sessions-put-an-offer-of-a-cheaper-or-st-20261209 · Sessions put an offer of a cheaper or stronger model in the same ask as the work in nearly every run (open when the Meaning was checked)
+- have-plan-written-check-refuse-to-call-t-20261209 · Have `plan written --check` refuse to call the item's yes enough for a plan whose parts name a file the item does not (open when the Meaning was checked)
+- when-an-item-changes-a-requirement-the-t-20261208 · When an item changes a requirement, the text shown to the owner gives only the scenarios that are new or changed, not the whole requirement (open when the Meaning was checked)
+- what-the-agent-says-to-the-owner-at-the-20261207 · What the agent says to the owner at the simple ask is not compared with the composed text the approval records as shown (open when the Meaning was checked)
+- the-one-ask-for-simple-work-is-long-for-20261207 · The one ask for simple work is long for a small fix and says some things twice (open when the Meaning was checked)
+- restarting-an-action-on-an-open-change-d-20261207 · Restarting an action on an open change drops the owner's recorded yes, so the owner is asked to approve the same plan again (open when the Meaning was checked)
+- count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
+- after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
+- a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
+- a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
