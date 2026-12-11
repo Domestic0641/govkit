@@ -29,5 +29,5 @@ No fix or regression test attempted in this change.
 - for: sessions
 - seen-in: approval-comparison-defect
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: review-first-plan-commits (the owner said: Yes use solmlow for planning , sol medium for review and terra medium for execution)
