@@ -42,7 +42,8 @@ test('accepted, no remote: the merge with the requirement added and the completi
   assert.match(out, /\nnot pushed: the policy is manual\n/);
   assert.match(out, /\nproject check: no check named\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\n/);
   assert.match(out, /## Now ready\n\n- beta: outcome of beta — ready · touches notes · depends on alpha\n/);
-  assert.match(out, /\ncost so far: not recorded\nnext: integrated for plan p1\n\nkept: the folder [^\n]+, empty, and the workspace p1[^\n]*\nRun later commands from the main folder: [^\n]+\.\n$/);
+  assert.match(out, /\ncost so far: not recorded\nnext: integrated for plan p1\n\nkept: the folder [^\n]+, empty, and the workspace p1[^\n]*\n/);
+  assert.ok(out.trimEnd().split('\n').at(-1).includes(repo), 'the main checkout is still given');
   // Delivery is derived: alpha is delivered, beta is ready.
   assert.equal(itemsView(ctx(repo)).output, '- beta: outcome of beta — ready · touches notes · depends on alpha\n');
   assert.match(itemsView(ctx(repo), {all: true}).output, /\n- alpha: outcome of alpha — delivered · touches notes · depends on nothing\n$/);

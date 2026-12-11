@@ -4,7 +4,6 @@
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync, readFileSync, existsSync} from 'node:fs';
-import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {hand, handWait, handStop, handAgain, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath} from '../../govkit/bin/lib/hand.mjs';
@@ -12,7 +11,7 @@ import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
 import {git, KIT, toMeaning} from './fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {fake, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -26,7 +25,7 @@ test('a hand-over returns at once: the worker has the notice, one timer named fo
   const svc = await service();
   inRepo(repo => {
     begin(repo); asked(repo);
-    const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fake();
+    const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fakeResearch(repo);
     const before = Date.now(), r = hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research'}), after = Date.now();
     // The worker was started through the service, as a child of the session that handed it, and nothing waited.
     assert.equal(svc.requests().length, 1);
@@ -58,7 +57,7 @@ test('the expected time is the starting figure below five recorded results, thei
   const svc = await service();
   inRepo(repo => {
     begin(repo); asked(repo);
-    const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, run = (extra = {}) => { const {l} = fake(); return hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research', ...extra}); };
+    const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, run = (extra = {}) => { const {l} = fakeResearch(repo); return hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research', ...extra}); };
     assert.deepEqual(expectedMinutes(repo, 'research'), {minutes: 10, source: 'starting figure', n: 0});
     for (const [i, m] of [4, 6, 8, 12].entries()) recorded(repo, 'research', m, i);
     recorded(repo, 'tasks', 90, 9);   // another kind does not count
@@ -83,7 +82,7 @@ test('a hand-over that cannot be told or woken, or made outside any session, pri
   const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env};
   // Outside any session: no session to tell or wake, and no call to the service.
   scenario(repo => {
-    const a = fake(), out = hand(ctx(repo, {launcher: a.l, env: {GOVKIT_SESSION: 's1', ...svc.env}}), {name: 'p1', unit: 'research'});
+    const a = fakeResearch(repo), out = hand(ctx(repo, {launcher: a.l, env: {GOVKIT_SESSION: 's1', ...svc.env}}), {name: 'p1', unit: 'research'});
     assert.match(out.output, /^waiting: this call is not inside a session, so there is no session to tell or wake$/m);
     assert.match(out.output, new RegExp(`^Then: govkit hand wait ${out.id}$`, 'm'));
     assert.equal(svc.requests().length, 0); assert.equal(heartbeats(a.calls).length, 0);
@@ -96,14 +95,14 @@ test('a hand-over that cannot be told or woken, or made outside any session, pri
   });
   // A session on Paseo, the notice refused and no wake-up possible: it is not left with nothing.
   scenario(repo => {
-    const b = fake({'heartbeat create': {err: 'daemon down', code: 1}}), both = hand(ctx(repo, {launcher: b.l, env}), {name: 'p1', unit: 'research'});
+    const b = fakeResearch(repo, {'heartbeat create': {err: 'daemon down', code: 1}}), both = hand(ctx(repo, {launcher: b.l, env}), {name: 'p1', unit: 'research'});
     assert.match(both.output, /^waiting: no notice or wake-up could be set \(the service refused the call \(HTTP 403: no\); daemon down\)$/m);
     assert.match(both.output, /^Then: govkit hand wait /m);
     assert.equal(handJson(repo, both.id).notice, false);
   });
   // With --wait the session waits as before, whatever the host offers.
   scenario(repo => {
-    const c = fake(), w = hand(ctx(repo, {launcher: c.l, env}), {name: 'p1', unit: 'research', wait: true});
+    const c = fakeResearch(repo), w = hand(ctx(repo, {launcher: c.l, env}), {name: 'p1', unit: 'research', wait: true});
     assert.ok(!/waiting:/.test(w.output) && /^Then: govkit hand wait /m.test(w.output)); assert.equal(heartbeats(c.calls).length, 0);
   });
 });
@@ -112,7 +111,7 @@ test('a notice that is refused still leaves the session free when the timer work
   const svc = await service({status: 403, text: 'no'});
   inRepo(repo => {
     begin(repo); asked(repo);
-    const {l, calls} = fake(), r = hand(ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}}), {name: 'p1', unit: 'research'});
+    const {l, calls} = fakeResearch(repo), r = hand(ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}}), {name: 'p1', unit: 'research'});
     assert.match(r.output, /^notice: not set \(the service refused the call \(HTTP 403: no\)\)$/m);
     assert.match(r.output, /^first check: /m); assert.match(r.output, /end this turn now/);
     assert.equal(heartbeats(calls).length, 1);
@@ -123,7 +122,7 @@ test('a notice that is refused still leaves the session free when the timer work
 test('the minutes a worker ran and how its result came back are recorded for the expected time, from the host\'s times and not from the time of filing', () => inRepo(repo => {
   begin(repo); asked(repo);
   const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'}, c = {Id: 'a1', Status: 'idle', CreatedAt: '2026-12-08T10:00:00.000Z', UpdatedAt: '2026-12-08T10:12:30.000Z', LastUsage: {CostUsd: 0.25}};
-  const {l} = fake({inspect: {out: c}}), x = ctx(repo, {launcher: l, env}), r = hand(x, {name: 'p1', unit: 'research', wait: true});
+  const {l} = fakeResearch(repo, {inspect: {out: c}}), x = ctx(repo, {launcher: l, env}), r = hand(x, {name: 'p1', unit: 'research', wait: true});
   writeResult(repo, r.id, {outcome: 'answered'});
   assert.equal(handWait(x, {id: r.id}).state, 'returned');
   const h = handJson(repo, r.id);
@@ -151,7 +150,7 @@ const rec = (repo, id, patch) => writeFileSync(join(repo, '.govkit', 'hand', id,
 // A research hand-over made from the session `me` on the stub service; its worker is what `over.inspect` says.
 const handedOut = (repo, svc, over = {}) => {
   begin(repo); asked(repo);
-  const env = {...ME, ...svc.env}, {l, calls, set} = fake({...HOST, inspect: {out: RUNNING}, ...over});
+  const env = {...ME, ...svc.env}, {l, calls, set} = fakeResearch(repo, {...HOST, inspect: {out: {...RUNNING, cwd: repo}}, ...over});
   const x = ctx(repo, {launcher: l, env}), r = hand(x, {name: 'p1', unit: 'research'});
   return {x, l, calls, set, id: r.id, env};
 };
@@ -415,7 +414,7 @@ test('handing the same work again closes the sessions of its earlier failed hand
   const svc = await service();
   inRepo(repo => {
     const {x, calls, id} = handedOut(repo, svc);
-    const brief = join(tmpdir(), `brief-${process.pid}.md`); writeFileSync(brief, 'a brief\n');
+    const brief = join(repo, '.govkit', 'brief.md'); writeFileSync(brief, 'a brief\n');
     refused('worker-out', () => hand(x, {name: 'p1', unit: 'planning', brief}), /planning is not handed on while it is/);
     handStop(x, {id, why: 'test'});
     const archives = named(calls, 'archive').length;
@@ -462,7 +461,7 @@ const reportOf = repo => readFileSync(join(drafts(repo), 'research.report.md'), 
 test('results taken in together: two research results of one change are both whole in the draft; a held drafts lock makes a take-in wait and then append', () => {
   inRepo(repo => {
     begin(repo); askedThree(repo);
-    const {l, set} = fake({...HOST, inspect: {out: RUNNING}}), x = () => ctx(repo, {launcher: l});
+    const {l, set} = fakeResearch(repo, {...HOST, inspect: {out: RUNNING}}), x = () => ctx(repo, {launcher: l});
     const ids = ['1', '2', '3'].map(q => hand(x(), {name: 'p1', unit: 'research', questions: q}).id);
     set({...HOST, inspect: {out: IDLE}});
     ids.slice(0, 2).forEach((id, i) => writeResult(repo, id, {summary: `RESULT-${i + 1}`, outcome: 'answered'}));
@@ -489,7 +488,7 @@ test('timers told apart: each research worker\'s timer and session carry its que
   const svc = await service();
   inRepo(repo => {
     begin(repo); askedThree(repo);
-    const env = {...ME, ...svc.env}, {l, calls} = fake({...HOST, inspect: {out: RUNNING}}), x = ctx(repo, {launcher: l, env});
+    const env = {...ME, ...svc.env}, {l, calls} = fakeResearch(repo, {...HOST, inspect: {out: {...RUNNING, cwd: repo}}}), x = ctx(repo, {launcher: l, env});
     const a = hand(x, {name: 'p1', unit: 'research', questions: '1,2'}).id, b = hand(x, {name: 'p1', unit: 'research', questions: '3'}).id;
     assert.deepEqual(heartbeats(calls).map(c => c[c.indexOf('--name') + 1]), ['check · research 1,2 · p1', 'check · research 3 · p1']);
     assert.ok(svc.requests().some(r => /research 1,2 · p1/.test(r.body)) && svc.requests().some(r => /research 3 · p1/.test(r.body)), 'the sessions are titled by their questions');

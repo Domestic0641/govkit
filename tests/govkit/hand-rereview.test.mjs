@@ -15,7 +15,7 @@ import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, 
 import {draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {openAndPlan, passPlanReview, draftsIn} from './flow.mjs';
-import {made, fake, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
+import {made, fake, fakeResearch, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -237,7 +237,7 @@ test('packet: a short packet is one file; a long one is part files cut at a head
 }));
 
 test('packet: the research rule is carried whole for research and a first plan review, and named elsewhere', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake();
+  const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = packetOf(repo, hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}).id);
   assert.ok(r.includes('## Rule `research` · Research') && !r.includes('Not included here'));
@@ -250,7 +250,7 @@ test('packet: the research rule is carried whole for research and a first plan r
 }));
 
 test('wait: a cost of 0 prints no cost figure, only that the launcher reported none', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake({inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0}}}});
+  const dir = begin(repo), {l} = fakeResearch(repo, {inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0}}}});
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'REPORT-MARK', outcome: 'answered'});
@@ -259,7 +259,7 @@ test('wait: a cost of 0 prints no cost figure, only that the launcher reported n
 }));
 
 test('wait: when the launcher reports no cost, the worker\'s session log gives it, and says so; with no log, not reported', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake({inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0}}}});
+  const dir = begin(repo), {l} = fakeResearch(repo, {inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0}}}});
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'REPORT-MARK', outcome: 'answered'});
@@ -307,7 +307,7 @@ test('a taken worker result files its improvements as offered follow-ups, once, 
 
 test('C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change\'s one workspace after open', async () => { const svc = await service(); inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
-  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}});
+  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fakeResearch(repo, {'agent update': {out: {}}, 'agent detach': {out: {}}});
   const s = start(ctx(repo, {launcher: l, env}), {action: 'planning', name: 'p1'});
   assert.match(s.output, /^session: renamed to main · p1$/m);
   assert.deepEqual(calls().find(c => c[0] === 'agent' && c[1] === 'update'), ['agent', 'update', 'me', '--name', 'main · p1']);
@@ -321,8 +321,9 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
   assert.ok(!calls().some(c => c[0] === 'run'), 'not started a second time by the plain start');
   assert.match(r.output, /^session: n1$/m);
   assert.equal(handJson(repo, r.id).notice, true);
-  assert.ok(!calls().some(c => c[0] === 'workspace'), 'no workspace before open');
-  assert.match(r.output, /^workspace: the planning session's own$/m);
+  assert.equal(JSON.parse(svc.requests()[0].body).params.arguments.workspaceId, 'primary');
+  assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'), 'no change workspace before open');
+  assert.match(r.output, /^workspace: primary checkout \(primary\)$/m);
   const none = start(ctx(repo, {launcher: fake().l}), {action: 'planning', name: 'p1'});
   assert.ok(!none.output.includes('session:'), 'no session id, no rename line');
   rateStartingItems(ctx(repo), 'p1');

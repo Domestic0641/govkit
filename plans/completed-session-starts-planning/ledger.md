@@ -384,3 +384,81 @@ none
 
 ## Findings
 - [corrected] The remaining Phase 1 research fixtures still need verified primary workspace data before the task is complete · evidence: tests/govkit/hand-shared.mjs and tests/govkit/hand-rereview.test.mjs · touches: tasks (the reviewer said delivery) · why: Added the shared fake-host helper to the fixture alignment scope and required proof of an affected return or rereview case.
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: dadf2b198
+summary: Align Phase 1 research fixtures with verified primary placement
+task: 6
+outcome: done
+worker: tasks-20261211141704 · openai-codex/gpt-6.2-sol
+
+## Done
+- `tests/govkit/hand-shared.mjs` now provides an opt-in Phase 1 fake host with a primary workspace listing and launch/inspect placement evidence. Explicit overrides still simulate launch errors or misplaced sessions; the generic change-workspace fake is unchanged.
+- `tests/govkit/hand-packets.test.mjs` keeps the existing named regression and checks for the explicit primary workspace and checkout on the launch call. Updated the other affected Phase 1 cases.
+- `tests/govkit/hand-return.test.mjs` and `tests/govkit/hand-rereview.test.mjs` use the verified fixture without changing return, ownership or notice behavior. The existing session test also checks the workspace sent on the notice-enabled launch.
+- `tests/govkit/usage.test.mjs` supplies verified placement only for the two affected research cases. `tests/govkit/hand-end.test.mjs` already supplies verified primary placement in its intake case; its cleanup assertions were left unchanged.
+
+## Proof observed
+- `node --test --test-name-pattern='Phase 1 research uses verified primary placement' tests/govkit/hand-packets.test.mjs` — 1 test passed
+- `node --test --test-name-pattern='^C sessions: planning and open rename the calling session' tests/govkit/hand-rereview.test.mjs` — 1 test passed
+
+## Differs from the task
+No. The placement regression already had the requested name, so it was updated in place rather than renamed or duplicated.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: dadf2b198
+summary: Completion shows verified retained planners how to take another request and keeps the main checkout direction.
+task: 7
+outcome: done
+worker: tasks-20261211141930 · openai-codex/gpt-6.2-sol
+
+## Done
+- `govkit/bin/lib/complete.mjs`: rechecks the intake caller after cleanup, from the actual retained folder. The new-request instructions use the primary launcher without changing folders. Unverified callers and withdrawals still get the main checkout direction without an intake promise.
+- `tests/govkit/command-reminders.test.mjs`: checks that the verified planner gets the command and primary launcher path, and that other callers and cases without a retained folder do not get the hint.
+- `tests/govkit/complete-merge.test.mjs` and `tests/govkit/hand-end.test.mjs`: keep the report order, cleanup and withdrawal assertions; check the launcher and main checkout without fixing the acceptance wording.
+
+## Proof observed
+- `node --test tests/govkit/command-reminders.test.mjs`: the new case failed before the reminder change; all three cases passed after it: passed
+- `git diff --check -- govkit/bin/lib/complete.mjs tests/govkit/{command-reminders,complete-merge,hand-end}.test.mjs`: passed
+- `tests/govkit/complete-merge.test.mjs` and `tests/govkit/hand-end.test.mjs`: outside this task's named proof and not run by this worker: not verified
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

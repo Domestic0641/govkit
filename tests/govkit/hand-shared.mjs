@@ -34,15 +34,23 @@ process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); pro
 export const MODELS = ['claude-bridge/claude-haiku-5-5', 'claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5', 'claude-bridge/claude-fable-5-2'];
 export const BASE = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
   'provider models pi': {out: MODELS}, run: {out: {id: 'a1'}}, 'heartbeat create': {out: {id: 'hb1'}}, 'heartbeat update': {out: {}}, 'schedule delete': {out: {}}, inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0.25}}}, logs: {out: 'the last words\n'}};
-export function fake(over = {}) {
+export function fake(over = {}, base = BASE) {
   const dir = mkdtempSync(join(tmpdir(), 'kit-fake-paseo-')); made.push(dir);
   const cli = join(dir, 'paseo');
   writeFileSync(cli, FAKE); chmodSync(cli, 0o755);
-  const set = o => writeFileSync(join(dir, 'answers.json'), JSON.stringify({...BASE, ...o}));
+  const set = o => writeFileSync(join(dir, 'answers.json'), JSON.stringify({...base, ...o}));
   set(over);
   const calls = () => existsSync(join(dir, 'calls.jsonl')) ? readFileSync(join(dir, 'calls.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
   return {l: {kind: 'paseo', cli}, set, calls};
 }
+
+// Phase 1 verifies the listing and the started session. Overrides remain literal
+// so tests can still simulate a failed or misplaced launch.
+export const fakeResearch = (repo, over = {}) => fake(over, {...BASE,
+  'workspace ls': {out: [{workspaceId: 'primary', name: 'govkit · primary', cwd: repo}]},
+  run: {out: {...BASE.run.out, cwd: repo}},
+  inspect: {out: {...BASE.inspect.out, cwd: repo}},
+});
 
 // ---- scratch repositories and the steps to a started action
 export const inRepo = fn => inScratch(fn, 'govkit-hand-test-');

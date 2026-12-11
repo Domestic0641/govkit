@@ -120,7 +120,7 @@ test('end: an acceptance closes the workers and removes the wake-ups before the 
   });
 });
 
-test('end: an acceptance leaves every workspace on the change\'s folder, closes no planner, renames the calling session done · <change>, and says where to run later commands', () => {
+test('end: an acceptance leaves every workspace on the change\'s folder, closes no planner, renames the calling session done · <change>, and explains how to take another request', () => {
   inRepo(repo => {
     seed(repo); approveIntent(repo);
     const wt = toCompletion(repo);
@@ -136,7 +136,8 @@ test('end: an acceptance leaves every workspace on the change\'s folder, closes 
     assert.deepEqual(calls().filter(c => c[0] === 'agent' && c[1] === 'update').at(-1), ['agent', 'update', 'me1', '--name', 'done · p1']);
     assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
     const lines = out.trimEnd().split('\n');
-    assert.match(lines.at(-1), /^Run later commands from the main folder: /);
+    assert.ok(lines.some(line => line.includes(join(repo, 'bin/govkit')) && /\bstart planning\b.*--request/.test(line)));
+    assert.ok(lines.at(-1).includes(repo), 'the main checkout is still given');
     assert.match(out, /^session: renamed to done · p1$/m);
   });
 });
@@ -146,13 +147,14 @@ test('end: an acceptance from a main session that is not the change\'s planner l
     seed(repo); approveIntent(repo);
     const wt = toCompletion(repo), {l, calls} = fake({...ANSWERS, 'agent update': {out: {}}});
     records(repo, wt, 'pl1');
-    const c = ctx(wt, {launcher: l, env: {PASEO_AGENT_ID: 'main1'}});
+    const c = ctx(wt, {cwd: repo, launcher: l, env: {PASEO_AGENT_ID: 'main1'}});
     readyCompletion(wt, 'p1', c);
     route(c, {action: 'completion', ...P, route: 'accepted', check: true});
     const prev = process.cwd(); process.chdir(repo);
     let out; try { out = route(c, {action: 'completion', ...P, route: 'accepted', owner: OWNER}).output; } finally { process.chdir(prev); }
     assert.ok(!calls().some(x => x[0] === 'agent' && x[1] === 'update' && /^done · /.test(x.at(-1))), 'not renamed done · p1');
     assert.doesNotMatch(out, /^session: /m);
+    assert.doesNotMatch(out, /\bstart planning\b.*--request/);
   });
 });
 
