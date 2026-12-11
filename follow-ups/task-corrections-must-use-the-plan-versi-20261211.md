@@ -29,5 +29,5 @@ none
 - for: owner-approvals
 - seen-in: completed-session-starts-planning
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: approval-comparison-defect (the owner said: Yes)
