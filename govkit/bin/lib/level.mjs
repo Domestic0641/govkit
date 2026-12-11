@@ -241,7 +241,7 @@ function markInPlace(ctx, t, stage, {words, owner, why, items}) {
   if (started.inPlace?.check === check) return {output: `${t.label} is already marked as done in place, shown right by: ${check}.\n`};
   updateStart(dir, cur => ({...(cur ?? started), inPlace: {check}}));
   // The session makes the edit itself, with no planner: it is held to the planner's profile the ratings call for.
-  return {output: `${t.label} is marked as done in place by this session, shown right by: ${check}. A raise of any rating takes the mark off; so does: govkit level ${t.name} in-place off\n${canStartPlanner(ctx.launcher) ? `No planner is started for it, so this session is held to the planner's profile: ${standingTextSafe(ctx, t.name, plan?.ratings?.present ? plan.ratings : look)}\n` : ''}`};
+  return {output: `${t.label} is marked as done in place by this session, shown right by: ${check}. Put a command first in backticks for the kit to run, or perform the recorded manual look before closing. A raise of any rating takes the mark off; so does: govkit level ${t.name} in-place off\n${canStartPlanner(ctx.launcher) ? `No planner is started for it, so this session is held to the planner's profile: ${standingTextSafe(ctx, t.name, plan?.ratings?.present ? plan.ratings : look)}\n` : ''}`};
 }
 
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).

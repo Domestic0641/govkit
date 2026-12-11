@@ -82,6 +82,7 @@ describe('install', () => {
     assert.equal(r.status, 0, r.stderr);
     for (const f of ['govkit/install.json', 'govkit/install-manifest.txt', 'govkit/bin/govkit.mjs', 'bin/govkit']) assert.ok(existsSync(join(p, f)), f);
     assert.ok(statSync(join(p, 'bin', 'govkit')).mode & 0o100, 'the launcher is executable');
+    assert.equal(readFileSync(join(p, 'govkit/rules/workers.md'), 'utf8'), readFileSync(join(kit, 'govkit/rules/workers.md'), 'utf8'), 'the workers rule is installed from the release');
     for (const f of ['audit', 'docs', 'PLAN.md', 'needs.md', 'trace.md']) assert.ok(!existsSync(join(p, 'govkit', f)), `${f} is not released`);
     assert.ok(!existsSync(join(p, 'govkit', 'bin', 'lib', 'old-helper.mjs')) && existsSync(join(p, 'govkit', 'bin', 'lib', 'new-helper.mjs')), 'the latest release is the default');
     assert.ok(!existsSync(join(p, 'docs', 'documentation-map.md')), 'no documentation map');
@@ -89,6 +90,7 @@ describe('install', () => {
     assert.deepEqual(snapshot(p, ['govkit.yaml', 'capabilities/notes.md']), {'govkit.yaml': PROJECT_YAML, 'capabilities/notes.md': CAPABILITY}, 'the project\'s own files are as they were');
     const agents = readFileSync(join(p, 'AGENTS.md'), 'utf8');
     assert.ok(agents.endsWith(`\n${PROJECT_AGENTS}`) && agents.startsWith(BEGIN) && agents.includes('bin/govkit update'));
+    assert.ok(!agents.slice(agents.indexOf(BEGIN), agents.indexOf(END)).includes('# A worker that is out'), 'the workers rule is not always loaded');
     assert.match(r.stdout, /govkit\/install\.json/);
     assert.match(r.stdout, /Commit it on the default branch before a change is opened/);
     const rec = JSON.parse(readFileSync(join(p, 'govkit', 'install.json'), 'utf8'));

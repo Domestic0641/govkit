@@ -11,7 +11,7 @@ import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
 import {parseConfig, readConfig, readDefaultConfig, IN_PLACE_DEFAULT} from '../../govkit/bin/lib/config.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, kitRoot, toMeaning} from './fixtures.mjs';
-import {ratingsOf, phaseOneRatingWords, standing} from '../../govkit/bin/lib/models.mjs';
+import {ratingsOf, phaseOneRatingWords, standing, standingText} from '../../govkit/bin/lib/models.mjs';
 
 // Runs fn({repo, host, env}): a scratch repository on main and a scratch host folder, `env` pointing at it. `host(text)` writes the host file.
 function scratch(fn) {
@@ -298,3 +298,13 @@ test('model and standing use the finished Phase 1 ratings, with legacy read comp
   assert.deepEqual(calls({firstLook, phaseOneRatings}), ['strong-architect', 'strong-architect']);
   assert.deepEqual(calls({firstLook}), ['normal-planner', 'normal-planner']);
 });
+
+import {cheaperPlannerPrompt} from '../../govkit/bin/lib/action.mjs';
+test('model change guidance identifies the Paseo agent and host fallback', () => scratch(({repo, env}) => {
+  const e = {...env, PI_PROVIDER: 'pi', PI_MODEL: 'unknown', PI_REASONING_LEVEL: 'low'};
+  const weaker = standingText({...ctx(repo, e), env: e}, 'p1', null);
+  for (const out of [weaker, cheaperPlannerPrompt('executor', 'model', 'p1')]) {
+    assert.match(out, /Paseo agent ID, not the printed session ID/);
+    assert.match(out, /host without a model-change tool, tell the owner how to change it/);
+  }
+}));

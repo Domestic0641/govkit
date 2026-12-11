@@ -448,7 +448,9 @@ function isPlannerOf(repo, t, id) {
 }
 
 // The last lines of a route that ends a change: what stays, and where later commands run.
-export const endLines = (t, primary, emptied) => [...(emptied ? [`kept: the folder ${emptied}, empty, and the workspace ${t.name}: the planner stays there for the owner to read, talk to and close`] : []), `Run later commands from the main folder: ${primary}.`];
+export const endLines = (t, primary, emptied) => [...(emptied ? [`kept: the folder ${emptied}, empty, and the workspace ${t.name}: the planner stays there for the owner to read, talk to and close; close nothing yourself`] : []), `Run later commands from the main folder: ${primary}.`];
+
+export const reportHeading = () => ['## Report', '', 'Show the owner this report.'];
 
 // Publication and cleanup: none refuses; each says what it did or left. The finishing call does what an earlier call left.
 function finish(ctx, t, info) {
@@ -488,7 +490,7 @@ function finish(ctx, t, info) {
   // Simple work: the report in place of an ask (the yes was given at the plan).
   if (info.said) {
     const s = info.said;
-    L.push('', '## Report', '', `Merged on the owner's yes ${s.where ?? 'given at the plan'} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
+    L.push('', ...reportHeading(), '', `Merged on the owner's yes ${s.where ?? 'given at the plan'} (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
       `The ratings${s.where === 'to what is wanted' ? ', as its planner set them firm,' : ''} and any raise since the approval:`, ...s.ratings, '', 'The requirement text applied:', ...(appliedText(info.delivered?.changes ?? []).length ? appliedText(info.delivered.changes) : ['- none: the item changes no requirement']), '',
       ...(s.limits?.length ? ['Kit text limits changed:', ...s.limits, ''] : []),
       ...(s.tests?.length ? ['What the tests cost:', ...s.tests.map(x => `- ${x}`), ''] : []),
@@ -497,7 +499,7 @@ function finish(ctx, t, info) {
   // Work done in place: the report holds the change itself, what each check showed and the cost.
   if (info.inPlace) {
     const p = info.inPlace;
-    L.push('', '## Report', '', `Done in place by this session on the owner's yes to what is wanted (${p.yes}); no planner and no reviewer was started.`, '', `Files changed: ${p.files.join(', ')}`, '',
+    L.push('', ...reportHeading(), '', `Done in place by this session on the owner's yes to what is wanted (${p.yes}); no planner and no reviewer was started.`, '', `Files changed: ${p.files.join(', ')}`, '',
       'What the checks showed:', `- the recorded look: ${p.look}`, `- the kit's check of the files against the list: passed (${p.files.length} of at most 2, each in the list, no requirement)`, `- project check: ${info.check}`, '',
       'The change:', ...p.diff, '', 'Cost:', `- ${costed}`);
   }

@@ -497,7 +497,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`,
       noticeSet ? `notice: set; session ${me.id} is told within seconds when the worker finishes, errors or is stopped` : `notice: not set (${record.noticeWhy ?? operationsOf(l).startNotify?.cannot ?? 'not asked for'})`,
       timerSet ? `first check: ${clock(firstAt, timer.timeZone)} ${timer.timeZone} (twice the expected time), then every 10 minutes; the one timer: ${timerName({unit, numbers: got.numbers, plan: t.name})} (${timer.ids[0]})` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'}); if the notice is lost, the next kit command for this change checks the worker`,
-      `The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: ${noticeSet ? 'the host tells this session when the worker ends' : 'this session is woken at the first check'}.`].join('\n') + '\n', id};
+      `The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: ${noticeSet ? 'the host tells this session when the worker ends' : 'this session is woken at the first check'} (see govkit rule workers).`].join('\n') + '\n', id};
   }
   const why = wait ? null : me ? `no notice or wake-up could be set (${[record.noticeWhy, record.wakeupWhy].filter(Boolean).join('; ') || 'this host cannot'})`
     : l.kind !== 'paseo' ? `${operationsOf(l).wakeup.cannot}, so the wait is done in this command`
@@ -928,7 +928,7 @@ function checkOne(ctx, {repo, folder, id, timed}) {
     }
   }
   const head = `${id}: ${h.unit} running ${ran} minutes of ${expected} expected${tail ? `; last lines: ${tail.length > 300 ? tail.slice(0, 299) + '…' : tail}` : ''}${next}`;
-  return noActing([...(takeover && mayAct ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : []), head]);
+  return noActing([...(takeover && mayAct ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : []), head, ...(mayAct ? [`Reschedule: govkit hand again ${id} --minutes <n>; stop: govkit hand stop ${id} --why "<reason>" (see govkit rule workers).`] : [])]);
 }
 
 // ---- status

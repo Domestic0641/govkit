@@ -49,6 +49,7 @@ test('a hand-over returns at once: the worker has the notice, one timer named fo
     assert.match(r.output, /^notice: set; session me is told within seconds/m);
     assert.match(r.output, new RegExp(`^first check: \\d\\d:\\d\\d ${zone} \\(twice the expected time\\), then every 10 minutes; the one timer: check · research 1 · p1 \\(hb1\\)`, 'm'));
     assert.match(r.output, /end this turn now\. Do not run govkit hand wait: the host tells this session when the worker ends/);
+    assert.match(r.output, /see govkit rule workers/);
     assert.ok(!/Then: govkit hand wait/.test(r.output) && !/run: govkit hand wait/.test(r.output), 'no wait command: the session does not wait');
   });
 });
@@ -320,7 +321,10 @@ test('the check shows a running worker in one line with its minutes against the 
     rec(repo, id, {started: minutesAgo(12)});
     const before = readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'), made = heartbeats(calls).length;
     const r = handCheck(x, {name: 'p1'});
-    assert.match(r.output, new RegExp(`^${id}: research running 12 minutes of 10 expected; last lines: the last words\n$`));
+    assert.match(r.output, new RegExp(`^${id}: research running 12 minutes of 10 expected; last lines: the last words`));
+    assert.ok(r.output.includes(`govkit hand again ${id} --minutes <n>`));
+    assert.ok(r.output.includes(`govkit hand stop ${id} --why "<reason>"`));
+    assert.match(r.output, /see govkit rule workers/);
     assert.equal(readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'), before, 'nothing written'); assert.equal(heartbeats(calls).length, made, 'a wake-up lies ahead, so none is set');
     // Every wake-up has passed: one is set, ten minutes on.
     const t0 = Date.now();
