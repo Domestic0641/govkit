@@ -92,6 +92,7 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 - Accepted session to new intake and existing handoff outcomes, including approve-only, already-wanted, in-place and no-host · prevents stale-path integration failures or duplicate ownership · reuse bounded Git lifecycle fixture because the receipt, retired cwd and real dispatch must agree; use existing proofs where unchanged · lifecycle task.
 - Same-session continuation and alternate handoffs · prevents idle-looking but still owning sessions from taking unrelated work · shared in-process decision inputs and existing Git fixture only for committed receipts · continuation task.
 - Existing Phase 1 fake-host research fixtures · prevents testing obsolete workspace inheritance and preserves return evidence · adjust existing cases, no duplicate fixture · research fixture task.
+- Completion reminder distinguishes eligible intake from general command location · existing reminder case · completion hint task.
 - No new large tests; the project's growing-level file limit applies. Use named runs and clean up every fixture on failure as well as success.
 
 ### Documentation
@@ -170,3 +171,15 @@ Actions: none
 Proof: `node --test --test-name-pattern='Phase 1 research uses verified primary placement' tests/govkit/hand-packets.test.mjs` passes and proves the explicit workspace reaches the launch call; rename the existing regression to match rather than duplicate it.
 Where: a worker
 Profile: cheap-executor: mechanical fixture alignment with a runnable proof.
+
+### 7. Correct the completion reminder
+Realizes: One session owns a piece of work at a time
+Read: `govkit/bin/lib/complete.mjs`, `tests/govkit/command-reminders.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/hand-end.test.mjs`
+Actions: none
+- 7.1 `tests/govkit/command-reminders.test.mjs`: cover the new-intake hint after acceptance without removing the primary launcher location.
+- 7.2 `govkit/bin/lib/complete.mjs`: distinguish eligible intake from the retained folder after acceptance from the primary checkout direction for general use; do not promise intake for unverified callers.
+- 7.3 `tests/govkit/complete-merge.test.mjs`: preserve completion report structure without pinning the old universal direction.
+- 7.4 `tests/govkit/hand-end.test.mjs`: preserve existing cleanup and withdrawn-case coverage while allowing the acceptance hint.
+Proof: `node --test tests/govkit/command-reminders.test.mjs` passes and verifies the reminder tells an accepted planner how to take another request.
+Where: a worker
+Profile: strong-architect: concise user-facing wording and policy distinction.

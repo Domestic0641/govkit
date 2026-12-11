@@ -348,4 +348,4 @@ none
 none
 
 ## Findings
-- [open] The completion message still directs all later commands to the main folder, contrary to the newly supported intake from the retained planner folder. Its source and existing assertions are outside this task. · evidence: `endLines` in `govkit/bin/lib/complete.mjs`; `tests/govkit/command-reminders.test.mjs` asserts the old instruction · touches: delivery
+- [corrected] The completion message still directs all later commands to the main folder, contrary to the newly supported intake from the retained planner folder. Its source and existing assertions are outside this task. · evidence: `endLines` in `govkit/bin/lib/complete.mjs`; `tests/govkit/command-reminders.test.mjs` asserts the old instruction · touches: tasks (the reviewer said delivery) · why: Added a completion reminder task with focused proof while keeping existing primary launcher advice.
