@@ -197,3 +197,44 @@ None additional. The mechanical check already offers a follow-up for the overall
 ## Findings
 - [accepted] the test file `tests/govkit/hand-packets.test.mjs` is changed and took 71.4 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery · why: Yes
 - [note] The planned regression assertions and implementation were first committed together rather than recording the assertions first; inspection still shows the review-first assertion rejects the old handoff · evidence: the delivered commit (1e57e6a5e) and its parent (270042e81).
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: review-first-plan-commits
+action: plan-review
+route: findings
+date: 2026-12-11
+session: 01a2653a-60f8-7576-9cad-b731630bb474
+authority: none needed
+base: 275e9d6e9
+summary: The handoff task matches the item; the reviewed-plan ask must show what was built and what the one-time exception would allow.
+reviewer: independent · openai-codex/gpt-6.2-sol
+level: review
+meaning-unchanged: yes
+
+## Read
+At `275e9d6e9`, read the sessions purpose and requirements, wanted item and its two source follow-ups, current plan (ratings, parts, scope and tasks), original plan and delivery ledger, and recorded timing. Cross-checked the planning card, ratings and testing rules, plan template, generated and supplied brief paths, fake-launcher checks, project check settings, and reviewed-plan approval rendering. The item was approved; the plan was not. The rating change did not change the task or scope.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. The one bounded worker task names both affected files, which exist, and accounts for both paths: preserve the item, owner words, ratings and workspace; direct the planner to the card; remove the conflicting workflow prose. Both changed code/test files are listed; the ledger and timings are governance records, not extra task surfaces. A worker can follow the steps from the repository. The filtered proof selects two existing checks, captures the actual outgoing prompt at the fake launcher, would reject the old ban and does not start real sessions. The ledger records 2.8 s for both. No tests run in this review.
+
+## Are the Tests and Documentation sections sound?
+No separate blocks were due for the original simple plan, and `checkPlanWritten` explicitly permits the raised short plan to remain short. The task nevertheless explains the two regression checks and the least-cost faithful launch boundary: use existing fixtures and test the command and carried inputs, not replacement prose. No separate documentation is needed: the receiving planner is the reader of the brief, and the card remains the workflow reference. The measured 71.4 s for the whole changed file in the everyday check is distinct from the focused proof and is not a new budget; it needs the recorded one-time exception at acceptance. The prior delivery review already notes that the assertions and implementation were first committed together rather than recording the assertions first.
+
+## Are the stated risks true, and what was left out?
+The brief-only edit is reversible, and the boundary checks would notice the old wording or missing inputs. The planning card really does distinguish committing a draft for independent review from approval to build; the diff changes neither guards nor supplied briefs. The measured file overrun is real (`govkit.yaml` sets 60 s); the recorded exception changes no check, lane or limit. The short plan omits the risk specific to this late raise: the ordinary approval rendering has no executive-summary content to show for this plan and describes building as next, though the delivery and check were already recorded. That can make the owner unclear about what their yes covers. See the finding.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. The task removes the conflicting source rather than teach a second procedure, avoiding a needless owner stop without widening scope. Its changes leave launch, ownership, workspaces, titles, failure reporting, review and other session behaviour intact; no sessions requirement changes. In particular, recording a plan can still start its required fresh reviewer, and the card still controls when implementation may begin. Notices to the sending session are expressly excluded.
+
+## Is the plan's level right?
+Risk: the wording edit alone is low (easy to undo and directly checked, with guards untouched); middle stands on the owner's recorded word after the measured overrun. Nothing supports a higher rating. Openness: low; the request itself names the card as the workflow source, so there is no unresolved design choice. Reach: middle; the generated handoff is used by both planning paths and has one test file changed, with no wider workflow changes. The raised ratings call for a fresh review then approval of the reviewed plan before more is built, followed by acceptance. The original item's yes covered the initial simple-path build, not approval of this plan.
+
+## What could be improved
+- Correct the separate branch-created notices that still say no commit precedes plan approval · why: on review-first work the notice can repeat the same misleading claim to the handing session even when the receiving planner's brief is correct; those notices are outside this item · seen: `govkit/bin/lib/action.mjs` (place made at approval), `govkit/bin/lib/hand.mjs` (place made for a wanted item) · for: sessions
+
+## Findings
+- [open] The reviewed-plan ask does not show the actual handoff change and implies implementation is next even though it is already delivered. Put a concise account in the plan for the owner: what the handoff now does, what stays unchanged, what already ran under the simple-path approval, and that the measured exception is for this file on this change only and still goes to acceptance. Make clear no further implementation is planned · evidence: `plans/review-first-plan-commits/plan.md` has no Executive summary; `govkit/bin/lib/plan.mjs` (`planHow`, `reviewedShown`) uses that summary and the standard future-build language; delivery and timing are already recorded in `plans/review-first-plan-commits/ledger.md` · touches: meaning
