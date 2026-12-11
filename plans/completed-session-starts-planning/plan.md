@@ -95,6 +95,7 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 - Completion reminder distinguishes eligible intake from general command location · existing reminder case · completion hint task.
 - Fresh-planner caller origin, recorded withdrawal and stale-item fixture · guards session ownership without stranding finished sessions · extend existing narrow fixture cases, committing new regressions before the corresponding code · delivery correction tasks.
 - Existing held-item readiness fixture · prevents test setup from tripping ownership before item readiness is checked · keep the existing test and give the second plan its own session · held-item fixture correction.
+- Existing uncertain-launch fixture · keeps protection against duplicate launches while checking durable evidence rather than obsolete wording · correct the existing case only · uncertain-launch fixture task.
 - No new large tests; the project's growing-level file limit applies. Use named runs and clean up every fixture on failure as well as success.
 
 ### Documentation
@@ -231,3 +232,12 @@ Actions: none
 Proof: `node --test --test-name-pattern='plan written: the plan keeps the items it was opened for' tests/govkit/open.test.mjs` passes and reaches the held-item assertion.
 Where: a worker
 Profile: cheap-executor: mechanical fixture correction with a named proof.
+
+### 11. Restore the uncertain-launch fixture
+Realizes: One session owns a piece of work at a time
+Read: `tests/govkit/hand-packets.test.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`
+Actions: none
+- 11.1 `tests/govkit/hand-packets.test.mjs`: update the existing failed-or-uncertain planner case to verify the durable recorded uncertainty and retained place without depending on the obsolete phrase; preserve the prohibition on blind retries or local continuation. Change no production code.
+Proof: `node --test --test-name-pattern='planner: a failed or uncertain start leaves the place' tests/govkit/hand-packets.test.mjs` passes.
+Where: a worker
+Profile: cheap-executor: fixture-only correction with a named proof.

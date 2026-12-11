@@ -964,4 +964,4 @@ Checked the fixture correction and evidence at 32b483110; the focused proof pass
 
 Read the current mechanical check, task evidence and retained failure output; the held-item proof passed and the project check failed.
 
-- [open] Update the uncertain-planner fixture to verify the current uncertainty receipt and refusal to retry or continue locally rather than the obsolete phrase recorded as unknown. Do not weaken launch uncertainty handling. · evidence: retained project failure at 32b483110 and tests/govkit/hand-packets.test.mjs:672–684 · touches: tasks
+- [corrected] Update the uncertain-planner fixture to verify the current uncertainty receipt and refusal to retry or continue locally rather than the obsolete phrase recorded as unknown. Do not weaken launch uncertainty handling. · evidence: retained project failure at 32b483110 and tests/govkit/hand-packets.test.mjs:672–684 · touches: tasks · why: Added a narrow fixture-only correction that checks current durable uncertainty and preserves the guard.
