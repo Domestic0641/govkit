@@ -10,3 +10,8 @@ plan-reviewer:
   model: "openai-codex/gpt-6.2-sol"
   thinking: "medium"
   owner: "Use sol low for planning , sol medium for review"
+delivery-reviewer:
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
+  thinking: "medium"
+  owner: "Use sol low for planning , sol medium for review"
