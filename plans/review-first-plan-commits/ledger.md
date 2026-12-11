@@ -384,3 +384,77 @@ first approval, on the plan as reviewed
 - a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
 - a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: review-first-plan-commits
+action: delivery-review
+route: passed
+date: 2026-12-11
+session: 01a2653a-60f8-7576-9cad-b731630bb474
+authority: none needed
+base: a8931fa04
+summary: The planner handoff matches the approved scope, and the recorded checks passed; the one-time timing exception still goes to final acceptance.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern='planner: (at the yes|simple work gets)' tests/govkit/hand-packets.test.mjs` · exit 0 · 2.8 s
+    # Subtest: planner: simple work gets its place and its planner at the yes to its item, told that yes covers the plan; a host that cannot start a session carries on as today; intent approved starts nothing
+    ok 2 - planner: simple work gets its place and its planner at the yes to its item, told that yes covers the plan; a host that cannot start a session carries on as today; intent approved starts nothing
+      ---
+      duration_ms: 1697.846432
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2788.657925
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 1e57e6a5e; not run again: the proofs of task 1 and the project's check (--fresh runs everything again).
+- Size: 0 files changed, +0 -0 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/hand-packets.test.mjs, govkit/bin/lib/hand.mjs
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 266.3 s (expected 180 s)
+    Time: 266.3 s in the run, against 180 s at growing; 874 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 66.8 s in the run (old); tests/govkit/complete-clones-and-checks.test.mjs 63.8 s in the run (old); tests/govkit/complete-merge.test.mjs 117.6 s in the run (old); tests/govkit/hand-packets.test.mjs 71.4 s in the run (changed)
+- Proof lines: task 1 54df608b59f8
+- Checked on: code d8a3ad2cd80cb898b4458074c8c04dfb1330c592 · default branch e1de7eb62d3f6f29e48edb85c2b2d5fe4b73c964 · project check passed
+flags: none
+
+
+## What was read and what the check flagged?
+Read the approved item, sessions requirements, plan, evidence, ledger approvals and findings, mechanical check, changed-file list, and testing guide. The reused check records both focused fake-launcher cases passing in 2.8 s and all 874 project tests passing in 266.3 s against 180 s expected. Three unchanged test files and the changed hand-packet file exceeded 60 s; the latter measured 71.4 s. The check lists no unexpected files or evidence flags. Its zero code-file count is for the latest range; the two delivery files are unchanged from the checked delivery. No tests were run for this review.
+
+## Is each task delivered as planned?
+Yes. In the original delivery diff (270042e81..1e57e6a5e), the handoff task preserves the item scope, recorded owner words, Phase 1 ratings and working-folder boundary. It removes the generated prompt’s blanket commit ban and separate simple-path routes, and directs the planner to read the brief and start the planning card. The fake launcher captures the outgoing prompt on both paths; the new review-first assertion rejects the old blanket ban, and the simple-path case checks the carried inputs and command while rejecting the old workflow wording. Both cases passed in the mechanical proof. The two files are byte-for-byte unchanged between the original delivery and this review base.
+
+## Did anything unplanned change?
+No. The full change contains the two delivery files named by the task plus the plan, ledger and recorded test timings. The latest delivery range only appends the reviewed-plan approval to the ledger; it adds no implementation. The approval renderer fix mentioned there is not part of this branch diff.
+
+**Scope, ratings and unchanged requirements:** The result does only what the item asks: the generated brief preserves scope and defers stops and routes to the planning card. Neither supplied briefs nor other notices, approval and review guards, or capability requirements changed. Both listed parts and task steps fit the item, and both changed delivery files are named in Parts affected. Openness remains low and reach middle; the owner raised risk to middle for the timing exception, not for a wider implementation. The sessions requirements about planner start, placement and ownership remain true; the prompt edit neither changes when the kit starts a planner nor lets it implement before the applicable approval.
+
+## Was every action taken covered by an approval?
+None taken. The evidence’s action section, the task’s Actions line and the plan’s action list all say none. The fake launcher did not start any real sessions. The later ledger records the owner’s assent to carrying the measured one-time exception to acceptance and approval of the reviewed plan’s meaning, not authorization for an additional task action or final acceptance.
+
+## Were the planned tests and documents made?
+Both existing medium-size fake-launcher tests were adapted and passed in the recorded proof. They test the real outgoing message at the launcher boundary without a real session or new fixture, and assert the command and carried inputs rather than exact replacement prose. The regression assertions and implementation were first committed together, not tests first (noted below). The full file exceeded its budget; the owner agreed to carry a one-time exception for this file on this change to final acceptance. No timing setting changed. No separate documentation was planned; the generated brief correctly directs its reader to the planning card.
+
+## Is each scenario shown by evidence?
+Not applicable: the item changes no requirements or scenarios. There is no proposed Delivered text or owner scenario check. The recorded proof shows the item’s outgoing handoff on both paths.
+
+## What could be improved
+None additional. The earlier mechanical check already offered a follow-up for overall runtime; the current review reuses that same measurement.
+
+## Findings
+- [note] The planned regression assertions and implementation were first committed together rather than recording the assertions before the code; inspection shows that the review-first assertion would reject the old prompt · evidence: the delivery commit (1e57e6a5e) and its parent (270042e81).
