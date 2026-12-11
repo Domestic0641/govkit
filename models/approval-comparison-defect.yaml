@@ -1,10 +1,10 @@
 # The owner's model choices for the change approval-comparison-defect (govkit models set). Each role's entry is replaced whole.
 planner:
-  provider: "openai-codex"
-  model: "gpt-6.2-sol"
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
   thinking: "low"
-  owner: "No use open ai models only . Sollow for planning , sol meidum for review , Terra meidum for execution . Be sure to decompose the tasks as much as possible ."
   profile: "normal-planner"
+  owner: "No use open ai models only . Sollow for planning , sol meidum for review , Terra meidum for execution . Be sure to decompose the tasks as much as possible ."
 plan-reviewer:
   provider: "openai-codex"
   model: "gpt-6.2-sol"
