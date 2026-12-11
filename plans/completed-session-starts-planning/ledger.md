@@ -1117,3 +1117,38 @@ none
 
 ## Findings
 - [accepted] A locally accepted change's session claim becomes active again when local and remote defaults diverge, blocking the session's current change; add a focused regression that accepts a first change locally, starts a second in the same session, diverges the remote, and verifies the first claim remains retired while the second is admitted, without weakening the divergence refusal · evidence: tests/govkit/complete-clones-and-checks.test.mjs:136-164; govkit/bin/lib/action.mjs:397-426; govkit/bin/lib/inputs.mjs:64-72; govkit/bin/lib/session.mjs:17-27 · touches: tasks (the reviewer said delivery) · why: The failed divergence proof identifies a stale local continuation claim. Add a narrow correction to terminal acceptance lookup and keep the existing proof and guard checks.
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a266c9-bc11-7591-9f07-eb0e0ff011d8
+authority: none needed
+base: 477bf52d2
+summary: Retire continuation ownership using accepted receipts on either default branch
+task: 14
+outcome: done
+worker: tasks-20261211203724 · openai-codex/gpt-6.1-terra
+
+## Done
+In govkit/bin/lib/action.mjs, continuation ownership checks accepted completion after the claim base on the selected default and the local default, applying the existing worktree and branch ancestry guard to each receipt. General default selection, divergence refusals and unrelated intake checks are unchanged.
+
+## Proof observed
+node --test --test-name-pattern='in a clone whose local and remote default diverged|delivery ownership correction' tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/hand-end.test.mjs — 3 tests passed, including divergence refusals and pull recovery; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
