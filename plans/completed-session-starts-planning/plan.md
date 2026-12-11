@@ -91,6 +91,7 @@ Reach: middle: The change spans session naming, research placement, and handoff 
 - Retired caller research placement, both host start paths, fallback refusal and title protection · prevents inheritance and active-role rename · fake host, no network · host task.
 - Accepted session to new intake and existing handoff outcomes, including approve-only, already-wanted, in-place and no-host · prevents stale-path integration failures or duplicate ownership · reuse bounded Git lifecycle fixture because the receipt, retired cwd and real dispatch must agree; use existing proofs where unchanged · lifecycle task.
 - Same-session continuation and alternate handoffs · prevents idle-looking but still owning sessions from taking unrelated work · shared in-process decision inputs and existing Git fixture only for committed receipts · continuation task.
+- Existing Phase 1 fake-host research fixtures · prevents testing obsolete workspace inheritance and preserves return evidence · adjust existing cases, no duplicate fixture · research fixture task.
 - No new large tests; the project's growing-level file limit applies. Use named runs and clean up every fixture on failure as well as success.
 
 ### Documentation
@@ -155,3 +156,16 @@ Actions: none
 Proof: `node govkit/bin/text-limits.mjs` exits successfully with no over-limit or stale limits.
 Where: a worker
 Profile: strong-architect: final wording and placement need judgment.
+
+### 6. Align existing Phase 1 research fixtures
+Realizes: A change's sessions sit in the change's own workspace
+Read: `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/usage.test.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`
+Actions: none
+- 6.1 `tests/govkit/hand-packets.test.mjs`: assert explicit verified primary placement rather than no workspace flag for Phase 1.
+- 6.2 `tests/govkit/hand-return.test.mjs`: update fake host primary workspace data where needed, preserving result and ownership assertions.
+- 6.3 `tests/govkit/hand-end.test.mjs`: update fake host primary workspace data where needed, preserving cleanup assertions.
+- 6.4 `tests/govkit/hand-rereview.test.mjs`: update fake host primary workspace data where needed, preserving non-placement assertions.
+- 6.5 `tests/govkit/usage.test.mjs`: update only Phase 1 research fixtures that depended on workspace inheritance, if any.
+Proof: `node --test --test-name-pattern='Phase 1 research uses verified primary placement' tests/govkit/hand-packets.test.mjs` passes and proves the explicit workspace reaches the launch call; rename the existing regression to match rather than duplicate it.
+Where: a worker
+Profile: cheap-executor: mechanical fixture alignment with a runnable proof.

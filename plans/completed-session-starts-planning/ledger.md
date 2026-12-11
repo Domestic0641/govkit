@@ -231,4 +231,4 @@ none
 none
 
 ## Findings
-- [open] Align existing Phase 1 research fixtures with explicit primary placement before delivery: the packet test still asserts no workspace flag, and other fake-host research cases may need verified workspace and cwd data. These files are outside this task’s write scope. · evidence: `tests/govkit/hand-packets.test.mjs` expects no `--workspace` at line 45; also inspect Phase 1 research cases in `hand-return.test.mjs`, `hand-end.test.mjs`, `hand-rereview.test.mjs`, and `usage.test.mjs` · touches: tasks
+- [corrected] Align existing Phase 1 research fixtures with explicit primary placement before delivery: the packet test still asserts no workspace flag, and other fake-host research cases may need verified workspace and cwd data. These files are outside this task’s write scope. · evidence: `tests/govkit/hand-packets.test.mjs` expects no `--workspace` at line 45; also inspect Phase 1 research cases in `hand-return.test.mjs`, `hand-end.test.mjs`, `hand-rereview.test.mjs`, and `usage.test.mjs` · touches: tasks · why: Added a tests-only task for existing primary placement and return fixtures.
