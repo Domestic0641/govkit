@@ -1082,3 +1082,38 @@ summary: the owner answered 3 rounds of findings
 - entry 18
 - entry 20
 - entry 21
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a266c9-bc11-7591-9f07-eb0e0ff011d8
+authority: none needed
+base: 9cd5721cf
+summary: Diagnosed a production ownership defect exposed by the diverged-clone proof
+task: 13
+outcome: partly done
+worker: tasks-20261211203549 · openai-codex/gpt-6.1-terra
+
+## Done
+Inspected the caller, worktree and session-claim paths. The completion caller is ctx(wt2), on active change/p2, with fixture session s1. The fixture's no-launcher helpers also used s1 for p1 and p2; s1 retains continuation claims for both. After p1 is accepted locally, its claim is normally ignored because its acceptance is on local main. Once origin/main diverges, defaultOrHead selects origin/main, which lacks that acceptance. ownershipFor searches base..origin/main and wrongly treats the accepted p1 claim as active alongside p2, yielding ambiguous-origin. p3 uses separate session s3 and is not the conflicting claim. No fixture change made: separate callers would conceal the production defect.
+
+## Proof observed
+`node --test --test-name-pattern='in a clone whose local and remote default diverged' tests/govkit/complete-clones-and-checks.test.mjs` failed at readyCompletion(wt2, 'p2') with ambiguous-origin, before the acceptance divergence and pull-recovery assertions; 0 passed, 1 failed. not verified
+
+## Differs from the task
+Production cause found instead of a fixture-only cause; proposed regression and defect returned rather than changing production or masking it in the fixture.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] A locally accepted change's session claim becomes active again when local and remote defaults diverge, blocking the session's current change; add a focused regression that accepts a first change locally, starts a second in the same session, diverges the remote, and verifies the first claim remains retired while the second is admitted, without weakening the divergence refusal · evidence: tests/govkit/complete-clones-and-checks.test.mjs:136-164; govkit/bin/lib/action.mjs:397-426; govkit/bin/lib/inputs.mjs:64-72; govkit/bin/lib/session.mjs:17-27 · touches: delivery
