@@ -232,3 +232,40 @@ none
 
 ## Findings
 - [corrected] Align existing Phase 1 research fixtures with explicit primary placement before delivery: the packet test still asserts no workspace flag, and other fake-host research cases may need verified workspace and cwd data. These files are outside this task’s write scope. · evidence: `tests/govkit/hand-packets.test.mjs` expects no `--workspace` at line 45; also inspect Phase 1 research cases in `hand-return.test.mjs`, `hand-end.test.mjs`, `hand-rereview.test.mjs`, and `usage.test.mjs` · touches: tasks · why: Added a tests-only task for existing primary placement and return fixtures.
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 11e11c20a
+summary: A retired planner can start intake, receive research and hand off to one fresh planner; active callers cannot write for unrelated intake.
+task: 3
+outcome: done
+worker: tasks-20261211135923 · openai-codex/gpt-6.2-sol
+
+## Done
+- `tests/govkit/hand-end.test.mjs`: drove real CLI acceptance, a new intake from the retained folder, the title change, research in the primary checkout, the report receipt and timer removal, and approval into a fresh planner's workspace. The original conversation is refused a write for the new planner. An active planner's unrelated intake commands leave refs, registered worktrees, drafts and all fake host calls unchanged. The fixture asserts cleanup in `finally` on success and on an injected failure with a registered worktree and a populated fake host log.
+- `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/action.mjs`: no additional wiring was needed. The CLI already routes eligible retired callers into the primary checkout for Phase 1. The already-wanted path uses the Phase 1 start and `makePlace` before `startPlanner`; the existing approval dispatch leaves approve-only unopened and separates in-place continuation from fresh planner launch. The named lifecycle proof exercises approve-and-plan; the handoff and approval variants remain on their existing paths.
+- `capabilities/sessions.md`: applied the approved naming, placement and ownership wording from the wanted item, keeping unchanged scenarios and existing plan references.
+
+## Proof observed
+`node --test --test-name-pattern='completed session intake' tests/govkit/hand-end.test.mjs`: the initial run failed because the test import edit had not been applied. After correcting the test imports, both the CLI lifecycle and the injected cleanup case passed (2 tests, 0 failures, 8.1 s). No other test file was run. Final result: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The CLI help for `name` still says a finished planner always keeps its title, although an eligible retired caller can explicitly take a new topic. The help text is outside this unit's write scope. · evidence: `govkit/bin/govkit.mjs`, `NOTE.name`, versus `govkit/bin/lib/action.mjs`, `nameCommand` and `retiredForTopic` · touches: delivery

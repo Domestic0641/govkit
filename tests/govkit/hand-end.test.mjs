@@ -3,13 +3,14 @@
 // OS temp folder; the real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync} from 'node:fs';
-import {join} from 'node:path';
+import {mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {endHands} from '../../govkit/bin/lib/hand.mjs';
-import {route, checked, openChange, seed, approveIntent} from './fixtures.mjs';
-import {toCompletion, readyCompletion, OWNER} from './flow.mjs';
-import {fake, inRepo, ctx, begin, P, HPLAN, cleanup} from './hand-shared.mjs';
+import {route, checked, openChange, seed, approveIntent, git, intentDir, itemBody, writeItem, KIT, NOLAUNCH} from './fixtures.mjs';
+import {toCompletion, readyCompletion, wtOf, OWNER} from './flow.mjs';
+import {fake, inRepo, ctx, begin, P, HPLAN, cleanup, fill, question, handJson, writeResult} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -153,4 +154,145 @@ test('end: an acceptance from a main session that is not the change\'s planner l
     assert.ok(!calls().some(x => x[0] === 'agent' && x[1] === 'update' && /^done · /.test(x.at(-1))), 'not renamed done · p1');
     assert.doesNotMatch(out, /^session: /m);
   });
+});
+
+const worktreePaths = repo => git(repo, 'worktree', 'list', '--porcelain', '-z').split('\0')
+  .filter(s => s.startsWith('worktree ')).map(s => s.slice('worktree '.length));
+
+// Use real Git for the completion receipt, retired cwd and CLI routing, but no live host or background processes.
+function withIntakeFixture(fn) {
+  let root, fakeDir;
+  try {
+    inRepo(repo => {
+      root = repo;
+      const host = fake(ANSWERS);
+      fakeDir = dirname(host.l.cli);
+      const cli = (cwd, agent, ...args) => spawnSync(process.execPath, [KIT, ...args], {
+        cwd, encoding: 'utf8', timeout: 10_000,
+        env: {...NOLAUNCH, GOVKIT_LAUNCHER: 'paseo', GOVKIT_PASEO_CLI: host.l.cli, PASEO_HOME: fakeDir,
+          PASEO_AGENT_ID: agent, GOVKIT_SESSION: agent},
+      });
+      try { fn(repo, host, cli); }
+      finally {
+        try {
+          for (const wt of worktreePaths(repo).slice(1)) git(repo, 'worktree', 'remove', '--force', wt);
+          assert.deepEqual(worktreePaths(repo), [repo], 'all linked worktree registrations removed');
+        } finally { rmSync(fakeDir, {recursive: true, force: true}); }
+      }
+    });
+  } finally {
+    assert.ok(!root || !existsSync(root), 'scratch repository and its retained folders removed');
+    assert.ok(!fakeDir || !existsSync(fakeDir), 'fake launcher and call logs removed');
+  }
+}
+
+const flag = (args, key) => args[args.indexOf(key) + 1];
+const draftSnapshot = top => readdirSync(join(top, '.govkit', 'drafts'), {recursive: true, withFileTypes: true})
+  .map(e => [join(e.parentPath, e.name), e.isFile() ? readFileSync(join(e.parentPath, e.name), 'utf8') : null])
+  .sort(([a], [b]) => a.localeCompare(b));
+
+test('completed session intake: accept, research in the primary checkout and hand off to one fresh planner', () => withIntakeFixture((repo, host, cli) => {
+  seed(repo); approveIntent(repo);
+  const retired = toCompletion(repo), wt = wtOf(repo, 'next-topic'), dir = intentDir(repo, 'next-topic');
+  const caller = 'old-planner', planner = 'new-planner', research = 'research-worker';
+  const hostAnswers = {...ANSWERS,
+    'project ls': {out: [{projectId: 'project', path: repo}]},
+    'workspace ls': {out: [{workspaceId: 'wsOld', name: 'p1', cwd: retired}, {workspaceId: 'wsMain', name: 'govkit · primary', cwd: repo}]},
+    'workspace create': {out: {id: 'wsNext'}}, 'agent update': {out: {}}, 'agent detach': {out: {}},
+    [`inspect ${planner}`]: {out: {Status: 'idle', cwd: wt}},
+  };
+  const answer = (title, id, cwd) => host.set({...hostAnswers,
+    [`inspect ${caller}`]: {out: {Status: 'idle', Name: title}},
+    [`inspect ${research}`]: {out: {Status: 'idle'}}, run: {out: {id, cwd}},
+  });
+  answer('planning · p1', research, repo);
+  records(repo, retired, caller);
+  readyCompletion(retired, 'p1', ctx(retired, {launcher: host.l, env: {PASEO_AGENT_ID: caller, GOVKIT_SESSION: caller}}));
+  const fromOld = (...args) => {
+    const r = cli(retired, caller, ...args);
+    assert.equal(r.status, 0, `${args.join(' ')}: ${r.error ?? r.stderr}\n${r.stdout}`);
+    return r.stdout;
+  };
+  fromOld('route', 'completion', 'p1', 'accepted', '--check');
+  fromOld('route', 'completion', 'p1', 'accepted', '--owner', OWNER);
+  const renames = () => host.calls().filter(c => c[0] === 'agent' && c[1] === 'update');
+  assert.deepEqual(renames(), [['agent', 'update', caller, '--name', 'done · p1']]);
+  assert.deepEqual(readdirSync(retired), []);
+  assert.deepEqual(worktreePaths(repo), [repo]);
+
+  answer('done · p1', research, repo);
+  fromOld('start', 'planning', 'next-topic', '--request', 'Keep tags on notes');
+  assert.deepEqual(renames().at(-1), ['agent', 'update', caller, '--name', 'main · next-topic']);
+  assert.ok(existsSync(join(dir, '.start.json')), 'Phase 1 drafts are in the primary checkout');
+  fromOld('record', 'new', 'next-topic', 'question');
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Check where tags are kept'));
+  const started = fromOld('hand', 'next-topic', '--unit', 'research', '--questions', '1');
+  const id = started.match(/^handed: (\S+)$/m)?.[1];
+  assert.ok(id, started);
+  const launches = () => host.calls().filter(c => c[0] === 'run');
+  assert.equal(launches().length, 1);
+  assert.equal(flag(launches()[0], '--workspace'), 'wsMain');
+  assert.equal(flag(launches()[0], '--cwd'), repo);
+  assert.ok(!existsSync(wt) && !host.calls().some(c => c[0] === 'workspace' && c[1] === 'create'));
+  const pending = handJson(repo, id);
+  assert.equal(pending.session, caller);
+  assert.deepEqual(pending.wakeups?.ids, ['hb1']);
+
+  answer('main · next-topic', planner, wt);
+  writeResult(repo, id, {outcome: 'answered', summary: 'Tags belong with notes'});
+  const received = fromOld('next', 'next-topic');
+  assert.match(received, new RegExp(`^${id}: returned$`, 'm'));
+  assert.match(received, /^receipt: complete$/m);
+  const returned = handJson(repo, id);
+  assert.equal(returned.taken, true);
+  assert.equal(returned.closed, true);
+  assert.equal(returned.wakeups, undefined);
+  assert.ok(deleted(host.calls).includes('hb1'));
+  assert.match(readFileSync(join(dir, 'research.report.md'), 'utf8'), /Tags belong with notes/);
+
+  fromOld('draft', 'next-topic', 'item', 'beta');
+  writeItem(join(dir, 'item.beta.md'), itemBody({add: 'Notes have tags'}));
+  fromOld('level', 'next-topic', 'risk', 'middle', 'openness', 'low', 'reach', 'low', '--why', 'fixture risk', '--why', 'fixture openness', '--why', 'fixture reach');
+  fill(join(dir, 'governance-ledger.approval.md'));
+  const approve = ['route', 'planning', 'next-topic', 'intent approved and planning', '--start', 'beta'];
+  fromOld(...approve, '--check');
+  fromOld(...approve, '--owner', 'Yes, plan the tags now');
+  assert.equal(launches().length, 2, 'one research worker and one fresh planner');
+  assert.equal(flag(launches()[1], '--title'), 'planning · next-topic');
+  assert.equal(flag(launches()[1], '--workspace'), 'wsNext');
+  assert.equal(flag(launches()[1], '--cwd'), wt);
+  assert.deepEqual(worktreePaths(repo), [repo, wt]);
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'), 'no Phase 2 commits yet');
+  assert.ok(!existsSync(dir));
+  const phaseTwo = read(join(intentDir(wt, 'next-topic'), '.start.json'));
+  assert.deepEqual(phaseTwo.items, ['beta']);
+  assert.equal(phaseTwo.planner.ref, planner);
+  assert.equal(phaseTwo.planner.handedBy, caller);
+  assert.equal(handJson(wt, phaseTwo.planner.hand).state, 'handed-on');
+
+  const blocked = cli(retired, caller, 'draft', 'next-topic', 'plan', '--items', 'beta');
+  assert.equal(blocked.status, 1, blocked.stderr);
+  assert.match(blocked.stderr, /^planner-holds /, 'the intake conversation cannot write for the fresh planner');
+  const snapshot = () => ({refs: git(repo, 'show-ref'), worktrees: worktreePaths(repo), drafts: [draftSnapshot(repo), draftSnapshot(wt)], calls: host.calls()});
+  const before = snapshot();
+  for (const args of [['start', 'planning', 'unrelated'], ['hand', 'unrelated', '--unit', 'planning', '--items', 'beta'],
+    ['route', 'planning', 'unrelated', 'intent approved', '--owner', 'yes'], ['name', 'unrelated']]) {
+    const r = cli(wt, planner, ...args);
+    assert.equal(r.status, 1, r.stderr);
+    assert.match(r.stderr, /^active-change /, args.join(' '));
+  }
+  assert.deepEqual(snapshot(), before, 'active refusal leaves refs, drafts, launch and timer logs untouched');
+  assert.deepEqual(readdirSync(retired), []);
+}));
+
+test('completed session intake: the fixture cleans up even when a step throws', () => {
+  const injected = new Error('fixture step failed');
+  assert.throws(() => withIntakeFixture((repo, host) => {
+    const wt = wtOf(repo, 'injected');
+    git(repo, 'worktree', 'add', '-q', '-b', 'change/injected', wt);
+    assert.deepEqual(worktreePaths(repo), [repo, wt]);
+    assert.equal(spawnSync(host.l.cli, ['inspect', 'fixture']).status, 0);
+    assert.equal(host.calls().length, 1);
+    throw injected;
+  }), e => e === injected);
 });
