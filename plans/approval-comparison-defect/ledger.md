@@ -42,3 +42,97 @@ Risk middle: the local change is reversible, but a mistaken baseline can silentl
 - [corrected] The wording-only preservation proof ends at review and never checks that a later task-only correction uses the wording snapshot; it could miss an implementation that uses the approval snapshot after an equivalent unmarked write or only accepts the wording baseline before review. Extend the existing bounded case to correct tasks after review and prove the route remains ownerless without a new review. · evidence: plan Tasks, Fix the planning comparison (3); tests/govkit/action-corrections.test.mjs:25–56 · touches: tasks · why: Extend the wording-only case through ownerless task correction after review and an equivalent unmarked write.
 - [corrected] The rollback proof checks only the refusal category, leaving the old draft cited as the approved version in the owner-stop refusal. Make the refusal cite the actual approved version (or omit the misleading commit reference) and assert that in the rollback proof. · evidence: govkit/bin/lib/action.mjs:1078–1081; plan Tasks, Test refusal to restore the unapproved draft (2) and Fix the planning comparison (3) · touches: tasks · why: Give the owner-stop reference its own task and assert the actual approval commit in the rollback case.
 - [corrected] The Tests section says no filled project guide exists even though tests/TESTING.md binds this repository. Apply the Growing fixture rule: copy the shared expensive starting state through built, or explain which documented exception requires a fresh build. · evidence: plan Tests; tests/TESTING.md, Growing; tests/govkit/fixtures.mjs, built starting states · touches: tasks · why: Use the Growing guide and share the revised approved state through built.
+
+---
+
+entry: 2
+kind: approval
+record: plan-ledger
+plan: approval-comparison-defect
+action: planning
+route: plan approved
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: Both
+base: 6e42a41e1
+summary: When review changes a plan before you approve it, a later task-only correction is compared with the plan you approved, not the earlier draft.
+approved: meaning
+checked: 2026-12-11T13:05:50.648Z
+recorded: 2026-12-11T13:10:47.323Z
+
+## Approved
+The plan plans/approval-comparison-defect/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint 2c0c27a0bd91; the plan at 6e42a41e1).
+## Shown to the owner
+### How it will be built
+
+- When review changes a plan before you approve it, a later task-only correction is compared with the plan you approved, not the earlier draft.
+- A correction that changes what you approved still needs another yes, even if it restores wording from the earlier draft.
+- The checks for review and for wording-only changes stay as they are.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Planning | Approval comparison | Use the plan committed with the latest approval, unless a later valid wording-only write supplies the existing wording baseline. Keep the existing review gate. |
+| Planning | Route selection | A task-only correction resumes execution without another yes or plan review; reverting the approved Meaning to the original draft requires a new yes. |
+
+### Simpler alternatives considered
+
+- Removing the comparison would unblock the correction but could let changes to approved Meaning through.
+- Comparing only to the approval commit would discard the existing treatment of later wording-only writes.
+
+### Risks and assumptions
+
+- Assumes: the approval commit contains the corrected plan (checked: originating plan history and approval lookup).
+- Risk: an unapproved rollback to the first draft could pass as task-only → test that rollback separately from the task-only success case.
+- Risk: a later wording-only write could be mistaken for a substantive revision → retain existing wording-only checks and run their focused coverage.
+
+### The ratings
+
+- Risk: middle: A wrong baseline could bypass approval or block an allowed correction.
+- Openness: low: The recorded approval determines the baseline.
+- Reach: middle: One shared planning comparison affects several routes and needs focused regression coverage.
+
+After your yes: it is built and checked, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 3 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: The wording-only preservation proof ends at review and never checks that a later task-only correction uses the wording snapshot; it could miss an implementation that uses the approval snapshot after an equivalent unmarked write or only accepts the wording baseline before review. Extend the existing bounded case to correct tasks after review and prove the route remains ownerless without a new review.
+   Corrected: Extend the wording-only case through ownerless task correction after review and an equivalent unmarked write.
+2. Found: The rollback proof checks only the refusal category, leaving the old draft cited as the approved version in the owner-stop refusal. Make the refusal cite the actual approved version (or omit the misleading commit reference) and assert that in the rollback proof.
+   Corrected: Give the owner-stop reference its own task and assert the actual approval commit in the rollback case.
+3. Found: The Tests section says no filled project guide exists even though tests/TESTING.md binds this repository. Apply the Growing fixture rule: copy the shared expensive starting state through built, or explain which documented exception requires a fresh build.
+   Corrected: Use the Growing guide and share the revised approved state through built.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- sessions-put-an-offer-of-a-cheaper-or-st-20261209 · Sessions put an offer of a cheaper or stronger model in the same ask as the work in nearly every run (open when the Meaning was checked)
+- have-plan-written-check-refuse-to-call-t-20261209 · Have `plan written --check` refuse to call the item's yes enough for a plan whose parts name a file the item does not (open when the Meaning was checked)
+- when-an-item-changes-a-requirement-the-t-20261208 · When an item changes a requirement, the text shown to the owner gives only the scenarios that are new or changed, not the whole requirement (open when the Meaning was checked)
+- what-the-agent-says-to-the-owner-at-the-20261207 · What the agent says to the owner at the simple ask is not compared with the composed text the approval records as shown (open when the Meaning was checked)
+- the-one-ask-for-simple-work-is-long-for-20261207 · The one ask for simple work is long for a small fix and says some things twice (open when the Meaning was checked)
+- restarting-an-action-on-an-open-change-d-20261207 · Restarting an action on an open change drops the owner's recorded yes, so the owner is asked to approve the same plan again (open when the Meaning was checked)
+- count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
+- after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
+- a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
+- a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
