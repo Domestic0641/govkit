@@ -251,3 +251,13 @@ Actions: none
 Proof: `node --test --test-name-pattern='in a clone whose local and remote default diverged' tests/govkit/complete-clones-and-checks.test.mjs` passes.
 Where: a worker
 Profile: cheap-executor: a small fixture correction with a named proof.
+
+### 13. Diagnose and restore the diverged-clone proof
+Realizes: One session owns a piece of work at a time
+Read: `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/flow.mjs`, `tests/govkit/fixtures.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/git-store.mjs`
+Actions: none
+- 13.1 (no file): Identify which caller-origin or current-ownership input causes the second plan’s completion refusal; inspect the actual caller, worktree and session claims. Report the cause and evidence.
+- 13.2 `tests/govkit/complete-clones-and-checks.test.mjs`: if the cause is fixture setup, make the smallest correction there. Preserve both divergence refusals and successful pull recovery. If the cause is in production code, report it as a finding with a proposed focused regression rather than weakening the guard or masking the defect.
+Proof: `node --test --test-name-pattern='in a clone whose local and remote default diverged' tests/govkit/complete-clones-and-checks.test.mjs` passes with all original divergence and recovery assertions.
+Where: a worker
+Profile: executor: ownership diagnosis precedes the bounded fixture correction.

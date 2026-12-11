@@ -1062,4 +1062,23 @@ none
 none
 
 ## Findings
-- [open] The focused divergence fixture encounters an unexpected ownership refusal when starting completion for the second plan after the third intake starts, preventing verification of the second refusal and pull recovery; this may indicate an implementation defect. · evidence: `tests/govkit/complete-clones-and-checks.test.mjs:159` and `govkit/bin/lib/action.mjs:426`, focused proof failure · touches: delivery
+- [accepted] The focused divergence fixture encounters an unexpected ownership refusal when starting completion for the second plan after the third intake starts, preventing verification of the second refusal and pull recovery; this may indicate an implementation defect. · evidence: `tests/govkit/complete-clones-and-checks.test.mjs:159` and `govkit/bin/lib/action.mjs:426`, focused proof failure · touches: tasks (the reviewer said delivery) · why: Add a bounded diagnostic task to distinguish fixture ownership from a code defect and restore the two divergence assertions and pull recovery without weakening ownership.
+
+---
+
+entry: 22
+kind: owner-answer
+record: plan-ledger
+plan: completed-session-starts-planning
+action: planning
+route: corrected
+date: 2026-12-11
+session: 01a266c9-bc11-7591-9f07-eb0e0ff011d8
+authority: yes
+base: 343ed7834
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 18
+- entry 20
+- entry 21
