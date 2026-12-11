@@ -453,3 +453,28 @@ None additional. The overall run and untouched slow files are handled by the del
 
 ## Findings
 - [accepted] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 74 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery · why: The owner said "Yes" to the one-time exception for the measured 74 s against 60 s; the project limit stays unchanged.
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: approval-comparison-defect
+action: delivery-review
+route: passed
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: 2e60923b1
+summary: Code unchanged after fresh review; owner allowed the measured test-file time exception.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+No code changed. The owner allowed the measured 74 s for the changed test file, settling finding 8.1 without raising the limit.
+
+## Checked against
+The fresh delivery review at bd68d0d74 and the unchanged code at 2e60923b1; all five proofs and the 876-test project check passed and were reused. The plan and evidence cover the approval baseline, rollback protection, and wording-only compatibility. No unplanned code, documentation, or unapproved actions were recorded.
+
+## Findings
+none
