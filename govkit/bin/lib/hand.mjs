@@ -988,10 +988,8 @@ export function plannerBrief(t, {wt, items = [], firstLook = null, owner = null,
   const look = firstLook && FACTORS.every(f => firstLook[f]?.rating) ? `The Phase 1 ratings for what starts now: ${FACTORS.map(f => `${f} ${firstLook[f].rating}: ${firstLook[f].reason}`).join('; ')}.` : '';
   return [`You are the planner of the change ${t.name}, for the item${items.length === 1 ? '' : 's'} ${items.join(', ') || '(see the start record)'}.`,
     ...(owner ? [`The owner approved what is wanted: "${owner}".`] : []), ...(look ? [look] : []),
-    ...(simple ? [`This is simple work: the owner's yes to the item covers its plan. Write the plan and its tasks and take the route plan written with no --owner: it records them with no second ask, and the work goes to the build.`,
-      `Before that, compare the plan with the item (what it says changes, and what it leaves out) and set the ratings firm. A plan that goes outside the item, or whose ratings no longer fit the simple path, is put to the owner before anything is built.`] : []),
-    `You own this change to its end, and the owner talks to you here. Work only in its folder, ${wt}; nothing is committed on ${CHANGE_PREFIX}${t.name} until ${simple ? 'its plan is recorded' : "the owner's yes to the plan"}.`,
-    `Start with: govkit start planning ${t.name}, and do what its card says.`].join('\n') + '\n';
+    `You own this change to its end, and the owner talks to you here. Work only in its folder, ${wt}.`,
+    `Read this brief, then start with: govkit start planning ${t.name}, and do what its card says.`].join('\n') + '\n';
 }
 // Starts the planner of a change: one independent session (not a child of the caller) titled `planning · <change>`, in the change's workspace on its folder,
 // on the profile the ratings call for (or the owner's choice for the plan), with `brief` or a first message composed from the records. The hand-over is
