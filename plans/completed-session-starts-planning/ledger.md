@@ -1000,3 +1000,31 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 20
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a26348-b17a-77d0-af2d-808ae800db0c
+authority: none needed
+base: 838c92a86
+summary: Uncertain launch proof passes; the diverged-clone fixture conflicts with session ownership.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+
+The uncertain-launch fixture now checks the durable receipt and guard rather than stale text, as planned.
+
+## Checked against
+
+The named proof passed at 838c92a86. The project failure retained in the mechanical check comes from the diverged-clone fixture, which starts p3 while p2 is active with the same test session.
+
+## Findings
+
+- [open] Give the p3 intake in the diverged-clone test a separate session while preserving both default-diverged assertions and pull recovery. Inspect whether any ownership ambiguity remains after separating the callers; do not weaken guards. · evidence: project check at 838c92a86, tests/govkit/complete-clones-and-checks.test.mjs:136–165 · touches: tasks
