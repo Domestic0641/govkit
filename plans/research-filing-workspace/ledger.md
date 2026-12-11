@@ -123,3 +123,76 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: research-filing-workspace
+action: delivery-review
+route: passed
+date: 2026-12-11
+session: c95ca915-ac26-4b4a-ab13-51d51ab84cac
+authority: none needed
+base: d286d33b4
+summary: Meaning-stage research filing fix and regression test delivered as planned with no findings
+reviewer: same context · model unknown
+
+## Proofs run
+- task 1 · `node --test tests/govkit/hand-return.test.mjs` · exit 0 · 24.1 s
+    # Subtest: research returned at meaning is filed in the started change workspace, and a mismatched action is refused
+    ok 29 - research returned at meaning is filed in the started change workspace, and a mismatched action is refused
+      ---
+      duration_ms: 1081.727655
+      type: 'test'
+      ...
+    1..29
+    # tests 29
+    # suites 0
+    # pass 29
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 24023.439673
+
+## Mechanical check
+- Reused: the code is unchanged since the check at d286d33b4; not run again: the proofs of task 1 and the project's check (--fresh runs everything again).
+- Size: 2 files changed, +23 -5 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 246.4 s (expected 180 s)
+    Time: 246.4 s in the run, against 180 s at growing; 874 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 65 s in the run (old); tests/govkit/complete-merge.test.mjs 102.1 s in the run (old); tests/govkit/hand-packets.test.mjs 67.9 s in the run (old)
+- Proof lines: task 1 b0985996f8d8
+- Checked on: code dff426def4df89fcc78be0db71ea36f26db99d95 · default branch 13ff716d57eb8e31ea6942df92e3ec1568219e64 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the mechanical check (reused from d286d33b4), the plan, the item `research-filing-workspace`, task 1's evidence entry, and the full git diff (`4f8c05697..d286d33b4`) for `govkit/bin/lib/hand.mjs` and `tests/govkit/hand-return.test.mjs`. The mechanical check flagged nothing (`flags: none`); task 1's proof passed (29/29 tests in 24.1 s) and the project check passed (874 tests in 246.4 s).
+
+## Is each task delivered as planned?
+Yes. Task 1 updated `draftsOf` in `govkit/bin/lib/hand.mjs` so that `stageOf(repo, t) !== 'intent'` resolves to the change's worktree while preserving the matching-action `live` guard and primary-checkout lookup for `intent`, and added the meaning-stage regression test in `tests/govkit/hand-return.test.mjs` covering both filing without restarting planning and `not-started` refusal on a mismatched action. The mechanical check shows task 1's proof passed (`node --test tests/govkit/hand-return.test.mjs`, 29 passed, 0 failed).
+
+## Did anything unplanned change?
+No. Only `govkit/bin/lib/hand.mjs` and `tests/govkit/hand-return.test.mjs` changed (+23 -5 lines), both named in task 1 and Parts affected.
+
+## Was every action taken covered by an approval?
+None taken. Task 1's evidence reports `Actions that needed a yes: none`, matching the task's `Actions: none` and the plan's `Actions that need a yes: none`.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. Item: the result changes only where `draftsOf` looks for started drafts at `meaning` and adds the targeted regression test, staying clear of everything in Not included (no session placement change, no relaxed report validation, no manual draft edits).
+2. Plan: Parts affected and task 1 stay strictly inside the item.
+3. Files, ratings and requirements: only the two listed files changed; risk, openness and reach remain low; no unnamed requirement of `sessions` or any other capability is made untrue.
+
+## Were the planned tests and documents made?
+Yes. The planned regression test in `tests/govkit/hand-return.test.mjs` was written and passed (1.08 s, isolated via `inRepo` and `toMeaning`, cleans up via the file's harness). No documents were planned.
+
+## What could be improved
+none
+
+## Findings
+none
