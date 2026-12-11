@@ -123,3 +123,77 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: review-first-plan-commits
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a2653a-60f8-7576-9cad-b731630bb474
+authority: none needed
+base: 1e57e6a5e
+summary: The planner handoff matches the approved item and its checks passed; the changed test file exceeded its time limit.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern='planner: (at the yes|simple work gets)' tests/govkit/hand-packets.test.mjs` · exit 0 · 2.8 s
+    # Subtest: planner: simple work gets its place and its planner at the yes to its item, told that yes covers the plan; a host that cannot start a session carries on as today; intent approved starts nothing
+    ok 2 - planner: simple work gets its place and its planner at the yes to its item, told that yes covers the plan; a host that cannot start a session carries on as today; intent approved starts nothing
+      ---
+      duration_ms: 1697.846432
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2788.657925
+
+## Mechanical check
+- Size: 2 files changed, +8 -7 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 266.3 s (expected 180 s)
+    Time: 266.3 s in the run, against 180 s at growing; 874 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 66.8 s in the run (old); tests/govkit/complete-clones-and-checks.test.mjs 63.8 s in the run (old); tests/govkit/complete-merge.test.mjs 117.6 s in the run (old); tests/govkit/hand-packets.test.mjs 71.4 s in the run (changed)
+- Ran long: the project's check took 266.3 s (expected 180 s); it passed, and a follow-up is offered
+- Proof lines: task 1 54df608b59f8
+- Checked on: code d8a3ad2cd80cb898b4458074c8c04dfb1330c592 · default branch de8ab76575f1bdcacd9868770c8c8f302730a6d1 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the approved item, plan, evidence, ledger, mechanical check and changed-file list against the delivery diff. Both delivery files match the checked code. The recorded proof passed both cases in 2.8 s; all 874 tests passed in 266.3 s against 180 s expected. Three unchanged files and one changed file exceeded the 60 s per-file limit. The draft flags the changed file. No tests were rerun.
+
+## Is each task delivered as planned?
+The handoff task keeps the item, owner words, Phase 1 ratings and workspace boundary, and tells the receiver to read the brief and run `govkit start planning`. It removes the duplicated route prose and blanket commit restriction, leaving the supplied-brief path untouched. The fake launcher captures the actual outgoing message in both cases. The mechanical proof passed both, and the new review-first assertion would reject the old blanket wording.
+
+## Did anything unplanned change?
+No. Both delivery files are in the task. The only other change in the delivery range is the ledger append recording the task and its proof.
+
+## Was every action taken covered by an approval?
+None taken. The evidence reports none, matching the task and plan action lists. The ledger has no later yes granting an additional action, and the recorded focused checks use the fake launcher.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes. The generated brief carries the approved scope and recorded owner words, but gets stops and routes from the planning card. Removing the misleading sentence no longer implies that review-first recording has to wait for approval; implementation still waits for the applicable yes because the approval and review guards are unchanged. Other notices and supplied briefs are unchanged. The task and both listed parts stay inside the item. The change remains low risk, low openness and middle reach; no existing requirement is made untrue.
+
+## Were the planned tests and documents made?
+Both planned fake-launcher checks were updated and passed in the recorded proof. They reuse the launch boundary without starting real sessions or adding fixtures, check the carried inputs and runnable command without pinning replacement prose, and catch the old blanket ban. The assertions and code are first recorded in the same commit rather than tests first. The changed file exceeds its time limit, as recorded below. No separate document was planned; the generated brief points its reader to the card.
+
+Scenario evidence is not applicable: no requirement or scenario changed, no Delivered text was proposed and no owner verification was planned. The recorded proof covers the outgoing prompt on both paths.
+
+## What could be improved
+None additional. The mechanical check already offers a follow-up for the overall runtime; the changed file over budget is a finding on this delivery.
+
+## Findings
+- [open] the test file `tests/govkit/hand-packets.test.mjs` is changed and took 71.4 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
+- [note] The planned regression assertions and implementation were first committed together rather than recording the assertions first; inspection still shows the review-first assertion rejects the old handoff · evidence: the delivered commit (1e57e6a5e) and its parent (270042e81).
