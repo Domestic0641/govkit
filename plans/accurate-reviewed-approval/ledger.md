@@ -123,3 +123,79 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: accurate-reviewed-approval
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a2655f-3ff5-7612-b2e6-815b1a109fd7
+authority: none needed
+base: 80e82f67f
+summary: Both approval forms passed their focused checks; findings remain on evidence, choice wording, and test delivery.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern='reviewed first: the ask on the reviewed plan' tests/govkit/action-corrections.test.mjs` · exit 0 · 5.6 s
+    # Subtest: reviewed first: the ask on the reviewed plan says no further build is planned when all tasks were delivered before a rating was raised
+    ok 2 - reviewed first: the ask on the reviewed plan says no further build is planned when all tasks were delivered before a rating was raised
+      ---
+      duration_ms: 3046.641845
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5552.137147
+
+## Mechanical check
+- Size: 3 files changed, +73 -20 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 276.6 s (expected 180 s)
+    Time: 276.6 s in the run, against 180 s at growing; 877 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 94.7 s in the run (changed); tests/govkit/complete-clones-and-checks.test.mjs 66.2 s in the run (old); tests/govkit/complete-merge.test.mjs 108.4 s in the run (old); tests/govkit/hand-packets.test.mjs 66.8 s in the run (old)
+- Ran long: the project's check took 276.6 s (expected 180 s); it passed, and a follow-up is offered
+- Proof lines: task 1 503e0b82a714
+- Checked on: code 45ad90a05a06ebd88f7c553f0b3a3c6c89190044 · default branch f9b09c87da50fef6e649fafd7e9a637d95582f02 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the approved item and owner-approvals requirements, the committed plan and ledger, the delivery-review draft and its mechanical check, and the changed-file list and diff at 375414301..80e82f67f. The focused proof passed both tests in 5.6 s; the project check passed all 877 tests in 276.6 s against 180 s expected. The changed test file ran in 94.7 s against its 60 s limit, and three unchanged files also exceeded 60 s. The check reported no unnamed source files, missing step files, or evidence discrepancies. I ran no tests.
+
+## Is each task delivered as planned?
+The approval-form task is partly delivered. In `govkit/bin/lib/action.mjs`, the reviewed-plan route checks for at least one numbered task and coverage of every task, feeds the form on both the check and commit paths, and changes the accompanying hold wording without changing approval guards, the fingerprint mechanism, routing or timing policy. But coverage from `deliveredTasks` can include evidence that says a task is partly done or blocked, so it does not ensure that all current tasks were built. In `govkit/bin/lib/plan.mjs`, the new form consistently describes the already-built case, leaves the unbuilt branch unchanged, and says approval neither merges nor grants a timing exception. It also renames the recommended choice, as noted below. The test diff covers the checked and recorded already-built ask, preserved unbuilt wording, no merge at approval, and execute proceeding to delivery review without handing out work. The mechanical proof passed both cases.
+
+## Did anything unplanned change?
+All three product and test files in the range are named by the task and Parts affected. The fourth file in the raw diff, `plans/accurate-reviewed-approval/ledger.md`, only appends the delivery evidence. No other files changed. The recommended-choice rename is the unplanned effect of the form edit, not an additional changed file.
+
+## Was every action taken covered by an approval?
+None taken. The evidence lists no actions needing a yes, matching the task’s Actions line and the plan’s Actions that need a yes. The ledger records the owner’s yes to the item only and contains no later approval for extra actions; none was needed for the reported work.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+The owner approved only the item. The normal completed and unbuilt cases meet it, but the already-built claim can also appear when implementation remains. The task and Parts affected are within the item: they call only for evidence-based form selection, consistent wording and focused regressions. The three substantive files are listed, and the change still fits low risk, low openness and middle reach: it does not alter approval guards or comparisons, timing policy or limits, handoffs, or the original handoff branch. The delivered form does not preserve the prescribed recommended choice in the unchanged requirement for a plain approval summary (R1).
+
+## Were the planned tests and documents made?
+Both planned approval-form regressions were made and passed the recorded focused run and project check. They exercise the actual route, requiring committed task evidence, a reviewed plan, a check and an approval receipt; a renderer-only check would not prove those interactions. They use the existing scratch-repository fixture with cleanup in `finally`. The new case would fail on the old future-build heading, but no old-code run is recorded and the planned tests were committed together with the production code, not before it as the testing standard requires. The changed file also exceeded its time limit. No documents were planned or changed.
+
+Scenario evidence is not applicable: the item adds or changes no requirement scenarios, proposes no Delivered text, and calls for no owner confirmation.
+
+## What could be improved
+- Make handed delivery-review packets use the same required headings as submission · why: this packet asked for a scenario-evidence heading that submission rejected for an item with no requirement changes; I kept the scenario answer under the tests and documents heading and removed the rejected heading · seen: `packet.2.md` and `record submit` for this delivery review · for: sessions
+
+## Findings
+- [open] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 94.7 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
+- [open] The new form can say the work is already built when a current task is only partly done or blocked: the selector counts matching evidence without checking its outcome, so the future-build form is not reliably preserved when implementation remains · evidence: `allTasksDelivered` in `govkit/bin/lib/action.mjs`, `deliveredTasks` in `govkit/bin/lib/deliver.mjs`, and the allowed evidence outcomes in `govkit/records/plan-ledger.md` · touches: delivery
+- [open] The already-built form replaces the required recommended choice “Approve and begin” with “Approve and continue”; the item authorized correcting what approval does, not changing the prescribed choice · evidence: `choiceBlock` in `govkit/bin/lib/plan.mjs` and the choice-at-the-end scenario of the plain-summary requirement in `capabilities/owner-approvals.md` · touches: delivery
+- [open] The planned approval-form regressions were committed with the code they prove, not before it as required; the passing delivery proof does not establish a test-first baseline · evidence: `govkit/standards/testing.md` and the only commit in 375414301..80e82f67f, which changes both the test and the production code · touches: delivery
