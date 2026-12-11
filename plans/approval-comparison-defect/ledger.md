@@ -311,3 +311,145 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: approval-comparison-defect
+action: delivery-review
+route: findings
+date: 2026-12-11
+session: 01a26528-3a15-74ed-8301-70ba6f0567e0
+authority: none needed
+base: bd68d0d74
+summary: The approval comparison and all recorded proofs pass; the changed test file exceeded its time limit.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern='approved revision allows task-only correction' tests/govkit/action-corrections.test.mjs` · exit 0 · 4.5 s
+    # Subtest: approved revision allows task-only correction
+    ok 1 - approved revision allows task-only correction
+      ---
+      duration_ms: 4182.976396
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4404.083113
+- task 2 · `node --test --test-name-pattern='approved revision rejects rollback to initial Meaning' tests/govkit/action-corrections.test.mjs` · exit 0 · 3.6 s
+    # Subtest: approved revision rejects rollback to initial Meaning
+    ok 1 - approved revision rejects rollback to initial Meaning
+      ---
+      duration_ms: 3339.719155
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3525.567321
+- task 3 · `node --test --test-name-pattern='plan written with --unchanged records the reason' tests/govkit/action-corrections.test.mjs` · exit 0 · 6.6 s
+    # Subtest: plan written with --unchanged records the reason and needs no owner; the next plan review quotes it
+    ok 1 - plan written with --unchanged records the reason and needs no owner; the next plan review quotes it
+      ---
+      duration_ms: 6307.372062
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6512.839214
+- task 4 · `node --test --test-name-pattern='approved revision allows task-only correction|plan written with --unchanged records the reason' tests/govkit/action-corrections.test.mjs` · exit 0 · 10.7 s
+    # Subtest: approved revision allows task-only correction
+    ok 2 - approved revision allows task-only correction
+      ---
+      duration_ms: 4019.591286
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 10597.179217
+- task 5 · `node --test --test-name-pattern='approved revision rejects rollback to initial Meaning' tests/govkit/action-corrections.test.mjs` · exit 0 · 4 s
+    # Subtest: approved revision rejects rollback to initial Meaning
+    ok 1 - approved revision rejects rollback to initial Meaning
+      ---
+      duration_ms: 3777.326216
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3978.116704
+
+## Mechanical check
+- Size: 2 files changed, +86 -9 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 3): The passing proof cannot be observed before the production fix. The shared setup is in the named test file and can be reused by the rollback case., task 2 (entry 4): The requested passing run cannot be observed before the fix; the planner must run the proof after the fix., task 5 (entry 7): No. The routing fix in the same file was made separately by another worker and was present during the proof.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 261.5 s (expected 180 s)
+    Time: 261.5 s in the run, against 180 s at growing; 876 tests
+    Test files over 60 s: tests/govkit/action-corrections.test.mjs 74 s in the run (changed); tests/govkit/complete-clones-and-checks.test.mjs 61 s in the run (old); tests/govkit/complete-merge.test.mjs 115 s in the run (old); tests/govkit/hand-packets.test.mjs 66.6 s in the run (old)
+- Ran long: the project's check took 261.5 s (expected 180 s); it passed, and a follow-up is offered
+- Proof lines: task 1 6b649b4610a2; task 2 cc221a4e5a7e; task 3 c75f21035b75; task 4 a7f9471ca96f; task 5 35345de2596b
+- Checked on: code ab21efea050537a69a1f00ef1e85d97189b86755 · default branch de8ab76575f1bdcacd9868770c8c8f302730a6d1 · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 5
+
+## What was read and what the check flagged?
+Read the approved item and plan, the approval and evidence ledger, the mechanical check, the changed-file list and committed diff, the relevant approval and correction requirements, and the testing guide. All five task proofs and the project check passed. The check flagged differences in the evidence for the task-only test, rollback test, and refusal reference, and reported the changed test file over its time limit. The project check took 261.5 s against 180 s expected; three untouched files also ran over 60 s. No tests were run in this review.
+
+## Is each task delivered as planned?
+- Task-only correction regression (task 1): the shared Git fixture records a review finding, corrects Meaning before approval, then supplies the revised approval for the test. The case settles a task finding, changes only tasks, gets `use-corrected` from the plan-written check, passes the corrected check and route, and returns to execution without a new approval or review. Evidence records the intended old-code failure; the mechanical proof supplies the final pass missing from the worker's pre-fix entry.
+- Rollback regression (task 2): a separate case copies the same approved starting state, restores the initial Meaning, checks the `meaning-changed` refusal, and checks that plan written requires the owner and cites the approval commit rather than the initial draft. Evidence records the intended old-code failure; the mechanical proof supplies the post-fix pass.
+- Wording-only compatibility (task 3): the existing case now makes a task correction after the marked wording write, equivalent unmarked write, and passing review, and checks the return to execution without a new approval or review. Its mechanical proof passed.
+- Planning comparison (task 4): the code compares the existing projection with the latest recorded approval or a later matching planning commit marked wording-only, without mistaking a later unmarked write for a replacement baseline. It does not report unchanged if the approval, snapshot, or comparable Meaning is missing. The review-since-write gate, protected wording checks, and approval fingerprints are unchanged. Both cases in its mechanical proof passed.
+- Owner-stop reference (task 5): the changed refusal uses the commit adding the latest approval and omits that reference if no approval is found. The mechanical rollback proof passed with the comparison fix present; the two edits being present together is the planned proof state, not a delivery deviation.
+
+## Did anything unplanned change?
+No. The only product changes are the two files named in the plan. The additional file in the Git diff is the plan ledger, recording the approval and task evidence, not a product or scope change. The plan itself, requirements, originating change, and independent review reporting and packets were not edited.
+
+## Was every action taken covered by an approval?
+None taken. Each of the five evidence entries says none, matching every task's Actions line and the plan's Actions that need a yes. The reviewed-plan approval likewise lists no such action, and no later ledger approval extends it. The diff and recorded local proof commands show no action needing a separate yes.
+
+**Scope, ratings, and unchanged requirements.**
+The item asks for a comparison with what the owner approved, a way to resume after a task-only correction, and preservation of the approval stop for real changes. The tasks and both listed files implement and prove just that, including identifying the approval when refusing a rollback. They do not change approval or review rules. Middle risk, low openness, and middle reach still fit: this is a local change to a shared approval comparison, anchored to the recorded approval, not a new design choice or wider workflow change. The diff preserves the separate review gate, the wording-only protection and the checked approval process; it makes no unlisted requirement untrue.
+
+## Were the planned tests and documents made?
+All three planned cases were written before the production change and passed their recorded selectors. The two new cases protect different outcomes at the route boundary. Real Git is needed because a draft, a corrected plan, and an approval occupy different commits; the cases share the expensive starting state through `built` and use the existing scratch-repository cleanup. The wording case extends existing setup. No new waits, services, or lanes were added. The changed file exceeded the everyday file limit (see Findings). No documentation was planned or needed: the required behaviour and commands are unchanged.
+
+## Is each scenario shown by evidence?
+Not applicable to added or changed requirement scenarios: the item changes no requirements, the plan's scenario table has no rows, and no owner confirmation or Delivered text is proposed. The item's two outcomes are shown by the passing task-only and rollback proofs; the passing wording-only proof covers the preserved exception.
+
+## What could be improved
+None additional. The overall run and untouched slow files are handled by the delivery check's existing follow-up mechanism. The independent review packet issue was already raised at plan review.
+
+## Findings
+- [open] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 74 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
