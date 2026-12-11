@@ -631,6 +631,7 @@ test('planner: at the yes, work beyond simple gets one independent planner in th
   assert.ok(calls().some(c => c[0] === 'agent' && c[1] === 'detach' && c[2] === 'a1'), 'not a child of the caller: detached');
   assert.match(run.at(-1), /planner of the change p1, for the item alpha/); assert.match(run.at(-1), /"yes, plan it now"/);
   assert.match(run.at(-1), /risk middle: risk assessed for this fixture; openness low: openness assessed for this fixture; reach low: reach assessed for this fixture/); assert.match(run.at(-1), /govkit start planning p1/);
+  assert.doesNotMatch(run.at(-1), /nothing is committed/, 'the review-first planner follows the planning card for commit timing');
   assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'update' && c[2] === 'me'), 'the caller is not renamed planning');
   const [id] = handsIn(wt), h = handJson(wt, id);
   assert.deepEqual([h.unit, h.state, h.ref, h.handedBy, h.workspace, h.profile], ['planning', 'handed-on', 'a1', 'me', 'w1', 'normal-planner']);
@@ -648,9 +649,11 @@ test('planner: simple work gets its place and its planner at the yes to its item
   assert.equal(runs.length, 1, 'simple work: one planner');
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed on the branch');
   const msg = runs[0].at(-1);
-  assert.match(msg, /This is simple work: the owner's yes to the item covers its plan/);
-  assert.match(msg, /records them with no second ask/);
-  assert.match(msg, /A plan that goes outside the item, or whose ratings no longer fit the simple path, is put to the owner before anything is built/);
+  assert.match(msg, /planner of the change p1, for the item alpha/);
+  assert.match(msg, /"yes, plan it now"/);
+  assert.match(msg, /risk low: risk assessed for this fixture; openness low: openness assessed for this fixture; reach low: reach assessed for this fixture/);
+  assert.match(msg, /govkit start planning p1/);
+  assert.doesNotMatch(msg, /nothing is committed|plan written with no --owner|records them with no second ask/);
   assert.equal(JSON.parse(readFileSync(join(drafts(wt), '.start.json'), 'utf8')).itemYes.words, 'yes, plan it now', 'the yes its plan is recorded under');
   assert.match(out, /^planner: planning · p1 \(session a1\), started for p1$/m);
   inRepo(r2 => {

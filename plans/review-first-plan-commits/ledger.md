@@ -88,3 +88,38 @@ first approval
 - a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
 - a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: review-first-plan-commits
+action: execute
+route: delivered
+date: 2026-12-11
+session: 01a2653a-60f8-7576-9cad-b731630bb474
+authority: none needed
+base: 270042e81
+summary: Deferred planner workflow instructions to the planning card.
+task: 1
+outcome: done
+worker: tasks-20261211131157 · openai-codex/gpt-5.6-terra
+
+## Done
+Removed generated planner-brief route and commit instructions in `govkit/bin/lib/hand.mjs`, leaving the planner to read the brief and start the planning card. Updated the focused fake-launcher assertions in `tests/govkit/hand-packets.test.mjs` to preserve scope, owner words, Phase 1 ratings and the planning-card command without pinning replacement workflow prose.
+
+## Proof observed
+`node --test --test-name-pattern='planner: (at the yes|simple work gets)' tests/govkit/hand-packets.test.mjs` passed both outgoing-handoff cases without starting real sessions: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
