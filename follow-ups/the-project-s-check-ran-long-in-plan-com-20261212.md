@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: completed-session-starts-planning
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
