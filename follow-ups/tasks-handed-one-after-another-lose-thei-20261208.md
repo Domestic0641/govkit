@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: one-place-and-owner
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: mechanical-execution-loop (the owner said: Approve)
