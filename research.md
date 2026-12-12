@@ -15566,3 +15566,251 @@ No test file was run, so every test-name claim is from reading the file, not fro
 ## Supersedes
 
 Partly corrects report 201, on one observed point and one recommendation, with no ledger finding overturned. 201 says `worktreeTree` "includes staged, unstaged and untracked files"; it records worktree content only, so a staged edit later masked by the worktree is invisible (see `deliver.mjs:124-130`). 201 also recommends that eligibility need no new field, read from `Profile: cheap-executor` plus a command proof; the approved plan records `Mechanical`, so that recommendation is overtaken, and the pairing rule above is the smaller change now.
+
+---
+
+entry: 206
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: b043cf298
+summary: Choose the verification identity, recoverable run lifecycle and completion gate
+concerns: delivery-convergence
+status: open
+
+## Question
+Using the previous delivery checking and scope reports as baseline, what current code, tests, configuration and workflow surfaces pin the safe choices for durable background checks, typed and complete proof results, scoped timing allowances, conservative evidence reuse, and read-only readiness before delivery passes? Recommend the smallest safe snapshot and manifest, promotion/recovery protocol, and shared preflight/final validation boundary. Identify check identity inputs, fallback, stale states, changed base, dirty inputs and conflicting settings, and name tests that distinguish allowed reuse from unsafe reuse.
+
+## Where to look
+Read the prior delivery scope and checking reports (152–155), item and relevant changed-base diff, project tests, previous deliveries/checks and follow-up evidence. Cover command, lock, settings, execution, delivery, completion, host adapter, records and surface compatibility. Briefly check current primary practice for input-keyed verification and durable jobs with idempotent recovery; name sources and limits.
+
+## Budget and stop
+Up to 8 minutes. Stop when decisions, touched surfaces and discriminating cases are traceable; report specifically any area not checked instead of inferring coverage. Consolidate rather than repeating previous evidence.
+
+## Handed to
+Research worker, for repository and evidence inventory; decision stays with the planner.
+
+---
+
+entry: 207
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: b043cf298
+summary: Choose cumulative review and no-empty-execution correction boundaries
+concerns: delivery-convergence
+status: open
+
+## Question
+Using the prior delivery diagnosis report as baseline, which current surfaces and recorded cases govern complete grouped diagnosis, review packet provenance, cumulative findings/evidence, consecutive retry counting across genuine answers, and resumption at the affected review without token execution? Recommend the smallest stable identity for real retries and correction history and the exact gates separating evidence-only settlement from unfinished implementation and protected meaning changes.
+
+## Where to look
+Read the prior delivery diagnosis and scope reports (152–155), approved item, current route and record code, templates, review/task packets, test and delivery evidence including the completed-session timing and duplicate requirement case. Account for concurrent open items and planning/task contract overlaps without widening scope. Identify missing source material or cases explicitly.
+
+## Budget and stop
+Up to 8 minutes. Stop when decisions, touched surfaces and discriminating cases are traceable; report specifically any area not checked instead of inferring coverage. Consolidate rather than repeating previous evidence.
+
+## Handed to
+Research worker, for repository and evidence inventory; decision stays with the planner.
+
+---
+
+entry: 208
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: b043cf298
+summary: One input-keyed check identity (code, default tip, trusted settings, proof texts, scope and checker version) with an immutable per-run manifest that is promoted to the ledger only by a route; readiness preflight is read-only and deduplicated with the final merge guard.
+concerns: delivery-convergence
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed, from code and tests as they stand at `b043cf298`.
+
+**What the check identity is today.** `deliverCheck` (`govkit/bin/lib/deliver.mjs`) computes and records five things: `code` = `codeId(repo, name, 'HEAD')`, the tree id with `plans/<name>` removed (`govkit/bin/lib/git-store.mjs`); `onto` = the default branch's commit (`defaultTip`); `head` = the change's commit; `base` = the passed plan review's commit (`reviewBase`); and `proofKey` = the first 12 hex characters of a SHA-1 of each task's Proof line text, listed in `- Proof lines: …`. Reuse is then decided by exactly two comparisons: a prior check's `code` equal to this `code` for proofs and the project check (`cands = prior.filter(p => p.code === code)`), and `code` plus `onto` for a merge pass (`passOfEntries`; `covered: (code, base) => passes.find(p => p.code === code && p.onto === base)` in `govkit/bin/lib/complete.mjs`). The run stopped at its ceiling is explicitly never reused (`p.state !== 'timed out'`).
+
+**The settings are not part of that identity, and are not read from a trusted ref.** The delivery check reads `readConfig(repo, 'HEAD')` (line 180) for `check.command`, `timeout`, `ceiling`, `exclusive`, `file_limit`, `level`, `start_limit`; completion reads `readConfig(repo, tree)` of the merged tree; only the model profiles, the planning read limit and the work-done-in-place test use a default-branch ref (`readDefaultConfig`, `inPlaceFiles` at `base`). So the check a delivery is judged by, its expected time and its per-file limits all come from the change's own tree, and an existing `readDefaultConfig` is available and unused here. This is a direct conflict with the item's own new scenario "use trusted default project settings, never a branch's weaker substitute" (`capabilities/review.md`, R4, "Trustworthy cumulative checks"). Content addressing happens to catch a `govkit.yaml` edit (it changes `code`), so the branch cannot reuse a pass under weakened settings, but it can *run* under them, and a weakened timeout changes only what the run is compared with.
+
+**Durability today is three unrelated places, and none of them is a run.** A computed check is held in `.govkit/drafts/plan-<name>/.start.json` (`record.deliverCheck`, written atomically through `updateStart` under a lock directory); a reviewed check is promoted into the plan's delivery-review ledger entry as the `- Checked on: code … · default branch … · project check …` line plus `## Proofs run` (`recordedCheck`); and the run's times are committed beside the ledger at `timesPath`. Nothing holds a run id, a `running` or `pending` state, a host, or an owner pid. `run()` is a synchronous `spawnSync` whose temporary output directory is removed in its `finally`; a `SIGKILL` of the kit leaves no claim on a run, so the next call simply runs it again. Recovery is therefore already idempotent *by identity* rather than by record, which is a sound base to build on but cannot report "still running", cannot survive two sessions checking at once, and cannot tell a crashed run from one never started.
+
+**Concurrency.** `withCheckLock` (`govkit/bin/lib/check-lock.mjs`) takes `govkit-check.lock` with `O_EXCL`, breaks it when the recorded pid is dead (or when the file has no pid and is over 10 s old), polls every 2 s with a blocking `Atomics.wait`, and says so once. There is no wait ceiling and no wait timeout, so a live but stalled holder waits forever; the wait is correctly not counted in the run's time. The pass itself carries no lock: two calls can each run the same check and each write a result.
+
+**The completion gate.** `acceptedRun` refuses read-only before anything is built: offered follow-ups, a dirty worktree, `plan-moved`/`plan-dropped`, `item-not-wanted`/`item-stale`, `default-behind` after a fetch. It then calls `buildMerge` (`govkit/bin/lib/integrate.mjs`), which builds in a scratch worktree, applies the items' requirement text and the ledger there, runs the project check (or reuses a covering pass), commits, and only then `advance` moves the default branch with an exact compare-and-swap on `base`; `change()` re-checks staleness against the merged `base`, and `policyOf` is read at the base. That final revalidation is real and correct in shape. The gap is that the *preflight* is the same code path: `govkit route completion <plan> accepted --check` runs `accepted` with `report`, so it builds the scratch worktree, reads and applies requirement text into it, and runs the project check, and it also calls `updateStart` to write `projectPass` into the draft start record before the report branch is reached. So today's ready-check is non-default-moving but not strictly non-writing, and it does not deduplicate with the final guard: the second call repeats the whole build and check.
+
+**What the tests pin.** Allowed reuse: `tests/govkit/deliver.test.mjs` "the check is not run again on the same code: reused from the start, from the ledger, and not with --fresh; changed code runs again" (line 216). Narrow rerun: "a changed Proof line runs that task's proof again, alone; the other proofs are reused" (242). Completion coverage and moved default: `tests/govkit/complete-merge.test.mjs` "default-moved: the default branch moved while the merge was built" (235) and "a call cut after the default branch moved is finished by a second call" (244); `tests/govkit/complete-clones-and-checks.test.mjs` cuts and remote default divergence. Lock: "a second check waits for the holder and says so once; a holder that is gone loses the lock" (deliver.test.mjs 353). Failure capture: 82 and 93. Unsafe-reuse cases with **no test**: a pass reused under changed check settings; a moved default invalidating a merge pass before acceptance; a `running` or `unknown` result; a result whose proof text matches but whose commands changed (the hash is of the whole line, so this is safe today, but untested); two concurrent checks of the same code; the exclusive wait having no ceiling.
+
+Inferred recommendations, kept apart from the above.
+
+**1. The smallest safe identity** is a digest computed at consumption time from: the `codeId` as it is today (which already excludes `plans/<name>`); the default branch commit `onto`; a digest of the *trusted* settings block — the default branch's `govkit.yaml` `check` and `times` — rather than the branch's; each task's Proof text hash and its extracted commands; the check's scope (`--tasks` list or all, project check yes/no, `--fresh`); and a kit version or checker digest, because the meaning of `passed` changes with the checker. Everything else (`head`, `ranAt`) is provenance, not identity. Adding the settings digest is the one behavioural change that closes the trust gap; it needs the trusted ref read (the helper exists).
+
+**2. The smallest safe snapshot and manifest.** One immutable file per run, named by that digest, holding: the digest, a run id, `state` in {running, passed, failed, timed-out, unknown}, host, owner pid, `startedAt`/`finishedAt`, `seconds`, the per-task proof results and their flags, the times object, the settings digest, and a path to the full captured output — not the 40-line/4 000-character excerpt `kept()` makes. The manifest is that file plus its log, in a git-ignored per-plan folder beside `.govkit/drafts`, written only by this run. `codeId`, `onto`, the proof hashes and the `- Checked on:` line already carry the ledger half of the manifest; the ledger entry is the promotion of a snapshot, not a separate design.
+
+**3. The promotion and recovery protocol.** Create-before-run: write `running` with `O_EXCL`; if a file for this digest exists and is `passed`/`failed`/`timed-out`, do not run; if it is `running`, test the pid on this host — dead means `unknown` and re-runnable, live means wait or attach. Publish by atomic rename, and never overwrite a different digest or a newer generation. A route promotes the winner into the ledger (as today, through the delivery-review entry plus `test-times.json`); a crash loses only the un-promoted file, never evidence. Consumption always re-derives the digest from the current tree, tip and trusted settings and treats any mismatch as stale — never as success. Notification falls back to reading the manifest at the next start, so no single notice is load-bearing.
+
+**4. The shared preflight and final boundary.** One read-only readiness function computes everything that can be known before the merge: mergeability by `merge-tree` or `--no-commit` in a scratch worktree that is never written to the repository, item application checked in memory against the merged tree, follow-ups, `plan-moved`/`dropped`/`stale`, `default-behind`, and whether a pass covers the merge. `--check` calls it and writes nothing at all, including no `updateStart`; the real `accepted` calls the same function, then runs the build and lets `advance` do the exact compare-and-swap. Staleness is then checked once against the actual base in `change()` (already there) and never trusted from the preflight.
+
+**5. What counts as stale, and as a dirty input.** Stale: any digest mismatch; a `running` run with no live pid; a `passed` result whose `onto` differs where a merge pass is needed; a result from another host with no reachable pid; an excerpt-only record presented as a complete result. Not stale: a `failed` or timed-out run — it is a real result and is re-runnable, and a proof result stands while its own text and the code stand. Dirty: the worktree must equal the tree the digest describes; `worktreeTree` already exists for this and is currently used only by `deliveredTasks`. Refuse rather than measure a tree that cannot be reproduced.
+
+**6. Conflicting settings.** One setting, one authority, named in the run file: the default branch owns `check` and `times`; the change may not weaken them, and `inPlaceFiles` already sets this precedent by reading `base`. A malformed default-branch config is a refusal, not a fallback; a missing `ceiling` falls back to the documented `4 × timeout` and is recorded as the value actually used. The temporary 360 s / 150 s values in `govkit.yaml` are the project's current setting, not a policy, and the digest must record the value it ran with.
+
+Confidence: high for the observed identity, storage, gate and test facts, which are read from current code and test names; medium for the exact manifest shape and preflight factoring, which are design choices for the planner; low for any claim about host background feasibility, which needs the sessions surface and was not exercised.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs` — `exists`; computes and reuses the check: `codeId`, `onto`, proof hashes, `kept()` excerpt, `spawnSync` run, `recordedCheck`, `passOfEntries`, `checkFor`, `deliveredTasks`, `worktreeTree`, `needsFresh`, `deliverCheckCommand`. The identity, durability and reuse decision all live here.
+- `govkit/bin/lib/git-store.mjs` — `exists`; `codeId` (tree minus the plan's folder), `codeTree`, `commitOf`, `defaultResolution`, `commonDir`. Defines what "the same code" means and what the lock path is.
+- `govkit/bin/lib/check-lock.mjs` — `exists`; `withCheckLock` (pid liveness, no wait ceiling, blocking poll) and `runProjectCheck`. The concurrency boundary for both the delivery and the merge check.
+- `govkit/bin/lib/integrate.mjs` — `exists`; `buildMerge` (scratch worktree, `covered` callback, project check, commit), `advance` (exact compare-and-swap), `publish`, `cleanup`. The final gate.
+- `govkit/bin/lib/complete.mjs` — `exists`; `acceptedRun` read-only refusals, `change()` staleness recheck against the real base, `buildMerge` call with `passes` from `started.projectPass` and `passOfEntries`, `updateStart` before the report branch, `upToDate` behind check.
+- `govkit/bin/lib/config.mjs` — `exists`; `parseConfig`/`readConfig`/`readDefaultConfig`, defaults for `timeout` 600, ceiling 4 × timeout, `exclusive` project, `file_limit` none, `start_limit` 60, level start.
+- `govkit/bin/lib/target.mjs` — `exists`; `updateStart` (lock dir plus `tmp`+rename), `readStart`, and the fallback `projectPass` a completion writes into the draft start record.
+- `govkit/bin/lib/action.mjs` — `exists`; the start of `delivery-review` runs `checkFor` and `needsFresh` and stores the check in the start record; the route hands the stored `times` to `timesPath`; `--check` handling for every owner route.
+- `govkit/bin/lib/test-times.mjs`, `govkit/examples/test-times.mjs` — `exists`; level and figure, per-file limits, `unsettled` findings. The timing part of the identity's settings digest. `R7`/`R9` allowances in the capability are not yet reflected in code here.
+- `capabilities/review.md` — `exists`; R4 "Trustworthy cumulative checks" already names the exact target: same "relevant code, base, checks, proofs and settings", trusted default settings, stale-or-uncertain cannot pass; R9 timing allowances.
+- `capabilities/completion.md`, `capabilities/sessions.md` — `exist`; the completion readiness and revalidation requirement, and the background-check status/recovery requirement this design must satisfy.
+- `govkit/cards/delivery-review.md`, `govkit/cards/completion.md` — `exist`; neither yet says how a pending or recovered check is stated or refused.
+- `govkit/records/plan-ledger.md` — `exists`; the delivery-review and evidence entry shapes that carry the promoted check (`Proofs run`, `Mechanical check`, `- Checked on:`).
+- `tests/govkit/deliver.test.mjs` — `exists`; reuse from start and ledger, `--fresh`, changed code, changed Proof line, lock wait and dead holder, failure capture, project-check failure. Named above.
+- `tests/govkit/complete-merge.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs` — `exist`; default-moved before and during the merge, cut call finished, plan-moved and item-stale, `--check` "nothing changes" (which currently under-states the scratch build and start-record write), check-failed refusals.
+- `tests/govkit/check-route.test.mjs` — `exists`; the `--check` contract for owner routes: refuses as the route would, writes nothing, records `checked:` fingerprints. The precedent the completion preflight should follow.
+- `govkit.yaml` — `exists`; current `check.command`, `timeout: 360`, `exclusive: host`, `file_limit: 150`, `level: growing` — the values a run must record, and the branch/trusted conflict above.
+- `plans/temporary-test-budgets/plan.md` — `exists`; says the raised budgets are temporary mitigation, so a settings digest must not be read as a policy change.
+- `.govkit/drafts/plan-<name>/.start.json` — `exists`; where a computed check is held today: per worktree, untracked, not a run record.
+- `records:research.md` entries 152–155, `records:items/delivery-convergence.md`, `records:follow-ups/` (the delivery-check and recovery IDs named in report 155) — `exist`; the baseline this report consolidates rather than repeats.
+
+## External sources
+Short look, because the work's openness is middle; used only to check the shape of the recommendation, not as authority.
+
+- Bazel, "Remote Caching" and "Debugging Remote Cache Hits" (docs at bazel.build, read 2026-12-12): a cache key is derived from the action's command, arguments, environment and the content digests of its declared inputs, and a cache hit is discarded when anything non-hermetic makes the key differ. Supports deriving the identity from inputs plus the command and treating every unidentified input as a key difference.
+- Merino, "Understanding Bazel remote caching" (jmmv.dev, September 2025): an action cache keyed on input digests replaces timestamp staleness; the same action yields the same key. Supports content-addressed reuse over "same commit" or timestamps.
+- Temporal, "Error handling" best practices and "Activity Definition" (docs.temporal.io, read 2026-12-12): activities may run more than once, a worker can complete an activity and crash before reporting, so the result must be recorded durably and replay must not re-execute a recorded completion. This is exactly the promotion hazard here: the run finishing without being promoted.
+- Temporal, "What is idempotency? And why it matters for durable systems" (temporal.io blog): idempotency keys let a caller skip an effect it has already caused. Supports naming a run by its identity and making a second write a no-op.
+- GitHub, "Dependency caching reference" and `actions/cache` tips (docs.github.com, github.com/actions/cache): cache entries are immutable, matched by exact key first and then by `restore-keys` partial matches. The immutability is worth copying; the partial-match fallback is not — an evidence cache must never answer a near miss.
+
+Limits: none of these is a study of delivery-check reuse; nothing was measured, and the Bazel/Temporal/GitHub material says what these systems do, not that this kit should do the same.
+
+## What this changes
+Rules in: reuse must be keyed on code, default tip, trusted settings, proof texts, scope and checker version; a result must exist as an immutable record before it is relied on, and only a route may promote it; every consumption re-derives the key; a `running`, `unknown` or excerpt-only record can never pass.
+
+Rules out: reusing a pass across changed check settings or a moved default where a merge pass is needed; reading `check` and `times` from the change's own tree as authority; treating the current excerpt as a complete result; counting lock wait as run time; relying on one notice.
+
+It also rules that the completion preflight and the final merge guard are one readiness function, with the preflight writing nothing (including no start-record update), and the final call revalidating against the actual base. Scenario edits this implies are review R4 ("Trustworthy cumulative checks", and the check-and-reuse scenarios) and completion's readiness/revalidation requirement, plus sessions' status-and-recovery requirement; they need owner approval and are not made here.
+
+## Not checked
+No tests, suite, live check, merge or session were run; everything above is static reading of code, tests and records. Not read: the remaining part of `complete.mjs` (the in-place and publish paths beyond the lines quoted), all of `hand.mjs` and `launch.mjs` (so background start, notification and wake-up feasibility is asserted only from grep hits), `models.mjs` beyond the config calls, and the full text of `govkit/cards/*.md`. Not exercised: `--check` side effects beyond the `updateStart` call, concurrency between two live checks, behaviour under a SIGKILL mid-run, `timesHistory` correctness, and the interaction with `govkit hold`. The kit's own test suite was not timed, so nothing here says what these changes would cost.
+
+## Supersedes
+none. It consolidates reports 152–155 (which established the reuse, recovery and preflight concerns) and adds the identity, manifest and boundary specifics; it overturns none of them.
+
+---
+
+entry: 209
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: b043cf298
+summary: One review-entry identity, one settlement gate and an outcome-aware delivery gate are the smallest stable basis; current diagnosis caps failures without saying how many were omitted, review packets omit the recorded approval and earlier evidence, and delivery corrected routes through execute even when no task needs work.
+concerns: delivery-convergence
+answers: 2
+outcome: answered
+
+## Answer
+
+**Observed at `b043cf298`, worktree `change/delivery-convergence`, records branch as it stands, 2026-12-12. Nothing was run: no test, no command that writes, no hand-over, no worker.** Statements about code and records are from reading them. Recommendations are inference and are for the planner to decide.
+
+### 1. Grouped diagnosis (observation, not inference)
+
+- `govkit/bin/lib/deliver.mjs:33-44` keeps at most 40 recognised failure lines and 4000 characters, adds a bare `…`, then the last 15 lines. It never states how many failures or files were omitted, and different reporter formats beyond `not ok`/`✖` are not parsed. On a ten-failure, four-file run the record can therefore look complete while holding a prefix plus a tail. This is the same bounded capture that prior report 154 described, still current.
+- The unit of reporting is a task's proof and the project check, not a run-level failure inventory. `deliver.mjs:258` composes one text from the proofs, the mechanical lines and the check, with no per-file or per-failure index. There is no durable full-output store; `run()` writes to a temporary file and reads it once (`deliver.mjs:49-60`).
+- Grouping itself is correctly left to the reviewer/planner: the mechanical check reports observations, and the delivery-review record asks what was read and flagged (`govkit/records/plan-ledger.md`, delivery-review sections). Nothing in code claims a cause. Recommendation: keep diagnosis as judgment, but make capture complete or explicitly incomplete — an omitted count, and a retrievable full log whose path is in the entry. Do not let a capped excerpt become the evidence of record.
+
+### 2. Review packet provenance (observed gap)
+
+- `govkit/bin/lib/hand.mjs:235-320` builds review inputs from the plan at `HEAD`, the default branch's requirement files, the records branch's items/purposes/research, the cited research entries, and (for a first delivery review) every evidence entry. A **bounded** re-review (`again`) replaces the item, purpose, requirements, research and plan text with a path or name, excludes the research rule and standards (they are named as "not included", `hand.mjs:414-415`), and carries only the latest review entry's finding lines plus evidence added since (`hand.mjs:296-320`).
+- **The recorded approval entry is never a packet input.** For an unapproved plan there is a "Not yet approved" block (`hand.mjs:249-251`), but for an approved plan the packet says only "Unchanged since its approval: yes/no" and never includes the approval entry the owner actually gave, or names the commit/ref where it is held. The reviewer therefore judges against the plan's Meaning, not against the owner's recorded words. This does not satisfy the item's R5 scenario that a bounded review is given the actual recorded approval.
+- In a bounded re-review the earlier evidence entries are **not** included, only "Evidence entry N (added since)". The earlier review's per-task conclusions are not carried either, only its finding lines. A correction that invalidates a prior conclusion has no supplied basis from which to reopen it, and the reviewer cannot tell which earlier evidence the conclusion rested on. Prior report 153 already warned that a cumulative chain must identify the actual prior review, its coverage and proof identities; the current packet identifies the prior review by entry number and base, but not its evidence or conclusions.
+- Recommendation: add two inputs to every review packet — (a) the newest approval entry as recorded (or an explicit "no approval of the plan yet"), with its commit, and (b) for bounded re-reviews, a compact index of the prior review's per-task conclusions and the evidence entry numbers each relied on, with the refs to read them. Name standards/research that are excluded and say where they are accessible. This is a provenance change, not a widening of the review.
+
+### 3. Cumulative findings and evidence (observed basis; recommended boundary)
+
+- Findings are one line with a stable id `<entry>.<n>` in the ledger (`finding.mjs:13-22`), settled in place with `--touches` and `--why`; `unexplained()` refuses a settlement without a reason (`finding.mjs:43-49`). Ledgers are append-only (`appendOnly` check in `finding.mjs:91-93`), so entry numbers are stable for the life of a plan.
+- A round is currently an entry whose route is `findings` or `blocked`; consecutive evidence entries of one execute route count once (`finding.mjs:28-40`). Reviews with several findings count once, not once per finding. That is the right grain for retries, but the finding ids themselves are not carried into the route commit: a correction's history is recoverable only by reading the settled lines and the commits that changed them.
+- Recommendation (smallest stable identity): keep `<entry>.<n>` as the identity of a finding, and define **a real retry** as one review/blocked entry, identified by its entry number and base commit, whose findings are the ids it raised. Define **correction history** as, for each finding id, the settlement line and the route commit that first contains it. If a machine-readable link is wanted, add one trailer to the route commit (`Govkit-Settles: <entry>.<n>,…`) rather than a new id scheme or a second record. Do not key retries on evidence entry numbers, commit hashes of corrections, or free-text summaries.
+- Cumulative evidence should be retained by identity: a prior review's judgment survives while its code/proof/check inputs still match (`needsFresh`, `deliver.mjs:322-345`); a changed input invalidates that judgment and must be named as reopened with new evidence. The ledger already holds the material; the packet is where it is lost.
+
+### 4. Consecutive retry counting across genuine answers (observed, with one gate to tighten)
+
+- `roundsSince` restarts on an `approval`, `owner-answer` or `completion` entry with non-empty `authority` other than `none needed`; an `owner-answer` restarts only when its body has a `- entry N` line (`finding.mjs:28-40`). The owner-answer template says exactly that (`govkit/records/plan-ledger.md:317-331`). Tests pin: two review rounds counted together; answer that lists entries resets; an answer "none" does not; a reviewer line containing the owner's words does not (`tests/govkit/action-corrections.test.mjs`, "rounds since the owner").
+- The completed-session ledger is the recorded case: entries 34, 16, 22 and 28 reset after three rounds; entry 39 is an owner-answer with `authority: Yes` but "none: the route needed no owner", so the count correctly did not reset; review 38 remains the live round through entries 40-41 (`plans/completed-session-starts-planning/ledger.md:1422-1660`). Prior report 153's prefix replay matches this reading. No new counter is needed.
+- One exact gap: a genuine answer at a **route that needed no owner** (entry 39) is recorded as `owner-answer` but does not restart. That is intended by the rule ("only their answer at a stop" restarts), but the entry shape is indistinguishable in the header from an answer that *did* answer a round; the body is the only discriminator. Recommendation: keep the body discriminator and have `start planning` print both the count and the entries answered, so a planner can see which kind of entry it has. Do not reset on any owner-answer merely because it has `authority`.
+
+### 5. Resumption at the affected review without token execution (observed gap; recommended gates)
+
+- `govkit/cards/planning.md:219-222` routes `delivery corrected` to `execute` with no condition. `action.mjs:1106` checks the reviewed plan, and `action.mjs:1194-1201` applies the third-round gate, but nothing branches on whether any task needs work. By contrast the `corrected` route computes `deliveredTasks` and sends to `delivery-review` when every task is already delivered (`action.mjs:1146-1148`). So a delivery finding settled as evidence/timing only (the completed-session timing case, entries 33-41) still starts an execute action; execute then says "no task needs work" and routes `delivered` (`action.mjs:624-629`). That is a token-costing empty stage, not a skipped one.
+- The gate that should decide this already exists, but is asymmetrically applied. `deliveredTasks` (`deliver.mjs:109-124`) requires the task's text and code to be unchanged since its evidence entry, but **ignores the evidence `outcome`**. `allTasksDelivered` in `action.mjs:1635-1645` additionally requires an `outcome: done` elsewhere, but the `corrected` routing at `action.mjs:1146-1148` uses `deliveredTasks` alone. A task whose latest evidence says `partly done` or `blocked`, with unchanged text/code, would therefore count as delivered and let `corrected` skip execution to the delivery review.
+- Recommended exact gates, in order:
+  1. **Settlement gate:** every finding is settled (`corrected|accepted|dropped`), with `touches` and a one-line `why`; no open line may be carried into any route (`action.mjs:1354-1358`). A note settles nothing and permits only `passed`.
+  2. **Meaning gate:** `delivery corrected` is allowed only while `checkReviewedPlan` holds (the plan is the reviewed plan); `corrected` is allowed only while `approvedMeaning` holds (Meaning identical to the last approval or a later wording-only revision). Any protected-meaning change goes by `plan written --owner`, then plan review. These are the separations already in code (`action.mjs:1106`, `1128-1150`, `207-235`) and should not be loosened.
+  3. **Implementation gate:** a route may skip execute only when every task has an evidence entry with `outcome: done` **and** unchanged task text/code, and no settled finding names a task whose evidence is `partly done` or `blocked`. Apply the outcome test inside the routing gate, not only in `allTasksDelivered`. This is the smallest change separating evidence-only settlement from unfinished implementation.
+  4. **Evidence-only resumption:** when a delivery-only settlement changes no code and no plan task, route from planning straight to a bounded delivery re-review (same review entry or a named short re-check), carrying the settled finding ids and the prior review base. If code or a task changed, route to execute as now. `delivery corrected` should choose between `execute` and `delivery-review` by gate 3, exactly as `corrected` already does.
+  5. **Round gate:** at three rounds since the last genuine answer, refuse `corrected`, `delivery corrected` and `plan written` without a new approval unless the owner's words are given; record the owner-answer entry and restart. Keep this below the meaning gate so an owner's answer never licenses an unapproved meaning change.
+
+### Complete grouped diagnosis, gaps named
+
+The prior delivery diagnosis (research entry 153) already proposed grouped evidence, cumulative review, approval provenance, non-writing preflight and durable recovery. This report adds the current line-level evidence and narrows it: the missing pieces for this question are (a) an omitted-count/full-log facility for failures, (b) approval and prior-conclusion inputs in packets, (c) an outcome-aware skip gate, and (d) a conditional target for `delivery corrected`. The retry counter and the finding identity do not need redesign; only the route trailer link is optional.
+
+**Confidence:** high for the cited code, templates, tests and ledger entries; medium for the recommended identities and gates, which are design choices and not authority. **Limits:** no run, no reproduction of failure overflow, no packet generated.
+
+## Repository surfaces
+
+- `govkit/bin/lib/finding.mjs` — exists; finding ids, `roundsSince`, `unexplained`, `settle`, append-only guard. Central to questions 3 and 4.
+- `govkit/bin/lib/action.mjs` — exists; route table, `checkReviewedPlan`, `approvedMeaning`, `corrected` target, third-round refusal, open-finding refusal, `allTasksDelivered`. The `delivery corrected` static target and the `deliveredTasks`-only routing are here.
+- `govkit/bin/lib/deliver.mjs` — exists; capped failure capture, `deliveredTasks` without outcome, `needsFresh`, rejection of incomplete reuse. Relevant to grouped diagnosis and the implementation gate.
+- `govkit/bin/lib/hand.mjs` — exists; review packet construction, bounded re-review, names instead of texts, standards exclusion, missing approval input. Relevant to provenance.
+- `govkit/bin/lib/complete.mjs` — exists; duplicate/direct requirement edits refused (`:320`), item-stale refusal, merge-time revalidation. The duplicate requirement case is governed here.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/records.mjs` — exist; plan parsing, ledger parsing and append-only checking; the stable-entry assumption rests on them.
+- `govkit/cards/planning.md` — exists; routes `corrected`/`delivery corrected` both → execute (`:219-222`); needs the conditional target if the gate changes.
+- `govkit/cards/execute.md` — exists; re-entry by `delivery corrected` and correction of only the named settled lines (`:14, :25`), but still an action start.
+- `govkit/cards/delivery-review.md`, `govkit/cards/plan-review.md` — exist; review procedure and bounded re-review wording; not changed here.
+- `govkit/rules/findings.md` — exists; one-line findings, settlement and the two/three-round rule; the definition of a round and a genuine answer is here.
+- `govkit/records/plan-ledger.md` — exists; finding line format, delivery-review and owner-answer templates (`:145-175`, `:308-331`); the `Rounds answered` section is the discriminator.
+- `govkit/docs/action-command.md` — exists; documents the third-round and `delivery corrected` behaviour (`:167, :228, :242-243`); must follow any route change.
+- `tests/govkit/action-corrections.test.mjs` — exists; rounds counting, owner-answer reset/non-reset, third-round refusal, `delivery corrected` recording. The main regression surface for questions 3-5.
+- `tests/govkit/hand-rereview.test.mjs` — exists; bounded packet omits the first evidence and gives added evidence, earlier findings, diff and changed files. Fixes the current provenance boundary as intended, so a change must update it.
+- `tests/govkit/hand-packets.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/open.test.mjs` — exist; packet parts, failure capture/hang cut, `delivery corrected` and `plan-moved` refusal. No test covers failure overflow or approval-in-packet.
+- `capabilities/review.md` — exists; R4 "Trustworthy cumulative checks" and "All failures remain visible", R5 review packets, R7 bounded correction. These scenarios are the requirements the item intends to change; not edited here.
+- `plans/completed-session-starts-planning/ledger.md` — exists; the recorded case: repeated rounds (entries 11-33), owner answers 12/16/22/28/34/39, duplicate requirement restoration 37, timing findings 38 and allowances 41. Read in the cited range.
+- `plans/approval-comparison-defect/ledger.md`, `plans/correction-rounds-stop/ledger.md`, `plans/observed-proofs-and-cheap-corrections/ledger.md` — exist; prior approval-baseline fix and retry/round work; not re-audited in full.
+- `govkit/audit/third-change-review.md` — exists but is a historical review; records the open-findings/`delivery corrected` and empty-correction defects that this item now addresses. Evidence, not current authority.
+- `records:items/delivery-convergence.md` — exists; the approved item (wanted outcomes, "you will see" replay, not-included list). `records:research.md` entries 150-155 exist; 152 is the partial inventory, 153 the diagnosis/scope report, 154 checking, 155 follow-up classification. Cited, not re-read in full beyond 150-155.
+- `govkit.yaml` — exists; project check, 150 s file limit, growing level. Relevant to the timing/allowance case, not to the retry identity.
+- Concurrent open items and other plans (`plans/atomic-task-slicing`, `plans/owner-approvals`, `plans/rules-trimmed`, `plans/research-completeness`, `plans/mechanical-execution-loop` as seen in the queue) — exist; interfaces overlap in packets, review and retries. Deliberately not widened to their scope.
+
+## External sources
+None needed: this question is answered by the repository, its records and its own recorded cases; the unit asked for a repository and evidence inventory, not external practice.
+
+## What this changes
+Rules in: a single stable identity for findings and rounds (entry number plus finding id), an outcome-aware skip gate, a conditional `delivery corrected` target, and packet inputs for the recorded approval and prior conclusions. Rules out: a new retry counter, keying retries on evidence entries or correction commits, counting every owner-answer as a reset, using a capped failure excerpt as if complete, and treating a `partly done` task as delivered merely because its text and code are unchanged. It does not decide the item's requirements; the owner still approves any scenario or meaning change.
+
+## Not checked
+No test, suite, live launch, packet generation or failure-overflow reproduction. I did not read every entry of `records:research.md` after 155, every ledger of the overlapping plans, all session logs, or every test file; surfaces were located by search and targeted reading. The proposed route trailer and packet index are not designed in detail, and no performance or cost measurement was made. Whether the item's R4/R5 scenarios already permit the bounded packet's omissions is a planner/owner judgment I did not settle.
+
+## Supersedes
+None. This supplements reports 150-155 with current line-level evidence and does not overturn them.
