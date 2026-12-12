@@ -1576,3 +1576,38 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 40
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: ca78840bb
+summary: Existing caller-origin guard verified; no source changes required.
+task: 1
+outcome: done
+worker: tasks-20261212022752 · openai-codex/gpt-6.2-sol
+
+## Done
+Verified the committed implementation: `tests/govkit/git-store.test.mjs` pins caller decisions; `govkit/bin/lib/complete.mjs` shares the read-only acceptance receipt predicate; `govkit/bin/lib/git-store.mjs` classifies the actual caller; `govkit/bin/govkit.mjs` checks eligibility before dispatch and redirection; `govkit/bin/lib/action.mjs` uses the validated context for naming and planning. No source files were changed.
+
+## Proof observed
+`node --test --test-name-pattern='intake caller origin' tests/govkit/git-store.test.mjs` — both tests passed, including active, reused and ambiguous origin refusals — passed
+
+## Differs from the task
+The assigned implementation and tests were already committed at the packet base, so this hand-over verified them rather than duplicating edits.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
