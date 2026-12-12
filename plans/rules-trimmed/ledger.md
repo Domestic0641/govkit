@@ -1096,3 +1096,52 @@ The plan-review workaround-record finding (entry 2, finding 3) is answered by ke
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: rules-trimmed
+action: plan-review
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: d3bc0d1d0
+summary: The workaround and both approved exceptions are covered. The new test hand lacks the requirements, and the trial needs its required log.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At d3bc0d1d0 against 1d77ede94: kit-text purpose, rules-trimmed item, kit-text requirements, revised proof row, decisions, tasks, settlements and approval entry 3; research 167. Earlier research unchanged since entry 2.
+Checked the testing and documentation standards, local guide and configuration, ratings, authority and execution requirements, execute card, hand, inputs and delivery code, scratch instructions and affected test cases. No tests run.
+
+## Do the tasks carry the whole meaning and nothing more?
+All stated edits are in Parts affected; the read paths exist except the explicitly new template. The wording tasks now point to the exact rows and requirements, and task 6 preserves the written workaround. The first three executor tasks form a separate return before the strong-architect group. The test hand still lacks one input. The trial is not a small edit: approval entry 3 expressly excepts only outer orchestration, and preserves fresh fixture roles and independent review. Its required audit output is missing; see Findings.
+
+## Are the Tests and Documentation sections sound?
+The tracked guide exists; the Growing setting and 150/360 second figures match govkit.yaml. The named renderer, lookup, two-tag and size cases exist. The baseline observations avoid replaying expected failures as delivery commands; tasks 10 and 12 select the corresponding positive checks. The prior-commit waiver does not permit rewriting tests after implementation. The grouped documentation entries identify files, readers and policy or usage points. The slow-lane record is not accounted for.
+
+## Are the stated risks true, and what was left out?
+Expected assertion failures are distinguished from setup errors and checked before source edits. Paid runs can exhaust either cap without reaching acceptance; stopping and reporting the missing proof limits cost, not that uncertainty. Cleanup can erase the only command and refusal counts unless collected before teardown. Other risks unchanged since entry 2.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The amended sentence keeps a durable workaround account in the shared rule, not an unenforced conversation or duplicated template. The prior review supplies evidence for its placement. The one-change exceptions do not rewrite general policy. The size proof and end-to-end objective remain in scope, but the new test hand must also receive the kit-text requirements. Other coverage unchanged since entry 2.
+
+## Is the research enough to judge the approach?
+Yes for the changed decisions. Report 167 distinguishes actual past stops from authorization. The execute card and hand return give no task checkpoint, and the launcher still says commit nothing. The approval records both narrow exceptions. The report establishes who starts scratch work, not that a ledger account alone meets the local recording rule.
+
+## Is there a better way the plan did not list?
+No better orchestration or checkpoint alternative found. A manual commit would step outside the route and delegating fixture setup to a handed worker would restore the commit conflict. Keep the separate baseline and approved orchestration, correcting the missing inputs and record below.
+
+## Is the plan's level right?
+High risk: an omitted duty can survive local checks and affect installed projects, and trial spend cannot be undone. Middle openness: the audit bounds the choices but placement and verification have distinct alternatives. High reach: shared instructions and the install and upgrade paths serve many dependent sessions. Agree with approval before fresh challenge review, fresh delivery review and owner acceptance.
+
+## What could be improved
+none
+
+## Findings
+- [open] Give the separate test worker capabilities/kit-text.md in the Read lists for tasks 1–3. The wording and measurement workers have it, but the test worker gets neither those lists nor an automatic requirements block for this item. · evidence: capabilities/kit-text.md R4; plan.md tasks 1–3; govkit/bin/lib/hand.mjs:190–204 and inputs.mjs:34–38 · touches: tasks
+- [open] Account for the required scratch log before teardown. Task 14 names no file and omits command counts and refusals. Name a new log under govkit/audit/ in Parts affected and the task, capture commit, cost, command count and refusals without transcripts, and have the planner file trial findings as follow-ups. Keep the log outside the disposable fixture and commit only by the normal route. · evidence: tests/TESTING.md Growing, Slow-lane record; tests/scratch-trial/README.md:27–35; plan.md Parts affected and 14.4; govkit/bin/lib/deliver.mjs:204–205 · touches: meaning
