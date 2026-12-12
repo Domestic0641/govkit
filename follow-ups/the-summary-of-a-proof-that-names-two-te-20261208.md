@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: one-readable-timer
 - project: none
-- status: open
-- note: open: yes to all
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
