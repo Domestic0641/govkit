@@ -7,9 +7,9 @@
 // and the size whether the delivery review is made by a fresh reviewer (govkit/rules/ratings.md).
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, openSync, closeSync, readFileSync, rmSync} from 'node:fs';
+import {mkdtempSync, openSync, closeSync, readFileSync, rmSync, existsSync, copyFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {basename, join} from 'node:path';
+import {basename, join, isAbsolute, resolve} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf} from './git-store.mjs';
 import {planFile, planLedger} from './paths.mjs';
 import {parsePlan, pathsIn, PATH, follows, assignmentOf} from './plan.mjs';
@@ -103,10 +103,14 @@ export function passOfEntries(es) {
   for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') { const r = recordedCheck(e); if (r) return r.state === 'passed' ? {code: r.code, onto: r.onto, at: 'the delivery review'} : null; }
   return null;
 }
-// The terms a task's evidence is bound to: the assignment the hand record pins (`assignmentOf`, the one projection both use), with the rest of
-// what the plan's task block fixes for it (what it realizes, its steps, where it runs and its profile). A correction to any of them invalidates the
-// evidence even when the code did not change. Legacy tasks are compared the same way, so their reuse is as it was.
-const termsOf = t => JSON.stringify({...assignmentOf(t, {actions: t.actions}), realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile});
+// The terms a task's evidence is bound to. A legacy task is compared as the text earlier kits pinned it: its whole Proof and its raw Read prose.
+// A new-format task is compared by the assignment the hand record pins (`assignmentOf`, the one projection both use) plus its whole Proof, later
+// commands included, and the rest of what its block fixes (what it realizes, its steps, where it runs and its profile). A correction to any of them
+// invalidates the evidence even when the code did not change.
+const legacyTerms = t => [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n');
+const termsOf = t => t.fresh
+  ? JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile})
+  : legacyTerms(t);
 // The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's
 // assignment terms in the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
 // `now`: {plan, tree} to read the plan text and the code from (a tree id, e.g. of the worktree) instead of HEAD, for a correction not yet committed.
@@ -125,8 +129,9 @@ export function deliveredTasks(repo, name, now = {}) {
   return out;
 }
 // A path's mode and content id, by path: the index's entries as the real index holds them (`ls-files -s`, which writes nothing), or the worktree's
-// files as a commit of it would hold them (`git add -A` into a throwaway index, so non-ignored new files and deletions are seen and an ignored file is
-// not). A path the index holds twice (an unmerged entry) or a path git cannot read makes the snapshot unusable: it throws, never a partial answer.
+// files as a commit of it would hold them (`git add -A` into a throwaway index that starts as a copy of the real one, so every tracked path is
+// compared, a tracked deletion is seen, and only non-ignored untracked files join). A path the index holds twice (an unmerged entry) or a path git
+// cannot read makes the snapshot unusable: it throws, never a partial answer.
 function entriesOf(repo, env) {
   const out = git(repo, ['ls-files', '-s', '-z'], env ? {env} : {}), map = {};
   for (const row of String(out ?? '').split('\0').filter(Boolean)) {
@@ -137,14 +142,29 @@ function entriesOf(repo, env) {
   }
   return map;
 }
+// The real index as a file, absolute, so that the worktree side can be read from a copy of it: a throwaway index that starts empty would treat
+// every path as untracked, and the ignore rules would then hide a tracked file that is now matched, or a tracked deletion.
+function indexFileOf(repo) {
+  const p = git(repo, ['rev-parse', '--path-format=absolute', '--git-path', 'index'], {soft: true})?.trim()
+    ?? git(repo, ['rev-parse', '--git-path', 'index']).trim();
+  if (!p) throw new Error('the index path cannot be read');
+  return isAbsolute(p) ? p : resolve(repo, p);
+}
 // What the index and the worktree hold, by content, taken without changing the real index or the worktree: {index: {path: "mode id"}, worktree: {...}}.
-// Paths already dirty are in it, so that a return is compared with what was there before the worker started, not with HEAD.
+// Paths already dirty are in it, so that a return is compared with what was there before the worker started, not with HEAD. The worktree side is a
+// copy of the real index brought up to the worktree (`git add -A` into it): every tracked path, ignored now or not, a tracked deletion, and the
+// non-ignored untracked files. A state that cannot be read makes the snapshot unusable: it throws, never a partial answer.
 export function snapshotOf(repo) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-snapshot-'));
   try {
-    const index = entriesOf(repo, null);
-    const env = {GIT_INDEX_FILE: join(dir, 'index')};
-    try { git(repo, ['add', '-A'], {env}); } catch (e) { throw new Error(`the worktree cannot be read: ${firstLine(e)}`); }
+    const index = entriesOf(repo, null), copy = join(dir, 'index');
+    const real = indexFileOf(repo);
+    if (existsSync(real)) copyFileSync(real, copy);
+    const env = {GIT_INDEX_FILE: copy};
+    try {
+      if (!existsSync(copy)) git(repo, ['read-tree', 'HEAD'], {env});
+      git(repo, ['add', '-A'], {env});
+    } catch (e) { throw new Error(`the worktree cannot be read: ${firstLine(e)}`); }
     return {index, worktree: entriesOf(repo, env)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }

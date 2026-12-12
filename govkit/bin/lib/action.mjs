@@ -528,7 +528,8 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
     if (firstPlanner === 0) return null;
     const pending = firstPlanner < 0 ? tasks : tasks.slice(0, firstPlanner);
     const batch = leadingWorkerTasks(pending), group = batch.tasks;
-    return group.length ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`} : null;
+    // Mixed work (a task the planner does here is still to come) keeps the full card: only all-worker execution is a short start.
+    return group.length ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`, short: firstPlanner < 0} : null;
   }
   return null;
 }
@@ -726,8 +727,10 @@ function startRun(ctx, opts) {
   let handed = opts.auto || opts.full ? null : handedWork(repo, t, action, stage, dc, done);
   // A reviewer a route (or an earlier hand) already started for this commit is not handed again: the text says so and names no command.
   const reviewUnit = handed && handed.cmd ? (action === 'plan-review' ? 'plan-review' : action === 'delivery-review' ? 'delivery-review' : null) : null, was = reviewUnit ? handedAtHead(ctx, {target: t.label, unit: reviewUnit}) : null;
-  if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true};
-  remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto || handed ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
+  if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true, short: handed.short};
+  // A short start prints no input section. A handed action whose card is printed whole (mixed work) shows its inputs as usual, so they are recorded as given.
+  const shortStart = Boolean(opts.auto) || Boolean(handed && handed.short !== false);
+  remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: shortStart ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
   if (planningView) planningView.hasRevisionDraft = Boolean(record.drafts['governance-ledger.approval.md']);
   if (opts.auto) return {output: '', drafts: paths, dir, records: startRecords(ctx, t, dir, record, planningView)};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
@@ -748,7 +751,7 @@ function startRun(ctx, opts) {
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record, planningView)}`;
   let full;
-  if (handed) {
+  if (handed && handed.short !== false) {
     const found = parts.sections.find(x => x.title === 'Open findings')?.text ?? '## Open findings\n\nnone';
     full = [`# Start (short, the work is handed): ${action} for ${t.label}`, '', parts.head.replace(/^# .*\n+/, '').trimEnd(), '', found, '',
       ...(done.size ? ['## Already delivered', '', ...[...done].map(([n, e]) => `- task ${n}: evidence entry ${e}; neither its text in the plan nor the code changed since`), ''] : []),
@@ -764,7 +767,10 @@ function startRun(ctx, opts) {
     // What this session was given: by an earlier start of this action (any input), or of another action of this plan (the named inputs).
     const known = (title, h) => before?.sections?.[title] === h || (NAMED_INPUTS.includes(title) && given.some(g => g[title] === h));
     const shown = (before?.sections || given.length) && !opts.full && !opts.fresh ? changedInputs(parts, known, sha1, {action, name: t.name}) : inputs;
-    full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + drafted + hint;
+    // Mixed work keeps this card whole and names the next hand below it: that is a recommendation, not a short start.
+    const recommend = !handed ? '' : ['', '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : handed.started ? [''] : [`- Hand it: ${handed.cmd}`, '',
+      '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, '']), ''].join('\n');
+    full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + recommend + drafted + hint;
   }
   const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t, {phaseOne: action === 'planning' && stage === 'intent'}) : null;
   if (named) full = `${named}\n\n${full}`;   // first, so the last lines stay the next command

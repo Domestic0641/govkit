@@ -225,6 +225,33 @@ function tasksInputs(repo, t, tasks) {
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
   return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
+// The last hand-over of this eligible task that ended without a pass, with the assignment and the state it pinned before it started: what an
+// eligible retry is checked against, so that the edits a refused attempt left cannot be adopted as authorized by the next hand.
+function previousAttempt(repo, t, n) {
+  let last = null;
+  for (const wt of checkouts(repo)) for (const d of handDirs(wt)) {
+    const h = readJson(join(d, 'hand.json'));
+    if (!h || h.target !== t.label || h.unit !== 'tasks' || h.state === 'returned' || !h.assignment || h.assignment.task !== n) continue;
+    if (!last || String(h.started ?? '') > String(last.started ?? '')) last = h;
+  }
+  return last;
+}
+// Why an eligible retry cannot be launched over what an earlier attempt left, or null. The retry's fixed terms must be the ones the earlier hand
+// pinned, and the state before this hand must differ from the state before that attempt only inside its Write list; a state that cannot be read or
+// attributed refuses the launch and never becomes authorization. Nothing is reset: the earlier work stays where it is.
+function retryProblem(repo, t, assignment, now) {
+  const prev = previousAttempt(repo, t, assignment.task), p = prev?.assignment;
+  if (!p) return null;
+  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(p[k]) !== JSON.stringify(assignment[k]));
+  if (moved.length) return `the retry of task ${assignment.task} pins terms that differ from the hand-over ${prev.id}, which did not pass (${moved.join(', ')}), so the two attempts cannot be compared`;
+  if (!p.snapshot) return `the hand-over ${prev.id} kept no state from before its attempt, so the edits its refused return left cannot be attributed to task ${assignment.task}`;
+  let changed;
+  try { changed = [...new Set([...changedPaths(p.snapshot, now, 'index'), ...changedPaths(p.snapshot, now, 'worktree')])]; }
+  catch (e) { return `the edits the hand-over ${prev.id} left cannot be compared with the state now: ${firstLine(e)}`; }
+  const outside = changed.filter(f => !p.write.includes(f));
+  if (outside.length) return `the hand-over ${prev.id} did not pass and left ${outside.length === 1 ? 'an edit' : 'edits'} outside task ${p.task}'s Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}; this retry does not adopt them, and they are not reset`;
+  return null;
+}
 // The finding lines (with their settlements) of an entry, as the ledger holds them.
 const findingLines = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
 // The Meaning the owner last approved, and the reasons given with `--unchanged` since: the `plan written` commits oldest first. A write with
@@ -404,6 +431,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     if (unit === 'research' && h.unit === 'research' && Array.isArray(h.numbers) && h.numbers.length && myNumbers() && !myNumbers().some(n => h.numbers.includes(n))) continue;
     const settle = operationsOf(l).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`;
     const unitWords = h.unit === 'research' && h.numbers?.length ? `research, question${h.numbers.length > 1 ? 's' : ''} ${h.numbers.join(',')}` : h.unit;
+    if (h.state === 'launching') throw refuse('worker-out', 'stop', `the hand ${h.id} (${unitWords}) for ${t.label} was interrupted after its launcher was invoked, so it may have started; look in Paseo for a session labelled govkit-hand=${h.id}, then run ${settle}.`, NOTHING_WRITTEN);
     if (h.state === 'unknown') throw refuse('worker-out', 'stop', `the worker ${h.id} (${unitWords}) for ${t.label} may have started; look in Paseo for a session labelled govkit-hand=${h.id}, then run ${settle}.`, NOTHING_WRITTEN);
     const s = workerState(l, h.ref);
     if (s.state === 'running') throw refuse('worker-out', 'stop', `the worker ${h.id} (${unitWords}) is still out for ${t.label}; ${operationsOf(l).wakeup === true ? `check it: ${settle}` : `wait for it: ${settle}`}.`, NOTHING_WRITTEN);
@@ -420,6 +448,9 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     ensureExcluded(repo);
     try { got.assignment.snapshot = snapshotOf(repo); }
     catch (e) { throw refuse('no-baseline', 'stop', `the state before the hand cannot be read, so the return could not be checked: ${firstLine(e)}.`, NOTHING_WRITTEN); }
+    // An eligible retry over an earlier attempt that did not pass: checked before anything is written or launched.
+    const why = retryProblem(repo, t, got.assignment, got.assignment.snapshot);
+    if (why) throw refuse('retry-boundary', 'stop', `${why}.`, NOTHING_WRITTEN);
   }
   // The role's model and effort: kit, host, project, this plan's change choice, and this hand-over's own options (models.mjs).
   let role;
@@ -468,9 +499,17 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const logFile = join(folder, 'worker.log');
   // A hand-over made without --wait from a session the launcher can name starts its worker with the notice to that session.
   const me = ownSession(l, env), tell = !wait && me && operationsOf(l).startNotify === true ? me.id : null;
+  const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes)), startedAt = new Date().toISOString();
+  // What every later reading of this hand is built on: the pinned assignment, its fixed terms and the state before it started. It is saved before
+  // the launcher is invoked, so a start that is interrupted, uncertain or answered still has its pin on disk, and no second hand is taken over it.
+  const baseRecord = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null,
+    role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, started: startedAt, logFile,
+    expected: {minutes: expected.minutes, source: expected.source, n: expected.n}};
   let ws = {id: null}, ref, started0;
   try {
     if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
+    // The launch intent: complete, and written before the prompt can start a worker.
+    writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null, state: 'launching', why: 'the launcher was invoked and has not answered'});
     started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
       prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile, env});
@@ -478,18 +517,14 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     if (primaryResearch) ws.id = started0.workspace ?? null;
   } catch (e) {
     if (e?.uncertain) {
-      writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null,
-        role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null,
-        state: 'unknown', why: `the start may have happened: ${firstLine(e)}`, started: new Date().toISOString(), logFile});
+      writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null,
+        state: 'unknown', why: `the start may have happened: ${firstLine(e)}`});
       throw refuse('launch-uncertain', 'stop', `the worker may have started; look in Paseo for a session labelled govkit-hand=${id} before handing again.`, `The hand ${id} was written in state unknown; govkit hand wait ${id} settles it.`);
     }
     rmSync(folder, {recursive: true, force: true});
     throw refuse('launch-failed', 'stop', `the worker could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
-  const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes));
-  const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null,
-    role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref, workspace: ws.id ?? null,
-    state: 'running', started: new Date().toISOString(), logFile, session: me?.id ?? null, expected: {minutes: expected.minutes, source: expected.source, n: expected.n},
+  const record = {...baseRecord, ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null,
     ...(tell ? {notice: started0.notice === true, ...(started0.notice === true ? {} : {noticeWhy: started0.noticeWhy ?? 'not said'})} : {})};
   // The timed wake-up of the session that handed the work: first at twice the expected time, then every ten minutes (hand-over.md, "The timer").
   let timer = null, firstAt = null;
@@ -639,7 +674,11 @@ function dropWakeups(ctx, file) {
 
 export function handWait(ctx, {id, timeout = 540}) {
   const l = ctx.launcher;
-  const {repo, folder, file, h} = locateHand(ctx, id);
+  const found = locateHand(ctx, id), {repo, folder, file} = found;
+  // A hand interrupted after its launcher was invoked is settled as an uncertain start, never started again until this has been read: the record
+  // keeps the pin, so a worker that did begin can still be taken in, and one that did not is failed as an uncertain start.
+  let h = found.h;
+  if (h.state === 'launching') { h = {...h, state: 'unknown', why: 'the start was interrupted after its launcher was invoked'}; writeJson(file, h); }
   // Independent planners do not return result.md; its absence cannot settle their launch.
   if (h.unit === 'planning' && h.state === 'unknown')
     return {output: `${id}: launch still uncertain; look in Paseo for govkit-hand=${id}. If found, use that planner; do not start another while the launch is unverified.\n`, state: 'unknown'};

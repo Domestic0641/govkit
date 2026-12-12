@@ -1711,3 +1711,158 @@ summary: the owner answered 3 rounds of findings
 - entry 14
 - entry 28
 - entry 29
+
+---
+
+entry: 37
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 91ef7e575
+summary: The command that prints the next hand now marks a hand as short only when every remaining task goes to a worker, so mixed work keeps the full card and names the next eligible worker task below it, recorded with the inputs it shows.
+task: 7
+outcome: done
+worker: tasks-20261212231236 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`, `handedWork` (the execute branch): the returned hand now carries `short: firstPlanner < 0`. An ordinary contiguous same-profile group, and an eligible task alone, are still chosen exactly as before by `leadingWorkerTasks`; no planner-only work is skipped or grouped across, because the pending slice still stops at the first `here` task and a planner-only first task still yields no hand.
+- `govkit/bin/lib/action.mjs`, `startRun`: the short start is now chosen by that `short` mark (`handed.short !== false`), not by the mere presence of a hand, so only all-worker execution and the "every task is already delivered" hand keep the existing short view. A review hand, which carries no mark, is unchanged. When the card is printed whole for mixed work, the same "What will be handed" / "When it returns" lines are added below the card as a recommendation, and the input sections that this full view shows are recorded as given (`shortStart` decides between `before?.sections` and `hashes`), so the next start does not reprint them as new.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task lifecycle|atomic mixed execute" tests/govkit/hand-rereview.test.mjs` — 5 tests ran, 5 passed, 0 failed, none skipped (`1..5`, `# pass 5`, `# fail 0`).
+Before the repair the same command ran once and showed the intended baseline: 4 passed, 1 failed — `atomic mixed execute: the next eligible worker task is recommended beside a later planner-only task` failed at "mixed work keeps the full card", because a hand was printed as a short start. `atomic task lifecycle` (all three grouping cases) and the worker-after-planner case passed then and after. After the change the command ran once more and all 5 passed.
+passed
+
+## Differs from the task
+No. Both steps are in the one file they name. The grouping helper itself needed no edit — its eligible-alone and contiguous-group rules, and its planner-only filtering, were already the delivered ones; step 7.1's printing side is the `short` mark added to the hand, which the command reads. `govkit/bin/lib/plan.mjs`, `tests/govkit/hand-rereview.test.mjs` and `govkit/cards/execute.md` were read only.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 38
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 91ef7e575
+summary: Saved the launch intent before the start can act, kept every tracked worktree path in the pre-hand snapshot, and repaired the kit-text packet fixture; the dispatch and prelaunch proofs pass.
+task: 8
+outcome: done
+worker: tasks-20261212231353 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: the worktree side of `snapshotOf` now starts from a copy of the real index instead of an empty throwaway one, then `git add -A` into that copy. Every tracked path is therefore compared even when an ignore rule now matches it, a tracked deletion is seen, and only non-ignored untracked files join; the index side is still read on its own through `ls-files -s`, the real index is never written, and an unreadable or ambiguous state throws rather than giving a partial snapshot. The comment above `entriesOf` says what the worktree side now holds. The project's delivery check is unchanged.
+- `govkit/bin/lib/hand.mjs` (`handRun`): the record's fixed part (id, action, target, plan, numbers, head, the complete assignment with its snapshot, role, profile, model and effort, the expected time) is built once, and written to `hand.json` in state `launching` with the workspace, immediately before `startWorker` is invoked. The start that succeeds rewrites the same record as `running`; an uncertain start writes it as `unknown`; a definite failure before the launcher ran still removes the folder as before. The hand-over check refuses a new hand while a record of the same target is still `launching`, and `govkit hand wait` settles an interrupted intent as an uncertain start, so an interrupted launch cannot be started a second time over its unresolved pin.
+- `govkit/bin/lib/hand.mjs` (unchanged, re-read and run): `tasksInputs` builds the single eligible task's assignment with the full commit, its block SHA-1 and its terms, the pre-hand snapshot is taken after the approval, review and hold checks, the entry's `Proof observed` carries the pinned `Command` and `Expected` fields, and the existing profile resolution and the owner's model override are untouched (steps 8.1, 8.2).
+- `tests/govkit/hand-packets.test.mjs`: only `KIT_PLAN` changed. Its Write line now lists `govkit/cards/new-card.md` beside the file task 1 still makes (`new: search.txt`), so it matches step 1.1 that the kit-text cases move to the new card; both packet assertions and the exact path guard are as they were. Step 8.3 (the second dispatch task's Read list) needed no edit here: it is already `capabilities/notes.md` in the committed fixture (entry 21).
+
+## Proof observed
+`node --test --test-name-pattern="atomic task dispatch|atomic prelaunch pin|B packet kit text" tests/govkit/hand-packets.test.mjs` — 9 tests ran, 9 passed, 0 failed, none skipped, none todo (`1..9`, `# pass 9`, `# fail 0`). Before this change the same command ran and showed the intended baseline: 6 passed, 3 failed — the two "B packet kit text" cases (the plan refused at the step/write-list mismatch) and "atomic prelaunch pin" (no hand record at the launcher). passed
+
+## Differs from the task
+Steps 8.1, 8.2 and 8.3 needed no new edit: they are in the committed tree (`6127042c6` and entry 21's fixture repair), and this run re-read and ran them. The two new pieces of the launch record are `state: 'launching'` at dispatch and the settling in `hand wait`; the task names the intent but not the state's name, and the existing unknown-start handling is reused for the interrupted case rather than a new path. No file outside the ones the steps name was changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 39
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 91ef7e575
+summary: An eligible retry is now checked against the last hand of the same task that did not pass, so work a refused attempt left outside its Write list stops the re-hand before it launches; the return proofs pass.
+task: 9
+outcome: done
+worker: tasks-20261212231353 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand.mjs` (`previousAttempt`, `retryProblem`): before anything is written or launched, an eligible task's hand looks for the last hand-over of the same target and task that did not pass, and compares the new assignment with that hand's pinned assignment and the state it saved before its attempt. The retry is refused (`retry-boundary`, nothing written) when the fixed terms differ, when that hand kept no state to attribute earlier edits from, or when the state now differs from that baseline outside its Write list. Edits inside the Write list are still allowed and carried, nothing is reset, and no earlier work is adopted as authorized. The check runs beside the existing `no-baseline` snapshot refusal in `handRun`.
+- `govkit/bin/lib/hand.mjs` (`pinnedProblem`, `takeIn`; unchanged, re-read and run): the return still checks the pinned branch commit, the committed task's terms and block hash, both index and worktree sides through `snapshotOf`/`changedPaths` (now including a tracked path the ignore rules match), and exactly one `Command` and one `Expected` equal to the pinned values; a return that fails keeps its result and a `comparison.md`, files no evidence, adds its open finding once and resets or retries nothing (step 9.1).
+- `tests/govkit/hand-return.test.mjs`: no edit. Step 9.2's verdict reader (`passedFiled`) is already `^- Verdict: *passed$` in the committed file (entry 22), matching the printed field, and every assertion about which returns count as evidence was left as it was.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task return|atomic retry boundary|atomic tracked ignored path" tests/govkit/hand-return.test.mjs` — 20 tests ran, 20 passed, 0 failed, none skipped, none todo (`1..20`, `# pass 20`, `# fail 0`). Before this change the same command ran and showed the intended baseline: 17 passed, 3 failed — the retry-boundary case (the re-hand launched over the earlier outside edit) and the two tracked-ignored-path cases (the refused return was filed as a pass). passed
+
+## Differs from the task
+Step 9.2 needed no new edit: the helper was corrected in the committed tree (entry 22) and this run re-read it and ran it. Step 9.3's check is put beside the snapshot refusal in `handRun` rather than inside `tasksInputs`, so it sees the state actually saved for this hand and refuses before the packet or the launch. No file outside the ones the steps name was changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 40
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 91ef7e575
+summary: Delivered-task reuse now compares a legacy task's raw Read and whole Proof as before, and a new-format task's canonical assignment plus its whole Proof, so a boundary-only correction needs a fresh hand.
+task: 12
+outcome: done
+worker: tasks-20261212231836 · deepseek/deepseek-flash
+
+## Done
+
+- `govkit/bin/lib/deliver.mjs`, the terms a task's evidence is bound to (`termsOf`): a legacy task is compared by the text earlier kits pinned — its title, what it realizes, its steps, its whole Proof, its raw Read prose and where it runs — so its reuse is as it was. A new-format task is compared by the canonical assignment the hand record also pins (`assignmentOf`: task, title, Write, Read, eligibility, the first proof command and its expected text, and its actions), with its whole Proof text added (so a later command on an ineligible task's Proof invalidates the evidence too), plus what it realizes, its steps, where it runs and its profile. A correction to any of those fields invalidates the earlier evidence even when the code did not change. The code and delivery review policy are untouched.
+- `tests/govkit/action-intent.test.mjs`, the correction-reuse test input: the Write-only correction now adds `capabilities/notes.md`, a file that exists and is not on the task's Read list (was `notes.txt`). Read and code stay unchanged, and the assertions are the same.
+
+## Proof observed
+
+`node --test --test-name-pattern="atomic task correction reuse|atomic reuse regression" tests/govkit/action-intent.test.mjs` — 3 tests, 3 pass, 0 fail (the Write-boundary correction case, the legacy changed-Read case, and the changed-later-proof-command case). passed
+
+## Differs from the task
+
+No. The reuse terms are split into a legacy text comparison and the new-format projection, as the steps describe; the extra `proofText` key carries the whole Proof that the canonical assignment alone does not hold.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+- The legacy and new-format reuse terms are two separate projections in `deliver.mjs`, so a future change to what a hand pins can again leave reuse behind it. · why: the hand pins `assignmentOf` plus the block's hash, while reuse compares the canonical fields only · seen: `deliver.mjs` `termsOf` and `hand.mjs` `assignmentOf` call sites · for: atomic-task-slicing
+
+## Findings
+
+none

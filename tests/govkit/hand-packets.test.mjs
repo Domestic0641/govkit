@@ -844,7 +844,8 @@ const withKitList = repo => {
   writeFileSync(join(repo, 'capabilities', 'kit-text.md'), '# kit-text\n\n## Requirements\n\n### Requirement: KIT-TEXT-MARK (K1)\nKit text is held.\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'size list and kit-text requirements');
 };
-const KIT_PLAN = HPLAN('check').replace('- 1.1 `README.md`: TASK-ONE-MARK', '- 1.1 new: `govkit/cards/new-card.md`: TASK-ONE-MARK')
+const KIT_PLAN = HPLAN('check').replace('Write: `README.md` `new: search.txt`', 'Write: `govkit/cards/new-card.md` `new: search.txt`')
+  .replace('- 1.1 `README.md`: TASK-ONE-MARK', '- 1.1 new: `govkit/cards/new-card.md`: TASK-ONE-MARK')
   .replace('## Simpler alternatives considered', '## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n| `govkit/cards/new-card.md` | add | A card sentence. | card | because |\n\n## Simpler alternatives considered');
 test('B packet kit text: a plan under another capability that names a card gets the kit-text requirements once in its review and task packets', () => inRepo(repo => {
   withKitList(repo);
