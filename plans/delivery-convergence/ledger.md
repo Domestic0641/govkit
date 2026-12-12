@@ -301,3 +301,108 @@ none
 
 ## Findings
 - [corrected] The mechanical replay does not yet pin the delivery-specific correction or required cumulative case. Exercise delivery corrected after a delivery finding (not corrected after planning), outcome-aware skipping and real consecutive execution retries, later citations in both packet kinds, and include in the replay duplicate requirement preflight and timing-only/recovery assertions as planned. Pin semantic provenance and aggregation without inventing required record headings or treating a merely missing helper as the proof. · evidence: delivery-gates.test.mjs correction invokes corrected, case-replay checks only basic grouping, retry fixture uses review rounds, and the repeat packet does not assert later cited research · touches: tasks · why: The revised gate task calls the delivery-specific route with incomplete evidence and consecutive execute attempts, checks research in both packets and spells out the recorded case replay before pinning.
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: c5c2c5d79
+summary: Improved reporter, proof and timing regressions; timing and parser coverage remains incomplete.
+task: 1
+outcome: partly done
+worker: tasks-20261212181354 · openai-codex/gpt-6.2-sol
+
+## Done
+Updated `tests/govkit/delivery-results.test.mjs`: captured Node 22 TAP/spec ten-failure samples with normalized paths and elided stacks, a default-branch runner reading candidate-local data, an explicit zero-exit output mismatch, a quoted-text side-effect guard, incomplete output, an isolated parser contract, two-task attribution, allowance renewal and functional-failure cases, and fake elapsed time for warnings.
+
+## Proof observed
+`node --test tests/govkit/delivery-results.test.mjs` exited 1 (4 passed, 13 failed). The old runner executed the quoted text and did not flag wrong output; it supplied no structured inventory or typed results, and accepted out-of-range timing. The old/changed/new timing distinction, the whole-run display and the functional-failure safeguard passed. New contract: not verified
+
+## Differs from the task
+Complete reports and truncated TAP are exercised through the runner; the unknown-output contract is pure but not implemented in the old code. Timing tests still do not isolate contention or a covered hang, and expiry is not tested against an injected date.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The planned result and timing checkpoint is incomplete · evidence: `tests/govkit/delivery-results.test.mjs`, focused proof and gaps above · touches: tasks
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: c5c2c5d79
+summary: Exercised reuse and notification through existing entry points; recovery checks need further work.
+task: 2
+outcome: partly done
+worker: tasks-20261212181354 · openai-codex/gpt-6.2-sol
+
+## Done
+Updated `tests/govkit/delivery-run.test.mjs`: runner settings live on the synthetic default, checker drift is compared against the immediately previous base, forged summaries are rejected by the expected contract, lock release is driven by a fixture with fake elapsed time, and notification calls the real CLI with a fake host.
+
+## Proof observed
+`node --test tests/govkit/delivery-run.test.mjs` exited 1 (2 passed, 10 failed) on the final run after changing the hang fixture to clean up its recorded child. Old check read the weaker candidate settings, admitted a legacy summary, left the fixture child alive at the ceiling (the fixture killed it in cleanup), and did not use the fake host for result recovery or report fallback. Proof-only reuse and excluding lock wait passed. Missing generation/input interfaces are not behavioural proof. New contract: not verified
+
+## Differs from the task
+Process cleanup still uses a small real subprocess. The failed host-adapter assertion prevents proving the missed-notice and repeated-take path end to end on old code. Relevant environment, wrong snapshot and independent invalidation cases are not all isolated.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The planned verification-run checkpoint is incomplete · evidence: `tests/govkit/delivery-run.test.mjs`, focused proof and gaps above · touches: tasks
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: c5c2c5d79
+summary: Exercised the actual delivery correction and review packet paths; full replay remains incomplete.
+task: 3
+outcome: partly done
+worker: tasks-20261212181354 · openai-codex/gpt-6.2-sol
+
+## Done
+Updated `tests/govkit/delivery-gates.test.mjs`: stored synthetic research reports and checked both reviewer handovers for their contents, exercised `delivery corrected` from a real delivery finding with and without newer incomplete evidence, ran consecutive execute send-backs through the real route with duplicate evidence on the first attempt, and strengthened the proposed-merge read-only snapshot.
+
+## Proof observed
+`node --test tests/govkit/delivery-gates.test.mjs` exited 1 (2 passed, 12 failed). The later incomplete task still routed to execute; the old evidence-only route also went to execute, both packets omitted provenance and cited material, and two execute send-backs with three evidence rows counted as one. Missing readiness and generation interfaces are not behavioural proof. New contract: not verified
+
+## Differs from the task
+The case replay is still a grouped-findings fragment; it does not run the whole retry, timing-only return and duplicate-requirement sequence before a verdict. Some cumulative provenance and early-verdict assertions still do not reach their semantic gate on old code.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The planned delivery-gates checkpoint is incomplete · evidence: `tests/govkit/delivery-gates.test.mjs`, focused proof and gaps above · touches: tasks

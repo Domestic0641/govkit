@@ -3,7 +3,7 @@
 // Inline pre-captured reporter samples and pure inputs, with a fake clock where time is read; no real long test.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, mkdirSync} from 'node:fs';
+import {writeFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
@@ -14,9 +14,20 @@ import {openAndPlan, passPlanReview, execute} from './flow.mjs';
 
 const T = {name: 'p1', label: 'plan p1'};
 const PROOF = '`test -f search.txt` shows the file';
-function buildDelivered(repo, {proof = PROOF} = {}) {
-  seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Proof: .*/m, `Proof: ${proof}`)});
+function buildDelivered(repo, {proof = PROOF, second = null} = {}) {
+  seed(repo);
+  writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command: ["sh", "check-fixture.sh"]\n  timeout: 20\n  file_limit: 60\n  level: growing\n`);
+  commit(repo, 'trusted fixture check');
+  approveIntent(repo);
+  const plan = PLAN().replace(/^Proof: .*/m, `Proof: ${proof}`) + (second ? `\n### 2. Check the second outcome
+
+Realizes: Notes can be searched
+Read: \`README.md\`
+- 2.1 \`README.md\`: it stays described
+Proof: ${second}
+Where: here
+` : '');
+  const wt = openAndPlan(repo, {plan});
   passPlanReview(wt);
   execute(wt, 'p1');
   return wt;
@@ -29,15 +40,14 @@ const FOUR = ['tests/a.test.mjs', 'tests/b.test.mjs', 'tests/c.test.mjs', 'tests
 // A project's check that writes `out` and exits `exit`; the reporter samples are pre-captured and inline.
 function declareOutput(wt, out, {exit = 1} = {}) {
   writeFileSync(join(wt, 'out.txt'), out);
-  writeFileSync(join(wt, 'govkit.yaml'), `check:\n  command: ["sh", "-c", "cat out.txt${exit ? '; exit 1' : ''}"]\n  timeout: 20\n`);
-  commit(wt, 'declare a check');
+  writeFileSync(join(wt, 'check-fixture.sh'), `cat out.txt\nexit ${exit}\n`);
+  commit(wt, 'provide candidate output');
 }
-// A passing project's check that writes the runner's times file for `files` ({relative path: [seconds, tests]}).
-function declareTimes(wt, files, {limit = 60, level = 'growing', total = 12} = {}) {
-  const json = JSON.stringify({files: Object.fromEntries(Object.entries(files).map(([f, [seconds, tests]]) => [join(wt, f), {seconds, tests}]))});
+function declareTimes(wt, files) {
+  const json = JSON.stringify({files: Object.fromEntries(Object.entries(files).map(([f, [seconds, tests]]) => [f, {seconds, tests}]))});
   writeFileSync(join(wt, 'times.json'), json);
-  writeFileSync(join(wt, 'govkit.yaml'), `check:\n  command: ["sh", "-c", "cat times.json > \\"$GOVKIT_TEST_TIMES\\""]\n  timeout: 20\n  file_limit: ${limit}\n  level: ${level}\n`);
-  commit(wt, 'declare a check');
+  writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\n');
+  commit(wt, 'provide candidate measurements');
 }
 const entryText = (n, body, {kind = 'delivery-review', route = 'findings'} = {}) =>
   `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\naction: delivery-review\nroute: ${route}\ndate: 2026-12-12\nsession: s1\nauthority: yes\nbase: b\nsummary: s\n\n${body}`;
@@ -47,12 +57,203 @@ function addLedger(wt, body) {
 }
 
 // ---- result
-// TAP: one `not ok` per failure with a file diagnostic; ten failures over four files, earliest first.
-const tap = (n, file, name) => `not ok ${n} - ${name}\n  ---\n  file: ${file}\n  error: |\n    boom ${n}\n  ...\n`;
-const TAP10 = Array.from({length: 10}, (_, i) => tap(i + 1, FOUR[i % 4], `case ${i + 1}`)).join('');
-// The spec reporter: a `✖` line per failure and the `test at <file>` line the reporter prints beneath it.
-const spec = (n, file, name) => `  ✖ ${name} (12ms)\ntest at ${file}:${n}:1\n  Error: boom ${n}\n  code: 'ERR_ASSERTION'\n`;
-const SPEC10 = Array.from({length: 10}, (_, i) => spec(i + 1, FOUR[i % 4], `case ${i + 1}`)).join('');
+// Captured from Node 22 with --test-concurrency=1: synthetic assert.fail('boom')
+// across four files. Normalized the temp path and omitted stack frames and the
+// trailing spec error-object fields; the reporter summaries are unchanged.
+const TAP10 = `TAP version 13
+# Subtest: case 1
+not ok 1 - case 1
+  ---
+  duration_ms: 1.518648
+  type: 'test'
+  location: '/candidate/tests/a.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 2
+not ok 2 - case 2
+  ---
+  duration_ms: 0.210841
+  type: 'test'
+  location: '/candidate/tests/a.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 3
+not ok 3 - case 3
+  ---
+  duration_ms: 0.246001
+  type: 'test'
+  location: '/candidate/tests/a.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 4
+not ok 4 - case 4
+  ---
+  duration_ms: 1.531648
+  type: 'test'
+  location: '/candidate/tests/b.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 5
+not ok 5 - case 5
+  ---
+  duration_ms: 0.228081
+  type: 'test'
+  location: '/candidate/tests/b.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 6
+not ok 6 - case 6
+  ---
+  duration_ms: 0.220441
+  type: 'test'
+  location: '/candidate/tests/b.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 7
+not ok 7 - case 7
+  ---
+  duration_ms: 1.460968
+  type: 'test'
+  location: '/candidate/tests/c.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 8
+not ok 8 - case 8
+  ---
+  duration_ms: 0.238281
+  type: 'test'
+  location: '/candidate/tests/c.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 9
+not ok 9 - case 9
+  ---
+  duration_ms: 1.489008
+  type: 'test'
+  location: '/candidate/tests/d.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+# Subtest: case 10
+not ok 10 - case 10
+  ---
+  duration_ms: 0.224881
+  type: 'test'
+  location: '/candidate/tests/d.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: 'boom'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 0
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 277.547764
+`;
+const SPEC10 = `✖ case 1 (1.495928ms)
+✖ case 2 (0.225161ms)
+✖ case 3 (0.214162ms)
+✖ case 4 (1.491888ms)
+✖ case 5 (0.216881ms)
+✖ case 6 (0.204601ms)
+✖ case 7 (1.478928ms)
+✖ case 8 (0.251841ms)
+✖ case 9 (1.509928ms)
+✖ case 10 (0.227721ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 277.481884
+
+✖ failing tests:
+
+test at tests/a.test.mjs:3:1
+✖ case 1 (1.495928ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/a.test.mjs:4:1
+✖ case 2 (0.225161ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/a.test.mjs:5:1
+✖ case 3 (0.214162ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/b.test.mjs:3:1
+✖ case 4 (1.491888ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/b.test.mjs:4:1
+✖ case 5 (0.216881ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/b.test.mjs:5:1
+✖ case 6 (0.204601ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/c.test.mjs:3:1
+✖ case 7 (1.478928ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/c.test.mjs:4:1
+✖ case 8 (0.251841ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/d.test.mjs:3:1
+✖ case 9 (1.509928ms)
+  AssertionError [ERR_ASSERTION]: boom
+
+test at tests/d.test.mjs:4:1
+✖ case 10 (0.227721ms)
+  AssertionError [ERR_ASSERTION]: boom
+`;
+const partialTAP = TAP10.slice(0, TAP10.indexOf('# Subtest: case 2')) + '# Subtest: case 2\nnot ok';
+const fakeClock = (...seconds) => () => (seconds.shift() ?? 0) * 1000;
 
 test('result: ten TAP failures over four files are all inventoried, in order, earliest first, with their files', () => inRepo(repo => {
   const wt = delivered(repo);
@@ -79,25 +280,26 @@ test('result: ten spec failures over four files are all inventoried with their f
   assert.deepEqual([...new Set(dc.diagnostics.items.map(i => i.file))], FOUR);
 }));
 
-test('result: a stopped run and a bounded display are marked incomplete, never complete', () => inRepo(repo => {
+test('result: recognisable output cut before the summary is incomplete', () => inRepo(repo => {
   const wt = delivered(repo);
-  writeFileSync(join(wt, 'out.txt'), TAP10);
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "cat out.txt; sleep 5"]\n  timeout: 1\n  ceiling: 2\n');
-  commit(wt, 'a hanging check');
+  declareOutput(wt, partialTAP);
   const dc = check(wt);
-  assert.equal(dc.state, 'timed out');
+  assert.equal(dc.state, 'failed');
   assert.equal(dc.diagnostics.complete, false);
-  assert.match(dc.diagnostics.why, /stopped|cut/i);
+  assert.equal(dc.diagnostics.items[0].text, 'case 1');
 }));
 
-test('result: output with no recognisable failure is labelled unknown, not an empty complete list', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareOutput(wt, 'something went wrong\n');
-  const dc = check(wt);
-  assert.equal(dc.diagnostics.complete, false);
-  assert.match(dc.diagnostics.why, /unknown|unrecognis/i);
-  assert.deepEqual(dc.diagnostics.items, []);
-}));
+test('result: the pure inventory labels unsupported output unknown', async () => {
+  const parser = await import('../../govkit/bin/lib/proof-results.mjs').catch(e => {
+    if (e.code !== 'ERR_MODULE_NOT_FOUND' || !e.message.includes('/proof-results.mjs')) throw e;
+    return null;
+  });
+  assert.equal(typeof parser?.inventoryFailures, 'function', 'the pure failure inventory is not yet available');
+  const result = parser.inventoryFailures('something went wrong\n', {exit: 1});
+  assert.equal(result.complete, false);
+  assert.match(result.why, /unknown|unrecognis/i);
+  assert.deepEqual(result.items, []);
+});
 
 test('result: a command carries its exit and expected output; an observation is never a verified result', () => inRepo(repo => {
   const wt = delivered(repo, {proof: '`printf 42` exits 0 and prints `42`'});
@@ -113,13 +315,25 @@ test('result: a command carries its exit and expected output; an observation is 
   assert.equal(o.exit, null, 'a printed zero or a quotation is not an exit status');
 }));
 
-test('result: each failure is attributed to the task whose proof reported it', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: "`echo one` shows it; `sh -c 'echo bad; exit 3'` must pass"});
+test('result: exit zero with the wrong output is not a verified proof', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: '`printf wrong` exits 0 and prints `right`'});
   const dc = check(wt, {project: false});
+  assert.ok(dc.flags.includes('proof failed, task 1'), 'exit zero is insufficient when expected output does not match');
+}));
+
+test('result: quoted non-command text is never executed', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: 'The worker observed the text `touch quoted-text-ran`.'});
+  check(wt, {project: false});
+  assert.equal(existsSync(join(wt, 'quoted-text-ran')), false);
+}));
+
+test('result: each failure is attributed to the task whose proof reported it', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: '`printf first` exits 0 and prints `first`', second: "`sh -c 'echo bad; exit 3'` exits 0"});
+  const dc = check(wt, {project: false});
+  assert.ok(dc.flags.includes('proof failed, task 2'));
+  assert.ok(!dc.flags.includes('proof failed, task 1'));
   const failed = dc.proofResults.filter(x => x.verdict === 'failed');
-  assert.equal(failed.length, 1);
-  assert.equal(failed[0].task, 1);
-  assert.deepEqual(dc.flags, ['proof failed, task 1']);
+  assert.deepEqual(failed.map(x => [x.task, x.exit]), [[2, 3]]);
 }));
 
 // ---- timing
@@ -159,14 +373,34 @@ test('timing: an allowance out of range, expired, or for another change does not
   assert.equal(check(wt).openLines.length, 1, 'the allowance was for another change');
 }));
 
-test('timing: a real regression or a hang still stops a covered file', () => inRepo(repo => {
+test('timing: a real regression still stops a covered file', () => inRepo(repo => {
   const wt = delivered(repo);
   declareTimes(wt, {[NEW]: [93, 2]});
   addLedger(wt, allowance(NEW));
   assert.equal(check(wt).openLines.length, 0);
-  writeFileSync(join(wt, 'times.json'), JSON.stringify({files: {[join(wt, NEW)]: {seconds: 130, tests: 2}, [join(wt, 'times.json')]: {seconds: 1, tests: 0}}}));
+  writeFileSync(join(wt, 'times.json'), JSON.stringify({files: {[NEW]: {seconds: 130, tests: 2}, ['times.json']: {seconds: 1, tests: 0}}}));
   commit(wt, 'a regression');
   assert.equal(check(wt).openLines.length, 1, 'a measurement far outside the allowed range is a regression, not an allowance');
+}));
+
+test('timing: a renewed, scoped range settles a regression only for the new authorised measurement', () => inRepo(repo => {
+  const wt = delivered(repo);
+  declareTimes(wt, {[NEW]: [101, 2]});
+  addLedger(wt, allowance(NEW));
+  assert.equal(check(wt).openLines.length, 1, 'old permission does not cover 101 s');
+  addLedger(wt, [allowance(NEW), allowance(NEW, {range: '100-105 s', owner: 'yes, renew through 105 seconds'})].join('\n'));
+  assert.equal(check(wt).openLines.length, 0, 'the later permission covers this exact measurement');
+}));
+
+test('timing: a functional failure cannot be excused by a timing allowance', () => inRepo(repo => {
+  const wt = delivered(repo);
+  declareTimes(wt, {[NEW]: [90, 2]});
+  addLedger(wt, allowance(NEW));
+  writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\nexit 1\n');
+  commit(wt, 'functional failure');
+  const dc = check(wt);
+  assert.equal(dc.state, 'failed');
+  assert.ok(dc.flags.includes('project check failed'));
 }));
 
 test('timing: only like-for-like timings compare, and an uncertain baseline is disclosed', () => {
@@ -181,11 +415,10 @@ test('timing: only like-for-like timings compare, and an uncertain baseline is d
 
 test('timing: long runs of one cause are grouped into one warning that keeps both measurements', () => inRepo(repo => {
   const wt = delivered(repo);
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "sleep 1.3"]\n  timeout: 1\n  ceiling: 4\n');
-  commit(wt, 'a slow check');
-  const first = check(wt);
+  declareOutput(wt, '', {exit: 0});
+  const first = check(wt, {clock: fakeClock(0, 0, 0, 22)});
   assert.equal(first.state, 'passed');
-  const second = check(wt, {prior: [first], fresh: true});
+  const second = check(wt, {prior: [first], fresh: true, clock: fakeClock(0, 0, 0, 23)});
   assert.ok(Array.isArray(second.warnings), 'the check reports its warnings as data');
   assert.equal(second.warnings.length, 1, 'one cause, one warning');
   assert.equal(second.warnings[0].measurements.length, 2, 'both measurements are kept');
