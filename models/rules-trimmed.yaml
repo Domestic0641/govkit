@@ -1,0 +1,6 @@
+# The owner's model choices for the change rules-trimmed (govkit models set). Each role's entry is replaced whole.
+worker:
+  provider: "pi"
+  model: "openai-codex/gpt-6.1-terra"
+  thinking: "medium"
+  owner: "Yes, and make sure the tasks are small enough for Terra to execute them"
