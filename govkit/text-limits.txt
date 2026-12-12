@@ -1,4 +1,4 @@
-card always block 4926
+card always block 4858
 card completion whole 3002
 card delivery-review whole 4336
 card execute whole 3167
@@ -18,7 +18,7 @@ file cards/plan-review.md 3196
 file cards/planning.md 12666
 file cards/worker.md 1354
 file preamble/blocked-route.md 347
-file preamble/findings-route.md 261
+file preamble/findings-route.md 193
 file records/README.md 3209
 file records/capability.md 2278
 file records/follow-ups.md 1569
@@ -33,7 +33,7 @@ file rules/always.md 4389
 file rules/capabilities.md 2390
 file rules/findings.md 1272
 file rules/follow-ups.md 1032
-file rules/ratings.md 2999
+file rules/ratings.md 2862
 file rules/research.md 1058
 file rules/workers.md 1147
 file standards/documentation.md 1547

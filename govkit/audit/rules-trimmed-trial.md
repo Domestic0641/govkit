@@ -36,3 +36,22 @@ Counts are shell tool calls, not individual chained commands; tool-error indicat
 Distinct new finding offered: `catch-plan-tasks-that-hand-edit-requirem-20261212`. The backtick-as-command issue is already covered by the delivery-convergence item. The delivery-review packet heading mismatch and evidence issues were not repaired in this change.
 
 Cleanup verified: removed 21 trial-owned agents and four registered disposable projects and their workspaces; lists show no matching agents, projects or workspaces and the private directory is absent. No fixture-origin publication, host configuration changes, or Windows actions. The host has no heartbeat-list command; trial agent deletion and no remaining registered workspace were verified, not an independent heartbeat inventory.
+
+## Delivery re-check of the retained observations
+
+During the isolated setup, `cmp` matched the installed ratings rule and testing standard byte for byte against the changed workspace files. The local snapshot was made by archiving the named outer commit and installed with the normal installer. The three counted clones reused the installed baseline. There was no retained byte comparison of every installed file in every fixture.
+
+| Attempt | Conservative estimate from observed usage |
+|---|---:|
+| Misplaced initial start | $0.00643 |
+| Isolated setup | $0.13423 |
+| Counted run one | $0.28167 |
+| Counted run two | $0.22260 |
+| Counted run three | $0.39364 |
+| **Total** | **$1.03857** |
+
+The successful estimates use visible launcher totals plus committed route usage at peak list prices; some usage may overlap. The stopped start's estimate conservatively prices its reported cached and uncached input as uncached. None of these estimates is represented as an invoice.
+
+**Verified:** three local end-to-end completions with the named model, approvals and proof records; checked project outcomes; the two installed file comparisons; and no remaining matching fixture directories, Paseo projects, workspaces or agents.
+
+**Not verified:** whole-install byte equality, per-run receipt or fetch of the changed rules, and independent timer cleanup. On the approved correction the owner said “Yes” to waiving these three proof details only. They remain unverified; the waiver is not a pass and does not cancel the three observed lifecycle completions. No fresh fixture, agent or model call was made for this re-check.

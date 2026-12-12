@@ -4516,3 +4516,222 @@ none: related wider issues were already offered during execution or are in exist
 
 ## Findings
 none
+
+---
+
+entry: 38
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: e7ab3df0a
+summary: Removed the duplicate planner-profile prompt.
+task: 4
+outcome: done
+worker: tasks-20261212171631 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/rules/ratings.md` now gives planners, workers and reviewers the judgment criteria without restating the stronger/weaker planner prompt. File: 2,999 → 2,862 bytes, including the kept line immediately after the revision default: “The ask says which and why, and the owner may change it with a word.”
+
+## Proof observed
+`node govkit/bin/govkit.mjs rule ratings` exited 0 and printed the complete rule. Compared all 13 addition rows: risk (including floors), openness and reach remain; the phase and in-place wording is exact, with raising, lowering, reporting, fresh review, separate reviewer overrides, bounded local work and profile heading and cheap-executor test intact. Planning and level handle reasons and marking, execute uses Where, always covers paths and the approved cost prohibition. models.mjs and action.mjs provide the offer or stop unless a recorded choice covers it. No conflicting duty found: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 39
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: e7ab3df0a
+summary: Removed the findings route’s command explanation.
+task: 9
+outcome: done
+worker: tasks-20261212171631 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/preamble/findings-route.md` now gives action sessions only the stop and exclusive route (261 → 193 bytes). `govkit/preamble/blocked-route.md` already retained the blocker instructions (347 bytes); unchanged.
+
+## Proof observed
+`node --test --test-name-pattern='the planning card holds its steps' tests/govkit/render.test.mjs` selected one case, one pass, zero failures. Both default references reach the reviewed guidance: block on the step condition or an untruthful record, never guess, record missing input/search/supplier as a current finding, planning settles, ask once and exactly if only the owner can help. Open findings stop at the next non-review step before approval or writing; only `findings` is allowed: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 40
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: e7ab3df0a
+summary: Regenerated the managed block after correcting the findings route.
+task: 10
+outcome: done
+worker: tasks-20261212171631 · openai-codex/gpt-6.3-astra
+
+## Done
+`AGENTS.md` for repository agents retains the trimmed objectives, runner, recovery, delegation, testing and editing instructions outside the markers, including the three standards and `records/testing-guide.md` map. Regenerated only the block with `node govkit/bin/render.mjs --static`. Always and preamble sources: 4,389 + 347 + 193 = 4,929 bytes. Local text: 3,396 bytes excluding markers (3,527 with them). Rendered text: 4,858 bytes; whole file: 8,385.
+
+## Proof observed
+`node --test --test-name-pattern='the static text holds' tests/govkit/render.test.mjs` selected one case, one pass, zero failures. All topics and the always statement are present; the block equals production render byte for byte. Only the duplicate findings sentence disappeared from AGENTS.md: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 41
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: e7ab3df0a
+summary: Measured and lowered final text limits; recorded changes against main.
+task: 13
+outcome: done
+worker: tasks-20261212171838 · openai-codex/gpt-6.1-terra
+
+## Done
+Lowered `govkit/text-limits.txt` to current measurements. Before and after in bytes against main (unchanged entries omitted):
+- card always block: 9272 → 4858; completion whole: 3056 → 3002; delivery-review whole: 4559 → 4336; execute whole: 3444 → 3167.
+- card plan-review challenge: 4968 → 4745; check: 3198 → 2975; review: 4432 → 4209; planning intent: 6905 → 6851; worker research: 12317 → 4325; worker review: 21739 → 12657.
+- file preamble/blocked-route.md: 613 → 347; preamble/findings-route.md: 466 → 193.
+- file rules/always.md: 8586 → 4389; capabilities.md: 2577 → 2390; findings.md: 4219 → 1272; follow-ups.md: 4347 → 1032; ratings.md: 15923 → 2862; research.md: 3196 → 1058.
+- file standards/documentation.md: 1696 → 1547; live-check.md: 1115 → 835; testing.md: 7711 → 6770.
+- Acceptance must name the new line `file records/testing-guide.md` at 2850 bytes and the removed line `file standards/testing-guide.md` at 2919 bytes. No raises. These guide lines were already changed at the base commit; this task lowered the three remaining lines after the latest cuts.
+
+## Proof observed
+`node --test --test-name-pattern='the kit.s text matches its list of limits|the four planning keys' tests/govkit/text-limits.test.mjs`: 2 selected, 2 passed.
+
+## Differs from the task
+The guide line had already been replaced before this hand; verified against main and current inventory rather than replacing it again.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 42
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: e7ab3df0a
+summary: Compare the full re-review packet against the loaded research rule body.
+task: 15
+outcome: done
+worker: tasks-20261212171838 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/hand-rereview.test.mjs` to compare the packet with the entire current research rule statement loaded from the kit, retaining the other assertions.
+
+## Proof observed
+`TMPDIR=$PWD/.govkit node --test --test-name-pattern='over half of the Meaning changed is a first review again' tests/govkit/hand-rereview.test.mjs`: 1 selected, 1 passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 43
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: e7ab3df0a
+summary: Reconciled the trial proof: three verified merges and three explicitly unverified, waived proof details.
+task: 14
+outcome: done
+worker: this session
+
+
+## Done
+Appended the retained observations to `govkit/audit/rules-trimmed-trial.md` for the delivery reviewer. Preserved the original attempts and their tool/refusal counts. Added the two installed-file comparisons, the five observed cost estimates, and named the three proof gaps explicitly. No second trial or fixture operation took place for this correction.
+
+## Proof observed
+Prior entry 34 and the retained audit record show the three counted local merges, recorded approvals and reviews, model, check results, session/project/workspace cleanup, and two byte comparisons; the per-attempt conservative observed estimates total $1.03857. The recorded lifecycle and bounds: passed
+
+Whole-install byte equality, per-run rule receipt/fetch, and independent timer cleanup were not verified. Those three proof details alone were waived by the owner's “Yes” to the checked delivery correction (approval entry 36). No other proof is described as waived or passed by that answer.
+
+## Differs from the task
+The earlier outer orchestration exception and the three trial-proof waivers are recorded separately. The verified trial outcomes are retained with the three limits; no rerun or fabricated evidence.
+
+## Actions that needed a yes
+none in this correction; the earlier fixture-only actions remain in entry 34.
+
+## What could be improved
+none; the trial follow-ups were already offered and named in entry 34.
+
+## Findings
+none
