@@ -115,6 +115,8 @@ Reach: high: The contract links all task-writing approval paths, plan validation
 
 - Correction after the build pause: the owner answered “Yes” to fix the empty edit list and durable format checks. First hand back the corrected boundary and lifecycle regressions (tasks 1–2 only). Run only the new correction selectors against the current partial implementation and record the intended failures; the checks for the rest of the plan keep their existing baseline. Then correct tasks 5–6. No early test commit, no work outside the named files, and no new trial permission.
 
+- Proof-material correction: the dispatched fixture must not list the same file on Read and Write, and the return test must read the verdict field as actually printed. Tasks 8–9 repair only those two test-material defects and then run the same pending proofs against the real files. No criteria are weakened and no extra test run is needed.
+
 ### Documentation
 
 - `govkit/records/plan.md` · planner · user guidance · fields for exact file boundaries, pairing exceptions and eligibility · task 10.
@@ -204,6 +206,7 @@ Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/g
 Actions: none
 - 8.1 `govkit/bin/lib/deliver.mjs`: Expose a reusable snapshot primitive if needed that captures content identity for both the index and the worktree, including paths already dirty at dispatch, without modifying the real index. Compare indexed and working trees independently to catch masked changes. Fail closed for an unusable or ambiguous snapshot; do not change the delivery check.
 - 8.2 `govkit/bin/lib/hand.mjs`: After normal approval, review and hold checks, require a single eligible task and create its kit-owned assignment from the committed task and actual pre-hand state. Tie it to the full commit, task identity, fixed terms, exact boundaries, proof and authority references. Save it for both known and uncertain starts; missing metadata is not a legacy downgrade. Derive the packet from the same terms, generating the `Command:` and `Expected:` fields in `Proof observed` for eligible results. Use existing profile resolution without weakening owner overrides. Use the staged dispatch case for baseline and pin evidence.
+- 8.3 `tests/govkit/hand-packets.test.mjs`: Correct only the second task fixture: keep its Write list, and put the existing other context file `capabilities/notes.md` on Read instead of the same `README.md` that it edits. Run the original focused cases without changing their assertions.
 Proof: `node --test --test-name-pattern="atomic task dispatch" tests/govkit/hand-packets.test.mjs` passes.
 Where: a worker
 Profile: executor: pinning and Git baseline require care across start states
@@ -214,6 +217,7 @@ Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/git-store.mjs`, `tests/govkit/hand-return.test.mjs`
 Actions: none
 - 9.1 `govkit/bin/lib/hand.mjs`: On return verify the pinned terms against the current committed task and check both staged and worktree changes as needed, including non-ignored new files, deletions and both sides of renames. Compare both returned proof fields exactly with the pinned ones before accepting a pass; missing, duplicate or substituted fields cannot count. Keep the ordinary evidence record for other tasks. Treat task edits, proof substitutions and uncheckable state as open findings; store the returned material and comparison, never file successful evidence, reset the edits or retry automatically. Keep filing idempotent and do not admit a retry with changed terms or unattributed edits. Use the direct checks staged in the return test hand.
+- 9.2 `tests/govkit/hand-return.test.mjs`: Correct only the verdict reader in the test helper to match the returned field’s actual `- Verdict: passed` syntax; keep all assertions about which returns count as evidence. Run the original focused cases.
 Proof: `node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs` passes.
 Where: a worker
 Profile: executor: retain diagnostic state and preserve authority on every intake path

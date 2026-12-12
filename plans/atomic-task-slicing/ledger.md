@@ -839,7 +839,7 @@ none
 - The pinned snapshot writes every path of the index and worktree, with its mode and content id, into the hand record: about 87 KB for this repository's 515 files, and it grows with the tree, while every command that reads hand-over records reads it. · why: a large project would pay that size on every status and check; a digest with the paths that differ at return would keep the check and cut the weight · seen: `snapshotOf` in `govkit/bin/lib/deliver.mjs`, stored as `assignment.snapshot` in `govkit/bin/lib/hand.mjs` · for: atomic-task-slicing
 
 ## Findings
-- [open] The dispatched task fixture cannot be written: its second task lists `README.md` on both Write and Read, which the plan check refuses, so none of the five "atomic task dispatch" tests reaches the dispatch code. Correct that Read line (the fixture's other context file, `capabilities/notes.md`, leaves every assertion intact) and the five pass. · evidence: tests/govkit/hand-packets.test.mjs, `ATASK2`; the proof run above, and the diagnostic run in a temporary copy · touches: tasks
+- [corrected] The dispatched task fixture cannot be written: its second task lists `README.md` on both Write and Read, which the plan check refuses, so none of the five "atomic task dispatch" tests reaches the dispatch code. Correct that Read line (the fixture's other context file, `capabilities/notes.md`, leaves every assertion intact) and the five pass. · evidence: tests/govkit/hand-packets.test.mjs, `ATASK2`; the proof run above, and the diagnostic run in a temporary copy · touches: tasks · why: Task 8 now fixes the duplicate file in the dispatch fixture with its existing context file and keeps every assertion unchanged.
 
 ---
 
@@ -880,4 +880,4 @@ none
 none
 
 ## Findings
-- [open] The "atomic task return" in-scope pass case cannot pass: its `passedFiled` helper tests `/^Verdict: *passed$/m`, but the proof field it is meant to read is `- Verdict: passed` (asserted as such in the same test), so the helper is always false. Make it `/^- Verdict: *passed$/m` and the case passes, with every other case as it is. · evidence: tests/govkit/hand-return.test.mjs, `passedFiled` and the in-scope pass test; the proof run above, and the diagnostic run in a temporary copy · touches: tasks
+- [corrected] The "atomic task return" in-scope pass case cannot pass: its `passedFiled` helper tests `/^Verdict: *passed$/m`, but the proof field it is meant to read is `- Verdict: passed` (asserted as such in the same test), so the helper is always false. Make it `/^- Verdict: *passed$/m` and the case passes, with every other case as it is. · evidence: tests/govkit/hand-return.test.mjs, `passedFiled` and the in-scope pass test; the proof run above, and the diagnostic run in a temporary copy · touches: tasks · why: Task 9 now corrects only the test helper for the existing verdict field syntax and keeps the evidence assertions.
