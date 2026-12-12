@@ -1,7 +1,7 @@
 # Always-on rules
 
 Applies: always
-Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes the project is rated and goes through the kit by one of four ways, and operational and read-only work is done on the owner's word; speak to the owner in plain everyday words and answer their questions first; a main session owns a request and one planner owns a change, and only work done in place stays with the main session; six kinds of action always need the owner's words naming them, whatever the ratings.
+Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes the project is rated and goes through the kit by one of four ways, and operational and read-only work is done on the owner's word; speak to the owner in plain everyday words and answer their questions first; one session owns intake and one owns the change; six kinds of action always need the owner's words naming them, whatever the ratings.
 
 Loaded in every session, inside an action or not.
 
@@ -123,18 +123,14 @@ Loaded in every session, inside an action or not.
 
 ## 6. One session owns a piece of work
 
-- A session in the project's main workspace is a main session. It owns a
-  request until the owner's yes to what is wanted: it takes the request, has
-  the research done, and asks. It names itself by its topic with `govkit
-  name <keyword>`, and again when its topic changes; while it scopes a
-  change, the kit names it for that change.
-- From that yes, one planner owns the change to its end, simple work
-  included. The kit starts it in the change's own workspace; the main
-  session tells the owner where it is and writes nothing more for that
-  change.
-- Two cases have no separate planner. Work done in place: the main session
-  makes the edit itself and owns the work to its end. A host that cannot
-  start a session: the main session carries on as the planner.
+- A main session or a planner whose change was accepted can take a new
+  request. That session owns intake until the owner directs work on a
+  change. Use `govkit name <keyword>` when taking up a new topic.
+- From then on, one planner owns the change to its end, simple work
+  included. The intake session tells the owner where the planner is and
+  writes nothing more for that change.
+- The intake session keeps the work if it is done in place or the host
+  cannot start a planner.
 - The session that owns a change may hand the planning on with the kit's
   command (`govkit hand <name> --unit planning`), and the new session then
   owns the change. The session that owns a change runs each action in turn

@@ -16,7 +16,7 @@ import {git, intentDir, researchDraft, fill as fillFile, seed, approveIntent, ch
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {draftsIn} from './flow.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
-import {fake, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -27,8 +27,8 @@ test('render: only keeps the templates listed; without it the worker card shows 
   assert.deepEqual(templates(renderCard(doc, 'worker', kitRoot, {whole: true, only: []})), [], 'a packet prints its template once, as the skeleton');
 });
 
-test('B packet research: the questions picked, only the report template, the skeleton; the worker started in the workspace', () => inRepo(repo => {
-  const dir = begin(repo), {l, calls} = fake();
+test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
+  const dir = begin(repo), {l, calls} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'QUESTION-ONE') .replace(/\n$/, '') + SEP + question(2, 'QUESTION-TWO'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research', questions: '2'});
   assert.match(r.id, /^research-\d{14}$/);
@@ -42,13 +42,16 @@ test('B packet research: the questions picked, only the report template, the ske
   assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);
   const run = calls().find(c => c[0] === 'run');
   assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'research 2 · p1']);
-  assert.ok(!run.includes('--workspace') && !run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
+  assert.ok(run.includes('--workspace'));
+  assert.equal(run[run.indexOf('--workspace') + 1], 'primary');
+  assert.equal(run[run.indexOf('--cwd') + 1], repo);
+  assert.ok(!run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
   assert.ok(run.includes('claude-bridge/claude-sonnet-5-5'));
   assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing\./);
-  assert.ok(!calls().some(c => c[0] === 'workspace'), 'before open, no workspace is made: the session runs in the planning session\'s own');
-  assert.match(r.output, /^workspace: the planning session's own$/m);
+  assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'), 'the verified primary workspace is reused');
+  assert.match(r.output, /^workspace: primary checkout \(primary\)$/m);
   const h = handJson(repo, r.id);
-  assert.equal(h.state, 'running'); assert.equal(h.ref, 'a1'); assert.equal(h.workspace, null); assert.deepEqual(h.numbers, [2]); assert.equal(h.action, 'planning');
+  assert.equal(h.state, 'running'); assert.equal(h.ref, 'a1'); assert.equal(h.workspace, 'primary'); assert.deepEqual(h.numbers, [2]); assert.equal(h.action, 'planning');
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
 }));
 
@@ -127,7 +130,7 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-quest
   refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   refused('no-such-model', () => hand(ctx(repo, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {name: 'p1', unit: 'research'}));
-  hand(ctx(repo, {launcher: fake({'provider models pi': {err: 'cannot say', code: 1}}).l}), {name: 'p1', unit: 'research'});   // null: accepted
+  hand(ctx(repo, {launcher: fakeResearch(repo, {'provider models pi': {err: 'cannot say', code: 1}}).l}), {name: 'p1', unit: 'research'});   // null: accepted
   rmSync(join(repo, '.govkit', 'hand'), {recursive: true});
   const wt = planned(repo, undefined, true);
   refused('wrong-checkout', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'plan-review'}));
@@ -169,9 +172,9 @@ test('model: --model runs one hand-over on that model, a change\'s choice reache
 test('B launch-failed leaves no hand folder; worker-out blocks a second hand, a stale one is marked failed', () => inRepo(repo => {
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  refused('launch-failed', () => hand(ctx(repo, {launcher: fake({run: {err: 'daemon down', code: 1}}).l}), {name: 'p1', unit: 'research'}), /daemon down/);
+  refused('launch-failed', () => hand(ctx(repo, {launcher: fakeResearch(repo, {run: {err: 'daemon down', code: 1}}).l}), {name: 'p1', unit: 'research'}), /daemon down/);
   assert.ok(noHand(repo));
-  const {l, set} = fake({inspect: {out: {Status: 'running'}}});
+  const {l, set} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}});
   const first = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), new RegExp(first.id));
   set({inspect: {out: {Status: 'idle'}}});
@@ -184,7 +187,7 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   const dir = begin(repo);
   for (const k of ['question', 'report', 'note']) researchDraft(repo, k);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const {l, set} = fake({inspect: {out: {Status: 'running'}}});
+  const {l, set} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}});
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), before = readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8');
   const w = handWait(ctx(repo, {launcher: l}), {id: r.id, timeout: 0});
   assert.equal(w.state, 'running'); assert.match(w.output, /still running after \d+ s \(session a1\); wait again: govkit hand wait /);
@@ -196,7 +199,7 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   assert.equal(handWait(ctx(repo, {launcher: l}), {id: r.id}).state, 'failed');
   // a wrong entry: the fake worker writes an evidence entry for a research hand
   const wrong = fillText(newEntry(kitRoot, 'plan-ledger', 'evidence', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's', base: 'b'}));
-  const {l: l2} = fake({run: {out: {id: 'a2'}, result: wrong}});
+  const {l: l2} = fakeResearch(repo, {run: {out: {id: 'a2', cwd: repo}, result: wrong}});
   const r2 = hand(ctx(repo, {launcher: l2}), {name: 'p1', unit: 'research'});
   const f2 = handWait(ctx(repo, {launcher: l2}), {id: r2.id});
   assert.equal(f2.state, 'failed'); assert.match(f2.output, /"kind" is "evidence", not "report"/);
@@ -204,7 +207,7 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
 }));
 
 test('wait: a result in a code fence, or with CRLF line ends and a BOM, is taken as the entries; prose before the entry still fails', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake({inspect: {out: {Status: 'idle'}}});
+  const dir = begin(repo), {l} = fakeResearch(repo, {inspect: {out: {Status: 'idle'}}});
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const text = () => fillText(skeleton(packetOf(repo, id)), {summary: 'RESULT-MARK'});
   let id;
@@ -220,7 +223,7 @@ test('wait: a result in a code fence, or with CRLF line ends and a BOM, is taken
 }));
 
 test('wait: returned and taken for research and tasks (appended to a touched draft); a second wait changes nothing', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake();
+  const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'REPORT-MARK', outcome: 'answered'});
@@ -236,9 +239,10 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
   start(ctx(wt), {action: 'execute', ...P});
   const ev = join(drafts(wt), 'plan-ledger.evidence.md');
   fill(ev, {summary: 'MINE', outcome: 'done', task: '1'});
-  const t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'});
+  const {l: taskHost} = fake();
+  const t = hand(ctx(wt, {launcher: taskHost}), {...P, unit: 'tasks', tasks: '1,2'});
   writeResult(wt, t.id, {outcome: 'done'});
-  assert.equal(handWait(ctx(wt, {launcher: l}), {id: t.id}).state, 'returned');
+  assert.equal(handWait(ctx(wt, {launcher: taskHost}), {id: t.id}).state, 'returned');
   const text = readFileSync(ev, 'utf8');
   assert.equal(text.split(SEP).length, 3); assert.ok(text.includes('summary: MINE') && text.includes('task: 2'));
   route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
@@ -402,7 +406,7 @@ test('fix 3: a draft claiming an independent review needs one taken at this HEAD
 test('fix 4: an uncertain start keeps the hand in state unknown, refuses launch-uncertain, blocks a new hand until waited', () => inRepo(repo => {
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const {l, set} = fake({run: {out: 'started, maybe'}});
+  const {l, set} = fakeResearch(repo, {run: {out: 'started, maybe'}});
   let id;
   assert.throws(() => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}),
     e => e instanceof Refusal && e.message.startsWith('launch-uncertain (stop)') && Boolean(id = /govkit-hand=(\S+?) before/.exec(e.message)?.[1]));
@@ -418,7 +422,7 @@ test('fix 4: an uncertain start keeps the hand in state unknown, refuses launch-
 test('fix 5: an unknown worker state counts as out; wait polls through it and changes nothing at the timeout; status shows it', () => inRepo(repo => {
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const {l, set} = fake({inspect: {out: {Status: 'running'}}});
+  const {l, set} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}});
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   set({inspect: {err: 'daemon down', code: 1}});
   refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), /unknown \(daemon down\)/);
@@ -430,7 +434,7 @@ test('fix 5: an unknown worker state counts as out; wait polls through it and ch
 }));
 
 test('fix 6: an ended worker whose result is waiting blocks a new hand; it is not marked failed', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake();
+  const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'WAITING'});
@@ -439,7 +443,7 @@ test('fix 6: an ended worker whose result is waiting blocks a new hand; it is no
 }));
 
 test('fix 7: a result taken twice (a wait cut short) is not appended twice', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake();
+  const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'ONCE'});
@@ -468,7 +472,7 @@ test('fix 9: starting the same review again keeps the independent record while t
 }));
 
 test('research handed at the intent stage is taken in the primary checkout; once the plan is opened meanwhile, in its worktree', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake();
+  const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {...P, unit: 'research'});
   assert.equal(handJson(repo, r.id).action, 'planning');
@@ -488,7 +492,7 @@ test('research handed at the intent stage is taken in the primary checkout; once
 }));
 
 test('hand starts the action itself when this session started it before; the wait prints findings and what was done; the report header answers the questions handed', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fake();
+  const dir = begin(repo), {l} = fakeResearch(repo);
   rmSync(join(dir, '.start.json'));   // the start record is gone; the session still remembers it
   assert.throws(() => hand(ctx(repo, {launcher: l}), {...P, unit: 'research'}), e => e instanceof Refusal && e.message.startsWith('no-questions'), 'past the start check: the action was started again');
   assert.ok(existsSync(join(dir, '.start.json')));
@@ -679,8 +683,11 @@ test('planner: a failed or uncertain start leaves the place, records the hand-ov
   inRepo(r2 => {
     const {l: l2} = fake({...DETACH, run: {out: {}}});
     const o2 = yesToPlan(r2, ctx(r2, {launcher: l2})), wt2 = join(r2, '.govkit', 'worktrees', 'p1');
-    assert.equal(handJson(wt2, handsIn(wt2)[0]).state, 'unknown');
-    assert.match(o2, /recorded as unknown/);
+    assert.ok(existsSync(wt2) && git(r2, 'branch', '--list', 'change/p1').trim(), 'the place stays');
+    const [id2] = handsIn(wt2);
+    assert.equal(handJson(wt2, id2).state, 'unknown');
+    assert.ok(o2.includes(id2), 'the recorded hand-over is identified');
+    assert.match(o2, /Do not retry or continue locally while the launch is unverified/);
   });
 }));
 
@@ -763,7 +770,7 @@ const heldFor = (lock, ms) => {
 
 test('side by side: a second research worker on other questions starts; a held question is refused naming its worker, and nothing starts', () => inRepo(repo => {
   const dir = begin(repo); threeQuestions(dir);
-  const {l, calls} = fake({inspect: {out: {Status: 'running'}}}), x = () => ctx(repo, {launcher: l});
+  const {l, calls} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}}), x = () => ctx(repo, {launcher: l});
   const one = hand(x(), {...P, unit: 'research', questions: '1,2'});
   const two = hand(x(), {...P, unit: 'research', questions: '3'});
   assert.notEqual(one.id, two.id);
@@ -779,7 +786,7 @@ test('side by side: a second research worker on other questions starts; a held q
 
 test('side by side: a question whose result is waiting, or whose start is uncertain, is still held; one whose worker ended with no result is not', () => inRepo(repo => {
   const dir = begin(repo); threeQuestions(dir);
-  const {l, set} = fake({inspect: {out: {Status: 'running'}}}), x = () => ctx(repo, {launcher: l});
+  const {l, set} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}}), x = () => ctx(repo, {launcher: l});
   const one = hand(x(), {...P, unit: 'research', questions: '1'});
   hand(x(), {...P, unit: 'research', questions: '2'});
   set({inspect: {out: {Status: 'idle'}}});
@@ -818,7 +825,7 @@ test('side by side: a task or a review is refused beside a research worker out f
 
 test('side by side: a second hand-over waits on the change lock held by another process, and then starts', () => inRepo(repo => {
   const dir = begin(repo); threeQuestions(dir);
-  const {l, calls} = fake({inspect: {out: {Status: 'running'}}}), lock = changeLockPath(repo, 'p1');
+  const {l, calls} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}}), lock = changeLockPath(repo, 'p1');
   const child = heldFor(lock, 600);
   try {
     const t0 = Date.now(), r = hand(ctx(repo, {launcher: l}), {...P, unit: 'research', questions: '1'});

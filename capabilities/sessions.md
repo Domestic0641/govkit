@@ -156,7 +156,7 @@ While a worker is out, the host shows the worker and at most one timed check for
 Every session the kit starts or runs in carries a name that begins with its role and then says what it works on.
 
 #### Scenario: A main session
-- WHEN a session on the default branch, outside any change, first runs the kit
+- WHEN a session outside any active change (on the default branch or after its change has ended) first runs the kit or starts Phase 1 planning
 - THEN it is named `main`, then a keyword for its topic; while it scopes a change the kit sets the keyword to that change, and otherwise the agent sets it and updates it when the topic changes
 
 #### Scenario: A session of a change
@@ -165,13 +165,13 @@ Every session the kit starts or runs in carries a name that begins with its role
 
 #### Scenario: A finished change
 - WHEN the owner has accepted a change
-- THEN its planner session is named `done`, then the change
+- THEN its planner session is named `done`, then the change, until it takes up a new topic or starts Phase 1 planning for another change
 
 #### Scenario: A host without session names
 - WHEN the host cannot name a session
 - THEN nothing is named and the work goes on
 
-(plan `one-place-and-owner`)
+(plan `completed-session-starts-planning`)
 
 ### Requirement: A change's sessions sit in the change's own workspace (R8)
 The planner of a change and every worker of that change are started in one workspace named for the change.
@@ -185,29 +185,29 @@ The planner of a change and every worker of that change are started in one works
 - THEN the worker's session is started in that workspace
 
 #### Scenario: Research before the change exists
-- WHEN a main session hands research on a request before the owner has directed work on a change
-- THEN the research worker's session sits beside the main session, and no workspace is made for it
+- WHEN a session running Phase 1 (a main session or a finished change's session) hands research on a request before the owner has directed work on a change
+- THEN the research worker's session runs in the project's primary checkout, and no workspace is made for the change yet
 
 #### Scenario: A host without workspaces
 - WHEN the host has no workspaces
 - THEN sessions are started as they are today, and the command says no workspace was made
 
-(plan `one-place-and-owner`)
+(plan `completed-session-starts-planning`)
 
 ### Requirement: One session owns a piece of work at a time (R9)
-The session that takes in a request owns it until the owner directs work on a change; from then on one session owns the change to its end.
+The session that takes in a request owns Phase 1 until the owner directs work on a change; from then on one session owns the change to its end.
 
 #### Scenario: The owner approves what is wanted and says to plan now
-- WHEN the owner approves what is wanted and says to go on
-- THEN the kit starts the change's planner at that yes, the planner works from the approved records, and the main session says where the planner is and writes nothing more for that change
+- WHEN the owner approves what is wanted and says to go on, from a main session or from a finished change's session
+- THEN the kit starts the change's planner in the new change's own workspace at that yes, the planner works from the approved records, and the Phase 1 session says where the planner is and writes nothing more for that change
 
 #### Scenario: The owner approves and stops
 - WHEN the owner approves what is wanted and says to stop there
 - THEN no planner is started and the items stay wanted
 
 #### Scenario: An item that is already wanted
-- WHEN the owner tells a main session to work on an item that is already wanted
-- THEN the planner for it is started at once, as at a yes to what is wanted
+- WHEN the owner tells a main session or a finished change's session to work on an item that is already wanted
+- THEN the planner for it is started at once in its own workspace, as at a yes to what is wanted
 
 #### Scenario: Simple work
 - WHEN the ratings put the work on the simple path
@@ -225,7 +225,7 @@ The session that takes in a request owns it until the owner directs work on a ch
 - WHEN the host cannot start a session
 - THEN the session that took in the request carries on as the planner, as today
 
-(plan `simple-work-approved-by-its-item`)
+(plan `completed-session-starts-planning`)
 
 ### Requirement: A start the host refuses is reported with the host's reason (R10)
 When the host refuses to start a session, the kit reports the host's own reason for it, not a warning or note the host printed first.

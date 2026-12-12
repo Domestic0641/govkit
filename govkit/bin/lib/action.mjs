@@ -1,6 +1,7 @@
 // The action command's logic: `next`, `start`, `route` and `open`. Everything specific to an action comes from its card, so a new
 // or changed card needs no code here. Each function takes {repo, cwd, env, kitRoot, ...} and returns {output, ...} or throws
 // Refusal. Every call names one plan; before `open` it is at the intent stage (target.mjs).
+import {randomUUID} from 'node:crypto';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, statSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
@@ -8,18 +9,18 @@ import {renderCard, templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
-import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
+import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {intakeText, standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
-import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
+import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
-import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner} from './hand.mjs';
-import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace} from './complete.mjs';
+import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands} from './hand.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
@@ -95,7 +96,7 @@ export function configOf(repo, tail) {
 }
 
 // ---- trailers
-const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged): (.*)$/;
+const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged|Continuation|Planner-Hand): (.*)$/;
 // The trailers of the newest commit reachable from `ref` whose message matches `grep` and that `wanted` accepts, or null.
 // With `oldest`, the oldest such commit.
 export function trailersWhere(repo, ref, grep, wanted, oldest = false) {
@@ -353,36 +354,137 @@ export function workspaceLine(ctx, {path, title}) {
   } catch (e) { return `workspace: not made (${firstLine(e)})`; }
 }
 
+// The session memory survives draft renewal and worktree retirement. The place marker
+// binds it to this incarnation; approval of an earlier incarnation cannot release it.
+const continuationFile = wt => join(wt, '.govkit', 'continuation');
+function placeToken(wt) {
+  if (!wt) return null;
+  try { return readFileSync(continuationFile(wt), 'utf8').trim(); }
+  catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+}
+export function ensurePlaceToken(wt) {
+  const existing = placeToken(wt);
+  if (existing) return existing;
+  const token = randomUUID();
+  try { writeFileSync(continuationFile(wt), `${token}\n`, {flag: 'wx'}); }
+  catch (e) { if (e.code === 'EEXIST') return placeToken(wt); throw e; }
+  return token;
+}
+export function bindContinuation(ctx, t, wt) {
+  const id = sessionOf(ctx.env ?? {});
+  if (!id || id === 'unknown') return; // Without an ID the actual worktree is the only ownership evidence.
+  const token = ensurePlaceToken(wt);
+  const base = commitOf(ctx.repo, defaultOrHead(ctx.repo));
+  remember(ctx, 'continuations', t.name, {token, base});
+}
+export function releaseContinuation(ctx, name) {
+  if (heldBy(ctx).continuations?.[name]) remember(ctx, 'continuations', name, null);
+}
+const plannerProof = hand => `${hand.id} ${hand.ref}`;
+const recordedPlanner = c => /^planning-\d{14}(?:-\d+)? (.+)$/.exec(c['planner-hand'] ?? '')?.[1];
+function withdrawalOf(repo, name, tip, matches) {
+  const terminal = c => c.action === 'planning' && c.route === 'withdrawn' && c.to === 'withdrawn' &&
+    c.target === `plan ${name}` && !!c.continuation && matches(c);
+  // A records commit alone is not terminal for a retained branch: the branch commit may have failed,
+  // or the place may have moved on since an older withdrawal.
+  if (tip && !trailersWhere(repo, tip, '^Govkit-Route: withdrawn$', c => c.commit === tip && terminal(c))) return null;
+  return trailersWhere(repo, RECORDS_BRANCH, '^Govkit-Route: withdrawn$', terminal);
+}
+function ownershipFor(ctx, repo, origin, target, tail) {
+  const active = new Map(), withdrawn = new Set();
+  const env = ctx.env ?? {}, session = sessionOf(env), host = ownSession(ctx.launcher, env);
+  const hands = host ? currentPlannerHands(repo, placeToken) : new Map();
+  for (const [name, claim] of Object.entries(heldBy({...ctx, repo}).continuations ?? {})) {
+    if (!claim || !NAME.test(name)) continue;
+    const {token, base} = claim, branch = `refs/heads/${CHANGE_PREFIX}${name}`;
+    const wt = worktreeOf(repo, CHANGE_PREFIX + name), matches = !!token && placeToken(wt) === token;
+    const tip = commitOf(repo, branch);
+    const defaults = [...new Set([defaultOrHead(repo), defaultPair(repo)?.local].filter(Boolean))];
+    const retired = base && defaults.some(ref => {
+      const acceptance = acceptedCompletionOf(repo, name, `${base}..${ref}`);
+      return acceptance && (!matches || !tip || git(repo, ['merge-base', '--is-ancestor', tip, acceptance.commit], {soft: true}) !== null);
+    });
+    if (retired) continue;
+    if (token && (!tip || (matches && !hands.has(name))) && withdrawalOf(repo, name, tip, c => c.continuation === token && c.session === session)) {
+      withdrawn.add(name);
+      continue;
+    }
+    active.set(name, {name, matches});
+  }
+  for (const [name, hand] of hands) {
+    if (hand.launcher !== ctx.launcher.kind || hand.ref !== host.id) continue;
+    const tip = commitOf(repo, `refs/heads/${CHANGE_PREFIX}${name}`);
+    if (tip && hand.token && withdrawalOf(repo, name, tip, c => c.continuation === hand.token && c['planner-hand'] === plannerProof(hand))) {
+      withdrawn.add(name);
+      continue;
+    }
+    active.set(name, {name, matches: !!tip});
+  }
+  if (!active.size) {
+    if (host && origin.kind === 'retired-child' && !hasBranch(repo, origin.name) &&
+        withdrawalOf(repo, origin.name, null, c => recordedPlanner(c) === host.id)) withdrawn.add(origin.name);
+    return {verifiedWithdrawal: withdrawn.has(origin.name)};
+  }
+  const [claim] = active.values();
+  if (active.size !== 1 || origin.kind === 'ambiguous' || (origin.kind === 'active' && origin.name !== claim.name))
+    throw refuse('ambiguous-origin', 'stop', 'the caller origin and its current ownership do not establish one change', tail);
+  if (target === claim.name && claim.matches) return {decision: {allowed: true, mode: 'own-change', change: claim.name, origin}};
+  throw refuse('active-change', 'stop', `this session owns active change ${claim.name} and cannot take unrelated intake`, tail);
+}
+
+// Validates caller origin for intake / mutating named work, carrying the validated decision without granting authority from target alone.
+export function checkIntakeCaller(ctx, target = null, {top = null, tail = NOTHING_WRITTEN} = {}) {
+  if (ctx?.intake) {
+    if (!ctx.intake.allowed) throw refuse(ctx.intake.code ?? 'caller-refused', 'stop', `${ctx.intake.reason}.`, tail);
+    return ctx.intake;
+  }
+  const repoTop = top ?? ctx?.repo;
+  if (!repoTop || !ctx?.cwd) return null;
+  const origin = inspectCallerOrigin(ctx.cwd, repoTop);
+  const {decision: owned, verifiedWithdrawal} = ownershipFor(ctx, repoTop, origin, target, tail);
+  if (owned) return owned;
+  const branchExists = origin.kind === 'retired-child' ? hasBranch(repoTop, origin.name) : false;
+  const receiptExists = origin.kind === 'retired-child' ? hasAcceptedCompletion(repoTop, origin.name) : false;
+  const decision = decideIntakeCaller({origin, target, hasBranch: branchExists, hasReceipt: receiptExists, verifiedWithdrawal});
+  if (!decision.allowed) throw refuse(decision.code, 'stop', `${decision.reason}.`, tail);
+  return decision;
+}
+
 // The name of the session a planning route is called from: `planning · <change>` in the change's folder, `main · <change>` anywhere else
-// (the main checkout, or a session outside the change's folder).
+// (the main checkout, a retired change folder, or a session outside the change's folder).
 export function plannerTitle(ctx, t) {
+  if (ctx.intake?.mode === 'retired') return `main · ${t.name}`;
   const wt = ctx.repo ? worktreeOf(ctx.repo, CHANGE_PREFIX + t.name) : null;
   const inFolder = !!wt && !!ctx.cwd && (ctx.cwd === wt || ctx.cwd.startsWith(wt + '/'));
   return `${inFolder ? 'planning' : 'main'} · ${t.name}`;
 }
 
 // Names the calling session `name` when it runs under Paseo: one line says what happened, or null when it is no session or is already so named.
-export function nameLine(ctx, name) {
+export function nameLine(ctx, name, {retiredChange = null} = {}) {
   const id = ownSession(ctx.launcher, ctx.env)?.id;
   if (!id) return null;
   try {
-    const r = renameSession(ctx.launcher, id, name);
+    const r = renameSession(ctx.launcher, id, name, {retiredChange});
     if (r.ok && r.kept) return 'session: not renamed (it keeps its own name)';
     return r.ok ? (r.same ? null : `session: renamed to ${name}`) : `session: not renamed (${r.why ?? 'failed'})`;
   } catch (e) { return `session: not renamed (${firstLine(e)})`; }
 }
 
 // The calling session, named for a planning route (plannerTitle).
-export function renameLine(ctx, t) { return nameLine(ctx, plannerTitle(ctx, t)); }
+const retiredForTopic = (intake, topic) => intake?.allowed && intake.mode === 'retired' && intake.retiredChange !== topic ? intake.retiredChange : null;
+export function renameLine(ctx, t, {phaseOne = false} = {}) {
+  return nameLine(ctx, plannerTitle(ctx, t), {retiredChange: phaseOne ? retiredForTopic(ctx.intake, t.name) : null});
+}
 
 // `govkit name <keyword>`: names the calling session `main · <keyword>`. A host that cannot name sessions says so and names nothing.
 export function nameCommand(ctx, {keyword}) {
   const words = String(keyword ?? '').trim();
   if (!words) throw refuse('no-name', 'retry-safe', 'name takes a keyword: govkit name <keyword>.', NOTHING_WRITTEN);
+  const intake = checkIntakeCaller(ctx, null);
   const title = `main · ${words}`, ops = operationsOf(ctx.launcher);
   if (ops.name !== true || ops.ownSession !== true) return {output: `session: not named: this host cannot name sessions, so ${title} was not set.\n`};
   if (!ownSession(ctx.launcher, ctx.env)) return {output: `session: not named: this command is not run inside a session, so ${title} was not set.\n`};
-  return {output: `${nameLine(ctx, title) ?? `session: already named ${title}`}\n`};
+  return {output: `${nameLine(ctx, title, {retiredChange: retiredForTopic(intake, words)}) ?? `session: already named ${title}`}\n`};
 }
 
 export function cheaperPlannerPrompt(called, call, name) {
@@ -473,6 +575,7 @@ export const start = (...a) => inCommand(() => startRun(...a));
 function startRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action} = opts, doc = load(kitRoot);
   const t = targetOf(opts.name), stage = stageOf(repo, t);
+  checkIntakeCaller(ctx, t.name);
   checkAction(doc, action, t, stage, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
   const config = configOf(repo, NOTHING_WRITTEN);
@@ -644,7 +747,7 @@ function startRun(ctx, opts) {
     const shown = (before?.sections || given.length) && !opts.full && !opts.fresh ? changedInputs(parts, known, sha1, {action, name: t.name}) : inputs;
     full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + drafted + hint;
   }
-  const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t) : null;
+  const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t, {phaseOne: action === 'planning' && stage === 'intent'}) : null;
   if (named) full = `${named}\n\n${full}`;   // first, so the last lines stay the next command
   // A long output names the next command in its first lines too: the drafts' submit, then the route its last lines give.
   const route1 = /govkit route [^\n]*?(?= *\n|$)/m.exec(hint)?.[0], nextLine = full.split('\n').length > LONG_START ? `Next command: govkit record submit ${t.name} (after you answer the drafts)${route1 ? `; then ${route1}` : ''}\n` : '';
@@ -1315,7 +1418,12 @@ function routeRun(ctx, opts) {
   const simpleWritten = onWritten && followsOf(planNow())?.path === 'simple';
   const reviewedItems = (action === 'plan-review' && name === 'passed') || corrects ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n`
     : simpleWritten ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(planNow()).items))}\n` : '';
-  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
+  const withdrawalFolder = withdrawing ? worktreeOf(repo, CHANGE_PREFIX + t.name) : null;
+  const host = withdrawalFolder && ownSession(ctx.launcher, env);
+  const hand = host && currentPlannerHands(repo, placeToken).get(t.name);
+  const withdrawnHand = hand && hand.launcher === ctx.launcher.kind && hand.ref === host.id ? plannerProof(hand) : null;
+  const withdrawnPlace = withdrawnHand && !opts.check ? ensurePlaceToken(withdrawalFolder) : placeToken(withdrawalFolder);
+  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + (withdrawnPlace ? `Govkit-Continuation: ${withdrawnPlace}\n` : '') + (withdrawnHand ? `Govkit-Planner-Hand: ${withdrawnHand}\n` : '') + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
   const artifacts = deferredItems ? [] : [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: commitText(p.text, {route: name, owner, base, session}), draft: p})),
     ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session}), draft: x}))];
@@ -1457,6 +1565,7 @@ function routeRun(ctx, opts) {
       inPlaceMade = true;
       spaces.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the route done in place records the edit, under the owner's yes to what is wanted)`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []), phaseCard(doc, kitRoot, {phase: 2, way: 'in-place'}), inPlaceLocation(place.wt));
     } catch (e) { spaces.push(`place: not made (${firstLine(e.message ?? e)}); the drafts stay in ${dir}`); }
+    if (place) bindContinuation(ctx, t, place.wt);
   }
   if (heldInPlace) spaces.push(`The owner's yes is recorded and ${t.label} stays marked as done in place. This route holds the work: it opened nothing.`,
     `Unless the owner said to hold it, open the change for the edit now, with no new ask and no plan (when they said to hold it, do this once they say to go on): ${inPlaceOpen(t, selected)}`,
@@ -1470,6 +1579,7 @@ function routeRun(ctx, opts) {
     } catch (e) { spaces.push(`place: not made (${firstLine(e.message ?? e)}); the drafts stay in ${dir}, and govkit open makes it at the plan's yes`); }
     if (place) {
       planner = startPlanner(ctx, {t, wt: place.wt, items: ids, firstLook: look, owner, simple: simpleYes});
+      if (!planner.ok) bindContinuation(ctx, t, place.wt);
       if (planner.ok) spaces.push(...planner.lines, `This session writes nothing more for ${t.name}: its planner owns it from here, and the owner talks to it in the workspace ${t.name}.`);
       else if (planner.state === 'cannot') spaces.push(`planner: not started (${planner.why}); this session carries on as the planner`, `Go on in the change's folder: cd ${place.wt}`);
       else spaces.push(...plannerNotStarted(t, place.wt, ids, planner));
@@ -1868,6 +1978,7 @@ function openRun(ctx, opts, {itemYes = null, reviewFirst = false} = {}) {
     if (e instanceof Refusal) throw e;
     throw refuse('open-failed', 'stop', `${firstLine(e)}; ${made ? 'the branch and the worktree were removed' : 'the place is as it was'}.`);
   }
+  if (made && !canStartPlanner(ctx.launcher)) bindContinuation(ctx, t, where.wt);
   const planPath = join(where.wt, planFile(t.name)), paths = Object.values(readStart(where.newDir).drafts).map(d => d.path), ws = made ? made.ws : null, named = renameLine(ctx, t);
   return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${where.wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
     ...(made && ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named ' + plannerTitle(ctx, t)}.`] : []),
@@ -1896,6 +2007,7 @@ function openInPlace(ctx, t, wanted, words) {
   const kept = collapse(started.itemYes?.words), yes = kept ? started.itemYes : words ? {words, shown: ''} : null;
   if (!yes) throw refuse('needs-owner', 'owner-action', `${t.label} is marked as done in place and no owner's yes to the edit is recorded with it; pass their words: ${inPlaceOpen(t, wanted)} --approved "<their words>".`, NOTHING_WRITTEN);
   const place = makePlace(ctx, t, {dir, started, items: wanted, record: {itemYes: yes}});
+  bindContinuation(ctx, t, place.wt);
   return {output: [`opened for the edit: ${CHANGE_PREFIX}${t.name} (nothing committed on it until the route done in place records the edit, under the owner's yes to what is wanted: "${collapse(yes.words)}")`,
     `items: ${wanted.join(', ')}`, `worktree: ${place.wt}`, ...(place.ws ? [place.ws] : []), `${t.label} stays marked as done in place: no plan is written, and the owner is not asked again.`,
     phaseCard(load(ctx.kitRoot), ctx.kitRoot, {phase: 2, way: 'in-place'}), inPlaceLocation(place.wt), `Close: govkit route planning ${t.name} "${DONE_IN_PLACE}"`, inPlaceNext(t)].join('\n') + '\n', worktree: place.wt, branch: CHANGE_PREFIX + t.name, drafts: []};

@@ -17,7 +17,7 @@ import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
 import {endHands} from './hand.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
-import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval} from './action.mjs';
+import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval, checkIntakeCaller} from './action.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 import {passOfEntries, inPlaceFiles, changeKinds, timesHistory} from './deliver.mjs';
@@ -299,7 +299,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   const policy = policyOf(repo, defRef);
   upToDate(repo, def, policy);
   // The items as they are on the records branch, unless the merge is already on the default branch (then a later call finishes).
-  const merged = !!trailersWhere(repo, defRef, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
+  const merged = hasAcceptedCompletion(repo, t, defRef);
   const got = planItems(repo, plan.items, defRef);
   if (!merged) {
     const reviewed = reviewedPlan(repo, t), moved = reviewed ? itemsMoved(repo, reviewed, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
@@ -380,8 +380,17 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
 }
 
 // ---- the route accepted, when the merge is already on the default branch
+// Read-only receipt predicate: the accepted completion commit on the default branch for a plan (by name or target), or null.
+export function acceptedCompletionOf(repo, nameOrTarget, ref = null) {
+  const name = typeof nameOrTarget === 'string' ? nameOrTarget : nameOrTarget?.name;
+  if (!name || !NAME.test(name)) return null;
+  const label = `plan ${name}`;
+  const at = ref ?? (() => { const local = `refs/heads/${defaultName(repo)}`; return sha(repo, local) ? local : defaultOrHead(repo); })();
+  return trailersWhere(repo, at, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === label);
+}
+export const hasAcceptedCompletion = (repo, nameOrTarget, ref = null) => !!acceptedCompletionOf(repo, nameOrTarget, ref);
 export function finishedCompletion(ctx, t) {
-  const local = `refs/heads/${defaultName(ctx.repo)}`, c = trailersWhere(ctx.repo, sha(ctx.repo, local) ? local : defaultOrHead(ctx.repo), '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
+  const c = acceptedCompletionOf(ctx.repo, t);
   return c ? finish(ctx, t, {merge: c.commit, already: true}) : null;
 }
 
@@ -448,7 +457,14 @@ function isPlannerOf(repo, t, id) {
 }
 
 // The last lines of a route that ends a change: what stays, and where later commands run.
-export const endLines = (t, primary, emptied) => [...(emptied ? [`kept: the folder ${emptied}, empty, and the workspace ${t.name}: the planner stays there for the owner to read, talk to and close; close nothing yourself`] : []), `Run later commands from the main folder: ${primary}.`];
+export function endLines(t, primary, emptied, intake = null) {
+  const lines = emptied ? [`kept: the folder ${emptied}, empty, and the workspace ${t.name}: the planner stays there for the owner to read, talk to and close; close nothing yourself`] : [];
+  if (emptied && intake?.allowed && intake.mode === 'retired' && intake.retiredChange === t.name) {
+    lines.push(`To take another request from this folder, use \`${join(primary, 'bin/govkit')}\` with \`start planning <new-name> --request "<what the owner asks>"\`.`,
+      `For general use, run govkit from the main folder: ${primary}.`);
+  } else lines.push(`Run later commands from the main folder: ${primary}.`);
+  return lines;
+}
 
 export const reportHeading = () => ['## Report', '', 'Show the owner this report.'];
 
@@ -511,7 +527,12 @@ function finish(ctx, t, info) {
   L.push('');
   L.push(costed);
   L.push(`next: integrated for ${t.label}`);
-  L.push('', ...endLines(t, primary, emptied));
+  // Recheck the actual caller after cleanup: the accepted route's checkout and intake mode may no longer apply.
+  let intake = null;
+  if (own && emptied && ctx.cwd === emptied) {
+    try { intake = checkIntakeCaller({...ctx, repo: primary, intake: null}); } catch { /* only give the general location */ }
+  }
+  L.push('', ...endLines(t, primary, emptied, intake));
   return {output: L.join('\n') + '\n', to: 'integrated', merge: info.merge};
 }
 

@@ -5,7 +5,7 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync}
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
+import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
 import {openAndPlan} from './flow.mjs';
 import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt} from '../../govkit/bin/lib/launch.mjs';
@@ -37,6 +37,68 @@ function fakePaseo(answers) {
   const envs = () => existsSync(join(dir, 'envs.jsonl')) ? readFileSync(join(dir, 'envs.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
   return {l: {kind: 'paseo', cli}, dir, calls, envs};
 }
+
+test('Phase 1 research placement binds both start paths to the primary workspace', t => {
+  const primary = '/r', cwd = '/r/.govkit/worktrees/retired';
+  const fake = fakePaseo({
+    'workspace ls': {out: [{name: 'retired', cwd, id: 'old'}, {name: 'govkit · primary', cwd: primary, id: 'primary'}]},
+    run: {out: {agentId: 'plain', cwd: primary}}, 'agent detach': {out: {}},
+    'inspect notified': {out: {WorkspaceId: 'primary'}},
+  });
+  t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+  const env = {PASEO_HOME: fake.dir};
+  writeFileSync(join(fake.dir, 'config.json'), JSON.stringify({daemon: {listen: 'localhost:4321'}}));
+  const serviceCalls = [];
+  let response = {result: {structuredContent: {agentId: 'notified'}}};
+  fake.l.callService = (_node, args) => {
+    serviceCalls.push({url: args[2], body: JSON.parse(args[3])});
+    return {stdout: JSON.stringify({status: 200, text: JSON.stringify(response)})};
+  };
+  const opts = {cwd: primary, primaryResearch: true, title: 'research 1 · next', provider: 'pi', model: 'a/m', thinking: 'low', prompt: 'p', env, notify: 'retired'};
+  assert.equal(startWorker(fake.l, opts).notice, true);
+  assert.match(serviceCalls[0].url, /callerAgentId=retired$/);
+  assert.equal(serviceCalls[0].body.params.arguments.workspaceId, 'primary');
+  assert.ok(!fake.calls().some(c => c[0] === 'run'));
+  response = {error: {message: 'refused'}};
+  assert.equal(startWorker(fake.l, opts).notice, false);
+  const run = fake.calls().find(c => c[0] === 'run');
+  assert.deepEqual(run.slice(run.indexOf('--workspace'), run.indexOf('--workspace') + 4), ['--workspace', 'primary', '--cwd', primary]);
+});
+
+test('Phase 1 research placement refuses inheritance, archives wrong placement and does not retry unverifiable starts', t => {
+  const opts = {cwd: '/r', primaryResearch: true, title: 'research 1 · next', provider: 'pi', model: 'a/m', thinking: 'low', prompt: 'p', env: {}};
+  const runCase = (answers, check) => {
+    const fake = fakePaseo(answers);
+    t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+    assert.throws(() => startWorker(fake.l, opts), check);
+    return fake.calls();
+  };
+  const other = {'workspace ls': {out: [{name: 'govkit · primary', cwd: '/elsewhere', id: 'other'}]}};
+  assert.ok(!runCase(other, /no verified primary workspace/).some(c => c[0] === 'run'));
+  const primary = {'workspace ls': {out: [{name: 'govkit · primary', cwd: '/r', id: 'primary'}]}};
+  const wrong = runCase({...primary, run: {out: {agentId: 'wrong', cwd: '/retired'}}, archive: {out: {}}}, /stopped and archived/);
+  assert.ok(wrong.some(c => c[0] === 'archive' && c[1] === 'wrong'));
+  const unknown = runCase({...primary, run: {out: {agentId: 'unknown'}}, inspect: {out: {}}}, e => e.uncertain === true);
+  assert.equal(unknown.filter(c => c[0] === 'run').length, 1);
+  assert.ok(!unknown.some(c => c[0] === 'archive'));
+});
+
+test('Phase 1 research placement leaves role titles alone except for the validated retired caller’s new topic', t => {
+  const intake = {allowed: true, mode: 'retired', retiredChange: 'old'};
+  const run = (title, f) => {
+    const fake = fakePaseo({inspect: {out: {Name: title}}, 'agent update': {out: {}}});
+    t.after(() => rmSync(fake.dir, {recursive: true, force: true}));
+    f({launcher: fake.l, env: {PASEO_AGENT_ID: 'caller'}, intake});
+    return fake.calls().filter(c => c[0] === 'agent').map(c => c.at(-1));
+  };
+  assert.deepEqual(run('done · old', ctx => renameLine(ctx, {name: 'next'}, {phaseOne: true})), ['main · next']);
+  assert.deepEqual(run('done · old', ctx => nameCommand(ctx, {keyword: 'topic'})), ['main · topic']);
+  assert.deepEqual(run('done · old', ctx => renameLine(ctx, {name: 'old'}, {phaseOne: true})), []);
+  assert.deepEqual(run('done · old', ctx => renameLine(ctx, {name: 'next'})), []);
+  for (const title of ['done · another', 'planning · old', 'research 2 · old', 'execution · tasks 2 · old']) {
+    assert.deepEqual(run(title, ctx => renameLine(ctx, {name: 'next'}, {phaseOne: true})), []);
+  }
+});
 
 test('resolveRole maps workflows to roles and their kit defaults, saying the defaults came from the kit', () => {
   assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', providerLevel: 'kit', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});

@@ -77,11 +77,14 @@ const used = (model, i, o, c) => ({out: {Status: 'idle', Model: model, LastUsage
 const BASE = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
   'provider models pi': {out: ['claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5']}, run: {out: {id: 'a1'}},
   'inspect me': used('claude-bridge/claude-opus-5-5', 100, 10, 1000), 'inspect a1': used('claude-bridge/claude-sonnet-5-5', 50, 5, 500)};
-function fake() {
+function fake(primary) {
   const dir = tmp('kit-fake-paseo-'), cli = join(dir, 'paseo');
   writeFileSync(cli, FAKE); chmodSync(cli, 0o755);
   const set = o => writeFileSync(join(dir, 'answers.json'), JSON.stringify({...BASE, ...o}));
-  set({});
+  set(primary ? {
+    'workspace ls': {out: [{workspaceId: 'primary', name: 'govkit · primary', cwd: primary}]},
+    run: {out: {...BASE.run.out, cwd: primary}},
+  } : {});
   return {l: {kind: 'paseo', cli}, set};
 }
 function newRepo() {
@@ -134,7 +137,7 @@ test('start then route writes Govkit-Usage with the difference; without a launch
 });
 
 test('a taken hand adds Govkit-Worker-Usage to the route', () => {
-  const repo = newRepo(), {l} = fake(), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  const repo = newRepo(), {l} = fake(repo), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
   seed(repo);
   const c = ctx(repo, {launcher: l, env}), dir = draftIntent(c, repo);
   const q = fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}));
@@ -153,7 +156,7 @@ test('a taken hand adds Govkit-Worker-Usage to the route', () => {
 });
 
 test('a failed hand keeps its usage, and the route writes Govkit-Worker-Usage', () => {
-  const repo = newRepo(), {l} = fake(), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  const repo = newRepo(), {l} = fake(repo), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
   seed(repo);
   const c = ctx(repo, {launcher: l, env}), dir = draftIntent(c, repo);
   writeFileSync(join(dir, 'research.question.md'), fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'})));

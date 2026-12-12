@@ -4,11 +4,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} from 'node:fs';
-import {join} from 'node:path';
+import {dirname, join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, next, start, open, draftPlan, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
+import {checkout, targetOf} from '../../govkit/bin/lib/target.mjs';
+import {NOTHING_WRITTEN} from '../../govkit/bin/lib/refusal.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -146,7 +148,13 @@ test('start refuses what is not allowed, each before any write', () => inRepo(re
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'an old plan');
   refused('plan-exists', () => plan(repo), 'stop');
   git(repo, 'checkout', '-q', '-b', 'change/other');
-  assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): plan p2 has no change open, so its calls run in the primary checkout, and this checkout is on change\/other\./.test(e.message));
+  assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^active-change \(stop\): this session is in active change other and cannot take unrelated intake\./.test(e.message));
+  assert.ok(!existsSync(join(repo, '.govkit')));
+  assert.throws(() => checkout(repo, targetOf('p2'), NOTHING_WRITTEN), e => e instanceof Refusal && /^wrong-checkout \(stop\): plan p2 has no change open, so its calls run in the primary checkout, and this checkout is on change\/other\. Nothing was written\.$/.test(e.message));
+  assert.ok(!existsSync(join(repo, '.govkit')));
+  git(repo, 'checkout', '-q', '-b', 'ordinary');
+  git(repo, 'branch', 'change/p2');
+  assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): the change change\/p2 is open, so a call for plan p2 runs in its worktree \([^\n]+\), but this checkout is on ordinary\. Nothing was written\.$/.test(e.message));
   assert.ok(!existsSync(join(repo, '.govkit')));
 }));
 
@@ -270,7 +278,8 @@ test('an item delivered, dropped or in progress is not drafted over; a record th
   writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
   itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
-  start(ctx(repo), {action: 'planning', name: 'p9'}); firstLook(ctx(repo), 'p9'); openChange(ctx(repo), {name: 'p9', items: 'delta'});
+  const holder = ctx(repo, {GOVKIT_SESSION: 'holder-p9'});
+  start(holder, {action: 'planning', name: 'p9'}); firstLook(holder, 'p9'); openChange(holder, {name: 'p9', items: 'delta'});
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item alpha cannot be changed here: it was delivered\./.test(e.message));
   rmSync(join(dir, 'item.alpha.md'));
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item gamma cannot be changed here: it is dropped\./.test(e.message));
@@ -493,7 +502,8 @@ test('draft: a delivered, dropped or elsewhere-in-progress item is refused item-
   writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
   itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
-  start(ctx(repo), {action: 'planning', name: 'p9'}); firstLook(ctx(repo), 'p9'); openChange(ctx(repo), {name: 'p9', items: 'delta'});
+  const holder = ctx(repo, {GOVKIT_SESSION: 'holder-p9'});
+  start(holder, {action: 'planning', name: 'p9'}); firstLook(holder, 'p9'); openChange(holder, {name: 'p9', items: 'delta'});
   plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo), before = read(join(dir, '.start.json'));
   for (const [id, re] of [['alpha', /^item-not-open \(stop\): the item alpha was delivered; .*Nothing was written\.$/],
@@ -971,3 +981,116 @@ test('changing the path renders the new Phase 2 card without erasing the plan dr
   assert.match(out, /# Action: planning/); assert.match(out, /`develop-meaning`/);
   assert.ok(read(file).includes('plain grep')); assert.ok(before.includes('plain grep'));
 }));
+
+// Real Git is necessary here: the CLI must distinguish retired and primary cwd and read committed terminal receipts.
+test('intake continuation keeps local ownership until the matching receipt and preserves fresh handoffs', () => {
+  let root, fakeDir;
+  try {
+    inRepo(repo => {
+      root = repo;
+      seed(repo);
+      config(repo, 'in_place:\n  - README.md\n');
+      const host = fake({'agent detach': {out: {}}});
+      fakeDir = dirname(host.l.cli);
+      const retired = join(repo, worktreeDir('previous'));
+      mkdirSync(retired, {recursive: true});
+      const accepted = name => git(repo, 'commit', '-q', '--allow-empty', '-m', `Fixture receipt\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan ${name}`);
+      accepted('previous');
+      accepted('local'); // Same name, but predates this place.
+      const caller = 'continuing-session';
+      const cli = (cwd, live, ...args) => spawnSync(process.execPath, [KIT, ...args], {
+        cwd, encoding: 'utf8', timeout: 10_000, env: {...NOLAUNCH, GOVKIT_SESSION: caller, PASEO_AGENT_ID: caller,
+          ...(live ? {GOVKIT_LAUNCHER: 'paseo', GOVKIT_PASEO_CLI: host.l.cli, PASEO_HOME: fakeDir} : {})},
+      });
+      const ok = (cwd, live, ...args) => {
+        const r = cli(cwd, live, ...args);
+        assert.equal(r.status, 0, r.stderr || String(r.error ?? args));
+        return r.stdout;
+      };
+      const no = (cwd, live, code, ...args) => {
+        const r = cli(cwd, live, ...args);
+        assert.equal(r.status, 1, r.stderr || String(r.error ?? args));
+        assert.match(r.stderr, new RegExp(`^${code} `));
+      };
+      const draftIntent = (name, item, {live = false, simple = false, inPlace = false} = {}) => {
+        ok(retired, live, 'start', 'planning', name, '--request', item);
+        const c = ctx(repo, {GOVKIT_SESSION: caller});
+        firstLook(c, name, ['risk', simple ? 'low' : 'middle', 'openness', 'low', 'reach', 'low']);
+        draft(c, {name, kind: 'item', id: item});
+        writeItem(join(intentDir(repo, name), `item.${item}.md`), itemBody({noChange: true}));
+        if (inPlace) level(c, {name, words: ['in-place', 'the read-me shows the edit']});
+        fill(join(intentDir(repo, name), 'governance-ledger.approval.md'));
+      };
+      const approve = (name, live, stop = false) => {
+        const args = ['route', 'planning', name, stop ? 'intent approved' : 'intent approved and planning'];
+        ok(retired, live, ...args, '--check');
+        return ok(retired, live, ...args, '--owner', 'yes');
+      };
+      const runs = () => host.calls().filter(a => a[0] === 'run').length;
+      const assertOwned = (name, live) => {
+        for (const origin of [repo, retired]) {
+          ok(origin, live, 'start', 'planning', name);
+          no(origin, live, 'active-change', 'start', 'planning', 'unrelated', '--request', 'not now');
+        }
+        assert.equal(existsSync(intentDir(repo, 'unrelated')), false);
+      };
+      try {
+        draftIntent('local', 'alpha');
+        assert.match(approve('local', false), /this session carries on as the planner/);
+        accepted('other-change');
+        assertOwned('local', false);
+        ok(retired, false, 'route', 'planning', 'local', 'withdrawn', '--owner', 'stop this change');
+
+        draftIntent('in-place', 'beta', {live: true, simple: true, inPlace: true});
+        assert.match(approve('in-place', true), /next: the route done in place/);
+        assertOwned('in-place', true);
+        assert.equal(runs(), 0);
+        writeFileSync(join(repo, worktreeDir('in-place'), 'README.md'), 'edit in the worktree\n');
+        ok(retired, true, 'route', 'planning', 'in-place', 'done in place');
+        ok(repo, false, 'start', 'planning', 'primary-again', '--request', 'new topic');
+
+        draftIntent('wanted', 'gamma', {live: true});
+        approve('wanted', true, true);
+        assert.equal(existsSync(join(repo, worktreeDir('wanted'))), false);
+        assert.equal(runs(), 0);
+        ok(retired, true, 'start', 'planning', 'wanted');
+        firstLook(ctx(repo), 'wanted', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
+        assert.match(ok(retired, true, 'hand', 'wanted', '--unit', 'planning', '--items', 'gamma'), /its planner owns it/);
+        no(retired, true, 'planner-holds', 'start', 'planning', 'wanted');
+        assert.equal(runs(), 1);
+
+        draftIntent('simple-next', 'delta', {live: true, simple: true});
+        assert.match(approve('simple-next', true), /its planner owns it/);
+        no(repo, true, 'planner-holds', 'start', 'planning', 'simple-next');
+        assert.equal(runs(), 2);
+
+        draftIntent('transfer', 'epsilon');
+        approve('transfer', false);
+        assert.match(ok(retired, true, 'hand', 'transfer', '--unit', 'planning', '--brief', join(repo, 'README.md')), /the new session owns this change/);
+        no(repo, true, 'planner-holds', 'start', 'planning', 'transfer');
+        assert.equal(runs(), 3);
+
+        draftIntent('uncertain', 'zeta', {live: true});
+        host.set({run: {out: {}}});
+        const out = approve('uncertain', true);
+        assert.match(out, /the start may have happened/);
+        assert.doesNotMatch(out, /start it again|carry on as its planner/);
+        const id = /govkit-hand=(planning-[\d-]+)/.exec(out)?.[1];
+        assert.ok(id, out);
+        assert.match(ok(retired, true, 'hand', 'wait', id), /launch still uncertain/);
+        no(retired, true, 'planner-uncertain', 'hand', 'uncertain', '--unit', 'planning', '--items', 'zeta');
+        no(repo, true, 'planner-uncertain', 'hand', 'uncertain', '--unit', 'planning', '--brief', join(repo, 'README.md'));
+        assert.equal(runs(), 4, 'an uncertain launch is never started twice');
+      } finally {
+        try {
+          const paths = () => git(repo, 'worktree', 'list', '--porcelain').split('\n').filter(l => l.startsWith('worktree ')).map(l => l.slice(9));
+          for (const wt of paths().slice(1)) git(repo, 'worktree', 'remove', '--force', wt);
+          assert.deepEqual(paths(), [repo]);
+        } finally { rmSync(fakeDir, {recursive: true, force: true}); }
+      }
+    });
+  } finally {
+    assert.ok(!root || !existsSync(root));
+    assert.ok(!fakeDir || !existsSync(fakeDir));
+  }
+});

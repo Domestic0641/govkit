@@ -13,11 +13,10 @@ planner
 **Procedure:**
 1. observe `read-context` · Read what the command printed.
    - Phase: 1
-2. judge `understand` · Runs only when the request is unclear: ask only
-   what is unclear, and go on when the owner has answered. A main session
-   told to work on a wanted item rates it at `rate-starting` and starts its
-   planner (`govkit hand <name> --unit planning --items <id>[,<id>]`); on a
-   host that cannot start one, it continues into Phase 2 after rating.
+2. judge `understand` · Ask only what is unclear; wait for the answer.
+   If intake starts from a wanted item, rate it at `rate-starting` and
+   start its planner (`govkit hand <name> --unit planning --items
+   <id>[,<id>]`); if the host cannot start one, continue into Phase 2.
    - Phase: 1
 3. judge `plan-research` · Write the questions that the intent or the meaning
    depends on, whenever research is needed in Phase 1 or Phase 2.

@@ -264,8 +264,9 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   rmSync(join(wt, 'plans/p1/plan.md'));
   refused('no-plan-file', () => takePlan(wt), 'retry-safe');
   // alpha is in progress in p1 (from its start record, before the plan is committed): another plan cannot open it
-  start(ctx(repo), {action: 'planning', name: 'p2'});
-  assert.throws(() => openChange(ctx(repo), {name: 'p2', items: 'alpha'}), e => e instanceof Refusal && /^item-not-ready \(stop\): the item alpha is not ready: in progress: plan p1\./.test(e.message));
+  const secondPlanner = ctx(repo, {GOVKIT_SESSION: 's2'});
+  start(secondPlanner, {action: 'planning', name: 'p2'});
+  assert.throws(() => openChange(secondPlanner, {name: 'p2', items: 'alpha'}), e => e instanceof Refusal && /^item-not-ready \(stop\): the item alpha is not ready: in progress: plan p1\./.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1'));
   takePlan(wt);
   assert.match(next(ctx(wt), {name: 'p1'}).output, /^next: plan-review for plan p1\n/);
@@ -445,8 +446,9 @@ test('open and plan written refuse items whose requirement changes cannot all be
   // Another plan delivered "Notes are tidy" since c was approved: c is stale.
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')) + '\n### Requirement: Notes are tidy (R2)\nThey are tidy.\n\n#### Scenario: A\n- WHEN a\n- THEN b\n\n(plan `other`)\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'another plan delivered');
-  start(ctx(repo), {action: 'planning', name: 'p2'});
-  assert.throws(() => openChange(ctx(repo), {name: 'p2', items: 'c'}), e => e instanceof Refusal && /^item-stale \(owner-action\): the item c is stale: notes already has a requirement "Notes are tidy" \(R2\); /.test(e.message));
+  const secondPlanner = ctx(repo, {GOVKIT_SESSION: 's2'});
+  start(secondPlanner, {action: 'planning', name: 'p2'});
+  assert.throws(() => openChange(secondPlanner, {name: 'p2', items: 'c'}), e => e instanceof Refusal && /^item-stale \(owner-action\): the item c is stale: notes already has a requirement "Notes are tidy" \(R2\); /.test(e.message));
 }));
 
 // ---- one item, one plan (r5 finding 8)

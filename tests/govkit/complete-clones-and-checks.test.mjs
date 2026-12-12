@@ -152,16 +152,17 @@ test('in a clone whose local and remote default diverged: delivered items come f
   // alpha was delivered here (local main only): it stays delivered, and beta, which depends on it, is ready.
   const all = itemsView(ctx(repo), {all: true}).output;
   assert.match(all, /^- alpha: .* — delivered/m); assert.match(all, /^- beta: .* — ready/m);
-  start(ctx(repo), {action: 'planning', name: 'p3'});
-  rateStartingItems(ctx(repo), 'p3');
-  throwsWith(() => openPlan(ctx(repo), {name: 'p3', items: 'beta'}), /^default-diverged \(owner-action\): the local main and origin\/main have each moved on; bring them together \(git pull, or publish main\), then run it again\. Nothing was written\.$/);
+  const p3 = ctx(repo, {GOVKIT_SESSION: 's3'});
+  start(p3, {action: 'planning', name: 'p3'});
+  rateStartingItems(p3, 'p3');
+  throwsWith(() => openPlan(p3, {name: 'p3', items: 'beta'}), /^default-diverged \(owner-action\): the local main and origin\/main have each moved on; bring them together \(git pull, or publish main\), then run it again\. Nothing was written\.$/);
   readyCompletion(wt2, 'p2');
   const before = {main: tipOf(repo, 'main'), change: tipOf(repo, 'change/p2')};
   throwsWith(() => accept(wt2, 'p2'), /^default-diverged \(owner-action\): the local main and origin\/main have each moved on; .*Nothing was changed\.$/);
   assert.deepEqual({main: tipOf(repo, 'main'), change: tipOf(repo, 'change/p2')}, before);
   git(repo, 'pull', '-q', '--no-rebase', '--no-edit', 'origin', 'main');
   assert.match(accept(wt2, 'p2').output, /^merged: [0-9a-f]+ into main/);
-  assert.match(openPlan(ctx(repo), {name: 'p3', items: 'beta'}).output, /^draft: .*plan\.md\n/);
+  assert.match(openPlan(p3, {name: 'p3', items: 'beta'}).output, /^draft: .*plan\.md\n/);
 });
 
 // ---- the publication policy is read once, at the merge's base (r5 finding 6)

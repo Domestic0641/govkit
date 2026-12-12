@@ -35,7 +35,7 @@ import {level, hold} from './lib/level.mjs';
 import {deliverCheckCommand} from './lib/deliver.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 import {git} from './lib/git-store.mjs';
-import {Refusal, next, start, route, open, draftPlan, nameCommand} from './lib/action.mjs';
+import {Refusal, next, start, route, open, draftPlan, nameCommand, checkIntakeCaller} from './lib/action.mjs';
 import {draft, items, itemShow, itemDrop} from './lib/items.mjs';
 import {recordNew, recordShow, recordSubmit} from './lib/record-cmd.mjs';
 import {hand, handWait, handStop, handAgain, handCheck, status, refuseWhilePlanner} from './lib/hand.mjs';
@@ -70,7 +70,7 @@ const NOTE = {hold: "on an open change, with the owner's words: `hold` writes a 
   update: "run in the project's main checkout, on its default branch with nothing uncommitted outside .govkit/: it brings the kit's files, the launcher bin/govkit and the rules block to the latest later release (or --version) of the recorded source (or --from), removes files the release dropped, and COMMITS what it wrote on the default branch (pushed to origin only under publication balanced or always). It then merges the default branch into each open change (a change branch with commits, a govkit plan and a plan that has not ended; merged, plan-less and ended branches are ignored); a change with a conflict, uncommitted edits in its worktree or a running Paseo agent there is named with its reason and left as it was, and a later run catches it up (under always the merged change branches are pushed too). It ends with one `Report:` line: the two versions, the changes merged and skipped, what was pushed. It refuses, changing nothing, when the checkout is off the default branch or has uncommitted changes, when a kit file, the launcher or the block was edited or is missing, or for an earlier release; a project already at the release is not a refusal: it only catches changes up. `update --all [--in <folder>]`, run in the kit's repository, runs every project's own update (folders under --in, `~/Dev` by default, to two levels, plus Paseo's projects) and prints one line each; it says when the kit here holds a later release than the source the projects update from",
   version: "run in the project: says which release is installed, where it came from and which kit files differ from it; in the kit's own repository it names the latest release",
   hand: "a hand-over returns by itself: it starts the worker with a notice to this session and sets the first check at twice the expected time, then every ten minutes; when the notice or a check comes, run `govkit next <plan>` (the check). `hand stop <id>` ends a worker and records the hand-over as failed; `hand again <id> --minutes <n>` moves the next check. --wait is only for a host that cannot wake a session (plain `pi`, or a terminal outside any session): then it waits, and `hand wait` gives up after --timeout seconds (540 by default) and says \"still running after <n> s; wait again: …\"; the worker keeps going, so wait again or pass a longer --timeout",
-  name: "run inside a session: names that session `main · <keyword>`, so it is told apart from the planners and workers of changes. A session the kit named as a planner, worker or finished change keeps its name. On a host that cannot name sessions it says so and names nothing",
+  name: "run inside a session to name it `main · <keyword>`. An eligible finished change session can replace its `done · <change>` title when it takes up a new topic. Active planners and workers keep their role titles. A host that cannot name sessions says so and names nothing",
   'deliver-check': "runs each task's proof (up to 120 s each) and the project's check (up to its own limit), and says before it starts how long that may take; on code an earlier check covered it reuses their results, and --fresh runs them again"};
 // A refusal of the line prints that verb's usage alone; with no verb that is known, all of it.
 const usage = (extra, v = verb) => { const lines = VERBS.includes(v) ? usageOf(v) : []; process.stderr.write((extra ? `${extra}. ` : '') + (lines.length ? `usage: ${lines.map(l => l.replace(/^usage: /, '')).join(' | ')}` : USAGE) + '\n'); process.exit(2); };
@@ -121,12 +121,16 @@ try {
   if (!top && !reads) throw new Refusal('not-a-checkout (stop): this folder is not inside a git checkout. Nothing was written or committed.');
   // A call that names a plan runs in that plan's checkout, whichever one it was typed in (the worktree once the change is open).
   const named = {next: pos[0], start: pos[1], route: pos[1], draft: pos[0], open: pos[0], hand: handForm ? undefined : pos[0], finding: pos[1], record: pos[1], level: pos[0], hold: pos[0], 'deliver-check': pos[0], measure: pos[0]}[verb];
-  const ctx = {repo: top && named ? planCheckout(top, named) : top ?? null, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env), say: line => writeSync(1, `${line}\n`)};
+  // A change its planner holds is written for by the planner alone: the session that handed it on is refused first, by every command that writes for a named change.
+  const writes = {route: pos[1], record: ['new', 'submit'].includes(pos[0]) ? pos[1] : undefined, open: pos[0], draft: pos[0], level: pos[0], hold: pos[0], models: pos[0] === 'set' ? pos[1] : undefined, finding: pos[0] === 'settle' ? pos[1] : undefined, hand: handForm ? undefined : pos[0], start: pos[1]}[verb];
+  // Guard intake and mutating named commands by the caller's actual origin ahead of pre-dispatch and target redirection, retaining actual cwd and own-change access.
+  const originCtx = {repo: top, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env)};
+  const intakeTarget = verb === 'name' ? null : writes;
+  const intake = top && intakeTarget !== undefined ? checkIntakeCaller(originCtx, intakeTarget) : null;
+  const ctx = {...originCtx, repo: top && named ? planCheckout(top, named) : top ?? null, intake, say: line => writeSync(1, `${line}\n`)};
   // The check of a change's workers (hand-over.md, "The check"): every verb that takes a change's name, and status. `start` prints it after the card's first line, once
   // the action is started; the others print it before they run, so that a result it files is there for them.
   const doCheck = () => ctx.repo && (verb === 'status' || named !== undefined) ? handCheck(ctx, {name: verb === 'status' ? undefined : named, verb, timed: flags.timed === true}).output : '';
-  // A change its planner holds is written for by the planner alone: the session that handed it on is refused first, by every command that writes for a named change.
-  const writes = {route: pos[1], record: ['new', 'submit'].includes(pos[0]) ? pos[1] : undefined, open: pos[0], draft: pos[0], level: pos[0], hold: pos[0], models: pos[0] === 'set' ? pos[1] : undefined, finding: pos[0] === 'settle' ? pos[1] : undefined, hand: handForm ? undefined : pos[0], start: pos[1]}[verb];
   if (writes !== undefined) refuseWhilePlanner(ctx, writes);
   if (verb !== 'start') { const c = doCheck(); if (c) writeSync(1, c); }
   let r;
