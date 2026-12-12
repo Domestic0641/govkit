@@ -6193,3 +6193,256 @@ Plan reliable delivery and bounded correction now. It has no dependencies and ad
 - a-long-wait-for-the-owner-s-acceptance-e-20261204: left
 - a-later-item-on-model-selection-and-cont-20261204: left
 - a-handed-worker-commits-nothing-and-a-ro-20261204: left
+
+---
+
+entry: 58
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: Approve
+base: 47cfcb765
+summary: Bound tasks, prove shared orchestration in execution, then apply it to research
+concerns: research-completeness (research, sessions, review); atomic-task-slicing (planning); mechanical-execution-loop (execution, sessions)
+checked: 2026-12-12T12:11:57.130Z
+recorded: 2026-12-12T12:20:05.319Z
+
+## Approved
+- item research-completeness
+- item atomic-task-slicing
+- item mechanical-execution-loop
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: Incorrect task boundaries could silently authorize the wrong edits in projects using the kit.
+- Openness: middle: There are several ways to fix a task’s scope and proof across the different approval paths.
+- Reach: high: Task definitions connect planning, review, worker assignments and proof checks.
+
+### Item 1 of 3: Small, self-contained tasks for cheap executors
+
+- Capability: planning (existing)
+- Depends on: two-phase-path-driven-planning
+
+**Contributes to**
+
+- planning: Ensures tasks are scoped as small, self-contained behaviors with explicit write boundaries and direct proofs so cheap executors succeed on the first try.
+- Objective: Cost and Owner's time — lowers execution cost and eliminates unnecessary planner wake-ups by making tasks fit cheap models cleanly.
+
+**Why**
+
+Cheap executors currently stop halfway or return partial results when handed wide multi-file tasks or test-only units that hit bugs outside their allowed files. Each partial return wakes the expensive planning agent to re-slice and re-dispatch.
+
+**What changes**
+
+- Tasks that change behavior with a direct test pair the code change and its direct test in the same unit unless the plan states why they must stay separate.
+- Each task lists the exact files the worker is allowed to edit separately from the files it only reads, so write boundaries can be checked mechanically.
+- Tasks scoped to one small behavior with a short command proof and no judgment or final wording are marked eligible for cheap mechanical execution; exceptions state why they are excluded.
+- Before dispatch, each eligible task’s boundaries, checks and required evidence are fixed within the scope you approved, without another approval step. Workers can report results but cannot silently change those terms.
+
+**You will see**
+
+- New plans list allowed edit files separately from read files on each task and pair code changes with their direct tests by default.
+- Eligible tasks are clearly marked for cheap mechanical execution, while tasks needing judgment or wider scope state their reason.
+
+**Not included**
+
+- A hard-coded numerical file-count cap per task (to be evaluated after piloting).
+- The mechanical execution loop runner itself (covered by the dependent item `mechanical-execution-loop`).
+- Changes to how delivery review or owner acceptance work.
+
+### Item 2 of 3: Mechanical execution loop for cheap executors
+
+- Capability: execution (existing), sessions (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- execution: Runs eligible tasks serially through a deterministic, code-owned loop that checks write boundaries, runs proofs, handles bounded retries and one-step model escalation, and stops only on genuine blockers.
+- sessions: Runs the loop as a visible Paseo background task with visible worker sessions and live status monitoring, keeping the planning agent asleep until a blocker occurs or all tasks finish.
+- Objective: Cost and Owner's time — shifts routine task execution and proof verification out of the planning agent onto cheap executors, maximizing small subscriptions.
+
+**Why**
+
+During execution, the planning agent currently acts as a token-heavy loop—waking up after every worker finishes to check results, handle partial failures, and dispatch the next task. This burns frontier quota on routine execution.
+
+**What changes**
+
+- Eligible tasks run serially in a code-owned mechanical loop launched as a visible Paseo background task after the planner's turn ends, with each worker session also visible and live status monitorable.
+- Each worker receives only its task scope, allowed edit files, read files, and proof command—not the full plan, ledger, or conversation history.
+- After each attempt, code verifies that only allowed files were changed and runs the task's approved proof command itself rather than trusting the worker's claim.
+- On an in-scope proof failure, the loop runs at most one automatic retry on the cheap executor with bounded failure output; if the cheap executor is still blocked or fails in scope, the loop escalates one step to the standard executor profile automatically.
+- The loop stops, preserves the failed state for diagnosis without advancing, and wakes the planning agent once only when a genuine blocker occurs (escalated attempt fails, out-of-scope edit, dirty workspace, timeout, or spec/authority question) or when all eligible tasks finish. Execution establishes shared assignment, validation, progress, recovery and notification mechanisms for the later research loop, without sharing retry or acceptance policy.
+
+**You will see**
+
+- When execution starts on eligible tasks, the planner's turn ends and a visible Paseo background task runs the loop, with each worker session visible and status monitorable.
+- Routine passes, single retries, and one-step executor escalations complete without waking the planning agent; every attempt is recorded in the plan ledger.
+- Genuine blockers stop the loop cleanly and wake the planning agent once with the recorded diff, failure output, and reason.
+
+**Not included**
+
+- Parallel workers editing the same workspace simultaneously.
+- Escalation beyond the standard executor profile (e.g., auto-promoting to an architect or changing approved scope).
+- A general-purpose software factory or SDK for outside projects.
+- Changes to independent delivery review or owner acceptance gates.
+
+### Item 3 of 3: Research must be complete before decisions rely on it
+
+- Capability: research (existing), sessions (existing), review (existing)
+- Depends on: item 2
+
+**Contributes to**
+
+- research: Decisions rest on complete, checked evidence and unfinished investigations resume at the gaps.
+- sessions: Time estimates monitor progress without ending research.
+- review: Reviewers receive the right research for the work they judge.
+- Objective: Outcome and cost improve when omissions cannot silently shape decisions and completed checks are not repeated.
+
+**Why**
+
+A worker can skip checks or stop at a time limit and still submit an apparently complete answer. Reviewers can miss the evidence, and a replacement worker can repeat finished work.
+
+**What changes**
+
+- For each decision the planner sets out the questions, sources, evidence needed and what counts as done, splitting large investigations into separately checkable pieces.
+- The kit rejects detectable omissions and mismatches. The planner must judge whether the evidence supports the decision before recommending it, even on short paths.
+- Research has no arbitrary deadline. Estimates guide monitoring only; a real obstacle needs evidence of what failed and what would unblock it.
+- Progress survives interruption or restart. Only gaps and invalidated evidence go back for work, not checks already verified.
+- Plan and delivery reviewers get all relevant research, including corrections and task evidence, linked to the decision it supports. The same code that coordinates execution assigns research checks, validates returns and recovers gaps without waking the planner for routine work.
+
+**You will see**
+
+- A plausible answer that skips a required check stops approval and names the gap.
+- A worker making progress continues past the estimate; after interruption the next worker receives the evidence and only outstanding checks.
+- A reviewer can trace every relevant conclusion, even when citations span several bullets.
+
+**Not included**
+
+- Changing model selection, general worker policy, test time limits or who reviews.
+- Requiring fresh research where existing evidence settles the decision, or widening outside research beyond what the risk and choices warrant.
+
+Planner: when you say yes, it starts on the strong-planner (pi · openai-codex/gpt-6.2-sol · medium), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Small, self-contained tasks for cheap executors (atomic-task-slicing); item 2, Mechanical execution loop for cheap executors (mechanical-execution-loop); item 3, Research must be complete before decisions rely on it (research-completeness).
+
+Recommended next step: Start with small, self-contained tasks, then build the shared loop for execution, then use it for research. Plan the boundaries together now so research can reuse the loop without inheriting execution deadlines or retry limits.
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked “Can we design the research tasks more mechanically so the worker cannot skip sections” and said “Ideally these two mechanism could sue shared helpers and mechanics”. After choosing one comprehensive research change, the owner asked to plan the sequence together and capture the research. “Yes” selected task slicing, execution with shared machinery, then research. No implementation or individual plan approval inferred. The two earlier items retain their separate boundaries. Model policy remains unchanged.
+
+## Research relied on
+- #131: earlier task and loop research supports direct proofs and bounded slices, not a numerical size rule.
+- #184 and #185 are partial returns retained for continuity, not accepted findings. #195 could not access the spoken video; exclude its claims and the quoted failure rate from decisions.
+- #186: disclosure did not repair missing checks.
+- #187: intake syntax permits hidden gaps.
+- #188: later planning cannot guarantee completeness.
+- #189: retries do not automatically carry subpoint progress.
+- #190: preserve results across restarts; exempt research from time-only escalation.
+- #191: include all relevant review evidence, not the first bullet.
+- #192: separate collection from appraisal and storage from resumption.
+- #193: adopt incremental tasks and appropriate user-level proofs, not prompt-only protection or mandatory startup scripts.
+- #194: adopt structured results and precise corrections; defer database choice and reject destructive rollback.
+- #196: settlement instructions do not prove evidence; retain explicit appraisal.
+- #197: model scorers are not deterministic checks. Defer benchmark infrastructure.
+- #198: freeze authorized task criteria at dispatch rather than presuming owner approval of later tasks.
+- #199: separate loop notification from planner wake-ups, preserve authority and execution-specific retry limits. No scratch commits, sandbox redesign or general delivery changes.
+
+## Capabilities and overlaps
+Existing planning owns assignment scope, execution owns proof and retry, sessions owns routing and monitoring, research owns sufficiency and continuity, review owns reviewer evidence. No new capability. Keep general hand-over, input trimming, rule and template trimming, delivery convergence and follow-up hygiene separate: no general launch, text reduction, delivery retry or backlog policy changes. Use exact task paths, not a general parser repair. Preserve independent review. Changes to the same worker-return requirement are sequential: research retains the execution controller and changes only research monitoring.
+
+## Why these items
+Task definitions make independent checking possible. Execution proves shared mechanics with command proofs; research reuses them with different evidence and recovery rules. Each can be checked and delivered separately.
+
+## What comes next
+Start with small, self-contained tasks, then build the shared loop for execution, then use it for research. Plan the boundaries together now so research can reuse the loop without inheriting execution deadlines or retry limits.
+
+## Follow-ups read
+- parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210: left
+- this-repository-s-agent-rules-list-the-k-20261209: left
+- the-messages-of-the-mark-show-the-look-i-20261208: left
+- the-live-check-standard-asks-that-a-live-20261208: left
+- each-task-s-proof-covers-only-its-own-fi-20261208: left
+- a-test-for-the-two-10-2-items-that-have-20261208: left
+- a-change-that-adds-a-setting-cannot-use-20261208: left
+- the-planner-is-shown-for-each-file-a-tas-20261207: left
+- the-plan-check-in-record-submit-record-c-20261207: left
+- stale-texts-after-levels-the-where-here-20261207: left
+- make-the-record-check-s-rows-plangap-ana-20261207: left
+- a-way-for-a-scratch-project-to-be-given-20261207: left
+- a-wanted-item-is-the-first-section-of-it-20261207: left
+- a-planning-hand-over-can-open-with-a-ver-20261207: left
+- a-plan-s-scenario-table-needs-a-row-for-20261207: left
+- a-plan-has-no-command-to-add-or-revise-o-20261207: left
+- work-whose-result-a-person-reads-or-uses-20261206: left
+- a-follow-up-filed-from-a-project-the-lis-20261206: left
+- show-the-wanted-items-as-one-dependency-20261205: left
+- worker-hand-over-prompt-says-commit-noth-20261210: left
+- the-execute-card-says-split-them-further-20261209: taken up by mechanical-execution-loop
+- choose-the-tests-a-change-runs-from-the-20261209: left
+- a-trial-harness-script-that-makes-the-pr-20261209: left
+- worker-results-written-as-blockquotes-be-20261208: taken up by mechanical-execution-loop
+- the-fake-paseo-s-base-answers-have-no-ag-20261208: left
+- tasks-handed-one-after-another-lose-thei-20261208: taken up by mechanical-execution-loop
+- no-test-makes-a-workspace-s-archive-fail-20261208: left
+- an-escalation-ladder-and-an-inbox-where-20261207: left
+- a-worker-s-result-with-one-blank-line-to-20261207: taken up by mechanical-execution-loop
+- a-delivered-task-is-handed-again-wheneve-20261207: left
+- a-project-s-slow-lane-runs-apart-from-th-20261206: left
+- a-later-item-on-model-selection-and-cont-20261204: left
+- the-planner-sets-a-research-scope-in-pro-20261208: taken up by research-completeness
+- the-packet-of-a-plan-review-prints-the-r-20261208: taken up by research-completeness
+- the-limit-on-what-a-planning-session-rea-20261208: left
+- the-delivery-review-packet-gives-the-rev-20261208: taken up by research-completeness
+- open-ended-exploration-needs-its-own-way-20261208: left
+- high-priority-the-owner-s-ranking-superf-20261208: taken up by research-completeness
+- govkit-measure-reports-how-many-reposito-20261208: left
+- a-research-worker-said-it-saw-only-the-f-20261208: taken up by research-completeness
+- a-research-hand-over-packs-every-questio-20261208: taken up by research-completeness
+- a-plan-written-after-another-change-merg-20261208: left
+- research-entries-are-numbered-when-writt-20261206: taken up by research-completeness
+- a-research-report-does-not-close-the-que-20261206: taken up by research-completeness
+- the-test-file-tests-govkit-deliver-test-20261212: left
+- consider-moving-the-project-s-testing-le-20261210: left
+- the-testing-standard-s-paragraph-label-f-20261209: left
+- the-project-check-s-expected-time-and-ce-20261209: left
+- the-delivery-review-packet-s-entry-to-fi-20261209: left
+- the-copy-helper-keys-its-cache-by-the-bu-20261209: left
+- let-the-delivery-check-take-its-run-time-20261209: left
+- ci-runs-the-kit-s-check-on-node-20-11-wh-20261209: left
+- bring-the-testing-guide-template-s-openi-20261209: left
+- at-delivery-a-task-s-proof-is-not-run-on-20261209: left
+- a-plan-review-packet-carried-one-of-the-20261209: taken up by research-completeness
+- the-testing-standard-says-agents-never-r-20261208: left
+- the-packet-for-a-plan-review-printed-onl-20261208: taken up by research-completeness
+- the-live-check-standard-says-the-real-ag-20261208: left
+- the-kit-should-decide-the-re-check-of-a-20261208: left
+- the-entry-a-delivery-review-packet-gives-20261208: left
+- a-change-that-the-plan-says-must-merge-a-20261208: left
+- the-delivery-check-skips-or-narrows-the-20261207: left
+- for-simple-work-of-a-few-lines-with-a-co-20261207: left
+- the-packet-for-a-plan-review-prints-a-re-20261206: taken up by research-completeness
+- automatically-start-independent-intake-f-20261212: left
+- correct-the-separate-branch-created-noti-20261211: left
+- add-a-way-to-reconcile-an-uncertain-plan-20261211: left
+- the-thrown-error-for-a-refused-start-rea-20261209: left
+- tests-govkit-move-from-old-kit-test-mjs-20261209: left
+- when-govkit-open-and-the-route-that-star-20261208: left
+- the-kit-omits-the-background-mark-so-a-w-20261208: left
+- status-shows-whole-minutes-only-a-hand-o-20261208: left
+- govkit-design-md-what-the-kit-does-not-g-20261208: left
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208: left
+- a-service-call-that-fails-with-no-error-20261208: left
+- a-research-worker-s-valid-result-is-refu-20261208: taken up by research-completeness
+- a-planner-whose-change-was-withdrawn-is-20261208: left
+- a-planner-on-a-stronger-profile-than-the-20261208: left
+- a-later-kit-command-closes-the-workspace-20261208: left

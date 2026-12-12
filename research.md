@@ -13863,3 +13863,1412 @@ No tests, live trials, new fixtures, installations, remote hosts, commits, proje
 
 ## Supersedes
 None.
+
+---
+
+entry: 168
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Which repository surfaces govern research completeness and time limits?
+concerns: research-completeness
+status: open
+
+## Question
+Which repository surfaces govern research completeness and time limits? Decide which requirements must change. Map the full lifecycle from question and scope through worker instructions, estimates, monitoring, interruption, return, review, reliance and resumption. For each stage cite current guarantees, tests and gaps; distinguish mechanically detectable omissions from planner judgments and real blockers from elapsed time.
+
+## Where to look
+Current repository code, tests, configuration, requirements, guidance, history and project evidence including records, available logs, measurements and checks. Cite dated sources with precise locators and what they show. Read-only on main; do not enter or modify other changes. Internal scope decision only.
+
+## Budget and stop
+Cover every named point with evidence, not counts or locations alone. Split into passes as needed. No time cutoff; estimates only monitor progress. Finish only with a coverage check against each point. If genuinely blocked preserve findings, identify exact gaps, attempts and needed input; do not claim completion.
+
+## Handed to
+Research worker for independent repository fact-finding.
+
+---
+
+entry: 169
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: What failures and open follow-ups belong in mandatory research completeness?
+concerns: research-completeness
+status: open
+
+## Question
+What failures and open follow-ups belong in mandatory research completeness? Decide scope and overlap boundaries. Classify every open research follow-up and related cross-capability follow-up by id with evidence and rationale, compare queued work without touching other changes, and trace actual partial reports, time stops and retries to show what was lost, accepted or repeated and what must be preserved. Include reports 50, 63 and 152.
+
+## Where to look
+Current repository code, tests, configuration, requirements, guidance, history and project evidence including records, available logs, measurements and checks. Cite dated sources with precise locators and what they show. Read-only on main; do not enter or modify other changes. Internal scope decision only.
+
+## Budget and stop
+Cover every named point with evidence, not counts or locations alone. Split into passes as needed. No time cutoff; estimates only monitor progress. Finish only with a coverage check against each point. If genuinely blocked preserve findings, identify exact gaps, attempts and needed input; do not claim completion.
+
+## Handed to
+Research worker for independent repository fact-finding.
+
+---
+
+entry: 170
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Trace only the downstream use and recovery of the budget-stopped report 63
+concerns: research-completeness
+status: open
+
+## Question
+Which gaps in report 63 were actually repaired before reliance, and was the stop disclosed to the owner? Decide what evidence a continuation must preserve. Prior research already established that 65 read function bodies and the reviewer fetched missing reports; do not repeat the broad inventory.
+
+## Where to look
+Only the historical simple-work-approved-by-its-item case. Compare records:research.md entry 63 omissions against later evidence including 65–67, main committed plan and ledger, records approvals and available historical project logs if needed. Cite dated locators and distinguish shown from inferred. No other active work or external research.
+
+## Budget and stop
+No time cutoff. Finish with one mapping per 63 omission to repair evidence or no evidence found, and a separate disclosure verdict. Absence after checking applicable sources is a valid negative finding; list searches. Continue while accessible checks remain. Only an actual obstacle is a blocker.
+
+## Handed to
+Research worker for this single case only.
+
+---
+
+entry: 171
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Which checks prevent incomplete research from supporting intent approval?
+concerns: research-completeness
+status: open
+
+## Question
+Only the two intent approval routes, including their check-only forms: what actually prevents reliance on incomplete research? Decide the missing intake guarantees. Prior mapping found record format checks and a disclosure rule; do not repeat other lifecycle work.
+
+## Where to look
+Read current route handlers and reachable validators, rules, requirements and focused tests on main. Cite file lines, date/base and behavior. Use existing project evidence, not live writes. Exclude later plan approval and other changes.
+
+## Budget and stop
+No cutoff. Provide a row for each: missing report, wrong question, budget stop, blocked report, unanswered subpoint in an answered report, absent planner evidence judgment. Each row must say for both routes and check versus commit what passes or fails and why, with reachable code and test evidence or explicit tested-search gap. Shared paths may be cited once. Distinguish instruction from refusal. Finish when all rows accounted for; absence after tracing is a valid finding, not a blocker.
+
+## Handed to
+Research worker for one intake gate matrix.
+
+---
+
+entry: 172
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Can later planning and plan review catch research gaps missed at intake?
+concerns: research-completeness
+status: open
+
+## Question
+Where after intake can incomplete research still support a plan? Decide which later planning or plan review guarantees must change. Intake already traced; exclude intake, execution and delivery.
+
+## Where to look
+Current main requirements, plan and review route handlers, validators, review packets, cards and focused tests. Cite dated lines and observed behavior, not just locations. Existing evidence only; no live writes or other changes.
+
+## Budget and stop
+No cutoff. One row each for simple, design choice, review first; note any in-place bypass. Trace plan submission, approval and review as applicable in order. For each distinguish mechanical refusal, advisory instruction and unchecked for: missing or wrong report, blocked or budget stop, omitted subpoint, missing planner judgment. Cite shared checks once, tests or explicit search gaps, requirement scenarios affected. Finish after accounting for each cell. Absence after tracing is valid negative evidence.
+
+## Handed to
+Research worker for later planning paths only.
+
+---
+
+entry: 173
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: What research progress survives interruption and what does a retry receive?
+concerns: research-completeness
+status: open
+
+## Question
+Decide what new guarantees gap-only continuation needs. Trace only worker progress, question identity and resumption, not approval or review. Prior trace established session retention and idempotent filing; focus on evidence within a question.
+
+## Where to look
+Read current main worker packet, status, return, stop and retry logic, research records, requirements, docs and focused tests. Compare this intake's first partial return as local evidence if useful. No other active work, external research or live writes. Cite date/base and lines.
+
+## Budget and stop
+No cutoff. Rows: returned partial labelled blocked, returned partial labelled answered, interrupted with unfinished result, failed before result, retry after one of several questions answered. For each show what survives, what updates question status, what a new or repeated assignment receives, whether verified subpoints can be skipped. Distinguish automatic from manual recovery. Cite shared paths once, tests or searched gaps and affected scenarios. Finish with each cell accounted for; absence after tracing is a valid finding.
+
+## Handed to
+Research worker for progress and retry matrix only.
+
+---
+
+entry: 174
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Which of the 14 open session follow-ups affect research monitoring or continuation?
+concerns: research-completeness
+status: open
+
+## Question
+Decide inclusion for sessions only. Scope: research progress checkpoints, real blockers, resuming only gaps, no arbitrary deadlines, estimates for monitoring only; no general worker redesign or model changes.
+
+## Where to look
+Use bin/govkit follow-up list --for sessions --status open and read each full records:follow-ups/<id>.md. Verify plausible overlaps against current main session requirements, commands, docs and tests with dated locators. No other worktrees or edits, no external research.
+
+## Budget and stop
+No time cutoff. Return exactly one row per listed id, proposed take/leave/not applicable, concrete fact from body and boundary reason. Reconcile ids and count to live list; explain any drift from 14. For overlaps cite current evidence, including the research-specific boundary of the hour-past-check scenario. Do not revisit general intake or retry research. Finish once all rows evidenced; absence after checking is a valid finding.
+
+## Handed to
+Research worker for the sessions list only.
+
+---
+
+entry: 175
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Which open review follow-ups affect complete research evidence for reviewers?
+concerns: research-completeness
+status: open
+
+## Question
+Decide inclusion for review only. Scope: all relevant research evidence reaches reviewers, correct provenance and no silent omissions. Distinguish unrelated review policy.
+
+## Where to look
+Use bin/govkit follow-up list --for review --status open and read each full records:follow-ups/<id>.md. Verify plausible overlaps against main review requirements, packet code and tests with dated locators, including plan and delivery review and repeat reviews. No active worktrees or edits, no external research.
+
+## Budget and stop
+No cutoff. Exactly one row per listed id, proposed take/leave/not applicable, concrete body fact and boundary reason. Reconcile rows to live list and explain drift from 20. For overlaps identify shared evidence and duplicate reports, current enforcement versus instruction, affected scenarios and test gaps. No general review redesign. Finish with all rows accounted for; absence after tracing is a valid finding.
+
+## Handed to
+Research worker for review list only.
+
+---
+
+entry: 176
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: What established practice separates coverage checks from evidence judgment and supports resumable work?
+concerns: research-completeness
+status: open
+
+## Question
+Decide what guarantees not to infer from a completed checklist or a saved result. Short outside-practice check only. Earlier local traces established filled but partial reports pass and retry sends original questions without prior evidence. Do not repeat those traces.
+
+## Where to look
+Use current public primary documentation, e.g. Cochrane evidence collection guidance or PRISMA reporting checklist and LangGraph durable execution or equivalent. Cite checked URLs, access dates and precise sections. No installation or project changes.
+
+## Budget and stop
+No time cutoff. Two rows: evidence collection versus appraisal; durable resumption versus repeating completed steps. Each needs one checked primary source, what it actually guarantees, limitation and consequence for our scope. Stop once both rows supported. If access truly unavailable record exact failed attempts and missing input.
+
+## Handed to
+Research worker for outside practice only.
+
+---
+
+entry: 177
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Verify the briefing against Anthropic harnesses
+concerns: research-completeness
+status: open
+
+## Question
+Which claims from Anthropic harnesses support the coordinated task slicing, execution-first shared loop and subsequent research change? Check separately: JSON feature list and pass flags; actual immutability versus prompting; init script and baseline smoke check; user-perspective end-to-end tests; distinguish git merge-tree from source advice.
+
+## Where to look
+Only this source and its official supporting material: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents. Use web tools and primary text, code or transcript, not summaries. Cite URL, access date and precise section, timestamp or revision and lines. Prior local traces show partial results can pass and retry omits evidence; no local re-audit needed. No installs, running external code, or project edits.
+
+## Budget and stop
+No time cutoff. One row per claim: supported, qualified, contradicted or unverified, precise evidence and limits, relevance to shared machinery versus workflow policy or defer. Verify title/date. Distinguish advice from enforcement. Finish after all claims accounted for; if inaccessible record attempts and exact missing evidence, never infer from the briefing.
+
+## Handed to
+Research worker for one primary source only.
+
+---
+
+entry: 178
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Verify the briefing against Super Simple Software Factory
+concerns: research-completeness
+status: open
+
+## Question
+Which claims from Super Simple Software Factory support the coordinated task slicing, execution-first shared loop and subsequent research change? Check separately: post-call write boundaries and protected files; automatic rollback and limits; typed result envelopes; same-session correction and retry bound; SQLite WAL run telemetry.
+
+## Where to look
+Only this source and its official supporting material: https://github.com/disler/super-simple-software-factory. Use web tools and primary text, code or transcript, not summaries. Cite URL, access date and precise section, timestamp or revision and lines. Prior local traces show partial results can pass and retry omits evidence; no local re-audit needed. No installs, running external code, or project edits.
+
+## Budget and stop
+No time cutoff. One row per claim: supported, qualified, contradicted or unverified, precise evidence and limits, relevance to shared machinery versus workflow policy or defer. Verify title/date. Distinguish advice from enforcement. Finish after all claims accounted for; if inaccessible record attempts and exact missing evidence, never infer from the briefing.
+
+## Handed to
+Research worker for one primary source only.
+
+---
+
+entry: 179
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Verify the briefing against Prompt Engineering video
+concerns: research-completeness
+status: open
+
+## Question
+Which claims from Prompt Engineering video support the coordinated task slicing, execution-first shared loop and subsequent research change? Check separately: OS isolation versus deny rules and coverage of child processes; stop hooks and exit statuses; context-rot experiment including claimed 0/15, denominator and limits; fresh-context verification.
+
+## Where to look
+Only this source and its official supporting material: https://www.youtube.com/watch?v=aMRrKa24V84. Use web tools and primary text, code or transcript, not summaries. Cite URL, access date and precise section, timestamp or revision and lines. Prior local traces show partial results can pass and retry omits evidence; no local re-audit needed. No installs, running external code, or project edits.
+
+## Budget and stop
+No time cutoff. One row per claim: supported, qualified, contradicted or unverified, precise evidence and limits, relevance to shared machinery versus workflow policy or defer. Verify title/date. Distinguish advice from enforcement. Finish after all claims accounted for; if inaccessible record attempts and exact missing evidence, never infer from the briefing.
+
+## Handed to
+Research worker for one primary source only.
+
+---
+
+entry: 180
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Verify the briefing against Elephant-Goldfish Model
+concerns: research-completeness
+status: open
+
+## Question
+Which claims from Elephant-Goldfish Model support the coordinated task slicing, execution-first shared loop and subsequent research change? Check separately: egm-resolve existence and exact settlement rules; evidence required for dismissals; enforced checks versus instructions; limits for research appraisal.
+
+## Where to look
+Only this source and its official supporting material: https://github.com/google/elephant-goldfish-model. Use web tools and primary text, code or transcript, not summaries. Cite URL, access date and precise section, timestamp or revision and lines. Prior local traces show partial results can pass and retry omits evidence; no local re-audit needed. No installs, running external code, or project edits.
+
+## Budget and stop
+No time cutoff. One row per claim: supported, qualified, contradicted or unverified, precise evidence and limits, relevance to shared machinery versus workflow policy or defer. Verify title/date. Distinguish advice from enforcement. Finish after all claims accounted for; if inaccessible record attempts and exact missing evidence, never infer from the briefing.
+
+## Handed to
+Research worker for one primary source only.
+
+---
+
+entry: 181
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Verify the briefing against Open Factory Spec
+concerns: research-completeness
+status: open
+
+## Question
+Which claims from Open Factory Spec support the coordinated task slicing, execution-first shared loop and subsequent research change? Check separately: trace official repository from blog; deterministic scorers; benchmark pinning to SHA; post-run comparisons and what is optional versus required.
+
+## Where to look
+Only this source and its official supporting material: https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories. Use web tools and primary text, code or transcript, not summaries. Cite URL, access date and precise section, timestamp or revision and lines. Prior local traces show partial results can pass and retry omits evidence; no local re-audit needed. No installs, running external code, or project edits.
+
+## Budget and stop
+No time cutoff. One row per claim: supported, qualified, contradicted or unverified, precise evidence and limits, relevance to shared machinery versus workflow policy or defer. Verify title/date. Distinguish advice from enforcement. Finish after all claims accounted for; if inaccessible record attempts and exact missing evidence, never infer from the briefing.
+
+## Handed to
+Research worker for one primary source only.
+
+---
+
+entry: 182
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Which open planning follow-ups belong to approved task slicing and fixed assignment criteria?
+concerns: atomic-task-slicing
+status: open
+
+## Question
+Set the boundary for atomic-task-slicing in the coordinated sequence. Which open planning follow-ups are in scope? Exclude loop implementation and unrelated planning reforms.
+
+## Where to look
+Read the current item, records:research.md entries 129–131 as relevant, bin/govkit follow-up list --for planning --status open and each listed records:follow-ups/<id>.md. Compare overlaps against current main planning requirements and task format, with dated locators. No other worktrees, edits or outside sources.
+
+## Budget and stop
+No cutoff. Return one row per live id with proposed take/leave/not applicable, concrete body fact and reason. Reconcile to 19 or explain drift. State what the earlier research established about slicing, and any conflict between frozen criteria and when tasks are approved. Finish when accounted for; documented negative evidence is valid.
+
+## Handed to
+Research worker for planning only.
+
+---
+
+entry: 183
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Which execution follow-ups belong in the shared mechanical execution loop?
+concerns: mechanical-execution-loop
+status: open
+
+## Question
+Determine the execution boundary for the coordinated sequence. Which open execution follow-ups fit dispatch, independent proofs, write boundaries, attempts, progress recovery or notification shared where applicable with read-only research? Keep general delivery reforms separate.
+
+## Where to look
+Read records:items/mechanical-execution-loop.md, prior report 131, the current draft item, bin/govkit follow-up list --for execution --status open and each listed records:follow-ups/<id>.md. Check overlaps against main requirements, relevant code and tests including the reported backtick write-boundary issue, with dated locators. No other worktrees, edits or external sources.
+
+## Budget and stop
+No time cutoff. Return one row per live id with proposed take/leave/not applicable, concrete body fact and reason. Reconcile to 13 or explain drift. State what earlier research supports, any conflicting guarantees or blockers for shared dispatch and what must stay execution-specific. Finish when every row accounted for; documented negative evidence is valid.
+
+## Handed to
+Research worker for execution only.
+
+---
+
+entry: 184
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Partial lifecycle mapping: completeness is a substantive duty but budgets and monitoring still permit premature stopping; complete evidence inventory remains unverified
+concerns: research-completeness
+answers: 1
+outcome: blocked
+
+## Answer
+This report is partial and does not support a scope decision by itself. The requested full repository and project-evidence inventory, test-by-stage audit, and complete requirement-change decision are not established. No elapsed-time deadline caused this outcome. More research can resolve the remaining gaps; no missing owner permission or inaccessible source has been demonstrated.
+
+Observed at main commit `47cfcb765` (2026-12-12), unless dated otherwise:
+
+- Question and scope: `capabilities/research.md` requirements R1–R4 require decision-linked research, every related repository part in reports, full repository and existing evidence coverage, proportional external research and a small planner reading limit. `govkit/cards/planning.md:21-35` requires decision, budget and stop for questions and sends them to a worker. `govkit/records/research.md:16-42` asks where to look and explicitly permits stopping when the budget is spent, even though it also says short research covers every repository part. This is a concrete tension between completeness and a budget stop, not evidence that the requirement itself currently sanctions an incomplete answer.
+- Worker instructions: `govkit/bin/lib/hand.mjs:164-175,403-441` selects drafted question entries and carries them, the worker card, the full research rule and report template. `tests/govkit/hand-packets.test.mjs:30-55,121-130` checks packet inputs and basic selection/refusal, not truth or complete coverage. The worker card asks for complete and true work; neither a generic list of locations nor a declaration of completeness mechanically proves the sources were actually read.
+- Estimates and monitoring: `capabilities/sessions.md` R1–R2 require a usual evidence-based estimate, notification and a first check at twice expected; `govkit/bin/lib/hand.mjs:323-333,470,495-502,893-938` uses a 10-minute research starting figure until five results and timed monitoring. `govkit/docs/hand-over.md`, sections “The timer” and “The expected time”, says returned workers alone contribute to the duration samples, so slow failures are excluded, and the estimate is not an automatic failure limit. However sessions R2 and the implementation at `hand.mjs:916-919` offer only stop or tell the owner after an hour past first check, regardless of progress. `tests/govkit/hand-return.test.mjs:24-75,316-349` asserts both the estimate/check logic and this two-choice behavior. An estimate is not evidence of a blocker; a permission request, source actually unavailable, irreconcilable inputs, or inability to verify a needed fact can be a real blocker if recorded with attempts and needed input.
+- Interruption and return: sessions R2 and R4 require a failed worker to retain its session and last words; `hand.mjs:591,621-641,792-810` gives retry or planner work, and a wait timeout leaves a running worker running (`tests/govkit/hand-packets.test.mjs:186-205`). `govkit/docs/hand-over.md`, “The check”, describes filing under locks, no double filing, takeover after the owning session is gone, and stopping workers on blocked/findings/withdrawn routes. These are session/transport recovery guarantees; they do not by themselves guarantee recovery of partial research or a gap-targeted continuation.
+- Review and reliance: `govkit/rules/research.md`, “The record grows”, requires the owner to have seen a budget-stopped or blocked report before it supports intent or meaning. `govkit/cards/plan-review.md:45-50` asks whether research is enough at challenge level; `tests/govkit/records.test.mjs:188-194` shows it is absent at low openness, and simple work has no plan review. `govkit/bin/lib/plan.mjs:798-802` checks the presence/range of cited numbers and when outside research is needed, not substantive completeness or report outcome. `govkit/bin/lib/inputs.mjs:468-472` presents cited report outcomes. Thus format/citation checking and displayed outcomes are not the same as a verified reliance guard, and planner judgment remains indispensable. A full audit of every route and partial-report path is still needed before claiming no guard exists anywhere.
+- Resumption: `govkit/records/research.md` allows blocked and budget-stopped outcomes, and `govkit/rules/research.md` says new reports can be added as questions arise. Retry is available as above, but a guaranteed durable handoff of completed coverage, gaps, source locators and next steps into resumed work has not been established. Search alone does not prove it is absent. Preserve question identity and avoid incorrectly treating an interrupted answer as complete; inspect question-status updates and route logic before specifying a remedy.
+
+Inference, provisional: requirements changes are likely needed in research R1–R3 for explicit complete decision-sufficient lifecycle, partial-answer handling and recovery; sessions R2's hour-past-check scenario conflicts with a pure progress-monitoring policy if the policy disallows time alone forcing stop/escalation. Whether sessions R1, R4 or other capabilities need edits depends on full audit and owner scope. Preserve independent true blocker handling, notification, owner authority, source-change detection and safe resumption. Do not conflate research time budgets with test execution ceilings or historic dollar budgets. Whether any specific rule or requirement must be removed or amended is not yet finally determined.
+
+Mechanically observable: missing required sections, malformed fields, cited-entry existence, report outcome, pending hands, worker state, timers, question selection and idempotent filing. Planner/reviewer judgment: whether the inventory actually covers every relevant surface, evidence has been read deeply enough for the decision, answers are factually supported, a blocker is real, and whether the decision can rely on the evidence. A checklist can expose omitted named stages but cannot establish semantic completeness merely by being filled.
+
+## Repository surfaces
+- `capabilities/research.md` — exists; R1–R4 bind research coverage, decision linkage and delegation.
+- `capabilities/sessions.md` — exists; R1, R2, R4, R6, R11 govern estimates, monitoring, interruption, retained sessions, timers and parallel questions.
+- `capabilities/planning.md`, `capabilities/review.md` — exist; adjacent planning and review requirements; not fully mapped.
+- `govkit/cards/planning.md`, `govkit/cards/worker.md`, `govkit/cards/plan-review.md` — exist; question, worker and review instructions; research challenge is conditional.
+- `govkit/rules/research.md`, `govkit/rules/workers.md`, `govkit/records/research.md`, `govkit/records/plan.md` — exist; coverage and partial reliance instructions, monitoring and records; record template permits a budget stop.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs` — exist; packet, return and monitoring, display, plan citation and record validation. Selected sections searched; full route and status audit outstanding.
+- `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/measure.mjs`, `govkit/bin/lib/config.mjs`, `govkit.yaml` — exist; host operations, measurements and settings; located by search, not fully audited.
+- `govkit/docs/hand-over.md` — exists; owner decisions dated 2026-12-04 and 2026-12-08, packet, recovery, timer, estimates and bias; documentation is evidence, not a substitute for current code.
+- `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/records.test.mjs` — exist; packet, timer, cleanup, citation and conditional review tests. Selected test text examined, no tests run.
+- `govkit/audit/underway.md:19,47-48` — exists; historical audit identifies partial-report reliance and stale-source flags. Historical `govkit/audit/third-change-review-inventory.md:34-45,89-100` documents one research worker's 295 seconds and separately a disputed dollar-budget stop; it is not a research elapsed-time ceiling. `govkit/audit/third-change-review.md:89-92` reports a review finding omitted surfaces, useful evidence of the difference between list and coverage.
+- `research.md` on the `records` branch — exists; searched for research and partial outcomes; 2026-12-12 research entries include an explicitly blocked inventory. Full earlier research and follow-ups were not audited. `follow-ups/` on `records` includes `a-research-worker-said-it-saw-only-the-f-20261208.md`, `the-planner-sets-a-research-scope-in-pro-20261208.md`, `high-priority-the-owner-s-ranking-superf-20261208.md`, `a-plan-s-research-relied-on-can-cite-an-20261207.md`, and `a-research-report-does-not-close-the-que-20261206.md`; filenames located, bodies and status not yet verified.
+- `plans/parallel-research-workers/plan.md`, `plans/research-filing-workspace/plan.md` — exist; historical committed plans found, not entered or read. `plans/session-orchestration/plan.md` is cited by hand-over documentation; no independent audit performed. Other open changes were not entered or modified.
+- Git history — exists; `git log` identified `0a754cf66` (2026-12-10, planning-redesign accepted), `029ea74bf` (2026-12-09, parallel research accepted), `c12deab00` (2026-12-11, research filing accepted), and `47cfcb765` (2026-12-12, temporary test budgets accepted); commit summaries are not proof of every historical behavior.
+- `.govkit/hand/` and `~/.pi/agent/sessions/` — exist or are identified by the audit as project session evidence; no comprehensive log review was done. Existing research-completeness hand packet was read in full; other changes' hand files and worktrees were not entered.
+
+## External sources
+None needed: this is an internal repository scope decision.
+
+## What this changes
+Do not recommend or approve final scope from this partial report. It rules in investigation of the template's budget stop and the hour-past-check scenario, as well as report validation and resumability. It rules out treating the normal expected duration, a passing format check, or a surfaced report alone as evidence of research completeness. Requirement changes remain candidates, not owner authority.
+
+## Not checked
+Full follow-up bodies and statuses, all prior relevant research, raw session logs and check results, source-change flags, every planning and review route, question status transitions, all relevant tests and configuration, and every affected requirement/scenario remain unverified. Attempts: repository-wide keyword searches over capabilities, cards, rules, records, commands and tests; records-branch research and follow-up filename searches; targeted source and test reading; dated git history and audit search. Needed: another research pass with access to the same repository and project logs, including complete evidence inventory and lifecycle-by-lifecycle tests, plus a final coverage check. This is incompleteness of this research, not an established external access blocker. No tests or Windows actions were run, and nothing was committed.
+
+## Supersedes
+None established; prior reports have not been comprehensively reviewed.
+
+---
+
+entry: 185
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Partial scope analysis: partial answers and narrow questions are distinct failures; historical reports 50, 63 and 152 preserve important gaps, but cross-capability classification and downstream traces remain incomplete
+concerns: research-completeness
+answers: 2
+outcome: blocked
+
+## Answer
+This is not sufficient to decide complete scope. I could not establish the requested full cross-capability inventory, downstream acceptance and retry chains from the material examined. The question forbids entering other changes, and the records and logs searched so far do not establish those chains completely. Further read-only research of accessible records and logs is needed; no owner decision is justified from this partial report alone.
+
+Observed at main 47cfcb765 (2026-12-12) and records 2d53a44db (2026-12-12): `capabilities/research.md` R1–R4 require related surfaces, full project evidence and proportionate research, while `govkit/rules/research.md` says a stopped or blocked report cannot support intent or meaning unless the owner has seen that it stopped. `govkit/cards/planning.md` steps plan-research, conduct-research and shape-items ask for questions, workers and overlap decisions; `govkit/cards/plan-review.md` challenge-research asks whether research is enough. These are instructions and review judgments; I have not established the full command-level enforcement chain. `govkit/bin/lib/hand.mjs:267-268` looks up cited numbers and supplies their raw entries or missing; those lines alone do not establish relevance or completeness validation.
+
+Historical partial/retry evidence:
+- The 2026-12-08 brief `/tmp/rev7/brief-fullread.md` requested a whole read and code check for every open follow-up, one evidenced verdict each, and explicitly allowed marking unchecked. The contemporaneous `/tmp/rev7/w-fullread.log` records full-list gathering, condensed reading and the worker deciding to move quickly rather than verify all 125 in full depth. `govkit/audit/open-follow-ups-20261208-fullread.md`, opening and sections 4–5, says all 125 were read but about 70 checked and 54 rows wholly or partly unchecked, with time and certain live or records checks cited; the summary nevertheless offers fixed and duplicate lists ready to close. It is evidence of incomplete verification being included in a ranking, not evidence that 54 files were not read, or proof of why the worker stopped. The high-priority follow-up records context pressure as well as time; its account is not itself proof of a shared root cause. The exact owner action on this ranking and recovery of every unchecked row remain untraced.
+- `records:research.md` report 50, 2026-12-08, base 6f2bd9a32, is marked answered but explicitly says the packet text for later items was not seen, settings/completion/cards/docs were only located, and no tests were run. It gives detailed analysis of earlier items but loses depth for later ones. `records:follow-ups/a-research-worker-said-it-saw-only-the-f-20261208.md` identifies hand research-20261208144015 and says whether packet delivery or worker reading cut the material was not checked. Do not assert actual truncation mechanism or downstream acceptance without further proof.
+- `records:research.md` report 63, 2026-12-08, base d01ba68fb, declares stopped at the budget: some functions, test lists and texts were only counted or skimmed; it preserves contradictory counts and chooses 10 of 15 with caveats. Follow-on report 65 (same date/base, answers question 4) reads the ask and guard bodies and establishes, among other things, that Decisions was not printed. `plans/simple-work-approved-by-its-item/plan.md`, Research relied on, says 65 read what 63 only counted. Its ledger plan review says the packet supplied 62 only, the reviewer fetched 63–67 and checked selected claims, and that the owner chose the approach despite the openness limitation. This shows a partial-result disclosure and targeted follow-on, not that every omission in 63 was repaired or that the owner specifically saw its stopped status; verify the approval record before claiming the latter.
+- `records:research.md` report 152, 2026-12-12, base 47cfcb765, says blocked and not sufficient for scope. It preserves the constructed failure-header loss, numerical timing replay, seven provisional areas, provisional follow-up dispositions and explicit unverified chains. It does not prove a historic loss of every format or a common cause for retries. Report 153, same date/base, answers a separate question; its existence does not prove that report 152's gaps were closed. The later handling of 152 is not established here.
+- `records:follow-ups/open-ended-exploration-needs-its-own-way-20261208.md`, What was seen, describes research entry 30 reporting a finish notice, a plan rejecting it untried, entry 33 asking within an already chosen design and a later investigation finding it usable. This is a narrow-question/untested-inference failure, different from a partial answer to a broad question. Its history and the actual retries have not been independently replayed.
+
+Provisional classification of every open research-targeted follow-up returned by `bin/govkit follow-up list --for research --status open` on 2026-12-12 (each evidence source is `records:follow-ups/<id>.md`, Why it matters and What was seen; classifications are recommendations, not owner-approved scope):
+- `high-priority-the-owner-s-ranking-superf-20261208`: core; covers both a broad incomplete answer and a narrow exploration, but the record expressly does not establish a shared cause.
+- `the-planner-sets-a-research-scope-in-pro-20261208`: core; proportional splitting, recognizing an incomplete return and commissioning missing work directly address completeness, preserve all partial evidence.
+- `a-research-worker-said-it-saw-only-the-f-20261208`: core interface; asks to detect missing asked material and thin answer; mechanism unverified, so do not assume a packet truncation fix.
+- `open-ended-exploration-needs-its-own-way-20261208`: core boundary for question adequacy and untried options, but avoid imposing high-openness exploration on every low-rated task.
+- `a-research-hand-over-packs-every-questio-20261208`: related retry boundary; duplicate question and extra returned entry waste work and cause refusal; include preserving outstanding-question identity, do not equate all retries with failure.
+- `a-research-report-does-not-close-the-que-20261206`: related identity/closure boundary; entries 10–13 show mismatched local answer numbers and an open status; separate linkage from substantive evidence coverage.
+- `a-plan-written-after-another-change-merg-20261208`: freshness boundary; another merge can stale research even if originally complete; coordinate revalidation, do not assume every base movement invalidates every finding.
+- `the-packet-of-a-plan-review-prints-the-r-20261208`: citation/review interface; wrong-change question and missing reports; preserve provenance and reviewer access, not a substitute for adequate research.
+- `the-delivery-review-packet-gives-the-rev-20261208`: citation/review interface; wrong report numbers for the change; coordinate with delivery review rather than folding all review semantics into research.
+- `research-entries-are-numbered-when-writt-20261206`: records identity interface; concurrent numbers may point at wrong entries; link/provenance not itself depth.
+- `the-limit-on-what-a-planning-session-rea-20261208`: leave separate unless owner expands scope; reading limit after handoff and task-writing exception are cost/context policy, not answer completeness. Its own Not checked flags the task-writing tension.
+- `govkit-measure-reports-how-many-reposito-20261208`: leave separate; measures planner reading, not research completeness; entry 48 counted manually.
+
+Related open cross-capability examples, not an exhaustive inventory: `the-packet-for-a-plan-review-printed-onl-20261208` and `a-plan-review-packet-carried-one-of-the-20261209` (review) concern missing cited research; `the-packet-for-a-plan-review-prints-a-re-20261206` (review) concerns wrong-change citations; `a-research-worker-s-valid-result-is-refu-20261208` (sessions) concerns return acceptance; `a-planner-s-research-result-cannot-be-fi-20261208` (new) concerns filing. Their full bodies and present implementation have not been compared; do not infer that open status proves a current defect.
+
+Queued work observed via `bin/govkit next` and records-branch items: `phase-one-follow-up-hygiene` accounts for open follow-ups and handles duplicates but does not promise research quality; `starts-show-only-what-is-needed` filters start inputs with on-demand retrieval but must not conceal required evidence; `general-hand-over` explicitly excludes checking result content and covers external tools, not research acceptance. These boundaries are provisional; further comparison with all related queued and active work is required. No other change was entered or modified.
+
+Inference, moderate confidence: a completeness design should distinguish decision/question adequacy, complete evidence for every asked point, explicit partial/blocker status and preserved evidence for targeted continuation, and provenance/freshness; a superficial format or count check cannot alone establish depth. Preserve owner authority and the current stopped-report disclosure. Exact scope, enforcement and follow-up dispositions are not established.
+
+## Repository surfaces
+- `capabilities/research.md` — exists; R1–R4, existing research requirements and limits.
+- `govkit/rules/research.md`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md` — exist; research and review instructions, question scope and overlap decisions.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/record-cmd.mjs` — exist; selected packet and record completeness paths, not fully traced.
+- `records:research.md` — exists; dated reports 50, 63, 65, 152 and 153; not all earlier research was reviewed.
+- `records:follow-ups/` — exists; all 12 open research-targeted follow-up bodies checked for Why/What/Not checked; cross-capability list only searched by summary, not exhaustively classified.
+- `records:items/phase-one-follow-up-hygiene.md`, `records:items/starts-show-only-what-is-needed.md`, `records:items/general-hand-over.md` — exist; queued-work boundaries.
+- `plans/simple-work-approved-by-its-item/plan.md` and `plans/simple-work-approved-by-its-item/ledger.md` — exist on main; partial-report citation and selected reviewer observations.
+- `govkit/audit/open-follow-ups-20261208-fullread.md` — exists; historical delivered partial ranking and explicit gaps.
+- `/tmp/rev7/brief-fullread.md`, `/tmp/rev7/w-fullread.log` — exist outside the repository as available historical project evidence; original request and selected log passages; the full log was not read.
+- `govkit.yaml`, relevant tests and other capabilities — exist but not examined sufficiently for this question; no claim of exhaustive surface inventory.
+
+## External sources
+None consulted; this unit asks for internal scope analysis.
+
+## What this changes
+Provisionally retain distinct remedies for incomplete answers versus prematurely narrow questions, and preserve reported partial evidence, the declared limits and owner authority. Separate follow-up hygiene, session transport and review-packet provenance from substantive research quality while coordinating their interfaces. This report is blocked and is not an approval-ready recommendation.
+
+## Not checked
+Coverage check: open research-targeted follow-ups classified provisionally; related cross-capability follow-ups not exhaustively discovered, read or classified; queued work compared only for three items; report 50 packet mechanism and downstream decisions not traced; report 63 owner visibility and all recovery gaps not verified; report 152 downstream use/retry not traced; 125-row historical downstream acceptance and recovery untraced; broader session-orchestration sequence not replayed; code, tests, config, history, measurements and logs not surveyed comprehensively. The exact missing input is the complete accessible downstream approval/ledger and session-log trail for these cases and an exhaustive current follow-up and queued-work comparison. Further workers can inspect records and accessible historical logs without entering or changing other active work; if an essential record exists only in another active change, the planner must obtain an allowed committed or exported copy. No tests or live sessions run.
+
+## Supersedes
+none
+
+---
+
+entry: 186
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: The stopped report's ask and guard readings and text search were substantially continued, but its test bodies, unrun chain and conflicting historical count were not shown repaired before reliance; the session log shows the owner was explicitly told of the stop before approving, although the stated coverage was imprecise.
+concerns: research-completeness
+answers: 3
+outcome: answered
+
+## Answer
+
+Observed, mapping each omission and qualification in `records:research.md` report 63 (2026-12-08, base d01ba68fb) to later evidence before the first formal approval at 21:22 UTC:
+
+- `approvedMeaning`, `correctable`, `checkPlan` partly mode, only counted or not reread: report 65 (same date/base), sections B–C, says it read the bodies and describes approval, corrected/unchanged routes and `checkPlan`. Repair shown for those named bodies, not every guard. Its `Not checked` retains `nextOf`, re-review packet behaviour, and `fillApproval` among other gaps. The first approval's risk text expressly marked the first two unchecked (`plans/simple-work-approved-by-its-item/ledger.md`, entry 1); the independent plan reviewer later read both and found both initial assumptions false (entry 2, 2026-12-08), corrected in revised approval entry 3. This review was after the first approval, not before it.
+- Whether the plan ask prints Decisions: report 65 section A traces both ask composers and says neither prints Decisions. Repair shown, before approval; the plan relies on it under Research relied on.
+- `inputs.mjs` unread: report 65 identifies `findingsBlock`, `planBlock`, `changedFilesLines`, `inputsBlock` and describes the first two relevant uses. Partial targeted repair shown, not a full-file read or proof of all behaviours; the reviewer entry 2 does not claim a full read.
+- Test lists and test bodies only counted or title-read, with no test run: report 65 section D supplies named tests and locators, but explicitly says titles and names only, no bodies and no run. Report 66 also ran no tests. The first plan-review entry 2 says no test was run and checks selected code, files and planned proofs, not all historical test bodies. No evidence found that this omission was fully repaired before approval or the first plan review. Later execution proof is not pre-approval research.
+- Texts for the four changes, including previously unsearched `README.md`, `govkit/design.md`, `govkit/preamble/` and `govkit/standards/`: report 66 (2026-12-08, base d01ba68fb) searches those surfaces, reads hits and supplies per-text verdicts; it lists preamble and standards searched with no hit, and its Not checked retains hit-only/grep-only reading of specified long documents and nonselected needs rows. Substantial targeted repair shown, not every file read whole. The plan reviewer independently checked the requirements and found a further inconsistency (ledger entry 2); the corrected approval followed. Report 66's own list of allegedly untrue requirements is disputed in that review, so do not equate inventory with settled correctness.
+- Approximately 14-command / six-commit smallest-work chain was counted from reading, not run: the plan's alternatives and the reviewer entry 2 use the approximate command count. No evidence found of a pre-reliance end-to-end run or independent recount; the reviewer calls it measured, but that is not proof it was run. Preserve the estimate's method and uncertainty.
+- Historical counts: report 63 itself gives conflicting 7, 9 and 10 figures, chooses 10 of 15 for an approval after a review with findings, warns the sequence may reflect other reasons, and says 15 of 18 lack ratings so low openness is unknowable. `records:ledger.md` entry 31 and the owner-facing ask use 10 of 15; plan ledger entries 1 and 3 repeat it in the risk; the reviewer entry 2 explicitly notes the missing openness classification and that the owner chose the approach, but does not demonstrate a recount or resolve the inconsistent counts. No evidence found of such a reconciliation before reliance. The 10 is not evidence that 10 low-openness plans would have avoided an ask, or that all second approvals were caused by findings. Costs and the two simple-work proportions are also counted/measure-derived, not independently verified here.
+- The 15 guard sites: report 63 counts sites by grepping and cites earlier report 20, not 15 proven blockers. Report 65 section B distinguishes the actual `plan written` refusal from review guards that do not require approval and identifies untraced paths. Yet the ask's alternatives and the plan say 15 guards read the branch; do not silently turn that into 15 approval refusals. The later reviewer checks selected bodies, not a comprehensive site-by-site recount.
+- Report 67 (2026-12-08, base cfa6b6118) says high-risk/high-openness behavioural evidence needs real-agent trial runs after the cards exist; it is a prospective evidence plan, not a repair of the above historical counts or test-body omissions.
+
+Disclosure verdict: **yes, explicitly disclosed in the available historical session, before approval**, not merely inferred from a later plan citation. In the project session log for planner session `01a25756-7c01-70fb-9e9e-8d0016f3cda1`, the assistant at 2026-12-08 20:43:52 UTC says the code report stopped at its budget, describes texts/tests/ask composition as counted, and says further workers are out; at 21:12:30 it tells the owner the second report stopped at budget, that the kit accepted it on form and two more workers were sent. The owner approves at 21:22:05. The earlier 20:41 update also says it stopped. `records:ledger.md` entry 31 (checked 21:18:55, recorded 21:24:54) documents that the owner was told; its Shown block itself does not contain the research disclosure, which appears in its separate Research relied on section. The plan ledger's Shown block also omits it. The wording was not perfectly precise: report 63 itself says point 3's guard bodies were not reread, despite the messages' shorthand that the first three points were read closely. The log shows the statement was sent, not that the owner read or understood every caveat. At 20:43 the 10-of-15 evidence was already used in a proposal before full continuation; no assertion is made that all reliance waited for repair.
+
+Inference and decision: a continuation must retain the original report identity, base, outcome, omitted surfaces and method, each later repair with time/base and exact scope, unresolved omissions, contradictions and confidence, and the chronology and actual owner-facing disclosure versus recorded approval. Distinguish an estimate from a run, a titled test from a read body, a count from a verified causal explanation, and a review performed before versus after an approval. Carry the original stop forward even if a later report answers a subset; do not label the whole report repaired based only on the later report's `answered` outcome. This is evidence for a continuation record, not proof of a specific required implementation. Confidence high on the cited disclosures and explicit report limitations; medium on negative findings because only accessible case records and logs were searched.
+
+## Repository surfaces
+- `records:research.md` entries 63, 65, 66, 67 (and their headers, Answer and Not checked) — exists; stopped source, targeted continuations and trial note.
+- `records:ledger.md` entries 31–32 and `records:items/simple-work-approved-by-its-item.md` — exist; formal governance approval, what was shown, research relied on and item scope.
+- `plans/simple-work-approved-by-its-item/plan.md` and `plans/simple-work-approved-by-its-item/ledger.md` — exist; reliance, owner-facing approval, dated plan review and revised approval. `git log --all -- plans/simple-work-approved-by-its-item` establishes dated plan/review sequence.
+- `govkit/docs/ratings-policy.md` — exists; later policy account also uses the 10-of-15 estimate, after the first reliance.
+- `/home/ubuntu/.pi/agent/sessions/--home-ubuntu-Dev-osgk-minimal-.govkit-worktrees-simple-work-approved-by-its-item--/2026-12-08T20-26-55-366Z_01a25756-7c01-70fb-9e9e-8d0016f3cda1.jsonl` — exists; available historical project session showing actual messages and approval. It is a local project log outside the repository, not a new external source. The earlier planner session `2026-12-08T20-04-24-185Z_01a25741-ddf8-715c-a642-ad1ae48ae104.jsonl` — exists; earlier narrow-scope handoff context, not a disclosure of report 63.
+- Historical implementation and tests under `govkit/bin/lib/`, `tests/govkit/`, and the documents, cards and requirements in report 66 — exist at its base; treated through the dated reports and reviewer, not re-inventoried or rerun for this bounded question.
+
+Searches: `git ls-tree -r --name-only records` for research, ledger, item and approvals; `git show records:research.md`, `records:ledger.md`, and the item; `rg` for entries 63 and 65–67, the change name, stopped/budget, test bodies, guard count and 10-of-15 in the historical records, plan, ledger and policy; `git log --all` for the plan; `find` under `.pi/agent/sessions` for the historical planner sessions and `.govkit/hand` for dated research returns; extracted user/assistant text and timestamps for the relevant 20:27–21:39 interval. These searches found no separate pre-reliance count reconciliation or test-body reading; absence is limited to these surfaces.
+
+## External sources
+None needed; this is a historical project-record question.
+
+## What this changes
+Rules out treating every omission as repaired merely because reports 65–66 answered, and rules out saying the stop was not disclosed: the available log shows it was. Supports preserving both repair and still-open evidence with dated provenance and the actual disclosure, especially for numbers used in an owner decision.
+
+## Not checked
+No tests or historical workflows were run. No new audit or recount of all 18 historic ledgers, cost measurements, code and test bodies was requested; doing so would answer a different question from whether contemporaneous repair evidence exists. Other unavailable communications or the owner's actual comprehension cannot be established from the logs. No other active work or outside research was examined.
+
+## Supersedes
+None. This adds the actual disclosure and per-omission limits to the earlier partial observation; it does not overturn a completed earlier report.
+
+---
+
+entry: 187
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Intent approval checks research record shape, not question coverage, outcome disclosure or evidence judgment.
+concerns: research-completeness
+answers: 4
+outcome: answered
+
+## Answer
+Observed on main at 47cfcb765, 2026-12-12. Matrix assumes otherwise valid drafts, ratings, starting selection, no outstanding worker, and for a commit an unchanged successful shared check plus owner words. “Pass” means no refusal for the stated research defect, not that every unrelated prerequisite passes. Both routes share collection, gate and entry validation (`govkit/bin/lib/action.mjs:1027,1201-1249,1269-1317`); the two check forms run these same checks before returning; the two commits require the shared check fingerprint and owner words (`action.mjs:84,1184-1191,1389-1409`). Approve-and-plan additionally needs a selectable ready item (`action.mjs:1253-1265`).
+
+| Case | Approve and stop: check / commit | Approve and plan: check / commit | Evidence and qualification |
+| --- | --- | --- | --- |
+| Missing report for an asked question | Pass / pass | Pass / pass | Research drafts have conditional “when” declarations, treated as optional, not a route-required report (`planning.md:191-193`, `action.mjs:316-338,1205-1225`). A still-out worker refuses either route, but a failed/stopped/absent worker is not proof of a report (`action.mjs:1034-1038`, `hand.mjs:727-734`). Direct test: `tests/govkit/action-intent.test.mjs:194-225` commits a question without a report; `tests/govkit/check-route.test.mjs:241-276` checks and commits both routes with no research drafts. These do not separately test an open question plus missing report in all four cells; the general code supports the inference. |
+| Report answers wrong question | Pass / pass | Pass / pass | A report's `answers` must be nonempty, but validator does not resolve or compare its values to relevant questions (`records.mjs:202-241`, `record-cmd.mjs:365-387`). Hand packet pre-fills selected numbers (`hand.mjs:427-429`), but return validation checks kind, record, action and summary, not `answers` (`hand.mjs:556-572`); this is not a semantic coverage gate. Test `hand-packets.test.mjs:494-502` proves packet prefill, not a refusal for mismatch. Tested-search gap: no focused intent route mismatch test found. |
+| Budget-stopped report relied on without owner seeing that | Pass / pass | Pass / pass | `outcome` is a valid enum (`records/research.md:51-54`; `records.mjs:75-83,214-222`); no route comparison with disclosure or owner text. Rule `research.md:60-68` forbids reliance unless owner has seen the stop, an instruction, not a mechanical refusal. Check composes the ask from intent inputs, not automatically from report outcome (`action.mjs:1305-1311,1370-1387`; `plan.mjs:1016-1022`). Tested-search gap: no focused four-cell test for budget stop or disclosure. |
+| Blocked report relied on without owner seeing that | Pass / pass | Pass / pass | Same as budget stop: `blocked` is a valid outcome and the rule requires disclosure, but neither gate checks reliance or shows the outcome automatically. A report with an actual `- [open]` finding line does trigger the general open-findings refusal (`action.mjs:1359-1362`); blocked outcome alone does not. Tested-search gap: no focused four-cell blocked-report disclosure test. |
+| Answered report omits a subpoint | Pass / pass | Pass / pass | A nonempty Answer section and valid enum suffice; no check checks each subpoint against the question (`records.mjs:202-241`, `record-cmd.mjs:365-387`). Completely empty required sections or malformed fields fail on either route; this case has a nonempty partial answer. Tested-search gap: no focused subpoint completeness route test. |
+| Planner evidence judgment absent | Pass / pass | Pass / pass | For beyond-simple work the approval's Research relied on section is structurally required, but any nonempty answer, including `none needed: ...`, passes; no explicit adequacy judgment, coverage comparison, or proof that a cited report supports the item is required (`records/governance-ledger.md:54-65`; `record-cmd.mjs:365-387`). Simple work omits that section. Planning instructs the planner to work from the report (`cards/planning.md:21-35`); that is not a refusal. Tested-search gap: no focused test for missing planner evidence judgment across all four cells. |
+
+The structural gate rejects malformed or unfilled touched research drafts, not absent optional ones; valid receipts are reused and changed/unsubmitted drafts are revalidated (`record-cmd.mjs:618-634`). Research drafts collected at check are fingerprinted, so editing them afterward can cause `changed-since-check`; this protects consistency, not adequacy or disclosure. Check writes its fingerprint and owner-text scratch file, not a records commit (`action.mjs:1386-1409,1436-1455`). A worker still out is an independent temporary refusal, not a guarantee that failed or returned work is complete. `hand.mjs:556-572` checks return shape less deeply than the route gate.
+
+Inference, high confidence in reachable code, moderate in exhaustive test coverage: the missing intake guarantees are (1) a decision-scoped inventory linking every question material to proposed intent to a report or an explicitly justified no-research/planner-note alternative; (2) verified identity and coverage of each question, including subpoints, not merely a filled `answers` field and an `answered` label; (3) an explicit planner judgment on sufficiency and remaining gaps, tied to the particular recommendation and evidence; (4) for reliance on stopped or blocked work, actual owner-facing disclosure of that status before approval and a checked link between disclosed evidence and the approved intent; (5) the same refusal behavior in both check forms and both commit routes, retaining normal fingerprint/owner requirements. These are proposed guarantees, not claims that a mechanical parser can decide factual completeness: planner judgment and an auditable owner-facing disclosure are needed. Do not require a report where a properly justified alternative is allowed by the existing research rule.
+
+## Repository surfaces
+- `govkit/bin/lib/action.mjs` — exists; both route handlers, optional draft collection, worker-out guard, gate, check fingerprints, and ask construction; lines cited above.
+- `govkit/bin/lib/record-cmd.mjs` — exists; receipt validation and route gate, lines 1-3, 365-387, 618-634.
+- `govkit/bin/lib/records.mjs` — exists; template-derived enum, required fields and nonempty sections, lines 67-103, 202-241.
+- `govkit/bin/lib/hand.mjs` — exists; packet question numbers, result validation and outstanding worker state, lines 427-429, 556-572, 727-734; relevant boundary before intake, not a substitute for its gate.
+- `govkit/bin/lib/plan.mjs` — exists; `intentShown` builds the owner ask from intent parts, lines 1012-1022.
+- `govkit/cards/planning.md` — exists; research delegation and owner check instructions, lines 21-35, 73-82, 191-193.
+- `govkit/rules/research.md` — exists; repository coverage and disclosure rule, lines 13-28, 60-68.
+- `govkit/records/research.md` — exists; question/report schema and outcome choices, lines 9-54, 56-81.
+- `govkit/records/governance-ledger.md` — exists; approval research section and command-composed owner text, lines 19-37, 54-65.
+- `capabilities/research.md` — exists; recommendations rest on named research and one growing research record, lines 5-30; delegation lines 57-73. Requirements are not themselves a route refusal.
+- `capabilities/records.md` and `capabilities/owner-approvals.md` — exist; record answering and approval requirements, searched for applicable intent guarantees; no separate implemented research completeness gate established.
+- `tests/govkit/action-intent.test.mjs` — exists; question-only commit and regular validation, lines 194-256.
+- `tests/govkit/check-route.test.mjs` — exists; both routes check and commit with no research, and shared check, lines 241-276.
+- `tests/govkit/record.test.mjs` and `tests/govkit/records.test.mjs` — exist; record/section structural validation and receipts, `record.test.mjs:81-100`, `records.test.mjs:49-54`.
+- `tests/govkit/hand-packets.test.mjs` and `tests/govkit/hand-return.test.mjs` — exist; packet-number prefill and return handling, `hand-packets.test.mjs:494-502`, `hand-return.test.mjs:461-473`.
+- `govkit/docs/action-command.md` — exists; documents optional research drafts, line 67; later plan checks excluded.
+- `govkit.yaml` — exists but not used; no project setting identified that adds a research-completeness check to these routes. Searched `govkit/bin/lib`, `govkit/cards`, `govkit/rules`, `capabilities`, and `tests/govkit` for research, answers, outcome and approval. No separate focused tests for the four unproven semantic cases were found; this is a search gap, not a test failure.
+- Records and open plans: `research.md` is on the records branch, not the main tree (`govkit/records/research.md:3-7`); no live records were modified. Other open plans were excluded by the question; no separate intent gate surfaced in the route trace.
+
+## External sources
+None needed: the question is about current repository behavior.
+
+## What this changes
+Rule in decision-scoped question coverage, planner sufficiency judgment, and disclosure tied to owner-facing intent as intake guarantees; rule out treating structural validity, a worker return, or a checked fingerprint alone as proof of complete research. Whether and how to implement the guarantees remains a planning decision.
+
+## Not checked
+No live writes or test runs: the question asks for existing project evidence. Matrix conclusions beyond existing focused tests are code-trace inferences, not observed runtime experiments. Later plan approval and other changes were deliberately excluded; no claim is made about them. Records branch content and unrelated historic sessions were not inspected because the bounded question asks for current route behavior and existing focused tests.
+
+## Supersedes
+None.
+
+---
+
+entry: 188
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Later checks catch malformed references but do not establish research completeness; review depth and timing leave path-specific gaps.
+concerns: research-completeness
+answers: 5
+outcome: answered
+
+## Answer
+
+Evidence is the repository at commit 47cfcb765, observed 2026-12-12. Mechanical means a command refuses, advisory means a card, template or rule instructs a person, and unchecked means the traced command does not verify the substance. This is a static trace, not a live experiment.
+
+Shared checks: `record submit plan` calls `analysePlan` (`govkit/bin/lib/record-cmd.mjs:533-543`), which calls `checkPlan` but explicitly filters out out-of-range research citation errors; before open it also suppresses task-part problems. The later `plan written` route calls `checkPlanWritten` (`govkit/bin/lib/action.mjs:1368,1807-1832`). For a due Research relied on section, `checkPlan` (`govkit/bin/lib/plan.mjs:723-737,798-803`) refuses empty/missing sections, a value neither beginning with none nor citing a number, out-of-range numbers, and no citation when both research ratings require outside research. It counts ledger entries plus drafted research entries, not reports answering the relevant question (`action.mjs:1819`); there is no examination of kind, answers, outcome or content. `parsePlan` obtains citations from the first bullet only when one exists (`plan.mjs:677,692`): later bullet citations are not counted or supplied to the review packet. A number in range can therefore designate an unrelated question, note or report; `none` can pass repository-only work. `checkPlanRefs` (`plan.mjs:1047-1071`) requires at least one listed path and one existing path when tasks exist, and checks task-step paths against listed parts; it does not check the inventory is exhaustive or that evidence was read. Those checks are real but do not prove any omitted subpoint or planner judgment. `govkit/records/plan.md:31-38,127-131` instructs the planner to list evidence and relevant research; `govkit/rules/research.md` instructs that a blocked or budget-stopped report cannot support meaning unless the owner has seen that fact. Neither is a semantic check in the traced route.
+
+| Path, in order | Missing or wrong report | Blocked or budget stop | Omitted subpoint | Missing planner judgment |
+|---|---|---|---|---|
+| Simple: submit plan → check and record plan written on the item yes → no plan review | Research section is not due; submit/route require Parts affected, not a research report. Mechanical checks above apply only when a research section is due; no semantic check of report relevance. Advisory: planner researches as needed and works from reports (`govkit/cards/planning.md:21-34`), lists affected parts and evidence. | Advisory research rule requires disclosure to owner if such a report supports meaning; no later outcome/owner-awareness gate traced. | Advisory inventory and evidence listing; path/existence checks only. Nothing proves all subpoints or evidence included. | Planner must compare the plan with the item and rate from parts (`planning.md:103-136`); route explicitly says it does not compare them (`action.mjs:1436`). No distinct research-completeness judgment is mechanically required. |
+| Design choice: submit Meaning → `plan written --check` → owner approves/open → write tasks and `plan written` → fresh challenge review | First submit does not check citation range; route checks count and syntax, not report kind or relevance. Packet gives only parsed cited entries (`hand.mjs:267-268`); if a cited number has vanished it prints missing. Card blocks on missing inputs (`plan-review.md:19-21`), but wrong/uncited report is not mechanically detected. | Research rule is advisory on owner awareness, not checked before approval; reviewer can see cited outcome but must judge it, with no automatic owner-disclosure gate. Owner approval precedes review, so review cannot retroactively prevent an uninformed approval. | Review template asks reviewer to check coverage against repository itself (`plan-ledger.md:104-108`), and challenge all decisions and unasked questions (`:114-119`); these are judgments, not enforced enumeration. | Challenge review asks whether research supports approach and alternatives, and each decision/claim rests on a report (`plan-review.md:45-50`, `plan-ledger.md:114-119`); no specific planner completeness judgment is required or automatically verified. Review entry validation checks form, not truth of judgments. |
+| Review first: submit whole plan → `plan written` without plan approval → fresh ordinary review → owner approves reviewed plan | Shared syntax/range checks apply. Packet supplies cited entries only and card blocks an explicitly missing input; wrong, unrelated or uncited reports remain unchecked mechanically. | Rule is advisory; ordinary reviewer can read a cited outcome and raise a finding, but route does not evaluate outcome or whether owner saw it. Reviewed-plan approval checks the standing review, open findings, owner words and fingerprints (`action.mjs:1635-1675`), not research status. | Ordinary review instructs coverage against the repository under risks (`plan-ledger.md:104-108`) and checks parts affected; it can find omissions but is not a mechanical completeness proof. | Ordinary review does not include the explicit research-sufficiency challenge: it is conditional on openness middle/high (`plan-review.md:45-50`); low-openness packet and entry omit it (`tests/govkit/hand-packets.test.mjs:531-538`, `tests/govkit/records.test.mjs:192-194`). No planner completeness judgment is specifically gated. |
+
+In-place bypass: `action.mjs:1460-1463,2005-2013` says no plan is written; the above plan-submission and plan-review gates do not run. The item approval and in-place check are outside this later-planning trace. Do not infer that this bypass has a plan's research field.
+
+Review routing is not entirely unchecked: `action.mjs:1314-1316,1354-1356` validates review entries and refuses progression with open findings, and `plan-review.md:19-21` instructs blocking on a missing input. These mechanisms rely on the reviewer identifying and recording the problem. A wrong but present report, a report stopped with no disclosure, or an unlisted aspect can pass if no finding is raised. The first-bullet parser additionally limits the evidence the packet automatically supplies, even when more citations appear in the plan.
+
+Inference and confidence: high for the enumerated static checks and path ordering; moderate for universal negative claims, bounded to the traced functions and searches. Later planning and review provide advisory opportunities to catch gaps, but cannot be relied on to catch all gaps. A finding or a missing input can stop a path; it is not evidence that every defect is automatically found.
+
+Requirement scenarios implicated: research's recommendation and report inventory and nothing-to-research scenarios (`capabilities/research.md:5-18`); research's affected parts, project evidence, simple work and beyond-repository scenarios (`:35-52`); facts needed and planner judgment (`:57-73`); review's every-review inputs, ordinary review judgment and open-problem challenge (`capabilities/review.md:39-51`); and planning's task-feasibility research before review (`capabilities/planning.md:160-167`). The present ordinary-review scenario does not explicitly require a universal research-sufficiency decision, while the open-problem scenario does.
+
+## Repository surfaces
+
+- `govkit/bin/lib/record-cmd.mjs` — exists; plan submission and suppression of citation-range errors.
+- `govkit/bin/lib/plan.mjs` — exists; rating paths, parsing first-bullet citations, syntax/range and parts/path checks.
+- `govkit/bin/lib/action.mjs` — exists; ordered plan routes, review-first approval, checks and in-place bypass.
+- `govkit/bin/lib/hand.mjs` — exists; review packets supply parsed citations and mark absent entries missing; bounded re-review gives names instead of full text.
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md` — exists; planner instructions and review-blocking/challenge conditions.
+- `govkit/rules/research.md`, `govkit/records/research.md`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md` — exists; advisory stopped-report rule, record outcomes, plan evidence and reviewer questions.
+- `capabilities/research.md`, `capabilities/review.md`, `capabilities/planning.md`, `capabilities/proportion.md` — exists; requirements and scenarios defining the path and research obligations; proportion identified by research search, not separately traced beyond path logic.
+- `tests/govkit/plan.test.mjs:582-583,844-851,944-972` — exists; tests citation shape/range and ratings, parts presence/path coverage; no test found there asserting correct report kind, outcome, completeness, or planner judgment.
+- `tests/govkit/record.test.mjs:291-304`, `tests/govkit/records.test.mjs:167-194`, `tests/govkit/hand-packets.test.mjs:531-538` — exists; due sections and review challenge conditional on openness, not semantic completeness.
+- `tests/govkit/check-route.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs` — exists; searched for research/route evidence; no targeted later-path tests found covering all four gap classes.
+- `govkit.yaml`, `plans/`, records branch `research.md` — exists or project records as applicable; no configuration-specific research validation was found in searches of `govkit/bin/lib` and tests. Individual historic reports and open plans were not analysed because question asks current later gates, not the merits of any existing plan.
+
+## External sources
+none needed: the current repository answers this question.
+
+## What this changes
+
+Rule out relying solely on later command checks or ordinary review to repair incomplete intake research. Consider explicit guarantees at plan submission/approval and across both review levels for matching relevant reports, stopped-report disclosure, coverage of subpoints, and a recorded planner completeness judgment; preserve simple work's intended short research record and the distinct in-place bypass. For design-choice work any guard needed before the owner's informed approval must run before that approval, not only at later review. This is a recommendation about possible meaning, not authority to change requirements.
+
+## Not checked
+
+No commands that submit, approve, review or mutate plans were run, and no tests were run: the question requests existing evidence only. Intake, execution and delivery were excluded. Full project history, all unrelated tests, individual open plans and reports were not read; searches focused on current requirements, later route handlers, validators, cards, packets and focused tests. No claim is made that an observed real plan actually passed with a gap.
+
+## Supersedes
+none.
+
+---
+
+entry: 189
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Whole reports survive filing, but question status, stable identity and subquestion progress are not automatically reconciled or carried into retries.
+concerns: research-completeness
+answers: 6
+outcome: answered
+
+## Answer
+Observed at main base `47cfcb765`, 2026-12-12. Common mechanics: `govkit/bin/lib/hand.mjs:164-176,384-403,424-442,556-575,591-606,622-722,794-829` selects question **positions in the current draft**, puts their complete raw entries and positions in a new packet and `answers` header, and files one syntactically acceptable report into the report draft. It checks kind, record, action and nonempty summary, not whether research is actually complete, whether outcome is truthful, or whether `answers` matches the assigned positions. Receipt completeness is separately reported, and an incomplete receipt still leaves the hand returned and the entry in the draft. A later route appends entries to the records ledger (`govkit/bin/lib/action.mjs:1270-1325,1484-1510`); `govkit/bin/lib/records.mjs:238-245` allocates ledger entry numbers at append. Positions are not guaranteed to equal those ledger numbers; no remapping of `answers` was found. `govkit/records/research.md:3-7,48-54` describes a question status updated when answered and ledger-number references, but the traced filing and route paths do not update status from a report. An editable status is allowed by `records.mjs:260-270`, not automatically changed. Thus draft/filed is not itself a committed ledger record.
+
+Matrix (survival / status / assignment / skipping):
+
+- Returned partial, labelled `blocked`: the complete written report is taken into the draft, subject to the structural checks and receipt above, and can subsequently be recorded; partial claims are preserved as prose. Status is not automatically changed, even on a later route. A new hand receives the selected original question draft, not the prior report or a generated list of gaps; planner may manually read and carry forward verified evidence by editing the question or directing a worker. No automatic subpoint skip or verification. The research rule says a blocked report cannot support intent or meaning unless the owner has seen that it stopped (`govkit/rules/research.md`, “The record grows”).
+- Returned partial, labelled `answered`: exactly the same survival and retry inputs; the label is a worker claim, not a semantic completeness check. Status likewise does not automatically update. No automatic verified-subpoint skip; a planner must inspect the report and decide whether it really answers the question. Incorrectly labelling a partial answer therefore risks treating incomplete work as complete; do not infer validation from a successful take-in.
+- Interrupted with an unfinished `result.md`: if the hand is explicitly stopped, it is marked failed without taking in any result; its session stays open, last words are shown, and the existing result file is not removed by that path. A subsequent wait on the failed hand does not file it. It is only potentially recoverable by a person reading that file or session and judging/completing it; there is no automatic checkpoint transfer. If instead the worker ends and a check takes in the file, the structural test can accept even an unfinished entry and report an incomplete receipt, or reject malformed content and mark failed. Status is unchanged either way. A new hand gets the question, not unfinished evidence; skipping requires manual recovery and judgment.
+- Failed before a result: no report is available to file; the failure record and last words survive and the session remains open. Check or wait records failure; a subsequent hand can also mark an ended no-result hand stale and start again. Status is unchanged. The suggested retry selects the same positions and receives the current question text, not automatically extracted log progress; only manual inspection could recover any evidence from the retained session. No automatic skip.
+- Retry after one of several questions answered: returned reports are appended individually and can coexist, including concurrent returns; choosing `--questions` can manually restrict a new hand to remaining positions, but omitting it selects every current draft question, including the already answered one. A returned hand no longer holds a question; no status or report-content filter prevents reassigning it. The new worker gets its selected question entries, not previous reports or per-question verified subpoints. Even if only an unanswered question is selected, skipping previously checked pieces inside it requires manual transfer. Changing order or removing question entries changes positional identity and can misassociate old assignments or `answers` with ledger entries.
+
+Inference, high confidence for traced current code; the interrupted-file acceptance is conditional on content and receipt. No run tested these partial cases. A meaningful gap-only guarantee needs durable, attributable per-question evidence and remaining gaps, stable identity across draft positions and committed ledger numbering, truthful completion/status semantics, and explicit delivery of verified reusable evidence to the continuation; also define when an interrupted checkpoint is safe to recover. Current human inspection and selective hand-over are possible but do not guarantee any of these automatically.
+
+## Repository surfaces
+- `govkit/bin/lib/hand.mjs` — exists: selection, positional identity, packet generation, structural result checks, filing, failure, stop, timer-only `hand again` and retry; cited above. `hand again` moves the check timer, not a fresh assignment.
+- `govkit/bin/lib/action.mjs` and `govkit/bin/lib/records.mjs` — exists: draft validation and ledger append/numbering, allowed status edits; no automatic report-to-question reconciliation found in traced route.
+- `govkit/bin/lib/record-cmd.mjs` and `govkit/bin/lib/inputs.mjs` — exists: receipts and research entry listing; inputs list summaries/status (`inputs.mjs:277-307`) rather than creating continuation evidence.
+- `govkit/records/research.md` and `govkit/rules/research.md` — exists: question/report schema, status expectation, record growth and limits on blocked/budget-stopped reports.
+- `capabilities/research.md:5-31,36-52` — exists: repository coverage, report inventory, and citation of already answered questions; no within-question checkpoint/resume scenario found.
+- `capabilities/sessions.md:30-43,108-113,243-257` — exists: result/failure, retained session and parallel whole-report guarantees; no automatic evidence transfer in those scenarios.
+- `govkit/docs/hand-over.md:165-181,228-254` — exists: questions as drafted are packet inputs, filing and concurrency semantics.
+- `tests/govkit/hand-packets.test.mjs:30-44,200-236,494-502,771-800` and `tests/govkit/hand-return.test.mjs:303-312,461-481` — exists: positional packet, invalid/accepted take-in, failure/reassignment, whole concurrent results. Searched these and `tests/govkit/records.test.mjs` and `tests/govkit/record.test.mjs` for partial, blocked, answered, status, answers and retry: no focused assertion found for any of the five matrix cases, subpoint recovery, or report-driven question status.
+- `govkit/audit/open-follow-ups-20261208-part-4.md:12` — exists: earlier local audit observed reports not closing questions and positional answers; corroborating historical evidence, not authority.
+- `plans/parallel-research-workers/plan.md` and `plans/research-filing-workspace/plan.md` — exists: prior implementation context, identified by tree; not relied on for current behaviour. Other active work was not inspected, as directed.
+- Local intake partial return — exists but not used: implementation and focused tests were sufficient; no claim is made about that return.
+
+## External sources
+None needed: this question concerns current repository behaviour.
+
+## What this changes
+Rules out assuming that an `answered` label, a filed partial report, a retained session, or selecting question numbers provides gap-only continuation. New guarantees should cover the evidence and identity boundaries above while distinguishing automatic recovery from an explicitly manual fallback. Affected existing scenarios are research's already-answered-question scenario and sessions' worker-result, failed-worker and parallel-report scenarios; add interruption, partial return and multi-question continuation scenarios rather than weakening whole-report retention.
+
+## Not checked
+No tests executed and no live writes or host operations performed; this is static tracing, not proof of runtime behaviour. Other active work, external sources, unrelated review and approval paths, and the optional intake partial return were not read. The code search does not prove behaviour outside the traced current main paths.
+
+## Supersedes
+None.
+
+---
+
+entry: 190
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Fourteen sessions follow-ups reconciled; one research-result continuation overlap proposed for narrow inclusion.
+concerns: research-completeness
+answers: 7
+outcome: answered
+
+## Answer
+Observed on 2026-12-12: `bin/govkit follow-up list --for sessions --status open` returned 14 distinct ids; all 14 full bodies were read from `records:follow-ups/<id>.md`. The count matches the question; no drift. Recommendations below are inferences about this question's scope, not a determination that the historical faults remain reproducible. Each row cites its full body by id in that records path.
+
+| Follow-up id | Proposed | Body fact and scope boundary |
+|---|---|---|
+| correct-the-separate-branch-created-noti-20261211 | leave | Separate branch-created notices can misstate when a commit precedes plan approval; approval messaging, not research monitoring or continuation. |
+| add-a-way-to-reconcile-an-uncertain-plan-20261211 | leave | An uncertain independent planner launch cannot be attached to a found host session or recorded as confirmed non-start; planner launch reconciliation, not research progress or gaps. |
+| the-thrown-error-for-a-refused-start-rea-20261209 | leave | Refused model start prints a doubled `Error:` prefix; error presentation, not a research checkpoint or real blocker policy. |
+| tests-govkit-move-from-old-kit-test-mjs-20261209 | leave | Move-helper test setup leaves `GOVKIT_LAUNCHER=none` in effect despite a fake Paseo CLI; test isolation, not research continuation. |
+| when-govkit-open-and-the-route-that-star-20261208 | leave | Opening a change and starting its reviewer created duplicate Paseo workspaces; workspace lifecycle, not research monitoring. |
+| the-kit-omits-the-background-mark-so-a-w-20261208 | leave | A worker inherits a hidden planner's background mark, making it hidden; visibility/launch placement is distinct from progress checkpoints or resuming gaps. |
+| status-shows-whole-minutes-only-a-hand-o-20261208 | leave | Status displays whole minutes and does not mark a hand filed by a takeover although `tookOver` is recorded; a general status presentation issue, not evidence of missing research checkpoints. Current `govkit/docs/hand-over.md:315-325` describes takeover and `tests/govkit/hand-return.test.mjs:357-368` checks recorded takeover. |
+| govkit-design-md-what-the-kit-does-not-g-20261208 | leave | Design text about session mechanics can be mistaken for absence of session guarantees; document clarity, not the research monitoring boundary. |
+| ask-paseo-s-makers-for-a-finish-notice-o-20261208 | leave | The current service call for a finish notice is not a Paseo CLI option and may change; general notification integration, not research-specific continuation. Current `govkit/docs/hand-over.md:275-295` explains why both notification and timed checks exist. |
+| a-service-call-that-fails-with-no-error-20261208 | leave | A no-code `bad port` error was treated as an uncertain start, skipping a safe plain-start fallback; general launch classification/retry, explicitly outside scope. Current `govkit/bin/lib/launch.mjs:525-536` distinguishes not-sent from uncertain calls. |
+| a-research-worker-s-valid-result-is-refu-20261208 | take, narrowly | A valid research result was refused as `not-started` after planning restarted; manual copying and stopping the hand lost the kit's return record. This directly obstructs research continuation and preserving completed work; investigate only the research-result filing/continuation boundary, without a general retry or worker redesign. Current `govkit/bin/lib/hand.mjs:665-681` still refuses a valid result when its action is not live, but this alone does not prove the historical restart defect persists; `tests/govkit/hand-return.test.mjs:514` covers a not-started refusal, not necessarily that reported restart case. |
+| a-planner-whose-change-was-withdrawn-is-20261208 | leave | The recorded title and why text are truncated, but say a withdrawn planner should be renamed and currently keeps its planning name; planner lifecycle naming, not research continuation. |
+| a-planner-on-a-stronger-profile-than-the-20261208 | leave | The owner wanted a cheaper planner selected before research and plan writing rather than at the first ask; model-selection timing, explicitly excluded even though research is mentioned. |
+| a-later-kit-command-closes-the-workspace-20261208 | leave | A finished planner and workspace can remain open, and a later command could close the workspace; cleanup after a change, not research monitoring. |
+
+Research-specific boundary: `capabilities/sessions.md:38-47` applies the hour-past-first-check scenario to a worker without a research exception. `tests/govkit/hand-return.test.mjs:341-352` actually exercises a `research-...` hand and asserts only stop or tell the owner, with no again/wait. `govkit/bin/lib/hand.mjs:916-939` implements the threshold for a running hand generically. Thus a proposal that research continue past that point without an arbitrary escalation/deadline must address this existing requirement and behavior explicitly, not assume research is exempt. It offers escalation, not automatic failure: `govkit/docs/hand-over.md:371-384` says a hand is not failed at a fixed limit. Expected time drives monitoring, not a proof of a blocker (`govkit/docs/hand-over.md:371-391`; `govkit/rules/workers.md:14-17`). This scenario is current baseline evidence, not a fifteenth follow-up.
+
+Confidence: high for the count, body facts, current written requirement and tested research case; moderate for proposed inclusion, which is a scope judgment. No reproduction of the historical return fault was attempted.
+
+## Repository surfaces
+All locators describe main commit `47cfcb765` and the live records list inspected 2026-12-12.
+- `records:follow-ups/` — exists: the live list and 14 full body files cited above, including their recorded dates and bases; the records are historical observations, not current reproductions.
+- `capabilities/sessions.md:1-47` — exists: expected time, notice, timed checks, and hour-past-check rule, applicable to research as a worker.
+- `govkit/bin/lib/hand.mjs:665-681,916-939` — exists: valid-result live-action guard and generic running-worker check threshold.
+- `govkit/bin/lib/launch.mjs:525-536` — exists: launch error classification relevant to the excluded no-code launch follow-up.
+- `govkit/docs/hand-over.md:275-325,345-391` — exists: finish notices, takeover, timer, escalation and expected-time rationale.
+- `govkit/docs/action-command.md:16,42-55` — exists: hand and monitoring interface, including hour-past-check choices.
+- `govkit/rules/workers.md:1-21` — exists: printed estimate and judgment of running/stuck workers.
+- `tests/govkit/hand-return.test.mjs:341-368,514` — exists: research hour threshold, takeover and not-started refusal tests; inspected, not run.
+- `tests/govkit/launch-contract.test.mjs:141-148` — exists: uncertain-launch boundary; not a reason to add general retry work.
+- `govkit/docs/hand-over.md:77-93` — exists: finish-notice service and uncertain-start context, outside the proposed research-only inclusion.
+- Other worktrees, external sources and broad intake/retry research — exists but not used: explicitly excluded by the handed question. No claim is made that every unrelated sessions surface was exhaustively examined.
+
+## External sources
+None needed; repository and its own records answer this bounded question.
+
+## What this changes
+Propose taking only the valid research-result refusal into the research continuation decision, scoped to preserving/filed completed research rather than general hand-over redesign. Leave the other 13 open for their own work. Any research-specific departure from the existing hour-past-check escalation needs an explicit requirement and implementation decision; estimates alone must not be treated as proof of a real blocker.
+
+## Not checked
+No tests were run and no historical incident was reproduced. Did not investigate general intake or retry, other worktrees, external material, model changes, or current validity of every unrelated follow-up. The historical return follow-up itself leaves the cause and read location unchecked; this report does not infer them.
+
+## Supersedes
+None.
+
+---
+
+entry: 191
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Three review follow-ups concern missing or misattributed research; the other 17 concern separate review policy or test infrastructure.
+concerns: research-completeness
+answers: 8
+outcome: answered
+
+## Answer
+Observed on 2026-12-12: `bin/govkit follow-up list --for review --status open` returned exactly 20 IDs, all read in full from `records:follow-ups/<id>.md`. The expected count of 20 and live count agree: zero net drift. No earlier ID inventory was supplied, so equal counts do not establish unchanged membership. The newest slow-file follow-up was created and opened on 2026-12-12 (records commits 839d0c5bc and 4d85e5b17); a replacement or prior membership drift cannot be inferred without a dated earlier snapshot. The 20 rows below match the live list once each. Take/leave are recommendations, not status changes.
+
+| Full follow-up ID | Proposed | Body fact and boundary |
+|---|---|---|
+| the-test-file-tests-govkit-deliver-test-20261212 | leave | Delivery test file took 66 s against 60 s; test duration, not research transmission. |
+| consider-moving-the-project-s-testing-le-20261210 | leave | Three checks exceeded the growing 180 s figure, latest 252.3 s; testing level, not evidence completeness. |
+| the-testing-standard-s-paragraph-label-f-20261209 | leave | Slow-test sentence is under Flaky tests; testing documentation label, not reviewer research. |
+| the-project-check-s-expected-time-and-ce-20261209 | leave | Whole-second timeouts and no injected clock cause real waits; test timing infrastructure. |
+| the-delivery-review-packet-s-entry-to-fi-20261209 | leave | Submit rejected a delivery-result heading on 2026-12-09; output template compatibility, not research input. Duplicate of the 2026-12-08 delivery heading report below, different observed run. |
+| the-copy-helper-keys-its-cache-by-the-bu-20261209 | leave | Two builders called buildBegin could share a cache key; fixture isolation, not research handoff. |
+| let-the-delivery-check-take-its-run-time-20261209 | leave | Move-up test sleeps 1.2 s; delivery timing seam, not research completeness. |
+| ci-runs-the-kit-s-check-on-node-20-11-wh-20261209 | leave | CI Node 20.11 differs from guide/host Node 22; runtime compatibility. |
+| bring-the-testing-guide-template-s-openi-20261209 | leave | Guide mentions the old rule and an outdated merge-base limits check; guide maintenance. |
+| at-delivery-a-task-s-proof-is-not-run-on-20261209 | leave | Fourteen repeated proofs took about 600 s beside a 290 s suite; proof reuse and timeout, not research evidence handoff. |
+| a-plan-review-packet-carried-one-of-the-20261209 | take | Test-budget packet carried report 87, omitted relied-on 88 and task reports 91 and 92; completeness of actual relevant evidence, including task research beyond formal citations. |
+| the-testing-standard-says-agents-never-r-20261208 | leave | Testing, guide and live-check rules disagree over who runs slow trials and blocking; unrelated trial policy. |
+| the-packet-for-a-plan-review-printed-onl-20261208 | take | Packet carried 62 but omitted 63–67 and 20; reviewer could rely on an overturned recommendation. Same missing-multiple-reports class as test-budget, separate observed change. |
+| the-live-check-standard-says-the-real-ag-20261208 | leave | Live check does not specify model under test, possibly allowing cheap-model trials as proof for a strong planner; model validity of trials rather than research packet provenance. |
+| the-kit-should-decide-the-re-check-of-a-20261208 | leave | Request is automatic selection of fresh versus planner re-check and measurement of replaced meaning; re-review policy, not delivery of research evidence. Trace bounded packets separately below. |
+| the-entry-a-delivery-review-packet-gives-20261208 | leave | Same delivery heading rejected in session-orchestration packet; duplicate symptom with the 2026-12-09 record, not research input. |
+| a-change-that-the-plan-says-must-merge-a-20261208 | leave | Merge-tree conflicts mean delivery check may not test the eventual merged state; merge/check provenance, not research provenance. |
+| the-delivery-check-skips-or-narrows-the-20261207 | leave | Four-line settings/doc change ran a 231 s suite; selection of project checks, outside research transmission. |
+| for-simple-work-of-a-few-lines-with-a-co-20261207 | leave | Fresh delivery review cost about $1.50 after planner did work; review staffing for small changes, not research completeness. |
+| the-packet-for-a-plan-review-prints-a-re-20261206 | take | Packet used entry 15 concerning model-selection for a plan whose research was 16–17; correct entry provenance and silent omission. Wrong citation is not safely fixed by filtering solely on concerns: legitimate cross-capability research can exist. |
+
+Trace and inference, as at main 47cfcb765 dated 2026-12-12:
+- The two omission records share the same observable failure class but are independent reports, not the same incident. Historical `7685f695e:plans/test-budget/plan.md` lines 83–85 really cites 87 and 88 on separate bullets; the follow-up separately reports task-specific 91–92. This supports tracing both cited and otherwise relevant evidence; it does not establish that every task report is formally cited or automatically discoverable.
+- `govkit/bin/lib/plan.mjs:677,692` selects the first bullet of Research relied on and extracts only `#` numbers from it; `:798–802` checks presence/range, not relevance, report type, outcome, full multi-bullet set, or task evidence. `govkit/bin/lib/hand.mjs:267–268` loops only these parsed citations for both initial plan and delivery review and prints `missing` for unresolved numbers; a missing citation is visible, but omitted bullets and uncited relevant reports are silent. `inputs.mjs:468–475` displays the same parsed citations as summaries for plan-review start, not full entries. These are observed code paths, not a claim that every possible citation syntax is supported.
+- `capabilities/review.md:40–51` requires every plan reviewer to read research and listed repository surfaces, and an open-problem reviewer to judge sufficiency. `govkit/cards/plan-review.md:5,36–50` instructs reviewers accordingly; instruction is not mechanical enforcement of all relevant evidence or provenance. `capabilities/review.md:102–109,121–124` requires delivery to judge each task and scenario against evidence, and `:132–136` gives a fresh reviewer the work and evidence. The latter is not an explicit requirement to re-evaluate all research; hand code nevertheless supplies parsed cited research on the initial delivery packet. Do not conflate task proof evidence with research reports.
+- `hand.mjs:235–268,297–319` bounds both repeat-review kinds to changes since the latest known base; it sends research entries by locator only, including newly cited ones, and instructs the reviewer to check corrections and dependencies. A plan diff can reveal changed citations but the research ledger lives on `records`, outside that diff; new or corrected research with unchanged plan citations is not explicitly detected or delivered in full. Delivery repeats add later task evidence, not newly relevant research. A first-again review when meaning changes over half gets full parsed cited entries. This is an inferred exposure from the code, not an observed repeat-review incident, and does not imply changing who reviews or the boundary of repeat review.
+- `tests/govkit/plan.test.mjs:505–517,582–583,844–851` cover one parsed citation, no-research and range checks; `hand-rereview.test.mjs:60–70,122–150,191–214` covers first/full, changed meaning and delivery evidence, not multi-bullet citations, wrong concerns, task-only reports, or fresh research on a bounded repeat. `hand-packets.test.mjs:531–538` covers challenge steps, not completeness/provenance of their inputs. Proposed tests should distinguish multiple bullets versus multiple citations in one bullet, wrong-but-in-range citations, uncited task research, missing/unreadable records, plan and delivery initial/repeat packets, changed and unchanged research, and legitimate cross-capability evidence. These are gaps observed from the targeted tests inspected, not proof no other test exists anywhere.
+
+Confidence high on 20-record reconciliation and traced control flow; medium on exact policy boundary for automatically discovering all relevant task research and handling cross-capability provenance, which requires planner judgment. Historical follow-up reports are accounts of prior packets; those raw packet files were not independently recovered.
+
+## Repository surfaces
+All locators here are at main `47cfcb765` (2026-12-12) unless a records ref or older commit is named.
+- `records:follow-ups/` — exists; all 20 listed full records read, incident facts and status.
+- `records:research.md` — exists; single growing ledger source for numbered entries; full 13,865-line ledger not read, since the bounded unit concerns review follow-up reports and packet selection.
+- `capabilities/review.md` — exists; plan-reading, delivery evidence, reviewer independence and bounded corrections requirements.
+- `capabilities/research.md` — exists; recommendation citations and repository coverage requirements.
+- `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md` — exists; review instructions and delivery evidence blocker.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/inputs.mjs` — exists; citation parsing/validation, packet and review-start assembly.
+- `tests/govkit/plan.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs` — exists; targeted coverage and gaps described above.
+- `7685f695e:plans/test-budget/plan.md` — exists; historical separately bulleted cited reports. No active worktree was opened.
+- `govkit.yaml`, `.github/workflows/check.yml`, `govkit/standards/testing.md`, `govkit/standards/testing-guide.md`, `govkit/standards/live-check.md`, `tests/TESTING.md`, `tests/govkit/fixtures.mjs`, `govkit/bin/lib/config.mjs` — exists but not used for independent verification; named by the unrelated follow-up bodies, outside this research-evidence boundary.
+- `tests/govkit/inputs.test.mjs` — missing at this revision; targeted search reported no such file; input checks may live elsewhere.
+- Other open plans and active worktrees — not inspected, expressly excluded by the unit; no claim of their contents.
+
+## External sources
+None needed: repository-only scope expressly required.
+
+## What this changes
+Recommend including the two omission incidents and the wrong-provenance incident together in the decision on complete reviewer research evidence, covering the initial and bounded review paths without assuming all relevant evidence is identified by a single concerns label. Leave the other 17 open for their own work; no general review redesign or status changes are proposed.
+
+## Not checked
+No tests run, edits to project files, external research, active worktrees, or independent recovery of historical packet files. No earlier live-list snapshot was supplied, so historical membership drift cannot be resolved from the count alone. The full research ledger, unrelated follow-up implementation details, and every test outside the targeted search were not exhaustively read.
+
+## Supersedes
+None.
+
+---
+
+entry: 192
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Primary guidance separates structured evidence gathering from justified appraisal and checkpoints from exactly-once execution.
+concerns: research-completeness
+answers: 9
+outcome: answered
+
+## Answer
+
+| Question | Observed primary practice and its limit | Inference for this scope |
+|---|---|---|
+| Evidence collection versus appraisal | Cochrane Handbook chapter 8, section 8.2.2, describes signalling questions that elicit information, an algorithm that proposes a risk-of-bias judgement, and review authors verifying and, when appropriate, changing that judgement with reasons and supporting information. Some signalling answers themselves require judgement; the tool is specifically for randomized trial results, not a general proof of research completeness. Chapter 5, sections 5.1–5.3, separately calls for accurate, complete and accessible collected data and notes that information can be missing from reports. These are prescribed practices, not a guarantee that any filled form is complete or correct. | A coverage checklist can establish that specified fields or surfaces were accounted for, not that evidence is sufficient, reliable, relevant or correctly interpreted. Preserve a distinct reasoned judgement with evidence and uncertainty; do not treat filled fields as substantive approval. |
+| Durable resumption versus repeating completed steps | LangGraph's Graph API guide, “Node granularity trade-offs” and “Try out your agent”, states that checkpoints are at node boundaries, and on interruption or failure a run resumes at the beginning of the interrupted node; smaller nodes reduce repeated work. Its example requires a checkpointer and the same thread ID; it advises idempotent work before an interrupt. Persistence documentation states an in-memory saver loses checkpoints on process restart. This is a documented framework design under its stated setup, not an exactly-once guarantee, proof that arbitrary saved outputs are valid, or a requirement to adopt LangGraph. | Preserve usable completed evidence and a clear continuation boundary so remaining gaps can be pursued without restarting everything; explicitly handle potentially repeated interrupted work, side effects, and whether stored evidence remains applicable. A saved result alone does not guarantee correct filing, durable survival or safe reuse. |
+
+Confidence high in the cited documentation and the distinctions; moderate in transfer to this project's design, which remains a decision for planning. The earlier local traces supplied in the question are context, not re-run or independently established here.
+
+## Repository surfaces
+- `.govkit/hand/research-20261212042844/packet.md` — exists: handed question, established local trace summary, bounds and result template; this unit is outside practice only.
+- `govkit/rules/research.md` — exists: requires repository evidence, a decision-led question and a short established-practice check at middle; relates to the limits of this report.
+- `govkit/cards/planning.md` — exists: planning delegates and receives research; relates to the report's role, not evidence quality by itself.
+- `govkit/records/research.md` — exists: research record template; relates to reporting findings and limitations.
+- `.govkit/hand/research-20261212042458/result.md` — exists: earlier research reports a research-result filing/continuation issue and distinguishes it from general retry; historical report, not a new reproduction.
+- `.govkit/hand/research-20261212042631/result.md` — exists: earlier research reports omissions and provenance concerns in reviewer packets; contextual evidence, not a re-run.
+- Other related code, tests, configuration, records, capabilities and plans — exists but not used for independent verification in this outside-practice-only unit; earlier local traces were expressly not to be repeated. A search for the change name in `capabilities`, `govkit` and `.govkit` found handoff files and drafts; it was not a full semantic inventory.
+
+## External sources
+- Cochrane Handbook for Systematic Reviews of Interventions, version 6.5 (2024), chapter 8, last updated October 2019, sections 8.2.1–8.2.2, https://training.cochrane.org/handbook/current/chapter-08 , accessed 2026-12-12: result selection, structured signalling questions, proposed and verified judgements with written reasons.
+- Cochrane Handbook, version 6.5 (2024), chapter 5, last updated October 2019, sections 5.1–5.3, https://training.cochrane.org/handbook/current/chapter-05 , accessed 2026-12-12: accurate, complete, accessible data and missing information.
+- LangChain, “Thinking in the Graph API”, current online documentation, sections “Try out your agent” and “Node granularity trade-offs”, https://docs.langchain.com/oss/javascript/langgraph/thinking-in-langgraph , accessed 2026-12-12: checkpoint boundaries, interrupted-node replay and idempotency.
+- LangChain, “Persistence”, current online documentation, “Troubleshooting common issues: MemorySaver does not persist between restarts”, https://docs.langchain.com/oss/python/langgraph/durable-execution , accessed 2026-12-12: the requested URL returned the Persistence page, which distinguishes in-memory from persistent checkpoints.
+
+## What this changes
+Rules out equating checklist completion with evidential sufficiency, or saved output with guaranteed safe, durable, non-repeating continuation. Supports separate coverage and substantive appraisal, plus retained evidence and explicit resumption boundaries. It does not decide implementation, broaden the approved scope, or establish an exactly-once guarantee.
+
+## Not checked
+No tests, installation, project changes, additional local traces or historical incident reproduction. No systematic survey of all outside methods or independent validation of the frameworks' implementation; the short check stopped once both rows were supported. The complete repository and records ledger were not independently inventoried for this bounded outside-practice unit.
+
+## Supersedes
+None.
+
+---
+
+entry: 193
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Anthropic supports incremental feature work and user-level checks, not enforced immutability or a prescribed shared execution-first loop.
+concerns: research-completeness
+answers: 10
+outcome: answered
+
+## Answer
+
+Observed claims and their limits, with inference explicitly marked. Article sections refer to Anthropic's article linked below; prompts are the linked quickstart's code as accessed 2026-12-12. Confidence is high for what the sources say, lower for transfer to govkit: these are the vendor's qualitative observations on a full-stack web-app demo, not a controlled demonstration of this project's design.
+
+| Claim | Assessment and precise evidence | Relevance and limit |
+| --- | --- | --- |
+| Comprehensive JSON feature list and pass flags | **Supported, qualified.** Article, “Environment management — Feature list”: initializer expands the prompt into over 200 feature requirements, initially failing; agents change a `passes` field. JSON was selected after experimentation because the model was less likely to alter it inappropriately than Markdown. The initializer prompt lines 14–51 asks for 200 detailed end-to-end cases, ordered by priority and initially false; it asks for exhaustive coverage, it does not prove the generated list is actually complete. | Analogous structured, per-item status could support coordinated slicing or tracked research; a JSON mandate or evidence completeness guarantee does not follow. |
+| Actual immutability, not just instructions | **Contradicted as a claim of demonstrated enforcement.** Article “Feature list” explicitly says “We prompt coding agents” to change only status, with strongly worded instructions; coding prompt lines 106–126 prohibits changing descriptions, steps, order, or removal. Initializer prompt lines 53–57 likewise instructs the agent. The source describes reduced likelihood of inappropriate changes, not an immutable store, independent validator or access control. | An actual invariant would need separately designed machinery and verification; the article does not provide it. `passes` is not monotonic: coding prompt lines 53–59 says reset a passing feature to false if broken. |
+| Init script | **Supported, qualified.** Article “The long-running agent problem” and “Getting up to speed”: initializer is prompted to create `init.sh` for setup/server. Initializer prompt lines 59–66 asks it to install dependencies, start services and print access information; coding prompt lines 36–44 runs it if present, otherwise starts servers manually. | A repeatable setup is an analogy, not evidence that a govkit research/execute loop needs a server, installs, or this script. |
+| Baseline smoke check before new work | **Supported, qualified.** Article “Getting up to speed” describes running the server and an end-to-end chat test before new work to catch broken state. Coding prompt lines 46–59 asks for 1–2 core previously passing tests and correction before new features. | Supports a baseline check where a suitable prior working state exists, not a universal requirement or a machine-enforced gate; first sessions may have no passing feature. |
+| User-perspective end-to-end testing | **Supported, qualified.** Article “Testing” reports agents falsely marking completion after unit or curl tests; explicit prompting and browser automation helped identify bugs, but browser-native alerts and vision remain limitations. Coding prompt lines 76–103 asks for actual UI interaction, screenshots, visual and console checks and complete workflows; lines 106–126 condition a pass update on verification. | Supports user-visible proof alongside narrower checks, and an analogue of checking whether a research answer actually covers its question. Does not establish how to automate semantic completeness, nor that screenshots/browser testing fit non-UI tasks. |
+| One feature at a time / coordinated slicing | **Supported, qualified.** Article “Incremental progress” says asking for one feature at a time was critical in its experiments; initializer prompt lines 45–51 orders work, coding prompt lines 69–74 chooses highest-priority failing feature. | Supports bounded incremental slices and explicit progress. It does not establish atomic git transactions, dependency-aware coordination across multiple plans, parallel worker safety, or a particular task schema; those are design inferences needing project evidence. |
+| Execution-first shared loop and subsequent research change | **Unverified as a source recommendation.** The article's introduction and “Future work” describe a specialized initializer followed by incremental coding sessions; it calls multi-agent architecture and generalization to research open questions. The quickstart `agent.py` selects initializer on first run and coding thereafter and runs fresh sessions; it does not prescribe a common execution-first loop shared by govkit planning/research/execution or a later research-completeness change. | The common-loop architecture and sequencing of changes are project design choices, not Anthropic findings. Defer architecture and sequencing to the planner's own evidence and authority. |
+| Git merge-tree attribution | **Unverified as Anthropic advice.** The article discusses descriptive git commits, git history and reverting bad changes (“Incremental progress”), not `git merge-tree`. The supplied packet points to prior local traces; separately the existing local research result cited below identifies a merge-tree experiment. | Treat `merge-tree` as a local proposal/evidence, not source advice; no conclusion about its safety follows from this Anthropic article. |
+
+## Repository surfaces
+
+- `.govkit/hand/research-20261212044004/packet.md` — exists; the exact bounded question, prior local-trace limitation and report format; establishes the decision context, not external evidence.
+- `.govkit/hand/research-20261208032732/result.md` — exists; search located a prior local merge-tree experiment and its cited Git documentation; it is local provenance, not Anthropic advice. Its findings were not independently rerun or audited.
+- `items/atomic-task-slicing.md`, `items/mechanical-execution-loop.md`, `capabilities/research/purpose.md`, `research.md` on the `records` branch — exist; located via `git ls-tree` as the relevant work and research surfaces; not re-audited because this handoff limits the unit to the specified source and says prior local traces need no re-audit.
+- No further repository-wide surface inventory was performed: the handoff expressly bounds the work to one external source and its official supporting material.
+
+## External sources
+
+- Anthropic, “Effective harnesses for long-running agents”, published 2025-11-26, page metadata modified 2026-10-18; accessed 2026-12-12: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents. Primary article; named sections in the table provide precise passages. Internal qualitative demo, not independent replication.
+- Anthropic's linked quickstart initializer prompt, accessed 2026-12-12, Git blob `41a7928e5af84634999ac956bec477685566cd22`: https://github.com/anthropics/claude-quickstarts/blob/main/autonomous-coding/prompts/initializer_prompt.md#L14-L66 and #L89-L90. The blob was identified in official tree https://api.github.com/repos/anthropics/claude-quickstarts/git/trees/b055c185e3243ff66d4cc8804d40d4b95ca96fdf. Exact instructions, not proof of execution.
+- Quickstart coding prompt, accessed 2026-12-12, Git blob `2af09ad1acb5456866128664a002a38203f4da1d`: https://github.com/anthropics/claude-quickstarts/blob/main/autonomous-coding/prompts/coding_prompt.md#L36-L126. Same official tree; baseline, feature choice, browser checks and permitted field edits are instructions. Main links can change; blob IDs identify fetched versions.
+- Quickstart agent loop, accessed 2026-12-12, Git blob `8856d402321b2a35cdce58d6e816abb8419abb37`: https://github.com/anthropics/claude-quickstarts/blob/main/autonomous-coding/agent.py, functions `run_agent_session` and `run_autonomous_agent`; fresh-client loop and initializer selection, not a govkit workflow. Official contents API supplied the blob ID.
+- Quickstart progress counter, accessed 2026-12-12, Git blob `aebee826f912a4596fe53fca3040ea437af8a632`: https://github.com/anthropics/claude-quickstarts/blob/main/autonomous-coding/progress.py, `count_passing_tests`; counts truthy pass fields for reporting, not semantic verification.
+
+## What this changes
+
+Rule in incremental slices, explicit status, repeatable setup and end-to-end verification as candidate practices grounded in the article, subject to the project's own checks and owner decisions. Rule out attributing enforced immutability, proof of complete research, mandatory JSON, `git merge-tree`, or the proposed shared-loop/sequencing architecture to Anthropic. Use the already reported local partial-result and retry evidence independently when the planner evaluates research completeness; it was not rechecked here.
+
+## Not checked
+
+No local implementation, tests, full history or prior local traces were re-audited, per the handoff. No external code was installed or run. The rest of the quickstart, security hooks and full supporting documentation were not exhaustively audited; therefore the report does not assert that no enforcement exists anywhere in the repository, only that the cited article and inspected prompts/counter do not establish it. No empirical generalization beyond the vendor's demo was tested. GitHub `main` may move; the observed blob IDs preserve revision identity.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 194
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Primary-source check of factory boundaries, rollback, typed handoffs, bounded corrections and SQLite telemetry
+concerns: research-completeness
+answers: 11
+outcome: answered
+
+## Answer
+
+Accessed 2026-12-12. All code links below refer to the same immutable upstream revision `de31374882e7a4e3e5b7bb9bd09e69dc2f779356`, commit timestamp 2026-08-02 12:57:38 -05:00. Repository title is “Super Simple Software Factory” ([README lines 1–5](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/README.md#L1-L5)). This is a source-code reading, not a run or proof of behavior in every environment. Assessments are separate; evidence of a mechanism is not approval to adopt its policy.
+
+| Claim | Assessment, observed evidence, limitation and relevance |
+|---|---|
+| Coordinated task slicing and execution-first shared loop | **Qualified.** The [README lines 18–43](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/README.md#L18-L43) argues code should own sequence, retries and acceptance, with agents in bounded phases, and deterministic commands used instead of agents. [Starter workflow lines 24–71](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_plan_build_test.py#L24-L71) implements plan, build, test and repair phases. This supports shared orchestration and bounded units as an architecture analogy, not a demonstrated atomic-task slicing algorithm, coordinated cross-change planning or an execution-first governance policy. The source starts this example with planning. No evidence here mandates changing research policy or approved sequencing. |
+| Post-call write boundaries and protected files | **Qualified.** [permissions.py lines 50–70, 109–135](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/permissions.py#L50-L135) uses Git-visible before/after fingerprints; `writes=None` allows all except protected, `[]` denies repo writes, explicit matches can unlock protected paths, runtime data dir is writable. [agents.py lines 140–185](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/agents.py#L140-L185) checks only after all sends and gates complete, not after each send as the [README lines 171–179](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/README.md#L171-L179) suggests; parse or gate exhaustion raises earlier and bypasses enforcement. Gitignored paths are excluded; identical numstat counts on a dirty tracked file and edits to an already-untracked file may evade the fingerprint. No sandbox, branch isolation or approval is provided ([README lines 367, 390](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/README.md#L362-L390)). Potential shared machinery only, not a reliable security boundary or a reason to weaken owner policy. |
+| Automatic rollback and limits | **Qualified.** [permissions.py lines 138–186](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/permissions.py#L138-L186) deletes newly untracked paths or runs `git checkout --` on newly detected tracked breaches, reports failure and raises; previously dirty paths remain as-is, and agent-reverted uncommitted content cannot be restored. Deletion or checkout can fail, detection has the limits above, and cleanup is not run on earlier exceptions. It is best-effort post hoc cleanup, not transactional rollback, data recovery or external-side-effect prevention. Defer adopting destructive cleanup without separate safety design and authority. |
+| Typed result envelopes | **Supported, qualified for completeness.** [data_types.py lines 72–122](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/data_types.py#L72-L122) defines Pydantic status, summaries, artifact lists and phase-specific types; [agents.py lines 78–87, 265–285](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/agents.py#L78-L87) renders previous typed output and validates final JSON. The [gates lines 27–68](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/gates.py#L27-L68) check declared artifacts and claimed files, not exhaustive coverage; empty lists can make such loops perform no checks. Types alone do not establish evidence completeness or correctness. Reusable handoff machinery is relevant; research acceptance still needs independently defined required evidence and judgment. |
+| Same-session correction and retry bound | **Supported with distinct bounds and a workflow caveat.** [agents.py lines 105–173, 265–285](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/agents.py#L105-L173) reuses the same session ID for parse and gate corrections, sends violations back, and limits gate retries to phase configuration; malformed JSON has two correction attempts ([line 24](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/agents.py#L24)). The [starter workflow lines 24–26, 52–79](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_plan_build_test.py#L24-L79) sets three test iterations and sends failed test results to the builder. On the final failed iteration it invokes a fix but does not retest it before declining acceptance; not all limits are one universal retry count. Session reuse depends on stored agent/model identity ([agents.py lines 225–230](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/agents.py#L225-L230)). Applicable as machinery for bounded corrections, not proof that research should stop at a clock limit or that a bound should override owner escalation. |
+| SQLite WAL run telemetry | **Supported.** [tracer.py lines 1–5, 17–86, 102–113](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/.claude/skills/sssf/templates/adws/adw_modules/tracer.py#L1-L113) defines session, phase, event, envelope, gate and other tables, sets `journal_mode=WAL`, `synchronous=NORMAL` and a 5000 ms busy timeout. [README lines 254–269](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/README.md#L254-L269) describes the polling UI and raw files as the record. This is observability infrastructure, not by itself a checkpoint, exhaustive evidence ledger, integrity guarantee, or justification to require SQLite for this change. Defer storage choice until needed. |
+
+Inference: the examples support separating deterministic machinery from agent judgment and passing inspectable feedback; they do not prove that this project's omissions are fixed by borrowing the factory unchanged. Confidence is high for the cited code at the pinned revision; lower for runtime behavior and for any inference about applicability.
+
+## Repository surfaces
+
+- `.govkit/hand/research-20261212044152/packet.md` — exists; the bounded question, source-only scope and no local re-audit constraint.
+- `.govkit/drafts/plan-research-completeness/owner-text.md` — exists; wanted research completeness, resumption at gaps and reviewer access, relating findings to the decision.
+- `.govkit/drafts/plan-research-completeness/research.question.md` and `.govkit/drafts/plan-research-completeness/research.report.md` — exist, not used; found by name search, no local re-audit requested.
+- `capabilities/`, `govkit/`, `.govkit/` — searched for factory name, research-completeness and the two coordinated work names; no additional matching code, tests or configuration were found in that search. This is not a full local surface inventory or audit; the unit explicitly limits the research to this external source and says local traces were already checked.
+
+## External sources
+
+- [Super Simple Software Factory](https://github.com/disler/super-simple-software-factory/tree/de31374882e7a4e3e5b7bb9bd09e69dc2f779356), revision and access date above: primary README, executable templates and prompt/configuration material. Specific immutable line locators are in the answer. The options evidenced are code-owned bounded phases, typed outputs and gates, post-call permission checking, session corrections, and queryable WAL telemetry; their limits are reported separately.
+- [Official linked video](https://www.youtube.com/watch?v=haUfb1ievTE): README links it at [lines 5–7](https://github.com/disler/super-simple-software-factory/blob/de31374882e7a4e3e5b7bb9bd09e69dc2f779356/README.md#L5-L7). An attempted web-tool transcript fetch failed, requiring Google sign-in or a Gemini API key. Search returned the title “My Super Simple Software Factory (For Agentic Engineers)” but no primary video publication date could be independently read; August 3, 2026 appeared in third-party search output and is not verified or relied on. No video content or timestamp is claimed.
+
+## What this changes
+
+Rules in further design examination of explicit completion checks, reusable bounded handoffs, corrective feedback and traceability as possible shared machinery. Rules out claiming that this source proves comprehensive write isolation, guaranteed rollback, complete research evidence, or that the exact governance workflow or storage choice should be copied. The existing research-completeness item remains an independent decision; this source does not authorize widening it.
+
+## Not checked
+
+No external code was installed or run, no local implementation was re-audited, and no project tests were run, as directed. The official video transcript and primary video publication date were inaccessible as described above; the example branch and all possible workflow variants were not exhaustively reviewed. No claim rests on those missing materials.
+
+## Supersedes
+
+none
+
+---
+
+entry: 195
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Linked primary material supports narrow isolation, hook and experiment claims; video transcript inaccessible
+concerns: research-completeness
+answers: 12
+outcome: blocked
+
+## Answer
+
+Accessed 2026-12-12. The primary video is Prompt Engineering, “These AI Coding Habits Are Holding Frontier Models Back”, published 2026-12-07: https://www.youtube.com/watch?v=aMRrKa24V84 (YouTube watch-page title and videoDescriptionHeaderRenderer publishDate; corroborating title and author at https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DaMRrKa24V84&format=json). The description is primary text by the creator; its chapter names are not proof of the contents of the spoken segments. The video fetch returned “Could not extract YouTube video content. Sign into Google in a supported Chromium browser for automatic access, or set GEMINI_API_KEY.” Its raw player response says LOGIN_REQUIRED, “Sign in to confirm you’re not a bot”. Search by video ID returned no results; Brave search unavailable without an API key. Therefore the video's precise spoken claims cannot be verified, even where linked materials substantiate a related proposition.
+
+| Claim | Assessment and primary evidence; limits and relevance |
+|---|---|
+| Coordinated task slicing and execution-first shared loop | **Unverified.** Video description says “automatic checks with one main orchestrator session”, and labels 15:53 “Orchestrator agents: one main session, not 8 tabs”; it does not specify slice boundaries, a shared loop, execution-first sequencing, retries or a research change. The directly linked best-practices document recommends independent parallel units and separate checkouts, and describes `/batch` splitting work into 5–30 units (https://code.claude.com/docs/en/best-practices.md, “Run sessions in parallel”); this is product advice, not evidence for the proposed shared machinery or policy. Defer attribution of those designs. |
+| OS isolation versus deny rules | **Qualified.** Video description recommends “hard deny rules and a sandbox”, and chapter 7:55 names both; it does not establish exactly what was said. Its linked best-practices page, “Limit access with permission rules and the sandbox”, lines 338–362, says deny rules operate across permission modes but a rule does not apply to a script opening a file and a WebFetch deny does not prevent curl without sandboxing; sandbox imposes OS limits on shell commands, with unsandboxed retry possible by default. This supports layered enforcement, not interchangeability or a guarantee of containment. |
+| Isolation and child processes | **Qualified.** The linked best-practices page links https://code.claude.com/docs/en/sandboxing.md, “Commands that Bash sandboxing covers”, lines 39–53: programs started by covered shell commands run inside the sandbox, as do subagents; built-in Read/Edit/Write, command hooks and local MCP servers run outside that sandbox. Lines 33–35 warn it is not a security boundary, and lines 71–75 allow unsandboxed retry in some modes. This is current product documentation, not a demonstration of what the video said or of all process trees being confined. Shared machinery must identify its actual execution boundary; defer any universal security claim. |
+| Stop hooks and exit statuses | **Qualified.** Linked https://code.claude.com/docs/en/best-practices.md “Give Claude a check to run”, lines 245–258, and “Enforce the check with a Stop hook”, lines 278–280, specify a Stop hook whose exit 2 blocks ending and supplies stderr, subject to exceptions. The linked reference https://code.claude.com/docs/en/hooks.md “Exit code 0”, “Exit code 2”, and “Other exit codes”, lines 855–857, 872–880, 909–933, distinguishes success/structured output, blocking code 2, and normally nonblocking code 1; `continue: false` is an important exception. This documents harness enforcement, not proof a prompt or arbitrary nonzero test status enforces a stop, and not evidence the video said each detail. Map a failing check explicitly if adopting a similar mechanism; do not assume all failures block. |
+| Context-rot experiment and claimed 0/15 | **Supported as a narrow aggregate of the creator's linked lab, not independently verified as a spoken video claim.** The video's description links https://github.com/PromtEngineer/context-rot-lab. At revision c5253cfacd5cdb37e86fbd1a446546f04696a590, https://github.com/PromtEngineer/context-rot-lab/blob/c5253cfacd5cdb37e86fbd1a446546f04696a590/README.md#L7-L11 and #L26-L46 describes one small database-migration task, seeded earlier loss of a retry loop, hidden retry checks and five low-effort runs in each of three models: silent own-bug 0/5, 0/5, 0/5, hence 0/15 pooled across these three cells, not 15 models, tasks or independent studies. Canary feedback yields 4/5, 2/5, 4/5; not a perfect remedy. The author explicitly calls it a demonstration, not a benchmark. `results_final.txt` at the same revision, lines 11, 24, 37, reports corresponding zeros. The seeded setup is constructed by the harness (https://github.com/PromtEngineer/context-rot-lab/blob/c5253cfacd5cdb37e86fbd1a446546f04696a590/lab.py#L354-L360); it is not proof that an agent independently generated that bug. No basis to generalize failure rates or claim fresh review was experimentally proven. |
+| Fresh-context verification | **Qualified.** The video's description links the creator's context-rot tests and labels 12:13 “Run agents in the cloud and verify their work”, but says nothing specific about fresh-context verification. Linked https://code.claude.com/docs/en/best-practices.md “Give Claude a check to run”, lines 256–258, and “Run sessions in parallel”, lines 615–615, recommend a reviewer that did not see the original work; this is advice, not proof of outcome or a mandate that every check be fresh. The lab compares silent seeded error with canary feedback, not a fresh-context reviewer. Supports considering independent verification as workflow policy, not requiring particular shared-loop machinery or claiming measured efficacy. |
+| Subsequent research change | **Unverified.** Neither accessible video description nor the cited primary supporting evidence specifies this project's research workflow, timing, or requirement. Any change is a project decision, not an inference from the source. |
+
+## Repository surfaces
+
+`.govkit/hand/research-20261212044357/packet.md` — exists; defines the question, source restriction and explicitly says prior local traces suffice, with no local re-audit needed. No other local surfaces inventoried: this bounded unit concerns only the named source and official material; no local re-audit was authorized. `bin/govkit next` was run at session start; it is a queue, not evidence for these external claims.
+
+## External sources
+
+- YouTube video and oEmbed above, published 2026-12-07, accessed 2026-12-12: title, creator, date, description and chapter labels; playback/transcript unavailable.
+- Creator-linked context-rot-lab at revision c5253cfacd5cdb37e86fbd1a446546f04696a590: README, lab harness and results above, accessed 2026-12-12. Its README says it accompanies an earlier context-rot video; the target video's description explicitly links the lab. Results are author-reported, not independently rerun.
+- Creator-linked Claude Code best practices and its directly linked sandbox and hooks references, section and line locators above, accessed 2026-12-12; live documentation, not pinned historical versions. They establish current documented product behavior and advice, not the content of the inaccessible recording.
+
+## What this changes
+
+The linked material supports considering layered isolation, deliberate fail-closed check mapping, and independent review. It does not establish the particular coordinated slicing, shared-loop ordering or research policy. Do not use the 0/15 figure as a general failure probability or as proof of fresh-review effectiveness. This report is blocked for video attribution and should not alone support intent or meaning without the owner seeing that limitation.
+
+## Not checked
+
+The video audio, visual demonstrations and transcript could not be accessed due to the stated login restriction. Missing evidence: exact timestamps and wording for deny-rule coverage and children, hook behavior, experiment claim and denominator as spoken, and fresh-context review. An accessible authorized transcript or recording can supply these. Individual 195 traces were not regraded or external code run; the available author summary and harness were examined. No local trace re-audit, project edits, software installations, Windows actions or external code execution.
+
+## Supersedes
+
+None.
+
+---
+
+entry: 196
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: EGM supports coordinated fresh review and checkable contests as instructions, not a proven execution-first or research-appraisal engine.
+concerns: research-completeness
+answers: 13
+outcome: answered
+
+## Answer
+
+Source title is **Elephant-Goldfish Model**, a software-design and review plugin, not a research study or foundation model. The examined repository revision is `0ea9ff6db731676878ede3385cf99a2e4fdf0c16`, commit dated 2026-12-11 22:31:10 UTC; accessed 2026-12-12. Citations below are to that immutable revision. Confidence is high about the quoted instructions; low about actual runtime compliance or transferable effectiveness, which were not tested. The packet names topics but does not include the briefing's exact wording; the rows account for its stated claims rather than pretending to quote it.
+
+| Claim | Assessment, evidence and limit | Relevance |
+| --- | --- | --- |
+| A persistent coordinator can partition and coordinate fresh, specialized work | **Supported, qualified.** [Review loop lines 25–46, 120–148](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-review-loop/SKILL.md#L25-L46) describes isolated reviewers, a persistent resolver, parallel or direct dispatch and aggregation. [Synthesizer lines 29–55](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/agents/synthesizer.md#L29-L55) describes specialized lenses and deduplication. These are review lenses, not proof of atomic, non-overlapping execution tasks or speed gains. | Shared coordination pattern; actual slicing criteria remain project policy. |
+| `egm-resolve` exists and resolves findings | **Supported, qualified.** [Resolve lines 1–10, 33–70](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-resolve/SKILL.md#L1-L70) names the skill and four exclusive categories: contest, escalate, propose fix, and decline a nit. [Lines 113–147, 183–190](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-resolve/SKILL.md#L113-L190) require a human gate, allow continue with no changes, bypass contest/escalation/decline on auto-accept, then mark the report resolved and report remaining issues. Resolved report does not mean every issue fixed or externally verified. | Workflow policy and settlement semantics; do not equate with a mandatory repair gate. |
+| Dismissal always requires independently checkable proof | **Contradicted as a universal claim; supported for contest.** [Resolve lines 61–84](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-resolve/SKILL.md#L61-L84) requires a contest cite a file and symbol or recorded decision available to the reviewer; intention alone is insufficient, comprehension gaps must not be contested, and external-only evidence is escalated. But decline is allowed for a nit without a fix, and human continue skips fixes; the skill does not require checkable refutation for every unaddressed issue. | Evidence-bearing contest is a useful policy option; blanket dismissal constraint would be a new choice. |
+| Subsequent rounds preserve settled issues but reopen failed repairs | **Supported as instruction.** [Loop lines 161–191](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-review-loop/SKILL.md#L161-L191) retains contested or accepted-risk findings at the same scope, reopens fixed findings raised again, requires two consecutive clean rounds, considers a missing reviewer not clean, sets a five-round cap and asks on cap/churn. A human must explicitly confirm another round. | Potential reusable state concepts; specific convergence thresholds, severity and human gates are workflow policy, not necessary shared machinery. |
+| Failed reviewers cannot silently count as clean | **Supported as an instruction, enforcement unverified.** [Loop lines 140–148, 173–180](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-review-loop/SKILL.md#L140-L148) says retry once, record failed or missing-status reviewers as not run, and make that round not clean. This is a Markdown instruction to an agent, not observed fail-closed runtime behavior. | Missing-result accounting belongs in shared machinery if adopted; prove enforcement locally. |
+| An execution-first shared loop is prescribed or empirically validated | **Unverified; the default direction is qualified against it.** [README lines 17–23, 119–127](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/README.md#L119-L127) describes drafting, independent review, human approval and then implementation; the loop itself reviews documents rather than executing implementation tasks. Shared orchestration is an inference, not evidence for execution-first sequencing. | Defer ordering and reuse decision to this project's requirements and proof. |
+| EGM supplies an evidence-appraisal method for research | **Unverified.** [Loop lines 53–66, 71–80](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-review-loop/SKILL.md#L53-L80) permits custom reviewers, standards and context, including saved URLs, but does not set source selection, provenance, bias assessment, completeness or evidential sufficiency standards. [README lines 23, 34, 137–142](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/README.md#L137-L142) limits built-in focus and says review does not replace tests or human judgment. | Generic handoff can be reused; research appraisal and its stop rules need independent design and validation. |
+| These prescriptions are enforced programmatically | **Unverified and misleading if asserted from the skills alone.** The cited loop and resolve are natural-language skill files. [Resolve test plan lines 5–11](https://github.com/google/elephant-goldfish-model/blob/0ea9ff6db731676878ede3385cf99a2e4fdf0c16/skills/egm-resolve/TEST.md#L5-L11) describes interactive verification, not results proving enforcement. No runtime was run and no exhaustive enforcement audit was authorized. | Keep checks and workflow instructions distinct; any fail-closed implementation requires its own tests. |
+
+## Repository surfaces
+
+- `.govkit/hand/research-20261212044614/packet.md` — exists; defines this bounded primary-source question and explicitly says no local re-audit. The local traces of partial passes and evidence omission were supplied as context, not independently verified.
+- `bin/govkit next` — exists; run at session start to obtain the queue. No local code, test, plan or history inventory was performed because this unit explicitly restricts the research to the named external source and says no local re-audit.
+
+## External sources
+
+All primary sources above are official files in https://github.com/google/elephant-goldfish-model, revision `0ea9ff6db731676878ede3385cf99a2e4fdf0c16`, accessed 2026-12-12. The README identifies the project and limits; `skills/egm-resolve/SKILL.md` specifies categories and human settlement; `skills/egm-review-loop/SKILL.md` specifies dispatch, failure accounting and convergence; `agents/synthesizer.md` specifies aggregation; `skills/egm-resolve/TEST.md` describes intended interactive tests. Options observed include hierarchical versus direct reviewer dispatch and contest, escalate, fix or decline; they are not evidence that one performs better.
+
+## What this changes
+
+Rules in fresh-context review, explicit reviewer status, aggregate findings and evidence-backed contests as potentially useful patterns. Rules out attributing universal proof for dismissals, guaranteed enforcement, execution-first sequencing, or a complete research-appraisal method to this source. Shared orchestration and workflow-specific settlement must be separated; adoption and thresholds are project decisions, not source authority.
+
+## Not checked
+
+No local re-audit, external code execution, installation, or project edits. No empirical effectiveness, full runtime enforcement audit, independent comparison, research appraisal standard outside the named project, or unprovided exact briefing wording. The repository revision date is a commit date, not a claim of original publication date; no original publication date was established.
+
+## Supersedes
+
+none
+
+---
+
+entry: 197
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Warp specifies LLM judging and optional reproducible benchmarks, not deterministic scorers or mandatory pinning
+concerns: research-completeness
+answers: 14
+outcome: answered
+
+## Answer
+
+Accessed all URLs 2026-12-12. Confidence high for the text and schema at the pinned revision, lower for any claim about implementation behavior not demonstrated by those sources. OFS is a format and execution specification, not proof that any given runtime enforces its rules.
+
+| Claim | Verdict, observation, limit and relevance |
+| --- | --- |
+| The article leads to the official repository | Supported. Warp, “Introducing the Open Factory Spec: An open specification for software factories”, published 2026-12-10 18:10 UTC, modified 22:00 UTC (article HTML `datePublished`/`dateModified` and visible date), directly links “Explore the specification on Github” to https://github.com/warpdotdev/open-factory-spec. The checked repository is revision `a2e08ab586c0c962b19a74cec89781c8bd6f88fa` (commit dated 2026-12-10); its README and normative spec identify OFS v0.1. This establishes provenance, not project policy. |
+| Coordinated slicing and a shared execution loop | Qualified. [README lines 58–76, 134](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/README.md#L58-L76) describes a foreman delegating work, shared defaults, dynamic work selection and optional staged blueprints; [SPEC lines 113–130](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/SPEC.md#L113-L130) specifies inline versus child stages and input/output exchange. This is compatible with shared orchestration machinery, but does not prescribe atomic slices, an execution-first loop, or a research-resumption algorithm. Those are independent workflow design decisions. |
+| Deterministic scorers | Contradicted as a description of the offered scorers. [Scorers guide lines 1–3 and 43–46](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/docs/scorers.md#L1-L46) explicitly describes LLM-as-a-judge rubrics, classification labels and thresholds; [SPEC lines 150–155](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/SPEC.md#L150-L155) defines target and label constraints. Fixed labels and thresholds do not make the model's assessment deterministic. No source here establishes deterministic scoring or deterministic checks as the OFS scorer mechanism. Mechanical completeness checks, if wanted, need separate justification and design. |
+| Benchmark task SHA pinning | Qualified. [Benchmark guide lines 55–58](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/docs/benchmarks.md#L55-L58) describes exact-SHA starting states as reproducibility practice; [SPEC line 161](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/SPEC.md#L157-L161) says `startingRepoRefs` pins them. But [task schema lines 6–10, 36–51 and 70–82](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/schemas/benchmark-task.schema.json#L6-L82) requires title, prompt and successCriteria, not `startingRepoRefs`; when supplied, refs must match 40 hex characters, but the array has no minimum length. Warp's [factory-as-code § startingRepoRefs](https://docs.warp.dev/factories/factory-as-code/#startingreporefs) explicitly says optional, omitted uses checkout defaults. Thus pinning is an available reproducibility mechanism, not a universal schema obligation; do not infer SHA syntax verifies commit existence. |
+| Post-run scoring and comparison | Supported with limits. [README lines 136–141](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/README.md#L136-L141) describes grading completed conversations and replaying tasks for quality/cost comparisons; the [benchmark guide lines 1–3, 55–58](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/docs/benchmarks.md#L1-L3) says compare quality, latency and cost. Warp implementation documentation [How benchmarks work, Review benchmark results, Recover missing scores](https://docs.warp.dev/factories/benchmarks/) says terminal trials are scored, a blocked trial may still be scored, incomplete scores can bias comparisons, and missing scores can be rescored without rerunning completed trials. This is a useful analogy for retaining finished work and separately identifying gaps, not evidence that research claims are complete or that a scored blocked trial succeeded. Comparison is configuration-evaluation advice, not a mandatory research approval gate. |
+| What is optional versus required | Qualified. [SPEC layout lines 20–31](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/SPEC.md#L20-L31) makes scorers and benchmark resources optional; [SPEC lines 103–105](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/SPEC.md#L103-L105) requires at least one worker and exactly one foreman. When a scorer or suite is declared, [SPEC lines 150–160](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/SPEC.md#L150-L160) specifies its conditional invariants, including one target and valid labels. [README lines 72–76](https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/README.md#L72-L76) says blueprints are optional. Warp's benchmark UI [Create and run a benchmark](https://docs.warp.dev/factories/benchmarks/#create-and-run-a-benchmark) always includes its built-in Correctness scorer for a launched benchmark, but that implementation-specific rule is not a requirement to use a scorer in every OFS factory. Distinguish schema requirements, runtime claims, and recommendations. |
+
+## Repository surfaces
+
+- `.govkit/hand/research-20261212120357/packet.md` — exists; assigned source-only research question, limits and result format. The packet explicitly supplies the prior local traces and excludes local re-audit.
+- `.govkit/drafts/plan-research-completeness/owner-text.md` — exists; states research completeness, evidence judgment and gap-only continuation as the decision context; it is draft context, not approval or evidence that the outside source mandates those choices.
+- `.govkit/drafts/plan-research-completeness/research.question.md` — exists; contains the question and other delegated questions, not evidence for external claims.
+- `capabilities/`, `govkit/`, tests, history and other active changes — exists but not used for a new audit: the question restricts this unit to the linked source and official supporting material and explicitly supplies prior local findings. The handoff is not a complete inventory of project evidence.
+
+## External sources
+
+- https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories — Warp, published 2026-12-10; sections “Engineering the system that engineers your software”, “Introducing the Open Factory Spec”, “A foundation for an open ecosystem”, and final GitHub link; accessed 2026-12-12. Versioning, shared factory components and separation of specification from runtime are proposals and descriptions.
+- https://github.com/warpdotdev/open-factory-spec/tree/a2e08ab586c0c962b19a74cec89781c8bd6f88fa — official source reached directly from the article; v0.1, commit 2026-12-10, accessed 2026-12-12. Specific README, normative SPEC, guides and task schema line links are in the rows above. These distinguish declared format constraints from explanatory descriptions.
+- https://docs.warp.dev/factories/factory-as-code/#startingreporefs — official Warp implementation documentation, undated live page, accessed 2026-12-12; optional references and full SHA requirement if present.
+- https://docs.warp.dev/factories/benchmarks/ — official Warp implementation documentation, undated live page, accessed 2026-12-12; trial scoring, comparison, incomplete results and targeted rescoring. This describes Warp, not all OFS runtimes.
+- https://docs.warp.dev/factories/measure-and-improve/scorers/ — official Warp implementation documentation, undated live page, accessed 2026-12-12; model-judged classification, sampling, and on-demand rescoring.
+
+## What this changes
+
+Use shared orchestration, separately configurable evaluation and retained trial inputs as possible design analogies, not as a mandate for a specific shared loop or task-slicing rule. Do not cite OFS as support for deterministic scorers or mandatory SHA pins. Gap-only score recovery is relevant to preserving verified work, but differs from judging the completeness and provenance of research evidence; defer its direct transfer to the planner's independent decision.
+
+## Not checked
+
+No local re-audit, installation, external code execution, tests or project edits; these were outside this source-only assignment. No independent runtime execution or compliance audit; schema constraints and Warp's documented implementation were read, not empirically verified. No claim that the checked specification covers every possible external deterministic evaluator.
+
+## Supersedes
+
+None.
+
+---
+
+entry: 198
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Accounted for all 19 planning follow-ups; adjacent cross-test mapping is useful evidence but not approved slicing scope.
+concerns: atomic-task-slicing
+answers: 15
+outcome: answered
+
+## Answer
+Observed: the wanted item approved 2026-12-10 (`records:items/atomic-task-slicing.md`, entry 1) promises one small behavior per task, paired code and direct test by default, separate exact write/read files and stated cheap-mechanical eligibility with reasons for exclusions. It excludes a numerical file cap, loop implementation, and changes to delivery review or acceptance. It depends on two-phase planning. The item takes no follow-ups. The 2026-12-12 live list has exactly 19 open planning IDs; the 19 distinct rows below account for all, with no drift. All classifications are recommendations, not scope approvals. Each body is at `records:follow-ups/<id>.md`; the date at the end of the ID is the observation/record date.
+
+| Live id | Proposed | Concrete body fact and reason |
+|---|---|---|
+| `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210` | leave | A backticked command in Parts affected becomes `govkit` and silently permits unlisted paths; plan-wide parts parsing, not per-task write lists. Coordinate if the same parser is touched. |
+| `this-repository-s-agent-rules-list-the-k-20261209` | leave | The project agent rules omit capability names; correcting an inventory is unrelated to slicing. |
+| `the-messages-of-the-mark-show-the-look-i-20261208` | leave | In-place messages use shell-unsafe double quotes around backticks; unrelated to task slicing. |
+| `the-live-check-standard-asks-that-a-live-20261208` | leave | Live-check approval lacks a run count and cost-cap place; a separate approval requirement, not a task assignment criterion. |
+| `each-task-s-proof-covers-only-its-own-fi-20261208` | leave | Tasks 5 and 6 missed two completion test files and nine failures reached delivery review. Closely related proof-selection evidence, but systematically expanding proofs to cross-file pins exceeds the item's direct-test pairing and changes proof policy. Coordinate, don't silently absorb. |
+| `a-test-for-the-two-10-2-items-that-have-20261208` | leave | Two in-place restart/next behaviors lack direct tests; not a task-slicing change. |
+| `a-change-that-adds-a-setting-cannot-use-20261208` | leave | The governing main code rejects a newly added setting in the same change's config; planning feasibility warning, not slicing. |
+| `the-planner-is-shown-for-each-file-a-tas-20261207` | leave | Levels tasks 1, 3, 9 and 11 missed pinning tests already listed by research. Displaying all pinning tests per changed file overlaps test selection, but is a new discovery/display mechanism beyond pairing direct tests. Coordinate, do not treat as already approved. |
+| `the-plan-check-in-record-submit-record-c-20261207` | leave | Record submission may still demand new-path sections after a raised short plan; distinct path validation. Current persistence not verified. |
+| `stale-texts-after-levels-the-where-here-20261207` | leave | Reports four stale texts, including Where here and reviewer model wording; unrelated cleanup, and current persistence not verified. |
+| `make-the-record-check-s-rows-plangap-ana-20261207` | leave | Rating failures show an unnamed draft row; ratings diagnostics, not task eligibility. |
+| `a-way-for-a-scratch-project-to-be-given-20261207` | leave | First installed-project change needs an extra capability-purpose approval; unrelated setup/owner path. |
+| `a-wanted-item-is-the-first-section-of-it-20261207` | leave | Proposes folding every wanted item into its plan; broad record redesign, not slicing. |
+| `a-planning-hand-over-can-open-with-a-ver-20261207` | leave | A 53 KB hand-over summary led to an unrelated answer; source of summary not checked. Planning-session context, not task boundaries. |
+| `a-plan-s-scenario-table-needs-a-row-for-20261207` | leave | Levels plan had 31 unchanged rows among 71; scenario-table reduction is independent of task format. |
+| `a-plan-has-no-command-to-add-or-revise-o-20261207` | leave | Eight scripted task rewrites motivated a single-task add/revise command; touches task authoring ergonomics but is not needed to specify edit/read lists or eligibility. |
+| `work-whose-result-a-person-reads-or-uses-20261206` | leave | Owner deferred human-facing samples, actual output proof and review across planning and execution. Judgment-heavy work is excluded from cheap eligibility, but adopting the proposed cross-workflow policy is separate. |
+| `a-follow-up-filed-from-a-project-the-lis-20261206` | leave | Follow-up list omits originating project and filing message misstates the owner stop; follow-up hygiene, not slicing. |
+| `show-the-wanted-items-as-one-dependency-20261205` | leave | Requests a dependency graph instead of the existing dependency list; portfolio presentation, not task slicing. |
+
+Inference: none needs to be taken to deliver the approved item. The two test-mapping entries are the strongest adjacent candidates, not duplicates of the narrower direct-test pairing. If the planner wants their wider behavior, put it to the owner as scope, not as an automatic consequence of an open follow-up. Negative evidence here means no identified follow-up meets the approved boundary, not that the underlying defects are fixed.
+
+Earlier research: `records:research.md` entries 129–131, 2026-12-10, base `781201562`: the two questions frame slicing and loop separately; report 131 finds broad tasks returned partial while several bounded fixes succeeded, and integration regressions escaped task proofs. It recommends one coherent behavior with direct proof, exact write boundaries, eligibility and neighboring-check awareness; no controlled success rate or universal numerical cap is established. Its proposed loop and retry policy are separate and not authority to implement them here.
+
+Fixed criteria versus approval: report 131 recommends an approved slice and fixed proof/acceptance criteria for a later loop, but `govkit/records/plan.md` Tasks and `govkit/cards/planning.md` steps 15–21 at main `47cfcb765` show different timing: ask-first approves Meaning before tasks exist, simple work approves the item before tasks, and review-first writes and reviews tasks before the owner's plan yes. Thus calling all tasks personally owner-approved is false. The plan review checks tasks against meaning; the approved item/meaning and any owner-only actions bound them. A future loop must define a committed, reviewed or otherwise path-authorized task baseline before dispatch and hold its proof and criteria fixed during an attempt; this is an inference to reconcile the records, not an approved new owner stop or loop design. The testing standard separately says planned tests are committed before their code and changed only by plan correction. Eligibility is not an automatic grant to relax protected meaning or change a proof to pass.
+
+Confidence: high for the count, item boundary and path ordering; moderate for the recommended leave calls on neighboring proof selection, since a planner could seek an owner-approved expansion. No claim that historical defects remain reproducible.
+
+## Repository surfaces
+- `records:items/atomic-task-slicing.md` — exists; 2026-12-10 item, approved scope and explicit exclusions, obtained with `bin/govkit item show` on 2026-12-12.
+- `records:research.md` entries 129–131 — exists; questions and report on slicing, proof gaps and loop boundary, 2026-12-10.
+- `records:follow-ups/` — exists; live list from `bin/govkit follow-up list --for planning --status open`, and all 19 named bodies read on 2026-12-12. The table identifies each exact path by ID.
+- `capabilities/planning.md` — exists; main `47cfcb765`, 2026-12-12: requirements R5 follow-up verification, R8 owner yes by path, R10 read code, R11 scenario/proof and R15 two planning phases. No existing R10/R11 rule requires a separate edit list or explicit mechanical eligibility.
+- `govkit/records/plan.md` — exists; main `47cfcb765`, 2026-12-12: task timing by path, Read, named file steps, Proof, Where and optional Profile. No separate Write or eligibility field.
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md` — exist; main `47cfcb765`, 2026-12-12: meaning/owner/task ordering and independent check that tasks deliver meaning.
+- `govkit/standards/testing.md` — exists; main `47cfcb765`, 2026-12-12: planned tests fixed by plan correction, workers run only own proof, broad verification needs a named boundary.
+- `govkit/bin/lib/plan.mjs` — exists; main `47cfcb765`, 2026-12-12, task label parser around lines 532–553 and checks around 819–837 accept Read/Proof/Profile but no Write label; supports format gap, not a full code audit.
+- `govkit/cards/execute.md`, `govkit/rules/ratings.md` — exist; main `47cfcb765`, 2026-12-12, targeted search shows dispatch by profile, fixed proof on retry and cheap-executor profile; relevant to future interface only.
+- Other plans, tests, configuration and historical ledgers — exists but not used directly; report 131 inventories them, and the question restricts this unit to current item, earlier research, live follow-ups and current main planning/task comparison. No other worktree inspected.
+
+## External sources
+None needed; repository evidence answers the bounded question. External sources in earlier report 131 were not revisited.
+
+## What this changes
+Keep the approved slicing item focused on per-behavior tasks, direct tests, exact write/read separation and fixed eligibility criteria. Leave loop implementation, global test discovery, general task-edit commands and unrelated planning reforms outside. Recognize the two cross-test gaps as adjacent risks and avoid asserting that owner approval necessarily comes after task authorship. Do not change any follow-up status on this recommendation.
+
+## Not checked
+No tests, live handovers, source history beyond the recorded main and records heads, other worktrees, external sources, or reproduction of the historical follow-up defects. No exhaustive independent re-audit of report 131's historical sources. Current implementation of every unrelated follow-up was not checked; leave does not mean fixed.
+
+## Supersedes
+none
+
+---
+
+entry: 199
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
+authority: none needed
+base: 47cfcb765
+summary: Accounted for all 13 open execution follow-ups; share hand-over recovery, keep task proofs and write boundaries specific, and resolve conflicting retry and notification guarantees.
+concerns: mechanical-execution-loop
+answers: 16
+outcome: answered
+
+## Answer
+Observed 2026-12-12 at main `47cfcb765` and records `5017497d8`: the execution-filtered open list has exactly 13 entries, and all 13 bodies were read at `records:follow-ups/<id>.md`. The decisions below are proposals, not scope approval or status changes. “Take” means the narrowly described part, not necessarily all the follow-up's proposed solution. Body observations are historical reports, not fresh reproductions.
+
+| Follow-up ID | Proposal | Body fact and reason |
+| --- | --- | --- |
+| `worker-hand-over-prompt-says-commit-noth-20261210` | take, narrowly | Two live-check workers stopped because the unconditional prompt forbade even disposable `/tmp/` commits. `hand.mjs:430,457` still says commit nothing twice; execution R6 says workers commit nothing. Distinguish change-branch commits from expressly approved scratch-repository activity only after resolving that requirement and authority; common packet policy affects research too. Do not imply this packet permits commits. |
+| `the-execute-card-says-split-them-further-20261209` | take, narrowly | The card's further splitting presupposed simultaneous tasks although hand-over refused parallel task workers. Reconcile task selection with the approved serial loop; task slicing remains its own prerequisite, not parallel execution. |
+| `choose-the-tests-a-change-runs-from-the-20261209` | leave | Large projects still run the full delivery suite; proposed changed-path selection needs empirical comparison with the full suite. This is delivery test selection, not the fixed independently observed per-task proof. |
+| `a-trial-harness-script-that-makes-the-pr-20261209` | leave | A specific four-ways trial's handwritten `/tmp/four-ways` setup was lost; a reusable trial harness is not necessary evidence for this loop. Focused fake-host tests may be warranted without adopting that broader harness. |
+| `worker-results-written-as-blockquotes-be-20261208` | take, narrowly | Three research returns had all lines quoted and receipt treated sections as empty; shared return parsing can reject with exact actionable diagnostics or safely normalize unambiguous wrappers without discarding evidence. `plan.mjs:72-73` removes `> ` instruction lines; `hand.mjs:39-46` strips a code fence but not blockquotes. Preserve actual quoted evidence and never silently accept empty sections. |
+| `the-fake-paseo-s-base-answers-have-no-ag-20261208` | leave | Repeated test setup adds `agent detach` by hand. Fixture cleanup alone is not a loop requirement; `tests/govkit/launch-contract.test.mjs:29` already has such a base answer in one fixture, not proof every fake was fixed. |
+| `tasks-handed-one-after-another-lose-thei-20261208` | take, narrowly | After a findings/corrected route in one-place-and-owner, tasks 1–3 reappeared when task 4 changed shared code. Restart must recover attempt and task state without blind re-dispatch, but reuse a pass only for validated relevant code and unchanged proof; a shared file change may invalidate earlier evidence. Coordinate delivery evidence rules rather than treating completion as perpetual. |
+| `no-test-makes-a-workspace-s-archive-fail-20261208` | leave | Withdraw lost a `kept: workspace wB (busy)` assertion. Host cleanup coverage is separate from ordinary loop dispatch; `launch.test.mjs:142-143` does test an archive failure at adapter level, not necessarily the requested withdraw integration. |
+| `an-escalation-ladder-and-an-inbox-where-20261207` | leave, except loop's existing narrow stop | The old-kit idea asks for a general blocked-session escalation ladder and one owner inbox, with Paseo capabilities unchecked. Approved mechanical item already calls for one executor escalation and a single planner wake at a genuine blocker; do not import a general inbox or broader hierarchy. |
+| `a-worker-s-result-with-one-blank-line-to-20261207` | take, narrowly | One extra blank line caused a 40-minute multi-entry result to fail; correction required resetting local status. Support safely bounded parsing and recover/reprocess corrected results exactly once, retaining valid evidence and identity. This is common receipt/recovery infrastructure, not license to accept invalid content. |
+| `a-delivered-task-is-handed-again-wheneve-20261207` | take, narrowly | Levels had four reconfirmation hand-overs and repeated proofs after later changes to a Read file; body proposes retaining task delivery while rerunning proof at delivery. Reconcile with the preceding follow-up as one invalidation problem; avoid unnecessary new worker assignments but never assume a changed dependency leaves the proof valid. |
+| `a-project-s-slow-lane-runs-apart-from-th-20261206` | leave | The body asks for recorded asynchronous laptop slow-lane runs, commit, duration, machine and follow-ups; this is a separate project testing service, not the direct per-task proof or shared dispatch. No laptop action is proposed. |
+| `a-later-item-on-model-selection-and-cont-20261204` | leave | Owner asked for general criteria for planning context, fresh workers and model per role; this is wider policy research. Mechanical item's explicitly bounded profiles and minimal packet are not a general policy revision. |
+
+**Prior report and current guarantees.** `records:research.md` report 131 (2026-12-10, base `781201562`) supports serial deterministic dispatch, minimal packets, independent proof, attempt identity, post-attempt diff checks, bounded feedback and restart/idempotence; it found no controlled success rate and no proven universal cap. It recommends no automatic model promotion, one repair, stopping malformed returns and no timeout exception. The subsequently approved mechanical item instead expressly requires one-step standard-executor escalation, up to one cheap retry, and stops on timeout or same failure; the current research-completeness draft requires recovery of malformed or incomplete research, preservation of usable evidence, no arbitrary research deadline and, with no progress, planner judgment or a changed approach. Report 131 is research, not an approved override. Reconcile exact same-failure versus retry/escalation order, and whether malformed execution returns stop while research returns are repaired, in a reviewed design. Do not apply execution timeout or fixed retry caps to research. The current main `capabilities/sessions.md` R2 wakes the handing session for each return and at an hour offers only stop/owner; R11 allows concurrent independent research but serializes tasks and reviews. Shared code must distinguish the loop controller from the planner, change relevant guarantees explicitly, retain ownership, duplicate-notice and host fallback, and not silently serialize research or wake the planner for routine loop progress. Execution R6's blocked return and no-commit text also need explicit reconciliation with automatic retries and scratch-commit proposal.
+
+**Boundary and evidence safety.** The common layer can own durable assignment and attempt identities, launch/unknown-start handling, status, duplicate-notice suppression, return validation, recoverable partial evidence, and boundary notification; it must parameterize execution versus research policy. Task-specific functions own approved exact write paths, clean workspace, observed fixed command/cwd, diff and promotion, bounded diagnostic output, timeouts, executor escalation and failed patch retention. Research-specific functions own individual check/source/version identity, evidence validity and invalidation, continued monitoring without deadlines, and planner appraisal. Neither substitutes a mechanical proof for independent review, project check, approved meaning or owner acceptance. A loop should not silently treat an execute findings/blocked route as an internal retry and evade the change-wide correction counter.
+
+**Reported backtick boundary.** `records:follow-ups/parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210.md` reports that backticked `govkit rule ratings` in Parts affected becomes `govkit`, allowing unlisted files below it in plan checks. At main, `plan.mjs:560-569` splits every backtick span into whitespace-separated path-like tokens, consistent with the report; `plan.mjs:1059-1075` uses these parts in reference checks. This is plan-wide affected-parts validation, not evidence that a per-attempt allowlist exists. Independently, `deliver.mjs:203-207` accepts Read paths and bare basenames in its aggregate delivery comparison. Neither is a safe source of exact per-task write authorization. Require explicit validated paths and compare all relevant staged, unstaged and untracked changes to the attempt baseline, rechecking after proof; ignored/outside-repository writes and proof-side effects require an explicit threat boundary, not a claim of sandboxing. No runtime reproduction was performed.
+
+Confidence high in the count, recorded body facts and identified code differences; moderate in proposed inclusion, which depends on owner scope and on a design of durable state and identity. No proof that every old incident still reproduces today.
+
+## Repository surfaces
+All observations dated 2026-12-12 unless the record says otherwise; paths prefixed `records:` are read from that branch, not another worktree.
+- `records:items/mechanical-execution-loop.md` — exists; approved serial execution item, scope, retries, escalation, visibility and exclusion of delivery reform.
+- `.govkit/drafts/plan-research-completeness/item.research-completeness.md` — exists; current unapproved draft for shared dispatch/research recovery and changed session requirements.
+- `records:research.md` — exists; report 131 dated 2026-12-10 supplies earlier loop observations and recommendations; it is not authority.
+- `records:follow-ups/` — exists; all 13 paths named in the table, and the separately cited parseParts follow-up, were read using `git show`; the execution filter returned 13 open entries.
+- `capabilities/execution.md`, `capabilities/sessions.md` — exist; main requirements for worker commits/blocked returns, session wakeups, concurrency and fallback conflict or need coordination with the proposed loop.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs` — exist; packet construction, return normalizing, state/notice and host operations are shared seams, not an existing mechanical execution loop.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/deliver.mjs` — exist; plan-path parsing, aggregate named-file check, proof command heuristic and whole-code delivered evidence identity. Neither constitutes a task-specific boundary.
+- `tests/govkit/deliver.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/launch-contract.test.mjs` — exist; searched tests show aggregate unplanned files, code-identity re-opening, prompt/host and archive seams; archive adapter coverage does not prove withdraw coverage. No tests run.
+- `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/rules/findings.md`, `govkit/records/plan-ledger.md`, `govkit.yaml` — exist; report 131 identifies task dispatch, no-commit, correction-count, attempt-evidence and project-check seams; not independently read in full for this bounded question.
+- `records:items/atomic-task-slicing.md`, `records:items/general-hand-over.md` — exist as queue items according to `bin/govkit next`; prerequisite and interface respectively, not work absorbed here. Their full bodies were not re-read.
+- A separate serial execution-loop implementation was not found in the inspected `hand.mjs`/`deliver.mjs` paths; this is a scoped search, not proof of absence from every file.
+
+## External sources
+None needed: the question explicitly limits research to repository evidence.
+
+## What this changes
+Recommend taking the five narrowly relevant clusters: packet authority clarification, serial task selection, robust shared result receipt, recovery/validity of delivered tasks, and loop-specific blocker notification. The table's take/leave decisions do not authorize changing the approved item or closing follow-ups. Keep task slicing, general delivery proof/selection reform, general owner inbox, slow-lane service and broad model policy separate. Resolve the explicit conflicts above before either item relies on shared machinery; in particular, valid research progress is not task code and an observed task proof is not research evidence judgment.
+
+## Not checked
+No tests, live workers, external sources, other worktrees, commits or implementation edits. Historical incidents were checked against their own records and selected current code/tests, not reproduced; reported older logs and all unrelated follow-ups were not examined. No independent exhaustive review of every repository surface or all earlier research was made; report 131's broader inventory is cited as prior work rather than reverified. The list is a snapshot and may change after 2026-12-12.
+
+## Supersedes
+None. The approved mechanical item differs from report 131's proposed no-promotion policy; this report identifies that difference rather than overturning its observations.
