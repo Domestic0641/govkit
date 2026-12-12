@@ -512,3 +512,54 @@ first approval
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: rules-trimmed
+action: plan-review
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 1d77ede94
+summary: Correct trial ownership, worker inputs, test staging and the lost workaround record before execution.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At 1d77ede94 I read all 18 packet parts: kit-text purpose and requirements R1–R4, item, audits, research and replacements, approved Meaning, sentence table and Tasks. I also checked the approval ledger, execution and planning requirements, ratings, findings, follow-ups, testing and live-check standards, hand/inputs, render and size code, project settings and named test fixtures.
+
+## Do the tasks carry the whole meaning and nothing more?
+The five shared rules, static and local text, standards and guide move, limits and lifecycle evidence all have tasks. Parts affected covers the tracked edits, including both guide paths; scratch effects are named separately. The named test selectors exist. Discovery and whole rendering prove availability, not preservation of judgment; the managed-block comparison, two-tag upgrade and size checks address their stated properties. The filtered checks are bounded, not suites. The trial account is short to inspect, but producing it is not a low-risk local edit. See findings on placement and worker inputs.
+
+## Are the Tests and Documentation sections sound?
+Documentation identifies files, audiences and purposes. The changed assertions target real catalogue and installation boundaries; extending the existing tagged fixture is justified. The plan does not stage the promised checks before their implementation or state the missing project guide. The template in standards is not this project's measured guide. See findings. No tests run.
+
+## Are the stated risks true, and what was left out?
+The static composition and separate workers rule support the baseline. Exact ratchets and reporting departures are safer than cutting to historical estimates. The fresh and upgrade cases can detect stale or missing templates. The model and spend stops limit exposure but cannot guarantee completion; a failed setup proves nothing. An omitted risk is that a worker receives neither the detailed sentence table nor an explicit pointer to it. A second is losing a durable record while retaining only an instruction not to be silent.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Shorter shared sources and exact limits serve the cost objective; no capability edit is requested. File and rendered limits, the owner gate and sentence accounting are retained. I compared the removal/addition rows with their proposed homes. The workaround row loses a duty despite the decision to keep it. The existing hand-off path also needs an explicit task-side read for this item. The approval is for the meaning as recorded, not for relaxing execution rules.
+
+## Is the research enough to judge the approach?
+The historical inventories, post-card recipient checks and replacement standards reports are enough to prefer targeted trimming over wholesale deletion. I did not treat the stopped reports as proof. The model listing is not evidence of the served model; setup correctly requires observation. The unresolved question is how to execute the paid lifecycle under the actual worker and planner constraints, not whether the owner wants it.
+
+## Is there a better way the plan did not list?
+The stale cut list, alias and rigid byte targets are rightly rejected. A text-only fixture cannot prove a real governed merge. A narrower division of trial work is preferable if it preserves real stops and permits the required scratch commits; see the placement finding. A direct repository pointer is simpler than changing packet generation; see the inputs finding.
+
+## Is the plan's level right?
+Risk high: a missed authority or escalation instruction can affect other projects long before discovery, even if the source is reversible. Openness middle: a defined audit and target leave several credible homes and retention choices. Reach high: installed static text, multiple actions and release paths depend on these sources. I agree with all three: owner approval before fresh challenge review, then execution, fresh delivery review and owner acceptance.
+
+## What could be improved
+- Give task workers the kit-text requirements even when the item itself names kit-text · why: the normal task packet does not include item requirements and the extra block is suppressed for exactly these items · seen: govkit/bin/lib/hand.mjs tasksInputs and govkit/bin/lib/inputs.mjs kitTextBlock versus kit-text R4 · for: kit-text
+
+## Findings
+- [open] Find a compliant way to run the live trial before assigning it: repeated paid agent lifecycles, scratch commits, merges and cleanup are not a one-pass low-risk planner edit. Separate worker-run observation from authorized fixture operations if feasible; if the no-commit boundary prevents that, return the conflict rather than silently exempting the planner. · evidence: task 5 Where and steps 5.1–5.4; capabilities/execution.md R1; govkit/rules/ratings.md:177–184; govkit/bin/lib/hand.mjs:430 · touches: tasks
+- [open] Give the wording workers the exact approved rows and binding requirements: add plans/rules-trimmed/plan.md (relevant Kit text proof rows and Decisions) and capabilities/kit-text.md to the reads for tasks 1–3, and the applicable requirements to task 4. Otherwise the condensed task descriptions leave the worker to reconstruct the approved cuts. · evidence: task Read lists; govkit/bin/lib/hand.mjs:190–205 supplies the summary, not the proof; inputs.mjs kitTextBlock returns null for kit-text items · touches: tasks
+- [open] Preserve where a workaround is recorded. The replacement forbids silence but allows a spoken disclosure with no account in the follow-up. Keep the compact duty to say in that follow-up what was done instead, or show a reached equivalent. · evidence: govkit/rules/follow-ups.md:37 and its remove/add rows versus the guidance decision and task 1.3; no equivalent in the follow-up record or command · touches: meaning
+- [open] Stage the planned regression checks before the changes they prove, with a separate hand-back for the kit to commit them. The static assertion follows the source edits and the guide checks share one no-commit unit with the move. Specify the expected pre-change result and subsequent focused proof. · evidence: tasks 2.1–2.5 and 3.1–3.8; govkit/standards/testing.md “The plan's tests and the executor's”; worker packet commit prohibition · touches: tasks
+- [open] State in Tests that the project has no project-specific testing guide and apply the configured level and limits. · evidence: Tests section; govkit/standards/testing.md “The testing guide”; govkit.yaml check.level; only the shipped and legacy guide templates are present · touches: tasks
