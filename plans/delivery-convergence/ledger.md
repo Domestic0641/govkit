@@ -532,4 +532,23 @@ none
 none
 
 ## Findings
-- [open] The critical delivery-gate checkpoint is not yet complete. Demonstrate the recorded case as one routed replay, keep prior reviewer evidence by verified locator without restating it, compare the default checkout and shared metadata as well as the change checkout, and exercise missing, stale or invalid evidence at the real pass gate. Keep the useful independent cases and avoid reopening the result/timing and run tests. · evidence: tests/govkit/delivery-gates.test.mjs repeat packet still requires earlier EVIDENCE-MARK, ready-check snapshots only the change worktree, verdict only covers running, and case-replay only invokes a grouping helper. The return explicitly says the integrated replay was not run or pinned. · touches: tasks
+- [corrected] The critical delivery-gate checkpoint is not yet complete. Demonstrate the recorded case as one routed replay, keep prior reviewer evidence by verified locator without restating it, compare the default checkout and shared metadata as well as the change checkout, and exercise missing, stale or invalid evidence at the real pass gate. Keep the useful independent cases and avoid reopening the result/timing and run tests. · evidence: tests/govkit/delivery-gates.test.mjs repeat packet still requires earlier EVIDENCE-MARK, ready-check snapshots only the change worktree, verdict only covers running, and case-replay only invokes a grouping helper. The return explicitly says the integrated replay was not run or pinned. · touches: tasks · why: The narrower task isolates the remaining routed replay, bounded packet locator, dual-checkout preflight and pass-gate controls in one file. It preserves completed checkpoint work and requires observed behavior rather than helper presence.
+
+---
+
+entry: 13
+kind: owner-answer
+record: plan-ledger
+plan: delivery-convergence
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: Yes
+base: 347b3b501
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 2
+- entry 3
+- entry 10
