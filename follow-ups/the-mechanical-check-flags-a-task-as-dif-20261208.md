@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: card-lines-kept
 - project: none
-- status: open
-- note: open: accept , release and push to hosted projects.
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
