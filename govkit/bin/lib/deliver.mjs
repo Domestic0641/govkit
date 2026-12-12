@@ -12,7 +12,7 @@ import {tmpdir} from 'node:os';
 import {basename, join} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf} from './git-store.mjs';
 import {planFile, planLedger} from './paths.mjs';
-import {parsePlan, pathsIn, PATH, follows} from './plan.mjs';
+import {parsePlan, pathsIn, PATH, follows, assignmentOf} from './plan.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
 import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
@@ -103,20 +103,24 @@ export function passOfEntries(es) {
   for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') { const r = recordedCheck(e); if (r) return r.state === 'passed' ? {code: r.code, onto: r.onto, at: 'the delivery review'} : null; }
   return null;
 }
-// The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's text in
-// the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
+// The terms a task's evidence is bound to: the assignment the hand record pins (`assignmentOf`, the one projection both use), with the rest of
+// what the plan's task block fixes for it (what it realizes, its steps, where it runs and its profile). A correction to any of them invalidates the
+// evidence even when the code did not change. Legacy tasks are compared the same way, so their reuse is as it was.
+const termsOf = t => JSON.stringify({...assignmentOf(t, {actions: t.actions}), realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile});
+// The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's
+// assignment terms in the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
 // `now`: {plan, tree} to read the plan text and the code from (a tree id, e.g. of the worktree) instead of HEAD, for a correction not yet committed.
 export function deliveredTasks(repo, name, now = {}) {
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { return new Map(); }
   const latest = new Map(es.map(e => [Number(hv(e, 'task')), e]).filter(([n]) => Number.isInteger(n))), out = new Map();
   if (!latest.size) return out;
-  const text = x => [x.title, x.realizes, x.stepsText, x.proof, x.read, x.where].join('\n'), tasksAt = ref => parsePlan(readAt(repo, ref, planFile(name)) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
+  const tasksAt = ref => parsePlan(readAt(repo, ref, planFile(name)) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
   const commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
   for (const [n, e] of latest) {
     const at = commits.find(h => { try { return parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries.some(x => x.number === e.number); } catch { return false; } });
     if (!at) continue;
     const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n);
-    if (then && cur && text(then) === text(cur) && (codeId(repo, name, at) === code || (now.tree === undefined && sameOwnCode(repo, at)))) out.set(n, e.number);
+    if (then && cur && termsOf(then) === termsOf(cur) && (codeId(repo, name, at) === code || (now.tree === undefined && sameOwnCode(repo, at)))) out.set(n, e.number);
   }
   return out;
 }

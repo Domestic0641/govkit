@@ -589,7 +589,7 @@ Why: a fixture plan, reviewed in the test's own context
 ${RTASK}`;
 const evidenceText = wt => { const f = join(drafts(wt), 'plan-ledger.evidence.md'); return existsSync(f) ? readFileSync(f, 'utf8') : ''; };
 // A successful pass leaves an entry marked done, with its verdict passed; a refused return leaves neither.
-const passedFiled = wt => /^outcome: *done$/m.test(evidenceText(wt)) && /^Verdict: *passed$/m.test(evidenceText(wt));
+const passedFiled = wt => /^outcome: *done$/m.test(evidenceText(wt)) && /^- Verdict: *passed$/m.test(evidenceText(wt));
 const pinOf = (text, key) => { const m = new RegExp(`^- ${key}: (.*)$`, 'm').exec(text); return m ? m[1] : null; };
 // The result a worker returns: the packet's own skeleton, with its pinned Command and Expected, unless the test changes or omits them.
 const proofBody = (sk, o) => {

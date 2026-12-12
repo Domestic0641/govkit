@@ -881,3 +881,189 @@ none
 
 ## Findings
 - [corrected] The "atomic task return" in-scope pass case cannot pass: its `passedFiled` helper tests `/^Verdict: *passed$/m`, but the proof field it is meant to read is `- Verdict: passed` (asserted as such in the same test), so the helper is always false. Make it `/^- Verdict: *passed$/m` and the case passes, with every other case as it is. · evidence: tests/govkit/hand-return.test.mjs, `passedFiled` and the in-scope pass test; the proof run above, and the diagnostic run in a temporary copy · touches: tasks · why: Task 9 now corrects only the test helper for the existing verdict field syntax and keeps the evidence assertions.
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 7a8b4831a
+summary: Corrected the dispatch fixture's second task so its Read list holds the existing context file instead of the file it edits; the pinning built in the earlier blocked attempt passes its five dispatch tests.
+task: 8
+outcome: done
+worker: tasks-20261212180046 · deepseek/deepseek-flash
+
+## Done
+The dispatch fixture is corrected and the pinning is in place and proven.
+
+- `tests/govkit/hand-packets.test.mjs`: only the second task fixture (`ATASK2`) changed — its Write list still holds `README.md`, and its Read line now names the existing other context file `capabilities/notes.md` instead of `README.md`. No assertion in the file was touched.
+- The pinning itself (8.1, 8.2) is already in the committed tree from the earlier blocked attempt at this task, merged in `6127042c6`: `snapshotOf` and `changedPaths` in `govkit/bin/lib/deliver.mjs` (index read without writing, worktree read through a throwaway index, masked, new, deleted and renamed paths seen, unusable or ambiguous state throwing); and in `govkit/bin/lib/hand.mjs` the single eligible task's `assignment` from the committed plan with the full commit, task block SHA-1, fixed terms, boundaries, proof and actions, the pre-hand snapshot taken after the approval, review and hold checks and saved for both the known and the uncertain start, the packet's "Proof observed" fields generated from the pinned terms, and the existing profile resolution with the owner's model override untouched. This run re-read it and ran it; it needed no edit.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task dispatch" tests/govkit/hand-packets.test.mjs` — 5 tests, 5 passed, 0 failed, none skipped, none todo. passed
+
+## Differs from the task
+Step 8.1 and 8.2 needed no new edit here: that code was delivered by the earlier attempt at this task and committed in `6127042c6`, and until now its proof was stopped only by the fixture defect step 8.3 corrects. This run therefore changed only the one fixture line, exactly as step 8.3 asks.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 7a8b4831a
+summary: Corrected the return test's verdict reader to the syntax the field is actually printed in; the return checking built in the earlier blocked attempt passes its seventeen return tests.
+task: 9
+outcome: done
+worker: tasks-20261212180046 · deepseek/deepseek-flash
+
+## Done
+The return test's verdict reader is corrected and the checking is in place and proven.
+
+- `tests/govkit/hand-return.test.mjs`: only the `passedFiled` helper in the test helper changed — it now matches `^- Verdict: *passed$` instead of `^Verdict: *passed$`, the syntax the returned field is printed and asserted in. Every assertion about which returns count as evidence is unchanged.
+- The checking itself (9.1) is already in the committed tree from the earlier blocked attempt, committed in `6127042c6`: `pinnedProblem` and `takeIn` in `govkit/bin/lib/hand.mjs` check the pinned branch commit, the committed task's terms and block hash against the pin, both index and worktree sides including non-ignored new files, deletions and both sides of renames, and exactly one returned `Command` and one `Expected` matching the pinned values; a bad return files no evidence, keeps the result with a `comparison.md`, adds its open finding once, and resets or retries nothing; `pinMissing` refuses a pin-less eligible task rather than downgrading it. This run re-read it and ran it; it needed no edit.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs` — 17 tests, 17 passed, 0 failed, none skipped, none todo. passed
+
+## Differs from the task
+Step 9.1 needed no new edit here: that code was delivered by the earlier attempt at this task and committed in `6127042c6`, and until now its proof was stopped only by the helper defect step 9.2 corrects. This run therefore changed only the one helper expression, exactly as step 9.2 asks.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 7a8b4831a
+summary: Separate edit and context files and state pairing and eligibility.
+task: 10
+outcome: done
+worker: tasks-20261212180212 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/records/plan.md` asks planners for one small outcome with its direct test or a reason to split them. The draft separates Write from read-only context and asks for mechanical eligibility or a reason against it.
+
+## Proof observed
+`node --test --test-name-pattern="atomic rendered task" tests/govkit/plan.test.mjs` — one test passed, none skipped or failed; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 7a8b4831a
+summary: Defer task grouping to the command and lower three limits.
+task: 11
+outcome: done
+worker: tasks-20261212180212 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/cards/execute.md` tells the execution session to hand the next task or group the command names after the prior return. Approval, correction and return checks remain intact. `govkit/text-limits.txt` lowers only the plan template (11564 to 11289 bytes), execution card (2203 to 1992) and rendered execution card (3444 to 3233).
+
+## Proof observed
+`node --test --test-name-pattern="atomic execution guidance" tests/govkit/render.test.mjs` — one test passed, none skipped or failed; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 7a8b4831a
+summary: A delivered task's reuse now compares the same canonical assignment terms the hand record pins, plus the task's profile and steps, so any correction to its Write, Read, scope, approval reference, profile, eligibility or proof needs the task handed again even when the code did not change.
+task: 12
+outcome: blocked
+worker: tasks-20261212180329 · deepseek/deepseek-flash
+
+## Done
+The change is built; what stopped the task is its proof, which the committed test material cannot run (see "Proof observed" and "Findings").
+
+- `govkit/bin/lib/deliver.mjs`: imported `assignmentOf` from `plan.mjs`, the one projection the hand record pins with, and added `termsOf(task)`: that assignment (task number, title, Write, Read, eligibility, proof command and expected result, actions) with the rest of what the task block fixes for it (what it realizes, its steps, where it runs, its profile). `deliveredTasks` now compares `termsOf` of the task as the evidence commit held it with `termsOf` of the task as the plan holds it, in place of the ad-hoc list of title, realizes, steps, proof, Read and where. A correction to the Write list, the Read list, the scope, the approval reference, the profile, the eligibility or the proof therefore leaves the task undelivered, whether or not the code changed; the profile is now covered too, which the old list did not carry, and nothing the old list checked was dropped, so legacy plans and old-format tasks are compared and reused exactly as before.
+- Nothing else changed: the code comparison (`codeId`, `sameOwnCode`), the reuse of a check's proofs, `needsFresh`, the fresh-reviewer threshold and every other delivery review policy are as they were.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task correction reuse" tests/govkit/action-intent.test.mjs` — 1 test ran, 0 passed, 1 failed, none skipped. It fails before reaching the behaviour, at the corrected plan being written: `plan-invalid (retry-safe): task 1: Write and Read both list "README.md"; a file is edited or read, not both. Nothing was committed.`
+
+The test's own correction changes the task's Write line from `search.txt` to `search.txt` and `README.md`, while the fixture's Read line already holds `README.md`, and the plan check refuses that plan (the check landed in the same commit as the test). Run as a diagnostic, in a temporary copy of the same file with only that correction changed to a file not on Read (the Write line becomes `search.txt` and `notes.txt`) and no other change: 1 test, 1 passed, 0 failed. In the same copy, with `deliver.mjs` at the base commit and nothing else changed, the test fails at its own assertion `the correction returns to execute`, so it still proves the new behaviour. The copy was deleted and nothing of it was delivered. Not verified.
+
+## Differs from the task
+No change was made outside the files the task's step names. The task's step 12.1 names only `govkit/bin/lib/deliver.mjs`; the test the proof runs lives in `tests/govkit/action-intent.test.mjs` and its fixture cannot be written as it stands (see "Findings"), which is test material this hand may only read. The diagnostic run above is why the implementation can be judged sound while the proof is not observed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+- [open] The boundary-correction reuse test cannot reach the behaviour it proves: its correction puts `README.md` on the Write list while the fixture's Read line already holds it, so the plan check refuses the corrected plan and the test fails at the route. Correct that line to a file that is not on Read (for example the Write line becomes `search.txt` and `notes.txt`) and the test passes against this implementation while still failing at base. · evidence: tests/govkit/action-intent.test.mjs, the "atomic task correction reuse" case; the proof run above, and the diagnostic run in a temporary copy · touches: tasks

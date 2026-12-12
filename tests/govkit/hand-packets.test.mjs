@@ -890,7 +890,7 @@ Realizes: Decisions
 
 Write: \`README.md\`
 
-Read: \`README.md\`
+Read: \`capabilities/notes.md\`
 
 Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
 
