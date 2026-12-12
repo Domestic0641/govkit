@@ -299,7 +299,7 @@ Reach: high: The changed text is read across actions and sessions, and the templ
 | govkit/rules/follow-ups.md | add | Use `govkit follow-up add`. | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
 | govkit/rules/follow-ups.md | add | A worker does not file it; return it in “What could be improved”. | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
 | govkit/rules/follow-ups.md | add | File a kit defect in the kit (`govkit follow-up add --kit` from an installed project). | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
-| govkit/rules/follow-ups.md | add | Do not fix it in unrelated work or work around it silently. | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
+| govkit/rules/follow-ups.md | add | Do not fix it in unrelated work; record any workaround in the follow-up. | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
 | govkit/rules/follow-ups.md | add | If it blocks the work, take `blocked` and name the follow-up; fix and merge the kit defect in its own change before resuming. | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
 | govkit/rules/follow-ups.md | add | At the next owner stop, offer every follow-up due, with a recommendation. | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
 | govkit/rules/follow-ups.md | add | In simple or plan-free work, put it to the owner at the next ask about what is wanted. | Shared follow-ups rule | Audit 107: filing mechanics are in follow-up commands and record prompts, acceptance mechanics in completion; the scope and kit-defect handling stay in one reachable rule. |
@@ -616,6 +616,24 @@ Standards list: source-checking facts and leaving final wording to the writer; p
 - **Why:** The guide is a template, not a standard, and doesn't need compatibility code. The old command and name in its available-standards list are the only behavioural exception.
 - **Rejected:** Preserve the old lookup with a compatibility path.
 
+### Keep a written record of workarounds
+- **Ask:** Keep the instruction to record any workaround in the follow-up, or allow disclosure without specifying where it is recorded?
+- **Choice:** Keep it in the follow-up. Say yes to keeping the existing safeguard.
+- **Why:** The review found the proposed short sentence would allow a workaround to be mentioned only in conversation and then lost.
+- **Rejected:** Require disclosure without naming its durable record; that weakens an existing duty.
+
+### Regression checks before implementation
+- **Ask:** Allow the named regression tests to be committed with the implementation, provided a separate worker writes and proves the old behaviour first, or require a one-off test-only commit outside the usual route?
+- **Choice:** For this change only, waive the rule that the planned regression checks must be committed before the code they prove. A separate hand-back fixes the tests before the text changes; record each expected baseline result before any implementation is handed out. Then run the same checks on the completed change. The normal route commits both; record the prior-commit rule as waived, not passed. Say yes to the test-order waiver.
+- **Why:** No supported per-task commit exists. Running and returning the named regression checks before implementation keeps the evidence separate without bypassing the normal commit route.
+- **Rejected:** Authorize one local test-only checkpoint by the planner before the route. That would preserve literal commit ordering but would introduce a manual commit outside the workflow and require separate permission and compatibility checks.
+
+### Who runs the DeepSeek trial
+- **Ask:** Allow the planner to run this one approved trial, or require a fresh trial worker and separately authorize that worker to make fixture commits despite the launcher's no-commit instruction?
+- **Choice:** For this change only, waive the fresh-worker requirement for the planner's outer trial orchestration. The planner uses real DeepSeek V4.1 Flash agents for all fixture roles, with fresh fixture workers and reviewers where the kit calls for them. The planner alone may do the approved local fixture setup, installation, commits, tags and cleanup; no worker commits its handed work, no change-branch trial commits, no change to host profiles, and the $12 and six-attempt caps still apply. Record the fresh-worker rule as waived for this one task, not passed. Say yes to the trial-orchestration waiver.
+- **Why:** The project guide has the planner start approved scratch trials. The hand-over tells workers to commit nothing, and past trial workers stopped even when given fixture permissions. An outer-planner exception leaves that instruction intact, while the actual fixture workflow still exercises real fresh agents and is checked by the independent delivery reviewer.
+- **Rejected:** Use a fresh outer worker with a narrowly scoped no-commit exception. It would also need working prompt and role separation that the current launcher does not provide; silently treating the existing fixture approval as that exception is not acceptable.
+
 ### Live verification
 - **Choice:** Use a realistic small CLI change with a genuine choice that affects the public result, for example choosing how conflicting output modes combine before adding a quiet mode. Let the agent rate the real request, supply only owner's answers when legitimately asked, and count only full workflows using the installed changed kit. The run task names the live-check standard and uses DeepSeek V4.1 Flash for the actual trial agents, including trial hand-offs; costs and phases are observed, not simulated. The owner said “Yes but for end to end trial please use deepseek v4.1 flash” and then “Continue”. Pi lists `deepseek/deepseek-flash`; DeepSeek documents the V4.1 Flash 1017 release at https://api-docs.deepseek.com/news/news261017/. Verify the actual served model at setup and record provider/model for each trial role; do not substitute an unverified alias or another model. This choice applies only inside the trial, not to the normal project agents or host profiles. Setup success requires a path that exercises planning, hand-offs, reviews and acceptance, without falsely rating it. Record each attempt and why it passed or failed. On a counted run, an omitted approval, absent or inconsistent record, unobserved proof, failed local merge or unverified cleanup counts as failure. Do not claim coverage for paths that were not exercised.
 - **Why:** Segmented trials are useful evidence for their own path but don't satisfy the full-change promise.
@@ -642,87 +660,167 @@ Standards list: source-checking facts and leaving final wording to the writer; p
 
 ## Research relied on
 
-- #103 #104 for size-guard practice; #107 #108 for the historical shared, default, local and standards verdicts; #119 for the small-tests delta; #136 #137 for the card trim and limits of its trial; #149 for the current shared-rule delta; #152 #153 for the completed standards recipient trace and full evidence inventory. The earlier two reports stopped unfinished; the owner was told. The replacement reports close the gaps; no runtime result from them is claimed.
+- #103 #104 for size-guard practice; #107 #108 for the historical shared, default, local and standards verdicts; #119 for the small-tests delta; #136 #137 for the card trim and limits of its trial; #149 for the current shared-rule delta; #152 #153 for the completed standards recipient trace and full evidence inventory. The earlier two reports stopped unfinished; the owner was told. The replacement reports close the gaps; no runtime result from them is claimed. #167 traces the checkpoint and trial-worker conflicts and the scoped options; the local testing guide exists and specifies a planner-started scratch lane.
 
 ## Tasks
 
 ### Tests
 
-- Existing render and rule/standard lookup checks: continue to prove visible rule discovery, body omission or delivery by render mode, and available commands after removing just the guide's old name. Adjust affected assertions to use the current rendered sources for prose and exact values only for interface contracts; no new render fixture is needed · Tasks 1 and 3.
-- Existing fresh-install and upgrade cases: prove the new kit ships the copyable template, the old path is absent on a fresh install and removed on upgrade, and project-owned instructions survive. Exercise the existing two-tag scratch fixture; archive/install/update behaviour cannot be shown by a renderer-only check · Task 3.
-- Reuse current schema and size checks; they exercise the changed kit and include the actual rendered projections. No new CI lane or fixture tree · Tasks 2 and 4.
-- One-time live verification with DeepSeek V4.1 Flash: prove actual agents finish the workflow with the installed rules, using the approved setup/run/cost caps and inspecting committed state. Synthetic route fixtures cannot prove that an agent follows the shortened guidance; retire the trial environment after delivery · Task 5.
+- Follow the local `tests/TESTING.md` guide and the configured figures in `govkit.yaml` (Growing, 150 s per-file report threshold, 360 s check timeout). Do not change budgets or lanes. The delivery command runs the project check, not a task worker.
+- Tasks 1–3 form a test-only hand. Before any implementation hand, independently review the returned test diff and baseline observations. The owner waived only the requirement for an earlier test commit: no implementation files may change during that hand, prove the old state with the named focused cases, and commit tests and changes only through the normal route. If a new check needs the move, observe only its specific expected path/catalogue assertion failure; a syntax, setup or unrelated failure is a blocker. Do not loosen an assertion after implementation to get it to pass. Record the waiver separately, not as a pass.
+- Update existing renderer, lookup and two-tag distribution checks to prove only the retired lookup, new installed template path, preservation of project-owned text and faithful regeneration of the static block. Use existing fixtures; only the install/update contract needs actual local archives and Git projects. Tests use ignored working space in the change folder for new scratch work. Post-change proofs are in the corresponding delivery tasks; they run only the named cases.
+- Reuse the current schema and size checks; new text can strand a rule or leave a stale limit. No new fixture or lane · Tasks 4–13.
+- A one-time DeepSeek V4.1 Flash lifecycle trial proves actual agents follow the installed rules. Fixtures that inject a ledger cannot show this. The owner approved the planner's outer orchestration as a one-task waiver; keep the genuine DeepSeek fixture roles and caps. Retire the fixture on completion · Task 14.
 
 ### Documentation
 
-- `govkit/rules/ratings.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/rules/research.md`, `govkit/rules/capabilities.md` · planners, workers, reviewers · usage/policy · keep each shared judgment in a reached rule and remove restated mechanics · Task 1.
-- `govkit/rules/always.md`, `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md` · all installed-kit agents · usage/policy · preserve instructions needed before an action or write and regenerate the managed block · Task 2.
-- `AGENTS.md` · this repository's agents · usage/policy · preserve its objectives and local workflow constraints, and make the current standards and template easy to find · Task 2.
-- `govkit/standards/documentation.md`, `govkit/standards/live-check.md`, `govkit/standards/testing.md`, `govkit/records/testing-guide.md` · document/test authors, program reviewers, live-check agents and project guide authors · usage/policy · keep the applicable criteria and link to the relocated template rather than listing it as a standard · Task 3.
+- `govkit/rules/ratings.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/rules/research.md`, `govkit/rules/capabilities.md` · planners, workers and reviewers · usage/policy · keep the judgments in their reached rules and remove restated mechanics · Tasks 4–7.
+- `govkit/rules/always.md`, `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md` and `AGENTS.md` · installed-kit agents and this repository's agents · usage/policy · retain pre-action authority and correct local references while regenerating the shared block · Tasks 8–10.
+- `govkit/standards/testing.md`, `govkit/standards/documentation.md`, `govkit/standards/live-check.md` and `govkit/records/testing-guide.md` · test/document authors and reviewers, live-check agents and project guide authors · usage/policy · preserve binding criteria and locate the shipped template · Tasks 11–12.
 
-### 1. Trim the shared rules without dropping judgments
-
-Realizes: rules-trimmed
-Read: `govkit/rules/ratings.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/rules/research.md`, `govkit/rules/capabilities.md`, `govkit/rules/workers.md`, `govkit/rules/always.md`, `govkit/cards/execute.md`, `govkit/bin/lib/render.mjs`, `govkit/docs/placement.md`, `tests/govkit/framework.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/action-intent.test.mjs`
-Actions: none
-- 1.1 `govkit/rules/ratings.md`: Retain the criteria and judgment calls in the sentence proof; remove duplicated path, command, and model-selection mechanics only once the current destinations are confirmed. Keep the named heading for the profile guidance.
-- 1.2 `govkit/rules/findings.md`: Keep settlement, protected meaning and escalation judgment and remove the repeated schema and route mechanics. Retain the existing escalation heading as a structural label for current rule readers and the existing framework check; it is not a prose instruction or an extra duty.
-- 1.3 `govkit/rules/follow-ups.md`: Keep the boundary, worker reporting, separate handling of kit defects and the owner's decision. Remove built filing mechanics and repeated templates, not the requirement to record blockers and workarounds.
-- 1.4 `govkit/rules/research.md`: Keep coverage, depth, read-limit exceptions and the stopped-report safeguard; remove record format and duplicate steps.
-- 1.5 `govkit/rules/capabilities.md`: Keep the tests in order and remove the redundant preface. Leave the newer worker rule untouched.
-Proof: `node --test --test-name-pattern='every rule that a card|whole: every template' tests/govkit/render.test.mjs` passes without depending on the later standards move.
-Where: a worker
-Profile: strong-architect: requires judging source placement, exact meaning and final rule wording.
-
-### 2. Trim the pre-action sources and regenerate the managed block
+### 1. Stage the renderer assertions
 
 Realizes: rules-trimmed
-Read: `govkit/rules/always.md`, `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md`, `govkit/bin/lib/render.mjs`, `govkit/bin/lib/install.mjs`, `govkit/bin/render.mjs`, `govkit/bin/check-cards.mjs`, `govkit/docs/placement.md`, `AGENTS.md`, `tests/govkit/render.test.mjs`
+Read: `tests/govkit/render.test.mjs`, `govkit/bin/lib/render.mjs`, `AGENTS.md`, `govkit/standards/testing.md`, `govkit/rules/findings.md`
 Actions: none
-- 2.1 `govkit/rules/always.md`: Shorten the rules loaded by all sessions, preserving the approved-word boundary, listed actions, pre-write scope classification, one four-path outline, owner conversations and hand-off ownership.
-- 2.2 `govkit/preamble/blocked-route.md`: Keep the stop, no-guess instruction and all three missing-evidence facts; remove repeated mechanics where the route supplies them.
-- 2.3 `govkit/preamble/findings-route.md`: Keep the stop before a non-review step, approval or write and use the route once there is an open line.
-- 2.4 `AGENTS.md`: Condense project-only text and correct the standards/template map. Replace only the managed block with the actual changed static render, preserving markers. Update the local section independently of the generated copy.
-- 2.5 `tests/govkit/render.test.mjs`: Keep one check of the managed preamble/always composition, deriving body text from its sources rather than pinning retired prose. Verify the actual managed block equals the render, and keep the existing proof that fetched rules are not loaded as static guidance.
-Proof: `node --test --test-name-pattern='the static text holds' tests/govkit/render.test.mjs` passes and the actual block matches the production renderer without a prose pin.
+- 1.1 `tests/govkit/render.test.mjs`: Before any source edits, stage the existing-case assertions for current rule receipt, renderer-vs-managed-block equality and compact/whole standards delivery without prose pins. Expect the new three-name catalogue assertion to fail on the old guide; the unchanged render and managed-block checks pass. Change this test file only.
+Proof: Run the existing compact/whole standards and static-text cases once against the old sources. Return the single expected catalogue mismatch and the actual static result; the corresponding implementation task runs the unchanged assertions on the new sources. The review reads the baseline entry rather than rerunning an intentionally old-state check.
 Where: a worker
-Profile: strong-architect: compresses rules used by every session and this repository's own wording without changing authority.
+Profile: executor: one named behaviour in an existing test fixture or source, with bounded proof.
 
-### 3. Trim standards, relocate the guide and prove its shipped path
+### 2. Stage the retired lookup check
 
 Realizes: rules-trimmed
-Read: `govkit/standards/testing.md`, `govkit/standards/documentation.md`, `govkit/standards/live-check.md`, `govkit/standards/testing-guide.md`, `new: govkit/records/testing-guide.md`, `govkit/bin/lib/render.mjs`, `govkit/bin/lib/session.mjs`, `govkit/install-manifest.txt`, `govkit/bin/lib/install.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/install.test.mjs`
+Read: `tests/govkit/action-intent.test.mjs`, `govkit/bin/lib/session.mjs`, `govkit/bin/lib/render.mjs`
 Actions: none
-- 3.1 `tests/govkit/render.test.mjs`: Update the existing standards case to prove compact lookup and whole rendering without exact prose, with only named active standards in the catalogue.
-- 3.2 `tests/govkit/action-intent.test.mjs`: Update the existing lookup proof for the approval: the old guide lookup is refused and the three remaining names work or are listed as before.
-- 3.3 `tests/govkit/install.test.mjs`: Extend the existing new-install and upgrade cases with the guide path, using the old path in the already existing first scratch release only; preserve verification of project-owned text.
-- 3.4 `govkit/standards/testing.md`: Drop removed rationale and already-delivered duplicate restrictions; preserve binding testing policy and the source-only judgments, correct the slow/flaky heading and link the copyable guide. No new test policy.
-- 3.5 `govkit/standards/documentation.md`: Remove the inaccurate automatic-delivery claim; keep author and reviewer duties that are not universally duplicated by the records.
-- 3.6 `govkit/standards/live-check.md`: Remove the inaccurate automatic-delivery and old history, preserving observed evidence, realistic execution, bounded repetitions and approval of costs.
-- 3.7 `govkit/standards/testing-guide.md`: Move out of the standards catalogue without a stub or alias; do not edit the lookup command or unrelated output text.
-- 3.8 `new: govkit/records/testing-guide.md`: Keep the guide prompts, updating the obsolete introduction. Ship via the existing records path; it is copied to make a project guide, not used as a record kind.
-Proof: `TMPDIR=$PWD/.govkit node --test --test-name-pattern='standards are one line|rule and standard print|a fresh install runs|version names the release, then a kit file' tests/govkit/render.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/install.test.mjs` passes. This checks one matched case per needed behaviour in existing fixtures, not the suites.
+- 2.1 `tests/govkit/action-intent.test.mjs`: Extend the existing rule/standard lookup case to assert the explicit old-name refusal and its list without the guide, keeping the existing working testing lookup. Place the new assertion so the intended old-state mismatch is observable. Edit only this test file.
+Proof: Run the one existing “rule and standard print” case on unchanged sources. Its new old-guide refusal assertion fails because the old name still works; report that exact mismatch and no setup failure. This is baseline evidence, not a delivery pass.
 Where: a worker
-Profile: strong-architect: requires preserving test and writing judgments and authoring the standards' final wording.
+Profile: executor: one named behaviour in an existing test fixture or source, with bounded proof.
 
-### 4. Measure the final kit text and lower its limits
+### 3. Stage the install and upgrade assertions
 
 Realizes: rules-trimmed
-Read: `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs`, `govkit/docs/placement.md`, `tests/govkit/text-limits.test.mjs`
+Read: `tests/govkit/install.test.mjs`, `govkit/bin/lib/install.mjs`, `govkit/install-manifest.txt`, `govkit/standards/testing-guide.md`
 Actions: none
-- 4.1 `govkit/text-limits.txt`: After the sources settle, measure literal bytes and rendered stages, then lower limits exactly to measured sizes. Remove the old guide limit and add the new measured line. Record the before/after totals and printed stages, and flag the removed/new lines and any actual raise for the acceptance ask. Do not conceal a raise or drop a limit to get a pass.
-Proof: `node --test --test-name-pattern='the kit.s text matches its list of limits|the four planning keys' tests/govkit/text-limits.test.mjs` passes with exact measured limits, file and rendered.
+- 3.1 `tests/govkit/install.test.mjs`: Use the existing two-tag fixture. Before implementation, stage the assertions that latest install receives only the new template path and an upgrade from the first tag removes the genuine old path and preserves project-owned text. For the first scratch tag keep the old file, using the old shipped fixture contents or the new-path copy when present, and do not fake the target archive. Edit only this test file.
+Proof: Run only the existing fresh-install and version/upgrade cases against the old sources. Observe the missing new-path assertion in each; set up both tags successfully and report the exact expected mismatch. Do not run another file or claim that the old archive passed the new contract.
 Where: a worker
-Profile: cheap-executor: deterministic measurement and a focused mechanical proof; unresolved increases return to the planner.
+Profile: executor: one named behaviour in an existing test fixture or source, with bounded proof.
 
-### 5. Run the end-to-end DeepSeek V4.1 Flash trial
+### 4. Trim ratings
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/bin/lib/level.mjs`
+Actions: none
+- 4.1 `govkit/rules/ratings.md`: Apply this file’s reviewed proof rows only, preserving the rating decisions, local edit definition and model guidance. Keep the profile heading. Compare each removed duty with its reviewed home; return any conflicting judgment rather than inventing a replacement.
+Proof: `node govkit/bin/govkit.mjs rule ratings` succeeds and prints the complete trimmed rule with all three criteria. Compare its exact remaining duties with the approved rows and record actual file bytes, below 3 KB.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 5. Trim findings
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/findings.md`, `govkit/records/plan-ledger.md`, `govkit/bin/lib/finding.mjs`
+Actions: none
+- 5.1 `govkit/rules/findings.md`: Apply only the reviewed findings rows: keep the settlement, correction and escalation judgments. Keep the existing escalation heading as a structural label for the framework reader; treat its deletion in the planning estimate as a non-sentence formatting estimate, not a duty change.
+Proof: `node --test --test-name-pattern='whole: every template' tests/govkit/render.test.mjs` passes using the current findings/research sources.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 6. Trim follow-ups
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/follow-ups.md`, `govkit/records/follow-ups.md`, `govkit/bin/lib/follow-up.mjs`
+Actions: none
+- 6.1 `govkit/rules/follow-ups.md`: Apply the revised rows only. Keep the explicit duty to put a workaround in the follow-up and preserve owner and worker boundaries. Read only this file’s rows in the proof table.
+Proof: `node govkit/bin/govkit.mjs rule follow-ups` prints the whole rule; compare the reached text with the approved scope and workaround duties.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 7. Trim research and capabilities guidance
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/research.md`, `govkit/rules/capabilities.md`, `govkit/records/research.md`
+Actions: none
+- 7.1 `govkit/rules/research.md`: Apply the reviewed research rows; preserve coverage, the read-limit exceptions and the stopped-report safeguard.
+- 7.2 `govkit/rules/capabilities.md`: Remove only the repeated opening material named in the proof, retaining the tests in order.
+Proof: `node govkit/bin/check-cards.mjs` passes and the two rule bodies remain part of loaded guidance. Check each file against only its own proof rows.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 8. Shorten the always-loaded rule
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/always.md`, `govkit/rules/ratings.md`, `govkit/bin/lib/render.mjs`
+Actions: none
+- 8.1 `govkit/rules/always.md`: Apply the approved always-rule rows. Preserve the full six-action list, local additions, pre-write path choice, owner questions and session ownership. Do not edit the generated copy here.
+Proof: `node govkit/bin/render.mjs --static` succeeds and prints the always rule with the approved authorities; inspect the six actions and pre-write duties against the rows.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 9. Shorten the two default routes
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md`, `govkit/bin/lib/render.mjs`
+Actions: none
+- 9.1 `govkit/preamble/blocked-route.md`: Apply the approved blocked-route rows keeping what to record, no guessing and when to ask the owner.
+- 9.2 `govkit/preamble/findings-route.md`: Apply its approved rows, keeping the early stop and settlement route.
+Proof: `node --test --test-name-pattern='the planning card holds its steps' tests/govkit/render.test.mjs` passes with the default routes discoverable; compare the reached preambles with the two sets of approved rows.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 10. Trim local guidance and regenerate the static block
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `AGENTS.md`, `govkit/rules/always.md`, `govkit/preamble/blocked-route.md`, `govkit/preamble/findings-route.md`, `govkit/bin/lib/render.mjs`, `tests/govkit/render.test.mjs`
+Actions: none
+- 10.1 `AGENTS.md`: Keep the objectives, spec/runner, escalation, testing and other project-only constraints. Shorten duplicated workflow explanation and correct the standards/template map. Regenerate the managed block from the actual changed sources only, leaving the repository-only text outside the markers.
+Proof: `node --test --test-name-pattern='the static text holds' tests/govkit/render.test.mjs` passes and the managed block matches production render. Record source and local sizes separately.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 11. Trim the writing and live-check standards
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/standards/documentation.md`, `govkit/standards/live-check.md`, `govkit/bin/lib/inputs.mjs`, `govkit/records/plan-ledger.md`
+Actions: none
+- 11.1 `govkit/standards/documentation.md`: Apply only its rows. Remove the inaccurate automatic delivery claim and retain uncovered author and review duties.
+- 11.2 `govkit/standards/live-check.md`: Apply only its rows, removing inaccurate delivery claims and history while retaining all the approved checking method.
+Proof: `node govkit/bin/govkit.mjs standard documentation` and `node govkit/bin/govkit.mjs standard live-check` both still succeed; compare emitted duties against the reviewed rows.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 12. Move the testing guide and trim the testing standard
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/standards/testing.md`, `govkit/standards/testing-guide.md`, `new: govkit/records/testing-guide.md`, `govkit/bin/lib/render.mjs`, `govkit/bin/lib/install.mjs`, `govkit/install-manifest.txt`, `tests/govkit/render.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/install.test.mjs`
+Actions: none
+- 12.1 `govkit/standards/testing.md`: Apply the approved rows only, including preserving test policy and pointing to the moved guide.
+- 12.2 `govkit/standards/testing-guide.md`: Remove the old file with no stub or alias and no lookup code edits.
+- 12.3 `new: govkit/records/testing-guide.md`: Relocate the prompts unchanged except for the approved header. Do not register this copyable template as a record command.
+Proof: `TMPDIR=$PWD/.govkit node --test --test-name-pattern='standards are one line|rule and standard print|a fresh install runs|version names the release, then a kit file' tests/govkit/render.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/install.test.mjs` passes with the staged tests unchanged.
+Where: a worker
+Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+
+### 13. Measure sizes and lower the exact limits
+
+Realizes: rules-trimmed
+Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs`, `tests/govkit/text-limits.test.mjs`
+Actions: none
+- 13.1 `govkit/text-limits.txt`: Measure final actual file and printed-stage sizes and lower their limits. Replace the old guide line with the measured moved line; surface every raise/new/removed line for the acceptance request. Record before and after by file and stage. Stop on a mismatch with the scope instead of hiding it.
+Proof: `node --test --test-name-pattern='the kit.s text matches its list of limits|the four planning keys' tests/govkit/text-limits.test.mjs` passes for exact file and printed-stage sizes.
+Where: a worker
+Profile: executor: one named behaviour in an existing test fixture or source, with bounded proof.
+
+### 14. Run the end-to-end DeepSeek V4.1 Flash trial
 
 Realizes: rules-trimmed
 Read: `govkit/standards/live-check.md`, `govkit/docs/install-and-update.md`, `govkit/install-manifest.txt`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/execute.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/rules/workers.md`
 Actions: Write and make local commits in a disposable Linux project inside this change's worktree, including installing the changed kit and locally merging the trial change; delete only that disposable project and its trial-owned temporary resources afterward.
-- 5.1 (no file): Use a unique ignored scratch location inside the change's worktree, local Git only and no publishing. Use a local disposable source if a committed snapshot/tag is needed by install; verify its installed sources equal the changed working tree. Ensure the owner-approved commits and cleanup are confined to owned scratch resources. Do not commit or tag the change branch during the trial. Use a throwaway fixture configuration only; no host profile changes.
-- 5.2 (no file): Check that the actually served model is DeepSeek V4.1 Flash for intake, planner, worker and reviewers in the trial; record the provider and model for each. No fallback. Give the actual agents a small, real request with a design choice and no instruction about the test. Define the pass before setup: the changed kit's rules were received or fetched when needed, actual stops and hand-offs occurred, task proof and check succeeded, and a complete, internally consistent set of approvals, evidence, reviews and acceptance led to a local merge.
-- 5.3 (no file): Run one setup attempt and at most two setup fixes, then three counted lifecycle attempts; stop at six total attempts or $12 total model cost, whichever comes first. Never inflate ratings or script the agent's behavior to reach a stop. Give fixture owner answers only at legitimate stops. If setup or the required model cannot be verified, stop and report the unproved outcome.
-- 5.4 (no file): Inspect agent actions and committed records, not success claims. Record each attempt's result, next unreached or failed milestone, observed role models, cost, commit and evidence identifiers and final pass count. Keep failed-run observations without raw transcripts. Inventory and clean up only the trial folder and any trial-owned process/session/wakeup; verify no trial state remains. Stop if ownership cannot be confirmed.
+- 14.1 (no file): Use a unique ignored scratch location inside the change's worktree, local Git only and no publishing. Use a local disposable source if a committed snapshot/tag is needed by install; verify its installed sources equal the changed working tree. Ensure the owner-approved commits and cleanup are confined to owned scratch resources. Do not commit or tag the change branch during the trial. Use a throwaway fixture configuration only; no host profile changes.
+- 14.2 (no file): Check that the actually served model is DeepSeek V4.1 Flash for intake, planner, worker and reviewers in the trial; record the provider and model for each. No fallback. Give the actual agents a small, real request with a design choice and no instruction about the test. Define the pass before setup: the changed kit's rules were received or fetched when needed, actual stops and hand-offs occurred, task proof and check succeeded, and a complete, internally consistent set of approvals, evidence, reviews and acceptance led to a local merge.
+- 14.3 (no file): Run one setup attempt and at most two setup fixes, then three counted lifecycle attempts; stop at six total attempts or $12 total model cost, whichever comes first. Never inflate ratings or script the agent's behavior to reach a stop. Give fixture owner answers only at legitimate stops. If setup or the required model cannot be verified, stop and report the unproved outcome.
+- 14.4 (no file): Inspect agent actions and committed records, not success claims. Record each attempt's result, next unreached or failed milestone, observed role models, cost, commit and evidence identifiers and final pass count. Keep failed-run observations without raw transcripts. Inventory and clean up only the trial folder and any trial-owned process/session/wakeup; verify no trial state remains. Stop if ownership cannot be confirmed.
 Proof: For each counted run inspect its recorded approval, review, evidence and final local merge references, observed model, cost and cleanup result. Report passes out of runs, whether the six-attempt and $12 limits held, and any proof not obtained. The reviewer checks that short evidence account, not another live run.
-Where: here: bounded Linux-only fixture; writing nothing to the change's code, using only approved scratch effects. Handed workers receive a literal no-commit instruction, which previously blocked a disposable lifecycle trial; the planner can supervise it within the named limits.
+Where: here: the owner expressly waived the fresh-worker rule for this outer orchestration alone so the launcher’s no-commit rule still binds workers. Nothing in the change branch is committed by the trial. All trial-agent roles actually run DeepSeek V4.1 Flash under the approved fixture-only limits. Record the owner’s exact words and this one waiver in delivery and acceptance; the fresh delivery reviewer checks the trial evidence.
