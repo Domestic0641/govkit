@@ -196,3 +196,108 @@ none
 - [corrected] Apply the existing project testing guide instead of declaring it absent. Record the applicable size, fixture, lane and cost rules, using current settings for temporary numeric limits rather than the older figures in the guide. · evidence: Tests says no filled guide; tests/TESTING.md explicitly binds this repository, classifies disposable Git tests as medium, specifies built and its exceptions and requires reasons for new files expected over 20 s alone. Testing standard, The testing guide. · touches: tasks · why: Tests now applies tests/TESTING.md size, copied/fresh fixture, lane and cost rules with current authoritative configuration and no budget or Meaning change.
 - [corrected] Separate the run-lifecycle proof from host notification and recovery, or explicitly hand the dependent work together before proving it. Give the notification implementation a focused proof that fails if lost-notice recovery is absent. · evidence: the restart tests (2.1) put notice loss and single consumption in lifecycle; the run task (6) requires that entire group green before the host and filing work (7), whose proof selects only verdict in a different file. A fake host exercising the run alone cannot prove the later adapter wiring. · touches: tasks · why: The durable lifecycle and adapter notification tests are separate; the notification task proves dropped-notice recovery, single take-in and the verdict gate together at its actual boundary.
 - [note] Reuse the existing conditional target selection for the no-work case, keeping the default execute route for real corrections; check the displayed next action as well as the saved target. · evidence: govkit/cards/planning.md lists execute for both correction routes but govkit/bin/lib/action.mjs:1146-1148 already overrides the target for corrected.
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: ab106bf56
+summary: Added the pinned result and timing contracts: typed proof results, a complete TAP/spec failure inventory, and scoped timing allowances, baseline and warnings.
+task: 1
+outcome: partly done
+worker: tasks-20261212180412 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-results.test.mjs` (new, 13 tests in groups `result` and `timing`). `result`: ten TAP and ten spec failures over four files are inventoried in order with files and earliest kept; a stopped run and a bounded display are incomplete; unrecognisable output is unknown rather than an empty complete list; a command carries exit and expected output while an observation never does; failures are attributed to their task. `timing`: old vs changed vs new over-limit files; a scoped allowance in range settles without a new ask; out-of-range, expired and other-change allowances do not cover; a regression is not covered; like-for-like baselines and an uncertain one; grouped long-run warnings; whole time against the level figure. Inline pre-captured samples and pure inputs; fake, no real long test. Runtime code untouched.
+
+## Proof observed
+`node --test tests/govkit/delivery-results.test.mjs` on the old implementation: exit 1, 3 passed and 10 failed. `timing: an old slow file...`, `timing: a scoped allowance in range does not ask again` and `timing: the check shows the whole time...` pass on old code, so those safeguards already hold. The ten failures are the pinned new contracts: `dc.diagnostics` is absent (format/complete/items/why), `dc.proofResults` is absent (task, kind, exit, expected, verdict), an out-of-range/expired/other-scope `accepted` line still settles a file, a changed file at 130 s is still settled by an 85-95 s allowance, `costAgainst` has no `comparable`/`why`, and `dc.warnings` is absent. Not verified: the file is expected to exit 0 only after tasks 4 and 9 implement the contracts.
+
+## Differs from the task
+No. All three groups named in the plan are pinned. The result assertion on per-task attribution also requires the typed `proofResults` shape, so it fails on old code with the rest rather than after it.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+- [open] The regression assertions do not yet show the trusted-setting and pinned-candidate contract. Seed the synthetic check in default settings first, use relative fixture paths inside the checked snapshot, and test parser/timing decisions in memory with the minimal real runner boundary. Include an unexpected output with exit zero and a quoted non-command that would do work if executed; assert both cannot be treated as independent passes. Use actual supported reporter shapes and keep complete artifact vs bounded display distinct. · evidence: delivery-results.test.mjs declareOutput, declareTimes and result assertions; project commands and absolute timing paths currently come from the change checkout, whereas task 1 requires focused format and timing contracts under pinned verification · touches: tasks
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: ab106bf56
+summary: Added the pinned reuse and restart contracts: separate project and proof identities, one pinned snapshot generation, durable recovery, and lost-notice/foreground notification.
+task: 2
+outcome: partly done
+worker: tasks-20261212180412 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-run.test.mjs` (new, 12 tests in groups `identity`, `lifecycle`, `notification`). `identity`: equivalent inputs and changed proof commands; moved base, changed trusted settings and checker leave a proof alone; the project check is read from the default branch, never a weaker branch copy; a recorded pass without input identity is not merge evidence; a changed Proof line reruns one proof and reuses the project check. `lifecycle`: one active generation reports the active run instead of starting another and keeps the wait outside the run clock; the run reads a pinned tree snapshot and reports a dirty input; a terminal result survives a restart while a stale/late finish is refused; a hang is stopped at its ceiling with no child left behind; the lock wait is outside the measured time. `notification`: a dropped notice is recovered by `next` and taken once, with a second take not repeated; without a notifying host the start says it runs in the foreground. The run and identity modules are loaded dynamically, so each test names the missing module itself; fake clock/process and a minimum real Git snapshot.
+
+## Proof observed
+`node --test tests/govkit/delivery-run.test.mjs` on the old implementation: exit 1, 3 passed and 9 failed. The safeguards that already hold: a changed Proof line reruns only that proof, a hang is stopped with no child left, and the lock wait is outside the measured time. The nine failures are the pinned contracts: `verification-inputs.mjs` and `verification-run.mjs` do not exist (equivalent/canonical inputs, begin/record/finish/recover/take, snapshot, one generation, stale refusal, notification recovery); `deliverCheck` runs the change branch's weaker `check: ["true"]` instead of the default branch's `trusted-settings`; `passOfEntries` returns the legacy pass with no recorded inputs; `costAgainst`/`dc` have no input or warning data; and the start prints no foreground verification line. Not verified: the file is expected to exit 0 only after tasks 5, 6 and 7 implement these contracts.
+
+## Differs from the task
+No. Categories named in the plan are covered. The `identity` group asserts the planned `verification-inputs.mjs` surface (`projectInputs`, `proofInputs`, `sameInputs`) and the `lifecycle`/`notification` groups the planned `verification-run.mjs` surface (`begin`, `record`, `finish`, `recover`, `take`); these are the pinned boundaries the later tasks implement.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+- [open] The lifecycle and wake-up assertions do not yet exercise the approved boundaries. Exercise dropped notice via a fake host/adapter delivery and recovery path (including repeated notice/filing), assert actual execution reads the pinned tree rather than just saved tree metadata, vary checker/context, and replace real polling and ambiguous child-exit detection with bounded fake time/process tests except where real process behaviour is essential. Avoid commands writing outside the fixture and seed checks from the trusted default. · evidence: delivery-run.test.mjs notification simulates only direct begin/finish/take without a host, snapshot checks only the tree ID, and the timing lock fixture has an unbounded polling loop · touches: tasks
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: ab106bf56
+summary: Added the pinned review, correction, readiness and verdict gates: full citation packets, carried-forward conclusions, attempt history, non-writing preflight and grouped replay.
+task: 3
+outcome: partly done
+worker: tasks-20261212180412 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-gates.test.mjs` (new, 13 tests in groups `packet`, `correction`, `preflight`, `verdict` and `case-replay`). `packet`: every citation in Research relied on, including later bullets and continuation lines; the first packet locates the actual approval by commit and entry; a repeat delivery packet locates the prior review and later evidence. `correction`: an evidence-only correction returns to the delivery review (saved target and shown next agree); an unfinished task goes back to execute; only affected conclusions reopen with a reason; one attempt counts once, separate attempts each, and a non-answer cannot reset; the third round exposes the attempt history with what recurred. `preflight`: the ready check returns no blocker and writes no ref, index, worktree or object; a moved default branch changes the verdict while earlier delivery evidence stays readable; duplicate requirement and incompatible merge are both listed. `verdict`: a passing verdict is refused while a generation is running. `case-replay`: related symptoms group together while each finding keeps its own outcome. Sanitised synthetic ledger data, the existing Git/clock helpers and a thin disposable Git boundary; runtime code untouched.
+
+## Proof observed
+`node --test tests/govkit/delivery-gates.test.mjs` on the old implementation: exit 1, 3 passed and 10 failed. Applied safeguards that already hold: the evidence-only correction target, the unfinished-task execute target, and attempt dedup/answer-reset counting. The ten failures are the pinned contracts: only the first research bullet's citations are read (1 and 2 of 3); no `### Approval` locator and no `- Prior review: entry N at <commit>` line; no `## Carried forward`/`## Reopened` sections; `finding.attemptsOf` and `finding.groupRelated` do not exist; `complete.preflight` does not exist (non-writing readiness, moved base, duplicate requirement with merge conflict); no `check-running` refusal while a generation runs. The packet tests first failed as `no-launcher` because they were given the fixtures context rather than the host context; that was a test setup error and was corrected before the observations above. Not verified: the file is expected to exit 0 only after tasks 7, 8, 10 and 11 implement these contracts.
+
+## Differs from the task
+No. All five groups are pinned. The `packet` approval/repeat assertions pin a locator line the later hand-over task must print; the `preflight` group pins `complete.preflight` and the `case-replay` group pins `finding.attemptsOf`/`finding.groupRelated`, matching the boundaries tasks 8, 10 and 11 name.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+- [open] The mechanical replay does not yet pin the delivery-specific correction or required cumulative case. Exercise delivery corrected after a delivery finding (not corrected after planning), outcome-aware skipping and real consecutive execution retries, later citations in both packet kinds, and include in the replay duplicate requirement preflight and timing-only/recovery assertions as planned. Pin semantic provenance and aggregation without inventing required record headings or treating a merely missing helper as the proof. · evidence: delivery-gates.test.mjs correction invokes corrected, case-replay checks only basic grouping, retry fixture uses review rounds, and the repeat packet does not assert later cited research · touches: tasks
