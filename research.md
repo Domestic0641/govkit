@@ -13151,3 +13151,633 @@ No tests, full suite, live launches, new reproduction, individual historical log
 
 ## Supersedes
 None; complements the prior partial report rather than overturning it.
+
+---
+
+entry: 156
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Current audit delta and evidence for shared, always-loaded and repository rules
+concerns: rules-trimmed
+status: open
+
+## Question
+Which current repository surfaces relate to trimming the shared rules, default routes, always-loaded rules and project-owned AGENTS.md? Reconcile the shared-rule and always-on audits (107–108) to the current branch, especially the changes since the audits. Map keep/cut/move by current location, retained source or enforcement, and observed evidence; list kept guidance still without evidence as discrete owner choices with a recommendation and the risk of cutting it. This decides the parts and the safe trim ceiling, not a new requirement. Distinguish shared rules included in the old audit from rules added since and determine whether defaults are in the approved scope.
+
+## Where to look
+Use reports 107–108, card trim reports 135–137, current text, git history and recorded trials, current card references, command guards and tests. Identify text that older audit calls command-covered but would in fact be lost. Cite file:line and give size estimates. Existing practice research 103–104 is enough for the method; no new external sources unless they change a concrete decision.
+
+## Budget and stop
+Up to 14 minutes; stop at a complete current inventory and resolved coverage or an explicit unknown per material exception. Read-only; write only the research result, commit nothing.
+
+## Handed to
+A research worker for the repository inventory and evidence check.
+
+---
+
+entry: 157
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Current standards, testing-guide move and verification seams for the rules trim
+concerns: rules-trimmed
+status: open
+
+## Question
+Which repository surfaces carry the standards and testing-guide template today, and what can be trimmed or moved without changing requirements or command output? Reconcile the standards audit (108) and small-tests changes (119) against current text, list evidence-free kept guidance with choices, and map every guide lookup, release/install/update path, limits, managed AGENTS render, and applicable proof check or test. Identify the least representative live end-to-end scratch run that proves the trimmed rules are usable and records complete; use cards-trimmed evidence as a starting point, not as proof of this change. This decides plan boundaries, checks, and what needs the owner’s explicit yes.
+
+## Where to look
+Use reports 108, 119, 135–137, current requirements, placement and size policy, references in source and tests, committed live-check records and open follow-ups. Map relevant paths, existing test commands, expected live paths, isolation, cleanup, and any verified reason a move needs an acceptance-time size-list decision. No live launches or scratch writes in this research. Existing practice research 103–104 is enough for the method unless a decision needs more.
+
+## Budget and stop
+Up to 14 minutes; stop when the present standards coverage, exact move seams and practical verification are mapped, or name what could not be verified. Read-only; write only the research result, commit nothing.
+
+## Handed to
+A research worker for the repository inventory and evidence check.
+
+---
+
+entry: 158
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Complete the standards audit from every current sentence to its evidence and reachable home
+concerns: rules-trimmed
+status: open
+
+## Question
+Finish the unanswered portion of drafted research question 2. For every audit unit and every post-audit instruction in current testing, documentation, live-check and testing-guide text, make an explicit current disposition: keep, cut, move, already gone, or owner's decision. Identify the current location, applicable audience/stage, inherited or current evidence, the exact surviving source/check for a removal or move, and whether each intended audience actually receives it when needed. List all unsupported kept judgments as separate owner choices, and distinguish explicit owner words or binding requirements from lack of incident evidence. Verify or correct the preliminary guide-distribution, size-list and proof findings only where necessary for a conclusive answer; give both guide options without choosing the unresolved owner question. Finish with a concrete bounded live-trial plan (specific feasible scenario, how a complete record is judged, what the trial cannot cover, fixture permissions, cleanup and cost/run cap proposal); this is research only, do not execute the delivery trial.
+
+## Where to look
+Start from draft report answering question 2 in .govkit/drafts/plan-rules-trimmed/research.report.md and the full sentence tables in research 108 on the records branch, then current standards, changed history (especially small-tests-by-default and cards-trimmed), current code delivery, proof gates, matching templates/cards, capability requirements and relevant recorded trials and follow-ups. Read the current recipients and command diagnostics for non-obvious destinations rather than relying on the old verdict. The earlier report already traced most guide and release seams; do not redo its inventory. No outside search unless it would settle a concrete remaining decision.
+
+## Budget and stop
+Expected 30 minutes. Prioritize the complete sentence crosswalk and the live-trial design over background. Use the report sections and durable citations, and finish only when every in-scope unit has a disposition and the material conclusions are supported. If one specific source or fixture cannot be verified, name the missing evidence and why, distinguish it from unfinished work, and give the conservative plan consequence. No project edits, commits, live trials, scratch repositories or host changes; write only the research result.
+
+## Handed to
+An executor to complete the standards research left unfinished in the first pass.
+
+---
+
+entry: 159
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Certify the complete list of standards judgments without evidence
+concerns: rules-trimmed
+status: open
+
+## Question
+Complete only the evidence inventory, not the crosswalk or delivery mechanics again. Start with the A4–A7 rows in research 108 and the current crosswalk answering question 3. For each current retained or relocated judgment, give its unit and source (specific owner words, named trial/finding/follow-up or research), binding rule if any, and whether operational evidence was found. Put all rows without positive evidence into an exhaustive clearly labeled owner-choice list, separating inherited advice and binding duties. Include guide prompts individually; the earlier generic source label was not enough. Include all post-audit current judgments identified in the crosswalk, or identify a missing one. Reuse a specific historical citation when it settles a row; independently check the named evidence for ambiguous or grouped rows. Explicitly report row coverage and give a conclusive answer. No need to prove a negative beyond the repository sources named.
+
+## Where to look
+Full report 108 on the records branch, the standards crosswalk answering question 3 in .govkit/drafts/plan-rules-trimmed/research.report.md, cited origin changes/committed evidence including small-tests-by-default and cited toy-run, audit, follow-up and ledger entries as accessible from this repository. Where a grouped evidence source is not present here, state that and classify individual judgments as no specific evidence found here rather than silently treating them as supported.
+
+## Budget and stop
+Expected 20 minutes. Deliver the table first, then notes. Stop only after counting all rows in the requested set and classifying each. No evidence found in a bounded search is a valid finished classification, not a reason to leave a row unresolved; no reachable equivalent is a valid keep. No project edits, commits, new live trials, visits to other projects or host changes; write only the research result.
+
+## Handed to
+An executor for one tightly bounded missing part of the current standards audit.
+
+---
+
+entry: 160
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Verify the standards trim against the actual packet recipient paths
+concerns: rules-trimmed
+status: open
+
+## Question
+Complete only the remaining recipient/replacement gaps in the standards crosswalk answering question 3. For each cut candidate that depends on another source being given, trace ordinary and bounded packets, action starts and fetch points for the actual planner, worker and reviewer who need it. For each, give equivalent and reachable, narrower or absent with an example path, or text not an instruction; do not reopen settled content/evidence or run a live trial. In particular close the reviewer-test prohibition, documentation writer/reviewer duties, worker proof-files rule, actual deliver-check reuse and phase-path claims. Classify the incomplete trial design only if a concrete recorded scratch fixture already demonstrates a workable full path, otherwise explicitly keep feasibility as a build-time trial condition.
+
+## Where to look
+The standards crosswalk answering question 3 in .govkit/drafts/plan-rules-trimmed/research.report.md, actual inputs/render/hand/action/deliver code, matched packet tests, current card projections and record sections, and cards-trimmed or existing committed full-path fixtures if needed. Source-level trace is enough; do not run repeated tests or create scratch state.
+
+## Budget and stop
+Expected 20 minutes. Deliver the table first, then notes. Stop only after counting all rows in the requested set and classifying each. No evidence found in a bounded search is a valid finished classification, not a reason to leave a row unresolved; no reachable equivalent is a valid keep. No project edits, commits, new live trials, visits to other projects or host changes; write only the research result.
+
+## Handed to
+An executor for one tightly bounded missing part of the current standards audit.
+
+---
+
+entry: 161
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: The five audited rules remain mostly unchanged, but card trims invalidate several claimed homes; defaults are in the approved always-loaded total, while the new worker rule needs separate treatment and the old byte ceilings are conditional.
+concerns: rules-trimmed
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed at base 47cfcb765, not a proposed edit: the approved item on the records branch `items/rules-trimmed.md` says 30 KB to 7 KB shared, 9.7 KB to 5.2 KB always-loaded, 8.8 KB to 3.6 KB repository-owned rules, no requirement or command-output change. Research report 107 on `records:research.md` is the exhaustive sentence table for the five then-existing shared rules; report 108 is the corresponding table for always, both defaults, standards, and own AGENTS text. Their line numbers refer to f6d63824d, not this base. These are judgments and normalized unit-byte estimates, not a tested patch or approval to delete a requirement.
+
+**Scope of defaults.** The item does not name the defaults explicitly; the audit's always-loaded 9,688 B = 8,638 B always plus 598 B blocked plus 452 B findings, and its 5,203 B result = 4,684 + 270 + 249. `govkit/bin/lib/render.mjs:32-35` renders both topics into the static block. Thus including the defaults in the 9.7/5.2 KB *outcome* is strongly supported by the approved item's numbers, not an independently explicit naming of those files. Flag this inference in Meaning rather than claiming separately quoted owner words. `AGENTS.md:105-132` is generated from them; change sources and regenerate, not hand-edit the managed block.
+
+**Present crosswalk, retain all audit unit rows as the starting inventory:**
+
+- `govkit/rules/ratings.md:9-38,177-202` (15,923 file B): keep criteria/floors and human judgments and independent-review boundary; report 107 A1 gives every unchanged old unit and its individual proposed home. Cut only mechanics demonstrably communicated at the time needed by `level.mjs`, `profiles.mjs`, `models.mjs`, `deliver.mjs`; retain an actionable entry point. Phase 1/2 timing, rating reasons, in-place and profile edits at :41-59, :89-113 and :186-190 are post-audit (`8af32cc90`), not covered by old verdicts. `govkit/cards/planning.md:69,109-114` now has only fragments of rating guidance. The old recommendation to delete four ways from both always and ratings is circular: audit 107 relies on always 4, audit 108 on ratings. Keep one accessible copy or independently prove command output is timely for intake and non-card work. Profiles decisions for writing tasks still matter: `AGENTS.md:64-68` refers to ratings; `govkit/records/plan.md:191-205` is another but context-specific home.
+- `govkit/rules/findings.md:8-76` (4,219 B): unchanged since audit; keep settlement judgments and protected-meaning distinctions; old duplicate finding format exists in `govkit/records/plan-ledger.md:145-150` and other entry sections. `govkit/bin/lib/finding.mjs:28-43` counts rounds and `action.mjs:1356-1360` checks some open findings, but this is not a general pre-write/approval guard. The preamble's open-finding stop remains essential. Audit 107 finding unit 20 admitted its owner-approval guard was inferred, not traced; don't cut the approval-and-task-update instruction on that basis. Audit 107 unit 27's route label alone does not tell a planner when to take it; preserve that judgment once in a reachable action/rule.
+- `govkit/rules/follow-ups.md:9-88` (4,347 B): unchanged; preserve boundary, defect handling and owner decision; template `govkit/records/plan-ledger.md:137-143` supplies worker bullet form, and `govkit/records/follow-ups.md` supplies status fields. Audit unit 15 incorrectly treats worker-card 'commits nothing' as equivalent to 'worker does not run follow-up command': template :141 explicitly supplies the latter for review entries, but coverage of every research/blocked packet is unverified. Do not delete that prohibition globally without proving all worker packets receive it. Audit unit 28's default blocked route does not say name the follow-up or ensure a kit defect is corrected before resuming; preserve those clauses if cutting the duplicate.
+- `govkit/rules/research.md:9-67` (3,196 B): old units unchanged except the new stopped/blocked report caveat at :67-68, moved from planning by the cards-trim change (`de99233a9`; see research 136). Keep it: report 136 found no semantic command gate, and `govkit/cards/plan-review.md:33-37,45-50` provides references. Audit 107 unit 16 assumes no research steps on simple work, but current planning :21-35 allows research in Phase 1 or 2; do not delete the instruction based on that former gate. The old research read-limit duplicate `planning.md:106-112` no longer exists there; current planning :26-35 has no exceptions. Retain :31-42 or prove another reachable source. The former research record location is stale; the current research template is `govkit/records/research.md` and the live record is `records:research.md`.
+- `govkit/rules/capabilities.md:8-41` (2,577 B): keep eight tests and their order, supported by concrete examples in `govkit/audit/capabilities-conversion-review-20261205.md`; old report 107 A5 identifies only two small removals. Current planning :36-53 and plan-review :41-43 reference it.
+- `govkit/rules/workers.md:1-23` (1,147 B) is a **sixth shared rule added after** audit 107, not part of its 30.3 KB/6.9 KB arithmetic. It carries the timed/stuck-worker and unanswered-owner-question judgments moved from cards, with references in `planning.md:31`, `execute.md:28`, `plan-review.md:20`, `delivery-review.md:18`. Report 136 warned that refs on a conditional projection or short start do not prove reachability on every hand/route. Keep as-is pending projection/packet proof; it is not automatically surplus because the old five were targeted.
+- `govkit/rules/always.md:8-155` (8,586 B) plus `govkit/preamble/{blocked-route,findings-route}.md` (613 + 466 B) total **9,665 file B**. Keep authority and dangerous-action boundary, read-from-records, follow-up boundary, work classification, owner communication and worker notice; report 108 A1–A3 is the unit-level source. Current always :126-134 is a post-audit ownership rewrite (`c8bc5e1bc`): a completed planner can take intake; direction rather than the earlier owner-yes defines hand-off. Do not restore the older 'main workspace only' rule. Cut only one of multiple copies after checking destination: :63-97 overlaps ratings and planning, :138-151 overlaps worker and cards, and :4 is a non-static summary. :95-97 is an actual requirement-preservation judgment, not enforced merely by a path mark: delivery review `govkit/cards/delivery-review.md:36-38` reviews after the fact; retain an early stop in a reachable place. Route code `action.mjs:569-571,1029` adds route names; that does not teach when to stop or what must be recorded. `blocked-route.md:7-8` demands missing item, search location and supplier; `plan-ledger.md:145-150` only gives generic claim/evidence/touches, so audit 108's template verdict is not established for these three facts. Keep or explicitly move them before removing. Likewise `findings-route.md:6-9` reaches steps before a route guard, which cannot undo an already-taken action. The no-guess rule has inherited rather than local incident evidence; see choices below.
+- Own `AGENTS.md:1-104,282-` (whole file 19,797 B, includes generated block): keep objectives, spec authority, committed-main runner, local test/delegation constraints, project settings and essential pointers. The opening four ways :5-30 duplicate managed always text only while that text remains; map :293 onward is a candidate for concise verified pointers, not blindly `ls`-derived policy. The audit's PLAN.md and old command-list staleness are already partly overtaken: current `AGENTS.md:53` uses `next` and :309 lists commands; check each remaining claim against current tree. The current `govkit.yaml` and `tests/TESTING.md` determine test limits, not audit-era assumptions. No raw separate-own-byte measurement was made, so 3.6 KB remains a historical estimate.
+
+**Important loading correction.** Audit 107 says all Summary sentences after the first reach no agent. Compact rendering does use only the first (`govkit/bin/lib/render.mjs:159`), and static rendering emits Statements only (:35), but whole packet rendering emits the *full* Summary when a rule is already given (`:196`). Therefore don't assert later Summary sentences are universally invisible. They may be redundant, but trace actual packet variants before cutting. Reports 135–137 similarly distinguish outputs from instructions, retain actionable manual proof, owner stops, completion scenario judgment, and worker waiting/permission/stuck instructions; those reports are the evidence for why deletion from a rule must not assume the prior cards still contain their old copy.
+
+**Size and safe ceiling.** Current five audited files total 30,505 B, six shared files 31,652 B; old audit normalized keep was 6,752 unit B, scaled ~6.9 KB for five, not a constructed file. New 131 B research caveat and 1,147 B worker rule alone imply ~8.2 KB before restoring missing homes, headers, reflow and no-evidence choices; actual safe maximum reduction is unknown until a candidate, all render variants, and coverage proof are measured. Old always/default estimate 5,203 normalized B similarly excludes post-audit ownership changes and unresolved lost-home safeguards. No exact ratchet is supported by subtraction. `govkit/text-limits.txt` and `govkit/bin/text-limits.mjs` require measured file and printed-card bounds, not these estimates.
+
+**Discrete owner choices: retained guidance for which audit found no operational evidence beyond the adding plan.** No evidence of a specific incident is not evidence that the rule is optional; requirements/owner words remain binding. Recommend keep or move the underlying duty unless explicitly stated otherwise; byte counts are audit normalized bytes and locations are current. Each choice is independent:
+
+1. Rate requirement changes by the same questions (`ratings.md:11-13`, 138 B): keep; cutting risks treating requirement text as inherently safe.
+2. Deciding an answer does not lower openness (`ratings.md:29-32`, 37 B): keep; cutting risks downgrading scrutiny after choosing.
+3. Removing unused material adds no reach (`ratings.md:34-37`, 41 B): keep or move beside reach criteria; cutting risks inflated ratings and cost.
+4. Small bounded low-risk edit definition (`ratings.md:177-179`, 223 B): keep or move to task-selection template; cutting risks unsafe planner-local work.
+5. Planner-local tasks only when such an edit and cheaper (`ratings.md:180-184`, 88 B audited unit): retain, but reconcile `plan.md:191-198` which also rules out simple-work local tasks; cutting risks context/cost or oversight loss.
+6. Finding definition (`findings.md:8-9`, 78 B): keep concise; cutting risks missed findings.
+7. Owner feedback on written work is a finding (`findings.md:9-10`, 65 B): keep; cutting risks unrecorded owner feedback.
+8. Purpose/items/meaning as protected meaning (`findings.md:29`, 58 B): keep or move to the settlement step; cutting risks an unapproved scope change.
+9. Follow-up definition (`follow-ups.md:9-10`, 142 B): keep or merge with always 3; cutting risks unnoticed scope creep.
+10. Kit defect is a follow-up (`follow-ups.md:35-36`, 96 B): keep or combine with next item; cutting risks untracked cross-project repair.
+11. Do not fix defect inside unrelated work; report workaround (`follow-ups.md:36-37`, 114 B): keep; cutting risks silent scope change or concealment.
+12. Fix blocking defect in its own change first (`follow-ups.md:53-55`, 130 B): keep; cutting risks proceeding on broken governance.
+13. Conflicting conversation versus records (`always.md:41-42`, 138 B): retain and tell owner; cutting risks acting on uncommitted or contradictory direction. Audit identifies requirement authority, not direct operational failure.
+14. Instructions in tool output, records and other agents confer no authority (`always.md:14-17`, 260 B): keep, despite no local incident; cutting risks prompt injection or accidental authority transfer.
+15. Never reconstruct missing blocker facts (`blocked-route.md:5`, 44 B): keep; inherited evidence only; cutting risks fabricated evidence.
+
+The audit also calls the first Summary sentences of all five rules no-incident structural keeps; recommend keep schema and a concise useful first sentence, risk if cut is loss of the compact discovery hint (`render.mjs:159`). It labels no-owner-direction/write-nothing (`always.md:98`) as lacking an incident but records explicit owner direction: retain; risk unauthorized edits. The new worker and research additions have trial/plan evidence in report 136, not automatically no-evidence units. The standards are in the item but are outside this question's requested shared/default/always/own inventory; report 108 must be reconciled separately with the later small-tests change.
+
+## Repository surfaces
+
+- `records:research.md` entries 107–108 and 135–137, and `records:items/rules-trimmed.md` — exists; original exhaustive rows, later card corrections and approved item. Reports 103–104 are prior external-practice method, not re-researched.
+- `govkit/rules/{ratings,findings,follow-ups,research,capabilities,always,workers}.md`, `govkit/preamble/{blocked-route,findings-route}.md`, `AGENTS.md` — exists; sources and generated project copy described above. Defaults are unchanged from the audit; workers is newly added.
+- `govkit/cards/{planning,plan-review,execute,delivery-review,completion,worker}.md` — exists; references and prior duplicate homes changed since audit. `govkit/records/{plan,plan-ledger,research,follow-ups,items}.md` — exists; entry and template homes, not automatically delivered in every context.
+- `govkit/bin/lib/{render,action,finding,follow-up,level,plan,profiles,models,deliver,hand,install}.mjs` — exists; renderer, route, guard, packet and calculated-output sources; only the specific locations discussed above were directly rechecked, other old command claims are inherited from audit 107.
+- `govkit/docs/{placement,ratings-policy}.md`, `govkit/trace.md`, `govkit/needs.md`, `govkit/text-limits.txt`, `govkit.yaml` — exists; placement, rationale, trace, proof and bounds. `govkit/audit/{four-ways-trial,profiles-live-trial,third-change-review,second-trial-review,capabilities-conversion-review-20261205,rules-evidence}.md` — exists; recorded incidents and audit evidence, not new trials.
+- `capabilities/` — exists; requirements are authoritative and may not be changed by this item. `tests/govkit/` — exists; relevant render, framework, hand, route, record, installation and text-limit tests are verification surfaces, not observed run evidence. `tests/TESTING.md` — exists; current local testing policy. `legacy/` — exists but not used as a governing source; historical inheritance only.
+- Historical plans and follow-ups on `records` exist as cited by reports 107 and 135–137; their full current statuses were not independently inventoried. Search of current changes was limited to `git log`, `git diff`, rule/card references and the named reports; other active plans' overlap remains unknown.
+
+## External sources
+
+None needed; reports 103–104 already cover method and no concrete decision required new external evidence.
+
+## What this changes
+
+Use the old per-unit tables as a crosswalk, not a deletion script. Name the six shared sources, both defaults, generated block, own rules, relevant records, current references and proof tests as parts. Preserve timing/ownership changes, current worker rule and report caveat. Decide the fifteen unsupported-incident choices separately; do not infer permission to change requirements, command output, or to simultaneously remove both sides of a duplicate. Treat the numeric targets as approximate, with the default inclusion inferred and the safe limit unresolved until measured.
+
+## Not checked
+
+No tests, live routes, Windows actions, full render matrix, changes, or new trials. Did not independently trace every historical command verdict or every packet projection; the historical tables document those with their own limitations. Did not audit standards, all current open plans or full follow-up statuses; another research unit should cover standards. No candidate was built, so no exact post-trim sizes or proof of end-to-end execution. Repository evidence cited from the original audits is inherited, not freshly observed in a run.
+
+## Supersedes
+
+Qualifies reports 107–108, not their historical measurements: later Summary text can appear in whole packet output; default blocker detail is not shown by the generic finding template; former card duplicates and simple research gating cannot be presumed at current base. Their sentence tables remain the historical crosswalk.
+
+---
+
+entry: 162
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Current standards, guide lookup and distribution seams, size-list decision, and a bounded full-lifecycle live-check proposal
+concerns: rules-trimmed
+answers: 2
+outcome: stopped at the budget
+
+## Answer
+
+**Observed: current coverage.** `govkit/standards/testing.md` is 7,711 bytes and the guide template is 2,919 bytes, their exact listed limits. The documentation and live-check standards are 1,696 and 1,115 bytes. `standardsFor` selects only testing and documentation for non-`none` Tests/Documentation, including phase-two rerender, action starts and unbounded hand packets; bounded hand packets omit the standards. Compact render lists named standards; whole render appends them. `govkit standard <name>` dynamically discovers all top-level Markdown files in standards, including `testing-guide` and `live-check`. The testing standard asks for the *project's* guide but neither discovers the guide's path nor names the kit template. `tests/TESTING.md` is this project's separate guide. `govkit/docs/placement.md` names the live-check standard; the claim in the latter that the command gives it automatically is not supported by `standardsFor`.
+
+**Audit reconciliation.** The standards audit (108, records branch) is historical, not an instruction to replay its old byte totals. Its testing-standard units 3–4, 33–35 and 38–39 are gone; the slow-test sentence of unit 29 was deliberately retained in shorter form; the three in-memory/fake-clock/repository-justification rules and example pointer were added, Start now states what binds and `check.level`, and the guide Level points to the setting. The small-tests report (119) projected 7,200 bytes before pointer, but the delivered ledger records 7,711, not that projection. The shipped `govkit/examples/` folder now exists. Preserve the three rules, the level/review binding, slow-test policy and examples when interpreting older remove verdicts. The current Large paragraph is binding for Large projects; moving it into a separately fetched standard would require demonstrable level-based delivery to all affected actors, and the current selector has no such branch. Do not silently remove or hide it to satisfy an old recommendation.
+
+The documentation audit marked the introductory delivery claim as command, the capability-location sentence as duplicate, reader/plan/review fields as template, and the entire 'Who does what' block as template/duplicate. Check each destination still reaches the actor before cutting. The live-check audit classified its old-history sentence as removable and failed-run and task/cap text as template; however no automatic live-check selection exists, and the plan must explicitly name it. Its other core design, budget, realism and evidence instructions were incident/owner supported. In the testing audit the candidate duplicate/command units include worker/reviewer proof running and broad-run reuse; verify that the worker packet, review prohibition and delivery-check reuse cover the full duty, including non-test tasks and evidence reuse rather than assuming identical semantics. The fixtures-and-harnesses and cleanup-guard caveat were proposed for removal, but distinguish real-repository justification from cleanup evidence and avoid removing a surviving unique obligation by inference.
+
+**Evidence-free kept guidance and choices.** The audit explicitly tags documentation's 'Plain and complete, with the essentials first' and 'Each factual claim is checked against its source' as inherited with no named failure (documentation units 13 and 15): retain as reader/accuracy criteria, move to the applicable record questions if they actually carry both judgments, or cut only after the owner chooses. The testing audit describes flaky-test remediation as kept on the repository owner's no-rerun rule even though its inherited source reports no flaky incident (testing unit 30); keep no-rerun and decide whether fix/quarantine is independently necessary or can be located in the project's guide. The retained testing-guide-read instruction is inherited without a named incident, but the missing-guide fallback is supported by the toy run: retain both or establish an equally reachable replacement. These are audit classifications, not a claim that lack of incident eliminates requirements. A complete independent inventory of every kept sentence across all shared/always rules was outside this unit and is not claimed here.
+
+**Guide move and output conflict.** `govkit/bin/lib/render.mjs` derives the standard list from `standards/*.md`; `govkit/bin/lib/session.mjs` serves `standard` and prints the dynamic list on an unknown name. Moving the guide out of standards therefore necessarily changes both `govkit standard testing-guide` (now available, then refused) and the no-such-standard list, even if no command source is edited. `tests/govkit/render.test.mjs:124` and `tests/govkit/action-intent.test.mjs:116` pin both. The wanted item asks for the move but excludes command output: the owner must resolve that conflict, or the plan must retain a compatibility path and prove it actually preserves lookup and listing. A copied standard stub changes its output and retains a standard/list entry, so is not automatically output-equivalent. No command lookup of the template under a new location was found. `govkit/records/` is the existing released record-template folder, but `templateOf` expects record/entry structure; a plain project-guide template placed there is a file to copy, not automatically a usable `govkit` record. An alternative under released `examples/` keeps it outside kit-text measurement but departs from the item's templates wording; either destination needs an explicit, reachable pointer and owner choice if scope changes. Do not assume an unbuilt alias.
+
+**Distribution and size gates.** `govkit/install-manifest.txt` ships complete `standards`, `records`, and `examples` directories. `install.mjs` archives a release's manifest paths, installs them, and update checks installed-file hashes and the generated AGENTS block before writing new files and removing dropped ones. A move within shipped folders needs no manifest entry, but changes the installed file set; assert new installs contain the destination, and upgrades remove the old file and preserve project-owned AGENTS text. A new top-level folder would need a manifest change. Generated AGENTS content is `renderStatic` of preamble topics and `Applies: always` rule Statements, surrounded by managed markers; editing always/preamble requires re-rendering the managed block, not editing its generated text by hand, and install/update tests should cover the block and preservation of outside text.
+
+The move has a **verified acceptance-time size-list decision even if total text falls**: removing `file standards/testing-guide.md 2919` is a removed list line; moving to `govkit/records/*.md` also creates a new measured file line. `text-size.mjs` recursively measures Markdown in cards/rules/records/standards/preamble, so even a records subfolder is measured; `--lower` removes stale lines but does not add/raise lines. `changes` and completion's merge gate require owner words for each removed/added/raised line. An `examples/` destination still removes the old line. Measure actual raw and rendered stages after edits, never reuse historical estimates. The plan needs exact per-sentence add/remove proof rows for kit text, destination and source; reviewers judge placement, and a mechanical pass alone does not establish semantic completeness. `capabilities/kit-text.md` protects those requirements. A pure prose trim still changes rendered standards/compact summaries where text is shown, so 'no command output change' must be interpreted with the owner rather than assumed.
+
+**Least proposed live demonstration, inference not observed proof.** The item explicitly says a change run end to end with complete records, so a single execute-to-delivered action recommended in the older card-dependency report (137) is insufficient for this item. Use one realistic, tiny disposable Linux project with the *changed* kit installed, a normal owner request for a small, non-in-place governed change; let the real agent carry it from planning/approval through hand-off, returned evidence, delivery review, acceptance and merge, with simulated owner answers only at genuine stops and no instructions revealing a test. Inspect the changed always block and relevant fetched rules actually received, actions/tool calls, authority, plan, worker return, review, accepted merged state and complete durable records; the path must exercise the particular rules being trimmed, otherwise a pass proves only the subset exercised. Supplement with separately bounded cases if no single honest path reaches important alternate rules; do not label one run comprehensive. Predetermine pass/fail, model/profile appropriate to each role, setup count, three counted repetitions and cost ceiling with the owner; one setup first, at most two fixes, preserve failures and report n/m. No Windows or publication is needed. Disposable local fixture/setup and agent commits are needed for install and complete evidence; explicitly obtain permission for those commits scoped to the disposable project, while forbidding commits in the change worktree. Isolate under a unique `/tmp` directory, unset inherited host-session variables as appropriate, avoid real external workspaces with a verified shim or clean any created, and verify removal of project, branches/worktrees, sessions and wakeups. A shim must not fake the agent or records whose behaviour is being judged. The cards-trimmed ledger reports 12/12 segmented counted passes on a changed installed kit, $1.35, with a fake Paseo shim and cleanup, but also records two no-commit blocks and an independently found test failure. It is method evidence only, not proof for these trimmed rules. Whether a single realistic end-to-end fixture can exercise all required rule decisions without artificial prompting remains unverified.
+
+**Mechanical proof selection, not run here.** `node govkit/bin/check-cards.mjs` and `node govkit/bin/text-limits.mjs` cover schema and actual limits; targeted `node --test tests/govkit/render.test.mjs`, `action-intent.test.mjs`, `text-limits.test.mjs`, `install.test.mjs`, `release.test.mjs` cover catalogue, refusal, size, static render and release/install/update respectively where changed. Also select relevant `framework`, `plan`, `hand-packets`, `complete-merge`, `records` and route tests for changed rule refs, proof rows and acceptance gate; do not mechanically run all listed files. `govkit.yaml` defines the delivery check, with a 360-second timeout and Growing per-file reporting at 150 seconds, and `.github/workflows/check.yml` uses the project check. Follow project rules on smallest relevant proofs and one run, with a 10-minute ceiling. Actual changed-checkout checks must use `node govkit/bin/govkit.mjs` or tests against that checkout; `bin/govkit` governs from committed main and is not proof of changed files. The project check and acceptance gate remain distinct from live agent evidence.
+
+## Repository surfaces
+
+- `govkit/standards/testing.md`, `govkit/standards/documentation.md`, `govkit/standards/live-check.md`, `govkit/standards/testing-guide.md` — exists; current actual text, delivery claims, test and document criteria, guide shape and live method.
+- `govkit/records/`, `govkit/examples/`, `govkit/install-manifest.txt` — exists; candidate released template homes, existing examples and shipped directories. No guide copy under records/examples was found — missing as a verified destination.
+- `tests/TESTING.md`, `govkit.yaml`, `.github/workflows/check.yml` — exists; local guide, level/time/check configuration and CI. Guide is project-owned, not the kit's template.
+- `govkit/bin/lib/{inputs,action,level,hand,render,session}.mjs` — exists; standards selection, phase-two and action delivery, bounded-packet omission, discovery, rendering and public lookup.
+- `govkit/bin/lib/{install,release,framework,text-size,plan,complete}.mjs`, `govkit/bin/{check-cards,text-limits,render,govkit}.mjs`, `bin/govkit` — exists; distribution and update, parser, measured paths, proof, merge gate and governing-versus-changed entrypoints.
+- `govkit/docs/{placement,install-and-update}.md`, `govkit/{text-limits.txt,trace.md,needs.md,design.md}` — exists; placement, release and update, exact ratchets, trace and unbuilt command needs. `govkit/docs/example-agent-run.md` is historical output, exists but not evidence of current delivery.
+- `govkit/rules/always.md`, `govkit/preamble/`, `AGENTS.md`, `govkit/records/{plan,plan-ledger}.md`, `govkit/cards/{planning,execute,worker,plan-review,delivery-review,completion}.md` — exists; static render sources, generated block, proof/review/evidence fields and live-path actions.
+- `capabilities/{kit-text,review,execution,planning,records,sessions,distribution}.md` — exists; relevant requirements; kit-text read in full, other capabilities not fully audited.
+- `tests/govkit/{render,action-intent,text-limits,install,release,framework,plan,hand-packets,complete-merge,records,check-route}.test.mjs` and `tests/govkit/{fixtures,flow}.mjs` — exists; direct and adjacent tests and fixture seams, not live evidence.
+- `plans/small-tests-by-default/{plan,ledger}.md` — exists; delivered testing changes and their exact limits, evidence and open follow-ups. `plans/cards-trimmed/{plan,ledger}.md` — exists; trial method, actual passes, blocks, cleanup and delivery-review failure. These are historical records, not this change's verification.
+- `research.md` on local `records` branch — exists; standards audit 108, small-tests report 119 and cards method/dependency reports 135–137. Prior practice reports 103–104 are cited by those records; no new outside research.
+- `items/rules-trimmed.md` on `records` — exists; wanted guide move, no requirement change, excludes command output, full end-to-end complete-record promise.
+- `follow-ups/bring-the-testing-guide-template-s-openi-20261209.md`, `the-testing-standard-s-paragraph-label-f-20261209.md`, `the-testing-standard-says-agents-never-r-20261208.md`, `a-handed-worker-commits-nothing-and-a-ro-20261204.md`, `the-live-check-standard-asks-that-a-live-20261208.md`, `the-live-check-standard-says-the-real-ag-20261208.md` on `records` — exists, open; stale guide comment/limit-check wording, misleading slow-test label, slow-lane conflict, test-before-code/hand conflict, missing cap field and model ambiguity. The distilled-standard follow-up `the-testing-standard-is-distilled-what-t-20261207.md` is taken by small-tests work, not evidence that this trim is done. Follow-ups are not scope approval.
+- `govkit/audit/{rules-review,rules-evidence,cards-and-records-audit-20261205,toy-run}.md` — exists; earlier audit and toy-run evidence, not a new execution. `legacy/` contains historical material, not current authority or editable scope.
+
+## External sources
+
+None needed: repository evidence and earlier practice research suffice for this bounded mapping; no new external search.
+
+## What this changes
+
+Plan from delivered testing text and current command behavior, not audit byte projections. Preserve binding rules, judge each proposed move's real recipient, and explicitly resolve the guide-move versus output exclusion before implementation. Name any added/removed/raised size limits at acceptance and secure the owner's specific yes. The guide's stale comment/limit check and slow-test heading are open follow-ups for the planner to disposition, not automatic scope. Include focused regression checks and an owner-approved, bounded complete-record lifecycle live task; historical live runs do not discharge it. Ask separately for disposable commits and any real workspace actions if required; no Windows action is proposed.
+
+## Not checked
+
+Stopped before independently cross-walking every standards audit unit against every current destination and before exhaustively inventorying all evidence-free kept shared/always-rule guidance. Did not read every open follow-up or other capability in full, run tests, render commands, install/update a release, launch agents, create scratch state, or verify a complete one-run fixture. Current source findings are static inspection, not observed runtime proof. Exact post-change sizes, destinations, changed-output wording, live model, run cap and cost remain decisions; do not use this budget-stopped report to support intent or Meaning unless the owner has seen its status.
+
+## Supersedes
+
+None; updates the old standards audit and small-tests projection to the current delivered state without overturning their historical observations.
+
+---
+
+entry: 163
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Current standards crosswalk, recipient gaps and a bounded lifecycle trial; the individual evidence-free choice inventory remains incomplete.
+concerns: rules-trimmed
+answers: 3
+outcome: stopped at the budget
+
+## Answer
+
+This is a conservative crosswalk, not a deletion authorization. Historical unit numbers below are the sentence rows in research 108, sections A4–A7, on `records:research.md`; its evidence column is incorporated by reference. Current text is in the four `govkit/standards/` files, identified by the paragraph or section named below. Unless marked otherwise, **keep** means retain in the current source until an equally reachable home is proved, not that a permanent placement has been selected. The historical evidence categories distinguish explicit owner words, incident, inherited and structural; none found means only that the audit found none, not that an incident did not happen or that a binding requirement can be discarded. `capabilities/kit-text.md` requires evidence for added sentences and correction of command duplicates; an old judgment cannot override a requirement or the owner's words. The full individual owner-choice inventory and some reachability checks remain incomplete; this report does not support an intent or Meaning unless the owner sees that it stopped.
+
+**Recipients.** For a non-none plan section, `govkit/bin/lib/inputs.mjs:280-286,442` selects testing/documentation and tells planning to fetch before writing. `govkit/bin/lib/hand.mjs:414-415,441` includes selected standards in unbounded review/execute packets, but bounded packets receive only fetch pointers; not automatic full delivery in all packets, and selection is at plan level, not proof that every worker acts on every standard. An actual actor must fetch the pointer. `live-check.md` is not selected by `standardsFor`; `govkit/docs/placement.md` directs kit-text writers to it, not all projects and not necessarily all affected actors. `testing-guide.md` is discoverable as a standard, but the testing standard names the project's guide, not this template or its path. A reachable path to the template is unproved.
+
+**Documentation crosswalk** (all unit numbers A4; audience planner, document worker and both reviewers for non-none Documentation, subject to packet caveat): 1, 3, 11 structural **keep**; 2 **cut candidate** only insofar as selector/output supplies the claim, which differs for bounded packets and simple-path work; do not retain an inaccurate delivery promise. 4–9 **keep**, owner-supported one-source and content policy. 10 **keep** pending proof of universal reach of `AGENTS.md` and `govkit/docs/placement.md` outside this kit repository; the latter is expressly not loaded in project sessions. 12 **keep**: `govkit/records/plan.md` Documentation row asks reader, but naming reader is not the entire reader/task criterion. 13 **owner decision**: plain, complete, essentials first, inherited, no named failure. 14 **keep**, explicit owner no process history in user docs. 15 **owner decision**: factual claims checked to source, inherited, no named failure; delivery-review ledger asks truth, not the source-check method. 16 **cut** only with the block's complete relocation/removal. 17 **cut candidate**: `records/plan.md` Documentation row supplies file, reader, kind, point and task to planner. 18 **keep**: placement's final-form advice is for kit writers, not every project planner. 19 **cut candidate**: `records/plan-ledger.md` plan review asks whether sections are sound and each document names file/reader/point; this is not verbatim checking each is right, so preserve that judgment if removed. 20 **keep**: evidence template asks file/reader/point, not that task checks wording against built result; placement is not universally delivered. 21 **cut candidate**: delivery-review ledger's 'Were the planned tests and documents made?' asks whether each makes its point to its reader and is true of what was built, and is given to delivery review; check packet projection before deletion.
+
+**Live-check crosswalk** (A5; audience planners and workers doing live checks, not automatically supplied): 1 structural **keep**. 2 **cut/correct**, demonstrably false automatic-delivery claim: `inputs.mjs:280-286` selects only two named standards; retain an explicit fetch instruction in an actually reached place before relying on the standard. 3 **cut**, historical origin/not yet tried, contradicted as present-tense status by `plans/cards-trimmed/ledger.md` entry 16. 4–10 **keep**: real case, pass criteria, setup first, two setup fixes, counted runs, observed actions; evidence is incident/owner as audit specifies. 11 **keep** pending proof the record actually preserves failed runs, not merely an evidence field. 12 **keep**, realistic agent and unhinted owner prompt, incident evidence; model ambiguity remains a recorded follow-up. 13 **keep**: planned task and owner-approved run count/cost cap are not present as explicit fields in `records/plan.md` task template. 14 **cut candidate** as redundant only if 13 remains intact. This source cannot be treated as reaching all live-test actors merely because its text says so.
+
+**Guide crosswalk** (A6; audience project guide authors, not routine test workers; reach caveat above). 1 **cut** stale old-kit comment, subject to owner scope on correcting it. 2–4 **move** with template: replace instruction lines with measured project facts, retain applicable levels and name enforcers, incident evidence in audit. 5–6, 9, 17, 25 **move** structural headings. 7 **move** in changed form: `check.level` is the setting, not the old free-text Start/Growing/Large instruction; this is post-audit. 8 **move**, above-Start decision and measurement. 10–16 **move**, respectively size, lanes, budgets/timeouts, target, failure output, limits and quarantine prompts. 18–24 **move**, respectively time classes, limits check, changed paths, lane time, slow-lane record, cost and changed lines. 26–28 **move**, processor budgets/noise, reference machine and size enforcement. All guide units 2–28 have historical dagster-etl incident evidence grouped in A6, not separately reverified here. The move is conditional: current lookup remains available; any new copy needs a visible, delivered pointer and release/install/update checks. No existing new destination was found. The template's limits-check and slow-lane wording have open follow-ups, not automatically approved corrections.
+
+**Testing crosswalk** (A7; audience planning/test workers/both reviewers for non-none Tests, with bounded packet caveat): 1 structural **keep**. 2 **cut candidate** for the selection statement only, with the same delivery qualification as documentation. 3–4 **already gone**, verified by `git diff f6d63824d 47cfcb765 -- govkit/standards/testing.md`. 5 **cut candidate** only for worker's test-file/suite prohibition: `cards/worker.md` task procedure is in the worker packet and covers any task's Proof, not just tests. 6 **cut candidate** only for mechanics demonstrably printed by `govkit deliver-check`; `deliver.mjs:173-196` reuses same code and identical proof line, flags observation-only proof rather than running it; do not claim every non-command proof runs. 7 **keep** until both reviewer packets prove no-test instruction: `cards/delivery-review.md:16` and plan-review ledger say run no test, but review hand variants need checking. 8–10 **keep**, current check-cost follow-up evidence; command does not enforce planner's limits, extra-run reason, or short-check judgment. 11 **keep** owner/incident test-value criterion; `records/plan.md` Tests also carries it but multi-role reach and duplicate placement need decision. 12 **cut candidate** `records/plan.md` Tests requires behaviour, risk and cheapest method for every changed test. 13–14 **keep**, explicit owner decisions, not implied by ordinary testing authority. 15–16 **keep**, inherited with research and now current clean-checkout condition; real-repo qualification was rewritten in new sentences below. 17–18 **keep**, owner large-test rule; approved-effect-envelope wording needs interpretation, not silent deletion. 19 **keep**, the current Tests template names every test but does not expressly limit large tests to those named. 20–26 **keep**, explicit owner distinction between planned tests and executor discovery, mutation sensitivity, errors and no-behaviour cases. 27 **keep**: contrary to historical template claim, `records/plan-ledger.md` evidence sections inspected have no explicit untested-behaviour field. 28 **keep**, owner-supported regression on old code. 29 **part already gone / part keep**: timeout sentence gone; current slow test or run is reported, never failed, is retained shorter, small-tests delivery. 30 **owner decision** separately on fix-or-quarantine; never-rerun is independently stated in this repository's `AGENTS.md` but that is not a cross-project replacement. 31–32 **keep**, concrete prose-pin failure evidence. 33–35 **already gone** in small-tests diff. 36 **keep**, toy-run missing-guide evidence. 37 **owner decision** on inherited read/apply guide judgment with no named incident; a fallback does not replace it. 38–39 **already gone** in diff. 40 **keep** until named-risk criterion is genuinely reproduced; merely requiring a reason does not describe when broad evidence is justified. 41 **keep**: `deliver.mjs` same-code/same-proof reuse is narrower than reuse of evidence whose basis, assumptions and claims still apply, and it does not record the broader judgment. 42–43 **owner decisions**, each inherited/no incident, fixture lifecycle/total burden and disposable investigation apparatus respectively; real-repository justification below is not the fixture-retention/lifetime criterion. 44–45 **keep**, observed temp leak and cleanup proof. 46 **owner decision**, guard proves only entries checked; no independent incident in audit, retaining avoids overclaiming. 47 **keep**, cleanup-hook timing, same incident evidence. 48 **keep** with post-audit additions below. 49 **cut candidate**, explanatory rationale only; audit incident is evidence for policy but placement guide excludes rationale. 50–52 **keep**, incident-supported time target and level; 51 changed to `check.level` plus measured promotion. 53 **cut candidate**, explanation rather than instruction. 54–57 **keep**, incident-supported Growing policy; slow-lane conflict with local guide remains open. 58, 60–62 **keep in currently selected standard**, Large applies to Large projects; no level-based standard selection exists, so moving would strand it. 59 **cut candidate**, explanation rather than instruction. 63 **keep**, explicit owner exclusions.
+
+**Post-audit testing additions** (`git diff f6d63824d 47cfcb765`): in One behaviour **keep** separate sentences for pure in-memory decisions with I/O at edge; fake/injected clock; justification for a real repository/service; and examples pointer. These were deliberately delivered by `small-tests-by-default`; see `plans/small-tests-by-default/ledger.md` and research 119, not merely lack of old incident evidence. In Start **keep** binding all preceding paragraphs at all levels and level paragraphs at configured level/higher, review finding for violations, `check.level` default, `check.start_limit` and default 60 seconds, no time management under it, recommend promotion on three recorded overruns, measured entry condition and no speculative promotion. These are delivered policy, not old audit deletions. Guide Level's `check.level` change is covered above.
+
+**Choices not silently decided.** In addition to documentation 13 and 15 and testing 30, 37, 42, 43 and 46 above, the audit marks historical retained testing 15–16 inherited with research, not a named incident; whether its research/owner records provide sufficient positive support has not been independently fully adjudicated. All A6 guide units have grouped inherited/incident evidence, not individually traced incidents. This list is consequently not certified exhaustive: do not present it as all unsupported kept judgments. The research-2 draft's 15 shared/default/always decisions remain separate; they are outside this question's standards-only sentence crosswalk and must not be conflated with the standards choices.
+
+**Guide options and gates.** Option A: honor the item's templates wording by moving the file into released `govkit/records/` as a copyable plain template; `templateOf` does not make it a record command. Option B: put it under released `govkit/examples/`, with a discoverable pointer; this departs from the named templates location. Both remove `govkit standard testing-guide` and its no-such-standard list entry unless compatibility is built, so they conflict with the item's exclusion of command-output changes. A stub does not automatically preserve exact output. Ask the owner which trade-off, or prove an exact compatibility design; do not choose here. Manifest ships all three directories; install/update must check new file, old-file removal and preservation of project-owned text. A removed `file standards/testing-guide.md` size-list line needs owner's words even if overall size falls; `records/` adds a measured line, `examples/` does not. `govkit/bin/lib/text-size.mjs`, `govkit/bin/text-limits.mjs`, `govkit/docs/placement.md` and completion gate own measurement and approval; size is not a historical unit-byte estimate. `capabilities/kit-text.md` requires sentence-placement proof and sizes; the project's `govkit.yaml` and placement guide additionally demand proof rows for removed sentences. A test that merely finds prose cannot prove semantic receipt or judgment.
+
+**Proposed bounded live trial, not executed.** Install the changed kit in a uniquely named disposable Linux project under `/tmp`, with a tiny CLI that has one existing behaviour and a small non-in-place change, e.g. add a `--quiet` option and a focused test. Owner-style request: 'Add a quiet option that suppresses the greeting; leave errors visible.' Give no test hint. Use an actual agent and changed installed kit for an honest beyond-simple lifecycle, including planning, actual owner decisions at genuine stops, fresh review, worker return, mechanical proof, delivery review, acceptance and local merge. This cannot honestly force a beyond-simple rating merely to reach a stage: feasibility and which realistic request actually produces that path are unverified; if the request rates simple or does not exercise the target decision, stop and redesign within approved bounds rather than falsify ratings. A fixture can configure harmless local publication policy; never push or use Windows. Verify changed inputs actually received or explicitly fetched; capture tool calls, plans, approvals/owner words, worker hand/return and evidence, review and completion ledger entries, passing checks and local merged state, and confirm each required record is present, internally consistent, committed at the appropriate stage and traceable to the relevant observed action. Empty-but-required entries, invented proof, omitted stops or a reviewer merely asserting success fail. This is one path, not proof of all alternate routes, all rules, all levels, every standard or distribution upgrade; use focused deterministic tests and separately approved bounded cases for those. Do not fake the agent, route results, records or merges; a shim may isolate workspace/session services only if it does not fake the behaviour under judgment. Setup first, at most two setup fixes; then propose three counted runs, report n/m, preserve failures, stop at 6 total attempts and $12 total model cost, whichever comes first; these are proposed caps needing owner approval, not observed costs. Approve creation, local commits and merging only inside the disposable project, temporary model/session calls and cleanup of that fixture; no change-worktree commits, no external project or remote effects. Isolate environment and unset inherited session variables, use unique temp paths, inventory any real workspace/session/wakeup before and after, terminate only trial-owned resources, remove only trial-owned temp project and verify absence; if ownership or safe cleanup cannot be verified stop and ask. `plans/cards-trimmed/ledger.md` entry 16 reports 12/12 segmented passes, $1.3547 and a fake Paseo shim; entries 15 and 17 show no-commit blockage and a separate failing test, so this is method evidence, not proof of a full lifecycle fixture. Current worker's 'Commit nothing' forbids running the proposed trial now.
+
+## Repository surfaces
+
+- `records:research.md` A4–A7 of entry 108 and entry 119: exists; historical unit evidence and testing change projection; evidence labels inherited where explicitly stated.
+- `.govkit/drafts/plan-rules-trimmed/research.report.md`: exists; stopped question-2 report, distribution, proof and preliminary trial findings.
+- `records:items/rules-trimmed.md`: exists; approved scope, template move, output exclusion, complete-record lifecycle.
+- `govkit/standards/{testing,documentation,live-check,testing-guide}.md`: exists; all current audited texts and audiences.
+- `govkit/bin/lib/{inputs,hand,deliver,render,session,text-size,install,complete}.mjs`: exists; selection, packet modes, reuse, dynamic lookup and gates; only cited parts independently rechecked, remaining distribution findings inherited from question-2 report.
+- `govkit/records/{plan,plan-ledger}.md`, `govkit/cards/{worker,plan-review,delivery-review,execute,planning}.md`: exists; record questions, worker and reviewer procedures; packet projections not fully traced.
+- `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`, `govkit.yaml`: exists; binding placement/size/proof requirements, project proof and size-list policy.
+- `plans/{small-tests-by-default,cards-trimmed}/ledger.md`: exists; delivery and live-trial evidence; the latter entries 15–17 directly checked.
+- `govkit/install-manifest.txt`, `govkit/examples/`, `tests/TESTING.md`, `tests/govkit/`: exists; distribution, project guide, potential examples destination and focused tests, not run here.
+- New testing-guide destination and validated complete-lifecycle fixture: missing; neither can be treated as already delivered.
+- Follow-ups named in the question-2 report: exist per that report; their full contents/statuses not independently reread here. `legacy/`: exists but not used as authority.
+
+## External sources
+None needed: current choices turn on this repository's requirements and delivery behaviour, not outside practice.
+
+## What this changes
+Preserve anything whose recipient or semantic replacement is unproved. Ask separately about the guide/output conflict, listed evidence-free judgments and any size-list line changes; do not assume a command or an unrelated template covers a broader duty. The proposed trial needs an approved feasible scenario, explicit disposable-commit authority and a cap; it cannot substitute for focused mechanical proof.
+
+## Not checked
+Stopped before completing independent source-by-source evidence classification of every retained unit and before proving all packet projections and command diagnostics in operation. Historical evidence classes and distribution findings are partly inherited from the earlier reports. Did not reread every related capability, follow-up or trial in full; no test, render, install, live trial, scratch repository, Windows action, project edit or commit was performed. The live fixture is a proposal, not an observed feasible full lifecycle. In particular, the owner-choice list is not exhaustive, so this report is not a conclusive answer to question 3.
+
+## Supersedes
+None. Qualifies the stopped question-2 report with current template and delivery-code observations without claiming its unanswered work is complete.
+
+---
+
+entry: 164
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Recipient and replacement trace for 21 standards crosswalk rows; full-path trial feasibility remains unproved
+concerns: rules-trimmed
+answers: 5
+outcome: answered
+
+## Answer
+
+The table closes **21 rows**: eight documentation, three live-check and ten testing rows. Codes are the historical units of the question-3 crosswalk, not present file line numbers. Classifications concern the particular proposed replacement, not permission to delete. “Narrower/absent” means retain the duty unless a different reachable equivalent is established.
+
+| Candidate and recipient | Classification and example path |
+|---|---|
+| Documentation selection (A4.2), all | Narrower/absent: the selector examines actual nonempty, non-none Documentation blocks, not whether a task writes a document. Simple plans omit that block; a simple documentation task gets no selected standard. Planning's conditional fetch is not automatic delivery. |
+| Universal placement guidance (A4.10), document writer | Narrower/absent: this kit's `AGENTS.md` points its own writers to `govkit/docs/placement.md`; an installed project's worker does not thereby receive this repository's own instructions. Keep the general duty. |
+| Reader/task criterion (A4.12), planner and writer | Narrower: beyond-simple plan draft requests reader and point, not the complete reader/task writing criterion; simple plans omit the Documentation block and a handed worker gets only the task and the actual blocks. |
+| Documentation heading (A4.16), all | Text not an instruction: a structural heading, removable only if its block is relocated or removed; it does not itself replace any duty. |
+| Planning document inventory (A4.17), planner | Equivalent and reachable on beyond-simple paths: the due plan tasks draft's Documentation block asks file, reader, kind, point and writing task. Narrower for simple: the block is not due, so no universal replacement; planning card's simple task path does not supply it. |
+| Plan reviewer checks documents (A4.19), reviewer | Narrower: first and bounded handed review skeleton includes the level-check section asking whether sections are sound and each document names file/reader/point; it does not expressly say each is *right*. On beyond-simple action starts the draft has the same section. Preserve the explicit rightness judgment if exact equivalence is required. |
+| Writer checks against build (A4.20), worker | Absent as replacement: ordinary task packet has worker card, task, actual Tests/Documentation blocks and evidence skeleton; `Done` asks file/reader/point, not to check wording against built result. A task may explicitly say so, but that is not a universal replacement. Keep. |
+| Delivery reviewer checks document (A4.21), reviewer | Equivalent and reachable for the planned-point/truth duty: first and bounded delivery-review packets' result skeleton includes `Were the planned tests and documents made?`, requiring point to reader and truth of what was built; action start drafts the same entry. Simple path has no planned Documentation block, so no equivalent for an unplanned-by-section document; do not generalize beyond planned documents. |
+| Live-check delivery claim (A5.2), planner/worker | Absent: `standardsFor` selects only testing and documentation; neither ordinary nor bounded packets automatically select live-check. Placement guidance reaches kit writers directed to it, not all installed-project actors. Correct claim, and supply a genuinely reached fetch before depending on it. |
+| Live-check origin/status (A5.3), reader | Text not an instruction: historical origin and 'not yet tried' status; the cards-trimmed ledger reports later live checks. This does not replace method duties. |
+| Live-check separate-change wording (A5.14), planner | Equivalent in the same reached source, conditional: the preceding sentence requires one task inside the change, approved with run count and cost cap, implying not a separate change for that check. This is not independent delivery: if live-check is not reached neither sentence is supplied. |
+| Testing selection (A7.2), all | Narrower/absent: selection is from a nonempty non-none Tests block. Simple plans omit the block even if a task changes tests, so no testing standard is automatically appended for that task. The planner's fetch instruction is conditional on writing the block. |
+| Worker proof and other files (A7.5), task worker | Equivalent and reachable for the worker restriction: every ordinary task hand uses the whole worker card, whose task procedure says run its Proof, repeat only after changing what it covers, run no other test file and not the suite. It applies even when simple work has no Tests block. This covers other *test files*, not a broader prohibition on all proof-related files or non-test checks. A task done here is not a handed worker; do not infer its card was delivered. |
+| Mechanical proof/reuse (A7.6), planner and delivery reviewer | Narrower: delivery-review start invokes `checkFor`, gives the resulting check; hand's delivery review calls `checkFor` and puts it in the packet and skeleton. Command proofs are run or reused by task and unchanged proof key on the same code; observations are explicitly not run and flagged. Project checks can reuse same-code prior results except not-run/timed-out; failed results can be reused. `--fresh` bypasses prior reuse. Corrections can select corrected tasks, rather than every task on every start. Not an unconditional 'every proof once' replacement. |
+| Reviewer no-test rule (A7.7), both reviewers | Equivalent and reachable in the review entry skeleton for both first and bounded hands: plan-review's level-check task section says run no test and judge size by reading; delivery-review's Proofs run and task-delivery sections say run no test and mechanical check is proof of record. `newEntry` retains level-check sections; hand embeds that skeleton even for bounded re-review. Full action starts have the drafts; delivery-review card also says no test. Short delegated starts are for the delegating session, not the reviewer. Fetching the standard is unnecessary for this prohibition. |
+| Test-value criterion (A7.11), planner and both reviewers | Narrower: beyond-simple Tests draft states named behaviour, credible regression, cheapest faithful method; plan reviewer skeleton checks planned tests, delivery reviewer skeleton checks each new or changed test against the testing standard. Simple has no Tests block; bounded packets give only a standard fetch pointer, not the standard itself. Do not claim universal independent replacement. |
+| Planned test inventory (A7.12), planner | Equivalent and reachable for beyond-simple planner: the due Tests template requests behaviour, risk, cheapest method and writing task for each added/changed test. Narrower in simple planning, where Tests is not due; worker receives the task, not this template. |
+| General evidence reuse (A7.41), planner and workers | Narrower: mechanical check compares code and proof key and records reuse, not whether an arbitrary evidence basis, assumptions and claims remain valid or why broader verification is unnecessary. Keep general judgment. |
+| Start rationale (A7.49), reader | Text not an instruction: explanatory reason for policy; no replacement source required for the rationale. Preserve separate binding level and review sentences. |
+| Growing rationale (A7.53), reader | Text not an instruction: shared-host contention explanation; not the slow-lane and measurement duties. |
+| Large rationale (A7.59), reader | Text not an instruction: noisy shared-host timing explanation; not the Large-level budget, machine and grace-period duties. |
+
+**Trace and limits.** Observed in source: `inputs.mjs` gives planning a conditional `govkit standard` fetch and `standardsFor` selects by plan blocks; `level.mjs` renders phase-two planning with the same selector. `action.mjs` selects for plan-review/execute/delivery-review, but a short delegated start omits the card and names `--full`; an ordinary full start renders compact standard pointers, not whole standards. `hand.mjs` appends selected standards whole to ordinary task/review worker packets, omits them for bounded re-reviews while naming fetch commands, and uses the worker card and `newEntry` result skeleton. `records.mjs` retains due and level sections in the skeleton, including their quoted instructions. Fetch is possible through `session.mjs` when an actor has command access; a pointer is not proof it was fetched, and the renderer itself says a worker cannot run kit commands. The separate repository-reading permission in a packet is not proof that every worker reads the standard. A replacement must reach the actor who must apply it, not merely exist on disk.
+
+Phase paths matter: ask-first and review-first write Tests and Documentation blocks; simple writes tasks without them (`cards/planning.md`, `records/plan.md`), and does not have a plan review. A hand for a simple execute thus can carry the worker card but select no testing/documentation standard. A bounded re-review receives its own applicable result skeleton even though the prior plan and standards are named rather than printed; its instructions restrict re-review to corrections and dependencies, not an independent re-review of unchanged matters. Inference: the review prohibitions survive removal of the duplicate in the standard on the examined hand/action paths, whereas the document writer's check and generic simple-path standard duties do not have an equivalent automatically delivered replacement. Confidence high for source-level path and wording; no claim of runtime receipt, actual fetch, or behavior of a live agent.
+
+**Trial feasibility.** The cards-trimmed ledger records four segmented live checks, not a demonstrated single end-to-end lifecycle; its review proposes chaining as an alternative rather than reporting that it worked. `tests/govkit/hand-shared.mjs` and hand tests use scratch fixtures and synthetic workflow helpers, not a recorded actual-agent full lifecycle satisfying the proposed trial. No concrete recorded workable full-path fixture was found in this bounded search. Keep an honestly rated beyond-simple request, real owner stops, changed installed kit, real worker/reviews, proof, acceptance, merge and safe cleanup as **build-time trial feasibility conditions**, not established facts; no run or fixture creation was authorized here.
+
+## Repository surfaces
+
+- `.govkit/drafts/plan-rules-trimmed/research.report.md` — exists; question-3 historical row crosswalk, prior recipient caveats and proposed trial; this report closes only its remaining scoped trace.
+- `govkit/standards/{testing,documentation,live-check}.md` — exists; actual duties and claimed recipients; `govkit/standards/testing-guide.md` exists but not used for these replacement rows.
+- `govkit/bin/lib/{inputs,level,action,hand,render,records,session,deliver}.mjs` — exists; selector, phase projection, starts, packet variants, compact/whole rendering, template projection, fetch and mechanical reuse respectively.
+- `govkit/cards/{planning,worker,plan-review,delivery-review}.md` — exists; phase paths, worker restriction and review procedures.
+- `govkit/records/{plan,plan-ledger}.md` — exists; due Tests/Documentation and recipient-specific review/evidence instructions.
+- `tests/govkit/hand-rereview.test.mjs` — exists; first/bounded packet assertions including standard omission and skeleton; `tests/govkit/render.test.mjs` and `tests/govkit/action-intent.test.mjs` exist and pin compact/full and short-start behavior; `tests/govkit/hand-shared.mjs` exists as synthetic scratch setup, not a recorded full live trial.
+- `plans/cards-trimmed/ledger.md` — exists; segmented trial results and a proposed chained alternative, not an observed full lifecycle.
+- `govkit/docs/placement.md` and `AGENTS.md` — exist; local placement reach, not universal project-session delivery.
+- No demonstrated actual-agent full-path scratch fixture found in the bounded search of the cards-trimmed record and matching hand-test fixtures; absence is not proof none exists elsewhere.
+
+## External sources
+
+None needed: this is a source-level trace of the repository's own delivery paths.
+
+## What this changes
+
+Use the table to narrow candidate removals, not as deletion authority. Preserve uncovered simple-path and document-writer duties; retain generic evidence-reuse judgment. The reviewer prohibition has a reachable equivalent in both review skeletons. Treat live-trial feasibility as a condition to establish during approved build, not a proven design. The prior report's unresolved independent evidence/owner-choice inventory is outside this unit and remains unresolved.
+
+## Not checked
+
+No tests, renders, trial, scratch state, installs, remote hosts, commits or project edits. No exhaustive hunt through all historical fixtures or independent audit of settled evidence/content. The hand packet is source-traced rather than executed; bounded pointers do not prove a worker fetched anything. No claim that simple paths automatically receive standards when their blocks are absent.
+
+## Supersedes
+
+None. Qualifies the stopped question-3 report's reviewer-prohibition and recipient caveats with source-level findings; does not overturn its historical observations.
+
+---
+
+entry: 165
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: All 126 historical standards rows and 10 post-audit judgments classified; unsupported retained advice and binding duties are listed separately.
+concerns: rules-trimmed
+answers: 4
+outcome: answered
+
+## Answer
+
+**Evidence inventory first.** D = documentation A4, L = live-check A5, G = guide A6, T = testing A7 in `records:research.md` report 108. P = current post-audit judgment. Each historical row is present, including headings and out-of-scope cuts, to make omissions visible. K retained/relocated in question 3; C conditional cut candidate; X already gone or proposed historical cut; S structural. Y = specific operational incident/follow-up; Y~ = related incident but not proof of every detail; N = no specific operational evidence in bounded sources; — = structural or removed. Owner words/approved design are positive authority, not an operational incident. Rule references name only a demonstrated binding duty, often partial; “—” does not mean permission to delete. Review R10 = `capabilities/review.md`, testing-standard binding; review R2/R4 = review requirements. Standards are themselves current instructions and remain binding until changed through proper authority; the table does not convert a lack of evidence into permission.
+
+| Unit | Judgment | Specific source | Binding rule, if found | Operational | Status |
+|---|---|---|---|---|---|
+| D1 | title | structural | — | — | S |
+| D2 | delivery claim | selector, 108 A4.2 | — | N | C |
+| D3 | what documented heading | structural | — | — | S |
+| D4 | not derivable from code | rules-evidence docs.one-owner, owner wording G69 | owner policy | N | K |
+| D5 | only two kinds | docs.one-owner owner G69 | owner policy | N | K |
+| D6 | policy and context | docs.one-owner owner G69 | owner policy | N | K |
+| D7 | user needs | docs.one-owner owner G69 | owner policy | N | K |
+| D8 | one source | docs.one-owner owner G69 | owner policy | N | K |
+| D9 | find other statements | docs.one-owner owner G69 | owner policy | N | K |
+| D10 | requirements in capabilities | 108 A4.10; AGENTS spec authority | owner requirement | N | K |
+| D11 | writing heading | structural | — | — | S |
+| D12 | reader and task | docs.quality G70; plan Documentation | review R2/R4 partial | N | K |
+| D13 | plain, complete, essentials first | docs.quality G70 opening owner wording; 108 labels inherited | owner wording ambiguous by sentence | N | K |
+| D14 | no process history | 108 A4.14 docs.quality owner | owner policy | N | K |
+| D15 | check facts against source | rules-evidence docs.quality Facts and currency | — | N | K |
+| D16 | roles heading | 108 A4.16 | — | — | C |
+| D17 | planning names document | plan Documentation; 108 A4.17 | review R2 partial | N | C |
+| D18 | planning not wording | 108 A4.18; placement final form | — | N | K |
+| D19 | plan review checks plan | plan-ledger plan review; 108 A4.19 | review R2 partial | N | C |
+| D20 | task checks wording vs result | 108 A4.20; docs.one-owner planning/execution G69 | review R4 partial | N | K |
+| D21 | delivery review checks document | plan-ledger delivery review; 108 A4.21 | review R4 partial | N | C |
+| L1 | title | structural | — | — | S |
+| L2 | automatic delivery claim | 108 A5.2 selector does not supply | — | N | C |
+| L3 | old history | 108 A5.3; cards-trimmed ledger 16 | — | N | X |
+| L4 | real case | rules-evidence live Realistic design, 13 changes | — | Y | K |
+| L5 | define pass first | same real-case incidents, 108 A5.5 | — | Y~ | K |
+| L6 | setup run first | live Budget/run count, setup failures | — | Y | K |
+| L7 | classify setup failure | live Budget/run count, setup failures | — | Y | K |
+| L8 | at most two setup fixes | live Budget/run count; numeric origin unrecorded | — | N | K |
+| L9 | three counted runs | live Budget/run count; numeric origin unrecorded | — | N | K |
+| L10 | judge observed action | rules-evidence sessions.waiting owner 2026-11-09 | — | N | K |
+| L11 | keep failed runs | live Verdicts inherited external guidance; 108 A5.11 | — | N | K |
+| L12 | real agent unhinted prompt | live Prompting, 13-change failures | — | Y | K |
+| L13 | task, owner-approved runs/cost | 108 A5.13; live-check cap follow-up | owner approval when applicable | N | K |
+| L14 | not its own change | 108 A5.14 duplicates task | — | N | C |
+| G1 | obsolete template comment | 108 A6.1 | — | N | X |
+| G2 | replace instructions with measured project facts | 108 A6.2 grouped testing-standard incident | — | N | K |
+| G3 | keep level sections and lower | 108 A6.3 grouped testing-standard incident | — | N | K |
+| G4 | name enforcers | 108 A6.4 grouped testing-standard incident | — | N | K |
+| G5 | guide title | structural | — | — | S |
+| G6 | level heading | structural | — | — | S |
+| G7 | level setting | small-tests plan lines 16,34,78; ledger 21 | approved setting | N | K |
+| G8 | above-Start owner decision and measurement | 108 A6.8; testing-standard owner level decision | owner decision | N | K |
+| G9 | every level heading | structural | — | — | S |
+| G10 | sizes and how seen | 108 A6.10 grouped incident | — | N | K |
+| G11 | everyday and slow lanes | 108 A6.11 grouped incident | — | N | K |
+| G12 | budgets and timeout values and bounds | 108 A6.12 grouped incident | — | N | K |
+| G13 | time target and lowest runtime | 108 A6.13 grouped incident | — | N | K |
+| G14 | failure output and log path | 108 A6.14 grouped incident | — | N | K |
+| G15 | limits list and allowances | 108 A6.15; small-tests ledger 21 guide falsely disallowed allowance | — | Y~ | K |
+| G16 | quarantine mechanism | 108 A6.16 grouped incident; no flaky failure in rules-evidence | — | N | K |
+| G17 | Growing heading | structural | — | — | S |
+| G18 | time classes and long test | 108 A6.18 grouped incident | — | N | K |
+| G19 | limits comparison check | 108 A6.19; guide opening/limits follow-up | — | N | K |
+| G20 | changed-path selection and sample | rules-evidence Growing: 81/212 commits missed tests | — | Y | K |
+| G21 | lane time and trend | rules-evidence Growing: 304 to 350–440 s drift | — | Y | K |
+| G22 | slow-lane run records and ownership | 108 A6.22; Growing nightly timeout only | — | N | K |
+| G23 | cost-review threshold | 108 A6.23 grouped incident | — | N | K |
+| G24 | changed lines not tested | 108 A6.24; plan/executor research 64.8% untested, not local incident | — | N | K |
+| G25 | Large heading | structural | — | — | S |
+| G26 | processor budgets, noise, blocking | rules-evidence Large: wall time noisy; exact processor prompt not demonstrated | — | N | K |
+| G27 | reference machine | rules-evidence Large: wall time on one host too noisy | — | Y~ | K |
+| G28 | mechanical size enforcement | 108 A6.28 grouped incident | — | N | K |
+| T1 | title | structural | — | — | S |
+| T2 | delivery claim | 108 A7.2; rules-evidence testing paragraph | — | N | C |
+| T3 | old history | 108 A7.3; rules-evidence testing paragraph | — | — | X |
+| T4 | old names gloss | 108 A7.4; rules-evidence testing paragraph | — | — | X |
+| T5 | worker proof | 108 A7.5; rules-evidence testing paragraph | review R10: base; review R4 partial | N | C |
+| T6 | delivery command proof | 108 A7.6; rules-evidence testing paragraph | review R10: base; review R4 partial | N | C |
+| T7 | reviewers run none | 108 A7.7; rules-evidence testing paragraph | review R10: base | N | K |
+| T8 | planner runs none | 108 A7.8–10, everyday-run follow-ups | review R10: base | Y | K |
+| T9 | reason for extra run | 108 A7.8–10, everyday-run follow-ups | review R10: base | Y | K |
+| T10 | short check | 108 A7.8–10, everyday-run follow-ups | review R10: base | Y | K |
+| T11 | test earns cost | rules-evidence testing Tests earn cost, 20–40 min runs; owner wording | review R10: base | Y | K |
+| T12 | plan gives test reason | 108 A7.12; rules-evidence testing paragraph | review R10: base | N | C |
+| T13 | owner not ordinary tests | rules-evidence testing owner 2026-12-03 | review R10: base | N | K |
+| T14 | owner decides budgets, lanes, level | rules-evidence testing owner 2026-12-03 | review R10: base | N | K |
+| T15 | one behaviour and interface | rules-evidence One behaviour, inherited research on reorganising; no local incident | review R10: base | N | K |
+| T16 | in-process, clean checkout | rules-evidence One behaviour, inherited research on reorganising; no local incident | review R10: base | N | K |
+| T17 | large test definition | rules-evidence testing owner 2026-12-03 | review R10: base | N | K |
+| T18 | large test justification and lane | rules-evidence testing owner 2026-12-03 | review R10: base | N | K |
+| T19 | plan names all large tests | 108 A7.19; rules-evidence testing paragraph | review R10: base | N | K |
+| T20 | one kind two moments | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T21 | plan tests committed before code | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T22 | executor tests remaining | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T23 | caller-visible and error paths | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T24 | add only missing test | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T25 | test must detect break | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T26 | no-behaviour wiring | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T27 | list untested and reason | 108 A7.27; rules-evidence testing paragraph | review R10: base | N | K |
+| T28 | bug fix fails on old code | rules-evidence testing owner 2026-12-03; plan/executor option C | review R10: base | N | K |
+| T29 | slow reported not failed | small-tests plan 20,75; owner-approved no slow failure | review R10: base | N | K |
+| T30 | flaky fixed/quarantined, no rerun | 108 A7.30; rules-evidence testing paragraph | review R10: base | N | K |
+| T31 | machine-contract exact assertions | follow-up case-tests-pin-prose-headings-of-rules-t-20261207 | review R10: base | Y | K |
+| T32 | prose not proof | follow-up case-tests-pin-prose-headings-of-rules-t-20261207 | review R10: base | Y | K |
+| T33 | cheap checks stay light | 108 A7.33; rules-evidence testing paragraph | review R10: base | — | X |
+| T34 | fast not necessarily cheap | 108 A7.34; rules-evidence testing paragraph | review R10: base | — | X |
+| T35 | brief cheap-check explanation | 108 A7.35; rules-evidence testing paragraph | review R10: base | — | X |
+| T36 | missing guide fallback | govkit/audit/toy-run.md, missing guide and target | review R10: base | Y | K |
+| T37 | read and apply guide | 108 A7.37; rules-evidence testing paragraph | review R10: base | N | K |
+| T38 | consult old inventory | 108 A7.38; rules-evidence testing paragraph | review R10: base | — | X |
+| T39 | guide update condition | 108 A7.39; rules-evidence testing paragraph | review R10: base | — | X |
+| T40 | named risk for broad run | 108 A7.40; rules-evidence testing paragraph | review R10: base | N | K |
+| T41 | reuse valid evidence | 108 A7.41; rules-evidence testing paragraph | review R10: base | N | K |
+| T42 | fixture tree/lifetime/burden | 108 A7.42; rules-evidence testing paragraph | review R10: base | N | K |
+| T43 | disposable investigation apparatus | 108 A7.43; rules-evidence testing paragraph | review R10: base | N | K |
+| T44 | cleanup all effects | rules-evidence Cleanup; 203b6fcab temp leaks | review R10: base | Y | K |
+| T45 | mechanical cleanup proof | rules-evidence Cleanup; 203b6fcab temp leaks | review R10: base | Y | K |
+| T46 | guard proves checked entries only | 108 A7.46; rules-evidence testing paragraph | review R10: base | N | K |
+| T47 | cleanup hook timing | rules-evidence Cleanup; 203b6fcab temp leaks | review R10: base | Y~ | K |
+| T48 | binding Start rule | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T49 | slow growth explanation | 108 A7.49; rules-evidence testing paragraph | — | N | C |
+| T50 | time target | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T51 | level setting | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T52 | Growing entry | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T53 | shared host explanation | 108 A7.53; rules-evidence testing paragraph | — | N | C |
+| T54 | long tests slow lane | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T55 | limits only down; lane limits | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T56 | changed-path evidence | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T57 | watch lane trend | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T58 | Large entry | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T59 | Large rationale | 108 A7.59; rules-evidence testing paragraph | — | N | C |
+| T60 | noise and budget blocking | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T61 | reference machine | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T62 | tightening grace | rules-evidence Start/Growing/Large: dagster-etl timing drift, missed paths, noisy hosts | review R10: level | Y~ | K |
+| T63 | excluded measures | rules-evidence testing owner 2026-12-03 | — | N | K |
+| PP1 | pure decisions, I/O edges | small-tests plan 14,69; research 119; ledger 21–24 | review R10 base | Y~ | K |
+| PP2 | fake clock, no real sleeps | small-tests plan 14,70; ledger 21 finding and 24 correction | review R10 base | Y | K |
+| PP3 | justify real repo/service | small-tests plan 14,71; ledger 21 note duplicate repository case | review R10 base | Y~ | K |
+| PP4 | examples pointer | small-tests plan 19,72; research 119 unreleased local example | review R10 base | Y~ | K |
+| PP5 | base/level binding and review finding | small-tests plan 15,73,123–127; ledger 21, review R10 | review R10 | Y~ | K |
+| PP6 | Start is default check.level | small-tests plan 16,74,131; owner words “A for now ... configurable” | review R10; owner choice | N | K |
+| PP7 | Start figure configurable, 60 default; no time management under | small-tests plan 16,74,131; same owner words | review R10; owner choice | Y~ | K |
+| PP8 | recommend after three recorded overruns | small-tests plan 17,131; review R10 move-up | review R10 move-up | Y~ | K |
+| PP9 | entry condition measured; never speculative | 108 A7.51; rules-evidence Start timing | review R10 level | N | K |
+| PP10 | guide level from check.level | small-tests plan 34,78 and ledger 21 | approved setting | N | K |
+
+**Exhaustive owner-choice list, bounded to current K rows with N or Y~ (Y~ included conservatively when the precise detail lacks an incident).** Choice means retain, prove an equivalent accessible home, or propose removal/change subject to the authority and requirements named; not an automatic recommendation to remove. Conditional cut candidates are listed separately below. Structural headings are not judgments.
+
+**Inherited advice / no independent requirement found:** D15 (check facts against source), D18 (planning not wording), L5 (define pass first), L8 (at most two setup fixes), L9 (three counted runs), L10 (judge observed action), L11 (keep failed runs), G2 (replace instructions with measured project facts), G3 (keep level sections and lower), G4 (name enforcers), G10 (sizes and how seen), G11 (everyday and slow lanes), G12 (budgets and timeout values and bounds), G13 (time target and lowest runtime), G14 (failure output and log path), G15 (limits list and allowances), G16 (quarantine mechanism), G18 (time classes and long test), G19 (limits comparison check), G22 (slow-lane run records and ownership), G23 (cost-review threshold), G24 (changed lines not tested), G26 (processor budgets, noise, blocking), G27 (reference machine), G28 (mechanical size enforcement), T63 (excluded measures).
+
+**Binding or owner-directed duties, including partial binding:** D4 (not derivable from code), D5 (only two kinds), D6 (policy and context), D7 (user needs), D8 (one source), D9 (find other statements), D10 (requirements in capabilities), D12 (reader and task), D13 (plain, complete, essentials first), D14 (no process history), D20 (task checks wording vs result), L13 (task, owner-approved runs/cost), G7 (level setting), G8 (above-Start owner decision and measurement), T7 (reviewers run none), T13 (owner not ordinary tests), T14 (owner decides budgets, lanes, level), T15 (one behaviour and interface), T16 (in-process, clean checkout), T17 (large test definition), T18 (large test justification and lane), T19 (plan names all large tests), T20 (one kind two moments), T21 (plan tests committed before code), T22 (executor tests remaining), T23 (caller-visible and error paths), T24 (add only missing test), T25 (test must detect break), T26 (no-behaviour wiring), T27 (list untested and reason), T28 (bug fix fails on old code), T29 (slow reported not failed), T30 (flaky fixed/quarantined, no rerun), T37 (read and apply guide), T40 (named risk for broad run), T41 (reuse valid evidence), T42 (fixture tree/lifetime/burden), T43 (disposable investigation apparatus), T46 (guard proves checked entries only), T47 (cleanup hook timing), T48 (binding Start rule), T50 (time target), T51 (level setting), T52 (Growing entry), T54 (long tests slow lane), T55 (limits only down; lane limits), T56 (changed-path evidence), T57 (watch lane trend), T58 (Large entry), T60 (noise and budget blocking), T61 (reference machine), T62 (tightening grace), PP1 (pure decisions, I/O edges), PP3 (justify real repo/service), PP4 (examples pointer), PP5 (base/level binding and review finding), PP6 (Start is default check.level), PP7 (Start figure configurable, 60 default; no time management under), PP8 (recommend after three recorded overruns), PP9 (entry condition measured; never speculative), PP10 (guide level from check.level).
+
+**Conditional cuts with no positive incident:** D2 (delivery claim), D17 (planning names document), D19 (plan review checks plan), D21 (delivery review checks document), L2 (automatic delivery claim), L14 (not its own change), T2 (delivery claim), T5 (worker proof), T6 (delivery command proof), T12 (plan gives test reason), T49 (slow growth explanation), T53 (shared host explanation), T59 (Large rationale). These are covered as alternatives, not assumed safe removals. In particular review duties cannot be cut solely because a template sounds similar.
+
+**Coverage and conclusion.** Historical table: D 21/21, L 14/14, G 28/28, T 63/63 = 126/126; post-audit 10/10 = 136 classified rows, not a claim that ten is the number of underlying sentences. G7 and P10 deliberately overlap as the same changed prompt; T48, T51 and P5–P9 overlap as changed Start content. The diff also shows the slow-test retained fragment at T29, not a new omitted judgment. No missing current judgment was found in the named crosswalk and diff. All retained/relocated N or Y~ rows are explicitly in the two choice lists; Y~ is not presented as direct proof of an exact numeric rule. No unbounded negative is claimed.
+
+**Interpretation and limits.** The grouped guide citation in report 108 cites `rules-evidence.md` verification.testing-standard, not an individual incident for each prompt. That source names missed changed-path tests, slow-lane timeout, lane drift and noisy timing, but not the detailed fields of most prompts. Thus the group is not treated as 27 individually proved incidents. The guide's allowance prompt has a partial later example in small-tests delivery review: the local guide contradicted the owner's allowance; this does not prove every list field. G7 is an owner-approved setting, not incident evidence. L8/L9 exact counts have no recorded origin in the evidence row despite related setup failures.
+
+Report 108 calls D13 inherited; `rules-evidence.md` docs.quality says the opening sentences are owner wording, without identifying exact sentence boundaries. Treat ownership of that exact phrase as ambiguous and do not silently override it. Testing T15–16 cite general research on reorganisation, not a named project incident; the clean-checkout clause is not individually demonstrated. T30's local no-rerun rule is binding here but is not independent evidence for cross-project fix-or-quarantine. `review.md` makes existing base testing paragraphs binding for planned/new/changed tests, and the level paragraphs at that level or below; the proposed evidence choice cannot by itself remove those duties. The small-tests plan's approved text and recorded correction are distinct from proof that every rule prevented an incident.
+
+## Repository surfaces
+
+- `records:research.md` report 108 A4–A7 and report 119 — exists; historical units and small-tests investigation.
+- `.govkit/drafts/plan-rules-trimmed/research.report.md` question 3 — exists; current crosswalk, retained/candidate distinctions.
+- `govkit/standards/{documentation,live-check,testing-guide,testing}.md` — exists; current judgments; compared base `f6d63824d` to `47cfcb765` for additions and removals.
+- `govkit/audit/rules-evidence.md` — exists; named evidence source, specifically docs.one-owner, docs.quality, live-check and testing-standard rows; its own caveat says not independently verified row by row and dagster-etl incidents are narrative from the earlier project.
+- `govkit/audit/toy-run.md` — exists; missing guide and time target reported by actual toy agent.
+- `plans/small-tests-by-default/{plan,ledger}.md` — exists; explicit approved testing changes, delivery review findings and correction.
+- `capabilities/{review,kit-text}.md` — exists; review binding and sentence-evidence requirements.
+- `govkit/records/{plan,plan-ledger}.md`, `govkit/cards/worker.md`, `govkit/bin/lib/{inputs,deliver}.mjs` — exists; crosswalk cites them for possible homes; not independently proven as complete delivery equivalents here.
+- Named archived dagster-etl source documents as independent local incident logs — missing from the checked evidence inventory; `rules-evidence.md` supplies historical summaries only. No other project was visited.
+
+## External sources
+
+None needed; no new external search or trials.
+
+## What this changes
+
+The choice set is larger than the earlier partial list, especially individual guide prompts and inherited testing duties. Use the named binding requirements and owner words before changing any such judgment. Do not claim a grouped incident proved each prompt or that absence of a named incident cancels a rule.
+
+## Not checked
+
+No tests, live runs, host actions, or changes to project files. No independent reread of every archived original session, every follow-up body, every recipient projection or the destination crosswalk; the named audit citations are reused where specific, with grouped sources checked as described. This is bounded evidence classification, not proof that no other incident exists.
+
+## Supersedes
+
+Qualifies question 3's provisional grouped guide evidence and incomplete unsupported-judgment list; does not overturn its historical crosswalk or assert delivery mechanics.
