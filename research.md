@@ -15814,3 +15814,422 @@ No test, suite, live launch, packet generation or failure-overflow reproduction.
 
 ## Supersedes
 None. This supplements reports 150-155 with current line-level evidence and does not overturn them.
+
+---
+
+entry: 210
+kind: question
+record: research
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: dec03f3a0
+summary: Audit the entire pre-code regression set for one coordinated remediation
+concerns: delivery-convergence
+status: open
+
+## Question
+For each promised scenario and each test in the three pre-code files, decide whether it proves the promised behaviour, only asserts scaffolding, is missing, or is invalid against the proposed contract. Produce one actionable grouped defect inventory to correct every confirmed checkpoint gap together, with evidence, owner-visible risk, the smallest edit and a discriminating proof per group. Do not fix anything.
+
+## Where to look
+Read the approved item, committed plan/ledger, both previous test rounds including recorded outcomes, and every case in delivery-results.test.mjs, delivery-run.test.mjs and delivery-gates.test.mjs. Trace invoked real seams, fixture setup, config authority, old versus future outcomes, and tests/TESTING.md. Include negative and positive controls, test cost, ambient dependencies and cleanup. Use existing evidence rather than rerunning known failures. Reconcile against all open test findings.
+
+## Budget and stop
+Up to 10 minutes. Cover all listed areas; report an explicit scenario and surface coverage ledger, with gaps marked not checked, and stop rather than declaring a partial scan complete. Finish when the grouped repair list is specific enough for one coordinated pass.
+
+## Handed to
+Research worker for independent read-only inventory.
+
+---
+
+entry: 211
+kind: question
+record: research
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: dec03f3a0
+summary: Audit production boundaries and current regression coverage before a single remediation
+concerns: delivery-convergence
+status: open
+
+## Question
+Review all code paths touched by the approved delivery change as one system. Identify actual defects, what current or planned tests miss, shared assumptions or order dependencies that would cause another correction, and must-keep compatibility. Return a single code/proof crosswalk, with evidence, priority and proposed minimal coordinated fix. Do not implement anything, do not take adjacent scope.
+
+## Where to look
+Use the approved scope, plan tasks, existing research and completed-session evidence, and the current command, action/record/hand, check/lock/launch, findings/timing and integration code. Trace the flow from check launch through correction, review pass and actual merge, including relevant settings and legacy paths. Cross-reference existing affected tests and the three pending checkpoint files; include collision with open work without reading outside this change folder. Separate actual defects from hypotheses and incidental follow-ups. No test rerun.
+
+## Budget and stop
+Up to 10 minutes. Cover all listed areas; report an explicit scenario and surface coverage ledger, with gaps marked not checked, and stop rather than declaring a partial scan complete. Finish when the grouped repair list is specific enough for one coordinated pass.
+
+## Handed to
+Research worker for independent read-only inventory.
+
+---
+
+entry: 212
+kind: report
+record: research
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 625a4db5a
+summary: Twelve defects, led by trusted settings, a pre-edit merge key and a commit-only identity, fixed by one shared evidence record.
+concerns: delivery-convergence
+answers: 2
+outcome: answered
+
+## Answer
+
+Read-only inventory of the current code at 625a4db5a against the approved plan. Observed means read in the file; inferred means reasoned from the read code and the ledger/checkpoint observations already recorded (entries 3, 4, 5, 6, 7, 8). Nothing was run: no test or command was executed, so every proof statement below cites code plus an earlier recorded observation, not a new run.
+
+Confidence: high on the code facts (each line cited); middle on which of them would actually reach a bad merge in practice (marked "inferred"). The three checkpoint test files are committed at HEAD and already fail against this code (recorded by their workers, not re-run here), so "the project's check passes" cannot hold anywhere on this branch between the checkpoint and the implementation — an order constraint, not a defect.
+
+The defects group into one story: the checkout that a check, a review and a merge each call "the code" is not one object, and the evidence that travels between them is prose keyed by a commit id that omits the settings, the checker, the worktree and the requirement edits. Twelve defects (D1–D12):
+
+**D1 Settings of the check are not trusted (priority: highest, false pass).** `deliverCheck` reads the project check with `readConfig(repo, 'HEAD')` (govkit/bin/lib/deliver.mjs, `cfg = readConfig(repo, 'HEAD')`), i.e. the change branch's own govkit.yaml. A branch can lower `check.command`, `timeout`, `ceiling`, `level` or `file_limit` and the delivery check measures against that. The pinned run test already shows the old code taking the change branch's `check: ["true"]` (ledger entry 4). This contradicts the approved decision "trusted effective check settings … pinned to trusted default" and is the one defect that a normal delivery review would not see.
+
+**D2 The pass key is computed before the requirement edits (priority: highest, wrong merge).** In `buildMerge` (govkit/bin/lib/integrate.mjs) `const code = codeId(repo, plan, git(dir, ['write-tree']).trim())` is taken immediately after the merge and before `change({dir, …})`, which writes the plan's requirement blocks into `capabilities/`. `covered?.(code, base)` and the returned `code` therefore describe the tree without those edits. `acceptedRun` records that same key as `projectPass` (govkit/bin/lib/complete.mjs: `updateStart(dir, cur => ({...cur, projectPass: {code: m.code, …}}))`). So an acceptance can reuse a check that never saw the merged requirement text, and the next completion can reuse it again. This is exactly the risk the plan named ("A key derived before applying relevant requirement edits … would defeat the design") and the plan-review flagged; it is still in the code.
+
+**D3 "The code" is the commit, but work runs in the worktree (priority: high, false reuse and false "already delivered").** `codeId(repo, name, 'HEAD')` (govkit/bin/lib/git-store.mjs) hashes the committed tree only. `deliverCheck` runs every proof and the project check with `cwd = repo` (the change worktree, `run('sh', ['-c', cmd], repo, …)` and the project check likewise), so uncommitted or staged content is executed but never part of the identity: a check recorded at the same HEAD is reused over a dirty worktree, and a moved worktree does not invalidate a pass. The same asymmetry lets `deliveredTasks`/`allDelivered` treat a task as delivered while its files are edited but uncommitted (`deliveredTasks` uses `now.tree ?? 'HEAD'`; only the `corrected` route passes `worktreeTree`). The planned run test asks for "dirty-input refusal or committed snapshot isolation" (task 2.1) and neither exists yet. Related: the identity carries no checker version, Node/runtime or relevant environment, and `passOfEntries` returns `{code, onto, at}` with no settings or definition at all, so the merge-side reuse cannot tell two different check definitions apart.
+
+**D4 The verdict gate is narrower than the promise (priority: high, early verdict).** In `route` (govkit/bin/lib/action.mjs) the delivery-review gate is
+`if (action === 'delivery-review' && … && started.deliverCheck?.head === commitOf(repo, 'HEAD') && started.deliverCheck.over?.length)`.
+It refuses only when the check exists, matches HEAD and has files over a time limit. A missing check, a check at another commit, or a check whose proof flags are non-empty but `over` is empty all pass. There is no refusal while a generation is running (the pinned test asserts `complete.preflight`/`check-running`, neither of which exists). The plan promises "refuse a passing verdict until all required current evidence and doubts are available" (task 7.3).
+
+**D5 Proof commands are inferred from backticks (priority: high, side effect).** `commandsOf` (deliver.mjs) takes every backticked phrase that contains a space and is not all file paths, and `deliverCheck` runs it with `sh -c` in the repo. A Proof line that quotes output, such as `` `exit 0` `` or a sentence containing a command, is executed. The second checkpoint entry records exactly this: "the old runner executed the quoted text" (ledger entry 6). Verdicts on reused proofs are then re-derived from the first line with `/ · (exit 0|passed) · /` in `proofsByTask`, i.e. from prose, not from a typed result.
+
+**D6 Failure capture is a bounded display with no complete record (priority: middle, missing evidence).** `kept()` keeps at most 40 lines / 4000 characters of `not ok`/`✖` lines plus the tail and marks truncation with `…`. Ten failures across four files can exceed that (already at four lines each the 40-line cap is reached), and nothing else is stored, so the owner scenario "a replay with ten failures … lets you retrieve all ten, including the earliest" cannot hold. Unknown or unrecognisable output is not labelled as unknown; it appears as a short tail. The checkpoint pins `dc.diagnostics` (`format`, `complete`, `items`), which no code produces yet.
+
+**D7 Timing permission is a file name in an accepted finding (priority: middle, recycled allowance).** `unsettled`/`acceptedOver` (govkit/bin/lib/test-times.mjs) treat any finding line with status `accepted` whose text names the file as a standing allowance: no range, no scope, no expiry, no linkage to the owner's words. `deliverCheck` raises `openLines` from that. `costAgainst` returns rows and net seconds with no `comparable`/`why`, so contention and a non-like-for-like baseline cannot be disclosed. The results checkpoint pins out-of-range, expired and other-scope allowances (ledger entries 3 and 6) and they still settle a file today.
+
+**D8 The stop after two rounds sits at the wrong boundary (priority: middle, silent retry loop).** `roundsSince` and `STOP_AT` are applied only inside `route` for `planning` `corrected`, `plan written` (ownerless) and `delivery corrected` (action.mjs: the `if (stage === 'open' && action === 'planning' && …)` block). A delivery review that keeps taking `findings` → execute, or repeated `execute delivered/findings`, never reaches that block, so the third send-back is never stopped for the owner. `start` only prints a hint (line 727). Additionally `roundsSince` restarts the count on any `approval`/`owner-answer`/`completion` entry with a non-empty authority and, for `owner-answer`, any body line matching `^- entry \d`, so an owner answer recorded for another reason can reset it; deduplication of one execute attempt depends on the evidence entries being adjacent (`last`), so any intervening entry splits one attempt into two rounds.
+
+**D9 Cited research is still cut to the first bullet (priority: middle, reviewer sees less than approved).** `parsePlan` uses `firstBullet(M('Research relied on').split('\n'))` (govkit/bin/lib/plan.mjs), so `plan.research.cited` holds only citations from the first bullet; `reviewInputs` in govkit/bin/lib/hand.mjs then gives only those entries (`for (const n of plan.research.cited)`), for both the first and the bounded repeat review. This packet's own plan cites six reports (#153, #154, #155, #167, #208, #209) on six bullets and the reviewer would receive #153 alone. The plan-review recorded this (`plan-review` finding 1); task 8.1 names the fix and no code carries it yet.
+
+**D10 Making evidence and reading a packet are the same call (priority: middle, blocking and double work).** `reviewInputs` (hand.mjs) and `mechOf` (govkit/bin/lib/record-cmd.mjs) both call `checkFor(...)` when the start holds no check for this commit, so creating a reviewer packet or submitting a review can start the whole project check and block on it. Nothing shows a waiting/running/finished state, and a second session's packet waits inside `withCheckLock` with only a one-line "waiting" message. The plan's "review reading can continue while checks run" and "one check at a time" scenarios depend on separating these, which task 7 does not spell out at this boundary.
+
+**D11 The only merge builder writes to the project (priority: middle, preflight impossible as planned).** `buildMerge` runs `git worktree add`, a real `merge`, `git add -A` and `git commit` inside the project's object store and `.git/worktrees`, then removes the worktree; `advance` fast-forwards the primary checkout. Any readiness check built on it writes refs/objects/worktrees, which the approved preflight forbids. Task 11.1 says "without writing project objects, refs, index or worktree"; that requires a different mechanism (isolated git dir or plain index/merge-tree), not a flag on this function.
+
+**D12 Two smaller ones (priority: low).** (a) `withCheckLock` rereads the lock to confirm ownership and then `rmSync`s it, so a lock created between the read and the remove can be deleted (a real but unlikely race). Only the project check is locked; proofs of two concurrent checks run in parallel under `exclusive: host`. (b) The delivery check has side effects: `offerRanLong`/`offerSlow` commit follow-ups to the records branch while the check runs, so "the check" is not read-only.
+
+**What the current and planned tests miss (would cause another correction).**
+- Shape, not behaviour: `delivery-gates.test.mjs` asserts `typeof finding.attemptsOf === 'function'`, `typeof complete.preflight === 'function'`, `typeof finding.groupRelated === 'function'`, and `delivery-results.test.mjs` asserts a `dc.diagnostics` shape. A stub satisfies those without the behaviour the plan promises; the second checkpoint recorded the same weakness (entries 6 and 8).
+- Settings and identity across the ledger: no planned test covers a delivery-review `pass` reused at acceptance whose settings/definition differ (D1, D3), nor a requirement edit applied after the coverage key (D2), nor `projectPass` carried to the next completion.
+- Worktree versus commit: no planned test edits a file in the worktree and asserts a recorded pass is not reused, or that "already delivered" is false (D3).
+- Verdict with a missing or moved check: the `verdict` group pins only a running generation; a check absent or at another commit passing the route is untested (D4).
+- Timing at the acceptance end: `deliver-times`/`complete-times` keep reported times but no test injects a date to expire an allowance or a different scope (D7; checkpoint entry 6 says expiry is untested).
+- Stop boundary: `attemptsOf` is pinned, but no test drives delivery-review `findings` → execute repeatedly and expects the owner stop (D8).
+- Check side effects: nothing asserts the delivery check makes no records commit or that a second worktree's check waits for the host lock (D12).
+- Packet cost: no test asserts that creating a packet or submitting a record does not run the project check (D10).
+
+**Must-keep compatibility (the coordinated fix must not break these).** The text formats the code reads back: `- Checked on: code <id> · default branch <commit> · project check <state>` and `flags:` (deliver.mjs `CHECKED`, `flagsOf`); the `- Proof lines: task n <hash>` and per-task proof chunk shape (`proofsByTask`); the start record fields `deliverCheck` and `projectPass`; the `plans/<name>/test-times.json` shape and `GOVKIT_TEST_TIMES` reporter contract; the lock file name and location (`govkit-check.lock`; `exclusive: host` → `~/.cache/govkit`); the change branch `<change prefix><plan>` and records branch; the ledger entry/heading contract used by `govkit record submit`; legacy evidence without identity must stay readable but must not become merge evidence (already the stated rule). Proof commands assume cwd is the change worktree with its untracked files, so a "fixed copy" must be a copy of the worktree tree, not of the commit.
+
+**Proposed minimal coordinated repair (one pass, in this order).**
+1. One shared evidence record (module used by the check, the review packet and the merge): `{candidateTree, worktreeTree, trustedSettingsDigest, checkDefinition, checkerVersion, base, context, verdict, diagnosticsRef}`; recompute at use; refuse `unknown`/`dirty` rather than infer. This is the single change that closes D1, D2, D3 and the "which inputs does it cover" question.
+2. Compute the merge coverage key after `change`, and record `projectPass` with that key (D2); read settings from the trusted default in `deliverCheck` and in `buildMerge` (D1).
+3. Route delivery verdicts through the shared record: require a current structural check (fresh or covered) at HEAD, and refuse while a generation is active (D4); move the two-round stop to every send-back decision (D8).
+4. Make proofs typed: a clear command form, observations typed, quoted text never executed, complete diagnostics parsed with per-case ids and a private artifact (D5, D6).
+5. Tie a timing allowance to named words, file, range, scope and expiry, and expose comparability (D7).
+6. Read all research bullets, in order, deduplicated (D9).
+7. Split evidence-making from packet reading, give the check a visible state, and build preflight on an isolated mechanism that writes nothing in the project (D10, D11), then the lock ownership fix (D12a).
+
+The checkpoint test files should carry the behavioural assertions for groups 1–7; the current shape assertions (`typeof … === 'function'`) should be replaced by the same behaviour, not added to.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs` · the whole mechanical check: settings read at HEAD, proof commands from backticks, `kept()` cap, `CHECKED`/`flags:` text, reuse by `codeId`, `passOfEntries`, `needsFresh`, check side-effect follow-ups · exists, and is where D1, D3, D5, D6, D10 seed.
+- `govkit/bin/lib/git-store.mjs` · `codeId(repo,name,ref)` over a committed tree, plan folder removed · exists; the identity is commit-only (D3).
+- `govkit/bin/lib/config.mjs` · `readConfig(repo, ref)`, `times` from `check.level`/`file_limit`/`start_limit` · exists; correct shape, used with the wrong ref in the check (D1).
+- `govkit/bin/lib/check-lock.mjs` · `withCheckLock` (project/host scope), stale-lock removal, `runProjectCheck` · exists; time outside the clock (good), read-then-remove race and proofs outside the lock (D12a).
+- `govkit/bin/lib/launch.mjs` · session/host adapter, wake-up and timing · exists; not read in depth here (see Not checked).
+- `govkit/bin/lib/action.mjs` · routes, correction target, `STOP_AT` gate, verdict gate (line ~1338), start-record check, `deliveredTasks` use · exists; D4, D8, D3 seed here.
+- `govkit/bin/lib/finding.mjs` · `roundsSince`, `unexplained`, `findingsOf`, `settle` · exists; count/dedup semantics as D8.
+- `govkit/bin/lib/hand.mjs` · packet inputs, research citations, `reviewInputs` runs `checkFor`, reviewer independence · exists; D9, D10.
+- `govkit/bin/lib/record-cmd.mjs` · `mechOf` runs the check at submit; only structure is gated · exists; D10.
+- `govkit/bin/lib/complete.mjs` · `acceptedRun`, `passOfEntries` use, `projectPass` record, limits and publication rechecks · exists; D2's recording side.
+- `govkit/bin/lib/integrate.mjs` · `buildMerge` (writes worktrees/objects), `advance`, `publish` · exists; D2, D11.
+- `govkit/bin/lib/test-times.mjs` · level/figure, `filesOver`, `checkLines`, `unsettled`, `costAgainst`, `pickBaseline` · exists; D7.
+- `govkit/bin/lib/plan.mjs` · `firstBullet` on the Research section (~line 677), plan checks · exists; D9.
+- `govkit/bin/lib/verification-inputs.mjs`, `verification-run.mjs`, `proof-results.mjs` · the planned shared identity, run lifecycle and typed results · missing (referenced by the checkpoint tests and by plan tasks 4–7).
+- `govkit/bin/govkit.mjs` · verb/flag surface; no check-status or recovery verb · exists but not used for a run state (D4/D10).
+- `tests/govkit/delivery-results.test.mjs` · 17 tests; pins `dc.diagnostics`, `dc.proofResults`, `comparable`, `warnings`, allowance range · exists (committed at HEAD); detects D5/D6/D7, misses D1/D2 settings provenance.
+- `tests/govkit/delivery-run.test.mjs` · 12 tests; pins `verification-inputs`/`verification-run` surfaces, dirty input, trusted default settings, dropped-notice recovery · exists; some assertions are module-existence, not behaviour.
+- `tests/govkit/delivery-gates.test.mjs` · 15 tests; pins packets, correction route, `complete.preflight` (absent), `finding.attemptsOf`/`groupRelated` (absent), verdict while running · exists; D4's missing-check case and D2's ordering untested.
+- `tests/govkit/deliver.test.mjs`, `deliver-times.test.mjs`, `complete-times.test.mjs`, `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`, `action-corrections.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs` · the existing behaviour and safeguard tests · exist; unchanged so far and the compatibility list above is drawn from them.
+- `govkit.yaml` · `check.command` (`node --test … tests/govkit/*.test.mjs`), `timeout: 360`, `exclusive: host`, `file_limit: 150`, `level: growing` · exists; the trusted values D1 must come from.
+- `plans/delivery-convergence/plan.md` and `ledger.md` · approved Meaning, tasks, six research citations, entries 3–8 with the checkpoint observations · exists; the plan's own scenarios (ten failures, third round, owner answer survives) define the coverage ledger below.
+- `govkit/docs/action-command.md`, `govkit/rules/findings.md`, `govkit/text-limits.txt` · planned wording changes · exist, untouched.
+
+## External sources
+none needed: the repository and the approved plan answer the question; no practice comparison bears on a defect inventory of this code.
+
+## What this changes
+- Rules in: the remediation must carry one shared evidence record computed at use, a trusted-default settings read, a post-requirement-edit merge key, a structural verdict gate, typed proofs with a complete diagnostics artifact, a structured timing allowance, all research bullets, and a separated packet read. Each is a specific edit to a named file, so task 4–11 already list the places; no new part, file or dependency is needed and no Meaning change is implied.
+- Rules out: reusing a recorded pass by commit id alone (including `passOfEntries` as it stands); a preflight built on `buildMerge`; keeping the shape-only assertions as proof; treating the three checkpoint files as evidence of behaviour; and adding a second counter or a new route for the stop.
+- Order: the shared evidence record and the trusted-settings/merge-key fixes must land before the review-packet and verdict work, otherwise the later tasks will encode the wrong identity; the checkpoint assertions for the shape-only groups need correcting as part of the first implementation task, not left to task 10.
+- Does not take up: any adjacent scope (retry automation, test budgets, session re-architecture); D10's visible run state, D11's preflight and D12's lock fix are already inside the approved tasks, and the remaining items are repair detail, not new scope.
+
+## Not checked
+- No test or command was run (the packet forbids a rerun); every "observed failure" above comes from the code read here or from the already-committed checkpoint entries 3–8, which I read rather than re-executed.
+- `govkit/bin/lib/launch.mjs` (545 lines) was not read line by line; D10's packet/check coupling is established from hand.mjs and record-cmd.mjs, and the wake-up/notice path is left to task 7's proof.
+- `action.mjs` (2061) and `hand.mjs` (1147) were read in the cited parts only; `complete.mjs` after the acceptance path, `records.mjs`, `inputs.mjs`, `plan.mjs` beyond the research parse, `git-store.mjs` beyond `codeId`, and `govkit/bin/govkit.mjs` verb plumbing were not read in full.
+- No Windows host, no live agent replay, no measurement of a real check run; contention and lock behaviour are reasoned, not observed.
+- The interaction with open follow-ups outside this change folder was not read; only the ledger's own recorded list was used as context and nothing outside `plans/delivery-convergence/` was opened.
+- Whether `advance`'s fast-forward of the primary checkout is acceptable under "final atomic default update" was not judged; it is noted under D11 only as a write path.
+
+## Supersedes
+none
+
+---
+
+entry: 213
+kind: report
+record: research
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 625a4db5a
+summary: The three checkpoints are mostly sound but need one repair pass: two invented ledger shapes, one invented CLI flag, one unreachable timing fixture, and the missing replay, snapshot, identity and gate cases.
+concerns: delivery-convergence
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed (read, not run): the approved plan's 42 promised scenarios, ledger entries 1-8 including the three open test findings, and all 17 + 12 + 14 tests in the three pre-code files, traced to the code they call. No test was rerun; the ledger's recorded old-code observations are used as evidence. Inferred: what each assertion would decide on old and on the proposed contract, and which fixture or seam would make it discriminating.
+
+Overall. The files are a real checkpoint, not a sketch: 15 tests fail old code for the named new contracts (typed results and inventory, project check from the trusted default, callable verification inputs/run, attempt counting, preflight, verdict gate), and 6 pin safeguards that already hold (evidence-only correction, unfinished-task execute, attempt dedupe/answer reset, project-only reuse, lock wait outside the run, old-file reporting). But four tests cannot pass honestly as written (the repeat packet restates earlier evidence, the invented ledger sections/fields, the `--result` flag, the second-measurement timing fixture), and the checkpoints under-cover the replay, snapshot, identity and reviewer gates. Confidence: high on the four invalid groups (each is a direct code or plan contradiction); high on the coverage gap table (each gap has no asserting test in the three files); medium on discriminating power where a test's only evidence is a missing module or a guessed output string. One proposed defect was checked and withdrawn: the "exit zero with the wrong output" test is sound, because `commandsOf` runs only backticked text containing a space, so `right` is never executed and old code cannot pass it by accident.
+
+Coverage ledger, promised scenarios (S1-S42; mark: proves / partial / missing / not checked here):
+
+| Scenario | Mark | Where, or the gap |
+|---|---|---|
+| the mechanical check (S1) | partial | R1-R3 inventory proofs and files; changed/unplanned file accounting is only in existing deliver tests, not these files |
+| a proof that fails (S2) | partial | R8 attributes a failure to task 2, but no test asserts the check's state or a delivery pass is refused |
+| a proof or a check that runs long (S3) | partial | U9 covers a proof hang; no project-check hang/ceiling case and no assertion that a hung check cannot pass |
+| one check at a time (S4) | partial | U10 holds the lock and keeps the wait out of the run clock, but the poll interval seam it passes is ignored and no waiting line is asserted |
+| a worker's account of a proof (S5) | partial | R5 types an observation and gives it no exit; no test shows an observation cannot settle a delivery |
+| a correction is checked again (S6) | partial | U1/U5 recompute inputs and reuse a proof; U5 has one task only, so "only that proof" is not shown |
+| the project's check runs once (S7) | not checked here | acceptance reuse is task 9.3, its existing deliver-times/complete-times tests were not read |
+| who reviews the delivery (S8) | missing | no test refuses a pass without the required independent reviewer |
+| a reviewed delivery is corrected (S9) | partial | G4/G6 - route and reopen, but G6 uses invented sections |
+| what the review judges (S10) | missing | no packet assertion covers each task, unexpected edits, planned tests/documents and promised outcomes |
+| the owner overrides who reviews (S11) | missing | no test in these files |
+| all failures remain visible (S12) | partial | R1-R3 keep ten ordered failures and label truncation/unknown; no retrieval or privacy bound for the artifact |
+| a proof states an expected result (S13) | proves | R5, R6, R7 |
+| review overlaps a check (S14) | partial | G13 refuses a verdict while a generation runs; reading during the check and a stale verdict are not shown |
+| trustworthy cumulative checks (S15) | partial | U3 trusted default, U8 terminal result, G6 reopen; G6's shape is invalid |
+| a review is handed over (S16) | partial | G2/G3 locators, but no assertion that the author's conclusions are absent |
+| a bounded review receives its authority (S17) | partial | G2-G3 approval, prior entry, all citations; G3 then contradicts the bound |
+| a finding is written (S18) | missing | no negative control: a finding without touches/why is never shown refused |
+| a correction within the meaning (S19) | partial | G4 evidence-only (already holds); wording-only correction not covered |
+| a correction that changed the meaning (S20) | missing in these files | action-corrections covers it; not read |
+| a delivery-only finding (S21) | proves | G4 (delivery finding to delivery-review) and G5 (incomplete task to execute) |
+| a finding that changes the meaning (S22) | missing | no test says a meaning decision cannot be made on the owner's behalf |
+| related symptoms appear (S23) | scaffolding | G14 calls a pure grouping helper; no diagnosis on a real ledger |
+| no implementation remains (S24) | proves (already holds) | G4 saved and shown action agree |
+| a third round (S25) | partial | G9 counts and shows recurrence; no refusal of a stalled third send-back |
+| every unsupervised retry counts (S26) | missing | only execute attempts are counted; plan and delivery rounds are not |
+| the owner answers (S27) | proves | G8 |
+| owner words for another reason (S28) | proves | G8 |
+| no separate counter (S29) | partial | G8 reads the shared count; nothing proves no second counter exists |
+| consecutive execution retries (S30) | proves | G7 (two routes, three reports, no review between) |
+| progress survives an answer (S31) | missing | no replay of recurrence across an answer |
+| each file is timed (S32) | proves | R9, R17 |
+| the change's cost is shown (S33) | not checked here | task 9.3's complete-times/deliver-times, not read |
+| a new test file over its limit (S34) | proves | R9 |
+| an old file over its limit (S35) | proves | R9 |
+| no times reported (S36) | missing | no case with timings unavailable |
+| an allowance is still valid (S37) | partial | R10-R13 cover range, expiry, scope, regression, functional failure; owner provenance, a covered hang and a material regression ceiling are not covered |
+| measurements are not comparable (S38) | partial | R15 discloses no baseline; R16 is unreachable, and contention is untested |
+| the proposed result cannot be accepted (S39) | partial | G12 lists two blockers; not through the delivery pass gate, and G10 snapshots only the worktree |
+| the default branch moves (S40) | partial | G11 flips the verdict; earlier evidence is asserted present, not shown readable |
+| a check is running (S41) | partial | U12 foreground fallback; running/waiting/finished status through next/status untested |
+| notification is interrupted (S42) | partial | U11 dropped notice (invalid flag), U8 module recovery; no case that a lost or stale result cannot pass |
+
+Test ledger (mark: proves / partial / scaffolding / invalid):
+
+| Test | Mark | Note |
+|---|---|---|
+| R1 ten TAP failures inventoried | proves | order, ids, files, earliest; the "bounded display" assertion uses the project line, and no artifact retrieval |
+| R2 ten spec failures inventoried | proves | same |
+| R3 output cut before the summary is incomplete | proves | only a failed state; no pass-shaped truncation case |
+| R4 pure inventory labels unsupported output unknown | partial | pure function only; not wired to the check, and the pure module is asserted present |
+| R5 command exit/output vs observation | proves | |
+| R6 exit zero with wrong output | proves | verified `commandsOf` runs `printf wrong` only, so old code cannot pass by accident |
+| R7 quoted non-command is not executed | proves | runs `touch ...` on old code, so it discriminates |
+| R8 failure attributed to task 2 only | partial | flags only; check state/pass refusal unasserted |
+| R9 old vs changed vs new over-limit | proves | |
+| R10 scoped allowance in range | partial | naming the file settles it; no owner-provenance negative |
+| R11 out of range / expired / other change | proves | scope, range, expiry relative to today |
+| R12 regression still stops a covered file | partial | 130 s only; no ceiling/hang |
+| R13 renewed scoped range | proves | |
+| R14 functional failure not excused | proves | |
+| R15 like-for-like and no baseline | proves | pure |
+| R16 long runs grouped into one warning | invalid | passes `fresh:true` to `deliverCheck`, which has no such option; the second check reuses the prior run and the 23 s clock is never read |
+| R17 whole time and each over-limit file | partial | `declareTimes` takes no options, so the intended `total:30` is dropped and `times.total` always comes from the real subprocess |
+| U1 equivalent inputs and a changed proof | proves | module surface; depends on the absent `verification-inputs.mjs` |
+| U2 moved base/settings invalidate only what they affect | proves | |
+| U3 project check from the trusted default | proves | end-to-end `deliverCheck` |
+| U4 legacy and forged summaries are history | partial | negative only; a `passOfEntries` that always returns null passes |
+| U5 changed Proof reruns that proof and reuses the check | partial | one task only; the `say` filter is vacuous if no line starts with `running` |
+| U6 one active generation | partial | no wait measurement on the second caller; terminal/live handled elsewhere |
+| U7 the run reads a pinned snapshot | partial | compares tree ids and reports dirty input; execution bytes never read |
+| U8 terminal survives a restart, stale refused | partial | a duplicate finish, not a late old-generation winner; no live reattach, no crash after claim |
+| U9 hang stopped and child cleaned up | proves | for proofs; project-check hang uncovered |
+| U10 lock wait outside the measured time | partial | `lockPollMs: 0` is not a `deliverCheck` option, so it sleeps the real 2 s poll; clock separation is real |
+| U11 dropped notice recovered by next, taken once | invalid | `deliver-check --result` is not a CLI option; no delivery review started, so the responsible target is synthetic |
+| U12 foreground fallback said | partial | exact prose pinned; shows the line and a passing project check |
+| G1 all citations read from Research relied on | proves | continuation line and later bullet included |
+| G2 first packet: approval and all cited reports | proves | |
+| G3 repeat packet: prior review and its evidence | invalid | requires the earlier `EVIDENCE-MARK` content, which the bounded re-review deliberately omits (hand-rereview:204) and task 8.6 retains |
+| G4 evidence-only settlement returns to review | proves | already holds on old code |
+| G5 later incomplete task is not skipped | proves | already holds; saved and shown agree |
+| G6 only affected conclusions reopen | invalid | pins `## Carried forward` and `## Reopened`, headings no record template has; plan review said not to pin prose headings |
+| G7 consecutive execute routes count attempts | proves | duplicate report + settle, final count 2 |
+| G8 answer resets, non-answer does not | proves | `## Rounds answered` is a real template section |
+| G9 third round stops and history recurs | partial | constant, count and `attemptsOf`; no stop/refusal through the route |
+| G10 ready check reports no blocker and writes nothing | partial | see the non-writing snapshot group |
+| G11 moved default branch changes verdict | partial | `ok` false and `evidence` present only |
+| G12 duplicate requirement and merge conflict both listed | partial | two codes; not aggregated through the pass gate |
+| G13 verdict refused while a generation runs | partial | early verdict only; no reviewer-independence or missing-evidence refusal |
+| G14 related symptoms grouped, outcomes kept | scaffolding | pure helper; no recorded-case replay |
+
+Grouped defect inventory (all repairs can be made in one pass; nothing was changed):
+
+1. The repeat packet conflicts with bounded re-review (D1).
+- Evidence: `tests/govkit/delivery-gates.test.mjs:86` requires `EVIDENCE-MARK` in the second delivery packet; `tests/govkit/hand-rereview.test.mjs:204` asserts the re-review omits it; task 8.6 says retain bounded packet coverage.
+- Risk: the implementation must either leak the whole earlier packet (losing the bound and the reason re-review is cheap) or fail the checkpoint; a planner could "fix" it by weakening the existing safeguard.
+- Smallest edit: replace the content assertion with the locator already asserted (`entry N at <commit>`) plus the prior review locator, and keep `EVIDENCE-MARK` only for evidence added after the earlier review (as flow's `EVIDENCE-TWO` does).
+- Proof: the test passes when the second packet names the earlier entry and commit and the earlier evidence content is absent, while a third evidence mark added after the review is present.
+
+2. Two invented record shapes (D2).
+- Evidence: `delivery-gates.test.mjs:114-115` requires `## Carried forward` and `## Reopened ... · why:`; `delivery-results.test.mjs` allowance lines require `· allowed:`, `· scope:`, `· until:`, `· owner:`. `govkit/records/plan-ledger.md` has neither the sections nor the fields; task 3.1 says "not exact prose headings", and 9.1 only requires an attributable owner answer with file, range, scope and expiry.
+- Risk: template drift and `record submit` refusals (an already open follow-up class); the checkpoint would force unapproved record-format changes and could break every project that submits ledgers.
+- Smallest edit: assert semantics through the review and timing routes (the unchanged conclusions still stand, the reopened one names its cause in the finding/why; a timing settlement is accepted only with owner words, file, range and scope), reading whatever existing section carries them; if a field is genuinely needed, park it in the plan until the owner approves the format.
+- Proof: a draft whose reopened item carries cause and provenance passes, one without a cause or owner words fails, with no new headings required.
+
+3. The result-retrieval flag is not an approved surface (D3).
+- Evidence: `delivery-run.test.mjs:186` calls `deliver-check p1 --result`; `govkit/bin/govkit.mjs:52-53,101` allows only `--tasks`, `--timeout`, `--no-project-check`, `--fresh` for `deliver-check`; task 7.2 says expose status/retrieval through existing check/next/status surfaces.
+- Risk: the test fails on option parsing for a reason unrelated to recovery, or implementation grows an unplanned CLI surface; the plan's "existing surfaces" claim becomes false.
+- Smallest edit: retrieve through the approved surfaces (`next <name> --timed` first, then the existing status/check output), or get the flag named in a governed plan correction; also start the delivery review so the responsible session is real.
+- Proof: after a dropped notice, `next --timed` prints the terminal result and a second `next` does not re-deliver it, with no new option.
+
+4. The warning fixture asks for a second measurement a reused check cannot make (D4).
+- Evidence: `delivery-results.test.mjs` warning test passes `{prior:[first], fresh:true, clock: fakeClock(0,0,0,23)}`; `deliver.mjs:175` has no `fresh`, `:219` reuses the prior passing project run, `:230` sets `times.total` from the subprocess clock. The 23 s fake clock and any second measurement are unreachable; `declareTimes` cannot set a total either.
+- Risk: the checkpoint can only pass by duplicating the prior measurement or by breaking reuse, so the "grouped warnings with both measurements" contract is proven against the wrong design.
+- Smallest edit: invoke the planned fresh path (`checkFor`/the CLI `--fresh`) or seed two prior measured checks in the ledgered history, and set the total through the clock seam so both measurements are genuinely distinct; keep the existing check real.
+- Proof: two checks with fake totals 22 s and 23 s produce one warning with measurements [22,23], while an unchanged reused check produces no new measurement.
+
+5. The pinned snapshot and generation lifecycle are asserted by metadata, not execution (D5).
+- Evidence: `delivery-run.test.mjs:118-127` compares tree ids and dirty input; `:129-137` refuses a duplicate finish. No test reads pinned bytes while the worktree changes, no test refuses an older generation's late finish after a new claim, no live reattach, and no crash after claim before launch (the plan review named that window).
+- Risk: a check that silently reads the changing worktree, a late writer that overwrites a new result, or a crash that loses the claim could all pass the checkpoint; each is a false-pass path the change exists to close.
+- Smallest edit: make the project's check print a file's content and change that file mid-run (fake or minimal real child), assert the output is the claimed snapshot; add a second generation then finish the first id (refused) and finish the current id (accepted); add `recover` while running (reattach) and after a claim with no finish.
+- Proof: the snapshot value appears while the worktree value differs; the old id is refused and not stored; recovery after a simulated crash returns the claimed state or a clearly blocked state.
+
+6. Evidence identity has no positive control (D6).
+- Evidence: `delivery-run.test.mjs:90-98` only asserts `passOfEntries` returns null; `:100-112` has one task, and the `said.every(...)` condition is vacuous when no line begins with `running`.
+- Risk: a stub that never recognises a genuine pass would pass the test and block every merge; or a changed-proof test cannot show other proofs were not rerun.
+- Smallest edit: after a real check, read the recorded mechanical-check entry and assert a genuine current pass is returned and reused; add a second task and a marker (counter file or distinct output) proving its proof was not rerun when only task 1's Proof changed.
+- Proof: genuine pass recognised; second proof's marker absent on the reuse path and present after `--fresh`.
+
+7. Timing authority and false-pass negatives are thin (D7).
+- Evidence: allowance tests (`delivery-results.test.mjs` timing group) never refuse a settlement with no owner words or no range; expiry uses the real date (`until: '2020-01-01'`), not an injected one; no project-check hang/ceiling case; a truncated run that exits 0 is not tested; diagnostics have no retrieval/privacy assertion; no "timings unavailable" case.
+- Risk: a free-text `[accepted]` line could excuse any overrun again (the exact defect task 9.1 removes); a pass-shaped truncated output or a hung check could merge; raw diagnostics could leak.
+- Smallest edit: add one negative per missing item: accepted line without owner/range; input truncated after a summary with exit 0; project check stopped at its ceiling; artifact retrieval through the stated surface with the display bounded and private details labelled; no times file.
+- Proof: each negative is refused or labelled in the same check, and the positive cases still settle.
+
+8. The non-writing preflight snapshots the wrong checkout (D8).
+- Evidence: `delivery-gates.test.mjs` `snap(wt)` covers refs (common dir), the worktree index/status/tracked files and object names; `reviewed(repo)` returns the change worktree (`tests/govkit/complete-shared.mjs:28`, `tests/govkit/flow.mjs:107-114`) and `ctx.repo` is that worktree, while the default-branch checkout in `repo` is never snapshotted; `assert.ok(b.evidence)` only tests presence.
+- Risk: a preflight that writes the main checkout's index/HEAD/temp merge or a project file passes as "writes nothing", which is the readiness side effect the plan forbids.
+- Smallest edit: snapshot the default-branch checkout and the common dir too (HEAD, logs, index, untracked/ignored files, and the start/draft/ledger and test-times paths), compare object listings before/after, and assert the earlier evidence content is unchanged and readable.
+- Proof: snapshots of both checkouts are equal across a passing preflight, and a deliberately writing preflight is caught in the main checkout.
+
+9. The recorded case replay is a pure grouping unit (D9; confirms open finding entry 8).
+- Evidence: `delivery-gates.test.mjs:243-249` only calls `finding.groupRelated` on a synthetic ledger; task 3.1 requires one mechanical replay of related failures, incomplete evidence, distinct retries, a timing-only return and duplicate requirement application before a pass; task 13 relies on this group.
+- Risk: the checkpoint cannot show that grouped diagnosis prevents a false pass or an empty execution; the strongest promised behaviour remains unproven.
+- Smallest edit: drive the replay through the real routes as one case (delivery findings -> grouped diagnosis -> separate settlements -> one timing-only return -> one execute retry -> preflight blockers -> verdict refused then allowed), keeping each finding individually attributable; keep the pure grouping test as a unit beside it.
+- Proof: the replay's verdict is refused while the duplicate requirement or grouped open finding stands, each finding keeps its own settlement, and a timing-only settlement lands in delivery-review with no execute.
+
+10. Reviewer, meaning and retry gates are absent (D10).
+- Evidence: no test in the three files refuses a pass without the required independent reviewer, accepts a different reviewer only on recorded owner words, refuses a finding with no touches/why, refuses a meaning decision on the owner's behalf, counts plan/delivery rounds (only execute rounds in G7/G9), or refuses a pass when the result is lost/stale.
+- Risk: approval or a result could be applied to the wrong delivery, a meaning could be changed without the owner, and two of the three retry counters could stay broken.
+- Smallest edit: one test per gate at its real boundary using the existing fixtures; the reviewer cases via the hand route, the finding case via `finding settle`, the counts via a synthetic ledger with plan-review and delivery-review rounds, the lost result via the verdict route.
+- Proof: each refusal names its code and each allowed case records the owner's words.
+
+11. Fixture seams that silently do nothing and unrecorded cost (D11).
+- Evidence: `delivery-run.test.mjs` passes `lockPollMs: 0` (not a `deliverCheck` option; `check-lock.mjs:17` defaults to 2000 ms, so the test pays a real 2 s poll) and `R.begin(..., {inputs: {}})` in the verdict test (an empty identity claim, not a real pinned candidate); no test file records its own time.
+- Risk: a slow, non-deterministic lock case; a verdict gate proven with invalid inputs; test cost that the plan says must stay under 20 s per file is assumed, not measured.
+- Smallest edit: pass the poll interval through a real seam or use a dead-pid lock for immediate stale removal; build real inputs for the verdict test; record each file's time with the reporter in the delivery check and name any file over 20 s.
+- Proof: the lock test finishes in well under a second with a fake clock, the verdict test uses a real project identity, and the recorded times show each file's cost.
+
+12. The testing guide's figures disagree with the authoritative settings (D12).
+- Evidence: `tests/TESTING.md` says 60 s per file and 180 s expected whole run with a 720 s ceiling; `govkit.yaml` says `file_limit: 150`, `timeout: 360`, host-exclusive. The plan (Tests, last bullet) already directs using `govkit.yaml`.
+- Risk: a worker or reviewer judges these files against stale figures; the "no new file over 20 s" promise is untested against the real limit.
+- Smallest edit: in the repair pass, quote the settings rather than the guide's older figures wherever the checkpoint names a limit, and file the guide correction as a follow-up (work outside this change's parts unless task 12 is widened by the owner).
+- Proof: no test or note in the repaired checkpoint repeats 60/180/720, and the delivery check reports against 150/360.
+
+Reconciliation with open findings. The result-and-timing checkpoint (entry 6) stays open but narrows: contention, a covered hang/ceiling, owner provenance, artifact retrieval and pass-shaped truncation remain (groups D7, D4); expiry is now tested, though against the real date rather than an injected one. The verification-run checkpoint (entry 7) stays open: child cleanup is now a real process boundary and the trusted settings case is real, but snapshot execution, live reattach, the crash-after-claim window, a late old-generation finish and changed execution context remain (group D5, D6, D11). The delivery-gates checkpoint (entry 8) stays open and confirms: the replay is still a grouping fragment, and the repeat packet now conflicts with bounded re-review (groups D1, D9). No open finding is shown fixed by this audit; revisions 3-5 of the earlier rounds are superseded by the current files and are not relied on.
+
+## Repository surfaces
+
+- `plans/delivery-convergence/plan.md` - the approved Meaning, 42 promised scenarios, Tests section and tasks 1-13. The checkpoint's source of truth. `exists`.
+- `plans/delivery-convergence/ledger.md` - entries 1-8; approved Meaning, plan review with corrected findings, three rounds of test evidence with proof counts, three open incomplete-checkpoint findings. `exists`.
+- `tests/govkit/delivery-results.test.mjs` - 17 tests in groups `result` and `timing`; the typed-proof, inventory and allowance checkpoint. `exists`.
+- `tests/govkit/delivery-run.test.mjs` - 12 tests in `identity`, `lifecycle`, `notification`; calls the two planned modules dynamically. `exists`.
+- `tests/govkit/delivery-gates.test.mjs` - 14 tests in `packet`, `correction`, `preflight`, `verdict`, `case-replay`. `exists`.
+- `govkit/bin/lib/deliver.mjs` - `deliverCheck` (line 175) with `prior` reuse and no diagnostics/proofResults/warnings; `commandsOf` at 66; project run in the checkout at 217-230. `exists`.
+- `govkit/bin/lib/test-times.mjs` - `unsettled` accepts any `[accepted]` line naming the file; `costAgainst` has no `comparable`/`why`. `exists`.
+- `govkit/bin/lib/check-lock.mjs` - `withCheckLock` with a 2000 ms default poll and no option injection. `exists`.
+- `govkit/bin/lib/plan.mjs` - `parsePlan` reads only the first Research bullet (line 677). `exists`.
+- `govkit/bin/lib/finding.mjs` - `roundsSince`, `findingsOf`; no `attemptsOf` or `groupRelated`. `exists`.
+- `govkit/bin/lib/complete.mjs` - completion reporting; no shared `preflight`. `exists but not used` for this checkpoint.
+- `govkit/bin/lib/verification-inputs.mjs` - planned identity module. `missing`.
+- `govkit/bin/lib/verification-run.mjs` - planned run/notification module. `missing`.
+- `govkit/bin/lib/proof-results.mjs` - planned typed-result module. `missing`.
+- `govkit/bin/govkit.mjs` - command table; `deliver-check` options lack `--result`; `next --timed` exists. `exists`.
+- `govkit/bin/lib/launch.mjs` - `GOVKIT_LAUNCHER` values (`none`, `cli`, default paseo) and `GOVKIT_PASEO_CLI`. `exists`.
+- `tests/govkit/fixtures.mjs` - `inRepo`, `built`, `seed`, `PLAN`, `fill`, `ctx`; `built` caches by builder name and args. `exists`.
+- `tests/govkit/flow.mjs` - `openAndPlan`, `execute` (writes `EVIDENCE-MARK`), `passPlanReview`, `buildToCompletion` returning the change worktree. `exists`.
+- `tests/govkit/hand-shared.mjs` - fake Paseo host, `delivered`, `packetOf`, `cleanup`, `refused`. `exists`.
+- `tests/govkit/complete-shared.mjs` - `reviewed` (returns the worktree), `commitOnMain`. `exists`.
+- `tests/govkit/action-shared.mjs` - `findingsOnDelivery`. `exists`.
+- `tests/govkit/hand-rereview.test.mjs` - the bounded re-review expectations that the new repeat-packet test contradicts (line 204). `exists`.
+- `tests/govkit/hand-packets.test.mjs`, `tests/govkit/action-corrections.test.mjs` - existing safeguards the plan keeps; not read in full. `exists but not used` here.
+- `tests/govkit/deliver.test.mjs`, `deliver-times.test.mjs`, `complete-times.test.mjs`, `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs` - affected later by tasks 4, 9, 11; not read. `exists but not used`.
+- `tests/TESTING.md` - size/lane/fixture rules (applied); its 60 s/180 s figures contradict `govkit.yaml`. `exists`.
+- `govkit.yaml` - `check.command`, `timeout: 360`, `file_limit: 150`, `level: growing`, `exclusive: host`; the authoritative test settings. `exists`.
+- `govkit/examples/test-times.mjs` - the shipped reporter that writes `GOVKIT_TEST_TIMES`; not read. `exists but not used`.
+
+## External sources
+
+None needed: the question is answered from the repository's plan, records, tests and code. No external practice would change the decision.
+
+## What this changes
+
+- Rules in: the repair pass is one coordinated edit with the groups above; the checkpoint's new contracts are real (typed results, trusted-default project check, attempt counts, preflight) and should not be re-litigated.
+- Rules in: the repeated hand-over must cite earlier evidence by locator, not restate it (D1), and all gate assertions must read existing sections or routed outcomes (D2).
+- Rules in: before implementation, the planner needs to either narrow the four invalid fixtures to approved surfaces or put the extra CLI flag and record fields through a governed plan correction; no implementation task can satisfy them as written.
+- Rules out: claiming the replay, the pinned snapshot, reviewer independence or "a lost result never passes" as proven by these files; they are not covered.
+- Rules out: treating the ledger's "13 tests"/"12 tests" counts as current; the files now hold 17, 12 and 14.
+- Nothing about the approved Meaning, ratings or Parts changes.
+
+## Not checked
+
+- `govkit/bin/lib/deliver.mjs` beyond the run/reuse/time block; `action.mjs`, `hand.mjs`, `complete.mjs`, `records.mjs` were read only where a test depends on them.
+- The five existing affected test files and the two helper files' full contents (only their relevant exports and the re-review assertion).
+- No test was run: the ledger's recorded old-code observations (entries 3-8) were used instead. No timing measurement, no Windows host, no install, publication or live replay.
+- Whether a chosen fake host supports the real `send`/`heartbeat` subcommands the notification test names; and whether `record submit` would actually refuse the invented headings in the current template (inferred from the existing follow-ups and the template).
+- Scenario S7/S33 coverage in the existing timing tests; those files were not read.
+
+## Supersedes
+
+None. It narrows the three open checkpoint findings (entries 6, 7 and 8) but overturns no earlier report.
