@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: profiles
 - project: none
-- status: open
-- note: open: yes [to: accept and merge, keep the eleven follow-ups open, and remove the host's four role lines after the merge]
+- status: taken
+- note: taken: mechanical-execution-loop (the owner said: Approve)
