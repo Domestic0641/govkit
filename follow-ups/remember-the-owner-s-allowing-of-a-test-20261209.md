@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: small-tests-by-default
 - project: none
-- status: open
-- note: open: A — accept, merge, allow the records/plan-ledger.md limit raise, and keep the offered follow-ups
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
