@@ -120,3 +120,38 @@ first approval
 - the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
 - the-packet-for-a-plan-review-prints-a-re-20261206 · The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: temporary-test-budgets
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26826-82b7-768a-808b-ae57e8dae29c
+authority: none needed
+base: 5b2fe84e2
+summary: Raised the temporary per-file and check timeout budgets in govkit.yaml.
+task: 1
+outcome: done
+worker: tasks-20261212024856 · openai-codex/gpt-6-luna
+
+## Done
+Changed `govkit.yaml`: `check.timeout` is 360 and `check.file_limit` is 150; all other bytes are unchanged.
+
+## Proof observed
+Ran the prescribed `git show HEAD:govkit.yaml | perl ... | cmp - govkit.yaml` byte comparison; exit zero, passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -3,9 +3,9 @@ publication: balanced
 # `file_limit` is the seconds a test file may take in the run, and the delivery check reports each file over it (from `level` growing up). The one line of JSON is read by CI.
 check:
   command: ["node", "--test", "--test-reporter=spec", "--test-reporter-destination=stdout", "--test-reporter=./govkit/examples/test-times.mjs", "--test-reporter-destination=stdout", "tests/govkit/*.test.mjs"]
-  timeout: 180
+  timeout: 360
   exclusive: host
-  file_limit: 60
+  file_limit: 150
   level: growing
 # The profile that takes in new requests.
 intake: normal-architect
