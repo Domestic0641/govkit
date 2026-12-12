@@ -122,3 +122,60 @@ first approval
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: plan-review
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 85bd256a1
+summary: Keep the chosen boundary check, but close evidence reuse and dispatch gaps, migrate fresh fixtures and prove the instructions and trial.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At 85bd256a1: planning purpose and requirements, atomic-task-slicing item, kit-text requirements, research on bounded work (131), follow-ups (198) and dispatch (201), approved Meaning, ledger and Tasks.
+Also checked ratings, placement, testing guide, live-check, task/evidence templates, execution card, plan, hand, action, record, delivery and shared test fixture sources. No tests run.
+
+## Do the tasks carry the whole meaning and nothing more?
+Pairing is a planner judgment in the template (10); boundaries and eligibility go through parsing and routing (1–2, 5–7); dispatch and intake cover the weakened-check scenario (3–4, 8–9). The named files exist and the stated edits fit Parts affected, including the test folder. The grouping change is bounded. But the tasks omit fresh fixture migration, the eligible profile/Where decision, a precise returned-proof check and correction reuse. The only here task is not an ordinary low-risk edit: the recorded exception limits it to planner orchestration of the disposable trial (12), not implementation by the planner.
+
+## Are the Tests and Documentation sections sound?
+The selected name patterns are short checks by inspection. Pure decisions, a real Git edge and fake launch are proportionate. The test-only hand and old-state observation retain the intent of test-first under the recorded commit-timing waiver. Keep both exceptions recorded as waived. The guide requires mechanical cleanup evidence and a trial log. The two user guidance entries identify the right files, readers and points. Pairing and exclusions belong in the record; sequential hand-off belongs on the card. The removals pay for the fields, but the added restatements and schema-only proofs need correction below.
+
+## Are the stated risks true, and what was left out?
+Git snapshots can compare net edits, not transient writes. A throwaway index populated by add -A alone does not preserve a masked staged edit; the separate index check and planned cases are necessary. Pinning a command cannot detect weaker assertions; independent review and the project check remain necessary for that and integration misses. The size list controls growth, not correctness. Existing launch and intake seams can hold a contract without a new review stage, but intake is not the only way a task counts as delivered: reuse after correction bypasses it. The shared new-plan builders also contradict a legacy-by-omission assumption.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The small paired unit and explicit exclusions serve cost and owner time without adding a stop. The meaning covers all four scenarios and leaves approval order, in-place work, independent review and acceptance intact. No other planning requirement needs changing. The current tasks do not yet ensure a cheap hand or fixed evidence in every case. The kit-text placement and size requirements apply even though planning owns this item.
+
+## Is the research enough to judge the approach?
+The historical comparisons and short external practice check support bounded work, not a numeric cap or performance forecast. The inventory supports leaving adjacent work separate. The dispatch trace identifies the right seams, but its time limit and unverified compatibility matter: deliveredTasks compares selected fields rather than the full task, and worktreeTree is not a separate index snapshot. The current sources answer these implementation questions; no broader survey is needed. The budget disclosure needs checking against the actual owner stop below.
+
+## Is there a better way the plan did not list?
+Instructions alone leave authority ambiguous; a terms-only digest misses out-of-list changes. Neither is sufficient. Reuse one canonical projection for pinning and freshness rather than maintaining several lists. A clean-tree-only gate would reject legitimate earlier uncommitted tasks in the shared workspace. No simpler adequate replacement for the net comparison emerged.
+
+## Is the plan's level right?
+Risk high: a silent false pass can authorize reliance on the wrong work across consuming projects, even if code is reverted. Openness middle: a few viable levels of enforcement, with a well-defined outcome. Reach high: all new task paths, validation, grouping, hand state and evidence depend on each other. Agree with approval before fresh challenge review, fresh delivery review and owner acceptance.
+
+## What could be improved
+- Reconcile the testing guide's repeated timing figures with the active settings · why: authors are instructed to budget against inconsistent limits · seen: tests/TESTING.md gives 60 and 180 seconds versus govkit.yaml file_limit 150 and timeout 360 · for: review
+
+## Findings
+- [open] Make corrected-task freshness include the fixed assignment fields and test a boundary-only correction with unchanged code. Otherwise old evidence can skip the new hand entirely. Preserve legacy reuse and existing delivery review policy. · evidence: govkit/bin/lib/deliver.mjs:109–121 compares title, realizes, steps, proof, read and where only; action.mjs:1146 can route directly to delivery review; the snapshot task (8) does not address this · touches: tasks
+- [open] Specify and test how an eligible task gets a cheap worker rather than the default executor or local execution, respecting explicit owner overrides. Cover omitted/conflicting Profile and Where here, not only batch size. · evidence: govkit/records/plan.md makes Profile optional; hand.mjs:184,409 resolves by profile; grouping and dispatch (7–8) only require single selection · touches: tasks
+- [open] Give the test-first worker and implementer the same unambiguous returned-proof format and comparison rule. With intact manifest, HEAD and files, prove that changing just the reported command or expected result, or omitting it while claiming passed, cannot file a pass. No automatic proof runner needed. · evidence: govkit/records/plan-ledger.md:192–200 asks for prose and a verdict; hand.mjs:561–570 checks task numbers; return checks (4, 9) name changed criteria but not how to distinguish a substituted report from unchanged pins · touches: tasks
+- [open] Assign migration of shared fresh-plan builders and dependent variants, with a focused successful new-plan route and a separate already-committed legacy case. Do not grandfather newly generated old-shaped plans. · evidence: tests/govkit/fixtures.mjs:315–322 and hand-shared.mjs:76–99 generate new plans without Write or Mechanical and edit Read paths; no step in lifecycle work (2, 6) can edit either builder · touches: tasks
+- [open] Remove duplicate list instructions already supplied by the draft fields and the step-containment sentence that the validator will enforce; keep author judgments and syntax in one place. Update the placement rows and size accounting without changing the approved behavior. · evidence: Kit text proof adds both Write/Read prose and field prompts plus “the file is from Write” despite planned containment checks (1, 5); kit-text placement and sentence proof requirements (R1, R3) · touches: tasks
+- [open] Replace the two identical schema-only proofs with a focused inspection of a rendered task and execution guidance against the actual parser/group recommendation, and check measured limits for the size edit. · evidence: guidance tasks (10–11) both run govkit/bin/check-cards.mjs, which loads and checks framework schema, not the task example against the parser or govkit/text-limits.txt · touches: tasks
+- [open] Name the retained trial evidence location and assign the log, including failed runs, commit, cost, command count and refusals. Require a mechanical cleanup check on success and failure for the disposable file resources without expanding cleanup authority. · evidence: tests/TESTING.md Growing slow-lane record calls for govkit/audit/ outside listed parts; live-check step 5 retains failures; trial (12) names no file and only instructs removal · touches: tasks
+- [open] Establish where the owner saw the trace budget stop before relying on it, or replace that reliance with completed evidence through the governed path. · evidence: Research relied on cites the time-limited dispatch trace (201); the approval ledger (1) Shown to the owner does not disclose that stop; the research rule requires owner visibility even for partial reliance · touches: meaning
+- [note] A single canonical assignment projection shared by pinning and freshness avoids future field drift. · evidence: hand.mjs tasksInputs and deliver.mjs deliveredTasks currently select task information separately
+- [note] Do not simplify the baseline to a clean-tree prerequisite: earlier tasks legitimately leave edits. · evidence: Tests requires the test-only hand to leave its diff for subsequent implementation without a checkpoint
