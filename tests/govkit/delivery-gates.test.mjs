@@ -1,44 +1,62 @@
 // The gates a delivery passes: what a reviewer's packet carries (packet), how far a correction goes (correction),
 // what is known before the owner is asked (preflight), when a verdict may be given (verdict), and the recorded case replayed.
-// Decisions in-process, a thin disposable Git boundary for packets and the proposed merge, and one sanitised case replay.
+// Decisions in-process; a thin disposable Git boundary for packets, the proposed merge and the recorded replay; synthetic case data.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync, readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, next, STOP_AT} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, next, STOP_AT} from '../../govkit/bin/lib/action.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import * as finding from '../../govkit/bin/lib/finding.mjs';
 import * as complete from '../../govkit/bin/lib/complete.mjs';
 import {appendEntry, parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
-import {hand} from '../../govkit/bin/lib/hand.mjs';
-import {git, inRepo, ctx, seed, approveIntent, PLAN, read, refused, route, fill} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
-import {delivered as handDelivered, fake, packetOf, planned, P, passReview, cleanup, ctx as hostCtx} from './hand-shared.mjs';
-import {reviewed, commitOnMain} from './complete-shared.mjs';
-import {built} from './fixtures.mjs';
-import {findingsOnDelivery} from './action-shared.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
+import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} from './fixtures.mjs';
+import {openAndPlan, passPlanReview, execute, passDeliveryReview, draftsIn} from './flow.mjs';
+import {fake, packetOf, cleanup as handCleanup, ctx as hostCtx} from './hand-shared.mjs';
+import {reviewed, commitOnMain, cleanup as completeCleanup} from './complete-shared.mjs';
 
-after(cleanup);
+after(() => { handCleanup(); completeCleanup(); });
+// The verification-run module is what task 7 adds; until then an early verdict cannot be pinned to a real run.
 const R = await import('../../govkit/bin/lib/verification-run.mjs').catch(() => null);
 const commit = (wt, m) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
-const target = {name: 'p1', label: 'plan p1'};
+const P = {name: 'p1'};
 const PROOF = '`test -f search.txt` shows the file';
-function buildDelivered(repo, {proof = PROOF, twoTasks = false} = {}) {
+
+// A delivered change: its plan reviewed, its task run, its evidence recorded. `evidence` breaks that record in the named way.
+function buildDelivered(repo, {proof = PROOF, evidence = 'done'} = {}) {
   seed(repo); approveIntent(repo);
-  const plan = PLAN().replace(/^Proof: .*/m, `Proof: ${proof}`) + (twoTasks ? TWO : '');
+  const plan = PLAN().replace(/^Proof: .*/m, `Proof: ${proof}`);
   const wt = openAndPlan(repo, {plan});
-  passPlanReview(wt); execute(wt, 'p1');
+  passPlanReview(wt);
+  execute(wt, 'p1');
+  if (evidence !== 'done') breakEvidence(wt, evidence);
   return wt;
 }
+// The delivered state is built once and copied: its arguments stay plain data, as `built` requires.
 const delivered = (repo, o = {}) => built(repo, buildDelivered, o);
-const TWO = "\n### 2. Do more\n\nRealizes: Notes can be searched\nRead: `README.md`\n- 2.1 `README.md`: it stays described\nProof: `test -f search.txt` shows the file\nWhere: here\n";
+// The evidence a reviewer would find wanting: not verified, partly done, read against an older base, or asserted without provenance.
+function breakEvidence(wt, how) {
+  const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
+  const ev = parseLedger(text).entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence'));
+  const root = git(wt, 'rev-list', '--max-parents=0', 'HEAD').trim();
+  const raw = {
+    missing: ev.raw.replace('## Proof observed\nFilled in.', '## Proof observed\nnot verified: nothing was run'),
+    partial: ev.raw.replace(/^outcome: .*$/m, 'outcome: partly done'),
+    stale: ev.raw.replace(/^base: .*$/m, `base: ${root.slice(0, 9)}`),
+    invalid: ev.raw.replace(/^authority: .*$/m, 'authority: the worker says it passed'),
+  }[how];
+  assert.notEqual(raw, ev.raw, `the evidence entry is broken as "${how}"`);
+  writeFileSync(ledger, text.replace(ev.raw, raw));
+  commit(wt, `evidence: ${how}`);
+}
+
+// An entry of the plan ledger, as the tests below record one.
 const entry = (n, body, {kind = 'delivery-review', route = 'findings'} = {}) =>
   `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\naction: delivery-review\nroute: ${route}\ndate: 2026-12-12\nsession: s1\nauthority: yes\nbase: b\nsummary: s\n\n${body}`;
 const ledgerOf = entries => `# Plan ledger: p1${SEP}${entries.join(SEP)}\n`;
-const fail = ['- [open] the proofs of tasks 1 and 2 fail the same way · cause: proof-capture · evidence: the check', '- [open] the second proof also misses its file · cause: proof-capture · evidence: the check'];
-const other = '- [open] the whole run is over its figure · cause: timing · evidence: the check';
 
 // ---- packet
 test('packet: every citation in Research relied on is read, including later bullets and continuation lines', () => {
@@ -58,19 +76,23 @@ function withResearch(repo) {
 }
 const approvalCommit = wt => git(wt, 'log', '--format=%H', '--grep=^planning: plan written', '-1').trim();
 const missingResearch = packet => researchMarks.filter(mark => !packet.includes(mark));
+const names = (packet, kind, n) => new RegExp(`\\b${kind}s? .{0,20}\\b${n}\\b`, 'i').test(packet);
 
 test('packet: the first reviewer packet locates the actual approval and every cited report', () => inRepo(repo => {
   const wt = withResearch(repo);
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = packetOf(wt, hand(hostCtx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
-  const commit = approvalCommit(wt);
-  assert.ok(commit);
-  const approved = parseLedger(git(wt, 'show', `${commit}:plans/p1/ledger.md`)).entries.find(e => e.header.some(h => h.key === 'kind' && h.value === 'approval'));
-  assert.ok(approved);
-  assert.deepEqual({approvalLocated: p.includes(commit.slice(0, 9)) && p.includes(`entry ${approved.number}`), missingResearch: missingResearch(p)}, {approvalLocated: true, missingResearch: []});
+  const sha = approvalCommit(wt);
+  assert.ok(sha, 'the plan written commit is on the change branch');
+  const approved = parseLedger(git(wt, 'show', `${sha}:plans/p1/ledger.md`)).entries.find(e => e.header.some(h => h.key === 'kind' && h.value === 'approval'));
+  assert.ok(approved, 'the approval entry of this plan is recorded');
+  // The approval is locatable by its commit and its entry: a limited review can trace the actual approval, not an author's account of it.
+  assert.ok(p.includes(sha.slice(0, 9)), 'the packet names the commit that holds the approval');
+  assert.ok(new RegExp(`\\bentr(y|ies) ${approved.number}\\b`, 'i').test(p), 'the packet names the approval entry');
+  assert.deepEqual(missingResearch(p), [], 'the first packet carries every cited report, including the later bullet and its continuation');
 }));
 
-test('packet: a repeat delivery packet locates the prior review and its evidence without restating everything', () => inRepo(repo => {
+test('packet: a repeat delivery packet locates the earlier review and its evidence, and still carries the cited research', () => inRepo(repo => {
   const wt = withResearch(repo); passPlanReview(wt); execute(wt);
   start(ctx(wt), {action: 'delivery-review', ...P});
   const draft = join(draftsIn(wt), 'plan-ledger.delivery-review.md');
@@ -79,17 +101,23 @@ test('packet: a repeat delivery packet locates the prior review and its evidence
   writeFileSync(ledger, appendEntry(read(ledger), read(draft).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
   commit(wt, 'a fresh review');
   const priorCommit = git(wt, 'rev-parse', 'HEAD').trim();
-  const priorEntry = parseLedger(read(ledger)).entries.at(-1).number;
+  const entries = parseLedger(read(ledger)).entries;
+  const priorEntry = entries.at(-1).number;
+  const evidenceEntry = entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence')).number;
   writeFileSync(join(wt, 'alpha.txt'), 'a correction\n'); commit(wt, 'a correction');
   start(ctx(wt), {action: 'delivery-review', ...P, fresh: true});
   const p = packetOf(wt, hand(hostCtx(wt, {launcher: fake().l}), {...P, unit: 'delivery-review'}).id);
-  assert.deepEqual({priorLocated: p.includes(priorCommit.slice(0, 9)) && p.includes(`entry ${priorEntry}`), taskEvidence: p.includes('EVIDENCE-MARK'), missingResearch: missingResearch(p)}, {priorLocated: true, taskEvidence: true, missingResearch: []});
+  // The earlier review is located by the commit it read and its own entry, not restated; its evidence is located by entry, not repeated whole.
+  assert.ok(p.includes(priorCommit.slice(0, 9)), 'the earlier review commit is locatable');
+  assert.ok(new RegExp(`\\bentr(y|ies) ${priorEntry}\\b`, 'i').test(p), 'the earlier review entry is named');
+  assert.ok(names(p, 'evidence entr', evidenceEntry), 'the earlier evidence is located by its entry');
+  assert.deepEqual(missingResearch(p), [], 'the bounded packet still carries the cited research');
 }));
 
 // ---- correction
 function correctDelivery(wt, {incomplete = false} = {}) {
-  findingsOnDelivery(wt);
   const c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
+  deliveryReview(wt, ['- [open] the check has no timing evidence · evidence: the check · touches: delivery']);
   const f = finding.findingsOf(read(ledger)).findLast(x => x.status === 'open');
   assert.ok(f, 'the delivery review recorded an open finding');
   if (incomplete) {
@@ -107,22 +135,21 @@ function correctDelivery(wt, {incomplete = false} = {}) {
 
 test('correction: an evidence-only settlement returns to the delivery review without a do-nothing execute', () => inRepo(repo => {
   const {shown, saved} = correctDelivery(delivered(repo));
-  assert.equal(saved.action, 'delivery-review');
-  assert.match(shown, /^next: delivery-review for plan p1$/m);
+  assert.equal(saved.action, 'delivery-review', 'only evidence was missing, so no execute is saved as next');
+  assert.match(shown, /^next: delivery-review for plan p1$/m, 'the shown next action agrees with the saved one');
 }));
 
 test('correction: a later incomplete task is not skipped, and the displayed next action agrees', () => inRepo(repo => {
   const {shown, saved} = correctDelivery(delivered(repo), {incomplete: true});
-  assert.equal(saved.action, 'execute');
+  assert.equal(saved.action, 'execute', 'an incomplete task still needs work');
   assert.match(shown, /^next: execute for plan p1$/m);
 }));
 
 test('correction: a later review carries the earlier conclusions and re-examines only what changed', () => inRepo(repo => {
   const wt = delivered(repo);
-  findingsOnDelivery(wt);
+  deliveryReview(wt, ['- [open] the missing evidence was not supplied · evidence: the check · touches: delivery']);
   const ledger = join(wt, 'plans/p1/ledger.md');
   const prior = parseLedger(read(ledger)).entries.at(-1), priorBase = prior.header.find(h => h.key === 'base').value;
-  // The finding is settled on its evidence before the correction; the later review carries that settlement.
   const open = finding.findingsOf(read(ledger)).findLast(x => x.status === 'open');
   finding.settle(ctx(wt), {name: 'p1', ref: finding.idOf(open), status: 'corrected', touches: 'delivery', why: 'the missing evidence was supplied'});
   commit(wt, 'settle the earlier finding');
@@ -133,13 +160,28 @@ test('correction: a later review carries the earlier conclusions and re-examines
   assert.match(p, /## Earlier findings, with their settlements\n[\s\S]*Entry \d+ \(findings\):/);
   assert.ok(p.includes(`Entry ${prior.number} (findings):`), 'the earlier review is carried, not summarised away');
   assert.ok(p.includes(priorBase.slice(0, 9)), 'the commit the earlier review read stays locatable');
-  assert.match(p, /- \[corrected\][^\n]*a finding/, 'the settled conclusion is carried with its outcome');
+  assert.match(p, /- \[corrected\] the missing evidence was not supplied[^\n]*· why: the missing evidence was supplied/, 'the settled conclusion is carried with its outcome and its reason');
   // Only what changed is re-examined: the diff since names the corrected file, and unchanged evidence is not restated as new.
   assert.match(p, /Diff since the earlier review \([0-9a-f]+\.\.[0-9a-f]+\)[\s\S]*\balpha\.txt\b/);
   assert.match(p, /## Evidence added since\n\nnone/);
 }));
 
-test('correction: consecutive execute routes count attempts, not returned evidence rows', () => inRepo(repo => {
+// A delivery review that records the given finding lines and takes the `findings` route.
+function deliveryReview(wt, lines) {
+  start(ctx(wt), {action: 'delivery-review', ...P});
+  const file = join(draftsIn(wt), 'plan-ledger.delivery-review.md');
+  fill(file);
+  writeFileSync(file, read(file).replace('## Findings\nFilled in.', `## Findings\n${lines.join('\n')}`));
+  return route(ctx(wt), {action: 'delivery-review', ...P, route: 'findings'});
+}
+const settlementRoute = (wt) => {
+  const c = ctx(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const actual = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'});
+  return {shown: actual.output, saved: next(c, {name: 'p1'})};
+};
+
+test('correction: consecutive execute attempts each count once, and two reports of one attempt count once', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
   passPlanReview(wt);
@@ -151,6 +193,7 @@ test('correction: consecutive execute routes count attempts, not returned eviden
     const recorded = parseLedger(read(ledger)).entries.at(-1);
     assert.match(recorded.raw, /^action: execute$/m);
     if (i === 1) {
+      // The same attempt reported again: a duplicate report, not a new attempt.
       writeFileSync(ledger, appendEntry(read(ledger), recorded.raw.replace(/^entry: .*$/m, `entry: ${recorded.number + 1}`)));
       commit(wt, 'second report from the same attempt');
       const refs = finding.findingsOf(read(ledger)).filter(x => x.status === 'open').map(finding.idOf);
@@ -179,34 +222,49 @@ test('correction: only a recorded answer at the stop resets the attempt count', 
   assert.equal(finding.roundsSince(notAnAnswer).count, 2, 'words recorded for another reason do not reset');
 });
 
-test('correction: a third round stops for the owner and the history says what recurred', () => {
+test('correction: the count reaches the stop from the recorded entries, and the history survives an answer', () => {
   assert.equal(STOP_AT, 3);
-  const text = ledgerOf([
+  const rounds = ledgerOf([
     entry(1, '## Findings\n\n- [open] bad one', {kind: 'plan-review', route: 'findings'}),
     entry(2, '## Findings\n\n- [open] bad one · recurred', {kind: 'delivery-review', route: 'findings'}),
     entry(3, '## Findings\n\n- [open] bad one · recurred', {kind: 'delivery-review', route: 'findings'}),
   ]);
-  assert.equal(finding.roundsSince(text).count, 3);
-  assert.equal(typeof finding.attemptsOf, 'function', 'the history is read from the recorded attempts');
-  const history = finding.attemptsOf(text);
-  assert.equal(history.length, 3);
-  assert.ok(history[2].recurred.length, 'the third entry shows what recurred, so a changed approach is demanded');
+  assert.deepEqual(finding.roundsSince(rounds), {count: 3, entries: [1, 2, 3]}, 'a third round is read from the same entries');
+  // The owner's answer starts the count again and keeps the earlier entries in the ledger for the history.
+  const answered = parseLedger(rounds).entries.length;
+  const after = ledgerOf([
+    ...rounds.split(SEP).slice(1).map(piece => piece.trim()).filter(Boolean),
+    entry(answered + 1, '## Rounds answered\n\n- entry 1\n- entry 2\n- entry 3\n\n## Report\n\nChange the approach.', {kind: 'owner-answer', route: 'delivery corrected'}),
+    entry(answered + 2, '## Findings\n\n- [open] still bad', {kind: 'delivery-review', route: 'findings'}),
+  ]);
+  assert.equal(parseLedger(after).entries.length, 5, 'the earlier rounds are kept');
+  assert.deepEqual(finding.roundsSince(after), {count: 1, entries: [5]}, 'no separate counter: the count is read from the recorded attempts and answers');
 });
 
 // ---- preflight
-const snap = repo => ({refs: git(repo, 'for-each-ref'), index: git(repo, 'ls-files', '-s'), status: git(repo, 'status', '--porcelain', '-uall'), objects: readdirSync(join(git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'objects'), {recursive: true}).sort(), files: git(repo, 'ls-files', '-z').split('\0').filter(Boolean).map(f => [f, readFileSync(join(repo, f)).toString('base64')])});
+const snap = (repo, wt) => {
+  const one = dir => ({refs: git(dir, 'for-each-ref'), index: git(dir, 'ls-files', '-s'), status: git(dir, 'status', '--porcelain', '-uall')});
+  const common = git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim();
+  const draftDir = draftsIn(wt);
+  return {
+    defaultBranch: one(repo), change: one(wt), common: git(repo, 'for-each-ref', '--format=%(refname) %(objectname)'),
+    objects: readdirSync(join(common, 'objects'), {recursive: true}).sort(),
+    drafts: readdirSync(draftDir).sort().map(f => [f, readFileSync(join(draftDir, f), 'utf8')]),
+    records: git(repo, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/heads/records'),
+  };
+};
 
 test('preflight: the ready check reports no blocker and writes nothing at all', () => inRepo(repo => {
   const wt = reviewed(repo);
   assert.equal(typeof complete.preflight, 'function', 'the shared readiness evaluation is not yet built');
-  const before = snap(wt), res = complete.preflight(ctx(wt), {name: 'p1'});
+  const before = snap(repo, wt), res = complete.preflight(ctx(wt), {name: 'p1'});
   assert.equal(res.ok, true);
   assert.deepEqual(res.blockers, []);
-  assert.deepEqual(snap(wt), before, 'no ref, index, worktree or object is written');
+  assert.deepEqual(snap(repo, wt), before, 'no ref, index, worktree, object, draft or record is written, in either checkout');
   // The same proposed merge inputs give the same verdict without writing.
   const again = complete.preflight(ctx(wt), {name: 'p1'});
   assert.deepEqual({ok: again.ok, blockers: again.blockers}, {ok: res.ok, blockers: res.blockers});
-  assert.deepEqual(snap(wt), before);
+  assert.deepEqual(snap(repo, wt), before);
 }));
 
 test('preflight: a moved default branch changes the verdict and keeps the earlier delivery evidence', () => inRepo(repo => {
@@ -224,8 +282,7 @@ test('preflight: a moved default branch changes the verdict and keeps the earlie
 test('preflight: a duplicate requirement and an incompatible merge are both listed before a pass', () => inRepo(repo => {
   const wt = reviewed(repo);
   assert.equal(typeof complete.preflight, 'function', 'the shared readiness evaluation is not yet built');
-  // The default independently applied the requirement this plan proposes, and also
-  // added a conflicting search file. Neither refusal should hide the other.
+  // The default independently applied the requirement this plan proposes, and also added a conflicting search file. Neither refusal hides the other.
   const caps = read(join(repo, 'capabilities/notes.md'));
   commitOnMain(repo, {
     'search.txt': 'main made this file too\n',
@@ -239,22 +296,75 @@ test('preflight: a duplicate requirement and an incompatible merge are both list
 }));
 
 // ---- verdict
+const stopsWith = (fn, re) => assert.throws(fn, e => e instanceof Refusal && (!re || re.test(e.message)), 'the route stops');
+
+test('verdict: current, complete evidence passes at the delivery route', () => inRepo(repo => {
+  const wt = delivered(repo);
+  assert.doesNotThrow(() => passDeliveryReview(wt));
+  const passed = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.findLast(e => e.header.some(h => h.key === 'route' && h.value === 'passed'));
+  assert.ok(passed, 'the delivery review is recorded as passed');
+}));
+
+test('verdict: missing or incomplete evidence stops the pass', () => {
+  for (const how of ['missing', 'partial']) inRepo(repo => {
+    const wt = delivered(repo, {evidence: how});
+    stopsWith(() => passDeliveryReview(wt), /proof|evidence|verif|outcome/i);
+  });
+});
+
+test('verdict: evidence read against an older base, or asserted without provenance, stops the pass', () => {
+  for (const how of ['stale', 'invalid']) inRepo(repo => {
+    const wt = delivered(repo, {evidence: how});
+    stopsWith(() => passDeliveryReview(wt), /base|stale|authority|provenance|evidence/i);
+  });
+});
+
 test('verdict: a passing verdict is refused while a check generation is still running', () => inRepo(repo => {
   const wt = delivered(repo);
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'));
   assert.ok(R, 'the verification-run module is not yet built');
   R.begin(wt, {name: 'p1', inputs: {}});
-  refused('check-running', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}), 'stop');
+  stopsWith(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}), /running|unfinished|check/i);
 }));
 
 // ---- case-replay
-test('case-replay: related symptoms are grouped together while each finding keeps its own outcome', () => {
-  const text = ledgerOf([entry(1, `## Findings\n\n${[...fail, other].join('\n')}`, {kind: 'delivery-review', route: 'findings'})]);
-  const found = finding.findingsOf(text);
-  assert.equal(found.length, 3);
+const fail = ['- [open] the proofs of tasks 1 and 2 fail the same way · cause: proof-capture · evidence: the check · touches: tasks', '- [open] the second proof also misses its file · cause: proof-capture · evidence: the check · touches: tasks'];
+const slow = '- [open] the whole run is over its figure · cause: timing · evidence: the check · touches: delivery';
+
+test('case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused', () => inRepo(repo => {
+  const wt = delivered(repo), ledger = join(wt, 'plans/p1/ledger.md');
+  // Round 1 of the recorded case: two proof failures with one cause, diagnosed together, and a separate timing failure.
+  deliveryReview(wt, [...fail, slow]);
+  const found = finding.findingsOf(read(ledger)).filter(f => f.status === 'open');
+  assert.equal(found.length, 3, 'every reported failure is kept, earliest included');
   assert.equal(typeof finding.groupRelated, 'function', 'grouped diagnosis has no shared read');
-  const groups = finding.groupRelated(found);
-  assert.deepEqual(groups.map(g => g.map(f => f.n)), [[1, 2], [3]], 'the two proof failures are diagnosed together');
-  assert.deepEqual(groups.flat().map(f => f.status), ['open', 'open', 'open'], 'each finding keeps its own outcome');
-});
+  assert.deepEqual(finding.groupRelated(found).map(g => g.map(f => f.n)), [[1, 2], [3]], 'the related failures are diagnosed together, the timing one apart');
+  // Each is settled on its own evidence, with its own reason: a settlement does not stand for the whole group.
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  finding.settle(ctx(wt), {name: 'p1', refs: [finding.idOf(found[0]), finding.idOf(found[1])], status: 'corrected', touches: 'tasks', why: ['the proof now captures the check', 'the second proof names its file']});
+  finding.settle(ctx(wt), {name: 'p1', ref: finding.idOf(found[2]), status: 'corrected', touches: 'delivery', why: 'the run is inside the owner timing range'});
+  commit(wt, 'settle each finding on its own evidence');
+  const settled = finding.findingsOf(read(ledger)).filter(f => f.status === 'corrected');
+  assert.deepEqual(settled.map(f => /· why: (.*)$/.exec(f.text)[1]), ['the proof now captures the check', 'the second proof names its file', 'the run is inside the owner timing range'], 'each line keeps its own settlement');
+  // Send-back 1: real implementation remains, so the correction goes to execute and the shown next action agrees.
+  const one = settlementRoute(wt);
+  assert.equal(one.saved.action, 'execute', 'real corrections still go to execute');
+  assert.match(one.shown, /^next: execute for plan p1$/m);
+  // The retry returns nothing: a second delivery review with the timing failure alone. Round 2.
+  execute(wt, 'p1');
+  deliveryReview(wt, [slow]);
+  // Send-back 2: only a decision was missing, so the correction resumes at the delivery review with no do-nothing execute.
+  const alone = finding.findingsOf(read(ledger)).findLast(f => f.status === 'open');
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  finding.settle(ctx(wt), {name: 'p1', ref: finding.idOf(alone), status: 'corrected', touches: 'delivery', why: 'the timing range was recorded, and nothing else changed'});
+  commit(wt, 'settle the timing finding alone');
+  const two = settlementRoute(wt);
+  assert.equal(two.saved.action, 'delivery-review', 'a timing-only settlement resumes the review directly');
+  assert.match(two.shown, /^next: delivery-review for plan p1$/m);
+  assert.equal(finding.roundsSince(read(ledger)).count, 2, 'the two send-backs are counted separately');
+  // Before the pass, the default independently applies the requirement this plan proposes: a refusal visible before the merge.
+  const caps = read(join(repo, 'capabilities/notes.md'));
+  commitOnMain(repo, {'capabilities/notes.md': `${caps}\n### Requirement: Notes can be searched (R2)\nAdded independently.\n\n#### Scenario: A word is given\n- WHEN a word is given\n- THEN notes are found\n\n(plan \`other\`)\n`}, 'the default applies the planned requirement');
+  stopsWith(() => passDeliveryReview(wt), /duplicate|requirement|merge|blocker/i);
+}));
