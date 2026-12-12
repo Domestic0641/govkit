@@ -5793,3 +5793,97 @@ Apply now on the simple path to avoid repeat timing approvals.
 - the-delivery-check-skips-or-narrows-the-20261207: left; settings only, not a performance or tooling fix.
 - for-simple-work-of-a-few-lines-with-a-co-20261207: left; settings only, not a performance or tooling fix.
 - the-packet-for-a-plan-review-prints-a-re-20261206: left; settings only, not a performance or tooling fix.
+
+---
+
+entry: 56
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a2682a-7ab2-70eb-a6bd-51bb2a947fd0
+authority: Approve and hold.
+base: 47cfcb765
+summary: Choose quick edits automatically and honour a scoped owner waiver
+concerns: automatic-in-place (proportion, authority, owner-approvals, review, sessions, model-selection)
+checked: 2026-12-12T03:05:08.504Z
+recorded: 2026-12-12T03:10:00.499Z
+
+## Approved
+- item automatic-in-place
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: A routing error could bypass review in other projects.
+- Openness: middle: A few ways to establish scope and verify the exception.
+- Reach: high: Every change uses the shared routing and approval rules.
+
+### Item 1 of 1: Choose quick edits automatically and honour a scoped owner waiver
+
+- Capability: proportion (existing), authority (existing), owner-approvals (existing), review (existing), sessions (existing), model-selection (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- proportion: Choose the shortest eligible path without guessing.
+- authority: Keep an explicit exception within the owner's words.
+- owner-approvals: Show the exception and its scope before approval.
+- review: Keep verification without a separate reviewer.
+- sessions: Keep the edit with the session that took it.
+- model-selection: Avoid starting a planner for waived work.
+- Objective: Cost: avoid planning and handovers that add nothing to a quick edit.
+
+**Why**
+
+Changing two test limits needed a planner and worker. The kit relies on an agent remembering to choose the faster path and treats a timeout change like replacing the tests.
+
+**What changes**
+
+- The kit chooses in-place edits automatically when the facts qualify, before asking you.
+- You can raise or lower time limits and warning thresholds without changing which checks run.
+- Say “Do this in place” for an exact edit, even code, higher-risk work or files outside the safe list. The same session does it without a planner or reviewer.
+- Verification, the project check, the change record and separate permissions stay. Work stops if the waiver would have to stretch.
+
+**You will see**
+
+- A low-rated change to both test limits goes straight to editing after your approval.
+- A named code edit can take the same route only on your express direction. The report shows the edit and checks.
+- A wider edit stops; a failed check prevents merging.
+
+**Not included**
+
+- No shortcut for requirement, publication, safe-list or test selection changes, disabling checks or removing limits.
+- No standing waiver, extra permissions or changes to current test limits.
+
+Planner: when you say yes, it starts on the strong-planner (pi · openai-codex/gpt-6.2-sol · medium), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Choose quick edits automatically and honour a scoped owner waiver (automatic-in-place).
+
+Recommended next step: Start this one independent change now to avoid needless handovers without losing checks.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+“Can it not just be selected mechanically” and “there needs to be an owner waiver to make quick changes”. The owner chose automatic routing, timing adjustments and an explicit scoped override, then confirmed the protected exclusions and stop on growth.
+
+## Research relied on
+- 146: selection needs affirmative facts before approval, not a manual mark.
+- 147: the parsed timeout is protected today; the override must preserve verification and exact authority.
+
+## Capabilities and overlaps
+Existing proportion owns selection and proof of scope; authority owns the waiver; owner-approvals owns disclosure; review owns checks; sessions and model-selection own who acts. Keep task slicing, execution loops and text trimming separate: none decides eligibility. No open plan overlaps.
+
+## Why these items
+One decision about who performs an edit, with the same guards at approval and merge.
+
+## What comes next
+Start this one independent change now to avoid needless handovers without losing checks.
+
+## Follow-ups read
+All left open: no general change to delivery configuration, list expansion, compatibility, interrupted completion, worker handling or test policy.

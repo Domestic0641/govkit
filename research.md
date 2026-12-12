@@ -12560,3 +12560,162 @@ No tests or code changes were run, as directed. Search covered the suite's intak
 
 ## Supersedes
 none.
+
+---
+
+entry: 144
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a2682a-7ab2-70eb-a6bd-51bb2a947fd0
+authority: none needed
+base: 47cfcb765
+summary: Which repository surfaces govern automatic selection of in-place work?
+concerns: automatic-in-place
+status: open
+
+## Question
+Which repository surfaces relate to selecting in-place mechanically before approval from three low ratings, wording or settings only, no requirement change and one or two listed safe files? Identify the smallest requirement changes and missing facts for intake, retaining checks and fallback without new asks.
+
+## Where to look
+Repository requirements, rules, code, tests, related items and open follow-ups, and temporary-test-budgets evidence. Cite locations and date. No outside decision needed.
+
+## Budget and stop
+Five minutes at most; stop when affected requirements, overlaps and routing inputs are clear.
+
+## Handed to
+Research worker for a cross-repository inventory.
+
+---
+
+entry: 145
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a2682a-7ab2-70eb-a6bd-51bb2a947fd0
+authority: none needed
+base: 47cfcb765
+summary: What must change for a scoped owner waiver and timing-only exception?
+concerns: automatic-in-place
+status: open
+
+## Question
+Which requirements and implementation points must change for the two additions the owner approved: permit test timing and threshold changes without disabling or removing checks, and let explicit owner direction do named work in place overriding ordinary eligibility without planner or reviewer, retaining verification, audit and sensitive-action permissions? Identify boundaries and exact requirement IDs for the combined item, including automatic selection. Do not redo the previous inventory.
+
+## Where to look
+Read the preceding draft report, requirements, owner simple override, parsed configuration and closure guards, relevant open follow-ups by capability and project evidence. Cite locations and dates. Identify how to keep scope exact, avoid accidental waivers and retain meaningful checks. Repository policy question only.
+
+## Budget and stop
+Five minutes maximum; stop once requirement deltas, relevant follow-ups and necessary owner decisions are clear.
+
+## Handed to
+Research worker for the additional authority and timing scope.
+
+---
+
+entry: 146
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a2682a-7ab2-70eb-a6bd-51bb2a947fd0
+authority: none needed
+base: 47cfcb765
+summary: In-place selection is explicit; automatic selection needs structured intake facts and must preserve existing close-time guards.
+concerns: automatic-in-place
+answers: 1
+outcome: answered
+
+## Answer
+Observed at base 47cfcb765 on 2026-12-12: the first-look session must explicitly mark in-place with a look or command. The current pre-ask eligibility function checks three low ratings and selected items without requirement text, not planned file names, edit type, protected settings, or whether a single check suffices. The closing route checks actual files and configuration and runs the recorded look and project check; a larger edit is reverted and sent to a planner without another ask. The capability already describes eligible work and the result but does not expressly require automatic selection.
+
+Inference: the smallest requirement change is to add to `capabilities/proportion.md` an explicit pre-approval automatic-selection scenario, specifying complete, reliable intake facts, conservative fallback when facts are missing or fail, and selection before the ask; retain its existing in-place, outgrowth and merge scenarios. The existing approval, execution, review and session scenarios already describe the consequences; adjust them only if needed to remove a contradiction, not to duplicate the new rule. The requirement must account for one look or command and the exclusions for the safe list, check and publication settings, not just the three low ratings and file count. Treat classification of wording/settings and no code as a judgment or explicitly supplied fact, not something current path checks prove. A selected simple path on the owner's explicit instruction also needs consistent treatment; do not infer it permits work outside approved scope. High confidence about the present guards; the exact representation and how intake establishes facts remain design choices.
+
+The budget example does not demonstrate an eligible in-place edit. Its approval says no safe-file list permits it, but the default list explicitly includes `govkit.yaml`. More importantly its `check.timeout` changes the parsed project check, which the closing guard rejects; `check.file_limit` is parsed separately as timing metadata. Thus the default-list statement is inaccurate, but the existing check-protection guard independently rules out the combined edit. Do not use it as proof that the whole change should have been selected in place.
+
+## Repository surfaces
+- `capabilities/proportion.md` (exists): in-place eligibility, one look, outgrowth fallback, actual-file and protected-setting guard, and records; primary requirement to extend.
+- `capabilities/owner-approvals.md`, `capabilities/execution.md`, `capabilities/review.md`, `capabilities/sessions.md`, `capabilities/planning.md` (exists): one ask states who acts; editing, checking, reporting and phase-specific rendering already defined.
+- `govkit/rules/ratings.md`, `govkit/rules/always.md`, `AGENTS.md`, `govkit/cards/planning.md` (exists): explicit marking instruction, ratings and no-new-ask fallback; implementation wording needs alignment with any automatic rule. Static managed section in AGENTS is rendered, not edited independently.
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/action.mjs` (exists): `inPlaceEligible`, `wayOfLook`, explicit `level ... in-place` and start record/ask/route handling; no structured proposed file list, edit kind or verification fact is used in current eligibility. Selection must be consistently reflected in check, shown ask, recorded approval, resume and route.
+- `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/complete.mjs` (exists): actual diff vs base and base safe patterns, two-file limit, requirements exclusion and parsed check/list/publication protections; proof, project check, record, merge and fallback. These file checks do not classify every allowed file's contents as wording rather than code.
+- `govkit/bin/lib/config.mjs`, `govkit.yaml` (exists): default patterns include README.md, govkit.yaml and docs text; project has no explicit `in_place` list. The timeout is part of parsed `check`, file limit is in `times`.
+- `govkit/needs.md`, `govkit/trace.md`, `govkit/design.md`, `govkit/docs/completion.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md` (exists): command contract, trace, descriptions and completion guidance; review for consistency rather than treating design as authority.
+- `tests/govkit/action-intent.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/framework.test.mjs` (exists): explicit marking, pre-ask requirement recheck, ask rendering, retained guards, checks and fallback. Automatic selection and missing/unknown facts need new cases, including changed selection, protected config and no extra ask.
+- `records:items/simple-work-approved-by-its-item.md`, `records:items/two-phase-path-driven-planning.md`, `records:items/temporary-test-budgets.md` (exists): adjacent delivered/simple and phase-driven work; avoid overlapping or regressing selected-item recheck.
+- `records:ledger.md` entry 55 and `plans/temporary-test-budgets/plan.md` at 47cfcb765 (exists): low/low/low, simple-path approval and two settings, including the mistaken safe-list explanation. The plan changed timeout 180 to 360 and file limit 60 to 150, not merely prose.
+- `records:follow-ups/the-mark-of-work-done-in-place-is-not-ch-20261209.md` (exists): taken into two-phase planning; current regression test covers recheck. `records:follow-ups/this-project-s-settings-list-the-kit-s-d-20261208.md` (exists, open): project list expansion is separate; `records:follow-ups/a-change-that-adds-a-setting-cannot-use-20261208.md` (exists, open): main-kit config compatibility is separate; `records:follow-ups/a-route-done-in-place-that-is-killed-dur-20261209.md` (exists, open): interrupted close recovery is separate.
+- Structured pre-ask facts proving exact proposed files, wording/settings only, protected-setting exclusion and single verification (missing in the eligibility interface inspected); facts must be obtained from the intake/item, with uncertainty selecting the normal path rather than silently assuming eligibility.
+
+## External sources
+None needed: repository-only question.
+
+## What this changes
+Rules in automatic pre-ask selection using sufficient facts, without an extra owner decision, preserving owner approval of the selected path, post-edit guards, proof, reporting and fallback. Rules out deciding from ratings alone, widening the safe list implicitly, treating the budget example as eligible, or treating the existing mark as sufficient evidence for file and content eligibility. Existing approval scope and special-action permissions remain unchanged.
+
+## Not checked
+No tests run: research only. Broad repository search and targeted code and history inspection, not every matching historical log or every test read in full; no claim that all earlier evidence was exhaustively reviewed. No proposed intake schema or implementation chosen. No external research.
+
+## Supersedes
+None.
+
+---
+
+entry: 147
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a2682a-7ab2-70eb-a6bd-51bb2a947fd0
+authority: none needed
+base: 47cfcb765
+summary: Automatic selection, timing-only changes and a named owner waiver need distinct gates, scoped evidence and preserved verification.
+concerns: automatic-in-place
+answers: 2
+outcome: answered
+
+## Answer
+Observed at base 47cfcb765, 2026-12-12: the previous report answers automatic selection and remains valid except its statement that the budget example is ineligible must be read under the existing rule, not the proposed timing exception. The current rule prohibits *any* parsed project-check change; it does not distinguish timing. The owner-approved question adds two separate provisions, not an implicit general waiver.
+
+Requirement deltas (IDs are local to each capability):
+- `capabilities/proportion.md` R3: add automatic selection before the ask on adequate affirmative facts, with ordinary fallback for unknown facts; adjust the in-place eligibility, outgrowth, close-time check, item/path and other-work scenarios for an express, named-work owner override, and exempt defined timing-only changes from the blanket check-setting ban. Keep ratings truthful; an owner waiver changes the path, not the facts. Make explicit which ordinary tests are waived and which hard protections remain. R2's raised-rating rule needs a scoped exception only if the override is intended to survive a rise; otherwise require a stop. R4 needs the override words, scope, actual files, verification and check results recorded even when work is not ordinarily simple, without claiming nonexistent tasks or reviews. R1's risk floor still applies to weakening/removing a check; a timing adjustment is not automatically harmless merely because it is a number.
+- `capabilities/authority.md` R4's ratings-only path and simple-owner override need the new separately named in-place override, limited to the owner's named work; R1 and R5 remain binding on exact authority and sensitive actions. R3 concerns waiver of a requirement and requires acceptance to record it as waived, never passed: decide whether this is a path eligibility waiver under the changed requirements rather than a waiver of substantive requirements. Do not imply the owner waived any substantive requirement. Requirement changes themselves remain owner-only.
+- Align `capabilities/owner-approvals.md` R1/R6 with an ask showing the actual override, scope, what will happen and named sensitive actions, bound to unchanged checked drafts; R8 if its simple-only wording conflicts. Align `capabilities/review.md` R1/R2/R4 so no reviewer is required for the explicitly overridden path but the recorded actual verification and project's check remain mandatory; do not describe a skipped review as performed. Align `capabilities/execution.md` R5, `capabilities/sessions.md` R9, `capabilities/model-selection.md` R2 and `capabilities/planning.md` R15 where their in-place scenarios currently say simple or small enough. Check `capabilities/records.md` R1/R2 for durable, complete evidence; don't weaken them. These are alignment candidates as well as direct contradictions, not an instruction to duplicate every scenario.
+
+Implementation observations: `govkit/bin/lib/level.mjs` permits owner `simple` only with owner words after a plan/draft, preserves ratings, but Phase 1 refuses simple and `in-place` expressly rejects `--owner`; it rejects non-low ratings. `plan.mjs` `follows`, `inPlaceEligible`, `wayOfLook` and ask rendering conflate an ordinary mark with low ratings and absence of requirement text. `action.mjs` checks the selected draft before ask/open and renders, records and resumes the chosen path. `complete.mjs` refuses item requirement text, prior branch commits and out-of-test diff; synthesizes no-requirements completion and records proof. `deliver.mjs` compares base safe patterns, files, and parsed `check`/`noCheck`, list and publication; `config.mjs` parses `check.command`, `timeout`, derived or explicit `ceiling`, and `exclusive` in `check`, but `file_limit`, `start_limit`, `level` separately in `times`. The guard therefore already allows changes to times metadata, including level, not just numeric thresholds. `timeout` implicitly changes the default ceiling (four times timeout). The project check reads the change's settings; setting an extremely short ceiling can prevent a meaningful run. Verify the same check command and coverage actually run and pass; do not allow `check.none`, command, selection/coverage, exclusion, publication or safe-list changes to be smuggled in as timing. Compare normalized fields and defaults, reject invalid config, mixed disallowed edits and ambiguous values; treat `exclusive` as non-timing. A numerical threshold can weaken a meaningful performance guard, so bound what is allowed, record before/after, and retain risk-floor assessment. Whether explicit `ceiling`, `level`, removing a limit, and changes that loosen thresholds qualify is not resolved by the question: the planner should obtain or point to the owner's exact direction rather than assume.
+
+Inference and boundaries: ordinary auto-selection must never create owner words or a waiver, and a generic yes, simple-path instruction, old approval, or waived work A must not authorize in-place work B. Bind explicit words to selected item(s), exact named scope and proof, revalidate at approval, resumption and close; unknown or broader actual work stops, not silently extends the waiver. The owner may override ordinary eligibility only as expressly directed: do not silently choose whether that includes requirements, code, safe files, file count, ratings, the list itself or publication; the wording 'overriding ordinary eligibility' leaves the precise exclusions and scope to be established from the recorded owner direction. No override should waive the project's actual check, evidence, owner-only requirement authority or separate named permissions. Specify how to verify larger or code edits without assuming one look suffices. Existing fallbacks that restore edits must respect the separate permission for overwriting outside the change branch. High confidence in the observed guard and requirement conflicts; moderate confidence in the minimal cross-capability set until the exact waiver and timing scope are fixed.
+
+## Repository surfaces
+- `.govkit/drafts/plan-automatic-in-place/research.report.md`, `.govkit/hand/research-20261212025552/result.md` (exists): preceding report, 2026-12-12; automatic selection, budget history and existing inventory; not repeated.
+- `capabilities/proportion.md`, `capabilities/authority.md`, `capabilities/owner-approvals.md`, `capabilities/review.md`, `capabilities/execution.md`, `capabilities/sessions.md`, `capabilities/model-selection.md`, `capabilities/planning.md`, `capabilities/records.md` (exists): requirements and exact affected or retained IDs above.
+- `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/cards/planning.md`, `AGENTS.md` (exists): path, raised ratings, owner words and managed static rules; adjust rendered sources, not the managed section independently.
+- `govkit/bin/lib/plan.mjs`, `level.mjs`, `action.mjs`, `deliver.mjs`, `complete.mjs`, `config.mjs` (exists): implementation points above; in-place synthesized completion currently asserts no requirements, so any authorized requirement edit needs truthful integration, not bypass alone.
+- `govkit.yaml` (exists): at base timeout 360, file limit 150, level growing; default safe list includes it. `records:ledger.md` entry 55 and `plans/temporary-test-budgets/plan.md` at base (exists): 2026-12-12 budget precedent per prior report, not proof of eligibility under existing rules.
+- `tests/govkit/action-intent.test.mjs`, `plan.test.mjs`, `check-route.test.mjs`, `complete-merge.test.mjs`, `deliver.test.mjs`, `framework.test.mjs` (exists): relevant selection, check and close regressions. Add negative and positive cases for independently selected auto and owner paths, named-scope drift, missing owner words, unrelated work, changed drafts, resumed and raised ratings, protected actions, failed check, implicit ceilings, disabled/removal and mixed changes, plus truthful evidence and no reviewer. No tests run in research.
+- `govkit/needs.md`, `govkit/trace.md`, `govkit/design.md`, `govkit/docs/completion.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md` (exists): related contracts, trace and descriptive guidance; prior report inventories these.
+- `records:follow-ups/the-delivery-check-reads-the-check-setti-20261209.md` (exists, open, 2026-12-09, review): branch configuration can change check command/time/limit; relevant to avoiding a check against a weakened definition, but not blanket approval to solve general delivery configuration.
+- `records:follow-ups/consider-moving-the-project-s-testing-le-20261210.md` (exists, open, 2026-12-10, review): three over-budget runs 252.3, 242.9, 255.6 seconds against 180; testing level decision is separate, not automatic scope.
+- `records:follow-ups/remember-the-owner-s-allowing-of-a-test-20261209.md` (exists, open, 2026-12-09, review): persistent per-file limit waiver is a different decision; one scoped in-place waiver must not become persistent permission.
+- `records:follow-ups/the-project-check-s-expected-time-and-ce-20261209.md` (exists, open, 2026-12-09, review): real waits in tests; separate testing-infrastructure issue.
+- `records:follow-ups/a-route-done-in-place-that-is-killed-dur-20261209.md` (exists, open, 2026-12-09, completion): interrupted close can strand work; relevant operational risk, not automatically included.
+- `records:follow-ups/this-project-s-settings-list-the-kit-s-d-20261208.md` (exists, open, 2026-12-08, proportion): expanding project safe list is separate; current list changes remain protected unless expressly included in the owner's named waiver and policy permits it.
+- Structured persisted evidence binding a distinct owner in-place waiver to scope and selected items (missing in inspected interfaces); exact timing field allowlist (missing).
+
+## External sources
+None needed: repository policy question only.
+
+## What this changes
+The combined item needs three distinct paths through one selection: ordinary automatic eligibility, expressly named owner override, and fallback. Preserve verification, audit and named sensitive-action permission on both in-place paths. Ask the owner only for unresolved protected-meaning decisions: exact waiver boundaries including substantive requirements and protected files/settings, behavior on scope or rating changes, and which timing thresholds/ceiling/level changes are allowed without undermining checks. If already settled by the owner's recorded words, cite those instead of asking again. Open follow-ups are evidence, not approved scope.
+
+## Not checked
+No tests executed. Did not redo the previous inventory or read every matching historical record, follow-up or test in full; the preceding report provides its own limits. Owner's underlying conversation and full approval record were not supplied to this worker; the question states two additions are approved, but exact wording and breadth need verification in the planner's authoritative record. No implementation schema selected. This report does not establish how to integrate an in-place change to requirement text.
+
+## Supersedes
+None; the prior report describes the existing rule and remains correct for it.
