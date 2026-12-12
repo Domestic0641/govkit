@@ -4468,3 +4468,51 @@ The revised plan adds the focused full re-review test correction, removes the tw
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 37
+kind: plan-review
+record: plan-ledger
+plan: rules-trimmed
+action: plan-review
+route: passed
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 514046064
+summary: The correction covers the failed assertion, duplicate wording and the three expressly waived trial details.
+reviewer: same context · gpt-6.2-sol
+level: challenge
+meaning-unchanged: yes
+
+
+## Read
+The approved revision at 514046064, all four delivery findings in entry 35, the failed packet assertion, relevant renderer and model/route sources, updated proof table, retained trial log and revised tasks.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. One allowed test file gains a stronger receipt assertion without pinning prose. Astra removes two statements that duplicate the command, then refreshes the generated block; exact limits and the project check follow. The trial correction is record-only and preserves the already approved limits and real runs.
+
+## Are the Tests and Documentation sections sound?
+The failed project check gives the old result for the focused fix. The new proof selects the one re-review case and the usual delivery check verifies the whole project. It checks actual body receipt, not just a link. The durable trial account distinguishes observed facts from the three waived proof details.
+
+## Are the stated risks true, and what was left out?
+The previous reviewer directly identified the stale heading assertion and the duplicated commands. Removing the two sentences leaves existing owner approvals and pre-write stop rules in place. Evidence already removed cannot support a new full proof; the waiver is explicit and does not reclassify any missing observation as a pass.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. The correction retains duties, improves packet-test robustness and makes the trial limitations visible. No new model runs or changes to the underlying acceptance requirements.
+
+## Is the research enough to judge the approach?
+Yes for this correction: the delivery evidence, named source and test files, and retained trial observations settle the bounded choice. The correction does not depend on a new research or trial result.
+
+## Is there a better way the plan did not list?
+No. Restoring an obsolete heading would preserve a brittle assertion, and a new trial would not prove records already removed. The proposed correction tests the stable contract and records the limits directly.
+
+## Is the plan's level right?
+Yes. Risk remains high across installed projects, openness middle for guidance choices, and reach high across the printed and static surfaces. The proof-only waiver does not change ratings.
+
+## What could be improved
+none: related wider issues were already offered during execution or are in existing work.
+
+## Findings
+none
