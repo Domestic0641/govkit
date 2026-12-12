@@ -716,7 +716,7 @@ Profile: executor: one named behaviour in an existing test fixture or source, wi
 Realizes: rules-trimmed
 Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/bin/lib/level.mjs`
 Actions: none
-- 4.1 `govkit/rules/ratings.md`: Apply this file’s reviewed proof rows only, preserving the rating decisions, local edit definition and model guidance. Keep the profile heading. Compare each removed duty with its reviewed home; return any conflicting judgment rather than inventing a replacement.
+- 4.1 `govkit/rules/ratings.md`: Apply this file’s reviewed proof rows only, preserving the rating decisions, local edit definition and model guidance. Keep the profile heading. Immediately after the compact default for who re-checks a revised approved plan, retain this existing sentence unchanged: “The ask says which and why, and the owner may change it with a word.” This is an explicit owner override of that default, not merely the separate delivery-review override. Do not carry out the proposed removal of this retained sentence; account for it as a kept line and actual bytes in the evidence. Compare other removed duties with their reviewed homes; return conflicts.
 Proof: `node govkit/bin/govkit.mjs rule ratings` succeeds and prints the complete trimmed rule with all three criteria. Compare its exact remaining duties with the approved rows and record actual file bytes, below 3 KB.
 Where: a worker
 Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.

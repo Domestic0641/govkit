@@ -1849,7 +1849,7 @@ none
 none
 
 ## Findings
-- [open] The reviewed replacement for an approved revision requires a fresh review where the existing rule allows the owner to change the choice; the planner must resolve which judgment is intended before trimming · evidence: `plans/rules-trimmed/plan.md` Kit text proof, `govkit/rules/ratings.md` Who reviews · touches: tasks
+- [corrected] The reviewed replacement for an approved revision requires a fresh review where the existing rule allows the owner to change the choice; the planner must resolve which judgment is intended before trimming · evidence: `plans/rules-trimmed/plan.md` Kit text proof, `govkit/rules/ratings.md` Who reviews · touches: tasks · why: Keep the existing owner-override sentence verbatim beside the default. action.mjs recheckSaid offers both directions and the adopted plan preserves the authority; a proposed cut is not taken. No change to approved requirements, effects, or scope.
 
 ---
 
