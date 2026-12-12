@@ -1866,3 +1866,32 @@ none
 ## Findings
 
 none
+
+---
+
+entry: 41
+kind: delivery-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: dccff0e38
+summary: The focused corrections passed, but the integrated fixture and several assignment edge cases still prevent a delivery pass.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The corrected delivery adds exact list/ref checks, persisted launch intent, tracked-index-aware snapshots, denial of outside edits left by a refused hand, preserved legacy and full proof comparison, and a mixed execute recommendation in the full card. The prior packet fixture now passes its named proof. The integrated project check still fails: the shared review-packet fixture was changed from an observation to a command by migration, so the existing packet test no longer sees the observation.
+
+## Checked against
+Read the current mechanical record (focused proofs exited zero, project check exited one), the prior review and settlements, the planned repair steps, and the current diff and tests at dccff0e38. No test was rerun by this review. The previously blocked scratch trial remains only an observation and no new trial authority is assumed. The remedies below are within the existing task and test scope, not changes to delivery policy.
+
+## Findings
+- [open] Restore the observation in the shared second-task fixture: task-format migration made it a command even though the packet test exercises an observation. Keep the two task formats and the packet assertion without changing production proof extraction · evidence: project check output for the delivery packet test, tests/govkit/hand-shared.mjs HPLAN and hand-packets.test.mjs · touches: tasks
+- [open] Preserve the old public Read text for report consumers and store parsed read paths separately for pinning. The delivered parser still returns an array in Read on new-format tasks, so the unchanged reporting readers miss those exact paths. Prove with an end-to-end changed-file attribution case, not only with a readText property assertion · evidence: govkit/bin/lib/plan.mjs parseTask and assignmentOf, inputs.mjs changedFilesLines, deliver.mjs deliverCheck, approved task 5 · touches: tasks
+- [open] A saved eligible launch intent can still be marked failed by hand wait solely because result.md is absent, allowing a second launch while the first may still run. Do not clear the fence before a verified disposition; preserve visibility for next and status, and test wait then re-hand on interrupted launch · evidence: govkit/bin/lib/hand.mjs handRun and handWait, task 8 · touches: tasks
+- [open] A missing or malformed baseline does not fail closed, and retry history skips any taken result even if it was not a verified pass. Validate both baseline maps before comparison and use the latest attempt disposition when deciding attribution; do not let an unverifiable attempt silently start a new clean chain. A governed correction can deliberately replace criteria without adopting outside edits. Prove missing pin and partial return cases · evidence: govkit/bin/lib/hand.mjs previousAttempt, retryProblem and pinnedProblem; govkit/bin/lib/deliver.mjs changedPaths; tasks 8–9 · touches: tasks
+- [open] The return tests still call passReview and start for each case after copying only the earlier plan state. Copy one complete reviewed/started fixture per source case family and retain the pure comparisons or the necessary actual Git edges. This is the outstanding bounded fixture repair · evidence: tests/govkit/hand-return.test.mjs atWork and returned, tests/TESTING.md, prior delivery review and task 4 · touches: tasks
