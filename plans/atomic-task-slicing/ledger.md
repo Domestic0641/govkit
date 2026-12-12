@@ -1139,3 +1139,284 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 28
+kind: delivery-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 36552f615
+summary: Focused proofs passed, but the project check failed and the assignment boundary and compatibility gaps prevent a delivery pass.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern="atomic boundary correction" tests/govkit/plan.test.mjs` · exit 0 · 0.2 s
+    # Subtest: atomic boundary correction: a file step is refused when the Write list is empty, and the Read text stays readable
+    ok 1 - atomic boundary correction: a file step is refused when the Write list is empty, and the Read text stays readable
+      ---
+      duration_ms: 27.95127
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 191.443024
+- task 2 · `node --test --test-name-pattern="atomic format persistence" tests/govkit/action-intent.test.mjs` · exit 0 · 2.8 s
+    # Subtest: atomic format persistence: a plan committed before the format keeps its old treatment, from its committed history
+    ok 2 - atomic format persistence: a plan committed before the format keeps its old treatment, from its committed history
+      ---
+      duration_ms: 605.300957
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2705.473791
+- task 3 · `node --test --test-name-pattern="atomic task dispatch" tests/govkit/hand-packets.test.mjs` · exit 0 · 6.1 s
+    # Subtest: atomic task dispatch: an eligible task runs on cheap-executor, and an authorized model override wins
+    ok 5 - atomic task dispatch: an eligible task runs on cheap-executor, and an authorized model override wins
+      ---
+      duration_ms: 1429.567006
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6094.522799
+- task 4 · `node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs` · exit 0 · 21.4 s
+    # Subtest: atomic task return: a repeated bad return does not add the same finding twice
+    ok 17 - atomic task return: a repeated bad return does not add the same finding twice
+      ---
+      duration_ms: 1274.76738
+      type: 'test'
+      ...
+    1..17
+    # tests 17
+    # suites 0
+    # pass 17
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 21384.60027
+- task 5 · `node --test --test-name-pattern="atomic task format|atomic boundary correction" tests/govkit/plan.test.mjs` · exit 0 · 0.3 s
+    # Subtest: atomic boundary correction: a file step is refused when the Write list is empty, and the Read text stays readable
+    ok 6 - atomic boundary correction: a file step is refused when the Write list is empty, and the Read text stays readable
+      ---
+      duration_ms: 4.902866
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 216.071036
+- task 6 · `node --test --test-name-pattern="atomic task lifecycle|atomic format persistence|simple work: the check requires the tasks|plan written checks the tasks against the repository|hold on the simple path" tests/govkit/action-intent.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs` · exit 0 · 8 s
+    # Subtest: simple work: the check requires the tasks, with no fingerprint of the whole plan; open and plan written take the one yes
+    ok 10 - simple work: the check requires the tasks, with no fingerprint of the whole plan; open and plan written take the one yes
+      ---
+      duration_ms: 714.728103
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7910.050315
+- task 7 · `node --test --test-name-pattern="atomic task lifecycle" tests/govkit/hand-rereview.test.mjs` · exit 0 · 0.2 s
+    # Subtest: atomic task lifecycle: a task the planner does here is left out of the group it prints
+    ok 3 - atomic task lifecycle: a task the planner does here is left out of the group it prints
+      ---
+      duration_ms: 1.032845
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 160.541779
+- task 8 · `node --test --test-name-pattern="atomic task dispatch" tests/govkit/hand-packets.test.mjs` · exit 0 · 6.1 s
+    # Subtest: atomic task dispatch: an eligible task runs on cheap-executor, and an authorized model override wins
+    ok 5 - atomic task dispatch: an eligible task runs on cheap-executor, and an authorized model override wins
+      ---
+      duration_ms: 1392.341809
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6020.247407
+- task 9 · `node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs` · exit 0 · 20.1 s
+    # Subtest: atomic task return: a repeated bad return does not add the same finding twice
+    ok 17 - atomic task return: a repeated bad return does not add the same finding twice
+      ---
+      duration_ms: 1090.942477
+      type: 'test'
+      ...
+    1..17
+    # tests 17
+    # suites 0
+    # pass 17
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 20000.967524
+- task 10 · `node --test --test-name-pattern="atomic rendered task" tests/govkit/plan.test.mjs` · exit 0 · 0.2 s
+    # Subtest: atomic rendered task: the plan template the planner fills yields the declared fields through the real parser
+    ok 1 - atomic rendered task: the plan template the planner fills yields the declared fields through the real parser
+      ---
+      duration_ms: 8.783087
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 165.659606
+- task 11 · `node --test --test-name-pattern="atomic execution guidance" tests/govkit/render.test.mjs` · exit 0 · 0.3 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 1 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 43.847595
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 215.332712
+- task 12 · `node --test --test-name-pattern="atomic task correction reuse" tests/govkit/action-intent.test.mjs` · exit 0 · 3.4 s
+    # Subtest: atomic task correction reuse: a Write boundary corrected alone needs its task handed again, though the code did not change
+    ok 1 - atomic task correction reuse: a Write boundary corrected alone needs its task handed again, though the code did not change
+      ---
+      duration_ms: 3165.507376
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3347.780872
+- task 13 · observation: not run by the command · Proof: The trial record shows reached runs, pass counts and cost, based on the saved hand-off, allowed diff, intake and observed proof, or reports the precise setup blocker.
+
+## Mechanical check
+- Size: 19 files changed, +905 -69 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 14): The task asks for the corrected assertion before the parser repair; the existing “none” baseline in the older case had to change with it, which is the correction the task names (“Correct the empty-list baseline”). The rendered-task case already existed in this file from the earlier test-only hand, so it was not written again. Otherwise no., task 2 (entry 15): The legacy control replaced the old fake-legacy case rather than sitting beside it, because the task forbids making legacy by taking the marker off a fresh start. The plan receipt is read through `recordSubmit` rather than `submitDraft`, since the plan at the open stage is not a draft file. Otherwise no., task 3 (entry 7): The tests pin the assignment shape as `hand.json.assignment` with `task`, `write`, `read`, `mechanical`, `proof.command`, `proof.expected`, `commit` (the HEAD baseline) and `actions`; tasks 8 and 12 share that shape. The snapshot failure is simulated by making one tracked file unreadable rather than by a corrupt index, so the check must read content, not only names. The eligible hand's default is expressed as `Profile: cheap-executor` on the task, which task 1's format check requires; "by default" therefore means the resolved profile of an eligible task, not an absent Profile line., task 4 (entry 10): No. The added HEAD-changed case and the two rename sides are the task's "changed HEAD" and "either side of a rename"; "no successful evidence" is read as above so the pre-existing skeleton draft is not mistaken for a filed pass., task 5 (entry 16): No. The write-list containment check uses the plan's Parts affected section, which only a plan with ratings holds; a plan without ratings has no parts to check against. The staged test changed one earlier expectation that accepted a default file step against `Write: none`, which is the behaviour this task corrects., task 6 (entry 17): The plan receipt returns its `rows` beside `output` and `complete`, because the staged persistence check reads them to see the missing-label report. The receipt's printed output is unchanged., task 8 (entry 21): Step 8.1 and 8.2 needed no new edit here: that code was delivered by the earlier attempt at this task and committed in `6127042c6`, and until now its proof was stopped only by the fixture defect step 8.3 corrects. This run therefore changed only the one fixture line, exactly as step 8.3 asks., task 9 (entry 22): Step 9.1 needed no new edit here: that code was delivered by the earlier attempt at this task and committed in `6127042c6`, and until now its proof was stopped only by the helper defect step 9.2 corrects. This run therefore changed only the one helper expression, exactly as step 9.2 asks., task 12 (entry 26): No. The hand changed only the test input that step 12.2 names, in the one file that step names, and left the committed implementation of step 12.1 as the base holds it; the earlier hand's diagnostic copy of the test was a temporary file that is gone, and nothing of it is delivered. The proof ran once against the repaired test and the committed code, and was run again only after that change., task 13 (entry 27): No counted runs because the pilot had a setup fault and the initial spend was unverified; no further launches under the approved cap. The trial-orchestration rule was waived for this setup only by the owner's words “Yes”; the real worker committed nothing.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 297.9 s
+    test at tests/govkit/hand-packets.test.mjs:856:1
+    ✖ B packet kit text: the review packet of such a plan holds them once (1409.543507ms)
+      Refusal: plan-invalid (retry-safe): task 1: step 1.1 edits govkit/cards/new-card.md, which is not on its Write list. Nothing was committed.
+          at refuse (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/govkit/bin/lib/refusal.mjs:6:70)
+          at checkPlanWritten (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/govkit/bin/lib/action.mjs:1849:44)
+          at routeRun (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/govkit/bin/lib/action.mjs:1384:82)
+          at file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/govkit/bin/lib/action.mjs:1032:48
+          at inCommand (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/govkit/bin/lib/git-store.mjs:29:16)
+          at route (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/govkit/bin/lib/action.mjs:1032:32)
+          at route (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/tests/govkit/fixtures.mjs:111:123)
+          at checked (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/tests/govkit/fixtures.mjs:249:80)
+          at buildOpenAndPlan (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/tests/govkit/flow.mjs:71:3)
+          at fresh (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/atomic-task-slicing/tests/govkit/fixtures.mjs:74:53) {
+        exit: 1
+      }
+- Proof lines: task 1 ff1b659da426; task 2 ab125a816eaf; task 3 c87e43099171; task 4 02cb670004ca; task 5 34cfc04eeb95; task 6 66f3c83cb6cd; task 7 6066913b4c47; task 8 f40da46dcde8; task 9 ef49dd6f382b; task 10 ff18b02c4446; task 11 0613f5338ea9; task 12 7eab1626a50f; task 13 5f70fb4a4480
+- Checked on: code e438c6978bacbc5806a234aad8ee126b5dd4325c · default branch dec03f3a0f2627cc850b01337fa0a69e391e208e · project check failed
+flags: proof is an observation only, task 13; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 8; differs from the task, task 9; differs from the task, task 12; differs from the task, task 13; project check failed
+
+## What was read and what the check flagged?
+Read the approved item, plan and corrections, ledger and worker evidence, mechanical check and changed files, testing and documentation standards, and the diff from the passed plan review to delivery. All twelve command proofs exited zero; the scratch trial is an observation, not a command pass. The integrated project check exited 1 in the kit-text review-packet case. The differences flagged against individual evidence were checked against the diff, including the later fixture-only repairs.
+
+## Is each task delivered as planned?
+- Format and rendered-template baselines (task 1): the diff contains the parser, boundary and filled-template assertions. The initial and corrected negative baselines are recorded; the relevant selectors are green. The assertions do not cover the full route's handling of `Read: none` or malformed lists.
+- Lifecycle baseline (task 2): the diff adds path-specific refusals, a real fresh-plan receipt, committed legacy and replaced-draft cases, grouping, size and correction assertions. The focused proofs are green, but the mixed-work case calls the grouping helper rather than the command that prints the recommendation.
+- Dispatch and return baselines (tasks 3–4): the recorded old-state mismatches and green proofs cover single dispatch, override, uncertain launch, proof fields, staged/worktree deltas and repeat intake. The retry test covers an allowed prior edit only; the unusable-metadata case changes the result task number, not the stored snapshot. The return table uses fresh planned repositories per case rather than isolating pure comparisons and reusing a bounded planned state.
+- Task format and lifecycle (tasks 5–6): the parser, empty-Write step check and committed format marker/receipt are present; named checks pass. The combined route still rejects a documented empty Read list and does not validate exact canonical files as planned. Shared fixture migration missed the packet fixture used by the failing project check.
+- Next-task grouping (task 7): eligible-only and contiguous grouping work in the helper; the execute recommendation is suppressed whenever any remaining task says `here`.
+- Dispatch and return (tasks 8–9): the authorized one-line proof fixture repairs leave the assertions intact. Normal fake launches pin criteria and covered returns reject changes, but the assignment is not persisted before launch, the snapshot can omit tracked worktree paths, and re-handing can absorb edits rejected by the previous hand.
+- Planner template and execution guidance (tasks 10–11): the new fields are visible and the three limits are lower. The parser-only rendered proof misses the empty-Read validation conflict and the execute wording assumes a recommendation the command does not always print.
+- Evidence reuse (task 12): the repaired Write-only fixture proves that this change requires a new hand without a code change. The projection does not preserve the old comparison for legacy tasks, or the complete proof of new ineligible tasks.
+- Scratch observation (task 13): the audit reports the precise setup blocker and cleanup check, one attempted pilot and no counted runs or passes. That satisfies the alternative observation in the task, not its live-pass objective. Cost and independent proof were unavailable and no further launch was attempted.
+
+## Did anything unplanned change?
+No extra delivered product file: all 19 product files are named by task steps; the other two files in the git diff are the change plan and ledger and record corrections and evidence. The earlier out-of-hand parser edits are recorded as reverted/preserved outside the delivery; `inputs.mjs` is unchanged. The changes to existing read-file attribution and legacy evidence reuse are unplanned effects of modifying the parser/projection, despite the files themselves being in scope.
+
+**Scope, ratings and unnamed requirements.** The plan's parts and work aim at the approved task contract; all delivered product paths lie in those parts. No numerical file cap, automatic execution loop, sandbox or new approval gate was added. The existing high risk, middle openness and high reach still fit. The item excludes delivery-review policy changes and the plan preserves legacy reuse: the lost Read attribution and changed evidence comparator do not meet those constraints. Kit-text placement was checked against the rows: judgment and fields belong in the template and hand order in the card; no byte ceiling was raised, but two prompts are not true on their actual command paths as noted below.
+
+## Was every action taken covered by an approval?
+Compared each evidence Actions section with the task actions, the approved plan envelope and the recorded owner words. The scratch project setup, local fixture commits and removal are the only reported special-action class and match the scoped trial approval and planner exception; the record reports no worker commit, outside-project work, publishing, installation or Windows action. The test commit-timing exception is a waiver, not a green proof: the old-state observations were returned first. The later owner yes covers the empty-list and durable-format correction, not more trial work. The pilot used the wrong launcher but the recorded process and edits stayed in the disposable project. Spend is unverified, so compliance with the cost ceiling is not established by this evidence.
+
+## Were the planned tests and documents made?
+The planned selectors ran and passed per the mechanical record; the full project check failed. The staged proof assertions were retained through the later fixture corrections. The parser/grouping unit assertions are in process and the fake launcher is suitable for the lifecycle edges, but the return suite repeatedly builds the full planned state and has no negative retry-attribution case. The planner template now teaches pairing, edit/context lists and eligibility, and the execution card removes manual grouping advice. The documents are concise and the size proof is green; empty Read syntax and the mixed-mode hand-off instruction must match the actual commands. The trial report states the blocker rather than claiming a pass.
+
+## Is each scenario shown by evidence?
+To check: Open a new task draft. A behavior change belongs with its direct test, or its task records why they are separate. The template diff supports this planner judgment.
+To check: Open a new task and look for separate Write and Read lists. An edit file is distinct from context; a task needing no context should be able to say `Read: none`. The fields and usual boundary refusals are shown, but the full route does not honor all the documented forms.
+To check: Compare a small mechanical task with one needing judgment. The first says eligible and names a cheap worker and one short proof; the second gives its reason for exclusion. The parser and dispatch evidence support the ordinary cases.
+The weakened-check scenario is only partially shown: changed/omitted proof fields and ordinary out-of-list edits fail on direct return, and changing the Write boundary invalidates the shown evidence. A retry can absorb previously refused work, a tracked worktree edit can be missed, and the saved-assignment timing does not meet the promised pre-dispatch record. The setup-blocked pilot supplies no live pass.
+
+## What could be improved
+- Check that the selected live launcher can use the verified scratch workspace and report spend before launching · why: a registered workspace did not determine the actual launcher and the trial could not establish its cost or count the pilot · seen: govkit/audit/atomic-task-slicing-trial.md · for: sessions
+
+## Findings
+- [open] The project check fails before exercising kit-text packet rendering: the migrated shared fixture still names the original edit list after KIT_PLAN swaps its step to the new card; fix the shared variant for both packet cases without weakening the boundary · evidence: recorded project check; tests/govkit/hand-packets.test.mjs KIT_PLAN and both B packet kit text cases · touches: delivery
+- [open] An eligible re-hand takes its baseline from the current dirty tree without consulting the previous assignment or refusal. An outside edit left by the rejected attempt is therefore unchanged relative to the new baseline and can be carried into accepted evidence. The positive retry test never exercises this case · evidence: govkit/bin/lib/hand.mjs handRun snapshot and pinnedProblem; tests/govkit/hand-return.test.mjs eligible retry; plan step 9.1 · touches: delivery
+- [open] The worktree snapshot uses an empty temporary index, so a tracked path now matched by an ignore rule is omitted from both worktree snapshots; modifying or deleting that path only in the worktree leaves its real index entry unchanged and is missed. Track all tracked worktree paths independently and fail closed for unusable baselines · evidence: govkit/bin/lib/deliver.mjs snapshotOf and changedPaths; govkit/bin/lib/hand.mjs pinnedProblem; plan steps 8.1 and 9.1 · touches: delivery
+- [open] The eligible assignment is written to hand.json only after launch returns or throws uncertainty, not before starting work. A process interruption after the worker starts can leave a worker without the saved pin · evidence: govkit/bin/lib/hand.mjs handRun launch and hand.json writes; plan executive summary and step 8.2 · touches: delivery
+- [open] Exact file lists are not enforced end to end: the refs check rejects the advertised `Read: none`, while a list starting with `none` skips validation but its backticked paths still enter assignmentOf. The path checker also accepts noncanonical `./` forms and the refs predicate accepts Git trees rather than requiring files. Cover the real route as well as the pure parser · evidence: govkit/bin/lib/plan.mjs pathEntries, PATH, atomicTaskProblems, checkPlanRefs; govkit/bin/lib/action.mjs checkPlanWritten; govkit/records/plan.md · touches: delivery
+- [open] The new structured Read array replaces the existing text field, but the changed-files view and delivery check still read that field as text and therefore no longer see the named read paths for atomic tasks. Preserve the existing reporting behavior or use the retained readText in both consumers · evidence: govkit/bin/lib/plan.mjs parseTask; govkit/bin/lib/inputs.mjs changedFilesLines; govkit/bin/lib/deliver.mjs named-files check; plan steps 5.1 and 8.1 · touches: delivery
+- [open] Evidence reuse no longer preserves legacy behavior and can reuse a changed proof: termsOf omits raw Read and raw Proof, so different legacy Read paths compare equal and later backticked commands in an ineligible proof can change without changing its projection · evidence: govkit/bin/lib/deliver.mjs deliveredTasks and termsOf versus the review-base text comparator; govkit/bin/lib/plan.mjs parseProof and assignmentOf; plan step 12.1 · touches: delivery
+- [open] Execute gives no next hand-off recommendation in a mixed worker/planner plan, even when there is an eligible worker task; the card now relies on that recommendation. The helper test does not exercise the printing gate · evidence: govkit/bin/lib/action.mjs handedWork all-worker condition; govkit/cards/execute.md; tests/govkit/hand-rereview.test.mjs grouping cases; plan step 7.1 · touches: delivery
+- [open] The return suite rebuilds the approved and reviewed plan for each table row instead of using the planned bounded Git fixture and in-memory comparisons; keep the lifecycle proofs at the Git edge and reuse their starting state where the testing guide requires it · evidence: tests/govkit/hand-return.test.mjs atWork and returned; tests/TESTING.md In memory first and Starting states are copied; plan Tests and step 4.1 · touches: delivery
