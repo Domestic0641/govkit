@@ -4735,3 +4735,145 @@ none; the trial follow-ups were already offered and named in entry 34.
 
 ## Findings
 none
+
+---
+
+entry: 44
+kind: delivery-review
+record: plan-ledger
+plan: rules-trimmed
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 9e7f6ea6f
+summary: Project check passed and both duplicate instructions are gone; the trial audit still misattributes the retained file comparisons.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 4 · `node govkit/bin/govkit.mjs rule ratings` · exit 0 · 0.1 s
+    for a part that everything uses. Removing what nothing uses adds no reach.
+    
+    Rate what starts in Phase 1; make it firm in Phase 2 from the parts and approach. A worker or reviewer flags a rating that is too low. After approval, raise on new facts and meet the higher rating before building more; tell the owner at the next ask or report. Only the owner lowers a rating. Use `govkit level` to record ratings or path.
+    
+    A fresh reviewer receives the work and its evidence, without the author's summary. The owner can name a fresh or in-context delivery reviewer; record their words.
+    
+    An approved revision is checked against the findings that led to it, with a fresh review for a revision beyond those findings or replacement of over half the meaning; record the choice and reason at approval. The ask says which and why, and the owner may change it with a word.
+    
+    Mark in-place at Phase 1 end only with all ratings low: wording or a setting value in one or two safe-listed files, no code or requirement change, and one look or command shows it right.
+    
+    A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line.
+    
+    ## Who runs on what
+    
+    A profile is a model and an effort. See `govkit models`. Use a cheap executor only for a small mechanical task with a command-run proof.
+- task 9 · `node --test --test-name-pattern='the planning card holds its steps' tests/govkit/render.test.mjs` · exit 0 · 0.2 s
+    # Subtest: the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule
+    ok 1 - the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule
+      ---
+      duration_ms: 4.730506
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 153.102947
+- task 10 · `node --test --test-name-pattern='the static text holds' tests/govkit/render.test.mjs` · exit 0 · 0.2 s
+    # Subtest: the static text holds the always rule and the blocked-route topic
+    ok 1 - the static text holds the always rule and the blocked-route topic
+      ---
+      duration_ms: 2.238612
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 150.177291
+- task 13 · `node --test --test-name-pattern='the kit.s text matches its list of limits|the four planning keys' tests/govkit/text-limits.test.mjs` · exit 0 · 0.2 s
+    # Subtest: limit: the four planning keys cover the projected variants
+    ok 2 - limit: the four planning keys cover the projected variants
+      ---
+      duration_ms: 29.524959
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 163.039681
+- task 14 · observation: not run by the command · Proof: Inspect the short audit record, observed lifecycle, two installed-source comparisons and per-run cost evidence; pass only what the retained observations support. Full installed-source equality, per-run rule receipt/fetch and independent timer cleanup are not verified. No rerun.
+- task 15 · `TMPDIR=$PWD/.govkit node --test --test-name-pattern='over half of the Meaning changed is a first review again' tests/govkit/hand-rereview.test.mjs` · exit 0 · 2.8 s
+    # Subtest: re-review: over half of the Meaning changed is a first review again, and the packet says so
+    ok 1 - re-review: over half of the Meaning changed is a first review again, and the packet says so
+      ---
+      duration_ms: 2584.678796
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2756.854366
+
+## Mechanical check
+- Size: 6 files changed, +30 -8 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: govkit/preamble/blocked-route.md
+- Evidence that differs from the task: task 13 (entry 41): The guide line had already been replaced before this hand; verified against main and current inventory rather than replacing it again., task 14 (entry 43): The earlier outer orchestration exception and the three trial-proof waivers are recorded separately. The verified trial outcomes are retained with the three limits; no rerun or fabricated evidence.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 268.8 s
+    Time: 268.8 s in the run, against 360 s at growing; 891 tests
+    Test files over 150 s: none
+- Proof lines: task 4 27892a18ade2; task 9 fd7469bce892; task 10 6426586163a7; task 13 3912fcf91f2d; task 14 90aea0b2b20e; task 15 91467c9f98b8
+- Checked on: code 56e33ec1bf365a86b1405c8644f97461534c3dc2 · default branch b043cf298c21b351066caa525ef12faec2305085 · project check passed
+flags: proof is an observation only, task 14; differs from the task, task 13; differs from the task, task 14
+
+## What was read and what the check flagged?
+Read both packet parts, the approved Meaning changes and affected tasks at HEAD, the correction diff and changed-file list, the earlier review, affected standards, trial audit, approvals and new evidence. The project check passed all 891 tests in 268.8 s; all five command proofs passed. The remaining flags are an observation-only trial proof and two evidence differences: verifying the guide limit lines already changed, and separately recording the trial waivers. The unchanged blocked preamble is expected in this correction. I ran no tests.
+
+## Is each task delivered as planned?
+- Ratings trim (task 4): removed only the machine-supplied stronger/weaker planner prompt, which still honours a recorded choice. Kept the rating criteria, both owner review choices, in-place test and local-task safeguards. The rule proof passed and the file is 2,862 bytes.
+- Default routes and static block (tasks 9–10): preserved the pre-approval/write stop and exclusive findings route; the command still returns to planning. Removed the duplicate only, regenerated the managed copy and left the blocked preamble and local text intact. Both focused proofs passed.
+- Exact limits (task 13): both cases passed, and the three corrected limits fell to match the new sizes. No raises. Acceptance must name removal of the old limit (`govkit/standards/testing-guide.md`, 2,919 bytes) and addition of the moved limit (`govkit/records/testing-guide.md`, 2,850 bytes).
+- Retained trial evidence (task 14): the record shows three local lifecycle completions with the named model and successful checks, five total starts, verified directory/project/workspace/agent cleanup and per-attempt observed estimates that sum to $1.03857. The three approved proof gaps remain explicitly unverified. The file comparisons are documented for the initial setup, not substantiated for the isolated setup as now stated. See the finding; no new trial is needed to correct attribution.
+- Full re-review packet receipt (task 15): the assertion compares the packet's actual contents with the loaded research statement, not a fixed heading or a link. The other full-packet assertions and bounded-case coverage remain. The focused proof and the project check passed.
+- Other tasks: unchanged since entry 35.
+
+## Did anything unplanned change?
+No extra product changes: all six correction paths are in Parts affected and named by the affected tasks. The plan and ledger changes and recorded check timings are governance records. The only discrepancy is a factual claim in the planned audit edit, noted below.
+
+The revised parts stay within the approved trim and its verification. The packet test guards receipt without changing runtime behaviour, and the two deletions remove instructions the commands already implement, leaving the manual safeguards in place. No requirement, profile selection, routing, or command code changed; the existing guide-lookup exception is unchanged. Ratings remain high risk, middle openness and high reach. The audit finding concerns the accuracy of the delivery evidence, not an extension of the item.
+
+## Was every action taken covered by an approval?
+No additional protected action taken in this correction. Compared the evidence's actions sections with the task Actions lines, the plan's always-yes list and the ledger: the original local fixture actions and isolated setup were already checked in the earlier review (entry 35), and the approval for the correction (entry 36) authorizes reconciliation and the three named proof exceptions, not a rerun. No rerun or new fixture action is recorded.
+
+## Were the planned tests and documents made?
+The focused packet case checks the machine-delivered body against its source, so prose changes alone do not break it; it does not use prose presence as evidence of writing quality or agent conduct. It and the project check passed. The corrected guidance and generated block make their planned points to their readers. The audit distinguishes the three waived gaps from observed results, but its statement about which setup had the byte comparisons is not supported as written. Other tests and documents: unchanged since entry 35.
+
+## Is each scenario shown by evidence?
+There are no new or changed requirement scenarios or owner confirmations. The corrected delivery shows the reduced sizes and the live record shows three completed lifecycles on the named isolated snapshot, not proof of every workflow path or every waived detail. The comparisons must be attributed to their actual snapshot before the audit is complete.
+
+## What could be improved
+unchanged since entry 35
+
+## Findings
+- [open] Attribute the two retained installed-file comparisons to the setup and source that actually produced them. The audit records the comparisons under the stopped initial setup, but its new re-check assigns them to the successful isolated setup and then identifies that baseline as the one reused by the counted clones. The two setups used different snapshots and both compared source files differ between the outer revisions. Cite a retained record for a second comparison if one exists; otherwise report only the initial comparison and explicitly leave the isolated baseline's equality unverified under the existing waiver. Do not rerun the trial. · evidence: `govkit/audit/rules-trimmed-trial.md:11,20,42`, initial and isolated outer revisions `dff660460e20` and `486f7f0ab`, trial evidence (entries 34 and 43), approved correction (entry 36), reconciliation step (14.6) · touches: delivery
