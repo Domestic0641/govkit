@@ -4877,3 +4877,41 @@ unchanged since entry 35
 
 ## Findings
 - [corrected] Attribute the two retained installed-file comparisons to the setup and source that actually produced them. The audit records the comparisons under the stopped initial setup, but its new re-check assigns them to the successful isolated setup and then identifies that baseline as the one reused by the counted clones. The two setups used different snapshots and both compared source files differ between the outer revisions. Cite a retained record for a second comparison if one exists; otherwise report only the initial comparison and explicitly leave the isolated baseline's equality unverified under the existing waiver. Do not rerun the trial. · evidence: `govkit/audit/rules-trimmed-trial.md:11,20,42`, initial and isolated outer revisions `dff660460e20` and `486f7f0ab`, trial evidence (entries 34 and 43), approved correction (entry 36), reconciliation step (14.6) · touches: delivery · why: The scoped correction identifies both snapshots separately. The successful isolated setup command independently ran both comparisons with fail-fast enabled before returning its own explicit workspace creation; record that observed provenance and its limits without rerunning.
+
+---
+
+entry: 45
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: d7b5b66b6
+summary: Attributed the stopped and successful setup comparisons to their distinct snapshots.
+task: 14
+outcome: done
+worker: this session
+
+
+## Done
+Corrected the trial audit only. Separated the initial working-tree comparisons from the successful isolated setup. Recorded the separate fail-fast comparison sequence for the latter, its subsequent explicit project and workspace confirmation, and hashes for the two retained source files. No fixture, model, test, or host operation was repeated.
+
+## Proof observed
+The retained setup command completed both named comparisons before returning the isolated project and workspace, and the stopped setup has its own separate snapshot and comparisons. Verified both named checks are correctly attributed: passed
+
+Whole-install equality, per-run rule receipt/fetch and an independent timer inventory remain not verified and waived in approval entry 36. No check of one setup is presented as proof of another or of a counted clone.
+
+## Differs from the task
+No; only the provenance correction in the audit was carried out. Earlier lifecycle and cleanup observations and waivers are unchanged.
+
+## Actions that needed a yes
+none: no new setup or cleanup action was taken.
+
+## What could be improved
+none
+
+## Findings
+none

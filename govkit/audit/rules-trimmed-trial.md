@@ -8,7 +8,7 @@ Before any model call the fixture had two configuration refusals: model settings
 
 ## Setup outcome
 
-- Outer code parent: `dff660460e20f041059387fac991d41c93817058`; the disposable tagged snapshot of the changed kit was `7470069230fc0fdb4983070367c03d7866415524`. The disposable project default branch after install and both configuration fixes was `e8dfeb51cd6c51a836600fda074b77ee5590dc61`. Byte-compared the installed ratings rule and testing standard to the changed sources and checked model configuration. No fixture change branch or merge was made.
+- Outer code parent: `dff660460e20f041059387fac991d41c93817058`; the disposable tagged snapshot of the changed kit was `7470069230fc0fdb4983070367c03d7866415524`. The disposable project default branch after install and both configuration fixes was `e8dfeb51cd6c51a836600fda074b77ee5590dc61`. The first setup command byte-compared the installed ratings rule and testing standard to the same working-tree files it had copied. This was before any agent call and before the two configuration fixes. These observations belong only to snapshot `7470069230fc0fdb4983070367c03d7866415524`. No fixture change branch or merge was made.
 - The one agent start selected the pre-existing change workspace rather than the requested fixture page; the launch response showed a cwd outside the fixture. Stopped it immediately. The sole agent was reported as Pi / `deepseek/deepseek-flash` (the provider's V4.1 Flash 1017); the planned fixture roles were not reached. The process environment still carried an inherited `PASEO_WORKSPACE_ID`; its effect was not isolated in a separate run.
 - Command counts: six agent shell calls, including two read-only `govkit next` calls. No writing command was observed, no extra draft appeared, no new change ref was created, and the source head stayed at the expected reviewed commit. The two earlier disposable configuration refusals happened before the agent start. There were no fixture route attempts or refusals after the misplaced start; correct start-directory isolation remained the first unmet milestone.
 - Launcher-reported spend: $0.003682164 (9,491 input, 9,344 cached, 649 output tokens reported). Counting both input and cached fields at peak miss price, conservatively, gives at most $0.0064293 on these counters. One setup start, two setup fixes, zero counted runs. No end-to-end result was observed or accepted.
@@ -39,7 +39,11 @@ Cleanup verified: removed 21 trial-owned agents and four registered disposable p
 
 ## Delivery re-check of the retained observations
 
-During the isolated setup, `cmp` matched the installed ratings rule and testing standard byte for byte against the changed workspace files. The local snapshot was made by archiving the named outer commit and installed with the normal installer. The three counted clones reused the installed baseline. There was no retained byte comparison of every installed file in every fixture.
+The two setups made their comparisons independently. The stopped setup's results are described under its own snapshot above. They are not evidence about the successfully isolated fixture.
+
+**Retained observation for the second setup:** the fail-fast (`set -euo pipefail`) setup command archived outer commit `486f7f0ab` into disposable source snapshot `0bf3edb0db01ccd03c161bfef27d129a972cbd56`, installed it, then ran `cmp` separately for `govkit/rules/ratings.md` and `govkit/standards/testing.md` against the installed files in the `setup` project. In that same command, after both comparisons and the model listing, Paseo returned project `prj_11b6d88b8469c80e` and explicit workspace `wks_44e2c7d96a4748da` on the isolated `setup` path. A comparison failure would have stopped that command before those responses. This records the originally observed command sequence and result, not a new comparison after teardown.
+
+For identifying the compared source, SHA-256 of the two files at outer commit `486f7f0ab` is `5c5d44ff0ab597bfbb489dc36ba80f4903cd97e822e7fdf7d9f8402d67da5818` for the ratings rule and `11d6def90d67215339c8ce34668419b7d6ff8de614d21f35cd809dde828ed99f` for the testing standard. These are hashes of the retained source, not newly obtained hashes of the deleted installations. The three counted clones reused the isolated baseline; they did not get separately recorded byte comparisons. Whole-install equality remains unverified.
 
 | Attempt | Conservative estimate from observed usage |
 |---|---:|
@@ -52,6 +56,6 @@ During the isolated setup, `cmp` matched the installed ratings rule and testing 
 
 The successful estimates use visible launcher totals plus committed route usage at peak list prices; some usage may overlap. The stopped start's estimate conservatively prices its reported cached and uncached input as uncached. None of these estimates is represented as an invoice.
 
-**Verified:** three local end-to-end completions with the named model, approvals and proof records; checked project outcomes; the two installed file comparisons; and no remaining matching fixture directories, Paseo projects, workspaces or agents.
+**Verified:** three local end-to-end completions with the named model, approvals and proof records; checked project outcomes; the two named comparisons made during each setup; and no remaining matching fixture directories, Paseo projects, workspaces or agents.
 
 **Not verified:** whole-install byte equality, per-run receipt or fetch of the changed rules, and independent timer cleanup. On the approved correction the owner said “Yes” to waiving these three proof details only. They remain unverified; the waiver is not a pass and does not cancel the three observed lifecycle completions. No fresh fixture, agent or model call was made for this re-check.
