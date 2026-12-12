@@ -1293,3 +1293,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 30
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 0855489ae
+summary: Independent callers verified; the active-branch refusal now precedes a checkout expectation.
+reviewer: same context · gpt-6.3-astra
+
+
+## What was corrected
+Finding 27.1: separated holders and second callers in five cases. The evidence flag describes compliance, not a deviation.
+
+## Checked against
+Task 16, entry 29 and 0855489ae: only the three planned test files changed besides the ledger, no special actions, original assertions retained and all five passed. Project check failed before the old checkout assertion, so delivery is not cleared.
+
+## Findings
+- [open] Distinguish active-change refusal on change/other from ordinary wrong-checkout refusal and preserve no-write coverage for both. · evidence: project check at 0855489ae, tests/govkit/action-intent.test.mjs:148-150 · touches: tasks
