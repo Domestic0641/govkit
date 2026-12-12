@@ -1530,3 +1530,32 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 38
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 3645a1979
+summary: Direct requirement duplication removed; suite passed with two timing exceptions outside the measured approval.
+reviewer: same context · gpt-6.3-astra
+
+
+## What was corrected
+Completion refused direct edits from step 3.4. Task 19 restored only the nine duplicates so the approved item remains the sole source for automatic application.
+
+## Checked against
+Compared delivery review e66bf1686 to 3645a1979: only the sessions requirement file changed outside the records. Its zero diff against main is the intended proof, not missing work. No extra actions, changes to tests or production, or changes to scenario evidence. All 885 tests passed in 269.8 s. Three files remained within their measured allowances.
+
+## Findings
+- [open] tests/govkit/complete-clones-and-checks.test.mjs took 63.1 s against the 60 s limit and was not among the four approved files. · evidence: project check at 3645a1979 · touches: delivery
+- [open] tests/govkit/hand-packets.test.mjs took 71 s against the 60 s limit, above the previously approved 68.4 s measurement. · evidence: project check at 3645a1979 · touches: delivery
+- [open] the test file `tests/govkit/action-corrections.test.mjs` is changed and took 64.1 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
+- [open] the test file `tests/govkit/action-intent.test.mjs` is changed and took 62.2 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
+- [open] the test file `tests/govkit/complete-merge.test.mjs` is changed and took 103.7 s in the run, over its 60 s limit: trim it, or let it stand and the owner allows it at acceptance · evidence: the project check in the mechanical check · touches: delivery
