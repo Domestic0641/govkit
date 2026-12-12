@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
