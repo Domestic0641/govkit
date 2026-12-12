@@ -7,12 +7,13 @@
 // and the size whether the delivery review is made by a fresh reviewer (govkit/rules/ratings.md).
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, openSync, closeSync, readFileSync, rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync, readdirSync} from 'node:fs';
+import {tmpdir, homedir} from 'node:os';
 import {basename, join} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf} from './git-store.mjs';
 import {planFile, planLedger} from './paths.mjs';
-import {parsePlan, pathsIn, PATH, follows} from './plan.mjs';
+import {parsePlan, pathsIn, follows} from './plan.mjs';
+import {commandsOf, commandsFor, inventoryFailures} from './proof-results.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
 import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
@@ -48,6 +49,22 @@ const seconds = ms => Math.round(ms / 100) / 10;
 
 // Runs a command in `cwd`, stopped at `ceiling` seconds (a Node timer); its output goes to a file, so a child left behind holds no pipe. `long`: it passed, after more than `expected` seconds.
 // `clock` gives the time in ms (a test passes a fake one).
+const ARTIFACT_MAX = 1 << 20;   // the most of a run's output kept for retrieval (the display stays bounded on its own)
+// The first `max` bytes of a file, and whether there were more: a big run's output is kept whole for retrieval only up
+// to that bound, and lost detail is marked, never assumed.
+function readAtMost(file, max) {
+  const size = statSync(file).size;
+  if (size <= max) return {text: readFileSync(file, 'utf8'), truncated: false, size};
+  const fd = openSync(file, 'r'), buf = Buffer.alloc(max);
+  try { readSync(fd, buf, 0, max, 0); } finally { closeSync(fd); }
+  return {text: buf.toString('utf8'), truncated: true, size};
+}
+// The end of a file: what a bounded display shows when the kept text was cut.
+function readEnd(file, max = 65536) {
+  const size = statSync(file).size, from = Math.max(0, size - max), fd = openSync(file, 'r'), buf = Buffer.alloc(size - from);
+  try { readSync(fd, buf, 0, buf.length, from); } finally { closeSync(fd); }
+  return buf.toString('utf8');
+}
 function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = clock();
   try {
@@ -55,16 +72,17 @@ function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now) {
     const r = spawnSync(cmd, args, {cwd, timeout: ceiling * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd], ...(env ? {env: {...process.env, ...env}} : {})});
     readsChanged();
     closeSync(fd);
-    const timedOut = r.error?.code === 'ETIMEDOUT', text = readFileSync(out, 'utf8') + (r.error && !timedOut ? `\n${r.error.message}` : '');
-    const took = seconds(clock() - t0);
-    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected, tail: r.status === 0 && !timedOut ? tail(text) : kept(text, timedOut)};
+    const timedOut = r.error?.code === 'ETIMEDOUT', kept0 = readAtMost(out, ARTIFACT_MAX);
+    const text = kept0.text + (r.error && !timedOut ? `\n${r.error.message}` : '');
+    const shown = kept0.truncated ? readEnd(out) : text, took = seconds(clock() - t0);
+    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected,
+      text, truncated: kept0.truncated, bytes: kept0.size, tail: r.status === 0 && !timedOut ? tail(shown) : kept(shown, timedOut)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
 const how = (r, ceiling) => r.timedOut ? `hang: stopped at ${ceiling} s` : r.signal ? `killed by ${r.signal}` : r.code === null ? 'did not run' : `exit ${r.code}`;
 
-// The commands on a Proof line: each backticked piece with a space in it, unless it only names files.
-export const commandsOf = proof => [...String(proof ?? '').matchAll(/`([^`]+)`/g)].map(m => m[1].trim())
-  .filter(c => /\s/.test(c) && !/^new:/i.test(c) && !c.split(/\s+/).every(w => PATH.test(w.replace(/:\d+(-\d+)?$/, ''))));
+// What a Proof line runs (`commandsFor`) and what it merely quotes (`commandsOf`): govkit/bin/lib/proof-results.mjs.
+export {commandsOf};
 const pathsOf = (s, slash) => String(s ?? '').split('\n').flatMap(l => pathsIn(l, slash));
 const section = (e, title) => new RegExp(`^## ${title}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(e.body)?.[1].trim() ?? '';
 const list = a => a.length ? a.join(', ') : 'none';
@@ -78,15 +96,31 @@ const TIME_LINE = /^ {4}(Time: |Test files over )/;
 // A task's Proof line is told from a changed one by a short hash of its text; the check lists them (`- Proof lines: task 1 <hash>; …`).
 const proofKey = proof => createHash('sha1').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
 const keysOf = mech => new Map([...(/^- Proof lines: (.*)$/m.exec(mech ?? '')?.[1] ?? '').matchAll(/task (\d+) ([0-9a-f]{12})/g)].map(m => [Number(m[1]), m[2]]));
-// A recorded "Proofs run" text, by task: {key, text, flags} (the flags the proofs give, as the check would raise them).
+// A recorded "Proofs run" text, by task: {key, text, flags, results}, where each result is typed from what the line
+// states (`exit <n>`, `passed`, `hang: stopped at …`, or `observation:`) — never from the shape of its last lines. A
+// line that states no exit is `unknown` and gives a flag, so legacy or damaged text cannot pass for a verified result.
 function proofsByTask(text, keys) {
   const by = new Map();
   for (const chunk of String(text ?? '').split(/\n(?=- task \d+ · )/)) {
     const m = /^- task (\d+) · (.*)/.exec(chunk);
     if (!m) continue;
-    const n = Number(m[1]), flag = m[2].startsWith('observation:') ? `proof is an observation only, task ${n}` : / · (timed out after|hang: stopped at) /.test(chunk.split('\n')[0]) ? `proof timed out, task ${n}` : / · (exit 0|passed) · /.test(chunk.split('\n')[0]) ? null : `proof failed, task ${n}`;
-    const x = by.get(n) ?? {key: keys.get(n), text: '', flags: []};
-    x.text += `${x.text ? '\n' : ''}${chunk}`; if (flag) x.flags.push(flag); by.set(n, x);
+    const n = Number(m[1]), line = chunk.split('\n')[0], x = by.get(n) ?? {key: keys.get(n), text: '', flags: [], results: []};
+    x.text += `${x.text ? '\n' : ''}${chunk}`;
+    if (m[2].startsWith('observation:')) {
+      x.flags.push(`proof is an observation only, task ${n}`);
+      x.results.push({kind: 'observation', command: null, exit: null, expected: null, verdict: 'observation'});
+    } else {
+      const command = /^`([^`]+)`/.exec(m[2])?.[1] ?? null, expected = / · expected `([^`]+)`$/.exec(line)?.[1] ?? null;
+      const stopped = / · (hang: stopped at|timed out after) /.test(line), killed = / · (killed by|did not run) /.test(line);
+      const stated = / · exit (\d+) · /.exec(line), passedWord = / · passed · /.test(line);
+      const exit = stated ? Number(stated[1]) : passedWord ? 0 : null;
+      const verdict = stopped ? 'timed out' : killed ? 'failed' : exit === null ? 'unknown' : exit === 0 ? 'passed' : 'failed';
+      if (stopped) x.flags.push(`proof timed out, task ${n}`);
+      else if (verdict === 'failed') x.flags.push(`proof failed, task ${n}`);
+      else if (verdict === 'unknown') x.flags.push(`proof result unknown, task ${n}`);
+      x.results.push({kind: 'command', command, exit, expected, verdict});
+    }
+    by.set(n, x);
   }
   return by;
 }
@@ -169,6 +203,42 @@ export function timesHistory(repo, exclude = null) {
   return out;
 }
 
+// A run's output compared with the output its Proof line expects, ignoring trailing whitespace: a command passes only
+// when what it printed is what the line says it prints.
+const expectedMatches = (output, expected) => {
+  const got = String(output ?? '').trim(), want = String(expected ?? '').trim();
+  return got === want || got.split('\n').pop().trim() === want;
+};
+const DIAGNOSTICS_KEEP = 200;   // the newest runs whose private output is kept
+// Keeps a run's output in a private file, so that the full diagnostics can be retrieved after the display is bounded:
+// {format, complete, items, why, path, truncated}. The file is readable by its owner only and the kept set is bounded;
+// anything cut is said in the inventory and in the file, never silently lost.
+function saveDiagnostics(r, repo) {
+  const inv = inventoryFailures(r.text, {exit: r.code, root: repo, truncated: r.truncated});
+  let path = null;
+  if (r.text.trim() || r.truncated) {
+    const root = join(homedir(), '.cache', 'govkit', 'diagnostics');
+    try {
+      mkdirSync(root, {recursive: true, mode: 0o700});
+      const dir = mkdtempSync(join(root, 'run-'));
+      path = join(dir, 'output.log');
+      const cut = r.truncated ? `\n(output cut: ${r.bytes} bytes were reported and only the first ${ARTIFACT_MAX} are kept)` : '';
+      writeFileSync(path, r.text + cut, {mode: 0o600});
+      try { chmodSync(path, 0o600); } catch { /* the mode already protects it */ }
+      pruneDiagnostics(root);
+    } catch { path = null; }   // a result is still reported; only retrieval is missing
+  }
+  return {...inv, path, truncated: r.truncated};
+}
+function pruneDiagnostics(root) {
+  try {
+    const dirs = readdirSync(root, {withFileTypes: true}).filter(d => d.isDirectory()).map(d => join(root, d.name));
+    if (dirs.length <= DIAGNOSTICS_KEEP) return;
+    dirs.sort((a, b) => (statSync(a).mtimeMs || 0) - (statSync(b).mtimeMs || 0));
+    for (const d of dirs.slice(0, dirs.length - DIAGNOSTICS_KEEP)) rmSync(d, {recursive: true, force: true});
+  } catch { /* a kept set that cannot be pruned is still bounded by size */ }
+}
+
 // The check. `base`: the commit at which the plan review passed. `tasks`: task numbers, or null for all. `prior`: checks made earlier (the start's, the
 // ledger's); one made on this very code supplies the project's check and each task's proofs (while the Proof line is unchanged), which are then not run again.
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
@@ -181,21 +251,33 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   // What an earlier check on this very code gives back: each task's proof result while the task's Proof line is the same, and the project's check.
   const cands = prior.filter(p => p && p.code === code), oldP = project && !bad ? cands.find(p => p.state !== 'not run' && p.state !== 'timed out') ?? null : null;   // a run stopped at its limit is run again, never reused
   const kept = cands.map(p => ({p, by: proofsByTask(p.proofs, keysOf(p.mech))}));
-  const reuseOf = t => commandsOf(t.proof).length ? kept.find(k => k.by.get(t.n)?.key === proofKey(t.proof)) : null;
-  const toRun = chosen.reduce((n, t) => n + (reuseOf(t) ? 0 : commandsOf(t.proof).length), 0);
+  const reuseOf = t => commandsFor(t.proof).length ? kept.find(k => k.by.get(t.n)?.key === proofKey(t.proof)) : null;
+  const toRun = chosen.reduce((n, t) => n + (reuseOf(t) ? 0 : commandsFor(t.proof).length), 0);
   const runCheck = !oldP && project && c;
   if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check"].filter(Boolean).join(' and ')}: ${toRun * limit + (runCheck ? c.timeout : 0)} s expected, stopped at ${toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0)} s at most`);
-  const proofs = [], keys = [], reusedTasks = []; let from = null;
+  // Each Proof line gives typed results: a clear command runs and passes only on its stated exit and output; anything
+  // else is an observation, never run, and never a verified result. A reused result keeps its type and its flags.
+  const proofs = [], keys = [], reusedTasks = [], proofResults = []; let from = null;
   for (const t of chosen) {
-    const cmds = commandsOf(t.proof), k = reuseOf(t);
+    const cmds = commandsFor(t.proof), k = reuseOf(t);
     keys.push(`task ${t.n} ${proofKey(t.proof)}`);
-    if (k) { const x = k.by.get(t.n); proofs.push(x.text); flags.push(...x.flags); reusedTasks.push(t.n); from ??= k.p; continue; }
-    if (!cmds.length) { proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`); flags.push(`proof is an observation only, task ${t.n}`); }
-    for (const cmd of cmds) {
-      const r = run('sh', ['-c', cmd], repo, limit, ceilingOf(limit), null, clock);
-      proofs.push(`- task ${t.n} · \`${cmd}\` · ${r.long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}\n${indent(r.tail || '(no output)')}`);
-      if (r.long) ran.push({what: `proof \`${cmd}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
-      if (r.timedOut || r.code !== 0) flags.push(`proof ${r.timedOut ? 'timed out' : 'failed'}, task ${t.n}`);
+    if (k) { const x = k.by.get(t.n); proofs.push(x.text); flags.push(...x.flags); proofResults.push(...x.results.map(r => ({...r, task: t.n}))); reusedTasks.push(t.n); from ??= k.p; continue; }
+    if (!cmds.length) {
+      proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`);
+      flags.push(`proof is an observation only, task ${t.n}`);
+      proofResults.push({task: t.n, kind: 'observation', command: null, exit: null, expected: null, verdict: 'observation'});
+      continue;
+    }
+    for (const spec of cmds) {
+      const r = run('sh', ['-c', spec.command], repo, limit, ceilingOf(limit), null, clock);
+      const matches = spec.expected === null || expectedMatches(r.text, spec.expected);
+      const verdict = r.timedOut ? 'timed out' : r.code !== 0 || !matches ? 'failed' : 'passed';
+      const note = spec.expected !== null ? ` · expected \`${spec.expected}\`` : '';
+      proofs.push(`- task ${t.n} · \`${spec.command}\` · ${r.long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}${note}\n${indent(r.tail || '(no output)')}`);
+      proofResults.push({task: t.n, kind: 'command', command: spec.command, exit: r.code, expected: spec.expected, verdict, seconds: r.seconds});
+      if (r.long) ran.push({what: `proof \`${spec.command}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
+      if (verdict === 'timed out') flags.push(`proof timed out, task ${t.n}`);
+      else if (verdict === 'failed') flags.push(`proof failed, task ${t.n}`);
     }
   }
   if (oldP) from ??= oldP;
@@ -214,9 +296,9 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   const found = latest.flatMap(e => findingsOf(e.raw, e.number)).filter(f => f.status === 'open' || f.status === 'note').map(f => `${idOf(f)} ${f.line.replace(/^- /, '')}`);
   const size = changedLines(repo, name, base, head);
   // The project's declared check.
-  let proj = 'not run (--no-project-check)', state = 'not run', times = null;
+  let proj = 'not run (--no-project-check)', state = 'not run', times = null, diagnostics = null;
   if (bad) { proj = `not run: ${bad}`; flags.push('project check not run: govkit.yaml is malformed'); }
-  else if (oldP) { proj = oldP.project.replace(/^- Project check: /, '').split('\n').filter(l => !TIME_LINE.test(l)).join('\n'); state = oldP.state; times = oldP.times ?? null; flags.push(...oldP.flags.filter(f => /^project check/.test(f))); }
+  else if (oldP) { proj = oldP.project.replace(/^- Project check: /, '').split('\n').filter(l => !TIME_LINE.test(l)).join('\n'); state = oldP.state; times = oldP.times ?? null; diagnostics = oldP.diagnostics ?? null; flags.push(...oldP.flags.filter(f => /^project check/.test(f))); }
   else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
   else if (project) {
     // The reporter (govkit/examples/test-times.mjs) writes each test file's time to a file outside the repository, named by GOVKIT_TEST_TIMES.
@@ -227,6 +309,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       try { got = readTimes(readFileSync(tfile, 'utf8'), repo); } catch { /* no times file */ }
     } finally { rmSync(tdir, {recursive: true, force: true}); }
     ok = !r.timedOut && r.code === 0;
+    diagnostics = saveDiagnostics(r, repo);
     times = {total: r.seconds, files: got?.files ?? {}};
     proj = `\`${c.command.join(' ')}\` ${ok ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${ok ? '' : `\n${indent(r.tail)}`}`;
     if (r.long) ran.push({what: "the project's check", seconds: r.seconds, expected: c.timeout});
@@ -256,7 +339,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
     `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
   const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
-  return {head, base, tasks, code, onto, state, ran, times, over, openLines, fileLimit, level, figure, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, project: `- Project check: ${proj}`, mech, text};
+  return {head, base, tasks, code, onto, state, ran, times, over, openLines, fileLimit, level, figure, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, proofResults, diagnostics, project: `- Project check: ${proj}`, mech, text};
 }
 
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code

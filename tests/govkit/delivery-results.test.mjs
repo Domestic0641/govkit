@@ -314,18 +314,20 @@ test('result: a command carries its exit and expected output; an observation is 
   assert.equal(r.verdict, 'passed');
 }));
 
-test('result: worker prose and a printed zero are observations', () => inRepo(repo => {
-  const dc = check(delivered(repo, {proof: 'the command exited 0, the worker says'}), {project: false});
+test('result: worker prose and a printed zero are observations', () => {
+  // Each built starting state needs a scratch repository of its own: the `built` helper copies a state from the one it
+  // starts at, so a second build cannot run on the first build's repository.
+  const dc = inRepo(repo => check(delivered(repo, {proof: 'the command exited 0, the worker says'}), {project: false}));
   assert.ok(dc.proofResults, dc.proofs);
   const o = dc.proofResults[0];
   assert.equal(o.kind, 'observation');
   assert.equal(o.verdict, 'observation');
   assert.equal(o.exit, null, 'a quotation is not an exit status');
-  const zero = check(delivered(repo, {proof: 'the output ended with a printed 0, so the worker says it passed'}), {project: false}).proofResults[0];
+  const zero = inRepo(repo => check(delivered(repo, {proof: 'the output ended with a printed 0, so the worker says it passed'}), {project: false})).proofResults[0];
   assert.equal(zero.kind, 'observation');
   assert.equal(zero.verdict, 'observation');
   assert.equal(zero.exit, null, 'a printed zero is not an exit status');
-}));
+});
 
 test('result: exit zero with the wrong output is not a verified proof', () => inRepo(repo => {
   const wt = delivered(repo, {proof: '`printf wrong` exits 0 and prints `right`'});
