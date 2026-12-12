@@ -508,13 +508,19 @@ test('plan written checks the tasks against the repository and the ledger, and l
   seededIntent(repo, {name: 'p0'});
   begin(repo); const wt = doOpen(repo).worktree, d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'};
   fill(join(d, 'plan-ledger.approval.md'));
-  const bad = PLAN('p1').replace('Realizes: Notes can be searched\nRead: `README.md`\n', 'Realizes: Decisions\n').replace('- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made', '- 1.1 `govkit/nope.mjs`: it changes as entry 7 says\n- 1.2 `new: govkit/fresh.mjs`: it exists');
+  const bad = PLAN('p1').replace('Realizes: Notes can be searched\n', 'Realizes: Decisions\n')
+    .replace('Write: `README.md` `new: search.txt`', 'Write: `govkit/nope.mjs` `new: govkit/fresh.mjs`').replace('Read: `capabilities/notes.md`\n', '')
+    .replace('- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made', '- 1.1 `govkit/nope.mjs`: it changes as entry 7 says\n- 1.2 `new: govkit/fresh.mjs`: it exists');
   writeFileSync(join(wt, 'plans/p1/plan.md'), bad);
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => e.message.startsWith('plan-invalid (retry-safe): ') && e.message.split('\n').length === 4
-    && e.message.includes('Realizes line names the requirement "Notes can be searched" (item alpha)') && e.message.includes('Read is empty')
-    && e.message.includes('step 1.1 names govkit/nope.mjs, which is not in the repository at HEAD') && !e.message.includes('govkit/fresh.mjs') && e.message.includes('cites entry 7'), 'one line each, all at once');
+  let got = '';
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => { got = e.message; return true; }, 'the plan is refused');
+  assert.ok(got.startsWith('plan-invalid (retry-safe): ') && got.split('\n').length === 5
+    && got.includes('Realizes line names the requirement "Notes can be searched" (item alpha)') && got.includes('Read is missing or empty') && got.includes('Read is empty')
+    && got.includes('step 1.1 names govkit/nope.mjs, which is not in the repository at HEAD') && !got.includes('govkit/fresh.mjs') && got.includes('cites entry 7'), `one line each, all at once: ${got}`);
   // the same plan with its repairs is taken (the approval entry is entry 2 once written: a citation of it holds)
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made', '- 1.1 `README.md`: it changes as entry 1 says\n- 1.2 `new: govkit/fresh.mjs`: it exists'));
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1')
+    .replace('Write: `README.md` `new: search.txt`', 'Write: `README.md` `new: govkit/fresh.mjs`')
+    .replace('- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made', '- 1.1 `README.md`: it changes as entry 1 says\n- 1.2 `new: govkit/fresh.mjs`: it exists'));
   assert.match(takePlan(wt, 'yes').output, /^commit: /);
 }));
 
@@ -569,10 +575,13 @@ Reach: low: one file
 ### 1. Add search
 
 Realizes: Notes can be searched
-Read: \`README.md\`
+Write: \`README.md\`
+Read: \`capabilities/notes.md\`
+Mechanical: eligible
 - 1.1 \`README.md\`: the find command is described${extra}
 Proof: \`test -f README.md\` shows the file
 Where: a worker
+Profile: cheap-executor: one small edit a command proves
 `;
 test('simple work: the check requires the tasks, with no fingerprint of the whole plan; open and plan written take the one yes', () => inRepo(repo => {
   seededIntent(repo, {name: 'p0'});

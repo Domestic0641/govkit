@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {start} from '../../govkit/bin/lib/action.mjs';
+import {start, leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
@@ -520,3 +521,47 @@ test('re-review: a plan reviewed before the owner is asked: the packet says it i
   assert.match(p, /Not yet approved: this plan is reviewed before the owner is asked/);
   assert.doesNotMatch(p, /Unchanged since its approval: yes/);
 }));
+
+// ---- atomic task lifecycle: the next task or group the command names (plan atomic-task-slicing)
+const GTASK = (n, o = {}) => `### ${n}. Small job ${n}
+
+Realizes: Notes can be searched
+Write: \`README.md\`
+Read: \`README.md\`
+Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
+- ${n}.1 \`README.md\`: it changes
+Proof: \`test -f README.md\` prints ok
+Where: ${o.where ?? 'a worker'}
+Profile: ${o.profile ?? 'executor: it needs care'}
+
+`;
+const GTPLAN = (...tasks) => `# Plan: p1
+
+Items: alpha
+
+## Tasks
+
+${tasks.join('')}`;
+const groupTasks = (...tasks) => parsePlan(GTPLAN(...tasks)).tasks;
+
+test('atomic task lifecycle: an eligible task is named alone, before the next eligible task', () => {
+  const g = leadingWorkerTasks(groupTasks(
+    GTASK(1, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
+    GTASK(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
+    GTASK(3)));
+  assert.deepEqual(g.tasks.map(t => t.n), [1], 'the eligible task goes alone');
+  assert.equal(g.remaining, true, 'the task after it still remains');
+});
+
+test('atomic task lifecycle: an ordinary contiguous same-profile group is still batched', () => {
+  const g = leadingWorkerTasks(groupTasks(GTASK(1), GTASK(2), GTASK(3, {profile: 'strong-architect: final wording'})));
+  assert.deepEqual(g.tasks.map(t => t.n), [1, 2]);
+  assert.equal(g.remaining, true);
+  assert.deepEqual(leadingWorkerTasks(groupTasks(GTASK(1), GTASK(2))).tasks.map(t => t.n), [1, 2]);
+});
+
+test('atomic task lifecycle: a task the planner does here is left out of the group it prints', () => {
+  const g = leadingWorkerTasks(groupTasks(GTASK(1, {where: 'here: one small correction'}), GTASK(2), GTASK(3)));
+  assert.deepEqual(g.tasks.map(t => t.n), [2, 3], 'the planner-only task is not handed to a worker');
+  assert.deepEqual(leadingWorkerTasks(groupTasks(GTASK(1, {where: 'here: one small correction'}))).tasks, []);
+});

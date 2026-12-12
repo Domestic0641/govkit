@@ -3,7 +3,7 @@
 // This file: the packets, refusals, waits, review levels, workspaces and the corrections after the review of the hand-over.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
+import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
@@ -866,4 +866,106 @@ test('B packet kit text: a plan that names no kit text, in a project with a size
   const wt = planned(repo); start(ctx(wt), {action: 'plan-review', ...P});
   const review = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
   assert.ok(!review.includes('KIT-TEXT-MARK') && !review.includes('Kit text requirements'));
+}));
+
+// ---- atomic task dispatch: one committed task pinned with its terms and baseline (plan atomic-task-slicing)
+const ATASK1 = `### 1. Add search
+
+Realizes: Notes can be searched
+
+Write: \`search.txt\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+const ATASK2 = (o = {}) => `### 2. Do more
+
+Realizes: Decisions
+
+Write: \`README.md\`
+
+Read: \`README.md\`
+
+Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
+
+- 2.1 \`README.md\`: TASK-TWO-MARK
+Proof: \`test -f README.md\` shows the file is there
+Where: a worker
+Profile: ${o.profile ?? 'cheap-executor: a mechanical edit'}
+`;
+const ATOMIC_PLAN = (o = {}) => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${ATASK1}
+${ATASK2(o)}`);
+const pinned = h => { const a = h.assignment ?? {}; return {task: a.task, write: a.write, read: a.read, mechanical: a.mechanical, command: a.proof?.command, expected: a.proof?.expected, baseline: a.commit, actions: a.actions}; };
+const headOf = wt => git(wt, 'rev-parse', 'HEAD').trim();
+
+test('atomic task dispatch: a committed eligible task is pinned with its terms, actions and baseline, and the packet asks for Command and Expected', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'});
+  assert.deepEqual(pinned(handJson(wt, r.id)), {task: 1, write: ['search.txt'], read: ['README.md'], mechanical: 'eligible',
+    command: 'test -f search.txt', expected: 'shows the file is there', baseline: headOf(wt), actions: []});
+  const p = packetOf(wt, r.id);
+  assert.match(p, /Command: `test -f search\.txt`/, 'the packet generates the Command field the return is checked against');
+  assert.match(p, /Expected: shows the file is there/, 'the packet generates the Expected field the return is checked against');
+}));
+
+test('atomic task dispatch: a mixed batch is refused before anything starts', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN({mechanical: 'ineligible: it needs judgment about the wording'})); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake();
+  refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'}), /eligible|single|one task/);
+  assert.ok(!calls().some(c => c[0] === 'run'), 'no worker is started for a mixed batch');
+  assert.ok(noHand(wt), 'no hand folder is left');
+}));
+
+test('atomic task dispatch: a snapshot that cannot be taken stops the hand before it launches', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  writeFileSync(join(wt, 'search.txt'), 'NEW\n');
+  chmodSync(join(wt, 'search.txt'), 0o000);   // its content cannot be read for the baseline
+  const {l, calls} = fake();
+  assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), e => e instanceof Refusal);
+  assert.ok(!calls().some(c => c[0] === 'run'), 'nothing is launched without a baseline');
+  chmodSync(join(wt, 'search.txt'), 0o644);
+}));
+
+test('atomic task dispatch: an uncertain start keeps the same pinned contract', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake({run: {out: 'started, maybe'}});
+  let id;
+  assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}),
+    e => e instanceof Refusal && e.message.startsWith('launch-uncertain (stop)') && Boolean(id = /govkit-hand=(\S+?) before/.exec(e.message)?.[1]));
+  const h = handJson(wt, id);
+  assert.equal(h.state, 'unknown');
+  assert.deepEqual({task: h.assignment?.task, baseline: h.assignment?.commit, command: h.assignment?.proof?.command}, {task: 1, baseline: headOf(wt), command: 'test -f search.txt'});
+}));
+
+test('atomic task dispatch: an eligible task runs on cheap-executor, and an authorized model override wins', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const a = fake(), one = hand(ctx(wt, {launcher: a.l}), {...P, unit: 'tasks', tasks: '1'});
+  assert.equal(handJson(wt, one.id).profile, 'cheap-executor');
+  const run = a.calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--model') + 1], 'claude-bridge/claude-haiku-5-5');
+  const b = fake(), two = hand(ctx(wt, {launcher: b.l}), {...P, unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high'});
+  const over = b.calls().find(c => c[0] === 'run');
+  assert.deepEqual([over[over.indexOf('--model') + 1], over[over.indexOf('--thinking') + 1]], ['claude-bridge/claude-opus-5-5', 'high']);
+  assert.notEqual(two.id, one.id);
 }));

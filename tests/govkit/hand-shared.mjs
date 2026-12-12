@@ -80,10 +80,12 @@ export const HPLAN = (review = 'check') => `${PLAN('p1')
 ### 2. Do more
 
 Realizes: Decisions
-Read: \`README.md\`
+Write: \`README.md\`
+Read: \`capabilities/notes.md\`
+Mechanical: ineligible: it needs judgment about the final wording
 Actions: ACTION-TWO-MARK
 - 2.1 \`README.md\`: TASK-TWO-MARK
-Proof: passes
+Proof: \`test -f README.md\` shows the file is there
 Where: here
 `;
 // The project seeded, alpha and beta wanted (by plan p0), and planning started for p1 at the intent stage. Returns its drafts folder.

@@ -315,7 +315,9 @@ ${items.map(id => `| ${id} | Notes can be searched | A word finds a note | a tes
 ### 1. Add search
 
 Realizes: Notes can be searched
-Read: \`README.md\`
+Write: \`README.md\` \`new: search.txt\`
+Read: \`capabilities/notes.md\`
+Mechanical: ineligible: the find command needs judgment about its wording
 - 1.1 \`README.md\`: the find command is described
 - 1.2 new: \`search.txt\`: the search file is made
 Proof: \`test -f search.txt\` shows the file

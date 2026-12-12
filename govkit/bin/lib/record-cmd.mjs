@@ -533,7 +533,7 @@ export function effectiveItems(repo, t, stage, dir, ids) {
 }
 function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), items = effectiveItems(repo, t, stage, dir, plan.items);
-  const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
+  const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan), format: readStart(dir)?.planFormat}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
   const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, ...(due ? [] : [{name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'}]),

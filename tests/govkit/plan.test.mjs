@@ -1228,3 +1228,97 @@ test('a broader path seeds missing sections without replacing authored text', ()
   assert.match(broadened, /## Risks and assumptions[\s\S]*## Tasks[\s\S]*### Tests[\s\S]*### 1\. Authored task\n\nTask details\./);
   assert.equal(seedDuePlanSections(dirnameKit, broadened, holds), broadened);
 });
+
+// ---- atomic tasks: exact edit boundaries, read-only context, and one short proof (plan atomic-task-slicing)
+// The task block written in the new shape. `none` on either list is written as the word, not a path.
+const ATOMIC = (o = {}) => `### 1. Add search
+
+Realizes: Notes can be searched
+Write: ${o.write === undefined ? '`govkit/bin/lib/plan.mjs`' : o.write}
+Read: ${o.read === undefined ? '`README.md`' : o.read}
+Mechanical: ${o.mechanical === undefined ? 'ineligible: it needs judgment about the wording' : o.mechanical}
+- 1.1 ${o.step === undefined ? '`govkit/bin/lib/plan.mjs`' : o.step}: the find command exists
+Proof: ${o.proof === undefined ? 'the tests pass' : o.proof}
+Where: ${o.where === undefined ? 'a worker' : o.where}
+Profile: ${o.profile === undefined ? 'executor: the parser needs care' : o.profile}
+`;
+const atomicPlan = (o = {}) => mutate(PLAN, /### 1\. Add search[\s\S]*?(?=### 2\. Tidy)/.exec(PLAN)[0], ATOMIC(o) + '\n');
+const taskOne = (o = {}) => parsePlan(atomicPlan(o)).tasks[0];
+const formatProblems = (o = {}) => checkPlan(parsePlan(atomicPlan(o)), planCtx());
+const mentions = (out, re) => out.filter(x => re.test(x));
+
+test('atomic task format: the lists and the eligibility are read as fields, not prose', () => {
+  const t = taskOne();
+  assert.deepEqual(t.write.map(w => [w.path, w.isNew]), [['govkit/bin/lib/plan.mjs', false]], 'the Write list is parsed as paths');
+  assert.deepEqual(t.read.map(w => w.path), ['README.md'], 'the Read list is parsed as paths');
+  assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
+  const e = taskOne({mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
+  assert.deepEqual(e.mechanical, {eligible: true});
+  assert.deepEqual(e.proofCommand, 'node --test tests/govkit/plan.test.mjs');
+  assert.equal(e.proofExpected, 'prints ok');
+});
+
+test('atomic task format: exact Read and Write lists, new files and "none" are the only forms accepted', () => {
+  assert.deepEqual(mentions(formatProblems(), /Write|Read|Mechanical/), [], 'a plain non-overlapping pair is sound');
+  const made = taskOne({write: '`new: tests/x.test.mjs`', step: '`new: tests/x.test.mjs`', read: '`README.md`'});
+  assert.deepEqual(made.write.map(w => [w.path, w.isNew]), [['tests/x.test.mjs', true]]);
+  assert.deepEqual(mentions(formatProblems({write: '`new: tests/x.test.mjs`', step: '`new: tests/x.test.mjs`'}), /Write|Read|Mechanical/), []);
+  assert.deepEqual(taskOne({write: 'none', read: 'none'}).write, []);
+  assert.deepEqual(taskOne({write: 'none', read: 'none'}).read, []);
+  assert.deepEqual(mentions(formatProblems({write: 'none', read: 'none'}), /Write|Read|Mechanical/), []);
+});
+
+test('atomic task format: an ambiguous or widening path is refused, never quietly normalized', () => {
+  for (const [name, o, re] of [
+    ['a duplicate', {write: '`govkit/bin/lib/plan.mjs` `govkit/bin/lib/plan.mjs`'}, /duplicate|twice/],
+    ['a directory', {write: '`govkit/bin/lib/`'}, /directory|folder|file/],
+    ['a glob', {write: '`govkit/bin/lib/*.mjs`'}, /glob|\*|exact/],
+    ['a traversal', {write: '`../outside.mjs`'}, /outside|travers|\.\./],
+    ['a path over the Read list', {write: '`README.md`'}, /both|overlap|Write and Read/],
+  ]) assert.ok(mentions(formatProblems(o), re).length, `${name}: ${formatProblems(o).join('|')}`);
+});
+
+test('atomic task format: a step edits only a file on the Write list, and every label is there', () => {
+  assert.ok(mentions(formatProblems({step: '`README.md`'}), /step|Write/).length, 'a step outside the Write list is refused');
+  for (const [name, o, re] of [
+    ['no Write line', {write: ''}, /Write/],
+    ['no Read line', {read: ''}, /Read/],
+    ['no Mechanical line', {mechanical: ''}, /Mechanical/],
+    ['an exclusion with no reason', {mechanical: 'ineligible'}, /reason|why/],
+  ]) assert.ok(mentions(formatProblems(o), re).length, `${name}: ${formatProblems(o).join('|')}`);
+});
+
+test('atomic task format: an eligible task names cheap-executor and a worker; the proof is one command and its expected result', () => {
+  const good = {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'};
+  assert.deepEqual(mentions(formatProblems(good), /Profile|Where|Proof|Mechanical/), [], formatProblems(good).join('|'));
+  for (const [name, o, re] of [
+    ['no Profile line', {...good, profile: ''}, /cheap-executor|Profile/],
+    ['another profile', {...good, profile: 'executor: it is careful'}, /cheap-executor/],
+    ['done here', {...good, where: 'here'}, /worker|Where/],
+    ['two commands', {...good, proof: '`make all` then `make test` prints ok'}, /one command|Proof/],
+    ['no expected result', {...good, proof: '`node --test tests/govkit/plan.test.mjs`'}, /expected|Proof/],
+    ['no command', {...good, proof: 'the tests pass as expected'}, /command|Proof/],
+  ]) assert.ok(mentions(formatProblems(o), re).length, `${name}: ${formatProblems(o).join('|')}`);
+});
+
+test('atomic rendered task: the plan template the planner fills yields the declared fields through the real parser', () => {
+  const record = read('plan.md'), at = record.indexOf('### <n>. <task>'), end = record.indexOf('```', at);
+  const template = record.slice(at, end).split('\n').filter(l => !/^> /.test(l)).join('\n'), n = '1';
+  const filled = template
+    .replace(/### <n>\. <task>/, `### ${n}. Add search`)
+    .replace('Realizes: <the names of the requirements it realizes, separated by semicolons>', 'Realizes: Notes can be searched')
+    .replace(/^Write: <[^\n]*$/m, 'Write: `govkit/bin/lib/plan.mjs`')
+    .replace(/^Read: <[^\n]*$/m, 'Read: `README.md`')
+    .replace(/^Mechanical: <[^\n]*$/m, 'Mechanical: ineligible: it needs judgment about the wording')
+    .replace(/- <n>\.1 <file>: <what becomes true there>/, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists')
+    .replace(/- <n>\.2 \(no file\): <what becomes true>/, '- 1.2 (no file): the command is tried by hand')
+    .replace('Proof: <one named test or one short check, and its expected result>', 'Proof: `node --test tests/govkit/plan.test.mjs` prints ok')
+    .replace('Where: <a worker, or here: why it is small enough to do in the planning session>', 'Where: a worker')
+    .replace('Profile: <optional: a profile, and why this task is on it>', 'Profile: executor: the parser needs care');
+  const t = parsePlan(`# Plan: p\n\nItems: item-a\n\n## Tasks\n\n${filled}\n`).tasks[0];
+  assert.equal(t.title, 'Add search');
+  assert.deepEqual((t.write ?? []).map(w => w.path), ['govkit/bin/lib/plan.mjs'], 'the template the planner fills has a Write line the parser finds');
+  assert.deepEqual((t.read ?? []).map(w => w.path), ['README.md']);
+  assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
+  assert.deepEqual([t.proofCommand, t.proofExpected], ['node --test tests/govkit/plan.test.mjs', 'prints ok']);
+});

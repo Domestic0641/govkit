@@ -15,10 +15,10 @@ import {load} from '../../govkit/bin/lib/framework.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {settle} from '../../govkit/bin/lib/finding.mjs';
+import {settle, findingsOf, readLedger} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, toMeaning, route} from './fixtures.mjs';
+import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, toMeaning, route, rateStartingItems} from './fixtures.mjs';
 import {seededIntent, openAndPlan, passPlanReview, execute, draftsIn, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 import {plan, take, draftItem, records, config, findingsOnDelivery} from './action-shared.mjs';
@@ -1094,3 +1094,96 @@ test('intake continuation keeps local ownership until the matching receipt and p
     assert.ok(!fakeDir || !existsSync(fakeDir));
   }
 });
+
+// ---- atomic task lifecycle: the new task format is required of every new plan, and a task boundary change needs new evidence
+// (plan atomic-task-slicing). The task block is the shape the plan template now asks for; `write: null` omits the Write line.
+const NEWTASK = (o = {}) => `### 1. Add search
+
+Realizes: Notes can be searched
+
+${o.write === null ? '' : `Write: ${o.write ?? '`search.txt`'}`}
+
+Read: \`README.md\`
+
+Mechanical: ineligible: it needs judgment about the wording
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file is there
+Where: ${o.where ?? 'a worker'}
+Profile: ${o.profile ?? 'executor: the search wording is judged'}
+`;
+const NEWPLAN = (o = {}) => {
+  let text = PLAN('p1', ['alpha']).replace(/### 1\. Add search[\s\S]*$/, NEWTASK(o));
+  if (o.ratings) text = text.replace(/^Review: .*\nWhy: .*$/m, `Risk: ${o.ratings[0]}: it is bounded\nOpenness: ${o.ratings[1]}: one way is clear\nReach: ${o.ratings[2]}: one file`).replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered');
+  return text;
+};
+const refusedAt = (fn, re) => assert.throws(fn, e => e instanceof Refusal && re.test(e.message), `expected a refusal matching ${re}`);
+
+// One case per way the work goes, each its own test, so every path's refusal is exercised on its own.
+const NO_WRITE_ROUTES = {
+  simple: repo => { const wt = toMeaning(repo, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
+    start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+    writeFileSync(join(wt, '.govkit', 'drafts', 'plan-p1', 'plan.md'), NEWPLAN({write: null, ratings: ['low', 'low', 'low']}));
+    return () => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}); },
+  'meaning-first': repo => { seededIntent(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
+    const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: NEWPLAN({write: null})}).worktree;
+    start(ctx(wt), {action: 'planning', name: 'p1'});
+    return () => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'}); },
+  'review-first': repo => { seededIntent(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
+    const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: NEWPLAN({write: null, ratings: ['middle', 'low', 'middle']})}).worktree;
+    start(ctx(wt), {action: 'planning', name: 'p1'});
+    return () => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'}); },
+};
+for (const [way, make] of Object.entries(NO_WRITE_ROUTES))
+  test(`atomic task lifecycle: a new plan with no Write line is refused at plan written, on ${way} planning`, () => inRepo(repo => refusedAt(make(repo), /Write|task 1/)));
+
+test('atomic task lifecycle: a start recorded before the format keeps its old treatment, so an old-shape plan is still written', () => inRepo(repo => {
+  seededIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: PLAN('p1', ['alpha'])}).worktree;
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  const startFile = join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), was = JSON.parse(read(startFile));
+  for (const k of Object.keys(was)) if (/format|shape|version/i.test(k)) delete was[k];   // the record of a start made before the format existed
+  writeFileSync(startFile, JSON.stringify(was, null, 2) + '\n');
+  assert.doesNotThrow(() => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'}), 'an old-shape plan is still written through the real check');
+}));
+
+test('atomic task lifecycle: a fresh plan that omits a label is not quietly read as a legacy one', () => inRepo(repo => {
+  seededIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: NEWPLAN({write: null})}).worktree;
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  const startFile = join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), was = JSON.parse(read(startFile));
+  assert.ok(Object.keys(was).some(k => /format|shape|version/i.test(k)), 'a new start records the task format it began with, so a missing label is not read as legacy');
+  refusedAt(() => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'}), /Write|task 1/);
+}));
+
+test('atomic task lifecycle: a fresh plan in the new shape is written through the real check, and its authority is due at plan written', () => inRepo(repo => {
+  seededIntent(repo);
+  const c = ctx(repo), dir = intentDir(repo), startFile = join(dir, '.start.json'), planFile = join(dir, 'plan.md');
+  start(c, {action: 'planning', name: 'p1'}); rateStartingItems(c, 'p1'); draftPlan(c, {name: 'p1', items: 'alpha'});
+  writeFileSync(planFile, NEWPLAN());
+  assert.ok(!JSON.parse(read(startFile)).check, 'nothing records a check before the command runs one');
+  assert.doesNotThrow(() => route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true}), 'a fresh plan in the new shape passes the real check');
+  assert.ok(JSON.parse(read(startFile)).check, 'the command recorded the check it made, not one made up for it');
+  // The owner's yes is due at plan written: without it the change does not open.
+  refusedAt(() => checked(c, {action: 'planning', name: 'p1', route: 'plan written'}), /owner|yes|approv|not-open/i);
+  const wt = open(c, {name: 'p1', items: 'alpha', approved: 'yes, as shown'}).worktree;
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  assert.doesNotThrow(() => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'}));
+  assert.match(next(ctx(wt), {name: 'p1'}).output, /next: plan-review for plan p1/);
+}));
+
+test('atomic task correction reuse: a Write boundary corrected alone needs its task handed again, though the code did not change', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo, {plan: NEWPLAN()}), planFile = join(wt, 'plans', 'p1', 'plan.md');
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  for (const f of findingsOf(readLedger(wt, 'p1')).filter(x => x.status === 'open')) settle(ctx(wt), {name: 'p1', ref: `${f.entry}.${f.n}`, status: 'corrected', touches: 'tasks', why: 'a task boundary was corrected'});
+  writeFileSync(planFile, read(planFile).replace('Write: `search.txt`', 'Write: `search.txt` `README.md`'));
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'});
+  assert.match(next(ctx(wt), {name: 'p1'}).output, /next: execute for plan p1/, 'the correction returns to execute');
+  let out = '';
+  assert.doesNotThrow(() => { out = start(ctx(wt), {action: 'execute', name: 'p1'}).output; });
+  assert.doesNotMatch(out, /## Already delivered/, 'the corrected Write boundary invalidates the earlier evidence');
+  assert.match(out, /govkit hand p1 --unit tasks --tasks 1/, 'the task is handed again');
+}));

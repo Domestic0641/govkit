@@ -12,7 +12,7 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {intakeText, standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
-import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary} from './plan.mjs';
+import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
@@ -688,6 +688,12 @@ function startRun(ctx, opts) {
   else if (ctx.launcher?.kind === 'paseo' && agent) { const u = usageOf(ctx.launcher, agent); if (u) record.usage0 = {ref: agent, ...u}; }
   if (keep && stage === 'open' && action === 'planning') for (const k of ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check']) {
     if (prior[k] !== undefined) record[k] = prior[k];
+  }
+  // The task format a plan is held to, recorded at its first start and kept through opening, every plan write and every correction.
+  // A plan already written on its branch before a start recorded none is a plan from before the format, and keeps the old checks.
+  if (action === 'planning') {
+    if (prior?.planFormat) record.planFormat = prior.planFormat;
+    else if (!(stage === 'open' && readAt(repo, 'HEAD', planFile(t.name)) !== null)) record.planFormat = PLAN_FORMAT;
   }
   if (keep && Array.isArray(prior.hands)) record.hands = prior.hands;
   // A kept review draft that is still as the independent reviewer returned it keeps its record.
@@ -1820,7 +1826,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   // A plan written on the simple path and raised since is still the short plan: it is not refused for the sections it lacks.
   const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && (w => !!w && followsOf(readAt(repo, w.commit, planFile(t.name)))?.path === 'simple')(writtenPlan(repo, t));
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
-  const kit = kitProofOf(repo, plan), bad = checkPlan(asShort, {items, researchCount, placeholders, forAsk, raised, due: dueOf(kitRoot, asShort, kitTextOf(repo)), blocks: dueBlocksOf(kitRoot, asShort, kitTextOf(repo)), kit});
+  const kit = kitProofOf(repo, plan), bad = checkPlan(asShort, {items, researchCount, placeholders, forAsk, raised, due: dueOf(kitRoot, asShort, kitTextOf(repo)), blocks: dueBlocksOf(kitRoot, asShort, kitTextOf(repo)), kit, format: started?.planFormat});
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);

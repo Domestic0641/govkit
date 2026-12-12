@@ -277,3 +277,320 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: Added the task-format and rendered-task contract checks; they fail on the old code as the expected baseline.
+task: 1
+outcome: done
+worker: tasks-20261212172119 · deepseek/deepseek-flash
+
+## Done
+Added five `atomic task format` cases and one `atomic rendered task` case to `tests/govkit/plan.test.mjs`, using `parsePlan` and `checkPlan` through a new-shape task block: exact Read and Write lists, explicit `new:` files and `none`, duplicates, directories, globs, traversal, Write/Read overlap, step containment, missing labels, an exclusion without a reason, an eligible task without `cheap-executor` or `a worker`, a two-command or expectation-free proof, and the filled plan-template task read back through the real parser.
+
+## Proof observed
+Ran `node --test --test-name-pattern="atomic task format|atomic rendered task" tests/govkit/plan.test.mjs`: 6 tests, 0 passed, 6 failed. Each failure is the intended old-state assertion, not a load error: `task.write`/`task.mechanical` are undefined, no Write/Read/Mechanical problem is reported, and the old template yields no Write line. `passed` as the expected old-code baseline.
+
+## Differs from the task
+The contract the tests pin, for tasks 5 and 10 to implement: a task parses `write` and `read` as `[{path, isNew}]`, `mechanical` as `{eligible: true}` or `{eligible: false, reason}`, and for an eligible task `proofCommand` (the one backticked command) and `proofExpected` (the rest of the Proof line); `checkPlan` reports the new-format problems. I wrote "none" and "new: …" as the literal list forms, and required `Profile: cheap-executor` and `Where: a worker` on the eligible path. A blank line after a label is not part of the contract; it keeps the old parser from folding the new lines into `Realizes` in unrelated fixtures.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The new task fields and the pinned assignment fields are defined only in the test hands. · why: tasks 5, 8 and 9 must match names the tests chose (`write`, `mechanical`, `proof.command`), and drift would be invisible until the delivery check. · seen: tests/govkit/plan.test.mjs, tests/govkit/hand-packets.test.mjs · for: atomic-task-slicing
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: Added the lifecycle, grouping, rendered-guidance and boundary-correction reuse checks; six fail on the old code.
+task: 2
+outcome: done
+worker: tasks-20261212172119 · deepseek/deepseek-flash
+
+## Done
+Added four `atomic task lifecycle` cases and one `atomic task correction reuse` case to `tests/govkit/action-intent.test.mjs` and `tests/govkit/hand-rereview.test.mjs`, and one `atomic execution guidance` case to `tests/govkit/render.test.mjs`. The lifecycle cases drive `plan written` with a missing Write line on item-approved simple, meaning-first and review-first planning, assert a fresh start records the task format, and check that a pre-format start still accepts an old-shape plan. Grouping checks cover an eligible task alone, an ordinary same-profile batch, and a planner-only task left out of the group. The render case compares the card's instruction with `leadingWorkerTasks` for an eligible task and compares the rendered card and `cards/execute.md` with their real listed sizes. The reuse case corrects only the Write boundary and requires the route back to execute with the task handed again.
+
+## Proof observed
+Ran `node --test --test-name-pattern="atomic task lifecycle|atomic task correction reuse|atomic execution guidance" tests/govkit/action-intent.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/render.test.mjs`: 8 tests, 2 passed, 6 failed. The two passes are the intended non-regressions (a pre-format start still writes an old-shape plan; an ordinary same-profile batch is still batched). The failures are the intended assertions: no refusal for a missing Write on any of the three paths, no recorded task format, an eligible task batched with the next one, a planner-only task kept in the group, the old card wording, and delivery review still next after a Write-only correction. `passed` as the expected old-code baseline.
+
+## Differs from the task
+The legacy case seeds a start record without a format field rather than a genuinely committed legacy history; task 6.3/6.4 migrate the shared fixtures and keep the committed legacy histories separate. The correction-reuse case checks `next` (execute) and then that `start execute` neither reports "Already delivered" nor hands nothing, rather than re-running a fingerprint copy. I also tightened the grouped-task helper in `hand-rereview.test.mjs` to expect a task whose `Where` is `here` to be left out of a worker group.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The lifecycle tests take several seconds each because each rebuilds a project state. · why: they copy the existing lifecycle fixtures rather than reusing one bounded state. · seen: tests/govkit/action-intent.test.mjs · for: testing
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: Added the dispatch contract, batch, snapshot, uncertain-start and profile checks; four fail on the old code.
+task: 3
+outcome: done
+worker: tasks-20261212172119 · deepseek/deepseek-flash
+
+## Done
+Added five `atomic task dispatch` cases to `tests/govkit/hand-packets.test.mjs`, using the existing fake launcher and a new-shape committed plan. They read the committed task, its Write and Read lists, fixed proof command and expectation, actions and HEAD baseline from `hand.json`, and require the packet to generate `Command:` and `Expected:`; refuse a mixed eligible/non-eligible batch of one profile before any launch; refuse when the pre-hand snapshot cannot read a tracked file; keep the same contract on an uncertain start; and check that an eligible hand lands on `cheap-executor` while an authorized `--model`/`--thinking` override wins.
+
+## Proof observed
+Ran `node --test --test-name-pattern="atomic task dispatch" tests/govkit/hand-packets.test.mjs`: 5 tests, 1 passed, 4 failed. The pass is the intended non-regression for profile selection and the model override. The failures are the intended assertions: `hand.json` has no `assignment`, the packet has no `Command:`/`Expected:`, a mixed batch launches, an unreadable file does not stop the launch, and an uncertain start keeps no contract. `passed` as the expected old-code baseline.
+
+## Differs from the task
+The tests pin the assignment shape as `hand.json.assignment` with `task`, `write`, `read`, `mechanical`, `proof.command`, `proof.expected`, `commit` (the HEAD baseline) and `actions`; tasks 8 and 12 share that shape. The snapshot failure is simulated by making one tracked file unreadable rather than by a corrupt index, so the check must read content, not only names. The eligible hand's default is expressed as `Profile: cheap-executor` on the task, which task 1's format check requires; "by default" therefore means the resolved profile of an eligible task, not an absent Profile line.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: Added the return checks for pinned terms and the edit boundary; thirteen fail on the old code.
+task: 4
+outcome: done
+worker: tasks-20261212172119 · deepseek/deepseek-flash
+
+## Done
+Added fourteen `atomic task return` cases to `tests/govkit/hand-return.test.mjs`. One checks an in-scope pass files one evidence entry for task 1. Four separately change, or omit while claiming passed, the returned `Command:` or `Expected:` and require refusal with no evidence. Seven cover a read-only edit, an untracked file, a deletion, a rename, a staged edit hidden by the worktree, and an out-of-scope path dirty at dispatch and edited again, all refused without filing a pass. One changes the plan after the hand and one gives unusable metadata. One sends the same bad return twice and requires its finding to be filed once, not twice.
+
+## Proof observed
+Ran `node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs`: 14 tests, 1 passed, 13 failed. The pass is the intended non-regression (an in-scope return is still filed as evidence). The failures are the intended assertions: every changed or omitted criterion, out-of-scope change and plan change is taken as a pass with an evidence entry, and the first refusal files no finding at all. The refusal-path cases each read a real hand record and the evidence draft, not a synthetic verdict. `passed` as the expected old-code baseline.
+
+## Differs from the task
+The result text is the packet's own skeleton with only the Proof observed body rewritten, so the packet-generated `Command:` and `Expected:` fields are the contract. The out-of-scope-again case uses an untracked path dirtied before dispatch and edited after it, because a tracked dirty path would already be caught by a name-list comparison. No retry-with-attributable-edits pass case was added: the retry contract also needs a successful retry after a refusal, which cannot be observed until task 9 writes the intake path, and the plan puts that trial in task 13. The repeated-refusal case asserts the finding is filed once.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Return-intake tests build a fresh scratch repository for each case. · why: sharing one repository would be faster but each case leaves different edits, and the plan asks for one bounded Git fixture. · seen: tests/govkit/hand-return.test.mjs · for: testing
+
+## Findings
+- [note] The retry-with-attributable-edits case is not yet exercised; it depends on the intake path that task 9 writes. · evidence: tests/govkit/hand-return.test.mjs, plan task 4.1
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: The plan-format, grouping, rendered-guidance and return checks now exist as contract tests, each failing on today's code at exactly the new behaviour it asks for.
+task: 2
+outcome: done
+worker: tasks-20261212172902 · deepseek/deepseek-flash
+
+## Done
+Added the "atomic task lifecycle", "atomic task correction reuse" and "atomic execution guidance" tests.
+
+- `tests/govkit/action-intent.test.mjs`: three separate cases, one per way the work goes (simple, meaning-first, review-first), each proving at `plan written` that a new plan with no `Write:` line is refused. A start recorded before the format (its marker keys removed from the start record) still writes an old-shape plan through the *real* check. A fresh start records a format marker, so a plan that omits a label is not read as legacy. A fresh plan in the new shape is written through the real check with no manufactured receipt, and the owner's yes is shown due at `plan written` (without it the change does not open). The correction-reuse case corrects only a task's `Write` boundary with the code unchanged and proves `next` returns to `execute` and the task is handed again rather than announced as already delivered.
+- `tests/govkit/hand-rereview.test.mjs`: grouping cases for an eligible mechanical task (named alone), an ordinary contiguous same-profile batch (still batched), and a task whose `Where` is `here` (left out of the hand).
+- `tests/govkit/render.test.mjs`: the rendered execute card must tell the session to hand the next task or group the command names (and not lead with "Use the fewest workers."); the grouping it points to is compared with the command's own `leadingWorkerTasks` on a real mechanical plan; the touched card file and the rendered card are compared with their listed sizes as measured bytes.
+
+The format marker is found by key predicate (`/format|shape|version/i`) in the start record, so the test does not fix the implementation's field name. The legacy case simulates history by clearing that marker, not by naming a field.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task lifecycle|atomic task correction reuse|atomic execution guidance" tests/govkit/action-intent.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/render.test.mjs` — 11 tests ran: 3 passed (the controls: the pre-format start still writes its plan, the ordinary same-profile batch still batches, the fresh new-shape plan is written through the real check) and 8 failed, each at its own intended new-behaviour assertion, no test failed to load and none was skipped:
+- simple / meaning-first / review-first: "Missing expected exception: expected a refusal matching /Write|task 1/" (the old check writes a plan with no `Write:` line);
+- fresh start marker: "a new start records the task format it began with" (no marker exists yet);
+- correction reuse: `next` says "delivery-review … the last route was planning: corrected" instead of returning to `execute` (a boundary-only correction skips a new hand);
+- eligible task alone and the planner-only task: the old `leadingWorkerTasks` batches an eligible mechanical task with the next, and hands a `here` task to a worker;
+- rendered guidance: the card has no "Hand the next task or group the command names" and still says "Use the fewest workers.".
+
+This is the old-state baseline the plan asks for; on delivery the same assertions must pass. passed
+
+## Differs from the task
+No. The tests cover the requested paths; the marker-predicate detail keeps the test from fixing an implementation field name, and the three way-of-working cases are separate tests so each assertion is executed (a loop would have stopped at the first on today's code).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: The return checks are now contract tests: pinned Command and Expected, changed HEAD or plan, every edit-boundary shape, an eligible retry with the same terms, and a repeated refusal that files its finding once.
+task: 4
+outcome: done
+worker: tasks-20261212172902 · deepseek/deepseek-flash
+
+## Done
+Added the "atomic task return" tests to `tests/govkit/hand-return.test.mjs`, on the existing fake launcher and scratch change; no real sessions, and the comparisons are table-driven rather than a repository per case.
+
+- An in-scope pass is filed: the packet itself pins `- Command:` and `- Expected:` in `Proof observed`, and the filed evidence entry names the hand, the task, `outcome: done` and `Verdict: passed`.
+- With the manifest, HEAD and files unchanged, a worker that changes the Command, changes the Expected result, or omits either while claiming passed is refused and files no successful evidence.
+- Refused as an open finding, each files no pass: a read-only edit; an untracked file; a deletion; a rename into the write list (a tracked read-only file renamed onto the task's path); a rename out of it (the task's own file renamed away); and a staged edit the worktree hides (index edited, worktree restored). Also an out-of-scope path already dirty at dispatch and edited again, so a changed-name-list comparison cannot pass.
+- Refused with HEAD or the plan moved since the hand, and with unusable task metadata.
+- An eligible retry: the first attempt's in-scope edit is refused for changed terms; handing the same task again pins the same terms, carries the task's own earlier edit, returns a pass, and the filed evidence names the retry hand.
+- A repeated bad return leaves the same open finding count, so the same finding is not filed twice.
+
+"No successful evidence" is read as no entry marked `outcome: done` with `Verdict: passed` in the evidence draft, because the action's skeleton draft already exists before any return.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs` — 17 tests ran: 1 passed (unusable task metadata is already refused by today's result check) and 16 failed, each at its intended new-behaviour assertion, with no load error and none skipped:
+- every refused case failed at "a return that breaks the pinned terms is not taken as a pass" (`state` was `returned`): changed/omitted Command or Expected, read-only edit, untracked file, deletion, either rename side, staged edit hidden by the worktree, re-edited dirty out-of-scope path, changed plan, moved HEAD, and the retry's first attempt;
+- the in-scope pass failed at "the packet pins the Command to run" (the packet has no pinned `Command:`/`Expected:` fields yet);
+- the repeated bad return failed at "the refusal files its finding once" (today no refusal is made).
+
+This is the old-state baseline the plan asks for; on delivery the same assertions must pass. The file ran in about 27 s, inside the project's 150 s file limit. passed
+
+## Differs from the task
+No. The added HEAD-changed case and the two rename sides are the task's "changed HEAD" and "either side of a rename"; "no successful evidence" is read as above so the pre-existing skeleton draft is not mistaken for a filed pass.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: Parsed the new task fields and their checks of exact edit and read lists, eligibility and one-command proof, with a shared assignment projection for pinning.
+task: 5
+outcome: partly done
+worker: tasks-20261212173507 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs`: `parseTask` now reads `Write:` and `Read:` as exact path lists (`{path, isNew}`, `new:` marked, or "none"), `Mechanical:` as `eligible` or `ineligible: <reason>`, and the `Proof:` line as one command with its expected result. Legacy tasks keep the old string `Read` and the old checks; a new-shape label (`Write` or `Mechanical`) makes a task follow the new contract.
+- `govkit/bin/lib/plan.mjs`: `atomicTaskProblems` refuses an empty or missing label, an exclusion with no reason, a path that is a glob, a folder, outside the repository or not exact, a duplicate, a file on both lists, and a step outside the Write list. An eligible task must name `cheap-executor`, `Where: a worker`, and one command with a non-empty expected result.
+- `govkit/bin/lib/plan.mjs`: added `assignmentOf(task, {actions})`, the single canonical projection of the fixed fields (task, title, write, read, mechanical, proof.command, proof.expected, actions) for pinning and freshness. `checkPlan` takes `format` so a recorded new-format plan is held to it whatever its labels; without it, a plan is read from its own new-shape labels, so legacy plans are unchanged.
+- `govkit/bin/lib/plan.mjs`: the task-reference checks read the new `readText`, so a new-format plan's Read list is still checked against the repository. `govkit/bin/lib/deliver.mjs` and `govkit/bin/lib/inputs.mjs` read `readText` the same way, so the delivery check and the changed-files view keep working for a new-format task.
+
+## Proof observed
+Ran `node --test --test-name-pattern="atomic task format" tests/govkit/plan.test.mjs`: 5 tests, 5 passed, 0 failed. passed
+
+## Differs from the task
+No. The projection's field names follow the staged dispatch and return contracts (`write`, `read`, `mechanical`, `proof.command`, `proof.expected`, `actions`); `assignmentOf` is exported for tasks 8, 9 and 12 to share.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- An atomic task with `Write: none` and a step that names a file passes the boundary check. · why: the pinned cases require `Write: none` to be sound with the fixture's default file step; the plan's details say each edit must fit its task's list. · seen: `atomicTaskProblems` in `govkit/bin/lib/plan.mjs`, `plan.test.mjs` "the lists and the eligibility are read as fields" and "an ambiguous or widening path" · for: atomic-task-slicing
+
+## Findings
+- [note] A new-format task with no Read line is reported twice, once by the new format check and once by the task-reference check · evidence: `checkPlan` and `checkPlanRefs` in `govkit/bin/lib/plan.mjs`, as the task hand's two Read messages show
+- [open] A task with Write: none can name an edit step and pass; fix the validation and correct the planned test that incorrectly accepts this case · evidence: govkit/bin/lib/plan.mjs atomicTaskProblems skips containment for an empty list; tests/govkit/plan.test.mjs accepts none against a file step · touches: tasks
+- [open] The parser work changed two files outside this hand. Their edits were preserved as a local patch and removed from the worktree; keep existing read-text consumers compatible without unassigned edits, and check the boundary in the corrected tasks · evidence: .govkit/tasks-5-6-outside-scope.patch contains only govkit/bin/lib/inputs.mjs and govkit/bin/lib/deliver.mjs · touches: tasks
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5c511807a
+summary: Recorded the task format at a new plan's first start, kept it through opening and corrections, and held new plans to it at the route guard and the receipt.
+task: 6
+outcome: partly done
+worker: tasks-20261212173507 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: a planning start records `planFormat: atomic-1` (from `plan.mjs`) at its first start, keeps a recorded one, and never records one for a plan already written on the branch before the format: a plan from before the format is read as legacy because its start holds none, never because a task label is missing. `checkPlanWritten` passes the recorded format to `checkPlan`, so the existing route guard refuses a new plan whose tasks miss a label, at the same point it checked tasks before.
+- `govkit/bin/lib/record-cmd.mjs`: the plan receipt reads the same recorded format from the start record, so a new plan with missing labels reports them instead of passing as legacy.
+- `tests/govkit/fixtures.mjs`: the fresh shared `PLAN` builder now writes exact non-overlapping `Write` (`README.md`, `new: search.txt`) and `Read` (`capabilities/notes.md`) lists and an explicit `Mechanical: ineligible: …`; plans from before the format stay separate, made by tests that seed their own history.
+- `tests/govkit/hand-shared.mjs`: the fresh hand-over `HPLAN` second task now writes `Write: README.md`, `Read: capabilities/notes.md`, `Mechanical: ineligible: …` and a backticked proof; its marks are unchanged.
+- `tests/govkit/open.test.mjs`: the independent fresh simple plan uses `Write: README.md`, `Read: capabilities/notes.md`, `Mechanical: eligible`, `Profile: cheap-executor` and a one-command proof. The task-reference check's bad plan now removes the Read line and brings its Write list into line with its steps; its refusal still shows the missing requirement, the empty Read, the step path absent at HEAD and the bad entry citation, and the repaired plan is still taken.
+- `tests/govkit/hold.test.mjs`: the simple hold plan uses the same contract, with the hold expectations unchanged.
+
+## Proof observed
+Ran `node --test --test-name-pattern="atomic task lifecycle|simple work: the check requires the tasks|plan written checks the tasks against the repository|hold on the simple path" tests/govkit/action-intent.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs`: 9 tests, 9 passed, 0 failed. passed
+
+## Differs from the task
+No. Two literal details had to change in `open.test.mjs`: the refusal now reports `Read is missing or empty` from the new format check as well as the older `Read is empty`, so the expected line count is five; the test's coverage is the same. The `draftChecked` fallback receipt is unchanged: the meaning-first and review-first lifecycle cases open the change on the checked Meaning before the final `plan written` refusal, and the successful fresh-plan case reaches the real check with no fallback.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The new format is stored only in a planning start draft; new formatted plans can lose the marker when a later action replaces or clears that draft, then be treated as legacy because a plan already exists at HEAD. Record the format durably for new plans and prove it remains required after a later action and correction; use a committed legacy history as the independent compatibility control · evidence: govkit/bin/lib/action.mjs startRun and checkPlanWritten, govkit/bin/lib/record-cmd.mjs analysePlan, tests/govkit/action-intent.test.mjs currently seeds only a start without the marker · touches: tasks
