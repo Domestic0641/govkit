@@ -1611,3 +1611,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 41
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: passed
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: c86cc56de
+summary: Caller guard reverified; full check passed with only approved timing exceptions.
+reviewer: same context · gpt-6.3-astra
+
+
+## What was corrected
+The owner allowed timing variation on the five files in entry 38 for this change only. No limits or source files changed. Entry 40 verified existing work rather than duplicating it.
+
+## Checked against
+Review 38 and c86cc56de check identical code cfbe79dc. The intentional restoration in task 19 stands. Both caller-origin tests and the 885-test project check passed in the delivery check; all four files over 60 seconds are covered by the five allowances. Prior scope, scenarios, documentation and action checks stand, with no new actions.
+
+## Findings
+none
