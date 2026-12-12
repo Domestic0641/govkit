@@ -15403,3 +15403,26 @@ The testing standard requires planned checks to be committed before the code, bu
 
 - [open] No supported way to commit planned checks before implementation; ask the owner whether to waive only the earlier-commit rule for this change while keeping a test-only hand-back and old-code results before implementation · evidence: testing standard, task return and route, research 167 · touches: tasks
 - [open] No ordinary worker can set up committed fixture history for the approved live trial; ask the owner whether to let the planner alone set up and run this disposable trial using a real low-cost worker that still commits nothing · evidence: worker prompt, live-check method and research 167 · touches: tasks
+
+---
+
+entry: 203
+kind: note
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26a99-ae52-71bd-b4af-de1112027910
+authority: none needed
+base: 47cfcb765
+summary: No requirement, command, check or test reads the old kit's copy; four sentences in the rules file and the introduction name it, and the old kit also lives in its own repository.
+concerns: plan remove-legacy-folder
+
+## Question
+What must change for the old kit's copy to leave the project, and what would break: which requirements, commands, checks and tests read it? It serves the item to delete that copy.
+
+## What was read
+`capabilities/` (every file, searched for `legacy`), `tests/govkit/plan.test.mjs`, `tests/govkit/models.test.mjs`, `govkit/bin/lib/config.mjs`, `govkit/docs/install-and-update.md`, `govkit.yaml`, `AGENTS.md`, `README.md`, and `git grep -lI "legacy/"` outside the folder itself.
+
+## Answer
+No requirement names it: `capabilities/` has no hit. No command, check or test reads the folder: the two test files' `legacy` is rating read-compatibility, not the folder, and the install command never touches it. 27 files name a path inside it, all prose or old-kit audit records: four sentences are live instructions to an agent (`AGENTS.md` twice, `README.md` once, and the "what is where" list). With no `in_place` key in `govkit.yaml` the safe-edit list is `README.md`, `govkit.yaml` and `govkit/docs/`, so `AGENTS.md` is not on it and a deletion of 199 files is no wording edit. The old kit also lives at `/home/ubuntu/Dev/openspec-governance-kit`, so the reference survives the deletion. Certain: each point was read, not inferred.

@@ -6446,3 +6446,108 @@ Start with small, self-contained tasks, then build the shared loop for execution
 - a-planner-whose-change-was-withdrawn-is-20261208: left
 - a-planner-on-a-stronger-profile-than-the-20261208: left
 - a-later-kit-command-closes-the-workspace-20261208: left
+
+---
+
+entry: 59
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26a99-ae52-71bd-b4af-de1112027910
+authority: Do it now but as an in context simple path, using deepseek only.
+base: 47cfcb765
+summary: Delete the old kit's copy from the project, and correct the four sentences that point at it
+concerns: old-kit-folder-removed (distribution)
+checked: 2026-12-12T14:23:45.754Z
+recorded: 2026-12-12T14:24:01.483Z
+
+## Approved
+- item old-kit-folder-removed
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Reverting one commit restores every file, the check and the first clone show anything missed, and nothing that runs reads the copy; the floor for removing a guard does not apply because no check or command reads it.
+- Openness: low: One obvious answer: delete the copy and the four sentences that point at it.
+- Reach: low: One part, which nothing uses: no command, check or test reads it, and removing what nothing uses adds no reach.
+
+### Item 1 of 1: Delete the old kit's copy from the project
+
+- Capability: distribution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- distribution: it takes out a copy of the old kit that moving a project from the old kit does not read, leaving the kit's own files as the only thing the project carries.
+- Objective: Cost — the project stops carrying 7.8 MB and 199 files that nothing uses, in every clone and every backup.
+
+**Why**
+
+The project keeps a whole copy of the old kit that nothing runs: 199 files, 7.8 MB, the largest thing in the folder that no requirement names. Every clone, backup and bundle carries it, and the owner has asked for it to go.
+
+**What changes**
+
+- The old kit's copy is gone from the project; no agent working here can read it.
+- The rules a session loads and the introduction no longer describe it or point at it.
+- Everything else behaves as before: no command, check or test read it.
+- A new clone or backup carries 7.8 MB less in its working tree, while old commits still hold the copy.
+
+**Why this is the least that does it**
+
+Deleting the copy and correcting the four sentences that point at it is the whole of what was asked. A smaller version would leave the sentences dangling; a larger one would rewrite history and change every commit, tag and clone.
+
+**You will see**
+
+- The `legacy/` folder is absent from the project.
+- The rules file and the introduction no longer mention it.
+- The project's check still passes.
+
+**Not included**
+
+- Rewriting history, so old commits, branches and the 104 tags keep the copy.
+- Removing the move skill, its tests or the requirement that describes moving a project from the old kit.
+- Changing any requirement: none names the copy.
+
+Planner: when you say yes, it starts on the normal-planner (pi · openai-codex/gpt-6.2-sol · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Delete the old kit's copy from the project (old-kit-folder-removed).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: `old-kit-folder-removed` now: it is the only item, nothing depends on it and nothing must land first. The owner asked for it now, in this session, on the simple path and on deepseek only.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked "Can we remove the legacy folder permanently from git?", then "Do it now but as an in context simple [path] using deepseek only", and chose: delete the folder going forward and correct the sentences that name it, without rewriting history.
+
+Settled with them: "permanently" was put as two different jobs, deleting from the project (one commit, reversible from history) and purging history (a rewrite of 604 commits, 11 tags and every clone, for about 7.2 MB). They chose the first. Ruled out: a history purge, a force-push, and the job of taking out the move skill.
+Left to them, unchanged: the old kit survives in its own repository and in this one's history, so the reference for the gap check is not lost.
+
+## Research relied on
+Entry 203, the note drafted in this action: no requirement, command, check or test reads the copy, 27 files name a path inside it and four sentences are live instructions, and no `in_place` list means `AGENTS.md` is not a file safe to edit in place.
+
+## Capabilities and overlaps
+Existing: `distribution`. Its purpose covers the old kit and moving a project from it, and the copy is the old kit kept as reference, so no new capability is needed. No requirement changes, and the section says so.
+Overlap 1, kept apart: the open plan `rules-trimmed` also edits `AGENTS.md`; it trims rule text and leaves these four sentences to this item, and whichever merges second brings itself up to the other's main.
+Overlap 2, kept apart: the open follow-up `when-the-fifth-project-has-moved-from-th-20261206` removes the move skill, its tests and the requirement describing the move, which is not this copy.
+Open plans `atomic-task-slicing`: no boundary needed, it touches neither.
+
+## Why these items
+One item, because the deletion and the four sentences are one outcome: with the sentences left, the rules send an agent to a folder that is gone. No second item can be split off without leaving the project saying something untrue.
+
+## What comes next
+`old-kit-folder-removed` now: it is the only item, nothing depends on it and nothing must land first. The owner asked for it now, in this session, on the simple path and on deepseek only.
+
+## Follow-ups read
+- `when-the-fifth-project-has-moved-from-th-20261206` (for distribution): left; it removes the move skill and its requirement, not this copy.
+- `the-move-s-survey-could-list-every-place-20261206`, `the-move-from-the-old-kit-carries-a-proj-20261206`, `finish-gives-no-account-of-what-it-alrea-20261206`, `an-update-skips-a-project-whose-main-che-20261206`, `git-store-mjs-and-install-mjs-now-import-20261206`, `a-project-s-govkit-yaml-accepts-rules-fo-20261206`, `no-released-text-describes-the-keys-of-c-20261209`, `release-when-the-kit-s-check-fails-name-20261208` and the rest open for distribution: not applicable, each concerns the move, install, update or release commands, which this item does not touch.
