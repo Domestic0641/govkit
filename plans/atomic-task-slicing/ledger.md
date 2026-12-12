@@ -2224,3 +2224,29 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 50
+kind: delivery-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 0e7679026
+summary: Integrated grouping compatibility fails and a launch intent still falls outside the shared pending-worker guard.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The compatibility and launch corrections in the last delivery were checked against the prior findings: Read text is restored, the packet observation is restored, invalid snapshot maps refuse, the latest partial result controls retries, and the return cases copy their reviewed and started fixture. Focused proofs pass. The project check still fails on the old contiguous-group test. Also, a launch intent before the first wait is not included in the common out-hand predicate, so the wait test fixes only one of the relevant routes.
+
+## Checked against
+Read at 0e7679026: the recorded 332.6-second project check, the last delivery differences and registrations, the named compatibility test, and the hand-out, stop, observation and route guards. No test was rerun during this recheck. Keep the trial blocker and authority limits unchanged.
+
+## Findings
+- [open] Restore the existing grouping helper's tolerance of an omitted Where field. Consume it defensively as ordinary worker work; do not change grouping order or the old compatibility test · evidence: tests/govkit/command-reminders.test.mjs “execute batches only the leading contiguous profile” fixture and project result, govkit/bin/lib/action.mjs leadingWorkerTasks now calls x.where.trim() · touches: tasks
+- [open] Cover the saved launch intent before hand wait: the common out-hand predicate must include it, so next/status and action routes cannot overlook it. Ordinary stop without a verified worker reference must not turn an unresolved eligible launch into a failed-and-retryable one without host evidence. Keep the pin and refuse until a verified disposition; test next/route and stop before wait, not only after state conversion · evidence: govkit/bin/lib/hand.mjs OUT_STATES, outFor, handCheck, handStop and the unresolved-launch case, which checks visibility only after handWait converts it to unknown · touches: tasks
