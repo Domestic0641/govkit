@@ -280,3 +280,14 @@ Actions: none
 Proof: `node --test --test-name-pattern='an owner route records unchanged drafts' tests/govkit/check-route.test.mjs` passes.
 Where: a worker
 Profile: cheap-executor: fixture-only correction with a named proof.
+
+### 16. Separate independent owners in the audited intake fixtures
+Realizes: One session owns a piece of work at a time
+Read: `tests/govkit/action-shared.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`, `govkit/bin/lib/action.mjs`
+Actions: none
+- 16.1 `tests/govkit/action-intent.test.mjs`: give the held item a distinct p9 owner throughout start, rating and open in the failed draft case. Trace the analogous direct-route case and separate its holder if it overlaps. Keep all delivered, dropped, held, moved-record and no-write checks.
+- 16.2 `tests/govkit/action-corrections.test.mjs`: verify overlapping ownership in the unchanged-plan comparison and offered follow-up listing; use a consistent separate caller for the second plan and the independent holder respectively where confirmed. Preserve review, wording, refusal and list assertions.
+- 16.3 `tests/govkit/check-route.test.mjs`: trace the second plan’s direct routes in the approval comparison; align only calls representing its owner if inconsistent. Record any no-edit decisions. Do not change shared defaults, production code, intentional refusals or post-acceptance reuse. Report any guard defect rather than masking it.
+Proof: Run once after edits: `node --test --test-name-pattern="draft: a delivered, dropped or elsewhere-in-progress item|an item delivered, dropped or in progress is not drafted over|plan written with --unchanged|the planning start lists, under its own heading|an owner route records unchanged drafts" tests/govkit/{action-intent,action-corrections,check-route}.test.mjs`. Verify all five named cases ran and passed with original assertions before the governed delivery check.
+Where: a worker
+Profile: executor: distinguish ownership lifetimes and direct calls before editing fixtures.

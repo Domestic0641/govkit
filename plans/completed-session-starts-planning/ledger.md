@@ -1236,4 +1236,23 @@ The second plan in the approval-comparison fixture now uses a distinct session. 
 Read the named proof and the mechanical check at fa1a4193c. The project check still fails: the item-readiness fixture reuses the session that owns the active holding plan, causing an ownership refusal before the item-readiness assertion.
 
 ## Findings
-- [open] Restore the item-readiness fixture so the caller testing a held item is distinct from its active owner. Preserve the refusal for delivered, dropped and held items and the no-write checks. Inspect the remaining suite for the same fixture pattern before another project check. · evidence: project check at fa1a4193c; `tests/govkit/action-intent.test.mjs:489–497` · touches: tasks
+- [accepted] Restore the item-readiness fixture so the caller testing a held item is distinct from its active owner. Preserve the refusal for delivered, dropped and held items and the no-write checks. Inspect the remaining suite for the same fixture pattern before another project check. · evidence: project check at fa1a4193c; `tests/govkit/action-intent.test.mjs:489–497` · touches: tasks · why: Group the confirmed item-readiness failure and audited ownership conflicts into a fixture-only correction with focused proofs before delivery.
+
+---
+
+entry: 28
+kind: owner-answer
+record: plan-ledger
+plan: completed-session-starts-planning
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: Please audit the situation and update the plan. Use researcher as needed with Terra medium
+base: 9bfd798e6
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 23
+- entry 25
+- entry 27
