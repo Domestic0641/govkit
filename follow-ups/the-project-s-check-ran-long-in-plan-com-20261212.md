@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: completed-session-starts-planning
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
