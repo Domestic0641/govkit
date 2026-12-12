@@ -111,3 +111,89 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: remove-legacy-folder
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a26a99-ae52-71bd-b4af-de1112027910
+authority: none needed
+base: 644de297a
+summary: The old kit's copy is deleted and the four sentences that pointed at it are gone from AGENTS.md and README.md, all within the item; the delivery is right, but task 1's proof commands exit 1 when they succeed and its step names no file, so the check records a failed proof and 197 unattributed deletions.
+reviewer: independent · deepseek/deepseek-flash
+
+## Proofs run
+- task 1 · `git ls-files | grep -c '^legacy/'` · exit 1 · 0 s
+    0
+- task 1 · `grep -rn 'legacy/' AGENTS.md README.md` · exit 1 · 0 s
+    (no output)
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 644de297a; not run again: the proofs of task 1 and the project's check (--fresh runs everything again).
+- Size: 201 files changed, +2 -44065 lines
+- Changed, and no step or Read line names it: legacy/bin/action.mjs, legacy/bin/active-change-paths.mjs, legacy/bin/active-changes.mjs, legacy/bin/agents-block.mjs, legacy/bin/apply-edits.mjs, legacy/bin/branch-cleanup.mjs, legacy/bin/chain-reader.mjs, legacy/bin/check-actions.mjs, legacy/bin/check-all-portable.txt, legacy/bin/check-all.mjs, legacy/bin/check-complete.mjs, legacy/bin/check-execute.mjs, legacy/bin/check-framework.mjs, legacy/bin/check-interface.mjs, legacy/bin/check-lib/delivered-fixture.mjs, legacy/bin/check-lib/fake-paseo.mjs, legacy/bin/check-lib/openspec-memo.mjs, legacy/bin/check-lib/scratch.mjs, legacy/bin/check-lib/session-record.mjs, legacy/bin/check-limits.json, legacy/bin/check-map.json, legacy/bin/check-measure.mjs, legacy/bin/check-records.mjs, legacy/bin/check-server.mjs, legacy/bin/check-session.mjs, legacy/bin/checkpoint-publish.mjs, legacy/bin/cleanup.mjs, legacy/bin/execution-stop.mjs, legacy/bin/follow-up.mjs, legacy/bin/framework-server.mjs, legacy/bin/git-changes.mjs, legacy/bin/github-repository-policy.mjs, legacy/bin/given.mjs, legacy/bin/idea-state.mjs, legacy/bin/install.mjs, legacy/bin/integrate-paths.mjs, legacy/bin/integrate.mjs, legacy/bin/integration-check.mjs, legacy/bin/ledger-query.mjs, legacy/bin/lib/action-admission.mjs, legacy/bin/lib/action-start.mjs, legacy/bin/lib/adapters.mjs, legacy/bin/lib/admission.mjs, legacy/bin/lib/apply-edits.mjs, legacy/bin/lib/branch-cleanup.mjs, legacy/bin/lib/budget.mjs, legacy/bin/lib/chain.mjs, legacy/bin/lib/change-place.mjs, legacy/bin/lib/change-start.mjs, legacy/bin/lib/check-background.mjs, legacy/bin/lib/cleanup-list.mjs, legacy/bin/lib/complete-route.mjs, legacy/bin/lib/complete-steps.mjs, legacy/bin/lib/complete.mjs, legacy/bin/lib/completion-default.mjs, legacy/bin/lib/contract.mjs, legacy/bin/lib/delivery.mjs, legacy/bin/lib/dispatch.mjs, legacy/bin/lib/dispose.mjs, legacy/bin/lib/entry-files.mjs, legacy/bin/lib/entry-table.mjs, legacy/bin/lib/execute.mjs, legacy/bin/lib/execution-direction.mjs, legacy/bin/lib/execution-stop.mjs, legacy/bin/lib/follow-ups.mjs, legacy/bin/lib/framework.mjs, legacy/bin/lib/git-changes.mjs, legacy/bin/lib/git-store.mjs, legacy/bin/lib/github-repository-policy.mjs, legacy/bin/lib/given.mjs, legacy/bin/lib/integrate-paths.mjs, legacy/bin/lib/integrate.mjs, legacy/bin/lib/integrated-tree.mjs, legacy/bin/lib/integration-check.mjs, legacy/bin/lib/kit-warning.mjs, legacy/bin/lib/kit.mjs, legacy/bin/lib/label.mjs, legacy/bin/lib/ledger.mjs, legacy/bin/lib/link-inventory.mjs, legacy/bin/lib/measure.mjs, legacy/bin/lib/model-roles.mjs, legacy/bin/lib/openspec.mjs, legacy/bin/lib/output-check.mjs, legacy/bin/lib/practice-store.mjs, legacy/bin/lib/project.mjs, legacy/bin/lib/publish.mjs, legacy/bin/lib/readiness.mjs, legacy/bin/lib/records.mjs, legacy/bin/lib/rehearsal.mjs, legacy/bin/lib/render.mjs, legacy/bin/lib/research-units.mjs, legacy/bin/lib/review-delivery.mjs, legacy/bin/lib/route.mjs, legacy/bin/lib/session-adapter.mjs, legacy/bin/lib/session-ops.mjs, legacy/bin/lib/sources.mjs, legacy/bin/lib/state.mjs, legacy/bin/lib/suggest.mjs, legacy/bin/lib/target-lock.mjs, legacy/bin/lib/trace-table.mjs, legacy/bin/lib/view.mjs, legacy/bin/lib/whitespace.mjs, legacy/bin/lib/yaml.mjs, legacy/bin/lib/zoom.mjs, legacy/bin/link-inventory.mjs, legacy/bin/measure.mjs, legacy/bin/model-roles.mjs, legacy/bin/openspec-archive-rehearsal.mjs, legacy/bin/openspec-archive.mjs, legacy/bin/openspec-preflight.mjs, legacy/bin/openspec-show.mjs, legacy/bin/osgk.mjs, legacy/bin/plan-readiness.mjs, legacy/bin/project-context.mjs, legacy/bin/record.mjs, legacy/bin/render.mjs, legacy/bin/review-baseline.mjs, legacy/bin/reviewer-dispatch.mjs, legacy/bin/rule.mjs, legacy/bin/sequence-status.mjs, legacy/bin/server/worker-edges.mjs, legacy/bin/session-label.mjs, legacy/bin/session.mjs, legacy/bin/target-creation-check.mjs, legacy/bin/test-env.mjs, legacy/bin/worktree.mjs, legacy/config/model-roles.yaml, legacy/config/prices.yaml, legacy/config/session-admission.yaml, legacy/docs/artifacts.md, legacy/docs/card-weight.md, legacy/docs/changing-the-kit.md, legacy/docs/context-transitions.md, legacy/docs/cutover-adapter.md, legacy/docs/domain-packs.md, legacy/docs/framework-history.md, legacy/docs/harness-adapters.md, legacy/docs/infrastructure-requirements.md, legacy/docs/kit-map.md, legacy/docs/placement-model.md, legacy/docs/principles.md, legacy/docs/review-design.md, legacy/docs/roadmap-as-idea.md, legacy/docs/roadmap-model.md, legacy/docs/rule-mechanics.md, legacy/docs/test-environment.md, legacy/framework.md, legacy/install-manifest.txt, legacy/pi/session-store.js, legacy/pi/test-guard.js, legacy/runtime.md, legacy/schema/action-schema.md, legacy/templates/change-ledger/acceptance.md, legacy/templates/change-ledger/blocker.md, legacy/templates/change-ledger/completion.md, legacy/templates/change-ledger/evidence.md, legacy/templates/change-ledger/origin.md, legacy/templates/change-ledger/review-disposition.md, legacy/templates/change-ledger/review.md, legacy/templates/change/design.md, legacy/templates/change/tasks.md, legacy/templates/examples/change-ledger-run.md, legacy/templates/examples/change-ledger/acceptance.md, legacy/templates/examples/change-ledger/completion.md, legacy/templates/examples/change-ledger/evidence.md, legacy/templates/examples/change-ledger/origin.md, legacy/templates/examples/change-ledger/review-disposition.md, legacy/templates/examples/change-ledger/review.md, legacy/templates/examples/completion-run.md, legacy/templates/examples/correction-run.md, legacy/templates/examples/execution-run.md, legacy/templates/examples/idea-ledger-run.md, legacy/templates/examples/idea-ledger/disposition.md, legacy/templates/examples/idea-ledger/review.md, legacy/templates/examples/idea-ledger/sequencing-decision.md, legacy/templates/examples/idea-run.md, legacy/templates/examples/idea/intent.md, legacy/templates/examples/idea/sequence.md, legacy/templates/examples/research-run.md, legacy/templates/examples/research/plan.md, legacy/templates/examples/research/report.md, legacy/templates/examples/timeline.md, legacy/templates/follow-ups/follow-up.md, legacy/templates/idea-ledger/blocker.md, legacy/templates/idea-ledger/disposition.md, legacy/templates/idea-ledger/review-disposition.md, legacy/templates/idea-ledger/review.md, legacy/templates/idea-ledger/sequencing-decision.md, legacy/templates/idea/intent.md, legacy/templates/idea/sequence.md, legacy/templates/project/testing-guide.md, legacy/templates/research/plan.md, legacy/templates/research/report.md, legacy/vendor/LICENSE-marked.md, legacy/vendor/LICENSE-mermaid, legacy/vendor/marked.min.js, legacy/vendor/mermaid.min.js
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 269.3 s
+    Time: 269.3 s in the run, against 360 s at growing; 891 tests
+    Test files over 150 s: none
+- Proof lines: task 1 abeb4f3ad8a7
+- Checked on: code dcce4061bd41decc3ec857502d78bbb688e35bb0 · default branch 47cfcb7650098f27c77d6f22efb70058689e7102 · project check passed
+flags: proof failed, task 1; unplanned file (197)
+
+## What was read and what the check flagged?
+I read the mechanical check, the plan (`plans/remove-legacy-folder/plan.md`), the ledger's approval entry (entry 1) and evidence entry 2, the list of changed files with the task each is credited to, and the diff `e74cf90a0..644de297a` for `AGENTS.md` and `README.md`, with the two files as they stood at `e74cf90a0`.
+
+The check flagged two things:
+- `proof failed, task 1`: both of task 1's proof commands print what the task says they should (a single `0`, and no output) but exit 1, because `grep -c` exits 1 when it counts no match and `grep -r` exits 1 when it finds nothing. The check judges a proof by its exit status, so it recorded the proof as failed although its output is the one the task asks for.
+- `unplanned file (197)`: the 199 files deleted under `legacy/` are named only in prose, by step 1.1, which carries "(no file)". The remaining two, `legacy/README.md` and `legacy/vendor/README.md`, are listed as task 1's because step 1.5 names the bare name `README.md`, which the check matches against any changed file with that name.
+
+The project check passed in 269.3 s against 360 s at growing, 891 tests, no test file over 150 s. No test was run for this review.
+
+## Is each task delivered as planned?
+Task 1 has five steps, and the diff shows each one done:
+- 1.1: `legacy/` is gone from the tree; the diff is 199 deletions under it, and the worktree holds nothing under `legacy/`.
+- 1.2: the "`legacy/` is material, not rules." bullet is removed whole from "In all work", so both the paragraph calling the copy material and the sentence forbidding edits to it are gone.
+- 1.3: the "What is where" bullet giving `legacy/framework.md` as the old kit's normative text and `legacy/bin/` as its commands is removed.
+- 1.4: the closing "What is where" sentence now reads "The old kit's docs, scripts, other tests and skills are gone; nothing of the old kit is left in the project." It still carries the trailing line wrap, and it no longer names a folder that is not there.
+- 1.5: the "## The old kit" section is removed from `README.md`, heading and its two-line body, and the file now ends with the "Where things are" list.
+
+The proof's output matches what task 1 claims: `git ls-files | grep -c '^legacy/'` printed `0`, and `grep -rn 'legacy/' AGENTS.md README.md` printed nothing. As the check shows, though, both commands exit 1, so the check records the proof as failed rather than passed; that is a finding below. The result itself is as planned.
+
+One plan wording slip: the plan's `README.md` part says "the section that introduces the old kit, and the one sentence in 'What is where' that names the copy", but `README.md` at `e74cf90a0` named the copy only in the "## The old kit" section and had no such sentence in "Where things are". The delivered change is the one the item asks for; only the plan's description was off. It is a note below.
+
+## Did anything unplanned change?
+No. Outside the change's own record, the diff holds exactly `AGENTS.md`, `README.md` and the 199 files under `legacy/`, all three of which are in the plan's Parts affected; `plans/remove-legacy-folder/ledger.md` is the change's own ledger and is left out of the check's file list. The worktree is clean.
+
+The 197 files the check lists as unplanned are all deletions under `legacy/`, which the plan's `legacy/` part and step 1.1's text (`git rm -r legacy` deletes all 199 files) name; they are unnamed only because the step carries "(no file)". The two attributed to task 1 by bare name (`legacy/README.md`, `legacy/vendor/README.md`) are also `legacy/` deletions. So every changed file is inside its task, and none is a surprise.
+
+## Was every action taken covered by an approval?
+None taken. The evidence's "Actions that needed a yes" says none; task 1's "Actions:" line says none; the plan's "Actions that need a yes" says none, with the merge and push left to the project's publishing setting at completion. The approval entry (entry 1) holds the owner's yes to the Meaning and names no other action, and the ledger has no later owner-answer entry. Nothing the evidence or the diff shows falls on the always-need-a-yes list, so there is nothing uncovered.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. Against the item: the copy is gone and no agent can read it; `AGENTS.md` and `README.md` no longer describe it or point at it; nothing else changed; nothing on the item's "Not included" list was touched. History was not rewritten (the change is one commit on its branch). The move skill, its helper and its test are still there (`.agents/skills/move-from-old-kit/SKILL.md`, `move.mjs`, `tests/govkit/move-from-old-kit.test.mjs`), and `capabilities/distribution.md` is unchanged, so R5 stands. The `legacy` remote name in `AGENTS.md`'s opening line is the git remote, not the folder, so it is not a leftover pointer.
+2. Against the plan: the tasks and Parts affected stay inside the item. The only slips are wording, noted above: the `README.md` part's non-existent "What is where" sentence, and step 1.1's missing file name, which is what the check flags. Neither adds scope.
+3. Against the ratings and the parts: every changed file is in `legacy/`, `AGENTS.md` or `README.md`; nothing that runs reads the copy, and the project check passes over the tree without it, so risk, openness and reach are as rated (low, low, low). No requirement is made untrue: no requirement names the copy, and the capability text is untouched. `govkit/text-limits.txt` has no entry for `AGENTS.md` or `README.md`, so no size limit moved.
+
+## Were the planned tests and documents made?
+Not applicable: the plan names no test and no document. Its "Kit text proof" is not applicable because no kit text changes, which holds — the sentences sit outside the block the kit manages, and `govkit/text-limits.txt` has no entry for either file. Task 1 names no document to write, and the evidence says so. The project's check, which is the proof of record, passed.
+
+Scenarios: nothing to show. The item changes no requirement of `distribution` ("No requirement changes"), and the plan proposes no Delivered text, so there is no scenario of a changed requirement and no `To check:` line.
+
+## What could be improved
+- The delivery check credits a changed file to a task when any step or Read line names a path with the same file name, so step 1.5's `README.md` covered `legacy/README.md` and `legacy/vendor/README.md` · why: an unplanned edit to a same-named file elsewhere in the tree would be credited to a task and never listed as unplanned · seen: this delivery's changed-files list, where both are marked "task 1", and `govkit/bin/lib/deliver.mjs`'s `bare.has(basename(f))` · for: review
+
+- The hand packet's delivery-review template asks for a heading, "Is each scenario shown by evidence?", that the delivery-review record template and `govkit record submit` do not accept, so a reviewer who answers every heading the packet gives is told the draft is wrong · why: the packet and the record template disagree on this entry's sections, and the reviewer has to guess which one binds · seen: this hand-over's `packet.3.md` set against `govkit record submit remove-legacy-folder delivery-review` · for: review
+
+The audit inventories and `govkit/needs.md` still citing `legacy/` paths is already offered in evidence entry 2, so I do not offer it again.
+
+## Findings
+- [open] The proof of task 1 cannot pass: both commands exit 1 when they succeed, so the check records "proof failed, task 1" and the evidence's "passed" rests on the worker's reading of the output rather than on the check · evidence: mechanical check `flags: proof failed, task 1`; `git ls-files | grep -c '^legacy/'` prints `0` and exits 1, `grep -rn 'legacy/' AGENTS.md README.md` prints nothing and exits 1 · touches: tasks
+- [open] Step 1.1 names no file, so the check cannot attribute the 199 `legacy/` deletions and flags 197 as unplanned; the plan should name `legacy/` as that step's file · evidence: mechanical check `flags: unplanned file (197)` and `plan.md` step 1.1 "(no file)" · touches: tasks
+- [note] The plan's `README.md` part describes "one sentence in 'What is where' that names the copy", which `README.md` at `e74cf90a0` did not have; the copy was named only in the "## The old kit" section that was removed · evidence: `git show e74cf90a0:README.md` and the plan's Parts affected
