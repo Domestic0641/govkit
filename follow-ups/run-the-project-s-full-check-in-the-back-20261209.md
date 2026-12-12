@@ -29,5 +29,5 @@ Whether running alongside other work breaks the host-exclusive check or makes it
 - for: review
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
