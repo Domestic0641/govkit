@@ -68,3 +68,46 @@ first approval
 - git-store-mjs-and-install-mjs-now-import-20261206 · git-store.mjs and install.mjs now import each other (open when the Meaning was checked)
 - finish-gives-no-account-of-what-it-alrea-20261206 · `finish` gives no account of what it already did when a later step fails (after the branch commit, the records or some renames), unlike `apply` (open when the Meaning was checked)
 - an-update-skips-a-project-whose-main-che-20261206 · An update skips a project whose main checkout has a running agent, not only a change with one (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: remove-legacy-folder
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a99-ae52-71bd-b4af-de1112027910
+authority: none needed
+base: e74cf90a0
+summary: The old kit's copy is deleted (199 files) and the four sentences that pointed at it are gone from AGENTS.md and README.md.
+task: 1
+outcome: done
+worker: tasks-20261212142700 · deepseek/deepseek-flash
+
+## Done
+- `legacy/`: deleted with `git rm -r legacy`, all 199 tracked files. The folder is gone from the worktree and nothing is left under it.
+- `AGENTS.md`, "In all work": the bullet "**`legacy/` is material, not rules.** …" is removed whole, so neither the paragraph that called the copy material rather than rules nor the sentence forbidding edits to it remains (1.2).
+- `AGENTS.md`, "What is where": the bullet giving `legacy/framework.md` as the old kit's normative text and `legacy/bin/` as its commands is removed (1.3).
+- `AGENTS.md`, "What is where", closing bullet: the sentence about which parts of the old kit were removed now reads "The old kit's docs, scripts, other tests and skills are gone; nothing of the old kit is left in the project." It no longer names a folder that is not there (1.4).
+- `README.md`: the "## The old kit" section (heading plus its two-line body) is removed; the file now ends with the kit-folder list (1.5).
+- Diff: 199 deletions, 2 modified files, 2 insertions and 25 deletions in the two edited files. Nothing committed.
+- Documentation: not applicable: no document's reader or point changes beyond the removals above; the task names no document to write.
+
+## Proof observed
+- `git ls-files | grep -c '^legacy/'` printed `0` (grep exit 1) — passed.
+- `grep -rn 'legacy/' AGENTS.md README.md` printed nothing (exit 1) — passed.
+Both were run after the last edit, once.
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The audit inventories still cite the old kit's paths, which no longer exist · why: `govkit/audit/questions.md` and `govkit/audit/rules-evidence.md` name `legacy/framework.md`, `legacy/bin/…` and `legacy/schema/…` as where each fact was read, and those paths cannot be followed now · seen: grepping the repository outside `legacy/` for `legacy/` · for: distribution
+
+## Findings
+none
