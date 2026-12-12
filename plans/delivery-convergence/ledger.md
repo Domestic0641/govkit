@@ -335,7 +335,7 @@ none
 none
 
 ## Findings
-- [open] The planned result and timing checkpoint is incomplete · evidence: `tests/govkit/delivery-results.test.mjs`, focused proof and gaps above · touches: tasks
+- [corrected] The planned result and timing checkpoint is incomplete · evidence: `tests/govkit/delivery-results.test.mjs`, focused proof and gaps above · touches: tasks · why: The consolidated audits and typed-proof/timing checklist name all known checkpoint defects, required controls, and the test-only work to correct them together. No implementation or new proof is claimed yet.
 
 ---
 
@@ -370,7 +370,7 @@ none
 none
 
 ## Findings
-- [open] The planned verification-run checkpoint is incomplete · evidence: `tests/govkit/delivery-run.test.mjs`, focused proof and gaps above · touches: tasks
+- [corrected] The planned verification-run checkpoint is incomplete · evidence: `tests/govkit/delivery-run.test.mjs`, focused proof and gaps above · touches: tasks · why: The combined identity and lifecycle groups specify approved interfaces, positive reuse, actual pinned bytes, repeat and lost notice, fencing and bounded cleanup before pinning all tests.
 
 ---
 
@@ -405,4 +405,21 @@ none
 none
 
 ## Findings
-- [open] The planned delivery-gates checkpoint is incomplete · evidence: `tests/govkit/delivery-gates.test.mjs`, focused proof and gaps above · touches: tasks
+- [corrected] The planned delivery-gates checkpoint is incomplete · evidence: `tests/govkit/delivery-gates.test.mjs`, focused proof and gaps above · touches: tasks · why: The combined authority and correction group uses actual routes and both packet types, guarded read-only preflight and the full recorded case, not shape-only assertions.
+
+---
+
+entry: 9
+kind: owner-answer
+record: plan-ledger
+plan: delivery-convergence
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: I want to ensure that all defects with retests and code are caught all at once and there is one remediation pass
+base: 625a4db5a
+summary: the owner's words on the route corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
