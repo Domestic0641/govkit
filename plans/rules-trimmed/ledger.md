@@ -2554,3 +2554,412 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Completed the compact rating and in-place tests; retained both reviewer choices.
+task: 4
+outcome: done
+worker: tasks-20261212044013 · openai-codex/gpt-6.3-astra
+
+## Done
+In `govkit/rules/ratings.md`, replaced the first pass’s phase, in-place and model lookup wording for planners, workers and reviewers. The one-look or command check and the exclusion of code and requirement changes are explicit. Kept the profile heading, bounded local edit test and delivery reviewer choice. Kept “The ask says which and why, and the owner may change it with a word.” immediately after the approved revision default, not as a removal.
+
+## Proof observed
+`node govkit/bin/govkit.mjs rule ratings` exited 0 and printed the whole body including risk and both floors, openness and reach. All 14 additions match; `wc -c` measured 2,999 bytes including the retained override. Checked path and scope against always and planning, task placement against execute, rating changes against level.mjs, routing and fresh review against plan.mjs and deliver.mjs, and re-check against the approval template. The approved always row says “Urgency, size and cost don't lower a rating.” Its installed check belongs to the later always task. No conflict — passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Confirmed the first pass preserves settlement, corrections and escalation.
+task: 5
+outcome: done
+worker: tasks-20261212044013 · openai-codex/gpt-6.3-astra
+
+## Done
+Read and retained `govkit/rules/findings.md` for workers, planners and reviewers without further edits. The 12 reviewed additions cover who settles, the four correction cases and when to stop for the owner. The escalation heading remains structural. Compared the same-line settlement and evidence fields with finding.mjs and the plan ledger.
+
+## Proof observed
+`node --test --test-name-pattern='whole: every template' tests/govkit/render.test.mjs` ran against the current findings and research sources: 1 passed, 0 failed — passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Confirmed worker boundaries and the written workaround duty.
+task: 6
+outcome: done
+worker: tasks-20261212044013 · openai-codex/gpt-6.3-astra
+
+## Done
+Read and retained `govkit/rules/follow-ups.md` for workers, planners and reviewers without further edits. Checked the 12 additions against the follow-up record and command. Workers return suggestions rather than filing them; kit defects stay separate and any workaround goes in the follow-up. The owner decides once; an open suggestion is not approved scope.
+
+## Proof observed
+`node govkit/bin/govkit.mjs rule follow-ups` exited 0 and printed all four paragraphs, including the separate blocking fix, workaround record, owner timing and planning dispositions — passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Confirmed research safeguards and the ordered capability tests.
+task: 7
+outcome: done
+worker: tasks-20261212044013 · openai-codex/gpt-6.3-astra
+
+## Done
+Read and retained `govkit/rules/research.md` and `govkit/rules/capabilities.md` for planners, workers and reviewers without further edits. The seven research additions preserve complete local coverage, proportional outside work and both reading exceptions. The stopped or blocked report still needs owner visibility. Compared the research record and checked the capabilities diff against main: only the two repeated opening sentences were removed, with the order instruction and tests intact.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` reported 6 actions, 7 rules, 7 records, 2 topics, 9 profiles and no problems. The research and capabilities rule lookups each exited 0 and returned the complete source body after metadata — passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Shortened the always-on rule and checked the ratings handoff.
+task: 8
+outcome: done
+worker: tasks-20261212044219 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/rules/always.md` (8,586 → 4,389 bytes) gives all sessions the owner's authority limits, record and follow-up duties, pre-write paths, questions and session ownership.
+
+## Proof observed
+`node govkit/bin/render.mjs --static` exited 0. Compared the output with the approved rows: all six actions, local additions only, publishing exception, separate stop, no direction/no write, operational and read-only exclusions, four paths and simple scope stop remain. Read the resulting `ratings.md` with it: the three criteria, in-place eligibility, owner-only lowering and reviewer choices remain there; urgency, size and cost cannot lower a rating in the always rule. Checked question-first handling and worker returns against the rows: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Shortened both default routes.
+task: 9
+outcome: done
+worker: tasks-20261212044219 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/preamble/blocked-route.md` (613 → 347 bytes) and `govkit/preamble/findings-route.md` (466 → 261) tell action sessions when to stop, record a blocker or return findings.
+
+## Proof observed
+`node --test --test-name-pattern='the planning card holds its steps' tests/govkit/render.test.mjs` selected one case, one pass, zero failures. Both references lead to the rendered defaults. Compared with the rows: truthful record or block, no guessing, missing input/search/supplier in the entry, planning settlement and one exact owner-only ask; open findings stop before approval/write at the next non-review step and only findings returns to planning: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Trimmed local guidance and regenerated the managed block.
+task: 10
+outcome: done
+worker: tasks-20261212044219 · openai-codex/gpt-6.3-astra
+
+## Done
+`AGENTS.md` keeps project agents’ objectives, constraints, runner and recovery instructions outside the markers. Removed the duplicate path overview and distinguished the three standards from the testing-guide template under records (move assigned separately). Combined always and preamble sources 9,665 → 4,997 bytes. Local text excluding marker lines 10,394 → 3,396 bytes (including markers 10,525 → 3,527); rendered content 4,926 bytes; whole file 19,797 → 8,453.
+
+## Proof observed
+`node --test --test-name-pattern='the static text holds' tests/govkit/render.test.mjs` selected one case, one pass, zero failures. The block generated from the edited sources with `node govkit/bin/render.mjs --static` equals production render between the markers, including all topics and the always statement: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Trimmed documentation and live-check standards without changing duties.
+task: 11
+outcome: done
+worker: tasks-20261212044415 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/standards/documentation.md` tells authors and reviewers when to use the standard without promising automatic delivery. `govkit/standards/live-check.md` gives live-check agents the method without the delivery claim, history or redundant closing sentence.
+
+## Proof observed
+`node govkit/bin/govkit.mjs standard documentation` and `node govkit/bin/govkit.mjs standard live-check` both exited 0. Compared full output with the reviewed rows: all eight documentation duties and seven live-check criteria remain, including setup limits, failed runs and approval of run count and cost cap: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Moved the guide template and trimmed the testing standard.
+task: 12
+outcome: done
+worker: tasks-20261212044415 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/standards/testing.md` keeps test policy for authors and reviewers, trims repeated run mechanics and rationale, distinguishes slow and flaky tests and points guide authors to `govkit/records/testing-guide.md`. Moved `govkit/standards/testing-guide.md` there with only the opening comment updated; no alias, registration or code changes.
+
+## Proof observed
+`TMPDIR=$PWD/.govkit node --test --test-name-pattern='standards are one line|rule and standard print|a fresh install runs|version names the release, then a kit file' tests/govkit/render.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/install.test.mjs` ran unchanged: catalogue, lookup refusal, fresh install and two-release update all succeeded (4 passed, 0 failed, 0 skipped): passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: Lowered exact text limits and recorded the guide move for acceptance.
+task: 13
+outcome: done
+worker: tasks-20261212044531 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `govkit/text-limits.txt` to measured UTF-8 byte sizes. Changed limits (before → after):
+
+- card always block: 9272 → 4926
+- card completion whole: 3056 → 3002
+- card delivery-review whole: 4559 → 4336
+- card execute whole: 3444 → 3167
+- card plan-review challenge: 4968 → 4745
+- card plan-review check: 3198 → 2975
+- card plan-review review: 4432 → 4209
+- card planning intent: 6905 → 6851
+- card worker research: 12317 → 4325
+- card worker review: 21739 → 12657
+- file preamble/blocked-route.md: 613 → 347
+- file preamble/findings-route.md: 466 → 261
+- file rules/always.md: 8586 → 4389
+- file rules/capabilities.md: 2577 → 2390
+- file rules/findings.md: 4219 → 1272
+- file rules/follow-ups.md: 4347 → 1032
+- file rules/ratings.md: 15923 → 2999
+- file rules/research.md: 3196 → 1058
+- file standards/documentation.md: 1696 → 1547
+- file standards/live-check.md: 1115 → 835
+- file standards/testing.md: 7711 → 6770
+
+All other existing file and stage limits were unchanged. For the acceptance request: no raises; added `file records/testing-guide.md` at 2850 bytes; removed `file standards/testing-guide.md`, previously 2919 bytes. These are the planned template move and require the owner's words at acceptance.
+
+## Proof observed
+`node --test --test-name-pattern='the kit.s text matches its list of limits|the four planning keys' tests/govkit/text-limits.test.mjs`: 2 tests passed, 0 failed; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: dff660460
+summary: DeepSeek setup stopped after the launcher selected the wrong workspace; no counted run.
+task: 14
+outcome: blocked
+worker: this session
+
+## Done
+Installed the changed kit and configured the disposable project, then stopped the misplaced trial start. Recorded pass criteria, model and cost, command count, setup refusals and verified cleanup in `govkit/audit/rules-trimmed-trial.md`, for delivery reviewers. Two pre-launch configuration fixes were used; no source or host setting changed. The project and one trial-created agent were removed.
+
+## Proof observed
+One model start used the verified DeepSeek alias but was placed in the pre-existing change worktree rather than the fixture. It made six read-only tool calls, including two kit status calls. The expected source commit and file scope remained intact. No fixture workflow reached intake, no counted run, and no end-to-end proof. The cap and cleanup were observed; full lifecycle: not verified
+
+## Differs from the task
+The setup could not meet correct placement before handing work on. The owner-approved two setup fixes were already used by the fixture's configuration; stopped without a third fix. The planner outer-orchestration waiver was used only for the approved local fixture operations.
+
+## Actions that needed a yes
+- Wrote and committed the disposable project, installed the local changed snapshot and removed owned fixture resources · where: a unique ignored directory inside the change worktree; no push, Windows action or host setting change.
+
+## What could be improved
+- guard-disposable-trial-starts-against-an-20261212
+
+## Findings
+- [open] The full trial is not verified. A misplaced DeepSeek setup start was stopped and its resources cleaned up; the plan's two setup fixes are exhausted. Resolve whether to authorize a corrected isolated setup before proceeding. · evidence: govkit/audit/rules-trimmed-trial.md · touches: meaning

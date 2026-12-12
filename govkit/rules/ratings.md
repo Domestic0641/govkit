@@ -32,16 +32,16 @@ work touches that are in use and depend on each other: low for one part,
 middle for a few or for one part that others depend on, high for many or
 for a part that everything uses. Removing what nothing uses adds no reach.
 
-Phase 1 rates what starts now; Phase 2 makes the ratings firm from the parts and approach. A worker or reviewer who finds a rating too low raises a finding. After approval, raise a rating when facts warrant it; meet the higher rating before building more and tell the owner at the next ask or report. Only the owner lowers it. The yes to simple work does not approve a plan outside its item. Use `govkit level` for changes to ratings or path.
+Rate what starts in Phase 1; make it firm in Phase 2 from the parts and approach. A worker or reviewer flags a rating that is too low. After approval, raise on new facts and meet the higher rating before building more; tell the owner at the next ask or report. Only the owner lowers a rating. Use `govkit level` to record ratings or path.
 
 A fresh reviewer receives the work and its evidence, without the author's summary. The owner can name a fresh or in-context delivery reviewer; record their words.
 
 An approved revision is checked against the findings that led to it, with a fresh review for a revision beyond those findings or replacement of over half the meaning; record the choice and reason at approval. The ask says which and why, and the owner may change it with a word.
 
-Work done in place is simple work rated low on all three and marked at the end of Phase 1 because the whole of it is an edit to wording or to the value of a setting, in one or two files on the project's list of files safe to edit in place, that changes no requirement.
+Mark in-place at Phase 1 end only with all ratings low: wording or a setting value in one or two safe-listed files, no code or requirement change, and one look or command shows it right.
 
 A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line.
 
 ## Who runs on what
 
-A profile is a model and an effort. Use `govkit models` for the configured profiles. Use a cheap executor only for a small mechanical task with a command-run proof. A stronger planning session offers the cheaper profile at the next owner ask; a weaker one stops for the owner's choice as the kit says.
+A profile is a model and an effort. See `govkit models`. Use a cheap executor only for a small mechanical task with a command-run proof. A stronger planning session offers the cheaper profile at the next owner ask; a weaker one stops for the owner's choice as the kit says.
