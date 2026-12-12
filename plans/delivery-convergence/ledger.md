@@ -641,6 +641,23 @@ none
 - The `built` test helper silently accepts a second build on an already-built scratch repository and then fails inside the builder (`seed`'s commit finds nothing to commit), which is hard to read as a fixture mistake · why: it cost this unit a debugging round and can hide a wrongly structured regression test · seen: `tests/govkit/delivery-results.test.mjs`, `result: worker prose and a printed zero are observations`, before the fixture repair; `tests/govkit/fixtures.mjs` `built()` · for: delivery-convergence
 
 ## Findings
-- [open] Keep diagnostic artifacts in project-owned private run storage, not a shared home cache that recursively prunes unrelated directories. If saving the artifact fails, label retrieval/completeness explicitly. Do not run the changed implementation again until the shared pruning is removed. · evidence: govkit/bin/lib/deliver.mjs saveDiagnostics and pruneDiagnostics create ~/.cache/govkit/diagnostics and recursively remove prior directories without verifying ownership; the approved design is project-local. No cross-project deletion was observed. · touches: tasks
-- [open] Enforce the declared exit expectation and carry a proof verdict as structured evidence, not an apparent pass inferred from a human display. A wrong-output proof, including a slow one, cannot become a pass or a passing-timing warning. · evidence: govkit/bin/lib/deliver.mjs typed run compares r.code to zero rather than the declared expectation, labels r.long as passed before applying its output verdict, and rebuilds reused outcomes from proof display; the selective test proof did not show these cases. · touches: tasks
-- [open] Record the exact test fixture repair as a governed plan correction before relying on the new proof run. Keep the same assertions and recorded pre-code baseline; do not use the fixture fix to change expected behaviour. · evidence: tests/govkit/delivery-results.test.mjs changed from one reused fixture to two isolated fixtures while the implementation task was in progress. The worker disclosed it and the assertions are unchanged. · touches: tasks
+- [corrected] Keep diagnostic artifacts in project-owned private run storage, not a shared home cache that recursively prunes unrelated directories. If saving the artifact fails, label retrieval/completeness explicitly. Do not run the changed implementation again until the shared pruning is removed. · evidence: govkit/bin/lib/deliver.mjs saveDiagnostics and pruneDiagnostics create ~/.cache/govkit/diagnostics and recursively remove prior directories without verifying ownership; the approved design is project-local. No cross-project deletion was observed. · touches: tasks · why: The same DeepSeek batch must remove the global write and prune before executing the changed source, use owned project-local artifacts, expressly report missing retrieval, and prove that boundary.
+- [corrected] Enforce the declared exit expectation and carry a proof verdict as structured evidence, not an apparent pass inferred from a human display. A wrong-output proof, including a slow one, cannot become a pass or a passing-timing warning. · evidence: govkit/bin/lib/deliver.mjs typed run compares r.code to zero rather than the declared expectation, labels r.long as passed before applying its output verdict, and rebuilds reused outcomes from proof display; the selective test proof did not show these cases. · touches: tasks · why: The combined proof-result and identity tasks now enforce explicit expected exit and output, structured result reuse, and a negative control for a slow wrong result.
+- [corrected] Record the exact test fixture repair as a governed plan correction before relying on the new proof run. Keep the same assertions and recorded pre-code baseline; do not use the fixture fix to change expected behaviour. · evidence: tests/govkit/delivery-results.test.mjs changed from one reused fixture to two isolated fixtures while the implementation task was in progress. The worker disclosed it and the assertions are unchanged. · touches: tasks · why: The changed test setup is now a documented fixture-only correction: two separately built temporary repositories, retaining the same assertions, inputs and recorded baseline.
+
+---
+
+entry: 16
+kind: owner-answer
+record: plan-ledger
+plan: delivery-convergence
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: Yes
+base: 4ddab145f
+summary: the owner's words on the route corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
