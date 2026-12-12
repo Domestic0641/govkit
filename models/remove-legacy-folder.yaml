@@ -2,5 +2,9 @@
 planner:
   model: "deepseek/deepseek-flash"
   thinking: "low"
+  owner: "Do it now but as an in context simple path, using deepseek only."
   profile: "normal-planner"
+delivery-reviewer:
+  model: "deepseek/deepseek-flash"
+  thinking: "low"
   owner: "Do it now but as an in context simple path, using deepseek only."
