@@ -9,6 +9,8 @@ import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, next, start, open, draftPlan, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
+import {checkout, targetOf} from '../../govkit/bin/lib/target.mjs';
+import {NOTHING_WRITTEN} from '../../govkit/bin/lib/refusal.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -147,6 +149,8 @@ test('start refuses what is not allowed, each before any write', () => inRepo(re
   refused('plan-exists', () => plan(repo), 'stop');
   git(repo, 'checkout', '-q', '-b', 'change/other');
   assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^active-change \(stop\): this session is in active change other and cannot take unrelated intake\./.test(e.message));
+  assert.ok(!existsSync(join(repo, '.govkit')));
+  assert.throws(() => checkout(repo, targetOf('p2'), NOTHING_WRITTEN), e => e instanceof Refusal && /^wrong-checkout \(stop\): plan p2 has no change open, so its calls run in the primary checkout, and this checkout is on change\/other\. Nothing was written\.$/.test(e.message));
   assert.ok(!existsSync(join(repo, '.govkit')));
   git(repo, 'checkout', '-q', '-b', 'ordinary');
   git(repo, 'branch', 'change/p2');

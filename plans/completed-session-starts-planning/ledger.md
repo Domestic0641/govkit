@@ -1353,3 +1353,38 @@ none
 
 ## Findings
 - [accepted] The requested no-open-change wrong-checkout refusal cannot be exercised from an ordinary branch: checkout permits it, so the original precise protection was not retained · evidence: govkit/bin/lib/target.mjs checkout; tests/govkit/action-intent.test.mjs named case and initial proof failure · touches: tasks · why: The intent-stage checkout condition requires a change branch. Exercise checkout directly there because start correctly rejects the caller earlier.
+
+---
+
+entry: 32
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 5b158a4d5
+summary: Retained the intent checkout refusal at its direct boundary.
+task: 18
+outcome: done
+worker: tasks-20261212013424 · openai-codex/gpt-6.1-terra
+
+## Done
+Added a direct checkout assertion using target p2 and the inferred intent stage on change/other in tests/govkit/action-intent.test.mjs. Retained both start refusals and their no-write checks; added a no-write check for checkout. No production changes.
+
+## Proof observed
+node --test --test-name-pattern="start refuses what is not allowed" tests/govkit/action-intent.test.mjs: one test passed, zero failed; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
