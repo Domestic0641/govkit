@@ -2506,3 +2506,51 @@ The ratings proof rows keep a compact in-place eligibility test in the ratings r
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 16
+kind: plan-review
+record: plan-ledger
+plan: rules-trimmed
+action: plan-review
+route: passed
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 6e7c5766c
+summary: Re-check retains the rating safeguards and requires Astra to read and edit final wording.
+reviewer: same context · gpt-6.2-sol
+level: challenge
+meaning-unchanged: yes
+
+
+## Read
+Approval and plan at 6e7c5766c; both ratings findings in ledger entry 14; changed rows/steps and previous task returns; ratings, planning card, proportion, always, and the completed audit reports.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. The ratings rule keeps the compact eligibility test where the card looks and the existing reviewer override. The always-rule task verifies the no-lowering-for-cost clause in the actual text. Astra 6.3 medium is explicitly designated to read each whole wording result and edit the final text, including the four sources Terra first edited. The task boundaries and model/cost of the fixture are unchanged.
+
+## Are the Tests and Documentation sections sound?
+The previous baseline is recorded and remains unmodified by this wording correction. The current test guide and proof boundaries still apply. The corrected guidance keeps its readers and duties; claims are not verified by pinning the new wording in tests.
+
+## Are the stated risks true, and what was left out?
+The worker demonstrated this is a real preservation risk rather than a formatting guess. The revised candidate measures 2999 bytes before implementation; the task records actual bytes and the delivery review still judges the full wording. No new release effect, approval, model cost cap or Windows action is introduced.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. In-place conditions, owner re-review choice, and protection from lowering for cost persist while duplicates are removed. The review/fixture requirements and owner-authorized exceptions are unaffected.
+
+## Is the research enough to judge the approach?
+Yes for the narrowed re-check: the current card calls the ratings rule before marking in place, the proportion requirement preserves all conditions and cost-only guard, and the worker return measured the excess from retaining an extra paragraph. The earlier audits are verdicts and evidence, not complete final wording; the approved default is Astra editing it.
+
+## Is there a better way the plan did not list?
+No. Retaining the full duplicate misses the size target; using only the command guard is too late to guide the marking decision. Keep the short test in the named rule and validate the cost clause where always loaded.
+
+## Is the plan's level right?
+Yes: delayed installed-project failure still makes risk high; a handful of real guidance placement choices makes openness middle; shared cross-stage inputs make reach high.
+
+## What could be improved
+none
+
+## Findings
+none
