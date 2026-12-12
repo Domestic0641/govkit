@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: review-first-plan-commits
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
