@@ -179,3 +179,53 @@ Risk high: a silent false pass can authorize reliance on the wrong work across c
 - [corrected] Establish where the owner saw the trace budget stop before relying on it, or replace that reliance with completed evidence through the governed path. · evidence: Research relied on cites the time-limited dispatch trace (201); the approval ledger (1) Shown to the owner does not disclose that stop; the research rule requires owner visibility even for partial reliance · touches: meaning · why: Replaced the undisclosed budget-stopped report with the completed source trace filed in this action; the approved design is unchanged.
 - [note] A single canonical assignment projection shared by pinning and freshness avoids future field drift. · evidence: hand.mjs tasksInputs and deliver.mjs deliveredTasks currently select task information separately
 - [note] Do not simplify the baseline to a clean-tree prerequisite: earlier tasks legitimately leave edits. · evidence: Tests requires the test-only hand to leave its diff for subsequent implementation without a checkpoint
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: plan-review
+route: findings
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 5ac8c4fb4
+summary: The corrections preserve the decision, but cite the question instead of the report, miss fresh plan fixtures and require two proofs to pass before their dependencies exist.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: wording: Replace the incomplete source trace and correct task proofs and execution details without changing the approved behavior, effects or caps.
+
+## Read
+At 5ac8c4fb4 against 85bd256a1: changed Meaning, dependent tasks, approval and settlements, planning purpose, item and requirements, kit-text requirements, research (131, 198, 204–205).
+Checked the planning, hand and delivery seams, fixtures, testing guide, testing and documentation standards, research and ratings rules. No tests run.
+
+## Do the tasks carry the whole meaning and nothing more?
+Pairing stays in the template; exact boundaries, cheap profile and worker selection now have checks. Dispatch and intake agree on Command and Expected; the shared projection covers correction reuse. Parts affected covers the named edits, including the new log. The only local work remains the expressly excepted trial orchestration with bounded cleanup. The new test selectors and unassigned fixture variants still prevent execution as written; see findings.
+
+## Are the Tests and Documentation sections sound?
+Short named checks, fake dispatch, dirty-content cases, real route for reuse and retained trial failures fit the risks. Two green checks include later red cases. Keep the rendered instruction a human inspection alongside the grouping and byte checks, not a prose assertion. The template and card name the right readers and points; the revised rows remove duplicate instructions and leave eligibility judgment in the template. The audit file is evidence, not another user guide.
+
+## Are the stated risks true, and what was left out?
+Separate content snapshots address masking, not undone edits. Exact reported fields cannot establish test quality; independent review remains necessary. Size reconciliation retains owner control. The missed risk is fixture drift outside shared builders: the project check can fail before the intended simple or hold assertion even with both builders fixed.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The narrower prompts, evidence location and completed trace support the same four scenarios without new owner decisions. The log and cleanup check implement the approved trial, not broader cleanup. The proof ordering and fixture corrections below are needed for self-contained execution. Other planning requirements unchanged since entry 2.
+
+## Is the research enough to judge the approach?
+The answered trace (205) supplies source evidence for the profile default, intake, correction and index gaps, not runtime proof. Historical results support bounded slices, not a file cap. The plan points to the open question instead. I checked the report against the actual callers: shared builders alone cannot migrate independent simple plans.
+
+## Is there a better way the plan did not list?
+unchanged since entry 2. The revised plan rightly rejects the report's name-only shortcut: editing a dirty path again changes neither its name nor its status. The shared projection takes up the earlier simplification.
+
+## Is the plan's level right?
+unchanged since entry 2. High risk because silent false evidence can affect consuming projects; middle openness because a few viable enforcement choices existed; high reach because authoring, routing, dispatch and evidence interact. Approval before independent challenge review and final owner acceptance remain right.
+
+## What could be improved
+none
+
+## Findings
+- [open] Cite the completed source report (#205), not its question (#204), in Research relied on. This corrects the evidence pointer without altering the approved decision. · evidence: plan.md:100; records:research.md:15432–15471 identifies the open question and answered report separately; govkit/records/plan.md:127–131 requires the entry that settled the point · touches: meaning
+- [open] Separate the green proof selectors for parser and lifecycle work from the later rendered-template and correction-reuse cases. Give the later cases distinct names outside the early patterns and include both in the test-only baseline via alternation; keep the same assertions. · evidence: plan.md steps 1.1 and 2.1 prefix those cases with “atomic task format” and “atomic task lifecycle”; proofs 5 and 6 therefore require changes first made by 10 and 12 respectively, outside the earlier workers' files · touches: tasks
+- [open] Assign explicit migration steps for the independent fresh simple plans in open.test.mjs and hold.test.mjs and affected literal substitutions, with focused existing simple-route and hold proofs. Keep legacy histories distinct. · evidence: tests/govkit/open.test.mjs:511,570–593 and tests/govkit/hold.test.mjs:16–41,71–72 construct or alter task text locally; both simple plans edit the Read file and lack Write and Mechanical. Steps 6.3–6.4 can change only fixtures.mjs and hand-shared.mjs · touches: tasks
