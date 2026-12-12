@@ -111,8 +111,9 @@ function locateHand(ctx, id) {
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
   return {repo, folder, file, h};
 }
-const OUT_STATES = ['running', 'unknown'];
-// A hand-over whose worker is out: started, and neither filed nor failed. Planning handed on is not waited for.
+// A saved launch whose launcher has not answered yet is out too: it may already have started a worker, so it is never read as if there were none.
+const OUT_STATES = ['launching', 'running', 'unknown'];
+// A hand-over whose worker is out: started (or possibly started), and neither filed nor failed. Planning handed on is not waited for.
 const isOut = h => !!h && h.unit !== 'planning' && OUT_STATES.includes(h.state);
 // A lock kept as one file made exclusively and holding its owner's pid: a holder whose process is gone loses it; the wait is at most half a minute.
 // Returns the release, which only removes the lock if it is still this one's.
@@ -432,7 +433,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const stale = [];
   for (const wt of checkouts(repo)) for (const d of handDirs(wt)) {
     const h = readJson(join(d, 'hand.json'));
-    if (!h || h.target !== t.label || !['running', 'unknown'].includes(h.state)) continue;
+    if (!h || h.target !== t.label || !OUT_STATES.includes(h.state)) continue;
     // Research beside research on other questions: the other worker is not in the way. Every other pair of units is.
     if (unit === 'research' && h.unit === 'research' && Array.isArray(h.numbers) && h.numbers.length && myNumbers() && !myNumbers().some(n => h.numbers.includes(n))) continue;
     const settle = operationsOf(l).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`;
@@ -933,6 +934,9 @@ const notOut = (ctx, h) => refuse('not-out', 'retry-safe', `the worker ${h.id} i
 export function handStop(ctx, {id, why}) {
   const l = ctx.launcher, {repo, folder, file, h: h0} = locateHand(ctx, id);
   if (!isOut(h0)) throw notOut(ctx, h0);
+  // A launch with no worker reference yet cannot be stopped: nobody knows what to stop, so the pin and the fence stay until a worker can be named.
+  if (h0.state === 'launching' || !h0.ref)
+    throw refuse('no-worker-ref', 'retry-safe', `the hand ${id} may have started, but no worker reference was recorded, so nothing can be stopped and nothing was changed. Look in Paseo for a session labelled govkit-hand=${id}: if one is there, stop it there and settle this hand with: govkit hand wait ${id}.`, NOTHING_WRITTEN);
   if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so the worker cannot be stopped.', NOTHING_WRITTEN);
   const bad = notOwner(ctx, h0); if (bad) throw bad;
   const reason = String(why ?? '').trim() || 'stopped by the session that handed it';
@@ -1109,7 +1113,8 @@ export function status(ctx) {
     if (!h) continue;
     let state = h.state;
     const out = `out for ${Math.round((Date.now() - Date.parse(h.started)) / 60_000)} minutes`;
-    if (state === 'unknown') state = `unknown (the start was uncertain); run: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
+    if (state === 'launching') state = `unresolved (interrupted after its launcher was invoked, and it has not answered); look in Paseo for govkit-hand=${h.id}, then settle it: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
+    else if (state === 'unknown') state = `unknown (the start was uncertain); run: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
     else if (state === 'running') {
       state = out;
       if (ctx.launcher) {

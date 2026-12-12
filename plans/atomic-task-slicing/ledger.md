@@ -2250,3 +2250,124 @@ Read at 0e7679026: the recorded 332.6-second project check, the last delivery di
 ## Findings
 - [corrected] Restore the existing grouping helper's tolerance of an omitted Where field. Consume it defensively as ordinary worker work; do not change grouping order or the old compatibility test · evidence: tests/govkit/command-reminders.test.mjs “execute batches only the leading contiguous profile” fixture and project result, govkit/bin/lib/action.mjs leadingWorkerTasks now calls x.where.trim() · touches: tasks · why: The old grouping proof remains unchanged and guards absent Where; the test-only launch case and repair now cover the shared guard, status, and stopping before verified disposition.
 - [corrected] Cover the saved launch intent before hand wait: the common out-hand predicate must include it, so next/status and action routes cannot overlook it. Ordinary stop without a verified worker reference must not turn an unresolved eligible launch into a failed-and-retryable one without host evidence. Keep the pin and refuse until a verified disposition; test next/route and stop before wait, not only after state conversion · evidence: govkit/bin/lib/hand.mjs OUT_STATES, outFor, handCheck, handStop and the unresolved-launch case, which checks visibility only after handWait converts it to unknown · touches: tasks · why: The old grouping proof remains unchanged and guards absent Where; the test-only launch case and repair now cover the shared guard, status, and stopping before verified disposition.
+
+---
+
+entry: 51
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 1cb5535b2
+summary: Added the "atomic launch intent guard" case: a launch saved after the intent write and before the launcher answered must be visible as unresolved, must fence the next hand of the same task, and a stop with no verified worker reference must keep its pin and its fence.
+task: 3
+outcome: done
+worker: tasks-20261212235121 · deepseek/deepseek-flash
+
+## Done
+
+- `tests/govkit/hand-packets.test.mjs`: added the case "atomic launch intent guard", and `handStop` to the existing `hand.mjs` import. It hands an eligible task once with the shared fake launcher, then puts the record into the exact state the kit saves at its launch intent: `state: 'launching'`, no `ref`, `session`, notice or wake-up, and the assignment with its baseline as saved — what a command killed between writing the intent and hearing from the launcher leaves behind. It then observes one set: `status` names that record as unresolved; `hand stop` with no worker reference leaves the assignment and its baseline byte-identical and the state unresolved; and a second hand of the same task is refused with an unresolved, likely-started reason without invoking the launcher. No implementation file was touched. Tasks 3.1–3.3 are already delivered in the earlier entries.
+
+## Proof observed
+
+`node --test --test-name-pattern="atomic launch intent guard" tests/govkit/hand-packets.test.mjs` — 1 test ran, 0 passed, 1 failed, none skipped, no load error. Actual `{visible: false, pinKept: true, relaunched: true, fenced: false}`. The two gaps are the intended ones: `status` prints the record with the bare state (`- tasks-…: tasks for plan p1 · launching · session none · …`), so the shared out-hand guard, which reads only `running` and `unknown`, skips it and the second hand starts a second worker. The stop refused as `not-out` and left the pin and the record alone, which is the control that must hold both ways. `not verified` — the same assertions are owed green by the dispatch repair in the plan's task 8 (step 8.7); no green is claimed here.
+
+## Differs from the task
+
+No step left undone. The interrupted launch is produced by writing the record into the state the kit itself saves at the intent — the same state `hand wait` converts — rather than by killing a process between the two writes, because the fake launcher answers in-process and that interval cannot be observed from a test. What the guard and `status` read is therefore exactly what a killed command leaves: the pin and no worker reference. The stop is judged by its effect (pin and fence kept), not by its refusal code, so the repair may refuse it or leave the record unresolved.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 52
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 1cb5535b2
+summary: The next-hand grouping no longer throws on a task with no Where line, so the saved grouping proof passes again and eligible tasks stay single.
+task: 7
+outcome: done
+worker: tasks-20261212235257 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs` (`leadingWorkerTasks`): a task a caller passes without a `Where` field is read defensively with `String(x.where ?? '').trim()`, so it counts as ordinary worker work and grouping runs as before. The grouping order is unchanged: an eligible task goes alone, and an ordinary contiguous same-profile group ends immediately before the next eligible task.
+- `govkit/bin/lib/action.mjs` (`handedWork`): the same defensive read for the pending planner-only index, so a caller-provided task with no `Where` cannot throw before the command decides what to hand. No change to which planner-only work stays for the planner here.
+- Steps 7.1 and 7.2 needed no further edit: the committed code already selects an eligible task alone, ends the group before the next eligible task, names the group in both the ordinary and the mixed worker/planner cases, keeps the full card for mixed work with the next hand shown as a recommendation, and keeps the short start for all-worker execution only (the staged grouping and mixed-execute checks confirm this).
+- Documentation: not applicable: the plan's two documentation rows (`govkit/records/plan.md`, `govkit/cards/execute.md`) belong to tasks 10 and 11, not this task.
+
+## Proof observed
+- `node --test --test-name-pattern="atomic task lifecycle|atomic mixed execute|execute batches only the leading contiguous profile" tests/govkit/hand-rereview.test.mjs tests/govkit/command-reminders.test.mjs` — 6 tests, 6 pass, 0 fail (the three lifecycle cases, the two mixed-execute cases and the old leading-profile case). Before the edit the same command failed on `execute batches only the leading contiguous profile` with "Cannot read properties of undefined (reading 'trim')" at `govkit/bin/lib/action.mjs` `leadingWorkerTasks`. `passed`
+
+## Differs from the task
+- Steps 7.1 and 7.2 were already implemented in the committed code at the base commit; only 7.3 was missing, so this task changed the two `Where` reads in `govkit/bin/lib/action.mjs` and nothing else. No test file was changed by this task; the uncommitted `tests/govkit/hand-packets.test.mjs` change in the worktree was already there from another task (3.4) and was left untouched.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 53
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 1cb5535b2
+summary: Pinned the eligible assignment and baseline at dispatch, kept a launch intent fence for interrupted starts, and repaired the packet fixtures.
+task: 8
+outcome: done
+worker: tasks-20261212235352 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: no change needed. The snapshot primitive already reads the real index without writing it, reads the worktree from a throwaway copy of that index, compares the two sides independently, includes already-dirty paths and tracked deletions, adds only non-ignored untracked files, and throws on an unusable or ambiguous state. The project's delivery check is untouched.
+- `govkit/bin/lib/hand.mjs`: the saved launch intent now counts as out (`OUT_STATES` holds `launching`, `running`, `unknown`), so the shared out-hand guard refuses a second hand over an unanswered launch while keeping the pinned assignment and baseline, and the route guard (`outFor`) sees it too. `status` shows a `launching` hand as unresolved, with the Paseo label to look for and the command that settles it. `handStop` refuses with a new `no-worker-ref` refusal when a launch has no worker reference to stop, so stopping cannot clear the pin or the fence; a definite launch failure keeps the old path, and non-eligible launch semantics are unchanged. The assignment pin, its save before the launcher is invoked and its carry-forward on a successful or uncertain start were already in place.
+- `tests/govkit/hand-shared.mjs`: restored the second shared task's `Proof:` to the original command and observation while keeping its Write/Read lists and eligibility.
+- `tests/govkit/hand-packets.test.mjs`: the delivery packet case now displays that restored proof (task 2's command and its exit) instead of the old no-command observation. The second task fixture (8.3) and `KIT_PLAN` (8.6) already conformed: Write `README.md` with Read `capabilities/notes.md`, and a Write list matching the new-card step.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="atomic task dispatch|atomic prelaunch pin|atomic unresolved launch|atomic launch intent guard|B packet kit text|B packet plan-review and delivery-review" tests/govkit/hand-packets.test.mjs`
+- Expected: All the named cases pass.
+- Observation: `# tests 12`, `# pass 12`, `# fail 0`, `# duration_ms 18726.958295`.
+- Verdict: passed
+
+## Differs from the task
+- 8.3 and 8.6 needed no edit: the second task fixture already keeps its Write list with `capabilities/notes.md` on Read, and `KIT_PLAN` already writes `govkit/cards/new-card.md`, matching its new-card step. Their assertions are unchanged.
+- 8.8 restored the original Proof, which made the delivery packet display task 2's command result where it used to print `observation: not run by the command`. The delivery packet assertion was updated to check task 2's command line and exit rather than the old no-command observation, so the case still displays the observation correctly. All other assertions in it are unchanged.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The delivery packet's `Proofs run` text is driven by the task fixture's Proof line, so a fixture using a bare observation hides the command it means to show. · evidence: tests/govkit/hand-packets.test.mjs, the delivery packet case

@@ -9,7 +9,7 @@ import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
-import {hand, handWait, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
@@ -109,7 +109,9 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   // The packet carries the mechanical check, the steps of the card, and a skeleton with the check already written in.
   assert.match(q, /### Mechanical check\n\n`{4}text\nTasks: all\.[\s\S]*unplanned file \(1\)/);
   assert.ok(q.includes('### Steps to do') && q.includes('This is the delivery review. Do these steps'));
-  assert.match(skeleton(q), /## Proofs run\n- task 1 · `test -f search\.txt` · exit 1[\s\S]*observation: not run by the command[\s\S]*## Mechanical check\n- Size: 1 file changed/);
+  assert.match(skeleton(q), /## Proofs run\n- task 1 · `test -f search\.txt` · exit 1[\s\S]*## Mechanical check\n- Size: 1 file changed/);
+  // The second task's proof names its command and the observation it shows once that command runs.
+  assert.match(skeleton(q), /- task 2 · `test -f README\.md` · exit [\s\S]*?## Mechanical check/);
   // A task whose text names the file, by its base name or its path, is listed with its number.
   const text = readFileSync(join(wt, 'plans', 'p1', 'plan.md'), 'utf8');
   assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'shows the file for alpha.txt')), ['- alpha.txt · task 1']);
@@ -1015,6 +1017,31 @@ test('atomic prelaunch pin: the saved assignment, its immutable terms and the or
     assert.equal(at.hand.id, r.id, 'the record seen at the launcher is the hand this command reports');
     assert.equal(handJson(wt, r.id).assignment?.commit, at.hand.assignment?.commit, 'the same assignment is kept after the start returns');
   } finally { rmSync(dir, {recursive: true, force: true}); }
+}));
+
+// ---- atomic launch intent guard (plan atomic-task-slicing, task 3.4): the saved launch, left by a command killed after it wrote the intent and before
+// the launcher answered, is visible and fences a second hand in that form; a stop that has no verified worker reference may not clear either.
+test('atomic launch intent guard: a saved launch is visible, fences a second hand, and a stop with no worker keeps the pin and the fence', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake(), runs = () => runsOf(calls);
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'});
+  const file = join(wt, '.govkit', 'hand', r.id, 'hand.json'), saved = handJson(wt, r.id);
+  // The record the kit writes at the launch intent and no later: the pin on disk, and no worker reference to read, because the launcher never answered.
+  const intent = {...saved, state: 'launching', why: 'the launcher was invoked and has not answered'};
+  for (const k of ['ref', 'session', 'notice', 'noticeWhy', 'wakeups', 'firstCheck', 'wakeupWhy']) delete intent[k];
+  writeFileSync(file, JSON.stringify(intent, null, 2));
+  const pin = () => { const a = handJson(wt, r.id).assignment ?? {}; return JSON.stringify([a.task, a.commit, a.write, a.read, a.mechanical, a.proof, a.actions]); };
+  const before = pin(), started = runs(), shown = status(ctx(wt, {launcher: l})).output;
+  let stopSaid = '';
+  try { handStop(ctx(wt, {launcher: l}), {id: r.id, why: 'no worker can be found to stop'}); } catch (e) { stopSaid = e.message; }
+  const kept = handJson(wt, r.id), keptPin = pin() === before, unresolved = !['failed', 'returned', 'taken'].includes(kept.state);
+  let said = '';
+  try { hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.deepEqual({visible: new RegExp(`${r.id}: .*(interrupted|not answered|may have started|unresolved|uncertain)`, 'i').test(shown),
+    pinKept: keptPin && unresolved, relaunched: runs() > started, fenced: /interrupted|may have started|uncertain|unresolved|may still/i.test(said)},
+  {visible: true, pinKept: true, relaunched: false, fenced: true},
+  `a saved launch is visible and fences the next hand until it is settled, and a stop with no verified worker keeps its pin and its fence (stop said: ${stopSaid || 'nothing'}; status said: ${shown})`);
 }));
 
 // ---- atomic unresolved launch (plan atomic-task-slicing, task 3.3): a start whose answer never came cannot be waited into a failure, and

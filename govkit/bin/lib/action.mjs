@@ -500,7 +500,9 @@ export function cheaperPlannerPrompt(called, call, name) {
 // The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
 // or challenge, an execute whose tasks all name a worker in Where, a delivery review that needs a fresh session.
 export function leadingWorkerTasks(tasks) {
-  tasks = tasks.filter(x => !/^here\b/i.test(x.where.trim()));
+  // A caller-provided task may leave Where out: that is ordinary worker work, not a reason to throw before grouping.
+  const whereOf = x => String(x.where ?? '').trim();
+  tasks = tasks.filter(x => !/^here\b/i.test(whereOf(x)));
   if (!tasks.length) return {tasks: [], remaining: false};
   // Cheap mechanical assignments are deliberately handed one at a time. They
   // must also break an ordinary group immediately before the next eligible job.
@@ -524,7 +526,7 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (action === 'execute') {
     const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), tasks = all.filter(x => !done.has(x.n));
     if (all.length && !tasks.length) return {what: 'nothing: every task is already delivered', none: true};
-    const firstPlanner = tasks.findIndex(x => /^here\b/i.test(x.where.trim()));
+    const firstPlanner = tasks.findIndex(x => /^here\b/i.test(String(x.where ?? '').trim()));
     if (firstPlanner === 0) return null;
     const pending = firstPlanner < 0 ? tasks : tasks.slice(0, firstPlanner);
     const batch = leadingWorkerTasks(pending), group = batch.tasks;
