@@ -197,3 +197,40 @@ The audit inventories and `govkit/needs.md` still citing `legacy/` paths is alre
 - [corrected] The proof of task 1 cannot pass: both commands exit 1 when they succeed, so the check records "proof failed, task 1" and the evidence's "passed" rests on the worker's reading of the output rather than on the check · evidence: mechanical check `flags: proof failed, task 1`; `git ls-files | grep -c '^legacy/'` prints `0` and exits 1, `grep -rn 'legacy/' AGENTS.md README.md` prints nothing and exits 1 · touches: tasks · why: The proof line now exits 0 when it holds: test -z on the tracked list, and a negated grep on the two files.
 - [accepted] Step 1.1 names no file, so the check cannot attribute the 199 `legacy/` deletions and flags 197 as unplanned; the plan should name `legacy/` as that step's file · evidence: mechanical check `flags: unplanned file (197)` and `plan.md` step 1.1 "(no file)" · touches: tasks · why: accepted, not corrected: the plan check refuses a step path that is not in the repository at HEAD, and refuses a folder, so a step that deletes a folder cannot name its file; the 197 unplanned deletions are inherent to deleting a folder and the delivery review read them.
 - [note] The plan's `README.md` part describes "one sentence in 'What is where' that names the copy", which `README.md` at `e74cf90a0` did not have; the copy was named only in the "## The old kit" section that was removed · evidence: `git show e74cf90a0:README.md` and the plan's Parts affected
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: remove-legacy-folder
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a99-ae52-71bd-b4af-de1112027910
+authority: none needed
+base: 873d015e9
+summary: Task 1's corrected proof runs on the delivered tree and both commands exit 0; no file needed changing because the copy was already deleted and the four sentences were already gone.
+task: 1
+outcome: done
+worker: tasks-20261212143601 · deepseek/deepseek-flash
+
+## Done
+Not applicable: this entry corrects no file. The unit was handed back after the delivery review found that task 1's proof could never pass — both original commands exit 1 when the claim holds, so the check recorded "proof failed, task 1" against an evidence entry whose "passed" rested on reading the output. The plan's proof line was corrected to `test -z "$(git ls-files | grep '^legacy/')"` and `! grep -rn 'legacy/' AGENTS.md README.md`, and this worker re-ran that corrected proof on the tree at `873d015e9`, which already holds the whole delivery of evidence entry 2: `legacy/` is absent from the worktree, its 199 files are deleted against `main`, and neither `AGENTS.md` nor `README.md` names the copy. Nothing was edited, so the diff of this round is empty and the worktree is clean.
+
+## Proof observed
+- `test -z "$(git ls-files | grep '^legacy/')"` printed nothing and exited 0 — no file under `legacy/` is tracked — passed.
+- `! grep -rn 'legacy/' AGENTS.md README.md` printed nothing and exited 0 — neither file names the copy — passed.
+Both were run once, on the tree as delivered; no other test file and not the suite. These are the only proofs to run again for this correction; task 1's steps 1.1–1.5 are unchanged and were delivered and read in evidence entry 2, and the project check already passed over this tree in the delivery review (269.3 s, 891 tests, no test file over 150 s).
+
+## Differs from the task
+The unit changed nothing in the worktree: the delivery the task asks for was already on the branch from evidence entry 2, and the only thing found wanting was the proof's form, which the plan's correction fixed. So this entry is the "new entry with outcome done" a corrected delivery gives a corrected task, and it names only task 1's proof to run again. The packet's delivery-review note about the plan's `README.md` part wording (the "one sentence in 'What is where'" that did not exist) is left as it stands; it touches the plan's description, not the delivery, and the delivered removals are the ones the item asks for.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none new: the audit inventories and `govkit/needs.md` still citing paths under `legacy/` were offered in evidence entry 2, and the two items the delivery review offered were filed by it, so none is offered twice here.
+
+## Findings
+none
