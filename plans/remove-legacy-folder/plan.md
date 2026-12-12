@@ -20,12 +20,12 @@ not applicable: no kit text changes. The sentences removed sit in the repository
 
 ### 1. Delete the old kit's copy and take out the sentences that point at it
 Realizes: old-kit-folder-removed
-Read: `AGENTS.md`, `README.md`, `govkit/text-limits.txt`, `govkit/bin/lib/config.mjs`, and the file list under `legacy/`
+Read: `legacy/`, `AGENTS.md`, `README.md`, `govkit/text-limits.txt`, `govkit/bin/lib/config.mjs`, and the file list under `legacy/`
 Actions: none
 - 1.1 (no file): the old kit's copy is gone; `git rm -r legacy` deletes all 199 files and the tree holds nothing under `legacy/`.
 - 1.2 `AGENTS.md`: the paragraph that calls the copy material rather than rules, and the sentence telling a session not to edit it, are gone.
 - 1.3 `AGENTS.md`: the "What is where" bullet that gives the copy's two files as the old kit's normative text and commands is gone.
 - 1.4 `AGENTS.md`: the closing sentence about which parts of the old kit were removed and what the copy keeps no longer points at a folder that is not there.
 - 1.5 `README.md`: the section introducing the old kit is gone, since nothing of it is left in the project.
-Proof: `git ls-files | grep -c '^legacy/'` prints 0, and `grep -rn 'legacy/' AGENTS.md README.md` prints nothing.
+Proof: `test -z "$(git ls-files | grep '^legacy/')"` exits 0 (no file under `legacy/` is tracked), and `! grep -rn 'legacy/' AGENTS.md README.md` exits 0 (neither file names the copy).
 Where: a worker
