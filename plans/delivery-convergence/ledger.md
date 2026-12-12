@@ -145,3 +145,54 @@ first approval
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
 - completion-s-record-can-say-follow-ups-r-20261207 · Completion's record can say 'Follow-ups raised: none' when the change raised one, and a follow-up named to the owner can be missing from the list (open when the Meaning was checked)
 - a-host-level-publication-setting-that-pr-20261207 · A host-level publication setting that projects inherit, so each project need not set its own (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: delivery-convergence
+action: plan-review
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 1b68ddf19
+summary: Keep the approach; close the missing research-input path, correct the testing basis and separate proofs that depend on later work.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At 1b68ddf19: review, completion and sessions purposes and requirements, kit-text requirements, delivery-convergence item, approved Meaning, Tasks and approval ledger; packet research 153 and records:research.md entries 154, 155, 167, 208 and 209 (targeted reading).
+Checked the cited case, ratings, planning and execution cards, testing guide, settings, reporter, live standard, plan parser, hand-over and wake paths, delivery, findings, route, integration and completion code.
+
+## Do the tasks carry the whole meaning and nothing more?
+All named edits fit the listed files or folders; existing Read paths resolve and the three absent test files are earlier creations. All work is handed; judgment and final wording are not left to cheap execution. Results, run identity, review, timing, routing and merge tasks track the scenario groups, but the packet producer loses citations before the planned consumer reads them. The focused commands are bounded by file or group, but one group spans two different implementation stages. See findings below.
+
+## Are the Tests and Documentation sections sound?
+The synthetic cases, fake time, minimal real Git boundaries, old-code checkpoint and one broad check fit the risks. Correct the guide claim and proof ordering below. The operator document and shared rule name their readers and points. The removal leaves routing to the command; the short addition concerns cross-action human judgment, not a mechanical test or a second copy of a record field. No growth is authorized. The live observations are separate from the mechanical replay; retain the approved fixture-only limits.
+
+## Are the stated risks true, and what was left out?
+The trusted settings exist; the recorded case supports a synthetic replay, not a claim that all historical failures occurred together. Current run summaries and scratch merge operations justify the stale-result, lost-detail and moving-base risks. Private bounded artifacts limit disclosure only if summaries and retrieval also respect that boundary. Existing timers support recovery in principle, not proof of delivery after a restart. An omitted failure window is a crash after claiming but before launching or arming a wake; exercise that boundary under the planned recovery cases. A claim alone proves neither liveness nor success.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes after the corrections. Grouped diagnosis retains individual settlement, attempt history preserves real stops, and evidence-only resumption still checks unfinished tasks. Pending reading is not a verdict. The fresh-review and over-half rules, owner acceptance or simple approval, exact item application and final guarded ref update must still hold. Shared readiness must distinguish checks possible before a pass from the later acceptance itself: acceptedRun currently requires a passed route. Keeping the terminal result independent of notice delivery serves sessions without a second supervising worker.
+
+## Is the research enough to judge the approach?
+Yes for the design. The ledger replay, parser observations, follow-up classification, checkpoint constraints, identity and route audits support it. Code confirms consecutive evidence is coalesced, the packet uses parsed citations, and buildMerge writes a scratch worktree and reads candidate settings. The later reports correct the incomplete picture from the packet alone. Static host research does not establish automatic return; the real missed-notice trial and foreground fallback are essential. The research identified the citation defect but the task list does not pin its repair.
+
+## Is there a better way the plan did not list?
+Longer logs do not restore lost work; rerunning everything violates selective reuse; a mutable slot cannot fence late writers and an external service adds authority and deployment cost. A smaller implementation can reuse the existing conditional correction-target pattern rather than add another route. No simpler end-to-end replacement found. A key derived before applying relevant requirement edits, or a wake treated as evidence, would defeat the design.
+
+## Is the plan's level right?
+Agree: risk high because a false pass can silently reach other projects and reverting the kit would not undo those merges; openness middle because the specified outcomes and existing host and ledger boundaries leave a few viable storage and recovery strategies; reach high because verification, review dispatch, records, correction and final integration depend on one another. Beyond simple with a choice, approval before fresh challenge review, fresh delivery review and owner acceptance are appropriate.
+
+## What could be improved
+none
+
+## Findings
+- [open] Ensure all research bullets reach first and repeat reviewers, with a multi-bullet packet regression checking a later citation. Assign the parser fix or another complete citation source explicitly; adding locators for the parsed list alone still drops evidence. · evidence: govkit/bin/lib/plan.mjs parsePlan takes firstBullet, hand.mjs reviewInputs iterates plan.research.cited; this very packet contains only report 153 of six. The authority task (8.1) and packet tests do not address the lossy input, despite the taken-up parseplan follow-up. · touches: tasks
+- [open] Apply the existing project testing guide instead of declaring it absent. Record the applicable size, fixture, lane and cost rules, using current settings for temporary numeric limits rather than the older figures in the guide. · evidence: Tests says no filled guide; tests/TESTING.md explicitly binds this repository, classifies disposable Git tests as medium, specifies built and its exceptions and requires reasons for new files expected over 20 s alone. Testing standard, The testing guide. · touches: tasks
+- [open] Separate the run-lifecycle proof from host notification and recovery, or explicitly hand the dependent work together before proving it. Give the notification implementation a focused proof that fails if lost-notice recovery is absent. · evidence: the restart tests (2.1) put notice loss and single consumption in lifecycle; the run task (6) requires that entire group green before the host and filing work (7), whose proof selects only verdict in a different file. A fake host exercising the run alone cannot prove the later adapter wiring. · touches: tasks
+- [note] Reuse the existing conditional target selection for the no-work case, keeping the default execute route for real corrections; check the displayed next action as well as the saved target. · evidence: govkit/cards/planning.md lists execute for both correction routes but govkit/bin/lib/action.mjs:1146-1148 already overrides the target for corrected.
