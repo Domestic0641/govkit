@@ -56,10 +56,6 @@ them.
 - **Start from `bin/govkit next`.** Run it at the start of a session to see
   the live work queue (wanted items, active changes and what is next), and
   run `bin/govkit next <name>` for a change in progress.
-- **`legacy/` is material, not rules.** It is the old kit (formerly
-  `.openspec-kit/`): the source to reuse and the reference for the gap
-  check. Nothing runs from it and nothing in it binds this repository. Do
-  not edit it; copy what is reused into `govkit/`.
 - **Skip what is unproven.** Anything "possibly needed" goes on the parked
   list in the plan and is not built until work shows it is needed.
 - **Delegate cheaply.** Inventories and mechanical work go to the cheapest
@@ -347,13 +343,11 @@ compared with at start; 60 s when absent).
   kit to govkit (`SKILL.md`, and its helper `move.mjs`, with its tests in
   `tests/govkit/move-from-old-kit.test.mjs`). No release holds it, so no
   project receives it. It and its tests go once the fifth project has moved.
-- `legacy/`: the old kit. `legacy/framework.md` is its normative text and
-  `legacy/bin/` its commands.
 - `bin/govkit`: runs the kit as committed on `main` (see above).
   `govkit.yaml`: the publication policy and the check that completion runs
   before it merges (the framework, plan, records, render, git-store, launch,
   usage, integrate and check-route tests).
 - `README.md`: a short introduction. `tests/govkit/`: the kit's tests.
   `.github/workflows/check.yml`: runs the check from `govkit.yaml` on each
-  push to `main`. The old kit's docs, scripts, other tests and skills were removed;
-  `legacy/` keeps the old kit.
+  push to `main`. The old kit's docs, scripts, other tests and skills are
+  gone; nothing of the old kit is left in the project.
