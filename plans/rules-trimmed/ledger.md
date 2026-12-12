@@ -3479,3 +3479,51 @@ The end-to-end isolation finding (entry 27, finding 1) is addressed by one extra
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 29
+kind: plan-review
+record: plan-ledger
+plan: rules-trimmed
+action: plan-review
+route: passed
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 680db6505
+summary: Scoped workspace correction answers the trial setup finding without changing model or caps.
+reviewer: same context · gpt-6.2-sol
+level: challenge
+meaning-unchanged: yes
+
+
+## Read
+Plan and approval 680db6505, the trial setup finding and observed audit log, affected task and actions, tests guide, original plan reviews and local Paseo project/workspace CLI help.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes for this revision. Only known disposable projects, workspace paths and agents may be created or removed. Verify absolute cwd before input and at launch. The historical guide path is described as removed rather than incorrectly asserted to exist at HEAD. No lookup, tests or rule changes are newly authorized.
+
+## Are the Tests and Documentation sections sound?
+Existing focused and baseline evidence stays as recorded; this revision requires an actual isolated live run, not another test suite. The audit log remains the evidence before cleanup.
+
+## Are the stated risks true, and what was left out?
+The launcher actually selected an inherited workspace. Explicit selection, unsetting caller context, comparing the workspace path and immediately checking the returned agent cwd address that observed issue. If any isolation or cap cannot be confirmed, stop; feasibility is not assumed.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The correction gives one opportunity to obtain truthful lifecycle proof without changing the approved text, any requirement, role models, spend or total-start cap. The approved DeepSeek model remains mandatory.
+
+## Is the research enough to judge the approach?
+Yes for the correction: the wrong cwd was observed, the project and workspace commands provide explicit path/isolation and selection, and the prior trial audit states remaining gaps. This check does not claim a passing live run.
+
+## Is there a better way the plan did not list?
+No. Another ambient-cwd start could repeat the mistake, and an assertion that a wrong-folder run counted would be false. Explicit, checked isolation is the bounded fix.
+
+## Is the plan's level right?
+Yes. High risk for late installed-workflow failures, middle openness for guidance placement, high reach across shipped rules. This scoped setup does not change the ratings.
+
+## What could be improved
+none: the inherited-workspace risk is already a named offered follow-up.
+
+## Findings
+none
