@@ -113,30 +113,32 @@ Reach: high: The contract links all task-writing approval paths, plan validation
 - Real low-cost worker completes the small paired task inside the edit boundary · synthetic returns cannot show whether the worker follows the actual hand-off · one-off trial, slow lane only, retire the scratch fixture when done · task 13.
 - Use the project's `tests/TESTING.md` budgets. Worker proofs run named cases only, not the suite. The ordinary project check is separate.
 
+- Correction after the build pause: the owner answered “Yes” to fix the empty edit list and durable format checks. First hand back the corrected boundary and lifecycle regressions (tasks 1–2 only). Run only the new correction selectors against the current partial implementation and record the intended failures; the checks for the rest of the plan keep their existing baseline. Then correct tasks 5–6. No early test commit, no work outside the named files, and no new trial permission.
+
 ### Documentation
 
 - `govkit/records/plan.md` · planner · user guidance · fields for exact file boundaries, pairing exceptions and eligibility · task 10.
 - `govkit/cards/execute.md` · execution session · user guidance · hand the next task or group named by the command · task 11.
 
-### 1. Fix the task-format checks before implementation
+### 1. Correct the empty-list baseline before the parser repair
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/plan.test.mjs`
 Actions: none
 - 1.1 `tests/govkit/plan.test.mjs`: Add focused “atomic task format” cases through plan parsing and refs: exact Read and Write lists, explicit new files and none, duplicates, directories, globs, traversal, overlap, step containment, missing labels, short command proof and expected result, and a reason for an exclusion. Require a worker with `cheap-executor` for the eligible path: reject absent or conflicting Profile and Where here; test direct proof syntax. Assert observable decisions, not prose. Add an “atomic rendered task” case that fills the rendered task template and verifies that the real parser finds the declared fields; before implementation its old template must fail the new contract assertion.
-Proof: `node --test --test-name-pattern="atomic task format|atomic rendered task" tests/govkit/plan.test.mjs`; before code the specific old-state mismatch is observed, and on delivery the same assertions pass.
+Proof: `node --test --test-name-pattern="atomic boundary correction" tests/govkit/plan.test.mjs`; before the parser repair the boundary assertion fails for the intended reason, and on delivery the corrected assertion passes.
 Where: a worker
 Profile: executor: pre-code contract tests need careful distinction between permitted path names and ambiguous ones
 
-### 2. Fix the plan-format and grouping checks before implementation
+### 2. Add a format-persistence baseline before the lifecycle repair
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/render.test.mjs`, `govkit/bin/lib/text-size.mjs`
 Actions: none
-- 2.1 `tests/govkit/action-intent.test.mjs`: Add “atomic task lifecycle” checks of the new format across item-approved simple, meaning-first and review-first planning; omission does not downgrade a new plan and a committed legacy plan keeps its existing treatment. Exercise one successful fresh plan through the real check without the fallback that manufactures a receipt, and separately seed an already-committed legacy history. Verify authority checks at their due stage. Add an “atomic task correction reuse” case: with unchanged code and otherwise reusable evidence, correct only the Write boundary and prove the route returns to execute.
+- 2.1 `tests/govkit/action-intent.test.mjs`: Add “atomic task lifecycle” checks of the new format across item-approved simple, meaning-first and review-first planning; omission does not downgrade a new plan and a committed legacy plan keeps its existing treatment. Exercise one successful fresh plan through the real check without the fallback that manufactures a receipt, and separately seed an already-committed legacy history. Verify authority checks at their due stage. Add an “atomic task correction reuse” case: with unchanged code and otherwise reusable evidence, correct only the Write boundary and prove the route returns to execute. For this correction only: add “atomic format persistence” cases that first commit a new plan, pass a later review/action that replaces the start draft, then remove both new fields and check that the correction route and receipt refuse. For the legacy control seed an already committed pre-format plan and prove its ordinary migration-free behavior; do not fake legacy by deleting the marker from a fresh start. Do not touch implementation.
 - 2.2 `tests/govkit/hand-rereview.test.mjs`: Add “atomic task lifecycle” cases for next-task grouping: individual eligible task, ordinary same-profile batch, and a task done by the planner.
 - 2.3 `tests/govkit/render.test.mjs`: Add an “atomic execution guidance” case comparing the rendered instruction with the real grouping for a mechanical task and checking the touched file and rendered sizes against the list. On the old code the hand-off contract should fail; the size assertion still measures actual bytes, not prose.
-Proof: `node --test --test-name-pattern="atomic task lifecycle|atomic task correction reuse|atomic execution guidance" tests/govkit/action-intent.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/render.test.mjs`; before code the specific old-state mismatch is observed, and on delivery the same assertions pass.
+Proof: `node --test --test-name-pattern="atomic format persistence" tests/govkit/action-intent.test.mjs`; before the lifecycle repair the persistence case fails for the intended reason, and on delivery the same assertions pass.
 Where: a worker
 Profile: executor: contract tests must distinguish approval paths without changing their rules
 
@@ -165,8 +167,8 @@ Profile: executor: prove refusal without erasing the returned work
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/plan.test.mjs`, `govkit/records/plan.md`
 Actions: none
-- 5.1 `govkit/bin/lib/plan.mjs`: Expose the structured task fields and pure checks for the new format, including exact canonical path lists and a single command plus expected result for eligible tasks, which must name a worker on `cheap-executor`. Provide a shared canonical assignment projection with all fixed fields for pinning and freshness. Reject ambiguous paths and duplicates rather than silently normalizing. Keep legacy parsing and the existing meaning and authority checks. Use the direct test staged in the task-format test hand.
-Proof: `node --test --test-name-pattern="atomic task format" tests/govkit/plan.test.mjs` passes.
+- 5.1 `govkit/bin/lib/plan.mjs`: Expose the structured task fields and pure checks for the new format, including exact canonical path lists and a single command plus expected result for eligible tasks, which must name a worker on `cheap-executor`. Provide a shared canonical assignment projection with all fixed fields for pinning and freshness. Reject ambiguous paths and duplicates rather than silently normalizing. Keep legacy parsing and the existing meaning and authority checks. Reject a file step even when Write is empty, and require every allowed write path to fit the plan parts. Keep the existing Read text available to legacy consumers and put the structured list alongside it; do not edit inputs.mjs or deliver.mjs in this hand. Use the staged tests.
+Proof: `node --test --test-name-pattern="atomic task format|atomic boundary correction" tests/govkit/plan.test.mjs` passes.
 Where: a worker
 Profile: executor: format and authority checks are security-sensitive
 
@@ -175,13 +177,13 @@ Profile: executor: format and authority checks are security-sensitive
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/hold.test.mjs`
 Actions: none
-- 6.1 `govkit/bin/lib/action.mjs`: Establish the new task-format version at the first new plan; retain it through opening, plan writes and corrections. Use the recorded format to identify legacy plans, never a missing task label. Check the required format at the existing route guard, with tasks due only where they were due before.
+- 6.1 `govkit/bin/lib/action.mjs`: Establish the new task format in a fresh planning draft and persist it in kit-written first-plan history at the first plan write, such as a route commit trailer. Restore from committed provenance after a review, execute or correction replaces the draft; never classify a plan by the presence of the task labels. Use the same due-stage rules and keep already committed pre-format plans legacy.
 - 6.2 `govkit/bin/lib/record-cmd.mjs`: Use the same format decision for the plan receipt so a new plan with missing labels reports them instead of silently becoming legacy.
 - 6.3 `tests/govkit/fixtures.mjs`: Migrate fresh shared plans and their affected variants using this builder to explicit non-overlapping lists and eligibility fields. No fallback receipt may hide a fresh-format check failure. Keep explicitly pre-existing legacy histories separate.
 - 6.4 `tests/govkit/hand-shared.mjs`: Migrate the fresh hand-over task builder and its variants to the same contract. Keep the direct lifecycle assertions written in the test-only hand.
 - 6.5 `tests/govkit/open.test.mjs`: Migrate the independent fresh simple plan and fix the affected literal substitutions and expected validation in the existing task-reference check. Keep the same refusal and repaired-plan coverage.
 - 6.6 `tests/govkit/hold.test.mjs`: Migrate the independent simple hold plan without changing hold expectations or altering legacy fixtures.
-Proof: `node --test --test-name-pattern="atomic task lifecycle|simple work: the check requires the tasks|plan written checks the tasks against the repository|hold on the simple path" tests/govkit/action-intent.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs` passes.
+Proof: `node --test --test-name-pattern="atomic task lifecycle|atomic format persistence|simple work: the check requires the tasks|plan written checks the tasks against the repository|hold on the simple path" tests/govkit/action-intent.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs` passes.
 Where: a worker
 Profile: executor: preserve path-specific approval and legacy boundaries
 

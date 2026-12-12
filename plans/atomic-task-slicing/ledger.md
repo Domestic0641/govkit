@@ -552,8 +552,8 @@ none
 
 ## Findings
 - [note] A new-format task with no Read line is reported twice, once by the new format check and once by the task-reference check · evidence: `checkPlan` and `checkPlanRefs` in `govkit/bin/lib/plan.mjs`, as the task hand's two Read messages show
-- [open] A task with Write: none can name an edit step and pass; fix the validation and correct the planned test that incorrectly accepts this case · evidence: govkit/bin/lib/plan.mjs atomicTaskProblems skips containment for an empty list; tests/govkit/plan.test.mjs accepts none against a file step · touches: tasks
-- [open] The parser work changed two files outside this hand. Their edits were preserved as a local patch and removed from the worktree; keep existing read-text consumers compatible without unassigned edits, and check the boundary in the corrected tasks · evidence: .govkit/tasks-5-6-outside-scope.patch contains only govkit/bin/lib/inputs.mjs and govkit/bin/lib/deliver.mjs · touches: tasks
+- [corrected] A task with Write: none can name an edit step and pass; fix the validation and correct the planned test that incorrectly accepts this case · evidence: govkit/bin/lib/plan.mjs atomicTaskProblems skips containment for an empty list; tests/govkit/plan.test.mjs accepts none against a file step · touches: tasks · why: The corrected tasks require targeted test-only evidence first, deny a file step against an empty Write list, retain the existing Read text interface within scope, and recover the required format from committed plan provenance across actions.
+- [corrected] The parser work changed two files outside this hand. Their edits were preserved as a local patch and removed from the worktree; keep existing read-text consumers compatible without unassigned edits, and check the boundary in the corrected tasks · evidence: .govkit/tasks-5-6-outside-scope.patch contains only govkit/bin/lib/inputs.mjs and govkit/bin/lib/deliver.mjs · touches: tasks · why: The corrected tasks require targeted test-only evidence first, deny a file step against an empty Write list, retain the existing Read text interface within scope, and recover the required format from committed plan provenance across actions.
 
 ---
 
@@ -593,4 +593,23 @@ none
 none
 
 ## Findings
-- [open] The new format is stored only in a planning start draft; new formatted plans can lose the marker when a later action replaces or clears that draft, then be treated as legacy because a plan already exists at HEAD. Record the format durably for new plans and prove it remains required after a later action and correction; use a committed legacy history as the independent compatibility control · evidence: govkit/bin/lib/action.mjs startRun and checkPlanWritten, govkit/bin/lib/record-cmd.mjs analysePlan, tests/govkit/action-intent.test.mjs currently seeds only a start without the marker · touches: tasks
+- [corrected] The new format is stored only in a planning start draft; new formatted plans can lose the marker when a later action replaces or clears that draft, then be treated as legacy because a plan already exists at HEAD. Record the format durably for new plans and prove it remains required after a later action and correction; use a committed legacy history as the independent compatibility control · evidence: govkit/bin/lib/action.mjs startRun and checkPlanWritten, govkit/bin/lib/record-cmd.mjs analysePlan, tests/govkit/action-intent.test.mjs currently seeds only a start without the marker · touches: tasks · why: The corrected tasks require targeted test-only evidence first, deny a file step against an empty Write list, retain the existing Read text interface within scope, and recover the required format from committed plan provenance across actions.
+
+---
+
+entry: 13
+kind: owner-answer
+record: plan-ledger
+plan: atomic-task-slicing
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: Yes
+base: e0a67a7a9
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 2
+- entry 3
+- entry 5
