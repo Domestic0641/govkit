@@ -3,12 +3,12 @@
 // Inline pre-captured reporter samples and pure inputs, with a fake clock where time is read; no real long test.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync} from 'node:fs';
+import {writeFileSync, existsSync, statSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/action.mjs';
-import {SEP} from '../../govkit/bin/lib/records.mjs';
+import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {git, inRepo, seed, approveIntent, PLAN, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute} from './flow.mjs';
 
@@ -16,7 +16,7 @@ const T = {name: 'p1', label: 'plan p1'};
 const PROOF = '`test -f search.txt` shows the file';
 function buildDelivered(repo, {proof = PROOF, second = null} = {}) {
   seed(repo);
-  writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command: ["sh", "check-fixture.sh"]\n  timeout: 20\n  file_limit: 60\n  level: growing\n`);
+  writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command: ["sh", "check-fixture.sh"]\n  timeout: 360\n  file_limit: 150\n  level: growing\n`);
   commit(repo, 'trusted fixture check');
   approveIntent(repo);
   const plan = PLAN().replace(/^Proof: .*/m, `Proof: ${proof}`) + (second ? `\n### 2. Check the second outcome
@@ -49,11 +49,20 @@ function declareTimes(wt, files) {
   writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\n');
   commit(wt, 'provide candidate measurements');
 }
-const entryText = (n, body, {kind = 'delivery-review', route = 'findings'} = {}) =>
-  `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\naction: delivery-review\nroute: ${route}\ndate: 2026-12-12\nsession: s1\nauthority: yes\nbase: b\nsummary: s\n\n${body}`;
-function addLedger(wt, body) {
-  writeFileSync(join(wt, 'plans/p1/ledger.md'), `# Plan ledger: p1${SEP}${entryText(1, body)}\n`);
-  commit(wt, 'a finding line');
+// A missing parser on the old kit still exercises its actual check output.
+const parser = await import('../../govkit/bin/lib/proof-results.mjs').catch(e => {
+  if (e.code !== 'ERR_MODULE_NOT_FOUND' || !e.message.includes('/proof-results.mjs')) throw e;
+});
+function inventory(output, exit = 1) {
+  if (parser) return parser.inventoryFailures(output, {exit});
+  let inventory;
+  inRepo(repo => {
+    const wt = delivered(repo);
+    declareOutput(wt, output, {exit});
+    inventory = check(wt).diagnostics;
+  });
+  assert.ok(inventory, 'no diagnostic inventory for this output');
+  return inventory;
 }
 
 // ---- result
@@ -255,64 +264,67 @@ test at tests/d.test.mjs:4:1
 const partialTAP = TAP10.slice(0, TAP10.indexOf('# Subtest: case 2')) + '# Subtest: case 2\nnot ok';
 const fakeClock = (...seconds) => () => (seconds.shift() ?? 0) * 1000;
 
-test('result: ten TAP failures over four files are all inventoried, in order, earliest first, with their files', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareOutput(wt, TAP10);
-  const dc = check(wt);
-  assert.ok(dc.diagnostics, 'the check keeps a diagnostic inventory beside its bounded display');
-  assert.equal(dc.diagnostics.format, 'tap');
-  assert.equal(dc.diagnostics.complete, true);
-  assert.equal(dc.diagnostics.items.length, 10);
-  assert.deepEqual(dc.diagnostics.items.map(i => i.id), ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
-  assert.equal(dc.diagnostics.items[0].text, 'case 1');
-  assert.deepEqual([...new Set(dc.diagnostics.items.map(i => i.file))], FOUR);
-  assert.ok(dc.project.length < TAP10.length, 'the printed display stays bounded');
-}));
+for (const [format, sample] of [['tap', TAP10], ['spec', SPEC10]]) {
+  test(`result: ten ${format} failures with names, files and diagnostics, without double counting`, () => {
+    const result = inventory(sample);
+    assert.equal(result.format, format);
+    assert.equal(result.complete, true);
+    assert.deepEqual(result.items.map(i => [i.text, i.file]),
+      [0,0,0,1,1,1,2,2,3,3].map((f, i) => [`case ${i + 1}`, FOUR[f]]));
+    for (const item of result.items) assert.match(JSON.stringify(item), /boom/);
+  });
+}
 
-test('result: ten spec failures over four files are all inventoried with their files', () => inRepo(repo => {
+test('result: a capped display does not lose early failures from private, retrievable diagnostics', () => inRepo(repo => {
   const wt = delivered(repo);
-  declareOutput(wt, SPEC10);
-  const dc = check(wt);
-  assert.equal(dc.diagnostics.format, 'spec');
-  assert.equal(dc.diagnostics.complete, true);
-  assert.equal(dc.diagnostics.items.length, 10);
-  assert.deepEqual(dc.diagnostics.items.map(i => i.text), Array.from({length: 10}, (_, i) => `case ${i + 1}`));
-  assert.deepEqual([...new Set(dc.diagnostics.items.map(i => i.file))], FOUR);
-}));
-
-test('result: recognisable output cut before the summary is incomplete', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareOutput(wt, partialTAP);
+  const output = TAP10.replace("error: 'boom'", `error: 'EARLIEST-${'x'.repeat(32000)}'`);
+  declareOutput(wt, output);
   const dc = check(wt);
   assert.equal(dc.state, 'failed');
-  assert.equal(dc.diagnostics.complete, false);
-  assert.equal(dc.diagnostics.items[0].text, 'case 1');
+  assert.ok(dc.project.length < output.length / 2);
+  assert.ok(dc.diagnostics?.path, 'no private artifact to retrieve after the run');
+  const path = dc.diagnostics.path;
+  assert.equal(statSync(path).mode & 0o077, 0);
+  const saved = readFileSync(path, 'utf8');
+  assert.match(saved, /EARLIEST/);
+  for (let i = 1; i <= 10; i++) assert.match(saved, new RegExp(`case ${i}\\b`));
+  assert.equal(dc.diagnostics.items.length, 10);
 }));
 
-test('result: the pure inventory labels unsupported output unknown', async () => {
-  const parser = await import('../../govkit/bin/lib/proof-results.mjs').catch(e => {
-    if (e.code !== 'ERR_MODULE_NOT_FOUND' || !e.message.includes('/proof-results.mjs')) throw e;
-    return null;
-  });
-  assert.equal(typeof parser?.inventoryFailures, 'function', 'the pure failure inventory is not yet available');
-  const result = parser.inventoryFailures('something went wrong\n', {exit: 1});
+for (const [label, output, exit] of [
+  ['cut TAP', partialTAP, 1], ['cut spec', SPEC10.slice(0, SPEC10.indexOf('test at tests/b')), 1],
+  ['pass-shaped truncated TAP', 'TAP version 13\n# Subtest: ok\nok 1 - ok\n', 0],
+  ['unknown', 'something went wrong\n', 1]
+]) test(`result: ${label} is not a complete inventory`, () => {
+  const result = inventory(output, exit);
   assert.equal(result.complete, false);
-  assert.match(result.why, /unknown|unrecognis/i);
-  assert.deepEqual(result.items, []);
+  assert.ok(result.why?.trim());
+  if (label.startsWith('cut')) assert.equal(result.items[0].text, 'case 1');
+  else assert.deepEqual(result.items, []);
 });
 
 test('result: a command carries its exit and expected output; an observation is never a verified result', () => inRepo(repo => {
   const wt = delivered(repo, {proof: '`printf 42` exits 0 and prints `42`'});
   const dc = check(wt, {project: false});
+  assert.ok(dc.proofResults, dc.proofs);
   const r = dc.proofResults.find(x => x.task === 1);
   assert.equal(r.kind, 'command');
   assert.equal(r.exit, 0);
   assert.equal(r.expected, '42');
   assert.equal(r.verdict, 'passed');
-  const o = check(delivered(repo, {proof: 'the command exited 0, the worker says'}), {project: false}).proofResults[0];
+}));
+
+test('result: worker prose and a printed zero are observations', () => inRepo(repo => {
+  const dc = check(delivered(repo, {proof: 'the command exited 0, the worker says'}), {project: false});
+  assert.ok(dc.proofResults, dc.proofs);
+  const o = dc.proofResults[0];
   assert.equal(o.kind, 'observation');
   assert.equal(o.verdict, 'observation');
-  assert.equal(o.exit, null, 'a printed zero or a quotation is not an exit status');
+  assert.equal(o.exit, null, 'a quotation is not an exit status');
+  const zero = check(delivered(repo, {proof: 'the output ended with a printed 0, so the worker says it passed'}), {project: false}).proofResults[0];
+  assert.equal(zero.kind, 'observation');
+  assert.equal(zero.verdict, 'observation');
+  assert.equal(zero.exit, null, 'a printed zero is not an exit status');
 }));
 
 test('result: exit zero with the wrong output is not a verified proof', () => inRepo(repo => {
@@ -322,9 +334,10 @@ test('result: exit zero with the wrong output is not a verified proof', () => in
 }));
 
 test('result: quoted non-command text is never executed', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: 'The worker observed the text `touch quoted-text-ran`.'});
+  const marker = join(repo, 'quoted-text-ran');
+  const wt = delivered(repo, {proof: `The worker observed the text \`touch ${marker}\`.`});
   check(wt, {project: false});
-  assert.equal(existsSync(join(wt, 'quoted-text-ran')), false);
+  assert.equal(existsSync(marker), false);
 }));
 
 test('result: each failure is attributed to the task whose proof reported it', () => inRepo(repo => {
@@ -332,104 +345,118 @@ test('result: each failure is attributed to the task whose proof reported it', (
   const dc = check(wt, {project: false});
   assert.ok(dc.flags.includes('proof failed, task 2'));
   assert.ok(!dc.flags.includes('proof failed, task 1'));
+  assert.ok(dc.proofResults, dc.proofs);
   const failed = dc.proofResults.filter(x => x.verdict === 'failed');
   assert.deepEqual(failed.map(x => [x.task, x.exit]), [[2, 3]]);
 }));
 
 // ---- timing
 const OLD = 'tests/old.test.mjs', CHANGED = 'README.md', NEW = 'search.txt';
-const slow = f => `the test file \`${f}\` is changed and took 90 s in the run, over its 60 s limit`;
-
 test('timing: an old slow file is reported without blocking, and only a changed file over its limit raises a finding', () => inRepo(repo => {
   const wt = delivered(repo);
   writeFileSync(join(wt, CHANGED), 'changed by the work\n');
-  declareTimes(wt, {[OLD]: [90, 4], [CHANGED]: [80, 3], [NEW]: [90, 2]});
+  declareTimes(wt, {[OLD]: [190, 4], [CHANGED]: [180, 3], [NEW]: [190, 2]});
   const dc = check(wt);
   assert.deepEqual(Object.fromEntries(dc.over.map(o => [o.file, o.mark])), {[OLD]: 'old', [CHANGED]: 'changed', [NEW]: 'new'});
   assert.equal(dc.openLines.length, 2, 'the old file is no finding');
-  assert.match(dc.mech, new RegExp(`Test files over 60 s: .*${OLD} 90 s in the run \\(old\\)`));
+  assert.match(dc.mech, new RegExp(`Test files over 150 s: .*${OLD} 190 s in the run \\(old\\)`));
+  assert.match(dc.mech, /Time: [\d.]+ s in the run, against 360 s at growing/);
   assert.equal(dc.state, 'passed');
 }));
 
-// The owner's allowance as the ledger records it: the file, a numeric range, the scope and, when given, an expiry.
-const allowance = (f, {range = '85-95 s', scope = 'this change', until = null, owner = 'yes, allow that file'} = {}) =>
-  `- [accepted] the test file \`${f}\` took 90 s in the run, over its 60 s limit · allowed: ${range} · scope: ${scope}${until ? ` · until: ${until}` : ''} · owner: "${owner}" · why: the owner allows it`;
-
-test('timing: a scoped allowance in range does not ask again', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareTimes(wt, {[NEW]: [90, 2]});
-  addLedger(wt, allowance(NEW));
-  assert.equal(check(wt).openLines.length, 0);
-}));
-
-test('timing: an allowance out of range, expired, or for another change does not cover this measurement', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareTimes(wt, {[NEW]: [90, 2]});
-  addLedger(wt, allowance(NEW, {range: '60-70 s'}));
-  assert.equal(check(wt).openLines.length, 1, 'the measurement is outside the range the owner allowed');
-  addLedger(wt, allowance(NEW, {until: '2020-01-01'}));
-  assert.equal(check(wt).openLines.length, 1, 'the allowance expired');
-  addLedger(wt, allowance(NEW, {scope: 'the completed-session change'}));
-  assert.equal(check(wt).openLines.length, 1, 'the allowance was for another change');
-}));
-
-test('timing: a real regression still stops a covered file', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareTimes(wt, {[NEW]: [93, 2]});
-  addLedger(wt, allowance(NEW));
-  assert.equal(check(wt).openLines.length, 0);
-  writeFileSync(join(wt, 'times.json'), JSON.stringify({files: {[NEW]: {seconds: 130, tests: 2}, ['times.json']: {seconds: 1, tests: 0}}}));
-  commit(wt, 'a regression');
-  assert.equal(check(wt).openLines.length, 1, 'a measurement far outside the allowed range is a regression, not an allowance');
-}));
-
-test('timing: a renewed, scoped range settles a regression only for the new authorised measurement', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareTimes(wt, {[NEW]: [101, 2]});
-  addLedger(wt, allowance(NEW));
-  assert.equal(check(wt).openLines.length, 1, 'old permission does not cover 101 s');
-  addLedger(wt, [allowance(NEW), allowance(NEW, {range: '100-105 s', owner: 'yes, renew through 105 seconds'})].join('\n'));
-  assert.equal(check(wt).openLines.length, 0, 'the later permission covers this exact measurement');
-}));
-
-test('timing: a functional failure cannot be excused by a timing allowance', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareTimes(wt, {[NEW]: [90, 2]});
-  addLedger(wt, allowance(NEW));
-  writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\nexit 1\n');
-  commit(wt, 'functional failure');
-  const dc = check(wt);
-  assert.equal(dc.state, 'failed');
-  assert.ok(dc.flags.includes('project check failed'));
-}));
-
-test('timing: only like-for-like timings compare, and an uncertain baseline is disclosed', () => {
-  const cost = times.costAgainst({before: {'a.test.mjs': {seconds: 10, tests: 3}}, now: {'a.test.mjs': {seconds: 11, tests: 3}}, changed: ['a.test.mjs']});
-  assert.equal(cost.comparable, true);
-  assert.equal(cost.seconds, 1);
-  const none = times.costAgainst({before: {}, now: {'b.test.mjs': {seconds: 4, tests: 2}}, added: ['b.test.mjs']});
-  assert.equal(none.comparable, false);
-  assert.match(none.why, /no like-for-like|no baseline/i);
-  assert.match(times.costLines(none).join('\n'), /not comparable|no baseline/i);
+// Read the same settlement text as the check. No date on the machine can extend it.
+const measured = (seconds = 190) => ({file: NEW, seconds, mark: 'new', tests: 2});
+const permission = ({file = NEW, range = '185-195 s', scope = 'p1', owner = null} = {}) =>
+  `the test file \`${file}\` took 190 s · allowed: ${range} · scope: ${scope} · until: 2026-12-31 · why: measured${owner === null ? ` · owner: "allow ${file} at ${range} for ${scope} through 2026-12-31"` : owner ? ` · owner: "${owner}"` : ''}`;
+const due = (seconds, permissions, today = '2026-12-12') => times.unsettled([measured(seconds)],
+  permissions.map(text => ({status: 'accepted', text})), {name: 'p1', today, limit: 150});
+for (const [reason, options, day] of [
+  ['missing authority', {owner: ''}], ['no numeric range', {range: '', owner: 'allow this once'}],
+  ['another change', {scope: 'p2'}], ['another file', {file: OLD}], ['expired', {}, '2027-01-01']
+]) test(`timing: ${reason} cannot authorise this overrun`, () => {
+  assert.deepEqual(due(190, [permission(options)], day), [measured()]);
+});
+test('timing: an in-range measurement is covered, a regression needs scoped renewal', () => {
+  const prior = permission();
+  assert.deepEqual(due(193, [prior]), []);
+  assert.deepEqual(due(260, [prior]), [measured(260)]);
+  const renewal = permission({range: '255-265 s', owner: 'allow search.txt at 255-265 s for p1 through 2026-12-31'});
+  assert.deepEqual(due(260, [prior, renewal]), []);
+  assert.deepEqual(due(300, [prior, renewal]), [measured(300)]);
 });
 
-test('timing: long runs of one cause are grouped into one warning that keeps both measurements', () => inRepo(repo => {
+function covered(wt) {
+  declareTimes(wt, {[NEW]: [190, 2]});
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  const entry = `entry: ?\nkind: delivery-review\nrecord: plan-ledger\naction: delivery-review\nroute: findings\ndate: 2026-12-12\nsession: s1\nauthority: none needed\nbase: ${git(wt, 'rev-parse', 'HEAD').trim()}\nsummary: timing\n\n## Findings\n- [accepted] ${permission()}\n`;
+  writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), entry));
+  commit(wt, 'scoped timing decision');
+}
+for (const state of ['passed', 'failed']) test(`timing: covered measurement with project state ${state}`, () => inRepo(repo => {
   const wt = delivered(repo);
-  declareOutput(wt, '', {exit: 0});
-  const first = check(wt, {clock: fakeClock(0, 0, 0, 22)});
-  assert.equal(first.state, 'passed');
-  const second = check(wt, {prior: [first], fresh: true, clock: fakeClock(0, 0, 0, 23)});
-  assert.ok(Array.isArray(second.warnings), 'the check reports its warnings as data');
-  assert.equal(second.warnings.length, 1, 'one cause, one warning');
-  assert.equal(second.warnings[0].measurements.length, 2, 'both measurements are kept');
-  assert.match(second.warnings[0].cause, /project|check/i);
+  covered(wt);
+  if (state === 'failed') {
+    writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\nexit 1\n');
+    commit(wt, 'functional failure');
+  }
+  const dc = check(wt, {today: '2026-12-12'});
+  assert.equal(dc.state, state);
+  if (state === 'passed') {
+    assert.equal(dc.over[0].seconds, 190);
+    assert.deepEqual(dc.openLines, []);
+    assert.equal(dc.figure, 360);
+    assert.equal(dc.fileLimit, 150);
+  } else assert.ok(dc.flags.includes('project check failed'));
 }));
 
-test('timing: the check shows the whole time against the level figure and each over-limit file', () => inRepo(repo => {
+test('timing: a covered allowance cannot excuse a check stopped at its ceiling', () => inRepo(repo => {
   const wt = delivered(repo);
-  declareTimes(wt, {[NEW]: [90, 2]}, {limit: 60, level: 'growing', total: 30});
-  const dc = check(wt);
-  assert.match(dc.mech, /Time: [\d.]+ s in the run, against 20 s at growing; 2 tests/);
-  assert.match(dc.mech, new RegExp(`${NEW} 90 s in the run \\(new\\)`));
-  assert.equal(dc.fileLimit, 60);
+  covered(wt);
+  // A small ceiling in both the trusted default and the candidate, so either source of check settings stops the run.
+  const hanging = 'check:\n  command: ["sh", "-c", "cat times.json > \\"$GOVKIT_TEST_TIMES\\"; sleep 5"]\n  timeout: 1\n  ceiling: 2\n  file_limit: 150\n  level: growing\n';
+  writeFileSync(join(repo, 'govkit.yaml'), hanging); commit(repo, 'a small trusted ceiling');
+  writeFileSync(join(wt, 'govkit.yaml'), hanging); commit(wt, 'the same settings on the candidate');
+  // The allowance would settle the 190 s measurement on its own; the hang still stops the check.
+  assert.deepEqual(due(190, [permission()]), []);
+  const dc = check(wt, {today: '2026-12-12'});
+  assert.equal(dc.state, 'timed out');
+  assert.ok(dc.flags.includes('project check timed out'));
+  assert.ok(!dc.state.includes('passed'));
+}));
+
+const comparison = {before: {[NEW]: {seconds: 10, tests: 3}}, now: {[NEW]: {seconds: 11, tests: 3}}, changed: [NEW]};
+test('timing: comparable measurements report the actual delta', () => {
+  const cost = times.costAgainst(comparison);
+  assert.equal(cost.seconds, 1);
+  assert.equal(cost.comparable, true);
+});
+for (const [why, options] of [['baseline', {before: {}}], ['contention', {contention: 'another suite shared the CPU'}]]) {
+  test(`timing: disclose ${why} instead of claiming a delta`, () => {
+    const cost = times.costAgainst({...comparison, ...options});
+    assert.equal(cost.comparable, false);
+    assert.match(times.costLines(cost).join('\n'), new RegExp(why, 'i'));
+    assert.equal(cost.seconds, null);
+  });
+}
+
+test('timing: absent reporter data leaves only the measured whole-check comparison', () => inRepo(repo => {
+  const wt = delivered(repo);
+  declareOutput(wt, '', {exit: 0});
+  const dc = check(wt, {tasks: [], clock: fakeClock(0, 37)});
+  assert.deepEqual(dc.times, {total: 37, files: {}});
+  assert.match(dc.project, /37 s.*360 s/s);
+  assert.doesNotMatch(dc.project, /0 tests/);
+}));
+
+test('timing: two distinct runs of the same slow check give one warning with both measurements', () => inRepo(repo => {
+  const wt = delivered(repo);
+  declareOutput(wt, '', {exit: 0});
+  const first = check(wt, {tasks: [], clock: fakeClock(0, 380)});
+  const second = check(wt, {tasks: [], clock: fakeClock(0, 390)});
+  assert.deepEqual([first.times.total, second.times.total], [380, 390]);
+  assert.ok(times.groupWarnings, 'no consolidation of measured warnings');
+  const warnings = times.groupWarnings([...first.ran, ...second.ran]);
+  assert.equal(warnings.length, 1);
+  assert.deepEqual(warnings[0].measurements.map(m => m.seconds), [380, 390]);
+  assert.ok(warnings[0].cause.includes(first.ran[0].what));
 }));

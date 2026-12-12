@@ -117,19 +117,26 @@ test('correction: a later incomplete task is not skipped, and the displayed next
   assert.match(shown, /^next: execute for plan p1$/m);
 }));
 
-test('correction: only the affected conclusions reopen, and each reopened one says why', () => inRepo(repo => {
-  const wt = planned(repo); passReview(wt); handDelivered(wt);
-  start(ctx(wt), {action: 'delivery-review', ...P});
-  const draft = join(draftsIn(wt), 'plan-ledger.delivery-review.md');
-  fill(draft);
+test('correction: a later review carries the earlier conclusions and re-examines only what changed', () => inRepo(repo => {
+  const wt = delivered(repo);
+  findingsOnDelivery(wt);
   const ledger = join(wt, 'plans/p1/ledger.md');
-  writeFileSync(ledger, appendEntry(read(ledger), read(draft).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
-  commit(wt, 'a fresh review');
+  const prior = parseLedger(read(ledger)).entries.at(-1), priorBase = prior.header.find(h => h.key === 'base').value;
+  // The finding is settled on its evidence before the correction; the later review carries that settlement.
+  const open = finding.findingsOf(read(ledger)).findLast(x => x.status === 'open');
+  finding.settle(ctx(wt), {name: 'p1', ref: finding.idOf(open), status: 'corrected', touches: 'delivery', why: 'the missing evidence was supplied'});
+  commit(wt, 'settle the earlier finding');
   writeFileSync(join(wt, 'alpha.txt'), 'a correction\n'); commit(wt, 'a correction');
   start(ctx(wt), {action: 'delivery-review', ...P, fresh: true});
-  const again = read(join(draftsIn(wt), 'plan-ledger.delivery-review.md'));
-  assert.match(again, /^## Carried forward\n/m);
-  assert.match(again, /^## Reopened\n\n- [^\n]* · why: /m);
+  const p = packetOf(wt, hand(hostCtx(wt, {launcher: fake().l}), {...P, unit: 'delivery-review'}).id);
+  // The earlier review is carried by the existing packet sections: its entry, its settlement and the commit it read.
+  assert.match(p, /## Earlier findings, with their settlements\n[\s\S]*Entry \d+ \(findings\):/);
+  assert.ok(p.includes(`Entry ${prior.number} (findings):`), 'the earlier review is carried, not summarised away');
+  assert.ok(p.includes(priorBase.slice(0, 9)), 'the commit the earlier review read stays locatable');
+  assert.match(p, /- \[corrected\][^\n]*a finding/, 'the settled conclusion is carried with its outcome');
+  // Only what changed is re-examined: the diff since names the corrected file, and unchanged evidence is not restated as new.
+  assert.match(p, /Diff since the earlier review \([0-9a-f]+\.\.[0-9a-f]+\)[\s\S]*\balpha\.txt\b/);
+  assert.match(p, /## Evidence added since\n\nnone/);
 }));
 
 test('correction: consecutive execute routes count attempts, not returned evidence rows', () => inRepo(repo => {
@@ -196,6 +203,10 @@ test('preflight: the ready check reports no blocker and writes nothing at all', 
   assert.equal(res.ok, true);
   assert.deepEqual(res.blockers, []);
   assert.deepEqual(snap(wt), before, 'no ref, index, worktree or object is written');
+  // The same proposed merge inputs give the same verdict without writing.
+  const again = complete.preflight(ctx(wt), {name: 'p1'});
+  assert.deepEqual({ok: again.ok, blockers: again.blockers}, {ok: res.ok, blockers: res.blockers});
+  assert.deepEqual(snap(wt), before);
 }));
 
 test('preflight: a moved default branch changes the verdict and keeps the earlier delivery evidence', () => inRepo(repo => {

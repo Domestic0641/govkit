@@ -423,3 +423,113 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 6ce2604a4
+summary: Pinned typed failures and retrievable diagnostics, and the timing, allowance, baseline and warning contracts; the new ones fail on the old runner.
+task: 1
+outcome: done
+worker: tasks-20261212225055 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-results.test.mjs` (27 tests, groups `result` and `timing`). `result`: ten TAP and ten spec failures over four files are inventoried with case names and files, complete or explicitly incomplete; a capped display keeps the earliest failure in a private, mode-0600 retrievable artifact while the printed display stays bounded; cut TAP/spec, pass-shaped truncated output and unknown output are not a complete inventory; a command carries exit status and expected output while prose and a printed zero are observations; exit zero with the wrong output fails; quoted non-command text is never executed; each failure stays attributed to its task. `timing`: an old slow file is reported without blocking and only changed/new over-limit files raise findings, with time per file and the whole run against the configured 150 s/360 s figures; a scoped allowance covers an in-range measurement and renewal covers a regression, while missing authority, no numeric range, another change, another file and an expired date do not; a functional failure and a check stopped at its ceiling are not excused; comparable measurements report the real delta while a missing baseline or contention is disclosed; absent reporter data shows only the whole-check comparison; two runs of one slow check become one warning with both measurements.
+- The allowance controls derive the owner's quoted words from the named file and scope, so the "another file" and "another change" negatives are not defeated by a quote naming the target.
+- Replaced an injected project-process seam with a real bounded hang: a 2 s ceiling in both the trusted default and the candidate shows a covered allowance cannot pass a stopped check.
+
+## Proof observed
+`node --test tests/govkit/delivery-results.test.mjs` exited 1 after 16.9 s (inside the 20 s file target): 5 passed, 22 failed. Safeguards already held on old code: old vs changed file reporting with the whole-time line, another-file allowance isolation, a covered measurement with a passing and a failing project check, and a covered allowance against a real ceiling hang. The failures are the pinned new contracts: no diagnostic inventory or private artifact, no typed `proofResults`, old runner accepts exit-zero wrong output and runs quoted text, allowances settle out of range/expired/other scope or lack a range or owner, no `costAgainst` comparability/contention data, no whole-check line when file times are absent, and no warning consolidation. Not verified: the file is expected to exit 0 only after tasks 4 and 9 implement these contracts.
+
+## Differs from the task
+The hang case uses a real 2 s ceiling rather than a fake process substitution; no production test seam was added. Added the printed-zero observation and the whole-run time assertion, and fixed the allowance owner quote so the negative controls test the named file/scope rather than the quote. The "another file" case passes on old code: matching a file by name already holds and is retained as a guard.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 6ce2604a4
+summary: Pinned exact evidence reuse, one recoverable check generation and lost-notice recovery through the real CLI and a fake host.
+task: 2
+outcome: done
+worker: tasks-20261212225055 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-run.test.mjs` (19 tests, groups `identity`, `lifecycle` and `notification`). `identity`: equivalent inputs reuse both proofs and the project check, and a proof edit reruns only that task; a moved base and changed trusted settings rerun only the project check; a changed checker, relevant environment or pinned snapshot reruns all evidence; weaker candidate settings cannot hide a failing trusted check; a legacy or forged pass, or a failed result mutated into a same-code pass, is history only. The changed-settings fixture now echoes a marker and exits 1, so a trusted-settings rerun is observable in the trace.
+- `lifecycle`: the check reads committed bytes while staged and dirty worktree bytes are untouched and the index is preserved; waiting is visible and outside the run clock, and contention is not billed; fake clock/process cases cover reattach, an interrupted launch acknowledgement, a timeout with a late-finish refusal, and a terminal result recovered after a restart.
+- `notification`: the real CLI and host-adapter run with a fake host; the wake is created for the responsible session, the first notice is dropped, scheduled `next --timed` takes the terminal result once, a repeated take does not repeat it or the filing, no supervising `run` is launched, and the foreground fallback reports both mode and actual outcome.
+
+## Proof observed
+`node --test tests/govkit/delivery-run.test.mjs` exited 1 after 10.0 s: 4 passed, 15 failed. Already held: equivalent-input reuse and single-proof rerun, changed-snapshot rerun, visible lock wait and unbilled contention. Failures: moved base, settings, checker and environment reuse old evidence (0 runs where 1 or 3 are required); weaker candidate settings mask a failing trusted default; `passOfEntries` returns legacy and forged passes; a mutated failed result is reused as a pass; the old runner reads dirty worktree bytes instead of the pinned snapshot; the lifecycle scenarios show no durable generation after a restart; and the CLI schedules no recovery wake and prints no foreground mode. The four lifecycle failures are largely the absent `verification-run`/`verification-inputs` interfaces, not behavioural mismatches, and are recorded as such. Not verified: the file is expected to exit 0 only after tasks 5, 6 and 7 implement these contracts.
+
+## Differs from the task
+Changed the settings fixture so the rerun is observable (the old plain `false` command wrote no trace entry); otherwise the groups and boundaries are as planned. The lifecycle tests fall back, when the planned module is absent, to showing that two fresh checks have no durable generation; that is missing-interface evidence, not behavioural proof.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 6ce2604a4
+summary: Pinned reviewer provenance, correction routing, cumulative conclusions, read-only readiness and the recorded case across five gate groups.
+task: 3
+outcome: partly done
+worker: tasks-20261212225055 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-gates.test.mjs` (14 tests, groups `packet`, `correction`, `preflight`, `verdict` and `case-replay`). `packet`: all Research relied-on bullets, including later bullets and continuation lines, are parsed; the first reviewer packet locates the actual approval by commit and entry and carries every cited report; the repeat delivery packet locates the prior review by commit and entry, keeps the task evidence, and still carries later citations. `correction`: `delivery corrected` from a real delivery finding with a timing-only reason returns to the delivery review with saved and shown next action agreeing; a later incomplete task is not skipped and both say execute; a settled earlier conclusion is carried with its outcome while the diff since the review names only the corrected file and unchanged evidence is not restated as new; consecutive execute routes with duplicated evidence count as two attempts, not three rows; owner words recorded for another reason cannot reset the count; a third round stops and exposes what recurred. `preflight`: readiness reports no blocker and writes no ref, index, worktree or object; the same proposed inputs agree; a moved default branch changes the verdict while earlier delivery evidence stays readable; a duplicate requirement and a merge conflict are both listed. `verdict`: a passing verdict is refused while a generation is running. `case-replay`: related symptoms group while each finding keeps its own outcome.
+- Replaced the two invented ledger headings with assertions on existing record/packet sections: "Earlier findings, with their settlements", "Diff since the earlier review" and "Evidence added since".
+
+## Proof observed
+`node --test tests/govkit/delivery-gates.test.mjs` exited 1 after 15.1 s: 3 passed, 11 failed. Already held: an unfinished task still routes to execute, the bounded re-review carries the earlier conclusion and shows only the change, and words recorded for another reason do not reset the count. Failures: only the first two research bullets are read (the later bullet is dropped); neither packet locates the approval/prior review by commit and entry; `delivery corrected` still routes to execute; two execute attempts with three evidence rows count as one; `finding.attemptsOf`, `complete.preflight` and `finding.groupRelated` are absent; and the verdict refusal cannot be exercised without `verification-run`. The absent-function failures are missing planned interfaces, distinct from the behavioural citation, packet and routing mismatches. Not verified: the file is expected to exit 0 only after tasks 7, 8, 10 and 11 implement these contracts.
+
+## Differs from the task
+The recorded case is pinned across the five groups rather than one monolithic replay: related failures (case-replay), incomplete evidence and the timing-only return (correction), distinct retries (correction), and duplicate requirement application before a pass (preflight) are each individual and individually attributable. The carried/reopened scenario asserts the existing bounded packet rather than new ledger headings and therefore passes on old code as a regression guard. No runtime code was changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The critical delivery-gate checkpoint is not yet complete. Demonstrate the recorded case as one routed replay, keep prior reviewer evidence by verified locator without restating it, compare the default checkout and shared metadata as well as the change checkout, and exercise missing, stale or invalid evidence at the real pass gate. Keep the useful independent cases and avoid reopening the result/timing and run tests. · evidence: tests/govkit/delivery-gates.test.mjs repeat packet still requires earlier EVIDENCE-MARK, ready-check snapshots only the change worktree, verdict only covers running, and case-replay only invokes a grouping helper. The return explicitly says the integrated replay was not run or pinned. · touches: tasks
