@@ -1412,7 +1412,26 @@ Findings 30.1 and 31.1: the start call refuses unrelated active intake before ch
 Compared the corrections since independent review 11 with the plan through task 18 and check at d360aa578. Launched identities, token-bound withdrawal and reuse, and local acceptance across divergence now have lifecycle coverage. Independent test callers preserve the intended item, approval and branch assertions. The flagged task 17 deviation is resolved by task 18; both proofs and project check passed. No unplanned files or special actions. Timing: 287.3 seconds against 180; four changed files over 60 seconds, no timing exceptions assumed.
 
 ## Findings
-- [open] tests/govkit/action-corrections.test.mjs took 69.7 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery
-- [open] tests/govkit/action-intent.test.mjs took 65.4 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery
-- [open] tests/govkit/complete-merge.test.mjs took 124.8 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery
-- [open] tests/govkit/hand-packets.test.mjs took 68.4 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery
+- [accepted] tests/govkit/action-corrections.test.mjs took 69.7 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery · why: Yes
+- [accepted] tests/govkit/action-intent.test.mjs took 65.4 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery · why: Yes
+- [accepted] tests/govkit/complete-merge.test.mjs took 124.8 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery · why: Yes
+- [accepted] tests/govkit/hand-packets.test.mjs took 68.4 s against the 60 s file limit; trim or obtain explicit owner allowance. · evidence: project check at d360aa578 · touches: delivery · why: Yes
+
+---
+
+entry: 34
+kind: owner-answer
+record: plan-ledger
+plan: completed-session-starts-planning
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: Yes
+base: bda2cf282
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 30
+- entry 31
+- entry 33
