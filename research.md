@@ -12477,3 +12477,86 @@ No code changed, no tests run, and no refusal reproduced, as instructed. Did not
 
 ## Supersedes
 none
+
+---
+
+entry: 142
+kind: question
+record: research
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: d4160bb92
+summary: Audit remaining session reuse across intake fixtures before revising the correction plan
+concerns: completed-session-starts-planning
+status: open
+
+## Question
+Which repository surfaces and test setups still risk the active-owner guard masking another assertion? Decide which fixtures need correction together for finding 27.1, or whether any production issue needs separate treatment.
+
+## Where to look
+Trace the guard and session defaults through all tests/govkit intake entry points, helpers, loops and reused repositories. Check the change ledger, prior fixes and project check evidence. List candidates by file, line and test with caller and ownership lifetime, distinguishing confirmed conflicts, intentional refusals, safe cases and uncertainty. Identify smallest fixture-only changes, assertions to retain and focused proof commands. Repository evidence only.
+
+## Budget and stop
+Read-only audit, up to 10 minutes. No edits to code or tests, no test runs. Stop after covering entry points and classifying candidates or report gaps at budget.
+
+## Handed to
+Research worker on Terra medium for suite-wide tracing.
+
+---
+
+entry: 143
+kind: report
+record: research
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 9bfd798e6
+summary: Classified shared-session intake fixtures and identified additional likely masked assertions
+concerns: completed-session-starts-planning
+answers: 1
+outcome: answered
+
+## Answer
+Observed: `start` invokes the caller guard before its normal admission checks (`govkit/bin/lib/action.mjs:575-580`). A no-launcher open binds a continuation to the session (`action.mjs:1968`); `ownershipFor` retains it until a matching terminal receipt or withdrawal, and rejects unrelated targets (`action.mjs:390-433`). `ctx(repo)` defaults to `s1` (`tests/govkit/fixtures.mjs:94`), as do `plan`, `take`, and `draftItem` (`tests/govkit/action-shared.mjs:9-11`) and the `openAndPlan` builder (`tests/govkit/flow.mjs:71-78`). Phase-one start or an intent approval alone does not establish an active open-plan claim.
+
+Candidates, separating observed check failures from static inference:
+- Confirmed by the project check recorded in plan ledger entry 27: `tests/govkit/action-intent.test.mjs:489-507`, “draft: a delivered, dropped or elsewhere-in-progress item…” opens p9 as s1, then `plan(repo)` starts p1 as s1 while p9 remains active. Use a distinct identity for the p9 holder at its start, rating and open, leaving p1 helpers s1; preserve all three item-not-open assertions, per-item absence and unchanged start record. The first-look/open calls must use the same p9 context.
+- Strong static conflict: `tests/govkit/action-intent.test.mjs:260-285`, “an item delivered, dropped or in progress is not drafted over…” starts p1 as s1, then opens p9 as s1 while p1 is still only in intent; p9's claim survives when `take(repo, ...)` acts on p1. Separate the p9 holder from p1 throughout p9 start/firstLook/open. Retain delivered, dropped, in-progress and moved-record assertions. The test calls route directly; whether that specific route is guarded at its own boundary rather than only by the CLI needs proof, so this is a masking risk, not a reported failure.
+- Strong static conflict: `tests/govkit/action-corrections.test.mjs:25-61`, “plan written with --unchanged…” opens and reviews p1 through `openAndPlan` as s1, without terminal acceptance or withdrawal; then starts p2 as s1 at line 58. Use s2 for p2 start, firstLook and open, and use that identity for subsequent p2 operations; retain the unchanged-refused assertion and all first-plan wording and review assertions.
+- Strong static conflict: `tests/govkit/action-corrections.test.mjs:354-368`, “the planning start lists … offered follow-up…” opens p9 as s1, then `plan(repo)` starts unrelated p1 as s1. Give p9 a distinct context for its start, firstLook and open; keep the follow-up list inclusion/exclusion assertions. The follow-up creation contexts should be checked for identity-dependent admission when implementing, not globally changed blindly.
+- `tests/govkit/check-route.test.mjs:186-210`: ledger entries 25–26 report a check failure and focused passing correction: `planAt(..., 's2')` establishes p2 separately. Subsequent direct `route(ctx(wt2), ...)` still uses s1, however; unlike `start`, direct route is not the CLI pre-dispatch path. The reported passing test establishes the existing direct-call behavior, not realistic caller consistency. Prefer s2 on p2 routes as a narrow fixture consistency adjustment only if focused verification confirms it preserves every assertion; do not claim a fresh observed failure.
+- `tests/govkit/open.test.mjs:250-273, 424-451`: active p1 is separated from p2 by s2 for both held-item and stale-item cases. Ledger records the stale-item focused proof passed. Preserve both precise refusal patterns. `open.test.mjs:407-421` reuses s1 only after a recorded withdrawal, so is intentionally safe if withdrawal proof remains valid.
+- `tests/govkit/check-route.test.mjs:92-108` has p1 intent approval, not a p1 open, before p2 starts; no active p1 continuation from that sequence. `tests/govkit/action-intent.test.mjs:467-485` starts q2 only after q's attempted open refused stale, hence no q place/claim. These are not candidates on that basis.
+- `tests/govkit/action-intent.test.mjs:976-1075` intentionally exercises same-session ownership, withdrawal, handoff and uncertainty, asserting active-change/planner-holds; `tests/govkit/hand-end.test.mjs:218-257, 264-355` explicitly models distinct launched owners and retired/reused origins; `tests/govkit/git-store.test.mjs:262-370` tests caller origin and intentional refusals. Do not separate identities to make these guards disappear.
+- `tests/govkit/complete-clones-and-checks.test.mjs:136-170` deliberately reuses s1 after accepting p1, while p3 is s3. Ledger entries 23–24 identify and correct a genuine production regression in retiring p1 on a diverged clone; recorded focused proof passed. Do not replace that same-session lifecycle with separate identities. No new production defect is established by this audit.
+
+Recommended focused proof, once each after fixture edits: `node --test --test-name-pattern='draft: a delivered, dropped or elsewhere-in-progress item|an item delivered, dropped or in progress is not drafted over' tests/govkit/action-intent.test.mjs`; `node --test --test-name-pattern='plan written with --unchanged|the planning start lists, under its own heading' tests/govkit/action-corrections.test.mjs`; if its contexts are adjusted, `node --test --test-name-pattern='an owner route records unchanged drafts' tests/govkit/check-route.test.mjs`. Preserve exact refusal and no-write checks. The project check is a later governed delivery check, not evidence observed here.
+
+Confidence: high for the ledger-reported failure and direct `start` conflicts, medium for direct-route masking and p2 route consistency. Static analysis is not proof of a failing test.
+
+## Repository surfaces
+- `govkit/bin/govkit.mjs:126-130` exists: CLI pre-dispatch origin guard precedes target redirection; direct library calls do not necessarily traverse it.
+- `govkit/bin/lib/action.mjs:373-452, 575-580, 1566-1580, 1968-1997` exists: continuation binding, terminal receipt and withdrawal lifetime, guard and entry points.
+- `govkit/bin/lib/git-store.mjs:505-` and `govkit/bin/lib/inputs.mjs:53` exist: origin decisions and session ID precedence; `govkit/bin/lib/session.mjs:17-27` exists: remembered per-session claims.
+- `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`, `tests/govkit/action-shared.mjs` exist: default identities, scratch repository and cached fixture setup, and direct library helpers.
+- `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/git-store.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs` exist: candidate and intentional cases classified above.
+- `plans/completed-session-starts-planning/ledger.md` exists: delivery findings and focused proof history, especially entries 23–27. Earlier delivery evidence also appears in `.govkit/hand/delivery-review-20261211191040/result.md` and `.govkit/hand/tasks-20261211193809/result.md`.
+- `govkit.yaml:4-5` exists: project check runs all `tests/govkit/*.test.mjs`, so a named focused pass is not a complete check.
+- `tests/govkit/*.test.mjs` exists: searched intake/session references, multiple plan names and helper callers across the suite; no assertion that every helper alias or dynamic loop was exhaustively traced. No other production defect established in the inspected evidence.
+
+## External sources
+none needed: repository-only question.
+
+## What this changes
+The finding's correction should cover the confirmed item-readiness fixture and the additional distinct-owner candidates together before the next project check, preserving intended refusal assertions. It does not justify weakening the guard or replacing the same-session divergence lifecycle. The direct-route p2 identity warrants a small consistency check, not a claim of proven production failure. No change to owner-approved purpose or meaning is established.
+
+## Not checked
+No tests or code changes were run, as directed. Search covered the suite's intake terms and explicit multiple-plan names, but not every test body, dynamic name, loop iteration, alias or cached-state ownership lifetime was traced; hidden candidates remain possible. Project check's full raw output was not independently reproduced; its outcome is the ledger's recorded evidence. This report is not proof that the complete suite passes.
+
+## Supersedes
+none.
