@@ -1214,7 +1214,7 @@ test('atomic task correction reuse: a Write boundary corrected alone needs its t
   passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
   for (const f of findingsOf(readLedger(wt, 'p1')).filter(x => x.status === 'open')) settle(ctx(wt), {name: 'p1', ref: `${f.entry}.${f.n}`, status: 'corrected', touches: 'tasks', why: 'a task boundary was corrected'});
-  writeFileSync(planFile, read(planFile).replace('Write: `search.txt`', 'Write: `search.txt` `README.md`'));
+  writeFileSync(planFile, read(planFile).replace('Write: `search.txt`', 'Write: `search.txt` `notes.txt`'));
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'});
   assert.match(next(ctx(wt), {name: 'p1'}).output, /next: execute for plan p1/, 'the correction returns to execute');
   let out = '';

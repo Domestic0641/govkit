@@ -1067,3 +1067,75 @@ none
 
 ## Findings
 - [corrected] The boundary-correction reuse test cannot reach the behaviour it proves: its correction puts `README.md` on the Write list while the fixture's Read line already holds it, so the plan check refuses the corrected plan and the test fails at the route. Correct that line to a file that is not on Read (for example the Write line becomes `search.txt` and `notes.txt`) and the test passes against this implementation while still failing at base. · evidence: tests/govkit/action-intent.test.mjs, the "atomic task correction reuse" case; the proof run above, and the diagnostic run in a temporary copy · touches: tasks · why: Task 12 now fixes only the conflicting file named in the test fixture; the Write-only change and the original reuse assertion remain intact.
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 2b8bc26d0
+summary: The reuse test's Write-only correction now adds a file that is not on Read, so the boundary-correction proof runs and shows that a changed Write list needs the task handed again though the code did not change.
+task: 12
+outcome: done
+worker: tasks-20261212180554 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/action-intent.test.mjs`: in the "atomic task correction reuse" test, the corrected plan's Write line now becomes `search.txt` and `notes.txt` instead of `search.txt` and `README.md`. `README.md` is the fixture's Read file, so listing it on Write made the plan check refuse the corrected plan before the test could reach the route; `notes.txt` is on neither list. Nothing else in the test changed: it is still a Write-only correction, its Read line and the code still stay the same, and it still asserts that the correction returns to execute and that task 1 is handed again.
+- `govkit/bin/lib/deliver.mjs`: no edit in this hand. The task's step 12.1 was already carried out and committed at the base (2b8bc26d0): `termsOf` builds a delivered task's terms from `assignmentOf` (the projection the hand record pins: task number, title, Write, Read, eligibility, proof command and expected result, actions) plus the rest of the task block it fixes (what it realizes, its steps, where it runs, its profile), and `deliveredTasks` compares those terms at the evidence commit with those in the plan now. I checked the code as delivered and it covers each field the task names: Write, Read, scope, approval reference, profile, eligibility and proof. The code comparison (`codeId`, `sameOwnCode`), the reuse of a check's proofs, `needsFresh` and the fresh-reviewer threshold are untouched, so legacy plans and old-format tasks are compared as before.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task correction reuse" tests/govkit/action-intent.test.mjs` — 1 test ran, 1 passed, 0 failed, none skipped, no cancellation (`ok 1 - atomic task correction reuse: a Write boundary corrected alone needs its task handed again, though the code did not change`, 3.3 s). Before the input repair the same command ran and failed at the test's own route with `plan-invalid (retry-safe): task 1: Write and Read both list "README.md"`, which is the defect this hand repaired. passed
+
+## Differs from the task
+No. The hand changed only the test input that step 12.2 names, in the one file that step names, and left the committed implementation of step 12.1 as the base holds it; the earlier hand's diagnostic copy of the test was a temporary file that is gone, and nothing of it is delivered. The proof ran once against the repaired test and the committed code, and was run again only after that change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 2b8bc26d0
+summary: Recorded and cleaned up the setup-blocked trial; no counted run or pass.
+task: 13
+outcome: done
+worker: this session
+
+## Done
+Ran the approved scratch setup and attempted one real low-cost assignment. The launch selected direct CLI even though the fixture workspace was explicitly registered. The returned edits were confined to the disposable folder and the exact two listed files. Recorded the attempt, source identity, refusals, unknown spend and cleanup checks in govkit/audit/atomic-task-slicing-trial.md. The task's alternative proof is the retained account of the precise setup blocker.
+
+## Proof observed
+The setup blocker and matching cleanup fingerprint were observed. The runtime trial was not verified: the launch did not use the verified workspace, cost was not reported, and zero runs were counted. This is not a live pass.
+not verified
+
+## Differs from the task
+No counted runs because the pilot had a setup fault and the initial spend was unverified; no further launches under the approved cap. The trial-orchestration rule was waived for this setup only by the owner's words “Yes”; the real worker committed nothing.
+
+## Actions that needed a yes
+- Create and use a disposable test project inside this change's folder, then remove only that test project and the test files created for it · where: unique ignored scratch root inside the change folder, including local fixture commits and cleanup
+
+## What could be improved
+none
+
+## Findings
+none
