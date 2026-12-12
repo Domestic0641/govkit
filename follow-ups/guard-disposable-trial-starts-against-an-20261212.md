@@ -29,5 +29,5 @@ An explicit fresh workspace or a fixture-only command-line launcher was not trie
 - for: sessions
 - seen-in: rules-trimmed
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
