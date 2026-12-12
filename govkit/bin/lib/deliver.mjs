@@ -7,10 +7,12 @@
 // and the size whether the delivery review is made by a fresh reviewer (govkit/rules/ratings.md).
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync, readdirSync} from 'node:fs';
-import {tmpdir, homedir} from 'node:os';
+import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {basename, join} from 'node:path';
-import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
+import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
+import {begin as beginRun, finish as finishRun, defaultHost as runHost} from './verification-run.mjs';
 import {planFile, planLedger} from './paths.mjs';
 import {parsePlan, pathsIn, follows} from './plan.mjs';
 import {commandsOf, commandsFor, inventoryFailures} from './proof-results.mjs';
@@ -65,7 +67,7 @@ function readEnd(file, max = 65536) {
   try { readSync(fd, buf, 0, buf.length, from); } finally { closeSync(fd); }
   return buf.toString('utf8');
 }
-function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now) {
+function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now, expectedExit = null) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = clock();
   try {
     readsChanged();
@@ -75,8 +77,9 @@ function run(cmd, args, cwd, expected, ceiling, env = null, clock = Date.now) {
     const timedOut = r.error?.code === 'ETIMEDOUT', kept0 = readAtMost(out, ARTIFACT_MAX);
     const text = kept0.text + (r.error && !timedOut ? `\n${r.error.message}` : '');
     const shown = kept0.truncated ? readEnd(out) : text, took = seconds(clock() - t0);
-    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected,
-      text, truncated: kept0.truncated, bytes: kept0.size, tail: r.status === 0 && !timedOut ? tail(shown) : kept(shown, timedOut)};
+    const goodExit = expectedExit === null ? r.status === 0 : r.status === expectedExit;
+    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && took > expected,
+      text, truncated: kept0.truncated, bytes: kept0.size, tail: goodExit && !timedOut ? tail(shown) : kept(shown, timedOut)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
 const how = (r, ceiling) => r.timedOut ? `hang: stopped at ${ceiling} s` : r.signal ? `killed by ${r.signal}` : r.code === null ? 'did not run' : `exit ${r.code}`;
@@ -96,18 +99,17 @@ const TIME_LINE = /^ {4}(Time: |Test files over )/;
 // A task's Proof line is told from a changed one by a short hash of its text; the check lists them (`- Proof lines: task 1 <hash>; …`).
 const proofKey = proof => createHash('sha1').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
 const keysOf = mech => new Map([...(/^- Proof lines: (.*)$/m.exec(mech ?? '')?.[1] ?? '').matchAll(/task (\d+) ([0-9a-f]{12})/g)].map(m => [Number(m[1]), m[2]]));
-// A recorded "Proofs run" text, by task: {key, text, flags, results}, where each result is typed from what the line
-// states (`exit <n>`, `passed`, `hang: stopped at …`, or `observation:`) — never from the shape of its last lines. A
-// line that states no exit is `unknown` and gives a flag, so legacy or damaged text cannot pass for a verified result.
+// A recorded "Proofs run" text, by task: {key, text, results}, where each result is typed from what the line states
+// (`exit <n>`, `passed`, `hang: stopped at …`, or `observation:`). It is the display only: a reuse is decided by the
+// structured `- Inputs:` and `- Verdicts:` lines, never by this prose.
 function proofsByTask(text, keys) {
   const by = new Map();
   for (const chunk of String(text ?? '').split(/\n(?=- task \d+ · )/)) {
     const m = /^- task (\d+) · (.*)/.exec(chunk);
     if (!m) continue;
-    const n = Number(m[1]), line = chunk.split('\n')[0], x = by.get(n) ?? {key: keys.get(n), text: '', flags: [], results: []};
+    const n = Number(m[1]), line = chunk.split('\n')[0], x = by.get(n) ?? {key: keys.get(n), text: '', results: []};
     x.text += `${x.text ? '\n' : ''}${chunk}`;
     if (m[2].startsWith('observation:')) {
-      x.flags.push(`proof is an observation only, task ${n}`);
       x.results.push({kind: 'observation', command: null, exit: null, expected: null, verdict: 'observation'});
     } else {
       const command = /^`([^`]+)`/.exec(m[2])?.[1] ?? null, expected = / · expected `([^`]+)`$/.exec(line)?.[1] ?? null;
@@ -115,9 +117,6 @@ function proofsByTask(text, keys) {
       const stated = / · exit (\d+) · /.exec(line), passedWord = / · passed · /.test(line);
       const exit = stated ? Number(stated[1]) : passedWord ? 0 : null;
       const verdict = stopped ? 'timed out' : killed ? 'failed' : exit === null ? 'unknown' : exit === 0 ? 'passed' : 'failed';
-      if (stopped) x.flags.push(`proof timed out, task ${n}`);
-      else if (verdict === 'failed') x.flags.push(`proof failed, task ${n}`);
-      else if (verdict === 'unknown') x.flags.push(`proof result unknown, task ${n}`);
       x.results.push({kind: 'command', command, exit, expected, verdict});
     }
     by.set(n, x);
@@ -126,15 +125,48 @@ function proofsByTask(text, keys) {
 }
 const flagsOf = mech => /^flags: (.*)$/m.exec(mech)?.[1].split('; ').filter(f => f && f !== 'none') ?? [];
 const defaultTip = repo => commitOf(repo, defaultOrHead(repo)) ?? 'none';
-// The check a delivery review's ledger entry records, or null when it holds none.
+// The typed verdicts a run may record: anything else is unknown, and unknown never passes.
+export const KNOWN_VERDICTS = new Set(['passed', 'failed', 'timed out', 'observation', 'unknown']);
+const PROJECT_STATES = new Set([...KNOWN_VERDICTS, 'none declared', 'not run']);
+// The structured input identity a recorded check carries (`- Inputs:`), or null: a legacy or damaged result.
+const INPUTS_LINE = /^- Inputs: version (\d+) · project ([0-9a-f]{64})(.*)$/m;
+const VERDICTS_LINE = /^- Verdicts: (.*)$/m;
+function inputsOfMech(mech) {
+  const m = INPUTS_LINE.exec(mech ?? '');
+  if (!m) return null;
+  const proofs = {};
+  for (const x of m[3].matchAll(/· proof (\d+) ([0-9a-f]{64})/g)) proofs[Number(x[1])] = x[2];
+  return {version: Number(m[1]), project: m[2], proofs};
+}
+function verdictsOfMech(mech) {
+  const m = VERDICTS_LINE.exec(mech ?? '');
+  if (!m) return null;
+  const body = m[1], p = /(?:^|; )project ([^;]+)/.exec(body), project = p ? p[1].trim() : null;
+  if (!PROJECT_STATES.has(project)) return null;
+  const tasks = {};
+  for (const x of body.matchAll(/(?:^|; )task (\d+) ([a-z ]+)/g)) { const v = x[2].trim(); if (KNOWN_VERDICTS.has(v)) tasks[Number(x[1])] = v; }
+  return {project, tasks};
+}
+// The check a delivery review's ledger entry records, or null when it holds none. The structured lines are read, not
+// inferred from the display; a legacy entry keeps its readable text but carries no inputs and so qualifies nothing.
 export function recordedCheck(e) {
   const mech = section(e, 'Mechanical check'), m = CHECKED.exec(mech);
   if (!m) return null;
-  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech)};
+  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'),
+    project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech),
+    inputs: inputsOfMech(mech), verdicts: verdictsOfMech(mech), proofResults: [...proofsByTask(section(e, 'Proofs run'), keysOf(mech)).entries()]
+      .flatMap(([n, x]) => x.results.map(r => ({...r, task: n})))};
 }
-// The project's check passed on this code, as a delivery review's entry records it (newest first), or null: {code, onto, at}.
+// The project's check passed on this code, as a delivery review's entry records it (newest first), or null. A pass needs
+// its structured inputs and typed verdicts; prose, a bare commit label or a legacy entry is history only.
 export function passOfEntries(es) {
-  for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') { const r = recordedCheck(e); if (r) return r.state === 'passed' ? {code: r.code, onto: r.onto, at: 'the delivery review'} : null; }
+  for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') {
+    const r = recordedCheck(e);
+    if (!r) return null;
+    const complete = r.inputs?.version === INPUT_VERSION && typeof r.inputs.project === 'string' && r.verdicts
+      && r.verdicts.project === 'passed' && r.state === 'passed';
+    return complete ? {code: r.code, onto: r.onto, at: 'the delivery review', inputs: r.inputs} : null;
+  }
   return null;
 }
 // The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's text in
@@ -209,148 +241,198 @@ const expectedMatches = (output, expected) => {
   const got = String(output ?? '').trim(), want = String(expected ?? '').trim();
   return got === want || got.split('\n').pop().trim() === want;
 };
-const DIAGNOSTICS_KEEP = 200;   // the newest runs whose private output is kept
-// Keeps a run's output in a private file, so that the full diagnostics can be retrieved after the display is bounded:
-// {format, complete, items, why, path, truncated}. The file is readable by its owner only and the kept set is bounded;
-// anything cut is said in the inventory and in the file, never silently lost.
-function saveDiagnostics(r, repo) {
+// The project's own private run storage: inside the repository's git common dir, which the project ignores. Each run
+// keeps its output in its own folder, readable by its owner only; nothing outside that folder is removed or pruned.
+function saveDiagnostics(r, repo, runId) {
   const inv = inventoryFailures(r.text, {exit: r.code, root: repo, truncated: r.truncated});
-  let path = null;
-  if (r.text.trim() || r.truncated) {
-    const root = join(homedir(), '.cache', 'govkit', 'diagnostics');
-    try {
-      mkdirSync(root, {recursive: true, mode: 0o700});
-      const dir = mkdtempSync(join(root, 'run-'));
-      path = join(dir, 'output.log');
-      const cut = r.truncated ? `\n(output cut: ${r.bytes} bytes were reported and only the first ${ARTIFACT_MAX} are kept)` : '';
-      writeFileSync(path, r.text + cut, {mode: 0o600});
-      try { chmodSync(path, 0o600); } catch { /* the mode already protects it */ }
-      pruneDiagnostics(root);
-    } catch { path = null; }   // a result is still reported; only retrieval is missing
-  }
-  return {...inv, path, truncated: r.truncated};
-}
-function pruneDiagnostics(root) {
+  if (!r.text.trim() && !r.truncated) return {...inv, path: null, available: false, why: 'the run printed nothing to keep', truncated: r.truncated};
+  let path, why = null;
   try {
-    const dirs = readdirSync(root, {withFileTypes: true}).filter(d => d.isDirectory()).map(d => join(root, d.name));
-    if (dirs.length <= DIAGNOSTICS_KEEP) return;
-    dirs.sort((a, b) => (statSync(a).mtimeMs || 0) - (statSync(b).mtimeMs || 0));
-    for (const d of dirs.slice(0, dirs.length - DIAGNOSTICS_KEEP)) rmSync(d, {recursive: true, force: true});
-  } catch { /* a kept set that cannot be pruned is still bounded by size */ }
+    const base = commonDir(repo) ?? git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+    const root = join(base, 'govkit', 'runs', String(runId));
+    mkdirSync(root, {recursive: true, mode: 0o700});
+    path = join(root, 'output.log');
+    const cut = r.truncated ? `\n(output cut: ${r.bytes} bytes were reported and only the first ${ARTIFACT_MAX} are kept)` : '';
+    writeFileSync(path, r.text + cut, {mode: 0o600});
+    try { chmodSync(path, 0o600); } catch { /* the mode already protects it */ }
+  } catch (e) { path = null; why = `the run's output could not be kept: ${firstLine(e)}`; }
+  return {...inv, path, available: !!path, why, truncated: r.truncated};
+}
+
+// The committed candidate, materialized once in a private folder. Both the proofs and the project's check read exactly the
+// bytes this check records: staged, dirty or untracked worktree bytes are never read, and the worktree and its index stay
+// as they were. The folder is removed afterwards.
+function snapshotOf(repo, ref = 'HEAD') {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-snapshot-')), idx = mkdtempSync(join(tmpdir(), 'govkit-snapidx-'));
+  const env = {GIT_INDEX_FILE: join(idx, 'index')};
+  try {
+    git(repo, ['read-tree', ref], {env});
+    git(repo, ['checkout-index', '-a', '-f', `--prefix=${dir}/`], {env});
+    return dir;
+  } catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
+  finally { rmSync(idx, {recursive: true, force: true}); }
 }
 
 // The check. `base`: the commit at which the plan review passed. `tasks`: task numbers, or null for all. `prior`: checks made earlier (the start's, the
-// ledger's); one made on this very code supplies the project's check and each task's proofs (while the Proof line is unchanged), which are then not run again.
+// ledger's); one whose recorded inputs are exactly the current ones supplies the project's check and each task's proofs, which are then not run again.
+// `context`: {checker, env} — the checker's identity and the relevant environment, part of every input record.
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
-export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now}) {
+export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now, context = {}}) {
   const ran = [];
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
+  // The effective check definition and settings come from the trusted default branch, never from the candidate: a change
+  // cannot widen or weaken what it is checked against.
   let c = null, cfg = null, bad = null;
-  if (project) try { cfg = readConfig(repo, 'HEAD'); c = cfg.check; } catch (e) { bad = firstLine(e); }
-  // What an earlier check on this very code gives back: each task's proof result while the task's Proof line is the same, and the project's check.
-  const cands = prior.filter(p => p && p.code === code), oldP = project && !bad ? cands.find(p => p.state !== 'not run' && p.state !== 'timed out') ?? null : null;   // a run stopped at its limit is run again, never reused
-  const kept = cands.map(p => ({p, by: proofsByTask(p.proofs, keysOf(p.mech))}));
-  const reuseOf = t => commandsFor(t.proof).length ? kept.find(k => k.by.get(t.n)?.key === proofKey(t.proof)) : null;
-  const toRun = chosen.reduce((n, t) => n + (reuseOf(t) ? 0 : commandsFor(t.proof).length), 0);
-  const runCheck = !oldP && project && c;
+  if (project) try { cfg = readConfig(repo, trustRef(repo)); c = cfg.check; } catch (e) { bad = firstLine(e); }
+  // The canonical input identity, recomputed now from the pinned candidate and the trusted settings.
+  const checker = context.checker ?? CHECKER, env = context.env ?? {};
+  const projIn = projectInputs(repo, {name, base, checker, env, snapshot: code});
+  const proofIn = t => proofInputs(repo, {name, proof: t.proof, checker, env, snapshot: code});
+  const proofIds = Object.fromEntries(chosen.map(t => [t.n, proofIn(t).id]));
+  const inputs = {version: INPUT_VERSION, project: projIn.id, proofs: proofIds};
+  // What an earlier check gives back: only typed results whose own recorded inputs are exactly the current ones. A legacy
+  // or forged entry, a mutated pass field, a warm start record or a matching commit label qualifies nothing.
+  const structured = prior.filter(p => p && p.inputs && p.verdicts);
+  const projectPrior = project && !bad ? structured.find(p => p.inputs.project === projIn.id && ['passed', 'failed'].includes(p.verdicts.project)) ?? null : null;
+  const proofPrior = t => commandsFor(t.proof).length ? structured.find(p => p.inputs.proofs?.[t.n] === proofIds[t.n] && KNOWN_VERDICTS.has(p.verdicts.tasks?.[t.n])) ?? null : null;
+  const toRun = chosen.reduce((n, t) => n + (proofPrior(t) ? 0 : commandsFor(t.proof).length), 0);
+  const runCheck = !projectPrior && project && c;
   if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check"].filter(Boolean).join(' and ')}: ${toRun * limit + (runCheck ? c.timeout : 0)} s expected, stopped at ${toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0)} s at most`);
-  // Each Proof line gives typed results: a clear command runs and passes only on its stated exit and output; anything
-  // else is an observation, never run, and never a verified result. A reused result keeps its type and its flags.
-  const proofs = [], keys = [], reusedTasks = [], proofResults = []; let from = null;
-  for (const t of chosen) {
-    const cmds = commandsFor(t.proof), k = reuseOf(t);
-    keys.push(`task ${t.n} ${proofKey(t.proof)}`);
-    if (k) { const x = k.by.get(t.n); proofs.push(x.text); flags.push(...x.flags); proofResults.push(...x.results.map(r => ({...r, task: t.n}))); reusedTasks.push(t.n); from ??= k.p; continue; }
-    if (!cmds.length) {
-      proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`);
-      flags.push(`proof is an observation only, task ${t.n}`);
-      proofResults.push({task: t.n, kind: 'observation', command: null, exit: null, expected: null, verdict: 'observation'});
-      continue;
+  let snap = null, runRec = null, runState = 'failed';
+  if (toRun || runCheck) {
+    snap = snapshotOf(repo, 'HEAD');
+    // One claimed generation on the pinned snapshot; a live or unresolved generation is never replaced.
+    const claimed = beginRun(repo, {name, inputs, ceiling: toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0), host: {...runHost(), ...(context.host ?? {}), clock}});
+    if (claimed.state !== 'running') throw new Error(`the verification generation is ${claimed.state} (${claimed.id}); it was not replaced`);
+    runRec = claimed;
+  }
+  try {
+    // Each Proof line gives typed results: a clear command runs and passes only on its stated exit and output; anything
+    // else is an observation, never run, and never a verified result. A reused result keeps its type and its verdict.
+    const proofs = [], keys = [], reusedTasks = [], proofResults = []; let from = null;
+    for (const t of chosen) {
+      const cmds = commandsFor(t.proof), p = proofPrior(t);
+      keys.push(`task ${t.n} ${proofKey(t.proof)}`);
+      if (p) {
+        const v = p.verdicts.tasks[t.n], typed = (p.proofResults ?? []).filter(x => Number(x.task) === t.n);
+        proofs.push(proofsByTask(p.proofs, keysOf(p.mech)).get(t.n)?.text ?? `- task ${t.n} · ${v}`);
+        flagFor(t.n, v, flags);
+        proofResults.push(...(typed.length ? typed.map(x => ({...x, task: t.n})) : [{task: t.n, kind: 'command', command: null, exit: null, expected: null, expectedExit: null, verdict: v}]));
+        reusedTasks.push(t.n); from ??= p; continue;
+      }
+      if (!cmds.length) {
+        proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`);
+        flags.push(`proof is an observation only, task ${t.n}`);
+        proofResults.push({task: t.n, kind: 'observation', command: null, exit: null, expected: null, expectedExit: null, verdict: 'observation'});
+        continue;
+      }
+      for (const spec of cmds) {
+        const r = run('sh', ['-c', spec.command], snap, limit, ceilingOf(limit), null, clock, spec.exit ?? null);
+        const matches = spec.expected === null || expectedMatches(r.text, spec.expected);
+        const exitOk = spec.exit === null || spec.exit === undefined ? r.code === 0 : r.code === spec.exit;
+        const verdict = r.timedOut ? 'timed out' : !exitOk || !matches ? 'failed' : 'passed';
+        const long = verdict === 'passed' && r.seconds > limit;
+        const expectedExit = spec.exit ?? null;
+        const note = [expectedExit !== null ? ` · expected exit ${expectedExit}` : '', spec.expected !== null ? ` · expected \`${spec.expected}\`` : ''].join('');
+        proofs.push(`- task ${t.n} · \`${spec.command}\` · ${long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}${note}\n${indent(r.tail || '(no output)')}`);
+        proofResults.push({task: t.n, kind: 'command', command: spec.command, exit: r.code, expected: spec.expected, expectedExit, verdict, seconds: r.seconds});
+        if (long) ran.push({what: `proof \`${spec.command}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
+        if (verdict === 'timed out') flags.push(`proof timed out, task ${t.n}`);
+        else if (verdict === 'failed') flags.push(`proof failed, task ${t.n}`);
+      }
     }
-    for (const spec of cmds) {
-      const r = run('sh', ['-c', spec.command], repo, limit, ceilingOf(limit), null, clock);
-      const matches = spec.expected === null || expectedMatches(r.text, spec.expected);
-      const verdict = r.timedOut ? 'timed out' : r.code !== 0 || !matches ? 'failed' : 'passed';
-      const note = spec.expected !== null ? ` · expected \`${spec.expected}\`` : '';
-      proofs.push(`- task ${t.n} · \`${spec.command}\` · ${r.long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}${note}\n${indent(r.tail || '(no output)')}`);
-      proofResults.push({task: t.n, kind: 'command', command: spec.command, exit: r.code, expected: spec.expected, verdict, seconds: r.seconds});
-      if (r.long) ran.push({what: `proof \`${spec.command}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
-      if (verdict === 'timed out') flags.push(`proof timed out, task ${t.n}`);
-      else if (verdict === 'failed') flags.push(`proof failed, task ${t.n}`);
+    if (projectPrior) from ??= projectPrior;
+    // Files: changed since the plan review passed (leaving out the plan's own folder) against the files the tasks' steps, Read and `new:` names give.
+    const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
+    const named = all.flatMap(t => [...t.steps.map(s => s.file).filter(Boolean), ...pathsOf(t.read, false).map(p => p.path), ...pathsOf(t.proof, true).filter(p => p.isNew).map(p => p.path)]);
+    const full = new Set(named), bare = new Set(named.filter(p => !p.includes('/')));
+    const unplanned = changed.filter(f => !full.has(f) && !bare.has(basename(f)));
+    const untouched = [...new Set(chosen.flatMap(t => t.steps.map(s => s.file).filter(f => f && !changed.includes(f))))];
+    if (unplanned.length) flags.push(`unplanned file (${unplanned.length})`);
+    // Evidence: the newest entry of each task checked.
+    let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* none */ }
+    const latest = chosen.map(t => es.findLast(e => Number(hv(e, 'task')) === t.n)).filter(Boolean);
+    const differs = latest.filter(e => !/^no\.?$/i.test(section(e, 'Differs from the task'))).map(e => `task ${hv(e, 'task')} (entry ${e.number}): ${collapse(section(e, 'Differs from the task')) || 'not said'}`);
+    for (const e of latest) if (differs.some(d => d.startsWith(`task ${hv(e, 'task')} `))) flags.push(`differs from the task, task ${hv(e, 'task')}`);
+    const found = latest.flatMap(e => findingsOf(e.raw, e.number)).filter(f => f.status === 'open' || f.status === 'note').map(f => `${idOf(f)} ${f.line.replace(/^- /, '')}`);
+    const size = changedLines(repo, name, base, head);
+    // The project's declared check.
+    let proj = 'not run (--no-project-check)', state = 'not run', times = null, diagnostics = null;
+    if (bad) { proj = `not run: ${bad}`; flags.push('project check not run: govkit.yaml is malformed'); }
+    else if (projectPrior) { proj = String(projectPrior.project ?? '').replace(/^- Project check: /, '').split('\n').filter(l => !TIME_LINE.test(l)).join('\n'); state = projectPrior.verdicts.project; times = projectPrior.times ?? null; diagnostics = projectPrior.diagnostics ?? null; flagFor('project', state, flags); }
+    else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
+    else if (project) {
+      // The reporter (govkit/examples/test-times.mjs) writes each test file's time to a file outside the repository, named by GOVKIT_TEST_TIMES.
+      const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
+      let r, ok, got = null;
+      try {
+        r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), snap, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, clock));
+        try { got = readTimes(readFileSync(tfile, 'utf8'), repo); } catch { /* no times file */ }
+      } finally { rmSync(tdir, {recursive: true, force: true}); }
+      ok = !r.timedOut && r.code === 0;
+      diagnostics = saveDiagnostics(r, repo, runRec?.id ?? `check-${process.pid}-${Date.now()}`);
+      times = {total: r.seconds, files: got?.files ?? {}};
+      proj = `\`${c.command.join(' ')}\` ${ok ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${ok ? '' : `\n${indent(r.tail)}`}`;
+      if (ok && r.long) ran.push({what: "the project's check", seconds: r.seconds, expected: c.timeout});
+      state = ok ? 'passed' : r.timedOut ? 'timed out' : 'failed';
+      if (!ok) flags.push(`project check ${r.timedOut ? 'timed out' : 'failed'}`);
     }
+    // The test times (govkit/bin/lib/test-times.mjs): from the level up, each file over the limit; the lines sit under the project check line, so that a reused check carries them.
+    const tcfg = cfg?.times, level = levelOf(tcfg?.level), fileLimit = tcfg?.fileLimit ?? null, figure = c && tcfg ? figureOf(level, {target: c.timeout, startLimit: tcfg.startLimit}) : null;
+    let over = [], openLines = [];
+    if (state === 'passed' && times && fileLimit !== null && Object.keys(times.files).length) {
+      const kinds = changeKinds(repo, base, head);
+      over = perFileApplies(level) ? filesOver(times.files, fileLimit, kinds) : [];
+      const lines = checkLines({total: times.total, figure, level, tests: sumTests(times.files), over, limit: fileLimit, perFile: perFileApplies(level)});
+      proj += lines.map(l => `\n    ${l}`).join('');
+      let ledger = ''; try { ledger = readAt(repo, 'HEAD', planLedger(name)) ?? ''; } catch { /* none */ }
+      openLines = unsettled(over, findingsOf(ledger)).map(o => slowLine(o, fileLimit));
+    }
+    const verdicts = {project: state, tasks: Object.fromEntries(proofResults.map(x => [x.task, x.verdict]))};
+    const proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
+    const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, projectPrior && "the project's check"].filter(Boolean).join(' and ');
+    const reuse = from ? `Reused: the code is unchanged since the check at ${String(from.ranAt ?? from.head).slice(0, 9)}; not run again: ${did} (--fresh runs everything again).` : null;
+    const mech = [...(reuse ? [`- ${reuse}`] : []),
+      `- Size: ${changed.length} file${changed.length === 1 ? '' : 's'} changed, +${size.add} -${size.del} lines`,
+      `- Changed, and no step or Read line names it: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
+      `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${proj}`,
+      ...(ran.length ? [`- Ran long: ${ran.map(x => `${x.what} took ${x.seconds} s (expected ${x.expected} s)`).join('; ')}; it passed, and a follow-up is offered`] : []),
+      ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
+      `- Inputs: version ${INPUT_VERSION} · project ${projIn.id}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${proofIds[t.n]}`).join(' · proof ')}` : ''}`,
+      `- Verdicts: project ${state}${Object.entries(verdicts.tasks).map(([n, v]) => `; task ${n} ${v}`).join('')}`,
+      `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
+      `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
+    const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
+    runState = verdicts.project === 'passed' && Object.values(verdicts.tasks).every(v => v === 'passed' || v === 'observation') ? 'passed' : Object.values(verdicts.tasks).includes('timed out') || state === 'timed out' ? 'timed out' : 'failed';
+    return {head, base, tasks, code, onto, state, ran, times, over, openLines, fileLimit, level, figure, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, proofResults, inputs, verdicts, diagnostics, project: `- Project check: ${proj}`, mech, text};
+  } finally {
+    if (snap) { try { rmSync(snap, {recursive: true, force: true}); } catch { /* a leftover snapshot is outside the project */ } }
+    if (runRec) { try { finishRun(repo, {name, id: runRec.id, state: runState, output: `${runState}: ${name}`}); } catch { /* the terminal result could not be published; it stays running and is not a pass */ } }
   }
-  if (oldP) from ??= oldP;
-  // Files: changed since the plan review passed (leaving out the plan's own folder) against the files the tasks' steps, Read and `new:` names give.
-  const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
-  const named = all.flatMap(t => [...t.steps.map(s => s.file).filter(Boolean), ...pathsOf(t.read, false).map(p => p.path), ...pathsOf(t.proof, true).filter(p => p.isNew).map(p => p.path)]);
-  const full = new Set(named), bare = new Set(named.filter(p => !p.includes('/')));
-  const unplanned = changed.filter(f => !full.has(f) && !bare.has(basename(f)));
-  const untouched = [...new Set(chosen.flatMap(t => t.steps.map(s => s.file).filter(f => f && !changed.includes(f))))];
-  if (unplanned.length) flags.push(`unplanned file (${unplanned.length})`);
-  // Evidence: the newest entry of each task checked.
-  let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* none */ }
-  const latest = chosen.map(t => es.findLast(e => Number(hv(e, 'task')) === t.n)).filter(Boolean);
-  const differs = latest.filter(e => !/^no\.?$/i.test(section(e, 'Differs from the task'))).map(e => `task ${hv(e, 'task')} (entry ${e.number}): ${collapse(section(e, 'Differs from the task')) || 'not said'}`);
-  for (const e of latest) if (differs.some(d => d.startsWith(`task ${hv(e, 'task')} `))) flags.push(`differs from the task, task ${hv(e, 'task')}`);
-  const found = latest.flatMap(e => findingsOf(e.raw, e.number)).filter(f => f.status === 'open' || f.status === 'note').map(f => `${idOf(f)} ${f.line.replace(/^- /, '')}`);
-  const size = changedLines(repo, name, base, head);
-  // The project's declared check.
-  let proj = 'not run (--no-project-check)', state = 'not run', times = null, diagnostics = null;
-  if (bad) { proj = `not run: ${bad}`; flags.push('project check not run: govkit.yaml is malformed'); }
-  else if (oldP) { proj = oldP.project.replace(/^- Project check: /, '').split('\n').filter(l => !TIME_LINE.test(l)).join('\n'); state = oldP.state; times = oldP.times ?? null; diagnostics = oldP.diagnostics ?? null; flags.push(...oldP.flags.filter(f => /^project check/.test(f))); }
-  else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
-  else if (project) {
-    // The reporter (govkit/examples/test-times.mjs) writes each test file's time to a file outside the repository, named by GOVKIT_TEST_TIMES.
-    const tdir = mkdtempSync(join(tmpdir(), 'govkit-times-')), tfile = join(tdir, 'times.json');
-    let r, ok, got = null;
-    try {
-      r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), repo, c.timeout, c.ceiling, {GOVKIT_TEST_TIMES: tfile}, clock));
-      try { got = readTimes(readFileSync(tfile, 'utf8'), repo); } catch { /* no times file */ }
-    } finally { rmSync(tdir, {recursive: true, force: true}); }
-    ok = !r.timedOut && r.code === 0;
-    diagnostics = saveDiagnostics(r, repo);
-    times = {total: r.seconds, files: got?.files ?? {}};
-    proj = `\`${c.command.join(' ')}\` ${ok ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${ok ? '' : `\n${indent(r.tail)}`}`;
-    if (r.long) ran.push({what: "the project's check", seconds: r.seconds, expected: c.timeout});
-    state = ok ? 'passed' : r.timedOut ? 'timed out' : 'failed';
-    if (!ok) flags.push(`project check ${r.timedOut ? 'timed out' : 'failed'}`);
-  }
-  // The test times (govkit/bin/lib/test-times.mjs): from the level up, each file over the limit; the lines sit under the project check line, so that a reused check carries them.
-  const tcfg = cfg?.times, level = levelOf(tcfg?.level), fileLimit = tcfg?.fileLimit ?? null, figure = c && tcfg ? figureOf(level, {target: c.timeout, startLimit: tcfg.startLimit}) : null;
-  let over = [], openLines = [];
-  if (state === 'passed' && times && fileLimit !== null && Object.keys(times.files).length) {
-    const kinds = changeKinds(repo, base, head);
-    over = perFileApplies(level) ? filesOver(times.files, fileLimit, kinds) : [];
-    const lines = checkLines({total: times.total, figure, level, tests: sumTests(times.files), over, limit: fileLimit, perFile: perFileApplies(level)});
-    proj += lines.map(l => `\n    ${l}`).join('');
-    let ledger = ''; try { ledger = readAt(repo, 'HEAD', planLedger(name)) ?? ''; } catch { /* none */ }
-    openLines = unsettled(over, findingsOf(ledger)).map(o => slowLine(o, fileLimit));
-  }
-  const proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
-  const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, oldP && "the project's check"].filter(Boolean).join(' and ');
-  const reuse = from ? `Reused: the code is unchanged since the check at ${String(from.ranAt ?? from.head).slice(0, 9)}; not run again: ${did} (--fresh runs everything again).` : null;
-  const mech = [...(reuse ? [`- ${reuse}`] : []),
-    `- Size: ${changed.length} file${changed.length === 1 ? '' : 's'} changed, +${size.add} -${size.del} lines`,
-    `- Changed, and no step or Read line names it: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
-    `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${proj}`,
-    ...(ran.length ? [`- Ran long: ${ran.map(x => `${x.what} took ${x.seconds} s (expected ${x.expected} s)`).join('; ')}; it passed, and a follow-up is offered`] : []),
-    ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
-    `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
-    `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
-  const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
-  return {head, base, tasks, code, onto, state, ran, times, over, openLines, fileLimit, level, figure, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, proofResults, diagnostics, project: `- Project check: ${proj}`, mech, text};
+}
+
+// One typed verdict's flag, shared by the recorded and the reused result.
+function flagFor(task, verdict, flags) {
+  if (verdict === 'timed out') flags.push(task === 'project' ? 'project check timed out' : `proof timed out, task ${task}`);
+  else if (verdict === 'failed') flags.push(task === 'project' ? 'project check failed' : `proof failed, task ${task}`);
+  else if (verdict === 'unknown') flags.push(`proof result unknown, task ${task}`);
+  else if (verdict === 'observation') flags.push(`proof is an observation only, task ${task}`);
 }
 
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
 export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, clock = ctx?.clock ?? Date.now, again = false} = {}) {
-  if (!again && !fresh && held?.head === (commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim())) return held;
+  if (!again && !fresh && held?.head === (commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim())) {
+    // The same commit is not enough: the trusted settings, the base or the context may have moved around it.
+    const now = projectInputs(repo, {name: t.name, base: reviewBase(repo, t)});
+    if (held.inputs?.project === now.id) return held;
+  }
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
   // What the ledgered check ran on is the code of the newest delivery review, whose route committed that run's times beside the ledger.
   if (ledgered) ledgered.times = readTimes(readAt(repo, 'HEAD', timesPath(t.name)) ?? '', '/');
-  const dc = deliverCheck(repo, {name: t.name, base: reviewBase(repo, t), tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, clock, prior: fresh ? [] : [held, ledgered]});
+  const dc = deliverCheck(repo, {name: t.name, base: reviewBase(repo, t), tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, clock, prior: fresh ? [] : [held, ledgered], context: ctx?.verification ?? {}});
   if (ctx && dc.ran.length) offerRanLong(ctx, t.name, dc.ran);
   if (ctx) offerSlow(ctx, t.name, dc);
   return dc;

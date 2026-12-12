@@ -3,7 +3,7 @@
 // Inline pre-captured reporter samples and pure inputs, with a fake clock where time is read; no real long test.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync, statSync, readFileSync} from 'node:fs';
+import {writeFileSync, existsSync, statSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
@@ -289,6 +289,47 @@ test('result: a capped display does not lose early failures from private, retrie
   assert.match(saved, /EARLIEST/);
   for (let i = 1; i <= 10; i++) assert.match(saved, new RegExp(`case ${i}\\b`));
   assert.equal(dc.diagnostics.items.length, 10);
+}));
+
+test('result: an explicit nonzero expected exit is verified only when the observed exit matches', () => {
+  const same = inRepo(repo => check(delivered(repo, {proof: "`sh -c 'printf ok; exit 3'` exits 3 and prints `ok`"}), {project: false}));
+  const r = same.proofResults[0];
+  assert.deepEqual([r.exit, r.expectedExit, r.verdict], [3, 3, 'passed']);
+  assert.ok(!same.flags.includes('proof failed, task 1'));
+  const other = inRepo(repo => check(delivered(repo, {proof: "`sh -c 'printf ok; exit 4'` exits 3 and prints `ok`"}), {project: false}));
+  const o = other.proofResults[0];
+  assert.deepEqual([o.exit, o.expectedExit, o.verdict], [4, 3, 'failed']);
+  assert.ok(other.flags.includes('proof failed, task 1'), 'a differing actual exit cannot pass');
+});
+
+test('result: slow wrong output stays failed in the display and on reuse', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: "`sh -c 'sleep 0.3; printf wrong'` exits 0 and prints `right`"});
+  const first = check(wt, {project: false, limit: 0.1});
+  assert.equal(first.proofResults[0].verdict, 'failed');
+  assert.doesNotMatch(first.proofs, /passed · \d/);
+  assert.deepEqual(first.ran, [], 'a wrong result is never a passing-time warning');
+  assert.ok(first.flags.includes('proof failed, task 1'));
+  const again = check(wt, {project: false, limit: 0.1, prior: [first]});
+  assert.equal(again.proofResults[0].verdict, 'failed');
+  assert.deepEqual(again.ran, []);
+  assert.ok(again.flags.includes('proof failed, task 1'));
+}));
+
+test('result: diagnostics belong to the project\'s own private storage, and say when they cannot be kept', () => inRepo(repo => {
+  const wt = delivered(repo), common = git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim();
+  declareOutput(wt, TAP10);
+  const dc = check(wt);
+  assert.equal(dc.diagnostics.available, true);
+  assert.ok(dc.diagnostics.path.startsWith(common), dc.diagnostics.path);
+  assert.equal(dc.diagnostics.path.includes(`${join('', '.cache', 'govkit', 'diagnostics')}`), false);
+  const blocked = join(common, 'govkit', 'runs');
+  rmSync(blocked, {recursive: true, force: true});
+  writeFileSync(blocked, 'not a folder\n');
+  const unavailable = check(wt, {fresh: true});
+  assert.equal(unavailable.state, 'failed');
+  assert.equal(unavailable.diagnostics.path, null);
+  assert.equal(unavailable.diagnostics.available, false);
+  assert.match(unavailable.diagnostics.why, /could not be kept/);
 }));
 
 for (const [label, output, exit] of [

@@ -661,3 +661,118 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: dd8e4bdac
+summary: Typed proof verdicts with a project-owned, retrievable failure inventory and no home-cache write or shared pruning.
+task: 4
+outcome: done
+worker: tasks-20261212233916 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`. A run now records `expectedExit` beside the observed `exit`, and a proof passes only when the stated exit (default 0) and, when stated, the expected output both match. A passed verdict past the expected time is the only thing that can produce a `- Ran long:` warning; a slow wrong exit or output stays `failed` in the display and on reuse. Reuse and the project check read the typed `- Verdicts:` line and the `- Inputs:` identity, never the `Proofs run` prose, and every returned check carries `inputs` ({version, project, proofs}), `verdicts` and `proofResults`. The display keeps the existing review sections, `- Checked on:` line, attribution and flags.
+- Diagnostics: `saveDiagnostics` keeps a run's full output under the project's own git common dir (`<common>/govkit/runs/<run id>/output.log`, owner-only), computes the TAP/spec inventory as before, and marks `available: false` with `why` when the output cannot be kept. The home-cache store (`.cache/govkit/diagnostics`) and its recursive, ownership-unchecked prune are gone; no shared folder is read or removed.
+- `tests/govkit/delivery-results.test.mjs` keeps every existing assertion and the printed-zero fixture isolation, and gains the controls task 4.4 names: a matching and a differing actual exit for an explicit nonzero expected exit; a slow wrong output that stays failed in the display and on reuse with no passing-time warning; diagnostics under the project's own storage and an unavailable-state case (the `runs` path made unopenable) without touching the real home cache.
+- `tests/govkit/deliver.test.mjs` keeps its parsing expectations: a clause-led backticked command still runs and a quoted path still does not, so the exit, hang, ordering and per-task coverage tests are unchanged.
+
+## Proof observed
+`node --test --test-name-pattern=result tests/govkit/delivery-results.test.mjs`: exit 0, 15 tests, 15 passed, 0 failed (23.6 s). The named assertions pass: ten TAP and ten spec failures with names, files and diagnostics; the earliest failure retrievable while the display stays bounded; cut and pass-shaped truncated output explicitly incomplete; a command's stated exit and output verified while worker prose and a printed zero are observations; exit zero with the wrong output failed; an explicit nonzero expected exit passing on 3 and failing on 4; slow wrong output failed in the display and on reuse; diagnostics project-owned and unavailable-labelled; quoted non-command text never executed; only task 2's failure attributed. Also ran, as the affected existing file task 4.3 names: `node --test tests/govkit/deliver.test.mjs`, exit 0, 31 passed, 0 failed. `passed`.
+
+## Differs from the task
+- The staged checkpoint did not carry the three focused controls task 4.4 lists (explicit nonzero expected exit with both exits, slow wrong output on display and reuse, project-owned artifact ownership and unavailable state); they are added here without changing any existing assertion, name or fixture baseline.
+- The unavailable-state case makes `<common>/govkit/runs` a file after the first check, so the project-owned artifact store cannot be created while git and the run record stay usable; the check still fails truthfully and only retrieval is labelled missing.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] A prior `delivery-check` result is reused only when its structured inputs match, so evidence recorded before this change is history only · evidence: govkit/bin/lib/deliver.mjs `deliverCheck` (`structured` filter) and `passOfEntries` · touches: delivery
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: dd8e4bdac
+summary: One canonical, versioned input identity for a pinned candidate, recomputed before any reuse from any store.
+task: 5
+outcome: done
+worker: tasks-20261212233916 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/verification-inputs.mjs` (new). Versioned canonical records: `projectInputs` holds the checked snapshot's code id (the plan's own folder left out), the plan review base, the default branch's tip, the trusted settings' fingerprint, the checker's identity and the relevant environment; `proofInputs` adds only that Proof line's own text. `sameInputs`/`fingerprint` are the one comparison every consumer shares; an unreadable record is not an input.
+- `govkit/bin/lib/deliver.mjs`. The effective check definition and settings are read from the trusted default branch (`trustRef` + `readConfig`), never the candidate, so a change cannot widen or weaken what it is checked against. `deliverCheck` recomputes the current project and per-proof identities and reuses a recorded result only when its own structured `- Inputs:` record matches and its typed `- Verdicts:` line names the verdict; a legacy or forged entry, a mutated pass field, a warm start record or a matching commit label reuses nothing. Proof-only changes (a Proof line edit) rerun that proof alone; base, trusted settings or default-tip changes rerun only the project check; a changed checker, environment or snapshot reruns both. `checkFor` no longer returns a stored check for the same commit without recomputing the identity.
+- `passOfEntries` returns a pass only with a complete versioned input record and typed passed verdicts; `recordedCheck` reads the new `- Inputs:` and `- Verdicts:` lines while keeping the readable `- Checked on:`/`- Project check:` text for history.
+- No second evidence format: the typed verdicts are the same `proofResults`/`verdicts` task 4 records.
+
+## Proof observed
+`node --test --test-name-pattern=identity tests/govkit/delivery-run.test.mjs`: exit 0, 10 tests, 10 passed, 0 failed (8.2 s). The named assertions pass: exact reuse of both proofs and the project, with a proof edit rerunning only its task; a moved base and changed trusted settings rerunning only the project check; changed checker, environment or pinned snapshot rerunning all evidence; weaker candidate settings unable to mask a failing trusted check; a legacy or forged pass, and a failed result mutated into a same-code pass, being history only. `passed`.
+
+## Differs from the task
+- `tests/govkit/deliver.test.mjs` is not named by task 5, but four of its fixtures declared the check only on the candidate branch. With settings read from the trusted default they no longer declared the check under test, so those fixtures now commit the same bytes on the default branch as well (the reused-check fixture writes `ran-count` inside the pinned snapshot instead of two folders above it). No assertion or expectation changed; the file passes 31/31.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The plan's Tests bullet assigns `tests/govkit/deliver.test.mjs` updates to tasks 4, 7, 8, 9, 10 and 11, but task 5's trusted-default settings contract also made four of its fixtures wrong · evidence: those fixtures committed `govkit.yaml` on the change worktree only; the update is recorded above and changes no assertion · touches: tasks
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: dd8e4bdac
+summary: One claimed, recoverable verification generation on a pinned committed snapshot, with a fenced terminal result.
+task: 6
+outcome: partly done
+worker: tasks-20261212233916 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/verification-run.mjs` (new). `begin` atomically claims a generation in the project's ignored git-common storage before anything starts, pinning the input identity and the ceiling; a live or unresolved generation is reattached and never replaced, a lost launch acknowledgement is recorded `uncertain`, and a terminal or confirmed-stopped generation is the only state from which a retry starts a new generation. `recover` reattaches a live run, recovers a durable terminal result after a restart, stops a run that passed its ceiling and records `timed out`, and labels uncertain, lost or stale input sets as such — never as a pass. `finish` publishes a terminal result atomically only for the generation that claimed it (a later generation's id is refused `stale`) and keeps the run's output in the same project-owned folder; `discard` removes only one generation's own artifact.
+- `govkit/bin/lib/deliver.mjs` runs proofs and the project's check against a private snapshot of the committed candidate (`snapshotOf`: a separate temporary index and `checkout-index` into a temp folder), so staged, dirty or untracked worktree bytes are never read and the worktree and its index are untouched. The check claims one generation through `begin`, publishes its typed terminal state through `finish` in a `finally`, and passes the same validated result contract it uses elsewhere; the snapshot is removed afterwards.
+- `govkit/bin/lib/check-lock.mjs` is unchanged: host/project exclusivity, a visible wait with its own state and time separate from the run, the child's ceiling, release in `finally`, and recovery only after verifying the holder is gone.
+
+## Proof observed
+`node --test --test-name-pattern=lifecycle tests/govkit/delivery-run.test.mjs`: exit 0, 7 tests, 7 passed, 0 failed (5.5 s). The named assertions pass: both processes read committed bytes while staged and dirty bytes stay untouched; waiting is visible and outside the run clock and contention is not billed; reattach returns the same live generation; an interrupted launch acknowledgement leaves one generation and never a pass; a timeout stops the child, lets a new generation start and refuses the old one's late finish as stale; a terminal result is recovered from disk after a restart. `passed`.
+
+## Differs from the task
+- `deliver-check` runs its one claimed generation in the foreground and validates and publishes its terminal result; the background launch, notification and lost-notice hand-off are task 7's, which consumes this same durable record and result validation.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] A run whose owning process dies is recorded `lost` on the next read, and a retry then starts a new generation; a claimed run whose launch acknowledgement is missing stays `uncertain` and blocks a retry rather than guessing · evidence: govkit/bin/lib/verification-run.mjs `begin`/`recover` · touches: delivery
+- [open] Serialize generation claim, recovery and terminal publication across actual processes; prove two start attempts launch only once and a stale finisher cannot overwrite the current winner. Confirm ownership and stopped work before retrying, and refuse a terminal result when its input identity differs. · evidence: verification-run.mjs reads run.json and later replaces it by rename without an exclusive claim or fenced mutation, terminal recover skips the input match, and the real foreground host's stopTree is a no-op with only its own PID recorded. The lifecycle tests cover sequential calls and fake child stops, not simultaneous claim or real orphan recovery. · touches: tasks
