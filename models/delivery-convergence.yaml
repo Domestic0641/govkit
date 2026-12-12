@@ -1,0 +1,6 @@
+# The owner's model choices for the change delivery-convergence (govkit models set). Each role's entry is replaced whole.
+worker:
+  provider: "pi"
+  model: "deepseek/deepseek-flash"
+  thinking: "low"
+  owner: "And please delegate the remaining work to deepseek. Make sure that it starts off here Astra left"
