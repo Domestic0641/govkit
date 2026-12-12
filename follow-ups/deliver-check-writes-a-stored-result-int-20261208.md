@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: one-place-and-owner
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
