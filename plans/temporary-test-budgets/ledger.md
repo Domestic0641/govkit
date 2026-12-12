@@ -155,3 +155,60 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: temporary-test-budgets
+action: delivery-review
+route: passed
+date: 2026-12-12
+session: 01a26826-82b7-768a-808b-ae57e8dae29c
+authority: none needed
+base: 37622696b
+summary: Only the two approved limits changed; proof and suite passed.
+reviewer: same context · gpt-6.3-astra
+
+## Proofs run
+- task 1 · `git show HEAD:govkit.yaml | perl -pe 's/^  timeout: 180$/  timeout: 360/;s/^  file_limit: 60$/  file_limit: 150/' | cmp - govkit.yaml` · exit 0 · 0 s
+    (no output)
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 37622696b; not run again: the proofs of task 1 and the project's check (--fresh runs everything again).
+- Size: 1 file changed, +2 -2 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 269.1 s
+    Time: 269.1 s in the run, against 360 s at growing; 891 tests
+    Test files over 150 s: none
+- Proof lines: task 1 ee95e98836cd
+- Checked on: code 00eb9fb839e223cb08b123b3d82229b128b16e5f · default branch 10aa4c2fa979ee48ba84ea74580d6d3fa6fbf5a3 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the item, plan, task 1 evidence, changed file list, diff and mechanical check; no flags.
+
+## Is each task delivered as planned?
+Yes. Task 1 diff shows timeout 180 to 360 and file_limit 60 to 150; byte comparison exited zero.
+
+## Did anything unplanned change?
+No, only those two lines in govkit.yaml.
+
+## Was every action taken covered by an approval?
+none taken
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes. Both limits match the item without changes to tests, reporting, other projects or automatic reset. Task and parts cover only govkit.yaml. These reversible fixed settings remain low on all ratings and preserve review requirements.
+
+## Were the planned tests and documents made?
+None planned. Existing 891 tests passed in 269.1 s; no file over 150 s.
+
+## What could be improved
+none
+
+## Findings
+none
