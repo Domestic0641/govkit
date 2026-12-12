@@ -15272,3 +15272,134 @@ No tests, live workers, external sources, other worktrees, commits or implementa
 
 ## Supersedes
 None. The approved mechanical item differs from report 131's proposed no-promotion policy; this report identifies that difference rather than overturning its observations.
+
+---
+
+entry: 200
+kind: question
+record: research
+action: planning
+route: blocked
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 47cfcb765
+summary: Locate the smallest enforceable committed task contract on every approval path
+concerns: atomic-task-slicing
+status: open
+
+## Question
+What current repository surfaces and guard gaps determine the smallest enforceable committed assignment contract for atomic task slicing? Compare validating a packet against the committed task at dispatch and return with storing a pinned assignment plus baseline, and say what each can and cannot prove. Decide where to enforce the checks without building the dependent loop or changing delivery review and acceptance.
+
+## Where to look
+Use research 131 and 198 for evidence and established practice already covered; verify the delta against current main, including planning templates, path-specific action/approval/correction guards, task parser, hand packets/result/retry/snapshot mechanics, scope checks, test-first and typed proof behavior, model selection, legacy/in-flight plan compatibility, focused test seams, kit-text proof and overlap with rules-trimmed. Check real gotchas including staged/untracked paths, deletions/renames, retained retry edits, mutable test evidence and returning changed criteria. Cover existing records or tests for any assertion that changes the recommended meaning. No repeated outside search unless a real unresolved design choice depends on it. Stay in this change folder; inspect other plans through git refs only.
+
+## Budget and stop
+Up to eight minutes. Stop when the full contract from authoring through dispatch and return is mapped to existing guards, an enforceable minimal design and compatibility options are distinguished, and any unresolved gap is explicit. No tests or implementation; report any coverage not completed.
+
+## Handed to
+Handed to a research worker: the current code and tests exceed the planner read limit and require a source trace.
+
+---
+
+entry: 201
+kind: report
+record: research
+action: planning
+route: blocked
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 47cfcb765
+summary: The committed task text is the only fixed artifact today; a packet check proves what was handed, while a pinned task digest plus worktree baseline is the smallest thing that can also prove the edit stayed inside the task.
+concerns: atomic-task-slicing
+answers: 1
+outcome: answered
+
+## Answer
+**Observed at main `47cfcb765` and records `f98b1b677`, 2026-12-12.**
+
+**1. The committed task is the only contract, and only part of it is checkable.** A task is the block `### <n>. <title>` in `plans/<name>/plan.md` with `Realizes:`, `Read:`, `Actions:`, numbered steps (`<n>.<m> <file>: …`), `Proof:`, `Where:` and optional `Profile:` (`govkit/records/plan.md` 165-212). There is no Write/allow-edit label, no eligibility field, and no expected-result field separate from the free-text Proof line. `parseTask`/`parseStep` read exactly those labels (`govkit/bin/lib/plan.mjs` 526-553). At `plan written --check`, `checkPlan` and `checkPlanRefs` require: Realizes names an item requirement exactly; Read is non-empty and names at least one existing path; every step names a file inside a path listed in Parts affected; every named path exists at HEAD unless marked `new:`; Proof and Where are non-empty; Profile, if present, is a known profile with a reason; steps are numbered and say what becomes true; a task over eight steps only gets a note (`govkit/bin/lib/plan.mjs` 723-840, 1034-1090; `planNotes` around 993-997). So the committed task today proves *intent and traceability*, not a write boundary and not that the proof ran. `Proof` is either a backticked command (anything with a space that is not only file names) or an observation that the delivery check flags but accepts (`govkit/bin/lib/deliver.mjs` 74-76, 191-194). There is no test-first rule; `govkit/standards/testing.md` says test-first is left out.
+
+**2. Dispatch: the packet is the only carrier, and it is read from HEAD.** `tasksInputs` reads `plans/<name>/plan.md` at HEAD, takes the task block verbatim into a fenced `### Task <n>` section, adds the Executive summary, the scenario rows for the requirements it realizes, the Tests and Documentation blocks, plan-review notes and delivery-review fix lines, and sets the profile from the Profile line (`govkit/bin/lib/hand.mjs` 177-215). `handRun` refuses tasks from different profiles in one call, refuses to hand while a plan review is missing or the owner has not approved the plan (`checkReviewedPlan`, `govkit/bin/lib/action.mjs` 207-236), writes the packet and records `head` (short commit) in both the packet header and `hand.json` (`hand.mjs` 423-433, 449-460). Nothing records the task block's hash, the write allowlist, or the worktree state. The execute card groups contiguous same-profile tasks into one hand (`govkit/cards/execute.md` 1-25; `leadingWorkerTasks`, `action.mjs` 499-503); so "one hand" may still be several tasks, and any contract must be per task, not per hand.
+
+**3. Return: nothing checks the workspace or the criteria against the committed task.** `resultProblem` only checks that the result parses as ledger entries, has the expected number of entries, has the right kind/record/plan/action headers, a non-empty summary, and the exact task numbers asked for (`hand.mjs` 559-575). `takeIn` then appends the entries to the plan-ledger drafts with `worker: <hand> · <model>`, records time and cost, and files follow-ups; it never looks at `git status`, the diff, the plan file, or whether the proof line changed (`hand.mjs` 663-720). The review units get one head guard — a review is refused if the branch moved since the hand (`hand.mjs` 680-687) — but tasks have no equivalent. A worker can leave the plan file or any file edited, and the result is still taken. Later guards catch some of it: `checkReviewedPlan` refuses a hand or a delivery route if the plan's text in HEAD or in the worktree differs from the reviewed plan (`action.mjs` 207-236), and the delivery check's aggregate comparison flags changed files that no step, Read line or `new:` proof path names (`deliver.mjs` 204-206). That comparison deliberately accepts Read paths and bare basenames, compares committed trees (`codeTree`) rather than the worktree, includes the plan's own folder exclusion, and reports one flag per change rather than per task. It runs at delivery review, not at dispatch or return, and the item excludes changing it.
+
+**4. What each candidate can prove.**
+- *Validating the packet against the committed task at dispatch and return*: at dispatch, that the worker was handed the task block as committed at a stated commit (a digest of the block compared with HEAD); at return, that the block it was handed is still the block at HEAD (if the packet or its digest is kept). Cheap: one hash per task in `hand.json`, no diff, no new state, no lifecycle. It cannot prove the worktree changed only in the allowed files, cannot prove the returned entry came from that assignment (a worker could write any entry), cannot distinguish a retry's inherited edits, and cannot prove the proof ran. It catches exactly one failure: a planner or worker silently changing the task text between hand and return, and even then the existing plan-text guard already refuses such a change at the next route or hand.
+- *A pinned assignment plus baseline*: store, per hand and per task, the commit handed, a hash of the task block, the resolved write allowlist, the proof line and expected result, and the worktree tree at dispatch (`worktreeTree`, `deliver.mjs` 124-130, which is `git add -A` into a throwaway index and therefore includes staged, unstaged and untracked files). At return, compare: the block at HEAD still hashes the same; the diff from baseline to the current worktree tree is inside the allowlist (`--no-renames` so a rename shows as a delete and an add, both needing to be allowed); the Proof line is unchanged. This proves the assignment did not move, the attempt's edits stayed inside the named files, and the criteria were not swapped. It still cannot prove the edit realizes the behavior, that the command was actually run, that the expected result was met, that a read-only file was not edited and reverted between the two snapshots, or that the code is correct. It also does not by itself authorize anything: it can only produce a finding or evidence for the planner, as `findings` requires.
+
+**5. Smallest enforceable contract.** (a) One new task label, `Write:`, listing the exact files the task may edit (the same backticked path form as Read, with `new:`), required for new plans; `checkPlanRefs` requires every step file to be in Write and every Write path to exist or be marked new. (b) Eligibility is not a new field: a task on `Profile: cheap-executor` with at least one backticked command on its Proof line is mechanically eligible, and a task that needs judgment, wider scope or a manual look says so in the Profile reason or the Proof text. This reuses the existing profile vocabulary and its plan check. (c) At dispatch, `tasksInputs` computes the block hash and write list and `handRun` stores them with the tree baseline in `hand.json`. (d) At return, `resultProblem`/`takeIn` compare the hash at HEAD, the diff against the baseline and the Proof line, and on any difference refuse to file it as a pass: it becomes an open finding for the planner, who settles it under the existing findings rule. (e) Nothing else moves: no automatic loop, no retry policy, no new route, no change to delivery review, acceptance, or the correction counter, and the planner still judges the returned entry.
+
+**6. Where to enforce, and the gotchas.**
+- Parser and plan check (`plan.mjs` `TASK_LABEL`, `parseTask`, `checkPlanRefs`): the write list and its containment. This is the cheapest gate because it runs before the plan is committed and needs no lifecycle state.
+- Dispatch (`hand.mjs` `tasksInputs`/`handRun`): compute and store the digest, allowlist and baseline. Store the baseline *after* the previous attempt's failure cleanup, not at hand-time of the retry, or inherited edits count as this attempt's; or store it but record the prior attempt id so the planner can tell.
+- Return (`hand.mjs` `takeIn`): compare and convert to a finding. Do not refuse the whole hand silently, and do not auto-reset the worktree: retained retry edits are the planner's to judge.
+- Staged/untracked: `deliverCheck` sees only committed trees; `worktreeTree` is the function that also sees staged and untracked, and it is already used by `deliveredTasks` and the in-place guard, so the baseline/return comparison must use it. `inPlaceFiles` (`deliver.mjs` 382-404) is the existing model of a worktree-vs-base file check that counts additions, untracked paths and deletions.
+- Deletions and renames: use `--no-renames` for the comparison (as `ownFiles`, `changedLines` and `inPlaceFiles` do) so a rename must name both paths; a plain `git diff --name-only` without it would collapse the rename and hide one side.
+- Mutable test evidence: `deliveredTasks` already keys reuse on the task's text and `codeId` (the code tree without the plan folder) (`deliver.mjs` 105-122, `git-store.mjs` 93-98), and a changed Proof line re-runs only that task's proofs. A per-task contract should use the same key; but a proof may be an observation that never ran, so the contract can fix the criteria, not prove them. Do not treat a reused pass as proof for a changed read file.
+- Returning changed criteria: impossible to swap through the result today (only entries are filed), but possible through an edited plan or a re-handed task with rewritten Proof. The hash check covers the first; the second is legitimate planning and must go through `plan written`/`corrected`, not through a hand.
+- Test-first: no rule exists; the pair "code and its direct test in one task" is a planning convention the template must state, and it cannot be mechanically proven from a task block alone (a step naming a `tests/` file plus a code file is the closest cheap signal, and it would be a heuristic, not a check).
+
+**7. Compatibility.** Plans already in flight and plans written under the old kit have no `Write:` line. Refusing them at hand would stall `rules-trimmed` and every open change. The smallest compatible rule: a missing `Write:` is read as the files its steps name (the current effective boundary), so old plans are handed and checked as today, with no scope refusal; `Write:` is required only for plans written after the change. `ratings` presence is not a usable discriminator here because both old and new plans may have ratings, so key the requirement on the plan's own first-write commit or on the absence of the label. Keep `Read:` semantics unchanged so existing packets and tests still pass.
+
+**Inferred, with confidence.** High confidence in the observed guards and gaps (they are silent omissions in code paths read in full). Moderate confidence that a `Write:` label plus a hand-time baseline is the smallest enforceable set, because a reviewer could reasonably drop the dispatch half and keep only authoring+return; that would prove less about which attempt caused an out-of-scope edit. The item's "fixed before dispatch without another approval step" is consistent with this design: no new owner stop is introduced; the fixed terms come from the committed, path-authorized task.
+
+## Repository surfaces
+- `capabilities/planning.md` — exists; R10 tasks written from code, R11 scenario/proof per task, R15 two phases. No requirement yet names a write list or eligibility; the item adds one (approved, records `items/atomic-task-slicing.md`).
+- `capabilities/execution.md` — exists; R1 fresh worker or a small `here` edit, R5 own branch and no build before the path's yes, R6 worker returns and commits nothing. R6 is the constraint that a scope check must run in the caller, not in the worker.
+- `govkit/records/plan.md` — exists; the task block at 165-212 (`Realizes`, `Read`, `Actions`, steps, `Proof`, `Where`, `Profile`), no `Write` or eligibility line; this is the file the change edits, and the planning card says "as the template asks" so no card sentence is needed for the new label.
+- `govkit/bin/lib/plan.mjs` — exists; `TASK_LABEL`/`parseTask`/`parseStep` 523-553, `checkPlan` tasks block 800-840, `checkPlanRefs` 1047-1092, `pathsIn` 1034, `parseParts`/`inParts` 562-574, `planNotes` 993-997. The parser and checks are the authoring gate.
+- `govkit/bin/lib/hand.mjs` — exists; `tasksInputs` 177-215, profile grouping refusal, packet and `head` recording 423-433, prompt 457, `resultProblem` 559-575, `takeIn` 663-720, review head guard 680-687. No baseline, digest or scope check anywhere in this path.
+- `govkit/bin/lib/deliver.mjs` — exists; `commandsOf` 74-76, proof reuse keys around 80-90, `deliveredTasks` 105-122, `worktreeTree` 124-130, `ownFiles` 134-141, `deliverCheck` 175-260 (`named` and `unplanned` at 204-206, aggregate and Read-inclusive), `correctedTasks` 314, `inPlaceFiles` 382-404. The aggregate scope report exists but is not per task and is not at return.
+- `govkit/bin/lib/action.mjs` — exists; `checkReviewedPlan` 207-236 (plan text and head guard on hand and delivery), `checkRatingsHeld` 849-870, `checkIndependent` 888-918, `correctedAt` 121, `leadingWorkerTasks`/`handedWork` 499-523. These are the approval and correction guards the new check must not duplicate or weaken.
+- `govkit/bin/lib/git-store.mjs` — exists; `codeTree` 69, `codeId` 93-98. The code identity already used for delivered evidence.
+- `govkit/cards/execute.md` — exists; hands contiguous same-profile tasks, assesses returns, and states the failed-proof rule (Notes). The place a hand-time check would be named if it is card text.
+- `govkit/cards/planning.md` — exists; steps 16, 19 and 20 write tasks "as the template asks"; no change needed for a template-only label.
+- `govkit/standards/testing.md` — exists; test-first explicitly left out, tests committed before their code, workers run only their own proof. Limits what the contract may claim.
+- `tests/govkit/plan.test.mjs` — exists; checkPlan/checkPlanRefs cases at 737-762. Cheap seam for `Write` parsing and containment.
+- `tests/govkit/hand-packets.test.mjs` — exists; packet content and the task block text; seam for the digest and write list in the packet.
+- `tests/govkit/hand-return.test.mjs` — exists; result filing and the task-number checks; seam for refusing an out-of-scope return as a finding.
+- `tests/govkit/deliver.test.mjs` — exists; `unplanned file`, `Named by a step, and not changed`, proof observations (62-69, 59). Shows the aggregate behavior that must not be changed here.
+- `tests/govkit/complete-clones-and-checks.test.mjs` — exists but not read in full; the in-place guard's tests live with completion; the worktree-baseline behaviour to imitate.
+- `govkit/text-limits.txt` — exists; `records/plan.md` line 29 with its byte limit; a new label raises its size and must stay under the limit or be lowered with `--lower`.
+- `change/rules-trimmed` — exists but not used directly; `git diff --stat main...change/rules-trimmed` touches `AGENTS.md`, `govkit/rules/*`, `govkit/preamble/*`, `govkit/standards/*`, `govkit/text-limits.txt` and tests, and does not touch `govkit/records/plan.md`, `govkit/cards/*.md`, `plan.mjs`, `hand.mjs` or `deliver.mjs`. The overlap is limited to `text-limits.txt` and any new rule sentence placed in a rule file; put the label in the template and the check in code to avoid it.
+- `govkit/audit/` and `plans/*/ledger.md` — exist; not read beyond the surfaces report 131 already inventoried; no assertion in them changes this recommendation.
+
+## External sources
+None needed: the question limits research to the repository, and report 131 already holds the outside practice; no unresolved design choice depends on a new source.
+
+## What this changes
+Rules in: a `Write:` task label with a plan-check containment rule; eligibility read from `Profile: cheap-executor` plus a command proof rather than a new field; a hand-time task digest, write list and worktree baseline; a return-time comparison that becomes a finding, not a pass. Rules out: relying on the packet check alone for scope; per-hand rather than per-task boundaries; using the Read-inclusive aggregate delivery check as a task boundary; any automatic loop, retry, reset or escalation; changing delivery review, acceptance or the correction counter. It also settles compatibility: missing `Write:` means "the files its steps name" and is not refused, and the label is required only for plans written after the change.
+
+## Not checked
+No tests, commands or hand-overs were run. `complete-clones-and-checks.test.mjs` and the in-place tests were not read in full. `git-store.mjs` was read only around `codeTree`/`codeId`; the route/commit code that writes evidence entries was traced through `takeIn` and `action.mjs` but not read line by line. No other worktree was opened; `change/rules-trimmed` was compared through git only, as the question requires. No legacy old-kit plan file was inspected, so the "old plans have no Write line" statement rests on the template in `legacy/` not being checked directly. The eight-minute budget stopped the trace at the surface map and code seams; no measurement of how often an out-of-scope edit happened historically was made.
+
+## Supersedes
+none
+
+---
+
+entry: 202
+kind: note
+record: research
+action: planning
+route: blocked
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 47cfcb765
+summary: Planned checks and live trial need two narrow workflow exceptions before tasks can be finalized
+concerns: atomic-task-slicing
+
+## Question
+Can the planned regression checks and live trial be carried out without changing the kit or violating normal commit and worker rules?
+
+## What was read
+`govkit/standards/testing.md`, `govkit/standards/live-check.md`, `govkit/rules/always.md`, `govkit/bin/lib/hand.mjs`, `tests/scratch-trial/README.md`, and the local research report 167 on the records branch and the equivalent decisions on the rules-trimmed branch.
+
+## Answer
+The testing standard requires planned checks to be committed before the code, but there is no task checkpoint. A real scratch trial needs local fixture history while handed workers are told not to commit. Approval to use a disposable project is not a waiver of either rule.
+
+- [open] No supported way to commit planned checks before implementation; ask the owner whether to waive only the earlier-commit rule for this change while keeping a test-only hand-back and old-code results before implementation · evidence: testing standard, task return and route, research 167 · touches: tasks
+- [open] No ordinary worker can set up committed fixture history for the approved live trial; ask the owner whether to let the planner alone set up and run this disposable trial using a real low-cost worker that still commits nothing · evidence: worker prompt, live-check method and research 167 · touches: tasks
