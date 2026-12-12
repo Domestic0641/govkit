@@ -1470,3 +1470,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 36
+kind: delivery-review
+record: plan-ledger
+plan: completed-session-starts-planning
+action: delivery-review
+route: passed
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 3996ced3b
+summary: Caller guard reverified on unchanged code; full check passed within the four allowances.
+reviewer: same context · gpt-6.3-astra
+
+
+## What was corrected
+The owner allowed the four measured overruns in entry 33 for this change only. No limits or code changed. Entry 35 reverified the caller guard without reimplementation; the earlier test ordering gap remains disclosed.
+
+## Checked against
+Review 33 and 3996ced3b have the same checked code f8486d94d. All prior scenario, scope, action and documentation checks stand. Both origin tests passed, including unrelated and conflicting caller rejection. All 885 tests passed in 287.1 s; all four file times were below the respective approved measurements. No new actions or deviations.
+
+## Findings
+none
