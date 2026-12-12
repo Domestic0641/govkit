@@ -146,7 +146,11 @@ test('start refuses what is not allowed, each before any write', () => inRepo(re
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'an old plan');
   refused('plan-exists', () => plan(repo), 'stop');
   git(repo, 'checkout', '-q', '-b', 'change/other');
-  assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): plan p2 has no change open, so its calls run in the primary checkout, and this checkout is on change\/other\./.test(e.message));
+  assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^active-change \(stop\): this session is in active change other and cannot take unrelated intake\./.test(e.message));
+  assert.ok(!existsSync(join(repo, '.govkit')));
+  git(repo, 'checkout', '-q', '-b', 'ordinary');
+  git(repo, 'branch', 'change/p2');
+  assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): the change change\/p2 is open, so a call for plan p2 runs in its worktree \([^\n]+\), but this checkout is on ordinary\. Nothing was written\.$/.test(e.message));
   assert.ok(!existsSync(join(repo, '.govkit')));
 }));
 

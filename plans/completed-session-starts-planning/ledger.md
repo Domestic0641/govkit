@@ -1318,3 +1318,38 @@ Task 16, entry 29 and 0855489ae: only the three planned test files changed besid
 
 ## Findings
 - [accepted] Distinguish active-change refusal on change/other from ordinary wrong-checkout refusal and preserve no-write coverage for both. · evidence: project check at 0855489ae, tests/govkit/action-intent.test.mjs:148-150 · touches: tasks · why: Pin both distinct refusal paths rather than weakening the old checkout assertion.
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: b7b72ad44
+summary: Distinguished active-change refusal from the open-change checkout guard; the requested no-open-change guard does not apply to ordinary branches.
+task: 17
+outcome: partly done
+worker: tasks-20261212013254 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated tests/govkit/action-intent.test.mjs to assert the active-change refusal naming other, and separately the wrong-checkout refusal for an open change from an ordinary branch, checking absence of .govkit after each. Earlier assertions remain.
+
+## Proof observed
+node --test --test-name-pattern="start refuses what is not allowed" tests/govkit/action-intent.test.mjs: one named case passed. An earlier run failed because the no-open-change guard did not reject an ordinary branch; the test changed before the second run. passed
+
+## Differs from the task
+The original precise wrong-checkout assertion covers a target with no open change, but checkout only rejects change/* branches for that case. The ordinary branch assertion instead covers an open target; it cannot retain the original no-open-change protection.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The requested no-open-change wrong-checkout refusal cannot be exercised from an ordinary branch: checkout permits it, so the original precise protection was not retained · evidence: govkit/bin/lib/target.mjs checkout; tests/govkit/action-intent.test.mjs named case and initial proof failure · touches: tasks
