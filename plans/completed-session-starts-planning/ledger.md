@@ -1317,4 +1317,4 @@ Finding 27.1: separated holders and second callers in five cases. The evidence f
 Task 16, entry 29 and 0855489ae: only the three planned test files changed besides the ledger, no special actions, original assertions retained and all five passed. Project check failed before the old checkout assertion, so delivery is not cleared.
 
 ## Findings
-- [open] Distinguish active-change refusal on change/other from ordinary wrong-checkout refusal and preserve no-write coverage for both. · evidence: project check at 0855489ae, tests/govkit/action-intent.test.mjs:148-150 · touches: tasks
+- [accepted] Distinguish active-change refusal on change/other from ordinary wrong-checkout refusal and preserve no-write coverage for both. · evidence: project check at 0855489ae, tests/govkit/action-intent.test.mjs:148-150 · touches: tasks · why: Pin both distinct refusal paths rather than weakening the old checkout assertion.

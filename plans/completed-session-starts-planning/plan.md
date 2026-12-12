@@ -291,3 +291,12 @@ Actions: none
 Proof: Run once after edits: `node --test --test-name-pattern="draft: a delivered, dropped or elsewhere-in-progress item|an item delivered, dropped or in progress is not drafted over|plan written with --unchanged|the planning start lists, under its own heading|an owner route records unchanged drafts" tests/govkit/{action-intent,action-corrections,check-route}.test.mjs`. Verify all five named cases ran and passed with original assertions before the governed delivery check.
 Where: a worker
 Profile: executor: distinguish ownership lifetimes and direct calls before editing fixtures.
+
+### 17. Distinguish branch refusals before intake writes
+Realizes: One session owns a piece of work at a time
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/git-store.mjs`, `tests/govkit/action-intent.test.mjs`
+Actions: none
+- 17.1 `tests/govkit/action-intent.test.mjs`: trace the two admission checks. In the existing start-refusal case assert active-change naming other on change/other and retain the precise wrong-checkout check using an ordinary non-default branch. Check no writes after each and preserve all earlier assertions. If the code does not support both intended protections report the discrepancy rather than changing production or accepting either error indiscriminately.
+Proof: `node --test --test-name-pattern="start refuses what is not allowed" tests/govkit/action-intent.test.mjs` runs and passes the named case with both refusal checks.
+Where: a worker
+Profile: executor: distinguish branch classification and checkout guards.
