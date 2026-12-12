@@ -3706,3 +3706,243 @@ No scope difference from the revised trial. The one initial failed start is reta
 
 ## Findings
 none
+
+---
+
+entry: 35
+kind: delivery-review
+record: plan-ledger
+plan: rules-trimmed
+action: delivery-review
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 995349dbb
+summary: Focused proofs passed, but the project check failed and the trim and trial evidence need correction.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · observation: not run by the command · Proof: Run the existing compact/whole standards and static-text cases once against the old sources. Return the single expected catalogue mismatch and the actual static result; the corresponding implementation task runs the unchanged assertions on the new sources. The review reads the baseline entry rather than rerunning an intentionally old-state check.
+- task 2 · observation: not run by the command · Proof: Run the one existing “rule and standard print” case on unchanged sources. Its new old-guide refusal assertion fails because the old name still works; report that exact mismatch and no setup failure. This is baseline evidence, not a delivery pass.
+- task 3 · observation: not run by the command · Proof: Run only the existing fresh-install and version/upgrade cases against the old sources. Observe the missing new-path assertion in each; set up both tags successfully and report the exact expected mismatch. Do not run another file or claim that the old archive passed the new contract.
+- task 4 · `node govkit/bin/govkit.mjs rule ratings` · exit 0 · 0.1 s
+    for a part that everything uses. Removing what nothing uses adds no reach.
+    
+    Rate what starts in Phase 1; make it firm in Phase 2 from the parts and approach. A worker or reviewer flags a rating that is too low. After approval, raise on new facts and meet the higher rating before building more; tell the owner at the next ask or report. Only the owner lowers a rating. Use `govkit level` to record ratings or path.
+    
+    A fresh reviewer receives the work and its evidence, without the author's summary. The owner can name a fresh or in-context delivery reviewer; record their words.
+    
+    An approved revision is checked against the findings that led to it, with a fresh review for a revision beyond those findings or replacement of over half the meaning; record the choice and reason at approval. The ask says which and why, and the owner may change it with a word.
+    
+    Mark in-place at Phase 1 end only with all ratings low: wording or a setting value in one or two safe-listed files, no code or requirement change, and one look or command shows it right.
+    
+    A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line.
+    
+    ## Who runs on what
+    
+    A profile is a model and an effort. See `govkit models`. Use a cheap executor only for a small mechanical task with a command-run proof. A stronger planning session offers the cheaper profile at the next owner ask; a weaker one stops for the owner's choice as the kit says.
+- task 5 · `node --test --test-name-pattern='whole: every template' tests/govkit/render.test.mjs` · exit 0 · 0.2 s
+    # Subtest: whole: every template and every rule in full, a left-out rule by its summary and its command only
+    ok 1 - whole: every template and every rule in full, a left-out rule by its summary and its command only
+      ---
+      duration_ms: 9.428053
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 157.301806
+- task 6 · `node govkit/bin/govkit.mjs rule follow-ups` · exit 0 · 0.1 s
+    ## Rule `follow-ups` · Follow-ups
+    
+    Work for another target is a follow-up; a problem with the work in hand is a finding. Use `govkit follow-up add`. A worker does not file it; return it in “What could be improved”.
+    
+    File a kit defect in the kit (`govkit follow-up add --kit` from an installed project). Do not fix it in unrelated work; record any workaround in the follow-up. If it blocks the work, take `blocked` and name the follow-up; fix and merge the kit defect in its own change before resuming.
+    
+    At the next owner stop, offer every follow-up due, with a recommendation. In simple or plan-free work, put it to the owner at the next ask about what is wanted. When the owner raised it themselves, file it open with their words and do not ask again.
+    
+    Planning reads open follow-ups as possible work, not approved scope. Record which are taken up, left or not applicable; one taken up names the item the owner approves, and one left stays open.
+- task 7 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 7 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 8 · `node govkit/bin/render.mjs --static` · exit 0 · 0.1 s
+    Lead with what changes in practice and what could go wrong. Use brief plain words; give a description before a code in brackets when a code is needed.
+    
+    Group the questions for one stop; for each give options, recommend one and end “Say yes to …”. A yes covers only that decision. At completion one yes accepts, merges and keeps all offered follow-ups.
+    
+    An unqualified choice among offered options needs no second yes. If the owner asks a question and gives a direction in the same turn, answer first and ask whether to proceed.
+    
+    ## One session owns the work
+    
+    A main session or a planner whose change was accepted owns new intake until the owner directs work on a change (`govkit name <keyword>` for a new topic).
+    
+    One planner owns the change through the end, simple work included. Intake names the planner to the owner and writes nothing more for the change. It keeps work done in place or when the host cannot start a planner. Ownership can pass to a new planner with `govkit hand <name> --unit planning`; a lost session is recovered from records and the kit's next command.
+    
+    Research, tasks and reviews may go to fresh workers. They commit nothing and return to the session that handed them the work, which directs blocked workers.
+    
+    At a finish notice or timed wake, run `govkit next <name>` before anything else, using the notice's form if given, after finishing any running turn. Judge the proof and result from the filed entry, not the notice; leave a full reread to delivery review.
+- task 9 · `node --test --test-name-pattern='the planning card holds its steps' tests/govkit/render.test.mjs` · exit 0 · 0.2 s
+    # Subtest: the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule
+    ok 1 - the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule
+      ---
+      duration_ms: 4.740347
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 157.91885
+- task 10 · `node --test --test-name-pattern='the static text holds' tests/govkit/render.test.mjs` · exit 0 · 0.2 s
+    # Subtest: the static text holds the always rule and the blocked-route topic
+    ok 1 - the static text holds the always rule and the blocked-route topic
+      ---
+      duration_ms: 2.305453
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 150.029405
+- task 11 · `node govkit/bin/govkit.mjs standard documentation` · exit 0 · 0.1 s
+    4. **For its reader and their task.** Name the reader. Plain and complete,
+       with the essentials first. No account of how the work was done in a
+       document for users.
+    5. **True.** Each factual claim is checked against its source.
+    
+    ## Who does what
+    
+    6. **Planning names each document** in the plan's Documentation section:
+       the file, the reader, which of the two kinds it is and the point to
+       make. It does not write the wording.
+    7. **The plan review checks the plan** for each document: the file, the
+       reader and the point are right.
+    8. **The task writes the wording** and checks it against what was built.
+       **The delivery review** reads it and confirms it makes the point and is
+       true.
+- task 11 · `node govkit/bin/govkit.mjs standard live-check` · exit 0 · 0.1 s
+    # Live-check standard
+    
+    1. **Start from one real case:** a failure that happened, or one behaviour
+       that is wanted. Write what would count as a pass before any run.
+    2. **One run first, read at once.** Did the run reach the moment under
+       test? If it did not, that is a setup fault, never a result.
+    3. **At most two setup fixes.** If the run still does not reach the moment,
+       stop and report.
+    4. **Then about three counted runs.** State the result as n of m.
+    5. **Judge from what the agent did** (its tool calls and the state it left),
+       never from what it said it did. Keep failed runs.
+    6. **Realistic.** The real agent, a prompt as the owner would write it, and
+       no hint that it is a test.
+    7. **A task inside the change.** The live check is one task of the plan
+       that needs it, approved once with its run count and cost cap.
+- task 12 · `TMPDIR=$PWD/.govkit node --test --test-name-pattern='standards are one line|rule and standard print|a fresh install runs|version names the release, then a kit file' tests/govkit/render.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/install.test.mjs` · exit 0 · 3.9 s
+    # Subtest: standards are one line each in the card and whole in the whole form; an unknown one throws
+    ok 4 - standards are one line each in the card and whole in the whole form; an unknown one throws
+      ---
+      duration_ms: 7.388042
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 2
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3844.943864
+- task 13 · `node --test --test-name-pattern='the kit.s text matches its list of limits|the four planning keys' tests/govkit/text-limits.test.mjs` · exit 0 · 0.2 s
+    # Subtest: limit: the four planning keys cover the projected variants
+    ok 2 - limit: the four planning keys cover the projected variants
+      ---
+      duration_ms: 30.033769
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 166.014695
+- task 14 · observation: not run by the command · Proof: The independent delivery reviewer compares the short audit log and task evidence with the observed records, including the tested commit, pass count, DeepSeek model, command count and refusals, the six-attempt and $12 limits, and verified cleanup. No rerun of the live trial for this review.
+
+## Mechanical check
+- Size: 1 file changed, +22 -0 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/render.test.mjs, tests/govkit/action-intent.test.mjs, tests/govkit/install.test.mjs, govkit/rules/ratings.md, govkit/rules/findings.md, govkit/rules/follow-ups.md, govkit/rules/research.md, govkit/rules/capabilities.md, govkit/rules/always.md, govkit/preamble/blocked-route.md, govkit/preamble/findings-route.md, AGENTS.md, govkit/standards/documentation.md, govkit/standards/live-check.md, govkit/standards/testing.md, govkit/records/testing-guide.md, govkit/text-limits.txt
+- Evidence that differs from the task: task 1 (entry 30): No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision., task 2 (entry 31): No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision., task 3 (entry 32): No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision., task 12 (entry 33): No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision., task 14 (entry 34): No scope difference from the revised trial. The one initial failed start is retained in the audit, not counted as a pass. Outer trial orchestration was the owner-approved exception to the usual fresh-worker rule (“Yes, and make sure the tasks are small enough for Terra to execute them”); all fixture reviews and workers were still handed to actual agents. Record this waiver at acceptance; no prior-commit test-order waiver is represented as a passed check either.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 268.2 s
+          at inRepo (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/rules-trimmed/tests/govkit/hand-shared.mjs:56:29)
+          at TestContext.<anonymous> (file:///home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/rules-trimmed/tests/govkit/hand-rereview.test.mjs:133:107)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+          at Test.postRun (node:internal/test_runner/test:1173:19)
+          at Test.run (node:internal/test_runner/test:1101:12)
+          at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: false,
+        expected: true,
+        operator: '==',
+        diff: 'simple'
+      }
+- Proof lines: task 1 9e2ad5b4e7c8; task 2 a5891c2f598a; task 3 a769dae80a3f; task 4 27892a18ade2; task 5 733d9d71de1d; task 6 1de05ceb64f0; task 7 84df6142fe79; task 8 128627bc7361; task 9 fd7469bce892; task 10 6426586163a7; task 11 48acdb0bd80e; task 12 0a2b92e2793d; task 13 3912fcf91f2d; task 14 68730e6737a8
+- Checked on: code 37d3882980a474a41187f10af70eaf00737f962f · default branch 47cfcb7650098f27c77d6f22efb70058689e7102 · project check failed
+flags: proof is an observation only, task 1; proof is an observation only, task 2; proof is an observation only, task 3; proof is an observation only, task 14; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 12; differs from the task, task 14; project check failed
+
+## What was read and what the check flagged?
+Read the full hand-over, approved plan, sentence proof, evidence and approvals, the changed-file list, the complete trial audit, and the changed artifacts against the default branch. The mechanical check uses the latest plan-review base (`486f7f0ab`), so its one-file diff is the late addition to the trial audit, not the whole delivery. The reported observations are the three old-state baselines and the trial; the five difference flags are the three baseline reconciliations, the unchanged guide-move proof reconciliation and the trial exception. No evidence finding remains open in the check itself. All command task proofs exited zero, but the project check failed after 268.2 s. I ran no tests.
+
+## Is each task delivered as planned?
+- Renderer, retired lookup, and install/upgrade baselines (tasks 1–3): the test changes match their recorded intended mismatches. Entries 7–9 and 30–32 record the test-only return, and the three files have no diff after `7e934a57b` (the first commit carrying them). The later proof runs the same assertions on the new sources. Test-before-code commit ordering was waived, not passed.
+- Ratings (task 4): the rule proof succeeded; the file is 2,999 bytes. The criteria and floors, tiny in-place test, both owner review choices, and bounded planner-local work survive. The always-on rule receives the cost safeguard. The new profile sentence duplicates and simplifies command guidance; see Findings.
+- Findings and follow-ups (tasks 5–6): both focused proofs passed. The patch keeps settlement and escalation, owner/worker boundaries and the written workaround duty. The retained escalation heading and rating override are explicitly directed by their tasks, notwithstanding removal rows.
+- Research and capabilities (task 7): the schema check passed. Capability tests remain ordered; the research rule retains the coverage and reading judgments, exceptions and stopped-report safeguard. Removing the obsolete research heading broke the full re-review check; see Findings.
+- Always-on rules, default routes and local rules (tasks 8–10): the rendered and focused proofs passed; the six owner-only actions and exceptions, early stops, useful blocker content and workflow ownership survive. The managed copy matches the renderer. The findings preamble restates a route operation; see Findings.
+- Documentation and live-check standards (task 11): both lookups passed, and the diff removes the inaccurate delivery claims and old history without deleting the approved methods.
+- Testing and template relocation (task 12): the four focused cases passed. The testing standard retains the substantive policy and points to the new template, whose prompts are unchanged. Fresh install and upgrade cover the new path, removal of the old path and preservation of project text. No alias or command-code patch.
+- Size ratchet (task 13): both exact-size cases passed. Five audited rules are 8,751 bytes, ratings 2,999, always-plus-default source 4,997 (rendered block 4,926) and local text 3,396 excluding markers. No raises; get separate acceptance for the old `standards/testing-guide.md` limit removal (2,919 B) and new `records/testing-guide.md` limit (2,850 B).
+- Installed-kit trial (task 14): the audit and evidence agree on the installed snapshot, role model, five starts, three counted local merges, recorded fixture checks and about $1.04 observed usage. The wrong-workspace start was stopped and not counted. The audit documents genuine correction/approval paths, not flawless runs. It does not demonstrate all the agreed evidence and cleanup criteria; see Findings.
+
+## Did anything unplanned change?
+Compared `47cfcb765..995349dbb`, including the files already present before the latest plan review. The changed product files and old/new template paths are planned; the plan and ledger are governance records. No card, requirements, profile configuration, runtime code or publishing-policy diff. Scope issues are in the delivered guidance and evidence, not an unexplained file.
+
+The simple-only judgment is not due. I nevertheless checked the item and its later approved plan: the file scope and high-risk, middle-openness, high-reach ratings fit; the guide lookup is the sole approved command behavior exception. Requirements files are unchanged. The findings below prevent affirming that all of the delivered text meets the placement requirement or that the complete trial proof has been delivered.
+
+## Was every action taken covered by an approval?
+Compared both live-trial evidence entries (27 and 34) with the trial Actions line (task 14), the plan's always-yes list and the ledger approvals. The original trial approval (entry 1) covers the disposable local installation, commits, merge and owned-resource cleanup, naming DeepSeek V4.1 Flash. The waiver approval (entry 3) covers planner-only outer orchestration and separately waives prior test commit ordering. The isolated restart approval (entry 28) covers the additional workspace-only fix and fixture registration, selection and cleanup. The first launch landed in an existing workspace, but the audit shows six read-only calls, immediate stop and no observed write or change there. No recorded protected action falls outside the approvals. Timer cleanup verification is a separate proof gap, not evidence of an unauthorized action.
+
+## Were the planned tests and documents made?
+The named baseline and post-change checks were recorded, using existing focused cases; the install fixture uses real local tags for the distribution boundary. Exact checks pin paths, catalogue/error shape and generated parity rather than incidental new wording. The project's overall check did not pass: the unchanged re-review test pins removed prose. The rule, standards, guide and local instructions are present and address the intended readers, with the placement findings below. The live audit exists but does not yet substantiate every required trial observation. Record both scoped waivers as waived at acceptance, not as passed tests or duties.
+
+## Is each scenario shown by evidence?
+No requirements are added or changed and the approved scenario table has no rows or owner confirmation checks. The size decrease and guide move are independently evidenced; the trial audit reports the three merges on the chosen beyond-simple path only. It neither proves every workflow path nor substitutes for the failed project check or missing trial particulars.
+
+## What could be improved
+none beyond the follow-ups already documented in the trial evidence.
+
+## Findings
+- [open] The project check failed: the full re-review test still requires the deleted research heading. Check rule receipt against the current source or another stable contract, then obtain a passing project check through the governed correction; the focused passes do not cover this case. · evidence: mechanical project check, `tests/govkit/hand-rereview.test.mjs:133–140`, `govkit/rules/research.md` · touches: delivery
+- [open] The added ratings sentence repeats the stronger/weaker planner instructions already emitted by the commands and omits the recorded-choice exception; remove the prose duplication so it cannot call for reopening a settled choice. · evidence: `govkit/rules/ratings.md` last paragraph, `govkit/bin/lib/models.mjs` (`standingText`, `choiceCovers`), `govkit/bin/lib/action.mjs` (`putToOwner`), Kit text proof ratings addition · touches: tasks
+- [open] The new findings-preamble sentence explaining that the route commits the entry and returns to planning restates what the built route does; remove it while keeping the pre-approval/write stop and the choice of route. · evidence: `govkit/preamble/findings-route.md:3`, `govkit/bin/lib/action.mjs` route handling, Kit text proof findings-preamble addition · touches: tasks
+- [open] The trial records three completed fixture merges but does not substantiate the full planned pass: the corrected snapshot is identified without a recorded installed-source equality check, no per-run observation shows receipt or fetch of the changed rules, cost is only aggregate, and teardown expressly does not verify timer cleanup. Supply retained observations, or mark what cannot be proved and settle it through planning; do not rerun or call the gaps passed in review. · evidence: `govkit/audit/rules-trimmed-trial.md` (isolated setup, counted runs and teardown), ledger entry 34, trial task steps 14.1–14.5 · touches: delivery
