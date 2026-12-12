@@ -23,6 +23,7 @@ import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNot
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
+import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
 import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
 import {readConfig, ConfigError} from './config.mjs';
@@ -953,6 +954,34 @@ function withdrawnEntry(ctx, t, started, owner, bare, unapproved = false) {
   return raw;
 }
 
+// The gate a passing delivery verdict passes: one active check generation, then each task's current evidence with a verified proof, a
+// base at or after the plan review, and an authority the commands write. A refusal names what is missing; it never substitutes a guess.
+function passEvidenceGate(repo, t) {
+  const run = readRun(repo, t.name);
+  if (run && ['starting', 'running', 'uncertain'].includes(run.state))
+    throw refuse('check-running', 'stop', `the delivery check of ${t.name} is ${run.state} (run ${run.id}); a passing verdict waits for its terminal result: govkit next ${t.name} --timed.`);
+  if (run && run.state !== 'passed')
+    throw refuse('check-unfinished', 'stop', `the last delivery check of ${t.name} ${run.state} (run ${run.id}); a passing verdict needs a passing check of this code: govkit deliver-check ${t.name}.`);
+  let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  const tasks = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').tasks.filter(x => x.n !== null), ev = es.filter(e => hv(e, 'kind') === 'evidence');
+  const rb = commitOf(repo, reviewBase(repo, t)) ?? reviewBase(repo, t);
+  for (const task of tasks) {
+    const e = ev.findLast(x => Number(hv(x, 'task')) === task.n);
+    if (!e) throw refuse('evidence-missing', 'stop', `task ${task.n} has no evidence entry; a passing verdict needs every task's evidence, not a promise of it: govkit next ${t.name}.`);
+    const outcome = hv(e, 'outcome');
+    if (outcome !== 'done') throw refuse('evidence-incomplete', 'stop', `task ${task.n}'s evidence outcome is "${outcome || 'blank'}", not done; a passing verdict needs complete evidence: run the task, or settle what is missing first.`);
+    const proof = /^## Proof observed\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body)?.[1]?.trim() ?? '';
+    if (!proof || /^(not verified|not run|pending|unavailable)\b/i.test(proof))
+      throw refuse('evidence-unverified', 'stop', `task ${task.n}'s proof is ${proof ? `not verified: ${collapse(proof)}` : 'missing'}; a worker's account is not a verified result: run the delivery check and record what it observed.`);
+    const base = hv(e, 'base') || '', at = base ? git(repo, ['rev-parse', '--verify', '--quiet', `${base}^{commit}`], {soft: true})?.trim() : null;
+    if (!at || git(repo, ['merge-base', '--is-ancestor', rb, at], {soft: true}) === null)
+      throw refuse('evidence-stale', 'stop', `task ${task.n}'s evidence was read against ${base || 'no base'}, which is not at or after the plan review (${String(rb).slice(0, 9)}); that evidence is stale: check the correction again.`);
+    const who = hv(e, 'authority') || '';
+    if (!/^(none needed|yes|the owner|waived)\b/i.test(who) && !/\bthe owner\b/i.test(who))
+      throw refuse('evidence-authority', 'stop', `task ${task.n}'s evidence carries the authority "${who}", which no command writes; its provenance is not established, so it cannot support a pass.`);
+  }
+}
+
 // The plan-ledger entry that records the owner's answer at the third round: the command writes all of it (the owner's words are its authority).
 // With no rounds (rs null) it records the owner's words given on a route that needed none; the count is not restarted.
 function ownerAnswerEntry(ctx, t, owner, rs, route) {
@@ -1104,6 +1133,9 @@ function routeRun(ctx, opts) {
   const planning = action === 'planning' && ((!phaseOneApproval && name === 'plan written') || (phaseOneApproval && !inPlaceOf(started) && (!canStartPlanner(ctx.launcher) || folderTaken(join(primaryTop(repo), worktreeDir(t.name))) || hasBranch(repo, t.name)))) ? plannerStanding(ctx, t) : null;
   if (planning?.st.state === 'weaker' && !planning.covered) throw weakerRefusal(planning, t, name);
   if (REVIEWED_ACTIONS.includes(action) || (action === 'planning' && name === 'delivery corrected')) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
+  // A passing verdict needs the current, complete evidence and a check that is not still running: the judgement is deferred, never weakened,
+  // and no duplicate reviewer is started to get round it.
+  if (action === 'delivery-review' && stage === 'open' && name === 'passed' && !opts.check) passEvidenceGate(repo, t);
   if (stage === 'open') checkRatingsHeld(repo, t, NOTHING_COMMITTED);
   const earlier = pendingCommit(repo, started);
   if (earlier) {

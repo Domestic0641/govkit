@@ -350,11 +350,13 @@ export const archiveNotes = (r, title) => ({removed: r.archived.map(id => `works
 
 // ---- The host's operations (hand-over.md, "The launcher"). Every adapter answers the same set; an operation a host lacks answers
 // {ok: false, cannot: true, why: 'this host cannot …'} and never throws, so the caller goes on as it did before the operation existed.
-export const OPERATIONS = ['start', 'startNotify', 'state', 'lastWords', 'usage', 'name', 'workspace', 'close', 'stop', 'wakeup', 'ownSession'];
+export const OPERATIONS = ['start', 'startNotify', 'state', 'lastWords', 'usage', 'name', 'workspace', 'close', 'stop', 'wakeup', 'notify', 'ownSession'];
 const NO_NOTICE = 'this host cannot tell a session when a worker ends';
+const NO_NOTIFY = 'this host cannot send a session a message when a job ends';
 const CANNOT = {
   startNotify: NO_NOTICE, usage: 'this host cannot read what a session used', name: 'this host cannot name a session', workspace: 'this host cannot make workspaces',
-  close: 'this host cannot close a session', stop: 'this host cannot interrupt a session', wakeup: 'this host cannot wake a session at a set time', ownSession: 'this host cannot name the session a command runs in',
+  close: 'this host cannot close a session', stop: 'this host cannot interrupt a session', wakeup: 'this host cannot wake a session at a set time', notify: NO_NOTIFY,
+  ownSession: 'this host cannot name the session a command runs in',
 };
 // {<operation>: true | {cannot: <why>}} for the adapter `l` (null: the host has no launcher).
 export function operationsOf(l) {
@@ -486,6 +488,17 @@ export function moveWakeup(l, {session, id, expires, at, every = 10, within = 60
   if (id) { const g = removeWakeup(l, [id]); if (!g.ok) return {ok: false, why: `the timer ${id} could not be moved or removed: ${g.failed[0]?.why}`, kept: true}; }
   return setWakeup(l, {session, first: at, every, within, prompt, name, timeZone, now, env});
 }
+// Sends one session a message, through the host's own message command: {ok} or {ok: false, why}, or the "cannot" answer. A notice that
+// fails is a fact the caller states; it never stands in for the result, which the run's own record keeps.
+export function notifySession(l, session, text, env = process.env) {
+  if (!has(l, 'notify')) return cannot('notify');
+  if (!session) return {ok: false, why: 'no session to tell'};
+  try { const r = run(l, ['send', String(session), String(text)], env); return r.ok ? {ok: true} : {ok: false, why: r.why}; }
+  catch (e) { return {ok: false, why: firstLine(e?.message)}; }
+}
+// Whether this host can both tell a session its check ended and wake it to collect the result: the check may then run in the background.
+export function canRecoverChecks(l) { return operationsOf(l).notify === true && operationsOf(l).wakeup === true; }
+
 // Removes wake-ups by id, from any session's command. One already gone counts as removed. {ok, removed: [id], failed: [{id, why}]}.
 export function removeWakeup(l, ids) {
   if (!has(l, 'wakeup')) return cannot('wakeup');

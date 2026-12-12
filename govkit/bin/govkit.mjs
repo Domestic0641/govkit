@@ -39,6 +39,7 @@ import {Refusal, next, start, route, open, draftPlan, nameCommand, checkIntakeCa
 import {draft, items, itemShow, itemDrop} from './lib/items.mjs';
 import {recordNew, recordShow, recordSubmit} from './lib/record-cmd.mjs';
 import {hand, handWait, handStop, handAgain, handCheck, status, refuseWhilePlanner} from './lib/hand.mjs';
+import {takeNotice} from './lib/verification-run.mjs';
 import {rule, standard} from './lib/session.mjs';
 import {launcherFor} from './lib/launch.mjs';
 import {modelsList, modelsSet, modelsUse} from './lib/models.mjs';
@@ -134,7 +135,11 @@ try {
   if (writes !== undefined) refuseWhilePlanner(ctx, writes);
   if (verb !== 'start') { const c = doCheck(); if (c) writeSync(1, c); }
   let r;
-  if (verb === 'next') r = next(ctx, {name: pos[0]});
+  if (verb === 'next') {
+    r = next(ctx, {name: pos[0]});
+    // A finished check returns here even after a lost notice or a restart: its terminal result is taken once, and never as a pass when it is not one.
+    if (ctx.repo && pos[0]) { try { const take = takeNotice(ctx.repo, {name: pos[0], session: process.env.PASEO_AGENT_ID ?? null}); if (take.output) r = {...r, output: take.output + r.output}; } catch { /* the run's own record says what happened */ } }
+  }
   else if (verb === 'install') r = install({project: pos[0], version: flags.version, cwd});
   else if (reads) r = (verb === 'rule' ? rule : standard)(ctx, {name: pos[0]});
   else if (verb === 'start') r = start(ctx, {action: pos[0], name: pos[1], request: flags.request, requestFile: flags['request-file'], fresh: flags.fresh === true, full: flags.full === true});

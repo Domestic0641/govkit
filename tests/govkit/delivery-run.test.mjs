@@ -3,8 +3,9 @@
 // Decisions on fake processes and time, with a minimum real Git snapshot and the actual start/next boundaries.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, rmSync, readFileSync, existsSync} from 'node:fs';
-import {spawnSync} from 'node:child_process';
+import {writeFileSync, rmSync, readFileSync, existsSync, appendFileSync} from 'node:fs';
+import {spawnSync, spawn} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {deliverCheck, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
@@ -212,6 +213,70 @@ for (const scenario of ['reattach', 'launch interrupted', 'timeout and late fini
     assert.deepEqual([recovered.id, recovered.state, recovered.output], [a.id, 'passed', 'verified']);
   }));
 }
+
+
+// A claim's ownership boundary across real processes: the child reads the module as it ships and answers through a file.
+const RUN_URL = pathToFileURL(join(kitRoot, 'bin', 'lib', 'verification-run.mjs')).href;
+const CLAIM_CHILD = `
+import {begin} from ${JSON.stringify(RUN_URL)};
+import {appendFileSync, existsSync} from 'node:fs';
+const [repo, out, inputs, gate] = process.argv.slice(1);
+// Both contenders start together, so that the claim, not the spawn order, decides.
+const pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+for (let end = Date.now() + 5000; !existsSync(gate) && Date.now() < end;) pause(10);
+const host = {clock: () => Date.now(), launch() { appendFileSync(out, 'L\\n'); return 'pid-child'; }, state: () => 'live', stopTree() {}};
+const r = begin(repo, {name: 'p1', inputs: JSON.parse(inputs), host, ceiling: 600});
+appendFileSync(out, JSON.stringify({started: r.started, state: r.state}) + '\\n');
+`;
+// The parent must not block its own event loop waiting for exit events: it waits on the contenders' own output, then stops any left.
+const waitLines = (file, n, kids, ms = 10000) => {
+  const pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  for (let end = Date.now() + ms; Date.now() < end;) {
+    const lines = existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
+    if (lines.filter(l => l !== 'L').length >= n) return lines;
+    pause(20);
+  }
+  const lines = existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
+  return lines;
+};
+test('lifecycle: two processes contending for one claim launch one check', () => inRepo(repo => {
+  const wt = delivered(repo), out = join(repo, 'claims.txt'), gate = join(repo, 'claims.go'), inputs = JSON.stringify({id: 'same'});
+  const kids = [1, 2].map(() => spawn(process.execPath, ['--input-type=module', '-e', CLAIM_CHILD, wt, out, inputs, gate], {stdio: 'ignore'}));
+  writeFileSync(gate, 'go');
+  const lines = waitLines(out, 2, kids), launches = lines.filter(l => l === 'L'), results = lines.filter(l => l !== 'L').map(l => JSON.parse(l));
+  for (const k of kids) try { k.kill('SIGKILL'); } catch { /* already ended */ }
+  assert.equal(launches.length, 1, `one launch across two processes: ${launches.length}`);
+  assert.equal(results.filter(r => r.started).length, 1, 'exactly one process claims the generation');
+  assert.ok(results.every(r => ['running', 'starting'].includes(r.state)), `the other reattaches or waits: ${JSON.stringify(results)}`);
+}));
+
+test('lifecycle: a newer generation fences a late old finisher and a stale terminal lookup', () => inRepo(repo => {
+  const wt = delivered(repo), m = machine(wt), a = m.begin();
+  m.advance(80001);
+  assert.equal(m.recover().state, 'timed out');
+  const b = m.begin();
+  assert.notEqual(b.id, a.id, 'a proved stop lets a newer generation start');
+  assert.equal(m.finish(a.id, 'late').refused, 'stale', 'the old finisher cannot publish');
+  assert.ok(m.finish(b.id, 'verified').ok);
+  assert.equal(m.recover().output, 'verified');
+  // A finished result is stale when the inputs asked for are not the ones it was produced from.
+  assert.equal(R.recover(wt, {name: 'p1', inputs: {id: 'different'}, host: m.host}).state, 'stale');
+  assert.equal(R.finish(wt, {name: 'p1', id: b.id, state: 'passed', inputs: {id: 'different'}}).refused, 'stale');
+}));
+
+test('lifecycle: a lost initiator whose tree is not proved stopped blocks a new generation', () => inRepo(repo => {
+  const wt = delivered(repo), out = join(repo, 'launches.txt'), inputs = JSON.stringify({id: 'same'});
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', CLAIM_CHILD, wt, out, inputs], {encoding: 'utf8', timeout: 10000});
+  assert.ifError(r.error); assert.equal(r.status, 0, r.stderr);
+  const count = () => readFileSync(out, 'utf8').split('\n').filter(l => l === 'L').length;
+  assert.equal(count(), 1, 'the initiator claimed and launched once, then died');
+  const host = {clock: () => Date.now(), launch() { appendFileSync(out, 'L\n'); return 'pid-orphan'; }, state: () => 'unknown', stopTree() { return false; }};
+  const again = R.begin(wt, {name: 'p1', inputs: {id: 'same'}, host, ceiling: 600});
+  assert.equal(again.started, false, 'nothing competes with work that may still run');
+  assert.equal(again.state, 'uncertain', 'an unproved stop is uncertain, never a lost-safe retry');
+  assert.equal(R.recover(wt, {name: 'p1', host}).state, 'uncertain');
+  assert.equal(count(), 1, 'no second launch');
+}));
 
 // Real CLI/adapter with a fake host only. Record the heartbeat's actual recipient,
 // lose the completion message, then replay its scheduled wake in a new process.

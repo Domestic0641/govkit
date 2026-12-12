@@ -12,7 +12,9 @@ import {tmpdir} from 'node:os';
 import {basename, join} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
-import {begin as beginRun, finish as finishRun, defaultHost as runHost} from './verification-run.mjs';
+import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, defaultHost as runHost} from './verification-run.mjs';
+import {treeState, stopOwnedTree} from './check-lock.mjs';
+import {spawn} from 'node:child_process';
 import {planFile, planLedger} from './paths.mjs';
 import {parsePlan, pathsIn, follows} from './plan.mjs';
 import {commandsOf, commandsFor, inventoryFailures} from './proof-results.mjs';
@@ -26,6 +28,7 @@ import {reviewedPlan, checkReviewedPlan} from './action.mjs';
 // The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
 export const reviewBase = (repo, t) => reviewedPlan(repo, t).commit;
 import {withCheckLock} from './check-lock.mjs';
+import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup} from './launch.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, unsettled, slowLine, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, oldSummary, levelOf} from './test-times.mjs';
 
@@ -277,7 +280,7 @@ function snapshotOf(repo, ref = 'HEAD') {
 // ledger's); one whose recorded inputs are exactly the current ones supplies the project's check and each task's proofs, which are then not run again.
 // `context`: {checker, env} — the checker's identity and the relevant environment, part of every input record.
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
-export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now, context = {}}) {
+export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null, clock = Date.now, context = {}, host = null, runId = null}) {
   const ran = [];
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
@@ -302,10 +305,16 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   let snap = null, runRec = null, runState = 'failed';
   if (toRun || runCheck) {
     snap = snapshotOf(repo, 'HEAD');
-    // One claimed generation on the pinned snapshot; a live or unresolved generation is never replaced.
-    const claimed = beginRun(repo, {name, inputs, ceiling: toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0), host: {...runHost(), ...(context.host ?? {}), clock}});
-    if (claimed.state !== 'running') throw new Error(`the verification generation is ${claimed.state} (${claimed.id}); it was not replaced`);
-    runRec = claimed;
+    // One claimed generation on the pinned snapshot; a live, unresolved or differently pinned generation is never replaced.
+    if (runId) {
+      const rec = readRun(repo, name);
+      if (!rec || rec.id !== runId) throw refuse('check-unknown', 'stop', `the check run ${runId} is not the current one for ${name}; nothing was run.`);
+      runRec = {id: runId};
+    } else {
+      const claimed = beginRun(repo, {name, inputs, ceiling: toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0), host: host ?? {...runHost(), ...(context.host ?? {}), clock}});
+      if (!claimed.started) throw refuse('check-running', 'stop', `the delivery check of ${name} is ${claimed.state} (run ${claimed.id}); it was not replaced. Reattach or wait for it: govkit next ${name} --timed; read a finished one: govkit deliver-check ${name}.`);
+      runRec = claimed;
+    }
   }
   try {
     // Each Proof line gives typed results: a clear command runs and passes only on its stated exit and output; anything
@@ -404,7 +413,11 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
       `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
     const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
-    runState = verdicts.project === 'passed' && Object.values(verdicts.tasks).every(v => v === 'passed' || v === 'observation') ? 'passed' : Object.values(verdicts.tasks).includes('timed out') || state === 'timed out' ? 'timed out' : 'failed';
+    // A project with no declared check, or a check not asked for, is not a failure of the run: the proofs decide, and a malformed
+    // settings file or an explicit failure still cannot pass.
+    const projectOk = ['passed', 'none declared'].includes(state) || (state === 'not run' && (!project || bad === null) && !project);
+    const tasksOk = Object.values(verdicts.tasks).every(v => v === 'passed' || v === 'observation');
+    runState = projectOk && tasksOk ? 'passed' : Object.values(verdicts.tasks).includes('timed out') || state === 'timed out' ? 'timed out' : 'failed';
     return {head, base, tasks, code, onto, state, ran, times, over, openLines, fileLimit, level, figure, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, proofResults, inputs, verdicts, diagnostics, project: `- Project check: ${proj}`, mech, text};
   } finally {
     if (snap) { try { rmSync(snap, {recursive: true, force: true}); } catch { /* a leftover snapshot is outside the project */ } }
@@ -521,18 +534,85 @@ export function whoReviews(repo, name, need) {
     : 'Who reviews: you, the planning session, in your own context: no task of yours was done here, no flag, and the change is not large.';
 }
 
+// ---- The check of the pinned candidate, as one claimed run. A detached child (its own process group) carries the check; the
+// session is told when it ends and woken to collect the result, so no agent supervises it. A host that cannot both notify and
+// wake a session runs the check in the foreground.
+function checkInputs(repo, {name, base, tasks = null, context = {}}) {
+  const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
+  const code = codeId(repo, name, 'HEAD'), checker = context.checker ?? CHECKER, env = context.env ?? {};
+  const proj = projectInputs(repo, {name, base, checker, env, snapshot: code});
+  const proofs = Object.fromEntries(chosen.map(t => [t.n, proofInputs(repo, {name, proof: t.proof, checker, env, snapshot: code}).id]));
+  return {version: INPUT_VERSION, project: proj.id, proofs};
+}
+function backgroundHost(request) {
+  return {
+    clock: () => Date.now(),
+    launch(claim) {
+      const url = new URL('./deliver.mjs', import.meta.url).href;
+      const script = 'import(process.argv[1]).then(m => m.backgroundCheck(JSON.parse(process.argv[2]))).catch(e => { console.error(String(e && e.stack || e)); process.exit(1); })';
+      const child = spawn(process.execPath, ['--input-type=module', '-e', script, url, JSON.stringify({...request, runId: claim.id})], {cwd: request.repo, detached: true, stdio: 'ignore', env: process.env});
+      child.on('error', () => {}); child.unref();
+      if (!child.pid) throw new Error('could not start the background check');
+      return `pid:${child.pid}`;
+    },
+    state(id) { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m ? treeState(Number(m[1])) : 'unknown'; },
+    stopTree(id) { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m ? stopOwnedTree(Number(m[1])) : 'unknown'; }
+  };
+}
+// The detached child: run the claimed generation, publish its terminal result once, then tell the session. Its own result record
+// is what `govkit next <plan> --timed` recovers, so a lost notice costs nothing.
+export function backgroundCheck(request) {
+  const {repo, name, base, limit = 120, project = true, runId, session = null, stored = false} = request;
+  let dc = null, why = null;
+  try { dc = deliverCheck(repo, {name, base, limit, project, runId, say: () => {}}); }
+  catch (e) { why = firstLine(e?.message ?? e); }
+  if (dc && stored) { try { updateStart(draftDir(repo, targetOf(name, NOTHING_WRITTEN), 'open'), cur => ({...cur, deliverCheck: dc})); } catch { /* the result is still in its own record */ } }
+  if (!dc) {
+    const rec = readRun(repo, name);
+    if (rec && rec.id === runId && rec.state === 'running') { try { finishRun(repo, {name, id: runId, state: 'failed', output: `failed: the check could not be completed: ${why}`}); } catch { /* reported below */ } }
+  }
+  if (session) {
+    const l = paseoFor(process.env);
+    if (l && l.kind === 'paseo') {
+      const state = dc ? dc.state : 'failed';
+      try { notifySession(l, session, `The delivery check of ${name} ${state}. Run govkit next ${name} --timed to take the result.`); } catch { /* a lost notice: the timed check recovers the same result */ }
+    }
+  }
+  return dc;
+}
+
 // `govkit deliver-check <plan> [--tasks n,…] [--timeout <s>] [--no-project-check] [--fresh]`. Prints the check; when this plan's delivery review is started, stores it with the start.
-// A check on code that an earlier check covered reuses its proofs and project check and says so; `fresh` runs them again.
+// A check on code that an earlier check covered reuses its proofs and project check and says so; `fresh` runs them again. A live,
+// starting or uncertain run is reattached or reported, never bypassed by a partial or fresh request.
 export const deliverCheckCommand = (...a) => inCommand(() => deliverCheckCommandRun(...a));
 function deliverCheckCommandRun(ctx, {name, tasks, limit, project = true, fresh = false}) {
-  const {repo} = ctx, t = targetOf(name, NOTHING_WRITTEN);
+  const {repo, env} = ctx, t = targetOf(name, NOTHING_WRITTEN);
   { const stage = stageOf(repo, t); if (stage !== 'open') throw refuse('not-open', 'stop', `the check is of an open change's delivery, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet` : `there is no branch for ${t.label}`}.`, NOTHING_WRITTEN); }
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const dir = draftDir(repo, t, 'open'), st = readStart(dir), stored = st?.action === 'delivery-review' && st.target === t.label;
-  const dc = checkFor(repo, t, {held: stored ? st.deliverCheck : null, fresh, tasks, limit, project, again: true, ctx});
-  if (stored) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
-  return {output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n'), dc};
+  // One active generation: nothing starts while one may be running or its stop is unproved, whatever flag was given.
+  const cur = recoverRun(repo, {name: t.name});
+  if (['starting', 'running', 'uncertain'].includes(cur.state))
+    return {output: `the delivery check of ${t.name} is ${cur.state} (run ${cur.id}); nothing was started or replaced. ${cur.state === 'running' ? `Read it again when it ends: govkit next ${t.name} --timed.` : `Its stop is not proved, so a retry waits: govkit next ${t.name} --timed.`}\n`, running: true, state: cur.state};
+  const l = paseoFor(env ?? process.env), session = l && l.kind === 'paseo' ? ownSession(l, env ?? process.env)?.id ?? null : null;
+  const capable = !!session && canRecoverChecks(l);
+  if (!capable) {
+    ctx.say?.(`checking in the foreground: ${!l ? 'this host has no launcher to notify or wake a session' : !session ? 'this command is not run inside a session' : 'this host cannot both tell a session a check ended and wake it to collect the result'}`);
+    const dc = checkFor(repo, t, {held: stored ? st.deliverCheck : null, fresh, tasks, limit, project, again: true, ctx});
+    if (stored) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
+    return {output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n'), dc};
+  }
+  const base = reviewBase(repo, t), planNow = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null && (!tasks || tasks.includes(x.n)));
+  let expected = 60; try { const c = readConfig(repo, trustRef(repo)).check; expected = chosen.length * limit + (project && c ? c.timeout : 0) || 60; } catch { /* the check's own default */ }
+  const request = {repo, name: t.name, base, limit, project, session, stored};
+  const claimed = beginRun(repo, {name: t.name, inputs: checkInputs(repo, {name: t.name, base, tasks}), ceiling: Math.max(60, expected) * 4, host: backgroundHost(request), noticeFor: session});
+  if (!claimed.started)
+    return {output: `the delivery check of ${t.name} is already ${claimed.state} (run ${claimed.id}); nothing new was started. ${claimed.state === 'running' ? `Read it when it ends: govkit next ${t.name} --timed.` : `Its stop is not proved, so a retry waits: govkit next ${t.name} --timed.`}\n`, running: claimed.state === 'running', state: claimed.state};
+  // The timed recovery path: one wake, moved by the check itself if that ever needs it. The notice is a courtesy; the record is the result.
+  const wake = setWakeup(l, {session, first: new Date(Date.now() + Math.max(60, expected) * 1000), every: 10, within: 60,
+    prompt: `The delivery check of ${t.name} is running in the background. Run govkit next ${t.name} --timed and do what it says.`, name: `check · ${t.name}`, env: env ?? process.env});
+  return {output: `the delivery check of ${t.name} is running in the background (run ${claimed.id}); ${wake.ok ? `the next check is at ${wake.times[0].toISOString()}` : `no wake-up could be set (${wake.why})`}; this session is told when it ends, or run: govkit next ${t.name} --timed\n`, running: true, state: 'running', id: claimed.id};
 }
 
 // ---- the files of work done in place

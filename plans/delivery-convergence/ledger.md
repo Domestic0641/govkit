@@ -776,3 +776,85 @@ none
 ## Findings
 - [note] A run whose owning process dies is recorded `lost` on the next read, and a retry then starts a new generation; a claimed run whose launch acknowledgement is missing stays `uncertain` and blocks a retry rather than guessing · evidence: govkit/bin/lib/verification-run.mjs `begin`/`recover` · touches: delivery
 - [corrected] Serialize generation claim, recovery and terminal publication across actual processes; prove two start attempts launch only once and a stale finisher cannot overwrite the current winner. Confirm ownership and stopped work before retrying, and refuse a terminal result when its input identity differs. · evidence: verification-run.mjs reads run.json and later replaces it by rename without an exclusive claim or fenced mutation, terminal recover skips the input match, and the real foreground host's stopTree is a no-op with only its own PID recorded. The lifecycle tests cover sequential calls and fake child stops, not simultaneous claim or real orphan recovery. · touches: tasks · why: The next hand ties the notification adapter to serialized lifecycle claims and witnessed process ownership. A multi-process regression, stale-terminal control and uncertain-owner negative are now explicit before treating the returned lifecycle as sound.
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 0fb7da000
+summary: One claim crossing processes, fenced generations and a truthful stop test for the check run.
+task: 6
+outcome: done
+worker: tasks-20261212235114 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/verification-run.mjs`. Every read, claim and transition now runs under an exclusive claim folder for the plan (`<git-common>/govkit/verification/<plan>.claim`), with the holder's process and time in `owner`; a holder that died is recognized and only its lock is recovered, never a run it guarded. `begin` claims and launches inside the boundary, so two processes contending launch once and the second reattaches or waits. A run is classified by what the host can establish: `live` reattaches; a stop only counts when the host reports `stopped` (a dead parent or a stop that returned nothing is `unknown`, so the run is `uncertain` and never replaced); a past-ceiling run calls `stopTree`, then believes only a proved stop before recording `timed out` and letting a newer generation start. `recover` refuses a terminal result whose pinned inputs differ (`stale`) as well as a pending one; `finish` publishes atomically only for its own generation id and refuses a differing input identity; `takeNotice` delivers a terminal result once, to the session that asked, and `checkState`/`runNames` expose the record for status. Output artifacts stay in the same project-owned folder and only the run's own artifact is removed.
+- `govkit/bin/lib/check-lock.mjs`. Added the process-tree judgment the run host uses: `treeState(pid)` answers `live`, `stopped` (proved) or `unknown`, and `stopOwnedTree(pid)` stops only the group the kit started and confirms it is gone. A dead parent, a group that cannot be seen to be gone, or a host with no group stop (Windows) is `unknown`, never `stopped`. The existing host/project lock, its visible wait separate from run time, ceiling and interrupt release are unchanged.
+- `govkit/bin/lib/deliver.mjs`. `deliverCheck` sends every run through the claimed lifecycle (a host and a pinned run id may be supplied), and a live, unresolved or differently pinned generation is refused rather than replaced (`check-running`). The foreground and background child share the same validated result contract and the same terminal publication, so a result read after a restart is the record's own. A run is `passed` when every proof passed and the project's check passed, was not declared, or was not asked for; a malformed settings file or an explicit failure still cannot pass.
+- `tests/govkit/delivery-run.test.mjs`. Every prior assertion is kept; added the focused controls task 6.4 names: two real processes starting together on the same claim (one launch, one claimant), a newer generation fencing a late old finisher with a stale terminal lookup and a stale `finish`, and a real initiator that dies leaving a tree whose stop is not proved (two later attempts stay `uncertain` and launch nothing).
+
+## Proof observed
+`node --test --test-name-pattern=lifecycle tests/govkit/delivery-run.test.mjs`: exit 0, 10 tests, 10 passed, 0 failed (9.3 s). The named assertions pass: committed bytes are read while staged and dirty bytes stay; the visible wait is outside the run clock and contention is not billed; reattach returns the same live generation; an interrupted launch leaves `uncertain` and never a pass; a timeout stops the child, lets a newer generation start and refuses the old finisher as `stale`; a terminal result survives a restart; two separate processes contending for one claim launch once; a late old finisher and a stale terminal lookup are refused; a lost initiator whose stop is unproved blocks and launches nothing. `passed`. Nothing was committed.
+
+## Differs from the task
+- The added tests are new assertions in the pinned `tests/govkit/delivery-run.test.mjs`, as 6.4 requires; no planned assertion was changed or selected away. They use inline child scripts, a fixture-local gate and output file, bounded waits, and stop only their own processes.
+- `check-lock.mjs` holds the process-group judgment the run host consumes, so 6.2's "do not infer the tree stopped" is implemented once, in that file, and used by the run record.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] A generation whose tree the host proves stopped is recorded `lost` and replaced on the next claim; a tree whose stop is not proved stays `uncertain` and blocks, as the plan requires · evidence: govkit/bin/lib/verification-run.mjs `inspect` · touches: delivery
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 0fb7da000
+summary: Background checks notify and wake their own session, and a pass waits for terminal evidence.
+task: 7
+outcome: partly done
+worker: tasks-20261212235114 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/launch.mjs`. Added the `notify` adapter operation (`notifySession`, the host's own `send`, answering "cannot" where the host has none) and `canRecoverChecks`, which is true only where the host can both tell a session its job ended and wake it. No agent is launched to supervise anything.
+- `govkit/bin/lib/deliver.mjs`. `deliver-check` takes one claimed generation: a starting, running or uncertain check is reported and never bypassed, even with `--fresh`; on a host that can notify and wake, the check runs in one detached child (its own process group, stopped and judged through `check-lock.mjs`) and a single timed wake is set for the responsible session; the child publishes the terminal result once, stores the check with a started delivery review, and sends the notice. A lost notice costs nothing: the terminal record is the result. A host without the capability prints that it checks in the foreground and reports the real outcome. An existing default project check, no declared check, and a malformed settings file keep their meaning. `backgroundCheck` is the child's own entry, using the same `deliverCheck` and the same finish.
+- `govkit/bin/govkit.mjs`. `next <plan>` (with or without `--timed`) takes a finished check's terminal result once for its responsible session, through the same `takeNotice` record; a second read reports nothing and files nothing. Prior flags are unchanged.
+- `govkit/bin/lib/action.mjs`. A passing delivery verdict now waits for the run's terminal state and the current evidence: every plan task has an evidence entry, its outcome is `done`, its observed proof is not an explicit "not verified", its base is at or after the plan review, and its authority is one the commands write. A refusal names the missing fact; independent reading and a fresh reviewer are untouched.
+- `govkit/bin/lib/hand.mjs`. `status` shows the check record for each open plan (running, waiting, passed or failed) when one exists, alongside the worker states; reviewer dispatch stays on the existing independence boundary.
+- `govkit/bin/lib/record-cmd.mjs`. A delivery-review draft whose mechanical result is explicitly running, pending or unavailable is reported incomplete and is not committed as proof.
+
+## Proof observed
+`node --test --test-name-pattern="notification|verdict" tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs`: exit 1, 7 tests, 6 passed, 1 failed (14.6 s). Both groups are exercised and their named assertions pass: the dropped notice (a fake host answering the `send` with an error) is recovered by `next p1 --timed` through the host/next boundary exactly once, with no agent launched, and the record and ledger are unchanged on the second read; the foreground fallback reports both the mode and the actual project-check outcome; a pass needs current complete evidence (missing, partial, stale-base and invented-authority evidence each stop the route), and a passing verdict is refused while a generation is running. The one failure is `preflight: a moved default branch changes the verdict and keeps the earlier delivery evidence`, whose first assertion requires `complete.preflight`, the shared readiness evaluation built by task 11; it is selected by this proof only because its test name contains "verdict". `not verified` until that task lands.
+
+## Differs from the task
+- No new public flag was added for the background path: the detached child is started by the existing `deliver-check` boundary with an internal child entry, and results are read through the run record, not through a `--result` argument.
+- `deliverCheck` gained optional `host` and `runId` seams so that the foreground and the detached child publish through the same validated lifecycle; the command's behaviour is unchanged where those are absent.
+- The record-of-proof guard is narrow by intent: it blocks an explicitly running, pending or unavailable mechanical result, and leaves the rest of the draft's validation to the existing checks.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 7's proof pattern `notification|verdict` also selects `preflight: a moved default branch changes the verdict and keeps the earlier delivery evidence`, which asserts `complete.preflight`; that shared readiness evaluation is task 11's deliverable, so the proof cannot exit 0 until task 11 lands · evidence: tests/govkit/delivery-gates.test.mjs:270 calls `complete.preflight`, which task 11.2/11.3 builds; the run of the named proof above exits 1 on that test alone · touches: tasks
+- [open] Make the normal delivery start use the same background-capable initiation path as the explicit command. Packet construction and record creation must read current, pending or unavailable evidence without starting a run. Prove normal initiation on a capable fake host, no launch on packet/record reads with missing or stale state, and safe foreground fallback. · evidence: action.mjs start invokes checkFor synchronously; hand.mjs reviewInputs and record-cmd.mjs mechanical still call checkFor, whose missed cache path calls deliverCheck and can run proofs or the project check. The return's notification proof drives the explicit command, not these other entry points. · touches: tasks

@@ -19,6 +19,7 @@ import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
+import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
@@ -983,6 +984,10 @@ export function status(ctx) {
     seen.push(`- ${h.id}: ${h.unit} for ${h.target} · ${state} · session ${h.ref ?? 'none'} · ${h.model}`);
   }
   L.push(...(seen.length ? seen : ['none']));
+  // Running and finished checks, as their own record holds them: a state, never a guess.
+  const checks = [];
+  for (const p of plans) { if (p.ended) continue; const c = checkState(repo, p.plan); if (c) checks.push(`- ${p.plan}: ${c.state} (run ${c.id}${c.state === 'running' ? `, ${c.seconds} s in` : ''})${c.state === 'passed' ? '; its result is kept for the review' : c.state === 'running' ? '; govkit next ' + p.plan + ' --timed takes it when it ends' : ''}`); }
+  if (checks.length) L.push('', '## Checks', '', ...checks);
   return {output: L.join('\n') + '\n'};
 }
 export {Refusal};
