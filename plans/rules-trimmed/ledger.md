@@ -1660,3 +1660,51 @@ Account for the scratch log before teardown (entry 4, finding 2). The test-worke
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: rules-trimmed
+action: plan-review
+route: passed
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 532f2568c
+summary: Both revision findings are corrected; the owner-approved audit log and bounded Terra test hand are ready.
+reviewer: same context · gpt-6.2-sol
+level: challenge
+meaning-unchanged: yes
+
+
+## Read
+Commit 532f2568c: reviewed the approved revision, the two findings in ledger entry 4, changed Parts affected, Tests and tasks, the kit-text requirements, testing guide and the prior plan-review evidence.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes for the re-check. The test-only tasks each name capabilities/kit-text.md, before any implementation hand. The trial now names the approved audit path in Parts affected and in the write step. All fixtures, roles and actions stay inside the already approved envelope.
+
+## Are the Tests and Documentation sections sound?
+The testing guide is checked in and named. Three existing focused baseline checks have a separate hand-back ahead of implementation; the approved joint-commit exception does not change which claims the checks prove. The audit log is a delivery record, not shipped guidance; the fresh delivery reviewer judges short recorded proof rather than rerunning agents.
+
+## Are the stated risks true, and what was left out?
+Deleting the scratch fixture without a record would lose evidence. The revised steps record tested commit, observed models, commands, refusals, cost and outcome before cleanup, then record cleanup itself. The prior plan review addressed the other risks; no new trial effects or spend are authorized by this revision.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. The change adds only a durable, sanitised account required by the repository guide, and directly names the kit-text requirements for the relevant test workers. Existing requirements, the approved scope, end-to-end model and trial caps are unchanged; the two narrow waivers remain recorded as exceptions.
+
+## Is the research enough to judge the approach?
+For this revision, yes. The testing guide itself and the plan-review evidence establish the log duty. The completed reports on text budgets, the current rule delta, where standards reach agents, and test/trial workflow support the settled approach. The older size-guard report stopped at its budget, disclosed to the owner, and is not used as proof. Runtime trial feasibility remains an execution condition, not a research result.
+
+## Is there a better way the plan did not list?
+No for this correction. Only recording outcomes in the ledger before cleanup would omit the project's required trial account; retaining the fixture would violate cleanup. Explicit Read references are smaller than changing the scope to fix the packet source.
+
+## Is the plan's level right?
+Yes: risk remains high because a lost requirement can surface in later paths in installed projects. Openness remains middle because there are real choices about the home for guidance. Reach remains high because sources reach every stage, with installed and upgraded projects included. The added audit record does not lower any of these.
+
+## What could be improved
+none: the packet requirements defect is already an offered follow-up from the first plan review.
+
+## Findings
+none
