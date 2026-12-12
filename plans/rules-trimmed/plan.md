@@ -31,6 +31,7 @@ Reach: high: The changed text is read across actions and sessions, and the templ
 - `tests/govkit/render.test.mjs`: check the standard list and relocated guide · used by: the kit check
 - `tests/govkit/action-intent.test.mjs`: check the lookup refusal and unchanged other catalogue entries · used by: the kit check
 - `tests/govkit/install.test.mjs`: prove a new install has the new template and an upgrade removes the old path without losing project text · used by: the kit check
+- `new: govkit/audit/rules-trimmed-trial.md`: keep a bounded, sanitised trial account outside the fixture and commit it only through the normal delivery route · used by: delivery and later governance reviews
 - Evidence read: sentence audits 107–108; the delivered small-tests and cards-trimmed plans and ledgers; current guide, packet, route and release code reviewed in the completed research reports; live trial history and open follow-ups on the standard heading and guide.
 
 ## Actions that need a yes
@@ -44,7 +45,7 @@ Reach: high: The changed text is read across actions and sessions, and the templ
 | Shared guidance | Rules and default routes | Keep judgment in a reachable place; drop duplicate mechanics and update the always-loaded block. |
 | Local guidance | This repository's own agent rules | Keep project-specific constraints, shorten repeated guidance, and fix the map of standards and templates. |
 | Testing guide | The shipped template folder | Keep the project prompts and current testing criteria; old lookup goes away, other standards still work. |
-| Proof | An isolated Linux project using the changed installed kit | Use DeepSeek V4.1 Flash for the trial agents, as you requested. First establish that a small real request reaches the necessary stops; then three counted full lifecycle runs, at most six attempts total and $12 in model cost. Stop at the cap or after two setup fixes if the path still cannot be reached. A successful run records the request, approvals, worker evidence, reviews, acceptance and local merge. Preserve failures in the account and verify cleanup. |
+| Proof | An isolated Linux project using the changed installed kit | Use DeepSeek V4.1 Flash for the trial agents, as you requested. First establish that a small real request reaches the necessary stops; then three counted full lifecycle runs, at most six attempts total and $12 in model cost. Stop at the cap or after two setup fixes if the path still cannot be reached. A successful run records the request, approvals, worker evidence, reviews, acceptance and local merge. Preserve failures and refusal counts in the repository trial log before removing the fixture, then record cleanup. |
 
 ## Kit text proof
 
@@ -601,7 +602,6 @@ Reach: high: The changed text is read across actions and sessions, and the templ
 ## Decisions
 
 ### Guidance without incident evidence
-- **Ask:** Keep the advice without a named incident for now, or cut only specific pieces after judging what their removal would change?
 - **Choice:** Keep it unless a currently reachable equivalent is proved; retain owner-directed and binding duties regardless of whether an incident was found. Say yes to keeping that guidance for now.
 - **Why:** The list below names the actual judgments; lack of an incident in the checked records is not proof that a rule is unnecessary. Binding duties and approved settings are not candidates for a requirement change here.
 
@@ -617,22 +617,25 @@ Standards list: source-checking facts and leaving final wording to the writer; p
 - **Rejected:** Preserve the old lookup with a compatibility path.
 
 ### Keep a written record of workarounds
-- **Ask:** Keep the instruction to record any workaround in the follow-up, or allow disclosure without specifying where it is recorded?
 - **Choice:** Keep it in the follow-up. Say yes to keeping the existing safeguard.
 - **Why:** The review found the proposed short sentence would allow a workaround to be mentioned only in conversation and then lost.
 - **Rejected:** Require disclosure without naming its durable record; that weakens an existing duty.
 
 ### Regression checks before implementation
-- **Ask:** Allow the named regression tests to be committed with the implementation, provided a separate worker writes and proves the old behaviour first, or require a one-off test-only commit outside the usual route?
 - **Choice:** For this change only, waive the rule that the planned regression checks must be committed before the code they prove. A separate hand-back fixes the tests before the text changes; record each expected baseline result before any implementation is handed out. Then run the same checks on the completed change. The normal route commits both; record the prior-commit rule as waived, not passed. Say yes to the test-order waiver.
 - **Why:** No supported per-task commit exists. Running and returning the named regression checks before implementation keeps the evidence separate without bypassing the normal commit route.
 - **Rejected:** Authorize one local test-only checkpoint by the planner before the route. That would preserve literal commit ordering but would introduce a manual commit outside the workflow and require separate permission and compatibility checks.
 
 ### Who runs the DeepSeek trial
-- **Ask:** Allow the planner to run this one approved trial, or require a fresh trial worker and separately authorize that worker to make fixture commits despite the launcher's no-commit instruction?
 - **Choice:** For this change only, waive the fresh-worker requirement for the planner's outer trial orchestration. The planner uses real DeepSeek V4.1 Flash agents for all fixture roles, with fresh fixture workers and reviewers where the kit calls for them. The planner alone may do the approved local fixture setup, installation, commits, tags and cleanup; no worker commits its handed work, no change-branch trial commits, no change to host profiles, and the $12 and six-attempt caps still apply. Record the fresh-worker rule as waived for this one task, not passed. Say yes to the trial-orchestration waiver.
 - **Why:** The project guide has the planner start approved scratch trials. The hand-over tells workers to commit nothing, and past trial workers stopped even when given fixture permissions. An outer-planner exception leaves that instruction intact, while the actual fixture workflow still exercises real fresh agents and is checked by the independent delivery reviewer.
 - **Rejected:** Use a fresh outer worker with a narrowly scoped no-commit exception. It would also need working prompt and role separation that the current launcher does not provide; silently treating the existing fixture approval as that exception is not acceptable.
+
+### Keep the trial evidence after cleanup
+- **Ask:** Keep a short, sanitised trial log in the repository before deleting the fixture, or change the trial plan and do not build yet?
+- **Choice:** Keep the project-guide trial log, separate from the disposable fixture. Record the tested commit, commands counted, refusal reasons, actual model, cost, outcome and verified cleanup. File distinct issues as normal follow-ups. Commit the log only at delivery, with no transcript or credentials. Say yes to adding the trial log.
+- **Why:** A deleted fixture cannot supply evidence later. The repository guide requires more detail than the plan's evidence entry alone.
+- **Rejected:** Delete the only detailed observations or keep the disposable fixture around. Neither meets the evidence and cleanup requirements together.
 
 ### Live verification
 - **Choice:** Use a realistic small CLI change with a genuine choice that affects the public result, for example choosing how conflicting output modes combine before adding a quiet mode. Let the agent rate the real request, supply only owner's answers when legitimately asked, and count only full workflows using the installed changed kit. The run task names the live-check standard and uses DeepSeek V4.1 Flash for the actual trial agents, including trial hand-offs; costs and phases are observed, not simulated. The owner said “Yes but for end to end trial please use deepseek v4.1 flash” and then “Continue”. Pi lists `deepseek/deepseek-flash`; DeepSeek documents the V4.1 Flash 1017 release at https://api-docs.deepseek.com/news/news261017/. Verify the actual served model at setup and record provider/model for each trial role; do not substitute an unverified alias or another model. This choice applies only inside the trial, not to the normal project agents or host profiles. Setup success requires a path that exercises planning, hand-offs, reviews and acceptance, without falsely rating it. Record each attempt and why it passed or failed. On a counted run, an omitted approval, absent or inconsistent record, unobserved proof, failed local merge or unverified cleanup counts as failure. Do not claim coverage for paths that were not exercised.
@@ -660,7 +663,7 @@ Standards list: source-checking facts and leaving final wording to the writer; p
 
 ## Research relied on
 
-- #103 #104 for size-guard practice; #107 #108 for the historical shared, default, local and standards verdicts; #119 for the small-tests delta; #136 #137 for the card trim and limits of its trial; #149 for the current shared-rule delta; #152 #153 for the completed standards recipient trace and full evidence inventory. The earlier two reports stopped unfinished; the owner was told. The replacement reports close the gaps; no runtime result from them is claimed. #167 traces the checkpoint and trial-worker conflicts and the scoped options; the local testing guide exists and specifies a planner-started scratch lane.
+- #103 #104 for size-guard practice; #107 #108 for the historical shared, default, local and standards verdicts; #119 for the small-tests delta; #136 #137 for the card trim and limits of its trial; #161 for the current shared-rule delta; #164 #165 for the completed standards recipient trace and full evidence inventory. The earlier two reports stopped unfinished; the owner was told. The replacement reports close the gaps; no runtime result from them is claimed. #167 traces the checkpoint and trial-worker conflicts and the scoped options; the local testing guide exists and specifies a planner-started scratch lane.
 
 ## Tasks
 
@@ -681,7 +684,7 @@ Standards list: source-checking facts and leaving final wording to the writer; p
 ### 1. Stage the renderer assertions
 
 Realizes: rules-trimmed
-Read: `tests/govkit/render.test.mjs`, `govkit/bin/lib/render.mjs`, `AGENTS.md`, `govkit/standards/testing.md`, `govkit/rules/findings.md`
+Read: `capabilities/kit-text.md`, `tests/govkit/render.test.mjs`, `govkit/bin/lib/render.mjs`, `AGENTS.md`, `govkit/standards/testing.md`, `govkit/rules/findings.md`
 Actions: none
 - 1.1 `tests/govkit/render.test.mjs`: Before any source edits, stage the existing-case assertions for current rule receipt, renderer-vs-managed-block equality and compact/whole standards delivery without prose pins. Expect the new three-name catalogue assertion to fail on the old guide; the unchanged render and managed-block checks pass. Change this test file only.
 Proof: Run the existing compact/whole standards and static-text cases once against the old sources. Return the single expected catalogue mismatch and the actual static result; the corresponding implementation task runs the unchanged assertions on the new sources. The review reads the baseline entry rather than rerunning an intentionally old-state check.
@@ -691,7 +694,7 @@ Profile: executor: one named behaviour in an existing test fixture or source, wi
 ### 2. Stage the retired lookup check
 
 Realizes: rules-trimmed
-Read: `tests/govkit/action-intent.test.mjs`, `govkit/bin/lib/session.mjs`, `govkit/bin/lib/render.mjs`
+Read: `capabilities/kit-text.md`, `tests/govkit/action-intent.test.mjs`, `govkit/bin/lib/session.mjs`, `govkit/bin/lib/render.mjs`
 Actions: none
 - 2.1 `tests/govkit/action-intent.test.mjs`: Extend the existing rule/standard lookup case to assert the explicit old-name refusal and its list without the guide, keeping the existing working testing lookup. Place the new assertion so the intended old-state mismatch is observable. Edit only this test file.
 Proof: Run the one existing “rule and standard print” case on unchanged sources. Its new old-guide refusal assertion fails because the old name still works; report that exact mismatch and no setup failure. This is baseline evidence, not a delivery pass.
@@ -701,7 +704,7 @@ Profile: executor: one named behaviour in an existing test fixture or source, wi
 ### 3. Stage the install and upgrade assertions
 
 Realizes: rules-trimmed
-Read: `tests/govkit/install.test.mjs`, `govkit/bin/lib/install.mjs`, `govkit/install-manifest.txt`, `govkit/standards/testing-guide.md`
+Read: `capabilities/kit-text.md`, `tests/govkit/install.test.mjs`, `govkit/bin/lib/install.mjs`, `govkit/install-manifest.txt`, `govkit/standards/testing-guide.md`
 Actions: none
 - 3.1 `tests/govkit/install.test.mjs`: Use the existing two-tag fixture. Before implementation, stage the assertions that latest install receives only the new template path and an upgrade from the first tag removes the genuine old path and preserves project-owned text. For the first scratch tag keep the old file, using the old shipped fixture contents or the new-path copy when present, and do not fake the target archive. Edit only this test file.
 Proof: Run only the existing fresh-install and version/upgrade cases against the old sources. Observe the missing new-path assertion in each; set up both tags successfully and report the exact expected mismatch. Do not run another file or claim that the old archive passed the new contract.
@@ -816,11 +819,12 @@ Profile: executor: one named behaviour in an existing test fixture or source, wi
 ### 14. Run the end-to-end DeepSeek V4.1 Flash trial
 
 Realizes: rules-trimmed
-Read: `govkit/standards/live-check.md`, `govkit/docs/install-and-update.md`, `govkit/install-manifest.txt`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/execute.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/rules/workers.md`
+Read: `capabilities/kit-text.md`, `tests/TESTING.md`, `tests/scratch-trial/README.md`, `new: govkit/audit/rules-trimmed-trial.md`, `govkit/standards/live-check.md`, `govkit/docs/install-and-update.md`, `govkit/install-manifest.txt`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/execute.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/rules/workers.md`
 Actions: Write and make local commits in a disposable Linux project inside this change's worktree, including installing the changed kit and locally merging the trial change; delete only that disposable project and its trial-owned temporary resources afterward.
 - 14.1 (no file): Use a unique ignored scratch location inside the change's worktree, local Git only and no publishing. Use a local disposable source if a committed snapshot/tag is needed by install; verify its installed sources equal the changed working tree. Ensure the owner-approved commits and cleanup are confined to owned scratch resources. Do not commit or tag the change branch during the trial. Use a throwaway fixture configuration only; no host profile changes.
 - 14.2 (no file): Check that the actually served model is DeepSeek V4.1 Flash for intake, planner, worker and reviewers in the trial; record the provider and model for each. No fallback. Give the actual agents a small, real request with a design choice and no instruction about the test. Define the pass before setup: the changed kit's rules were received or fetched when needed, actual stops and hand-offs occurred, task proof and check succeeded, and a complete, internally consistent set of approvals, evidence, reviews and acceptance led to a local merge.
 - 14.3 (no file): Run one setup attempt and at most two setup fixes, then three counted lifecycle attempts; stop at six total attempts or $12 total model cost, whichever comes first. Never inflate ratings or script the agent's behavior to reach a stop. Give fixture owner answers only at legitimate stops. If setup or the required model cannot be verified, stop and report the unproved outcome.
-- 14.4 (no file): Inspect agent actions and committed records, not success claims. Record each attempt's result, next unreached or failed milestone, observed role models, cost, commit and evidence identifiers and final pass count. Keep failed-run observations without raw transcripts. Inventory and clean up only the trial folder and any trial-owned process/session/wakeup; verify no trial state remains. Stop if ownership cannot be confirmed.
-Proof: For each counted run inspect its recorded approval, review, evidence and final local merge references, observed model, cost and cleanup result. Report passes out of runs, whether the six-attempt and $12 limits held, and any proof not obtained. The reviewer checks that short evidence account, not another live run.
+- 14.4 `new: govkit/audit/rules-trimmed-trial.md`: Before teardown, write a short sanitised account outside the fixture. Include the tested source commit and fixture/merge identifiers, each run’s role models, counted commands and scope of counting, refusals and causes (or none), cost, pass or failure and next unreached step. Use observed commands and records, not success claims or raw transcripts.
+- 14.5 (no file): File distinct trial findings for other work through the normal follow-up process. Inventory and retire only fixture-owned resources; record what was removed and how cleanup was verified in the same audit log and the evidence. No direct commit in the change worktree: the normal delivery route commits the log.
+Proof: The independent delivery reviewer compares the short audit log and task evidence with the observed records, including the tested commit, pass count, DeepSeek model, command count and refusals, the six-attempt and $12 limits, and verified cleanup. No rerun of the live trial for this review.
 Where: here: the owner expressly waived the fresh-worker rule for this outer orchestration alone so the launcher’s no-commit rule still binds workers. Nothing in the change branch is committed by the trial. All trial-agent roles actually run DeepSeek V4.1 Flash under the approved fixture-only limits. Record the owner’s exact words and this one waiver in delivery and acceptance; the fresh delivery reviewer checks the trial evidence.
