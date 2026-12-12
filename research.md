@@ -15426,3 +15426,143 @@ What must change for the old kit's copy to leave the project, and what would bre
 
 ## Answer
 No requirement names it: `capabilities/` has no hit. No command, check or test reads the folder: the two test files' `legacy` is rating read-compatibility, not the folder, and the install command never touches it. 27 files name a path inside it, all prose or old-kit audit records: four sentences are live instructions to an agent (`AGENTS.md` twice, `README.md` once, and the "what is where" list). With no `in_place` key in `govkit.yaml` the safe-edit list is `README.md`, `govkit.yaml` and `govkit/docs/`, so `AGENTS.md` is not on it and a deletion of 199 files is no wording edit. The old kit also lives at `/home/ubuntu/Dev/openspec-governance-kit`, so the reference survives the deletion. Certain: each point was read, not inferred.
+
+---
+
+entry: 204
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 47cfcb765
+summary: Complete the assignment trace and verify compatibility, proof and reuse seams raised in first review
+concerns: atomic-task-slicing
+status: open
+
+## Question
+Complete the source trace used to choose a pinned task assignment plus Git baseline, without relying on the truncated dispatch trace (research 201). What exact current commands, records, test fixtures and evidence decisions support the approved behavior from plan creation through task dispatch, return, correction and reuse? Identify the smallest repairs that address the review findings without changing the approved policy.
+
+## Where to look
+Read the review in `plans/atomic-task-slicing/ledger.md`, agreed plan, historical slicing evidence (research 131 and 198), original research question and partial trace (200 and 201), and current code. Cover all of the earlier trace's unverified relevant surfaces, especially simple/ask-first/review-first and legacy-format provenance, fixture builders and variants, task profile/Where and owner overrides, return proof record shape and validation, exact Git snapshots, reuse/corrections, test and kit-text verification, and durable trial evidence/cleanup. Trace unsupported assumptions explicitly; inspect existing test bodies, do not run them or edit project files. Inspect project evidence and current open-plan overlap read-only through Git, not other worktrees. Earlier report 131 and the source reviews of Anthropic and Super Simple Software Factory (193 and 194) already cover established practice; no repeated outside search needed.
+
+## Budget and stop
+Source trace only. Stop after checking every named decision and reporting exact source/test locators and remaining verification risks. An unclosed surface must be named as a blocker or partial result, not silently omitted. If incomplete, say what remains, why, and whether it changes the proposed approach.
+
+## Handed to
+Handed to a research worker because the repository sources and test fixtures exceed the planner's read allowance.
+
+---
+
+entry: 205
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 041514067
+summary: Every stage of the approved behavior already has one gate; the real gaps are the pinned-field projection, the cheap-worker link, the returned-proof shape, four test builders, two kit-text proofs and the trial's evidence home.
+concerns: atomic-task-slicing
+answers: 1
+outcome: answered
+
+## Answer
+
+**Observed at `041514067` (the plan review committed), worktree clean, 2026-12-12. Nothing was run: no test, no command that writes, no hand-over. Every statement about code is from reading it.**
+
+### The chain that exists today
+
+**1. Plan creation.** `govkit route planning <name> "plan written"` reaches `checkPlanWritten` (`govkit/bin/lib/action.mjs:1807-1840`), the single gate for all three ways. It calls `checkPlan` (`govkit/bin/lib/plan.mjs:723`) and `checkPlanRefs` (`plan.mjs:1047`) with the items, the research count, the template's placeholders, the sections `dueOf` makes due, and the kit-text proof. The simple path leaves `plan written` for `execute` (`action.mjs:1151`); ask-first and review-first pass the same check before their plan review. The plan's *receipt* is a second call site that runs `checkPlan` but not `checkPlanRefs` (`analysePlan`, `govkit/bin/lib/record-cmd.mjs:534-544`).
+
+**2. Task text.** `parseTask`/`parseStep` read exactly `Realizes|Read|Actions|Proof|Where|Profile` (`TASK_LABEL`, `plan.mjs:532`; `parseTask`, `plan.mjs:541-553`). The task template is `govkit/records/plan.md:177-211`. `Read` is the only path list: there is no write list, no eligibility line and no expected result separate from the free-text Proof. `checkPlanRefs` requires every step file to lie inside a **Parts affected** entry (`plan.mjs:1061`), every named path to exist at HEAD unless `new:`, and a non-empty Read.
+
+**3. Dispatch.** `govkit hand <name> --unit tasks --tasks n` → `tasksInputs` (`hand.mjs:177-215`) reads the plan **from HEAD**, puts each task block verbatim into the packet, and takes `taskProfile` from the Profile line. `handRun` (`hand.mjs:345-508`) resolves the model through `resolveRole`/`resolveModels` (`models.mjs:186-207`) and then `pickProfile`: a task with no Profile line runs on **executor** (`profiles.mjs:39-43`), never cheap-executor by default. `hand.json` records unit, numbers, head, role, model, workspace and state, and **no task digest, write list or baseline** (`hand.mjs:460-500`). Owner overrides already work: the hand-over's `--provider/--model/--thinking` is the top layer in `resolveModels` (`models.mjs:189-196`), above the change's own choice.
+
+**4. Return.** `govkit hand wait <id>` → `takeIn` (`hand.mjs:664-720`). Validation is `resultProblem` (`hand.mjs:556-576`): it parses as entries, checks the count, the kind/record/plan/action headers, a non-empty summary and the exact task numbers. It never reads git, the plan or the proof. The evidence template's `## Proof observed` (`records/plan-ledger.md:191-196`) asks for prose ending in one word. `prefill` puts the plan's own proof line first in that section (`record-cmd.mjs:429`), but only for a draft the command made, not for the packet skeleton (`newEntry` in `hand.mjs:432-436`). `takeIn` appends the entries under the drafts lock and files follow-ups.
+
+**5. Evidence and reuse.** `deliveredTasks` (`deliver.mjs:109-121`) keys reuse on the projection `[title, realizes, stepsText, proof, read, where]` plus `codeId` and `sameOwnCode`. `deliverCheck` reuses a task's proofs while `proofKey(proof)` and the code id match (`deliver.mjs:180-190`). `correctedTasks` (`deliver.mjs:314`) takes the tasks whose evidence came after the newest delivery review.
+
+**6. Correction.** `route planning <name> "corrected"` at `action.mjs:1146` computes `deliveredTasks(repo, name, {plan: planNow(), tree: worktreeTree(repo)})` and routes to `delivery-review` when every task is "delivered", else to `execute`. That is the only place a plan correction can skip a new hand.
+
+### Consequences that follow from the code
+
+- **The projection is narrower than the approved scenario.** The item's scenario fixes "its identity, scope, read and write boundaries and proof" (`records:items/atomic-task-slicing.md`, "A worker weakens a check"). Today the projection omits `Profile` and `Actions`, so a correction changing only the worker profile or only a task's approved actions already counts as delivered. Adding `Write` and `Mechanical` to the plan without widening the projection leaves the same hole for each new field. The repair is one shared projection used by both the pin and `deliveredTasks`, plus a case that changes exactly one pinned field with unchanged code and asserts the route is `execute`.
+- **`worktreeTree` cannot stand in for the index.** `worktreeTree` (`deliver.mjs:124-130`) runs `git add -A` against a fresh empty index, so it records only worktree content of non-ignored files. A staged edit whose worktree content was later changed, or a staged add of a path later deleted, is invisible. The plan's detail "compare the index and worktree as needed to detect masking" is therefore right, and the review's remark about a throwaway `add -A` index is confirmed.
+- **The index is not at `.git/index` here.** The change is worked in a linked worktree (`.govkit/worktrees/atomic-task-slicing`), so an index path must come from `git rev-parse --git-path index`. Nothing in the kit reads the index as a tree; `git-store.mjs` writes index trees only in temporary indexes it creates (`codeTree`, `git-store.mjs:69-98`).
+- **A name boundary is sufficient and writes nothing.** The assignment asks which files were edited, and the allowlist is files. Three name lists, read at dispatch and again at return and compared as sets, catch every masked, deleted, renamed (`--no-renames` gives both sides) and new path without writing an object: `git diff --cached --name-only --no-renames HEAD` (staged), `git diff --name-only --no-renames` (unstaged), `git ls-files --others --exclude-standard` (untracked). A tree baseline would additionally prove content drift, which the approved decision does not ask for. This is smaller than task 8.1's "expose a snapshot primitive in `deliver.mjs`" and avoids making `hand.mjs` import `deliver.mjs` (it does not today).
+- **Eligibility and the cheap worker are two separate things.** `Mechanical: eligible` as planned is a recorded judgment; the dispatcher still picks the model from the `Profile:` line and defaults to executor. Without a pairing rule an eligible task goes to the expensive executor. The smallest link: the template says an eligible task records `Profile: cheap-executor` (existing profile and vocabulary, `profiles.mjs:6`); `checkPlan` refuses an eligible task with no Profile or a non-executor one; `leadingWorkerTasks` (`action.mjs:499-503`) ends a group before an eligible task, so two eligible tasks are never handed together. The owner's override is a separate layer and only needs a case.
+- **The returned proof needs a shape, not a runner.** Prose cannot be compared. The smallest fixed shape: the first line of `## Proof observed` quotes the pinned command in backticks, the last is one of the existing result words (`passed`, `not verified`, `waived`, `not applicable`). Then `takeIn` can refuse an eligible task's entry whose quoted command is not among the pinned `commandsOf(task.proof)` (`deliver.mjs:66`), or that says `passed` without that line: an open finding, the work kept, no evidence appended. No proof is run; the delivery check still runs it.
+- **One parser hazard.** `parseTask` joins an unrecognised `Label:` line onto the preceding label's text (`plan.mjs:541-553`). If `Write:`/`Mechanical:` reach the template before `TASK_LABEL` (`plan.mjs:532`) is extended, a `Write:` line after `Read:` is absorbed into Read, and `pathsIn(t.read)` (`plan.mjs:1034`) counts the write files as read-only context: Read is silently widened while the check reports "missing label". Extend the label list and refuse an unknown `^[A-Z][a-z]+:` inside a task; do that before the template is written.
+- **The pure checks cannot import the command test.** `commandsOf` lives in `deliver.mjs`, which imports `plan.mjs` (`deliver.mjs:13`), and `plan.mjs` is declared pure (it imports only `paths` and `profiles`). The eligibility check's "one short command" must use a `commandsOf` moved into `plan.mjs` (which already owns `PATH`, `plan.mjs:523`) and re-exported, or a second implementation of the same rule appears — the drift the review's second note warns about.
+- **Legacy provenance can be a command-written trailer.** The plan's first write is already findable (`writtenFirst`, `action.mjs:137`), and `approvedMeaning` (`hand.mjs:220-236`) is the pattern for reading trailers. A `Govkit-Task-Format: 2` trailer written on every `plan written` after the change makes the format a property of the committed plan: an old plan's first write has no trailer (legacy, old rules), a new plan always has one because the command writes it. Reading the format from the absence of the label in the text is the grandfathering the review refuses, since a planner who forgets the field would opt out. A start-record field (`.start.json`, `readStart`) also works but is uncommitted and lives in the worktree's drafts folder. "Legacy" already means two other things here (`parseReview`'s old Review line, `plan.mjs:578`; and "no ratings"), so the new field needs its own name.
+- **The kit-text size accounting is wrong in bytes.** Applying this plan's own Kit text proof rows to copies of the file: `govkit/records/plan.md` is 11564 bytes now, −421 bytes removed, +440 added → **11583 bytes, 19 over the 11564 limit** (`govkit/text-limits.txt:29`). The plan's "All kit text … −57 words" is a word count, and the file it edits grows. `text-limits.mjs` never raises a limit; it leaves an over-limit entry for the owner's yes, and `capabilities/kit-text.md` R2 requires that yes. So either the added prose is cut to fit (the review's fifth finding already asks for that) or the plan needs the owner's words for a raise, which no task provides for. `cards/execute.md` (2203) and `card execute whole` (3444) are the other exact-fit entries the card edit must be measured against.
+- **The two kit-text proofs prove nothing about text.** `node govkit/bin/check-cards.mjs` loads the framework and checks schema, section instructions, `When:` conditions and review questions (`check-cards.mjs:1-25`); it has no size check and never renders a card or parses the plan template. The real seams exist and were tried: `node govkit/bin/text-limits.mjs`, `node govkit/bin/render.mjs execute` (both ran), and `plan.test.mjs:694-702` ("the raw plan template parses without throwing …"), which parses the template's own task block and is the natural place to prove the rendered example against the parser.
+- **The trial has no evidence home.** `tests/TESTING.md:73-76` (Growing, "Slow-lane record") requires each scratch trial's log in `govkit/audit/` with its commit, cost, command count and refusals; `govkit/standards/live-check.md:5` requires failed runs kept; `tests/TESTING.md:22-26` puts the scratch trial in the slow lane. Task 12's step is `(no file)`, writes no record, and `govkit/audit/` is not in Parts affected, so a step naming the log would be refused by `checkPlanRefs`' containment (`plan.mjs:1061`). The disposable project itself is already covered by the `.govkit/` exclude, so a project inside the change's worktree is ignored and outside the changed-file report.
+- **The fixtures would fail late, not early.** `PLAN` (`tests/govkit/fixtures.mjs:265-323`) and `HPLAN` (`tests/govkit/hand-shared.mjs:76-84`) build new plans whose only list is `Read: README.md` while their steps edit `README.md`; six test files use them (`open`, `hold`, `hand-end`, `hand-packets`, `hand-rereview`, `hand-shared`). `draftChecked` (`fixtures.mjs:327-338`) swallows a refused `plan written --check` and fabricates a stored check, so an unmigrated fixture opens successfully and fails later at the hand, for a fixture reason. `plan.test.mjs`'s own `PLAN` (`161-232`) and `REF_PLAN` (`711-729`) are parser unit fixtures; they need migrating only if the format gate is put *inside* the pure checks instead of at `checkPlanWritten`/`analysePlan`. That placement is part of the repair.
+- **Open-plan overlap.** `change/rules-trimmed` (open) changes `govkit/text-limits.txt` (44 lines) and `tests/govkit/action-intent.test.mjs`, plus `govkit/standards/live-check.md` and `govkit/audit/rules-trimmed-trial.md`. It touches none of `records/plan.md`, `cards/execute.md`, `plan.mjs`, `hand.mjs`, `deliver.mjs`, `action.mjs` or `record-cmd.mjs`. The overlap is the size list (the later merge must re-measure every entry) and one test file that task 2 edits. No other open plan branch exists.
+
+### The smallest repairs, per review finding
+
+1. **Corrected-task freshness** (`deliver.mjs:113`, `action.mjs:1146`): one `assignmentOf(task)` projection — the present text fields plus `profile`, `actionsText` and the new `write`/`mechanical` — used by both the pin (task 8) and `deliveredTasks`; plus a case that corrects only the Write list, and a second that corrects only the Profile line, with unchanged code, asserting the route is `execute`. No policy change: the item's scenario already fixes boundaries and proof.
+2. **Eligible → cheap worker** (`records/plan.md:199-204`, `checkPlan`, `action.mjs:499`): the template ties `Mechanical: eligible` to `Profile: cheap-executor`; `checkPlan` refuses the mismatch; `leadingWorkerTasks` breaks a group at an eligible task; a `hand-packets.test.mjs` case that the eligible task is dispatched on cheap-executor and that an owner `--model` override still wins (`hand-packets.test.mjs:149`).
+3. **Returned proof** (`records/plan-ledger.md:191-196`, `hand.mjs:556-576`, `record-cmd.mjs:429`): the fixed first and last line in the template; in `takeIn`, for an eligible task, the quoted command must equal the pinned one and the result word must be a known one, else an open finding with the work kept and no evidence appended. One case each for a substituted command, a changed expected result, and an omitted line claiming `passed`.
+4. **Builders** (`fixtures.mjs:315-323`, `hand-shared.mjs:76-84`): migrate both plans; add one focused "a new plan passes `plan written`" case and a separate "an already-committed old-shape plan keeps the old rules" case; assert at the route, not through `draftChecked`'s fallback, so a stale fixture fails where the fault is.
+5. **Duplicate text** (the plan's prose rows in Kit text proof): keep one field prompt for Write, Read and Mechanical plus the pairing judgment; delete prose that repeats the prompts and the containment the command checks (`govkit/docs/placement.md:31-41`, rows 1-2); re-measure.
+6. **Kit-text proofs** (tasks 10, 11): `plan.test.mjs`'s raw-template test extended to the new labels, plus `node govkit/bin/render.mjs execute` and `node govkit/bin/text-limits.mjs` instead of `check-cards` alone; the measured 11583 against 11564 for `records/plan.md` decides between cutting 19+ bytes and asking the owner.
+7. **Trial evidence** (task 12): `govkit/audit/` added to Parts affected; a step writing `govkit/audit/<plan>-trial.md` with commit, cost, command count, refusals, reached runs, passes and kept failures; a mechanical cleanup check on success and on failure (the disposable directory absent, `git status` showing only the trial log and the task's own edits), with the cleanup authority unchanged.
+
+### Inferred, with confidence
+
+High that each named gap is real: each is a code path read in full, not inferred from a summary. Moderate that repairs 1-3 are the smallest — a reviewer could tie eligibility to the profile alone and need no Mechanical field, but the approved plan records Mechanical, so the pairing rule is now the smaller change. Moderate on the trailer for format provenance: the start record is a valid alternative, and choosing between them is a task detail, not a meaning change. Low on whether 11583 survives the wording work in repair 5: cutting prose changes it, so that figure bounds the plan's current rows rather than predicting the final file.
+
+## Repository surfaces
+
+- `govkit/bin/lib/plan.mjs` — exists. `TASK_LABEL` 532, `parseTask`/`parseStep` 526-553, `parseParts` 562, `inParts` 574, `checkPlan` 723, `pathsIn` 1034, `checkPlanRefs` 1047-1077, `PATH` 523, `parseReview` 578. The authoring gate; no write list, no eligibility field, and an unknown label is absorbed into the previous one.
+- `govkit/bin/lib/action.mjs` — exists. `checkPlanWritten` 1807-1840 (both checks, one gate for all three ways), `checkReviewedPlan` 207, `leadingWorkerTasks` 499-503, `handedWork` 506-523, `writtenFirst` 137, `correctedAt` 121, simple-path route 1151, correction route 1146. The approved-behavior gates that must not be duplicated or weakened.
+- `govkit/bin/lib/hand.mjs` — exists. `tasksInputs` 177-215, `handRun` 345-508 (no pinning), `approvedMeaning` 220-236, `resultProblem` 556-576, `takeIn` 664-720, review head guard at 680-687. Both ends of the assignment, and the only place a pin would be saved or checked.
+- `govkit/bin/lib/deliver.mjs` — exists. `commandsOf` 66, `deliveredTasks` 109-121, `worktreeTree` 124-130, `ownFiles` 130-135, `deliverCheck` 175-260, `correctedTasks` 314, `inPlaceFiles` 382-404. The reuse projection, the snapshot primitive and the delivery policy that must stay unchanged.
+- `govkit/bin/lib/git-store.mjs` — exists. `codeTree` 69-98, `codeId` 94, `worktreeEntries` 181 (worktrees, not files), `commitFiles`/`publishBranch`. No helper reads the real index; an index path must be resolved, not assumed.
+- `govkit/bin/lib/models.mjs` / `profiles.mjs` — exist. `resolveModels` 186-207 with the hand-over layer above the change layer; `pickProfile` 36-53 (worker: the task's line, else `executor`); `PROFILES` 6, `EXECUTORS` 8. Where "eligible" meets "cheap" today: nowhere.
+- `govkit/bin/lib/record-cmd.mjs` — exists. `analysePlan` 534-544 (receipt, `checkPlan` only), `prefill` 414-431 (the plan's proof written into `## Proof observed`), `planGap` 495-507. The receipt path and the returned-proof anchor.
+- `govkit/records/plan.md` — exists. Task template 177-211; Profile optional 199-204; the sentences the plan removes are at 149, 184-186, 187, 194-197, 205. The file this change edits, at its exact byte limit.
+- `govkit/records/plan-ledger.md` — exists. Evidence template 176-205, `## Proof observed` 191-196 (prose, one result word). The record shape a fixed returned-proof format would change.
+- `govkit/cards/execute.md` — exists, 2203 bytes. Step 2 `hand-tasks` groups contiguous same-profile tasks and defers to "the executor, or its `Profile:` line". The card whose grouping sentence moves to the command.
+- `govkit/text-limits.txt` — exists. `file cards/execute.md 2203` line 16, `file records/plan.md 11564` line 29, plus the `card planning …`, `card execute whole` and `card worker …` entries, every one exactly at its current size.
+- `govkit/bin/text-limits.mjs`, `govkit/bin/render.mjs`, `govkit/bin/check-cards.mjs` — exist. The three verification seams: sizes (never raises), a card as printed, and framework schema (no size, no template parse).
+- `govkit/docs/placement.md` — exists. The six-question placement table 31-41 and "What each place holds" 53-61; the rows the duplicate-instruction finding is judged against.
+- `govkit/standards/live-check.md` — exists. Steps 1-7: one case, one run read at once, at most two setup fixes, about three counted runs, judged from what the agent did, failed runs kept, one task of the plan.
+- `tests/TESTING.md` — exists. Slow lane 22-26; Growing "Slow-lane record" 73-76 (log in `govkit/audit/` with commit, cost, command count, refusals); "Starting states are copied" below it (the `built`/copy rule for slow tests).
+- `tests/scratch-trial/README.md` — exists. The five-step method and the "folders outside this repository" default the plan departs from with its approved in-folder project.
+- `tests/govkit/fixtures.mjs` — exists. `PLAN` 265-323 (task 1 at 315-323), `draftChecked` 327-338 (swallows a refused check), `openChange` 345, `toMeaning`, `seed`.
+- `tests/govkit/hand-shared.mjs` — exists. `HPLAN` 76-84 (task 2 in the old shape), `planned`, `passReview`, `delivered`, `writeResult`.
+- `tests/govkit/plan.test.mjs` — exists. `PLAN` 161-232, the raw-template parse test 694-702, `REF_PLAN` 711-729, `checkPlanRefs` cases 743-765, `PLAN_CASES` 549. The cheapest seam for the parser and the template example.
+- `tests/govkit/hand-packets.test.mjs`, `hand-return.test.mjs`, `hand-rereview.test.mjs`, `action-intent.test.mjs`, `deliver.test.mjs` — exist. Packet content 58-118, refusal cases 119-148, the model-override test 149; result filing, timers and expected times; re-review packets and the delivery-fix lines 168; planning paths and the intent stage; `commandsOf` 38-41 and the unplanned-file case. Every proof the plan needs has a neighbouring case.
+- `records:items/atomic-task-slicing.md` — exists. The four scenarios, including "A worker weakens a check": identity, scope, read and write boundaries and proof fixed; altered criteria cannot pass or widen authority.
+- `records:research.md` entries 131 (bounded slices and fixed criteria), 198 (follow-ups are adjacent; approval paths authorize at different points), 200 (the question), 201 (the partial dispatch trace, committed) — exist. 201's conclusions reproduced here from the code; its one wrong sentence is named under Supersedes.
+- `plans/atomic-task-slicing/plan.md` and `ledger.md` — exist. The approved Meaning, the eight open review findings, two notes, and the tasks under review.
+- `change/rules-trimmed` (branch, compared through git only) — exists but not used directly. Overlaps `govkit/text-limits.txt` and `tests/govkit/action-intent.test.mjs`; adds `govkit/audit/rules-trimmed-trial.md`, which shows the audit log home in use.
+- `.govkit/hand/research-20261212124649/packet.md`, `.govkit/hand/research-20261212122308/` — exist. The unit and the earlier partial trace; read as inputs, not as authority.
+
+## External sources
+
+None needed. Report 131 already holds the established practice (Anthropic's *Building effective agents*, Aider's lint/test interface, *Super Simple Software Factory*) and reports 193/194 were named as the source reviews; the question limits this unit to the repository, and no design choice here turns on a new outside source.
+
+## What this changes
+
+Rules in: `Write`/`Mechanical` as parser labels with containment and eligibility checks; eligibility paired with `Profile: cheap-executor`; one shared assignment projection for pinning and reuse; a name-level staged/unstaged/untracked baseline read at dispatch and compared at return; a fixed first/last line for `## Proof observed` so a substituted or omitted command cannot file evidence; the task format recorded by a command-written trailer; `govkit/audit/` as the trial's evidence home with a cleanup check.
+
+Rules out: `worktreeTree` alone as the index baseline; a tree-object or content baseline for a scope check; pinning only the task text and proof; inferring the task format from a missing label; `check-cards` as the proof of a kit-text edit; the trial ending with no durable record; and leaving the reuse projection narrower than the pinned fields.
+
+It leaves the approved policy untouched: approval order, the in-place and simple paths, independent review, acceptance, the delivery check's own report, the correction counter, the trial caps (six launches, US$2, two setup fixes) and the no-commit rule for workers.
+
+## Not checked
+
+No test file was run, so every test-name claim is from reading the file, not from a run. `hand-end.test.mjs`, `hold.test.mjs`, `deliver.test.mjs`'s later cases and `complete-*` tests were not read in full; they are named only where they import the builders. The trial's real cost and duration were not estimated, and no scratch project was made. The exact byte effect of the wording work in repair 5 is unknown; 11583 is the plan's own rows applied literally to today's file. `change/rules-trimmed` was compared through `git diff` only, as the question requires, and no other worktree was opened. Whether the delivery review's aggregate report would have to change was not re-derived beyond noting that the plan excludes it.
+
+## Supersedes
+
+Partly corrects report 201, on one observed point and one recommendation, with no ledger finding overturned. 201 says `worktreeTree` "includes staged, unstaged and untracked files"; it records worktree content only, so a staged edit later masked by the worktree is invisible (see `deliver.mjs:124-130`). 201 also recommends that eligibility need no new field, read from `Profile: cheap-executor` plus a command proof; the approved plan records `Mechanical`, so that recommendation is overtaken, and the pairing rule above is the smaller change now.
