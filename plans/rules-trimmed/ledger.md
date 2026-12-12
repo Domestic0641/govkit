@@ -4915,3 +4915,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 46
+kind: delivery-review
+record: plan-ledger
+plan: rules-trimmed
+action: delivery-review
+route: passed
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 28561e52a
+summary: Separate trial snapshots and comparisons correctly attributed; the full project check passed.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+Only the trial audit changed after the independent review. It separates the stopped working-tree snapshot from the committed isolated snapshot and identifies the distinct fail-fast command in the latter: both comparisons preceded the successful explicit project/workspace creation. Source hashes identify the compared files, rather than suggesting a new check of the deleted fixture.
+
+## Checked against
+Checked the one changed audit file and trial provenance evidence against the fresh review finding, the original two setup observations, the approved task and waiver record. The counted clones still have recorded completion but no separate byte comparisons, and whole-install equality, per-run receipt or fetch, and independent timer cleanup stay unverified and waived. No fixtures were rerun and no extra action needed approval. The delivery command reports 891 passing tests in 290.2 s with no file over the configured limit; the audit proof remains an observation. No change to the reviewer’s previous judgments outside this correction.
+
+## Findings
+none
