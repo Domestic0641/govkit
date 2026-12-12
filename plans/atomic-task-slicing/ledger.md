@@ -229,3 +229,51 @@ none
 - [corrected] Cite the completed source report (#205), not its question (#204), in Research relied on. This corrects the evidence pointer without altering the approved decision. · evidence: plan.md:100; records:research.md:15432–15471 identifies the open question and answered report separately; govkit/records/plan.md:127–131 requires the entry that settled the point · touches: meaning · why: The plan cites the committed answered report, not the question. The evidence description and approved decision are unchanged.
 - [corrected] Separate the green proof selectors for parser and lifecycle work from the later rendered-template and correction-reuse cases. Give the later cases distinct names outside the early patterns and include both in the test-only baseline via alternation; keep the same assertions. · evidence: plan.md steps 1.1 and 2.1 prefix those cases with “atomic task format” and “atomic task lifecycle”; proofs 5 and 6 therefore require changes first made by 10 and 12 respectively, outside the earlier workers' files · touches: tasks · why: Separated the early and later proof selectors, preserved the complete test-only baseline, and assigned the two independent fresh fixture migrations with focused existing proofs.
 - [corrected] Assign explicit migration steps for the independent fresh simple plans in open.test.mjs and hold.test.mjs and affected literal substitutions, with focused existing simple-route and hold proofs. Keep legacy histories distinct. · evidence: tests/govkit/open.test.mjs:511,570–593 and tests/govkit/hold.test.mjs:16–41,71–72 construct or alter task text locally; both simple plans edit the Read file and lack Write and Mechanical. Steps 6.3–6.4 can change only fixtures.mjs and hand-shared.mjs · touches: tasks · why: Separated the early and later proof selectors, preserved the complete test-only baseline, and assigned the two independent fresh fixture migrations with focused existing proofs.
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: plan-review
+route: passed
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: b706ebc73
+summary: All three corrections hold: the answered report is cited, proof selectors respect implementation order and both independent simple plans have migration steps.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: wording: Correct the research citation and stage the proofs and fresh fixture migration without changing the approved work.
+
+## Read
+At b706ebc73 against 5ac8c4fb4: packet, plan, planning purpose and item, relevant planning and kit-text requirements, research summary 131 and question/report 204''�205.
+Checked the corrected selectors against the plan and open.test.mjs and hold.test.mjs, the testing and documentation standards and ratings rule.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. The two baseline patterns include the later cases by alternation. Parser and lifecycle proofs now exclude those cases; grouping uses its own file, and tasks 10''�12 select the three later cases separately. Steps 6.5''�6.6 cover both local builders and the broken and repaired substitutions under the listed tests/govkit/ folder. All three existing case names match (open:507,577; hold:71). No new planner work.
+
+## Are the Tests and Documentation sections sound?
+Yes. The same contract assertions run before and after implementation, with narrow green checks only when the behavior is due. Existing route fixtures exercise real approval, validation and hold transitions without adding a suite run. Documentation unchanged since entry 3.
+
+## Are the stated risks true, and what was left out?
+The independent builders really do edit their sole Read file (open:570''�575; hold:36''�41). Migrating only shared fixtures would miss both. The new steps preserve refusal, repair and hold checks rather than exempting fresh plans as legacy. No further risk from the corrections; otherwise unchanged since entry 3.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. The repaired proofs still check explicit boundaries and eligibility on fresh plans without moving approval or weakening legacy handling. This keeps the work executable from the plan. Otherwise unchanged since entry 3.
+
+## Is the research enough to judge the approach?
+Yes. Research 204 asks the question; 205 is the answered source trace. Its fixture warning is borne out by the local plans. Its name-only suggestion would miss further edits to an already dirty file; the plan explicitly rejects that suggestion and claims no runtime proof. The citation correction changes no decision.
+
+## Is there a better way the plan did not list?
+unchanged since entry 3
+
+## Is the plan's level right?
+High risk of silently crediting unauthorized edits, middle openness because pinning alone and checking net edits are distinct choices, high reach across approval paths, dispatch and evidence. Agree with owner approval before challenge review; unchanged since entry 3.
+
+## What could be improved
+none
+
+## Findings
+none
