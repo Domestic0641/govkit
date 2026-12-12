@@ -691,3 +691,38 @@ test('atomic task return: a repeated bad return does not add the same finding tw
   handWait(ctx(wt, {launcher: f.l}), {id: r.id});
   assert.equal(count(), first, 'the second refusal files no second copy of the finding');
 }));
+
+// ---- atomic retry boundary and tracked ignored path: a refused attempt's leftover work, and a tracked file the ignore rules match,
+// are both seen, so neither can be carried into an accepted pass (plan atomic-task-slicing, task 4.2).
+test('atomic retry boundary: an edit left outside the list by a refused attempt stops the re-hand before it launches', () => inRepo(repo => {
+  const wt = atWork(repo), f = fake(), first = hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'});
+  // The attempt edits a file outside its Write list, and its return is refused on that edit; the edit is left where it is.
+  writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nleft outside the write list\n');
+  writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), resultText(wt, first.id));
+  handWait(ctx(wt, {launcher: f.l}), {id: first.id});
+  assert.notEqual(handJson(wt, first.id).state, 'returned', 'the first attempt is refused, not taken as a pass');
+  assert.equal(passedFiled(wt), false, 'the refused attempt files no evidence');
+  const runs = () => f.calls().filter(c => c[0] === 'run').length, before = runs();
+  let said = '';
+  try { hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.match(said, /outside|boundary|retry|previous|left/i, 'the re-hand is refused over the edits the refused attempt left outside the list');
+  assert.equal(runs(), before, 'nothing is launched for the refused re-hand');
+  assert.ok(readFileSync(join(wt, 'README.md'), 'utf8').includes('left outside the write list'), 'the refused work is left as it was, not reset');
+}));
+
+// A file tracked before the ignore rules matched it: the worktree comparison must still see it, so an edit or a deletion to it alone
+// cannot pass as work inside the task's Write list.
+for (const [name, change] of [
+  ['an edit only in the worktree', wt => writeFileSync(join(wt, 'loose.txt'), 'edited only in the worktree\n')],
+  ['a deletion only in the worktree', wt => rmSync(join(wt, 'loose.txt'))],
+]) test(`atomic tracked ignored path: ${name} is an open finding, though the ignore rules hide it`, () => inRepo(repo => {
+  const wt = atWork(repo), rules = join(wt, '.gitignore');
+  writeFileSync(rules, (existsSync(rules) ? readFileSync(rules, 'utf8') : '') + '\nloose.txt\n');
+  writeFileSync(join(wt, 'loose.txt'), 'tracked before it was excluded\n');
+  git(wt, 'add', '.gitignore'); git(wt, 'add', '-f', 'loose.txt');
+  git(wt, 'commit', '-q', '-m', 'a tracked file the ignore rules now match');
+  const f = fake(), r = hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'});
+  change(wt);
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), resultText(wt, r.id));
+  refusedReturn({wt, id: r.id, h: handJson(wt, r.id), out: handWait(ctx(wt, {launcher: f.l}), {id: r.id})}, /outside|Write|boundary|delete|tracked/i);
+}));

@@ -1222,3 +1222,91 @@ test('atomic task correction reuse: a Write boundary corrected alone needs its t
   assert.doesNotMatch(out, /## Already delivered/, 'the corrected Write boundary invalidates the earlier evidence');
   assert.match(out, /govkit hand p1 --unit tasks --tasks 1/, 'the task is handed again');
 }));
+
+// ---- atomic exact route and reuse regression (plan atomic-task-slicing, task 2.4): the route and its receipt accept a task that reads
+// nothing, refuse anything that is not a file, and refuse to keep a legacy Read or a later proof command as unchanged evidence.
+const RTASK = (o = {}) => `### 1. Add search
+
+Realizes: Notes can be searched
+
+Write: \`search.txt\`
+
+Read: ${o.read ?? 'none'}
+
+Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
+
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: ${o.proof ?? '`test -f search.txt` shows it is there'}
+Where: a worker
+Profile: ${o.profile ?? 'executor: the search wording is judged'}
+`;
+const ROUTE_PLAN = (o = {}) => NEWPLAN().replace(/### 1\. Add search[\s\S]*$/, RTASK(o));
+// A fresh planning start with a plan written into its draft, for the receipt and the route to read.
+const drafted = (repo, plan) => { const c = ctx(repo), dir = intentDir(repo);
+  start(c, {action: 'planning', name: 'p1'}); rateStartingItems(c, 'p1'); draftPlan(c, {name: 'p1', items: 'alpha'});
+  writeFileSync(join(dir, 'plan.md'), plan); return c; };
+
+test('atomic exact route: Read: none passes the plan receipt and the written route', () => inRepo(repo => {
+  seededIntent(repo);
+  const c = drafted(repo, ROUTE_PLAN());
+  const receipt = recordSubmit(c, {name: 'p1', kind: 'plan'});
+  assert.ok(receipt.complete, `the plan receipt accepts a task whose Read line is "none": ${receipt.output}`);
+  assert.doesNotThrow(() => route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true}), 'the written route accepts a task whose Read line is "none"');
+}));
+
+test('atomic exact route: a Git tree on an exact file list is refused', () => inRepo(repo => {
+  seededIntent(repo);
+  const c = drafted(repo, ROUTE_PLAN({read: '`tests/govkit`'}));
+  refusedAt(() => route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true}), /tests\/govkit|file|tree|directory/i);
+  assert.equal(recordSubmit(c, {name: 'p1', kind: 'plan'}).complete, false, 'the receipt refuses a tree on a list of files too');
+}));
+
+test('atomic exact route: a path after none on a list is refused', () => inRepo(repo => {
+  seededIntent(repo);
+  const c = drafted(repo, ROUTE_PLAN({read: 'none `README.md`'}));
+  refusedAt(() => route(c, {action: 'planning', name: 'p1', route: 'plan written', check: true}), /none|README|list|exact/i);
+  assert.equal(recordSubmit(c, {name: 'p1', kind: 'plan'}).complete, false, 'the receipt refuses a path left after none as well');
+}));
+
+test('atomic reuse regression: a legacy plan whose Read text changed needs its task handed again', () => inRepo(repo => {
+  seededIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: NEWPLAN()}).worktree, planFile = join(wt, 'plans', 'p1', 'plan.md');
+  // The history an earlier kit left on the change branch: the plan in the old shape, committed with no record of the format.
+  writeFileSync(planFile, OLDPLAN());
+  git(wt, 'add', 'plans/p1/plan.md'); git(wt, 'commit', '-q', '-m', 'planning: plan written (plan p1)');
+  rmSync(join(wt, '.govkit', 'drafts', 'plan-p1'), {recursive: true, force: true});
+  // A fresh start on the committed plan: no format marker, so the old shape is kept as the branch holds it.
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'});
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  for (const f of findingsOf(readLedger(wt, 'p1')).filter(x => x.status === 'open')) settle(ctx(wt), {name: 'p1', ref: `${f.entry}.${f.n}`, status: 'corrected', touches: 'tasks', why: 'the Read text was corrected'});
+  // Only the legacy Read prose changes: the code and every other term of the task stay as the evidence found them.
+  writeFileSync(planFile, read(planFile).replace('Read: the files read to write the task: `README.md`', 'Read: the files read to write the task: `capabilities/notes.md`'));
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'});
+  assert.match(next(ctx(wt), {name: 'p1'}).output, /next: execute for plan p1/, 'the correction returns to execute');
+  let out = '';
+  assert.doesNotThrow(() => { out = start(ctx(wt), {action: 'execute', name: 'p1'}).output; });
+  assert.doesNotMatch(out, /## Already delivered/, 'a changed legacy Read text invalidates the earlier evidence');
+  assert.match(out, /govkit hand p1 --unit tasks --tasks 1/, 'the task is handed again');
+}));
+
+test('atomic reuse regression: a changed later proof command on a new ineligible task needs its task handed again', () => inRepo(repo => {
+  seededIntent(repo);
+  // The proof of an ineligible task may name more than one command: its first, and a later one the evidence also rests on.
+  const wt = openAndPlan(repo, {plan: NEWPLAN().replace(/^Proof: .*$/m, 'Proof: `test -f search.txt` shows it is there, and `test -f README.md` shows the notes')});
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  for (const f of findingsOf(readLedger(wt, 'p1')).filter(x => x.status === 'open')) settle(ctx(wt), {name: 'p1', ref: `${f.entry}.${f.n}`, status: 'corrected', touches: 'tasks', why: 'the later proof command was corrected'});
+  const planFile = join(wt, 'plans', 'p1', 'plan.md');
+  // Only the second command of an ineligible task's proof changes; its Write, Read, steps and code stay as they were.
+  writeFileSync(planFile, read(planFile).replace('`test -f README.md`', '`test -f capabilities/notes.md`'));
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'});
+  assert.match(next(ctx(wt), {name: 'p1'}).output, /next: execute for plan p1/);
+  let out = '';
+  assert.doesNotThrow(() => { out = start(ctx(wt), {action: 'execute', name: 'p1'}).output; });
+  assert.doesNotMatch(out, /## Already delivered/, 'a changed later proof command invalidates the earlier evidence');
+  assert.match(out, /govkit hand p1 --unit tasks --tasks 1/);
+}));

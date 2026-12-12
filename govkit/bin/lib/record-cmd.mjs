@@ -9,9 +9,9 @@ import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, wi
 import {footEntry} from './foot.mjs';
 import {planFile, itemFile} from './paths.mjs';
 import {readRecord} from './store.mjs';
-import {inCommand} from './git-store.mjs';
+import {inCommand, git} from './git-store.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
-import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary} from './plan.mjs';
+import {parsePlan, checkPlan, checkPlanRefs, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, PLAN_FORMAT} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, DRAFT_FILE, restoreFoot} from './items.mjs';
@@ -533,13 +533,19 @@ export function effectiveItems(repo, t, stage, dir, ids) {
 }
 function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), items = effectiveItems(repo, t, stage, dir, plan.items);
-  const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan), format: readStart(dir)?.planFormat ?? planFormatOf(repo, t)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
+  const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), format = readStart(dir)?.planFormat ?? planFormatOf(repo, t), tasksStage = stage === 'open';
+  const bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan), format}).filter(m => !/Research relied on: #/.test(m));
+  // The new format's exact lists are checked here as the route checks them, with a Git file predicate: a folder is not a file and
+  // "none" is a list with nothing on it. A plan from before the format keeps the receipt it always had.
+  const refs = format === PLAN_FORMAT ? checkPlanRefs(plan, {items, format, entries: null,
+    has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null,
+    isFile: path => git(repo, ['cat-file', '-t', `HEAD:${path}`], {soft: true})?.trim() === 'blob'}) : [];
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
   const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, ...(due ? [] : [{name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'}]),
     ...sections.map(name => ({name, section: name, status: 'ok'}))];
   if (tasksStage) rows.push(...['Tests', 'Documentation'].filter(n => !dueBlocksOf(kitRoot, plan, kitText) || dueBlocksOf(kitRoot, plan, kitText).includes(n)).map(n => ({name: n, section: n, status: 'ok'})), {name: 'Tasks', section: 'Tasks', status: 'ok'});
-  const problems = bad.filter(m => tasksStage || !tasksPartProblem(m)).map(m => ({...planGap(m, plan, due), what: m}));
+  const problems = [...new Set([...bad.filter(m => tasksStage || !tasksPartProblem(m)), ...refs])].map(m => ({...planGap(m, plan, due), what: m}));
   for (const r of rows) if (r.status === 'ok' && bad.some(m => new RegExp(`^Meaning: "${r.name}" is missing`).test(m))) r.status = 'missing';
   return {rows: merge(rows, problems)};
 }

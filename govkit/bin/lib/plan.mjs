@@ -765,6 +765,7 @@ export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?
 // Why a path a task's Write or Read list gives is not exact, and so cannot be used as an edit boundary.
 function pathProblem(path) {
   if (!path) return 'is empty';
+  if (/^\.\//.test(path)) return 'is written with a leading dot-slash; give the exact path without it, as the repository names it';
   if (/[*?\[\]{}]/.test(path)) return 'is a glob; list the exact files, never a pattern';
   if (path.startsWith('/') || path.startsWith('\\') || path.split('/').includes('..')) return 'points outside the repository; give a path relative to its top folder';
   if (path.endsWith('/')) return 'is a folder; list the exact files inside it';
@@ -778,7 +779,9 @@ function pathProblem(path) {
 function atomicTaskProblems(t, who) {
   const out = [], list = (label, raw, entries) => {
     if (!String(raw ?? '').trim()) { out.push(`${who}: ${label} is missing or empty; list each exact file in backticks, or write "none"`); return []; }
-    if (startsNone(raw)) return [];
+    // "none" empties the list only as the word alone: a path or any other text after it is refused, never read as an empty list.
+    if (/^none$/i.test(String(raw).trim())) return [];
+    if (startsNone(raw)) { out.push(`${who}: ${label} holds text after "none"; write "none" alone for no path, or list each exact path in backticks`); return []; }
     const outside = String(raw).replace(/`[^`]*`/g, ' ').replace(/\bnew:\s*/gi, ' ').replace(/[\s,;]/g, '');
     if (outside) out.push(`${who}: ${label} holds "${quote(outside)}" outside backticks; write each exact path in backticks, or write "none"`);
     const seen = new Set();
@@ -1141,9 +1144,12 @@ export function pathsIn(line, slash) {
 }
 // Problems, one line each, in the plan's tasks: a requirement no task names, a path that is not in the repository, a ledger entry
 // that does not exist, a missing or empty Read line. `has(path)`: the file is in the repository at HEAD; `entries`: the numbers of the plan ledger's entries.
-export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []} = {}) {
+export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = has, entries = [], format = undefined} = {}) {
   const out = [], tasks = plan?.tasks ?? [];
   if (!tasks.length) return out;
+  // The new format's lists are exact files, so they are checked against the file predicate the command supplies (a tree is not a
+  // file) and a task that reads nothing says "none". A plan from before the format keeps the rules it always had, below.
+  const atomic = format !== undefined ? format === PLAN_FORMAT : tasks.some(t => t.fresh);
   const named = new Set(), realized = new Set(tasks.flatMap(t => realizesOf(t.realizes)));
   for (const s of scenariosOf(items, [...new Set(plan.items ?? [])])) {
     const key = `${s.item} · ${s.requirement}`;
@@ -1166,16 +1172,33 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
     for (const s of t.steps) if (s.file && s.isNew) made.add(s.file);
     for (const text of [t.proof, t.readText]) for (const line of String(text ?? '').split('\n')) for (const p of pathsIn(line, false)) if (p.isNew) made.add(p.path);
     for (const s of t.steps) if (s.file && !made.has(s.file) && !has(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
-    for (const [label, text] of [['Proof', t.proof], ['Read', t.readText]]) {
-      for (const line of String(text ?? '').split('\n'))
-        for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !made.has(p.path) && !has(p.path)) out.push(missing(who, label, p.path));
+    if (atomic) {
+      // A list says "none" alone or names exact paths; text after "none" is refused here too, so that a route that has not yet
+      // written the rest of the plan cannot let a malformed list through as "tasks not yet written".
+      for (const [label, raw] of [['Write', t.writeText], ['Read', t.readText]]) {
+        const text = String(raw ?? '').trim();
+        if (text && !/^none$/i.test(text) && startsNone(text)) out.push(`${who}: ${label} holds text after "none"; write "none" alone for no path, or list each exact path in backticks`);
+      }
+      // Each allowed edit and each read input is an exact file: it exists at HEAD (unless the task makes it) and it is a file, not a tree.
+      for (const [label, list] of [['Write', t.write], ['Read', t.read]])
+        for (const e of Array.isArray(list) ? list : []) {
+          if (pathProblem(e.path)) continue;   // checkPlan refuses a path that is not exact; this checks what only Git knows
+          // A file the task may edit need not exist yet; a read input it does not make must be there already. Neither may be a tree.
+          if (label === 'Read' && !e.isNew && !made.has(e.path) && !has(e.path)) out.push(missing(who, label, e.path));
+          else if (has(e.path) && !isFile(e.path)) out.push(`${who}: ${label} lists ${e.path}, which is not a file; a folder or a tree is no file, so list the exact files`);
+        }
+    } else {
+      for (const [label, text] of [['Proof', t.proof], ['Read', t.readText]]) {
+        for (const line of String(text ?? '').split('\n'))
+          for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !made.has(p.path) && !has(p.path)) out.push(missing(who, label, p.path));
+      }
+      if (!String(t.readText ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder`);
+      else if (!String(t.readText).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);
     }
-    if (!String(t.readText ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder`);
-    else if (!String(t.readText).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);
     const text = [t.title, t.realizes, t.stepsText, t.proof, t.readText, t.where].join('\n'), cited = new Set();
     for (const m of text.matchAll(/(?<!records |research |governance )\bentry (\d+)/gi)) cited.add(Number(m[1]));
     for (const m of text.matchAll(/(?<!records |research |governance )\bentries (\d+(?:(?:,| and| to|-)\s*\d+)*)/gi)) for (const n of m[1].match(/\d+/g)) cited.add(Number(n));
-    for (const n of [...cited].sort((a, b) => a - b)) if (!entries.includes(n)) out.push(`${who}: cites entry ${n}, and the plan's ledger holds no such entry`);
+    for (const n of [...cited].sort((a, b) => a - b)) if (Array.isArray(entries) && !entries.includes(n)) out.push(`${who}: cites entry ${n}, and the plan's ledger holds no such entry`);
   }
   return out;
 }

@@ -524,8 +524,11 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (action === 'execute') {
     const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), tasks = all.filter(x => !done.has(x.n));
     if (all.length && !tasks.length) return {what: 'nothing: every task is already delivered', none: true};
-    const batch = leadingWorkerTasks(tasks), group = batch.tasks;
-    return group.length && tasks.every(x => !/^here\b/i.test(x.where.trim())) ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`} : null;
+    const firstPlanner = tasks.findIndex(x => /^here\b/i.test(x.where.trim()));
+    if (firstPlanner === 0) return null;
+    const pending = firstPlanner < 0 ? tasks : tasks.slice(0, firstPlanner);
+    const batch = leadingWorkerTasks(pending), group = batch.tasks;
+    return group.length ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`} : null;
   }
   return null;
 }
@@ -1842,8 +1845,10 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);
-  const refs = checkPlanRefs(plan, {items, has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null, entries: numbers});
-  if (refs.length) throw refuse('plan-invalid', 'retry-safe', [...bad, ...refs].map((l, i) => `${i ? '\n  ' : ''}${l}`).join('') + '.');
+  const refs = checkPlanRefs(plan, {items, format: started?.planFormat, entries: numbers,
+    has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null,
+    isFile: path => git(repo, ['cat-file', '-t', `HEAD:${path}`], {soft: true})?.trim() === 'blob'});
+  if (refs.length) throw refuse('plan-invalid', 'retry-safe', [...new Set([...bad, ...refs])].map((l, i) => `${i ? '\n  ' : ''}${l}`).join('') + '.');
   // Under --check, a Meaning that passes its own checks is fingerprinted though Tests, Documentation or the tasks are not yet written.
   const pending = partly && bad.length && bad.every(tasksPartProblem) ? bad : [];
   if (bad.length && !pending.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);

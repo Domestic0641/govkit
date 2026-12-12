@@ -8,7 +8,7 @@ import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/reco
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
@@ -1340,4 +1340,39 @@ test('atomic rendered task: the plan template the planner fills yields the decla
   assert.deepEqual((t.read ?? []).map(w => w.path), ['README.md']);
   assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
   assert.deepEqual([t.proofCommand, t.proofExpected], ['node --test tests/govkit/plan.test.mjs', 'prints ok']);
+});
+
+// ---- atomic exact lists (plan atomic-task-slicing, task 1.2): only the literal word "none" empties a list, a path after it or a
+// dot-slash alias is refused rather than read as a wider boundary, and the structured assignment keeps the listed paths beside the
+// Read text the older checks still read.
+test('atomic exact lists: only the literal word "none" empties a list, and a path after it is refused', () => {
+  assert.deepEqual(taskOne({write: 'none', read: 'none'}).write, [], 'the word "none" alone is the empty list');
+  assert.deepEqual(taskOne({write: 'none', read: 'none'}).read, []);
+  for (const [name, o] of [
+    ['a path after none on Write', {write: 'none `govkit/bin/lib/plan.mjs`'}],
+    ['a path after none on Read', {read: 'none `README.md`'}],
+    ['words after none on Read', {read: 'none of these files is read'}],
+  ]) {
+    const out = formatProblems({...o, step: '(no file)'});
+    assert.ok(mentions(out, /Write|Read/).length, `${name}: a list that is not the word "none" alone is refused, not read as empty: ${out.join('|')}`);
+  }
+});
+
+test('atomic exact lists: a dot-slash alias is refused, never kept as a second name for a file already on the list', () => {
+  for (const [name, o] of [
+    ['a Write path written with a leading dot-slash', {write: '`./govkit/bin/lib/plan.mjs`'}],
+    ['a Read path written with a leading dot-slash', {read: '`./README.md`'}],
+  ]) {
+    const out = formatProblems({...o, step: '(no file)'});
+    assert.ok(mentions(out, /Write|Read/).length, `${name}: the alias is refused: ${out.join('|')}`);
+    assert.ok(out.some(x => x.includes('./') || /alias|exact/i.test(x)), `${name}: the refusal names the alias or the exact path it wants: ${out.join('|')}`);
+  }
+});
+
+test('atomic exact lists: the assignment carries the listed paths while the Read text old consumers read stays as written', () => {
+  const t = taskOne({read: '`README.md` `capabilities/notes.md`'});
+  assert.deepEqual(assignmentOf(t).read, ['README.md', 'capabilities/notes.md'], 'the structured assignment holds the exact Read paths');
+  assert.deepEqual(assignmentOf(t).write, ['govkit/bin/lib/plan.mjs'], 'and the exact Write paths');
+  assert.equal(t.readText, '`README.md` `capabilities/notes.md`', 'the Read text the older checks read is unchanged');
+  assert.deepEqual(t.read.map(e => e.path), ['README.md', 'capabilities/notes.md']);
 });

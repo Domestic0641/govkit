@@ -514,8 +514,9 @@ test('plan written checks the tasks against the repository and the ledger, and l
   writeFileSync(join(wt, 'plans/p1/plan.md'), bad);
   let got = '';
   assert.throws(() => route(ctx(wt), {...args, check: true}), e => { got = e.message; return true; }, 'the plan is refused');
-  assert.ok(got.startsWith('plan-invalid (retry-safe): ') && got.split('\n').length === 5
-    && got.includes('Realizes line names the requirement "Notes can be searched" (item alpha)') && got.includes('Read is missing or empty') && got.includes('Read is empty')
+  // The new format's exact lists give one message for the empty Read line (not the old text rule's second one), and every other problem keeps its line.
+  assert.ok(got.startsWith('plan-invalid (retry-safe): ') && got.split('\n').length === 4
+    && got.includes('Realizes line names the requirement "Notes can be searched" (item alpha)') && got.includes('Read is missing or empty')
     && got.includes('step 1.1 names govkit/nope.mjs, which is not in the repository at HEAD') && !got.includes('govkit/fresh.mjs') && got.includes('cites entry 7'), `one line each, all at once: ${got}`);
   // the same plan with its repairs is taken (the approval entry is entry 2 once written: a citation of it holds)
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1')

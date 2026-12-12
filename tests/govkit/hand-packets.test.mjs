@@ -3,7 +3,8 @@
 // This file: the packets, refusals, waits, review levels, workspaces and the corrections after the review of the hand-over.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, chmodSync} from 'node:fs';
+import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, chmodSync, mkdtempSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
@@ -968,4 +969,49 @@ test('atomic task dispatch: an eligible task runs on cheap-executor, and an auth
   const over = b.calls().find(c => c[0] === 'run');
   assert.deepEqual([over[over.indexOf('--model') + 1], over[over.indexOf('--thinking') + 1]], ['claude-bridge/claude-opus-5-5', 'high']);
   assert.notEqual(two.id, one.id);
+}));
+
+// ---- atomic prelaunch pin: the saved assignment and its baseline are on disk before the launcher can act (plan atomic-task-slicing)
+// The launcher is a fake `paseo` that answers in-process calls: its `run` answer reads the hand folder in the same call that starts the worker,
+// so what it sees is what was there when the launcher was invoked, not what a later write put beside it.
+const PIN_FAKE = `#!/usr/bin/env node
+const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
+fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
+const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));
+if (argv[0] === 'run') {
+  const m = /Read the file (\\S+) in full/.exec(argv.at(-1) || '');
+  let hand = null;
+  try { hand = JSON.parse(fs.readFileSync(path.join(path.dirname(m[1]), 'hand.json'), 'utf8')); } catch (e) { hand = null; }
+  fs.writeFileSync(path.join(dir, 'seen.json'), JSON.stringify({packet: Boolean(m), hand}));
+}
+for (let n = argv.length; n > 0; n--) {
+  const a = answers[argv.slice(0, n).join(' ')];
+  if (!a) continue;
+  if (a.out !== undefined) process.stdout.write(typeof a.out === 'string' ? a.out : JSON.stringify(a.out));
+  if (a.err) process.stderr.write(a.err);
+  process.exit(a.code ?? 0);
+}
+process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
+`;
+const PIN_ANSWERS = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
+  run: {out: {id: 'a1'}}, inspect: {out: {Status: 'idle'}}, 'agent detach': {out: {}}, archive: {out: {}}};
+
+test('atomic prelaunch pin: the saved assignment, its immutable terms and the original baseline are there before the start can act', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const dir = mkdtempSync(join(tmpdir(), 'kit-pin-launch-')), cli = join(dir, 'paseo');
+  try {
+    writeFileSync(cli, PIN_FAKE); chmodSync(cli, 0o755); writeFileSync(join(dir, 'answers.json'), JSON.stringify(PIN_ANSWERS));
+    const r = hand(ctx(wt, {launcher: {kind: 'paseo', cli}}), {...P, unit: 'tasks', tasks: '1'});
+    const at = JSON.parse(readFileSync(join(dir, 'seen.json'), 'utf8'));
+    assert.equal(at.packet, true, 'the packet was written before the launcher ran');
+    assert.ok(at.hand, 'the hand record is saved before the launcher is invoked, so an interrupted start still has its pin');
+    assert.deepEqual({task: at.hand.assignment?.task, write: at.hand.assignment?.write, read: at.hand.assignment?.read, mechanical: at.hand.assignment?.mechanical,
+      command: at.hand.assignment?.proof?.command, expected: at.hand.assignment?.proof?.expected},
+    {task: 1, write: ['search.txt'], read: ['README.md'], mechanical: 'eligible', command: 'test -f search.txt', expected: 'shows the file is there'},
+    'the terms the return is checked against are already saved');
+    assert.equal(at.hand.assignment?.commit, headOf(wt), 'the baseline is the commit the hand was taken at, saved before the start');
+    assert.equal(at.hand.id, r.id, 'the record seen at the launcher is the hand this command reports');
+    assert.equal(handJson(wt, r.id).assignment?.commit, at.hand.assignment?.commit, 'the same assignment is kept after the start returns');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 }));
