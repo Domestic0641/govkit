@@ -1435,3 +1435,38 @@ summary: the owner answered 3 rounds of findings
 - entry 30
 - entry 31
 - entry 33
+
+---
+
+entry: 35
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 33c1ec260
+summary: Verified the existing caller-origin guard and its focused regressions.
+task: 1
+outcome: done
+worker: tasks-20261212020150 · openai-codex/gpt-6.2-sol
+
+## Done
+`tests/govkit/git-store.test.mjs` already covers primary, retired, same-name reuse, active own-change and unrelated calls, and ambiguous origins. `govkit/bin/lib/complete.mjs` shares a read-only acceptance receipt lookup with completion. `govkit/bin/lib/git-store.mjs` distinguishes the actual retired child from the enclosing primary Git top. `govkit/bin/govkit.mjs` checks the caller before named mutation dispatch and retains the real cwd; `govkit/bin/lib/action.mjs` uses the validated caller context for naming and planning.
+
+## Proof observed
+`node --test --test-name-pattern='intake caller origin' tests/govkit/git-store.test.mjs`: 2 tests ran, 2 passed, 0 failed (1.11 s total); active unrelated and conflicting origins were rejected: passed
+
+## Differs from the task
+The implementation and tests were already present at the packet base; reverified without edits or commits. The earlier test-before-code history deviation is recorded and settled in the plan ledger.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
