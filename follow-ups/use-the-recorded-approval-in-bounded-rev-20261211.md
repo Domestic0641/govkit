@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: approval-comparison-defect
 - project: none
-- status: open
-- note: open: Both
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
