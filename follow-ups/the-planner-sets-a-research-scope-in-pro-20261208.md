@@ -29,5 +29,5 @@ What size of packet one session can finish; whether the kit can compare a report
 - for: research
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: research-completeness (the owner said: Approve)
