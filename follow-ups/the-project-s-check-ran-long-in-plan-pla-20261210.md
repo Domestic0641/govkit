@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: planning-redesign
 - project: none
-- status: open
-- note: open: yes
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
