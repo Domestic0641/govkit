@@ -309,3 +309,12 @@ Actions: none
 Proof: `node --test --test-name-pattern="start refuses what is not allowed" tests/govkit/action-intent.test.mjs` passes with the direct checkout check and both start checks.
 Where: a worker
 Profile: executor: verify the correct target and inferred stage.
+
+### 19. Leave requirement application to completion
+Realizes: One session owns a piece of work at a time; A session is named by its role and what it works on; A change's sessions sit in the change's own workspace
+Read: `govkit/bin/lib/complete.mjs`, `capabilities/sessions.md`
+Actions: none
+- 19.1 `capabilities/sessions.md`: completion preflight refused direct requirement edits from step 3.4. Supersede that step: verify only the nine duplicated scenario and ownership lines differ from the merge base with main, then restore this file alone to that base in the change worktree. Leave approved item blocks untouched for completion to apply once. No edits to wording, no commits or merge.
+Proof: `git diff --exit-code main -- capabilities/sessions.md` exits zero. Report the verified scope before restoration.
+Where: a worker
+Profile: executor: mechanical restoration only, without writing requirement wording.
