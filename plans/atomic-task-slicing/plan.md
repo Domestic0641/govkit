@@ -206,7 +206,7 @@ Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/hand-rereview.test.mjs`, `govkit/cards/execute.md`
 Actions: none
 - 7.1 `govkit/bin/lib/action.mjs`: Select an eligible task alone and end an ordinary contiguous same-profile group before the next eligible task. Print the next task or group in both the usual and mixed worker/planner cases without changing which planner-only work may be done here. Use the staged grouping checks.
-- 7.2 `govkit/bin/lib/action.mjs`: Fix the command that prints the next hand, not only the grouping helper. Mixed work keeps the full card and shows the next eligible worker task when due; do not skip pending earlier planner work or group across it.
+- 7.2 `govkit/bin/lib/action.mjs`: Fix the command that prints the next hand, not only the grouping helper. Mixed work keeps the full card and shows the next eligible worker task when due; do not skip pending earlier planner work or group across it. In start rendering, distinguish a recommendation from eligibility for a shortened card. Only all-worker execution can use the existing short view. For mixed work, display the recommendation in the full view and record its inputs as shown; keep the existing short review/worker-only behavior. The owner answered “Yes” to this repair and continuing the existing delivery repairs.
 Proof: `node --test --test-name-pattern="atomic task lifecycle|atomic mixed execute" tests/govkit/hand-rereview.test.mjs` passes.
 Where: a worker
 Profile: cheap-executor: bounded grouping with a focused command proof

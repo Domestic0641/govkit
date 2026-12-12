@@ -1691,4 +1691,23 @@ none
 none
 
 ## Findings
-- [open] Mixed execute output must show the next eligible worker task while preserving the full card · evidence: focused test `atomic mixed execute: the next eligible worker task is recommended beside a later planner-only task` in `tests/govkit/hand-rereview.test.mjs` · touches: tasks
+- [corrected] Mixed execute output must show the next eligible worker task while preserving the full card · evidence: focused test `atomic mixed execute: the next eligible worker task is recommended beside a later planner-only task` in `tests/govkit/hand-rereview.test.mjs` · touches: tasks · why: Task 7 now separates the recommendation from the short-view choice so mixed work shows the recommendation without losing the full card.
+
+---
+
+entry: 36
+kind: owner-answer
+record: plan-ledger
+plan: atomic-task-slicing
+action: planning
+route: corrected
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: Yes
+base: 00ecf4635
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 14
+- entry 28
+- entry 29
