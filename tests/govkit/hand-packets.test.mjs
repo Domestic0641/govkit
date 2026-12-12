@@ -1016,3 +1016,24 @@ test('atomic prelaunch pin: the saved assignment, its immutable terms and the or
     assert.equal(handJson(wt, r.id).assignment?.commit, at.hand.assignment?.commit, 'the same assignment is kept after the start returns');
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }));
+
+// ---- atomic unresolved launch (plan atomic-task-slicing, task 3.3): a start whose answer never came cannot be waited into a failure, and
+// handed again, while the first worker may still be running. It stays unresolved and visible until it is settled.
+test('atomic unresolved launch: a wait with no result leaves the launch unresolved, and a second hand refuses without launching', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake({run: {out: 'started, maybe'}}), runs = () => runsOf(calls);
+  let id;
+  assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}),
+    e => e instanceof Refusal && Boolean(id = /govkit-hand=(\S+?) before/.exec(e.message)?.[1]), 'the start is uncertain, with its hand recorded');
+  assert.equal(handJson(wt, id).state, 'unknown');
+  // The worker is gone from the host and no result came back: the intent before the launch is kept, and the launch is unresolved, not failed.
+  // Then the same task is handed again, whatever the wait decided.
+  const w = handWait(ctx(wt, {launcher: l}), {id}), shown = status(ctx(wt, {launcher: l})).output, before = runs();
+  let said = '';
+  try { hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.deepEqual({state: handJson(wt, id).state, visible: new RegExp(`${id}: .*(unknown|uncertain)`).test(shown),
+    refused: /uncertain|unresolved|may still|may have started|still out/i.test(said), launched: runs() > before},
+  {state: 'unknown', visible: true, refused: true, launched: false},
+  `a missing result leaves the first launch unresolved and visible, and a second hand refuses without launching: ${w.output}`);
+}));

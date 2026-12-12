@@ -9,7 +9,7 @@ import {spawnSync, spawn} from 'node:child_process';
 import {hand, handWait, handStop, handAgain, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
-import {git, KIT, toMeaning} from './fixtures.mjs';
+import {git, KIT, toMeaning, built} from './fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, passReview, P, fillText} from './hand-shared.mjs';
 
@@ -603,7 +603,10 @@ const resultText = (repo, id, o = {}) => {
   return fillText(sk, {summary: 'atomic task 1', outcome: o.outcome ?? 'done', task: o.task ?? '1', worker: 'test'})
     .replace(/## Proof observed\n[\s\S]*?(?=\n## )/, `## Proof observed\n${proofBody(sk, o)}\n`);
 };
-const atWork = (repo, o = {}) => { const wt = planned(repo, undefined, false, RPLAN()); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; };
+// Built once per test process and copied into each case, rather than reviewed and started again for every row: the bounded fixture the
+// delivery review asked for. The state each case starts from is the same one, with its paths and refs rewritten to the case's folder.
+function buildAtWork(repo) { const wt = planned(repo, undefined, false, RPLAN()); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; }
+const atWork = repo => built(repo, buildAtWork);
 const dispatch = (wt, over = {}) => hand(ctx(wt, {launcher: fake(over).l}), {...P, unit: 'tasks', tasks: '1'});
 // One return, written as the packet asks, then waited for.
 function returned(repo, {o = {}, before = null, pre = null} = {}) {
@@ -725,4 +728,41 @@ for (const [name, change] of [
   change(wt);
   writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), resultText(wt, r.id));
   refusedReturn({wt, id: r.id, h: handJson(wt, r.id), out: handWait(ctx(wt, {launcher: f.l}), {id: r.id})}, /outside|Write|boundary|delete|tracked/i);
+}));
+
+// ---- atomic unusable baseline and atomic partial retry (plan atomic-task-slicing, task 4.3): a pin whose state before the hand cannot be
+// read is refused by name, never compared as though nothing had changed; and a taken partial result does not open a clean chain for an
+// edit nothing attributes to the task.
+for (const [name, broken] of [
+  ['an absent snapshot', () => undefined],
+  ['a malformed index map', s => ({...s, index: 'not a map of paths'})],
+  ['a malformed worktree map', s => ({...s, worktree: 42})],
+]) test(`atomic unusable baseline: ${name} is refused explicitly, never read as "nothing changed"`, () => inRepo(repo => {
+  const run = returned(repo, {before: (wt, r) => {
+    const f = join(wt, '.govkit', 'hand', r.id, 'hand.json'), h = JSON.parse(readFileSync(f, 'utf8'));
+    h.assignment.snapshot = broken(h.assignment.snapshot);
+    writeFileSync(f, JSON.stringify(h));
+  }});
+  assert.notEqual(run.h.state, 'returned', 'a return against a pin that cannot be read is not a pass');
+  assert.equal(passedFiled(run.wt), false, 'and no successful evidence is filed');
+  assert.match(run.out.output, /baseline|snapshot|state before|unusable|cannot be checked|no usable state/i, 'the refusal names the state before the hand it cannot read');
+}));
+
+test('atomic partial retry: a taken partial result does not open a clean chain for an unattributed edit', () => inRepo(repo => {
+  const wt = atWork(repo), f = fake(), first = dispatch(wt);
+  assert.ok(wt.startsWith(repo), 'the reviewed and started fixture is a copy at this case\'s own path');
+  assert.ok(git(wt, 'rev-parse', '--absolute-git-dir').trim().startsWith(repo), 'and its worktree points at this case\'s repository');
+  // The attempt's own work is inside its Write list, and its result is taken as a partial one, not a pass.
+  writeFileSync(join(wt, 'search.txt'), 'part of the search\n');
+  writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), resultText(wt, first.id, {outcome: 'partly done'}));
+  handWait(ctx(wt, {launcher: f.l}), {id: first.id});
+  assert.equal(handJson(wt, first.id).state, 'returned', 'the partial result was taken');
+  assert.equal(passedFiled(wt), false, 'and no pass was recorded for the task');
+  // An edit nothing attributes to the task appears before it is handed again.
+  writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nunattributed edit\n');
+  const runs = () => f.calls().filter(c => c[0] === 'run').length, before = runs();
+  let said = '';
+  try { hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.match(said, /outside|boundary|retry|previous|left|attribut/i, 'the re-hand is refused over the edit nothing attributes to the task');
+  assert.equal(runs(), before, 'nothing is launched for the refused re-hand');
 }));

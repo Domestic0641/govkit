@@ -168,6 +168,12 @@ export function snapshotOf(repo) {
     return {index, worktree: entriesOf(repo, env)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
+// Whether a stored snapshot can be compared at all: both sides are maps of repository path to "mode content id". A baseline that is absent or
+// malformed is never read as an empty one, which would make every path look either changed or unchanged.
+export const usableSnapshot = s => !!s && typeof s === 'object' && !Array.isArray(s) && ['index', 'worktree'].every(side => {
+  const m = s[side];
+  return !!m && typeof m === 'object' && !Array.isArray(m) && Object.entries(m).every(([k, v]) => typeof v === 'string' && k !== '');
+});
 // The paths whose presence, mode or content differs between two snapshots on one side (`index` or `worktree`), sorted.
 export const changedPaths = (was, now, side) => {
   const a = was?.[side] ?? {}, b = now?.[side] ?? {};

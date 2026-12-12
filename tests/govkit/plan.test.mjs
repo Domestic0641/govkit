@@ -1250,7 +1250,7 @@ const mentions = (out, re) => out.filter(x => re.test(x));
 test('atomic task format: the lists and the eligibility are read as fields, not prose', () => {
   const t = taskOne();
   assert.deepEqual(t.write.map(w => [w.path, w.isNew]), [['govkit/bin/lib/plan.mjs', false]], 'the Write list is parsed as paths');
-  assert.deepEqual(t.read.map(w => w.path), ['README.md'], 'the Read list is parsed as paths');
+  assert.deepEqual(assignmentOf(t).read, ['README.md'], 'the Read list is parsed as paths, in the assignment');
   assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
   const e = taskOne({mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
   assert.deepEqual(e.mechanical, {eligible: true});
@@ -1264,7 +1264,7 @@ test('atomic task format: exact Read and Write lists, new files and "none" are t
   assert.deepEqual(made.write.map(w => [w.path, w.isNew]), [['tests/x.test.mjs', true]]);
   assert.deepEqual(mentions(formatProblems({write: '`new: tests/x.test.mjs`', step: '`new: tests/x.test.mjs`'}), /Write|Read|Mechanical/), []);
   assert.deepEqual(taskOne({write: 'none', read: 'none'}).write, []);
-  assert.deepEqual(taskOne({write: 'none', read: 'none'}).read, []);
+  assert.deepEqual(assignmentOf(taskOne({write: 'none', read: 'none'})).read, []);
   assert.deepEqual(mentions(formatProblems({write: 'none', read: 'none', step: '(no file)'}), /Write|Read|Mechanical/), [], 'a task that edits nothing names no file on its steps');
 });
 
@@ -1315,7 +1315,7 @@ test('atomic boundary correction: a file step is refused when the Write list is 
   // The Read list is parsed as paths, and the line it came from is kept as text for the refs check.
   const t = taskOne({read: '`README.md` `no-such.md`'});
   assert.equal(t.readText, '`README.md` `no-such.md`', 'the Read line is kept as the text it was written in');
-  assert.deepEqual(t.read.map(e => e.path), ['README.md', 'no-such.md'], 'beside it, the same line is read as a list of paths');
+  assert.deepEqual(assignmentOf(t).read, ['README.md', 'no-such.md'], 'beside it, the same line is read as a list of paths in the assignment');
   const refs = checkPlanRefs(parsePlan(atomicPlan({read: '`README.md` `no-such.md`'})), {has: p => p !== 'no-such.md'});
   assert.ok(refs.some(x => /task 1: Read names no-such\.md/.test(x)), refs.join('|'));
 });
@@ -1337,7 +1337,7 @@ test('atomic rendered task: the plan template the planner fills yields the decla
   const t = parsePlan(`# Plan: p\n\nItems: item-a\n\n## Tasks\n\n${filled}\n`).tasks[0];
   assert.equal(t.title, 'Add search');
   assert.deepEqual((t.write ?? []).map(w => w.path), ['govkit/bin/lib/plan.mjs'], 'the template the planner fills has a Write line the parser finds');
-  assert.deepEqual((t.read ?? []).map(w => w.path), ['README.md']);
+  assert.deepEqual(assignmentOf(t).read, ['README.md']);
   assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
   assert.deepEqual([t.proofCommand, t.proofExpected], ['node --test tests/govkit/plan.test.mjs', 'prints ok']);
 });
@@ -1347,7 +1347,7 @@ test('atomic rendered task: the plan template the planner fills yields the decla
 // Read text the older checks still read.
 test('atomic exact lists: only the literal word "none" empties a list, and a path after it is refused', () => {
   assert.deepEqual(taskOne({write: 'none', read: 'none'}).write, [], 'the word "none" alone is the empty list');
-  assert.deepEqual(taskOne({write: 'none', read: 'none'}).read, []);
+  assert.deepEqual(assignmentOf(taskOne({write: 'none', read: 'none'})).read, [], 'and the assignment reads the same word as an empty list');
   for (const [name, o] of [
     ['a path after none on Write', {write: 'none `govkit/bin/lib/plan.mjs`'}],
     ['a path after none on Read', {read: 'none `README.md`'}],
@@ -1374,5 +1374,16 @@ test('atomic exact lists: the assignment carries the listed paths while the Read
   assert.deepEqual(assignmentOf(t).read, ['README.md', 'capabilities/notes.md'], 'the structured assignment holds the exact Read paths');
   assert.deepEqual(assignmentOf(t).write, ['govkit/bin/lib/plan.mjs'], 'and the exact Write paths');
   assert.equal(t.readText, '`README.md` `capabilities/notes.md`', 'the Read text the older checks read is unchanged');
-  assert.deepEqual(t.read.map(e => e.path), ['README.md', 'capabilities/notes.md']);
+  assert.deepEqual(assignmentOf(t).read, ['README.md', 'capabilities/notes.md']);
+});
+
+// ---- atomic Read compatibility (plan atomic-task-slicing, task 1.3): the public Read field stays the text it was written in, for the
+// checks and reports that read it as prose, and the exact paths live in the assignment beside it.
+test('atomic Read compatibility: the public Read field is the text it was written in, and the assignment holds the exact paths', () => {
+  const t = taskOne({read: '`README.md` `capabilities/notes.md`'});
+  assert.equal(t.read, '`README.md` `capabilities/notes.md`', 'a check that reads the Read field as text still finds the line as it was written');
+  assert.deepEqual(assignmentOf(t).read, ['README.md', 'capabilities/notes.md'], 'the exact paths are in the assignment, where the pin and the files report read them');
+  const none = taskOne({read: 'none', write: 'none', step: '(no file)'});
+  assert.equal(none.read, 'none', 'the word "none" is kept as the text too');
+  assert.deepEqual(assignmentOf(none).read, [], 'and the assignment reads it as the empty list');
 });

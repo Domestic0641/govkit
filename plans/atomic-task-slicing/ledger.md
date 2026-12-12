@@ -1895,3 +1895,332 @@ Read the current mechanical record (focused proofs exited zero, project check ex
 - [corrected] A saved eligible launch intent can still be marked failed by hand wait solely because result.md is absent, allowing a second launch while the first may still run. Do not clear the fence before a verified disposition; preserve visibility for next and status, and test wait then re-hand on interrupted launch · evidence: govkit/bin/lib/hand.mjs handRun and handWait, task 8 · touches: tasks · why: The corrected tasks preserve the packet observation and reporting API, prove and keep the unresolved-launch fence, require valid baseline and latest attempt disposition, and copy the fully started test fixture.
 - [corrected] A missing or malformed baseline does not fail closed, and retry history skips any taken result even if it was not a verified pass. Validate both baseline maps before comparison and use the latest attempt disposition when deciding attribution; do not let an unverifiable attempt silently start a new clean chain. A governed correction can deliberately replace criteria without adopting outside edits. Prove missing pin and partial return cases · evidence: govkit/bin/lib/hand.mjs previousAttempt, retryProblem and pinnedProblem; govkit/bin/lib/deliver.mjs changedPaths; tasks 8–9 · touches: tasks · why: The corrected tasks preserve the packet observation and reporting API, prove and keep the unresolved-launch fence, require valid baseline and latest attempt disposition, and copy the fully started test fixture.
 - [corrected] The return tests still call passReview and start for each case after copying only the earlier plan state. Copy one complete reviewed/started fixture per source case family and retain the pure comparisons or the necessary actual Git edges. This is the outstanding bounded fixture repair · evidence: tests/govkit/hand-return.test.mjs atWork and returned, tests/TESTING.md, prior delivery review and task 4 · touches: tasks · why: The corrected tasks preserve the packet observation and reporting API, prove and keep the unresolved-launch fence, require valid baseline and latest attempt disposition, and copy the fully started test fixture.
+
+---
+
+entry: 42
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: Added the Read-compatibility case: the public Read field must stay the text it was written in, with the exact paths in the assignment, and the planned format cases now read those paths from the assignment.
+task: 1
+outcome: done
+worker: tasks-20261212233009 · deepseek/deepseek-flash
+
+## Done
+
+- `tests/govkit/plan.test.mjs`: added the case "atomic Read compatibility". It parses a task with two Read paths and asserts the public Read field is the text as written (`\`README.md\` \`capabilities/notes.md\``), that `assignmentOf(task).read` holds the two exact paths, and that a `Read: none` task keeps `none` as its text while the assignment reads it as the empty list.
+- Same file, step 1.3's realignment of the planned format cases: the "atomic task format" (lists read as fields), "atomic exact lists" (empty list), "atomic boundary correction" (empty edit boundary), "atomic rendered task" (filled template) and "atomic exact lists" (assignment) assertions now take the structured paths from `assignmentOf(task).read` instead of from the Read field, so they can never pass on the wrong interface. Every exact-path assertion is kept unchanged in what it checks; only where it reads the paths from moved. No implementation file was touched.
+
+## Proof observed
+
+`node --test --test-name-pattern="atomic Read compatibility" tests/govkit/plan.test.mjs` — 1 test ran, 0 passed, 1 failed. The failure is the new assertion itself: the public Read field is an array of two `{path, isNew, raw}` entries where the text `\`README.md\` \`capabilities/notes.md\`` is required. That is the pre-repair baseline this test-only hand owes; the same assertion is owed green by the parser repair in task 5. `not verified` — the green proof belongs to the repair, and none is claimed here.
+
+The realigned cases were also run once, because the change covers them: `node --test --test-name-pattern="atomic task format|atomic exact lists|atomic boundary correction|atomic rendered task" tests/govkit/plan.test.mjs` — 10 tests, 10 passed, 0 failed. They still hold with the paths read from the assignment, so the realignment weakened no exact-path check.
+
+## Differs from the task
+
+No. The case is in the file step 1.3 names, and the realignment is exactly what that step asks for; no implementation file was touched.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 43
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: Added the Read-reporting case: a path a new-format task only reads must be attributed to that task by both the changed-files report and the delivery check's file comparison.
+task: 2
+outcome: done
+worker: tasks-20261212233009 · deepseek/deepseek-flash
+
+## Done
+
+- `tests/govkit/action-intent.test.mjs`: added the case "atomic Read reporting", on a real change branch. It writes the plan in the new shape (Write `search.txt`, Read `README.md`), passes the plan review, then commits both files in one commit, where `README.md` is only read by the task. It asserts one observed pair: `changedFilesLines` must list `- README.md · task 1`, and the delivery check (`deliverCheck`, project check off, task 1 only) must say `Changed, and no step or Read line names it: none` with no `unplanned file` flag. Write authority is kept separate: the case checks attribution only, never that the assignment permits the Read path.
+- Imports added for `reviewedPlan` (action.mjs), `deliverCheck` (deliver.mjs) and `changedFilesLines` (inputs.mjs). No implementation file was touched.
+
+## Proof observed
+
+`node --test --test-name-pattern="atomic Read reporting" tests/govkit/action-intent.test.mjs` — 1 test ran, 0 passed, 1 failed. Both facts are read in one assertion and both are wrong on the current code: `report` is `['- README.md · no task']` instead of `['- README.md · task 1']`, `unplanned` is `README.md` instead of `none`, and the `unplanned file (1)` flag is raised instead of none. That is the intended pre-repair baseline; the same assertion is owed green by the parser repair in task 5. `not verified` — the green proof belongs to the repair, and none is claimed here.
+
+## Differs from the task
+
+No. The case is in the file step 2.6 names. The proof's named selector covers this case alone, as step 2.6 asks; the other selectors of this hand keep the baseline their own tasks recorded.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 44
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: Added the unresolved-launch case: a start with no result stays unresolved and visible, and a second hand refuses without invoking the launcher.
+task: 3
+outcome: done
+worker: tasks-20261212233009 · deepseek/deepseek-flash
+
+## Done
+
+- `tests/govkit/hand-packets.test.mjs`: added the case "atomic unresolved launch", at the fake launcher boundary. It hands an eligible task whose start is uncertain, records the hand from the refusal, waits with no result file (the worker gone from the host), and then hands the same task again whatever the wait decided. It asserts one observed set: the hand is still `unknown` after the wait, `status` still shows it as unknown or uncertain, the second hand is refused with an uncertain/unresolved reason, and the launcher's `run` count does not rise. The existing uncertain-start and non-eligible dispatch cases are untouched. No implementation file was touched.
+
+## Proof observed
+
+`node --test --test-name-pattern="atomic unresolved launch" tests/govkit/hand-packets.test.mjs` — 1 test ran, 0 passed, 1 failed. The current code gives `state: 'failed'` after the wait ("the start was uncertain and no result came back") where `unknown` is required, and `launched: true`: the second hand invoked the launcher again although the first launch may still be out. `visible` and `refused` were already true, so the failure is exactly the two intended gaps and nothing else. `not verified` — the same assertion is owed green by the dispatch repair in task 8, and none is claimed here.
+
+## Differs from the task
+
+No. The case is in the file step 3.3 names and reuses the existing fake launcher; the known failure and the existing non-eligible behaviour are left as they were.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 45
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: Added the unusable-baseline and partial-retry cases, and had the return checks copy one reviewed, started fixture instead of building it per case.
+task: 4
+outcome: done
+worker: tasks-20261212233009 · deepseek/deepseek-flash
+
+## Done
+
+- `tests/govkit/hand-return.test.mjs`: added "atomic unusable baseline", three table-driven rows on one copied fixture: an absent snapshot, a malformed index map and a malformed worktree map are each planted in the hand record after dispatch. Each row writes a valid, pinned return and asserts the return is not taken as a pass, files no successful evidence, and the refusal names the state before the hand it cannot read. The snapshot is taken off the record for one row and replaced by a non-map in the others, so the row cannot pass on a message that merely lists changed paths.
+- Same file: added "atomic partial retry". A first attempt edits only inside its Write list and returns `outcome: partly done`, which is taken as a partial result, not a pass. Then an edit to `README.md`, which no term attributes to the task, appears before the task is handed again. The case asserts one observed set: the re-hand is refused over the unattributed edit and the launcher's `run` count does not rise. The positive in-scope retry case is unchanged and still passing.
+- Same file: the bounded fixture repair the delivery review asked for. `atWork` now builds once through the plan review and the execute start (`buildAtWork`) and is copied into each case with the existing `built` state builder, instead of reviewing and starting again for every row. The partial-retry case asserts the copy is at the case's own path and its worktree points at the case's own repository; the copied states are removed by the builder's existing process exit hook. No assertion of any existing case was changed. No implementation file was touched.
+
+## Proof observed
+
+`node --test --test-name-pattern="atomic unusable baseline|atomic partial retry" tests/govkit/hand-return.test.mjs` — 4 tests ran, 0 passed, 4 failed. Each failure is the intended refusal gap and nothing else: all three baseline rows are refused with the list of changed paths (an absent snapshot reports the plan and notes files as outside the Write list; the malformed maps report the string's index keys), naming no baseline at all; and the taken partial result lets the second hand launch, so `launched` is true where false is required. `not verified` — the same assertions are owed green by the return repair in task 9, and none is claimed here.
+
+Because the shared fixture changed, the cases it covers were run once with it: `node --test --test-name-pattern="atomic task return|atomic retry boundary|atomic tracked ignored path" tests/govkit/hand-return.test.mjs` — 20 tests, 20 passed, 0 failed, 14.7 s. The copied reviewed-and-started state keeps every original assertion green, so the fixture repair changes no behaviour the tests check.
+
+## Differs from the task
+
+The fixture repair is step 4.3's own instruction ("build through review and execute start once with the existing scratch state builder and copy that exact state into each test"), so it is done here rather than deferred; the cases that used `atWork` now share one built state. The two new cases are in the file and selectors step 4.3 names.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 46
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: Read stays the raw text its consumers read, and the exact parsed paths sit beside it for the new validator and the assignment.
+task: 5
+outcome: done
+worker: tasks-20261212233438 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs`, `parseTask`: `read` is now always the raw Read text (`readText`), as it already was for legacy plans; the exact paths a new-format Read line names live in a new `readPaths` field. `write` keeps its old conditional shape.
+- `govkit/bin/lib/plan.mjs`, `assignmentOf`: the canonical assignment projection reads its `read` list from `readPaths` (falling back to `read`), so pinning and freshness keep the same fixed field set while the public `read` stays prose.
+- `govkit/bin/lib/plan.mjs`, `atomicTaskProblems`: the new-format Read list is validated from `readPaths` (exact paths, duplicates, overlap with Write, directories, dot-slash aliases, text after "none").
+- `govkit/bin/lib/plan.mjs`, `checkPlanRefs`: the new-format Read entries are checked from `readPaths` against the command's file predicate; the legacy reference rules are untouched.
+- No edit was needed in `inputs.mjs` or `deliver.mjs`: `inputs.mjs`'s task text and `deliver.mjs`'s changed-path scan already read `read` as text, which now holds.
+- `tests/govkit/plan.test.mjs`: one staged assertion still expected `Read` to be a list; it now reads the empty list through `assignmentOf`, matching the new compatibility test (see "Differs from the task").
+
+## Proof observed
+`node --test --test-name-pattern="atomic task format|atomic exact lists|atomic boundary correction|atomic Read compatibility|atomic Read reporting|atomic rendered task" tests/govkit/plan.test.mjs tests/govkit/action-intent.test.mjs` ran 12 tests, 12 passed, 0 failed. passed
+
+## Differs from the task
+The staged test hand migrated the Read assertions to `assignmentOf` but left one in "atomic exact lists" expecting `taskOne(...).read` to be `[]`, which contradicts the task 5.4 contract and the new "atomic Read compatibility" case in the same file. I changed that one assertion to read the empty list through `assignmentOf`; no expected behaviour was weakened. No other test material was touched.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] `parseTask`'s `fresh` flag and the label fallback in `checkPlan`/`checkPlanRefs`/`hand.mjs`/`deliver.mjs` remain, though both real commands now pass the provenance format; a pre-format plan cannot carry the new labels, so no plan is misclassified in practice. · evidence: govkit/bin/lib/plan.mjs, govkit/bin/lib/hand.mjs, govkit/bin/lib/deliver.mjs
+
+---
+
+entry: 47
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: The new format is set at a fresh planning start, kept in the first-plan commit and restored from it; the receipt uses the same decision, and the proof and fixture migrations hold.
+task: 6
+outcome: done
+worker: tasks-20261212233438 · deepseek/deepseek-flash
+
+## Done
+- Verified the format decision in `govkit/bin/lib/action.mjs` (`draftPlan`): a fresh planning start records `PLAN_FORMAT`, every later start and correction keeps it, and it is read back from the kit-written first-plan commit (`planFormatOf`); a plan already on its branch before a start recorded none keeps the legacy checks.
+- Verified the first-plan write adds the `Govkit-Plan-Format: atomic-1` trailer in `govkit/bin/lib/action.mjs` (route commit), so a later action that replaces the drafts does not lose the format.
+- Verified `govkit/bin/lib/record-cmd.mjs` uses the same decision for the plan receipt (`readStart(dir)?.planFormat ?? planFormatOf(repo, t)`), and applies the new-format list/path checks with a Git blob predicate; legacy plans get no new check or section.
+- Verified the route checks in `govkit/bin/lib/action.mjs` pass `isFile` (a Git blob, not a tree) and accept a Read list of "none"; the receipt and the route agree on malformed or invalid lists through the shared `checkPlanRefs` rules.
+- Verified the fixture migrations: `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/open.test.mjs` and `tests/govkit/hold.test.mjs` already build fresh plans with explicit non-overlapping Write/Read lists, Mechanical, one Proof command and its expected result, and (for eligible tasks) a `cheap-executor` Profile; no fallback receipt hides a format failure.
+- No source change was needed in this pass: the task 5 change to `read` keeps these paths working, and the task's proof passes unchanged.
+
+## Proof observed
+`node --test --test-name-pattern="atomic exact route|atomic task lifecycle|atomic format persistence" tests/govkit/action-intent.test.mjs` ran 10 tests, 10 passed, 0 failed. passed
+
+## Differs from the task
+No source change was needed: the delivery already held the format establishment, persistence, receipt and route checks that tasks 6.1–6.8 ask for. The verification above and the two proof runs confirm them against the current tree.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 48
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: An interrupted eligible launch now stays unresolved with its pin instead of being failed for a missing result file, so a second hand cannot start over it; the shared delivery fixture's second proof is an observation again, and the dispatch and packet proofs pass.
+task: 8
+outcome: done
+worker: tasks-20261212233815 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: one reusable check of a stored snapshot, `usableSnapshot`, beside `snapshotOf` and `changedPaths`. It reads a snapshot as usable only when both sides are maps of repository path to "mode content id"; an absent, array or malformed side is not usable. The snapshot itself is unchanged: the index and the worktree are still compared independently, the real index is never written, and the delivery check is untouched.
+- `govkit/bin/lib/hand.mjs` (`handWait`): a hand-over in state `unknown` with no `result.md` is no longer failed on the absence of that file when it holds a pinned assignment. A missing result does not settle an eligible launch, because the worker may still be writing it, so the hand stays `unknown` with its original assignment and the state before it started; the wait names the hand and says to look for its session and stop it (`govkit hand stop <id> --why "<reason>"`) when one is there. Every other hand keeps the old path unchanged, and a definite launch failure is still `launch-failed` with nothing written.
+- The fence over a duplicate hand already held and stays: `handRun` refuses a new hand while a record of the same target is `unknown` or `launching`, before the launcher is invoked; `next`/`status` still list it as out (`isOut` covers `unknown`), and the check reads it through the same wait. The unsupported-host refusal is unchanged: without a launcher the wait and the check say the worker cannot be read, and no worker is assumed.
+- `tests/govkit/hand-shared.mjs`: the second shared task's `Proof` is the observation it was before the task-format migration, `Proof: passes`, while its new-format `Write: \`README.md\``, `Read: \`capabilities/notes.md\`` and `Mechanical: ineligible: …` lines stay as they are. The delivery packet case sees the observation line again.
+- `tests/govkit/hand-packets.test.mjs`: no edit needed. The second dispatch fixture already lists `README.md` on Write and `capabilities/notes.md` on Read (step 8.3), and `KIT_PLAN` already writes `govkit/cards/new-card.md` beside `new: search.txt`, matching step 1.1 (step 8.6). Both were re-read and run here.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task dispatch|atomic prelaunch pin|atomic unresolved launch|B packet kit text|B packet plan-review and delivery-review" tests/govkit/hand-packets.test.mjs` — 11 tests ran, 11 passed, 0 failed, none skipped, none todo (`1..11`, `# pass 11`, `# fail 0`, about 18 s). Before the change the same command ran and showed the intended failures: 9 passed, 2 failed — "atomic unresolved launch" (the record was marked `failed` and the second hand launched) and "B packet plan-review and delivery-review" (the observation line was missing because the fixture's proof was a command). passed
+
+## Differs from the task
+Steps 8.3 and 8.6 needed no new edit: the fixtures already carry the corrected Read and Write lists in the committed tests, and this run re-read and ran them. Step 8.8's restore is the only fixture edit. `usableSnapshot` in `deliver.mjs` serves both tasks' baseline check and keeps one copy of the rule. No file outside the ones the steps name was changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A hand left unresolved by an interrupted launch is settled only by a person looking in the host and stopping it; a later check cannot tell "no worker started" from "a worker started and is gone" · why: the record has no session id after an interrupted launch, so nothing can be read back from the host · seen: `govkit/bin/lib/hand.mjs` `handWait`, state `unknown` with no `ref` · for: sessions
+
+## Findings
+- [note] An eligible hand taken in before this change carries no `passed` flag, so a later retry of its task is refused as unverifiable until it is stopped; the refusal says so, and hands are per-change scratch records · evidence: `govkit/bin/lib/hand.mjs` `previousAttempt`, `retryProblem`
+
+---
+
+entry: 49
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 84f17b99b
+summary: A return or retry is now refused when the saved baseline cannot be read, a taken result that was not a pass counts as an attempt the retry must account for, and an unverifiable history stops the re-hand before it launches; the return proofs pass.
+task: 9
+outcome: done
+worker: tasks-20261212233815 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand.mjs` (`pinnedProblem`): the stored baseline is checked with `usableSnapshot` before any comparison. An absent or malformed index or worktree side is now a refusal that names the state before the hand it cannot read, never an empty map that would read every path as changed or as unchanged. The two-side comparison through `changedPaths`, the pinned terms against the committed task, and the exact `Command`/`Expected` check are as they were.
+- `govkit/bin/lib/hand.mjs` (`takeIn`): a taken task result now records `passed` on its hand — true only when every returned entry's `outcome` is `done`. The record is written whether the entry is a pass, a `partly done` or a `blocked` one, so a later hand can tell a verified pass from an attempt that merely ended.
+- `govkit/bin/lib/hand.mjs` (`previousAttempt`, `retryProblem`): the chain an eligible retry is checked against is now the latest attempted disposition of the same task that was not a verified pass, a taken partial or blocked result included. A taken result with no recorded disposition stops the retry as unverifiable rather than opening a fresh chain; a previous hand whose saved baseline cannot be read stops it too; the fixed-terms comparison and the original-baseline boundary check are unchanged, nothing is reset, and edits inside the Write list are still allowed and carried.
+- `tests/govkit/hand-return.test.mjs`: no edit needed. The verdict reader (`passedFiled`) already reads the returned field as `^- Verdict: *passed$`, matching the syntax the entry actually prints (step 9.2); every assertion about which returns count as evidence was left as it was.
+
+## Proof observed
+`node --test --test-name-pattern="atomic task return|atomic retry boundary|atomic tracked ignored path|atomic unusable baseline|atomic partial retry" tests/govkit/hand-return.test.mjs` — 24 tests ran, 24 passed, 0 failed, none skipped, none todo (`1..24`, `# pass 24`, `# fail 0`, about 18 s). Before the change the same command ran and showed the intended failures: 20 passed, 4 failed — the three "atomic unusable baseline" cases (a missing or malformed baseline was compared as an empty one and refused for the wrong reason) and "atomic partial retry" (the re-hand launched over an edit nothing attributed to the task). passed
+
+## Differs from the task
+Step 9.2 needed no new edit: the reader already matches the printed verdict in the committed test helper, and this run re-read and ran it. The pass flag is kept on the hand record rather than re-read from the drafts, so the retry check does not depend on a draft that may have moved on. `usableSnapshot` lives in `deliver.mjs` beside `changedPaths`, one rule for the return and the retry. No file outside the ones the steps name was changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

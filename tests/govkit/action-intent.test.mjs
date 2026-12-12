@@ -7,7 +7,9 @@ import {writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} 
 import {dirname, join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, open, draftPlan, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {checkout, targetOf} from '../../govkit/bin/lib/target.mjs';
 import {NOTHING_WRITTEN} from '../../govkit/bin/lib/refusal.mjs';
@@ -1309,4 +1311,22 @@ test('atomic reuse regression: a changed later proof command on a new ineligible
   assert.doesNotThrow(() => { out = start(ctx(wt), {action: 'execute', name: 'p1'}).output; });
   assert.doesNotMatch(out, /## Already delivered/, 'a changed later proof command invalidates the earlier evidence');
   assert.match(out, /govkit hand p1 --unit tasks --tasks 1/);
+}));
+
+// ---- atomic Read reporting (plan atomic-task-slicing, task 2.6): a path a new-format task names only on its Read line is still
+// attributed to that task by the changed-files report and the delivery check's own file comparison, though it is never written by it.
+test('atomic Read reporting: a path named only on Read by a new-format task is attributed as before', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo, {plan: NEWPLAN()}), planFile = join(wt, 'plans', 'p1', 'plan.md'), text = read(planFile);
+  passPlanReview(wt);
+  const base = reviewedPlan(wt, {name: 'p1', label: 'plan p1'}).commit;
+  // The task writes search.txt; README.md is only read by it. Both change, in a commit of their own.
+  writeFileSync(join(wt, 'search.txt'), 'MADE\n');
+  writeFileSync(join(wt, 'README.md'), read(join(wt, 'README.md')) + '\nmore notes\n');
+  git(wt, 'add', 'search.txt', 'README.md'); git(wt, 'commit', '-q', '-m', 'the task reads the notes it changed');
+  const dc = deliverCheck(wt, {name: 'p1', base, tasks: [1], project: false});
+  // Both reports read the Read field as text: the changed-files report names the task, and the delivery check does not call the path unplanned.
+  assert.deepEqual({report: changedFilesLines(wt, 'p1', text).filter(l => /README\.md/.test(l)),
+    unplanned: /- Changed, and no step or Read line names it: (.*)$/m.exec(dc.mech)?.[1], flag: dc.flags.includes('unplanned file (1)')},
+  {report: ['- README.md · task 1'], unplanned: 'none', flag: false}, 'a Read-only path is attributed to its task by both reports');
 }));

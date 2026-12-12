@@ -565,7 +565,7 @@ export function assignmentOf(task, {actions = []} = {}) {
     task: t.n,
     title: t.title ?? '',
     write: paths(t.write),
-    read: paths(t.read),
+    read: paths(t.readPaths ?? t.read),
     mechanical: m ? (m.eligible ? 'eligible' : `ineligible: ${m.reason}`) : null,
     proof: {command: t.proofCommand || null, expected: t.proofExpected || null},
     actions: [...(actions ?? [])],
@@ -592,8 +592,10 @@ function parseTask(b) {
   const lines = steps.map(s => s.join(' ')), actionsText = (labels.actions ?? []).join('\n'), readText = (labels.read ?? []).join('\n');
   const writeText = (labels.write ?? []).join('\n'), mechanicalText = (labels.mechanical ?? []).join(' ');
   const fresh = 'write' in labels || 'mechanical' in labels, proof = parseProof((labels.proof ?? []).join('\n'));
+  // Read stays the text it was written in for the checks, reports and deliveries that read it as prose (checkPlanRefs, the changed-files
+  // view, the delivery's file comparison); the exact paths it names live beside it, used only by the new format's validator and assignment.
   return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'),
-    read: fresh ? pathEntries(readText) : readText, readText, write: fresh ? pathEntries(writeText) : undefined, writeText,
+    read: readText, readText, readPaths: fresh ? pathEntries(readText) : null, write: fresh ? pathEntries(writeText) : undefined, writeText,
     mechanical: parseMechanical(mechanicalText), mechanicalText, fresh,
     actionsText, actions: actionsOfTask(actionsText), proof: (labels.proof ?? []).join('\n'), proofCommand: proof.command, proofExpected: proof.expected, proofSpans: proof.spans,
     where: (labels.where ?? []).join('\n'), profile: parseProfileLine((labels.profile ?? []).join(' ')), steps: lines.map(parseStep), stepsText: lines.join('\n')};
@@ -793,7 +795,7 @@ function atomicTaskProblems(t, who) {
     }
     return [...seen];
   };
-  const write = list('Write', t.writeText, t.write), read = list('Read', t.readText, t.read);
+  const write = list('Write', t.writeText, t.write), read = list('Read', t.readText, t.readPaths);
   for (const p of write) if (read.includes(p)) out.push(`${who}: Write and Read both list "${p}"; a file is edited or read, not both`);
   const m = t.mechanical;
   if (!String(t.mechanicalText ?? '').trim()) out.push(`${who}: Mechanical is missing or empty; write "eligible", or "ineligible: <why>"`);
@@ -1180,7 +1182,7 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = has,
         if (text && !/^none$/i.test(text) && startsNone(text)) out.push(`${who}: ${label} holds text after "none"; write "none" alone for no path, or list each exact path in backticks`);
       }
       // Each allowed edit and each read input is an exact file: it exists at HEAD (unless the task makes it) and it is a file, not a tree.
-      for (const [label, list] of [['Write', t.write], ['Read', t.read]])
+      for (const [label, list] of [['Write', t.write], ['Read', t.readPaths]])
         for (const e of Array.isArray(list) ? list : []) {
           if (pathProblem(e.path)) continue;   // checkPlan refuses a path that is not exact; this checks what only Git knows
           // A file the task may edit need not exist yet; a read input it does not make must be there already. Neither may be a tree.

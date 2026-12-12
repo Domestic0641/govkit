@@ -18,7 +18,7 @@ import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {checkFor, fillDelivery, snapshotOf, changedPaths} from './deliver.mjs';
+import {checkFor, fillDelivery, snapshotOf, changedPaths, usableSnapshot} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
@@ -225,13 +225,15 @@ function tasksInputs(repo, t, tasks) {
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
   return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
-// The last hand-over of this eligible task that ended without a pass, with the assignment and the state it pinned before it started: what an
-// eligible retry is checked against, so that the edits a refused attempt left cannot be adopted as authorized by the next hand.
+// The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
+// started: what an eligible retry is checked against, so that the edits a refused or partly done attempt left cannot be adopted as authorized
+// by the next hand. A taken result that did not pass is one of those attempts, not a clean end of the chain.
 function previousAttempt(repo, t, n) {
   let last = null;
   for (const wt of checkouts(repo)) for (const d of handDirs(wt)) {
     const h = readJson(join(d, 'hand.json'));
-    if (!h || h.target !== t.label || h.unit !== 'tasks' || h.state === 'returned' || !h.assignment || h.assignment.task !== n) continue;
+    if (!h || h.target !== t.label || h.unit !== 'tasks' || !h.assignment || h.assignment.task !== n) continue;
+    if (h.state === 'returned' && h.passed === true) continue;   // a verified pass ends the chain
     if (!last || String(h.started ?? '') > String(last.started ?? '')) last = h;
   }
   return last;
@@ -242,9 +244,13 @@ function previousAttempt(repo, t, n) {
 function retryProblem(repo, t, assignment, now) {
   const prev = previousAttempt(repo, t, assignment.task), p = prev?.assignment;
   if (!p) return null;
+  // A taken result whose disposition was never recorded cannot be read: it is not assumed to have been a pass, and the history it would hide
+  // stops the retry rather than opening a fresh chain.
+  if (prev.state === 'returned' && typeof prev.passed !== 'boolean')
+    return `the hand-over ${prev.id} was taken but whether it passed was never recorded, so the history of task ${assignment.task} cannot be verified`;
   const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(p[k]) !== JSON.stringify(assignment[k]));
   if (moved.length) return `the retry of task ${assignment.task} pins terms that differ from the hand-over ${prev.id}, which did not pass (${moved.join(', ')}), so the two attempts cannot be compared`;
-  if (!p.snapshot) return `the hand-over ${prev.id} kept no state from before its attempt, so the edits its refused return left cannot be attributed to task ${assignment.task}`;
+  if (!usableSnapshot(p.snapshot)) return `the hand-over ${prev.id} kept no usable state from before its attempt, so the edits it left cannot be attributed to task ${assignment.task}`;
   let changed;
   try { changed = [...new Set([...changedPaths(p.snapshot, now, 'index'), ...changedPaths(p.snapshot, now, 'worktree')])]; }
   catch (e) { return `the edits the hand-over ${prev.id} left cannot be compared with the state now: ${firstLine(e)}`; }
@@ -683,6 +689,10 @@ export function handWait(ctx, {id, timeout = 540}) {
   if (h.unit === 'planning' && h.state === 'unknown')
     return {output: `${id}: launch still uncertain; look in Paseo for govkit-hand=${id}. If found, use that planner; do not start another while the launch is unverified.\n`, state: 'unknown'};
   if (h.state === 'unknown' && !existsSync(join(folder, 'result.md'))) {
+    // An eligible task's hand keeps a pin: a result file that is not there yet does not settle its launch, because the worker may still be
+    // writing it. It stays unresolved, with its pinned assignment and the state before it started, so a late return can still be checked and
+    // no second hand is taken over it; the owner settles it by stopping it when no worker is there.
+    if (h.assignment) return {output: `${id}: unresolved: the start may have happened and no result has come back; the pinned assignment and the state before it are kept, and no second hand may be taken over it. Look in Paseo for a session labelled govkit-hand=${id}; if one is there, stop it: govkit hand stop ${id} --why "<reason>".\n`, state: 'unknown'};
     writeJson(file, {...h, state: 'failed', why: 'the start was uncertain and no result came back', ended: new Date().toISOString()}); dropParts(folder);
     return {output: `${id}: failed: the start was uncertain and no result came back\n${retryLine(h)}\n`, state: 'failed'};
   }
@@ -750,6 +760,7 @@ function pinnedProblem(repo, h, text) {
   const cur = {...assignmentOf(task, {actions: task.actions}), taskSha1: sha1(block.text)};
   const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(cur[k]) !== JSON.stringify(a[k]));
   if (moved.length) return no(`the committed task's terms changed since the hand (${moved.join(', ')}), so the pinned criteria no longer apply`);
+  if (!usableSnapshot(a.snapshot)) return no(`the state before the hand cannot be read: the pinned baseline is absent or malformed, so neither side of the return can be compared with it`);
   let now;
   try { now = snapshotOf(repo); } catch (e) { return no(`the index and the worktree cannot be checked against the pin: ${firstLine(e)}`); }
   const changed = [...new Set([...changedPaths(a.snapshot, now, 'index'), ...changedPaths(a.snapshot, now, 'worktree')])];
@@ -841,7 +852,9 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
   // The minutes the worker ran, from the host's own times for its session (its start to the end of its last turn), not from the time of filing: a result
   // filed hours later by a later command must not spoil the expected times. Recorded only for a result that came back.
   const times = h.ref ? workerTimes(l, h.ref) : null, ran = times ? Math.round((times.updated - times.created) / 6000) / 10 : null;
-  writeJson(file, {...h, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()}); dropParts(folder);
+  // Whether a taken eligible result was a pass, kept on the record: a partly done or blocked entry is an attempt a later retry must account for.
+  const passed = h.unit === 'tasks' && h.assignment ? entries.every(e => /^done$/i.test(String(hv(e, 'outcome') ?? '').trim())) : undefined;
+  writeJson(file, {...h, state: 'returned', taken: true, ...(passed !== undefined ? {passed} : {}), workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()}); dropParts(folder);
   const filed = fileImprovements(ctx, {entries, plan: h.plan});
   return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), ...filed, costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
     ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`, ...rowLines(ctx, {name: h.plan, kind: receipt.label, rows: receipt.rows, all: false}), `answer them in the draft, then run ${submitLine(h.plan, draftFile)}`]) : []),
