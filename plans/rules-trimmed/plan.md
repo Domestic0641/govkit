@@ -182,20 +182,20 @@ Reach: high: The changed text is read across actions and sessions, and the templ
 | govkit/rules/ratings.md | remove | Their answer is recorded with their words and holds for the profile called for when they gave it. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | remove | - **On a stronger profile** it carries on, and at its next ask offers the owner the cheaper planner, by the same two ways. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | remove | The models and efforts behind the six names, and how the owner sets them or names a model for a role, are in `docs/hand-over.md`, "Models"; the reasons for the pick are in `docs/ratings-policy.md`. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
-| govkit/rules/ratings.md | add | Phase 1 rates what starts now; Phase 2 makes the ratings firm from the parts and approach. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
-| govkit/rules/ratings.md | add | A worker or reviewer who finds a rating too low raises a finding. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
-| govkit/rules/ratings.md | add | After approval, raise a rating when facts warrant it; meet the higher rating before building more and tell the owner at the next ask or report. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
-| govkit/rules/ratings.md | add | Only the owner lowers it. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
-| govkit/rules/ratings.md | add | The yes to simple work does not approve a plan outside its item. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
-| govkit/rules/ratings.md | add | Use `govkit level` for changes to ratings or path. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | add | A fresh reviewer receives the work and its evidence, without the author's summary. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | add | The owner can name a fresh or in-context delivery reviewer; record their words. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | add | An approved revision is checked against the findings that led to it, with a fresh review for a revision beyond those findings or replacement of over half the meaning; record the choice and reason at approval. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | add | A small, bounded, low-risk edit can be done and checked in one pass, on named lines or files, with mistakes easy to see and undo and no effect on data, money, security or outside people. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | add | Keep a task with the planner only if it meets that test and costs less there; explain the choice on its Where line. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
-| govkit/rules/ratings.md | add | Use `govkit models` for the configured profiles. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | add | Use a cheap executor only for a small mechanical task with a command-run proof. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
 | govkit/rules/ratings.md | add | A stronger planning session offers the cheaper profile at the next owner ask; a weaker one stops for the owner's choice as the kit says. | Shared rating judgment and manual exceptions | Audit 107 and current shared-rules crosswalk: remove repeated path, profile and review mechanics covered by planning, the always-on path summary, the plan/approval templates or the deciding commands; equivalent judgments that still need prose stay here. |
+| govkit/rules/ratings.md | add | Rate what starts in Phase 1; make it firm in Phase 2 from the parts and approach. | Shared rating judgment and manual exceptions | Corrects the ratings worker findings without changing a duty; the card refers to this rule for the test before `level` runs, so keep the compact eligibility judgment. Published command references stay short; the always-on block covers the scope of simple-work approval and forbids lowering for cost alone. |
+| govkit/rules/ratings.md | add | A worker or reviewer flags a rating that is too low. | Shared rating judgment and manual exceptions | Corrects the ratings worker findings without changing a duty; the card refers to this rule for the test before `level` runs, so keep the compact eligibility judgment. Published command references stay short; the always-on block covers the scope of simple-work approval and forbids lowering for cost alone. |
+| govkit/rules/ratings.md | add | After approval, raise on new facts and meet the higher rating before building more; tell the owner at the next ask or report. | Shared rating judgment and manual exceptions | Corrects the ratings worker findings without changing a duty; the card refers to this rule for the test before `level` runs, so keep the compact eligibility judgment. Published command references stay short; the always-on block covers the scope of simple-work approval and forbids lowering for cost alone. |
+| govkit/rules/ratings.md | add | Only the owner lowers a rating. | Shared rating judgment and manual exceptions | Corrects the ratings worker findings without changing a duty; the card refers to this rule for the test before `level` runs, so keep the compact eligibility judgment. Published command references stay short; the always-on block covers the scope of simple-work approval and forbids lowering for cost alone. |
+| govkit/rules/ratings.md | add | Use `govkit level` to record ratings or path. | Shared rating judgment and manual exceptions | Corrects the ratings worker findings without changing a duty; the card refers to this rule for the test before `level` runs, so keep the compact eligibility judgment. Published command references stay short; the always-on block covers the scope of simple-work approval and forbids lowering for cost alone. |
+| govkit/rules/ratings.md | add | Mark in-place at Phase 1 end only with all ratings low: wording or a setting value in one or two safe-listed files, no code or requirement change, and one look or command shows it right. | Shared rating judgment and manual exceptions | Corrects the ratings worker findings without changing a duty; the card refers to this rule for the test before `level` runs, so keep the compact eligibility judgment. Published command references stay short; the always-on block covers the scope of simple-work approval and forbids lowering for cost alone. |
+| govkit/rules/ratings.md | add | See `govkit models`. | Shared rating judgment and manual exceptions | Corrects the ratings worker findings without changing a duty; the card refers to this rule for the test before `level` runs, so keep the compact eligibility judgment. Published command references stay short; the always-on block covers the scope of simple-work approval and forbids lowering for cost alone. |
 | govkit/rules/findings.md | remove | A finding on the meaning of a plan the owner has not approved yet is corrected by the planner, and the one ask on the reviewed plan follows. | Shared findings rule | Audit 107 and current route crosswalk: templates own the line; the findings preamble owns the open-line stop; route diagnostics own counting and refusals. Keep protected meaning, correction choice and escalation judgment reachable. |
 | govkit/rules/findings.md | remove | After two rounds of findings since the owner last answered, the owner is asked. | Shared findings rule | Audit 107 and current route crosswalk: templates own the line; the findings preamble owns the open-line stop; route diagnostics own counting and refusals. Keep protected meaning, correction choice and escalation judgment reachable. |
 | govkit/rules/findings.md | remove | Shared by every action that raises or settles a finding. | Shared findings rule | Audit 107 and current route crosswalk: templates own the line; the findings preamble owns the open-line stop; route diagnostics own counting and refusals. Keep protected meaning, correction choice and escalation judgment reachable. |
@@ -632,10 +632,15 @@ Standards list: source-checking facts and leaving final wording to the writer; p
 - **Rejected:** Use a fresh outer worker with a narrowly scoped no-commit exception. It would also need working prompt and role separation that the current launcher does not provide; silently treating the existing fixture approval as that exception is not acceptable.
 
 ### Keep the trial evidence after cleanup
-- **Ask:** Keep a short, sanitised trial log in the repository before deleting the fixture, or change the trial plan and do not build yet?
 - **Choice:** Keep the project-guide trial log, separate from the disposable fixture. Record the tested commit, commands counted, refusal reasons, actual model, cost, outcome and verified cleanup. File distinct issues as normal follow-ups. Commit the log only at delivery, with no transcript or credentials. Say yes to adding the trial log.
 - **Why:** A deleted fixture cannot supply evidence later. The repository guide requires more detail than the plan's evidence entry alone.
 - **Rejected:** Delete the only detailed observations or keep the disposable fixture around. Neither meets the evidence and cleanup requirements together.
+
+### Keep both rating safeguards without missing the target
+- **Ask:** Use shorter wording to keep the in-place test, the owner’s choice of reviewer and the no-lowering-for-cost rule, or keep the longer ratings rule and revise the size target?
+- **Choice:** Keep the in-place test in the ratings rule, where the planning card points. Keep the owner’s existing reviewer-choice sentence. Confirm that the cost-only prohibition is in the rules every session reads before treating it as moved. Cut repeated wording instead and keep the under-3 KB target. Say yes to the shorter wording and continuing.
+- **Why:** The worker stopped twice because the instruction to shorten could have hidden a safeguard. The candidate accounts for all three duties; do not cut one of them to hit the byte target.
+- **Rejected:** Accept the current 3.2 KB ratings draft or discard an eligibility condition. The compact candidate comes in under 3 KB without either trade-off; use the actual final measurement.
 
 ### Live verification
 - **Choice:** Use a realistic small CLI change with a genuine choice that affects the public result, for example choosing how conflicting output modes combine before adding a quiet mode. Let the agent rate the real request, supply only owner's answers when legitimately asked, and count only full workflows using the installed changed kit. The run task names the live-check standard and uses DeepSeek V4.1 Flash for the actual trial agents, including trial hand-offs; costs and phases are observed, not simulated. The owner said “Yes but for end to end trial please use deepseek v4.1 flash” and then “Continue”. Pi lists `deepseek/deepseek-flash`; DeepSeek documents the V4.1 Flash 1017 release at https://api-docs.deepseek.com/news/news261017/. Verify the actual served model at setup and record provider/model for each trial role; do not substitute an unverified alias or another model. This choice applies only inside the trial, not to the normal project agents or host profiles. Setup success requires a path that exercises planning, hand-offs, reviews and acceptance, without falsely rating it. Record each attempt and why it passed or failed. On a counted run, an omitted approval, absent or inconsistent record, unobserved proof, failed local merge or unverified cleanup counts as failure. Do not claim coverage for paths that were not exercised.
@@ -716,51 +721,51 @@ Profile: executor: one named behaviour in an existing test fixture or source, wi
 Realizes: rules-trimmed
 Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/bin/lib/level.mjs`
 Actions: none
-- 4.1 `govkit/rules/ratings.md`: Apply this file’s reviewed proof rows only, preserving the rating decisions, local edit definition and model guidance. Keep the profile heading. Immediately after the compact default for who re-checks a revised approved plan, retain this existing sentence unchanged: “The ask says which and why, and the owner may change it with a word.” This is an explicit owner override of that default, not merely the separate delivery-review override. Do not carry out the proposed removal of this retained sentence; account for it as a kept line and actual bytes in the evidence. Compare other removed duties with their reviewed homes; return conflicts.
+- 4.1 `govkit/rules/ratings.md`: Apply this file’s reviewed proof rows only, preserving the rating decisions, local edit definition and model guidance. Keep the profile heading. Immediately after the compact default for who re-checks a revised approved plan, retain this existing sentence unchanged: “The ask says which and why, and the owner may change it with a word.” This is an explicit owner override of that default, not merely the separate delivery-review override. Do not carry out the proposed removal of this retained sentence; account for it as a kept line and actual bytes in the evidence. Use the revised compact Phase 1/2 and in-place rows exactly; the short in-place test replaces the previously retained duplicate, not its eligibility conditions. The cost prohibition is verified against the installed source in the always-rule task; here check the already approved receiving row, not the intermediate state. Compare other removed duties with their reviewed homes; return conflicts.
 Proof: `node govkit/bin/govkit.mjs rule ratings` succeeds and prints the complete trimmed rule with all three criteria. Compare its exact remaining duties with the approved rows and record actual file bytes, below 3 KB.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 5. Trim findings
 
 Realizes: rules-trimmed
 Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/findings.md`, `govkit/records/plan-ledger.md`, `govkit/bin/lib/finding.mjs`
 Actions: none
-- 5.1 `govkit/rules/findings.md`: Apply only the reviewed findings rows: keep the settlement, correction and escalation judgments. Keep the existing escalation heading as a structural label for the framework reader; treat its deletion in the planning estimate as a non-sentence formatting estimate, not a duty change.
+- 5.1 `govkit/rules/findings.md`: Read Terra’s first pass and the whole source; make any needed final wording edits before signing off. Apply only the reviewed findings rows: keep the settlement, correction and escalation judgments. Keep the existing escalation heading as a structural label for the framework reader; treat its deletion in the planning estimate as a non-sentence formatting estimate, not a duty change.
 Proof: `node --test --test-name-pattern='whole: every template' tests/govkit/render.test.mjs` passes using the current findings/research sources.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 6. Trim follow-ups
 
 Realizes: rules-trimmed
 Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/follow-ups.md`, `govkit/records/follow-ups.md`, `govkit/bin/lib/follow-up.mjs`
 Actions: none
-- 6.1 `govkit/rules/follow-ups.md`: Apply the revised rows only. Keep the explicit duty to put a workaround in the follow-up and preserve owner and worker boundaries. Read only this file’s rows in the proof table.
+- 6.1 `govkit/rules/follow-ups.md`: Read Terra’s first pass and the whole source; make any needed final wording edits before signing off. Apply the revised rows only. Keep the explicit duty to put a workaround in the follow-up and preserve owner and worker boundaries. Read only this file’s rows in the proof table.
 Proof: `node govkit/bin/govkit.mjs rule follow-ups` prints the whole rule; compare the reached text with the approved scope and workaround duties.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 7. Trim research and capabilities guidance
 
 Realizes: rules-trimmed
 Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/research.md`, `govkit/rules/capabilities.md`, `govkit/records/research.md`
 Actions: none
-- 7.1 `govkit/rules/research.md`: Apply the reviewed research rows; preserve coverage, the read-limit exceptions and the stopped-report safeguard.
+- 7.1 `govkit/rules/research.md`: Read Terra’s first pass and the whole source; make any needed final wording edits before signing off. Apply the reviewed research rows; preserve coverage, the read-limit exceptions and the stopped-report safeguard.
 - 7.2 `govkit/rules/capabilities.md`: Remove only the repeated opening material named in the proof, retaining the tests in order.
 Proof: `node govkit/bin/check-cards.mjs` passes and the two rule bodies remain part of loaded guidance. Check each file against only its own proof rows.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 8. Shorten the always-loaded rule
 
 Realizes: rules-trimmed
 Read: `plans/rules-trimmed/plan.md`, `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/rules/always.md`, `govkit/rules/ratings.md`, `govkit/bin/lib/render.mjs`
 Actions: none
-- 8.1 `govkit/rules/always.md`: Apply the approved always-rule rows. Preserve the full six-action list, local additions, pre-write path choice, owner questions and session ownership. Do not edit the generated copy here.
+- 8.1 `govkit/rules/always.md`: Apply the approved always-rule rows. Preserve the full six-action list, local additions, pre-write path choice, owner questions and session ownership. Retain the already-approved clause barring a lower rating based on cost; the ratings trim relies on it. Read the resulting ratings rule as well and confirm the pair still delivers the full policy before returning. Do not edit the generated copy here.
 Proof: `node govkit/bin/render.mjs --static` succeeds and prints the always rule with the approved authorities; inspect the six actions and pre-write duties against the rows.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 9. Shorten the two default routes
 
@@ -771,7 +776,7 @@ Actions: none
 - 9.2 `govkit/preamble/findings-route.md`: Apply its approved rows, keeping the early stop and settlement route.
 Proof: `node --test --test-name-pattern='the planning card holds its steps' tests/govkit/render.test.mjs` passes with the default routes discoverable; compare the reached preambles with the two sets of approved rows.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 10. Trim local guidance and regenerate the static block
 
@@ -781,7 +786,7 @@ Actions: none
 - 10.1 `AGENTS.md`: Keep the objectives, spec/runner, escalation, testing and other project-only constraints. Shorten duplicated workflow explanation and correct the standards/template map. Regenerate the managed block from the actual changed sources only, leaving the repository-only text outside the markers.
 Proof: `node --test --test-name-pattern='the static text holds' tests/govkit/render.test.mjs` passes and the managed block matches production render. Record source and local sizes separately.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 11. Trim the writing and live-check standards
 
@@ -792,7 +797,7 @@ Actions: none
 - 11.2 `govkit/standards/live-check.md`: Apply only its rows, removing inaccurate delivery claims and history while retaining all the approved checking method.
 Proof: `node govkit/bin/govkit.mjs standard documentation` and `node govkit/bin/govkit.mjs standard live-check` both still succeed; compare emitted duties against the reviewed rows.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 12. Move the testing guide and trim the testing standard
 
@@ -804,7 +809,7 @@ Actions: none
 - 12.3 `new: govkit/records/testing-guide.md`: Relocate the prompts unchanged except for the approved header. Do not register this copyable template as a record command.
 Proof: `TMPDIR=$PWD/.govkit node --test --test-name-pattern='standards are one line|rule and standard print|a fresh install runs|version names the release, then a kit file' tests/govkit/render.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/install.test.mjs` passes with the staged tests unchanged.
 Where: a worker
-Profile: strong-architect: rule or documentation wording normally calls for this profile; the owner chose Terra here, so apply only the reviewed sentences in the listed file and return any judgment call.
+Profile: strong-architect: the owner named Astra 6.3 medium for final wording; that worker reads the full resulting text and makes the final edits, preserving each reviewed judgment and returning any conflict.
 
 ### 13. Measure sizes and lower the exact limits
 
