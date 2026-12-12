@@ -1955,3 +1955,39 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 385a82493
+summary: Trimmed ratings guidance; in-place definition and size conflict need resolution.
+task: 4
+outcome: partly done
+worker: tasks-20261212043323 · openai-codex/gpt-6.1-terra
+
+## Done
+Trimmed `govkit/rules/ratings.md` for planners, workers and reviewers, retaining the three rating criteria, profile heading, approved compact guidance and the small bounded edit test. Retained the existing owner override sentence immediately after the approved revision default, unchanged. Also retained the in-place eligibility definition because the task requires the local edit definition and the planning card directs readers to this rule for the in-place test.
+
+## Proof observed
+`node govkit/bin/govkit.mjs rule ratings` exited 0 and printed the trimmed rule, including risk, openness and reach. `wc -c govkit/rules/ratings.md` measured 3213 bytes, above 3 KB. The command output was inspected against the approved additions and remaining criteria; the owner override and in-place definition are retained exceptions to removal. The complete task proof, including the size bound, is not verified.
+
+## Differs from the task
+Retained the in-place eligibility definition despite its removal row, to preserve the definition and avoid leaving the planning card's explicit reference without its target. Its retention and the unchanged owner override account for the excess size. Did not invent further unreviewed wording to meet the bound.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The reviewed removal of the in-place eligibility definition conflicts with the task's preservation instruction and the planning card's explicit reference to that test; retaining it with the required owner override makes the rule 3213 bytes, above the required size · evidence: plans/rules-trimmed/plan.md (ratings proof rows and task 4), govkit/cards/planning.md (mark in-place), govkit/rules/ratings.md · touches: tasks
+- [open] The reviewed removal of the prohibition on lowering ratings for cost has no identified replacement in the named cards, always-on rule or level command; the requirement remains in capabilities/proportion.md, but the reviewed homes do not state that judgment · evidence: govkit/rules/ratings.md, govkit/cards/planning.md, govkit/rules/always.md, govkit/bin/lib/level.mjs, capabilities/proportion.md (Cost alone) · touches: tasks
