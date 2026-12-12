@@ -29,5 +29,5 @@ Why the start record is not seen; whether the worktree or the main folder is rea
 - for: sessions
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: research-completeness (the owner said: Approve)
