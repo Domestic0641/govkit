@@ -203,10 +203,10 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   writeFileSync(plan2, PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
   fill(join(d2, 'plan-ledger.approval.md')); fill(join(d2, 'governance-ledger.approval.md'));
   const args2 = {...args, name: 'p2'};
-  route(ctx(wt2), {...args2, check: true});
+  route(ctx(wt2, {GOVKIT_SESSION: 's2'}), {...args2, check: true});
   writeFileSync(plan2, read(plan2).replace('plain grep', 'a regular expression'));
-  assert.throws(() => route(ctx(wt2), {...args2, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('plans/p2/plan.md (Meaning)'));
-  assert.match(route(ctx(wt2), {...args2, route: 'withdrawn', owner: 'drop it'}).output, /^commit: /);
+  assert.throws(() => route(ctx(wt2, {GOVKIT_SESSION: 's2'}), {...args2, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('plans/p2/plan.md (Meaning)'));
+  assert.match(route(ctx(wt2, {GOVKIT_SESSION: 's2'}), {...args2, route: 'withdrawn', owner: 'drop it'}).output, /^commit: /);
 }));
 
 test('accepted --check lists offered follow-ups; the route still refuses them', () => inRepo(repo => {

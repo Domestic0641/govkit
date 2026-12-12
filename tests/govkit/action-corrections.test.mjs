@@ -55,10 +55,11 @@ test('plan written with --unchanged records the reason and needs no owner; the n
   route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
   assert.match(ledger(), /^meaning-unchanged: wording: the Decisions wording is plainer$/m);
   // a plan whose ledger holds no approval needs the owner
-  start(ctx(repo), {action: 'planning', name: 'p2'}); firstLook(ctx(repo), 'p2');
-  const wt2 = openChange(ctx(repo), {name: 'p2', items: 'beta'}).worktree;
+  const second = ctx(repo, {GOVKIT_SESSION: 'owner-p2'});
+  start(second, {action: 'planning', name: 'p2'}); firstLook(second, 'p2');
+  const wt2 = openChange(second, {name: 'p2', items: 'beta'}).worktree;
   writeFileSync(join(wt2, 'plans/p2/plan.md'), PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
-  refused('unchanged-refused', () => route(ctx(wt2), {action: 'planning', name: 'p2', route: 'plan written', unchanged: 'wording'}), 'retry-safe');
+  refused('unchanged-refused', () => route(ctx(wt2, second.env), {action: 'planning', name: 'p2', route: 'plan written', unchanged: 'wording'}), 'retry-safe');
 }));
 
 const findingsOnPlan = wt => {
@@ -353,7 +354,8 @@ test('owner words on a route that needs none are recorded as an owner-answer ent
 
 test('the planning start lists, under its own heading, an offered follow-up from a project and one from direct work, and not one offered in an open plan', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}, delta: {}}});
-  start(ctx(repo), {action: 'planning', name: 'p9'}); firstLook(ctx(repo), 'p9'); openChange(ctx(repo), {name: 'p9', items: 'delta'});
+  const holder = ctx(repo, {GOVKIT_SESSION: 'holder-p9'});
+  start(holder, {action: 'planning', name: 'p9'}); firstLook(holder, 'p9'); openChange(holder, {name: 'p9', items: 'delta'});
   const fromProject = addFollowUp(ctx(repo), {for: 'new', summary: 'Kit misses a thing', why: 'W', seen: 'S', project: 'myproject'}).id;
   const direct = addFollowUp(ctx(repo), {for: 'new', summary: 'Noticed in direct work', why: 'W', seen: 'S', seenIn: 'direct work'}).id;
   const inOpen = addFollowUp(ctx(repo), {for: 'new', summary: 'Noticed in p9', why: 'W', seen: 'S', seenIn: 'p9'}).id;

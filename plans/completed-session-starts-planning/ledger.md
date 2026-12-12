@@ -1256,3 +1256,40 @@ summary: the owner answered 3 rounds of findings
 - entry 23
 - entry 25
 - entry 27
+
+---
+
+entry: 29
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 1b6914d6a
+summary: Separated independent fixture owners while preserving the existing assertions.
+task: 16
+outcome: done
+worker: tasks-20261212012618 · openai-codex/gpt-6.1-terra
+
+## Done
+- `tests/govkit/action-intent.test.mjs`: gave the held-item plan its own session in both the draft and direct-route cases.
+- `tests/govkit/action-corrections.test.mjs`: gave the second plan and the independent follow-up holder separate, consistent sessions.
+- `tests/govkit/check-route.test.mjs`: aligned the second plan's three direct routes with the session used to open it.
+
+## Proof observed
+`node --test --test-name-pattern="draft: a delivered, dropped or elsewhere-in-progress item|an item delivered, dropped or in progress is not drafted over|plan written with --unchanged|the planning start lists, under its own heading|an owner route records unchanged drafts" tests/govkit/{action-intent,action-corrections,check-route}.test.mjs`: all five named cases ran, 5 passed, 0 failed, 0 skipped; original assertions retained. passed
+
+## Differs from the task
+No. Shared defaults, production code, intentional refusals, and post-acceptance reuse were not changed; only calls representing the independent owners needed edits. No guard defect was observed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

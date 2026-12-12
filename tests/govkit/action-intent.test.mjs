@@ -270,7 +270,8 @@ test('an item delivered, dropped or in progress is not drafted over; a record th
   writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
   itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
-  start(ctx(repo), {action: 'planning', name: 'p9'}); firstLook(ctx(repo), 'p9'); openChange(ctx(repo), {name: 'p9', items: 'delta'});
+  const holder = ctx(repo, {GOVKIT_SESSION: 'holder-p9'});
+  start(holder, {action: 'planning', name: 'p9'}); firstLook(holder, 'p9'); openChange(holder, {name: 'p9', items: 'delta'});
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item alpha cannot be changed here: it was delivered\./.test(e.message));
   rmSync(join(dir, 'item.alpha.md'));
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item gamma cannot be changed here: it is dropped\./.test(e.message));
@@ -493,7 +494,8 @@ test('draft: a delivered, dropped or elsewhere-in-progress item is refused item-
   writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
   itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
-  start(ctx(repo), {action: 'planning', name: 'p9'}); firstLook(ctx(repo), 'p9'); openChange(ctx(repo), {name: 'p9', items: 'delta'});
+  const holder = ctx(repo, {GOVKIT_SESSION: 'holder-p9'});
+  start(holder, {action: 'planning', name: 'p9'}); firstLook(holder, 'p9'); openChange(holder, {name: 'p9', items: 'delta'});
   plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo), before = read(join(dir, '.start.json'));
   for (const [id, re] of [['alpha', /^item-not-open \(stop\): the item alpha was delivered; .*Nothing was written\.$/],
