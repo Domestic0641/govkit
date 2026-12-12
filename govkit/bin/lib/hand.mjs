@@ -9,7 +9,7 @@ import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf, assignmentOf, PLAN_FORMAT} from './plan.mjs';
 import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
@@ -18,11 +18,11 @@ import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {checkFor, fillDelivery} from './deliver.mjs';
+import {checkFor, fillDelivery, snapshotOf, changedPaths} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -186,7 +186,17 @@ function tasksInputs(repo, t, tasks) {
     const groups = new Map(); for (const n of [...new Set(tasks)]) groups.set(nameOf(n), [...(groups.get(nameOf(n)) ?? []), n]);
     throw no(`tasks ${[...new Set(tasks)].join(',')} call for different profiles, so they are not handed together; hand each group on its own: ${[...groups].map(([p, ns]) => `${ns.join(',')} (${p})`).join('; ')}.`);
   }
-  const blocks = blocksOf(text, 'Tasks'), inputs = [], rows = [], parts = [];
+  // An eligible task is handed on its own: its return is checked against the terms pinned with it now, which a batch would blur.
+  const atomic = (planFormatOf(repo, t) ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh), picked = tasks.map(n => plan.tasks.find(x => x.n === n));
+  if (atomic && picked.length > 1 && picked.some(x => x.mechanical?.eligible))
+    throw no(`tasks ${tasks.join(',')} include an eligible task, and an eligible task is handed on its own so that its return can be checked: hand one eligible task per call, and the other tasks separately.`);
+  // One eligible task is pinned with the commit, its identity, its fixed terms, its exact boundaries, its proof and its actions, so that its return
+  // is checked against what was committed and what the tree held before the worker started (never against a guess at HEAD alone).
+  const blocks = blocksOf(text, 'Tasks'), one = picked.length === 1 ? picked[0] : null,
+    block = one ? blocks.find(x => new RegExp(`^${one.n}\\.`).test(x.title)) : null;
+  const assignment = one?.mechanical?.eligible && block
+    ? {...assignmentOf(one, {actions: one.actions}), commit: git(repo, ['rev-parse', 'HEAD']).trim(), taskSha1: sha1(block.text)} : null;
+  const inputs = [], rows = [], parts = [];
   const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
   for (const n of tasks) {
     const b = blocks.find(x => new RegExp(`^${n}\\.`).test(x.title));
@@ -196,6 +206,8 @@ function tasksInputs(repo, t, tasks) {
     for (const r of plan.shown.rows) if (realizes.includes(r.requirement.toLowerCase()) && !rows.includes(r.raw)) rows.push(r.raw);
     for (const label of ['What changes where', 'Decisions']) if (realizes.includes(label.toLowerCase()) && plan.meaning[label] && !parts.includes(label)) parts.push(label);
   }
+  // An eligible task's fixed terms are shown with its packet, in the form its return is checked against: the command it runs and what that shows.
+  if (assignment) inputs.push({heading: `The pinned terms of task ${assignment.task}`, body: [`- Command: \`${assignment.proof.command}\``, `- Expected: ${assignment.proof.expected}`, `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`].join('\n')});
   // The worker is given the Executive summary, the rows of the scenario table for the requirements its tasks realize, and any other part they name.
   inputs.push({heading: 'Meaning: Executive summary', body: plan.meaning['Executive summary'] ?? ''});
   if (rows.length) inputs.push({heading: 'Meaning: How each scenario is shown (the rows for the requirements these tasks realize)', body: [...plan.shown.head, ...rows].join('\n')});
@@ -211,7 +223,7 @@ function tasksInputs(repo, t, tasks) {
   const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
   const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text)))).map(f => f.line) : [];
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
-  return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
+  return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
 // The finding lines (with their settlements) of an entry, as the ledger holds them.
 const findingLines = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
@@ -402,6 +414,13 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
     : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started, ctx);
+  // The state of the index and the worktree before the worker starts, pinned with an eligible task's assignment: a snapshot that cannot be taken
+  // stops the hand here, before anything is written or launched, because no return could then be checked against what was there.
+  if (got.assignment) {
+    ensureExcluded(repo);
+    try { got.assignment.snapshot = snapshotOf(repo); }
+    catch (e) { throw refuse('no-baseline', 'stop', `the state before the hand cannot be read, so the return could not be checked: ${firstLine(e)}.`, NOTHING_WRITTEN); }
+  }
   // The role's model and effort: kit, host, project, this plan's change choice, and this hand-over's own options (models.mjs).
   let role;
   // The ratings are the plan's as committed at the commit handed (before a plan is committed, the draft's or the first look's); a task's profile is its Profile line.
@@ -426,7 +445,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const level = unit === 'plan-review' ? planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? '') : '';
   const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
-    .map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
+    .map(e => (got.assignment ? pinProofFields(e, got.assignment) : e)).map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
     'The result is the entry (or entries) in that section, filled in. Keep every header line as given; fill `summary` and the lines after `base`. The command writes `authority`.', '',
     '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
@@ -459,7 +478,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     if (primaryResearch) ws.id = started0.workspace ?? null;
   } catch (e) {
     if (e?.uncertain) {
-      writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
+      writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null,
         role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null,
         state: 'unknown', why: `the start may have happened: ${firstLine(e)}`, started: new Date().toISOString(), logFile});
       throw refuse('launch-uncertain', 'stop', `the worker may have started; look in Paseo for a session labelled govkit-hand=${id} before handing again.`, `The hand ${id} was written in state unknown; govkit hand wait ${id} settles it.`);
@@ -468,7 +487,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     throw refuse('launch-failed', 'stop', `the worker could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
   const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes));
-  const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
+  const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null,
     role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref, workspace: ws.id ?? null,
     state: 'running', started: new Date().toISOString(), logFile, session: me?.id ?? null, expected: {minutes: expected.minutes, source: expected.source, n: expected.n},
     ...(tell ? {notice: started0.notice === true, ...(started0.notice === true ? {} : {noticeWhy: started0.noticeWhy ?? 'not said'})} : {})};
@@ -658,6 +677,55 @@ function afterTakeIn(ctx, {file, ref, filed}) {
   return out;
 }
 
+// The proof fields a pinned assignment asks its worker to return, written where its entry's "Proof observed" section is: the exact Command and
+// Expected the return is checked against, so that a pass cannot quietly substitute weaker criteria.
+function pinProofFields(raw, a) {
+  const command = `- Command: ${a.proof.command}`, expected = `- Expected: ${a.proof.expected}`;
+  return raw.replace(/(^## Proof observed\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m,
+    (all, head) => `${head}${command}\n${expected}\n\nReturn these two lines as pinned; a different, missing or repeated one is refused.\n\n`);
+}
+// The value of each `- <name>:` line of an entry's "Proof observed" section.
+function proofFieldOf(entry, name) {
+  const body = /^## Proof observed\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(entry?.body ?? '')?.[1] ?? '';
+  return [...body.matchAll(new RegExp(`^- ${name}: (.*)$`, 'gm'))].map(m => m[1].trim());
+}
+// Why an eligible task's hand cannot be read the ordinary way when its pin is missing: a new-format plan's eligible task is never taken as
+// a task from before the format, because that would drop the very check its hand was given.
+function pinMissing(repo, h) {
+  const t = targetOf(h.plan, NOTHING_WRITTEN), text = readAt(repo, 'HEAD', planFile(h.plan)) ?? '', plan = parsePlan(text);
+  const atomic = (planFormatOf(repo, t) ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh);
+  if (!atomic) return null;
+  const task = (plan.tasks ?? []).find(x => x.n === (h.numbers ?? [])[0]);
+  return task?.mechanical?.eligible ? {why: `the hand holds no pinned assignment for eligible task ${task.n}, so its return cannot be checked`} : null;
+}
+// Why a returned result cannot count as a pass for its pinned task, or null. The pinned terms are checked against the committed task, the branch
+// against the commit the hand pinned, and the index and the worktree against the state taken before the worker started; both returned proof fields
+// must be the pinned ones, once each. A state that cannot be checked is a reason to refuse, never a pass.
+function pinnedProblem(repo, h, text) {
+  const a = h.assignment, no = why => ({why});
+  const head = git(repo, ['rev-parse', 'HEAD']).trim();
+  if (h.head !== head) return no(`the branch moved since the hand: HEAD is ${head.slice(0, 9)}, and the hand pinned ${String(h.head).slice(0, 9)}`);
+  const planText = readAt(repo, 'HEAD', planFile(h.plan)) ?? '', plan = parsePlan(planText);
+  const task = (plan.tasks ?? []).find(x => x.n === a.task), block = blocksOf(planText, 'Tasks').find(x => new RegExp(`^${a.task}\\.`).test(x.title));
+  if (!task || !block) return no(`the committed plan no longer holds task ${a.task}, so its pinned terms cannot be checked`);
+  const cur = {...assignmentOf(task, {actions: task.actions}), taskSha1: sha1(block.text)};
+  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(cur[k]) !== JSON.stringify(a[k]));
+  if (moved.length) return no(`the committed task's terms changed since the hand (${moved.join(', ')}), so the pinned criteria no longer apply`);
+  let now;
+  try { now = snapshotOf(repo); } catch (e) { return no(`the index and the worktree cannot be checked against the pin: ${firstLine(e)}`); }
+  const changed = [...new Set([...changedPaths(a.snapshot, now, 'index'), ...changedPaths(a.snapshot, now, 'worktree')])];
+  const outside = changed.filter(f => !a.write.includes(f));
+  if (outside.length) return no(`the return changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`);
+  const pinned = [['Command', a.proof.command], ['Expected', a.proof.expected]];
+  for (const [name, want] of pinned) {
+    const got = proofFieldOf(parseLedger(text).entries[0], name);
+    if (!got.length) return no(`the returned proof has no ${name} field; the pinned ${name} must be returned exactly, or the return cannot count`);
+    if (got.length > 1) return no(`the returned proof holds ${got.length} ${name} fields; the pinned ${name} is returned once`);
+    if (got[0] !== want) return no(`the returned ${name} differs from the pinned terms: "${got[0]}" is not "${want}"`);
+  }
+  return null;
+}
+
 // The take-in of a result: the one place a worker's result is filed or its hand-over failed, run under the lock of the hand-over by the wait and by the
 // check. A second caller finds the record as the first left it and writes nothing. `came` says how the result came back (the notice, a timed check or a
 // later command); `s` is the worker's state, read from the host by the caller. Returns {output, state, filed}.
@@ -684,6 +752,25 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
     writeJson(file, {...h, state: 'failed', why: moved, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
     if (usage) noteHand();
     return {output: `${id}: failed: ${moved}\n${retryLine(h)}\n`, state: 'failed', filed: false};
+  }
+  // An eligible task's return counts only if it keeps the pinned terms, the pinned branch and its edits inside the Write list, and returns the
+  // pinned proof fields. Anything else is an open finding in the drafts: the returned material and the comparison are kept beside it, no evidence is
+  // filed, the worker's edits are left as they are, and nothing is retried here.
+  if (h.unit === 'tasks') {
+    const bad = h.assignment ? pinnedProblem(repo, h, text) : pinMissing(repo, h);
+    if (bad) {
+      const draftPath = join(dir, DRAFT.tasks), line = `- [open] the return of task ${(h.assignment?.task ?? h.numbers?.[0]) || '?'} (hand ${id}) cannot count: ${bad.why} · evidence: .govkit/hand/${id}/result.md, compared in its comparison.md with the pinned assignment in its hand.json · touches: tasks`;
+      let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* none */ }
+      if (cur !== null && !cur.split('\n').includes(line)) writeFileSync(draftPath, cur.replace(/\n+$/, '') + SEP + line + '\n');
+      const {snapshot, ...pins} = h.assignment ?? {};
+      writeFileSync(join(folder, 'comparison.md'), ['# The pinned terms and the returned result', '', `Refused: ${bad.why}`, '',
+        '## Pinned with the hand', '', h.assignment ? '```json' : '(the hand holds no pinned assignment)', ...(h.assignment ? [JSON.stringify(pins, null, 2), '```'] : []), '',
+        `The state before the hand: ${Object.keys(snapshot?.index ?? {}).length} paths in the index, ${Object.keys(snapshot?.worktree ?? {}).length} in the worktree.`, ''].join('\n'));
+      writeJson(file, {...h, state: 'failed', why: `the return cannot count: ${bad.why}`, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()});
+      dropParts(folder);
+      if (usage) noteHand();
+      return {output: [`${id}: failed: the return cannot count: ${bad.why}`, `kept: the returned result and its comparison in ${shownPath(ctx, folder)}`, 'No evidence was filed; the edits are left as they are, and no retry is made.', retryLine(h)].join('\n') + '\n', state: 'failed', filed: false};
+    }
   }
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), entries = parseLedger(text).entries;
   let written, receipt = null;

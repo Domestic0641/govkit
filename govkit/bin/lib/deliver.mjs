@@ -120,6 +120,36 @@ export function deliveredTasks(repo, name, now = {}) {
   }
   return out;
 }
+// A path's mode and content id, by path: the index's entries as the real index holds them (`ls-files -s`, which writes nothing), or the worktree's
+// files as a commit of it would hold them (`git add -A` into a throwaway index, so non-ignored new files and deletions are seen and an ignored file is
+// not). A path the index holds twice (an unmerged entry) or a path git cannot read makes the snapshot unusable: it throws, never a partial answer.
+function entriesOf(repo, env) {
+  const out = git(repo, ['ls-files', '-s', '-z'], env ? {env} : {}), map = {};
+  for (const row of String(out ?? '').split('\0').filter(Boolean)) {
+    const m = /^(\d{6}) ([0-9a-f]{40,64}) (\d)\t([\s\S]+)$/.exec(row);
+    if (!m) throw new Error(`an index entry cannot be read: ${row.slice(0, 80)}`);
+    if (m[3] !== '0' || map[m[4]] !== undefined) throw new Error(`the index holds ${m[4]} more than once (an unmerged or repeated entry)`);
+    map[m[4]] = `${m[1]} ${m[2]}`;
+  }
+  return map;
+}
+// What the index and the worktree hold, by content, taken without changing the real index or the worktree: {index: {path: "mode id"}, worktree: {...}}.
+// Paths already dirty are in it, so that a return is compared with what was there before the worker started, not with HEAD.
+export function snapshotOf(repo) {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-snapshot-'));
+  try {
+    const index = entriesOf(repo, null);
+    const env = {GIT_INDEX_FILE: join(dir, 'index')};
+    try { git(repo, ['add', '-A'], {env}); } catch (e) { throw new Error(`the worktree cannot be read: ${firstLine(e)}`); }
+    return {index, worktree: entriesOf(repo, env)};
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}
+// The paths whose presence, mode or content differs between two snapshots on one side (`index` or `worktree`), sorted.
+export const changedPaths = (was, now, side) => {
+  const a = was?.[side] ?? {}, b = now?.[side] ?? {};
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(p => a[p] !== b[p]).sort();
+};
+
 // The tree of the worktree as a commit would hold it (`git add -A` into a throwaway index), to compare the code before it is committed.
 export function worktreeTree(repo) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-index-')), env = {GIT_INDEX_FILE: join(dir, 'index')};

@@ -1265,7 +1265,7 @@ test('atomic task format: exact Read and Write lists, new files and "none" are t
   assert.deepEqual(mentions(formatProblems({write: '`new: tests/x.test.mjs`', step: '`new: tests/x.test.mjs`'}), /Write|Read|Mechanical/), []);
   assert.deepEqual(taskOne({write: 'none', read: 'none'}).write, []);
   assert.deepEqual(taskOne({write: 'none', read: 'none'}).read, []);
-  assert.deepEqual(mentions(formatProblems({write: 'none', read: 'none'}), /Write|Read|Mechanical/), []);
+  assert.deepEqual(mentions(formatProblems({write: 'none', read: 'none', step: '(no file)'}), /Write|Read|Mechanical/), [], 'a task that edits nothing names no file on its steps');
 });
 
 test('atomic task format: an ambiguous or widening path is refused, never quietly normalized', () => {
@@ -1299,6 +1299,25 @@ test('atomic task format: an eligible task names cheap-executor and a worker; th
     ['no expected result', {...good, proof: '`node --test tests/govkit/plan.test.mjs`'}, /expected|Proof/],
     ['no command', {...good, proof: 'the tests pass as expected'}, /command|Proof/],
   ]) assert.ok(mentions(formatProblems(o), re).length, `${name}: ${formatProblems(o).join('|')}`);
+});
+
+// The empty-list baseline, corrected: a task whose Write line is "none" (or is missing) has an empty edit boundary, so a step that
+// names a file cannot fit it. The check that skipped an empty list passed such a step; it must refuse it. The Read line keeps the
+// text it was written in, because the checks that read it as text (checkPlanRefs) still do.
+test('atomic boundary correction: a file step is refused when the Write list is empty, and the Read text stays readable', () => {
+  for (const [name, write] of [['Write: none', 'none'], ['no Write line', '']]) {
+    const out = formatProblems({write, step: '`govkit/bin/lib/plan.mjs`'});
+    assert.ok(mentions(out, /step|Write/).length, `${name}: a file step against an empty edit boundary is refused: ${out.join('|')}`);
+  }
+  assert.ok(mentions(formatProblems({write: 'none', step: '`new: tests/x.test.mjs`'}), /step|Write/).length, 'a new-file step against Write: none is refused too');
+  // A step with no file fits an empty list, and the task is sound.
+  assert.deepEqual(mentions(formatProblems({write: 'none', read: 'none', step: '(no file)'}), /Write|Read|Mechanical/), []);
+  // The Read list is parsed as paths, and the line it came from is kept as text for the refs check.
+  const t = taskOne({read: '`README.md` `no-such.md`'});
+  assert.equal(t.readText, '`README.md` `no-such.md`', 'the Read line is kept as the text it was written in');
+  assert.deepEqual(t.read.map(e => e.path), ['README.md', 'no-such.md'], 'beside it, the same line is read as a list of paths');
+  const refs = checkPlanRefs(parsePlan(atomicPlan({read: '`README.md` `no-such.md`'})), {has: p => p !== 'no-such.md'});
+  assert.ok(refs.some(x => /task 1: Read names no-such\.md/.test(x)), refs.join('|'));
 });
 
 test('atomic rendered task: the plan template the planner fills yields the declared fields through the real parser', () => {

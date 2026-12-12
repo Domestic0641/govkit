@@ -16,6 +16,7 @@ import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle, findingsOf, readLedger} from '../../govkit/bin/lib/finding.mjs';
+import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
 import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, toMeaning, route, rateStartingItems} from './fixtures.mjs';
@@ -1117,6 +1118,19 @@ const NEWPLAN = (o = {}) => {
   return text;
 };
 const refusedAt = (fn, re) => assert.throws(fn, e => e instanceof Refusal && re.test(e.message), `expected a refusal matching ${re}`);
+// The task block, and the plan around it, that an earlier kit wrote: its Read line is one line of prose, it has no Write and no
+// Mechanical line, and its plan-written commit carries no record of the format. It is seeded as history, never made by taking the
+// marker off a fresh start.
+const OLDTASK = `### 1. Add search
+
+Realizes: Notes can be searched
+Read: the files read to write the task: \`README.md\`
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file is there
+Where: a worker
+Profile: executor: the search wording is judged
+`;
+const OLDPLAN = () => NEWPLAN().replace(/### 1\. Add search[\s\S]*$/, OLDTASK);
 
 // One case per way the work goes, each its own test, so every path's refusal is exercised on its own.
 const NO_WRITE_ROUTES = {
@@ -1136,15 +1150,36 @@ const NO_WRITE_ROUTES = {
 for (const [way, make] of Object.entries(NO_WRITE_ROUTES))
   test(`atomic task lifecycle: a new plan with no Write line is refused at plan written, on ${way} planning`, () => inRepo(repo => refusedAt(make(repo), /Write|task 1/)));
 
-test('atomic task lifecycle: a start recorded before the format keeps its old treatment, so an old-shape plan is still written', () => inRepo(repo => {
+test('atomic format persistence: a committed new plan stays in the format after a later action replaces the start draft', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo, {plan: NEWPLAN()}), planFile = join(wt, 'plans', 'p1', 'plan.md');
+  passPlanReview(wt);                                   // the review's start replaces the draft the format was recorded in
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  // The correction takes both new fields off the task: its Write list and its eligibility.
+  writeFileSync(planFile, read(planFile).replace(/^Write: .*\n\n?/m, '').replace(/^Mechanical: .*\n/m, ''));
+  refusedAt(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'}), /task 1|Write|Mechanical/);
+  const receipt = recordSubmit(ctx(wt), {name: 'p1', kind: 'plan'});
+  assert.equal(receipt.complete, false, `the plan receipt refuses the plan once its fields are gone: ${receipt.output}`);
+  assert.ok(receipt.rows.some(x => x.name === 'task 1' && /Write|Mechanical/.test(x.status)), JSON.stringify(receipt.rows));
+}));
+
+test('atomic format persistence: a plan committed before the format keeps its old treatment, from its committed history', () => inRepo(repo => {
   seededIntent(repo);
   start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
-  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: PLAN('p1', ['alpha'])}).worktree;
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: NEWPLAN()}).worktree;
+  // The history an earlier kit left on the change branch: the plan written in the old shape, with no format in the commit.
+  const planFile = join(wt, 'plans', 'p1', 'plan.md');
+  mkdirSync(join(wt, 'plans', 'p1'), {recursive: true});
+  writeFileSync(planFile, OLDPLAN());
+  git(wt, 'add', 'plans/p1/plan.md');
+  git(wt, 'commit', '-q', '-m', 'planning: plan written (plan p1)');
+  // The drafts of that plan are long gone (they are transient and kept out of Git): planning starts on the plan the branch holds.
+  rmSync(join(wt, '.govkit', 'drafts', 'plan-p1'), {recursive: true, force: true});
   start(ctx(wt), {action: 'planning', name: 'p1'});
-  const startFile = join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), was = JSON.parse(read(startFile));
-  for (const k of Object.keys(was)) if (/format|shape|version/i.test(k)) delete was[k];   // the record of a start made before the format existed
-  writeFileSync(startFile, JSON.stringify(was, null, 2) + '\n');
-  assert.doesNotThrow(() => checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'}), 'an old-shape plan is still written through the real check');
+  const record = JSON.parse(read(join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json')));
+  assert.ok(!Object.keys(record).some(k => /format|shape|version/i.test(k)), 'a plan already committed on the branch records no format at a fresh start');
+  const receipt = recordSubmit(ctx(wt), {name: 'p1', kind: 'plan'});
+  assert.ok(receipt.complete, `a plan committed before the format keeps its old treatment: ${receipt.output}`);
 }));
 
 test('atomic task lifecycle: a fresh plan that omits a label is not quietly read as a legacy one', () => inRepo(repo => {

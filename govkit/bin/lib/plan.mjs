@@ -796,8 +796,9 @@ function atomicTaskProblems(t, who) {
   if (!String(t.mechanicalText ?? '').trim()) out.push(`${who}: Mechanical is missing or empty; write "eligible", or "ineligible: <why>"`);
   else if (!m) out.push(`${who}: Mechanical is neither "eligible" nor "ineligible: <why>"`);
   else if (!m.eligible && !m.reason) out.push(`${who}: Mechanical is ineligible with no reason; write "ineligible: <why it needs judgment or final wording>"`);
-  // A task that edits nothing ("Write: none") names no edit boundary to check a step against; one that lists files has every step inside them.
-  if (write.length) for (const s of t.steps ?? []) if (s.file && !write.includes(s.file)) out.push(`${who}: step ${s.n}.${s.m} edits ${s.file}, which is not on its Write list`);
+  // Every step that names a file must fit the edit boundary. A task that edits nothing ("Write: none") has none, so a file step
+  // against it is refused too, never passed because the list it would be checked against is empty.
+  for (const s of t.steps ?? []) if (s.file && !write.includes(s.file)) out.push(`${who}: step ${s.n}.${s.m} edits ${s.file}, which is not on its Write list`);
   if (m?.eligible) {
     if (t.profile?.name !== 'cheap-executor') out.push(`${who}: an eligible task is handed to the cheap-executor profile; write "Profile: cheap-executor: <why>"`);
     if (!String(t.where ?? '').trim() || /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: an eligible task is handed to a worker; write "Where: a worker"`);
@@ -1155,6 +1156,8 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
     if (!parts.length) out.push('Parts affected: lists no path; write one bullet for each part, its path in backticks, then a last bullet naming the evidence read');
     else if (!real.length) out.push(`Parts affected: no listed path exists at HEAD (${parts.map(p => p.path).join(', ')}); list at least one part that exists`);
     for (const t of tasks) for (const s of t.steps) if (s.file && !inParts(s.file, parts)) out.push(`task ${t.n ?? '?'}: step ${s.n}.${s.m} names ${s.file}, which lies outside every part listed in Parts affected; list its part, or its folder ending in "/"`);
+    // Every file a task may edit lies inside the plan's parts too, not only the files its steps happen to name.
+    for (const t of tasks) for (const e of (Array.isArray(t.write) ? t.write : [])) if (!inParts(e.path, parts)) out.push(`task ${t.n ?? '?'}: Write lists ${e.path}, which lies outside every part listed in Parts affected; list its part, or its folder ending in "/"`);
   }
   const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD; write the path in backticks, relative to the top folder (\`new: ${p}\` if the task makes it)`;
   const made = new Set();   // a path any step or line of a task marks `new:` is known for that whole task and for the tasks after it

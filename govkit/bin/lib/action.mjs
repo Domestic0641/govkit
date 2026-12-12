@@ -96,7 +96,7 @@ export function configOf(repo, tail) {
 }
 
 // ---- trailers
-const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged|Continuation|Planner-Hand): (.*)$/;
+const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged|Plan-Format|Continuation|Planner-Hand): (.*)$/;
 // The trailers of the newest commit reachable from `ref` whose message matches `grep` and that `wanted` accepts, or null.
 // With `oldest`, the oldest such commit.
 export function trailersWhere(repo, ref, grep, wanted, oldest = false) {
@@ -135,6 +135,9 @@ const standingPlan = (repo, t) => {
 // written again after it, or an item that reads otherwise now, needs a new review.
 export const writtenPlan = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
 const writtenFirst = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label, true);
+// The task format a plan was first written in, from the kit-written commit that first wrote it: a plan whose first write carries no
+// record is a plan from before the format, whatever labels its tasks hold. Null when that write is not on the branch.
+export const planFormatOf = (repo, t) => writtenFirst(repo, t)?.['plan-format'] ?? null;
 export function itemsMoved(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) {
   const then = parseItemsTrailer(reviewed.items);
   if (!then) return ids.length ? `the review (${shortOf(repo, reviewed.commit)}) recorded no version of the plan's items` : null;
@@ -497,9 +500,13 @@ export function cheaperPlannerPrompt(called, call, name) {
 // The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
 // or challenge, an execute whose tasks all name a worker in Where, a delivery review that needs a fresh session.
 export function leadingWorkerTasks(tasks) {
+  tasks = tasks.filter(x => !/^here\b/i.test(x.where.trim()));
   if (!tasks.length) return {tasks: [], remaining: false};
+  // Cheap mechanical assignments are deliberately handed one at a time. They
+  // must also break an ordinary group immediately before the next eligible job.
+  if (tasks[0].mechanical?.eligible) return {tasks: tasks.slice(0, 1), remaining: tasks.length > 1};
   const profile = tasks[0].profile?.name ?? 'executor';
-  const end = tasks.findIndex(x => (x.profile?.name ?? 'executor') !== profile);
+  const end = tasks.findIndex(x => x.mechanical?.eligible || (x.profile?.name ?? 'executor') !== profile);
   return {tasks: end < 0 ? tasks : tasks.slice(0, end), remaining: end >= 0};
 }
 
@@ -689,10 +696,13 @@ function startRun(ctx, opts) {
   if (keep && stage === 'open' && action === 'planning') for (const k of ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check']) {
     if (prior[k] !== undefined) record[k] = prior[k];
   }
-  // The task format a plan is held to, recorded at its first start and kept through opening, every plan write and every correction.
+  // The task format a plan is held to: recorded at a fresh start and kept through opening, every plan write and every correction. A later
+  // action replaces the start draft, so it is also read back from the kit-written first-plan commit when the draft no longer holds it.
   // A plan already written on its branch before a start recorded none is a plan from before the format, and keeps the old checks.
   if (action === 'planning') {
+    const committed = planFormatOf(repo, t);
     if (prior?.planFormat) record.planFormat = prior.planFormat;
+    else if (committed) record.planFormat = committed;
     else if (!(stage === 'open' && readAt(repo, 'HEAD', planFile(t.name)) !== null)) record.planFormat = PLAN_FORMAT;
   }
   if (keep && Array.isArray(prior.hands)) record.hands = prior.hands;
@@ -1429,7 +1439,9 @@ function routeRun(ctx, opts) {
   const hand = host && currentPlannerHands(repo, placeToken).get(t.name);
   const withdrawnHand = hand && hand.launcher === ctx.launcher.kind && hand.ref === host.id ? plannerProof(hand) : null;
   const withdrawnPlace = withdrawnHand && !opts.check ? ensurePlaceToken(withdrawalFolder) : placeToken(withdrawalFolder);
-  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + (withdrawnPlace ? `Govkit-Continuation: ${withdrawnPlace}\n` : '') + (withdrawnHand ? `Govkit-Planner-Hand: ${withdrawnHand}\n` : '') + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
+  // A fresh plan's format is written into the kit's own first-plan commit, so it survives every later action that replaces the drafts.
+  const firstPlanWrite = action === 'planning' && (name === 'plan written' || name === 'corrected') && started?.planFormat === PLAN_FORMAT && !writtenPlan(repo, t);
+  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + (firstPlanWrite ? `Govkit-Plan-Format: ${PLAN_FORMAT}\n` : '') + (withdrawnPlace ? `Govkit-Continuation: ${withdrawnPlace}\n` : '') + (withdrawnHand ? `Govkit-Planner-Hand: ${withdrawnHand}\n` : '') + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
   const artifacts = deferredItems ? [] : [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: commitText(p.text, {route: name, owner, base, session}), draft: p})),
     ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session}), draft: x}))];

@@ -18,7 +18,7 @@ import {purposeField, draft, DRAFT_FILE, restoreFoot} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
-import {draftPlan, holdsOfDraft, kitProofOf} from './action.mjs';
+import {draftPlan, holdsOfDraft, kitProofOf, planFormatOf} from './action.mjs';
 import {checkTarget, seenInOf, commitFollowUp, openFor} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
@@ -533,7 +533,7 @@ export function effectiveItems(repo, t, stage, dir, ids) {
 }
 function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), items = effectiveItems(repo, t, stage, dir, plan.items);
-  const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan), format: readStart(dir)?.planFormat}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
+  const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan), format: readStart(dir)?.planFormat ?? planFormatOf(repo, t)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
   const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, ...(due ? [] : [{name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'}]),
@@ -589,7 +589,7 @@ function recordSubmitRun(ctx, o) {
   if (back !== null) text = back;
   const r = receive(ctx, {t, stage, dir, file, path: planPath, text, kind, id: o.id});
   const out = [`received: ${kind}${o.id ? ` ${o.id}` : ''} for ${name}`, ...(back !== null ? ['restored the Record foot'] : []), ...rowLines(ctx, {name, rows: r.rows, kind: r.label, cmd: `${name} ${kind}${idArg(o.id)}`}), ...r.notes.map(n => `note: ${n}`), r.complete ? 'complete' : `incomplete: ${countOf(r.rows)}`];
-  return {output: out.join('\n') + '\n', complete: r.complete};
+  return {output: out.join('\n') + '\n', complete: r.complete, rows: r.rows};
 }
 // The text of a draft taken in: checked, its answered sections stripped of their instructions and written back, the receipt (kind, time, hash of the text kept,
 // what is not ok) put in the start record. A plan's steps are renumbered in order, and the receipt says so.
