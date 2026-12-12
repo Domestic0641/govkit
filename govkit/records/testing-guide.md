@@ -1,4 +1,4 @@
-<!-- The shape of a project's testing guide under rule `verification.testing-standard` (change testing-standard, 2026-12-03). Replace each instruction line with the project's own content and numbers, measured on the machine it names. Keep the sections of the project's level and of the levels below it, and leave out the rest. Where the project's runner or a check enforces an item, name it. -->
+<!-- Copy this template to make a project testing guide. Replace each instruction line with the project's own content and numbers, measured on the machine it names. Keep the sections of the project's level and of the levels below it, and leave out the rest. Where the project's runner or a check enforces an item, name it. -->
 
 # Testing guide
 

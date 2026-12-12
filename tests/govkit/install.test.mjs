@@ -40,8 +40,17 @@ let kit, kitCli;   // the scratch kit repository, with the tags govkit-v0.1.0 an
 before(() => {
   kit = repo('govkit-kit-');
   cpSync(join(here, 'govkit'), join(kit, 'govkit'), {recursive: true});
+  const oldGuide = join(kit, 'govkit', 'standards', 'testing-guide.md');
+  const newGuide = join(kit, 'govkit', 'records', 'testing-guide.md');
+  if (!existsSync(oldGuide)) cpSync(newGuide, oldGuide);
+  rmSync(newGuide, {force: true});
   writeFileSync(join(kit, 'govkit', 'bin', 'lib', 'old-helper.mjs'), '// dropped by the second release\n');
   git(kit, 'add', '-A'); git(kit, 'commit', '-q', '-m', 'one'); git(kit, 'tag', '-a', 'govkit-v0.1.0', '-m', 'one');
+  rmSync(join(kit, 'govkit', 'standards', 'testing-guide.md'), {force: true});
+  for (const rel of ['standards/testing-guide.md', 'records/testing-guide.md']) {
+    const source = join(here, 'govkit', rel);
+    if (existsSync(source)) cpSync(source, join(kit, 'govkit', rel));
+  }
   rmSync(join(kit, 'govkit', 'bin', 'lib', 'old-helper.mjs'));
   writeFileSync(join(kit, 'govkit', 'bin', 'lib', 'new-helper.mjs'), '// added by the second release\n');
   writeFileSync(join(kit, 'govkit', 'design.md'), readFileSync(join(kit, 'govkit', 'design.md'), 'utf8') + '\nA line the second release adds.\n');
@@ -81,6 +90,8 @@ describe('install', () => {
     const r = install(p);
     assert.equal(r.status, 0, r.stderr);
     for (const f of ['govkit/install.json', 'govkit/install-manifest.txt', 'govkit/bin/govkit.mjs', 'bin/govkit']) assert.ok(existsSync(join(p, f)), f);
+    assert.ok(existsSync(join(p, 'govkit', 'records', 'testing-guide.md')), 'new template path is installed');
+    assert.ok(!existsSync(join(p, 'govkit', 'standards', 'testing-guide.md')), 'old template path is absent');
     assert.ok(statSync(join(p, 'bin', 'govkit')).mode & 0o100, 'the launcher is executable');
     assert.equal(readFileSync(join(p, 'govkit/rules/workers.md'), 'utf8'), readFileSync(join(kit, 'govkit/rules/workers.md'), 'utf8'), 'the workers rule is installed from the release');
     for (const f of ['audit', 'docs', 'PLAN.md', 'needs.md', 'trace.md']) assert.ok(!existsSync(join(p, 'govkit', f)), `${f} is not released`);
@@ -161,6 +172,7 @@ const reportOf = r => r.stdout.trim().split('\n').at(-1);
 describe('update and version', () => {
   test('version names the release, then a kit file once it differs; an update refuses on edits and replaces the kit, committing it on main', () => {
     const p = installed();
+    assert.ok(existsSync(join(p, 'govkit', 'standards', 'testing-guide.md')), 'first release installed the old guide');
     const before = snapshot(p, OWN.slice(1));
     let v = cli(p, 'version'); assert.equal(v.status, 0, v.stderr);
     assert.match(v.stdout, new RegExp(`^govkit-v0\\.1\\.0 \\(commit ${git(kit, 'rev-parse', 'govkit-v0.1.0^{commit}').trim().slice(0, 9)}\\), installed from ${kit}\\n`));
@@ -183,6 +195,8 @@ describe('update and version', () => {
     // the update
     const tagsBefore = git(p, 'tag', '-l'), commits = Number(git(p, 'rev-list', '--count', 'main'));
     u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
+    assert.ok(existsSync(join(p, 'govkit', 'records', 'testing-guide.md')), 'new template path is installed');
+    assert.ok(!existsSync(join(p, 'govkit', 'standards', 'testing-guide.md')), 'upgrade removed the old guide');
     assert.match(u.stdout, /Updated govkit-v0\.1\.0 to govkit-v0\.2\.0 and committed it on main/);
     assert.equal(reportOf(u), 'Report: govkit-v0.1.0 -> govkit-v0.2.0 · merged: none · skipped: none · pushed: none');
     assert.equal(Number(git(p, 'rev-list', '--count', 'main')), commits + 1, 'one commit on main');

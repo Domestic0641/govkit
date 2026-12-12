@@ -3,10 +3,7 @@
 Applies: pasted
 Summary: Tests for where a requirement goes and when to create, split or combine capabilities: stage or concern, a real requirement, one question each, filed by its THEN, said once, changes together, short enough to read, one meaning per word, move rarely and whole.
 
-Shared by `planning`, which decides capabilities and shapes requirements, and the review of an intent.
-
-Apply the tests in order. They hold for any project that uses the kit; each
-example is from an imagined one.
+Apply the tests in order.
 
 0. **Stage or concern.** A capability is either one stage of what the
    project does, or a concern that holds across its stages. A requirement

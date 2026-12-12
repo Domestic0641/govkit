@@ -1,8 +1,6 @@
 # Documentation standard
 
-Given by the command when a plan's Documentation section is not "none": to
-the planner when the section is written, to the worker of each task that
-writes a document, and to both reviewers.
+Use for work that changes documentation.
 
 ## What is documented
 
