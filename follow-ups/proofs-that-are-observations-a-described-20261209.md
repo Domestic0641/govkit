@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: general-hand-over
 - project: none
-- status: open
-- note: open: Yes and keep the follow ups
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
