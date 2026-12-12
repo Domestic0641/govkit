@@ -1708,3 +1708,250 @@ none: the packet requirements defect is already an offered follow-up from the fi
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ce3cef5e1
+summary: Stage renderer receipt and static-block assertions
+task: 1
+outcome: done
+worker: tasks-20261212042842 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/render.test.mjs`: compact and whole standards delivery, three-name catalogue, current static rule receipt, and equality with the managed block, without pinning guidance prose.
+
+## Proof observed
+`node --test --test-name-pattern='standards are one line|the static text holds' tests/govkit/render.test.mjs`: static receipt and managed block passed; standards delivery reached the expected catalogue mismatch: actual additionally includes `testing-guide`. No unrelated failure. Baseline expectation passed.
+
+Separate waiver: the owner waived the earlier test commit for this test-only hand; no implementation files changed. waived
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ce3cef5e1
+summary: Stage retired standard lookup refusal
+task: 2
+outcome: done
+worker: tasks-20261212042842 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/action-intent.test.mjs` to retain the working testing lookup and assert old-name refusal with the three-name list.
+
+## Proof observed
+`node --test --test-name-pattern='rule and standard print one text' tests/govkit/action-intent.test.mjs`: expected `Missing expected exception` for `testing-guide` because the old lookup still works; no setup failure. Baseline expectation passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ce3cef5e1
+summary: Stage install and upgrade template paths
+task: 3
+outcome: done
+worker: tasks-20261212042842 · openai-codex/gpt-6.1-terra
+
+## Done
+Updated `tests/govkit/install.test.mjs` using the two-tag fixture: first tag retains genuine old guide content, second reflects the actual checkout; fresh install and upgrade assert the new path and old-path absence, retaining existing project-owned text checks.
+
+## Proof observed
+`node --test --test-name-pattern='a fresh install runs the kit|version names the release, then a kit file' tests/govkit/install.test.mjs`: both tags set up; both selected cases reached the expected `new template path is installed` assertion (expected true, actual false). The first-tag old guide was present and update succeeded before its path assertion. No setup failure; old archive was not claimed to meet the new contract. Baseline expectation passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ce3cef5e1
+summary: Ratings trim blocked by conflicting review judgment
+task: 4
+outcome: blocked
+worker: tasks-20261212043027 · openai-codex/gpt-6.1-terra
+
+## Done
+No change to `govkit/rules/ratings.md`; planners and reviewers retain the existing rating criteria and guidance.
+
+## Proof observed
+`node govkit/bin/govkit.mjs rule ratings` exited 0 and displayed the existing rule; file is 15,923 bytes, not below 3 KB. Trim and exact-duty comparison not completed: not verified
+
+## Differs from the task
+The approved replacement makes a fresh review mandatory for a revision beyond findings or replacing over half the meaning, but existing text says the owner may change the choice. Returning the conflict rather than inventing a resolution.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The reviewed replacement for an approved revision requires a fresh review where the existing rule allows the owner to change the choice; the planner must resolve which judgment is intended before trimming · evidence: `plans/rules-trimmed/plan.md` Kit text proof, `govkit/rules/ratings.md` Who reviews · touches: tasks
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ce3cef5e1
+summary: Trim findings guidance
+task: 5
+outcome: done
+worker: tasks-20261212043027 · openai-codex/gpt-6.1-terra
+
+## Done
+Trimmed `govkit/rules/findings.md` for workers and planners, retaining the reviewed settlement, correction and escalation judgments and escalation heading.
+
+## Proof observed
+`node --test --test-name-pattern='whole: every template' tests/govkit/render.test.mjs`: one test passed, zero failed: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ce3cef5e1
+summary: Trim follow-up guidance
+task: 6
+outcome: done
+worker: tasks-20261212043027 · openai-codex/gpt-6.1-terra
+
+## Done
+Trimmed `govkit/rules/follow-ups.md` for workers and planners, retaining scope, owner and worker boundaries and the explicit workaround duty.
+
+## Proof observed
+`node govkit/bin/govkit.mjs rule follow-ups` exited 0 and printed the complete rule; compared it with the revised rows, including scope and workaround duties: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: findings
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ce3cef5e1
+summary: Trim research and capability guidance
+task: 7
+outcome: done
+worker: tasks-20261212043027 · openai-codex/gpt-6.1-terra
+
+## Done
+Trimmed `govkit/rules/research.md` for planners and research workers, preserving coverage, read-limit exceptions and stopped-report safeguard; removed only the reviewed preface from `govkit/rules/capabilities.md` for planners and reviewers, leaving ordered tests.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` exited 0: 6 actions, 7 rules, 7 records, 2 topics, 9 profiles, no problems. Planning and plan-review cards still reference both rules; compared each with its own proof rows: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -115,19 +115,31 @@ test('whole: every template and every rule in full, a left-out rule by its summa
 });
 
 test('standards are one line each in the card and whole in the whole form; an unknown one throws', () => {
-  const card = renderCard(doc, 'plan-review', kit, {standards: ['testing', 'documentation']});
-  assert.ok(card.includes('# Standards\n\n- `testing` · Given by the command when a plan\'s Tests section is not "none": ') && card.includes('· `govkit standard testing`\n- `documentation` · '));
-  assert.ok(!card.includes('# Testing standard'));
-  assert.ok(renderCard(doc, 'planning', kit, {whole: true, standards: ['testing']}).includes('# Testing standard'));
+  const names = ['testing', 'documentation'];
+  const card = renderCard(doc, 'plan-review', kit, {standards: names});
+  const whole = renderCard(doc, 'plan-review', kit, {whole: true, standards: names});
+  for (const name of names) {
+    const text = readFileSync(join(kit, 'standards', `${name}.md`), 'utf8').trim();
+    assert.ok(card.includes(`- \`${name}\` · `));
+    assert.ok(card.includes(`\`govkit standard ${name}\``));
+    assert.ok(!card.includes(text));
+    assert.ok(whole.includes(text));
+  }
   assert.throws(() => renderCard(doc, 'planning', kit, {standards: ['nope']}), /nope/);
   assert.throws(() => renderCard(doc, 'nope', kit), /nope/);
-  assert.deepEqual(standardNames(kit), ['documentation', 'live-check', 'testing', 'testing-guide']);
+  assert.deepEqual(standardNames(kit), ['documentation', 'live-check', 'testing']);
 });
 
 test('the static text holds the always rule and the blocked-route topic', () => {
   const text = renderStatic(doc);
-  assert.ok(text.includes('Only the owner decides'));
-  assert.ok(text.includes('Every action has one `blocked` route'));
+  for (const part of [...doc.topics, ...doc.rules.filter(r => r.fields.Applies.trim() === 'always')]) {
+    assert.ok(text.includes(part.fields.Statement.trim()), part.title);
+  }
+  const agents = readFileSync(join(kit, '..', 'AGENTS.md'), 'utf8');
+  const begin = '<!-- BEGIN GOVKIT STATIC RULES (from `node govkit/bin/render.mjs --static`; do not edit here) -->\n';
+  const end = '<!-- END GOVKIT STATIC RULES -->';
+  assert.ok(agents.includes(begin) && agents.includes(end));
+  assert.equal(agents.slice(agents.indexOf(begin) + begin.length, agents.indexOf(end)), text);
 });
 
 test('templateOf throws for an entry that does not exist', () => {
