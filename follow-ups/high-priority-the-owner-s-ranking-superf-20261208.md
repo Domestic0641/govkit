@@ -29,5 +29,5 @@ Whether the two cases share a cause: in (1) the worker cut its scope; in (2) the
 - for: research
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: research-completeness (the owner said: Approve)
