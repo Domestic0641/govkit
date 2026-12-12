@@ -3527,3 +3527,182 @@ none: the inherited-workspace risk is already a named offered follow-up.
 
 ## Findings
 none
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 486f7f0ab
+summary: Reconfirm the recorded renderer baseline
+task: 1
+outcome: done
+worker: tasks-20261212042842 · openai-codex/gpt-6.1-terra
+
+## Done
+The deliberate old catalogue mismatch and successful static/render check from the test-only hand remain the evidence for this pre-code task. The test file is byte-identical to its committed test-only return.
+
+## Proof observed
+Recorded in ledger entry 7. The unchanged check later passed on the moved catalogue, and the static check passed in the generated-block task. No old-state retry was run; the earlier checkpoint commit was separately waived. Baseline expectation: passed
+
+## Differs from the task
+No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 486f7f0ab
+summary: Reconfirm the recorded retired-lookup baseline
+task: 2
+outcome: done
+worker: tasks-20261212042842 · openai-codex/gpt-6.1-terra
+
+## Done
+The test-only hand added the exact old-name refusal check while the old lookup still worked. No edits to that test file since its recorded baseline.
+
+## Proof observed
+Ledger entry 8 observed the expected missing-exception mismatch on the old standard. The same assertion passed after the move in entry 25. No old-state retry was run. Baseline expectation: passed
+
+## Differs from the task
+No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 32
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 486f7f0ab
+summary: Reconfirm the recorded fresh and upgrade baselines
+task: 3
+outcome: done
+worker: tasks-20261212042842 · openai-codex/gpt-6.1-terra
+
+## Done
+The install/upgrade test file and two-tag fixture logic are identical to the test-only return. The old source path named in the first plan is now properly historical; the move did not rewrite the tests.
+
+## Proof observed
+Ledger entry 9 recorded only the expected missing new-path assertion in both cases after both tags set up. The unchanged install and upgrade cases then passed in entry 25. No old-state retry was run. Baseline expectation: passed
+
+## Differs from the task
+No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 486f7f0ab
+summary: Reconfirm the approved guide move and testing-standard proof
+task: 12
+outcome: done
+worker: tasks-20261212044415 · openai-codex/gpt-6.3-astra
+
+## Done
+The testing standard and relocated guide are unchanged from the Astra return on the committed delivery sources; the old file remains absent. The revised plan describes the absent historical path honestly, with no alias.
+
+## Proof observed
+Ledger entry 25 records the four matched tests passing; the sources and all three test files are unchanged since those checks. No new runs or edits were needed by this trial-only revision: passed
+
+## Differs from the task
+No new implementation or rerun; this entry reconciles recorded evidence after the trial-only plan revision.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 34
+kind: evidence
+record: plan-ledger
+plan: rules-trimmed
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 486f7f0ab
+summary: Three of three counted DeepSeek V4.1 Flash lifecycles merged with complete records and verified cleanup.
+task: 14
+outcome: done
+worker: this session
+
+
+## Done
+Wrote `govkit/audit/rules-trimmed-trial.md` for independent delivery review, with the installed snapshot, matching fixture paths, role models, actual stops and hand-offs, closures and local merge evidence. The additional approved isolation fix used explicit fixture workspaces. Three counted runs used clean fixture copies and merged locally, plus one successful corrected setup. Each recorded its lifecycle without transcripts or credentials. Deleted all 21 trial-owned sessions for the second setup and counted fixtures, four registered disposable projects/workspaces and the fixture directory; the earlier misplaced start was already deleted.
+
+## Proof observed
+Observed role model Pi / deepseek/deepseek-flash (native DeepSeek V4.1 Flash 1017), no fallback. Both plan and delivery reviewers were fresh in every counted run; observed actual tool actions, seven-to-twelve passing project tests and local acceptance commits 3fe3394, b660ae6 and dce9003. Inspected durable approvals, task evidence, review entries and completion before teardown; no fixture change branches or push remotes remained. The audit records command and error counts, refusals, the third intake's later hand-over and cleanup limits. Five lifecycle starts and about $1.04 conservatively estimated observed model usage, below the caps of six and $12. Three of three counted runs: passed
+
+## Differs from the task
+No scope difference from the revised trial. The one initial failed start is retained in the audit, not counted as a pass. Outer trial orchestration was the owner-approved exception to the usual fresh-worker rule (“Yes, and make sure the tasks are small enough for Terra to execute them”); all fixture reviews and workers were still handed to actual agents. Record this waiver at acceptance; no prior-commit test-order waiver is represented as a passed check either.
+
+## Actions that needed a yes
+- Wrote and made local commits in the disposable trial, installed the changed snapshot and merged only there · where: a unique ignored directory inside this change’s worktree.
+- Registered explicit private local fixture projects and workspaces; removed those and their owned agents and local files · where: the four named disposable fixture folders. The real change workspace and host settings were left intact.
+
+## What could be improved
+- guard-disposable-trial-starts-against-an-20261212
+- catch-plan-tasks-that-hand-edit-requirem-20261212
+- allow-a-plan-revision-to-cite-paths-alre-20261212
+
+## Findings
+none
