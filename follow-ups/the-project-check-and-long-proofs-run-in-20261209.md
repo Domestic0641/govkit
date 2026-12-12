@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: small-tests-by-default
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
