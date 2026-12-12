@@ -5656,3 +5656,140 @@ Start accurate-reviewed-approval on the simple path; it has no dependencies.
 - a-one-word-yes-is-recorded-with-a-long-a-20261207: left open; outside this wording fix.
 - a-change-to-the-constitution-that-the-re-20261205: left open; outside this wording fix.
 
+
+---
+
+entry: 55
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: Yes
+base: 10aa4c2fa
+summary: Temporary test budgets for this project
+concerns: temporary-test-budgets (review)
+checked: 2026-12-12T02:47:17.958Z
+recorded: 2026-12-12T02:47:56.190Z
+
+## Approved
+- item temporary-test-budgets
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Two reversible project settings; slower checks can go longer before warning, no tests removed.
+- Openness: low: Both values and the restoration point are specified.
+- Reach: low: One project configuration, no shared code or interfaces.
+
+### Item 1 of 1: Temporarily raise this project’s test budgets
+
+- Capability: review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: keep reporting test times against realistic temporary budgets.
+- Objective: Owner's time: reduce repeat approvals for timing variations.
+
+**Why**
+
+Passing checks repeatedly need timing exceptions even when the code is unchanged.
+
+**What changes**
+
+- Raise the per-file limit from 60 to 150 seconds.
+- Raise the suite target from 180 to 360 seconds.
+- Keep measuring times and flagging overruns. Restore the original values when the in-memory testing work is delivered, as a separate settings edit.
+
+**Why this is the least that does it**
+
+Both limits are exceeded independently. Changing just two values keeps every test and the existing checks.
+
+**You will see**
+
+- A 125-second file and a 288-second suite are within budget.
+
+**Not included**
+
+- No automatic reset, test changes, monitoring changes or changes to other projects.
+
+Planner: when you say yes, it starts on the normal-planner (pi · openai-codex/gpt-6.3-astra · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Temporarily raise this project’s test budgets (temporary-test-budgets).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Apply now on the simple path to avoid repeat timing approvals.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none
+
+## How it was worked out
+The owner asked to temporarily increase the test budget and said “Just do it directly” after the two values and restoration point were proposed. No safe-file list permits in-place work.
+
+## Research relied on
+none needed: govkit.yaml sets both values and the completed-session-starts-planning checks measured files up to 124.8 seconds and a suite over 287 seconds.
+
+## Capabilities and overlaps
+Review owns timing reports. Keep performance fixes separate in kit-logic-testable-in-memory; restore at its delivery, not automatically.
+
+## Why these items
+One settings change covers both numbers.
+
+## What comes next
+Apply now on the simple path to avoid repeat timing approvals.
+
+## Follow-ups read
+- the-test-file-tests-govkit-deliver-test-20261212: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-com-20261212: left; settings only, not a performance or tooling fix.
+- use-the-recorded-approval-in-bounded-rev-20261211: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-rev-20261211: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-car-20261211: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-app-20261211: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-pla-20261210: left; settings only, not a performance or tooling fix.
+- parseplan-reads-only-the-first-bullet-of-20261210: left; settings only, not a performance or tooling fix.
+- consider-moving-the-project-s-testing-le-20261210: left; settings only, not a performance or tooling fix.
+- time-each-test-file-on-a-quiet-host-or-t-20261209: left; settings only, not a performance or tooling fix.
+- the-testing-standard-s-paragraph-label-f-20261209: left; settings only, not a performance or tooling fix.
+- the-project-s-own-rules-in-govkit-yaml-d-20261209: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-tes-20261209: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-sma-20261209: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-par-20261209: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-kit-20261209-2: left; settings only, not a performance or tooling fix.
+- the-project-s-check-ran-long-in-plan-kit-20261209: left; settings only, not a performance or tooling fix.
+- the-project-check-s-expected-time-and-ce-20261209: left; settings only, not a performance or tooling fix.
+- the-packet-of-a-re-review-carries-only-t-20261209: left; settings only, not a performance or tooling fix.
+- the-mechanical-check-of-a-delivery-does-20261209: left; settings only, not a performance or tooling fix.
+- the-delivery-review-packet-s-entry-to-fi-20261209: left; settings only, not a performance or tooling fix.
+- the-delivery-check-reports-a-proof-as-fa-20261209: left; settings only, not a performance or tooling fix.
+- the-delivery-check-reads-the-check-setti-20261209: left; settings only, not a performance or tooling fix.
+- the-copy-helper-keys-its-cache-by-the-bu-20261209: left; settings only, not a performance or tooling fix.
+- run-the-project-s-full-check-in-the-back-20261209: left; settings only, not a performance or tooling fix.
+- remember-the-owner-s-allowing-of-a-test-20261209: left; settings only, not a performance or tooling fix.
+- let-the-delivery-check-take-its-run-time-20261209: left; settings only, not a performance or tooling fix.
+- ci-runs-the-kit-s-check-on-node-20-11-wh-20261209: left; settings only, not a performance or tooling fix.
+- bring-the-testing-guide-template-s-openi-20261209: left; settings only, not a performance or tooling fix.
+- at-delivery-a-task-s-proof-is-not-run-on-20261209: left; settings only, not a performance or tooling fix.
+- a-plan-review-packet-carried-one-of-the-20261209: left; settings only, not a performance or tooling fix.
+- the-testing-standard-says-agents-never-r-20261208: left; settings only, not a performance or tooling fix.
+- the-packet-for-a-plan-review-printed-onl-20261208: left; settings only, not a performance or tooling fix.
+- the-mechanical-check-s-size-and-named-by-20261208: left; settings only, not a performance or tooling fix.
+- the-mechanical-check-runs-every-backtick-20261208: left; settings only, not a performance or tooling fix.
+- the-mechanical-check-marks-a-proof-as-fa-20261208: left; settings only, not a performance or tooling fix.
+- the-mechanical-check-flags-a-task-as-dif-20261208: left; settings only, not a performance or tooling fix.
+- the-mechanical-check-flags-a-proof-as-fa-20261208: left; settings only, not a performance or tooling fix.
+- the-live-check-standard-says-the-real-ag-20261208: left; settings only, not a performance or tooling fix.
+- the-kit-should-decide-the-re-check-of-a-20261208: left; settings only, not a performance or tooling fix.
+- the-entry-a-delivery-review-packet-gives-20261208: left; settings only, not a performance or tooling fix.
+- a-change-that-the-plan-says-must-merge-a-20261208: left; settings only, not a performance or tooling fix.
+- the-delivery-check-skips-or-narrows-the-20261207: left; settings only, not a performance or tooling fix.
+- for-simple-work-of-a-few-lines-with-a-co-20261207: left; settings only, not a performance or tooling fix.
+- the-packet-for-a-plan-review-prints-a-re-20261206: left; settings only, not a performance or tooling fix.
