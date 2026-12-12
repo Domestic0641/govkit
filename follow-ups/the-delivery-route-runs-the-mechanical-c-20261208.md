@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: session-orchestration
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
