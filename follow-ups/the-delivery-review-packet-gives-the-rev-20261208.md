@@ -29,5 +29,5 @@ none
 - for: research
 - seen-in: move-helper-small-faults
 - project: none
-- status: open
-- note: open: accept.
+- status: taken
+- note: taken: research-completeness (the owner said: Approve)
