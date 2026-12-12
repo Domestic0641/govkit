@@ -13781,3 +13781,85 @@ No tests, live runs, host actions, or changes to project files. No independent r
 ## Supersedes
 
 Qualifies question 3's provisional grouped guide evidence and incomplete unsupported-judgment list; does not overturn its historical crosswalk or assert delivery mechanics.
+
+---
+
+entry: 166
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: 47cfcb765
+summary: Find supported ways to record regression checks before implementation and run the approved scratch trial
+concerns: rules-trimmed
+status: open
+
+
+## Question
+Close the plan-review findings on regression check staging and the DeepSeek V4.1 Flash trial role before plan revision. First, trace exactly who may commit test-only changes after a worker hand-back but before implementation, whether a built command or route supports it, or whether planner-owned local checkpointing is permitted under current committed rules. If no valid method exists, identify the narrow owner waiver that would be needed and the cheapest proof sequence that preserves test-first design. Second, find a compliant way to let a fresh worker own the repeated live trial while enabling scratch Git commits/merge in the owner-approved disposable fixture. Trace what the current task packet's “Commit nothing” applies to; separate observation, setup and actual fixture agents where feasible. If the boundary still conflicts, specify an exact owner waiver (authority capability) and approved envelope instead of assuming that the planner may do repeated trials or that the existing yes overrode the requirement. Check the relevant accepted prior examples for precedent and whether they actually complied. State clearly whether each proposed way is supported by existing behaviour or needs owner authority/code beyond scope. Do not design/build new kit commands.
+
+## Where to look
+Current action and worker rules and requirements (authority, execution, records, review, sessions and the testing/live-check standards), current govkit help and code for task return, stage boundaries, format and entry writes, its kit-text review result, cards-trimmed delivery evidence and open follow-ups on disposable commits and tests before code. Quote exact instructions with paths and identify specific operations and their actors. This is local behaviour; no outside reading unless it settles a concrete question. No live trials, scratch projects, new commits, production/Windows actions or project edits; write only the report.
+
+## Budget and stop
+Expected 20 minutes. Return a conclusive answer on both seams, with the exact permitted sequence or the precise conflict and smallest permission needed. Treat an unsupported route as a completed negative conclusion, not incomplete research. Prioritize code and rule checks over history.
+
+## Handed to
+A research worker to trace workflow and rule feasibility independently of the plan wording.
+
+---
+
+entry: 167
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-12
+session: 01a26834-3f67-7690-88f7-9a5236cc1c47
+authority: none needed
+base: ba89e3912
+summary: No supported per-task checkpoint; a scoped owner exception is needed for test-first commits and for the trial worker's scratch commits.
+concerns: rules-trimmed
+answers: 1
+outcome: answered
+
+## Answer
+**Observed: regression staging.** `govkit/standards/testing.md`, “The plan's tests and the executor's”, says “each is committed before the code it proves”; it also says a bug fix needs a test failing on old code. Its last paragraph explicitly says it sets “no test-first method”: this does not cancel the explicit commit ordering. `govkit/cards/execute.md` hands contiguous task groups sequentially and assesses each return; it has only `delivered` (after assess-returns) and `findings` routes, not a per-task commit. `govkit/cards/worker.md` has the worker run only its task proof and return evidence; `capabilities/execution.md` R6 says it “commits nothing itself”. `govkit/bin/lib/hand.mjs` lines 661–715 take the returned entry into an action draft, not a commit of the edited test files. `govkit/bin/lib/action.mjs` lines 1514–1527 commits the worktree at the action route (`git add -A` for non-reviews), and `govkit/needs.md` A5 says “One commit per route, holding the action's records; nothing is committed before the route”. `govkit record submit` validates/files draft entries, not a checkpoint (`govkit/bin/lib/record-cmd.mjs`); `govkit help` offers no task checkpoint. A premature `delivered` is not a truthful route for incomplete tasks; `findings` is not a checkpoint and changes workflow. A separate hand-back alone therefore does not commit anything. `govkit/bin/lib/complete.mjs` also tells a dirty worktree to commit “through a route or put them back”. Neither direct planner `git commit` nor a different built-in command is a supported checkpoint under the current invariant. The planner is not subject to the worker's R6 merely by being planner, but that does not exempt it from the action boundary. The existence of unrelated commands that make their own rating/hold commits is not permission to use them as test checkpoints.
+
+**Recommended narrow exception, not yet authorized.** Ask the owner to explicitly permit, for this change only, the planner to make a local, test-files-only checkpoint on the change branch *after* the test worker returns and before implementation, notwithstanding the no-pre-route-commit invariant; no worker commits and no push. The exception is to the workflow boundary, not a claim that `capabilities/execution.md` R6 is waived. Record the actual owner's words in the governed approval/record before relying on them; verify that any route/check accepts the resulting history rather than assuming it. `capabilities/authority.md` R3 expressly permits an owner waiver for a requirement of a change's items and requires acceptance to record it as waived, not passed; its text does not by itself prove an automatic implementation for waiving every workflow rule, so ask expressly for this boundary exception and stop if the governed record or checks cannot represent it. No new command is in scope. Alternative, if the owner declines the checkpoint: explicitly waive the planned-test prior-commit sentence for these named tests, preserve pre-code test authoring and observed old-code result, and honestly record the waiver; it does not satisfy literal prior-commit ordering. Do not claim approval merely because the current plan already approves ordinary tests.
+
+**Cheapest sequence after checkpoint authority:** worker A edits only the named machine-contract/install regression tests, runs the one focused proof specified for that task, reports the expected old-state failure as an observed baseline (or a passing old-state characterization only where appropriate, explicitly explaining what transition is measured); the proof should treat the expected failing assertion as the successful baseline rather than misreport a failed task as passed. Planner takes and judges the return, verifies the diff excludes implementation and commits only those named tests, recording the baseline and commit identity in the proper evidence at the next route. Worker B then makes the named implementation/guide edits and runs the focused post-change proof; the planner assesses return and takes the normal delivered route, after which the delivery check runs its prescribed proofs. If a new test necessarily assumes a moved file or new API, distinguish the expected missing-old-state failure from syntax/setup failure. Proof commands must match each task and use no extra suite. This is proposed sequencing, not an observed run.
+
+**Observed: trial boundary.** Every normal `govkit hand --unit tasks` packet has the unqualified “Commit nothing.” in both Inputs and the direct launch prompt (`govkit/bin/lib/hand.mjs:430,457`), independent of `Actions:`; the instruction is not limited by path or repo. The worker itself arranging a subprocess to perform a prohibited fixture commit does not safely resolve that conflict. R6 says whoever is handed work commits nothing, without a fixture exception; `govkit/rules/always.md` rule 6 repeats it. Separately, the trial's actual fixture planner and fixture task/review agents have their own roles: a real fixture planner/route needs local commits, whereas a fixture task worker still returns without committing. A fresh outer observer could inspect logs and state without commits, but cannot on current wording own setup and dispatch of a full lifecycle requiring commits, nor may a separate outer task worker do that setup. A planner-only repeated paid lifecycle is not a “small, bounded, low-risk edit” under `govkit/rules/ratings.md` (one pass, no money); changing Where to here is not a general exemption. `govkit/standards/live-check.md` requires a real-agent case, first run/read, at most two setup fixes, about three counted runs, behavioral observation, and one approved task with run count and cost cap.
+
+**Smallest trial permission:** obtain explicit owner words for `rules-trimmed` setting aside the no-commit boundary only for the named fresh trial worker arranging and executing local Git commits/tags/merges needed to create/install the changed kit and run fixture workflows, solely in a unique ignored disposable fixture/source under this change worktree; fixture planner/route agents may make those local fixture commits, but ordinary outer task workers and fixture task workers still do not commit their handed project work. Explicitly clarify the launcher's “Commit nothing” prompt for this one worker as “no commits in the actual change repository; fixture-only commits as named”; simply adding an Actions line or assuming earlier approval overrides the literal prompt is insufficient. Preserve the existing approved envelope for local installation, owned scratch cleanup, no push, no external project, no Windows or host configuration, and the actual plan's run-count/cost cap; do not invent new limits. Separate observer/setup/fixture agents when practical, verify the installed snapshot equals changed sources, capture actual commands/state, and clean only owned resources. The owner must expressly cover any listed always-yes action, including disposable install and deleting outside the branch, and the exception must be recorded before use. Waiver of the requirement/no-commit instruction is distinct from approval of scratch operations: obtain both if not already explicitly present. `authority.md` R3's wording is limited to requirements of a change's items; whether this execution requirement is representable by the existing waiver fields needs planner verification, not a claim that the code supports it. If not, stop for a governed resolution; do not change the kit here.
+
+**Prior evidence and limits.** In `plans/cards-trimmed/ledger.md` entries 14–15, two workers correctly stopped before setup at the unqualified prompt; adding permission to task wording did not unblock the second. Entry 16 reports the planner ran four segmented checks (12/12 counted, 18 total, $1.3547) with fake Paseo and cleaned the disposable tree; acceptance followed. This is evidence a planner-led trial happened, not a fresh-worker solution or a demonstrated full real-agent lifecycle; its multi-run money-spending task does not satisfy the current small-edit wording on its face, and the entries do not show an owner waiver for that deviation. Acceptance is not proof of compliance. The earlier `kit-text-changes-show-proof` delivery review entry 10 says tests were made and passed, but `aa0994ab0` puts both implementation and tests in one delivered commit; no earlier separate test checkpoint was found in that change's route log, and acceptance's waived section does not establish a waiver of test ordering. Thus its review's passing judgment is not proof of compliance with the prior-commit sentence. The open follow-up `a-handed-worker-commits-nothing-and-a-ro-20261204` documents another same-commit example (`ece915e2b`); the open follow-up `worker-hand-over-prompt-says-commit-noth-20261210` documents the two blocked workers. These are evidence of a gap, not authorization. Confidence high on literal rules and static code; no dynamic claim that a manually created checkpoint or scoped waiver is accepted by all routes.
+
+## Repository surfaces
+- `capabilities/authority.md`, `capabilities/execution.md`, `capabilities/records.md`, `capabilities/review.md`, `capabilities/sessions.md` — exists; authority, worker prohibition, committed evidence, review and hand-over boundaries.
+- `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/rules/always.md`, `govkit/rules/ratings.md`, `govkit/rules/workers.md` — exists; delegation, ownership, planner edit threshold and return duties.
+- `govkit/standards/testing.md`, `govkit/standards/live-check.md` — exists; ordering, focused proofs and live-trial method.
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/needs.md` — exists; literal prompt, take-in, draft validation, stage routes and commit boundary. `bin/govkit help` — exists; no per-task checkpoint listed.
+- `.govkit/hand/plan-review-20261212041409/result.md`, `.govkit/drafts/plan-rules-trimmed/planning-correction-card.txt` — exists; current plan-review findings and planned fixture envelope. These are draft/hand records, not authority.
+- `plans/cards-trimmed/ledger.md`, `plans/cards-trimmed/plan.md` on `main` — exists; accepted segmented trial and failed hands.
+- `plans/kit-text-changes-show-proof/ledger.md` on `main`, route history and commit `aa0994ab0` — exists; passed review versus same-commit tests and code.
+- `follow-ups/a-handed-worker-commits-nothing-and-a-ro-20261204.md`, `follow-ups/worker-hand-over-prompt-says-commit-noth-20261210.md` on `records` — exists; both open, specific observed conflicts.
+- `govkit/audit/open-follow-ups-20261208-part-4.md` — exists; independent earlier identification of test-stage gap.
+- `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-shared.mjs` — exists but not used as dynamic proof; scratch fixture tests cannot establish a real agent's compliance.
+- No per-task checkpoint command or route found in help, execute card and traced return/route code; missing as a supported workflow, not a claim that Git cannot physically make a commit.
+
+## External sources
+None needed: this is the repository's local workflow and its own historical evidence.
+
+## What this changes
+Correct the plan's task sequencing and do not assign the live trial as written until both distinct exceptions/permissions are resolved. Keep the already-approved purpose and trial envelope; do not treat an approval of fixture effects as a waiver of worker or action-boundary rules. A checkpoint exception preserves the test ordering; the alternative waiver preserves only test-first observation and must be described honestly. Neither approach requires designing new kit commands.
+
+## Not checked
+No tests, live trials, new fixtures, installations, remote hosts, commits, project edits or changes to branches. Did not dynamically exercise a manual checkpoint, waiver-recording path, fixture agent nesting, cost controls or actual cleanup. Prior logs and all historical plans were not exhaustively audited; prior evidence is the committed ledger and the cited route/diff, not a replay of raw agent tool calls. No claim that a planner can bypass packet instructions by launching another agent. The owner must settle and record any exception.
+
+## Supersedes
+None.
