@@ -28,5 +28,5 @@ none
 - summary: The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan
 - for: review
 - seen-in: projects-stay-current
-- status: open
-- note: open: Yes to all
+- status: taken
+- note: taken: research-completeness (the owner said: Approve)
