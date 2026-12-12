@@ -249,6 +249,7 @@ Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/action-intent.test.mjs`
 Actions: none
 - 12.1 `govkit/bin/lib/deliver.mjs`: Use the same canonical assignment terms as the hand record when deciding whether a new-format task is already delivered after a correction. A changed Write, Read, scope, approval reference, profile, eligibility or proof invalidates previous evidence even if code did not change. Preserve legacy reuse and the existing delivery review policy. Use the staged boundary-only correction route test.
+- 12.2 `tests/govkit/action-intent.test.mjs`: Repair only the reuse test input. Change its Write-only correction to add a valid file not on Read, leaving Read and code unchanged and preserving the existing assertion that the task must be handed again.
 Proof: `node --test --test-name-pattern="atomic task correction reuse" tests/govkit/action-intent.test.mjs` passes.
 Where: a worker
 Profile: executor: reuse must cover exactly the fixed assignment fields without broadening delivery policy
