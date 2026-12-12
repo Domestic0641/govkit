@@ -21,6 +21,7 @@ Reach: high: The contract links all task-writing approval paths, plan validation
 - `govkit/bin/lib/deliver.mjs`: expose or reuse existing Git snapshot primitives without changing delivery check policy · used by: return boundary comparison and existing consumers
 - `govkit/text-limits.txt`: recalculate changed kit text and rendered card sizes · used by: repository check and acceptance
 - `tests/govkit/`: focused format, path, batch, dispatch and return regression proofs · used by: delivery verification
+- `new: govkit/audit/atomic-task-slicing-trial.md`: retain observed local trial evidence · used by: the delivery reviewer
 - Evidence read: the earlier task-slicing and execution-loop research, the current planning follow-up inventory, and the committed planning-redesign, small-tests and profile-sets ledger evidence sampled there.
 
 ## Actions that need a yes
@@ -41,14 +42,12 @@ Reach: high: The contract links all task-writing approval paths, plan validation
 | `govkit/records/plan.md` | remove | A task states outcomes. | template | Replace with the judgment about the one behavior and its paired test. |
 | `govkit/records/plan.md` | add | A task states one small outcome and includes its direct test, or records why they must stay separate. | template | The planner must judge pairing and record exceptions. |
 | `govkit/records/plan.md` | remove | Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. | template | Read no longer includes writable files. |
-| `govkit/records/plan.md` | add | Write: exact files the task may edit; Read: exact files it uses without editing. | template | The author supplies two distinct lists that the command cannot infer. |
 | `govkit/records/plan.md` | remove | the file is written the same way as in Read, or `(no file)`. | template | Steps that write use the Write list. |
-| `govkit/records/plan.md` | add | the file is from Write, or `(no file)`. | template | Explains the authoring relationship between steps and the record's Write field. |
-| `govkit/records/plan.md` | add | Mechanical: eligible with one short command in Proof and no judgment or final wording; otherwise give an ineligibility reason. | template | The author records the eligibility judgment before assignment. |
+| `govkit/records/plan.md` | add | Use eligible for a small task with one short command, no judgment or final wording, and the cheap-executor profile. | template | The author records the eligibility judgment before assignment. |
 | `govkit/records/plan.md` | remove | Read: <the files read to write the task: … and any test, card or rule that today says the opposite> | template | Replace the draft field with the two lists. |
-| `govkit/records/plan.md` | add | Write: <exact edit files, or none> | template | Field for the edit boundary. |
-| `govkit/records/plan.md` | add | Read: <exact read-only files, or none> | template | Field for context that confers no edit authority. |
-| `govkit/records/plan.md` | add | Mechanical: <eligible, or ineligible with reason> | template | Field for checking the eligibility decision. |
+| `govkit/records/plan.md` | add | Write: <backticked edit files, or none> | template | Field for the edit boundary. |
+| `govkit/records/plan.md` | add | Read: <backticked read-only files, or none> | template | Field for context that confers no edit authority. |
+| `govkit/records/plan.md` | add | Mechanical: <eligible, or ineligible: reason> | template | Field for checking the eligibility decision. |
 | `govkit/records/plan.md` | remove | The test is what it costs in money and in the planning session's context: will the tasks crowd that context, or is starting a worker for one small correction wasteful. | template | The preceding field already asks which is cheaper for a small bounded edit. |
 | `govkit/cards/execute.md` | remove | Use the fewest workers. | command | The command picks the appropriate grouping without overriding an eligible task's boundary. |
 | `govkit/cards/execute.md` | remove | Hand tasks sequentially … and hand the next group when the last one is back. | command | The command chooses the grouping; the card keeps the order of work. |
@@ -98,7 +97,7 @@ Reach: high: The contract links all task-writing approval paths, plan validation
 ## Research relied on
 - #131 — historical ledgers support direct pairing and bounded tasks, not a numerical cap or a controlled success-rate claim; the established practice supports fixed terms and a baseline.
 - #198 — planning follow-ups are adjacent, not implicit scope; the approval paths authorize tasks at different points.
-- #201 — current trace establishes the difference between proving what was assigned and detecting net changes outside it. It stopped at the trace budget; it did not run tests, verify legacy fixtures or prove runtime compatibility. Use its inspected dispatch/return guards as design evidence, not its inferred safe defaults for eligibility, retry state or compatibility.
+- #204 — completed the source trace for format provenance, current approval and model resolution, return filing and correction reuse, shared test builders, and the trial record. This replaces reliance on the earlier budget-stopped trace, which was not separately disclosed at the first approval. Use content-aware Git snapshots, not the suggested name-list comparison: modifying an already-dirty file can leave all three name lists unchanged. The new report is source evidence, not runtime proof.
 
 ## Tasks
 
@@ -109,7 +108,9 @@ Reach: high: The contract links all task-writing approval paths, plan validation
 - New format stays required and eligible tasks are sent singly after normal authority checks · editing a task could opt out, batch contracts or bypass a path gate · pure grouping and format decisions with just enough existing lifecycle fixtures to check the commands carry them · task 2, used by tasks 6 and 7.
 - Dispatch pins committed criteria and a baseline · missing pins at launch or an indeterminate start would leave no trustworthy return check · existing fake launcher and scratch repo, no real sessions · task 3, used by task 8.
 - Return rejects changed criteria or changes outside the write list without filing a pass; eligible retry cannot bless unattributed edits · staged, unstaged, newly untracked, deleted or renamed files can otherwise be missed · test comparisons in memory and use one bounded Git fixture for actual index, tree and intake behavior · task 4, used by task 9.
-- Real low-cost worker completes the small paired task inside the edit boundary · synthetic returns cannot show whether the worker follows the actual hand-off · one-off trial, slow lane only, retire the scratch fixture when done · task 12.
+- Correction reuse · a boundary-only change must not skip a new hand when code is unchanged · use the existing corrected-route fixture and check the next action, not a copy of the fingerprint function · task 2, used by task 12.
+- Rendered guidance and measured size · schema validation alone misses wrong fields, wrong dispatch guidance or changed byte ceilings · inspect a filled rendered task through the parser and compare the rendered card, grouping and measured limits · tasks 1–2, used by tasks 10–11.
+- Real low-cost worker completes the small paired task inside the edit boundary · synthetic returns cannot show whether the worker follows the actual hand-off · one-off trial, slow lane only, retire the scratch fixture when done · task 13.
 - Use the project's `tests/TESTING.md` budgets. Worker proofs run named cases only, not the suite. The ordinary project check is separate.
 
 ### Documentation
@@ -122,7 +123,7 @@ Reach: high: The contract links all task-writing approval paths, plan validation
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/plan.test.mjs`
 Actions: none
-- 1.1 `tests/govkit/plan.test.mjs`: Add focused “atomic task format” cases through plan parsing and refs: exact Read and Write lists, explicit new files and none, duplicates, directories, globs, traversal, overlap, step containment, missing labels, short command proof and expected result, and a reason for an exclusion. Assert observable decisions, not prose.
+- 1.1 `tests/govkit/plan.test.mjs`: Add focused “atomic task format” cases through plan parsing and refs: exact Read and Write lists, explicit new files and none, duplicates, directories, globs, traversal, overlap, step containment, missing labels, short command proof and expected result, and a reason for an exclusion. Require a worker with `cheap-executor` for the eligible path: reject absent or conflicting Profile and Where here; test direct proof syntax. Assert observable decisions, not prose. Add an “atomic task format: atomic rendered task” case that fills the rendered task template and verifies that the real parser finds the declared fields; before implementation its old template must fail the new contract assertion.
 Proof: `node --test --test-name-pattern="atomic task format" tests/govkit/plan.test.mjs`; before code the specific old-state mismatch is observed, and on delivery the same assertions pass.
 Where: a worker
 Profile: executor: pre-code contract tests need careful distinction between permitted path names and ambiguous ones
@@ -130,11 +131,12 @@ Profile: executor: pre-code contract tests need careful distinction between perm
 ### 2. Fix the plan-format and grouping checks before implementation
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/action-intent.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/render.test.mjs`, `govkit/bin/lib/text-size.mjs`
 Actions: none
-- 2.1 `tests/govkit/action-intent.test.mjs`: Add “atomic task lifecycle” checks of the new format across item-approved simple, meaning-first and review-first planning; omission does not downgrade a new plan and a committed legacy plan keeps its existing treatment. Use existing fixture paths and verify path checks at their due stage.
+- 2.1 `tests/govkit/action-intent.test.mjs`: Add “atomic task lifecycle” checks of the new format across item-approved simple, meaning-first and review-first planning; omission does not downgrade a new plan and a committed legacy plan keeps its existing treatment. Exercise one successful fresh plan through the real check without the fallback that manufactures a receipt, and separately seed an already-committed legacy history. Verify authority checks at their due stage. Add an “atomic task lifecycle: atomic task correction reuse” case: with unchanged code and otherwise reusable evidence, correct only the Write boundary and prove the route returns to execute.
 - 2.2 `tests/govkit/hand-rereview.test.mjs`: Add “atomic task lifecycle” cases for next-task grouping: individual eligible task, ordinary same-profile batch, and a task done by the planner.
-Proof: `node --test --test-name-pattern="atomic task lifecycle" tests/govkit/action-intent.test.mjs tests/govkit/hand-rereview.test.mjs`; before code the specific old-state mismatch is observed, and on delivery the same assertions pass.
+- 2.3 `tests/govkit/render.test.mjs`: Add an “atomic task lifecycle: atomic execution guidance” case comparing the rendered instruction with the real grouping for a mechanical task and checking the touched file and rendered sizes against the list. On the old code the hand-off contract should fail; the size assertion still measures actual bytes, not prose.
+Proof: `node --test --test-name-pattern="atomic task lifecycle" tests/govkit/action-intent.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/render.test.mjs`; before code the specific old-state mismatch is observed, and on delivery the same assertions pass.
 Where: a worker
 Profile: executor: contract tests must distinguish approval paths without changing their rules
 
@@ -143,7 +145,7 @@ Profile: executor: contract tests must distinguish approval paths without changi
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/hand.mjs`, `tests/govkit/hand-packets.test.mjs`
 Actions: none
-- 3.1 `tests/govkit/hand-packets.test.mjs`: Add “atomic task dispatch” cases for a committed task, explicit contract including action references and baseline, rejection of a mixed batch before launch, a failed snapshot before launch, and retention of the same contract on an uncertain start. Keep legacy dispatch unchanged; reuse the fake launcher.
+- 3.1 `tests/govkit/hand-packets.test.mjs`: Add “atomic task dispatch” cases for a committed task, explicit contract including action references and baseline, rejection of a mixed batch before launch, a failed snapshot before launch, and retention of the same contract on an uncertain start. Prove the eligible hand selects cheap-executor by default, and the existing authorized model override takes precedence. Keep legacy dispatch unchanged; reuse the fake launcher.
 Proof: `node --test --test-name-pattern="atomic task dispatch" tests/govkit/hand-packets.test.mjs`; before code the specific old-state mismatch is observed, and on delivery the same assertions pass.
 Where: a worker
 Profile: executor: the test must pin the hand-over contract, not the packet prose
@@ -153,7 +155,7 @@ Profile: executor: the test must pin the hand-over contract, not the packet pros
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/hand-return.test.mjs`
 Actions: none
-- 4.1 `tests/govkit/hand-return.test.mjs`: Add “atomic task return” checks for an in-scope pass and a finding that files no successful evidence after changed criteria, unusable metadata, a changed HEAD or plan, read-only edits, staging masked by worktree content, untracked files, deletions or either side of a rename. Prove an eligible retry carries attributable edits only with the same terms, and a repeated refusal does not add the same finding twice. Use fake returns and table-drive comparisons rather than multiplying complete repositories.
+- 4.1 `tests/govkit/hand-return.test.mjs`: Add “atomic task return” checks for an in-scope pass and a finding that files no successful evidence after changed criteria, unusable metadata, a changed HEAD or plan, read-only edits, staging masked by worktree content, untracked files, deletions or either side of a rename. Include restaging or editing an already-dirty out-of-scope path, so a changed-name-list comparison cannot pass. With the manifest, HEAD and files unchanged, separately change the returned Command, change its Expected result, or omit either while claiming passed: all must refuse. Use exactly the packet-generated fields `Command:` and `Expected:` in `Proof observed`, followed by observation and verdict. Prove an eligible retry carries attributable edits only with the same terms, and a repeated refusal does not add the same finding twice. Use fake returns and table-drive comparisons rather than multiplying complete repositories.
 Proof: `node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs`; before code the specific old-state mismatch is observed, and on delivery the same assertions pass.
 Where: a worker
 Profile: executor: prove refusal without erasing the returned work
@@ -163,7 +165,7 @@ Profile: executor: prove refusal without erasing the returned work
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/plan.test.mjs`, `govkit/records/plan.md`
 Actions: none
-- 5.1 `govkit/bin/lib/plan.mjs`: Expose the structured task fields and pure checks for the new format, including exact canonical path lists and a single command plus expected result for eligible tasks. Reject ambiguous paths and duplicates rather than silently normalizing. Keep legacy parsing and the existing meaning and authority checks. Use the direct test staged in the task-format test hand.
+- 5.1 `govkit/bin/lib/plan.mjs`: Expose the structured task fields and pure checks for the new format, including exact canonical path lists and a single command plus expected result for eligible tasks, which must name a worker on `cheap-executor`. Provide a shared canonical assignment projection with all fixed fields for pinning and freshness. Reject ambiguous paths and duplicates rather than silently normalizing. Keep legacy parsing and the existing meaning and authority checks. Use the direct test staged in the task-format test hand.
 Proof: `node --test --test-name-pattern="atomic task format" tests/govkit/plan.test.mjs` passes.
 Where: a worker
 Profile: executor: format and authority checks are security-sensitive
@@ -171,10 +173,12 @@ Profile: executor: format and authority checks are security-sensitive
 ### 6. Keep the new format required after planning starts
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/action-intent.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs`
 Actions: none
 - 6.1 `govkit/bin/lib/action.mjs`: Establish the new task-format version at the first new plan; retain it through opening, plan writes and corrections. Use the recorded format to identify legacy plans, never a missing task label. Check the required format at the existing route guard, with tasks due only where they were due before.
-- 6.2 `govkit/bin/lib/record-cmd.mjs`: Use the same format decision for the plan receipt so a new plan with missing labels reports them instead of silently becoming legacy. Use the direct lifecycle tests already staged.
+- 6.2 `govkit/bin/lib/record-cmd.mjs`: Use the same format decision for the plan receipt so a new plan with missing labels reports them instead of silently becoming legacy.
+- 6.3 `tests/govkit/fixtures.mjs`: Migrate fresh shared plans and their affected variants using this builder to explicit non-overlapping lists and eligibility fields. No fallback receipt may hide a fresh-format check failure. Keep explicitly pre-existing legacy histories separate.
+- 6.4 `tests/govkit/hand-shared.mjs`: Migrate the fresh hand-over task builder and its variants to the same contract. Keep the direct lifecycle assertions written in the test-only hand.
 Proof: `node --test --test-name-pattern="atomic task lifecycle" tests/govkit/action-intent.test.mjs` passes.
 Where: a worker
 Profile: executor: preserve path-specific approval and legacy boundaries
@@ -194,8 +198,8 @@ Profile: cheap-executor: bounded grouping with a focused command proof
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/git-store.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/hand-packets.test.mjs`
 Actions: none
-- 8.1 `govkit/bin/lib/deliver.mjs`: Expose a reusable snapshot primitive if needed that captures the index and the worktree without modifying the real index. Fail closed for an unusable or ambiguous snapshot; do not change the delivery check.
-- 8.2 `govkit/bin/lib/hand.mjs`: After normal approval, review and hold checks, require a single eligible task and create its kit-owned assignment from the committed task and actual pre-hand state. Tie it to the full commit, task identity, fixed terms, exact boundaries, proof and authority references. Save it for both known and uncertain starts; missing metadata is not a legacy downgrade. Derive the packet from the same terms. Use the staged dispatch case for baseline and pin evidence.
+- 8.1 `govkit/bin/lib/deliver.mjs`: Expose a reusable snapshot primitive if needed that captures content identity for both the index and the worktree, including paths already dirty at dispatch, without modifying the real index. Compare indexed and working trees independently to catch masked changes. Fail closed for an unusable or ambiguous snapshot; do not change the delivery check.
+- 8.2 `govkit/bin/lib/hand.mjs`: After normal approval, review and hold checks, require a single eligible task and create its kit-owned assignment from the committed task and actual pre-hand state. Tie it to the full commit, task identity, fixed terms, exact boundaries, proof and authority references. Save it for both known and uncertain starts; missing metadata is not a legacy downgrade. Derive the packet from the same terms, generating the `Command:` and `Expected:` fields in `Proof observed` for eligible results. Use existing profile resolution without weakening owner overrides. Use the staged dispatch case for baseline and pin evidence.
 Proof: `node --test --test-name-pattern="atomic task dispatch" tests/govkit/hand-packets.test.mjs` passes.
 Where: a worker
 Profile: executor: pinning and Git baseline require care across start states
@@ -205,7 +209,7 @@ Profile: executor: pinning and Git baseline require care across start states
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/git-store.mjs`, `tests/govkit/hand-return.test.mjs`
 Actions: none
-- 9.1 `govkit/bin/lib/hand.mjs`: On return verify the pinned terms against the current committed task and check both staged and worktree changes as needed, including non-ignored new files, deletions and both sides of renames. Treat task edits, proof substitutions and uncheckable state as open findings; store the returned material and comparison, never file successful evidence, reset the edits or retry automatically. Keep filing idempotent and do not admit a retry with changed terms or unattributed edits. Use the direct checks staged in the return test hand.
+- 9.1 `govkit/bin/lib/hand.mjs`: On return verify the pinned terms against the current committed task and check both staged and worktree changes as needed, including non-ignored new files, deletions and both sides of renames. Compare both returned proof fields exactly with the pinned ones before accepting a pass; missing, duplicate or substituted fields cannot count. Keep the ordinary evidence record for other tasks. Treat task edits, proof substitutions and uncheckable state as open findings; store the returned material and comparison, never file successful evidence, reset the edits or retry automatically. Keep filing idempotent and do not admit a retry with changed terms or unattributed edits. Use the direct checks staged in the return test hand.
 Proof: `node --test --test-name-pattern="atomic task return" tests/govkit/hand-return.test.mjs` passes.
 Where: a worker
 Profile: executor: retain diagnostic state and preserve authority on every intake path
@@ -213,30 +217,41 @@ Profile: executor: retain diagnostic state and preserve authority on every intak
 ### 10. Write concise task instructions
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Read: `govkit/records/plan.md`, `govkit/bin/lib/plan.mjs`, `govkit/docs/placement.md`, `govkit/bin/check-cards.mjs`
+Read: `govkit/records/plan.md`, `govkit/bin/lib/plan.mjs`, `govkit/docs/placement.md`, `tests/govkit/plan.test.mjs`
 Actions: none
-- 10.1 `govkit/records/plan.md`: Make the new fields and pairing exception understandable in the task template without duplicating what a command can say. Use the kit text proof rows and keep the syntax aligned with the checked parser.
-Proof: `node govkit/bin/check-cards.mjs` passes.
+- 10.1 `govkit/records/plan.md`: Make the new fields and pairing exception understandable in the task template without duplicating what a command can say. Use the kit text proof rows and keep list syntax in the draft fields, not separate prose. Use the already written rendered-task proof.
+Proof: `node --test --test-name-pattern="atomic rendered task" tests/govkit/plan.test.mjs` passes.
 Where: a worker
 Profile: strong-architect: final wording for agents
 
 ### 11. Make execution instructions use the next task from the command
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Read: `govkit/cards/execute.md`, `govkit/bin/lib/action.mjs`, `govkit/text-limits.txt`, `govkit/docs/placement.md`, `govkit/bin/check-cards.mjs`
+Read: `govkit/cards/execute.md`, `govkit/bin/lib/action.mjs`, `govkit/text-limits.txt`, `govkit/docs/placement.md`, `govkit/bin/lib/text-size.mjs`, `tests/govkit/render.test.mjs`
 Actions: none
 - 11.1 `govkit/cards/execute.md`: Replace duplicate grouping advice with the short action step in the kit text proof while keeping existing approval, correction and return duties.
-- 11.2 `govkit/text-limits.txt`: Reconcile the edited template, card and rendered sizes to the measured values. Do not create unrelated size changes or treat a needed raise as already approved.
-Proof: `node govkit/bin/check-cards.mjs` passes.
+- 11.2 `govkit/text-limits.txt`: Reconcile the edited template, card and rendered sizes to the measured values. Do not create unrelated size changes or treat a needed raise as already approved. Use the already written rendering and size proof.
+Proof: `node --test --test-name-pattern="atomic execution guidance" tests/govkit/render.test.mjs` passes.
 Where: a worker
 Profile: strong-architect: final wording and accurate text-placement proof
 
-### 12. Observe one real small assignment
+### 12. Require new evidence after a task boundary changes
+
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/action-intent.test.mjs`
+Actions: none
+- 12.1 `govkit/bin/lib/deliver.mjs`: Use the same canonical assignment terms as the hand record when deciding whether a new-format task is already delivered after a correction. A changed Write, Read, scope, approval reference, profile, eligibility or proof invalidates previous evidence even if code did not change. Preserve legacy reuse and the existing delivery review policy. Use the staged boundary-only correction route test.
+Proof: `node --test --test-name-pattern="atomic task correction reuse" tests/govkit/action-intent.test.mjs` passes.
+Where: a worker
+Profile: executor: reuse must cover exactly the fixed assignment fields without broadening delivery policy
+
+### 13. Observe one real small assignment
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `tests/scratch-trial/README.md`, `tests/TESTING.md`, `govkit/standards/live-check.md`, `govkit/bin/lib/hand.mjs`
 Actions: Create and use a disposable test project inside this change's folder, then remove only that test project and the test files created for it. No other projects, Windows hosts, installation, publishing, or live systems.
-- 12.1 (no file): Use the planner setup exception only in a unique ignored disposable Git project in this change folder. Use the changed sources directly without installation or publishing. Before launch verify the fixture path and workspace and strip inherited routing values; never reuse the actual change workspace. Local fixture commits only, no worker commits. Classify pass from actual edits, the manifest, return and observed command result, not the worker narrative. Start with one pilot then three counted runs if reachable; at most two setup fixes, six launches and US$2 total. Remove only approved disposable file resources and leave every other project untouched.
+- 13.1 (no file): Use the planner setup exception only in a unique ignored disposable Git project in this change folder. Use the changed sources directly without installation or publishing. Before launch verify the fixture path and workspace and strip inherited routing values; never reuse the actual change workspace. Local fixture commits only, no worker commits. Classify pass from actual edits, the manifest, return and observed command result, not the worker narrative. Start with one pilot then three counted runs if reachable; at most two setup fixes, six launches and US$2 total. Remove only approved disposable file resources and leave every other project untouched. Mechanically check on success and failure that the exact fixture paths are gone and the change diff outside its pre-trial state is only the trial log.
+- 13.2 `new: govkit/audit/atomic-task-slicing-trial.md`: Keep the changed code identity, cost, command count, refusals, capped runs reached and passed, failed results or setup failures, and the cleanup check; do not copy raw transcripts or personal data.
 Proof: The trial record shows reached runs, pass counts and cost, based on the saved hand-off, allowed diff, intake and observed proof, or reports the precise setup blocker.
 Where: here: the owner expressly approved only the outer planner setup and orchestration exception for this one disposable trial. A real low-cost worker performs the fixture task without commits.
 
