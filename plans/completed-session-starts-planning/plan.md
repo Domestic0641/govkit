@@ -300,3 +300,12 @@ Actions: none
 Proof: `node --test --test-name-pattern="start refuses what is not allowed" tests/govkit/action-intent.test.mjs` runs and passes the named case with both refusal checks.
 Where: a worker
 Profile: executor: distinguish branch classification and checkout guards.
+
+### 18. Retain the intent checkout protection at its own boundary
+Realizes: One session owns a piece of work at a time
+Read: `govkit/bin/lib/target.mjs`, `tests/govkit/action-intent.test.mjs`
+Actions: none
+- 18.1 `tests/govkit/action-intent.test.mjs`: supersede the impossible ordinary-branch intent expectation in task 17. In the same named case while on change/other before p2 opens, directly invoke the exported checkout with the real p2 target and inferred stage. Assert the original specific no-open-change wrong-checkout refusal and no writes. Retain both start refusals and all no-write checks from entry 31. No production changes.
+Proof: `node --test --test-name-pattern="start refuses what is not allowed" tests/govkit/action-intent.test.mjs` passes with the direct checkout check and both start checks.
+Where: a worker
+Profile: executor: verify the correct target and inferred stage.

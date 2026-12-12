@@ -1352,4 +1352,4 @@ none
 none
 
 ## Findings
-- [open] The requested no-open-change wrong-checkout refusal cannot be exercised from an ordinary branch: checkout permits it, so the original precise protection was not retained · evidence: govkit/bin/lib/target.mjs checkout; tests/govkit/action-intent.test.mjs named case and initial proof failure · touches: tasks
+- [accepted] The requested no-open-change wrong-checkout refusal cannot be exercised from an ordinary branch: checkout permits it, so the original precise protection was not retained · evidence: govkit/bin/lib/target.mjs checkout; tests/govkit/action-intent.test.mjs named case and initial proof failure · touches: tasks · why: The intent-stage checkout condition requires a change branch. Exercise checkout directly there because start correctly rejects the caller earlier.
