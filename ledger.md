@@ -5887,3 +5887,309 @@ Start this one independent change now to avoid needless handovers without losing
 
 ## Follow-ups read
 All left open: no general change to delivery configuration, list expansion, compatibility, interrupted completion, worker handling or test policy.
+
+---
+
+entry: 57
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: Approve and hold
+base: 47cfcb765
+summary: Reliable delivery and bounded correction
+concerns: delivery-convergence (review, completion, sessions)
+checked: 2026-12-12T03:09:30.978Z
+recorded: 2026-12-12T03:10:32.888Z
+
+## Approved
+- item delivery-convergence
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: A stale pass could silently affect every adopting project.
+- Openness: high: Several recovery, evidence and timing policies could solve this.
+- Reach: high: Checks, review, approvals, completion and session recovery depend on each other.
+
+### Item 1 of 1: Resolve related failures together and avoid needless delivery retries
+
+- Capability: review (existing), completion (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: Judge corrections against complete evidence and stop unproductive retries.
+- completion: Detect predictable refusals before asking for acceptance.
+- sessions: Keep long checks visible and recover their results without owner intervention.
+- Objective: Cost and owner's time fall without giving up independent checks or the intended outcome; recurring causes guide improvement.
+
+**Why**
+
+Repeated reviews uncovered failures one at a time, reopened timing decisions and sent unchanged work back for execution. Completion then caught a problem a passed review had missed.
+
+**What changes**
+
+- Show all reported failures together, distinguish observation from commands and diagnose related causes before fixing them.
+- Carry forward valid evidence and approvals, explain reopened issues and skip execution when only a decision or evidence is missing.
+- Count every real retry, show progress across owner answers and require a different recovery approach when work stalls.
+- Separate ordinary timing variation within explicit owner allowances from regressions and catch predictable completion problems before review passes.
+- Let long checks run in the background with visible progress and automatic return, without passing unfinished or stale work.
+
+**You will see**
+
+- A replay of the completed-session case shows related failures together, counts consecutive retries and catches duplicate requirement edits before a pass.
+- An allowed timing change needs no new execution; a genuine regression or stale result still stops delivery.
+- A long check shows its status and returns without prompting, even after recovery.
+
+**Not included**
+
+- Automating worker retries, splitting tasks, rewriting slow tests, changing current budgets or reorganising the general follow-up queue.
+- Relaxing approval, independent review, functional checks or final merge safeguards.
+
+Planner: when you say yes, it starts on the strong-architect (pi · openai-codex/gpt-6.3-astra · medium), picked by the ratings: openness high, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Resolve related failures together and avoid needless delivery retries (delivery-convergence).
+
+Recommended next step: Plan reliable delivery and bounded correction now. It has no dependencies and addresses the owner's priority of avoiding repeated review and execution.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to “review the evidence and active followmsups and suggest a comprehensive chnage to address this” and chose “Yes” to scoping the comprehensive option, all seven areas together, not the narrower reporting fixes. The original case is evidence, not a request to alter it.
+
+## Research relied on
+- 149: replay of consecutive rounds and late requirement refusal determines recovery and readiness safeguards.
+- 150: proof probes and check lifecycle show why incomplete evidence must not pass.
+- 151: full follow-up inventory separates overlapping symptoms from independent work. Include trusted settings, review inputs and consolidation of recurring warnings as proposed; keep unrelated in-place recovery separate.
+
+## Capabilities and overlaps
+Existing review owns proof, review authority, timing and correction decisions; existing completion owns readiness and revalidation; existing sessions owns background return. No new capability. Keep atomic-task-slicing and mechanical-execution-loop separate (worker dispatch), kit-logic-testable-in-memory separate (test speed), phase-one-follow-up-hygiene separate (general queue), starts-show-only-what-is-needed separate (start size), general-hand-over separate (project tooling). No dependency on temporary budget restoration or changes to completed-session-starts-planning.
+
+## Why these items
+One outcome needs continuous evidence from check to acceptance; separate changes would leave gaps at the handovers.
+
+## What comes next
+Plan reliable delivery and bounded correction now. It has no dependencies and addresses the owner's priority of avoiding repeated review and execution.
+
+## Follow-ups read
+- the-test-file-tests-govkit-deliver-test-20261212: left
+- the-project-s-check-ran-long-in-plan-com-20261212: taken up by delivery-convergence
+- use-the-recorded-approval-in-bounded-rev-20261211: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-rev-20261211: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-car-20261211: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-app-20261211: taken up by delivery-convergence
+- correct-the-separate-branch-created-noti-20261211: left
+- add-a-way-to-reconcile-an-uncertain-plan-20261211: left
+- worker-hand-over-prompt-says-commit-noth-20261210: left
+- the-project-s-check-ran-long-in-plan-pla-20261210: taken up by delivery-convergence
+- parseplan-reads-only-the-first-bullet-of-20261210: taken up by delivery-convergence
+- parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210: left
+- govkit-bin-text-limits-mjs-exits-0-even-20261210: left
+- consider-moving-the-project-s-testing-le-20261210: left
+- when-main-moves-while-the-project-s-chec-20261209: left
+- time-each-test-file-on-a-quiet-host-or-t-20261209: taken up by delivery-convergence
+- this-repository-s-agent-rules-list-the-k-20261209: left
+- the-thrown-error-for-a-refused-start-rea-20261209: left
+- the-testing-standard-s-paragraph-label-f-20261209: left
+- the-start-of-a-delivery-review-runs-ever-20261209: taken up by delivery-convergence
+- the-simple-work-cases-in-complete-merge-20261209: left
+- the-route-not-accepted-wrote-none-under-20261209: left
+- the-reporter-measures-a-file-s-time-in-t-20261209: taken up by delivery-convergence
+- the-project-s-own-rules-in-govkit-yaml-d-20261209: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-tes-20261209: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-sma-20261209: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-par-20261209: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-kit-20261209-2: taken up by delivery-convergence
+- the-project-s-check-ran-long-in-plan-kit-20261209: taken up by delivery-convergence
+- the-project-check-s-expected-time-and-ce-20261209: left
+- the-project-check-and-long-proofs-run-in-20261209: taken up by delivery-convergence
+- the-plan-check-could-list-every-size-lim-20261209: left
+- the-packet-of-a-re-review-carries-only-t-20261209: taken up by delivery-convergence
+- the-owner-text-for-a-revised-meaning-say-20261209: left
+- the-mechanical-check-of-a-delivery-does-20261209: taken up by delivery-convergence
+- the-kit-text-requirements-reach-the-plan-20261209: left
+- the-execute-card-says-split-them-further-20261209: left
+- the-delivery-review-packet-s-entry-to-fi-20261209: left
+- the-delivery-check-reports-a-proof-as-fa-20261209: taken up by delivery-convergence
+- the-delivery-check-reads-the-check-setti-20261209: taken up by delivery-convergence
+- the-copy-helper-keys-its-cache-by-the-bu-20261209: left
+- the-ask-to-accept-a-change-is-written-by-20261209: left
+- the-ask-on-a-kit-text-plan-counts-growth-20261209: left
+- the-ask-about-what-is-wanted-still-adds-20261209: left
+- tests-govkit-move-from-old-kit-test-mjs-20261209: left
+- tests-govkit-hand-packets-test-mjs-68-0-20261209: left
+- tests-govkit-complete-merge-test-mjs-110-20261209: left
+- tests-govkit-complete-clones-and-checks-20261209: left
+- sessions-put-an-offer-of-a-cheaper-or-st-20261209: left
+- run-the-project-s-full-check-in-the-back-20261209: taken up by delivery-convergence
+- remember-the-owner-s-allowing-of-a-test-20261209: taken up by delivery-convergence
+- regenerate-govkit-docs-what-every-record-20261209: left
+- proofs-that-are-observations-a-described-20261209: taken up by delivery-convergence
+- project-local-kinds-of-follow-up-for-exa-20261209: left
+- offer-a-follow-up-for-each-old-test-file-20261209: left
+- no-released-text-describes-the-keys-of-c-20261209: left
+- let-the-delivery-check-take-its-run-time-20261209: left
+- keep-the-offer-of-a-cheaper-model-out-of-20261209: left
+- have-plan-written-check-refuse-to-call-t-20261209: left
+- govkit-design-md-how-guidance-is-deliver-20261209-2: left
+- count-a-removal-s-words-the-same-way-as-20261209: left
+- ci-runs-the-kit-s-check-on-node-20-11-wh-20261209: left
+- choose-the-tests-a-change-runs-from-the-20261209: left
+- bring-the-testing-guide-template-s-openi-20261209: left
+- at-delivery-a-task-s-proof-is-not-run-on-20261209: left
+- after-an-accepted-change-the-kit-could-n-20261209: left
+- a-trial-harness-script-that-makes-the-pr-20261209: left
+- a-test-for-the-simple-work-refusal-of-a-20261209: left
+- a-task-proof-that-passes-by-printing-0-f-20261209: taken up by delivery-convergence
+- a-route-done-in-place-that-is-killed-dur-20261209: left
+- a-project-setting-that-serves-the-projec-20261209: left
+- a-project-s-govkit-yaml-accepts-rules-fo-20261209: left
+- a-planner-of-simple-work-that-fills-the-20261209: left
+- a-plan-review-packet-carried-one-of-the-20261209: left
+- a-model-with-a-provider-style-prefix-tha-20261209: left
+- worker-results-written-as-blockquotes-be-20261208: left
+- when-govkit-open-and-the-route-that-star-20261208: left
+- when-an-item-changes-a-requirement-the-t-20261208: left
+- two-plan-written-commits-for-change-tags-20261208: left
+- this-project-s-settings-list-the-kit-s-d-20261208: left
+- the-testing-standard-says-agents-never-r-20261208: left
+- the-summary-of-a-proof-that-names-two-te-20261208: taken up by delivery-convergence
+- the-skill-md-error-table-row-for-check-r-20261208: left
+- the-reader-drops-with-nothing-said-a-lin-20261208: left
+- the-rating-criteria-do-not-see-that-work-20261208: left
+- the-planning-only-test-every-field-line-20261208: left
+- the-planner-sets-a-research-scope-in-pro-20261208: left
+- the-packet-of-a-plan-review-prints-the-r-20261208: left
+- the-packet-for-a-plan-review-printed-onl-20261208: left
+- the-offer-of-a-cheaper-planner-is-put-as-20261208: left
+- the-messages-of-the-mark-show-the-look-i-20261208: left
+- the-mechanical-check-s-size-and-named-by-20261208: taken up by delivery-convergence
+- the-mechanical-check-runs-every-backtick-20261208: taken up by delivery-convergence
+- the-mechanical-check-marks-a-proof-as-fa-20261208: taken up by delivery-convergence
+- the-mechanical-check-flags-a-task-as-dif-20261208: taken up by delivery-convergence
+- the-mechanical-check-flags-a-proof-as-fa-20261208: taken up by delivery-convergence
+- the-live-check-standard-says-the-real-ag-20261208: left
+- the-live-check-standard-asks-that-a-live-20261208: left
+- the-limit-on-what-a-planning-session-rea-20261208: left
+- the-kit-should-decide-the-re-check-of-a-20261208: left
+- the-kit-omits-the-background-mark-so-a-w-20261208: left
+- the-hand-copied-guide-to-the-records-has-20261208: left
+- the-follow-up-template-s-seen-in-line-na-20261208: left
+- the-fake-paseo-s-base-answers-have-no-ag-20261208: left
+- the-entry-a-delivery-review-packet-gives-20261208: left
+- the-delivery-route-runs-the-mechanical-c-20261208: taken up by delivery-convergence
+- the-delivery-review-packet-s-result-to-f-20261208: left
+- the-delivery-review-packet-gives-the-rev-20261208: left
+- tasks-handed-one-after-another-lose-thei-20261208: left
+- status-shows-whole-minutes-only-a-hand-o-20261208: left
+- release-when-the-kit-s-check-fails-name-20261208: left
+- open-ended-exploration-needs-its-own-way-20261208: left
+- no-test-makes-a-workspace-s-archive-fail-20261208: left
+- high-priority-the-owner-s-ranking-superf-20261208: left
+- govkit-measure-reports-how-many-reposito-20261208: left
+- govkit-docs-what-every-record-asks-md-sa-20261208: left
+- govkit-docs-what-every-record-asks-md-is-20261208: left
+- govkit-design-md-what-the-kit-does-not-g-20261208: left
+- git-store-mjs-treats-merge-tree-as-a-cal-20261208: left
+- for-simple-work-main-session-executor-me-20261208: left
+- each-task-s-proof-covers-only-its-own-fi-20261208: left
+- deliver-check-writes-a-stored-result-int-20261208: taken up by delivery-convergence
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208: left
+- a-test-for-the-two-10-2-items-that-have-20261208: left
+- a-test-for-the-empty-folder-rule-itself-20261208: left
+- a-service-call-that-fails-with-no-error-20261208: left
+- a-revised-meaning-s-ask-shows-only-what-20261208: left
+- a-research-worker-said-it-saw-only-the-f-20261208: left
+- a-research-worker-s-valid-result-is-refu-20261208: left
+- a-research-hand-over-packs-every-questio-20261208: left
+- a-planner-whose-change-was-withdrawn-is-20261208: left
+- a-planner-s-research-result-cannot-be-fi-20261208: left
+- a-planner-on-a-stronger-profile-than-the-20261208: left
+- a-plan-written-after-another-change-merg-20261208: left
+- a-plan-step-cannot-name-a-top-level-dotf-20261208: left
+- a-live-check-of-heartbeat-update-with-a-20261208: left
+- a-line-of-a-card-s-step-that-starts-with-20261208: left
+- a-later-kit-command-closes-the-workspace-20261208: left
+- a-change-that-the-plan-says-must-merge-a-20261208: left
+- a-change-that-adds-a-setting-cannot-use-20261208: left
+- windows-change-approval-does-not-recogni-20261207: left
+- when-risk-is-rated-high-the-plan-s-revie-20261207: left
+- what-the-agent-says-to-the-owner-at-the-20261207: left
+- the-scratch-trial-becomes-a-tool-one-com-20261207: left
+- the-review-entry-s-sections-for-a-delive-20261207: left
+- the-ratings-rule-gives-no-anchor-for-mid-20261207: left
+- the-planning-card-does-not-say-which-id-20261207: left
+- the-planner-is-shown-for-each-file-a-tas-20261207: left
+- the-plan-check-in-record-submit-record-c-20261207: left
+- the-one-ask-for-simple-work-is-long-for-20261207: left
+- the-guide-what-every-record-asks-has-no-20261207: left
+- the-delivery-check-skips-or-narrows-the-20261207: left
+- the-cost-measure-gives-a-change-s-own-sh-20261207: left
+- the-capability-table-in-govkit-design-md-20261207: left
+- test-the-profile-rules-by-replaying-fini-20261207: left
+- stale-texts-after-levels-the-where-here-20261207: left
+- small-faults-in-what-the-commands-print-20261207: left
+- setting-a-model-for-one-task-takes-the-p-20261207: left
+- restarting-an-action-on-an-open-change-d-20261207: left
+- project-check-runs-without-installed-dep-20261207: left
+- make-the-record-check-s-rows-plangap-ana-20261207: left
+- govkit-trace-md-and-govkit-needs-md-are-20261207: left
+- govkit-models-and-the-session-reading-de-20261207: left
+- govkit-docs-example-agent-run-md-still-s-20261207: left
+- for-simple-work-of-a-few-lines-with-a-co-20261207: left
+- follow-ups-filed-by-the-move-are-labelle-20261207: left
+- count-how-often-a-plan-review-sends-an-a-20261207: left
+- completion-s-record-can-say-follow-ups-r-20261207: left
+- an-escalation-ladder-and-an-inbox-where-20261207: left
+- after-the-owner-s-feedback-on-an-ask-the-20261207: left
+- a-worker-s-result-with-one-blank-line-to-20261207: left
+- a-way-for-a-scratch-project-to-be-given-20261207: left
+- a-wanted-item-is-the-first-section-of-it-20261207: left
+- a-session-s-use-is-recorded-under-one-mo-20261207: left
+- a-refactoring-path-measure-existing-test-20261207: left
+- a-project-updated-to-a-release-that-know-20261207: left
+- a-planning-hand-over-can-open-with-a-ver-20261207: left
+- a-plan-s-scenario-table-needs-a-row-for-20261207: left
+- a-plan-in-govkit-whose-simple-path-was-r-20261207: left
+- a-plan-has-no-command-to-add-or-revise-o-20261207: left
+- a-one-word-yes-is-recorded-with-a-long-a-20261207: left
+- a-move-session-pushed-twice-without-an-a-20261207: left
+- a-host-level-publication-setting-that-pr-20261207: left
+- a-delivered-task-is-handed-again-wheneve-20261207: left
+- a-code-design-standard-ownership-of-stat-20261207: left
+- a-change-to-the-move-helper-landed-while-20261207: left
+- a-capability-for-strategy-deciding-what-20261207: left
+- a-capability-for-self-improvement-the-pr-20261207: left
+- work-whose-result-a-person-reads-or-uses-20261206: left
+- when-the-fifth-project-has-moved-from-th-20261206: left
+- the-project-settings-reader-has-no-test-20261206: left
+- the-packet-for-a-plan-review-prints-a-re-20261206: left
+- the-move-s-survey-could-list-every-place-20261206: left
+- the-move-from-the-old-kit-carries-a-proj-20261206: left
+- the-live-check-has-no-fixed-default-mode-20261206: left
+- research-entries-are-numbered-when-writt-20261206: left
+- git-store-mjs-and-install-mjs-now-import-20261206: left
+- finish-gives-no-account-of-what-it-alrea-20261206: left
+- execute-says-nothing-is-left-to-hand-whe-20261206: taken up by delivery-convergence
+- an-update-skips-a-project-whose-main-che-20261206: left
+- a-research-report-does-not-close-the-que-20261206: left
+- a-relative-xdg-config-home-is-silently-i-20261206: left
+- a-project-s-slow-lane-runs-apart-from-th-20261206: left
+- a-model-named-for-one-hand-over-is-recor-20261206: left
+- a-follow-up-filed-from-a-project-the-lis-20261206: left
+- show-the-wanted-items-as-one-dependency-20261205: left
+- one-call-that-answers-several-sections-o-20261205: left
+- a-change-to-the-constitution-that-the-re-20261205: left
+- the-meaning-stage-steps-print-only-after-20261204: left
+- small-robustness-defects-found-by-readin-20261204: left
+- hand-over-and-cost-recording-work-only-u-20261204: left
+- a-long-wait-for-the-owner-s-acceptance-e-20261204: left
+- a-later-item-on-model-selection-and-cont-20261204: left
+- a-handed-worker-commits-nothing-and-a-ro-20261204: left

@@ -12719,3 +12719,435 @@ No tests executed. Did not redo the previous inventory or read every matching hi
 
 ## Supersedes
 None; the prior report describes the existing rule and remains correct for it.
+
+---
+
+entry: 148
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: Map delivery convergence requirements, evidence and follow-ups to the seven approved scope areas
+concerns: delivery-convergence
+status: open
+
+## Question
+Which repository surfaces and evidence determine the minimum complete scope of one coordinated change for reliable delivery and bounded correction? Map existing guarantees, gaps and affected scenarios for complete failure capture and correct proof interpretation, grouped diagnosis, cumulative review with trusted evidence and approvals, stable bounded owner timing allowances, non-writing completion preflight, persistent recovery assessment without empty execution, and background verification with safe reuse, recovery and notification. Decide which requirements need changing and which open follow-ups belong, not implementation tasks.
+
+## Where to look
+Cover repository code, tests, configuration, docs, capabilities, history, available logs and measurements, completed-session-starts-planning ledger and prior research including 117-119, 131, 143. Inventory all open follow-ups for affected capabilities by exact id with take/leave rationale grouped compactly, including unassigned matching items. Check overlaps with planned work; keep worker automation, task slicing, test speed rewrites and general follow-up hygiene separate. Gather new evidence with small read-only examples comparing failure reporting formats and replaying timing and retry decisions against recorded data. Distinguish proven causes from plausible ones. No live launches, full suite or edits beyond report.
+
+## Budget and stop
+Up to 25 minutes. Stop when the seven areas, affected guarantees, overlaps and follow-up dispositions are supported for scope decisions. Flag any incomplete coverage.
+
+## Handed to
+Research worker for independent repository inventory and evidence checks across stages.
+
+---
+
+entry: 149
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: Which active follow-ups fit delivery convergence?
+concerns: delivery-convergence
+status: open
+
+## Question
+Which active follow-ups fit delivery convergence? Read records branch follow-up bodies in bulk, classify all open IDs by grouped take or leave rationale including unassigned; cover failure capture, typed proofs, grouped diagnosis, cumulative review, timing allowances, preflight, persistent recovery and async verification. Separate performance rewrites, general hygiene and worker automation. Decide what one coordinated item must cover.
+
+## Where to look
+Repository, history, tests, config, records, applicable prior research, available logs and measurements. Focus only on this question; other workers cover the rest. No live launches or suite.
+
+## Budget and stop
+Up to 20 minutes. Stop when scope and boundaries are supported by evidence.
+
+## Handed to
+Research worker for focused factual audit.
+
+---
+
+entry: 150
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: Which requirements and evidence govern grouped diagnosis, cumulative review, approval provenance, non-writing completion preflight and persistent recovery without empty execution?
+concerns: delivery-convergence
+status: open
+
+## Question
+Which requirements and evidence govern grouped diagnosis, cumulative review, approval provenance, non-writing completion preflight and persistent recovery without empty execution? Replay actual retry decisions from completed-session-starts-planning and identify affected scenarios and overlaps. Decide what one coordinated item must cover.
+
+## Where to look
+Repository, history, tests, config, records, applicable prior research, available logs and measurements. Focus only on this question; other workers cover the rest. No live launches or suite.
+
+## Budget and stop
+Up to 20 minutes. Stop when scope and boundaries are supported by evidence.
+
+## Handed to
+Research worker for focused factual audit.
+
+---
+
+entry: 151
+kind: question
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: Which requirements and evidence govern complete failure reporting, typed proof interpretation, stable owner timing ranges and asynchronous verification with safe reuse, recovery and notification?
+concerns: delivery-convergence
+status: open
+
+## Question
+Which requirements and evidence govern complete failure reporting, typed proof interpretation, stable owner timing ranges and asynchronous verification with safe reuse, recovery and notification? Compare options using small synthetic evidence and identify scenario changes and overlaps. Decide what one coordinated item must cover.
+
+## Where to look
+Repository, history, tests, config, records, applicable prior research, available logs and measurements. Focus only on this question; other workers cover the rest. No live launches or suite.
+
+## Budget and stop
+Up to 20 minutes. Stop when scope and boundaries are supported by evidence.
+
+## Handed to
+Research worker for focused factual audit.
+
+---
+
+entry: 152
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: Partial delivery-convergence inventory; a failure format is provably lost and the recorded timing loop was replayed, but complete scope and follow-up dispositions remain unverified
+concerns: delivery-convergence
+answers: 1
+outcome: blocked
+
+## Answer
+This is a partial report, not sufficient to approve scope: the requested exhaustive inventory and all seven areas have not been verified. The sources exist, but the required complete mapping and replay have not been completed; further research can supply them. Observations and inferences follow.
+
+1. Failure capture and proof interpretation. Observed: `govkit/bin/lib/deliver.mjs` retains the last 15 lines and early lines matching `/^\s*(not ok|✖)\b/`, capped at 40 lines/4,000 characters. A read-only synthetic replay of that exact header predicate, with failures followed by 18 noise lines, retained the TAP `not ok` header but not `✖ spec failure`, `FAIL tests/a.test.js`, `FAILED tests/b.py::test_c`, or a JSON test:fail event; none occurred in the tail. In particular the word boundary immediately after ✖ is false when followed by a space. This proves loss on the constructed input, not the format or cause of every historic lost failure. `tests/govkit/deliver.test.mjs` tests TAP retention, not these formats. The same module extracts space-containing backticked strings as shell commands and treats nonzero as failure; observation text and grep-zero therefore need explicit interpretation rather than assuming every quoted text is executable. Existing requirement: review R4, mechanical check, proof failure and worker-account scenarios. Consider revising those scenarios to cover complete actionable failure evidence, truncation and typed proof semantics; preserve failure on unexpected nonzero and distinguish observation from execution.
+
+2. Grouped diagnosis. The completed-session-starts-planning ledger reports successive ownership-fixture failures and later an actual ownership defect; entry 27 directs an audit of remaining related cases. Prior research 143 classified additional likely masked assertions. This supports diagnosing the available full set together and distinguishing demonstrated failures from related candidates; it does not establish that all failures were in fact present in any single captured run or that truncation alone caused the repeated rounds. Review R4 and R7 are candidate changes; preserve individually attributable findings and the owner's protected meaning.
+
+3. Cumulative review and trust. Review R1/R4 require checking corrections and judging every task, while the reviewed-delivery scenario asks the planner to check only what changed since a fresh review. Ledger entries 36 and 41 explicitly carry forward prior scope and scenario judgments; this relies on correct baseline and evidence. `deliver.mjs` records code identity, default branch, task proof hashes and check state; `hand.mjs` builds review packets and earlier finding context. The exact cumulative chain, approval provenance and trust boundaries need a full audit before wording requirements. Candidate review R4/R5 and owner-approvals R6; no evidence here warrants relaxing owner approval.
+
+4. Stable bounded timing allowances. Entry 33 recorded four changed-file times 69.7, 65.4, 124.8 and 68.4 seconds against 60 seconds; entry 36 says owner allowed those measured overruns for this change. Entry 38 reports 64.1, 62.2, 103.7 and 71 seconds on the same four plus another file at 63.1. Read-only numerical replay against the four recorded measurements gives false, false, false, true for exceeding each bound, and 63.1 > 60 for the newly over-limit file; that matches the two newly identified exceptions. Entry 41 says variation on five files was allowed only for this change. Thus exact observed measurements as bounds are sensitive to later variation; the record establishes the loop, not any universal safe multiplier. Review R9's new/changed-file scenario needs consideration for stable explicitly bounded owner permission and material changes, while retaining owner authority and old-file treatment. Current `govkit.yaml` is temporarily 360 s whole check and 150 s/file, not the historical 180/60: `plans/temporary-test-budgets/plan.md` says restoration is separate. Do not mistake this temporary mitigation for a general policy.
+
+5. Non-writing completion preflight. Completion R3 requires approved item text applied exactly and stale requirements refused. Entry 37 says completion had refused direct duplicate requirement edits, which were then restored; after that, the changed code identity led to a fresh full delivery check and new timing findings. The sequence is observed; the details of the preflight's current writes and whether every refusal is avoidable before acceptance were not audited. Candidate completion R1/R3 scenarios should require pre-acceptance detection without changing working state or weakening final revalidation; exact placement remains unverified.
+
+6. Persistent recovery assessment without empty execution. Entry 39 records owner words even though no round needed an answer; entry 40 reverified already committed caller-guard work without source edits. These are observed; the precise route-selection defect and all empty-execution cases are not established. Review R7/R8 and execution R1/R6 are candidates for a durable assessment and an explicit no-work path, retaining real correction-round limits and owner stops. `govkit/bin/lib/action.mjs` derives routing and rounds from ledger; `govkit/cards/execute.md` restricts correction to settled delivery findings. More replay against actual recorded route entries is required; no retry-count simulation was completed.
+
+7. Background verification. Review R4 currently says a command runs checks before review, waits for exclusive project checks, and reuses passed project checks unless code or default branch changed; sessions R1/R2 promise nonblocking worker hand and notices, not necessarily background check execution. `deliver.mjs` uses synchronous `spawnSync`; the cited open follow-ups report blocked sessions. Candidate review R4 and sessions R1/R2 scenarios should cover pending vs finished, single durable identity, safe reuse tied to exact input/branch, concurrency, timeout/interruption, recovery and duplicate/lost notices, without letting acceptance proceed on a pending or stale result. Exact implementation and host feasibility remain unverified.
+
+Follow-ups: provisional take (subject to owner scope and validating their full bodies): `the-project-check-and-long-proofs-run-in-20261209`, `run-the-project-s-full-check-in-the-back-20261209`, `the-start-of-a-delivery-review-runs-ever-20261209`, `remember-the-owner-s-allowing-of-a-test-20261209`, `proofs-that-are-observations-a-described-20261209`, `the-mechanical-check-runs-every-backtick-20261208`, `the-delivery-check-reports-a-proof-as-fa-20261209`, `a-task-proof-that-passes-by-printing-0-f-20261209`, `the-mechanical-check-marks-a-proof-as-fa-20261208`, `the-mechanical-check-flags-a-proof-as-fa-20261208`, `execute-says-nothing-is-left-to-hand-whe-20261206`, `use-the-recorded-approval-in-bounded-rev-20261211`. These are candidates because their summaries directly concern one of the seven areas; treating grep exit 1 safely needs an explicit proof contract, not globally ignoring exit status. Provisional leave: `the-project-s-check-ran-long-in-plan-com-20261212` and `the-test-file-tests-govkit-deliver-test-20261212` concern speed remediation, not allowance semantics; `the-planner-is-shown-for-each-file-a-tas-20261207` concerns planning cross-test selection, not delivery correction; `the-project-check-s-expected-time-and-ce-20261209` concerns test-time seams. Open items `atomic-task-slicing`, `mechanical-execution-loop`, `kit-logic-testable-in-memory`, and `phase-one-follow-up-hygiene` are separate planned work; coordinate interfaces but do not absorb worker automation, slicing, speed rewrites or general follow-up hygiene. This is not an exhaustive take/leave list: 214 open follow-up list lines were returned, including unassigned items, and all affected-capability bodies and remaining IDs have not been classified.
+
+## Repository surfaces
+- `capabilities/review.md` — exists; R1, R4–R9 bind review, correction, retry and timing; scenarios described above.
+- `capabilities/completion.md` — exists; R1/R3 constrain acceptance and requirement application.
+- `capabilities/execution.md` — exists; R1/R5/R6 constrain execution and worker return.
+- `capabilities/sessions.md` — exists; R1/R2/R3 and R9 bind handoff, notification and session ownership.
+- `capabilities/owner-approvals.md` — exists; R6/R8 constrain approved text and stops.
+- `govkit/bin/lib/deliver.mjs` — exists; failure retention, synchronous proof runs and recorded proof/check reuse.
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/finding.mjs` — exist; routes, packet construction, findings and retry accounting; only selected paths examined.
+- `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/check-lock.mjs` — exist; completion, merge check and exclusive check machinery; only selected lines examined.
+- `govkit/cards/execute.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md` — exist; correction boundaries and dispositions.
+- `tests/govkit/deliver.test.mjs` — exists; TAP preservation and reuse tests identified, not run.
+- `plans/completed-session-starts-planning/ledger.md`, `plans/completed-session-starts-planning/plan.md`, `plans/completed-session-starts-planning/test-times.json` — exist; historical sequence, scope and measurements. Selected ledger entries read; raw times not independently audited.
+- `plans/temporary-test-budgets/plan.md`, `govkit.yaml` — exist; current temporary settings, distinct from old evidence.
+- `research.md` on git branch `records` — exists; reports 117–119 on time reporting/testing standard, 131 on separate bounded execution-loop work, 143 on fixture diagnosis. Selected entries read, not all prior research.
+- `follow-ups/` on git branch `records` — exists; `bin/govkit follow-up list --status open` listed open summaries; bodies and all matching dispositions not fully audited.
+- `govkit/audit/open-follow-ups-20261208-fullread.md` and related audit parts — exist; older inventories, not verified against current records branch.
+- `plans/` and the `bin/govkit next` queue — exist; the separate queued work above overlaps interfaces; other plans not fully surveyed.
+- Available logs: completed plan ledger is a durable account; other session logs were not searched comprehensively. No claim that no logs exist.
+
+## External sources
+None consulted. New evidence here is the read-only synthetic failure-header comparison and numerical replay described above; neither launches a live session or runs the suite.
+
+## What this changes
+The format loss and timing replay support including failure capture, proof semantics, bounded allowances and completion timing in further scope analysis, without assuming they explain every loop. The listed capability scenarios are candidates, not approved edits. Keep the separately queued execution automation, slicing, test-speed and general follow-up work out. Do not treat this incomplete report as approval-ready.
+
+## Not checked
+Exhaustive surface inventory, follow-up IDs and dispositions including all affected capabilities and unassigned matches; full follow-up bodies; all prior research and logs; exact cumulative evidence and approval chain; completion preflight side effects; persistent recovery cases; background notification and recovery feasibility; recorded retry-decision replay; all overlapping plans and all changed scenarios. No production edits, live launches, suite or tests were run. A further research worker should complete these before scope is decided.
+
+## Supersedes
+none
+
+---
+
+entry: 153
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: Delivery convergence needs grouped diagnosis, attributable cumulative evidence, correct approval provenance, non-writing preflight and durable recovery without weakening real retry stops.
+concerns: delivery-convergence
+answers: 3
+outcome: answered
+
+## Answer
+Observed, with inference separated:
+
+- Grouped diagnosis: `plans/completed-session-starts-planning/ledger.md` entries 11, 15, 18, 20, 25, 27 and 30 record successive different check failures. Entries 21 and 23 show that a seemingly similar fixture problem exposed a real production ownership defect; 24 repaired it without weakening divergence guards. Entry 27 explicitly asks for a related-case audit; research 143 on the records branch distinguishes one observed failure from static candidates and intentional same-session cases, and entry 29 records five focused passes. Inference: collect all available failure evidence and assess related candidates together, while labeling observed failures versus hypotheses and keeping each finding attributable. Neither those records nor this audit establishes that every failure occurred in one run, or that truncated output caused the sequence. `deliver.mjs` already retains matching failing lines and a capped excerpt, not just the tail; its cap and underlying test runner's output can limit diagnosis.
+- Cumulative review: review requirement R1 scenarios “A delivery is made”, “A correction after a review”, and “A correction that changes most of the delivery”; R4 scenarios “A correction is checked again”, “The project's check runs once”, “A reviewed delivery is corrected”, and “What the review judges” jointly require both full coverage and bounded correction. Entries 33, 36, 38 and 41 explicitly carry prior scenario/scope judgments forward while identifying changed code and checks; those statements are recorded reviewer judgments, not independently reproduced proof. `deliver.mjs` uses the reviewed plan baseline, code ID, default tip, proof text hashes, and latest ledgered check; `needsFresh` uses the last independent review and the over-half rule. Inference: a cumulative chain must identify the actual prior review, coverage, changes, current proof/check identities and invalidation boundaries; missing or stale evidence must not silently pass. Mechanical proof reuse and substantive review judgment are distinct.
+- Approval provenance: owner-approvals R6 scenarios “A draft or approval changed after the check”, “No check before the owner route”, and “Nothing changed since the check”; review R5 “A review is handed over”; and review R7 “A finding that changes the meaning” prohibit replacing actual approval with a plausible initial draft. `plans/approval-comparison-defect/ledger.md` records the real correction: comparison now uses the latest approval or valid later wording-only baseline; its review separately offered the bounded-packet approval follow-up. `govkit/bin/lib/hand.mjs` reconstructs packet approval independently. Inference: tie packets and cumulative review to the committed approval actually shown, preserving the pre-approval distinction, legitimate wording-only snapshots, independent review and refusal on missing/changed approval; do not assume the packet issue has already been fixed by the route comparison change.
+- Completion: completion R1 “The owner accepts” and R3 “A change is accepted”/“A requirement changed underneath” require a passing check on merged code, exact approved item text and stale-item refusal. Entry 37 reports restoring nine duplicate direct edits after completion refused; entry 38 records a new check and changed timing findings after that restoration. `complete.mjs` performs item checks, then `buildMerge` invokes `integrate.mjs`'s scratch worktree, writes requirement and ledger text there, and may run a project check; it can update a start record after a pass. Thus the current acceptance `--check` is not a strictly non-writing preflight: it does not advance the default branch, but scratch/Git and potentially start-record writes occur. Inference: an earlier truly non-writing diagnostic should identify predictable duplicate/stale/conflicting requirement inputs before the owner is asked; it cannot substitute for merge-time revalidation against the actual tip, or promise to foresee all merge/check races.
+- Durable recovery and empty execution: `action.mjs` computes `corrected`'s target from delivered-task evidence, and execute start already reports when nothing needs work and offers `delivered` without a new evidence entry. Yet `govkit/cards/planning.md` routes `delivery corrected` to execute; entries 35 and 40 record re-verification of already-committed task 1 with no edits following owner timing decisions. These observations demonstrate redundant work, not by themselves which route was taken at every intermediate point. Inference: preserve a durable assessed recovery state across starts, explicit distinction between work genuinely remaining and no-work reassessment, and a direct bounded review path when justified. Do not treat a lack of new source edits as proof that the finding is settled or bypass real evidence, owner decisions or the third-round stop.
+
+Actual ledger replay: I invoked the current pure `roundsSince` on successive prefixes of the committed ledger, without launching or tests. After approval entry 2, consecutive execute findings 3–8 count as one round (entry 3). Review 11 makes two; owner-answer 12 explicitly answers none and leaves [3,11]; review 15 makes three, then owner-answer 16 resets. Reviews 18 and 20 plus execute finding 21 make [18,20,21]; answer 22 resets. Execute finding 23 and reviews 25,27 make [23,25,27]; answer 28 resets. Review 30, execute finding 31 and review 33 make [30,31,33]; answer 34 resets. Review 38 creates [38]; answer 39 explicitly answers no round, so [38] remains through 41. This is a replay of today's implementation on the final ledger, not proof of what historical command versions actually displayed. Completion-blocked commit `7a2149357` is in history but no separate completion-blocked entry appears in the final ledger; do not invent a counted round for it. The genuine stop is required after three counted rounds, not whenever owner words are supplied. Review R8 scenarios “A third round”, “Every unsupervised retry counts”, “The owner answers”, “Owner words recorded for another reason”, and “No separate counter” bind this distinction.
+
+Confidence high for cited ledger and current code, medium for proposed boundaries and historic route causation. The item should coordinate the five surfaces end-to-end, not assume each is an isolated UI fix; exact design and owner-approved requirements remain for planning.
+
+## Repository surfaces
+- `capabilities/review.md` exists: R1, R4–R8 bind coverage, fresh review, findings, bounded correction and retry stops; R9 covers file timing.
+- `capabilities/owner-approvals.md` exists: R6 binds shown approval; R8 avoids unnecessary owner stops without removing required decisions.
+- `capabilities/completion.md` exists: R1–R3 bind approval, scenario evidence, exact requirement application and stale refusal.
+- `capabilities/execution.md`, `capabilities/authority.md`, `capabilities/records.md`, `capabilities/sessions.md` exist: worker, owner authority, record and session boundaries; exact scenarios beyond those quoted were not exhaustively mapped.
+- `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/plan.mjs` exist: failure capture, packet baselines, correction routing, round count, scratch merge and requirement application.
+- `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/rules/findings.md`, `govkit/records/plan-ledger.md` exist: recovery routes and durable findings/evidence schema; reconciliation is needed if behavior changes.
+- `tests/govkit/action-corrections.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/plan.test.mjs` exist: relevant regression surfaces, including round resets and merge/check reuse; no claim of exhaustive test coverage.
+- `govkit.yaml`, `tests/TESTING.md` exist: project check and bounded test policy; no tests were run here.
+- `plans/completed-session-starts-planning/plan.md`, `plans/completed-session-starts-planning/ledger.md`, `plans/completed-session-starts-planning/test-times.json` exist: affected scenarios, historical evidence and timing; raw timing data not audited here. History includes completion-blocked commit `7a2149357` and accepted merge `10aa4c2fa`.
+- `research.md` on git branch `records` exists: report 143 groups observed and likely masked fixture cases, preserving deliberate ownership tests; read in full.
+- `plans/approval-comparison-defect/plan.md`, `plans/approval-comparison-defect/ledger.md` exist: completed route-baseline fix and separately offered bounded review packet issue.
+- `plans/correction-rounds-stop/ledger.md`, `plans/observed-proofs-and-cheap-corrections/ledger.md`, `plans/accurate-reviewed-approval/plan.md`, `plans/planning-redesign/plan.md` exist: prior retry, approval, reviewed-form and recovery-routing work. `plans/temporary-test-budgets/ledger.md` exists and lists the packet approval follow-up: coordinate its disposition rather than duplicate it.
+- `.govkit/drafts/plan-delivery-convergence/research.report.md` exists: earlier provisional synthesis and explicit caveats; this report adds actual prefix replay and preflight implementation detail.
+- `.govkit/hand/delivery-review-20261211191040/result.md`, `.govkit/hand/tasks-20261211193809/result.md` exist as referenced by research 143; not independently read.
+
+## External sources
+None needed: this is a repository and historical-record audit.
+
+## What this changes
+One coordinated wanted item should cover grouped evidence and diagnosis; cumulative review with safe provenance and invalidation; approval baseline in bounded packets; a genuinely non-writing pre-acceptance requirement diagnostic plus final revalidation; and persisted recovery decisions with a no-work route. Preserve existing owner authority, individual finding settlement, independently attributable evidence, genuine retry counts, timing approvals and exact approved requirement text. Coordinate with the completed approval-comparison fix, planning-redesign recovery admission and temporary-test-budgets; leave general worker automation, task slicing, test-speed rewrites and general follow-up hygiene outside this question's scope. Scenario edits or new scenarios need owner approval; this report is not authority.
+
+## Not checked
+No live launches, tests, full suite, raw check log replay, independently timed runs or repository edits beyond this report. Research 143 and the ledger are evidence of historic observations, not fresh verification; prior records other than the named portions and exact list of all follow-up dispositions were not comprehensively audited. Completion's full `--check` call chain and every possible scratch cleanup failure were not dynamically exercised. No claim of a complete inventory of unrelated project surfaces.
+
+## Supersedes
+None. This supplements the earlier provisional report; it does not overturn its cautions.
+
+---
+
+entry: 154
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: Delivery checking needs one coordinated evidence contract for complete failures, explicit proof kinds, stable time communication and safe asynchronous checks.
+concerns: delivery-convergence
+answers: 4
+outcome: answered
+
+## Answer
+Observed: review requirement R4 (`capabilities/review.md`) currently requires proofs and the project check before anyone judges a delivery, a finding for a failed proof, a long run to finish up to a ceiling, exclusive check turns, selective correction reruns, and no repeat of a passed project check unless code or default branch changes. Completion R1 requires a pass on the code merged. Asynchronous review that starts judging before the full check completes changes the R4 lead and mechanical-check scenario, not merely an implementation detail; it must preserve a final review gate and completion gate. Existing worker-notice scenarios in sessions concern handed workers and are a useful pattern, not authorization for ungoverned process launches.
+
+Observed: `deliver.mjs` uses synchronous `spawnSync`; `kept` retains at most 40 lines/4000 characters of recognized early `not ok`/`✖` failures plus the last 15 lines, without indicating cap omission. Other reporter formats, many failures, or long failure lines are therefore not completely reported. A previous tail-only follow-up is marked done, but the current cap means that does not establish complete reporting. The current test asserts one early failure, not overflow completeness. The two-file proof-count follow-up is separate but overlaps the same output-accounting contract.
+
+Observed: proof extraction is a heuristic: every backticked fragment containing whitespace except file-only fragments becomes shell input; exit zero means pass. A small in-memory call to the actual `commandsOf` returned `["background: false"]` for `observe `background: false`` and `["grep -c absent file"]` for a proof saying it prints 0. Thus an observation is executed as a command and the normal grep no-match exit 1 becomes a failure despite expected output. Multiple open follow-ups independently record both. The command also cannot infer whether an expected nonzero exit is success. Prefer explicit typed command vs observation proofs with a clearly defined success contract (including how to express expected nonzero/output); reject guessing intent from English. Alternative zero-exit-only commands plus a distinct observation marker is simpler if the owner chooses it, but requires migration or explicit treatment of legacy lines, not silent reinterpretation. Never turn an unrun observation into a pass: require human evidence and distinguish failure, timeout, not run and unknown.
+
+Observed: `deliver.mjs` announces the sum of configured expected times and ceiling times, not historical observed ranges. The project currently configures 360 s expected and host exclusivity; the 2026-12-12 follow-up records a past 287.3 s pass against the then 180 s expectation, and a 2026-12-09 follow-up records 283 s foreground. Sessions R1's worker expected time uses a usual measured duration with a starting figure until enough samples, and `plans/session-orchestration/plan.md` documents median of five and the separate twice-expected wake-up. No requirement found promising stable delivery-check timing ranges. Inference: a single recent duration oscillates, while ceiling-only numbers overstate the usual wait; use a bounded, rounded range from a defined set of comparable completed historical runs with minimum sample/fallback, stable for an individual run, explicit uncertainty and separate lock wait/ceiling. Synthetic example: samples 100, 110, 120, 130, 600 seconds: last-sample estimate jumps to 600, whereas a median-based middle range resists the outlier; this illustrates a tradeoff, not measured accuracy or a chosen quantile policy. Do not promise exact completion time or count lock wait as run time.
+
+Observed reuse: candidates match `codeId` (which excludes the plan folder), proof text hash per task; failed non-timeout project checks and failed proof outputs may be reused as failures, while timed-out project checks are rerun. `passOfEntries` and completion integration enforce pass/default-branch conditions separately. `deliveredTasks` also accepts matching task text and code without examining evidence outcome, an independently offered follow-up. Do not conflate cached failure for reporting with a passed gate, or reuse a partially complete task as delivered. Race/recovery must check actual tree, default tip and relevant check configuration and proof identity at consumption, not just a worker's success or start-time HEAD; specify exact equivalence including existing excluded kit/plan files rather than assuming commit equality is always necessary. Synthetic cases: same tree and same proof + passed result may be reused subject to default-branch gate; changed proof reruns that proof; changed code or default tip invalidates merge pass; a failed/timeout/unknown/partial result never satisfies acceptance. Concurrent results and changed worktree must not overwrite a newer generation.
+
+Recommendation: one coordinated item covers (1) a complete, bounded owner/reviewer failure inventory with explicit truncation/overflow and retrievable durable full output, including multi-file counts and non-TAP/unknown formats; (2) typed proof contract, compatibility and honest outcomes; (3) stable evidence-based owner ranges and their fallback; (4) asynchronous project check and long proof lifecycle on an immutable snapshot, exclusive lock, durable IDs/state, safe reattachment after interruption, idempotent result filing, stale-result invalidation, completion notification plus timed/manual fallback and cleanup; (5) review/accept/merge gates which refuse pending, unknown, stale or failing results and allow only safe reuse. If complete output cannot be retained, it must say what is missing rather than claim completeness. The background-check follow-ups overlap but differ: one requests only the project check, the other explicitly includes long proofs, notification and pre-merge checks. Set scope/threshold and owner-visible behavior together, do not assume one settles the other. R4 scenarios need explicit changes for partial parallel review, typed observations, full failure output and asynchronous completion, while preserving one-at-a-time and fresh-code/branch safeguards. Sessions notification scenarios may need extension if this becomes a new kind of managed run; worker timing R1 should not be silently replaced. Completion pass and R9 test-time reporting remain intact. Any changed requirement needs owner approval.
+
+Confidence high for static implementation and the two parser probes; medium for the proposed range and architecture. Synthetic cases are reasoning examples, not executed end-to-end checks. No claim of demonstrated real-world time saved, complete reporter support, or reliable host notification under restart.
+
+## Repository surfaces
+- `capabilities/review.md` exists: R1, R4 and R9 requirements and scenarios, including synchronous-before-judgment wording, lock, selective recheck and timings.
+- `capabilities/completion.md` exists: merge pass and scenario evidence. `capabilities/sessions.md` exists: measured worker timing, notice, polling, duplicate and recovery scenarios; related but distinct managed process.
+- `govkit/bin/lib/deliver.mjs` exists: synchronous execution, capped failure extraction, heuristic proof parser, reuse, worktree evidence and timing announcement. `govkit/bin/lib/check-lock.mjs` exists: project/host locks and lock waiting. `govkit/bin/lib/integrate.mjs` exists: merge check seam. `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/launch.mjs` exist: worker notification and timer machinery, not a proven generic subprocess solution. `govkit/bin/lib/config.mjs` exists: check timeout/ceiling/exclusive settings. `govkit/bin/lib/git-store.mjs` exists: code identity and Git state.
+- `govkit.yaml` exists: actual 360 s check and host lock. `govkit/docs/completion.md`, `govkit/docs/hand-over.md`, `govkit/needs.md` exist: existing public behavior and command/record expectations. `govkit/cards/delivery-review.md`, `govkit/records/plan.md` and `govkit/records/plan-ledger.md` exist: procedure, proof and review records needing coordination.
+- `tests/govkit/deliver.test.mjs` exists: one recognized early failure, failure/timeout, proof changes, reuse and lock tests; no run performed. `tests/govkit/complete-clones-and-checks.test.mjs` exists: reuse and moved default-branch tests. `tests/govkit/hand-return.test.mjs` and `tests/govkit/hand-end.test.mjs` exist: adjacent notification/cleanup patterns.
+- `plans/session-orchestration/plan.md` exists: measured worker estimates, first-check policy and notification recovery; `plans/small-tests-by-default/plan.md` and `plans/test-budget/plan.md` exist: timing context. `plans/completed-session-starts-planning/ledger.md` exists: related historical checks; not independently audited in full.
+- On `records`: `capabilities/review/purpose.md` exists: approved review purpose; `research.md` exists: prior report 134 on card delivery and notification seams (search only, not a complete prior-report audit). Relevant `follow-ups/` records exist: `the-delivery-check-records-only-the-tail-20261206.md` (done), `the-summary-of-a-proof-that-names-two-te-20261208.md`, `the-mechanical-check-runs-every-backtick-20261208.md`, `proofs-that-are-observations-a-described-20261209.md`, `a-task-proof-that-passes-by-printing-0-f-20261209.md`, `the-delivery-check-reports-a-proof-as-fa-20261209.md`, `the-mechanical-check-flags-a-proof-as-fa-20261208.md`, `the-mechanical-check-marks-a-proof-as-fa-20261208.md`, `run-the-project-s-full-check-in-the-back-20261209.md`, `the-project-check-and-long-proofs-run-in-20261209.md`, `check-the-outcome-of-evidence-before-reu-20261211.md`, `the-project-s-check-ran-long-in-plan-com-20261212.md`: observations, differing scope, statuses and historical timings as described above.
+- `plans/delivery-convergence/` missing at base; active intake is represented by the handed packet. No existing stable delivery timing-range requirement found in searched `capabilities/`, relevant records, code and plans; absence is limited to those searches.
+
+## External sources
+None needed: this bounded question uses repository evidence and small synthetic examples; no external practice or live launch was requested.
+
+## What this changes
+Recommend a single coordinated item with explicit boundaries above, with scenario edits where before-review sequencing changes. Preserve final evidence, owner approval, exclusivity and current merge safeguards. The separate execution evidence-outcome follow-up must be explicitly included or left to its target; merely reporting cache status does not fix it. Avoid promising measured speedups or a particular estimator, infrastructure design, or legacy migration until chosen and evidenced.
+
+## Not checked
+No live launches, suite, production run, host access or implementation changes. No raw session logs, all historical research entries, every test/reporter, all open plans, or complete merge/restart call chains were read; search results and source reading are not exhaustive proof of no adjacent surfaces. The two parser probes ran only in memory. Failure-overflow behavior and all race/recovery cases are static inferences, not executed tests. No empirical calibration of ranges, failure storage size, lock contention, notification reliability, or actual time savings.
+
+## Supersedes
+None. The done tail-only follow-up documents a narrower historical correction, not a claim that current output is complete.
+
+---
+
+entry: 155
+kind: report
+record: research
+action: planning
+route: intent approved
+date: 2026-12-12
+session: 01a26819-c9cc-7766-a0f3-e113c8fde0cb
+authority: none needed
+base: 47cfcb765
+summary: All 214 open follow-ups classified; recommend one bounded delivery convergence item and leave independent optimization and automation work separate
+concerns: delivery-convergence
+answers: 2
+outcome: answered
+
+## Answer
+Observed: `records` at `59cdaf550aaf7789d7bceecda6ea22ea9177ece1` contains 409 follow-up files, 214 with status `open`; I read all 409 bodies in one byte-correct git object batch and classified every open ID below, including 33 unassigned/new-capability entries. Status is a snapshot, not an owner approval or a claim that a historical defect still reproduces. No records were changed. Exact IDs are file stems under `records:follow-ups/`; take/leave is a recommendation for the planner, not a status transition. Bodies often record possible approaches and explicit unknowns, not established solutions.
+
+Observed examples: the observation-proof and grep-zero follow-ups describe false flags; `govkit/bin/lib/deliver.mjs` extracts commands from backticks and judges exit status. Its failure retention is capped and tail-based; prior partial research shows a concrete `✖` header can be missed. The async follow-ups describe a foreground check of 283 seconds and a 1,980-second expected delivery with no wakeup. The remembered-overrun follow-up asks for a cross-change allowance, a wider scope than the demonstrated same-change problem. The merge preflight follow-ups describe a conflict discovered only at completion. The recovery follow-up reports a corrected delivery finding apparently skipped because all tasks appeared delivered. These are reports, not fresh reproductions.
+
+Inference: one coordinated item should cover (1) complete actionable captured failures and typed proof outcomes; (2) grouped diagnosis of related failures while retaining individual evidence; (3) cumulative review based on authentic approval and explicitly trusted past evidence, with revalidation when inputs change; (4) owner-granted stable bounded timing allowances, not an automatic unconditional waiver; (5) non-writing completion preflight plus final revalidation; (6) persistent recovery assessment that distinguishes an already-corrected delivery from actual work still needed, with no empty execute loop; and (7) asynchronous checks with durable input identity, pending/failure/pass states, exclusive locking, safe reuse, interruption recovery and a reliable notice. This is an integrated recommendation, not an implementation design or authority to change requirements. The body of the persistent-recovery follow-up warns that a genuinely needed correction must not be skipped; avoiding empty execution cannot equate every prior finding to already fixed.
+
+Confidence: high for the exhaustive snapshot and classification as recommendations; medium for exact fit of adjacent overlap cases and current reproduction. No single open follow-up independently establishes grouped diagnosis, persistent assessment or non-writing requirement preflight in full: those arise from the scope and the related partial research, not an invented follow-up. The prior research's exact numeric timing replay and failure example remain bounded to that evidence. Additional approval is needed for any full cross-change allowance, widened check reuse, rollback, or other scope beyond the item.
+
+### Proposed dispositions (all 214 open IDs, exactly once)
+
+**Take — typed proofs and evidence capture** — One proof contract must distinguish executable commands, observation and expected output/exit; capture complete attributable failure and multi-file evidence without silently treating every nonzero exit as success. Duplicates are retained as separate IDs.
+
+`proofs-that-are-observations-a-described-20261209`, `the-mechanical-check-runs-every-backtick-20261208`, `the-delivery-check-reports-a-proof-as-fa-20261209`, `a-task-proof-that-passes-by-printing-0-f-20261209`, `the-mechanical-check-marks-a-proof-as-fa-20261208`, `the-mechanical-check-flags-a-proof-as-fa-20261208`, `the-summary-of-a-proof-that-names-two-te-20261208`.
+
+**Take — coherent diagnosis and cumulative trustworthy review** — Correct misleading flags, compare against the right baseline, carry the actual approval and all earlier findings/evidence forward, and preserve attributable findings and independent review; no approval weakening.
+
+`the-mechanical-check-flags-a-task-as-dif-20261208`, `the-mechanical-check-s-size-and-named-by-20261208`, `use-the-recorded-approval-in-bounded-rev-20261211`.
+
+**Take, narrowed — timing allowances** — The owner’s bounded allowance must survive repeated checks for its stated scope, with renewed review for a new file or material change; do not presume the cross-change permanent settings list is approved. Load-sensitive measurements are evidence, not a universal multiplier.
+
+`remember-the-owner-s-allowing-of-a-test-20261209`, `the-reporter-measures-a-file-s-time-in-t-20261209`.
+
+**Take, narrowed — completion preflight and recoverable correction** — Detect mergeability and requirement-application refusals before acceptance without writing, revalidate at the actual merge, and make the correction assessment durable; do not route a needed correction through empty execution. The in-place interruption case is relevant only to interruption-safe verification/recovery, not unrestricted rollback.
+
+`the-mechanical-check-of-a-delivery-does-20261209`, `a-change-that-the-plan-says-must-merge-a-20261208`, `execute-says-nothing-is-left-to-hand-whe-20261206`, `a-route-done-in-place-that-is-killed-dur-20261209`.
+
+**Take, narrowed — asynchronous verification and safe reuse** — Run delivery/project verification and long proofs without stranding the session; notify and recover after interruption, block dependent actions on pending or stale proof, and preserve input identity. Reuse only when it proves the same thing; do not promise a blanket test-subset equivalence or ignore a moved default branch.
+
+`the-project-check-and-long-proofs-run-in-20261209`, `run-the-project-s-full-check-in-the-back-20261209`, `the-start-of-a-delivery-review-runs-ever-20261209`, `the-delivery-route-runs-the-mechanical-c-20261208`, `deliver-check-writes-a-stored-result-int-20261208`, `when-main-moves-while-the-project-s-chec-20261209`.
+
+**Leave — different verification semantics or planning work** — Possible interfaces or independent trust defects, not needed to state the seven-area outcome; never silently take these as permission to skip checks or change config authority.
+
+`at-delivery-a-task-s-proof-is-not-run-on-20261209`, `the-delivery-check-skips-or-narrows-the-20261207`, `the-delivery-check-reads-the-check-setti-20261209`, `each-task-s-proof-covers-only-its-own-fi-20261208`, `the-planner-is-shown-for-each-file-a-tas-20261207`, `choose-the-tests-a-change-runs-from-the-20261209`.
+
+**Leave — test-speed and measurement rewrites** — Slow checks provide context but rewriting tests, changing testing level, optimizing fixtures, clock seams, or remeasuring hardware is separate from bounded allowances and async lifecycle.
+
+`the-project-check-s-expected-time-and-ce-20261209`, `let-the-delivery-check-take-its-run-time-20261209`, `the-simple-work-cases-in-complete-merge-20261209`, `tests-govkit-complete-clones-and-checks-20261209`, `tests-govkit-complete-merge-test-mjs-110-20261209`, `tests-govkit-hand-packets-test-mjs-68-0-20261209`, `the-test-file-tests-govkit-deliver-test-20261212`, `offer-a-follow-up-for-each-old-test-file-20261209`, `consider-moving-the-project-s-testing-le-20261210`, `time-each-test-file-on-a-quiet-host-or-t-20261209`.
+
+**Leave — worker automation and task slicing** — Task rehanding, execution orchestration and parallel slicing are separately queued; retain only the delivery-verification and recovery interfaces above.
+
+`a-delivered-task-is-handed-again-wheneve-20261207`, `tasks-handed-one-after-another-lose-thei-20261208`, `the-execute-card-says-split-them-further-20261209`.
+
+**Leave — historical long-check instances** — These report run times, not a request to rewrite the allowance contract; use their observations as evidence and leave each individual speed remediation open.
+
+`the-project-s-check-ran-long-in-plan-app-20261211`, `the-project-s-check-ran-long-in-plan-car-20261211`, `the-project-s-check-ran-long-in-plan-com-20261212`, `the-project-s-check-ran-long-in-plan-kit-20261209-2`, `the-project-s-check-ran-long-in-plan-kit-20261209`, `the-project-s-check-ran-long-in-plan-par-20261209`, `the-project-s-check-ran-long-in-plan-pla-20261210`, `the-project-s-check-ran-long-in-plan-rev-20261211`, `the-project-s-check-ran-long-in-plan-sma-20261209`, `the-project-s-check-ran-long-in-plan-tes-20261209`.
+
+**Leave — other authority** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-line-of-a-card-s-step-that-starts-with-20261208`, `a-move-session-pushed-twice-without-an-a-20261207`.
+
+**Leave — other completion** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-host-level-publication-setting-that-pr-20261207`, `completion-s-record-can-say-follow-ups-r-20261207`, `the-ask-to-accept-a-change-is-written-by-20261209`, `the-route-not-accepted-wrote-none-under-20261209`.
+
+**Leave — other distribution** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-change-to-the-move-helper-landed-while-20261207`, `a-project-s-govkit-yaml-accepts-rules-fo-20261209`, `a-project-updated-to-a-release-that-know-20261207`, `an-update-skips-a-project-whose-main-che-20261206`, `finish-gives-no-account-of-what-it-alrea-20261206`, `follow-ups-filed-by-the-move-are-labelle-20261207`, `git-store-mjs-and-install-mjs-now-import-20261206`, `no-released-text-describes-the-keys-of-c-20261209`, `project-check-runs-without-installed-dep-20261207`, `release-when-the-kit-s-check-fails-name-20261208`, `the-move-from-the-old-kit-carries-a-proj-20261206`, `the-move-s-survey-could-list-every-place-20261206`, `the-project-settings-reader-has-no-test-20261206`, `the-skill-md-error-table-row-for-check-r-20261208`, `when-the-fifth-project-has-moved-from-th-20261206`, `windows-change-approval-does-not-recogni-20261207`.
+
+**Leave — other execution** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-later-item-on-model-selection-and-cont-20261204`, `a-project-s-slow-lane-runs-apart-from-th-20261206`, `a-trial-harness-script-that-makes-the-pr-20261209`, `a-worker-s-result-with-one-blank-line-to-20261207`, `an-escalation-ladder-and-an-inbox-where-20261207`, `no-test-makes-a-workspace-s-archive-fail-20261208`, `the-fake-paseo-s-base-answers-have-no-ag-20261208`, `worker-hand-over-prompt-says-commit-noth-20261210`, `worker-results-written-as-blockquotes-be-20261208`.
+
+**Leave — other kit-text** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`count-a-removal-s-words-the-same-way-as-20261209`, `govkit-bin-text-limits-mjs-exits-0-even-20261210`, `govkit-design-md-how-guidance-is-deliver-20261209-2`, `the-ask-on-a-kit-text-plan-counts-growth-20261209`, `the-kit-text-requirements-reach-the-plan-20261209`, `the-plan-check-could-list-every-size-lim-20261209`.
+
+**Leave — other model-selection** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-model-named-for-one-hand-over-is-recor-20261206`, `a-relative-xdg-config-home-is-silently-i-20261206`, `govkit-models-and-the-session-reading-de-20261207`, `keep-the-offer-of-a-cheaper-model-out-of-20261209`, `setting-a-model-for-one-task-takes-the-p-20261207`, `test-the-profile-rules-by-replaying-fini-20261207`, `the-ask-about-what-is-wanted-still-adds-20261209`, `the-capability-table-in-govkit-design-md-20261207`, `the-live-check-has-no-fixed-default-mode-20261206`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`, `the-planning-card-does-not-say-which-id-20261207`, `when-risk-is-rated-high-the-plan-s-revie-20261207`.
+
+**Leave — other new capability** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-capability-for-self-improvement-the-pr-20261207`, `a-capability-for-strategy-deciding-what-20261207`, `a-code-design-standard-ownership-of-stat-20261207`, `a-handed-worker-commits-nothing-and-a-ro-20261204`, `a-live-check-of-heartbeat-update-with-a-20261208`, `a-long-wait-for-the-owner-s-acceptance-e-20261204`, `a-model-with-a-provider-style-prefix-tha-20261209`, `a-plan-in-govkit-whose-simple-path-was-r-20261207`, `a-plan-step-cannot-name-a-top-level-dotf-20261208`, `a-planner-s-research-result-cannot-be-fi-20261208`, `a-project-setting-that-serves-the-projec-20261209`, `a-refactoring-path-measure-existing-test-20261207`, `a-revised-meaning-s-ask-shows-only-what-20261208`, `a-test-for-the-empty-folder-rule-itself-20261208`, `a-test-for-the-simple-work-refusal-of-a-20261209`, `after-an-accepted-change-the-kit-could-n-20261209`, `for-simple-work-main-session-executor-me-20261208`, `git-store-mjs-treats-merge-tree-as-a-cal-20261208`, `hand-over-and-cost-recording-work-only-u-20261204`, `one-call-that-answers-several-sections-o-20261205`, `small-robustness-defects-found-by-readin-20261204`, `the-meaning-stage-steps-print-only-after-20261204`, `the-owner-text-for-a-revised-meaning-say-20261209`, `the-review-entry-s-sections-for-a-delive-20261207`, `the-scratch-trial-becomes-a-tool-one-com-20261207`.
+
+**Leave — other owner-approvals** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-change-to-the-constitution-that-the-re-20261205`, `a-one-word-yes-is-recorded-with-a-long-a-20261207`, `after-the-owner-s-feedback-on-an-ask-the-20261207`, `count-how-often-a-plan-review-sends-an-a-20261207`, `have-plan-written-check-refuse-to-call-t-20261209`, `restarting-an-action-on-an-open-change-d-20261207`, `sessions-put-an-offer-of-a-cheaper-or-st-20261209`, `the-one-ask-for-simple-work-is-long-for-20261207`, `what-the-agent-says-to-the-owner-at-the-20261207`, `when-an-item-changes-a-requirement-the-t-20261208`.
+
+**Leave — other planning** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-change-that-adds-a-setting-cannot-use-20261208`, `a-follow-up-filed-from-a-project-the-lis-20261206`, `a-plan-has-no-command-to-add-or-revise-o-20261207`, `a-plan-s-scenario-table-needs-a-row-for-20261207`, `a-planning-hand-over-can-open-with-a-ver-20261207`, `a-test-for-the-two-10-2-items-that-have-20261208`, `a-wanted-item-is-the-first-section-of-it-20261207`, `a-way-for-a-scratch-project-to-be-given-20261207`, `make-the-record-check-s-rows-plangap-ana-20261207`, `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`, `show-the-wanted-items-as-one-dependency-20261205`, `stale-texts-after-levels-the-where-here-20261207`, `the-live-check-standard-asks-that-a-live-20261208`, `the-messages-of-the-mark-show-the-look-i-20261208`, `the-plan-check-in-record-submit-record-c-20261207`, `this-repository-s-agent-rules-list-the-k-20261209`, `work-whose-result-a-person-reads-or-uses-20261206`.
+
+**Leave — other project-processes** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`project-local-kinds-of-follow-up-for-exa-20261209`.
+
+**Leave — other proportion** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`the-rating-criteria-do-not-see-that-work-20261208`, `the-ratings-rule-gives-no-anchor-for-mid-20261207`, `this-project-s-settings-list-the-kit-s-d-20261208`.
+
+**Leave — other records** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-planner-of-simple-work-that-fills-the-20261209`, `a-session-s-use-is-recorded-under-one-mo-20261207`, `govkit-docs-example-agent-run-md-still-s-20261207`, `govkit-docs-what-every-record-asks-md-is-20261208`, `govkit-docs-what-every-record-asks-md-sa-20261208`, `govkit-trace-md-and-govkit-needs-md-are-20261207`, `regenerate-govkit-docs-what-every-record-20261209`, `small-faults-in-what-the-commands-print-20261207`, `the-cost-measure-gives-a-change-s-own-sh-20261207`, `the-delivery-review-packet-s-result-to-f-20261208`, `the-follow-up-template-s-seen-in-line-na-20261208`, `the-guide-what-every-record-asks-has-no-20261207`, `the-hand-copied-guide-to-the-records-has-20261208`, `the-planning-only-test-every-field-line-20261208`, `the-reader-drops-with-nothing-said-a-lin-20261208`, `two-plan-written-commits-for-change-tags-20261208`.
+
+**Leave — other research** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-plan-written-after-another-change-merg-20261208`, `a-research-hand-over-packs-every-questio-20261208`, `a-research-report-does-not-close-the-que-20261206`, `a-research-worker-said-it-saw-only-the-f-20261208`, `govkit-measure-reports-how-many-reposito-20261208`, `high-priority-the-owner-s-ranking-superf-20261208`, `open-ended-exploration-needs-its-own-way-20261208`, `research-entries-are-numbered-when-writt-20261206`, `the-delivery-review-packet-gives-the-rev-20261208`, `the-limit-on-what-a-planning-session-rea-20261208`, `the-packet-of-a-plan-review-prints-the-r-20261208`, `the-planner-sets-a-research-scope-in-pro-20261208`.
+
+**Leave — other review** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-plan-review-packet-carried-one-of-the-20261209`, `bring-the-testing-guide-template-s-openi-20261209`, `ci-runs-the-kit-s-check-on-node-20-11-wh-20261209`, `for-simple-work-of-a-few-lines-with-a-co-20261207`, `parseplan-reads-only-the-first-bullet-of-20261210`, `the-copy-helper-keys-its-cache-by-the-bu-20261209`, `the-delivery-review-packet-s-entry-to-fi-20261209`, `the-entry-a-delivery-review-packet-gives-20261208`, `the-kit-should-decide-the-re-check-of-a-20261208`, `the-live-check-standard-says-the-real-ag-20261208`, `the-packet-for-a-plan-review-printed-onl-20261208`, `the-packet-for-a-plan-review-prints-a-re-20261206`, `the-packet-of-a-re-review-carries-only-t-20261209`, `the-project-s-own-rules-in-govkit-yaml-d-20261209`, `the-testing-standard-s-paragraph-label-f-20261209`, `the-testing-standard-says-agents-never-r-20261208`.
+
+**Leave — other sessions** — Outside the seven delivery-convergence outcomes: other policy, packets, records, host/session behaviour, hygiene or project-specific work. This includes the unassigned/new-capability group; overlapping names alone do not take up their full scope.
+
+`a-later-kit-command-closes-the-workspace-20261208`, `a-planner-on-a-stronger-profile-than-the-20261208`, `a-planner-whose-change-was-withdrawn-is-20261208`, `a-research-worker-s-valid-result-is-refu-20261208`, `a-service-call-that-fails-with-no-error-20261208`, `add-a-way-to-reconcile-an-uncertain-plan-20261211`, `ask-paseo-s-makers-for-a-finish-notice-o-20261208`, `correct-the-separate-branch-created-noti-20261211`, `govkit-design-md-what-the-kit-does-not-g-20261208`, `status-shows-whole-minutes-only-a-hand-o-20261208`, `tests-govkit-move-from-old-kit-test-mjs-20261209`, `the-kit-omits-the-background-mark-so-a-w-20261208`, `the-thrown-error-for-a-refused-start-rea-20261209`, `when-govkit-open-and-the-route-that-star-20261208`.
+
+## Repository surfaces
+- `follow-ups/` on git branch `records` — exists; all 409 bodies read via `git cat-file --batch`, filtered by the explicit `status: open` field; grouped dispositions include `for: new capability` as well as all named targets. The enumeration is tied to the records commit above.
+- `govkit/bin/lib/deliver.mjs` — exists; synchronous execution, failure caps, backtick command extraction, code and proof identities, and flags. Relevant to proof interpretation, failure capture and reuse boundaries.
+- `govkit/bin/lib/test-times.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs` — exist; timing and acceptance, routing and bounded review; located by search, not fully audited for this focused classification.
+- `capabilities/review.md` — exists; corrections, review, retry and over-limit obligations; a proposed scope cannot discard those safeguards.
+- `capabilities/completion.md`, `capabilities/execution.md`, `capabilities/sessions.md`, `capabilities/owner-approvals.md` — exist; adjacent governing surfaces identified by the prior report, not exhaustively checked here.
+- `govkit.yaml` — exists; currently 360-second expected check and 150-second file limit, unlike historical 180/60 observations.
+- `tests/govkit/deliver.test.mjs`, `tests/govkit/deliver-times.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/test-times.test.mjs` — exist; searches show current coverage of check results, timing, and bounded packets. Tests were not run.
+- `plans/completed-session-starts-planning/ledger.md`, `plans/temporary-test-budgets/plan.md` and `research.md` on `records` — exist; cited in `.govkit/hand/research-20261212030315/result.md`, which records the prior partial scope, timing replay and its limits. I rely on it as prior evidence, not as a newly reproduced audit.
+- `.govkit/drafts/plan-delivery-convergence/research.question.md` — exists; names the seven areas and separation requested; other workers address the deeper requirement and replay questions.
+- `bin/govkit next` — exists; the current queue includes separate atomic task slicing, mechanical execution loop, in-memory testing, and follow-up hygiene; keep interfaces in view, do not absorb their full scope.
+- `govkit/audit/` and historic session logs — exist as identified in the prior report; not fully searched here. No claim that available logs are exhausted.
+
+## External sources
+None needed for this records-branch classification; no external sources consulted.
+
+## What this changes
+Recommend one owner-considered item with the seven mutually dependent outcomes and the narrowed take groups above. Keep the leave groups open; especially do not convert a recorded timing measurement into a blanket permanent permission, infer equal proof from overlapping test file names, or fold general worker automation and test-speed rewrites into delivery convergence. The owner decides the item and any requirement edits; this report does not set follow-up status.
+
+## Not checked
+No tests, full suite, live launches, new reproduction, individual historical logs, exhaustive code paths, or independent current verification of every recorded defect. Other workers were assigned the detailed requirements, retry replay, synthetic failure capture and async safety. Cross-change persistent timing permission and the done-in-place interruption case are broader than the central same-change cases and are expressly narrowed above. A branch can move after this snapshot.
+
+## Supersedes
+None; complements the prior partial report rather than overturning it.
