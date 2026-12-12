@@ -1495,3 +1495,38 @@ Review 33 and 3996ced3b have the same checked code f8486d94d. All prior scenario
 
 ## Findings
 none
+
+---
+
+entry: 37
+kind: evidence
+record: plan-ledger
+plan: completed-session-starts-planning
+action: execute
+route: delivered
+date: 2026-12-12
+session: 01a267cb-834a-7053-a7dc-cc65c4207ca3
+authority: none needed
+base: 0142cef76
+summary: Restored the sessions requirements to the merge base for completion to apply the approved item once.
+task: 19
+outcome: done
+worker: tasks-20261212020953 · openai-codex/gpt-6.1-terra
+
+## Done
+Before restoration, verified the diff against merge base de8ab76575f1bdcacd9868770c8c8f302730a6d1 contained exactly nine changed lines: the main-session and finished-change scenarios (two), research placement scenario (two), ownership requirement (one), approval-and-continue scenario (two), and already-wanted-item scenario (two). Restored only capabilities/sessions.md to that base; approved item blocks were untouched.
+
+## Proof observed
+`git diff --exit-code main -- capabilities/sessions.md` exited 0 with no output: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
