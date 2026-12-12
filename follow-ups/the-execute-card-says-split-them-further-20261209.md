@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: parallel-research-workers
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: mechanical-execution-loop (the owner said: Approve)
