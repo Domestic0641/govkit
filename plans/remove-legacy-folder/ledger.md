@@ -234,3 +234,30 @@ none new: the audit inventories and `govkit/needs.md` still citing paths under `
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: remove-legacy-folder
+action: delivery-review
+route: passed
+date: 2026-12-12
+session: 01a26a99-ae52-71bd-b4af-de1112027910
+authority: none needed
+base: dad011cb9
+summary: The delivery matches the item: the old kit's copy is gone (199 files) and neither the rules file nor the introduction names it; both proofs exit 0 and the project's check passes.
+reviewer: same context · deepseek-flash
+
+
+## What was corrected
+Finding 3.1: the proof line of task 1 exited 1 when it held, so the check read success as failure. It now reads `test -z "$(git ls-files | grep '^legacy/')"` and a negated `grep`, and both exit 0 on the delivered tree.
+Finding 3.2 was settled as accepted, not corrected: the plan check refuses a step path that is not in the repository at the head of the change and refuses a folder, so a step that deletes a folder cannot name its file.
+The delivery itself changed: no file. Task 1 was handed again only to run the corrected proof; its result says nothing needed changing.
+
+## Checked against
+The findings 3.1 and 3.2 above, the plan at `873d015e9` and its Parts affected, the diff of `47cfcb765..dad011cb9` against `AGENTS.md` and `README.md`, and the mechanical check at `dad011cb9`, which reuses the proofs and the project's check run at `644de297a` because no code changed since.
+
+## Findings
+- [note] The plan's `README.md` part promised "one sentence in 'What is where' that names the copy", which `README.md` never had; the copy was named only in the section that was removed · evidence: `git diff 47cfcb765 -- README.md`, and research note 203's file list · the delivery is right; only the plan's description of it was loose.
