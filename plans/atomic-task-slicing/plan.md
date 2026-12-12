@@ -153,7 +153,7 @@ Proof: `node --test --test-name-pattern="atomic Read reporting" tests/govkit/act
 Where: a worker
 Profile: executor: contract tests must distinguish approval paths without changing their rules
 
-### 3. Prove an interrupted eligible launch cannot be handed twice
+### 3. Prove a launch intent is visible and cannot be cleared prematurely
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Read: `govkit/bin/lib/hand.mjs`, `tests/govkit/hand-packets.test.mjs`
@@ -161,7 +161,8 @@ Actions: none
 - 3.1 `tests/govkit/hand-packets.test.mjs`: Add “atomic task dispatch” cases for a committed task, explicit contract including action references and baseline, rejection of a mixed batch before launch, a failed snapshot before launch, and retention of the same contract on an uncertain start. Prove the eligible hand selects cheap-executor by default, and the existing authorized model override takes precedence. Keep legacy dispatch unchanged; reuse the fake launcher.
 - 3.2 `tests/govkit/hand-packets.test.mjs`: Add an “atomic prelaunch pin” observation at the fake launcher boundary proving the saved assignment, immutable terms and original baseline are already visible before the start call can act; keep the existing uncertain-start case. Do not fix the independent kit-text fixture in this test-only hand.
 - 3.3 `tests/govkit/hand-packets.test.mjs`: Add an “atomic unresolved launch” lifecycle case using the fake launcher. Preserve the prelaunch intent, then wait without a worker result and try a second hand. A missing result leaves the first launch unresolved and visible, and the second hand refuses without invoking the launcher. Keep the known failure and existing non-eligible behavior.
-Proof: `node --test --test-name-pattern="atomic unresolved launch" tests/govkit/hand-packets.test.mjs`; the missing-result path wrongly permits another launch before repair, then the same assertion passes.
+- 3.4 `tests/govkit/hand-packets.test.mjs`: Add an “atomic launch intent guard” case for launching before the first wait. Check the action’s out-hand guard and visibility before conversion, and verify stop with no verified worker reference leaves the pin and relaunch fence intact. Run this new case against the current code before the repair.
+Proof: `node --test --test-name-pattern="atomic launch intent guard" tests/govkit/hand-packets.test.mjs`; before repair the saved launch is invisible to the shared out-hand guard, then the same test passes.
 Where: a worker
 Profile: executor: the test must pin the hand-over contract, not the packet prose
 
@@ -210,11 +211,12 @@ Profile: executor: preserve path-specific approval and legacy boundaries
 ### 7. Name one eligible task at a time
 
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/hand-rereview.test.mjs`, `govkit/cards/execute.md`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`, `tests/govkit/hand-rereview.test.mjs`, `govkit/cards/execute.md`, `tests/govkit/command-reminders.test.mjs`
 Actions: none
 - 7.1 `govkit/bin/lib/action.mjs`: Select an eligible task alone and end an ordinary contiguous same-profile group before the next eligible task. Print the next task or group in both the usual and mixed worker/planner cases without changing which planner-only work may be done here. Use the staged grouping checks.
 - 7.2 `govkit/bin/lib/action.mjs`: Fix the command that prints the next hand, not only the grouping helper. Mixed work keeps the full card and shows the next eligible worker task when due; do not skip pending earlier planner work or group across it. In start rendering, distinguish a recommendation from eligibility for a shortened card. Only all-worker execution can use the existing short view. For mixed work, display the recommendation in the full view and record its inputs as shown; keep the existing short review/worker-only behavior. The owner answered “Yes” to this repair and continuing the existing delivery repairs.
-Proof: `node --test --test-name-pattern="atomic task lifecycle|atomic mixed execute" tests/govkit/hand-rereview.test.mjs` passes.
+- 7.3 `govkit/bin/lib/action.mjs`: Treat an absent Where on a caller-provided task as ordinary worker work instead of throwing before grouping. Keep the original leading contiguous profile test unchanged; both mixed orders remain covered.
+Proof: `node --test --test-name-pattern="atomic task lifecycle|atomic mixed execute|execute batches only the leading contiguous profile" tests/govkit/hand-rereview.test.mjs tests/govkit/command-reminders.test.mjs` passes.
 Where: a worker
 Profile: cheap-executor: bounded grouping with a focused command proof
 
@@ -229,9 +231,9 @@ Actions: none
 - 8.4 `govkit/bin/lib/deliver.mjs`: Capture all tracked paths in the worktree comparison even if now ignored, including a tracked deletion; keep staged comparison independent and include only non-ignored untracked files. Fail closed for unusable state and leave the existing project delivery check unchanged.
 - 8.5 `govkit/bin/lib/hand.mjs`: Save durable launch intent plus the complete assignment before invoking the launcher, and carry it forward for a successful or uncertain start. An interruption may not allow a second launch over an unresolved intent; keep definite pre-launch failures recoverable under the existing hand rules.
 - 8.6 `tests/govkit/hand-packets.test.mjs`: Repair KIT_PLAN so both kit-text packet cases use a Write list matching the new-card step while preserving the original packet assertions and the exact path guard.
-- 8.7 `govkit/bin/lib/hand.mjs`: Treat an interrupted eligible launch as unresolved until verified disposition, not failed because there is no result file yet. Keep the original assignment and fence a duplicate hand, keep the worker visible to next and status, and use the existing safe unsupported-host refusal rather than assuming no worker. A definite launch failure still follows the old path; do not change non-eligible launch semantics.
+- 8.7 `govkit/bin/lib/hand.mjs`: Treat an interrupted eligible launch as unresolved until verified disposition, not failed because there is no result file yet. Keep the original assignment and fence a duplicate hand, keep the worker visible to next and status, and use the existing safe unsupported-host refusal rather than assuming no worker. Include the saved launching state in the shared out-hand guard and status before any wait transforms it. In both unresolved states, do not let hand stop without a verified worker reference clear the guard. A definite launch failure still follows the old path; do not change non-eligible launch semantics.
 - 8.8 `tests/govkit/hand-shared.mjs`: Restore the original observation for the second shared task’s Proof while keeping its new-format file lists and eligibility. The existing delivery packet case must still display the observation correctly.
-Proof: `node --test --test-name-pattern="atomic task dispatch|atomic prelaunch pin|atomic unresolved launch|B packet kit text|B packet plan-review and delivery-review" tests/govkit/hand-packets.test.mjs` passes.
+Proof: `node --test --test-name-pattern="atomic task dispatch|atomic prelaunch pin|atomic unresolved launch|atomic launch intent guard|B packet kit text|B packet plan-review and delivery-review" tests/govkit/hand-packets.test.mjs` passes.
 Where: a worker
 Profile: executor: pinning and Git baseline require care across start states
 
