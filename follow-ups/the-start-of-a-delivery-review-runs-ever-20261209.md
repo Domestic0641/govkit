@@ -29,5 +29,5 @@ Whether the same holds for the check that completion runs before the merge
 - for: sessions
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: delivery-convergence (the owner said: Approve and hold)
