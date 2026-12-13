@@ -201,3 +201,40 @@ revised meaning; changed since the last approval: Parts affected
 - a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
 - a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: loop-wait-timeout
+action: execute
+route: delivered
+date: 2026-12-13
+session: 96bd4470-f16a-4c49-b1a6-5ab10c8fb89a
+authority: none needed
+base: c8dba8074
+summary: Updated the waitWorker contract test to pin the bounded 55 s per-call slice, plus one case showing a 120 s budget is spent in three bounded calls, instead of one 540 s call.
+task: 2
+outcome: done
+worker: tasks-20261213135931 · deepseek/deepseek-flash
+
+## Done
+Changed `tests/govkit/launch-contract.test.mjs`, in the test "waiting for a worker reads the JSON status, since idle and timeout both exit 0" (its reader is whoever runs the affected test file). The `waitWorker` contract assertion now expects `['wait', 'a', '--timeout', '55', '--json']` for a 540 s budget, not `--timeout 540`; a short comment says why (one call is held under the 60 s process limit). A second case waits a 120 s budget against a `timeout` status and expects three calls, 55 s, 55 s and the 10 s left, so the split across bounded calls is pinned. Read `govkit/bin/lib/launch.mjs` (`waitWorker`, `WAIT_SLICE_MS` = 55 s) as given. No other file changed.
+
+## Proof observed
+- Command: node --test tests/govkit/launch-contract.test.mjs
+- Expected: passes with all tests green.
+- Observed: 13 tests pass, 0 fail (test 12, the waitWorker contract, is among them).
+
+## Differs from the task
+The task names one assertion change. I also added the three-call slicing case in the same test, because "bounded per-call slice instead of the whole 540 s budget in a single call" is not pinned by an idle answer alone (it returns after one slice). The planned proof and command are unchanged and pass.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+none

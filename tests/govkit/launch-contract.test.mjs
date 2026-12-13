@@ -214,11 +214,16 @@ test('stopping a terminal kills it; one already gone counts as stopped; a refusa
 });
 
 test('waiting for a worker reads the JSON status, since idle and timeout both exit 0', () => {
+  // One wait call is held to a slice under the 60 second process limit: a 540 second budget is not one call, and an idle answer returns at once.
   const a = fakePaseo({wait: {out: {agentId: 'a', status: 'idle', message: 'Agent is idle.'}}});
   assert.deepEqual(waitWorker(a.l, 'a', {timeout: 540}), {ok: true, state: 'idle', detail: 'Agent is idle.'});
-  assert.deepEqual(a.calls(), [['wait', 'a', '--timeout', '540', '--json']]);
+  assert.deepEqual(a.calls(), [['wait', 'a', '--timeout', '55', '--json']]);
   const timed = fakePaseo({wait: {out: {agentId: 'a', status: 'timeout', message: 'Agent wait timed out.'}}});
   assert.deepEqual(waitWorker(timed.l, 'a', {timeout: 5}), {ok: true, state: 'timeout', detail: 'Agent wait timed out.'});
+  // A longer budget than one slice is spent in bounded calls: 55 s twice, then the 10 s left.
+  const sliced = fakePaseo({wait: {out: {agentId: 'a', status: 'timeout', message: 'Agent wait timed out.'}}});
+  assert.deepEqual(waitWorker(sliced.l, 'a', {timeout: 120}), {ok: true, state: 'timeout', detail: 'Agent wait timed out.'});
+  assert.deepEqual(sliced.calls(), [['wait', 'a', '--timeout', '55', '--json'], ['wait', 'a', '--timeout', '55', '--json'], ['wait', 'a', '--timeout', '10', '--json']]);
   for (const [answer, state] of [['permission', 'permission'], ['error', 'error'], ['wedged', 'unknown']]) {
     assert.equal(waitWorker(fakePaseo({wait: {out: {agentId: 'a', status: answer}}}).l, 'a').state, state);
   }
