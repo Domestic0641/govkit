@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: loop-and-check-fixes
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: delivery-evidence-convergence (the owner said: Yes)
