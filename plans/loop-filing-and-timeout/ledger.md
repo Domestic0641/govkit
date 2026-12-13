@@ -1567,3 +1567,50 @@ Added `tests/govkit/hand-shared.mjs` and `tests/govkit/hand-packets.test.mjs` to
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 26
+kind: plan-review
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: plan-review
+route: passed
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: none needed
+base: 80c37ec44
+summary: In-context re-check of finding 24.1 confirms task 12 narrowly aligns synthetic worker-handed test fixtures with the planner-only hand boundary without widening scope.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 80c37ec44: plans/loop-filing-and-timeout/plan.md; items loop-filing-receipt; purposes execution, review, planning; tests/govkit/hand-shared.mjs and tests/govkit/hand-packets.test.mjs; the inputs printed by the start.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked task 12 against the revised Parts affected and finding 24.1. Both files in task 12's Write list (`tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`) exist and are listed in Parts affected. The task is mechanical, delegates to a cheap-executor worker, and its proof runs the four test files that import `HPLAN`. Nothing outside finding 24.1 was added.
+
+## Are the Tests and Documentation sections sound?
+Yes. Task 12 updates only existing synthetic test fixtures to match the intentional planner-only hand refusal without weakening any test assertion or adding new fixtures. Documentation is unchanged.
+
+## Are the stated risks true, and what was left out?
+Unchanged from the prior reviewed plan; adding task 12 introduces no new risk because it only updates synthetic test fixtures (`HPLAN`) to use `Where: a worker` where tests intentionally hand tasks to workers.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Updating the synthetic `HPLAN` fixture restores compatibility with the planner-only hand refusal from task 11.3 while preserving all requirements and existing boundaries.
+
+## Is the research enough to judge the approach?
+Yes. Grepping `HPLAN` across `tests/govkit/` confirmed the exact callers (`hand-packets.test.mjs`, `hand-end.test.mjs`, `hand-rereview.test.mjs`, `hold.test.mjs`) and that newer tests already converted `Where: here` to `Where: a worker`.
+
+## Is there a better way the plan did not list?
+No. Updating the synthetic fixture is the narrowest fix; relaxing the planner-only hand refusal in production code would violate task 11.3 and delivery finding 1221.
+
+## Is the plan's level right?
+Yes. Risk: high, Openness: middle, Reach: middle remain appropriate for this change.
+
+## What could be improved
+none
+
+## Findings
+none
