@@ -1528,3 +1528,302 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 40
+kind: delivery-review
+record: plan-ledger
+plan: delivery-convergence
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 8937530a8
+summary: All 13 task proofs pass and the planned tests, docs and kit text match the plan, but the project check fails in tests/govkit/launch-contract.test.mjs because the new launch.mjs notify operation is not covered by the adapter contract test.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/delivery-results.test.mjs` · exit 0 · 23.8 s
+    # Subtest: timing: two distinct runs of the same slow check give one warning with both measurements
+    ok 30 - timing: two distinct runs of the same slow check give one warning with both measurements
+      ---
+      duration_ms: 550.950418
+      type: 'test'
+      ...
+    1..30
+    # tests 30
+    # suites 0
+    # pass 30
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 23789.302346
+- task 2 · `node --test tests/govkit/delivery-run.test.mjs` · exit 0 · 19.4 s
+    # Subtest: notification: the normal delivery start launches one background check, and packet or record reads launch none
+    ok 23 - notification: the normal delivery start launches one background check, and packet or record reads launch none
+      ---
+      duration_ms: 5076.306797
+      type: 'test'
+      ...
+    1..23
+    # tests 23
+    # suites 0
+    # pass 23
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 19387.374068
+- task 3 · `node --test tests/govkit/delivery-gates.test.mjs` · exit 0 · 33.3 s
+    # Subtest: case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused
+    ok 17 - case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused
+      ---
+      duration_ms: 4394.154308
+      type: 'test'
+      ...
+    1..17
+    # tests 17
+    # suites 0
+    # pass 17
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 33218.320974
+- task 4 · `node --test --test-name-pattern=result tests/govkit/delivery-results.test.mjs` · exit 0 · 21 s
+    # Subtest: result: each failure is attributed to the task whose proof reported it
+    ok 15 - result: each failure is attributed to the task whose proof reported it
+      ---
+      duration_ms: 1978.506013
+      type: 'test'
+      ...
+    1..15
+    # tests 15
+    # suites 0
+    # pass 15
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 20930.552077
+- task 5 · `node --test --test-name-pattern=identity tests/govkit/delivery-run.test.mjs` · exit 0 · 5.2 s
+    # Subtest: identity: mutating a failed result into a same-code pass does not authenticate it
+    ok 10 - identity: mutating a failed result into a same-code pass does not authenticate it
+      ---
+      duration_ms: 417.197575
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5122.786125
+- task 6 · `node --test --test-name-pattern=lifecycle tests/govkit/delivery-run.test.mjs` · exit 0 · 9.3 s
+    # Subtest: lifecycle: a lost initiator whose tree is not proved stopped blocks a new generation
+    ok 10 - lifecycle: a lost initiator whose tree is not proved stopped blocks a new generation
+      ---
+      duration_ms: 5185.223462
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9219.347743
+- task 7 · `node --test --test-name-pattern="^(notification|verdict):" tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs` · exit 0 · 11.1 s
+    # Subtest: notification: the normal delivery start launches one background check, and packet or record reads launch none
+    ok 7 - notification: the normal delivery start launches one background check, and packet or record reads launch none
+      ---
+      duration_ms: 5170.575183
+      type: 'test'
+      ...
+    1..7
+    # tests 7
+    # suites 0
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 11057.111674
+- task 8 · `node --test --test-name-pattern=packet tests/govkit/delivery-gates.test.mjs` · exit 0 · 4.8 s
+    # Subtest: packet: a repeat delivery packet locates the earlier review and its evidence, and still carries the cited research
+    ok 3 - packet: a repeat delivery packet locates the earlier review and its evidence, and still carries the cited research
+      ---
+      duration_ms: 3071.539319
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4713.982754
+- task 9 · `node --test --test-name-pattern=timing tests/govkit/delivery-results.test.mjs` · exit 0 · 6 s
+    # Subtest: timing: two distinct runs of the same slow check give one warning with both measurements
+    ok 15 - timing: two distinct runs of the same slow check give one warning with both measurements
+      ---
+      duration_ms: 517.625037
+      type: 'test'
+      ...
+    1..15
+    # tests 15
+    # suites 0
+    # pass 15
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5920.502074
+- task 10 · `node --test --test-name-pattern=correction tests/govkit/delivery-gates.test.mjs` · exit 0 · 8.7 s
+    # Subtest: correction: the count reaches the stop from the recorded entries, and the history survives an answer
+    ok 6 - correction: the count reaches the stop from the recorded entries, and the history survives an answer
+      ---
+      duration_ms: 2.268732
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8615.291357
+- task 11 · `node --test --test-name-pattern=preflight tests/govkit/delivery-gates.test.mjs` · exit 0 · 3.3 s
+    # Subtest: preflight: a duplicate requirement and an incompatible merge are both listed before a pass
+    ok 3 - preflight: a duplicate requirement and an incompatible merge are both listed before a pass
+      ---
+      duration_ms: 212.856311
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3288.799413
+- task 12 · `node govkit/bin/text-limits.mjs` · exit 0 · 0.1 s
+    file records/items.md: 4204 bytes, limit 4204
+    file records/plan-ledger.md: 19114 bytes, limit 19114
+    file records/plan.md: 11564 bytes, limit 11564
+    file records/research.md: 4310 bytes, limit 4310
+    file records/testing-guide.md: 2850 bytes, limit 2850
+    file rules/always.md: 4389 bytes, limit 4389
+    file rules/capabilities.md: 2390 bytes, limit 2390
+    file rules/findings.md: 1265 bytes, limit 1265
+    file rules/follow-ups.md: 1032 bytes, limit 1032
+    file rules/ratings.md: 2862 bytes, limit 2862
+    file rules/research.md: 1058 bytes, limit 1058
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/documentation.md: 1547 bytes, limit 1547
+    file standards/live-check.md: 835 bytes, limit 835
+    file standards/testing.md: 6770 bytes, limit 6770
+- task 13 · `node --test --test-name-pattern=case-replay tests/govkit/delivery-gates.test.mjs` · exit 0 · 6.1 s
+    # Subtest: case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused
+    ok 1 - case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused
+      ---
+      duration_ms: 5917.844939
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6098.816997
+
+## Mechanical check
+- Size: 26 files changed, +2442 -179 lines
+- Changed, and no step or Read line names it: tests/govkit/test-times.test.mjs
+- Named by a step, and not changed: tests/govkit/hand-packets.test.mjs, tests/govkit/hand-rereview.test.mjs, tests/govkit/complete-times.test.mjs, tests/govkit/action-corrections.test.mjs
+- Evidence that differs from the task: task 1 (entry 28): The single-file proof was taken as the plan's one combined affected regression run of the whole file (after the implementation edits) rather than a second run under a name pattern; no assertion in this file was changed or deselected by this task., task 2 (entry 29): The one control added by this hand in this file belongs to task 7.6 and is described there; no planned assertion was weakened., task 3 (entry 30): None. The file's other named groups are exercised in this same run rather than in separate pattern runs., task 4 (entry 31): The proof was observed in the whole-file run the plan's combined regression makes, so the pattern run was not repeated. `tests/govkit/deliver.test.mjs` is not separately counted as proof here; it was run as an affected existing file., task 5 (entry 32): The proof was observed in the whole-file run of the plan's combined regression; the pattern run was not repeated., task 6 (entry 20): - The added tests are new assertions in the pinned `tests/govkit/delivery-run.test.mjs`, as 6.4 requires; no planned assertion was changed or selected away. They use inline child scripts, a fixture-local gate and output file, bounded waits, and stop only their own processes. - `check-lock.mjs` holds the process-group judgment the run host consumes, so 6.2's "do not infer the tree stopped" is implemented once, in that file, and used by the run record., task 7 (entry 33): - The pattern run was not repeated: both files were run whole once after the edits, as the plan's combined regression directs. - `deliver.test.mjs` expectations changed only where this task supersedes them: the normal start now states the foreground line once before what it runs, and a reused check states the mode without running anything. The assertions elsewhere stay. - The start stores the check with `stored: true`, so the detached child publishes its terminal result back into the same start record; packet and record readers see the pending state until then., task 8 (entry 34): The proof was observed in the whole-file run; `tests/govkit/hand-packets.test.mjs` and `tests/govkit/hand-rereview.test.mjs` were not separately run by this hand, and their record-shape and bounded-packet checks are unchanged., task 9 (entry 35): The proof was observed in the whole-file run; `tests/govkit/deliver-times.test.mjs` and `tests/govkit/complete-times.test.mjs` were run once with the other affected existing files (146 tests, all passed) and their assertions are unchanged except where the permission shape supersedes them., task 10 (entry 36): The proof was observed in the whole-file run; `tests/govkit/action-corrections.test.mjs` was run once with the affected existing files (146 tests, all passed) with its mixed review and approval-stop expectations unchanged., task 11 (entry 37): The proof was observed in the whole-file run; `tests/govkit/complete-merge.test.mjs` and `tests/govkit/complete-clones-and-checks.test.mjs` were run once with the affected existing files (146 tests, all passed) and keep their merge, recovery and divergence safeguards., task 12 (entry 38): - Worker `tasks-20261213011200` wrote the Task 12 edits before being stopped during Task 13; this session verified `node govkit/bin/text-limits.mjs` directly and recorded the evidence., task 13 (entry 39): - Run 2 (interrupted-session background-check recovery) was not run separately in the live trial because the trial host's agent PATH lacked `paseo`, triggering the documented foreground fallback for the check; missed-notice recovery was observed on the handed delivery-review worker (`notice: false`, returned via check) and is pinned in `delivery-run.test.mjs` (`notification:` group).
+- Open or note findings in the evidence: 20.1 [note] A generation whose tree the host proves stopped is recorded `lost` and replaced on the next claim; a tree whose stop is not proved stays `uncertain` and blocks, as the plan requires · evidence: govkit/bin/lib/verification-run.mjs `inspect` · touches: delivery, 33.1 [note] The detached child inherits the process environment rather than the initiating command's `ctx.env`, so a check started through a ctx-only fake host publishes its result but sends its notice through the child's own environment · evidence: `govkit/bin/lib/deliver.mjs` `backgroundHost` spawns with `env: process.env` · touches: delivery
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 311.6 s
+          'workspace',  'close',
+          'stop',       'wakeup',
+          'ownSession'
+        ],
+        expected: [
+          'start',     'startNotify',
+          'state',     'lastWords',
+          'usage',     'name',
+          'workspace', 'close',
+          'stop',      'wakeup',
+          'notify',    'ownSession'
+        ],
+        operator: 'deepStrictEqual',
+        diff: 'simple'
+      }
+- Proof lines: task 1 8bb1615001b5; task 2 1df7d761b7f7; task 3 b79eee10dee0; task 4 6adae4fb1596; task 5 6d85e1ff9177; task 6 dfe53648c991; task 7 e08e8dc0fafe; task 8 88c0818ee7bf; task 9 8485c9bad5f8; task 10 50148ce5ca4a; task 11 ef15130cc212; task 12 a8a41d216599; task 13 79b6c19afc9e
+- Checked on: code 4613e81ee321df19248a3f98d2e5305b78f3ae3c · default branch c7c201d67c492779dc0e9546cb150fc770aeacfe · project check failed
+flags: unplanned file (1); differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 7; differs from the task, task 8; differs from the task, task 9; differs from the task, task 10; differs from the task, task 11; differs from the task, task 12; differs from the task, task 13; project check failed
+
+## What was read and what the check flagged?
+Read the full packet (parts 1–9): the purposes and current requirements of `review`, `completion`, `sessions` and `kit-text`, item `delivery-convergence`, research #153, the plan, all evidence entries (3–8, 10–12, 14–15, 17–21, 23–39), the mechanical check, the changed-files list and diff stat, and the diffs of `govkit/bin/lib/launch.mjs`, `govkit/rules/findings.md`, `govkit/docs/action-command.md`, `govkit/text-limits.txt`, `tests/govkit/test-times.test.mjs`, and `tests/govkit/launch-contract.test.mjs`.
+
+The mechanical check flagged:
+- `project check failed` (exit 1, 311.6 s): `tests/govkit/launch-contract.test.mjs` failed `assert.deepEqual(Object.keys(run), OPERATIONS, 'the contract covers every operation')` because `govkit/bin/lib/launch.mjs` added `'notify'` to `OPERATIONS` without updating `launch-contract.test.mjs` to exercise it.
+- `unplanned file (1)`: `tests/govkit/test-times.test.mjs` was changed without being named on a step or Read line.
+- `differs from the task` on tasks 1–13: mostly noting that the combined regression run was used instead of repeating pattern runs, plus the documented fixture/test adjustments and task 13's foreground fallback on the trial host.
+- Two evidence notes (20.1, 33.1) and four named test files that needed no edits (`hand-packets.test.mjs`, `hand-rereview.test.mjs`, `complete-times.test.mjs`, `action-corrections.test.mjs`).
+
+## Is each task delivered as planned?
+All 13 tasks have passing independent proofs in the mechanical check (`exit 0`), and their diffs match their planned scopes, except for one omission in task 7 that breaks the project check:
+- Tasks 1–3 (regression checkpoints): `delivery-results.test.mjs` (30/30), `delivery-run.test.mjs` (23/23), and `delivery-gates.test.mjs` (17/17) all pass.
+- Tasks 4–6 (typed proof results, canonical verification inputs, fenced single-generation lifecycle): `proof-results.mjs`, `verification-inputs.mjs`, `verification-run.mjs`, `check-lock.mjs`, and `deliver.mjs` deliver the planned contracts; all focused proofs pass (15/15, 10/10, 10/10).
+- Task 7 (notifications and verdict gating): `launch.mjs`, `govkit.mjs`, `action.mjs`, `hand.mjs`, `record-cmd.mjs`, and `deliver.mjs` pass the `notification|verdict` proof (7/7), but adding `'notify'` to `OPERATIONS` in `govkit/bin/lib/launch.mjs` broke the adapter contract test in `tests/govkit/launch-contract.test.mjs` during the project check.
+- Tasks 8–11 (authority/provenance packets, scoped timing allowances, retry counting and evidence-only routing, read-only preflight and merge): all focused proofs pass (3/3, 15/15, 6/6, 3/3).
+- Task 12 (rules, docs, text limits): `govkit/rules/findings.md` applies the planned sentence change and stays under its limit (lowered from 1272 to 1265 bytes), `govkit/docs/action-command.md` updates operator recovery and correction guidance, and `node govkit/bin/text-limits.mjs` exits 0.
+- Task 13 (recorded case replay and bounded live observation): `case-replay` passes (1/1, 6.1 s), and evidence entry 39 records the bounded live trial on `strong-planner` (1 counted run, 0 setup fixes, clean teardown `CLEANUP_OK`, with foreground fallback documented because the trial host PATH lacked `paseo`).
+
+## Did anything unplanned change?
+One file was changed without being named on a task step or Read line: `tests/govkit/test-times.test.mjs`. Its diff (+10/-5 lines) updates the `unsettled`/`acceptedOver` unit test for task 9's new structured timing-permission contract (`allowed:`, `scope:`, `until:`, `owner:`) and adds a negative control confirming free-text acceptance is history, not permission. That edit is directly required by task 9 and stays within `tests/govkit/` (listed in Parts affected). All other 25 changed files are named by their tasks and stay within `Parts affected`, the item's scope, and the plan's ratings.
+
+## Was every action taken covered by an approval?
+Compared the "Actions that needed a yes" section of every evidence entry (all say `none`) against the tasks' `Actions:` lines, the plan's `Actions that need a yes` section, and the plan's approved Decisions. The two special actions taken—the planner's local test-only checkpoint commit (`fadc61c63`) and task 13's disposable local fixture commits and cleanup inside `.govkit/trial-20261213011200` running changed sources directly—are both explicitly covered by the plan's `Actions that need a yes` section, task 13's `Actions:` line, and the approved Decision "Staging the regression proofs and checking real behaviour". No unapproved action was taken.
+
+## Were the planned tests and documents made?
+- Planned tests: All three new test files (`delivery-results.test.mjs`, `delivery-run.test.mjs`, `delivery-gates.test.mjs`) were written and pass in the mechanical check; existing affected tests were updated only where the new contract superseded them, except `tests/govkit/launch-contract.test.mjs` which still needs `notify` coverage. The new tests follow `tests/TESTING.md` (small in-process with fake time by default, minimal disposable Git boundaries where needed, clean teardown). Note: `delivery-results.test.mjs` (23.8 s) and `delivery-gates.test.mjs` (33.3 s) are well under the 150 s file limit, though slightly above the plan's 20 s informal target due to disposable Git setup.
+- Planned documents and kit text: `govkit/rules/findings.md` makes the planned one-for-one change (removing the unconditional return to execute and adding grouped diagnosis with individual settlement) and trims one sentence to stay under the limit without raising it (`govkit/text-limits.txt` lowered to 1265 bytes, `text-limits.mjs` exits 0). `govkit/docs/action-command.md` adds clear operator guidance for waiting, incomplete, lost, invalidated, and stopped results and updates the `delivery corrected` and completion reuse descriptions; it is accurate to the code and written for its reader.
+
+## Is each scenario shown by evidence?
+All 32 proof-confirmed scenarios are backed by passing task proofs in the mechanical check, though the delivery cannot pass until the project check passes (`tests/govkit/launch-contract.test.mjs`). For the 10 owner-confirmed scenarios:
+- `The project's check runs once`: To check: inspect the acceptance/merge output after the project check passes on this code to confirm it reuses the passing check without rerunning it unless inputs change.
+- `All failures remain visible`: To check: inspect `tests/govkit/delivery-results.test.mjs` (`result:` ten-failure TAP/spec tests) and its passing proof to confirm all ten failures across four files remain individually retrievable with diagnostics and incomplete/unknown output is labelled.
+- `Related symptoms appear`: To check: inspect `tests/govkit/delivery-gates.test.mjs` (`case-replay:`) and evidence entry 39 (Run 1 live trial) to confirm related failures are diagnosed together before repair while each finding keeps its own settlement.
+- `No implementation remains`: To check: inspect `tests/govkit/delivery-gates.test.mjs` (`correction:` and `case-replay:`) to confirm a timing-only or evidence-only settlement returns directly to delivery review without a do-nothing execution.
+- `A third round`: To check: inspect `tests/govkit/delivery-gates.test.mjs` (`correction:` third-round stop) to confirm a third send-back stops for the owner and exposes what recurred.
+- `Progress survives an answer`: To check: inspect `tests/govkit/delivery-gates.test.mjs` (`correction:` history across an answer) to confirm attempt history is retained after an owner answer resets the current count.
+- `An allowance is still valid`: To check: inspect `tests/govkit/delivery-results.test.mjs` (`timing:` scoped allowance, expiry, regression, and ceiling hang tests) to confirm an explicitly allowed range does not ask again while regressions and hangs still stop delivery.
+- `The proposed result cannot be accepted`: To check: inspect `tests/govkit/delivery-gates.test.mjs` (`preflight:` and `case-replay:`) to confirm duplicate requirement edits and merge conflicts are reported together before a pass without modifying project state.
+- `A check is running`: To check: inspect `tests/govkit/delivery-run.test.mjs` (`lifecycle:` and `notification:` normal-start and foreground-fallback tests) and `govkit/docs/action-command.md` to confirm waiting/running/finished states and visible foreground fallback.
+- `Notification is interrupted`: To check: inspect `tests/govkit/delivery-run.test.mjs` (`notification:` dropped-notice recovery via `next --timed`) and evidence entry 39 to confirm a missed notice is recovered without owner intervention and never passes on a stale or lost result.
+
+## What could be improved
+none
+
+## Findings
+- [open] The project check fails because adding `notify` to `OPERATIONS` in `govkit/bin/lib/launch.mjs` broke the adapter contract test in `tests/govkit/launch-contract.test.mjs` (`assert.deepEqual(Object.keys(run), OPERATIONS)`), which does not yet exercise `notify` · evidence: Mechanical check project check output (exit 1, 311.6 s), `govkit/bin/lib/launch.mjs` line 353, and `tests/govkit/launch-contract.test.mjs` lines 66-81 · touches: delivery
+- [note] `tests/govkit/test-times.test.mjs` was updated by task 9 without being listed on task 9's Read or step lines; the edit is required by the new structured permission contract and stays within `tests/govkit/` · evidence: Mechanical check `unplanned file (1)` and `git diff ab106bf56..8937530a8 -- tests/govkit/test-times.test.mjs`
