@@ -141,3 +141,57 @@ first approval
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: plan-review
+route: findings
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: 62f2389bd
+summary: Findings: pin the actual loop queue and repair evidence gate, close the alternate route, include the hand regression, correct guidance and resolve live-trial authority and risk before building.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At 62f2389bd I read the recorded approval, loop-filing-receipt, execution, review and planning purposes and requirements, kit-text requirements, research 228 and 230, Meaning and all seven tasks.
+Checked the checkpoint note on records, convergence-hardening ledger, CLI, action, loop, hand, finding, deliver and completion paths, relevant tests, cards, placement, ratings, testing guide, scratch instructions and live-check standard. No tests run.
+
+## Do the tasks carry the whole meaning and nothing more?
+Not yet. All listed writes are in Parts and the files exist. The adapter and two real filings address both halves of the receipt contract. The reviewed test-only checkpoint is bounded, separately authorized and appropriately planner-only. The route work names the right policy but does not prove the actual queue or all ways into review. Parts omits a test that must change. The live trial is not a small low-risk planner edit. See findings below.
+
+## Are the Tests and Documentation sections sound?
+The old-runtime assertions, pre-code checkpoint and focused green groups justify separating tests and implementation. Real Git is needed for receipts, route identity and reuse; pure classification belongs in memory. The existing scratch plan's second task is ineligible, so the two-task variant needs two eligible tasks. The user reference names its reader and purpose. The shared judgment belongs in the rule and the two duplicate removals plus definition trim are reasonable; the new card sentence fails placement. The trial has an exact model, caps and observable pass criteria but conflicting runner instructions.
+
+## Are the stated risks true, and what was left out?
+Yes, humans can misclassify work; structural checks cannot read intent. Reuse depends on assignment and code, not a done label alone. Blocked runs remain blocked. Byte checks cannot establish that the rendered route is usable. Missing risks: an alternate planning route can skip selection, the engine can run a different queue than announced, and a previously genuine proof can predate this repair. These are not covered by inspecting a hand packet.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The approved cross-path distinction serves the item's simple case and review R7 without amending approved tasks. A policy adapter preserves execution R7 and the planned checkpoint supports review R10. Without the corrections below, work can be repeated or skipped, defeating the execution and review purposes. No requirement change is needed to fix those gaps.
+
+## Is the research enough to judge the approach?
+Enough for the receipt and the choice to ask explicitly: the real return shapes and the zero-edit correction are documented and match the code. The proposed unchanged-plan refusal in report 230 would miss the actual delivery-labelled bounce. The reports do not establish the expanded design's queue, alternate route or proof freshness; the repository checks below identify where to close those gaps. The trial's runner conflict remains unresolved.
+
+## Is there a better way the plan did not list?
+No simpler reliable replacement for the approved choice. A diff cannot distinguish missing evidence from work, and changing settlement format alone strands old settlements. For dispatch, use the already computed remaining tasks rather than adding a second repair selector; see the loop finding.
+
+## Is the plan's level right?
+Risk high, not middle: code is reversible but a mistaken paid trial affects money and cannot be undone; the ratings floor has no dollar threshold. Openness middle is right: a few credible ways to collect the distinction, not an undefined problem. Reach middle is reasonable: a few linked execution, correction and verification paths, not all kit operations. Keep ask-first and challenge; high risk requires fresh delivery review.
+
+## What could be improved
+none
+
+## Findings
+- [open] Pin the computed pending queue at real loop start and prove actual dispatch and saved-state adoption when only the second eligible task is reopened. Packet assertions alone miss rerunning the first task or an empty queue behind an already-done ineligible task. Use the existing pending selection at engine creation rather than recomputing eligibility from the full plan. · evidence: action.mjs:365–374 computes tasks but does not pass them to engine; loop.mjs:97,503–520 seeds from the full HEAD prefix; tasks 2.2 and 5.4–5.5 · touches: tasks
+- [open] Close the reviewed-path bypass for a corrected delivery finding. Exercise the same unchanged plan through plain corrected, including a mixed plan amendment and outstanding delivery repair, and require a safe next step that preserves outstanding work. · evidence: action.mjs:1344–1377 permits corrected on unchanged reviewed meaning, returning straight to review when old evidence holds; tasks 5.1–5.3 restrict dispositions to delivery corrected and leave other routes unchanged · touches: tasks
+- [open] Specify and test the round boundary at execute delivered and the passing verdict, not only deliveredTasks. With two mapped repairs, submit just one, then try a pre-round base copied into a new entry and an incomplete outcome; none may clear the outstanding repair. Prove a later round does not inherit the old mapping. · evidence: action.mjs:1122–1146 accepts afterReview independently of done, 1432–1448 uses allDelivered to skip a missing draft, and deliver.mjs:216–230 compares terms and code without outcome or correction epoch; tasks 2.1 and 5.4 do not pin these paths · touches: tasks
+- [open] Include the existing re-review hand regression in Parts, Tests, permitted writes and the reviewed checkpoint. Supply its explicit mapping and retain its packet assertion. · evidence: tests/govkit/hand-rereview.test.mjs:171–192 settles delivery and takes the now-forbidden unqualified route; task 2 cannot edit it · touches: tasks
+- [open] Replace the card proof row saying the check resolves its destination: that just describes a command and leaves the nominal execute arrow misleading. Put the actual destination in command output and use the shared judgment to distinguish an unchanged-plan code fix from a task amendment, including what to do on simple work where corrected is unavailable. · evidence: kit-text R1 and R3, planning.md:215–222, findings.md Tasks bullet, Kit text proof and task 6.2 · touches: tasks
+- [open] Resolve who may run the paid trial before assigning it here. The specific model and budget approval is real but the binding Growing paragraph says agents never run the slow lane. Obtain an explicit governing resolution or use a permitted runner and independent observation; ensure the scratch kit is the changed tree, not the test-only checkpoint. · evidence: testing standard Growing, tests/TESTING.md Lanes, tests/scratch-trial/README.md:17 archives HEAD, tasks 3 and 7, approval entry 1 · touches: tasks
+- [open] Raise risk to high and require fresh delivery review. The paid trial is a real monetary effect even in a disposable checkout; an erroneous launch spends money a revert cannot recover. · evidence: ratings Risk high floor, Actions that need a yes, task 7 and review R4 · touches: meaning
