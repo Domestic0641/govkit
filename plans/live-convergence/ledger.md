@@ -707,3 +707,46 @@ not applicable: the approved item `live-convergence-proof` adds or changes no ca
 
 ## Findings
 - [corrected] Task 4's mechanical proof (`git diff --stat govkit/docs/action-command.md govkit/docs/hand-over.md`) failed with exit 1 because on a clean worktree without a commit range or `--`, `git diff` compares the two files against each other (`--no-index`); the documentation edits themselves are present and accurate, so only the task proof command needs fixing (for example `git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md`) · evidence: mechanical check `run 0001-5e3bc6ee` (task 4 · exit 1) · touches: tasks · why: Updated Task 4 proof command to git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md so it exits 0 on a clean materialized HEAD snapshot.
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 84ffe3c1a
+summary: Verified Task 4 documentation updates against deliver.mjs, action.mjs, and launch.mjs and passed the amended Task 4 proof command
+task: 4
+outcome: done
+worker: tasks-20261213222417 · gemini-4-neon
+
+## Done
+Both documentation updates required by Task 4 were already committed on `change/live-convergence` (`fe6950fdc`) and were verified against `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, and `govkit/bin/lib/launch.mjs` with no further file edits needed:
+
+- `govkit/docs/action-command.md` (lines 249–265) · reader: planners and maintainers · kind: policy/context · point: `accepted` `touches: delivery` findings on the latest delivery review must be mapped to `=review` in `--disposition` (task mappings on `accepted` findings are refused with `bad-disposition`, missing mappings with `no-disposition`) so the delivery reviewer verifies the evidence or decision before delivery passes. Matches `deliveryCorrections` in `deliver.mjs` and `declareDispositions` in `action.mjs`.
+- `govkit/docs/hand-over.md` (lines 80–98, "Start environment and placement") · reader: maintainers and live-trial operators · kind: policy/context · point: every worker/helper start (`paseo run`, the local-service finish-notice start, `paseo terminal`, and plain `pi`) strips inherited caller workspace/session environment variables (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`), and both Paseo start paths canonically verify reported placement `cwd` against the requested `cwd` (force-archiving and failing on mismatch, with Phase 1 primary-checkout research also requiring positive folder or workspace confirmation when no `cwd` is reported). Matches `sessionEnv`, `startWorker`/`checkWhere`, `startTerminal`, and `createWithNotice` in `launch.mjs`.
+
+## Proof observed
+Ran `git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md` in `/home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/live-convergence`: exited 0 and reported:
+- `govkit/docs/action-command.md | 15 +++++++++------`
+- `govkit/docs/hand-over.md | 20 ++++++++++++++++++++`
+- `2 files changed, 29 insertions(+), 6 deletions(-)`
+
+passed
+
+## Differs from the task
+No new edits were written to `govkit/docs/action-command.md` or `govkit/docs/hand-over.md` because the required documentation changes were already committed on this branch (`fe6950fdc`) and verified accurate against the implementation; this re-execution follows the Task 4 Proof amendment in `84ffe3c1a`. Proof to run again on delivery check: `git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
