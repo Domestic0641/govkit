@@ -2371,3 +2371,28 @@ none
 
 ## Findings
 - [note] The delivery packet's `Proofs run` text is driven by the task fixture's Proof line, so a fixture using a bare observation hides the command it means to show. · evidence: tests/govkit/hand-packets.test.mjs, the delivery packet case
+
+---
+
+entry: 54
+kind: delivery-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 309c7bd21
+summary: The project check passes, but the packet proof weakened the observation case rather than keeping the explicit scope.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The grouping helper again handles older task objects with no Where and the persisted eligible launch stays visible and fenced. Their targeted checks pass and the project's check passes in 297 seconds. The former fixture observation is a new command in the shared plan and the test accepts that command instead. The green result therefore does not preserve the planned observation coverage.
+
+## Checked against
+Reviewed 309c7bd21 against the preceding re-check and original fixture history, the latest mechanical results, and the planned steps. The prior task 8 delivery had already restored the observation; this hand undid it. No test was rerun at review. There was no new live trial.
+
+## Findings
+- [open] Restore HPLAN task 2's observation-only Proof and the original delivery packet observation assertion together. Do not substitute a command or change how production extracts proofs; keep the launch-intent assertions. Run the one existing packet case and the scoped dispatch cases before the project check · evidence: 309c7bd21 diff in tests/govkit/hand-shared.mjs and tests/govkit/hand-packets.test.mjs reverses the earlier restoration and removes the observation assertion despite task step 8.8 · touches: tasks
