@@ -16233,3 +16233,323 @@ None needed: the question is answered from the repository's plan, records, tests
 ## Supersedes
 
 None. It narrows the three open checkpoint findings (entries 6, 7 and 8) but overturns no earlier report.
+
+---
+
+entry: 214
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: c7c201d67
+summary: Map current main execution surfaces, atomic-task-slicing contracts, four taken-up follow-ups, delivery-convergence overlap, and shared loop engine boundary
+concerns: mechanical-execution-loop
+status: open
+
+## Question
+Which repository surfaces on current `main` (post-`atomic-task-slicing`) implement task hand-over, minimal packets, write-boundary verification, proof execution, plan-ledger recording, and the four taken-up follow-ups (`the-execute-card-says-split-them-further-20261209`, `worker-results-written-as-blockquotes-be-20261208`, `tasks-handed-one-after-another-lose-thei-20261208`, `a-worker-s-result-with-one-blank-line-to-20261207`)? Where does `mechanical-execution-loop` overlap with the open plan `delivery-convergence`, and what shared loop-engine contract (dispatch, result validation, progress, recovery, notification) can carry both execution (command proofs, bounded retry, one-step escalation) and a read-only research-style example (evidence checks, no execution timeouts or model escalation)?
+
+Decision served: chooses the module boundaries, exact files affected, retry/escalation/recovery state model, and shared engine interface for the Meaning of `mechanical-execution-loop`.
+
+## Where to look
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/govkit.mjs`
+- `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/records/plan-ledger.md`, `govkit/text-limits.txt`
+- Open plan `delivery-convergence` (`plans/delivery-convergence/plan.md` or records branch) and the four taken-up follow-ups in records
+- Existing research reports 131, 199, 205 for prior context that may have drifted after `atomic-task-slicing`
+
+## Budget and stop
+Focused repository inventory (1 worker, ~10 minutes). Stop once every affected file/function, the four follow-ups, the `delivery-convergence` overlap, and the shared engine seam are verified with file/line citations.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand mechanical-execution-loop --unit research --questions 214`) to keep the planning session's context clean and within its 3-file read limit.
+
+---
+
+entry: 215
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: c7c201d67
+summary: Determine Paseo background-task orchestration, visible worker sessions, live status monitoring, and single planner wake-up mechanics
+concerns: mechanical-execution-loop
+status: open
+
+## Question
+How should the mechanical execution loop run as a visible Paseo background task with visible worker sessions, live status monitoring (`govkit status` / `govkit next`), duplicate-notice/uncertain-launch safety, and a single planner wake-up at completion or blocker? Specifically: what do `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, and Paseo's CLI/runtime support today for background tasks/terminals, visible non-background worker sessions, waiting/watching worker completion without waking the planner, and waking the planner once when the loop finishes or stops?
+
+Decision served: chooses the orchestration and notification architecture for the Meaning of `mechanical-execution-loop` (the `sessions` capability requirements and `R2` loop-worker return scenarios).
+
+## Where to look
+- `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/status.mjs` (or wherever `status`/`next` render active workers), `govkit/bin/lib/action.mjs`
+- Existing research reports 30, 39, 40, 42, 44, 48, 49 on Paseo 0.20.1/0.20.2 behavior (terminals, heartbeats, finish notices, `background` flag, `paseo wait`, `paseo send`)
+- `govkit/bin/lib/hand.mjs` tests and fake Paseo helpers in `tests/govkit/`
+
+## Budget and stop
+Focused repository and records inventory (1 worker, ~10 minutes). Stop once the Paseo launch/visibility/wait/wake-up options are compared with concrete pros, cons, and failure modes.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand mechanical-execution-loop --unit research --questions 215`) in parallel with question 214.
+
+---
+
+entry: 216
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: c7c201d67
+summary: A code-owned loop can run as a long-lived process in a Paseo terminal in the change's workspace (visible, killable, survives the planner's turn and its session, no model), dispatch each eligible task with `govkit hand … --unit tasks` from outside any session (today that sets no finish notice and no timer, so the planner stays asleep), collect each result with `paseo wait --json` plus `govkit hand wait`, and wake the planner once with `paseo send --behavior queue`; the kit has no loop record, no terminal/send/wait call and no renderer for loop progress today, a plain-process send defaults to `interrupt` and must be told `queue`, and a detached process or heartbeat/schedule are the only other hosts for the loop (invisible or a model turn per firing).
+concerns: mechanical-execution-loop
+answers: 2
+outcome: answered
+
+## Answer
+
+Marks: **observed** = seen live on this host (Paseo 0.20.1) or read in this repository's code now; **record** = taken from research entries 30, 39, 40, 42, 48, 49 on the records branch; **inferred** = my reading, not run. No process, session, terminal, timer or file outside this worktree was made or changed.
+
+### 1. What the repository supports today
+
+- **A worker is started either by `paseo run --no-wait --json` or, when a finish notice is asked for, through the daemon's `create_agent` call** (`govkit/bin/lib/launch.mjs:191-247`, `createAgentRequest` at :534-541). Neither sets `background`; `tests/govkit/launch-contract.test.mjs:109` pins its absence, with the reason "the worker shows under its planner". So a worker is already a *visible, non-background* session today.
+- **A worker's visibility depends on its workspace.** With the notice, the worker is a child of the calling session and is not detached (`hand.mjs:508`, `launch.mjs` `startWorker` `child || notify` branch). Record 42: in the app a child in the *same* workspace as its parent is nested in the parent's subagent track and gets no workspace tab of its own; a child in *another* workspace is a workspace root and is listed like any session. After `govkit open` the planner and its workers share the change's workspace (`R8`), so today's workers are nested, not tabbed.
+- **Detaching loses the notice.** Record 42: `paseo agent detach` after the start keeps the stored subscription but no notice arrived. The kit detaches only when it is not using the notice (planning handed on, `--wait`).
+- **Handing work from *outside* a session already skips both the notice and the timer**: `me = ownSession(...)` is null, so `tell` is null (`hand.mjs:508`) and the timer block is skipped (`:538`), and the output says "this call is not inside a session, so there is no session to tell or wake" and names `govkit hand wait <id>` (`:565-568`). Observed: that is exactly the shape a code-owned loop needs — the planner is not told and is not woken.
+- **A command outside a session may still file a result**: `handWait` (`hand.mjs:682-719`) calls `takeIn` with no owner check, while `handCheck`/`checkOne` refuses to act from outside a session (`:1021-1035`, "this command is not run inside a session"). So the asymmetry that matters for the loop exists already: dispatch+wait from a terminal files into the drafts; the monitored check path does not.
+- **`govkit hand` from outside a session can start the action itself**: `autoStart(..., {any: true})` (`hand.mjs:410`, `action.mjs:997-1004`) starts the next action (anything but planning) when there is no live start record. So a loop process can begin `execute` and hand task 1 without the planner.
+- **One worker at a time per target stays enforced** for tasks and reviews under a change lock (`hand.mjs:438-470`), which a *serial* loop fits and a parallel one would not.
+- **Live status exists for workers, not for a loop**: `status` renders a `## Workers` section from every `hand.json` in the checkouts and reads each worker's state from the host (`hand.mjs:1086-1130`); `govkit next` and every named verb run `handCheck` first and print its lines (`govkit/bin/govkit.mjs:133`, `hand.mjs:1004-1084`). Nothing renders a loop's own progress: there is no loop record, and `status` reads only hand-over folders.
+- **Single wake-up machinery exists for a *session's* hand-over**: one named heartbeat (`setWakeup`/`moveWakeup`/`removeWakeup`, `launch.mjs:399-499`), first at twice the expected time, then every ten minutes, removed on take-in/stop/end (`hand.mjs:672-680`, `887-925`). It wakes the session that handed the work, i.e. the planner — the opposite of what the loop wants per attempt.
+
+### 2. What Paseo offers, and the failure modes
+
+**Background task / long-lived loop.** There is no kit process of any kind today. Paseo's `background` flag is a *visibility* mark (a background workspace or agent is hidden from the default list; `paseo ls -a/--background` reveal it), not a "run detached" switch. The three hosts for a long-running loop are:
+
+| Host | Evidence | Pros | Cons / failure modes |
+|---|---|---|---|
+| Paseo terminal in the change's workspace | record 39 point 5: `terminal create --workspace --cwd --name`, `ls`, `capture`, `send-keys`, `kill`; it outlived every session and the archive of them | visible and listed by the daemon per workspace (`terminal ls --all`); `capture` gives live output; one `kill` stops it; survives the planner's turn, its session and its archive | a command is *typed as keys* (quoting by the typer); no exit code; the workspace must exist; whether the desktop app shows the panel was inferred, not seen; created and started in two calls, so a start can be uncertain between them |
+| detached process (the `cli` form's `spawn(..., {detached:true})`, `launch.mjs:235`) | record 39 point 2: survives the tool call, the turn and the archive; the kit already judges a `pid:` ref with `alive()` (`launch.mjs:270-283`) | no host dependency, works with no Paseo; the liveness check and the `pid:` ref exist | invisible to the owner (only `ps`/pid file); lost at reboot; no exit code path; nothing lists it |
+| a Paseo session running the loop | record 40 way 1; `createWithNotice` | visible; the finish notice can wake the planner exactly once with no `send` logic | a model turn drives it and it must finish inside a turn (harness command limits); costs a turn; the loop's own long waits do not fit a single turn |
+
+`paseo schedule` / `paseo heartbeat` cannot host the loop itself: record 39 point 1 and record 40 way 3 show minute granularity, no `--workspace`/`--label` on a schedule, a new workspace per firing, and one cheap **model turn per firing**. They are only a watchdog.
+
+**Watching a worker without waking the planner.**
+
+- `paseo wait <id> --timeout <s> --json` (record 39 point 4): holds one process, no polling; **exit code 0 for both `idle` and `timeout`**, so the JSON `status` must be read; a wait started *after* a queued send covers both turns, one started before it can return at the first turn's end (entries 30 and 39 disagree on that order). Cheapest correct watch.
+- `paseo inspect <id> --json` polling is what `workerState` does now (`launch.mjs:284-310`); `handWait` polls every 5 s (`ctx.pollMs`), about 700 calls an hour — the ledger of `session-orchestration` already recorded that as a cost.
+- `paseo logs <id> --tail` gives last words (`launch.mjs` `lastWords`).
+- The **finish notice cannot help a non-session loop**: it is addressed to a session (`callerAgentId`), is suppressed when the caller is archived or gone, and is dropped when the child messages the caller first (record 40 section 1). A plain process can *name* a caller in the URL, which would wake the planner per attempt — the thing the item forbids.
+
+**Waking the planner once.**
+
+- `paseo send <planner> --behavior queue --no-wait` from the loop process (record 39 point 3): with no Paseo variables it is delivered as `[User]`; idle starts a turn in about 2 s; busy is read at the end of the turn. **Observed risk**: `paseo send --help` says a *person's* default is `interrupt`, and agents default to `steer`; either would end or steer a running planner turn. The loop must pass `--behavior queue` explicitly.
+- The other one-shot is the host's finish notice, available only if the loop is itself a session child of the planner (the session host above): Paseo suppresses a duplicate notice and a notice to an archived caller (record 40), so deduplication is the host's, not code's.
+- Neither gives a delivery receipt. Record 39: "the only proof is the session's log". So one wake-up needs a state marker in the loop record and an idempotent command on the planner's side — which the kit already has: `handCheck`/`takeIn` run under a lock and file once (`hand.mjs:783-790`, `hand-over.md` "Twice changes nothing"), so a second wake costs a turn, not correctness.
+
+**Duplicate-notice / uncertain-launch safety, as built.**
+
+- The pattern is `launching` written *before* the launcher is invoked, `unknown` when the answer may be a start (timeout, no id, unreadable answer), and a refusal of any second hand over it (`hand.mjs:472-500`, `:520-533`, `:611-615`). Recovery is by the `govkit-hand=<id>` label (`paseo ls --label`).
+- For a terminal the label does not exist; the equivalent is the terminal *name* (`terminal create --name`) plus a first-line marker file the loop writes, which distinguishes "terminal created" from "loop running" — the two-call gap above.
+- A loop that files results must reuse `takeIn`'s lock and the drafts lock (`hand.mjs:838-860`), never write the drafts directly, or it reintroduces the second-writer problem `hand-over.md` rejects.
+
+### 3. The composition the evidence supports (inferred)
+
+A loop process hosted in a **Paseo terminal** in the change's workspace, started once after the planner's turn ends, dispatching `govkit hand <plan> --unit tasks --tasks <n>` and collecting with `paseo wait` + `govkit hand wait`: visible, killable, outliving the turn and the session, with no model of its own; one `paseo send <planner> --behavior queue` with a `notified` marker at completion or blocker; a `launching`/`running`/`unknown` loop record for the uncertain start; a loop section added to `status` (workers already show). A detached process is the fallback where a terminal is unavailable. Confidence: high on the mechanisms (all observed here or in the records), middle on the terminal hosting a loop for hours and on the app's display of the panel (record 39: inferred), low on nothing operational beyond that.
+
+### 4. What the answer rules out
+
+- **A non-session loop waiting on the finish notice** — the notice cannot address a process.
+- **A loop that wakes the planner per attempt** — that is the cost the item removes.
+- **A schedule/heartbeat as the loop** — minute granularity, one model turn a firing, no label/workspace.
+- **Parallel workers** — the one-at-a-time lock for tasks/reviews stays.
+- **A loop that writes the drafts itself** — `takeIn` and its locks only.
+
+## Repository surfaces
+
+- `govkit/bin/lib/launch.mjs`: `startWorker` (`--no-wait`, notice via `create_agent`, detach/notice choice), `createWithNotice`/`createAgentRequest` (no `background`), `workerState`, `ownSession`, `operationsOf`, `setWakeup`/`moveWakeup`/`removeWakeup`, `closeSession`/`stopSession`, `workerTimes`, `lastWords`, the `alive()` pid check. Everything the loop needs to start, watch and close a worker is here, behind named operations. `exists`
+- `govkit/bin/lib/hand.mjs`: `handRun` (dispatch from, or outside, a session; notice/timer only inside one), `handWait` (files from outside a session), `takeIn` (single take-in, locks), `checkOne` (refuses to act from outside a session), `status` (`## Workers`), `notOwner`, `endHands`. The loop's dispatch/collect path exists; the loop's own record, progress and wake-up do not. `exists`
+- `govkit/bin/lib/action.mjs`: `autoStart` (`:997-1004`), which lets a loop start `execute` itself. `exists`
+- `govkit/bin/govkit.mjs`: the `status` verb and `handCheck` before every named verb (`:133`, `:167`); no loop verb. `exists`
+- `govkit/docs/hand-over.md`: the launcher operations table, "How the finish notice is asked for", "How a result comes back", "The check", "The timer", "The expected time", "When a session is closed", and the rule that only the handing session's own command files. The design record the loop must either follow or revise. `exists`
+- `capabilities/sessions.md`: R1 (does not hold the session), R2 (result comes back without the owner; "how it came back"; twice changes nothing), R4 (closed), R5 (one set of operations), R6 (a worker that is out can be seen), R8 (workspace), R9 (one owner), R11 (parallel research only). There is **no requirement about a code-owned loop, a background task, or progress a loop shows**; the item's `sessions` half needs new scenarios (R2's loop-worker return). `exists but not used` for the loop
+- `capabilities/execution.md`: R1 (tasks to a fresh worker unless small), R6 (a worker returns its result and commits nothing). Nothing about who dispatches or who runs the proof. `exists but not used`
+- `tests/govkit/launch-contract.test.mjs`: pins the `create_agent` body and that `background` is absent; fake Paseo at `tests/govkit/hand-shared.mjs` (records argv, answers by prefix, can write a worker's `result.md`). A terminal or a loop process has no fake and no test. `exists`
+- `tests/govkit/hand-return.test.mjs`, `hand-end.test.mjs`, `hand-packets.test.mjs` (asserts the `status` workers line at `:341`): cover notice, timer, take-in, end and status. `exists`
+- `plans/session-orchestration/ledger.md`: the rejected alternatives (watcher, scheduled cheap session, queue send, blocking wait) and entries 39/40 read for them; the strongest existing evidence on this question. `exists`
+- records `research` entries 30, 39, 40, 42, 48, 49: Paseo 0.20.1 behaviour on terminals, heartbeats, the notice, `paseo wait`, `send`, child visibility, workspace archive and planner wake cost. Read. `exists`
+- records `ledger` entry 48 (approval of `atomic-task-slicing` and `mechanical-execution-loop`): the item's own words ("visible Paseo background task", "wakes the planning agent once only", retry/escalation/blocker list). `exists`
+- plans branch `change/delivery-convergence`: an open plan not present in this worktree; its overlap with the loop engine is question 214's, not read here. `exists but not used`
+- `govkit/bin/lib/status.mjs` named by the packet: **missing**; `status` lives in `hand.mjs` and there is no separate module.
+- No use of `paseo terminal`, `paseo send` or `paseo wait` anywhere in `govkit/bin` (searched `govkit/bin/lib/*.mjs`): the kit polls `inspect` instead. `missing`
+
+## External sources
+
+- Paseo 0.20.1 on this host: `paseo --help`, `run --help` (`--no-wait`, no `--background`), `wait --help` (`--timeout`, `--json`), `send --help` (`--behavior`: agent default `steer`, person default `interrupt`), `terminal` subcommands (`create --workspace --cwd --name`, `capture`, `send-keys`, `kill`), `ls --label`/`-a`/`--background`, `agent detach`, `schedule` and `heartbeat`. Help text only; nothing was started.
+- Records branch `research.md`: entry 30 (queue send, wait, archive, hidden workspaces), 39 (heartbeat floor/drop/expiry, detached watcher, `paseo wait` JSON, terminal lifetime), 40 (loopback `create_agent` with the notice, waiter, schedule; table of the three ways), 42 (child visibility in the app, detach suppresses the notice, planner wake cost), 48 (no move between workspaces; children in another workspace), 49 (archive closes every session; a revived session). These are 2026-12-08 trials on 0.20.1; newest published was then 0.20.2, whose command line still has no finish-notice option.
+
+## What this changes
+
+- Rules in: a terminal-hosted loop process, `hand`/`hand wait` from outside a session (no notice, no timer — the planner sleeps), `paseo wait --json`, one `paseo send --behavior queue` with a `notified` marker, a loop record with `launching`/`unknown`, and a `## Loop` line in `status`.
+- Rules out: the finish notice for a non-session loop, a heartbeat/schedule as the loop, a loop that writes drafts directly, parallel workers, and any `send` without `--behavior queue`.
+- The intent's "visible Paseo background task" must be read as a task visible *to the owner* (a terminal or a session), not as Paseo's `background` mark, which hides; and the item's "wakes the planner once" is a `send` (a paid turn) or a session notice, not a free signal.
+- The `sessions` capability needs a new or revised requirement for a loop worker's return: today R2 says the handing *session's* own command files, and a code-owned loop is not a session. Either the loop is a session (and pays a turn) or R2 gains the loop as an approved owner and `checkOne`'s outside-a-session refusal is revisited.
+
+## Not checked
+
+- Nothing was run live: no terminal was created, no loop process started, no `paseo send` made, no session, timer or workspace touched. The terminal-hosts-a-loop-for-hours case, the two-call create-versus-start gap, and the app's terminal panel are from record 39 and marked inferred there.
+- Whether `paseo terminal` accepts a long multi-line script without key quoting failures, and whether `capture` loses output between calls.
+- A daemon restart (forbidden here): record 39 says terminals survive it unless killed, from source and not tried again.
+- The planner-wake figure a `send` costs: record 42 measured a planner's idle turn at a median $0.26 with the cache held and $2.77 once it lapsed (after about an hour idle); the loop's `send` lands on the same kind of turn, but was not measured from a loop.
+- The `delivery-convergence` overlap and `govkit status`'s new loop section are left to question 214 and the plan.
+- Question 214's surfaces were not read here, and no test was run.
+
+## Supersedes
+
+none. It agrees with entries 39, 40, 42 and 49 on the mechanisms and adds the loop-shaped reading of them; it does not overturn any finding.
+
+---
+
+entry: 217
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: c7c201d67
+summary: Current main has every hand-over surface but no loop controller: task packets are not minimal, proofs are not run per attempt, and no retry, escalation, durable loop state or single planner wake exists; delivery-convergence overlaps the notification and attempt-count seams.
+concerns: mechanical-execution-loop
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed on 2026-12-13 at main `c7c201d67` (post-`atomic-task-slicing`), records branch read with `git show`, nothing run: no test, no hand-over, no command that writes. Inferred material is marked as such; confidence and limits close the section.
+
+### 1. What already exists on current main
+
+**Task hand-over, minimal packets, result taking.** `govkit hand` is one code path for research, tasks and both reviews: `handRun` (`govkit/bin/lib/hand.mjs:391-573`) picks the unit's inputs, resolves the model, writes `packet.md` (and part files over 36,000 characters, `splitPacket`, `hand.mjs:55-71`), saves `hand.json` before launching, then calls the launcher (`hand.mjs:520-555`). Task inputs are built by `tasksInputs` (`hand.mjs:178-229`); research by `researchInputs` (`hand.mjs:165-177`); reviews by `reviewInputs` (`hand.mjs:283-370`). A task packet holds the task block, the scenario rows for its Realizes lines, the Executive summary, other Meaning parts it names, the plan's Tests and Documentation sections, the project's kit text for the items the plan touches, plan-review notes, and delivery-review fix lines (`hand.mjs:197-228`). That is bounded, but it is **not** the item's "only that task's scope, allowed edit files, read files, and approved proof command" (`records:items/mechanical-execution-loop.md`, "What changes").
+
+**Write-boundary verification.** `atomic-task-slicing` added the pinned assignment: for one eligible task, `tasksInputs` pins `assignmentOf(task)` (Write, Read, Mechanical, Proof, Actions, `plan.mjs:561-572`), the commit, and a digest of the task block (`hand.mjs:205-211`). `snapshotOf` records the index and worktree (`deliver.mjs:157-172`); `pinnedProblem` (`hand.mjs:754-781`) re-reads the committed task, refuses a moved HEAD, compares the current index and worktree against the pinned snapshot through `changedPaths` (`deliver.mjs:178-183`), refuses any changed path outside the Write list, and requires the two pinned proof lines to be returned exactly once each. `pinProofFields` (`hand.mjs:732-736`) writes those lines into the result skeleton. So the **write boundary is verified by code at take-in, for eligible tasks only**; an ineligible task has no pin and no boundary check.
+
+**Proof execution.** Code does **not** run a task's proof at hand-over or at take-in. `deliverCheck` runs proofs (`deliver.mjs:235-323`, `run` at `deliver.mjs:51-60`, ceiling `deliver.mjs:46`) and is reachable per task via `tasks` (`deliver.mjs:236-238`), but it is a delivery check: it reads the plan and ledger at HEAD, compares against the plan-review base, and returns a whole delivery report. `checkFor` (`deliver.mjs:324-334`) caches by commit and is called by starting execute, a delivery review, and the packet. The worker still runs its own proof and returns prose (`govkit/cards/worker.md`, step 2); the delivery check is the first independent run.
+
+**Plan-ledger recording.** `takeIn` (`hand.mjs:783-859`) is the single filing point under `withHandLock` (`hand.mjs:136-140`): it normalises the result (`normalResult`, `hand.mjs:39-52`), validates the entries (`resultProblem`, `hand.mjs:617-636`), refuses an eligible return that fails the pin (open finding, work kept, no evidence, `hand.mjs:811-830`), appends the entries to the action's draft under the drafts lock (`hand.mjs:839-851`), and runs the receipt (`receive`, `record-cmd.mjs:602-623`) so an incomplete entry is reported before it can be routed. `status` and `check` are the read sides (`hand.mjs:1086-1131`, `1004-1085`).
+
+**The four taken-up follow-ups.**
+
+- `the-execute-card-says-split-them-further-20261209` — **addressed.** The phrase is gone from `govkit/cards/execute.md` (step 2 now says "Hand the next task or group the command names when the last one is back", lines 22-35). Dispatch enforces it: `leadingWorkerTasks` (`action.mjs:502-513`) ends a group at an eligible task, and `tasksInputs` refuses more than one eligible task in one hand (`hand.mjs:187-190`). What remains is that same-profile ineligible tasks are still handed as a group; that is serial, not parallel.
+- `worker-results-written-as-blockquotes-be-20261208` — **open.** `normalResult` strips a BOM, CRLF and one enclosing fence, and trims blank lines (`hand.mjs:39-52`), but not a leading `> `. `records.mjs` treats any `> ` line as an instruction (`isInstruction`, `records.mjs:15-17`), and `answerOf` drops those lines (`records.mjs:24`), so a fully quoted result still reads as empty sections. No test covers it.
+- `tasks-handed-one-after-another-lose-thei-20261208` — **open.** `deliveredTasks` still requires the code id at the evidence commit to equal HEAD, or returns false (`deliver.mjs:117-133`; `codeId`/`sameOwnCode`, `deliver.mjs:184-201`). A later task that edits shared code therefore un-delivers an earlier task. The new per-task `termsOf` comparison narrows which task *changes* invalidate evidence, not which code changes do.
+- `a-worker-s-result-with-one-blank-line-to-20261207` — **open.** `parseLedger` splits on the exact `SEP = "\n\n---\n\n"` (`records.mjs:12`, `records.mjs:56-66`); any extra blank line leaves `---` inside an entry and fails the parse. A failed hand cannot be re-read: `takeIn` accepts only `running` or `unknown` (`hand.mjs:783-786`), `handWait` returns the failed state and `retryLine` (`hand.mjs:682-719`), and `hand again` only moves the check of an out worker (`hand.mjs:958-975`). Nothing re-reads a corrected `result.md`.
+
+### 2. The four gaps the item still needs
+
+- **No loop controller and no durable loop state.** `hand.json` is per hand-over (`hand.mjs:529-545`), and `previousAttempt` reconstructs the last attempt by scanning hand folders (`hand.mjs:232-243`). There is no queue, cursor, attempt number, loop blocker or terminal record that a background process could resume. `handCheck` (`hand.mjs:1004-1085`) is single-hand-over reconciliation, not a loop.
+- **No automatic retry or escalation.** `retryLine` tells the session to hand again or take `blocked` (`hand.mjs:651`). `resolveModels` has no escalation step and `pickProfile` returns the task's Profile or `executor` (`models.mjs:186-215`, `profiles.mjs:39-51`). The item requires one cheap retry and one automatic step to the standard executor; nothing implements either.
+- **No code-run proof gate per attempt.** The delivery run exists but is not wired to an attempt: it needs the plan at HEAD, a review base, and it writes a whole report. A per-attempt gate would call `deliverCheck(repo, {name, tasks: [n], project: false, limit, clock})` and read `proofs`/`flags`; on current main that is possible but untested and not part of any loop.
+- **No loop-level wake.** Notices and timed wake-ups are addressed to the session that made the hand (`hand.mjs:562-568`), and `setWakeup` is per hand (`launch.mjs:457-471`). The item wants the planner woken once at completion or a blocker, not once per attempt.
+
+### 3. Overlap with the open plan `delivery-convergence`
+
+Read from the change branch: `plans/delivery-convergence/plan.md` and `ledger.md` at `change/delivery-convergence` (latest commit `405492a73`, entry 19-22, route `findings`, tasks 1-8 partly done). Its merge base with main is `dec03f3a0`, the parent of the `atomic-task-slicing` merge: **the branch does not contain `atomic-task-slicing`**, and its `hand.mjs` has 1,152 lines and no pinned assignment (compared with 1,291 on main). Its changed files are `govkit/bin/govkit.mjs`, `action.mjs`, `check-lock.mjs`, `deliver.mjs`, `hand.mjs`, `launch.mjs`, `record-cmd.mjs`, and new `verification-inputs.mjs`, `verification-run.mjs`, `proof-results.mjs`, plus its tests and plan.
+
+Overlap, by seam:
+
+- **Notification and runs.** Its task 7.1 adds a `notify` adapter operation and `canRecoverChecks` to `launch.mjs`; 7.4 changes `hand.mjs` status and resume; 7.2 changes `govkit.mjs`. The mechanical loop needs exactly that boundary to wake the planner once and to avoid duplicate notices.
+- **Packet and evidence reading.** Its task 8.2 changes `hand.mjs` packet assembly to carry approval/evidence locators; 8.3 changes `record-cmd.mjs`; 7.5 keeps pending or unavailable checks out of records. The loop's compact packet and its ledger recording sit on the same functions.
+- **Attempt counting.** Its task 10.1 derives counts from committed attempts (`finding.mjs`, `action.mjs`); the loop's internal retries must not be counted as change-wide finding rounds (`roundsSince`, `finding.mjs:28-44`; `STOP_AT = 3`, `action.mjs:252-253`, used at `action.mjs:1222-1230`).
+- **Proof execution.** Its tasks 4-6 build typed proof results (`proof-results.mjs`), canonical input identity (`verification-inputs.mjs`) and one fenced run generation (`verification-run.mjs`). The loop should call that, not build a second proof runner.
+
+Its "Not included" is explicit: "No task slicing, automatic execution retry, general orchestration SDK or hand-over redesign; use the existing session-adapter and task-contract boundaries." That matches the mechanical item's own boundary (which excludes delivery review and owner acceptance). The two plans are therefore compatible only if this plan owns dispatch/retry/loop state and uses delivery-convergence's run/notice/evidence layer; both currently edit `hand.mjs`, `action.mjs` and `record-cmd.mjs` in the same regions, so whichever lands second must rebase. Because the branch lacks `atomic-task-slicing`, merging it will conflict in `hand.mjs` packet/take-in code regardless.
+
+### 4. Recommended shared loop-engine contract
+
+Inferred design, one option that satisfies both modes with different policies (high confidence that the seam can be put here; moderate confidence in the exact module split):
+
+One new `govkit/bin/lib/loop.mjs` with **no mode policy inside**, and two thin policy objects:
+
+```
+loop start  { plan, mode: 'execution' | 'research', items, policy }
+policy      { inputFor(attempt), launch(attempt), validate(attempt, result),
+              proof(attempt) | null, evidence(attempt, result) | null,
+              retry: {max, boundedFeedback}, escalation: [...profiles] | null,
+              timeoutSeconds: number | null, stop: [...] }
+```
+
+- **dispatch** — the engine picks the next queued item, calls `inputFor` to build the compact packet and `launch` to start it. Execution's `launch` wraps the existing hand/`startWorker` path with a compact task input (not `tasksInputs` as it stands); research's wraps `researchInputs`. Every dispatch writes one attempt record before the launcher is invoked, mirroring `hand.json`'s ordering (`hand.mjs:530-546`), so an interrupted start is `unknown`, never a silent retry.
+- **result validation** — the engine calls `validate`. Execution: `resultProblem` (`hand.mjs:617-636`) then the existing pin check (`pinnedProblem`, `hand.mjs:754-781`); a pass additionally needs the code-run proof, so the engine calls `proof(attempt)`, which wraps `deliverCheck` with `tasks: [n]` and `project: false`. Research: the research report's own checks (one entry, answered sections, citations), with no proof run. A validator returns `{ok, verdict: 'passed'|'failed'|'blocked', reason, boundedOutput, diff}`; the engine never reads prose to decide a pass.
+- **progress** — task-level states in one durable record: `pending → dispatched(attempt n) → returned(passed|failed) → retrying|escalated → done | blocked`, plus `loop: running|waiting|finished|blocked`. The record is the only source for `govkit status`/`next`; the existing per-hand `status` lines (`hand.mjs:1086-1131`) become a child view. One evidence entry per settled task, not per attempt, keeps `roundsSince` unchanged.
+- **recovery** — on start or any later command, reconcile the loop record with `hand.json` states: `running`, `unknown`, `returned`, `failed`, missing result. Reuse `previousAttempt`/`retryProblem` (`hand.mjs:232-266`) as the guard, so edits left by a failed attempt are not adopted; reuse `usableSnapshot`/`changedPaths` (`deliver.mjs:173-183`). Duplicate notices and duplicate launches are absorbed by the existing state check plus a loop lock. An uncertain launch blocks, as today (`hand.mjs:421-440`); it is never re-dispatched.
+- **notification** — the engine owns exactly one wake flag and one wake target (the planner session). It removes per-hand timed wake-ups and sets the loop's own; it sends a notice only on a terminal transition. Host capability comes from `operationsOf` (`launch.mjs:353-367`); without wake/notice it runs in the foreground or waits, as `handWait` already does. Use delivery-convergence's `notify`/`canRecoverChecks` if it lands first; otherwise the interface above stays the same and only the adapter changes.
+
+Execution policy: attempt 1 on `cheap-executor` (already required by `checkPlan`, `plan.mjs:806-809`), at most one retry with the bounded tail and current diff and the proof command unchanged, then one step to `executor`; stop on an out-of-scope path, a moved or unreadable baseline, unknown launch, timeout, the same failure repeating, or a spec/authority blocker. The proof command stays the task's one command (`parseProof`, `plan.mjs:552-559`; one-command check at `plan.mjs:811-812`).
+
+Research policy: no timeout, no model escalation, no fixed retry cap; a malformed or incomplete return is refused with a specific reason and can be repaired or re-hand, and usable evidence is preserved (report 199's recommendation, consistent with the research-completeness draft). Only the dispatch/validate/progress/recover/notify mechanics are shared.
+
+The engine must be startable outside the planner's turn. Current guards make that a real change: `handRun` refuses a unit with no started action (`hand.mjs:406-415`), `notOwner`/`checkOne` bind a hand to the session that made it or take it over (`hand.mjs:926-932`, `1016-1038`), and `refuseWhilePlanner` blocks the handing session (`hand.mjs:1286-1292`). The loop is a legitimate owner of its hands and needs an explicit identity, not a bypass of these rules.
+
+### Confidence and limits
+
+High confidence in the file/function inventory, the four follow-up states, and the delivery-convergence overlap: all were read at the named commits. Moderate confidence in the proposed module split and state names: they are a design choice, not an existing contract. No part of the design was executed; no test was run. I did not read the whole `delivery-convergence` ledger, every open plan, or the `atomic-task-slicing` ledger beyond what `git show --stat` showed. Reports 131, 199 and 205 were read in full or in their answer sections; their line references have drifted and are not reused.
+
+## Repository surfaces
+
+- `govkit/bin/lib/hand.mjs` — the hand-over engine: packet assembly, purchase/launch ordering, take-in, stop/again/check/status. **exists**; this is the principal dispatch and validation seam, but it has no loop, queue or retry policy.
+- `govkit/bin/lib/deliver.mjs` — proof runner, changed-file report, code identity, snapshots, `deliveredTasks`, reuse. **exists**; proof execution and boundary primitives exist but are used for delivery, not per attempt.
+- `govkit/bin/lib/action.mjs` — `nextOf`/`handedWork`/`leadingWorkerTasks`, start guards, routes and correction counting. **exists**; it decides which task group is next but not what happens after a failure.
+- `govkit/bin/lib/plan.mjs` — task parser with Write/Read/Mechanical/Proof/Profile, `assignmentOf`, eligibility checks, `PLAN_FORMAT`. **exists**; the task contract the loop can rely on.
+- `govkit/bin/lib/record-cmd.mjs` — receipt, draft analysis, `receive`/`gate`, submission. **exists**; the only route from a returned entry into a ledger draft.
+- `govkit/bin/lib/models.mjs`, `govkit/bin/lib/profiles.mjs` — role resolution and the six profiles. **exists**; no escalation ladder.
+- `govkit/bin/lib/launch.mjs` — host operations, worker start/state/last words/times, notices at start, wake-ups, close/stop. **exists**; the adapter the loop must use, not replace.
+- `govkit/bin/govkit.mjs` — CLI verbs; `hand`, `next`, `status` already call the check. **exists**; no loop verb.
+- `govkit/bin/lib/finding.mjs` — `roundsSince`, finding settle/list. **exists**; the change-wide attempt count the loop must not disturb.
+- `govkit/cards/execute.md`, `govkit/cards/worker.md` — the operator and worker instructions. **exists**; step 2 of execute still expects the planner to choose the hand, and the worker still runs its own proof.
+- `govkit/records/plan-ledger.md` — evidence entry template with `outcome`, `worker`, `## Proof observed`, `## Differs from the task`, `## Findings`. **exists**; no attempt-level section.
+- `govkit/text-limits.txt` — exact card and file limits (`card execute whole 2956`, `file cards/execute.md 1992`, `file records/plan-ledger.md 19114`). **exists**; any card or template change must be re-measured.
+- `capabilities/execution.md` — R6, worker returns to the planning session and commits nothing. **exists**; the item changes it, and R6 has no loop or retry wording.
+- `capabilities/sessions.md` — R2, notice/check/ownership/duplicate scenarios; R3, R6, R9. **exists**; this is where the loop's single planner wake and loop-owned hands must be stated.
+- `capabilities/review.md`, `capabilities/authority.md`, `capabilities/owner-approvals.md`, `capabilities/records.md` — the gates the loop must not absorb. **exists but not used** by any loop code.
+- `govkit/docs/hand-over.md` (911 lines) — the current packet, check, timer, ownership and host-fallback design. **exists**; it documents the pre-loop contract and must be updated.
+- `govkit/docs/action-command.md` — operator recovery instructions. **exists**; likely affected by loop states.
+- `govkit/rules/workers.md` — what a session does after a hand-over, including the timed check. **exists**; it assumes the planner session is the hander.
+- `records:items/mechanical-execution-loop.md` — the approved wanted item and its eight execution/sessions requirements. **exists**; the decision this report serves.
+- `records:items/general-hand-over.md` — the outside-plan hand-over item. **exists but not used**: it is still `status: wanted`, and the completed `plans/general-hand-over` delivered only the Paseo refusal-reason scenario, not the generic command.
+- `plans/delivery-convergence/plan.md`, `plans/delivery-convergence/ledger.md` on `change/delivery-convergence` — the overlapping open plan and its 22 entries. **exists but not used** on main; overlaps notification, packet evidence, attempt counting and proof execution.
+- `plans/general-hand-over/ledger.md` — completed, accepted; only the shared-launcher error path. **exists but not used** for this loop.
+- `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/verification-inputs.mjs`, `govkit/bin/lib/proof-results.mjs` (on `change/delivery-convergence`) — fenced run generation, canonical input identity, typed proof results. **missing** on main; the natural implementation of the loop's proof/notification seam if that plan lands first.
+- `govkit/bin/lib/loop.mjs` — **missing**; no loop controller anywhere in `govkit/bin/lib` (searched all files for "loop", "attempt", queue and run state).
+- `tests/govkit/loop*.test.mjs` — **missing**; no test drives a multi-attempt, multi-task code loop with a fake host or clock.
+- `tests/govkit/hand-packets.test.mjs`, `hand-return.test.mjs`, `hand-rereview.test.mjs`, `hand-end.test.mjs`, `hand-shared.mjs`, `deliver.test.mjs`, `action-intent.test.mjs`, `hold.test.mjs` — **exist**; they pin eligible single-task dispatch, the pin and retry guard, mixed execute, and reuse, and are the fixtures a loop test must extend rather than replace.
+- `records:research.md` entries 131, 199, 205 — **exist**; 131 and 199 recommend the shared-loop shape and warn about research policy, 205 maps the pre-slicing gates. Their line numbers have drifted; the observations above were re-verified at `c7c201d67`.
+- `records:follow-ups/*` for the four taken-up ids — **exist**, `status: taken`; the bodies were read and the current code checked against each. Three remain open (see Answer).
+
+## External sources
+
+None needed: the question is a repository inventory and seam decision, and reports 131/199 already carry the external comparisons; no new outside practice changes this boundary.
+
+## What this changes
+
+- Rules out building the loop inside `handRun` or a card instruction: the current hand path is single-unit and per-session, and the item needs a durable controller that survives a turn ending.
+- Rules out a second proof runner or a second notification mechanism: `deliverCheck`, `snapshotOf`, `changedPaths`, `takeIn`, `startWorker` and `setWakeup` already supply the primitives; the new code must call them.
+- Rules in a small shared engine (`dispatch`, `validate`, `progress`, `recover`, `notify`) with injected execution and research policies, one durable loop record beside the existing hand folders, and one planner wake.
+- Rules in internal attempts that are invisible to `roundsSince`, and one settled evidence entry per task, so the existing two-rounds-then-owner rule keeps its meaning.
+- Makes the three still-open follow-ups prerequisites of the loop's reliability, not optional polish: quoted results, multi-entry parsing, and delivered-task revalidation each break a multi-attempt loop directly.
+- Sets the sequencing question with `delivery-convergence` explicitly: this plan should not edit its `verification-run`/notice/evidence functions while that branch is open, and it must rebase any `hand.mjs`/`action.mjs`/`record-cmd.mjs` changes after it, since the branch predates `atomic-task-slicing`.
+
+## Not checked
+
+No test, hand-over or loop run; no live Paseo session (question 215 covers that). I did not read the complete `delivery-convergence` ledger (only entries around its head and tail), the full `atomic-task-slicing` ledger, every open plan, or all 13 execution follow-ups that report 199 lists. I did not verify the delivery-convergence branch's behaviour, only its code and plan text. No external source was consulted. Line numbers are as at `c7c201d67` and will drift.
+
+## Supersedes
+
+None. This report does not overturn report 131 or 199; it re-verifies their shared-layer recommendation at current main and records that report 205's predicted gaps (Write/Mechanical fields, the assignment projection, the cheap-executor pairing, the pinned baseline and pinned proof fields) are now implemented, while its warning that `deliverCheck`'s aggregate report is not a per-attempt boundary still holds.
