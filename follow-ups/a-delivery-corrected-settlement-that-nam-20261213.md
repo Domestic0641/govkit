@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: convergence-hardening
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
