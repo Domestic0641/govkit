@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: rules-trimmed
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: simple-revision-no-extra-stop (the owner said: Yes)
