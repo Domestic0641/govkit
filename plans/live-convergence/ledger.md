@@ -521,3 +521,50 @@ Added `govkit/bin/lib/loop.mjs` and `tests/govkit/loop.test.mjs` to Parts affect
 - a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
 - a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 9
+kind: plan-review
+record: plan-ledger
+plan: live-convergence
+action: plan-review
+route: passed
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 4b4464c8c
+summary: In-context re-check passed: Task 6 adds loop.mjs authorized-path tracking with a focused unit test in loop.test.mjs, and Task 5.1 specifies seeding the scratch fixture through plan-review passed and start execute; no new findings.
+level: challenge
+meaning-unchanged: yes
+reviewer: same context · model unknown
+
+## Read
+Commit 4b4464c8c: plans/live-convergence/plan.md; items live-convergence-proof; purposes review, sessions, execution; govkit/bin/lib/loop.mjs lines 105-145 and 250-355; earlier challenge plan-review entry 2.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Tasks 1–4 are already implemented and unchanged; Task 5.1 now explicitly requires seeding the scratch fixture through `plan-review` passed and `start execute` before starting the loop; Task 6 is scoped strictly to `govkit/bin/lib/loop.mjs` and `tests/govkit/loop.test.mjs` (both added to `Parts affected` with the owner's approval "1") to ensure passing tasks' edits are recorded in `st.authorized`.
+
+## Are the Tests and Documentation sections sound?
+Yes. The Tests section adds the focused `tests/govkit/loop.test.mjs` case for Task 6 (cheapest faithful in-memory unit test); Documentation is unchanged since entry 2.
+
+## Are the stated risks true, and what was left out?
+Unchanged since entry 2; fixing `st.authorized` tracking in Task 6 directly removes the multi-task serial loop blocker observed during execution.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Task 6 unblocks multi-task serial loop execution in `loop.mjs`, allowing Task 5 to prove serial loop execution, recoverability, and delivery convergence in 3 counted live runs.
+
+## Is the research enough to judge the approach?
+Yes. Direct inspection of `govkit/bin/lib/loop.mjs` (`dirtyBlocker`, `collect`, `accept`) and the observed failure in `loop-20261213213704` establish the exact seam.
+
+## Is there a better way the plan did not list?
+No. Fixing `st.authorized` tracking in `loop.mjs` is the minimal, direct fix rather than bypassing `dirtyBlocker` or limiting the live trial to 1 task.
+
+## Is the plan's level right?
+Yes: risk high, openness middle, reach middle remain accurate.
+
+## What could be improved
+None beyond the follow-ups already filed.
+
+## Findings
+none
