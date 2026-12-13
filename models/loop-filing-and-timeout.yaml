@@ -1,7 +1,7 @@
 # The owner's model choices for the change loop-filing-and-timeout (govkit models set). Each role's entry is replaced whole.
 planner:
-  provider: "openai-codex"
-  model: "gpt-6.2-sol"
+  provider: "pi"
+  model: "openai-codex/gpt-6.2-sol"
   thinking: "medium"
   profile: "strong-planner"
   owner: "Yes"
