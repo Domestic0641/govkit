@@ -193,3 +193,48 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: loop-and-check-fixes
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: 96bd4470-f16a-4c49-b1a6-5ab10c8fb89a
+authority: none needed
+base: e5cd9277b
+summary: Delivery passed: background delivery-check reuse and wake-up timer cleanup delivered and verified (project check 335.1 s, all task proofs green).
+reviewer: same context · model unknown · the owner said: 1
+
+## Proofs run
+(the command fills it)
+
+## Mechanical check
+(the command fills it)
+
+## What was read and what the check flagged?
+Read the passed mechanical delivery check (`0001-aee2e0da`, at `e5cd9277b`), the plan (`plans/loop-and-check-fixes/plan.md`), the evidence entry for tasks 1 and 2, and the diff of all 6 changed files (`govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/verification-run.mjs`, `tests/govkit/delivery-run.test.mjs`, `tests/govkit/deliver.test.mjs`). The mechanical check flagged only `differs from the task, task 2` (for publishing terminal state when `deliverCheck` reuses all results and runs nothing, and keeping the reuse shortcut after the foreground branch); both are sound and necessary.
+
+## Is each task delivered as planned?
+Yes. Task 1 stores `wakeupIds` under the run lock in `verification-run.mjs`, records `wake.ids` in `initiateCheck`, exports and calls `clearCheckWakeup` in `backgroundCheck`, on `delivery-review` pass (`action.mjs`), and in `removeChange` (`complete.mjs`), with proof `tests/govkit/delivery-run.test.mjs` passing (26/26, 29.5 s). Task 2 reuses matching passed background runs in `initiateCheck` without starting a new generation and forwards `prior` into `backgroundCheck` / `deliverCheck`, with proof `tests/govkit/delivery-run.test.mjs tests/govkit/deliver.test.mjs` passing (58/58, 55.3 s). The full project check passed in 335.1 s (within the 360 s growing limit).
+
+## Did anything unplanned change?
+No. All 6 changed files are named in the plan's Parts affected and tasks; zero unplanned files changed.
+
+## Was every action taken covered by an approval?
+None taken: the plan's "Actions that need a yes" is `none`, both tasks have `Actions: none`, and the evidence reports `none`.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes. Every change stays within the `delivery-check-reuse` item (reusing matching passed background checks on delivery-review start, forwarding prior results to `backgroundCheck`, storing/removing check wake-up timers, and automated tests) and clear of its "Not included" items (check input fingerprints, foreground reuse, and worker hand-over timers). Ratings (`risk: low`, `openness: low`, `reach: middle`) remain accurate.
+
+## Were the planned tests and documents made?
+Yes. Both wake-up cleanup tests in `tests/govkit/delivery-run.test.mjs`, the second-start background reuse test in `tests/govkit/delivery-run.test.mjs`, and the `backgroundCheck` prior-forwarding test in `tests/govkit/deliver.test.mjs` were added and pass. No documentation changes were planned.
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 1 has no separate evidence entry in the plan ledger because the mechanical loop timed out before filing it; file Task 1's evidence entry from `.govkit/hand/tasks-20261213130526/result.md`.
