@@ -502,3 +502,28 @@ All five planned proof commands passed and the planned test files were changed; 
 - [corrected] The evidence regression does not prove the approved simple multi-task case, and its negative assertion accepts unrelated refusals instead of pinning the stale-evidence guard · evidence: `tests/govkit/delivery-gates.test.mjs` `RATED`, `buildRevised` and the broad `stopsWith` pattern; testing standard “Tests earn their cost” and “The plan's tests and the executor's” · touches: delivery · why: Test the simple multi-task plan revision case in delivery-gates.test.mjs and pin the exact evidence-stale refusal on negative cases.
 - [corrected] Cleanup's new also-observable refusal to remove possibly live or claimed verification storage is neither tested nor justified as untested · evidence: `govkit/bin/lib/verification-run.mjs` `forget`, terminal-only cleanup cases in `tests/govkit/delivery-run.test.mjs` and `tests/govkit/complete-merge.test.mjs`; testing standard “The plan's tests and the executor's” · touches: delivery · why: Add a test in delivery-run.test.mjs covering forget's refusal on a blocking verification run state.
 - [dropped] The planned regression tests were committed together with the production fixes rather than committed before the code they prove · evidence: range `e83fd1f1c..6e238a99a`, one delivery commit for all code and test hunks; testing standard “The plan's tests and the executor's” · touches: delivery · why: Govkit workers commit nothing (execution R6) and route execute delivered commits all code and test edits together in one commit.
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: convergence-hardening
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: 16727654c
+summary: Findings 7.1–7.4 were settled with touches: delivery instead of touches: tasks, so no code edits were executed yet; returning to planning to route through execute.
+reviewer: same context · model unknown
+
+
+## What was corrected
+not applicable: settling findings 7.1–7.4 with `touches: delivery` routed `delivery corrected` back to `delivery-review` without running `execute`, so 0 lines changed since commit `6e238a99a`.
+
+## Checked against
+Delivery-review entry 7 (`5a62687a6`), settlement commit `16727654c`, and `git diff 6e238a99a..HEAD` (0 code lines changed).
+
+## Findings
+- [open] Code and test fixes for findings 7.1–7.4 have not been executed yet because the settlement used `touches: delivery` instead of `touches: tasks` · evidence: `16727654c` changed only `plans/convergence-hardening/ledger.md` · touches: tasks
