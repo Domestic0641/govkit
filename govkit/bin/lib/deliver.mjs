@@ -325,7 +325,7 @@ function saveDiagnostics(r, repo, runId) {
 // The committed candidate, materialized once in a private folder. Both the proofs and the project's check read exactly the
 // bytes this check records: staged, dirty or untracked worktree bytes are never read, and the worktree and its index stay
 // as they were. The folder is removed afterwards.
-function snapshotOf(repo, ref = 'HEAD') {
+function snapshotAt(repo, ref = 'HEAD') {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-snapshot-')), idx = mkdtempSync(join(tmpdir(), 'govkit-snapidx-'));
   const env = {GIT_INDEX_FILE: join(idx, 'index')};
   try {
@@ -364,7 +364,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check"].filter(Boolean).join(' and ')}: ${toRun * limit + (runCheck ? c.timeout : 0)} s expected, stopped at ${toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0)} s at most`);
   let snap = null, runRec = null, runState = 'failed';
   if (toRun || runCheck) {
-    snap = snapshotOf(repo, 'HEAD');
+    snap = snapshotAt(repo, 'HEAD');
     // One claimed generation on the pinned snapshot; a live, unresolved or differently pinned generation is never replaced.
     if (runId) {
       const rec = readRun(repo, name);
