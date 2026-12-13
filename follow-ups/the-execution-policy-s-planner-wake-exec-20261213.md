@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: mechanical-execution-loop
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Yes (already fixed in Task 7)
