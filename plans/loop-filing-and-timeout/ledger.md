@@ -685,3 +685,119 @@ summary: the owner answered 7 rounds of findings
 - entry 8
 - entry 9
 - entry 10
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: blocked
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: 7d1d68c5d
+summary: Corrected only the two checkpointed test fixtures (5.8, 5.9) from the planner's saved patch; the focused delivery disposition proof passed 12/12 on the unchanged implementation.
+task: 5
+outcome: done
+worker: tasks-20261213183854 · deepseek/deepseek-flash
+
+## Done
+Applied the planner's saved patch `.govkit/task-5-test-corrections.euP3jw.patch` verbatim with `git apply`, exactly the two scoped fixture repairs:
+
+- `tests/govkit/action-corrections.test.mjs` (5.8): removed the undefined assertion message `e.message` from the unqualified delivered-route `assert.throws`, so that assertion now runs. The refusal and validator are untouched, as checkpointed.
+- `tests/govkit/delivery-gates.test.mjs` (5.9): in the two delivery assertions, filtered ledger entries additionally by `kind === 'delivery-review'`, so only delivery-review verdicts are counted and not the plan review's. Expected counts (0 and 1) and the scenarios are unchanged.
+
+`git diff --stat`: `tests/govkit/action-corrections.test.mjs | 2 +-` and `tests/govkit/delivery-gates.test.mjs | 4 ++--`, 2 files changed, 3 insertions(+), 3 deletions(-). No other test or source changed; no assertion's requirement changed. The implementation on the branch at `eec2fd125` was left as is.
+
+## Proof observed
+`node --test --test-name-pattern='delivery disposition' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs` → exit 0, `# tests 12`, `# pass 12`, `# fail 0`, 0 skipped, duration 23637 ms. Includes the mapped-repair cases (a mapped repair is not cleared by one of two repairs, a pre-round base or an incomplete result; the passing verdict refuses repair evidence read against a pre-round base), the evidence-only case (genuine current-round evidence completes the repair and the next review round inherits no mapping) and the compatibility cases (the unqualified delivered route refusal now actually running, refusal of unknown finding/unknown task/contradictory choice, and the tasks packet). Passed.
+
+## Differs from the task
+No. This continuation did exactly the remaining 5.8 and 5.9 fixture repairs and the single focused proof; no source edits and no extra tests. The earlier implementation and checkpointed refusals were retained.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `git apply` of a patch kept under `.govkit/` is a manual step a planner could avoid by committing the test-only correction through a worker's own diff · why: removes a saved-artifact hop and the risk of a stale patch · seen: this hand's task 5 continuation · for: planning
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: blocked
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: 7d1d68c5d
+summary: Distinguished plan amendments, implementation repairs and review-only corrections; lowered seven limits.
+task: 6
+outcome: done
+worker: tasks-20261213184013 · openai-codex/gpt-6.3-astra
+
+## Done
+`govkit/rules/findings.md` gives planners and reviewers the shared distinction and simple-path owner stop. `govkit/cards/planning.md` points planners to the rule without repeating the approval judgment. `govkit/docs/action-command.md` shows CLI users how to declare each correction, which routes apply and what is refused. Reread the final rule and card in full. Lowered only the affected limits in `govkit/text-limits.txt`.
+
+## Proof observed
+`node govkit/bin/text-limits.mjs` exited 0. Exact bytes: findings 1213, planning 12545; worker research 4266 and review 12598; planning meaning 6462, open 5382, simple 6351, intent unchanged at 6851. No raises, additions or removals. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: blocked
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: 7d1d68c5d
+summary: The live trial stopped before launch because the US$3 cap could not be verified
+task: 7
+outcome: blocked
+worker: this session
+
+## Done
+
+Wrote `govkit/audit/loop-filing-and-timeout-trial.md`. Verified the exact approved model is listed; no real agent, fixture or other paid work was started. No play-through or live pass is claimed.
+
+## Proof observed
+
+Not run: the launcher and usage interfaces available for the approved DeepSeek V4.1 Flash path did not establish an enforceable US$3 cap before launch. Zero attempts and zero model spend. The focused proofs remain separate.
+
+## Differs from the task
+
+The planned pre-launch stop applied. Neither three counted trials nor a model and workspace pin from an actual session could be observed.
+
+## Actions that needed a yes
+
+No paid trial or external action taken. The one-trial permission did not authorize an uncapped launch or any settings change.
+
+## What could be improved
+
+The existing follow-up on verifying the scratch launcher and spend already covers this blocker; linked in the audit.
+
+## Findings
+
+- [open] The live proof needs an isolated runner using DeepSeek V4.1 Flash with an enforceable US$3 cap. The approved Paseo launch and quota interfaces did not establish a per-trial cap; the owner can identify an already capped runner or explicitly defer this proof. · evidence: `govkit/audit/loop-filing-and-timeout-trial.md` and the trial stop condition · touches: delivery

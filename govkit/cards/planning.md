@@ -82,8 +82,7 @@ planner
      (take `intent approved` only to hold it, and do not use `govkit open`).
 12. judge `settle-findings` · On re-entry: list the findings (`govkit finding
    list <name>`) and settle each open one, as the findings rule says, with
-   `govkit finding settle`; do not edit the ledger by hand. A finding that touches a purpose, a wanted item or
-   the meaning sends the work back through the stop that approved it.
+   `govkit finding settle`; do not edit the ledger by hand.
    A finding that returns an action on the list that always needs a yes
    (rule `always`, rule 1) which the plan does not name: ask the owner about
    that one action alone, settle the line with the action and their words,

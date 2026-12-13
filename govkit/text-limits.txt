@@ -6,16 +6,16 @@ card plan-review challenge 4745
 card plan-review check 2975
 card plan-review review 4209
 card planning intent 6851
-card planning meaning 6583
-card planning open 5503
-card planning simple 6472
-card worker research 4318
-card worker review 12650
+card planning meaning 6462
+card planning open 5382
+card planning simple 6351
+card worker research 4266
+card worker review 12598
 file cards/completion.md 2452
 file cards/delivery-review.md 3355
 file cards/execute.md 1992
 file cards/plan-review.md 3196
-file cards/planning.md 12666
+file cards/planning.md 12545
 file cards/worker.md 1354
 file preamble/blocked-route.md 347
 file preamble/findings-route.md 193
@@ -31,7 +31,7 @@ file records/research.md 4310
 file records/testing-guide.md 2850
 file rules/always.md 4389
 file rules/capabilities.md 2390
-file rules/findings.md 1265
+file rules/findings.md 1213
 file rules/follow-ups.md 1032
 file rules/ratings.md 2862
 file rules/research.md 1058

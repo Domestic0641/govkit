@@ -206,7 +206,8 @@ what to fix, and nothing is committed.
    review has judged since it was written. It is not an owner route. It needs
    no `--owner`, no check and no approval entry, records nothing as approved,
    and commits the corrected plan. It goes to `execute`, or to
-   `delivery-review` when every task is delivered. `plan written` on such a
+   `delivery-review` when every task is delivered and none reopens.
+   `plan written` on such a
    plan is refused (`use-corrected`). `start planning` on such a plan names
    `corrected`. A Meaning that is not as approved is refused (`meaning-changed`).
    A changed Meaning passed without `--unchanged`, or one never approved, is refused
@@ -239,12 +240,30 @@ what to fix, and nothing is committed.
    route without it. `--unchanged` stays refused with `--owner`: at three a
    wording change goes to the owner as a revised Meaning.
 
-   `delivery corrected`, a planning route that goes to execute when a task
-   still needs work and straight back to the delivery review when only evidence
-   or a decision was missing, is taken after a delivery review's findings that
-   need only the delivery corrected. It needs
-   no owner words and is refused (`plan-moved`) when the plan changed, or was
-   written again, since its review passed.
+   For an unchanged plan, simple or reviewed, use `delivery corrected`.
+   A changed plan is refused (`plan-moved`). If the tasks themselves need
+   amendment, return to planning. On a reviewed plan with approved Meaning
+   unchanged, use `corrected` for the amendment, not for a delivery fix alone.
+   If the simple path bars the amendment, stop for the owner.
+
+   On either route, give one `--disposition` per finding settled as
+   `corrected` with `touches: delivery` in the latest delivery review.
+   Use its `entry.number` from `govkit finding list`. For example:
+
+   ```
+   govkit route planning <name> "delivery corrected" --disposition 8.1=2,4 --disposition 8.2=review
+   ```
+
+   This reopens approved tasks 2 and 4 for the first finding despite earlier
+   done evidence. The second needs only evidence or a decision. Omit the
+   option if no such findings exist. Missing declarations (`no-disposition`),
+   malformed values, repeated or unrelated findings, earlier rounds and
+   unknown tasks (`bad-disposition`) are refused.
+
+   A reopened or unfinished task goes to `execute`. With every task done
+   and none reopened, `delivery corrected` goes straight to `delivery-review`
+   unless a corrected finding in that review touches tasks or Meaning, in
+   which case it goes to `execute`.
 
    `plan written` is not the owner's on two of the four ways, and takes no
    owner's words there: for simple work, whose yes to what is wanted covers

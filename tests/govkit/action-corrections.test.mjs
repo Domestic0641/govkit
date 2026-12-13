@@ -856,7 +856,7 @@ test('delivery disposition: a corrected delivery line without a disposition is r
   assert.doesNotMatch(started, /--tasks 1,2/);
   // Old evidence cannot deliver the repair: the unqualified delivered route refuses instead of bouncing to review.
   assert.throws(() => route(c, {action: 'execute', name: 'p1', route: 'delivered'}), e =>
-    /^(record-missing|data-missing|evidence-stale|repair-outstanding) \(/.test(e.message), e.message);
+    /^(record-missing|data-missing|evidence-stale|repair-outstanding) \(/.test(e.message));
   // Fresh, verifier-eligible evidence after the real repair returns to review; task 2's old evidence is reused.
   writeFileSync(join(wt, 'search.txt'), 'SEARCH-REPAIRED\n');
   start(c, {action: 'execute', name: 'p1'});

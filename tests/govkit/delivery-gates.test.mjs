@@ -525,7 +525,7 @@ test('delivery disposition: the passing verdict refuses repair evidence read aga
   assert.match(start(ctx(wt), {action: 'delivery-review', ...P}).output, /delivery-review/);
   fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'), {extra: {summary: 'DELIVERY-REVIEW-MARK'}});
   stopsWith(() => route(ctx(wt), {action: 'delivery-review', ...P, route: 'passed', owner: 'test: the planner reviews it'}), /base|stale|repair|round|evidence/i);
-  assert.equal(parseLedger(read(ledger)).entries.filter(e => e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 0, 'no passing verdict is recorded');
+  assert.equal(parseLedger(read(ledger)).entries.filter(e => e.header.some(h => h.key === 'kind' && h.value === 'delivery-review') && e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 0, 'no passing verdict is recorded');
 }));
 
 test('delivery disposition: genuine current-round evidence completes the repair, and the next review round inherits no mapping', () => inRepo(repo => {
@@ -534,7 +534,7 @@ test('delivery disposition: genuine current-round evidence completes the repair,
   bothRepairs(wt);
   assert.match(route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}).output, /^next: delivery-review for plan p1$/m);
   assert.doesNotThrow(() => passDeliveryReview(wt));
-  assert.equal(parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 1, 'the passing verdict is recorded on genuine current-round evidence');
+  assert.equal(parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => e.header.some(h => h.key === 'kind' && h.value === 'delivery-review') && e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 1, 'the passing verdict is recorded on genuine current-round evidence');
   // A later delivery review's finding is new work: the earlier round's mapping does not stand for it.
   deliveryReview(wt, ['- [open] the notes wording is still unclear · evidence: the check · touches: delivery']);
   start(ctx(wt), {action: 'planning', ...P});
