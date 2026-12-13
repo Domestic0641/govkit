@@ -716,3 +716,31 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 13
+kind: delivery-review
+record: plan-ledger
+plan: mechanical-execution-loop
+action: delivery-review
+route: passed
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 005e84b43
+summary: Short delivery re-check passed: findings 11.1 and 11.2 are resolved and the mechanical delivery check (run 0003-dc0c93ba) passed.
+reviewer: same context · model unknown
+
+
+## What was corrected
+- Finding 11.2 (and note 11.3): Added and executed Task 7 (`005e84b43`), which persists `plannerSession` in `.govkit/hand/loop-<plan>.json` at `startLoop`, uses `state.plannerSession` in `executionPolicy().notify`, stops `executionPolicy().tasks()` at the first ineligible task in plan order, and verifies both in `tests/govkit/loop.test.mjs` (18/18 passing).
+- Finding 11.1: Waited for the mechanical delivery check (`run 0003-dc0c93ba`) on commit `005e84b43` to complete and pass.
+
+## Checked against
+- Findings 11.1, 11.2, and note 11.3 in `plans/mechanical-execution-loop/ledger.md`
+- Commit `005e84b43` (`govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`, evidence entry 13)
+- Passed mechanical delivery check (`run 0003-dc0c93ba`) for `mechanical-execution-loop`
+
+## Findings
+none
