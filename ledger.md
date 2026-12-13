@@ -6551,3 +6551,100 @@ One item, because the deletion and the four sentences are one outcome: with the 
 ## Follow-ups read
 - `when-the-fifth-project-has-moved-from-th-20261206` (for distribution): left; it removes the move skill and its requirement, not this copy.
 - `the-move-s-survey-could-list-every-place-20261206`, `the-move-from-the-old-kit-carries-a-proj-20261206`, `finish-gives-no-account-of-what-it-alrea-20261206`, `an-update-skips-a-project-whose-main-che-20261206`, `git-store-mjs-and-install-mjs-now-import-20261206`, `a-project-s-govkit-yaml-accepts-rules-fo-20261206`, `no-released-text-describes-the-keys-of-c-20261209`, `release-when-the-kit-s-check-fails-name-20261208` and the rest open for distribution: not applicable, each concerns the move, install, update or release commands, which this item does not touch.
+
+---
+
+entry: 60
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 50a9492c-4fe6-4742-aa34-e4daa7a9dfa2
+authority: Yes
+base: f79edbb25
+summary: Clarify stale-item refusal guidance so planners draft, submit, and approve with the plan at meaning stage
+concerns: stale-item-guidance (planning)
+checked: 2026-12-13T04:49:40.536Z
+recorded: 2026-12-13T04:50:17.767Z
+
+## Approved
+- item stale-item-guidance
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Only changes error message wording in item-stale refusals and adds tests; reverting undoes all of it, tests show any mistake immediately, and no check or guard is weakened.
+- Openness: low: One obvious answer: tell the planner to draft and submit the refreshed item and, at meaning stage, approve it with the plan.
+- Reach: low: Touches only the item-stale refusal messages in govkit/bin/lib/action.mjs and their tests.
+
+### Item 1 of 1: Stale-item refusal tells planners how to refresh in place
+
+- Capability: planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: Gives planners accurate next-step guidance when refreshing a stale item during planning.
+- Objective: Owner's time — stops planners from getting stuck or creating stray intake topics when an item goes stale.
+
+**Why**
+
+When a wanted item becomes stale after its change place exists, the refusal tells the planner to re-draft it and have the owner approve it, without mentioning submission or that approval happens with the plan. Planners then try an impossible intent route and work around session ownership.
+
+**What changes**
+
+- When a stale item blocks plan drafting or checking, the refusal tells the planner to draft and submit the refreshed item.
+- At the meaning stage (when the change place already exists), the refusal states that the refreshed item is approved with the plan rather than through a separate intent-approval route.
+- At the intent stage (before the change place exists), the refusal still directs the planner to draft, submit, and have the owner approve the item.
+- Automated tests verify the stale-item refusal guidance at both intent and meaning stages.
+
+**Why this is the least that does it**
+
+Only the stale-item refusal messages and their tests change; a smaller edit that omitted submitting the draft or distinguishing the meaning stage would still leave planners stuck on `not-at-intent`.
+
+**You will see**
+
+- Running plan drafting on a stale item at the meaning stage prints the draft-and-submit command and explains that approval happens with the plan.
+- The affected unit tests pass.
+
+**Not included**
+
+- Changing how staleness is detected or how `intent.overlay` works.
+- Changing session ownership rules or cleaning up existing stray drafts.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Stale-item refusal tells planners how to refresh in place (stale-item-guidance).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Build `stale-item-guidance` immediately as simple work. It depends on nothing, and the owner asked to build it now.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to diagnose session `01a26db4-c077-777f-a8a4-7309577cf2f8`, where a planner at the meaning stage hit `item-stale`, re-drafted the item without submitting it, saw `not-at-intent`, and messaged another session to create a stray intake topic. After the diagnosis, the owner said: "Build this now".
+
+## Research relied on
+none needed: the session log and `govkit/bin/lib/action.mjs` directly showed the `item-stale` refusal sites (lines 2039 and 2104) and the `not-at-intent` rule (line 1250).
+
+## Capabilities and overlaps
+- `planning` (existing): covers planning commands, stale-item handling, and plan drafting; leaves out execution and completion.
+- Overlaps: none found. No open plan or wanted item changes `item-stale` refusal wording.
+
+## Why these items
+One item (`stale-item-guidance`) delivers the complete fix and its tests as a single outcome.
+
+## What comes next
+Build `stale-item-guidance` immediately as simple work. It depends on nothing, and the owner asked to build it now.
+
+## Follow-ups read
+none open
