@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: cards-trimmed
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: live-convergence-proof (the owner said: Yes)
