@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: atomic-task-slicing
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Accept merge
