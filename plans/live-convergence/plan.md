@@ -106,8 +106,8 @@ Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/
 Read: `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/hand.mjs`
 Mechanical: eligible
 Actions: none
-- 1.1 `govkit/bin/lib/deliver.mjs`: include `accepted` `touches: delivery` lines of the current `delivery-review` entry in the delivery-disposition set alongside `corrected` `touches: delivery` lines, while keeping each line's status (`corrected` vs `accepted`) visible to callers.
-- 1.2 `govkit/bin/lib/action.mjs`: update `roundLine` and `declareDispositions` on both `corrected` and `delivery corrected` routes so every `corrected` and `accepted` `touches: delivery` line of the current delivery review must be mapped in `--disposition`; refuse unmapped `accepted` lines (`no-disposition`), and refuse mapping an `accepted` line to a code task (`bad-disposition`, allowing `=review` only for `accepted`).
+- 1.1 `govkit/bin/lib/deliver.mjs`: include `accepted` `touches: delivery` lines of the current `delivery-review` entry in the delivery-disposition set alongside `corrected` `touches: delivery` lines, keeping each line's status (`corrected` vs `accepted`) visible to callers and updating the `deliveryCorrections` comment to document both statuses.
+- 1.2 `govkit/bin/lib/action.mjs`: update `roundLine`, `declareDispositions`, and the refusal/hint messages (`:909,:1409,:1420,:1473`) on both `corrected` and `delivery corrected` routes so every `corrected` and `accepted` `touches: delivery` line of the current delivery review must be mapped in `--disposition`; refuse unmapped `accepted` lines (`no-disposition`), and refuse mapping an `accepted` line to a code task (`bad-disposition`, allowing `=review` only for `accepted`).
 - 1.3 `tests/govkit/action-intent.test.mjs`: add focused tests proving an `accepted` `touches: delivery` delivery-review finding without `--disposition <id>=review` is refused (`no-disposition`), mapping it to a task is refused (`bad-disposition`), and mapping it to `=review` routes back to `delivery-review` with no task reopened.
 - 1.4 `tests/govkit/delivery-gates.test.mjs`: add a focused test proving a mixed round (one `corrected` delivery finding mapped to a task + one `accepted` delivery finding mapped to `=review`) reopens only the mapped task and preserves the review disposition.
 Proof: `node --test tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs` exits 0 with all new and existing cases passing.
@@ -120,9 +120,9 @@ Write: `govkit/bin/lib/launch.mjs`, `tests/govkit/launch.test.mjs`, `tests/govki
 Read: `govkit/bin/lib/hand.mjs`
 Mechanical: eligible
 Actions: none
-- 2.1 `govkit/bin/lib/launch.mjs`: add a helper that copies `env` with inherited `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, and `PI_*` removed, and pass that sanitized env to `runJson` on the Paseo start path (`startWorker`), to `spawn` on the CLI start path (`startWorker`), and to the helper spawn in `createWithNotice`.
-- 2.2 `govkit/bin/lib/launch.mjs`: in `startWorker`'s `checkWhere`, compare `actual` against `cwd` using `sameFolder(actual, cwd)` unconditionally whenever `actual` is reported, and when `workspace` was explicitly requested and `actual` is omitted, inspect the created session to verify placement, archiving and throwing on mismatch.
-- 2.3 `tests/govkit/launch.test.mjs`: add focused tests proving `startWorker` (Paseo and CLI paths) strips inherited `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, and `PI_*` from the child process env and rejects/archives a session started in a mismatched cwd.
+- 2.1 `govkit/bin/lib/launch.mjs`: add a helper that copies `env` with inherited `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, and `PI_*` removed, and pass that sanitized env to `runJson` on the Paseo start path (`startWorker`), to `spawn` on the CLI start path (`startWorker`), to the helper spawn in `createWithNotice`, and to `startTerminal`.
+- 2.2 `govkit/bin/lib/launch.mjs`: in `startWorker`'s `checkWhere`, compare `actual` against `cwd` using `sameFolder(actual, cwd)` unconditionally whenever `actual` is reported (leaving `primaryResearch`'s existing inspect branch untouched and adding no new inspect branch when `actual` is omitted).
+- 2.3 `tests/govkit/launch.test.mjs`: add focused tests proving `startWorker` (Paseo and CLI paths) and `startTerminal` strip inherited `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, and `PI_*` from the child process env and `startWorker` rejects/archives a session started in a mismatched cwd.
 - 2.4 `tests/govkit/launch-contract.test.mjs`: add or update a focused test proving `createWithNotice` passes the sanitized env without inherited caller workspace/session vars.
 Proof: `node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs` exits 0 with all new and existing cases passing.
 Where: a worker
@@ -152,7 +152,7 @@ Actions: none
 - 4.2 `govkit/docs/hand-over.md`: update the launcher/start policy section to state that worker/helper starts strip inherited caller workspace/session env (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`) and verify placement cwd.
 Proof: `git diff --stat govkit/docs/action-command.md govkit/docs/hand-over.md` confirms both docs updated and no unintended files changed.
 Where: a worker
-Profile: executor: short documentation update against the built code
+Profile: strong-architect: AGENTS.md requires strong-architect for documents and final wording
 
 ### 5. Run bounded live convergence trial and record audit report
 Realizes: live-convergence-proof
