@@ -6,12 +6,12 @@ import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync, writeFileSync, rmSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, route, next, loopCommand, loopTasks} from '../../govkit/bin/lib/action.mjs';
+import {start, route, next, loopCommand, loopTasks, loopQueue} from '../../govkit/bin/lib/action.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {status, outFor, endHands, loopLines, hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {roundsSince} from '../../govkit/bin/lib/finding.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {usableSnapshot} from '../../govkit/bin/lib/deliver.mjs';
+import {usableSnapshot, draftEvidence} from '../../govkit/bin/lib/deliver.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
@@ -85,7 +85,7 @@ passed
 
 none
 `;
-function engineOf({tasks = [1, 2], files = {1: 'search.txt', 2: 'notes.txt'}, result: resultOf = null} = {}) {
+function engineOf({tasks = [1, 2], files = {1: 'search.txt', 2: 'notes.txt'}, result: resultOf = null, dirty = () => []} = {}) {
   const calls = {launch: [], notify: [], filed: []};
   const policy = {
     mode: 'execution',
@@ -96,7 +96,7 @@ function engineOf({tasks = [1, 2], files = {1: 'search.txt', 2: 'notes.txt'}, re
     file: (loop, rec, got) => { calls.filed.push({task: rec.n, hand: got?.hand}); return {ok: true}; },
   };
   const host = {
-    snapshot: () => EMPTY, usable: usableSnapshot, changed: () => [], dirty: () => [], diff: () => '',
+    snapshot: () => EMPTY, usable: usableSnapshot, changed: () => [], dirty, diff: () => '',
     launch(loop, req) { calls.launch.push({...req}); return {ok: true, hand: `hand-${req.task}-${req.attempt}`, ref: `ref-${req.task}-${req.attempt}`}; },
     result: (loop, req) => (resultOf ? resultOf(req) : {state: 'returned', text: entry(req.task), hand: `hand-${req.task}-${req.attempt}`, run: loop.run, task: req.task}),
     notify(loop, state, text) { calls.notify.push(text); return {ok: true}; },
@@ -140,6 +140,108 @@ test('`loop start` writes the launching record, starts the visible host once, an
   assert.deepEqual(saved.tasks.map(t => t.n), [1, 2], 'the record holds the plan\'s eligible tasks');
   refused('loop-active', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't2'})}));
   assert.equal(started.length, 1, 'a refused start starts no second host');
+}));
+
+// ---- draft evidence: work a loop already did is not queued again, and its edits do not stop the next task
+// Task 1 is ineligible (the planner does it), task 2 is eligible: the queue stops at task 1 until its draft evidence says it is done.
+const INELIGIBLE = (n, title, file, mark) => `### ${n}. ${title}
+
+Realizes: Notes can be searched
+
+Write: \`${file}\`
+
+Read: \`README.md\`
+
+Mechanical: ineligible: it needs judgment about the final wording
+
+- ${n}.1 \`new: ${file}\`: ${mark}
+Proof: \`test -f ${file}\` shows the file is there
+Where: a worker
+`;
+const MIXED_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${INELIGIBLE(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
+${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
+const mixedReady = repo => { const wt = planned(repo, undefined, false, MIXED_TEXT); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; };
+// The evidence a loop's hand files into the change's draft, uncommitted: the entry the queue reads before the planner commits it.
+const draftEvidenceOf = (wt, task = 1, outcome = 'done') => {
+  const file = join(drafts(wt), 'plan-ledger.evidence.md');
+  mkdirSync(drafts(wt), {recursive: true});
+  writeFileSync(file, `entry: 1
+kind: evidence
+record: plan-ledger
+plan: p1
+action: execute
+route: pending
+date: 2026-12-13
+session: s1
+base: abc1234
+summary: task ${task} settled in the draft
+task: ${task}
+outcome: ${outcome}
+worker: w1
+
+## Done
+
+edited ${task}
+
+## Proof observed
+
+passed
+`);
+  return file;
+};
+
+test('draftEvidence reads an answered draft entry and never the unanswered template, and the queue follows its outcome', () => inRepo(repo => {
+  const wt = mixedReady(repo);
+  assert.deepEqual(draftEvidence(wt, 'p1'), [], 'the empty template is not a result');
+  assert.deepEqual(loopTasks(wt, 'p1'), [], 'a pending ineligible first task stops the queue');
+  const taskOf = e => e.header.find(h => h.key === 'task')?.value;
+  draftEvidenceOf(wt, 1, 'done');
+  assert.deepEqual(draftEvidence(wt, 'p1').map(taskOf), ['1'], 'the answered entry is read from the draft ledger');
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [2], 'the task the draft says is done is skipped');
+  assert.deepEqual(loopQueue(wt, 'p1').map(t => t.n), [2], 'the remaining eligible task is queued');
+  // A latest entry that is not done leaves its task pending, so the queue still stops at it.
+  draftEvidenceOf(wt, 1, 'partly done');
+  assert.deepEqual(loopTasks(wt, 'p1'), []);
+  assert.deepEqual(loopQueue(wt, 'p1'), []);
+}));
+
+test('`loop start` seeds the edits of a completed draft task as authorized, so the first looped task advances', () => inRepo(repo => {
+  const wt = mixedReady(repo);
+  writeFileSync(join(wt, 'search.txt'), 'TASK-ONE-EDIT\n');   // task 1's own uncommitted edit, inside its Write list
+  draftEvidenceOf(wt, 1, 'done');
+  const {policy, host, calls} = engineOf({files: {1: 'search.txt', 2: 'notes.txt'}, dirty: () => ['search.txt']});
+  loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'detached', pid: 4242})});
+  const rec = record(wt);
+  assert.deepEqual(rec.tasks.map(t => t.n), [2], 'the completed task is not queued');
+  assert.deepEqual(rec.authorized, ['search.txt'], 'the completed task\'s own edit is seeded as authorized');
+  const r = loopCommand(ctx(wt), {sub: 'run', name: 'p1', policy, host});
+  assert.equal(r.state, 'finished');
+  assert.deepEqual(calls.launch.map(x => x.task), [2], 'the first looped task advanced over the completed task\'s edit');
+}));
+
+test('a dirty file outside every completed task\'s Write list stays unauthorized and blocks with dirty-workspace', () => inRepo(repo => {
+  const wt = mixedReady(repo);
+  writeFileSync(join(wt, 'search.txt'), 'TASK-ONE-EDIT\n');
+  writeFileSync(join(wt, 'stray.txt'), 'NOBODY-WROTE-THIS\n');
+  draftEvidenceOf(wt, 1, 'done');
+  const {policy, host, calls} = engineOf({files: {1: 'search.txt', 2: 'notes.txt'}, dirty: () => ['search.txt', 'stray.txt']});
+  loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'detached', pid: 4242})});
+  assert.deepEqual(record(wt).authorized, ['search.txt'], 'only the completed task\'s own edit is authorized');
+  const r = loopCommand(ctx(wt), {sub: 'run', name: 'p1', policy, host});
+  assert.equal(r.state, 'blocked');
+  assert.equal(record(wt).blocker.kind, 'dirty-workspace');
+  assert.deepEqual(record(wt).blocker.paths, ['stray.txt'], 'the unrelated path is the one named');
+  assert.deepEqual(calls.launch, [], 'no worker is started over an unrelated edit');
 }));
 
 // ---- run, stop, status

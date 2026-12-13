@@ -273,6 +273,23 @@ export function repairTasks(repo, name, text = null) {
   try { tasks = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.filter(t => t.n !== null); } catch { return [...named]; }
   return tasks.filter(t => named.has(t.n)).map(t => t.n);
 }
+// The answered `evidence` entries of a plan's draft ledger, read before they are committed: the loop's own hands file here, and a task the draft says
+// is done is not handed again. A template the planner was given but never filled in has no summary, so it is never read as a result.
+export function draftEvidence(repo, name) {
+  let dir;
+  try { dir = draftDir(repo, targetOf(name)); } catch { return []; }
+  try { return parseLedger(readFileSync(join(dir, 'plan-ledger.evidence.md'), 'utf8')).entries.filter(e => hv(e, 'kind') === 'evidence' && hv(e, 'summary') !== ''); }
+  catch { return []; }
+}
+// The draft evidence in hand, per task: its latest entry (an older one never outlives a later answer) and the tasks those latest entries say are done.
+export function draftOutcomes(extra = []) {
+  const latest = new Map();
+  for (const e of extra ?? []) {
+    const n = Number(hv(e, 'task'));
+    if (hv(e, 'kind') === 'evidence' && Number.isInteger(n)) latest.set(n, e);
+  }
+  return {latest, done: new Set([...latest].filter(([, e]) => /^done\b/i.test(hv(e, 'outcome'))).map(([n]) => n))};
+}
 // The plan's tasks that still need work: not delivered by evidence that still holds and says done, and not reopened by the current round's
 // disposition. One selection for dispatch, the ordinary start and hand, completion and the readiness gates, so no caller reads a different queue.
 export function pendingTaskList(repo, name, text = null, {extra = [], plan = null, tree = 'HEAD'} = {}) {
@@ -287,6 +304,14 @@ export function pendingTaskList(repo, name, text = null, {extra = [], plan = nul
   // A named repair is settled by the one round decision, not by whatever evidence the plan held before the correction: a repaired task with genuine
   // current-round evidence (committed, or filed in this round's draft) is already done and is not dispatched again.
   const repairs = repairTasks(repo, name, ledgerText), fresh = repairs.length ? repairFreshness(repo, name, {text: ledgerText, extra, plan, tree}) : null;
+  // The evidence in hand that is not committed yet counts for every task whose answer it holds, not only for a named repair: a latest draft entry that
+  // says done takes its task out of the queue here, before any route dispatches it, while one that is not done leaves its task pending. A named repair
+  // is never settled by the draft alone: its own freshness decision below decides.
+  const named = new Set(repairs), drafted = draftOutcomes(extra);
+  for (const n of drafted.latest.keys()) {
+    if (named.has(n)) continue;
+    if (drafted.done.has(n)) done.set(n, 0); else done.delete(n);
+  }
   for (const n of repairs) { done.delete(n); if (fresh?.genuine.has(n)) done.set(n, fresh.genuine.get(n).number ?? 0); }
   return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.filter(x => x.n !== null && !done.has(x.n));
 }

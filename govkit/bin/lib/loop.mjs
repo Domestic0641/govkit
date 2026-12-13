@@ -20,7 +20,7 @@ import {hv, firstLine} from './target.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
 import {hand, handWait, fileLoopEvidence, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
-import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList} from './deliver.mjs';
+import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence, draftOutcomes} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
 import {startTerminal, terminalState, stopTerminal, waitWorker, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
 
@@ -74,7 +74,7 @@ export function fileStore(repo, plan) {
 }
 
 // ---- the state
-export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSession = null, now = Date.now()}) {
+export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSession = null, authorized = [], now = Date.now()}) {
   const at = iso(now);
   return {
     version: LOOP_VERSION, plan, run, mode, state: 'launching', started: false, createdAt: at, updatedAt: at,
@@ -83,7 +83,7 @@ export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSes
     plannerSession,
     tasks: (tasks ?? []).map(t => typeof t === 'object' && t ? t : {n: t}).map(t => ({n: t.n, write: [...(t.write ?? [])], read: [...(t.read ?? [])],
       profile: t.profile ?? null, state: 'pending', attempts: [], hand: null, retry: null})),
-    current: null, authorized: [], baseline: null, seen: [], notified: false, notify: null, blocker: null,
+    current: null, authorized: [...(authorized ?? [])], baseline: null, seen: [], notified: false, notify: null, blocker: null,
     host: {kind: null, id: null, pid: null},
   };
 }
@@ -95,7 +95,7 @@ export function engine({plan, run = null, mode = 'execution', policy, host, stor
   const saved = st.load ? st.load() : null;
   const same = !!saved && saved.version === LOOP_VERSION && saved.plan === plan && (!run || saved.run === run);
   const state = same ? saved : emptyLoop({plan, run: run ?? newRun(clock()), mode: policy?.mode ?? mode, tasks: policy?.tasks?.({plan, repo, mode}) ?? [],
-    plannerSession: policy?.plannerSession ?? null, now: clock()});
+    plannerSession: policy?.plannerSession ?? null, authorized: policy?.authorized?.({plan, repo, mode}) ?? [], now: clock()});
   const loop = {plan, mode: state.mode, policy, host, store: st, clock, state, run: state.run};
   loop.save = () => { state.updatedAt = iso(clock()); st.save(state); };
   if (!same) loop.save();
@@ -113,14 +113,29 @@ export function markStarted(loop) {
 // ---- the decisions that need no outside world (they are tested directly)
 // The paths a run's own work has left dirty are not external edits: earlier passing tasks wrote them and no commit stands between them. Anything
 // else that changed is nobody's work in this run, and the loop stops rather than write over it.
+// One path-matching rule for the Write list, the authorization list and the task's own files: a trailing slash on either side never makes a folder
+// entry miss its own contents, so `src/` and `src` both cover `src/a.mjs` while an unrelated path still misses.
+const noSlash = p => String(p ?? '').replace(/\/+$/, '');
+const under = (p, f) => { const a = noSlash(p), b = noSlash(f); return a !== '' && b !== '' && (a === b || a.startsWith(`${b}/`)); };
 export function dirtyBlocker({paths = [], authorized = []} = {}) {
-  const external = [...new Set(paths)].filter(p => !authorized.includes(p));
+  const allowed = [...new Set(authorized)];
+  const external = [...new Set(paths)].filter(p => !allowed.some(f => under(p, f)));
   return external.length ? {blocked: true, external, why: `the worktree holds ${external.length === 1 ? 'a change' : 'changes'} from outside this run: ${external.slice(0, 6).join(', ')}${external.length > 6 ? ', …' : ''}`}
     : {blocked: false, external: []};
 }
+// The dirty paths a run may start with: those under the `Write` list of a task the draft evidence in hand already says is done. Work the plan has
+// already had carried out is the plan's own work, so the loop does not stop on the edits it left, while a path no completed task names stays
+// unauthorized and still blocks the run.
+export function authorizedPaths({dirty = [], entries = [], tasks = []} = {}) {
+  const {done} = draftOutcomes(entries);
+  const write = (tasks ?? []).filter(t => t.n !== null && done.has(t.n)).flatMap(t => assignmentOf(t, {actions: t.actions}).write ?? []);
+  return [...new Set((dirty ?? []).filter(p => write.some(f => under(p, f))))];
+}
+// The worktree's dirty paths, read as files rather than folders and with both sides of a rename: the one reading the authorization and the run share.
+export const worktreeDirty = repo => (git(repo, ['status', '--porcelain', '-uall', '--no-renames'], {soft: true}) ?? '').split('\n').filter(Boolean)
+  .filter(x => !/^\?\? "?\.govkit\//.test(x)).map(x => x.slice(3).replace(/^"|"$/g, ''));
 // What an attempt edited must sit inside the task's pinned Write list; a path it did not name is out of scope, whichever task changed it.
 export function writeBoundary({changed = [], write = []} = {}) {
-  const under = (p, f) => p === f || p.startsWith(`${f}/`);
   const outside = [...new Set(changed)].filter(p => !write.some(f => under(p, f)));
   return outside.length ? {ok: false, outside, why: `the attempt changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`}
     : {ok: true, outside: []};
@@ -330,7 +345,7 @@ function collect(loop, rec) {
 // task's pinned Write list. The comparison is taken again here, after the proof has run, so an edit made after the collect-time comparison is still the
 // run's own work. An attempt with no usable baseline at all, such as one reconciled from a restart, is taken to have written its Write paths, so the
 // task after it is never stopped by this run's own uncommitted edits.
-const withinWrite = (rec, p) => (rec.write ?? []).some(f => p === f || p.startsWith(`${f}/`));
+const withinWrite = (rec, p) => (rec.write ?? []).some(f => under(p, f));
 function ownedPaths(loop, rec, at, changed = []) {
   const out = new Set((changed ?? []).filter(p => withinWrite(rec, p)));
   const snap = [at?.baseline, loop.state.baseline].find(s => s && canCompare(loop, s)) ?? null;
@@ -400,7 +415,12 @@ export function recover(loop, hands = []) {
     const rec = taskRec(st, h.loop.task);
     if (!rec) continue;
     // Verified work is never repeated: a task already passed (or a filed hand for it) stays passed.
-    if (rec.state === 'passed' || h.filed === true || h.state === 'filed') { rec.state = 'passed'; report.passed.push(rec.n); continue; }
+    if (rec.state === 'passed' || h.filed === true || h.state === 'filed') {
+      rec.state = 'passed'; report.passed.push(rec.n);
+      // Verified work is never repeated, and the edits that earned the pass are the run's own from here on: the task after it is not stopped by them.
+      st.authorized = [...new Set([...(st.authorized ?? []), ...ownedPaths(loop, rec, rec.attempts.at(-1))])];
+      continue;
+    }
     const a = Number(h.loop.attempt) || rec.attempts.length + 1;
     const at = rec.attempts.find(x => x.attempt === a) ?? (rec.attempts.push({attempt: a, profile: h.loop.profile ?? null, at: h.started ?? iso(loop.clock()), failure: null, diff: null, baseline: null, hand: null, ref: null, settled: false, verdict: null, signature: null}), rec.attempts.at(-1));
     at.profile = h.loop.profile ?? at.profile;
@@ -527,13 +547,19 @@ export function eligibleTasks(plan) {
 // result returns to the loop. The task's approved proof runs in code against the uncommitted worktree (`worktreeProof`); only after it passes is the
 // one settled evidence entry filed (`fileLoopEvidence`), and the planner is woken once, when the run finishes or stops.
 export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, wait = DEFAULT_LIMITS.wait, clock = () => Date.now()} = {}) {
+  const planNow = () => {
+    try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''); } catch { return null; }
+  };
   const tasks = () => {
-    let plan;
-    try { plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''); } catch { return []; }
-    // The eligible prefix of the pending work, never the full plan's prefix: a delivered ineligible task before a reopened one is no obstacle.
-    const pending = new Set(pendingTaskList(repo, name).map(t => t.n));
+    const plan = planNow();
+    if (!plan) return [];
+    // The eligible prefix of the pending work, never the full plan's prefix: a delivered ineligible task before a reopened one is no obstacle, and
+    // neither is one the draft evidence already says is done, so the loop and the ordinary start read the same queue.
+    const pending = new Set(pendingTaskList(repo, name, null, {extra: draftEvidence(repo, name)}).map(t => t.n));
     return eligibleTasks({tasks: plan.tasks.filter(t => pending.has(t.n))});
   };
+  // The dirty paths the run may take as its own, from the draft evidence and the tasks the plan holds now: `emptyLoop` seeds the record with them.
+  const authorized = () => authorizedPaths({dirty: worktreeDirty(repo), entries: draftEvidence(repo, name), tasks: planNow()?.tasks ?? []});
   const taskOf = n => {
     try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; }
   };
@@ -544,6 +570,7 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     // outside that session wakes it from the record instead of its own empty session (Task 7.1).
     plannerSession: me,
     tasks,
+    authorized,
     profileFor: rec => (LOOP_PROFILES.includes(rec?.profile) ? rec.profile : PROFILE_DEFAULT),
     retries: 1,
     escalate: escalateProfile,
@@ -599,7 +626,9 @@ export function executionHost({repo, ctx, wait = DEFAULT_LIMITS.wait, clock = ()
     },
     snapshot: () => snapshotOf(repo),
     changed(loop, snap) { if (!usableSnapshot(snap)) return []; const now = snapshotOf(repo); return [...new Set([...changedPaths(snap, now, 'index'), ...changedPaths(snap, now, 'worktree')])]; },
-    dirty() { return (git(repo, ['status', '--porcelain'], {soft: true}) ?? '').split('\n').filter(Boolean).filter(x => !/^\?\? "?\.govkit\//.test(x)).map(x => x.slice(3).replace(/^"|"$/g, '')); },
+    // Untracked folders are read file by file (`-uall`) and a rename names both of its paths (`--no-renames`), so what is authorized and what is
+    // compared is the set of files the worktree holds, never a folder entry or a half-written pairing.
+    dirty() { return worktreeDirty(repo); },
     diff() { return git(repo, ['diff', 'HEAD', '--', '.', ':(exclude).govkit'], {soft: true}) ?? ''; },
     notify(loop, state, text) { const p = loop.policy; return p?.notify ? p.notify(loop, state, text) : {ok: false, why: 'the policy has no way to tell a session'}; },
   };
