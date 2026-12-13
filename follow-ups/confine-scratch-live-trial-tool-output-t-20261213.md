@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: loop-filing-and-timeout
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: live-convergence-proof (the owner said: Yes)
