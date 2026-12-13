@@ -23,6 +23,12 @@ import {refuse, NOTHING_COMMITTED} from './refusal.mjs';
 import {didYouMean} from './suggest.mjs';
 
 export {PROFILES, EFFORTS, pickProfile, plannerProfile, ratingWords};
+
+// The profile one automatic step above a failed eligible attempt in the loop: the cheap executor is escalated once to the standard executor,
+// and nothing escalates past `executor`, so null for every other profile (plan mechanical-execution-loop, "Escalation"; docs/hand-over.md).
+export function escalateProfile(profile) {
+  return profile === 'cheap-executor' ? 'executor' : null;
+}
 export const LEVELS = ['kit', 'host', 'project', 'change', 'hand-over'];
 // The workflow of the role each hand-over unit runs on (kit file: `workflows`). `planner` and `live-check` serve no unit.
 export const UNIT_WORKFLOW = {planning: 'planner', research: 'worker', tasks: 'worker', 'plan-review': 'stage-1-plan-review', 'delivery-review': 'stage-1-change-review'};

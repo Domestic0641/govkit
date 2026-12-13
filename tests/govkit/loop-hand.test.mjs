@@ -1,0 +1,152 @@
+// The hand-over half of the serial execution loop: the minimal packet of an eligible task, the loop-owned hand identity (no planner notice or
+// timer, its result returned to the loop, filing gated behind the loop), and the single escalation step from the cheap executor. Unit tests on the
+// packet and the identity, and one scratch-repository hand with a fake `paseo` for the loop-owned take-in; no session is started.
+import {test, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
+import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand.mjs';
+import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
+import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
+import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
+
+after(cleanup);
+
+// The result of a pinned eligible task, filled in as a worker would: every section answered, and the pinned proof fields returned exactly as the
+// packet gave them (a plain fill of every section would replace them).
+function doneResult(wt, id, mark) {
+  const skel = skeleton(packetOf(wt, id));
+  const proof = /## Proof observed\n([\s\S]*?)(?=\n## |$)/.exec(skel)[1].trim();
+  return fillText(skel, {outcome: 'done', summary: mark}).replace(/## Proof observed\n[\s\S]*?(?=\n## |$)/, `## Proof observed\n${proof}`);
+}
+
+const ASSIGNMENT = {
+  task: 4, title: 'Add search', write: ['search.txt'], read: ['README.md'], mechanical: 'eligible',
+  proof: {command: 'test -f search.txt', expected: 'shows the file is there'}, actions: [],
+};
+
+test('the loop packet holds the task scope, its Write and Read files and its approved proof, and nothing of the plan, ledger or history', () => {
+  const p = loopPacket(ASSIGNMENT, {steps: '4.1 `new: search.txt`: the search file is made'});
+  for (const want of ['## Task 4. Add search', 'the search file is made', '- Command: `test -f search.txt`', '- Expected: shows the file is there',
+    '- Write: search.txt', '- Read: README.md', '- Actions: none', 'Commit nothing.'])
+    assert.ok(p.includes(want), `the packet holds ${want}`);
+  for (const unwanted of ['Executive summary', 'How each scenario is shown', '## Result to fill', 'plan-ledger', 'conversation history:'])
+    assert.ok(!p.includes(unwanted), `the packet omits ${unwanted}`);
+  assert.ok(!p.includes('The previous attempt'), 'a first attempt carries no failure or diff');
+});
+
+test('a retrying or escalated loop packet carries the bounded failure output and the current diff, and cuts both', () => {
+  const failure = 'E'.repeat(LOOP_MAX + 500), diff = 'D'.repeat(LOOP_MAX + 500);
+  const p = loopPacket(ASSIGNMENT, {attempt: 2, failure, diff});
+  assert.match(p, /## The previous attempt \(attempt 2\)/);
+  assert.match(p, /The failure:/); assert.match(p, /The current diff:/);
+  assert.ok(p.includes(`… (cut after ${LOOP_MAX} characters)`), 'both are cut at the bound');
+  assert.ok(p.includes('E'.repeat(LOOP_MAX)) && p.includes('D'.repeat(LOOP_MAX)));
+  assert.ok(!p.includes('E'.repeat(LOOP_MAX + 1)), 'no unbounded failure output');
+});
+
+test('a loop hand is identified by its run, task, attempt and executor profile, and a profile above the executors is refused', () => {
+  assert.deepEqual(loopIdentity({run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'}),
+    {run: 'r1', task: 3, attempt: 1, profile: 'cheap-executor', failure: 'x', diff: 'y'});
+  assert.equal(loopIdentity({run: 'r1', task: 3, attempt: 2, profile: 'executor'}).attempt, 2);
+  for (const bad of [{run: 'r1', task: 3, attempt: 1, profile: 'strong-architect'}, {run: 'r1', task: 3, attempt: 1},
+    {run: 'r1', task: 0, attempt: 1, profile: 'executor'}, {run: '', task: 3, attempt: 1, profile: 'executor'}, {task: 3, attempt: 1, profile: 'executor'}])
+    assert.throws(() => loopIdentity(bad), e => e instanceof Refusal && e.message.startsWith('bad-loop-hand ('), JSON.stringify(bad));
+});
+
+test('escalation is one step from the cheap executor to the executor and no further', () => {
+  assert.equal(escalateProfile('cheap-executor'), 'executor');
+  for (const profile of ['executor', 'normal-planner', 'strong-planner', 'normal-architect', 'strong-architect', 'unknown', undefined])
+    assert.equal(escalateProfile(profile), null, `${profile} does not escalate`);
+});
+
+// ---- a loop-owned hand on a scratch repository: its result returns to the loop, and only the loop's own filing appends the evidence
+const ATASK1 = `### 1. Add search
+
+Realizes: Notes can be searched
+
+Write: \`search.txt\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- 1.1 \`new: search.txt\`: TASK-ONE-MARK
+Proof: \`test -f search.txt\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+const ATASK2 = `### 2. Do more
+
+Realizes: Decisions
+
+Write: \`README.md\`
+
+Read: \`capabilities/notes.md\`
+
+Mechanical: ineligible: it needs judgment about the wording
+
+- 2.1 \`README.md\`: TASK-TWO-MARK
+Proof: \`test -f README.md\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit
+`;
+const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${ATASK1}
+${ATASK2}`);
+
+test('a loop-owned hand sets no planner notice or timer, its packet is minimal, and its valid result returns to the loop unfiled', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake(), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const h = handJson(wt, r.id);
+  assert.equal(h.owner, 'loop'); assert.deepEqual(h.loop, {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'});
+  assert.equal(h.profile, 'cheap-executor');
+  assert.equal(h.notice, undefined, 'no planner notice'); assert.equal(h.wakeups, undefined, 'no planner timer');
+  assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'the host is asked for no timer');
+  const p = packetOf(wt, r.id);
+  for (const want of ['TASK-ONE-MARK', 'Command: `test -f search.txt`', '- Write: search.txt', '- Read: README.md'])
+    assert.ok(p.includes(want), `the packet holds ${want}`);
+  for (const unwanted of ['Executive summary', 'How each scenario is shown', 'TASK-TWO-MARK', 'Notes from the plan review'])
+    assert.ok(!p.includes(unwanted), `the packet leaves out ${unwanted}`);
+  // The result is taken and validated, but the evidence draft is left alone.
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'LOOP-EVIDENCE-MARK'));
+  const got = handWait(x, {id: r.id});
+  assert.equal(got.state, 'returned'); assert.equal(got.filed, false);
+  const after = handJson(wt, r.id);
+  assert.equal(after.passed, true); assert.equal(after.awaitingFiling, true);
+  const evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  assert.ok(!existsSync(evidence) || !readFileSync(evidence, 'utf8').includes('LOOP-EVIDENCE-MARK'), 'the loop files nothing by itself');
+  // The loop's own filing appends the one settled entry, and a second call writes nothing.
+  const filed = fileLoopEvidence(x, {id: r.id});
+  assert.equal(filed.filed, true);
+  const text = readFileSync(evidence, 'utf8');
+  assert.match(text, /LOOP-EVIDENCE-MARK/);
+  assert.equal(handJson(wt, r.id).filed, true);
+  const again = fileLoopEvidence(x, {id: r.id});
+  assert.equal(again.filed, true); assert.match(again.output, /already filed/);
+  assert.equal(readFileSync(evidence, 'utf8'), text, 'filing twice appends nothing twice');
+}));
+
+test('a valid result is still only the loop\'s to file: another hand is not loop-owned and its filing is refused by the loop', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', tasks: '1'});
+  assert.equal(isLoopHand(handJson(wt, r.id)), false);
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'ORDINARY-MARK'));
+  const ord = handWait(x, {id: r.id});
+  assert.equal(ord.filed, true, 'an ordinary hand is filed by its own take-in');
+  assert.throws(() => fileLoopEvidence(x, {id: r.id}), e => e instanceof Refusal && e.message.startsWith('not-loop-hand ('));
+}));

@@ -338,3 +338,284 @@ none.
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: mechanical-execution-loop
+action: execute
+route: delivered
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 6d249dab2
+summary: Return parsing and sequential evidence prerequisites for the serial loop: blockquoted results are read, ledgers tolerate extra blank lines about their separators, a repaired result is taken in from a failed hand without re-running its worker, and a later task's own commit no longer un-delivers an earlier task's evidence.
+task: 1
+outcome: done
+worker: tasks-20261213033146 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand.mjs`: `normalResult` now takes off a blockquote a worker put round a quoted result, and a code fence round it, in either order and repeatedly until neither is left, so a worker that returns the packet's fenced result quoted reads exactly as one that does not. Blank lines at either end and the one-fence wrapper are still taken off, and a plain result reads as before.
+- `govkit/bin/lib/hand.mjs`: a hand-over failed because its result was absent, unreadable or could not count is now marked `awaitingResult: true` where it fails (`takeIn`'s unreadable-result and cannot-count paths, the uncertain-start failure, and the stale-worker failure in `hand`). `takeIn` then keeps that failed state and writes nothing while the result stays as it was, and `handWait` takes a repaired `result.md` in as it stands, without a launcher and without running the worker again; the record loses its failed `why` and gains `repaired: true`. A hand-over in any other failed state is untouched.
+- `govkit/bin/lib/records.mjs`: `parseLedger` reads a ledger whose `---` separators have extra blank lines about them; the blank lines just about a separator belong to it, and each entry's raw is kept without them. A ledger written the usual way still reads and writes back byte for byte.
+- `govkit/bin/lib/deliver.mjs`: `deliveredTasks` lets an earlier task's evidence stand when every file that differs between the commit that filed it and the code now is named by another task's Write list and none by the earlier task's own Write list or the paths its Proof runs over. A change to a file the task names, to a file it proves, or to a file no task names still un-delivers it.
+- `tests/govkit/loop-prerequisites.test.mjs` (new): four cases, one for each change above.
+- Documentation: not applicable: this task writes no document; the plan's Documentation section names `govkit/docs/hand-over.md` for task 6.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-prerequisites.test.mjs
+- Expected: exits 0 with all cases passing
+- Result: all 4 cases passed, exit 0.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+Two details settled while writing the code, neither a change of meaning:
+- The repaired-result re-read is entered through `govkit hand wait <id>`, which is the command that settles a failed hand-over. `govkit hand check` (and the "out" test it works from) still ignores a hand-over already recorded as failed, so the loop's recovery must ask `hand wait`, not only the check, about a hand whose result was repaired.
+- "Disjoint files" is read narrowly: an earlier task's evidence stands only when the files that changed since it was filed are all named by **other tasks'** Write lists. That keeps the existing rule that a change to any file no task names (for example the project's own rules text) still un-delivers the task, which the existing delivery tests pin; a broad "anything disjoint" rule broke that case.
+
+Also: the proof command was run as pinned. While working, the affected existing tests were run once each as regression checks (`hand-return`, `hand-packets`, `hand-end`, `hand-rereview`, `deliver`, `records`), because these are the files the changed code serves; all passed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] `govkit hand check` passes over a hand-over recorded as failed, so a result repaired after a failure is only taken in by `govkit hand wait <id>`; a check that also re-read repaired results would let one command settle the whole loop. · evidence: govkit/bin/lib/hand.mjs (`handCheck` skips `!isOut(h)`; the repair branch is in `handWait`)
+- [note] A later task's commit keeps an earlier task's evidence only through paths named in another task's Write list; a later task that legitimately edits a shared file named by neither Write list (for example a shared fixture) un-delivers the earlier task, which the loop should then accept as needing its proof run again. · evidence: govkit/bin/lib/deliver.mjs (`laterTaskFiles`), tests/govkit/loop-prerequisites.test.mjs
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: mechanical-execution-loop
+action: execute
+route: delivered
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 6d249dab2
+summary: The launcher now hosts a terminal and waits on a worker in code, and a notice it sends is queued so an active planner turn is never interrupted or steered.
+task: 2
+outcome: done
+worker: tasks-20261213034304 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/launch.mjs`: `terminal` and `wait` are in `OPERATIONS` and `operationsOf` (Paseo only; the plain command line says it cannot, with a reason), and `CANNOT` names both refusals.
+- `govkit/bin/lib/launch.mjs`: `shellQuote` and `shellInvocation` give the one short quoted launch line; paths with spaces, quotes or `$` are safe inside it.
+- `govkit/bin/lib/launch.mjs`: `startTerminal` creates the terminal in the given workspace and `cwd` under a name, types the quoted command literally, then sends Enter on its own. A create that may have made one answers `uncertain: true` so nothing starts twice; a terminal made but not typed into answers `created: true` with its id.
+- `govkit/bin/lib/launch.mjs`: `terminalState` answers `running` while the terminal is listed and `gone` when it is not, found by id or by name, `unknown` when the list cannot be read. `stopTerminal` kills it; one already gone counts as stopped.
+- `govkit/bin/lib/launch.mjs`: `waitWorker` runs `paseo wait --json` and reads the JSON `status` (idle, timeout, permission, error, else unknown), because the command exits 0 for both idle and timeout.
+- `govkit/bin/lib/launch.mjs`: `notifySession` sends `--behavior queue --no-wait` before the text.
+- `tests/govkit/launch-contract.test.mjs`: the operations contract covers `terminal` and `wait` for both adapters, and six new cases pin the terminal create/type/Enter argv, the quoting, the uncertain and created-but-untyped answers, the running/gone/unknown states, stopping, the queued notice, and the wait statuses.
+- Documentation: not applicable: this task writes no document; the launcher operations table in `govkit/docs/hand-over.md` belongs to task 6.
+
+## Proof observed
+- Command: node --test tests/govkit/launch-contract.test.mjs
+- Expected: exits 0 with all cases passing
+- Result: all 13 cases passed, exit 0.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+No. The only detail the task left open is the quoting: the launch line is built by `shellInvocation` from the words of the invocation, quoting each one; the extra argument order (`--literal` on the typed line, a separate `Enter`) follows Paseo 0.20.1's `terminal send-keys --help` on this host.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Prove the terminal host against a real Paseo terminal and a long-running process, since the two-call create-then-type gap and `capture` were only checked in help text · why: research entry 216 leaves "Not checked" and this task cannot exercise a live daemon in a unit test · seen: govkit/bin/lib/launch.mjs `startTerminal` · for: sessions
+
+## Findings
+- [note] A terminal stays listed after its command exits, so `terminalState` answers `running` for a terminal whose loop process has died; the loop needs the marker file research 39 describes to tell the two apart · evidence: govkit/bin/lib/launch.mjs `terminalState`, paseo `terminal ls --json` lists terminals not processes
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: mechanical-execution-loop
+action: execute
+route: delivered
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 6d249dab2
+summary: Added the loop's minimal eligible-task packet, its loop-owned hand identity returning results unfiled, and the one-step cheap-to-standard executor escalation.
+task: 3
+outcome: done
+worker: tasks-20261213034511 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/models.mjs`: added `escalateProfile(profile)`, which returns `executor` for `cheap-executor` and `null` for every other profile, so escalation has exactly one step.
+- `govkit/bin/lib/hand.mjs`: added the loop-owned hand section. `LOOP_OWNER` and `isLoopHand(h)` name the loop's identity; `LOOP_PROFILES` and `loopIdentity(loop)` validate the run, task, attempt and profile, refusing any profile above the executors. `loopPacket(assignment, {steps, attempt, failure, diff})` builds the minimal packet: the task scope, its `Write` and `Read` files, its approved proof command and expected result, and, on a retry or escalation, bounded failure output and the current diff (`LOOP_MAX` = 4000 characters each). It omits the plan, its ledger, the scenario table and all conversation history.
+- `govkit/bin/lib/hand.mjs`: `handRun` accepts a `loop` option, where `loopInputs` pins an eligible task with the same assignment, baseline and proof terms an ordinary eligible hand uses. A loop hand records `owner: loop` with its run, task, attempt and profile; it takes its profile from the loop's attempt (so an escalation runs on `executor`), sets no planner notice and no planner timer, and leaves the outside-session guards untouched for every other hand.
+- `govkit/bin/lib/hand.mjs`: `takeIn` treats a loop-owned hand specially. A valid result returns to the loop as `state: returned`, `passed` and `awaitingFiling`, and is not appended to `plan-ledger.evidence.md`; a return that cannot count records its failed state and comparison without writing a draft finding, so the loop decides what reaches the drafts. `fileLoopEvidence(ctx, {id})` is the loop's own filing step: it appends the one settled evidence entry once, refuses a hand that is not the loop's, and does nothing on a second call. The draft append itself was moved to `appendEntries`, shared by both paths, and `notOwner` lets the loop's commands act on its own hands.
+- `tests/govkit/loop-hand.test.mjs` (new): six tests covering the minimal packet contents, the bounded retry packet, the loop hand identity and its refusal of profiles above the executors, the one-step escalation boundary, and a scratch-repository loop hand whose valid result returns unfiled and is then filed once by `fileLoopEvidence`, beside an ordinary hand whose result is not the loop's to file.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-hand.test.mjs
+- Expected: exits 0 with all cases passing
+
+`node --test tests/govkit/loop-hand.test.mjs` — 6 tests, 6 pass, 0 fail, about 3.7 s.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: mechanical-execution-loop
+action: execute
+route: delivered
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 6d249dab2
+summary: Built the shared serial loop engine and its two policies, with a per-attempt worktree proof runner that runs a task's approved proof against uncommitted edits without claiming a verification run.
+task: 4
+outcome: done
+worker: tasks-20261213034806 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: one new export, `worktreeProof(repo, {name, proof, limit, clock, env, max})`, plus `WORKTREE_PROOF_MAX`. It runs the task's pinned Proof command in the change's worktree as it stands (uncommitted edits included) through the existing `run` helper, reads a failure with `inventoryFailures`, records the proof's own identity with `proofInputs`, and returns `{ok, verdict: 'passed' | 'failed' | 'timed out', boundedOutput, command, inputs}`. `boundedOutput` is cut to 4000 characters. It calls neither `deliverCheck` nor `beginRun`, so a loop attempt claims no verification run and runs no project check.
+- `new: govkit/bin/lib/loop.mjs` (605 lines), the mode-agnostic engine and the two policies:
+  - The durable record `.govkit/hand/loop-<plan>.json` (`loopPath`, `fileStore`, `memoryStore`), replaced atomically under a pid-named lock; states `launching`, `running`, `waiting`, `finished`, `blocked`, `unknown`; `engine` adopts a saved record for the same plan and run, and `markStarted` writes the loop-started marker.
+  - `dispatch`, `validate`, `progress`, `recover`, `notify`, and `runLoop` over an injected host (launch, result, snapshot, changed, dirty, diff, notify, sleep) and injected clock, so the whole run is testable in memory.
+  - Boundary and dirty checks as pure functions: `writeBoundary` (a task's Write list) and `dirtyBlocker` (external edits, with the run's own earlier authorized edits subtracted); the run keeps a baseline snapshot and a cumulative `authorized` list of paths written by earlier passing tasks.
+  - `validate` rejects a duplicate, malformed, mismatched, blocked or non-`done` result, and refuses a pass for each; `decideAttempt` allows one cheap retry, one escalation step, a stop on a repeated failure, a timeout, or an escalated failure.
+  - `recover` reconciles against `hand.json` records of the same run: a filed pass is never repeated, a returned-but-unfiled result is settled by the proof next, a failed hand becomes a failed attempt that takes its own retry/escalation step, a hand still out is waited for, an unmatched launch is `unknown`, and a host that was started without the marker is `unknown` for the planner.
+  - `notify` is idempotent through the `notified` marker, whether or not the notice could be sent.
+  - `startLoopHost`/`loopHostState`/`stopLoopHost`: a short shell-quoted invocation typed into a Paseo terminal, a detached-process fallback, and `unknown` for a terminal that may have been created.
+  - `executionPolicy` (a plan's eligible tasks; `hand` with the loop identity; `worktreeProof` as the gate; `fileLoopEvidence` as the one filing; one `notifySession` wake), `executionHost`, and `readOnlyPolicy` (evidence validation, no execution timeouts, no retry, no escalation, no filing).
+- `new: tests/govkit/loop.test.mjs` (16 tests): the task list and the marker; the happy path with one entry filed per task and one wake; one cheap retry handed the bounded failure and current diff; one escalation to `executor` and then a stop; an out-of-scope edit; a pre-existing dirty workspace against an earlier passing task's authorized edit; a repeated failure and a timeout; a blocked worker, an open finding about the meaning, a malformed result, a mismatched result and a duplicate hand; the retry/escalation decision; restart reconciliation and the unknown-marker escalation; the idempotent wake; the read-only policy; the terminal/detached launch; the record file and lock; the worktree proof against uncommitted edits (a scratch repository, because the proof's input identity is read from git).
+
+## Proof observed
+`node --test tests/govkit/loop.test.mjs`: exit 0, `# tests 16`, `# pass 16`, `# fail 0`, in 0.7 s. `node --check govkit/bin/lib/loop.mjs` succeeded. Run after the last change to the files it covers. `passed`
+
+## Differs from the task
+- Reconciliation reads the loop-owned `hand.json` records and the result files beside them; the previous attempt is reconciled by `hand.mjs` itself, whose retry boundary (`previousAttempt`/`retryProblem`, private there) runs inside every loop dispatch. Task 4's Write list does not include `hand.mjs`, so it was not changed for this.
+- A launch that certainly failed is treated as a failed attempt, so it goes through the same one retry and one escalation as a failed proof; only an uncertain launch is `unknown`. The plan names `unknown` escalation, not a failed start, and this keeps one policy for all failures.
+- The read-only policy declares `limits: {wait: null, proof: null}` and the engine enforces no wall-clock limit itself: a timeout blocker comes from the host (a wait that ran out) or the policy's proof verdict. This is how "no execution timeouts" holds for the read-only example.
+- The task list is a minor rename: the plan's 4.2 line says the engine implements `dispatch`, `validate`, `progress`, `recover`, `notify`; all five are exported under those names.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+- [note] The loop's reconciliation of a previous attempt goes through the retry boundary `hand.mjs` already applies at dispatch, because that helper is private and task 4's Write list leaves `hand.mjs` alone · evidence: govkit/bin/lib/hand.mjs:399-430; govkit/bin/lib/loop.mjs (executionPolicy.launch)
+- [note] The engine measures no clock of its own: wall-clock stops are the host's wait result or the policy's proof verdict, and the loop record keeps only the timestamps each step writes · evidence: govkit/bin/lib/loop.mjs (collect, failAttempt, readOnlyPolicy)
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: mechanical-execution-loop
+action: execute
+route: delivered
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 6d249dab2
+summary: Wired the `govkit loop start|run|status|stop` CLI with its named, writes and held guards, showed the loop in `status` and `next`, refused routes while the loop is between its workers, stopped the loop at the end of a change, named the loop at `execute` for all-eligible work, and kept a loop attempt's entry routed pending so it counts no round.
+task: 5
+outcome: done
+worker: tasks-20261213035358 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/govkit.mjs`: the `loop` verb with `start|run|status|stop <plan>` in the header comment, USAGE, help example and note. It takes exactly the subcommand and the plan, no options; `named` is the plan for every subcommand, `writes` is the plan for `start`, `run` and `stop` only, so those pass the intake and `refuseWhilePlanner` guards while `status` reads. A subcommand other than the four is a usage error naming the four. A `loop` verb does not run the handing session's own worker check (`handCheck`): the loop checks its own hands in `lib/loop.mjs`.
+- `govkit/bin/lib/action.mjs`:
+  - `loopCommand(ctx, {sub, name})` (host, policy, startHost and stopHost injectable for tests): `status` prints the loop line or says none is recorded; `start`, `run` and `stop` refuse a change that is not open, and `start` and `run` refuse one the owner holds, naming their words. `start` refuses while a recorded run is active (`loop-active`), refuses when the plan's remaining work is not all eligible (`no-loop-tasks`, pointing at `govkit hand`), writes the `launching` record under the plan's run name, starts the visible host (`startLoopHost`: a Paseo terminal, else a detached process, never twice) and records its kind and id. `run` adopts the record, writes the started marker before recovery (so its own launch is never read as an interrupted one), reconciles the loop's hands, runs to the next boundary and prints the loop's lines. `stop` ends the host, records the run `blocked` with `kind: stopped` and `notified: true`, and says how to settle it.
+  - `pendingTasks(repo, name)` (not-delivered, done-evidence-filtered tasks) and `loopTasks(repo, name)` (those tasks when every one is eligible, at the task level; mixed work keeps the one-at-a-time hand path so the loop cannot run a later task before an earlier one the planner does itself).
+  - `next` prints the plan's loop line(s) right after the next action; with no record and all-eligible remaining work it names `govkit loop start <plan>` and that the loop wakes the session once.
+  - `start execute` names the loop in place of the single hand when every remaining task is eligible: `- Start it: govkit loop start <plan>`, its own "When it returns" lines and `govkit loop status|stop` commands; the hand wording is unchanged for every other case.
+- `govkit/bin/lib/hand.mjs`:
+  - `## Loop` section of `status` (after Workers, only when a record exists), rendered by the new `loopLines(ctx, {name})` from `loopRecords(repo)`: state and run, tasks passed of all, the current task with attempt and profile, the host state, and a blocker with `settle it: govkit next <plan>`.
+  - `activeLoopFor` and the `outFor` integration: a loop in `launching`, `running` or `unknown` (its states with no worker out) is returned as an out entry for `execute`, so a route is refused with `worker-out` while the loop works between its workers; `waiting` is left to the hand record that names the worker.
+  - `endHands` stops every active loop of the change with its workers (terminal killed or detached process signalled), records the run `blocked` with `why: the change ended`, `kind` kept if it had one, and reports `stopped the loop …` or the reason it could not.
+  - `fileLoopEvidence` files each loop attempt's entry with its route set to `pending` whatever the worker wrote there, so a worker's own route word (for example `findings`) never becomes a round of the planner's: a loop attempt is internal and records one settled evidence entry per task.
+- `new: tests/govkit/loop-cli.test.mjs`: 12 in-process cases with a fake host, fake policy and fake clock: `status` with no record; `start` refused for non-eligible remaining work and for held work; `start` writing the record and starting one host (and a second refused); `run` finishing two tasks, filing one entry each, waking once, and not running a finished record; `stop` ending the host and recording it; `status` showing the `## Loop` line including a blocked run; `next` printing the loop and naming `govkit loop start`; `execute` naming the loop; `outFor` between workers with a route refused, none for waiting, finished or another action; `endHands` killing the loop terminal; and two loop hands whose entries say `route: findings` filing as two `pending` entries with `roundsSince` unchanged.
+
+## Proof observed
+- `node --test tests/govkit/loop-cli.test.mjs`: 12 tests, 12 pass, 0 fail, exit 0. Run again after the last edits to the run marker and the blocked line, and it passed again. passed
+
+## Differs from the task
+- The loop verbs live in `govkit/bin/lib/action.mjs` (and their record rendering in `hand.mjs`), not a new module: the Write list named only `govkit.mjs`, `action.mjs`, `hand.mjs` and the test file, and `loop.mjs` was read-only for this task.
+- `loop run` writes the loop's started marker before `recover` and prints it, because a `run` process is the host the record already names; without that, recovery read its own record as an unverified launch and stopped it as `unknown`.
+- `loop start` takes only a plan whose remaining tasks are all eligible; mixed plans keep the existing single-task hand path instead of the loop, so the loop never runs past a task the planner does itself. `start execute` therefore names the loop only in that case.
+- The loop-filed entry's route is normalised to `pending` in `fileLoopEvidence` rather than by changing `finding.mjs` (not in the Write list); the round count is unchanged because an internal attempt never records a route of the planner's.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The execution policy's planner wake (`executionPolicy().notify` in `lib/loop.mjs`) tells the session the loop process itself runs in, not the session that started the loop, so a loop hosted in a Paseo terminal or a detached process records a failed notice and wakes nobody · why: the record's notify is what the plan promises as the one planner wake · seen: `govkit loop run` in this worktree recorded `notified` with no planner session · for: mechanical-execution-loop
+- `executionPolicy().tasks()` in `lib/loop.mjs` takes every eligible task in plan order without regard to earlier non-eligible tasks, so the loop would run past a task the planner does itself · why: the engine should own the order it is given and the policy should refuse a mixed plan · seen: worked around in `loopTasks` in `action.mjs` · for: mechanical-execution-loop
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: mechanical-execution-loop
+action: execute
+route: delivered
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 6d249dab2
+summary: Documented the mechanical execution loop's launcher operations, host, hand-over identity, queued single wake, and state contract in hand-over.md.
+task: 6
+outcome: done
+worker: tasks-20261213040035 · gemini-4-neon
+
+## Done
+- File: `govkit/docs/hand-over.md`
+- Reader: maintainers and future kit planners
+- Point: records the policy, external host constraints, and contracts for the mechanical execution loop without repeating code structure:
+  - Added `notify`, `terminal`, and `wait` to the launcher operations table under `## The launcher`.
+  - Added a cross-reference in `### The check` noting loop-owned hand-overs, and updated `## govkit status` to reflect the loop status section.
+  - Added `## The mechanical execution loop` covering the rejected blocking-turn alternative, Paseo terminal host (`terminal create` + `send-keys --literal` + `Enter`, started marker, uncertain create, liveness/stop) and detached-process fallback, loop-owned hand-over identity (`owner: 'loop'`, `paseo wait --json`, proof-in-code before filing with `route: pending`, minimal packet, and `cheap-executor` → `executor` escalation ceiling), single queued planner wake (`paseo send --behavior queue --no-wait`, at-most-once `notified` marker), and `.govkit/hand/loop-<plan>.json` state contract (durable atomic locked record, six states, recovery and route/change-end boundaries).
+
+## Proof observed
+Inspected `govkit/docs/hand-over.md` against `govkit/standards/documentation.md` and the built `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, and `govkit/bin/lib/loop.mjs`, and verified with `grep` that no other document under `govkit/docs/` or `capabilities/` duplicates these statements; every factual claim matches the built code and states only policy, constraints, rejected alternatives, or user guidance: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

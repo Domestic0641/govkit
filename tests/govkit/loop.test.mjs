@@ -1,0 +1,354 @@
+// The serial loop engine (plan mechanical-execution-loop): its serial order, durable record, one cheap retry, one escalation step, the blocker stops,
+// restart recovery, duplicate and malformed result rejection, the single planner wake, and the read-only evidence-check policy that shares the engine.
+// Decisions are tested directly, and whole runs through a fake host and a fake clock, so no session, repository, worker or real time is needed; the
+// one worktree-proof test uses a scratch repository because a proof's input record is read from git.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {writeFileSync, existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {engine, memoryStore, fileStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
+  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, startLoopHost, loopHostState, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
+import {usableSnapshot, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
+import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
+import {inRepo} from './fixtures.mjs';
+
+// ---- a worker's returned result, as the loop reads it
+const result = (task, {outcome = 'done', mark = 'all of it'} = {}) => `entry: 1
+kind: evidence
+record: plan-ledger
+plan: demo
+action: execute
+route: pending
+date: 2026-12-13
+session: s1
+base: abc1234
+summary: ${mark}
+task: ${task}
+outcome: ${outcome}
+worker: hand-${task}
+
+## Done
+
+${mark}
+
+## Proof observed
+
+passed
+
+## Findings
+
+none
+`;
+const EMPTY = {index: {}, worktree: {}};
+
+// A fake host: every launch answers at once with a hand of its own, every result comes from `result`, and nothing touches a session or a worktree.
+function hostOf(over = {}) {
+  const calls = {launch: [], notify: [], sleep: 0};
+  const host = {
+    snapshot: () => EMPTY, usable: usableSnapshot, changed: () => [], dirty: () => [],
+    diff: () => 'diff --git a/f1.txt b/f1.txt\n+one\n',
+    launch(loop, req) { calls.launch.push({...req}); return {ok: true, hand: `hand-${req.task}-${req.attempt}`, ref: `ref-${req.task}-${req.attempt}`}; },
+    result: () => ({state: 'waiting'}),
+    notify(loop, state, text) { calls.notify.push(text); return {ok: true}; },
+    sleep() { calls.sleep += 1; },
+    ...over,
+  };
+  return {host, calls};
+}
+// A policy over the tasks named, each writing one file of its own; the proof and the filing are what each case makes them.
+function policyOf({proof = null, file = null, tasks = [1, 2], retries = 1, escalate = escalateProfile} = {}) {
+  const filed = [];
+  const p = {
+    mode: 'execution',
+    tasks: () => tasks.map(n => ({n, write: [`f${n}.txt`], read: [], profile: 'cheap-executor'})),
+    profileFor: rec => (rec?.profile === 'executor' ? 'executor' : 'cheap-executor'),
+    retries, escalate,
+    proof: (loop, rec) => (proof ? proof(loop, rec) : {ok: true, verdict: 'passed', boundedOutput: '', command: `test -f f${rec.n}.txt`}),
+    file: (loop, rec, got) => { filed.push({task: rec.n, hand: got?.hand}); return file ? file(loop, rec, got) : {ok: true}; },
+  };
+  return {p, filed};
+}
+const results = map => (loop, req) => { const got = map[`${req.task}:${req.attempt}`]; return got ? {...got, hand: `hand-${req.task}-${req.attempt}`} : {state: 'waiting'}; };
+const returned = (task, opts) => ({...opts, state: 'returned', text: result(task, opts)});
+const failedProof = (output, verdict = 'failed') => ({ok: false, verdict, boundedOutput: output, command: 'test -f f1.txt'});
+const make = ({policy, host, store = memoryStore(), clock = () => 1_800_000_000_000}) => engine({plan: 'demo', policy, host, store, clock});
+
+test('the task list of a run is the policy\'s, in the order it gives them, and a new run starts in the launching state', () => {
+  const {host} = hostOf(), {p} = policyOf({tasks: [3, 5]});
+  const loop = make({policy: p, host});
+  assert.deepEqual(loop.state.tasks.map(t => t.n), [3, 5]);
+  assert.equal(loop.state.state, 'launching');
+  assert.equal(loop.state.started, false);
+  for (const s of ['finished', 'blocked']) assert.ok(LOOP_STATES.includes(s));
+  assert.equal(markStarted(loop), LOOP_MARKER);
+  assert.equal(loop.state.started, true); assert.equal(loop.state.state, 'running');
+});
+
+test('the happy path runs the tasks one after another, files one settled entry each and wakes the planner once', () => {
+  const {host, calls} = hostOf({result: results({'1:1': returned(1), '2:1': returned(2)})});
+  const {p, filed} = policyOf();
+  const loop = make({policy: p, host});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'finished');
+  assert.deepEqual(loop.state.tasks.map(t => t.state), ['passed', 'passed']);
+  assert.deepEqual(calls.launch.map(x => [x.task, x.attempt, x.profile]), [[1, 1, 'cheap-executor'], [2, 1, 'cheap-executor']]);
+  assert.deepEqual(filed.map(x => x.task), [1, 2], 'one filing for each passing task, and none for a failure');
+  assert.equal(calls.notify.length, 1, 'one wake for the whole run');
+  assert.match(calls.notify[0], /finished/);
+  assert.deepEqual(loop.state.authorized, [], 'nothing was written, so nothing is authorized');
+});
+
+test('an in-scope proof failure costs one cheap retry, handed the bounded failure and the current diff, and then passes', () => {
+  let n = 0;
+  const proof = () => (++n === 1 ? failedProof('not ok 1 - f1 is missing\n  error: ENOENT') : {ok: true, verdict: 'passed', boundedOutput: '', command: 'test -f f1.txt'});
+  const {host, calls} = hostOf({result: results({'1:1': returned(1), '1:2': returned(1), '2:1': returned(2)})});
+  const {p, filed} = policyOf({proof});
+  const loop = make({policy: p, host});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'finished');
+  assert.deepEqual(calls.launch.map(x => [x.task, x.attempt, x.profile]), [[1, 1, 'cheap-executor'], [1, 2, 'cheap-executor'], [2, 1, 'cheap-executor']]);
+  assert.equal(calls.launch[1].failure.includes('ENOENT'), true, 'the retry is handed the bounded failure');
+  assert.match(calls.launch[1].diff, /^diff --git/, 'the retry is handed the current diff');
+  assert.equal(calls.launch[1].failure.length <= 4000, true, 'the failure is bounded');
+  assert.deepEqual(filed.map(x => x.task), [1, 2], 'only the passing attempt of task 1 is filed');
+});
+
+test('a second failure escalates once to the executor, and a third stops the loop on the escalated failure', () => {
+  let n = 0;
+  const proof = () => failedProof(`failure number ${++n}`);
+  const {host, calls} = hostOf({result: results({'1:1': returned(1), '1:2': returned(1), '1:3': returned(1)})});
+  const {p, filed} = policyOf({proof});
+  const loop = make({policy: p, host});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'blocked');
+  assert.equal(loop.state.blocker.kind, 'escalated-failure');
+  assert.deepEqual(calls.launch.map(x => [x.attempt, x.profile]), [[1, 'cheap-executor'], [2, 'cheap-executor'], [3, 'executor']], 'one cheap retry, then one escalation, and nothing past executor');
+  assert.equal(filed.length, 0);
+  assert.equal(calls.notify.length, 1);
+  assert.match(calls.notify[0], /stopped/);
+});
+
+test('an edit outside the task\'s Write list stops the loop at once, before any proof runs', () => {
+  let proofs = 0;
+  const {host, calls} = hostOf({changed: () => ['f1.txt', 'secret.txt'], result: results({'1:1': returned(1)})});
+  const {p, filed} = policyOf({proof: () => { proofs += 1; return {ok: true, verdict: 'passed', boundedOutput: '', command: 'true'}; }});
+  const loop = make({policy: p, host});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'blocked'); assert.equal(loop.state.blocker.kind, 'out-of-scope');
+  assert.match(loop.state.blocker.why, /secret\.txt/);
+  assert.equal(proofs, 0, 'nothing is proven over an out-of-scope edit');
+  assert.equal(filed.length, 0);
+  assert.equal(calls.launch.length, 1, 'and no retry follows it');
+});
+
+test('a pre-existing edit blocks a run, while an earlier passing task\'s uncommitted edit is recognized as the run\'s own', () => {
+  const blocked = dirtyBlocker({paths: ['outside.txt', 'f1.txt'], authorized: ['f1.txt']});
+  assert.equal(blocked.blocked, true); assert.deepEqual(blocked.external, ['outside.txt']);
+  assert.deepEqual(dirtyBlocker({paths: ['f1.txt'], authorized: ['f1.txt']}), {blocked: false, external: []});
+  // A run over a worktree that already holds an edit from outside stops before anything is launched.
+  const dirty = hostOf({dirty: () => ['outside.txt']});
+  const one = policyOf({tasks: [1]});
+  const r1 = runLoop(make({policy: one.p, host: dirty.host}));
+  assert.equal(r1.state, 'blocked'); assert.equal(dirty.calls.launch.length, 0); assert.equal(dirty.host && true, true);
+  // After task 1 passes, its own uncommitted edit is authorized, so task 2 is not blocked by it.
+  let filed = null;
+  const host = hostOf({dirty: () => (filed ? ['f1.txt'] : []), changed: loop => (loop.state.current?.task === 1 ? ['f1.txt'] : []),
+    result: results({'1:1': returned(1), '2:1': returned(2)})});
+  const two = policyOf({file: () => { filed = 1; return {ok: true}; }});
+  const r2 = runLoop(make({policy: two.p, host: host.host}));
+  assert.equal(r2.state, 'finished');
+  assert.deepEqual(host.calls.launch.map(x => x.task), [1, 2]);
+});
+
+test('the same failure repeating stops the loop instead of retrying it, and a timeout stops it without a second worker', () => {
+  const same = hostOf({result: results({'1:1': returned(1), '1:2': returned(1)})});
+  const p1 = policyOf({proof: () => failedProof('not ok 1 - the same failure')});
+  const r1 = runLoop(make({policy: p1.p, host: same.host}));
+  assert.equal(r1.state, 'blocked'); assert.equal(same.calls.launch.length, 2, 'the retry ran once, and no escalation followed');
+  assert.equal(same.calls.launch[1].failure, 'not ok 1 - the same failure');
+  assert.equal(same.host && true, true);
+  // A worker that runs past its time is a stop, never a retry into a second worker.
+  const slow = hostOf({result: () => ({state: 'timeout'})});
+  const p2 = policyOf({tasks: [1]});
+  const r2 = runLoop(make({policy: p2.p, host: slow.host}));
+  assert.equal(r2.state, 'blocked'); assert.equal(slow.calls.launch.length, 1);
+  // A proof that does not finish is a stop too.
+  const slowProof = hostOf({result: results({'1:1': returned(1)})});
+  const p3 = policyOf({tasks: [1], proof: () => ({ok: false, verdict: 'timed out', boundedOutput: 'stopped', command: 'sleep 999'})});
+  const l3 = make({policy: p3.p, host: slowProof.host});
+  const r3 = runLoop(l3);
+  assert.equal(r3.state, 'blocked'); assert.equal(l3.state.blocker.kind, 'timeout');
+});
+
+test('a worker that reports a blocker, a malformed result and a mismatched result each stop the loop, and none of them passes', () => {
+  const withAuthority = result(1).replace('## Findings\n\nnone', '## Findings\n\n- [open] the meaning must change · evidence: x · touches: meaning');
+  for (const [name, got, kind] of [
+    ['blocked worker', returned(1, {outcome: 'blocked'}), 'worker-blocked'],
+    ['an open finding about the meaning', {state: 'returned', hand: 'hand-1-1', text: withAuthority}, 'worker-blocked'],
+    ['malformed result', {state: 'returned', hand: 'hand-1-1', text: result(1) + '\n---\n\n' + result(1)}, 'bad-result'],
+    ['mismatched task', {state: 'returned', hand: 'hand-1-1', text: result(2)}, 'bad-result'],
+  ]) {
+    const {host} = hostOf({result: () => got});
+    const {p, filed} = policyOf({tasks: [1]});
+    const loop = make({policy: p, host});
+    const r = runLoop(loop);
+    assert.equal(r.state, 'blocked', name);
+    assert.equal(['bad-result', 'mismatch'].includes(loop.state.blocker.kind) ? 'bad-result' : loop.state.blocker.kind, kind, name);
+    assert.equal(filed.length, 0, `${name}: nothing is filed`);
+    assert.equal(loop.state.tasks[0].state === 'passed', false, `${name}: nothing passes`);
+  }
+  // A duplicate hand is rejected by the validator itself, before anything could be filed twice.
+  const state = emptyLoop({plan: 'demo', run: 'r1', tasks: [1], now: 1});
+  state.seen.push('hand-1');
+  const v = validate(state, taskRec(state, 1), {state: 'returned', hand: 'hand-1', text: result(1), run: 'r1', task: 1});
+  assert.equal(v.verdict, 'duplicate');
+  assert.equal(validate(state, taskRec(state, 1), {state: 'returned', hand: 'other', text: result(1), run: 'r1', task: 1}).verdict, 'returned');
+  assert.equal(validate(state, taskRec(state, 1), {state: 'returned', hand: 'other', text: '', run: 'r1', task: 1}).verdict, 'malformed');
+});
+
+test('the retry and escalation decision is one cheap retry, then one step to the executor, then a stop', () => {
+  const cheap = {profile: 'cheap-executor', verdict: 'failed'};
+  assert.deepEqual(decideAttempt({attempts: [cheap]}), {action: 'retry', profile: 'cheap-executor'});
+  assert.deepEqual(decideAttempt({attempts: [cheap, cheap]}), {action: 'escalate', profile: 'executor'});
+  assert.equal(decideAttempt({attempts: [cheap, cheap, {profile: 'executor', verdict: 'failed'}]}).action, 'stop');
+  assert.equal(decideAttempt({attempts: [cheap, cheap], verdict: 'passed'}).action, 'accept');
+  assert.equal(decideAttempt({attempts: [cheap], verdict: 'timed out'}).blocker.kind, 'timeout');
+  const signature = failureSignature('not ok 1 - same\n  1.2 s');
+  assert.equal(decideAttempt({attempts: [{...cheap, signature}, {...cheap, signature}], signature}).blocker.kind, 'same-failure');
+  assert.equal(decideAttempt({attempts: [cheap, cheap], escalate: false}).action, 'stop', 'a policy without escalation stops after the retry');
+  assert.equal(decideAttempt({attempts: [cheap], retries: 0, escalate: false}).action, 'stop', 'a read-only policy retries nothing');
+});
+
+test('a restart reconciles saved attempts: filed work is never repeated, a returned result is settled by the proof, and a failure stays a failure', () => {
+  const run = 'loop-20261213000000';
+  const hands = [
+    {id: 'hand-1', owner: 'loop', state: 'returned', filed: true, loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'}},
+    {id: 'hand-2', owner: 'loop', state: 'returned', awaitingFiling: true, loop: {run, task: 2, attempt: 1, profile: 'cheap-executor'}, result: {text: result(2)}},
+  ];
+  const {host, calls} = hostOf({result: () => ({state: 'waiting'})});
+  const {p, filed} = policyOf();
+  const store = memoryStore();
+  const first = engine({plan: 'demo', run, policy: p, host, store, clock: () => 1000});
+  const rec = recover(first, hands);
+  assert.deepEqual(rec.passed, [1]); assert.deepEqual(rec.returned, [2]);
+  assert.equal(first.state.tasks[0].state, 'passed', 'the filed task stays passed');
+  assert.equal(first.state.tasks[1].state, 'waiting');
+  // Restarting keeps the same record, and settling the returned result launches nothing and files it once.
+  const again = engine({plan: 'demo', run, policy: p, host, store, clock: () => 2000});
+  assert.equal(again.state.tasks[0].state, 'passed');
+  const r = runLoop(again);
+  assert.equal(r.state, 'finished');
+  assert.deepEqual(calls.launch, [], 'no worker is started again for work already in hand');
+  assert.deepEqual(filed.map(x => x.task), [2], 'only the unfiled task is filed, once');
+  // A recovered failure takes the retry step it would have had, never the pass it did not earn.
+  const store2 = memoryStore();
+  const second = engine({plan: 'demo', run, policy: p, host, store: store2, clock: () => 1000});
+  recover(second, [{id: 'hand-1', owner: 'loop', state: 'failed', why: 'the return cannot count: ran out of time', loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'}}]);
+  assert.equal(taskRec(second.state, 1).state, 'pending');
+  assert.equal(taskRec(second.state, 1).attempts.length, 1);
+  assert.deepEqual(taskRec(second.state, 1).retry?.attempt, 2);
+  assert.equal(second.state.tasks.some(t => t.state === 'passed'), false, 'a failure is never read as a pass');
+});
+
+test('a run that never wrote its started marker is unknown on restart, and the planner is woken once instead of a second run begun', () => {
+  const store = memoryStore();
+  const launched = emptyLoop({plan: 'demo', run: 'loop-20261213000000', tasks: [{n: 1, write: ['f1.txt']}], now: 1000});
+  launched.state = 'launching';
+  launched.host = {kind: 'terminal', id: 't1', pid: null};
+  store.save(launched);
+  const {host, calls} = hostOf({result: () => ({state: 'waiting'})});
+  const {p} = policyOf({tasks: [1]});
+  const loop = engine({plan: 'demo', policy: p, host, store, clock: () => 2000});
+  assert.equal(loop.state.state, 'launching');
+  const rec = recover(loop, []);
+  assert.equal(rec.action, 'unknown'); assert.equal(loop.state.state, 'unknown');
+  assert.equal(loop.state.blocker.kind, 'launch-unknown');
+  const r = runLoop(loop);
+  assert.equal(r.state, 'unknown');
+  assert.deepEqual(calls.launch, [], 'no worker is started over an unverified launch');
+  assert.equal(calls.notify.length, 1);
+});
+
+test('a planner wake is idempotent: a second call writes nothing and tells nobody, and a failed notice is recorded once', () => {
+  const {host, calls} = hostOf();
+  const {p} = policyOf();
+  const loop = make({policy: p, host});
+  loop.state.state = 'blocked'; loop.state.blocker = {kind: 'x', why: 'a blocker'};
+  assert.equal(notify(loop).ok, true);
+  assert.equal(notify(loop).skipped, true);
+  assert.equal(calls.notify.length, 1);
+  assert.equal(loop.state.notified, true);
+  // A notice that could not be sent is recorded as failed, and is still not sent twice.
+  let badCalls = 0;
+  const bad = hostOf({notify: () => { badCalls += 1; return {ok: false, why: 'no session to tell'}; }});
+  const l2 = make({policy: p, host: bad.host});
+  l2.state.state = 'blocked'; l2.state.blocker = {kind: 'x', why: 'a blocker'};
+  assert.equal(notify(l2).ok, false);
+  assert.equal(l2.state.notify.why, 'no session to tell');
+  assert.equal(notify(l2).skipped, true);
+  assert.equal(badCalls, 1, 'a notice that could not be sent is still not sent twice');
+});
+
+test('the read-only example policy carries the same engine without an execution timeout, a retry or any escalation', () => {
+  const p = readOnlyPolicy({tasks: [7]});
+  assert.equal(p.mode, 'read-only');
+  assert.equal(p.retries, 0); assert.equal(p.escalate, false);
+  assert.deepEqual(p.limits, {wait: null, proof: null});
+  const {host, calls} = hostOf({result: results({'7:1': returned(7)})});
+  const loop = engine({plan: 'demo', mode: 'read-only', policy: p, host, store: memoryStore(), clock: () => 1000});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'finished');
+  assert.deepEqual(calls.launch.map(x => x.profile), [null], 'a read-only check escalates no model');
+  assert.equal(loop.state.tasks[0].attempts[0].proof.verdict, 'observation', 'it runs no command as a proof');
+  // A result that cannot count stops it at once: no retry and no escalation.
+  const bad = hostOf({result: () => ({state: 'returned', hand: 'h', text: result(7, {outcome: 'blocked'})})});
+  const r2 = runLoop(engine({plan: 'demo', mode: 'read-only', policy: readOnlyPolicy({tasks: [7]}), host: bad.host, store: memoryStore(), clock: () => 1000}));
+  assert.equal(r2.state, 'blocked'); assert.equal(bad.calls.launch.length, 1);
+});
+
+test('the loop host is a short quoted terminal invocation, with a detached fallback and an unknown state that is not retried', () => {
+  const launcher = {kind: 'paseo'};
+  let asked = null;
+  const made = startLoopHost({repo: '/r', plan: 'demo', command: ['node', '/k/govkit.mjs', 'loop', 'run', 'demo'], workspace: 'w1', launcher,
+    terminal: (l, o) => { asked = o; return {ok: true, id: 't1'}; }, detach: () => ({pid: 9})});
+  assert.equal(made.kind, 'terminal'); assert.equal(made.id, 't1');
+  assert.equal(asked.name, 'loop · demo'); assert.equal(asked.cwd, '/r'); assert.equal(asked.workspace, 'w1');
+  assert.match(asked.command, /^'node' '/, 'one short, shell-quoted line is typed into the terminal');
+  assert.equal(asked.command, "'node' '/k/govkit.mjs' 'loop' 'run' 'demo'");
+  const fell = startLoopHost({repo: '/r', plan: 'demo', command: ['node', 'x'], launcher, terminal: () => ({ok: false, why: 'no terminal'}), detach: () => ({pid: 42})});
+  assert.equal(fell.kind, 'detached'); assert.equal(fell.pid, 42);
+  assert.equal(loopHostState({host: fell}).state, 'running');
+  const unsure = startLoopHost({repo: '/r', plan: 'demo', command: ['node', 'x'], launcher, terminal: () => ({ok: false, uncertain: true, why: 'no id'}), detach: () => ({pid: 1})});
+  assert.equal(unsure.kind, 'unknown', 'a terminal that may have been made is never started twice');
+  assert.equal(loopHostState({host: unsure}).state, 'unknown');
+});
+
+test('the loop record is one JSON file under .govkit/hand, written under a lock and read back as it was saved', () => {
+  inRepo(repo => {
+    assert.equal(loopPath(repo, 'demo'), join(repo, '.govkit', 'hand', 'loop-demo.json'));
+    const store = fileStore(repo, 'demo');
+    assert.equal(store.load(), null, 'an absent record is not read as an empty one');
+    const state = emptyLoop({plan: 'demo', run: 'loop-1', tasks: [{n: 1, write: ['f1.txt']}], now: 1000});
+    store.save(state);
+    assert.equal(existsSync(join(repo, '.govkit', 'hand', 'loop-demo.json')), true);
+    assert.deepEqual(store.load().tasks.map(t => t.n), [1]);
+    assert.equal(store.exclusive(() => 'ran'), 'ran');
+  });
+});
+
+test('the worktree proof runs the task\'s approved command against uncommitted edits and reports its failure without claiming a run', () => {
+  inRepo(repo => {
+    writeFileSync(join(repo, 'f1.txt'), 'one\n');   // uncommitted: the proof reads the worktree as it stands
+    const ok = worktreeProof(repo, {name: 'demo', proof: {command: 'test -f f1.txt', expected: 'the file is there'}});
+    assert.equal(ok.ok, true); assert.equal(ok.verdict, 'passed');
+    assert.equal(ok.command, 'test -f f1.txt');
+    assert.match(ok.inputs.id, /^[0-9a-f]{64}$/, 'the proof carries its own input record');
+    const bad = worktreeProof(repo, {name: 'demo', proof: {command: 'test -f missing.txt', expected: 'the file is there'}});
+    assert.equal(bad.ok, false); assert.equal(bad.verdict, 'failed');
+    assert.match(bad.boundedOutput, /exit 1/);
+    const slow = worktreeProof(repo, {name: 'demo', proof: {command: 'sleep 5', expected: 'nothing'}, limit: 0.1});
+    assert.equal(slow.verdict, 'timed out');
+    assert.equal(slow.boundedOutput.length <= 4000, true, 'the failure output is bounded');
+    assert.equal(existsSync(join(repo, '.git', 'govkit')), false, 'no verification run is claimed');
+  });
+});

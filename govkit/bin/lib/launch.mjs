@@ -350,13 +350,13 @@ export const archiveNotes = (r, title) => ({removed: r.archived.map(id => `works
 
 // ---- The host's operations (hand-over.md, "The launcher"). Every adapter answers the same set; an operation a host lacks answers
 // {ok: false, cannot: true, why: 'this host cannot …'} and never throws, so the caller goes on as it did before the operation existed.
-export const OPERATIONS = ['start', 'startNotify', 'state', 'lastWords', 'usage', 'name', 'workspace', 'close', 'stop', 'wakeup', 'notify', 'ownSession'];
+export const OPERATIONS = ['start', 'startNotify', 'state', 'lastWords', 'usage', 'name', 'workspace', 'close', 'stop', 'wakeup', 'notify', 'ownSession', 'terminal', 'wait'];
 const NO_NOTICE = 'this host cannot tell a session when a worker ends';
 const NO_NOTIFY = 'this host cannot send a session a message when a job ends';
 const CANNOT = {
   startNotify: NO_NOTICE, usage: 'this host cannot read what a session used', name: 'this host cannot name a session', workspace: 'this host cannot make workspaces',
   close: 'this host cannot close a session', stop: 'this host cannot interrupt a session', wakeup: 'this host cannot wake a session at a set time', notify: NO_NOTIFY,
-  ownSession: 'this host cannot name the session a command runs in',
+  ownSession: 'this host cannot name the session a command runs in', terminal: 'this host cannot open a terminal', wait: 'this host cannot wait for a session to go idle',
 };
 // {<operation>: true | {cannot: <why>}} for the adapter `l` (null: the host has no launcher).
 export function operationsOf(l) {
@@ -493,8 +493,84 @@ export function moveWakeup(l, {session, id, expires, at, every = 10, within = 60
 export function notifySession(l, session, text, env = process.env) {
   if (!has(l, 'notify')) return cannot('notify');
   if (!session) return {ok: false, why: 'no session to tell'};
-  try { const r = run(l, ['send', String(session), String(text)], env); return r.ok ? {ok: true} : {ok: false, why: r.why}; }
+  // `--behavior queue --no-wait`: a notice arriving in a running turn waits for that turn to end instead of ending or steering it, and the
+  // sender does not hold a process open for it (hand-over.md, "The launcher").
+  try { const r = run(l, ['send', String(session), '--behavior', 'queue', '--no-wait', String(text)], env); return r.ok ? {ok: true} : {ok: false, why: r.why}; }
   catch (e) { return {ok: false, why: firstLine(e?.message)}; }
+}
+
+// ---- A terminal: a long-lived command the owner can see and kill, hosted by Paseo in a workspace (hand-over.md, "The launcher"). It is created
+// and then started in two calls, and the command reaches it as keys, so it has no exit code: what the command writes is the only proof it ran.
+// The line is one short, shell-quoted invocation, typed literally, so a path with a space, a quote or a `$` needs no second escaping.
+export function shellQuote(word) { return `'${String(word).replace(/'/g, `'\\''`)}'`; }
+export const shellInvocation = words => Array.from(words ?? [], shellQuote).join(' ');
+
+// Makes a terminal in `workspace`/`cwd` named `name` and types `command` into it followed by Enter. {ok: true, id, cwd}, {ok: false, why}, or
+// {ok: false, uncertain: true, why} when the create may have made one, so nothing is started a second time; {ok: false, created: true, id, why}
+// when the terminal exists but the command may not be running. Never throws.
+export function startTerminal(l, {workspace = null, cwd, name, command, env = process.env} = {}) {
+  if (!has(l, 'terminal')) return cannot('terminal');
+  if (!name) return {ok: false, why: 'a terminal needs a name'};
+  if (!command) return {ok: false, why: 'a terminal needs a command to start'};
+  try {
+    const args = ['terminal', 'create'];
+    if (workspace) args.push('--workspace', String(workspace));
+    args.push('--cwd', String(cwd ?? process.cwd()), '--name', String(name), '--json');
+    const made = runJson(l, args, env);
+    // A create that timed out, or answered 0 without a readable id, may have made the terminal: that is uncertain, not a failure to retry.
+    if (!made.ok) return made.timedOut || made.exitedZero ? {ok: false, uncertain: true, why: made.why} : {ok: false, why: made.why};
+    const id = idOf(made.json, ['id', 'terminalId']);
+    if (!id) return {ok: false, uncertain: true, why: 'paseo terminal create gave no terminal id'};
+    // Literal keys carry the line as it is; a key token in the command is never read as one. Enter goes on its own, unliteral.
+    const typed = run(l, ['terminal', 'send-keys', id, '--literal', String(command)], env);
+    if (!typed.ok) return {ok: false, id, created: true, why: `the terminal was made, but the command was not typed into it (${typed.why})`};
+    const entered = run(l, ['terminal', 'send-keys', id, 'Enter'], env);
+    if (!entered.ok) return {ok: false, id, created: true, why: `the terminal was made and the command typed, but Enter was not sent (${entered.why})`};
+    return {ok: true, id, ...(cwd ? {cwd: String(cwd)} : {})};
+  } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
+}
+
+// Whether a terminal is still there: {state: 'running' | 'gone' | 'unknown', detail, id}. A terminal is listed while its command line is alive,
+// and a killed one is no longer listed, so the listing is the test. Never throws.
+export function terminalState(l, ref, env = process.env) {
+  if (!has(l, 'terminal')) return {state: 'unknown', detail: CANNOT.terminal};
+  if (!ref) return {state: 'unknown', detail: 'no terminal to look for'};
+  try {
+    const r = runJson(l, ['terminal', 'ls', '--all', '--json'], env);
+    if (!r.ok) return {state: 'unknown', detail: r.why};
+    const list = Array.isArray(r.json) ? r.json : [], key = String(ref), lower = key.toLowerCase();
+    const found = list.find(t => String(t?.id ?? '') === key) ?? list.find(t => String(t?.id ?? '').toLowerCase().startsWith(lower)) ?? list.find(t => String(t?.name ?? '').toLowerCase() === lower);
+    return found ? {state: 'running', id: idOf(found, ['id', 'terminalId']), detail: String(found.name ?? '')} : {state: 'gone', detail: 'not listed'};
+  } catch (e) { return {state: 'unknown', detail: firstLine(e?.message)}; }
+}
+
+// Kills a terminal and so the command it runs. {ok: true, did} where did is false for one already gone; {ok: false, why} when it did not stop; the
+// "cannot" answer on a host without it. Never throws.
+export function stopTerminal(l, ref, env = process.env) {
+  if (!has(l, 'terminal')) return cannot('terminal');
+  if (!ref) return {ok: false, why: 'no terminal to stop'};
+  try {
+    const r = run(l, ['terminal', 'kill', String(ref), '--json'], env);
+    if (r.ok) return {ok: true, did: true};
+    return /not found|no terminal found|unknown|no such|does not exist/i.test(r.why ?? '') ? {ok: true, did: false, state: 'gone'} : {ok: false, why: r.why};
+  } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
+}
+
+// Holds one process until a session goes idle (hand-over.md, "The launcher"). The command exits 0 for `idle` and for `timeout` alike, so the state
+// is read from the JSON status: {ok: true, state: 'idle' | 'timeout' | 'permission' | 'error' | 'unknown', detail}; `ok` says the command answered,
+// never that the worker finished. {ok: false, why} otherwise. Never throws.
+export function waitWorker(l, ref, {timeout = 540, env = process.env} = {}) {
+  if (!has(l, 'wait')) return cannot('wait');
+  if (!ref) return {ok: false, why: 'no session to wait for'};
+  if (String(ref).startsWith('pid:')) return {ok: false, why: 'a wait takes a session, not a process'};
+  try {
+    const seconds = Math.max(0, Math.floor(Number(timeout)) || 0);
+    const r = runJson(l, ['wait', String(ref), '--timeout', String(seconds), '--json'], env);
+    if (!r.ok) return {ok: false, why: r.why};
+    const status = typeof r.json?.status === 'string' ? r.json.status.toLowerCase() : '';
+    if (!status) return {ok: false, why: 'paseo wait gave no status'};
+    return {ok: true, state: ['idle', 'timeout', 'permission', 'error'].includes(status) ? status : 'unknown', detail: String(r.json.message ?? '')};
+  } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
 }
 // Whether this host can both tell a session its check ended and wake it to collect the result: the check may then run in the background.
 export function canRecoverChecks(l) { return operationsOf(l).notify === true && operationsOf(l).wakeup === true; }
