@@ -1846,3 +1846,76 @@ summary: the owner answered 3 rounds of findings
 - entry 14
 - entry 17
 - entry 40
+
+---
+
+entry: 42
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 64338821f
+summary: Fenced single-generation lifecycle unchanged and verified passing on current code
+task: 6
+outcome: done
+worker: this session
+
+## Done
+- No code changes to task 6; re-verified all 10 `lifecycle:` tests pass on the current commit after task 7's `launch-contract.test.mjs` fix.
+
+## Proof observed
+- `node --test --test-name-pattern="^(lifecycle|notification|verdict):" tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs` → exit 0, 17 tests, 17 passed, 0 failed (15.5s), including all 10 `lifecycle:` tests.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 43
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 64338821f
+summary: Added notify coverage to tests/govkit/launch-contract.test.mjs so the adapter contract test covers all OPERATIONS
+task: 7
+outcome: done
+worker: this session
+
+## Done
+- `tests/govkit/launch-contract.test.mjs`: Imported `notifySession`, added `send: {out: {}}` to `ANSWERS`, and added `notify` to the adapter contract `calls` map so `Object.keys(run)` matches `OPERATIONS` in `govkit/bin/lib/launch.mjs`.
+
+## Proof observed
+- `node --test tests/govkit/launch-contract.test.mjs` → exit 0, 7 tests, 7 passed, 0 failed (2.5s).
+- `node --test --test-name-pattern="^(lifecycle|notification|verdict):" tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs` → exit 0, 17 tests, 17 passed, 0 failed (15.5s), including all 3 `notification:` and 4 `verdict:` tests.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
