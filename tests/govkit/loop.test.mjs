@@ -4,13 +4,31 @@
 // one worktree-proof test uses a scratch repository because a proof's input record is read from git.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync} from 'node:fs';
+import {writeFileSync, existsSync, chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {engine, memoryStore, fileStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
-  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, startLoopHost, loopHostState, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
+  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, executionPolicy, startLoopHost, loopHostState, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
 import {usableSnapshot, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
-import {inRepo} from './fixtures.mjs';
+import {inRepo, git} from './fixtures.mjs';
+
+// A plan with one task of each kind, in the order given: what executionPolicy().tasks() reads from HEAD.
+const PLAN_OF = (kinds, name = 'demo') => `# Plan: ${name}
+
+## Tasks
+
+${kinds.map((k, i) => `### ${i + 1}. Task ${i + 1}
+
+Realizes: something
+Write: \`f${i + 1}.txt\`
+Read: \`README.md\`
+Mechanical: ${k === 'eligible' ? 'eligible' : 'ineligible: it needs a judgment call'}
+- ${i + 1}.1 \`f${i + 1}.txt\`: the file is written
+Proof: \`test -f f${i + 1}.txt\`
+Where: a worker
+Profile: cheap-executor: a small edit
+`).join('\n')}`;
 
 // ---- a worker's returned result, as the loop reads it
 const result = (task, {outcome = 'done', mark = 'all of it'} = {}) => `entry: 1
@@ -351,4 +369,42 @@ test('the worktree proof runs the task\'s approved command against uncommitted e
     assert.equal(slow.boundedOutput.length <= 4000, true, 'the failure output is bounded');
     assert.equal(existsSync(join(repo, '.git', 'govkit')), false, 'no verification run is claimed');
   });
+});
+
+test('executionPolicy().tasks() stops at the first ineligible task, so a mixed plan never runs a later task out of order', () => {
+  inRepo(repo => {
+    mkdirSync(join(repo, 'plans', 'demo'), {recursive: true});
+    writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), PLAN_OF(['eligible', 'ineligible', 'eligible']));
+    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan');
+    assert.deepEqual(executionPolicy({repo, name: 'demo'}).tasks().map(t => t.n), [1], 'the later eligible task is never taken past an ineligible one');
+    // A plan whose every task is eligible gives them all, in plan order.
+    writeFileSync(join(repo, 'plans', 'demo', 'plan.md'), PLAN_OF(['eligible', 'eligible']));
+    git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'plan again');
+    assert.deepEqual(executionPolicy({repo, name: 'demo'}).tasks().map(t => t.n), [1, 2]);
+  });
+});
+
+test('a loop running outside the planner session wakes the planner session saved at its start, once', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kit-loop-wake-'));
+  try {
+    const calls = join(dir, 'calls.jsonl'), cli = join(dir, 'paseo');
+    writeFileSync(cli, `#!/usr/bin/env node\nrequire('fs').appendFileSync(${JSON.stringify(calls)}, JSON.stringify(process.argv.slice(2)) + '\\n');\n`);
+    chmodSync(cli, 0o755);
+    const launcher = {kind: 'paseo', cli}, store = memoryStore();
+    // The planner's own `govkit loop start`: it knows the session it runs in, and the record is saved with it before any loop host is launched.
+    engine({plan: 'demo', policy: executionPolicy({repo: '/r', name: 'demo', ctx: {launcher, env: {PASEO_AGENT_ID: 'planner-1'}}}), host: hostOf().host,
+      store, clock: () => 1000});
+    assert.equal(store.load().plannerSession, 'planner-1');
+    // The loop process runs in its own terminal, with no session of its own: only the record says who to wake.
+    const {host} = hostOf({notify: (loop, state, text) => loop.policy.notify(loop, state, text)});
+    const running = engine({plan: 'demo', policy: executionPolicy({repo: '/r', name: 'demo', ctx: {launcher, env: {}}}), host, store, clock: () => 2000});
+    assert.equal(running.state.plannerSession, 'planner-1', 'the loop process keeps the session the record saved');
+    running.state.state = 'blocked'; running.state.blocker = {kind: 'x', why: 'a blocker'};
+    assert.equal(notify(running).ok, true);
+    assert.equal(notify(running).skipped, true);
+    const sent = existsSync(calls) ? readFileSync(calls, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
+    assert.equal(sent.length, 1, 'one wake, and no second one');
+    assert.deepEqual(sent[0].slice(0, 5), ['send', 'planner-1', '--behavior', 'queue', '--no-wait'], 'the session woken is the one that started the loop');
+    assert.match(sent[0].at(-1), /stopped/);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

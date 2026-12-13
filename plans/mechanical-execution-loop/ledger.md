@@ -677,3 +677,42 @@ none
 - [corrected] The mechanical check has not finished (`the check is running (run 0001-e6f4e15d): no result may be recorded until it ends`), so the proof of record for tasks 1–5 and the project check is missing. · evidence: packet Mechanical check section (`## Proofs run`, `## Mechanical check`) · touches: delivery · why: The new delivery check after Task 7 will complete before delivery review records its verdict.
 - [corrected] `executionPolicy().notify` resolves the target session from `ownSession` of the loop process instead of a planner session id persisted when `govkit loop start` launches the loop, so a loop running in a Paseo terminal or detached process records a failed notice and wakes nobody. · evidence: `govkit/bin/lib/loop.mjs:512,529-533`; `govkit/bin/lib/action.mjs:370-378`; Evidence entry 9 ("What could be improved") · touches: delivery · why: Added Task 7 to persist plannerSession at loop start, use it in executionPolicy().notify, stop executionPolicy().tasks() at the first ineligible task, and cover both with tests in loop.test.mjs.
 - [note] `executionPolicy().tasks()` collects all eligible tasks in plan order without checking for earlier non-eligible tasks; `action.mjs` `loopTasks` guards the CLI path against mixed plans, but a direct `executionPolicy` caller on a mixed plan could dispatch a later eligible task out of order. · evidence: `govkit/bin/lib/loop.mjs:501-508`; `govkit/bin/lib/action.mjs:345-348`
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: mechanical-execution-loop
+action: execute
+route: delivered
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: 7fe410367
+summary: The loop record now saves the planner session that started the run and the loop process wakes that session, and executionPolicy().tasks() stops at the first ineligible task.
+task: 7
+outcome: done
+worker: tasks-20261213040528 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/loop.mjs`: `emptyLoop` and `engine` carry `plannerSession` in the record; `executionPolicy` exposes the session `ownSession` names when the policy is made (the planner's `loop start`), and `notify` targets `state.plannerSession`, falling back to that own session only when the record has none. A loop hosted in a Paseo terminal or a detached process, which runs outside the planner's session, now wakes the planner that started it.
+- `govkit/bin/lib/loop.mjs`: a new exported `eligibleTasks(plan)` (used by `executionPolicy().tasks()`) walks the plan's tasks in order and stops at the first task that is not mechanically eligible, so a direct caller on a mixed plan cannot dispatch a later eligible task out of order; an all-eligible plan still lists every task in plan order.
+- `tests/govkit/loop.test.mjs`: one case reads a committed mixed plan and asserts `executionPolicy().tasks()` gives only task 1 (then both tasks for an all-eligible plan), and one case starts a record in a planner session, adopts it in a sessionless process and asserts the single queued wake goes to the saved session.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs
+- Expected: exits 0 with all cases passing
+- Result: 18 tests, 18 pass, 0 fail (exit 0). Both new cases fail on the previous code: `tasks()` returned [1, 3], and the notice went nowhere because the loop process had no own session.
+
+## Differs from the task
+No. The persistence lives in `engine`/`emptyLoop`, which `govkit loop start` reaches through `loopCommand`, so the record holds `plannerSession` before any loop host is launched; `action.mjs` needed no change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

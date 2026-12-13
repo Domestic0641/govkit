@@ -74,10 +74,13 @@ export function fileStore(repo, plan) {
 }
 
 // ---- the state
-export function emptyLoop({plan, run, mode = 'execution', tasks = [], now = Date.now()}) {
+export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSession = null, now = Date.now()}) {
   const at = iso(now);
   return {
     version: LOOP_VERSION, plan, run, mode, state: 'launching', started: false, createdAt: at, updatedAt: at,
+    // The planner session that started the run: a loop hosted in a terminal or a detached process has no session of its own to name, so the record
+    // carries the one to wake (executionPolicy().notify reads it).
+    plannerSession,
     tasks: (tasks ?? []).map(t => typeof t === 'object' && t ? t : {n: t}).map(t => ({n: t.n, write: [...(t.write ?? [])], read: [...(t.read ?? [])],
       profile: t.profile ?? null, state: 'pending', attempts: [], hand: null, retry: null})),
     current: null, authorized: [], baseline: null, seen: [], notified: false, notify: null, blocker: null,
@@ -91,7 +94,8 @@ export function engine({plan, run = null, mode = 'execution', policy, host, stor
   const st = store ?? (repo ? fileStore(repo, plan) : memoryStore());
   const saved = st.load ? st.load() : null;
   const same = !!saved && saved.version === LOOP_VERSION && saved.plan === plan && (!run || saved.run === run);
-  const state = same ? saved : emptyLoop({plan, run: run ?? newRun(clock()), mode: policy?.mode ?? mode, tasks: policy?.tasks?.({plan, repo, mode}) ?? [], now: clock()});
+  const state = same ? saved : emptyLoop({plan, run: run ?? newRun(clock()), mode: policy?.mode ?? mode, tasks: policy?.tasks?.({plan, repo, mode}) ?? [],
+    plannerSession: policy?.plannerSession ?? null, now: clock()});
   const loop = {plan, mode: state.mode, policy, host, store: st, clock, state, run: state.run};
   loop.save = () => { state.updatedAt = iso(clock()); st.save(state); };
   if (!same) loop.save();
@@ -494,6 +498,18 @@ export function stopLoopHost({launcher = null, host = null, env = process.env} =
 }
 
 // ---- the execution policy: a plan's eligible tasks, run in the change's worktree on the loop's own hands
+// The tasks an execution run may take, in plan order up to the first task that is not eligible: a later eligible task is never taken before an earlier
+// one the planner does itself (a mixed plan is handed task by task instead).
+export function eligibleTasks(plan) {
+  const out = [];
+  for (const t of plan?.tasks ?? []) {
+    if (t.n === null) continue;
+    if (!t.mechanical?.eligible) break;
+    const a = assignmentOf(t, {actions: t.actions});
+    out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null});
+  }
+  return out;
+}
 // Each attempt is handed on as the loop's own hand (`hand`, `unit: 'tasks'`, with the loop identity), so no planner notice or timer is set and the
 // result returns to the loop. The task's approved proof runs in code against the uncommitted worktree (`worktreeProof`); only after it passes is the
 // one settled evidence entry filed (`fileLoopEvidence`), and the planner is woken once, when the run finishes or stops.
@@ -501,10 +517,7 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
   const tasks = () => {
     let plan;
     try { plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''); } catch { return []; }
-    return (plan.tasks ?? []).filter(t => t.n !== null && t.mechanical?.eligible).map(t => {
-      const a = assignmentOf(t, {actions: t.actions});
-      return {n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null};
-    });
+    return eligibleTasks(plan);
   };
   const taskOf = n => {
     try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; }
@@ -512,6 +525,9 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
   const l = ctx?.launcher ?? null, me = l ? ownSession(l, ctx?.env ?? process.env)?.id ?? null : null;
   return {
     mode: 'execution',
+    // The session that started the run, read when the policy is made in the planner's own turn and saved in the loop record by engine(); a loop process
+    // outside that session wakes it from the record instead of its own empty session (Task 7.1).
+    plannerSession: me,
     tasks,
     profileFor: rec => (LOOP_PROFILES.includes(rec?.profile) ? rec.profile : PROFILE_DEFAULT),
     retries: 1,
@@ -527,9 +543,10 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
       return fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand});
     },
     notify: (loop, state, text) => {
-      if (!l || !me) return {ok: false, why: 'this run was started outside a session, so there is no planner to wake'};
+      const planner = state?.plannerSession ?? me;
+      if (!l || !planner) return {ok: false, why: 'this run was started outside a session, so there is no planner to wake'};
       if (operationsOf(l).notify !== true) return {ok: false, why: 'the host cannot tell a session'};
-      return notifySession(l, me, text, ctx?.env ?? process.env);
+      return notifySession(l, planner, text, ctx?.env ?? process.env);
     },
     notifyText: notifyText,
   };
