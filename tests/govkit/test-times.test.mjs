@@ -56,11 +56,14 @@ test('the cost counts the added, changed and removed files only, against a basel
 test('a new or changed file over its limit needs an accepted line naming it; corrected does not settle it; an old file needs none', () => {
   const over = [{file: 'tests/a.test.mjs', seconds: 70, mark: 'new'}, {file: 'tests/b.test.mjs', seconds: 80, mark: 'changed'}, {file: 'tests/c.test.mjs', seconds: 90, mark: 'old'}];
   assert.match(slowLine(over[0], 60), /^- \[open\] the test file `tests\/a\.test\.mjs` is new and took 70 s in the run, over its 60 s limit.* · evidence: .* · touches: delivery$/);
-  const lines = [{status: 'accepted', text: 'the test file `tests/a.test.mjs` is new … · why: the owner allows it'}, {status: 'corrected', text: 'the test file `tests/b.test.mjs` … trimmed'}];
-  assert.deepEqual(unsettled(over, lines).map(o => o.file), ['tests/b.test.mjs']);
-  assert.deepEqual(acceptedOver(over, lines).map(o => o.file), ['tests/a.test.mjs']);
-  assert.deepEqual(unsettled(over, []).map(o => o.file), ['tests/a.test.mjs', 'tests/b.test.mjs']);
-  assert.deepEqual(unsettled(over, [{status: 'accepted', text: 'the test file `tests/xa.test.mjs`'}]).map(o => o.file), ['tests/a.test.mjs', 'tests/b.test.mjs'], 'a longer path is not the file');
+  const allow = (file, seconds) => `the test file \`${file}\` took ${seconds} s · allowed: 65-75 s · scope: p1 · until: 2026-12-31 · why: measured · owner: "allow ${file} at 65-75 s for p1 through 2026-12-31"`;
+  const when = {name: 'p1', today: '2026-12-12'};
+  const lines = [{status: 'accepted', text: allow('tests/a.test.mjs', 70)}, {status: 'corrected', text: 'the test file `tests/b.test.mjs` … trimmed'}];
+  assert.deepEqual(unsettled(over, lines, when).map(o => o.file), ['tests/b.test.mjs']);
+  assert.deepEqual(acceptedOver(over, lines, when).map(o => o.file), ['tests/a.test.mjs']);
+  assert.deepEqual(unsettled(over, [], when).map(o => o.file), ['tests/a.test.mjs', 'tests/b.test.mjs']);
+  assert.deepEqual(unsettled(over, [{status: 'accepted', text: 'the test file `tests/xa.test.mjs`'}], when).map(o => o.file), ['tests/a.test.mjs', 'tests/b.test.mjs'], 'a longer path is not the file');
+  assert.deepEqual(unsettled(over, [{status: 'accepted', text: 'the test file `tests/a.test.mjs` took 70 s; the owner allows it'}], when).map(o => o.file), ['tests/a.test.mjs', 'tests/b.test.mjs'], 'an older free-text acceptance is history, not permission');
   assert.ok(named('see `tests/a.test.mjs`.', 'tests/a.test.mjs')); assert.ok(!named('tests/a.test.mjs.bak', 'tests/a.test.mjs'));
 });
 

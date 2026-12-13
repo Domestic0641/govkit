@@ -223,7 +223,9 @@ test('the check is not run again on the same code: reused from the start, from t
   writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
   const said = [], c = {...ctx(wt), say: l => said.push(l)};
   const out = start(c, {action: 'delivery-review', name: 'p1', full: true}).output;
-  assert.match(said[0], /^running 1 proof and the project's check: 140 s expected, stopped at 560 s at most$/);
+  // The normal start states the foreground once on this host, then what it runs; the same initiator as the explicit command.
+  assert.match(said[0], /^checking in the foreground: /);
+  assert.ok(said.some(l => /^running 1 proof and the project's check: 140 s expected, stopped at 560 s at most$/.test(l)));
   assert.match(out, /Mechanical check\n\nTasks: all\./);
   assert.match(out, /\nWho reviews: /);
   const first = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
@@ -233,15 +235,17 @@ test('the check is not run again on the same code: reused from the start, from t
   git(wt, 'commit', '-q', '--allow-empty', '-m', 'nothing');
   said.length = 0;
   start(c, {action: 'delivery-review', name: 'p1'});
-  assert.deepEqual(said, [], 'nothing ran');
+  assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), [], 'nothing ran, though the foreground mode is still stated');
   assert.match(deliverCheckCommand(c, {name: 'p1'}).output, /Reused: the code is unchanged since the check at/);
-  assert.deepEqual(said, []);
+  // The foreground is stated visibly on a host that cannot notify and wake a session; nothing else is said or run.
+  assert.match(said.at(-1), /^checking in the foreground: /);
+  assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), []);
   deliverCheckCommand(c, {name: 'p1', fresh: true});
-  assert.match(said[0], /^running 1 proof and the project's check/);
+  assert.ok(said.some(l => /^running 1 proof and the project's check/.test(l)));
   said.length = 0;
   writeFileSync(join(wt, 'search.txt'), 'changed\n'); git(wt, 'commit', '-q', '-am', 'change the code');
   deliverCheckCommand(c, {name: 'p1'});
-  assert.match(said[0], /^running 1 proof and the project's check/);
+  assert.ok(said.some(l => /^running 1 proof and the project's check/.test(l)));
 }));
 
 test('a changed Proof line runs that task\'s proof again, alone; the other proofs are reused and no stale flag comes back', () => inRepo(repo => {
@@ -291,7 +295,7 @@ test('govkit deliver-check on the command line prints the check; it is stored on
   const wt = delivered(repo);
   const run = (...a) => execFileSync('node', [KIT, 'deliver-check', 'p1', ...a], {cwd: wt, env: NOLAUNCH, encoding: 'utf8'});
   const out = run('--no-project-check', '--tasks', '1');
-  assert.match(out, /^running 1 proof: 120 s expected, stopped at 480 s at most\n# Mechanical delivery check: plan p1\n\nTasks: 1\. /);
+  assert.match(out, /^(checking in the foreground: [^\n]*\n)?running 1 proof: 120 s expected, stopped at 480 s at most\n# Mechanical delivery check: plan p1\n\nTasks: 1\. /);
   assert.match(out, /flags: none\n\n\(Not stored: no delivery review is started for this plan\.\)\n$/);
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   assert.ok(!run('--timeout', '5').includes('Not stored'));

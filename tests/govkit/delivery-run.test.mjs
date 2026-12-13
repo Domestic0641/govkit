@@ -9,7 +9,7 @@ import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {deliverCheck, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
-import {reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute} from './flow.mjs';
 
@@ -20,7 +20,9 @@ async function plannedModule(name) {
 const R = await plannedModule('verification-run');
 const V = await plannedModule('verification-inputs');
 
-import {fake, cleanup} from './hand-shared.mjs';
+import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
+import {fake, cleanup, ctx as hostCtx, packetOf} from './hand-shared.mjs';
 after(cleanup);
 
 const T = {name: 'p1', label: 'plan p1'};
@@ -319,4 +321,35 @@ test('notification: foreground fallback reports both the mode and actual outcome
   const out = cli(delivered(repo), {}, 'deliver-check', 'p1');
   assert.match(out, /foreground/i);
   assert.match(out, /project check: .*passed/i);
+}));
+
+// The normal delivery start and the explicit command take the same initiator: on a host that can notify and wake a session the
+// check is one claimed background generation, and packet or record creation only ever reads it. A pending run is never a pass.
+const waitTerminal = (wt, ms = 10000) => {
+  const end = Date.now() + ms;
+  for (let r = R.readRun(wt, 'p1'); !(r && ['passed', 'failed', 'timed out'].includes(r.state)) && Date.now() < end; r = R.readRun(wt, 'p1'))
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+  return R.readRun(wt, 'p1');
+};
+test('notification: the normal delivery start launches one background check, and packet or record reads launch none', () => inRepo(repo => {
+  // The first task's proof is slow enough that the run is still going while the packet and the record are made.
+  const wt = delivered(repo, {proof: '`sleep 3; cat search.txt` exits 0 and prints `DELIVERED-FILE`'}), host = fake(),
+    env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'});
+  const first = R.readRun(wt, 'p1');
+  assert.ok(first, 'the normal delivery start claimed a check generation');
+  assert.equal(first.generation, 1);
+  assert.match(String(first.state), /starting|running/);
+  assert.ok(host.calls().some(a => a[0] === 'heartbeat' && a[1] === 'create'), 'the host that can recover is given the timed wake');
+  assert.ok(!host.calls().some(a => a[0] === 'run'), 'no agent is launched to supervise the check');
+  // Reading for a reviewer packet, and creating the delivery-review record, consume the stated state and start nothing.
+  const id = hand(hostCtx(wt, {launcher: fake().l}), {name: 'p1', unit: 'delivery-review'}).id;
+  assert.equal(R.readRun(wt, 'p1').generation, 1, 'packet assembly launched no second check');
+  assert.match(packetOf(wt, id), /no mechanical check is recorded|check is (starting|running)/i, 'the packet states that the check has no result yet');
+  recordNew(hostCtx(wt, {env}), {name: 'p1', kind: 'delivery-review'});
+  assert.equal(R.readRun(wt, 'p1').generation, 1, 'record creation launched no check');
+  // The one generation ends as its own record: nothing has to be restarted to read it.
+  const done = waitTerminal(wt);
+  assert.ok(done && ['passed', 'failed', 'timed out'].includes(done.state), `the run did not reach a terminal state: ${JSON.stringify(done)}`);
+  assert.equal(done.generation, 1, 'no second generation was ever claimed');
 }));

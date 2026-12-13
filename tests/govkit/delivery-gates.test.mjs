@@ -3,7 +3,7 @@
 // Decisions in-process; a thin disposable Git boundary for packets, the proposed merge and the recorded replay; synthetic case data.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, readdirSync, readFileSync} from 'node:fs';
+import {writeFileSync, readdirSync, readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {Refusal, start, next, STOP_AT} from '../../govkit/bin/lib/action.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
@@ -76,7 +76,7 @@ function withResearch(repo) {
 }
 const approvalCommit = wt => git(wt, 'log', '--format=%H', '--grep=^planning: plan written', '-1').trim();
 const missingResearch = packet => researchMarks.filter(mark => !packet.includes(mark));
-const names = (packet, kind, n) => new RegExp(`\\b${kind}s? .{0,20}\\b${n}\\b`, 'i').test(packet);
+const names = (packet, kind, n) => new RegExp(`\\b${kind}(?:y|ies) .{0,20}\\b${n}\\b`, 'i').test(packet);
 
 test('packet: the first reviewer packet locates the actual approval and every cited report', () => inRepo(repo => {
   const wt = withResearch(repo);
@@ -249,7 +249,7 @@ const snap = (repo, wt) => {
   return {
     defaultBranch: one(repo), change: one(wt), common: git(repo, 'for-each-ref', '--format=%(refname) %(objectname)'),
     objects: readdirSync(join(common, 'objects'), {recursive: true}).sort(),
-    drafts: readdirSync(draftDir).sort().map(f => [f, readFileSync(join(draftDir, f), 'utf8')]),
+    drafts: (existsSync(draftDir) ? readdirSync(draftDir) : []).sort().map(f => [f, readFileSync(join(draftDir, f), 'utf8')]),
     records: git(repo, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/heads/records'),
   };
 };

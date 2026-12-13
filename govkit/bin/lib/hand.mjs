@@ -18,7 +18,7 @@ import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {checkFor, fillDelivery} from './deliver.mjs';
+import {recordedCheck, fillDelivery} from './deliver.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
@@ -233,6 +233,15 @@ function approvedMeaning(repo, t) {
   }
   return {text, reasons};
 }
+// The commit that first recorded an entry of the plan's ledger, so that a reviewer locates the decision itself, not an account of it.
+const shortRefOf = (repo, at) => git(repo, ['rev-parse', '--short', at], {soft: true})?.trim() || String(at).slice(0, 9);
+function entryCommit(repo, name, number) {
+  const path = planLedger(name), commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', path]) ?? '').split('\n').filter(Boolean);
+  for (const h of commits) {
+    try { if (parseLedger(readAt(repo, h, path) ?? '').entries.some(e => e.number === number)) return h; } catch { /* unreadable at that commit */ }
+  }
+  return null;
+}
 // A re-review (the plan's ledger holds a committed review of this kind) is bounded to what changed since the latest one read; when the
 // Meaning changed since then, the Meaning's diff is added, and when over half of it changed it is a first review again.
 function reviewInputs(repo, t, unit, doc, started, ctx) {
@@ -266,8 +275,16 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   for (const c of caps) { const r = readAt(repo, ref, requirementsFile(c)); give(`Requirements now: ${c}`, r ? fence(r).join('\n') : `none yet (${requirementsFile(c)} is not on the default branch)`, `${requirementsFile(c)} on ${ref}`); }
   const kt = kitTextBlock(repo, plan, caps); if (kt) give(kt.heading, kt.body, `${requirementsFile('kit-text')} on ${ref}`);
   let research = []; try { research = parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { /* listed as missing */ }
-  for (const n of plan.research.cited) { const e = research.find(x => x.number === n); give(`Research #${n}`, e ? fence(e.raw).join('\n') : 'missing', `entry ${n} of ${RESEARCH_FILE} on the ${RECORDS_BRANCH} branch`); }
+  // The research the plan relies on is authority, not delta: every cited report is given in full, in a bounded re-review too.
+  for (const n of plan.research.cited) { const e = research.find(x => x.number === n); inputs.push({heading: `Research #${n}`, body: e ? fence(e.raw).join('\n') : 'missing'}); }
   give('The plan', fence(text).join('\n'), `${join(repo, rel)} (read it at HEAD)`);
+  // The authority a limited review traces: the recorded approval, by the commit that holds it and its entry, or that there is none.
+  if (unit === 'plan-review') {
+    const ap = [...ledger].reverse().find(e => hv(e, 'kind') === 'approval'), at2 = ap ? entryCommit(repo, t.name, ap.number) : null;
+    inputs.push({heading: 'Approval', body: ap
+      ? `The owner approved this plan in entry ${ap.number}, recorded by commit ${at2 ? shortRefOf(repo, at2) : 'unknown'}: read it at \`git show ${at2 ?? 'HEAD'}:${planLedger(t.name)}\`. This packet is a locator, not the approval.`
+      : 'No plan approval is recorded for this plan: read nothing in it as approved by the owner.'});
+  }
   const evidence = ledger.filter(e => hv(e, 'kind') === 'evidence');
   if (unit === 'delivery-review' && !again) {
     for (const e of evidence) inputs.push({heading: `Evidence entry ${e.number}`, body: fence(e.raw).join('\n')});
@@ -276,12 +293,18 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const short = c => git(repo, ['rev-parse', '--short', c]).trim();
   const reasons = unit === 'plan-review' ? unchangedReasons(repo, t) : [];
   if (reasons.length && !again) inputs.push({heading: 'Written with --unchanged', body: `Written with --unchanged since the last plan review: ${reasons.join('; ')}`});
-  // The mechanical check made at the start of the delivery review (or now, when the commit moved since): the reviewer does not run the proofs again.
+  // The mechanical check the delivery review started with, consumed as evidence: packet assembly never starts, waits for or
+  // replaces a check. A recorded check of another commit is read as history; with none, the packet says the check is made outside.
   let dc = null;
   if (unit === 'delivery-review') {
-    dc = checkFor(repo, t, {held: started?.deliverCheck, es: ledger, ctx});
-    if (started && dc !== started.deliverCheck) updateStart(draftDir(repo, t), cur => ({...cur, deliverCheck: dc}));
-    inputs.push({heading: 'Mechanical check', body: fence(dc.text.replace(/^# .*\n\n/, ''), 'text').join('\n')});
+    const head = commitOf(repo, 'HEAD'), held = started?.deliverCheck;
+    if (held && held.head === head) dc = held;
+    else {
+      const e = [...ledger].reverse().find(x => hv(x, 'kind') === 'delivery-review'), r = e ? recordedCheck(e) : null;
+      if (r) dc = {head, state: r.state, proofs: r.proofs, mech: r.mech, openLines: [], text: `# Mechanical delivery check: plan ${t.name}\n\n## Proofs run\n\n${r.proofs}\n\n## Mechanical check\n\n${r.mech}\n`};
+    }
+    inputs.push({heading: 'Mechanical check', body: dc ? fence(dc.text.replace(/^# .*\n\n/, ''), 'text').join('\n')
+      : `No mechanical check is recorded for this commit. This packet never runs one: it is made outside, by \`govkit deliver-check ${t.name}\`, and a passing verdict waits for its result.`});
   }
   if (unit === 'delivery-review') {
     const from2 = reviewedPlan(repo, t)?.commit, range = from2 ? `${short(from2)}..${short('HEAD')}` : null;
@@ -309,7 +332,13 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
     if (!meaningMoved || approved.text !== meaningAt(from)) M.push('', 'Against the Meaning the owner last approved:', '', ...fence(lineDiff(approved.text, meaningNow).text, 'diff'));
   }
   if (!M.length) M.push(unapproved ? 'Unchanged since the earlier review; the owner has not approved it yet.' : `Unchanged since its approval: ${approved.text !== null && approved.text === meaningNow ? 'yes' : 'no'}.`);
-  const lead = [{heading: 'Earlier findings, with their settlements', body: settled.join('\n')}, {heading: 'Meaning', body: M.join('\n')}, ...after];
+  // A re-review is bounded by authoritative locators: the earlier review's entry and commit, the evidence it could read, and the
+  // baselines it was made from. The old packet is not repeated; only what changed since is given in full.
+  const earlierCommit = entryCommit(repo, t.name, last.number), earlierEvidence = ledger.filter(e => hv(e, 'kind') === 'evidence' && e.number < last.number).map(e => e.number);
+  const fullBase = unit === 'delivery-review' ? reviewedPlan(repo, t)?.commit ?? null : [...ledger].reverse().find(e => hv(e, 'kind') === 'approval');
+  const fullBaseCommit = fullBase && typeof fullBase === 'object' ? entryCommit(repo, t.name, fullBase.number) : fullBase;
+  const locator = `The earlier review is review entry ${last.number} (${hv(last, 'route')}), recorded by commit ${earlierCommit ? shortRefOf(repo, earlierCommit) : 'unknown'}; it read the change at ${at}. ${earlierEvidence.length ? `Evidence entries ${earlierEvidence.join(', ')} were available to it; read each at that commit (${earlierCommit ?? 'HEAD'}).` : 'No evidence entry was available to it.'}${fullBaseCommit ? ` The full baseline is ${shortRefOf(repo, fullBaseCommit)}.` : ''}`;
+  const lead = [{heading: 'Earlier review, by commit and entry', body: locator}, {heading: 'Earlier findings, with their settlements', body: settled.join('\n')}, {heading: 'Meaning', body: M.join('\n')}, ...after];
   if (unit === 'delivery-review') {
     const added = evidence.filter(e => e.number > last.number);
     lead.push(...(added.length ? added.map(e => ({heading: `Evidence entry ${e.number} (added since)`, body: fence(e.raw).join('\n')})) : [{heading: 'Evidence added since', body: 'none'}]));

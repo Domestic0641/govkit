@@ -88,8 +88,10 @@ export function pickBaseline(candidates) {
   return ok.length ? ok.reduce((best, c) => c.at > best.at || (c.at === best.at && String(c.name) > String(best.name)) ? c : best) : null;
 }
 // For the files the change added, changed or removed: each file's time and tests before and now, and the net seconds and tests, counted on those files only.
-// Null with no baseline. `before` and `now` are `files` maps.
-export function costAgainst({before, now, added = [], changed = [], removed = []}) {
+// Null with no baseline. `before` and `now` are `files` maps. A delta is stated only for a supported like-for-like comparison:
+// a baseline with a measurement for the files (not an empty one), on files whose test count did not change, and with no
+// `contention` (something else shared the machine). Anything else discloses why, and never claims a delta.
+export function costAgainst({before, now, added = [], changed = [], removed = [], contention = null}) {
   if (!isMap(before)) return null;
   const touched = [...new Set([...added, ...changed, ...removed])].sort(), rows = [];
   for (const file of touched) {
@@ -98,24 +100,66 @@ export function costAgainst({before, now, added = [], changed = [], removed = []
     rows.push({file, before: b, now: n, kind: removed.includes(file) ? 'removed' : added.includes(file) ? 'new' : 'changed'});
   }
   const sum = (key, side) => rows.reduce((x, r) => x + (r[side]?.[key] ?? 0), 0);
-  return {rows, seconds: round(sum('seconds', 'now') - sum('seconds', 'before')), tests: sum('tests', 'now') - sum('tests', 'before')};
+  const hasBaseline = rows.some(r => r.before !== null);
+  const why = contention ? `contention: ${contention}` : !hasBaseline ? 'no baseline to compare against' : null;
+  const comparable = !why;
+  return {rows, seconds: comparable ? round(sum('seconds', 'now') - sum('seconds', 'before')) : null,
+    tests: sum('tests', 'now') - sum('tests', 'before'), comparable, why};
 }
 const sec = x => x === null ? 'not timed' : `${x.seconds} s`;
-// The lines the owner is shown for a cost (or one line saying there is no baseline).
+// The lines the owner is shown for a cost (or one line saying there is no baseline). A comparison that is not supported
+// gives its rows but states no delta, and says why.
 export function costLines(cost) {
   if (!cost) return ['Test files this change touched, before and now: no baseline (no earlier change recorded its times)'];
+  const rows = `Test files this change touched, before and now: ${cost.rows.length ? cost.rows.map(r => `${r.file} ${sec(r.before)} → ${sec(r.now)}`).join('; ') : 'none timed'}`;
+  if (cost.comparable === false) return [rows, `Net on those files: not stated: ${cost.why ?? 'no supported comparison'}`];
   const net = cost.seconds === 0 ? 'no net change' : `${Math.abs(cost.seconds)} s ${cost.seconds > 0 ? 'added' : 'saved'}`;
-  return [`Test files this change touched, before and now: ${cost.rows.length ? cost.rows.map(r => `${r.file} ${sec(r.before)} → ${sec(r.now)}`).join('; ') : 'none timed'}`, `Net on those files: ${net}`];
+  return [rows, `Net on those files: ${net}`];
 }
 
 // ---- the finding for a new or changed file over its limit
 export const slowClaim = (o, limit) => `the test file \`${o.file}\` is ${o.mark} and took ${o.seconds} s in the run, over its ${limit} s limit: trim it, or let it stand and the owner allows it at acceptance`;
 export const slowLine = (o, limit) => `- [open] ${slowClaim(o, limit)} · evidence: the project check in the mechanical check · touches: delivery`;
-// The files of `over` (new or changed ones) that no `accepted` finding line names, among the finding lines of the ledger and of the draft (`{status, text}`).
-export function unsettled(over, lines) {
-  const accepted = (lines ?? []).filter(l => l.status === 'accepted');
-  return over.filter(o => o.mark !== 'old' && !accepted.some(l => named(l.text, o.file)));
+// The owner's permission for one over-limit measurement, as an `accepted` finding line carries it: the exact file, a numeric
+// range in seconds, the change it is scoped to, the date it runs to, and the owner's own answer. A line that lacks any of
+// these — an older free-text acceptance, or one that names only the file — is history, not permission.
+const field = (text, key) => new RegExp(`·\\s*${key}:\\s*([^·\\n]*)`, 'i').exec(String(text ?? ''))?.[1]?.trim() ?? '';
+const day = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v ?? '').trim()); return m ? Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]) : null; };
+const todayOf = t => typeof t === 'string' ? day(t) : day(t instanceof Date ? t.toISOString() : new Date().toISOString());
+export function permissionOf(text, o) {
+  const file = /the test file `([^`]+)`/.exec(String(text ?? ''))?.[1] ?? null;
+  if (!file || file !== o.file) return false;
+  const range = /(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*s/.exec(field(text, 'allowed'));
+  if (!range) return false;
+  const [lo, hi] = [Number(range[1]), Number(range[2])];
+  if (!(o.seconds >= lo && o.seconds <= hi)) return false;
+  if (field(text, 'scope') !== String(o.name ?? '')) return false;
+  const until = day(field(text, 'until')), today = todayOf(o.today);
+  if (until === null || today === null || until < today) return false;
+  return !!field(text, 'owner');
 }
-export const acceptedOver = (over, lines) => over.filter(o => o.mark !== 'old' && !unsettled([o], lines).length);
+// The files of `over` (new or changed ones) that no `accepted` finding line settles with a valid permission, among the finding
+// lines of the ledger and of the draft (`{status, text}`). `o`: {name, today} — the change the permission is scoped to and the day it is read on.
+export function unsettled(over, lines, o = {}) {
+  const opts = {name: o.name ?? null, today: o.today ?? null};
+  const accepted = (lines ?? []).filter(l => l.status === 'accepted');
+  return over.filter(x => x.mark !== 'old' && !accepted.some(l => permissionOf(l.text, {...opts, file: x.file, seconds: x.seconds})));
+}
+export const acceptedOver = (over, lines, o = {}) => over.filter(x => x.mark !== 'old' && !unsettled([x], lines, o).length);
+// The whole-check warnings of several runs, grouped by the cause they share (what ran long), with every measurement kept:
+// [{cause, expected, measurements: [{seconds, tests}]}]. One line is said for the group, never one per run.
+export function groupWarnings(runs) {
+  const by = new Map();
+  for (const r of runs ?? []) {
+    if (!r || typeof r.what !== 'string' || !r.what) continue;
+    const g = by.get(r.what) ?? {cause: r.what, expected: r.expected ?? null, measurements: []};
+    g.measurements.push({seconds: r.seconds, tests: r.tests ?? null});
+    if (r.expected !== null && r.expected !== undefined) g.expected = r.expected;
+    by.set(r.what, g);
+  }
+  return [...by.values()];
+}
+// One warning line for a group, naming each measurement.
+export const warningLine = g => `${g.cause} took ${g.measurements.map(m => `${m.seconds} s`).join(' and ')}${g.expected === null || g.expected === undefined ? '' : ` (expected ${g.expected} s)`}`;
 // The follow-up an old file over its limit gives.
 export const oldSummary = (o, limit) => `The test file ${o.file} took ${o.seconds} s in the run, over its ${limit} s limit: trim it or let the owner allow it`;

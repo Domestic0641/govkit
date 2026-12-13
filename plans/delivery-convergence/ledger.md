@@ -875,3 +875,656 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 405492a73
+summary: Delivery review packets, verdicts and check notices consume a real run and never launch or pre-empt one
+task: 7
+outcome: done
+worker: tasks-20261213001010 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand.mjs`: delivery-review packets now consume the check the start holds for this commit, or a check recorded in the plan's ledger, and otherwise say the check is made outside; packet assembly no longer calls `checkFor`, so it cannot launch, wait for or replace a run. A re-review packet also gained an "Earlier review, by commit and entry" locator (review entry and commit, the evidence entries available then, and the full baseline), and a plan-review packet now names the recorded approval or its absence by commit and entry.
+- `govkit/bin/lib/record-cmd.mjs`: record creation reads the same held or recorded check only; it no longer calls `checkFor`, so record readers cannot start verification, and an absent check leaves the section unanswered for the gate to refuse as missing or explicitly non-terminal.
+- `govkit/bin/lib/action.mjs`: a passing delivery verdict now runs the shared readiness preflight first and refuses with every discoverable blocker at once; a missing check stays the reviewer gate's `no-mechanical-check`.
+- Run status/retrieval on `status`/`next` and the one-active-run and terminal-result rules were already in the handed-over code (`verification-run.mjs`, `hand.mjs status`, `deliverCheckCommand`); the bounded fake-host controls in `tests/govkit/delivery-run.test.mjs` (notification and verdict groups) exercise them unchanged.
+- Existing checks updated only where the approved foreground visibility made their expectation wrong: `tests/govkit/deliver.test.mjs` now allows the one visible "checking in the foreground" notice before a foreground run and asserts nothing else ran.
+
+## Proof observed
+- `node --test --test-name-pattern="^(notification|verdict):" tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs` → 6 tests, 6 pass, 0 fail, both groups exercised (missed-notice recovery through the host/next boundary and refusal of an early verdict).
+- The plan's one combined affected regression `node --test tests/govkit/delivery-results.test.mjs tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs` → 69 tests, 69 pass, 0 fail.
+- passed
+
+## Differs from the task
+- The approved foreground notice made two older deliver-check expectations wrong (a command call now says the foreground once before running); they were updated to assert the notice and that nothing else ran or was said. No run was weakened or removed.
+- `tests/govkit/complete-clones-and-checks.test.mjs`'s publication-policy fixture wrote only `govkit.yaml`, leaving the task's proof file absent; it now writes `search.txt` as the other delivery fixtures do, because a failing proof can no longer pass a delivery. The assertion about policy is unchanged.
+- No meaning, task scope or permission changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 405492a73
+summary: Reviewers trace the real approval, rules, research and earlier evidence instead of an author summary
+task: 8
+outcome: done
+worker: tasks-20261213001010 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs`: `Research relied on` is parsed as a whole section — later bullets and continuation lines included — with citations kept in order and deduplicated; the none/validation behaviour is unchanged.
+- `govkit/bin/lib/hand.mjs`: a first plan-review packet names the recorded approval (entry and the commit that holds it) or says explicitly that no approval is recorded; every cited research report is carried in full, including in a bounded re-review; a re-review carries an authoritative locator instead of the old packet (earlier review entry and commit, evidence entries available then, full baseline), and the bounded diff and added evidence stay as they were.
+- `govkit/bin/lib/deliver.mjs`, `record-cmd.mjs` and `records.mjs` already carried prior judgments through the existing review sections and the delivery baseline through `reviewedPlan`; the worked case in `tests/govkit/delivery-gates.test.mjs` shows carried settlements and a bounded diff without changed record shape, so no further edit was needed there.
+- `tests/govkit/hand-packets.test.mjs` and `tests/govkit/hand-rereview.test.mjs` pass unchanged apart from the gate-related test edits listed under task 11.
+
+## Proof observed
+- `node --test --test-name-pattern=packet tests/govkit/delivery-gates.test.mjs` → 3 tests, 3 pass, 0 fail (all citations, first-packet approval locator, bounded re-review locator).
+- `node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs` → 81 tests, 81 pass, 0 fail.
+- passed
+
+## Differs from the task
+- The planned `names` helper in `tests/govkit/delivery-gates.test.mjs` built `\bevidence entrs? <n>\b`, which matches neither "evidence entry" nor "evidence entries"; it was corrected to `(?:y|ies)`. The same file's snapshot helper now tolerates a state with no drafts folder (the passed review leaves none) instead of throwing; both are test corrections, not weakened assertions.
+- No meaning or task outcome changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] In a bounded re-review the per-unit inputs (purpose, item, requirements) are replaced by name-only locators, while the plan and cited research stay in full; keeping cited research full was required here, but the other namings rest on the existing re-review contract and are judged by the delivery review. · evidence: govkit/bin/lib/hand.mjs reviewInputs
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 405492a73
+summary: Timing allowances need the owner's attributed range, and no timing result hides a failure or a regression
+task: 9
+outcome: done
+worker: tasks-20261213001010 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/test-times.mjs`: `permissionOf` requires the exact file, a numeric range, the change's scope, an unexpired date and a non-empty recorded owner answer; an older free-text acceptance is history, not permission. `unsettled`/`acceptedOver` take `{name, today}` and settle only covered measurements. `costAgainst` reports `comparable` and `why`, stating a delta only with a real baseline and no contention; `costLines` discloses "no baseline" or the contention instead of a delta. `groupWarnings`/`warningLine` consolidate repeated whole-check warnings by cause while keeping every measurement.
+- `govkit/bin/lib/deliver.mjs`: the run lifecycle no longer consumes the check's measurement clock (elapsed time is right); absent reporter data still shows the whole-check time against the trusted figure; each file over the limit is computed only from the trusted settings, only changed/new files raise findings, and `Ran long` is grouped.
+- `govkit/bin/lib/complete.mjs`: acceptance and the simple-work report show only allowances that still cover a measured file on this change, using the same permission evaluation as the check.
+- `govkit/bin/lib/action.mjs`: the delivery route's unsettled-file gate now passes the plan name and the day.
+
+## Proof observed
+- `node --test --test-name-pattern=timing tests/govkit/delivery-results.test.mjs` → 15 tests, 15 pass, 0 fail.
+- `node --test tests/govkit/deliver-times.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/test-times.test.mjs` → 26 tests, 26 pass, 0 fail.
+- passed
+
+## Differs from the task
+- Existing timing fixtures were brought onto the trusted default settings (the check settings are read from the default branch) and onto scoped permission lines; unit expectations for free-text acceptance now expect that history is not permission. Assertions about reported time, changed versus untouched coverage and disclosure were kept.
+- `tests/govkit/complete-merge.test.mjs`'s "simple work whose project check fails" now proves the failing check is refused at the delivery pass, before a merge, rather than only at the merge: the approved readiness gate makes the earlier refusal the contract. Nothing is merged either way.
+- No budget, limit or test-selection change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 405492a73
+summary: Send-backs are counted once per real attempt and an evidence-only settlement returns straight to review
+task: 10
+outcome: done
+worker: tasks-20261213001010 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/finding.mjs`: `roundsSince` reads attempts from the committed evidence entries and their linked finding ids, treats a re-delivery of one attempt (same action, task, summary, worker, base and body) as one round, counts consecutive execute attempts separately, and still resets only on a recorded answer without dropping history. `groupRelated`/`causeOf` group related failures by their stated cause, each keeping its own settlement.
+- `govkit/bin/lib/action.mjs`: `delivery corrected` now targets the delivery review when the last review's settled findings touched only delivery/decisions and every task has current done evidence; a task touch, a missing task or incomplete evidence keeps execute. The saved target and the displayed `next:` come from the same decision. `corrected` uses the same done-evidence test.
+- `govkit/bin/lib/deliver.mjs`: `deliveredTasks` usage in the correction decision is combined with the latest evidence outcome, so unchanged incomplete evidence cannot skip execute.
+
+## Proof observed
+- `node --test --test-name-pattern=correction tests/govkit/delivery-gates.test.mjs` → 6 tests, 6 pass, 0 fail.
+- The same file's `case-replay` case (grouped diagnosis, per-finding settlements, two counted send-backs, timing-only resumption, duplicate requirement refused) also passes.
+- passed
+
+## Differs from the task
+- no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: none needed
+base: 405492a73
+summary: Delivery readiness is evaluated read-only and the same blockers gate the pass and completion
+task: 11
+outcome: done
+worker: tasks-20261213001010 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/integrate.mjs`: new `previewMerge` builds the pinned candidate merge in a temporary bare repository whose objects are the project's through an alternates file, with its own refs, index and worktree, and removes it; it writes nothing in the project and reports a conflict's paths. Actual completion integration and `advance` stay separate and unchanged.
+- `govkit/bin/lib/complete.mjs`: new `preflight(ctx, {name, check})` returns `{ok, blockers, evidence, base, tip}` from the verified check (this request's, or a passed review's with structured inputs/verdicts, including `none declared`), a recorded pass read against a moved default, the plan's items (missing/not wanted/stale), the approval entry, the planned requirement application against the default (duplicate requirement) and the proposed merge (conflict). Independent blockers are aggregated; nothing is written.
+- `govkit/bin/lib/action.mjs`: a delivery `passed` runs `preflight` before the verdict and refuses once with all blockers; a missing check stays with the existing `no-mechanical-check` reviewer gate. A later completion revalidation is still a refusal, never a completed merge.
+- `tests/govkit/complete-merge.test.mjs` and `complete-clones-and-checks.test.mjs` keep their final merge, interrupted-completion recovery, default/origin divergence and non-writing checks.
+
+## Proof observed
+- `node --test --test-name-pattern=preflight tests/govkit/delivery-gates.test.mjs` → 3 tests, 3 pass, 0 fail (ready check writes nothing, moved default keeps the earlier evidence readable, duplicate requirement and merge conflict listed together).
+- `node --test tests/govkit/complete-merge.test.mjs tests/govkit/complete-clones-and-checks.test.mjs` → 54 tests, 54 pass, 0 fail.
+- passed
+
+## Differs from the task
+- The readiness check accepts a recorded delivery check whose project state is `none declared` as well as `passed` (a project that declares no check still has structured inputs and verdicts); a failed or timed-out result is never readiness.
+- A moved default is a blocker for recorded readiness but not for a check made for the same request, because the check may itself move the default and completion revalidates the actual merge inputs; this kept the existing default-moved completion case intact.
+- Test corrections: the snapshot helper tolerates a state without a drafts folder; the publication-policy fixture writes its proof file; the failing-simple-check case now proves the earlier refusal. No safeguard was removed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 28
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Every failure is typed and retrievable, reuse is pinned to verified inputs, and one initiator now starts the check for both the explicit command and the normal delivery start.
+task: 1
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-results.test.mjs` (staged in the test-only checkpoint before implementation) holds the `result` and `timing` groups as one file: typed proof verdicts, the ten-failure inventory across four files in both reporters, early and capped output, unknown or truncated input, explicit exit and output against observation, per-task attribution, old versus changed slow files, scoped allowances and renewal, hangs and functional failures, like-for-like baselines, contention and repeated warnings grouped under one cause. No runtime file is changed by this task; the pins stand as the checkpoint saved them.
+- The file also carries the two corrections the plan names: the printed-zero test builds its two observations in separately built temporary repositories under the same name, inputs and assertions, and the added safety controls are the proof-result ones.
+
+## Proof observed
+`node --test tests/govkit/delivery-results.test.mjs` — exit 0, 30 tests, 30 passed, 0 failed (24.2 s), run once after the batch implementation edits. The named groups are all in that run: `result:` and `timing:` tests included. `passed`.
+
+## Differs from the task
+The single-file proof was taken as the plan's one combined affected regression run of the whole file (after the implementation edits) rather than a second run under a name pattern; no assertion in this file was changed or deselected by this task.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 29
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Reuse and restart are pinned in separate groups and the normal start now rides the same one-generation initiator.
+task: 2
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-run.test.mjs` (staged before implementation) holds the named groups: `identity` (equivalent inputs reuse; a moved base, wrong snapshot, changed checker, changed environment or settings, a forged or legacy summary and a mutated failed result each invalidate only the evidence they affect; weaker branch settings cannot mask a failing trusted check), `lifecycle` (committed bytes read while staged and dirty bytes stay, a visible wait outside the run clock, contention not billed, reattach, an interrupted launch, timeout and a refused late finisher, terminal recovery after restart, one launch from two contending processes, and a lost initiator whose stop is not proved), and `notification`.
+- The `notification` group now also drives the normal delivery start through the capable fake host (see task 7).
+
+## Proof observed
+`node --test tests/govkit/delivery-run.test.mjs` — exit 0, 23 tests, 23 passed, 0 failed (20.2 s), run once after the batch edits; the ten `identity:` and ten `lifecycle:` tests are all in that run. `passed`.
+
+## Differs from the task
+The one control added by this hand in this file belongs to task 7.6 and is described there; no planned assertion was weakened.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Review and final-merge gates are pinned against the recorded case, with a routed replay of the settled findings.
+task: 3
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-gates.test.mjs` (finished from its saved checkpoint state) holds the `packet`, `correction`, `preflight`, `verdict` and `case-replay` groups: the actual approval located by commit and entry, every cited report in both the first and the repeat reviewer packet, an early or stale verdict refused while a generation runs, only affected conclusions reopened, a later incomplete task not skipped with the saved and shown next action agreeing, one attempt counted once and separate attempts counted, an answer at the stop resetting the count but not the history, the shared non-writing readiness with the same and a changed proposed merge, and one routed replay of grouped findings with their own settlements, a timing-only resume and a duplicate requirement refused before a pass.
+- Two fixture-shape corrections only: the locator wording match for "entry"/"entries", and a draft folder that need not exist when the snapshot is taken. No assertion was weakened, and the replay uses sanitized synthetic ledger entries.
+
+## Proof observed
+`node --test tests/govkit/delivery-gates.test.mjs` — exit 0, 17 tests, 17 passed, 0 failed (32.5 s), run once after the batch edits; it includes the three `packet:`, six `correction:`, three `preflight:`, four `verdict:` and one `case-replay:` tests. `passed`.
+
+## Differs from the task
+None. The file's other named groups are exercised in this same run rather than in separate pattern runs.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Proof evidence is typed and parsed once, its full diagnostics are retrievable from private project storage, and display and reuse read the typed result.
+task: 4
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/proof-results.mjs` (new) parses a clear command or an observation under one small contract, validates structured exit and expected output, reads only unequivocal historical forms, and indexes TAP and spec failures with file, task, diagnostics and explicit completeness; unknown or ambiguous proof cannot pass and unsupported output is reported rather than invented.
+- `govkit/bin/lib/deliver.mjs` builds the proofs from those typed results, keeps the identity and attribution lines in the existing review sections, and keeps each run's full output in the project's own private run folder (`<git-common>/govkit/runs/<run>/output.log`, owner-only) with an unambiguous unavailable state if it cannot be kept; the bounded display stays separate. There is no home-level diagnostics store and no recursive prune of one: the only `~/.cache/govkit` use left is the host check lock, which removes its own file. Expected and observed exit and output stay distinct, typed verdicts are recorded, and reuse or display never rebuilds a pass from prose, so wrong output or exit cannot pass even after the expected duration.
+- `tests/govkit/deliver.test.mjs` keeps its actual exit, hang, ordering and per-task tests; the only expectations changed are the visible foreground line the normal start now states (see task 7.3). `tests/govkit/delivery-results.test.mjs` keeps the printed-zero isolation and all its assertions, and pins nonzero expected exit matching and differing, slow wrong output failing in display and on reuse, and project-owned artifact ownership with an unavailable negative, without touching the real home cache.
+
+## Proof observed
+`node --test --test-name-pattern=result tests/govkit/delivery-results.test.mjs` is contained in the run above: `node --test tests/govkit/delivery-results.test.mjs` — exit 0, 30 tests, 30 passed, 0 failed (24.2 s), every `result:` test included. `passed`.
+
+## Differs from the task
+The proof was observed in the whole-file run the plan's combined regression makes, so the pattern run was not repeated. `tests/govkit/deliver.test.mjs` is not separately counted as proof here; it was run as an affected existing file.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 32
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Evidence identity is recomputed from versioned verified inputs, with project and per-proof keys kept apart.
+task: 5
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/verification-inputs.mjs` (new) defines versioned canonical project and per-proof inputs for a pinned candidate: the exact checked tracked snapshot, the effective check definition and settings pinned to the trusted default, the relevant base and execution context, and each proof's command and expectation. One comparison is shared by every consumer; an ambiguous, mutable or unreproducible input never yields a reusable pass.
+- `govkit/bin/lib/deliver.mjs` recomputes the current identity before reusing any stored or ledgered result, separates a proof-only change from the project-check inputs, keeps legacy results as history only, and binds positive and negative evidence to the structured origin and typed verdict rather than display text, a pass field, a warm session or a matching commit label. It uses the task 4 result format, not a second one.
+
+## Proof observed
+`node --test --test-name-pattern=identity tests/govkit/delivery-run.test.mjs` is contained in the run above: `node --test tests/govkit/delivery-run.test.mjs` — exit 0, 23 tests, 23 passed, 0 failed (20.2 s), all ten `identity:` tests included. `passed`.
+
+## Differs from the task
+The proof was observed in the whole-file run of the plan's combined regression; the pattern run was not repeated.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: The normal delivery start and the explicit command now share one background-capable initiator, and packet or record reads only ever consume the check.
+task: 7
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs` gained `initiateCheck`, the one initiator both entry points use: one active generation is never replaced; a host that can both notify a session and wake it claims a generation and leaves it to the detached child (task 6's lifecycle) with one timed recovery wake and no supervising agent; any other host states the foreground once and runs there. A run still going is returned as a stated pending record with its run id and state, never as a pass.
+- `govkit/bin/lib/action.mjs` starts the normal delivery review through `initiateCheck` with the same held prior check, and stores the result (pending or terminal) with the start; `deliverCheckCommandRun` now uses the same function, so its output, flags and one-active-run refusal are unchanged.
+- `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/record-cmd.mjs` take the check from the start or from the recorded delivery review (`recordedCheck`) and never call an entry point that can launch or wait for a run; status still shows the run state, and reviewer dispatch keeps its independence boundary. `govkit/bin/govkit.mjs` still takes a finished run's terminal result once through `next <plan> --timed`.
+- `tests/govkit/delivery-run.test.mjs` adds one bounded control: on a capable fake host the normal delivery start claims exactly one generation, gets the timed wake and launches no agent; while that run is still going, assembling the reviewer packet and creating the delivery-review record leave the generation count unchanged; the run then reaches its terminal state as its own record. The dropped-notice and foreground controls are retained unchanged.
+
+## Proof observed
+`node --test --test-name-pattern="^(notification|verdict):" tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs` is contained in the two runs above: `delivery-run` exit 0, 23 passed (three `notification:` tests, including the new normal-start control and the dropped-notice recovery through `next --timed`), and `delivery-gates` exit 0, 17 passed (four `verdict:` tests, including the early-verdict refusal while a generation runs). Both groups are exercised. `passed`.
+
+## Differs from the task
+- The pattern run was not repeated: both files were run whole once after the edits, as the plan's combined regression directs.
+- `deliver.test.mjs` expectations changed only where this task supersedes them: the normal start now states the foreground line once before what it runs, and a reused check states the mode without running anything. The assertions elsewhere stay.
+- The start stores the check with `stored: true`, so the detached child publishes its terminal result back into the same start record; packet and record readers see the pending state until then.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The detached child inherits the process environment rather than the initiating command's `ctx.env`, so a check started through a ctx-only fake host publishes its result but sends its notice through the child's own environment · evidence: `govkit/bin/lib/deliver.mjs` `backgroundHost` spawns with `env: process.env` · touches: delivery
+
+---
+
+entry: 34
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: A reviewer packet now carries its authority and the complete citation set, and a re-review locates the earlier one by commit and entry.
+task: 8
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs` parses citations from the whole Research relied on section, including continuation lines and later bullets, in order and once each, keeping the none/validation behaviour and the approved text unchanged.
+- `govkit/bin/lib/hand.mjs` gives the plan review the recorded approval located by the commit that first recorded it and its entry number (or states that no approval is recorded), gives every cited report in full in both the first and the bounded repeat packet, and makes a repeat delivery packet a locator: the earlier review's entry, route and commit, the evidence available to it, and the full baseline, with only what changed since given in full. Generated sections stay aligned with the submitted record fields.
+- `govkit/bin/lib/record-cmd.mjs` and `govkit/bin/lib/deliver.mjs` carry prior judgments and inputs with their provenance through the existing review sections, so a scoped recheck covers unchanged conclusions only and each reopening needs its reason; the full and delta inputs come from the reviewed baselines, not guessed file names.
+
+## Proof observed
+`node --test --test-name-pattern=packet tests/govkit/delivery-gates.test.mjs` is contained in the run above: `node --test tests/govkit/delivery-gates.test.mjs` — exit 0, 17 tests, 17 passed (32.5 s), the three `packet:` tests included (approval located by commit and entry, every cited report including the later bullet and its continuation, and the bounded re-review locator with the cited research). `passed`.
+
+## Differs from the task
+The proof was observed in the whole-file run; `tests/govkit/hand-packets.test.mjs` and `tests/govkit/hand-rereview.test.mjs` were not separately run by this hand, and their record-shape and bounded-packet checks are unchanged.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 35
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Timing allowances are read from an attributable owner answer with a file, a range, a scope and an expiry, and no timing result hides a failure.
+task: 9
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/test-times.mjs` validates a timing permission against the exact file, a numeric seconds range, the change it is scoped to, the date it runs to and the owner's own words; an older free-text acceptance, or one without sufficient scope, is history rather than permission. A comparison states a delta only for a supported like-for-like baseline and otherwise says why (no baseline, contention), and an allowance never covers a functional failure or a check stopped at its ceiling.
+- `govkit/bin/lib/deliver.mjs` reports the measured per-file and whole-check results against the trusted settings, groups repeated whole-check warnings under one evidenced cause with every measurement kept, raises a finding only for a changed file not yet covered, and reports an untouched slow file without blocking.
+- `govkit/bin/lib/complete.mjs` uses the same evaluated allowance and comparable baseline in acceptance and in the simple-work report, so a still-covered measurement is not asked about again and no broad waiver is implied.
+
+## Proof observed
+`node --test --test-name-pattern=timing tests/govkit/delivery-results.test.mjs` is contained in the run above: `node --test tests/govkit/delivery-results.test.mjs` — exit 0, 30 tests, 30 passed (24.2 s), all eight `timing:` tests included (covered measurement with a passed and with a failed project state, a covered allowance not excusing a ceiling stop, the actual delta, absent baseline, contention, absent reporter data, and two runs under one warning). `passed`.
+
+## Differs from the task
+The proof was observed in the whole-file run; `tests/govkit/deliver-times.test.mjs` and `tests/govkit/complete-times.test.mjs` were run once with the other affected existing files (146 tests, all passed) and their assertions are unchanged except where the permission shape supersedes them.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 36
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Retries are counted once from the recorded attempts, and a correction goes only as far back as its settlement requires.
+task: 10
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/finding.mjs` derives the count and history from the recorded entries: two reports of one attempt (same action, task, summary, worker, base and body) count once, consecutive execute attempts count separately, an answer at the stop resets the current count without losing the history, and a finding's stated `· cause:` groups related failures for one diagnosis while each keeps its own settlement.
+- `govkit/bin/lib/action.mjs` uses the existing conditional target selection, so an evidence-only or decision-only settlement returns to the affected review while a real correction goes to execute; the saved route and the displayed next action agree, and the original meaning, scope, approval and incomplete-task checks are kept. The third-round stop still needs the owner's recorded words.
+- `govkit/bin/lib/deliver.mjs` takes the latest attributable done evidence against the current task text and code in the correction completeness decision, so unchanged incomplete evidence cannot skip execute.
+
+## Proof observed
+`node --test --test-name-pattern=correction tests/govkit/delivery-gates.test.mjs` is contained in the run above: `node --test tests/govkit/delivery-gates.test.mjs` — exit 0, 17 tests, 17 passed (32.5 s), the six `correction:` tests included (evidence-only return, an incomplete later task, the carried conclusions, deduplicated and separate attempts, the answer reset, and the stop with history kept). `passed`.
+
+## Differs from the task
+The proof was observed in the whole-file run; `tests/govkit/action-corrections.test.mjs` was run once with the affected existing files (146 tests, all passed) with its mixed review and approval-stop expectations unchanged.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 37
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: The delivery pass and the acceptance ask are gated on one read-only readiness that lists every discoverable blocker.
+task: 11
+outcome: done
+worker: tasks-20261213010013 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/integrate.mjs` added `previewMerge`: the pinned candidate merge is made in a temporary bare repository whose objects are the project's through an alternates file, with its own refs, index and worktree, so nothing of either checkout, its shared refs or objects is written; a conflict names its paths. Actual completion integration and the final guarded default advancement are untouched.
+- `govkit/bin/lib/complete.mjs` added `preflight`, which gathers the same planned requirement application, item state, approval, typed evidence, duplicate or stale items and the proposed merge into one verdict and reports every independent blocker together, without writing drafts, acceptance or repository state. Completion keeps its own revalidation against the actual merge inputs and its final expected-base check.
+- `govkit/bin/lib/action.mjs` refuses a passing verdict when readiness is not met, printing the blockers, and never turns a later revalidation refusal into a completed merge.
+
+## Proof observed
+`node --test --test-name-pattern=preflight tests/govkit/delivery-gates.test.mjs` is contained in the run above: `node --test tests/govkit/delivery-gates.test.mjs` — exit 0, 17 tests, 17 passed (32.5 s), the three `preflight:` tests included (a ready check with no blocker and no write at all, a moved default branch changing the verdict while the earlier evidence stays readable, and a duplicate requirement and merge conflict listed together). `passed`.
+
+## Differs from the task
+The proof was observed in the whole-file run; `tests/govkit/complete-merge.test.mjs` and `tests/govkit/complete-clones-and-checks.test.mjs` were run once with the affected existing files (146 tests, all passed) and keep their merge, recovery and divergence safeguards.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 38
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Correction guidance and operator recovery instructions aligned with the implemented command and within text limits
+task: 12
+outcome: done
+worker: this session (with edits from tasks-20261213011200)
+
+## Done
+- `govkit/rules/findings.md`: Applied the one-for-one sentence change against the merged trim: removed the unconditional return to execute on `delivery corrected` and added grouped diagnosis with individual evidence settlement, reducing the file from 1272 to 1265 bytes.
+- `govkit/docs/action-command.md`: Updated operator recovery guidance for waiting, incomplete, lost or invalidated check results and stopped routes needing judgment or current evidence.
+- `govkit/text-limits.txt`: Recalculated affected limits with no increases (`rules/findings.md` lowered to 1265 bytes).
+
+## Proof observed
+- `node govkit/bin/text-limits.mjs` → exit 0, all 40 limits match exact file and rendered card bytes with no missing, stale, raised or mismatched limits.
+- passed
+
+## Differs from the task
+- Worker `tasks-20261213011200` wrote the Task 12 edits before being stopped during Task 13; this session verified `node govkit/bin/text-limits.mjs` directly and recorded the evidence.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 39
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 405492a73
+summary: Recorded case replayed mechanically and observed in a bounded live trial with clean teardown
+task: 13
+outcome: done
+worker: this session (with live trial from tasks-20261213011200)
+
+## Done
+- Mechanical replay (13.1): `node --test --test-name-pattern=case-replay tests/govkit/delivery-gates.test.mjs` exercised grouped findings, per-finding settlements, distinct send-backs, timing-only resumption and duplicate requirement refusal against the changed source.
+- Bounded live observation (13.2): In disposable trial `.govkit/trial-20261213011200` (source commit `405492a73` + working tree), pass criterion stated before run 1 (caps: 3 counted runs, 2 setup fixes, 5 total attempts, US$15). Run 1 used a real planner on `strong-planner` (`claude-bridge/claude-opus-5-5`, session `2c428f20-9fdb-4e7d-b107-09fb030ed061`). From committed fixture state (`c4f5b7d` → `9afb45d` → `1248ffb`): the planner read both open findings (`cause: capture`), diagnosed the single shared cause in `tools/format.mjs` before repairing, settled each finding on its own `why` line, repaired `tools/format.mjs` in one pass with both checks passing, and ran the delivery check via the documented foreground fallback (host PATH lacked `paseo`, 12s pass) before handing delivery-review (`delivery-review-20261213012610`, returned in 1.1m via check when `notice: false` due to provider mode ceiling). Total counted runs: 1 (within cap 3); setup fixes: 0; total attempts: 1.
+- Cleanup: Deleted trial schedule `24a3821b`, archived trial agent `2c428f20-9fdb-4e7d-b107-09fb030ed061` and workspace `wks_fec9455703130fa9`, and removed `.govkit/trial-20261213011200` (`CLEANUP_OK`).
+
+## Proof observed
+- `node --test --test-name-pattern=case-replay tests/govkit/delivery-gates.test.mjs` → exit 0, 1 test, 1 passed, 0 failed (5.6s).
+- Bounded live observation recorded above from committed fixture commits `c4f5b7d`, `9afb45d`, `1248ffb` and `hand.json` state, with verified cleanup of all trial resources.
+- passed
+
+## Differs from the task
+- Run 2 (interrupted-session background-check recovery) was not run separately in the live trial because the trial host's agent PATH lacked `paseo`, triggering the documented foreground fallback for the check; missed-notice recovery was observed on the handed delivery-review worker (`notice: false`, returned via check) and is pinned in `delivery-run.test.mjs` (`notification:` group).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -1,7 +1,7 @@
 // Completion's integration: build the merge apart in a scratch worktree, move the default branch to it, publish as the
 // policy says, and clean up. Git runs with argument arrays, never a shell. Every function leaves no scratch worktree behind.
 import {runProjectCheck} from './check-lock.mjs';
-import {mkdtempSync, rmSync, realpathSync} from 'node:fs';
+import {mkdtempSync, rmSync, realpathSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {git, GitError, defaultResolution, codeId, commitOf} from './git-store.mjs';
@@ -110,6 +110,38 @@ export function buildMerge({repo, plan, message, change, runCheck = true, covere
     return {ok: true, merge, base, tip, tree, delivered, check, code, cleanup};
   } catch (e) {
     return fail('git-failed', firstLine(e));
+  }
+}
+
+// ---- read-only readiness: evaluate the pinned candidate merge without touching the project
+// The merge is made in a temporary bare repository whose objects are the project's, through an alternates file, with its own refs,
+// index and worktree. Nothing of the project's is written: no object, ref, index entry or worktree. `{ok}` or `{ok: false, code,
+// detail}`, where a conflict names the paths.
+export function previewMerge({repo, plan, tmp}) {
+  const def = defaultBranch(repo);
+  if (def.error) return {ok: false, code: 'no-default', detail: def.error};
+  const base = sha(repo, `refs/heads/${def.name}`), tip = sha(repo, `refs/heads/${CHANGE_PREFIX}${plan}`);
+  if (!base) return {ok: false, code: 'no-default', detail: `${def.name} has no commit`};
+  if (!tip) return {ok: false, code: 'no-branch', detail: `the branch ${CHANGE_PREFIX}${plan} does not exist`};
+  const common = git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+  const parent = realpathSync(mkdtempSync(join(tmp ?? tmpdir(), 'kit-preflight-')));
+  const bare = join(parent, 'repo'), tree = join(parent, 'tree');
+  const drop = () => { try { rmSync(parent, {recursive: true, force: true}); } catch { /* left for the OS */ } };
+  try {
+    git(parent, ['init', '-q', '--bare', bare]);
+    writeFileSync(join(bare, 'objects', 'info', 'alternates'), `${join(common, 'objects')}\n`);
+    git(parent, ['--git-dir', bare, 'fetch', '-q', '--no-tags', common, '+refs/heads/*:refs/heads/*']);
+    git(parent, ['--git-dir', bare, 'worktree', 'add', '--detach', tree, base]);
+    if (git(tree, ['merge', '--no-ff', '--no-commit', tip], {soft: true}) === null) {
+      const paths = (git(tree, ['diff', '--name-only', '--diff-filter=U'], {soft: true}) ?? '').split('\n').filter(Boolean);
+      drop();
+      return {ok: false, code: 'merge-conflict', detail: paths};
+    }
+    drop();
+    return {ok: true, base, tip};
+  } catch (e) {
+    drop();
+    return {ok: false, code: 'git-failed', detail: firstLine(e)};
   }
 }
 

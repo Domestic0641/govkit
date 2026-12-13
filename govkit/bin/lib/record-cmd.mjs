@@ -7,10 +7,10 @@ import {load} from './framework.mjs';
 import {templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry} from './foot.mjs';
-import {planFile, itemFile} from './paths.mjs';
+import {planFile, itemFile, planLedger} from './paths.mjs';
 import {readRecord} from './store.mjs';
-import {inCommand} from './git-store.mjs';
-import {checkFor, fillDelivery} from './deliver.mjs';
+import {inCommand, readAt, commitOf} from './git-store.mjs';
+import {recordedCheck, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
@@ -177,12 +177,16 @@ function shortInstructions(kitRoot) {
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n')]));
 }
 
-// The mechanical check of a delivery review, run now when the start holds none for this commit; null when it cannot run.
+// The mechanical check a delivery review consumes: the start's own for this commit, else a check recorded in the plan's ledger,
+// read as history. Record creation never starts, waits for or replaces a check; with neither, the section stays unanswered and
+// the gate refuses it as missing or explicitly pending, so nothing can be recorded as proof.
 function mechanical(ctx, t, started, dir) {
   try {
-    const dc = checkFor(ctx.repo, t, {held: started.deliverCheck, ctx});
-    if (dc !== started.deliverCheck) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
-    return dc;
+    const {repo} = ctx, head = commitOf(repo, 'HEAD'), held = started?.deliverCheck;
+    if (held && held.head === head) return held;
+    const es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries;
+    const e = [...es].reverse().find(x => hv(x, 'kind') === 'delivery-review'), r = e ? recordedCheck(e) : null;
+    return r ? {head, state: r.state, proofs: r.proofs, mech: r.mech, openLines: [], text: `# Mechanical delivery check: plan ${t.name}\n\n## Proofs run\n\n${r.proofs}\n\n## Mechanical check\n\n${r.mech}\n`} : null;
   } catch { return null; }
 }
 // ---- record new
