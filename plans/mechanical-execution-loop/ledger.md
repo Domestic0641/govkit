@@ -619,3 +619,61 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: mechanical-execution-loop
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: db4558bce
+summary: Delivery review of mechanical-execution-loop found two open delivery findings: the mechanical check (run 0001-e6f4e15d) has not finished yet, and executionPolicy().notify reads ownSession inside the loop process instead of a persisted planner session, so a terminal- or detached-hosted loop wakes nobody.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+the check is running (run 0001-e6f4e15d): no result may be recorded until it ends
+
+## Mechanical check
+the check is running (run 0001-e6f4e15d): no result may be recorded until it ends
+
+## What was read and what the check flagged?
+Read the mechanical check draft, the plan (`mechanical-execution-loop`), the item and capability requirements (`execution` and `sessions`), evidence entries 5–10, the changed-files list, the diff `6d249dab2..db4558bce` across `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/records.mjs`, and `govkit/docs/hand-over.md`. The mechanical check flagged that it is still running (`run 0001-e6f4e15d`) and no result may be recorded until it ends.
+
+## Is each task delivered as planned?
+- Task 1 (`records.mjs`, `hand.mjs`, `deliver.mjs`, `tests/govkit/loop-prerequisites.test.mjs`): Code changes match 1.1–1.4 (blockquote stripping in `normalResult`, repaired-result re-read via `handWait`, tolerant `---` separator parsing in `parseLedger`, sequential `deliveredTasks` preservation). Proof is not yet confirmed because the mechanical check is still running.
+- Task 2 (`launch.mjs`, `tests/govkit/launch-contract.test.mjs`): Code changes match 2.1–2.3 (`terminal` and `wait` in `OPERATIONS`/`operationsOf`, `startTerminal`, `terminalState`, `stopTerminal`, `waitWorker`, `--behavior queue --no-wait` in `notifySession`). Proof is not yet confirmed because the mechanical check is still running.
+- Task 3 (`hand.mjs`, `models.mjs`, `tests/govkit/loop-hand.test.mjs`): Code changes match 3.1–3.4 (`escalateProfile`, minimal `loopPacket`, loop-owned hand identity and `fileLoopEvidence`). Proof is not yet confirmed because the mechanical check is still running.
+- Task 4 (`loop.mjs`, `deliver.mjs`, `tests/govkit/loop.test.mjs`): Core engine, `worktreeProof`, and both policies are built as planned, except `executionPolicy().notify` (`govkit/bin/lib/loop.mjs:512,529-533`) resolves `me` from `ownSession(l, ctx?.env)` when `loop run` executes rather than from a planner session id persisted at `loop start`. In a Paseo terminal or detached process, `ownSession` is absent, so `notify` records a failed notice and wakes nobody. Proof is also not yet confirmed because the mechanical check is still running.
+- Task 5 (`govkit.mjs`, `action.mjs`, `hand.mjs`, `tests/govkit/loop-cli.test.mjs`): CLI verbs (`loop start|run|status|stop`), `next`/`status`/`execute` wiring, `outFor`, `endHands`, and `route: pending` normalization match 5.1–5.4, except `loop start` (`govkit/bin/lib/action.mjs:370-378`) does not persist the starting planner's session id into the loop record for `loop run` to wake. Proof is not yet confirmed because the mechanical check is still running.
+- Task 6 (`govkit/docs/hand-over.md`): Inspected against `govkit/standards/documentation.md` and built `launch.mjs`, `hand.mjs`, and `loop.mjs`. States policy, external host constraints, rejected alternatives, and contracts cleanly without repeating code structure.
+
+## Did anything unplanned change?
+No. All 14 changed code, test, and documentation files are named by tasks 1–6 in the plan, and `plans/mechanical-execution-loop/ledger.md` is the change's own ledger. No unplanned files or out-of-task changes were found.
+
+## Was every action taken covered by an approval?
+none taken: All six evidence entries (5–10) report `Actions that needed a yes: none`, matching `Actions: none` on tasks 1–6 and `Actions that need a yes: none` in the plan.
+
+## Were the planned tests and documents made?
+All five planned test files (`tests/govkit/loop-prerequisites.test.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`) and the planned documentation (`govkit/docs/hand-over.md`) were written. The tests follow the testing standard (small in-memory and fake-host/fake-clock tests, no real-clock sleeps), and `govkit/docs/hand-over.md` follows the documentation standard. However, the planned tests have not yet been confirmed by the mechanical check (`run 0001-e6f4e15d` is still running).
+
+## Is each scenario shown by evidence?
+- Proof-confirmed scenarios (all scenarios under `execution` except "Stop and escalate on genuine blockers", and all scenarios under `sessions` R2): Not yet confirmed by the proof of record because the mechanical check (`run 0001-e6f4e15d`) is still running.
+- "Planner woken once at completion or blocker": Not shown for real terminal/detached hosting because `executionPolicy().notify` wakes `ownSession` of the loop process rather than the starting planner session.
+- Owner-confirmed scenarios:
+  - To check: Trigger a genuine blocker (such as an out-of-scope edit or escalated proof failure) during a loop run and run `govkit loop status <plan>` and `govkit next <plan>`; you should see the loop stopped in `blocked` state with the failed state preserved and one clear blocker message.
+  - To check: Run `govkit loop start <plan>` on a plan with eligible tasks on Paseo; you should see the planner's turn end, a visible Paseo terminal titled `loop · <plan>` appear in the change's workspace, visible worker sessions launch for each task, and live progress reported by `govkit loop status <plan>`.
+  - To check: Observe a multi-task loop run with a routine pass, retry, or escalation; you should see the planning agent remain asleep without being woken between attempts.
+  - To check: Let the loop finish all eligible tasks or stop on a blocker (once the planner-session wake fix is in place); you should see the planning agent woken once with the recorded outcome or blocker.
+
+## What could be improved
+none
+
+## Findings
+- [open] The mechanical check has not finished (`the check is running (run 0001-e6f4e15d): no result may be recorded until it ends`), so the proof of record for tasks 1–5 and the project check is missing. · evidence: packet Mechanical check section (`## Proofs run`, `## Mechanical check`) · touches: delivery
+- [open] `executionPolicy().notify` resolves the target session from `ownSession` of the loop process instead of a planner session id persisted when `govkit loop start` launches the loop, so a loop running in a Paseo terminal or detached process records a failed notice and wakes nobody. · evidence: `govkit/bin/lib/loop.mjs:512,529-533`; `govkit/bin/lib/action.mjs:370-378`; Evidence entry 9 ("What could be improved") · touches: delivery
+- [note] `executionPolicy().tasks()` collects all eligible tasks in plan order without checking for earlier non-eligible tasks; `action.mjs` `loopTasks` guards the CLI path against mixed plans, but a direct `executionPolicy` caller on a mixed plan could dispatch a later eligible task out of order. · evidence: `govkit/bin/lib/loop.mjs:501-508`; `govkit/bin/lib/action.mjs:345-348`
