@@ -649,3 +649,31 @@ none
 
 ## Findings
 - [note] The worktree also holds uncommitted changes in `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/delivery-gates.test.mjs` and `tests/govkit/loop-hand.test.mjs` that this unit did not make; they were already present at base `380da7c97` and are left as they are. · evidence: `git status --porcelain` at base `380da7c97`
+
+---
+
+entry: 12
+kind: delivery-review
+record: plan-ledger
+plan: convergence-hardening
+action: delivery-review
+route: passed
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: 4a2e6c956
+summary: Re-check passed: findings 7.1–7.4 are fixed in 4a2e6c956, all five task proofs and the full project check passed, and no findings remain.
+reviewer: same context · model unknown
+
+
+## What was corrected
+Addressed delivery-review findings 7.1–7.4 in commit `4a2e6c956` (+84 lines across `action.mjs`, `hand.mjs`, `delivery-gates.test.mjs`, `delivery-run.test.mjs`, `loop-hand.test.mjs`):
+- 7.1 & 7.3: bound `passEvidenceGate`'s unchanged-evidence exception to the recorded evidence commit's parent so forged in-window bases are refused, and strengthened `delivery-gates.test.mjs` to cover the simple multi-task revision case and pin exact `evidence-stale` refusals.
+- 7.2: stripped unanswered skeleton entries in `startRun`/`appendEntries` when preserving or appending evidence drafts, and verified a complete `record submit` receipt across multiple tasks in `loop-hand.test.mjs`.
+- 7.4: added a regression test in `delivery-run.test.mjs` covering `forget`'s refusal on a blocking verification run state.
+
+## Checked against
+Delivery-review entry 7 (`5a62687a6`), settlement commit `380da7c97`, fix commit `4a2e6c956`, and background verification run `0003-0177e24a` (all 5 task proofs and the full project check passed).
+
+## Findings
+none
