@@ -1,7 +1,7 @@
 # Plan: loop-filing-and-timeout
 
 Items: loop-filing-receipt
-Risk: middle: Touches execution loop filing contract, simple-path delivery-corrected routing, and kit text; owner requested an independent plan review against the end-to-end convergence objective.
+Risk: high: Touches execution loop filing contract, simple-path delivery-corrected routing, and kit text; owner requested an independent plan review against the end-to-end convergence objective. · raised: The approved paid live trial spends money that reverting cannot recover; delivery needs a fresh reviewer.
 Openness: middle: Each defect has a direct seam verified by research against main e21c10531. · raised: Distinguishing outstanding implementation from evidence-only work on delivery corrected admits materially different designs (new touches value vs route flag vs guidance).
 Reach: middle: Changes the loop receipt, delivery-correction routing, evidence selection and hand inputs, plus focused tests and guidance.
 
