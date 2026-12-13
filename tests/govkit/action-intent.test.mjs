@@ -559,7 +559,7 @@ test('draft: several draft processes at once each leave their registration in .s
 
 test('delivery disposition: delivery corrected goes to execute only with the reviewed plan', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), p = join(wt, 'plans/p1/plan.md'), args = {action: 'planning', name: 'p1', route: 'delivery corrected'};
+  const wt = openAndPlan(repo, {plan: PLAN('p1').replace('Where: here', 'Where: a worker')}), p = join(wt, 'plans/p1/plan.md'), args = {action: 'planning', name: 'p1', route: 'delivery corrected'};
   passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
   refused('open-findings', () => route(ctx(wt), args), 'retry-safe');
@@ -575,7 +575,7 @@ test('delivery disposition: delivery corrected goes to execute only with the rev
   assert.match(out, /\nnext: execute for plan p1\nRun: govkit start execute p1\n/);
   assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: delivery corrected\nGovkit-Target: plan p1\nGovkit-To: execute\n/);
   const started = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
-  assert.match(started, /# Action: execute|You hold the execute card/);
+  assert.match(started, /# Action: execute|You hold the execute card|# Start \(short, the work is handed\): execute/);
   assert.match(started, /govkit hand p1 --unit tasks --tasks 1/, 'the mapped task is handed again though its code did not change');
   assert.doesNotMatch(started, /## Already delivered[\s\S]*- task 1:/, 'its pre-correction evidence does not deliver the repair');
 }));
@@ -1363,7 +1363,7 @@ test('delivery disposition: plain corrected is no bypass on an unchanged plan, a
 
 test('delivery disposition: corrected with a real reviewed task amendment and an unchanged delivery repair needs the repair mapping', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  const wt = openAndPlan(repo, {plan: PLAN('p1').replace('Where: here', 'Where: a worker')}), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
   passPlanReview(wt); execute(wt);
   // A delivery review with a task wording point and a delivery point, each settled on its own.
   start(c, {action: 'delivery-review', name: 'p1'});

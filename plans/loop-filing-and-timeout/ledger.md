@@ -1753,3 +1753,38 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: findings
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: none needed
+base: 6623dd75b
+summary: Fixed the two action-intent.test.mjs fixtures (4/4 pass); action-corrections.test.mjs:837 exposed a bug in deliver.mjs repairFreshness rejecting repair drafts that edit code.
+task: 13
+outcome: blocked
+worker: this session
+
+## Done
+- `tests/govkit/action-intent.test.mjs` (13.1): updated lines 562, 578, and 1366 to use `Where: a worker` for worker-handed tasks and accept the short execute start. Verified 4/4 pass.
+
+## Proof observed
+- `node --test --test-name-pattern='delivery disposition' tests/govkit/action-intent.test.mjs` exited 0 (4 pass, 0 fail). `action-corrections.test.mjs:837` is blocked on `govkit/bin/lib/deliver.mjs:343`, which is outside task 13's Write set.
+
+## Differs from the task
+Stopped before editing `govkit/bin/lib/deliver.mjs` because it is not in task 13's Write set.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] `repairFreshness` in `govkit/bin/lib/deliver.mjs:343` calls `holdsNow(pinned.commit, task)` for an uncommitted draft (`e.drafted`), comparing `pinned.commit` code against `worktreeTree` and rejecting any repair draft that actually modified the repaired task's files (failing `tests/govkit/action-corrections.test.mjs:837`). `govkit/bin/lib/deliver.mjs` is already in Parts affected and needs to be in task 13's Write set. · evidence: `govkit/bin/lib/deliver.mjs:341-344`, `tests/govkit/action-corrections.test.mjs:861-864` · touches: tasks
