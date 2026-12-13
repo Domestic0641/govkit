@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: live-convergence
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
