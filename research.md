@@ -17037,3 +17037,174 @@ None needed: the repository answers every question in this unit.
 ## Supersedes
 
 None. It narrows two older follow-up diagnoses: `the-delivery-review-packet-s-entry-to-fi-20261209` and `the-entry-a-delivery-review-packet-gives-20261208` describe headings that `govkit/records/plan-ledger.md` now carries, so their text is out of date; the live defect is the missing holds passed at `govkit/bin/lib/hand.mjs:587`.
+
+---
+
+entry: 225
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: a75aba7c2
+summary: Exact function seams, edge cases, and test helpers for the five delivery-evidence-convergence defects
+concerns: delivery-evidence-convergence, convergence-hardening
+status: open
+
+## Question
+Building on research report 224 (which located the five defects for item `delivery-evidence-convergence`), inspect the exact function bodies, imports, call sites, and test helpers for each defect so the plan's tasks can be sliced cleanly with exact edit boundaries and direct proofs:
+1. Stale-evidence deadlock (`govkit/bin/lib/action.mjs` `reviewedPlan`/`passEvidenceGate` and `govkit/bin/lib/deliver.mjs` `reviewBase`/`deliveredTasks`): how do they interact on a revised simple multi-task plan, what exact predicate should `passEvidenceGate` use so unchanged tasks with valid evidence stay valid without weakening the gate for changed tasks or changed code, and which test file(s) cover `passEvidenceGate` / `deliveredTasks`?
+2. Preserving task evidence across loop stops and multi-task cycles (`govkit/bin/lib/hand.mjs` `appendEntries`, `fileLoopEvidence`, and any `started.drafts` baseline logic): how does a stopped/restarted loop or multi-task cycle overwrite earlier filed evidence, what is the cleanest fix that preserves earlier entries without duplicating them, and which test file(s) cover `appendEntries` / `fileLoopEvidence` / loop restarts?
+3. Delivery-review packet headings (`govkit/bin/lib/hand.mjs:587` `newEntry(...)` vs `govkit/bin/lib/record-cmd.mjs:139` `holds` and `govkit/bin/lib/records.mjs`): how does `record-cmd.mjs` compute `holds` for a delivery review, can `hand.mjs` call the same helper or pass the same `holds` to `newEntry`, and which test file(s) cover delivery-review packet generation?
+4. Background-check reuse notice on delivery-review start (`govkit/bin/lib/deliver.mjs` `initiateCheck` / `dc.text` / `checkFor` and `govkit/bin/lib/action.mjs:743`): what exact reuse line does `initiateCheck` / `checkFor` produce, where should it be attached to `dc.text` (or rendered in `action.mjs`), and which test file(s) cover `initiateCheck` / delivery-review start?
+5. Verification-run cleanup on `removeChange` (`govkit/bin/lib/verification-run.mjs` and `govkit/bin/lib/complete.mjs` `removeChange` / `govkit/bin/lib/integrate.mjs` `cleanup`): what path(s) does `verification-run.mjs` create, does it already have a delete/cleanup helper, where should `removeChange` call it, and which test file(s) cover `removeChange` and `verification-run.mjs`?
+
+## Where to look
+Repository only (risk low, openness low):
+- `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/records.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/verification-run.mjs`
+- Affected test files named in report 224: `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-run.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/verification-run.test.mjs` (if present).
+
+## Budget and stop
+Short repository-only pass (5-10 minutes). Stop as soon as each of the five defects has its exact function seam, proposed minimal fix, edge cases, and target test file(s) for direct proof.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand convergence-hardening --unit research`) so the planner stays within its 3-file reading limit while getting exact code seams for all five defects.
+
+---
+
+entry: 226
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: a75aba7c2
+summary: Exact seams, edge cases and target tests for the five delivery-evidence-convergence defects: the evidence gate, draft evidence loss, delivery packet headings, the background-check reuse notice, and the verification-run storage left by removeChange
+concerns: delivery-evidence-convergence, convergence-hardening
+answers: 1
+outcome: answered
+
+## Answer
+
+All file:line facts below were read in the worktree at base a75aba7c2; nothing was run and nothing was written except this file.
+
+### 1. Stale-evidence deadlock (`action.mjs` `reviewedPlan`/`passEvidenceGate`, `deliver.mjs` `reviewBase`/`deliveredTasks`)
+
+Observed:
+- `reviewBase` is `reviewedPlan(repo, t).commit` (`govkit/bin/lib/deliver.mjs:29`). `reviewedPlan` (`govkit/bin/lib/action.mjs:127`) is: the newest `plan-review` route `passed`; else the oldest planning route `corrected` (`correctedAt(repo, t, true)`, line 122–124); else, on the simple path only, `writtenPlan` (the newest planning `plan written`).
+- `passEvidenceGate` (`govkit/bin/lib/action.mjs:1094`) resolves that commit as `rb` (line 1102) and, per task, takes the newest `evidence` entry from the committed plan ledger and refuses `evidence-stale` unless `rb` is an ancestor of the entry's `base` (lines 1112–1114). It also refuses `evidence-missing`, `evidence-incomplete`, `evidence-unverified` (proof section) and `evidence-authority`.
+- `deliveredTasks(repo, name, now)` (`govkit/bin/lib/deliver.mjs:216`) returns Map(task → evidence entry number) for each task whose *latest* evidence entry exists, whose task terms (`termsOf`, line 208–211) are identical at the commit that added that entry and at HEAD, and whose code (`codeId`, the tree without `plans/<name>/`) is unchanged since then (or changed only in files a *later* task names, `laterTaskFiles`, or in nothing the change owns, `sameOwnCode`).
+- Interaction on a revised simple multi-task plan: a `planning` route `corrected` after tasks 1–2 were delivered moves `reviewedPlan`/`reviewBase` to the correction commit while tasks 1–2's evidence still reads against an earlier base. `rb` is then not an ancestor of those bases, so their evidence is refused `evidence-stale` although neither their task text nor their code changed. `deliveredTasks` already says they are delivered, and `start execute` uses exactly that map to skip them (`action.mjs:731`, `action.mjs:1256`), so the gate contradicts the hand-over.
+- The gate is only reached from the delivery-review route `passed` (`action.mjs:1291`), so a plan can never leave `delivery-review`.
+
+Inferred predicate (do not weaken the four refusals; the existing "stale" case in the tests breaks only the `base:` line to the root commit):
+```
+const done = deliveredTasks(repo, t.name);            // once, before the loop
+...
+const after = at && git(repo, ['merge-base','--is-ancestor', rb, at], {soft:true}) !== null;
+const ours   = at && git(repo, ['merge-base','--is-ancestor', at, 'HEAD'], {soft:true}) !== null;
+const sameCode = ours && codeId(repo, t.name, base) === codeId(repo, t.name, 'HEAD');
+if (!after && !(sameCode && done.has(task.n))) throw refuse('evidence-stale', ...);
+```
+Edge cases: `base` not a commit → `at` null → still refused (as today). `base` on an unrelated branch → the `ours` test refuses it even when its code matches. A task whose own block changed → `termsOf` differs → `done` has no entry → refused. Code changed after the evidence (or after `base`) → `codeId` differs and `sameCode` is false → refused. A plan-only correction elsewhere in the plan → code outside `plans/<name>/` is identical and the task terms are unchanged → accepted, which is the deadlock fixed. `codeId` is not yet imported into `action.mjs`; add it to the `git-store` import (line 12). A cheaper alternative (import-free) is to export a `sameCodeAcross(repo, name, a, b)` wrapper from `deliver.mjs`, which already imports `codeId`.
+
+Target tests: `tests/govkit/delivery-gates.test.mjs` owns the gate — "verdict: current, complete evidence passes…" (line 301), "…missing or incomplete evidence…" (308), "…older base, or asserted without provenance…" (315), "…check generation still running…" (322), with the `breakEvidence` helper (lines 41–57) that the new case should extend (a plan-only `corrected` commit between the evidence and the pass). `tests/govkit/deliver.test.mjs:273–292` is the only direct test of `deliveredTasks`; `deliver.test.mjs:154/217`, `deliver-times.test.mjs:94/108` reach the gate through a passing route.
+
+### 2. Preserving task evidence across loop stops and multi-task cycles (`hand.mjs` `appendEntries`/`fileLoopEvidence`, `started.drafts`)
+
+Observed:
+- `appendEntries` (`govkit/bin/lib/hand.mjs:893`) writes the tasks draft under the drafts lock. `untouched` is `cur === null || sha1(cur) === started.drafts[file].sha1` (line 900); the write is `written = (untouched ? added : cur + SEP + added)` (line 905). So the first append replaces the whole draft (dropping the un-answered skeleton entry), and every later append concatenates. `have.includes(e.raw.trim())` (line 904) is the only duplicate guard. The start record's `drafts[file].sha1` is never updated by a take-in.
+- `fileLoopEvidence` (`govkit/bin/lib/hand.mjs:1006`) is the loop's one settled entry per task: it maps the result's entries, forces `route: pending`, and calls `appendEntries`; a repeat call finds `h.filed === true` and writes nothing (line 1010). `executionPolicy.file` (`govkit/bin/lib/loop.mjs:541–544`) is its only caller; `recover` (`loop.mjs:380`) never re-files.
+- The overwrite is in `start`, not in `appendEntries`: in `startRun`'s draft loop (`action.mjs:758–770`), `keepIt` is `keep && existsSync(path) && …` (line 761) with `keep = same && !opts.fresh` (line 712), where `same` requires the same action. A start for a different action — the normal `planning` → `execute` cycle after a `corrected` or `delivery corrected` route — or the `--fresh` restart of a stopped loop first calls `clearActionDrafts(dir, retained)` (line 814; `clearActionDrafts`, line 647–652, removes every draft not retained, and retained files are only `item.*`), and then writes a brand-new single-entry draft from `newEntry` (line 765, recorded at line 769). Evidence entries filed into that draft (by a loop that had not yet reached its route) are deleted; committed entries in `plans/<name>/ledger.md` survive, so the loss is exactly the unfiled work.
+- Secondary hazard: `keepIt`'s branch records `sha1: old?.sha1` (line 763), the *previous* start's value, which no longer describes the file once entries were appended. If a fix changes that value to the file's real sha1 without also changing `appendEntries`, the next take-in would read `untouched` as true and replace a multi-entry draft with the single new entry.
+
+Proposed fix, two small edits that must go together:
+1. `action.mjs` line 765 block: for the evidence draft (`d.id === 'plan-ledger' && d.entry === 'evidence'`) only, when the file exists and parses, keep its entries whose `summary` is answered, drop the trailing un-answered skeleton (byte-equal to the freshly made one), and write `kept… + SEP + fresh` (wrapped in `try/catch`, falling back to today's behaviour when the file is not a ledger). Do the same inside the `else` branch of the review drafts only if wanted later; the deliberate "untouched delivery draft is made again from a new check" rule (line 761 comment) must stay.
+2. `hand.mjs:900`: `untouched = cur === null || (sha1(cur) === started.drafts?.[draftFile].sha1 && parseLedger(cur).entries.every(e => !(hv(e, 'summary') ?? '').trim()))`. With that, a draft that holds filed entries is never replaced, and the skeleton-only case keeps today's behaviour. No duplicate appears: the concatenating branch plus the line 904 guard cover a re-filed entry.
+Edge cases: a draft that is not a ledger (parse throws) keeps the old regeneration; an evidence draft holding only a skeleton is still replaced, so no empty `entry: ?` blocks survive; a plan-review/delivery-review draft is not merged, because its regeneration is intended; `fileLoopEvidence`'s `filed` flag and `takeIn`'s guards are untouched.
+
+Target tests: `tests/govkit/loop-hand.test.mjs` (direct `fileLoopEvidence`: the "valid result returns to the loop unfiled" test at line 108, and "another hand is not loop-owned" at 142 — the "already filed" case is at 137–138) and `tests/govkit/loop.test.mjs` (recover at line 240, never restarted loop at 271). No test today asserts that a filed evidence entry survives a later `start`; the direct proof is a new assertion in `loop-hand.test.mjs` (or `delivery-gates.test.mjs`'s correction cases, which already run `start execute` repeatedly).
+
+### 3. Delivery-review packet headings (`hand.mjs:587` `newEntry` vs `record-cmd.mjs:139` `holds`)
+
+Observed:
+- The hand packet's skeleton is built at `govkit/bin/lib/hand.mjs:586–587`: `newEntry(kitRoot, tpl.id, tpl.entry, header)` with no `options`, so `newEntry` (`govkit/bin/lib/records.mjs:201`) calls `sectionsFor(kitRoot, def, given.level, undefined)` (line 212) and `sectionsFor` (`records.mjs:132`) passes `undefined` down to `dueHeadings`/`isDue` (`plan.mjs:1092`, `plan.mjs:670`), where `!holds` means "due". The packet therefore carries *every* `When:` section.
+- `record-cmd.mjs` computes `holds` from `holdsOfDraft(ctx.repo, targetOf(name), fileOf(kind))` — in `describe` (line 139), in `makeDraft` (line 229, with `making = true`) and in `submit` (line 370). `validateEntry` compares the entry's headings with `sectionsFor(kitRoot, def, value('level'), holds)` (`records.mjs:245`), so a submitted result is measured against the *draft's* holds.
+- `start` makes the delivery-review draft with `{holds: due}` where `due = holdsFor(repo, t.name)` at the open stage (`action.mjs:759`), and `holdsOfDraft` (`action.mjs:669`) returns that kept value for an open change.
+- So the packet's skeleton and the draft disagree whenever the plan's holds drop a section: `govkit/records/plan-ledger.md:273` (`## Does the result stay within its listed parts…  > When: simple`) and line 294 (`## Is each scenario shown by evidence?  > When: beyond or requirement-text`), plus the plan-review `When: open` sections at lines 114 and 122. A worker that fills the packet's headings is refused at submit with "…is not one of the template's headings", which cannot be satisfied from the packet.
+- `hand.mjs` can call the same helper: `holdsOfDraft(repo, t, DRAFT[unit])` with `DRAFT` (`hand.mjs:35`; `delivery-review → plan-ledger.delivery-review.md`) is exactly what `record-cmd` uses, and `repo`/`t` are both in scope at line 587. `holdsOfDraft` is not yet imported into `hand.mjs` (its `action.mjs` import is line 27); add it there. The fix is `newEntry(kitRoot, tpl.id, tpl.entry, header, {holds: holdsOfDraft(repo, t, DRAFT[unit])})` for both the single and the `unit === 'tasks'` branches (harmless for evidence, whose template has no `When:`), and it also aligns the plan-review packet's level-dependent questions.
+Edge cases: `holdsOfDraft` returns `null` for a stage where no ratings exist, and `isDue` treats `null` as "all due", which is the pre-ratings behaviour; a research unit is not a ledger (its `newEntry` returns at the foot branch, `records.mjs:216`), so passing `holds` changes nothing there; the `level` already in `header` (line 586) keeps its role for question levels.
+
+Target tests: `tests/govkit/hand-packets.test.mjs:77–106` ("B packet plan-review and delivery-review…") is the packet test and asserts `templates(q)` is empty but never compares skeleton headings with the draft's; `tests/govkit/records.test.mjs:185–193` pins `sectionsFor` with explicit holds; `tests/govkit/delivery-gates.test.mjs:95` is the repeat packet. The direct proof is a heading comparison in `hand-packets.test.mjs` (packet skeleton headings equal `dueSections`/the draft's).
+
+### 4. Background-check reuse notice on delivery-review start (`initiateCheck`/`checkFor`, `action.mjs:743`)
+
+Observed:
+- `checkFor` (`govkit/bin/lib/deliver.mjs:543`) builds `dc.text`, which already carries one reuse line in the reused-proofs case: `Reused: the code is unchanged since the check at <commit>; not run again: …` (built at line 509, placed in `text` at line 520). That reaches the packet, because `start` embeds `dc.text`.
+- `initiateCheck` (`govkit/bin/lib/deliver.mjs:725`) has a second, silent reuse: when `held.state === 'passed'` and the inputs match, it returns `dc: held` unchanged and puts the notice only in `output` — `Reused: the check of this code already passed (run ${done.id}); no new check was started.` (lines 739–746). `start` uses only `.dc` (`action.mjs:741`) and never prints that `output`, so the reuse is invisible in the delivery-review packet. `deliverCheckCommandRun` (line 762–771) does print it, which is why the loss is start-only.
+- The background/foreground split is not the issue: the foreground path returns `dc.text` (with its own line), and the `pendingCheck` path (`initiateCheck`, line 713) has nothing reused to report.
+- Minimal attachment: return the line beside `dc` (e.g. `reuse: line`) from the `held`-reuse return, and render it in `action.mjs:743` (`inputs += … + (reuse ? `${reuse}\n\n` : '')`), leaving `dc` (and so the start record's `deliverCheck`, and the explicit command's output) byte-identical. Appending the line into `dc.text` instead would break the stored-record equality that `tests/govkit/delivery-run.test.mjs` asserts (`assert.deepEqual(storedCheck(wt), passed)`), so the render-in-`action.mjs` option is the safe one.
+
+Target tests: `tests/govkit/delivery-run.test.mjs` — "reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation" (line ~404 onwards) captures the start output `out` and asserts the mechanical sections but not the reuse line; it is the case to extend. `tests/govkit/deliver-times.test.mjs:94/108` and `deliver.test.mjs:154` cover the foreground reuse line.
+
+### 5. Verification-run cleanup on `removeChange` (`verification-run.mjs`, `complete.mjs` `removeChange`, `integrate.mjs` `cleanup`)
+
+Observed:
+- Paths: `root(repo)` = `<git-common-dir>/govkit/verification` (`govkit/bin/lib/verification-run.mjs:20–27`), with per plan `dirOf = root/<name>/` (`run.json`, `<id>.log` artifacts) and `lockOf = root/<name>.claim/` (the exclusive ownership folder, lines 28–30, 34–48).
+- Helpers: `readRun` (75), `begin` (116), `recover` (146), `finish` (166), `wakeupIds`/`setWakeupIds`/`clearWakeupIds` (191–219), `takeNotice` (221), `checkState` (237), `runNames` (246), and `discard` (252) — `discard` removes one generation's `.log` only, refuses a non-current id, and never removes `run.json` or the folder. There is no delete/cleanup helper for a plan's storage.
+- `removeChange` (`govkit/bin/lib/complete.mjs:475–499`) closes hands, clears the check wake-up, calls `cleanup` (`integrate.mjs:198`, worktree and branch only), archives workspaces and the drafts. `complete.mjs` imports nothing from `verification-run.mjs`, and `cleanup` never touches the common dir. So after completion or withdrawal the plan's whole verification storage and its `.claim` folder stay, and a later plan of the same name re-reads them: `begin` refuses a `starting`/`running`/`uncertain` record (`inspect`, lines 93–113), and `status`'s check line (`hand.mjs:1349` via `checkState`) would report a run for a change that ended.
+- Proposed seam: add one export to `govkit/bin/lib/verification-run.mjs`, e.g. `forget(repo, {name})`, run through `under(repo, name, …)` so it holds the same ownership lock, returns `{removed:false, why}` while `BLOCKING` holds (`starting|running|uncertain`), otherwise `rmSync(dirOf(repo, name), {recursive: true, force: true})` and returns `{removed:true}` (the lock folder is removed by `releaseLock` in `under`'s `finally`). Call it from `removeChange` after `cleanup(...)`, against the primary checkout (`root` uses the common dir, so either checkout resolves the same path, but the worktree may already be gone), pushing `the verification runs of <name>` into `removed` or the reason into `kept`. Nothing else needs to change: no live run may exist for a change that can be removed (the delivery check must be terminal to pass), and the `kept` path covers the rest.
+
+Target tests: `tests/govkit/delivery-run.test.mjs:396` is the only direct `removeChange` call (it asserts the check wake-up is removed — the natural place to also assert `R.readRun(wt, 'p1') === null` / the folder is gone); `tests/govkit/complete-merge.test.mjs` and `complete-clones-and-checks.test.mjs` reach `removeChange` through `finish`/completion, and `action-corrections.test.mjs:739`, `batch3b.test.mjs:18/68`, `hand-end.test.mjs:238` through withdrawal. Note that `tests/govkit/complete-merge.test.mjs:252` matches `/removed: .*p1, change\/p1\n/`, so a new `removed` item on that line must be reflected there. There is no `tests/govkit/verification-run.test.mjs`; the module is exercised through `delivery-run.test.mjs`, `delivery-gates.test.mjs:322` (`R.begin`) and `deliver-times.test.mjs`.
+
+## Repository surfaces
+
+- `govkit/bin/lib/action.mjs` — `reviewedPlan` (127), `standingPlan` (131), `holdsOfDraft` (669), `startRun` draft loop (758–770) and `clearActionDrafts` (647–652, 814), delivery-review start block (736–746), `passEvidenceGate` (1094–1117) and its only call (1291), `doneTasksNow` (1253–1263). `exists`.
+- `govkit/bin/lib/deliver.mjs` — `reviewBase` (29), `termsOf`/`deliveredTasks` (208–232), `checkFor` (543), the `Reused:` line (509, 520), `initiateCheck` (725–757) and its `held`-reuse return (739–746), `pendingCheck` (713), `deliverCheckCommandRun` (762). `exists`.
+- `govkit/bin/lib/hand.mjs` — `DRAFT` (35), `TEMPLATE` (31), packet header and skeleton (586–587), `appendEntries` (893–910), `takeIn` (911–1005), `fileLoopEvidence` (1006–1024), `draftsOf` (760–766), status check line (1349). `exists`.
+- `govkit/bin/lib/records.mjs` — `sectionsFor` (132), `newEntry` with `options.holds` (201–220), `validateEntry` heading comparison (245–250), `OPTIONAL`. `exists`.
+- `govkit/bin/lib/record-cmd.mjs` — `holds` in `describe` (139), `makeDraft` (229), `submit`/validation (370–392). `exists`.
+- `govkit/bin/lib/plan.mjs` — `isDue` (670), `dueHeadings` (1092), `follows`/`holds`. `exists`.
+- `govkit/bin/lib/verification-run.mjs` — storage root, lock, `readRun`/`begin`/`recover`/`finish`, `discard` (252), no plan-storage cleanup helper. `exists but not used` for the removal path.
+- `govkit/bin/lib/complete.mjs` — `removeChange` (475–499), `finish` (526–), no verification-run import. `exists`.
+- `govkit/bin/lib/integrate.mjs` — `cleanup` (198–218), worktree and branch only. `exists`.
+- `govkit/bin/lib/loop.mjs` — `recover` (380), `executionPolicy.file` (541–544) calling `fileLoopEvidence`. `exists`.
+- `govkit/records/plan-ledger.md` — delivery-review `When: simple` (273) and `When: beyond or requirement-text` (294); plan-review `When: open` (114, 122). `exists`.
+- `tests/govkit/delivery-gates.test.mjs` — the gate's tests (301, 308, 315, 322) and `breakEvidence` (41–57). `exists`.
+- `tests/govkit/deliver.test.mjs` — `deliveredTasks` (273–292), passing routes (154, 217, 410–411). `exists`.
+- `tests/govkit/delivery-run.test.mjs` — `removeChange` (396), background reuse start (~404–423), wake-up removal (378–400). `exists`.
+- `tests/govkit/hand-packets.test.mjs` — packet tests (77–106) and `templates` helper (`hand-shared.mjs:124`). `exists`.
+- `tests/govkit/hand-return.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs` — take-in and loop filing/restart tests. `exists`.
+- `tests/govkit/records.test.mjs` — `newEntry`/`sectionsFor`/`validateEntry` with holds (185–193, 202–215). `exists`.
+- `tests/govkit/complete-merge.test.mjs` (252), `complete-clones-and-checks.test.mjs`, `action-corrections.test.mjs` (739), `batch3b.test.mjs` (18, 68), `hand-end.test.mjs` (238) — completion and withdrawal paths that print `removed:`. `exists`.
+- `tests/govkit/verification-run.test.mjs` — `missing` (searched the whole `tests/` tree); the module is covered indirectly.
+- `govkit/bin/lib/inputs.mjs` — `holdsFor` (45), the open-stage holds the review draft is made under. `exists`.
+
+## External sources
+
+none needed: the repository answers every question; each defect is internal to the kit's own commands and templates.
+
+## What this changes
+
+- Task 1 can be one edit inside `passEvidenceGate` plus one import, with its proof in `delivery-gates.test.mjs` (extending `breakEvidence` with a plan-only correction) and no change to the four existing refusals.
+- Task 2 is two edits (`startRun`'s evidence-draft regeneration and `appendEntries`' `untouched` test) that must ship together; separating them either loses entries or drops a multi-entry draft.
+- Task 3 is a one-line `newEntry` option plus the `holdsOfDraft` import in `hand.mjs`; it should be applied to both packet branches.
+- Task 4 is a returned field from `initiateCheck` rendered at `action.mjs:743`, not a change to `dc.text`, because `dc` is stored and compared by tests.
+- Task 5 is a new `forget` export in `verification-run.mjs` and one call in `removeChange`, with `complete-merge.test.mjs:252`'s expected `removed:` line updated.
+- It rules out using `deliveredTasks` alone as the gate predicate: the existing "stale" case (a forged old `base` with unchanged code) would then pass.
+
+## Not checked
+
+- No test was run and no command was executed: the packet asked for a short repository-only reading pass, and the proofs above are proposed rather than observed.
+- `reviewedPlan`'s full trailer/`correctedAt` behaviour was read only where it sets `reviewBase`; how `corrected` commits interleave on the simple path beyond that was not exercised.
+- `loop.mjs`'s dispatch and stop paths (`dispatch` 251–380, `runLoop`, host stop) were read only at their `fileLoopEvidence` seam; a stopped loop's own recovery of a half-written draft was not traced.
+- `deliver.mjs`'s detached-child path (the child that stores the check and removes its timer, ~line 660–710) was read only around `initiateCheck`'s return values.
+- Whether `govkit status` should stop listing a leftover verification record (`runNames` has no caller in `govkit/bin/lib`) was not decided; the removal is proposed for `removeChange` only.
+
+## Supersedes
+
+none.
