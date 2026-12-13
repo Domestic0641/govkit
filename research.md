@@ -17208,3 +17208,151 @@ none needed: the repository answers every question; each defect is internal to t
 ## Supersedes
 
 none.
+
+---
+
+entry: 227
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: e21c10531
+summary: Audit current repo state, recent loop/convergence ledgers, remaining failure modes, and the shortest complete plan for end-to-end execution loop and convergence success
+concerns: execution, review, completion, planning
+status: open
+
+## Question
+The owner wants a complete, evidence-based review of the current repository state, recent fixes, and recent session ledgers before approving the next change:
+1. What is actually landed in `main` (`e21c10531`) vs what is still listed as `wanted` / `ready` / `open` in `records` (e.g., why `loop-wait-timeout` is still listed as `wanted` even though commits for it are in `main`, and which other loop/convergence items or follow-ups are already fixed vs still broken)?
+2. From the ledgers of recent loop and convergence changes (`plans/convergence-hardening/ledger.md`, `plans/loop-wait-timeout/ledger.md`, `plans/loop-and-check-fixes/ledger.md`, `plans/delivery-convergence/ledger.md`, and any other recent plans in `plans/`), what actually failed in real runs, and why did previous rounds of fixes not achieve a clean end-to-end execution-loop + delivery-convergence run?
+3. Trace every remaining live defect in the end-to-end path: `start execute` -> `loop start/run` -> worker return -> `fileLoopEvidence` -> next task -> `execute delivered` -> `delivery-review` -> (findings -> `planning` -> `execute` -> `delivery-review` -> `passed`) -> `completion`. Specifically check:
+   - `loop.mjs` `accept()` / `executionPolicy.file` vs `hand.mjs` `fileLoopEvidence` (`filed: true` vs `ok: true`).
+   - `record submit` vs `route execute delivered` validation (e.g. blank `entry:` header).
+   - Simple-path `delivery-review` findings -> `planning` -> `execute` (`delivery corrected` vs `corrected`, `plan-moved`, `touches: delivery` vs `touches: tasks`).
+   - Any other live seam in `loop.mjs`, `hand.mjs`, `action.mjs`, `deliver.mjs`, `complete.mjs`, `record-cmd.mjs` that would stop a real multi-task simple plan from running through the loop and converging cleanly.
+4. What is the shortest complete plan (minimal set of fixes/items, in order, with exact file seams) to get both the execution loop and the convergence loop to a verified, successful end-to-end outcome?
+
+## Where to look
+Repository and project records only (at `e21c10531`):
+- `git log -n 40 --oneline` on `main` and `records`
+- Recent plan ledgers in `plans/`: `convergence-hardening`, `loop-wait-timeout`, `loop-and-check-fixes`, `delivery-convergence`
+- `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/complete.mjs`
+- Open/offered follow-ups and wanted items on `records` related to execution loop and convergence.
+
+## Budget and stop
+Focused repository + ledger audit (5–10 minutes). Stop once every remaining live failure mode in the execution-loop and convergence-loop path is verified against current `main` (`e21c10531`) and the shortest complete fix plan is clear.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand loop-filing-and-timeout --unit research`) so the audit covers all recent ledgers and code seams thoroughly without guesswork.
+
+---
+
+entry: 228
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: e21c10531
+summary: Main holds loop and convergence work whose records never closed (loop-wait-timeout still reads ready), the loop has never run end to end, and its first real run blocks on a filing receipt the engine and the hand-over read differently
+concerns: execution, review, completion, planning
+answers: 1
+outcome: answered
+
+## Answer
+
+### 1. What is landed in `main` (`e21c10531`) against what the records still list
+
+Observed.
+
+- Every commit of `plans/loop-wait-timeout` is an ancestor of `main` (nine commits, `ca8079ad4` … `a75aba7c2`, each checked with `git merge-base --is-ancestor`). Its code is in `main`: `govkit/bin/lib/launch.mjs:559-575` holds `WAIT_SLICE_MS = 55_000` and `waitWorker` repeating bounded `paseo wait` calls.
+- Its ledger is unfinished: `plans/loop-wait-timeout/ledger.md` ends at entry 7 (evidence, `route: delivered`, base `cb510f6f2`). There is no `delivery-review: passed` commit and no completion entry for that plan.
+- An item's delivery is not a status in its file; it is derived from a completion entry (comment at `govkit/bin/lib/complete.mjs:3`, `deliveredIds` in `govkit/bin/lib/inputs.mjs:134-144`). So `records:items/loop-wait-timeout.md` still says `- status: wanted` — that line is correct and is not an oversight — and `bin/govkit items --all` prints `loop-wait-timeout: … — ready · touches execution, sessions`. It reads as ready to start again while most of its fix is on `main`.
+- Two neighbouring item plans did close: `loop-and-check-fixes` (`cefeb7da6` completion accepted, item `delivery-check-reuse` now `delivered`) and `convergence-hardening` (`e21c10531` completion accepted, item `delivery-evidence-convergence` now `delivered`). `delivery-convergence` also reads `delivered`.
+- The only loop/convergence item whose records are behind its code is therefore `loop-wait-timeout`. Its remaining record step is a delivery review of an already-built plan, not new code.
+- Live open/offered records that matter to this path: `records:follow-ups/reconcile-what-the-execution-loop-accept-20261213.md` (offered), `records:follow-ups/a-delivery-corrected-settlement-that-nam-20261213.md` (offered), `records:follow-ups/revising-a-simple-multi-task-plan-deadlo-20261213.md` (taken, and its fix is in `main`), `records:follow-ups/recover-per-file-timing-evidence-for-the-20261213.md` (offered). `records:follow-ups/executionpolicy-tasks-in-lib-loop-mjs-ta-20261213.md` is dropped: already fixed by Task 7 of `mechanical-execution-loop`.
+
+### 2. What actually failed in real runs, from the ledgers
+
+Observed, with inference marked.
+
+- `plans/convergence-hardening/ledger.md` entry 7 (independent review, `5a62687a6`): five tasks' proofs and the whole project check passed, yet the review found five defects — weakened evidence provenance, an evidence draft left with a blank skeleton after a restart, packet headings, an untested reuse line, an untested cleanup refusal.
+- Entry 8 (`16727654c`, `route: findings`) is the important one: findings 7.1–7.4 were settled with `touches: delivery`, so planning took `delivery corrected` and the route went straight back to `delivery-review`; `git diff 6e238a99a..HEAD` was 0 code lines, and the next review entry had to send it back with finding 8.1 ("code and test fixes … have not been executed yet", `touches: tasks`). Round 2 executed them (`4a2e6c956`) and passed (`29a3ed170`). A whole review cycle was spent on a settlement label, not on a defect.
+- `plans/delivery-convergence/ledger.md` shows the older cost pattern: 13 tasks, three owner-answered rounds, and repeated re-deliveries where each round's whole project check failed on one unrelated pin — first `tests/govkit/launch-contract.test.mjs` (ledger summary at entry 28: the new notify operation was not covered), then `tests/govkit/action-intent.test.mjs:577` expecting execute after a delivery-only correction, then entries 30–40 re-filing eleven unchanged tasks only to change that one test file. Root causes visible there: one check failure at a time, evidence re-filing per cycle, and routing expectations written into tests that the routing change moved.
+- `plans/mechanical-execution-loop/ledger.md` holds the only recorded real `govkit loop run`: it recorded `notified` with no planner session (finding settled by Task 7 through `plannerSession` in `govkit/bin/lib/loop.mjs`). Every later loop proof is a fake host and fake policy (`tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop.test.mjs`).
+- Inferred: no round of fixes has yet produced a clean end-to-end run because (a) the loop was never exercised as a whole in a real change, so its seams were never tested against real returns, and (b) the delivery loop's rounds were spent on reviewable defects and one routing label that the rules do not describe.
+
+### 3. Live defects traced through the path
+
+Observed against `main`, with one probe.
+
+1. **The loop's filing receipt — live, hard block.** `govkit/bin/lib/loop.mjs:331-333` blocks unless `filed.ok === true`. `executionPolicy().file` (`govkit/bin/lib/loop.mjs:540-543`) returns `fileLoopEvidence`'s value unchanged, and that function (`govkit/bin/lib/hand.mjs:1016-1033`) returns `{output, filed: true}` or `{filed: false}` — never `ok`. Probe run on this checkout with the engine, a fake host and a `file` shaped exactly like `fileLoopEvidence`: the step returned `{"action":"blocked","blocker":{"kind":"filing-failed","task":1,"attempt":1,"why":"the evidence could not be filed"}}` although the real function had written the entry. A second call would return `already filed` (still no `ok`), so a re-run cannot clear it: a real loop stops on task 1 after its proof passed and stays stopped until the planner settles it by hand. `tests/govkit/loop-hand.test.mjs:166` asserts `.filed === true` on that function, so no test covers the engine's reading of it. This is the offered follow-up `reconcile-what-the-execution-loop-accept`.
+2. **`record submit` vs `route execute delivered` on a blank `entry:` — not a blocker, verified.** The loop files the worker's entry with `entry: ?` and `route: pending` (`govkit/bin/lib/hand.mjs:1026-1028`). `analyseLedger` drops the `entry` key from its problems (`govkit/bin/lib/record-cmd.mjs:389-393`), so submission reports the draft complete; the route renumbers on commit by highest number plus one (`govkit/bin/lib/records.mjs:258-268`), and a probe showed the second entry committed as `entry: 2`. Route `pending` is replaced by the route's own name at collection (`govkit/bin/lib/action.mjs:1521`).
+3. **Simple-path findings → planning → execute — live trap, one cycle lost.** On the simple path `corrected` is refused: `correctable` is `reviewedSinceWritten ? approvedMeaning : null` (`govkit/bin/lib/action.mjs:942`, refusal `meaning-changed` at `:1359-1361`), because the simple path has no plan review. The working route is `delivery corrected`, which goes to `execute` only when a raised finding says `touches: tasks|meaning` and otherwise returns to `delivery-review` (`govkit/bin/lib/action.mjs:1368-1376`). `govkit/rules/findings.md:13` says only "Delivery: take `delivery corrected`", and its Tasks line says to take `corrected`, which the simple path refuses; `govkit/cards/planning.md:219` draws `delivery corrected → execute` without that condition. Ledger entry 8 is the observed failure. Filed as the offered follow-up `a-delivery-corrected-settlement`.
+4. **Other seams checked and not blocking.** The loop hand's skeleton carries `task: n` and `route: pending` and the packet pins `Command:`/`Expected:` (`govkit/bin/lib/hand.mjs:294-320`, `:585-590`); `validate` (`govkit/bin/lib/loop.mjs:167-197`) therefore matches. `executionHost.dirty()` excludes `.govkit/` (`govkit/bin/lib/loop.mjs:591`), and filing happens after the attempt's boundary check and before the next task's baseline, so a filed draft is inside the next baseline. `worktreeProof` (`govkit/bin/lib/deliver.mjs`) takes the signature the policy passes. `plan-moved` on the simple path falls back to the plan-written commit (`govkit/bin/lib/action.mjs:127-129`), so it refuses only a plan rewritten outside a route.
+5. **Two live risks, not defects.** The convergence-hardening project check took 354.3 s against the 360 s limit while its stored per-file timing map was empty (ledger entry 7 "Mechanical check"), so a slower host can time the delivery out and no per-file limit could be judged (offered follow-up `recover-per-file-timing-evidence`). And `executionHost.result` reads the hand with `handWait(ctx, {id, timeout: 0})` (`govkit/bin/lib/loop.mjs:580`), so a single `running` reading races into a failed attempt rather than a wait — inferred, not observed.
+6. **Behavioural gap, not code.** `plans/convergence-hardening/plan.md` marks all five tasks `Mechanical: eligible`, and `plans/loop-wait-timeout/plan.md` both tasks, yet both were executed task by task by hands (`worker:` lines in the evidence entries), not by `govkit loop start`. The plan whose whole purpose is the loop was built without it.
+
+### 4. The shortest complete plan
+
+Ordered, smallest first; each names its exact seam.
+
+1. **Reconcile the filing receipt (one seam, two lines).** Make `fileLoopEvidence` answer the engine's question — return `{ok: true, filed: true}` / `{ok: false, filed: false, why}` in `govkit/bin/lib/hand.mjs:1016-1033`, or read `filed.filed` at `govkit/bin/lib/loop.mjs:331-333`. Preferred: widen the hand-over's answer, since `tests/govkit/loop-hand.test.mjs:166` already pins `.filed`. Add one test where the engine's `policy.file` is the real `executionPolicy().file` and the task is accepted, so the two contracts can never drift again.
+2. **Make the simple-path correction route say what it needs (guidance seam).** Either refuse `delivery corrected` when the plan's tasks did not change since the last review (the offered follow-up's approach, in `govkit/bin/lib/action.mjs:1368-1376`), or make `govkit/rules/findings.md:13` and `govkit/cards/planning.md:219` say that a code fix on the simple path is settled `touches: tasks` and then goes through `delivery corrected`. Preferred: the refusal, because it stops the cycle the ledger actually paid for, and the rules line already needs a sentence for the simple path.
+3. **Close `loop-wait-timeout` as a record, not a build.** Take `delivery-review` on its existing plan (its two tasks are delivered, 58/58 proofs pass), then completion. This removes the only item that reads `ready` while its code is on `main`.
+4. **Then observe the whole path once.** A small simple plan with two eligible tasks run by `govkit loop start` → `execute delivered` → `delivery-review passed` → completion accepted. Items 1–3 are only worth their cost because this has never been seen.
+
+Item 1 must come before item 4; item 2 is independent and the cheapest convergence win; item 3 is a route.
+
+## Repository surfaces
+
+- `govkit/bin/lib/loop.mjs` — the engine, its filing gate (`:331-333`), the execution policy and host (`:516-600`). `exists`, and the gate is the live defect.
+- `govkit/bin/lib/hand.mjs` — `fileLoopEvidence` (`:1016-1033`), loop hands and packets (`:237-320`), `takeIn` and `appendEntries` (`:894-1013`). `exists`; returns `filed`, not `ok`.
+- `govkit/bin/lib/action.mjs` — route validation, `checkReviewedPlan` (`:212-240`), `correctable` (`:942`), `delivery corrected` routing (`:1368-1376`), pending-route rewrite (`:1521`), loop start/run wiring (`:326-407`). `exists`; holds the routing trap.
+- `govkit/bin/lib/record-cmd.mjs` — `analyseLedger` and the gate (`:365-392`, `:612-647`). `exists`; tolerates a blank `entry:`, so that seam is sound.
+- `govkit/bin/lib/records.mjs` — `appendEntry` renumbering (`:258-268`), `validateEntry` (`:221-231`). `exists`.
+- `govkit/bin/lib/inputs.mjs` — `deliveredIds` and `projectItems` (`:134-144`, `:213-224`). `exists`; delivery is derived from completion entries only.
+- `govkit/bin/lib/deliver.mjs` — `worktreeProof` as the loop's proof. `exists`.
+- `govkit/bin/lib/complete.mjs` — completion and merge; its header comment records that an item's status is never edited. `exists`.
+- `govkit/rules/findings.md` — line 13 names `corrected` for task fixes and `delivery corrected` only for delivery. `exists but not used` for the simple path, where `corrected` is refused.
+- `govkit/cards/planning.md` — `:219` route arrow `delivery corrected → execute`, without the `touches` condition. `exists`.
+- `govkit/cards/execute.md` — `:14`, `:22` re-entry by `delivery corrected`. `exists`.
+- `govkit/bin/lib/launch.mjs` — `WAIT_SLICE_MS` and `waitWorker` slices (`:559-575`). `exists`; the `loop-wait-timeout` fix, landed unrecorded.
+- `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs` — fake host and fake policy throughout. `exists but not used` for the real filing contract.
+- `tests/govkit/loop-hand.test.mjs` — asserts `fileLoopEvidence(...).filed === true` (`:166`). `exists`; pins the shape the engine does not read.
+- `tests/govkit/launch.test.mjs`, `tests/govkit/launch-contract.test.mjs` — the bounded-slice proofs. `exists`.
+- `plans/convergence-hardening/ledger.md` (entry 7, entry 8, entry 12) and `plans/convergence-hardening/plan.md` (five `Mechanical: eligible` tasks). `exists`.
+- `plans/delivery-convergence/ledger.md` — the repeated one-pin-per-round cycles. `exists`.
+- `plans/loop-and-check-fixes/ledger.md` — the two-item ask, item 1 delivered. `exists`.
+- `plans/loop-wait-timeout/ledger.md` and `plans/loop-wait-timeout/plan.md` — an unfinished plan whose code is on `main`. `exists`, unfinished.
+- `plans/mechanical-execution-loop/ledger.md` — the one real loop attempt and the fake-host proofs. `exists`.
+- `records:items/loop-wait-timeout.md` — `- status: wanted`, correct by design. `exists`.
+- `records:follow-ups/reconcile-what-the-execution-loop-accept-20261213.md` (offered), `records:follow-ups/a-delivery-corrected-settlement-that-nam-20261213.md` (offered), `records:follow-ups/revising-a-simple-multi-task-plan-deadlo-20261213.md` (taken), `records:follow-ups/recover-per-file-timing-evidence-for-the-20261213.md` (offered). `exists`.
+- A loop record for any plan (`.govkit/hand/loop-*.json`) — `missing`; no loop has run in this repository.
+
+## External sources
+
+None needed: the repository and its records answer every question.
+
+## What this changes
+
+- Rules in: the loop cannot run end to end on `main` until the filing receipt is reconciled; the shortest path to a verified end-to-end loop is one contract fix, one routing guidance change, one record close and one observed run.
+- Rules out: treating the blank `entry:` header as a defect (it is renumbered on commit), and re-planning `loop-wait-timeout`'s code (it is already on `main`).
+- For the next change's meaning: the item to approve is small and execution-side — the loop's filing contract plus the simple-path correction route — with `loop-wait-timeout`'s close as a route inside it rather than a second build.
+- Two defects found here are already filed and offered in `records`, so this report files nothing new: the filing receipt (`reconcile-what-the-execution-loop-accept`) and the `delivery corrected` settlement (`a-delivery-corrected-settlement`). A third is worth the planner's own follow-up rather than this worker's: `govkit/rules/findings.md:13` tells a planner to take `corrected` for task fixes, which the simple path refuses — for `execution`/`review`, seen in `govkit/bin/lib/action.mjs:942` and `govkit/rules/findings.md:13`.
+
+## Not checked
+
+- No command was run against a real Paseo worker, a real loop host or a real change branch: this audit read code, records and one in-memory engine probe. The loop's end-to-end behaviour is therefore inferred from code plus those records, not observed.
+- The full project check was not run (its own budget is 360 s and this was a read-only audit). All proof times quoted come from the ledgers.
+- `govkit/bin/lib/hand.mjs` was read in the parts the loop path uses (loop hands, take-in, filing), not whole; `govkit/bin/lib/action.mjs` likewise (routes, `checkReviewedPlan`, the loop verbs). `govkit/bin/lib/deliver.mjs` and `govkit/bin/lib/complete.mjs` were read only where the loop and completion gates meet.
+- Ledgers older than `mechanical-execution-loop` were not read; the failure pattern reported for `delivery-convergence` comes from its summaries and the entries naming the two failing test files.
+
+## Supersedes
+
+None.

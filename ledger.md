@@ -6934,3 +6934,96 @@ Recommend starting with `delivery-evidence-convergence` first, then `simple-revi
 - `allow-a-plan-revision-to-cite-paths-alre-20261212`: taken up by `simple-revision-no-extra-stop`
 - `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`: taken up by `simple-revision-no-extra-stop`
 - All other open follow-ups for `review`, `execution`, `completion`, `owner-approvals`, and `planning` (including test-timing/budget items, `the-kit-should-decide-the-re-check-of-a-20261208`, `the-planner-is-shown-for-each-file-a-tas-20261207`, `each-task-s-proof-covers-only-its-own-fi-20261208`, `a-delivered-task-is-handed-again-wheneve-20261207`, and `check-the-outcome-of-evidence-before-reu-20261211`): left for separate items to keep these two fixes tight and low-risk.
+
+---
+
+entry: 63
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: Yes
+base: e21c10531
+summary: Add item loop-filing-receipt to fix the execution loop filing receipt and simple-path delivery-corrected routing in one independently reviewed change.
+concerns: loop-filing-receipt (execution, review, planning)
+checked: 2026-12-13T16:58:08.513Z
+recorded: 2026-12-13T17:01:29.155Z
+
+## Approved
+- item loop-filing-receipt
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Touches execution loop filing contract, simple-path delivery-corrected routing, and kit text; owner requested an independent plan review against the end-to-end convergence objective.
+- Openness: low: Each defect has a direct seam verified by research against main e21c10531.
+- Reach: middle: Touches loop.mjs, hand.mjs, action.mjs, kit text (findings.md / planning.md), and their tests.
+
+### Item 1 of 1: Unblock end-to-end execution loop and simple-path convergence
+
+- Capability: execution (existing), review (existing), planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- execution: Makes the serial mechanical execution loop accept real `fileLoopEvidence` receipts and advance through multi-task plans without blocking on `filing-failed`.
+- review: Prevents wasted review cycles on the simple path by refusing or routing `delivery corrected` cleanly when code or task fixes are needed, and clarifying the simple-path findings rule.
+- planning: Aligns the planning card and findings rule with how simple-path delivery corrections actually route.
+- Objective: Owner's time and Cost — gets the execution loop and delivery-convergence loop to a verified, reliable end-to-end state in one change.
+
+**Why**
+
+The mechanical execution loop stops on Task 1 of every change with `blocked (filing-failed)` because `loop.mjs` checks `filed.ok === true` while `fileLoopEvidence` returns `{filed: true}`, and on the simple path settling delivery-review findings with `touches: delivery` silently bounces `delivery corrected` back to `delivery-review` with 0 code changes while `corrected` is refused. Together these two defects prevent unattended multi-task execution and clean delivery convergence.
+
+**What changes**
+
+- When a task's proof passes and its evidence is filed via `fileLoopEvidence`, the execution loop accepts the filing receipt and advances to the next task; genuine filing failures still block with `filing-failed`.
+- An automated test runs the execution loop engine against the real `executionPolicy().file` (not a fake) so the engine and filing helper contracts cannot drift again.
+- On the simple path, `delivery corrected` cannot silently bounce back to `delivery-review` with 0 code changes when findings require code/task fixes, and the findings rule / planning card state the simple-path correction route clearly (within existing kit-text size limits).
+- Automated tests verify both the real-policy loop filing path and the simple-path `delivery corrected` routing guard.
+
+**You will see**
+
+- Running the mechanical execution loop against real `fileLoopEvidence` advances past Task 1 once its proof passes instead of stopping with `blocked (filing-failed)`.
+- Simple-path `delivery corrected` routes code/task fixes to `execute` (or refuses a contradictory ledger-only settlement) instead of bouncing back to `delivery-review` with 0 code lines changed.
+- The affected loop, hand, action, and kit-text tests pass, and an independent plan reviewer checks the plan against the end-to-end execution and convergence objective before execution.
+
+**Not included**
+
+- Re-implementing `loop-wait-timeout` (its code is already on `main` at `a75aba7c2`; only its record needs closing separately).
+- Rewriting the project test suite for speed (`kit-logic-testable-in-memory`) or recovering per-file timing output (`recover-per-file-timing-evidence-for-the-20261213`).
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Unblock end-to-end execution loop and simple-path convergence (loop-filing-receipt).
+
+Recommended next step: Start `loop-filing-receipt` now with an independent plan review (risk middle, openness low, reach middle; depends on nothing). After the plan is written and independently reviewed, you will be asked to approve the reviewed plan before execution begins.
+
+How it goes: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+After completing `convergence-hardening` and auditing `main` (`e21c10531`) and recent plan ledgers, the owner asked to bundle the remaining execution-loop and simple-path convergence fixes into one change and have its plan independently reviewed against the objective of getting execution and convergence to the state they need to be.
+
+## Research relied on
+Research report in `.govkit/drafts/plan-loop-filing-and-timeout/research.report.md` (audited `e21c10531`, confirmed `loop-wait-timeout` is already in `main` and only unclosed, proved the `loop.mjs` `filed.ok` vs `fileLoopEvidence` `filed: true` hard block via live engine probe, and traced the simple-path `delivery corrected` routing trap in `action.mjs:942, 1359-1376`, `findings.md:13`, and `planning.md:219`).
+
+## Capabilities and overlaps
+- `execution`, `review`, `planning` (all existing): no requirement changes; fixes defects under existing `execution` R7, `review` R6/R7, and planning guidance.
+- Overlaps: `loop-wait-timeout` is already landed in `main` (`a75aba7c2`) and excluded from code changes here; `research-completeness` has no plan file yet.
+
+## Why these items
+One combined item (`loop-filing-receipt`) covers both remaining live blockers on the execution-to-convergence path so one independent plan review can verify the complete fix before execution.
+
+## What comes next
+Start `loop-filing-receipt` now with an independent plan review (risk middle, openness low, reach middle; depends on nothing). After the plan is written and independently reviewed, you will be asked to approve the reviewed plan before execution begins.
+
+## Follow-ups read
+- `reconcile-what-the-execution-loop-accept-20261213` (for `execution`): taken up by `loop-filing-receipt`.
+- `a-delivery-corrected-settlement-that-nam-20261213` (for `planning`): taken up by `loop-filing-receipt`.
+- Other open `execution`, `review`, and `planning` follow-ups: left for separate items.
