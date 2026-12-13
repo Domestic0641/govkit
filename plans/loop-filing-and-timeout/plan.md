@@ -95,6 +95,8 @@ not applicable: loop-filing-receipt changes no capability scenario. The focused 
 - Existing text-limit checker: track actual file and rendered bytes without adding a prose assertion · task 6 (kit-text R1–R3).
 - Live scratch replay: only a real session can show whether the command and guidance lead a planner to distinguish the two cases unaided. Every attempt uses Paseo provider `pi`, exact model `deepseek/deepseek-flash` (catalog: DeepSeek V4.1 Flash), per the owner's Meaning approval. Run once in the approved slow lane for this change, retire it after this replay, and never add it to the everyday suite · task 7 (review R7 and kit-text R1).
 
+- Delivery review correction: extend the already listed disposition tests with compact route, hand and evidence cases, using copied approved fixtures. Preserve the three failed suite cases rather than dropping their controls. The focused corrective tests are observed on the currently delivered runtime before any corrective code is written; the full delivery run follows changed code, not a retry of the same candidate. Tasks 8–11.
+
 ### Documentation
 - `govkit/rules/findings.md` · planners and reviewers · shared judgment · distinguish outstanding implementation from a review-only correction without calling a code change a plan edit · task 6.
 - `govkit/cards/planning.md` · planners at the route · procedural pointer · remove duplicated judgment; command output is the source of the computed destination · task 6.
@@ -195,3 +197,58 @@ Actions: Approved disposable Linux Git live check, up to five attempts total and
 Proof: Inspect the observed live commands and scratch route/state: three counted attempts use the exact model and each successful attempt maps repair and evidence without an empty execute or skipped implementation. Report failed and unreachable attempts, and stop at the first binding cap.
 Where: here: the revised Meaning expressly authorizes planner-only orchestration for this capped trial; fresh delivery review reads the record and independently judges what was observed.
 Profile: strong-planner: setup, deadline and evidence judgment; the live subjects use only the model named by the owner.
+
+### 8. Pin delivery-review corrections and restore compatibility fixtures
+Realizes: loop-filing-receipt
+Write: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
+Read: `tests/govkit/fixtures.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`
+Mechanical: ineligible: pre-correction fixture and red baseline judgment
+Actions: none
+- 8.1 `tests/govkit/delivery-gates.test.mjs`: Fix both failed full-suite fixtures without losing distinct retry, deduplication, recovery or timing-only assertions. Do not pass a map for a pure execution retry. In the grouped correction replay map only the corrected delivery lines to their actual work or review; use the legitimate planning amendment route if it really changes tasks. Preserve the findings themselves and the actual two send-backs.
+- 8.2 `tests/govkit/action-corrections.test.mjs`: Put new route guards in `correction routing guard` cases: exact refusal of unrelated disposition options, frozen task and Meaning edits, fake mixed amendments, and malformed supplied declarations at the owner stop. Compare branch, plan, ledger, draft and index state under check-only handling; pin actual conditional destinations from the start and route. Include the third-round control; do not relax it.
+- 8.3 `tests/govkit/action-intent.test.mjs`: Use the standing plan after an earlier approved task correction as the mixed-route baseline. Prove a change outside task terms and an unchanged standing task cannot count as a task amendment; preserve pure planning corrections and genuine mixed repairs. Prefer in-memory checks where commit history is not involved.
+- 8.4 `tests/govkit/delivery-gates.test.mjs`: Use a copied, reusable approved repair fixture and `correction evidence guard` cases. At execute delivered and a reachable passing verdict, distinguish a committed pre-round entry, a forged or pre-round base, incomplete/latest outcomes, and genuine evidence for one of two repairs. Pin the exact repair refusal or successful next route, prove no duplicate dispatch with genuine evidence and retain the no-inherited-map behavior. Include a case where an earlier valid-looking entry is replaced by an incomplete result even in a passing-verdict state.
+- 8.5 `tests/govkit/hand-rereview.test.mjs`: Keep the original ordinary mixed execution direct-hand assertion. Use two repair tasks in actual ordinary and fake-host loop hand calls, with distinct finding markers: each permitted worker packet contains only that task’s own findings, keeps its assignment, and cannot take a planner-only task. Use `correction evidence guard` for the new evidence and hand controls and `correction compatibility` for the three corrected full-suite fixtures.
+- 8.6 (no file): Run each newly affected test once against the still-unmodified correction runtime with the focused pattern `correction routing guard|correction evidence guard|correction compatibility`. Report the intended assertions reached; fixture/import errors block. Change no source or existing assertion’s requirement and do not commit.
+Proof: Record observed red assertions against the delivered candidate and retain positive compatibility baselines; implementation tasks rerun the fixed cases on their changed candidate, never just rerun a failure.
+Where: a worker
+Profile: executor: scoped test fixtures and red proof before corrective implementation.
+
+### 9. Checkpoint the delivery-review regression corrections
+Realizes: loop-filing-receipt
+Write: none
+Read: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
+Mechanical: ineligible: planner-only checkpoint and evidence inspection
+Actions: One additional local test-only checkpoint after the reviewer’s findings and before corrective implementation, only if the owner authorizes it in this change’s ledger. No push or publication.
+- 9.1 (no file): Verify the corrective red observations and the staged paths. Commit only the approved test changes once, record its exact parent and diff, and authorize no worker commits, assertion weakening, or early source change. If the owner has not authorized the additional checkpoint, do not take it or start implementation.
+Proof: Inspect the committed diff and preceding observations. Only the four permitted test files can have changed and the corrective implementation is still absent from the parent and checkpoint.
+Where: here: scoped planner-only checkpoint; no source edit.
+
+### 10. Close disposition route and owner-stop bypasses
+Realizes: loop-filing-receipt
+Write: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/finding.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`
+Mechanical: ineligible: route sequencing and standing-plan guards
+Actions: none
+- 10.1 `govkit/bin/govkit.mjs`: Keep the repeatable option transport intact. No unrelated route may consume a disposition silently; enforce the same rule in the underlying route function used by CLI and direct callers.
+- 10.2 `govkit/bin/lib/action.mjs`: Admit dispositions only at the authorized planning routes and only against current corrected delivery lines. A genuine execution retry or pure task correction takes no delivery mapping. A fixed plan with task or Meaning amendments is refused on delivery corrected before it can promise execute. For mixed corrected compare protected task terms to the standing plan, not arbitrary text changes against the old review. Do not relax any standing plan gate or open-finding refusal.
+- 10.3 `govkit/bin/lib/action.mjs`: Run the required third-round owner stop before parsing, accepting or rejecting the supplied disposition on the two correction routes. After an answer, still refuse malformed or missing mappings as applicable. Keep check-only non-mutating.
+- 10.4 `govkit/bin/lib/action.mjs`: Replace the static destination promise in actual planning-start and relevant refusal output with the conditional destinations; checked or taken routes name the exact computed destination. Do not add guidance or edit rendered size ceilings to cover command output.
+Proof: `node --test --test-name-pattern='correction routing guard' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs` exits 0 with exact guards, owner ordering, and check-only control.
+Where: a worker
+Profile: executor: bounded route sequence with one direct proof.
+
+### 11. Require genuine repair evidence and preserve hand boundaries
+Realizes: loop-filing-receipt
+Write: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`
+Read: `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/action-intent.test.mjs`
+Mechanical: ineligible: shared evidence and delegation authority boundary
+Actions: none
+- 11.1 `govkit/bin/lib/deliver.mjs`: For a named repair, require the latest qualifying evidence entry, located by its first committed addition after the correction. Check that a draft intends a new addition on the current candidate, and bind base at or after the correction and at or before its actual parent or current snapshot as applicable. Require done, the existing proof and authority requirements, and standing task terms and code that still hold. Keep unaffected reuse unchanged. Persist no proof of work that did not run.
+- 11.2 `govkit/bin/lib/action.mjs`: Use that one repair-freshness decision for execute delivered, the passing verdict, status and pending task selection. A refused route writes nothing. When valid evidence is already committed, do not reopen that named task on the next admission merely because the round still exists. Block incomplete or forged replacements.
+- 11.3 `govkit/bin/lib/hand.mjs`: Keep an approved planner-only task with the planner. Explicit ordinary or loop hand may not bypass that Where boundary. Actual ordinary and loop hands receive only their linked lines without changing assignment terms or authority.
+- 11.4 `govkit/bin/lib/action.mjs`: Restore direct hand recommendation for ordinary mixed execution by its approved shape; a later planner task is not a reason to start the mechanical loop. Use the existing repaired pending queue for correction admission, keeping already delivered predecessors excluded.
+- 11.5 `govkit/bin/lib/loop.mjs`: Preserve the round queue and filing adapter; if a queue needs a correction, use the shared eligible pending selection and leave completed or planner-only work out of dispatch, without changing stored task scope.
+Proof: `node --test --test-name-pattern='correction evidence guard|correction compatibility' tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs` exits 0 with the repair gates, actual hand boundaries and all three previously failing cases passing.
+Where: a worker
+Profile: executor: keep evidence and assignment checks consistent across actual consumers.
