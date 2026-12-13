@@ -178,6 +178,48 @@ test('a pre-existing edit blocks a run, while an earlier passing task\'s uncommi
   assert.deepEqual(host.calls.launch.map(x => x.task), [1, 2]);
 });
 
+test('a folder entry matches with or without a trailing slash, and a path outside it is still blocked', () => {
+  for (const dir of ['src', 'src/']) {
+    assert.deepEqual(writeBoundary({changed: ['src/a.mjs'], write: [dir]}), {ok: true, outside: []}, `${dir}: a folder covers its contents`);
+    assert.deepEqual(writeBoundary({changed: [dir], write: [dir]}), {ok: true, outside: []}, `${dir}: the folder entry itself is inside`);
+    assert.equal(writeBoundary({changed: ['lib/a.mjs'], write: [dir]}).ok, false, `${dir}: an unrelated path is still outside`);
+    assert.deepEqual(dirtyBlocker({paths: ['src/a.mjs'], authorized: [dir]}), {blocked: false, external: []}, `${dir}: an authorized folder covers its contents`);
+    const b = dirtyBlocker({paths: ['src/a.mjs', 'outside.txt'], authorized: [dir]});
+    assert.equal(b.blocked, true, `${dir}: an unrelated change still blocks`); assert.deepEqual(b.external, ['outside.txt']);
+  }
+  // Only a path segment boundary counts: a name that merely starts with the folder's word is another path.
+  assert.equal(writeBoundary({changed: ['src-extra/a.mjs'], write: ['src/']}).ok, false);
+  assert.equal(dirtyBlocker({paths: ['src-extra/a.mjs'], authorized: ['src/']}).blocked, true);
+});
+
+test('the loop host expands an untracked folder file by file, so one authorized new file never covers its unauthorized sibling', () => {
+  inRepo(repo => {
+    mkdirSync(join(repo, 'new'), {recursive: true});
+    writeFileSync(join(repo, 'new', 'mine.txt'), 'mine\n');
+    writeFileSync(join(repo, 'new', 'theirs.txt'), 'theirs\n');
+    const dirty = executionHost({repo, ctx: null}).dirty({});
+    assert.deepEqual([...dirty].sort(), ['new/mine.txt', 'new/theirs.txt'], 'the new folder is read as its files, not as one entry');
+    assert.deepEqual(dirtyBlocker({paths: dirty, authorized: ['new/mine.txt']}).external, ['new/theirs.txt'], 'the unauthorized sibling still blocks');
+    assert.equal(dirtyBlocker({paths: dirty, authorized: ['new']}).blocked, false, 'an authorized folder covers both of its files');
+  });
+});
+
+test('a restart that reconciles a passed task authorizes its edits, so the next task advances instead of stopping on a dirty workspace', () => {
+  const run = 'loop-20261213000000', store = memoryStore();
+  const {host, calls} = hostOf({result: results({'2:1': returned(2)}), dirty: () => ['f1.txt']});
+  const {p} = policyOf();
+  const loop = engine({plan: 'demo', run, policy: p, host, store, clock: () => 1000});
+  const rec = recover(loop, [{id: 'hand-1', owner: 'loop', state: 'filed', loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'}}]);
+  assert.deepEqual(rec.passed, [1]);
+  assert.deepEqual(loop.state.authorized, ['f1.txt'], 'the reconciled pass leaves the task\'s own Write paths authorized');
+  assert.equal(runLoop(loop).state, 'finished');
+  assert.deepEqual(calls.launch.map(x => x.task), [2]);
+  // The run accepts authorized paths from its policy, and a record made without any starts with none.
+  assert.deepEqual(emptyLoop({plan: 'demo', run: 'r1', authorized: ['a/'], now: 1}).authorized, ['a/']);
+  const seeded = engine({plan: 'demo', policy: {...p, authorized: ({plan}) => [`plans/${plan}/`]}, host, store: memoryStore(), clock: () => 1000});
+  assert.deepEqual(seeded.state.authorized, ['plans/demo/']);
+});
+
 test('a 2-task serial loop advances over task 1\'s own uncommitted edits, and an external edit still blocks it', () => {
   const passing = () => ({ok: true, verdict: 'passed', boundedOutput: '', command: 'test -f f1.txt'});
   // Task 1's edit only shows up after its proof ran, so the comparison taken while collecting saw nothing: what it wrote is still the run's own work.

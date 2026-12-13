@@ -20,10 +20,10 @@ import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHold
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands, loopLines, loopActive} from './hand.mjs';
-import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, LOOP_MARKER} from './loop.mjs';
+import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, authorizedPaths, LOOP_MARKER} from './loop.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList} from './deliver.mjs';
+import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList, draftEvidence} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
 import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
@@ -337,7 +337,7 @@ function nextRun(ctx, {name} = {}) {
 // records the stop. The planner's own lib/loop.mjs decisions are tested there; these verbs carry the record and its guards.
 const newLoopRun = () => `loop-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`;
 // The tasks of a plan that still need work: every task not delivered by evidence that still holds and says done.
-export const pendingTasks = (repo, name) => pendingTaskList(repo, name, readLedger(repo, name));
+export const pendingTasks = (repo, name) => pendingTaskList(repo, name, readLedger(repo, name), {extra: draftEvidence(repo, name)});
 // The tasks the loop takes: the eligible prefix of the pending work, never the full plan's prefix. A delivered ineligible task before the reopened one is
 // no obstacle; an outstanding ineligible task still stops the queue there, so the loop never runs past work the planner does itself.
 export const loopTasks = (repo, name) => {
@@ -377,9 +377,13 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
     if (!tasks.length)
       throw refuse('no-loop-tasks', 'retry-safe', `the loop runs a plan's remaining tasks when every one of them is eligible for a mechanical executor, and ${t.label} has ${pendingTasks(repo, t.name).length ? 'work that is not all eligible' : 'none left'}; hand its work one task at a time: govkit hand ${t.name} --unit tasks`, NOTHING_WRITTEN);
     const base = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
+    // The edits the worktree already holds from a task the draft evidence says is done are the plan's own work, so they are seeded as authorized and
+    // the first looped task is not stopped by them. A dirty path no completed task names stays unauthorized and still blocks the run (dirty-workspace).
+    const completed = (() => { try { return parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').tasks; } catch { return []; } })();
+    const seeded = (() => { try { return authorizedPaths({dirty: h.dirty?.() ?? [], entries: draftEvidence(repo, t.name), tasks: completed}); } catch { return []; } })();
     // The engine is seeded with the queue this admission computed, not with a full-plan prefix: the pending work, its eligible prefix and each
     // task's pinned plan and terms. The record is saved by the engine and adopted by `run` as it stands.
-    const p = {...base, tasks: () => tasks.map(x => ({...x}))};
+    const p = {...base, tasks: () => tasks.map(x => ({...x})), authorized: () => seeded};
     // The record says `launching` before anything is made, and a run from an earlier, ended record is replaced by one of its own name.
     const loop = engine({plan: t.name, run: loopActive(saved) ? null : newLoopRun(), policy: p, host: h, repo});
     let made;
