@@ -291,3 +291,50 @@ Finding 2.1: updated `Parts affected` and `Risks and assumptions` so per-attempt
 - a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
 - a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: mechanical-execution-loop
+action: plan-review
+route: passed
+date: 2026-12-13
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: none needed
+base: e8d28774c
+summary: In-context re-check passed: all five findings from entry 2 (2.1-2.5) are resolved in commit e8d28774c.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit e8d28774c: plans/mechanical-execution-loop/plan.md; items mechanical-execution-loop; purposes execution, sessions; findings 2.1-2.5 in plans/mechanical-execution-loop/ledger.md; the inputs printed by the start.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Finding 2.1 (worktree proof runner without calling `deliverCheck` or `beginRun`), 2.2 (gating `plan-ledger.evidence.md` filing behind the code-run proof), 2.3 (baseline + cumulative write-path dirty-workspace check and all stop triggers), 2.4 (`outFor`, `endHands`, and `govkit.mjs` `named`/`writes`/`held` guards), and 2.5 (Task 6 documentation proof and launcher operations table) are all addressed cleanly within the listed parts.
+
+## Are the Tests and Documentation sections sound?
+Yes. Each test entry protects a named behaviour with an in-memory or fake-host test, and Task 6's Documentation section and Proof now verify `govkit/docs/hand-over.md` against `govkit/standards/documentation.md` and the built code.
+
+## Are the stated risks true, and what was left out?
+Yes. `Risks and assumptions` now accurately describes the direct worktree proof runner using `proof-results.mjs` and `verification-inputs.mjs`, and notes 2.6 and 2.8 (short quoted `send-keys` invocation and preserving `failed` state for un-repaired hands) are incorporated.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Every scenario of `mechanical-execution-loop` in `execution` and `sessions` maps to a bounded task with clear edit boundaries and proofs.
+
+## Is the research enough to judge the approach?
+Yes. Research entries `#214` and `#215` plus the merged `delivery-convergence` exports at `a72428384` settle all implementation seams.
+
+## Is there a better way the plan did not list?
+No. The serial terminal-hosted loop with detached fallback and mode-agnostic policy engine remains the simplest approach that satisfies visibility, cost, and recovery requirements.
+
+## Is the plan's level right?
+Yes. Risk high, openness middle, reach high match the cross-cutting execution/sessions scope and the owner's approval.
+
+## What could be improved
+none.
+
+## Findings
+none
