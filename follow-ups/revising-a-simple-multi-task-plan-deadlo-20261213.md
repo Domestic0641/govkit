@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: loop-wait-timeout
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: delivery-evidence-convergence (the owner said: Yes)
