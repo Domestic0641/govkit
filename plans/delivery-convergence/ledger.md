@@ -1944,3 +1944,399 @@ Read the mechanical check on `b548cb942`, finding 40.1, commit `b548cb942` (`tes
 
 ## Findings
 - [corrected] The project check fails in `tests/govkit/action-intent.test.mjs:577` (`start execute after a correction`) with `not-next (stop): the next action for plan p1 is delivery-review, not execute` because task 10 changed `delivery corrected` to return straight to `delivery-review` when no task was touched · evidence: Mechanical check project check output (exit 1, 312.4 s) and `tests/govkit/action-intent.test.mjs:577-584` · touches: delivery · why: added `tests/govkit/action-intent.test.mjs` to task 10 (step 10.5) so the test settles with `touches: 'tasks'` to exercise `execute` after a correction under the new delivery-only skip rule
+
+---
+
+entry: 45
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 1 unchanged since entry 28; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 1; implementation and tests stand as delivered in entry 28.
+
+## Proof observed
+- Unchanged since entry 28 (30/30 passed in `tests/govkit/delivery-results.test.mjs` and verified in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 46
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 2 unchanged since entry 29; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 2
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 2; implementation and tests stand as delivered in entry 29.
+
+## Proof observed
+- Unchanged since entry 29 (23/23 passed in `tests/govkit/delivery-run.test.mjs` and verified in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 47
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 3 unchanged since entry 30; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 3
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 3; implementation and tests stand as delivered in entry 30.
+
+## Proof observed
+- Unchanged since entry 30 (17/17 passed in `tests/govkit/delivery-gates.test.mjs` and verified in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 48
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 4 unchanged since entry 31; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 4
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 4; implementation and tests stand as delivered in entry 31.
+
+## Proof observed
+- Unchanged since entry 31 (15/15 `result:` tests passed in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 49
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 5 unchanged since entry 32; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 5
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 5; implementation and tests stand as delivered in entry 32.
+
+## Proof observed
+- Unchanged since entry 32 (10/10 `identity:` tests passed in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 50
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 8 unchanged since entry 34; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 8
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 8; implementation and tests stand as delivered in entry 34.
+
+## Proof observed
+- Unchanged since entry 34 (3/3 `packet:` tests passed in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 51
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 9 unchanged since entry 35; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 9
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 9; implementation and tests stand as delivered in entry 35.
+
+## Proof observed
+- Unchanged since entry 35 (15/15 `timing:` tests passed in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 52
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Updated tests/govkit/action-intent.test.mjs to settle with touches: tasks where execute is expected after a correction
+task: 10
+outcome: done
+worker: this session
+
+## Done
+- `tests/govkit/action-intent.test.mjs`: Updated the two `delivery corrected` → `execute` tests (lines 563 and 582) to settle with `touches: 'tasks'` so they exercise `execute` after a correction under task 10's delivery-only skip rule.
+
+## Proof observed
+- `node --test tests/govkit/action-intent.test.mjs` → exit 0, 60 tests, 60 passed, 0 failed (53.2s).
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 53
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 11 unchanged since entry 37; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 11
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 11; implementation and tests stand as delivered in entry 37.
+
+## Proof observed
+- Unchanged since entry 37 (3/3 `preflight:` tests passed in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 54
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 12 unchanged since entry 38; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 12
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 12; rules, docs and text limits stand as delivered in entry 38.
+
+## Proof observed
+- Unchanged since entry 38 (`node govkit/bin/text-limits.mjs` exit 0 in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 55
+kind: evidence
+record: plan-ledger
+plan: delivery-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 5c8742a3d
+summary: Task 13 unchanged since entry 39; only tests/govkit/action-intent.test.mjs changed in this pass
+task: 13
+outcome: done
+worker: this session
+
+## Done
+- No changes to task 13; mechanical replay and bounded live observation stand as delivered in entry 39.
+
+## Proof observed
+- Unchanged since entry 39 (`case-replay` passed in mechanical check entry 40); re-verified by the delivery check on this route.
+- passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
