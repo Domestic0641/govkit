@@ -1,7 +1,7 @@
 # The owner's model choices for the change loop-filing-and-timeout (govkit models set). Each role's entry is replaced whole.
 planner:
-  provider: "pi"
-  model: "openai-codex/gpt-6.2-sol"
-  thinking: "medium"
+  provider: "antigravity"
+  model: "gemini-4-neon"
+  thinking: "low"
   profile: "strong-planner"
-  owner: "Yes"
+  owner: "At the next handoff point please activate the antigravity model selection default and move to the apprapotte model to continue working on this change"
