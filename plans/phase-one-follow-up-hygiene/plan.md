@@ -1,7 +1,7 @@
 # Plan: phase-one-follow-up-hygiene
 
 Items: phase-one-follow-up-hygiene
-Risk: low: All code, record-format, and kit-text changes are reversible in git and covered by focused tests; no live or external side effects.
+Risk: middle: All code, record-format, and kit-text changes are reversible in git and covered by focused tests; no live or external side effects. · raised: Relaxes footChanges in govkit/bin/lib/foot.mjs to allow append-only Merged-from body additions on follow-ups (weakens an existing guard, floor middle per ratings rule); all changes are reversible in git and covered by tests.
 Openness: middle: How a kept follow-up stores merged detail (append-only body block vs one-line note) is a genuine design choice affecting a stated record rule, alongside similarity-matching and Phase 1 ask format choices.
 Reach: middle: Touches follow-up commands and storage (follow-up.mjs, foot.mjs, govkit.mjs), Phase 1 inputs/checks/ask (inputs.mjs, record-cmd.mjs, action.mjs, plan.mjs), kit text (planning.md, follow-ups.md, governance-ledger.md, README.md, text-limits.txt), and tests.
 
