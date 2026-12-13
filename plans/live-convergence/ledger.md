@@ -645,3 +645,65 @@ worker: tasks-20261213220303 · gemini-4-neon
 
 ## Findings
 - [note] In `run-1` (1 of 3 counted runs), Task 2 blocked with `dirty-workspace` on `a.txt` after Task 1 passed, while `run-2` and `run-3` passed all 2 tasks and converged end-to-end (`2 of 3` full passes) · evidence: govkit/audit/live-convergence-trial.md
+
+---
+
+entry: 12
+kind: delivery-review
+record: plan-ledger
+plan: live-convergence
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: fe6950fdc
+summary: All 6 tasks are delivered and the project check passed (1108/1108 tests), with one open finding because Task 4's mechanical proof command exited 1 on a clean worktree.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+
+- task 1 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs` · exit 0 · 85.6 s · expected exit 0
+- task 2 · `node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs` · exit 0 · 7 s · expected exit 0
+- task 3 · `node --test tests/govkit/loop-hand.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 77.9 s · expected exit 0
+- task 4 · `git diff --stat govkit/docs/action-command.md govkit/docs/hand-over.md` · exit 1 · 0 s
+- task 5 · `test -s govkit/audit/live-convergence-trial.md && grep -q "of 3" govkit/audit/live-convergence-trial.md` · exit 0 · 0 s · expected exit 0
+- task 6 · `node --test tests/govkit/loop.test.mjs` · exit 0 · 1 s · expected exit 0
+
+## Mechanical check
+
+- Size: 3 files changed, +76 -24 lines (since 356adcc9c; full branch 8d677e730..fe6950fdc: 18 files changed including plan/ledger, 16 task files)
+- Changed, and no step or Read line names it: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 372.1 s (expected 360 s)
+- Ran long: the project's check took 372.1 s (expected 360 s); it passed, and a follow-up is offered
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 failed; task 5 passed; task 6 passed
+- Flags: proof failed, task 4; differs from the task, task 1; differs from the task, task 2; differs from the task, task 5; differs from the task, task 6
+
+## What was read and what the check flagged?
+Read the completed mechanical check (`run 0001-5e3bc6ee` in `.govkit/drafts/plan-live-convergence/.start.json`), the plan (`plans/live-convergence/plan.md`), evidence entries 3, 4, 5, 6, 7, 10, and 11, the list of changed files, the full branch diff (`8d677e730..fe6950fdc`) across all code, test, and doc files, and `govkit/audit/live-convergence-trial.md`. The mechanical check passed the project suite (1108/1108 tests, 0 failures, 372.1 s vs 360 s expected) and passed the proofs for Tasks 1, 2, 3, 5, and 6. It flagged: (1) Task 4's proof failed (exit 1); (2) the project check ran long (372.1 s vs 360 s); (3) "differs from the task" notes on Tasks 1, 2, 5, and 6 (all benign implementation details or `- no` on Task 5); and (4) Tasks 1–4 files listed as "named by a step, and not changed" since `356adcc9c`, because those files were committed earlier on the branch before the second plan-review pass (`356adcc9c`) and are present in `8d677e730..fe6950fdc`.
+
+## Is each task delivered as planned?
+- **Task 1 (delivered, proof passed):** `deliver.mjs` (`deliveryCorrections`) includes `accepted` `touches: delivery` lines alongside `corrected` lines while preserving each line's status; `action.mjs` (`declareDispositions`, `roundLine`, hints/refusals) requires `--disposition` for both and restricts `accepted` lines to `=review`. Mechanical proof passed (exit 0, 105/105 tests, 85.6 s).
+- **Task 2 (delivered, proof passed):** `launch.mjs` adds `sessionEnv(env)` stripping `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, and `PI_*` on `startWorker` (Paseo and CLI), `createWithNotice`, and `startTerminal`, and `checkWhere` compares any reported `actual` cwd against `cwd` via `sameFolder`. Mechanical proof passed (exit 0, 55/55 tests, 7 s).
+- **Task 3 (delivered, proof passed):** `hand.mjs` scopes all three "Commit nothing." lines to "Commit nothing in the change worktree." without altering `pinnedProblem`; all three test files are updated to match. Mechanical proof passed (exit 0, 105/105 tests, 77.9 s).
+- **Task 4 (docs delivered, mechanical proof FAILED):** Both `govkit/docs/action-command.md` and `govkit/docs/hand-over.md` were updated accurately as planned, but the task's pinned proof command `git diff --stat govkit/docs/action-command.md govkit/docs/hand-over.md` exited 1 in the mechanical check because, on a clean worktree without `--` or a commit range, `git diff` compares the two files against each other (`--no-index`) and exits 1. Recorded as an open finding touching `tasks`.
+- **Task 5 (delivered, proof passed):** `govkit/audit/live-convergence-trial.md` records the pre-stated pass criteria, pilot outcome (2 setup fixes per `standards/live-check.md`), 3 counted runs (`2 of 3` passed end-to-end; `run-1` kept as a counted failure, not rerun), real Paseo terminal-host proof, serial loop and recoverability evidence, `=review` delivery convergence, private `TMPDIR` boundary checks, and verified clean teardown with no raw transcripts. Mechanical proof passed (exit 0, 0 s).
+- **Task 6 (delivered, proof passed):** `loop.mjs` (`ownedPaths` in `accept`) records passing task edits inside `rec.write` into `st.authorized` using post-proof and fallback baseline checks; `tests/govkit/loop.test.mjs` covers both cases plus external-edit blocking. Mechanical proof passed (exit 0, 21/21 tests, 1 s).
+
+## Did anything unplanned change?
+No. All 16 non-record files changed on `8d677e730..fe6950fdc` are named by Tasks 1–6, and every edit stays within its task's scope. The only other changed files are `plans/live-convergence/plan.md` and `plans/live-convergence/ledger.md`.
+
+## Was every action taken covered by an approval?
+Yes. Evidence entries 3, 4, 5, 6, and 10 report `Actions that needed a yes: none`, matching Tasks 1, 2, 3, 4, and 6 (`Actions: none`). Evidence entries 7 and 11 (Task 5) report creating and removing disposable scratch git repositories and temporary Paseo workspaces/terminals outside the change's worktree with verified clean teardown, which is covered by Task 5's `Actions:` line and the plan's approved `Actions that need a yes` section.
+
+## Were the planned tests and documents made?
+Yes. Every planned test file (`action-intent.test.mjs`, `delivery-gates.test.mjs`, `launch.test.mjs`, `launch-contract.test.mjs`, `loop-hand.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `loop.test.mjs`) was updated and passed in both task proofs and the full project check, and each new/changed test keeps the testing standard (small, in-process, focused on one behaviour, no real-clock sleeps, clean teardown). Both planned documents (`govkit/docs/action-command.md` and `govkit/docs/hand-over.md`) make their planned point to their named readers and are true of what was built. The bounded live trial (`govkit/audit/live-convergence-trial.md`) was run once as planned and is not part of the everyday suite.
+
+## Is each scenario shown by evidence?
+not applicable: the approved item `live-convergence-proof` adds or changes no capability requirements (`No requirement changes` under `review`, `sessions`, and `execution`), and the plan's `How each scenario is shown` table is empty.
+
+## What could be improved
+- Trim or investigate the everyday project check runtime (372.1 s vs 360 s expected) · why: the mechanical check ran 12.1 s over its 360 s target at `growing` · seen: mechanical check `run 0001-5e3bc6ee` · for: review
+
+## Findings
+- [open] Task 4's mechanical proof (`git diff --stat govkit/docs/action-command.md govkit/docs/hand-over.md`) failed with exit 1 because on a clean worktree without a commit range or `--`, `git diff` compares the two files against each other (`--no-index`); the documentation edits themselves are present and accurate, so only the task proof command needs fixing (for example `git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md`) · evidence: mechanical check `run 0001-5e3bc6ee` (task 4 · exit 1) · touches: tasks
