@@ -279,14 +279,15 @@ Profile: normal-planner: owner authority, comparison uncertainty and gate behavi
 
 ### 10. Count actual send-backs and skip empty execution only when safe
 Realizes: The delivery passes only after mechanical checks and review against the plan; A correction goes only as far back as it must; After two rounds of findings the owner is asked
-Read: `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/records.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/delivery-gates.test.mjs`
+Read: `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/records.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`
 Actions: none
 - 10.1 `govkit/bin/lib/finding.mjs`: Derive counts and history from committed attempts and linked finding IDs; deduplicate multiple entries of one attempt, distinguish consecutive execute attempts, and reset only on a real answer to the applicable stop without losing history.
 - 10.2 `govkit/bin/lib/action.mjs`: Require grouped diagnosis before sending work back and record what changed and recurred. Refuse a stalled repeat or third correction without the changed recovery assessment and applicable owner direction. Use existing conditional targeting on an evidence-only or decision-only settlement to return to the affected review; keep execute for real corrections. Keep the saved route and displayed next step in agreement, retain the original meaning and scope checks, and refuse bypasses for incomplete tasks or approval.
 - 10.3 `govkit/bin/lib/deliver.mjs`: Use the latest attributable done evidence and current task implementation in the correction completeness decision; unchanged incomplete evidence cannot skip execute.
 - 10.4 `tests/govkit/action-corrections.test.mjs`: Keep the mixed review and approval-stop regressions, updating only the false empty-stage or duplicate-attempt expectations.
+- 10.5 `tests/govkit/action-intent.test.mjs`: Update `start execute after a correction` to settle with `touches: 'tasks'` so it exercises `execute` after a correction under the new delivery-only skip rule.
 Proof: `node --test --test-name-pattern=correction tests/govkit/delivery-gates.test.mjs`; expect exit 0 with the named assertions passing after implementation.
-Where: a worker
+Where: this session
 Profile: normal-planner: correction authority, history and routing need judgment
 
 ### 11. Share non-writing readiness with the final merge boundary
