@@ -77,6 +77,26 @@ same operations. They are described here and nowhere else.
   each: every operation is done or declared missing, and none throws.
   A file for each adapter was not made: two adapters do not need it.
 
+### Start environment and placement
+
+For maintainers and live-trial operators. Every worker or helper start
+(`paseo run`, the local-service finish-notice start, `paseo terminal`, and
+plain `pi`) must bind only to the target workspace and folder it was given,
+never to the calling session's own workspace or `pi` state (for example, when
+launching a worker in a change worktree or a disposable trial checkout from
+inside a Paseo session).
+
+- **Inherited session environment is stripped.** Every start passes the
+  caller's environment without `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID` or any
+  `PI_*` variable, so neither Paseo nor `pi` inherits the caller's session,
+  workspace or settings.
+- **Placement cwd is verified.** On both Paseo start paths (the local service
+  and `paseo run`), whenever the host reports a working folder, it is compared
+  canonically against the requested `cwd`; a session started in another folder
+  is force-archived and the start fails. Phase 1 primary-checkout research
+  also requires positive folder or workspace confirmation when no `cwd` is
+  reported, rather than assuming the caller's workspace was not inherited.
+
 ### How the finish notice is asked for
 
 Paseo's command line cannot ask for the notice, and the notice cannot be

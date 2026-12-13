@@ -1,14 +1,14 @@
 // The launcher (bin/lib/launch.mjs) against a fake `paseo` and a fake `pi`. The real commands are never called.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, symlinkSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
 import {openAndPlan} from './flow.mjs';
-import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -18,6 +18,7 @@ const FAKE_PASEO = `#!/usr/bin/env node
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
 fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
 fs.appendFileSync(path.join(dir, 'envs.jsonl'), JSON.stringify(process.env.PASEO_AGENT_ID ?? null) + '\\n');
+fs.appendFileSync(path.join(dir, 'probe.jsonl'), JSON.stringify(Object.fromEntries(Object.entries(process.env).filter(([k]) => k === 'GOVKIT_TEST_KEEP' || k === 'PASEO_AGENT_ID' || k === 'PASEO_WORKSPACE_ID' || k.startsWith('PI_')))) + '\\n');
 const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));
 for (let n = argv.length; n > 0; n--) {
   const a = answers[argv.slice(0, n).join(' ')];
@@ -54,7 +55,8 @@ function fakePaseo(answers) {
   writeFileSync(join(dir, 'answers.json'), JSON.stringify(answers));
   const calls = () => existsSync(join(dir, 'calls.jsonl')) ? readFileSync(join(dir, 'calls.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
   const envs = () => existsSync(join(dir, 'envs.jsonl')) ? readFileSync(join(dir, 'envs.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
-  return {l: {kind: 'paseo', cli}, dir, calls, envs};
+  const probe = () => existsSync(join(dir, 'probe.jsonl')) ? readFileSync(join(dir, 'probe.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
+  return {l: {kind: 'paseo', cli}, dir, calls, envs, probe};
 }
 
 test('Phase 1 research placement binds both start paths to the primary workspace', t => {
@@ -247,6 +249,51 @@ test('startWorker stops a session Paseo started in another folder', () => {
   assert.deepEqual(calls()[1].slice(0, 3), ['archive', 'ag9', '--force']);
   const ok = fakePaseo({'run': {out: {agentId: 'ag1', cwd: '/r/wt'}}});
   assert.equal(startWorker(ok.l, {workspace: 'w1', cwd: '/r/wt', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {}, prompt: 'p'}).ref, 'ag1');
+});
+
+test('startWorker reads a reported folder as a folder: another form of the same one is accepted, another folder is stopped', t => {
+  const base = mkdtempSync(join(tmpdir(), 'launch-where-'));
+  t.after(() => rmSync(base, {recursive: true, force: true}));
+  const real = join(base, 'real'), link = join(base, 'link');
+  mkdirSync(real); symlinkSync(real, link);
+  const o = {workspace: 'w1', cwd: real, title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {}, prompt: 'p'};
+  for (const [reported, why] of [[`${real}/`, 'the same folder with a trailing slash'], [link, 'the same folder through a symlink']]) {
+    const f = fakePaseo({'run': {out: {agentId: 'ag1', cwd: reported}}, archive: {out: {}}});
+    t.after(() => rmSync(f.dir, {recursive: true, force: true}));
+    assert.equal(startWorker(f.l, o).ref, 'ag1', why);
+    assert.ok(!f.calls().some(c => c[0] === 'archive'), `${why}: it is not stopped`);
+  }
+  const other = fakePaseo({'run': {out: {agentId: 'ag2', cwd: base}}, archive: {out: {}}});
+  t.after(() => rmSync(other.dir, {recursive: true, force: true}));
+  assert.throws(() => startWorker(other.l, o), /started the session in .*not in/);
+  assert.ok(other.calls().some(c => c[0] === 'archive' && c[1] === 'ag2'), 'a folder that is not the one asked for is stopped');
+});
+
+test('a start does not hand the caller\'s own workspace, session or pi settings to the session it starts', async t => {
+  const env = {PASEO_HOME: '/tmp/paseo-home', PASEO_AGENT_ID: 'caller', PASEO_WORKSPACE_ID: 'caller-ws', PI_MODEL: 'a/m', PI_REASONING_LEVEL: 'high', GOVKIT_TEST_KEEP: 'kept'};
+  const kept = {GOVKIT_TEST_KEEP: 'kept'};
+  const paseo = fakePaseo({run: {out: {agentId: 'ag1'}}, 'terminal create': {out: {id: 'tm1'}}, 'terminal send-keys': {out: {}}});
+  t.after(() => rmSync(paseo.dir, {recursive: true, force: true}));
+  startWorker(paseo.l, {workspace: 'w1', cwd: '/r/wt', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {}, prompt: 'p', env});
+  assert.equal(paseo.calls()[0][0], 'run');
+  assert.deepEqual(paseo.probe()[0], kept, 'the plain start keeps nothing of the caller\'s workspace, session or pi settings');
+  assert.deepEqual(startTerminal(paseo.l, {workspace: 'w1', cwd: '/r/wt', name: 'loop', command: 'true', env}), {ok: true, id: 'tm1', cwd: '/r/wt'});
+  assert.deepEqual(paseo.probe().slice(1), [kept, kept, kept], 'the terminal: its create and both key sends');
+
+  // The command-line form hands pi the same environment.
+  const dir = mkdtempSync(join(tmpdir(), 'fake-pi-env-'));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const cli = join(dir, 'pi');
+  writeFileSync(cli, `#!/usr/bin/env node
+require('fs').writeFileSync(require('path').join(__dirname, 'env.json'), JSON.stringify(process.env));
+`);
+  chmodSync(cli, 0o755);
+  startWorker({kind: 'cli', cli}, {cwd: dir, model: 'a/m', thinking: 'low', prompt: 'p', logFile: join(dir, 'w.log'), env: {...env, PATH: process.env.PATH}});
+  const until = Date.now() + 10_000;
+  while (!existsSync(join(dir, 'env.json')) && Date.now() < until) await new Promise(r => setTimeout(r, 50));
+  const got = JSON.parse(readFileSync(join(dir, 'env.json'), 'utf8'));
+  assert.deepEqual(Object.keys(got).filter(k => k === 'PASEO_AGENT_ID' || k === 'PASEO_WORKSPACE_ID' || k.startsWith('PI_')), [], 'plain pi inherits none of them');
+  assert.equal(got.GOVKIT_TEST_KEEP, 'kept');
 });
 
 test('startWorker throws the first line of a failure', () => {

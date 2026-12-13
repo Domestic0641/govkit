@@ -116,6 +116,17 @@ test('the request to the service is pinned: path, caller, headers and the fields
   assert.ok(!('workspaceId' in createAgentRequest({...OPTS, workspace: null}).params.arguments), 'no workspace: the caller\'s own');
 });
 
+test('a start with the notice passes the service call the sanitized environment, not the caller\'s workspace, session or pi settings', () => {
+  const {l} = fakePaseo();
+  let seen = null;
+  l.callService = (_node, _args, opts) => { seen = opts?.env; return {stdout: JSON.stringify({status: 200, text: JSON.stringify(OK)})}; };
+  const home = tmp();
+  writeFileSync(join(home, 'config.json'), JSON.stringify({daemon: {listen: '127.0.0.1:1'}}));
+  const env = {PASEO_HOME: home, PASEO_AGENT_ID: 'caller', PASEO_WORKSPACE_ID: 'caller-ws', PI_MODEL: 'a/m', PI_REASONING_LEVEL: 'high', GOVKIT_TEST_KEEP: 'kept'};
+  assert.equal(startWorker(l, {...OPTS, notify: 'planner', env}).ref, 'notified1');
+  assert.deepEqual(seen, {PASEO_HOME: env.PASEO_HOME, GOVKIT_TEST_KEEP: 'kept'});
+});
+
 test('the address is read from where Paseo keeps it, and an answer sent as an event stream is read', async () => {
   const svc = await service(okAnswer({type: 'text/event-stream', text: `event: message\ndata: ${JSON.stringify(OK)}\n\n`}));
   assert.deepEqual(serviceAddress(svc.env), {ok: true, url: `http://127.0.0.1:${JSON.parse(readFileSync(join(svc.home, 'config.json'), 'utf8')).daemon.listen.split(':')[1]}/mcp/agents`});

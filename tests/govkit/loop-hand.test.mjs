@@ -31,7 +31,7 @@ const ASSIGNMENT = {
 test('the loop packet holds the task scope, its Write and Read files and its approved proof, and nothing of the plan, ledger or history', () => {
   const p = loopPacket(ASSIGNMENT, {steps: '4.1 `new: search.txt`: the search file is made'});
   for (const want of ['## Task 4. Add search', 'the search file is made', '- Command: `test -f search.txt`', '- Expected: shows the file is there',
-    '- Write: search.txt', '- Read: README.md', '- Actions: none', 'Commit nothing.'])
+    '- Write: search.txt', '- Read: README.md', '- Actions: none', 'Commit nothing in the change worktree.'])
     assert.ok(p.includes(want), `the packet holds ${want}`);
   for (const unwanted of ['Executive summary', 'How each scenario is shown', '## Result to fill', 'plan-ledger', 'conversation history:'])
     assert.ok(!p.includes(unwanted), `the packet omits ${unwanted}`);

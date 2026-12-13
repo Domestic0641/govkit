@@ -901,12 +901,12 @@ function startRun(ctx, opts) {
       '- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.',
       `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, ''];
   const free = action === 'planning' && stage === 'open' ? correctable(repo, t) : null;
-  // The newest delivery review round leaves corrected delivery lines: the start names the destination that answers them, not a fixed one.
+  // The newest delivery review round leaves corrected or accepted delivery lines: the start names the destination that answers them, not a fixed one.
   const deliveryRound = (() => { try { const round = currentDeliveryReview(readLedger(repo, t.name)); return round && deliveryCorrections(round).length ? round : null; } catch { return null; } })();
   let hint = '';
   let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
   if (owned && free && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} rounds of findings or blocks (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "corrected" --owner "<their words>"\n`;
-  else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). A correction of the tasks needs no owner and no new review: govkit route ${action} ${t.name} "corrected"; it goes to execute, or to the delivery review when every task is delivered.${deliveryRound ? ` A corrected delivery line is answered by govkit route ${action} ${t.name} "delivery corrected": =review returns to the delivery review, and =<approved task> reopens that task and goes to execute.` : ''}\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). A correction of the tasks needs no owner and no new review: govkit route ${action} ${t.name} "corrected"; it goes to execute, or to the delivery review when every task is delivered.${deliveryRound ? ` A corrected or accepted delivery line is answered by govkit route ${action} ${t.name} "delivery corrected": =review returns to the delivery review, and =<approved task> reopens that task and goes to execute (an accepted line takes =review only).` : ''}\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record, planningView)}`;
   let full;
@@ -1383,14 +1383,15 @@ function routeRun(ctx, opts) {
   const free = onWritten && !drafted ? approvedMeaning(repo, t) : null;
   if (free && !preYes && reviewedSinceWritten(repo, t))
     throw refuse('use-corrected', 'retry-safe', `the Meaning is unchanged since its approval and the plan was reviewed, so a correction of the tasks needs no owner and no new review: take the route corrected (govkit route planning ${t.name} corrected).`);
-  // A corrected delivery line says what the delivery still needs: `review` returns to the review, a task reopens that approved task. The
-  // option is read only here and on a mixed `corrected`; every other route rejects it before anything is written.
+  // A corrected or accepted delivery line says what the delivery still needs: `review` returns to the review, a task reopens that approved
+  // task, and an accepted line takes `review` only. The option is read only here and on a mixed `corrected`; every other route rejects it
+  // before anything is written.
   const declared = opts.disposition === undefined ? null : [].concat(opts.disposition);
   let disposition = null, answered = null;
-  // A disposition answers a corrected delivery line: only the two correction routes take it, and `corrected` only with a real task
-  // amendment. Every other route rejects it before anything is read or written, rather than swallowing it.
+  // A disposition answers a corrected or accepted delivery line: only the two correction routes take it, and `corrected` only with a real
+  // task amendment. Every other route rejects it before anything is read or written, rather than swallowing it.
   if (declared !== null && !(action === 'planning' && stage === 'open' && (corrects || name === 'delivery corrected')))
-    throw refuse('bad-disposition', 'retry-safe', `--disposition answers a corrected delivery line, and only the routes corrected and delivery corrected take it; "${name}" does not. Nothing was written.`, NOTHING_WRITTEN);
+    throw refuse('bad-disposition', 'retry-safe', `--disposition answers a corrected or accepted delivery line, and only the routes corrected and delivery corrected take it; "${name}" does not. Nothing was written.`, NOTHING_WRITTEN);
   // A third round with no owner answer is refused as a stop before any declaration is read: on the two correction routes the supplied
   // disposition is neither parsed nor accepted nor rejected until the owner has answered.
   const thirdRound = () => {
@@ -1406,18 +1407,22 @@ function routeRun(ctx, opts) {
   };
   const declareDispositions = (lines, tasks, reviewEntry) => {
     const bad = msg => refuse('bad-disposition', 'retry-safe', msg, NOTHING_WRITTEN);
-    if (!declared?.length) throw refuse('no-disposition', 'retry-safe', `each corrected delivery line says what the delivery still needs: give --disposition <finding>=review or =<approved task>[,<task>…] (${lines.map(idOf).join(', ')}). Nothing was written.`, NOTHING_WRITTEN);
+    const acceptedIds = new Set(lines.filter(f => f.status === 'accepted').map(idOf));
+    if (!declared?.length) throw refuse('no-disposition', 'retry-safe', `each corrected or accepted delivery line says what the delivery still needs: give --disposition <finding>=review or =<approved task>[,<task>…] (${lines.map(idOf).join(', ')}). Nothing was written.`, NOTHING_WRITTEN);
     const byId = new Map();
     for (const raw of declared) {
       const d = parseDeclaration(raw);
       if (!d) throw bad(`--disposition takes FINDING=review or FINDING=TASK[,TASK...], not "${raw}". Nothing was written.`);
-      if (byId.has(d.id)) throw bad(`finding ${d.id} is given more than once; one disposition stands for each corrected delivery line. Nothing was written.`);
+      if (byId.has(d.id)) throw bad(`finding ${d.id} is given more than once; one disposition stands for each corrected or accepted delivery line. Nothing was written.`);
       byId.set(d.id, d);
     }
     const wanted = new Set(lines.map(idOf)), stale = [...byId.keys()].filter(id => !wanted.has(id));
-    if (stale.length) throw bad(`the disposition${stale.length > 1 ? 's' : ''} ${stale.join(', ')} ${stale.length > 1 ? 'do' : 'does'} not answer a corrected delivery line of the current delivery review round (${[...wanted].join(', ') || 'none'}); a later review's correction needs a fresh map. Nothing was written.`);
+    if (stale.length) throw bad(`the disposition${stale.length > 1 ? 's' : ''} ${stale.join(', ')} ${stale.length > 1 ? 'do' : 'does'} not answer a corrected or accepted delivery line of the current delivery review round (${[...wanted].join(', ') || 'none'}); a later review's correction needs a fresh map. Nothing was written.`);
     const missing = [...wanted].filter(id => !byId.has(id));
-    if (missing.length) throw refuse('no-disposition', 'retry-safe', `the corrected delivery line${missing.length > 1 ? 's' : ''} ${missing.join(', ')} still ${missing.length > 1 ? 'say' : 'says'} what the delivery needs: give ${missing.length > 1 ? 'each' : 'it'} one --disposition <finding>=review or =<approved task>[,<task>…]. Nothing was written.`, NOTHING_WRITTEN);
+    if (missing.length) throw refuse('no-disposition', 'retry-safe', `the corrected or accepted delivery line${missing.length > 1 ? 's' : ''} ${missing.join(', ')} still ${missing.length > 1 ? 'say' : 'says'} what the delivery needs: give ${missing.length > 1 ? 'each' : 'it'} one --disposition <finding>=review or =<approved task>[,<task>…]. Nothing was written.`, NOTHING_WRITTEN);
+    // An accepted line is not work to reopen: the review accepted it, so only the review can say what it needs next.
+    for (const d of byId.values()) if (acceptedIds.has(d.id) && !d.review)
+      throw bad(`finding ${d.id} is accepted, not corrected: it reopens no task, so its disposition is =review only. Nothing was written.`);
     const known = new Set(tasks.map(x => x.n));
     for (const d of byId.values()) for (const n of d.tasks) if (!known.has(n))
       throw bad(`task ${n} is not an approved task of the plan (its tasks are ${[...known].join(', ') || 'none'}); name an existing approved task, or review. Nothing was written.`);
@@ -1431,7 +1436,7 @@ function routeRun(ctx, opts) {
   if (corrects && preYes) {
     // A correction before the owner's yes: the Meaning may change too. A fresh reviewer reads it again only when more than half of the Meaning was replaced since
     // the last review; then it goes by plan written. No delivery mapping belongs here: the delivery review has not happened.
-    if (declared !== null) throw refuse('bad-disposition', 'retry-safe', `--disposition answers a corrected delivery line of a delivery review, and this correction comes before the owner's yes, so there is none. Nothing was written.`, NOTHING_WRITTEN);
+    if (declared !== null) throw refuse('bad-disposition', 'retry-safe', `--disposition answers a corrected or accepted delivery line of a delivery review, and this correction comes before the owner's yes, so there is none. Nothing was written.`, NOTHING_WRITTEN);
     if (!reviewedSinceWritten(repo, t)) throw refuse('meaning-changed', 'retry-safe', `no plan review was routed since the plan was written: the plan is reviewed before it is corrected.`);
     const last = trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.target === t.label);
     const was = approvedOf(readAt(repo, last.commit, planFile(t.name)) ?? ''), now = approvedOf(planNow()), d = was !== null && now !== null ? lineDiff(was, now) : null;
@@ -1453,9 +1458,9 @@ function routeRun(ctx, opts) {
       disposition = declareDispositions(lines, all, round.number);
       const stands = standingPlan(repo, t), then = stands ? readAt(repo, stands.commit, planFile(t.name)) : null;
       if (then === null || !taskTermsChanged(then, planNow()))
-        throw refuse('bad-disposition', 'retry-safe', `the corrected delivery line${lines.length > 1 ? 's' : ''} ${lines.map(idOf).join(', ')} ${lines.length > 1 ? 'are' : 'is'} settled through corrected, but no approved task's terms changed since the standing plan${stands ? ` (${shortOf(repo, stands.commit)})` : ''}: a delivery correction goes by delivery corrected, with each line's disposition, and a repair through corrected changes the repaired task's terms. Nothing was written.`, NOTHING_WRITTEN);
+        throw refuse('bad-disposition', 'retry-safe', `the corrected or accepted delivery line${lines.length > 1 ? 's' : ''} ${lines.map(idOf).join(', ')} ${lines.length > 1 ? 'are' : 'is'} settled through corrected, but no approved task's terms changed since the standing plan${stands ? ` (${shortOf(repo, stands.commit)})` : ''}: a delivery correction goes by delivery corrected, with each line's disposition, and a repair through corrected changes the repaired task's terms. Nothing was written.`, NOTHING_WRITTEN);
     } else if (declared !== null)
-      throw refuse('bad-disposition', 'retry-safe', 'corrected takes --disposition only when a real task amendment is made and the current delivery review also left corrected delivery lines; there is none here. Nothing was written.', NOTHING_WRITTEN);
+      throw refuse('bad-disposition', 'retry-safe', 'corrected takes --disposition only when a real task amendment is made and the current delivery review also left corrected or accepted delivery lines; there is none here. Nothing was written.', NOTHING_WRITTEN);
     const done = doneTasksNow(), todo = all.filter(x => !done.has(x.n)), to = disposition?.tasks.size ? 'execute' : all.length && !todo.length ? 'delivery-review' : 'execute';
     r = {...r, to};
     corrected = `the Meaning is unchanged since its approval (${shortOf(repo, same)}): no approval, no review of the plan; ${to === 'execute' ? `${todo.length === 1 ? 'task' : 'tasks'} ${todo.map(x => x.n).join(', ') || 'none'} still ${todo.length === 1 ? 'needs' : 'need'} work${disposition?.tasks.size ? ` (the delivery repair reopens ${[...disposition.tasks].sort((a, b) => a - b).join(', ')})` : ''}` : 'every task is already delivered'}, so the target is ${to}`;
@@ -1468,11 +1473,11 @@ function routeRun(ctx, opts) {
     // A task or Meaning settlement is an amendment to the plan, which this route cannot reopen: it is refused before it can promise execute.
     const real = raised.some(f => f.status === 'corrected' && ['tasks', 'meaning'].includes(touchesOf(f).value));
     if (round && real)
-      throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) settled a line that touches the ${raised.some(f => touchesOf(f).value === 'meaning') ? 'Meaning' : 'tasks'}: that amends the plan, so it goes by corrected, with the task repaired in planning; delivery corrected carries a corrected delivery line's mapping only. Nothing was written.`, NOTHING_WRITTEN);
+      throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) settled a line that touches the ${raised.some(f => touchesOf(f).value === 'meaning') ? 'Meaning' : 'tasks'}: that amends the plan, so it goes by corrected, with the task repaired in planning; delivery corrected carries a delivery line's mapping only. Nothing was written.`, NOTHING_WRITTEN);
     if (round && (lines.length || declared !== null) && !(unansweredRound() && declared === null)) {
-      if (!lines.length) throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) left no corrected delivery line, so --disposition has nothing to answer; a plan or task point goes by corrected. Nothing was written.`, NOTHING_WRITTEN);
+      if (!lines.length) throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) left no corrected or accepted delivery line, so --disposition has nothing to answer; a plan or task point goes by corrected. Nothing was written.`, NOTHING_WRITTEN);
       disposition = declareDispositions(lines, parsePlan(planNow()).tasks.filter(x => x.n !== null), round.number);
-    } else if (declared !== null) throw refuse('bad-disposition', 'retry-safe', 'there is no delivery review entry whose corrected delivery lines this disposition could answer. Nothing was written.', NOTHING_WRITTEN);
+    } else if (declared !== null) throw refuse('bad-disposition', 'retry-safe', 'there is no delivery review entry whose corrected or accepted delivery lines this disposition could answer. Nothing was written.', NOTHING_WRITTEN);
     // A settlement that touches the tasks or the Meaning was refused above; separated accepted, dropped and note lines are never work.
     const all = parsePlan(planNow()).tasks.filter(x => x.n !== null), done = doneTasksNow(), todo = all.filter(x => !done.has(x.n));
     const to = disposition?.tasks.size || !(all.length && !todo.length) ? 'execute' : 'delivery-review';

@@ -247,18 +247,21 @@ what to fix, and nothing is committed.
    If the simple path bars the amendment, stop for the owner.
 
    On either route, give one `--disposition` per finding settled as
-   `corrected` with `touches: delivery` in the latest delivery review.
-   Use its `entry.number` from `govkit finding list`. For example:
+   `corrected` or `accepted` with `touches: delivery` in the latest delivery
+   review. Use its `entry.number` from `govkit finding list`. For example:
 
    ```
    govkit route planning <name> "delivery corrected" --disposition 8.1=2,4 --disposition 8.2=review
    ```
 
    This reopens approved tasks 2 and 4 for the first finding despite earlier
-   done evidence. The second needs only evidence or a decision. Omit the
-   option if no such findings exist. Missing declarations (`no-disposition`),
-   malformed values, repeated or unrelated findings, earlier rounds and
-   unknown tasks (`bad-disposition`) are refused.
+   done evidence. The second needs only evidence or a decision. An `accepted`
+   delivery finding reopens no task and must be mapped to `=review` so the
+   delivery reviewer verifies the evidence or decision before delivery passes.
+   Omit the option if no such findings exist. Missing declarations
+   (`no-disposition`), malformed values, repeated or unrelated findings,
+   earlier rounds, task mappings on `accepted` findings and unknown tasks
+   (`bad-disposition`) are refused.
 
    A reopened or unfinished task goes to `execute`. With every task done
    and none reopened, `delivery corrected` goes straight to `delivery-review`

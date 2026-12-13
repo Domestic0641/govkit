@@ -326,6 +326,19 @@ function collect(loop, rec) {
   return failAttempt(loop, rec, at, {verdict: proof.verdict === 'timed out' ? 'timed out' : 'failed', output: proof.boundedOutput ?? null, hand: got.hand ?? at.hand, proof});
 }
 
+// What a passing attempt leaves authorized: the paths its own baseline — or, when it had none, the run's baseline — shows it changed, kept inside the
+// task's pinned Write list. The comparison is taken again here, after the proof has run, so an edit made after the collect-time comparison is still the
+// run's own work. An attempt with no usable baseline at all, such as one reconciled from a restart, is taken to have written its Write paths, so the
+// task after it is never stopped by this run's own uncommitted edits.
+const withinWrite = (rec, p) => (rec.write ?? []).some(f => p === f || p.startsWith(`${f}/`));
+function ownedPaths(loop, rec, at, changed = []) {
+  const out = new Set((changed ?? []).filter(p => withinWrite(rec, p)));
+  const snap = [at?.baseline, loop.state.baseline].find(s => s && canCompare(loop, s)) ?? null;
+  if (!snap) { for (const f of rec.write ?? []) out.add(f); return [...out]; }
+  for (const p of changedSince(loop, snap) ?? []) if (withinWrite(rec, p)) out.add(p);
+  return [...out];
+}
+
 function accept(loop, rec, {got, changed = [], proof = null}) {
   const st = loop.state, at = rec.attempts.at(-1);
   let filed = {ok: true, skipped: true};
@@ -335,7 +348,7 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
   if (got?.hand) at.hand = got.hand;
   rec.state = 'passed'; rec.hand = at.hand;
   if (got?.hand) st.seen = [...new Set([...st.seen, got.hand])];
-  st.authorized = [...new Set([...st.authorized, ...changed])];
+  st.authorized = [...new Set([...st.authorized, ...ownedPaths(loop, rec, at, changed)])];
   st.current = null;
   st.state = st.tasks.every(t => t.state === 'passed') ? 'finished' : 'running';
   loop.save();

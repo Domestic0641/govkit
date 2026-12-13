@@ -238,7 +238,7 @@ test('packet: a short packet is one file; a long one is part files cut at a head
   assert.ok(files.every(f => readFileSync(f, 'utf8').length <= 36000) && readFileSync(files.at(-1), 'utf8').includes('## Result to fill'));
   assert.ok(files.slice(0, -1).every(f => !readFileSync(f, 'utf8').includes('## Result to fill')));
   const prompt = calls().find(c => c[0] === 'run').at(-1);
-  assert.ok(prompt.includes(` Commit nothing. ${sizeOf(p, files)} When you are done`) && prompt.includes(`It is in ${files.length} parts: read ${files[0]}, `), prompt);
+  assert.ok(prompt.includes(` Commit nothing in the change worktree. ${sizeOf(p, files)} When you are done`) && prompt.includes(`It is in ${files.length} parts: read ${files[0]}, `), prompt);
   writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id});
   assert.ok(files.every(f => !existsSync(f)) && existsSync(join(dir, 'packet.md')), 'the part files go when the hand is taken');
 }));
