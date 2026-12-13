@@ -946,3 +946,79 @@ passed
 
 none
 `;
+
+// ---- correction routing guard: each correction route admits only what it can act on, and a check-only call writes nothing.
+const routingState = wt => ({head: git(wt, 'rev-parse', 'HEAD'), status: git(wt, 'status', '--porcelain'), ledger: read(join(wt, 'plans/p1/ledger.md')), drafts: readdirSync(join(wt, '.govkit', 'drafts', 'plan-p1')).sort()});
+// A reviewed plan delivered with one delivery review that returned a finding, settled as `touches` says.
+function settledDelivery(repo, touches) {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt);
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const ref = deliveryFinding(c);
+  settle(c, {name: 'p1', ref, status: 'corrected', touches, why: 'the settlement is recorded in the test'});
+  return {wt, c, ref};
+}
+// Three rounds since the owner, the third a delivery review whose corrected delivery line is settled: the next correction needs the owner.
+function thirdRound(repo) {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), written = {action: 'planning', name: 'p1', route: 'corrected'};
+  for (const ref of ['2.1', '3.1']) { findingsOnPlan(wt); settle(c, {name: 'p1', ref, status: 'corrected', touches: 'tasks', why: 'fixed'}); route(c, written); }
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  settle(c, {name: 'p1', ref: '6.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
+  return {wt, c, ledger, back: {action: 'planning', name: 'p1', route: 'delivery corrected'}};
+}
+
+test('correction routing guard: a route with no delivery correction refuses a disposition and writes nothing', () => inRepo(repo => {
+  const {wt, c} = settledDelivery(repo, 'delivery');
+  start(c, {action: 'planning', name: 'p1', fresh: true});
+  const before = routingState(wt);
+  // `blocked` is not a correction route: it may not consume a disposition silently.
+  refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'blocked', disposition: [`1.1=review`], owner: 'the owner said to stop'}), 'retry-safe');
+  assert.deepEqual(routingState(wt), before, 'the refusal writes nothing');
+}));
+
+test('correction routing guard: delivery corrected refuses a task or a Meaning settlement on a frozen, fully delivered plan', () => {
+  for (const touches of ['tasks', 'meaning']) inRepo(repo => {
+    const {wt, c} = settledDelivery(repo, touches);
+    const before = routingState(wt);
+    // A task or Meaning point is not implementation the delivery route may reopen: it must not promise an empty execute.
+    refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'}), 'retry-safe');
+    refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', check: true}), 'retry-safe');
+    assert.deepEqual(routingState(wt), before, `${touches}: nothing is written, and the check writes nothing`);
+  });
+});
+
+test('correction routing guard: corrected refuses a plan change outside the task terms as no amendment at all', () => inRepo(repo => {
+  const {wt, c, ref} = settledDelivery(repo, 'delivery');
+  const p = join(wt, 'plans/p1/plan.md');
+  // The plan's Tests section is not a task's assignment: a change here amends no task.
+  writeFileSync(p, read(p).replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1, reviewed again'));
+  const before = routingState(wt);
+  refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${ref}=review`]}), 'retry-safe');
+  refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${ref}=1`], check: true}), 'retry-safe');
+  assert.deepEqual(routingState(wt), before, 'a change outside the task terms writes nothing');
+}));
+
+test('correction routing guard: a malformed declaration at the owner stop is answered by the stop, not by the declaration', () => inRepo(repo => {
+  const {wt, c, back} = thirdRound(repo);
+  const before = routingState(wt);
+  // The third round is answered first: a supplied declaration, however malformed, is not read before the required owner stop.
+  refused('owner-action', () => route(c, {...back, disposition: ['not-a-declaration']}), 'owner-action');
+  refused('owner-action', () => route(c, {...back, disposition: ['1.1=review'], check: true}), 'owner-action');
+  assert.deepEqual(routingState(wt), before, 'the stop and its check write nothing');
+  // Once the owner has answered, a malformed declaration is still refused as one.
+  refused('bad-disposition', () => route(c, {...back, owner: 'Carry on, I have seen the failures', disposition: ['not-a-declaration']}), 'retry-safe');
+  assert.deepEqual(routingState(wt), before, 'the malformed declaration writes nothing');
+}));
+
+test('correction routing guard: the planning start names the actual conditional destination of each correction route', () => inRepo(repo => {
+  const {wt, c, ref} = settledDelivery(repo, 'delivery');
+  const startOut = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
+  // A review-only delivery line returns to the review, so the start may not promise a fixed execute for delivery corrected.
+  assert.match(startOut, /delivery corrected[^\n]{0,140}(delivery-review|delivery review)/, 'the start names where a delivery correction actually goes');
+  const out = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=review`]}).output;
+  assert.match(out, /^next: delivery-review for plan p1$/m, 'the taken route names the computed destination');
+  assert.match(start(c, {action: 'planning', name: 'p1'}).output, /Next for the target: delivery-review/, 'the next start agrees with the saved destination');
+}));

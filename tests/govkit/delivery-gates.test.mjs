@@ -3,7 +3,7 @@
 // Decisions in-process; a thin disposable Git boundary for packets, the proposed merge and the recorded replay; synthetic case data.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, readdirSync, readFileSync, existsSync} from 'node:fs';
+import {writeFileSync, readdirSync, readFileSync, existsSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {Refusal, start, next, STOP_AT} from '../../govkit/bin/lib/action.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
@@ -175,14 +175,14 @@ function deliveryReview(wt, lines) {
   writeFileSync(file, read(file).replace('## Findings\nFilled in.', `## Findings\n${lines.join('\n')}`));
   return route(ctx(wt), {action: 'delivery-review', ...P, route: 'findings'});
 }
-const settlementRoute = (wt, disposition = []) => {
+const settlementRoute = (wt, disposition = [], routeName = 'delivery corrected') => {
   const c = ctx(wt);
   start(c, {action: 'planning', name: 'p1'});
-  const actual = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition});
+  const actual = route(c, {action: 'planning', name: 'p1', route: routeName, disposition});
   return {shown: actual.output, saved: next(c, {name: 'p1'})};
 };
 
-test('correction: consecutive execute attempts each count once, and two reports of one attempt count once', () => inRepo(repo => {
+test('correction compatibility: consecutive execute attempts each count once, and two reports of one attempt count once', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
   passPlanReview(wt);
@@ -200,7 +200,8 @@ test('correction: consecutive execute attempts each count once, and two reports 
       const refs = finding.findingsOf(read(ledger)).filter(x => x.status === 'open').map(finding.idOf);
       start(c, {action: 'planning', name: 'p1'});
       finding.settle(c, {name: 'p1', refs, status: 'corrected', touches: 'delivery', why: 'Retry with a different fixture input.'});
-      route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: refs.map(r => `${r}=review`)});
+      // A pure execution retry is corrected on the plan's own route: it takes no delivery mapping, because no delivery review left a line.
+      route(c, {action: 'planning', name: 'p1', route: 'corrected'});
     }
   }
   assert.equal(finding.roundsSince(read(ledger)).count, 2, 'two execute routes, three reports and no intervening review');
@@ -393,7 +394,7 @@ test('verdict: forged, changed-code and changed-task evidence is still refused a
 const fail = ['- [open] the proofs of tasks 1 and 2 fail the same way · cause: proof-capture · evidence: the check · touches: tasks', '- [open] the second proof also misses its file · cause: proof-capture · evidence: the check · touches: tasks'];
 const slow = '- [open] the whole run is over its figure · cause: timing · evidence: the check · touches: delivery';
 
-test('case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused', () => inRepo(repo => {
+test('correction compatibility: case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused', () => inRepo(repo => {
   const wt = delivered(repo), ledger = join(wt, 'plans/p1/ledger.md');
   // Round 1 of the recorded case: two proof failures with one cause, diagnosed together, and a separate timing failure.
   deliveryReview(wt, [...fail, slow]);
@@ -408,8 +409,11 @@ test('case-replay: grouped findings, their own settlements, distinct send-backs,
   commit(wt, 'settle each finding on its own evidence');
   const settled = finding.findingsOf(read(ledger)).filter(f => f.status === 'corrected');
   assert.deepEqual(settled.map(f => /· why: (.*)$/.exec(f.text)[1]), ['the proof now captures the check', 'the second proof names its file', 'the run is inside the owner timing range'], 'each line keeps its own settlement');
-  // Send-back 1: real implementation remains, so the correction goes to execute and the shown next action agrees.
-  const one = settlementRoute(wt, [finding.idOf(found[0]) + '=1', finding.idOf(found[1]) + '=1']);
+  // Send-back 1: real implementation remains, so the plan is amended in planning and the correction goes to execute; the one delivery line
+  // that needs no work is mapped to review, and the two task lines are never given a disposition.
+  const planFile = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planFile, read(planFile).replace('Proof: `test -f search.txt` shows the file', 'Proof: `test -f search.txt && test -s search.txt` shows the file is not empty'));
+  const one = settlementRoute(wt, [finding.idOf(found[2]) + '=review'], 'corrected');
   assert.equal(one.saved.action, 'execute', 'real corrections still go to execute');
   assert.match(one.shown, /^next: execute for plan p1$/m);
   // The retry returns nothing: a second delivery review with the timing failure alone. Round 2.
@@ -556,4 +560,72 @@ test('delivery disposition: an unknown finding, an unknown task and a contradict
     stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: bad}), /bad-disposition|no-disposition/);
     assert.equal(git(wt, 'rev-parse', 'HEAD'), head, `${bad}: nothing is written`);
   }
+}));
+
+// ---- correction evidence guard: the one round-scoped decision, at execute delivered and at the passing verdict.
+// The approved, corrected, pre-repair state is built once and copied, as `built` requires; each case breaks its own copy.
+function buildApprovedRepair(repo) { return repairing(repo); }
+const approvedRepair = repo => built(repo, buildApprovedRepair);
+// The two repairs as committed evidence entries under the correction, without taking the delivered route: the state a route must judge.
+function commitRepairs(wt, base) {
+  bothRepairs(wt);
+  const ledger = join(wt, 'plans/p1/ledger.md'), es = parseLedger(read(evidenceDraft(wt))).entries;
+  let text = read(ledger), n = parseLedger(text).entries.at(-1).number;
+  for (const e of es) {
+    n += 1;
+    text = appendEntry(text, e.raw.replace(/^entry: .*$/m, `entry: ${n}`).replace(/^base: .*$/m, `base: ${base.slice(0, 9)}`));
+  }
+  writeFileSync(ledger, text); commit(wt, 'the two repairs are recorded');
+}
+
+test('correction evidence guard: a committed pre-round entry is not genuine, and genuine evidence for one repair is not dispatched again', () => {
+  // Task 2's latest committed entry predates the correction, so a genuine repair of task 1 alone cannot clear the round.
+  inRepo(repo => {
+    const {wt} = approvedRepair(repo);
+    oneRepair(wt, 1);
+    stopsWith(() => route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}), /repair-outstanding/);
+    assert.equal(next(ctx(wt), {name: 'p1'}).action, 'execute', 'the repair stays outstanding');
+  });
+  // The reverse: genuine evidence for task 2, with task 1's committed pre-round entry still the latest. The admission does not hand task 2 again.
+  inRepo(repo => {
+    const {wt} = approvedRepair(repo);
+    oneRepair(wt, 2);
+    stopsWith(() => route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}), /repair-outstanding/);
+    const started = start(ctx(wt), {action: 'execute', ...P}).output;
+    assert.match(started, /--tasks 1(?!,)/, 'only the still-outstanding repair is handed');
+    assert.doesNotMatch(started, /--tasks 1,2\b|--tasks 2\b/, 'the already repaired task is not dispatched again');
+  });
+});
+
+test('correction evidence guard: a base forged after the repairs does not clear them at the delivered route', () => inRepo(repo => {
+  const {wt} = approvedRepair(repo);
+  const branch = git(wt, 'rev-parse', '--abbrev-ref', 'HEAD').trim();
+  // A commit made beside the change, after the correction: a claim that names it is no parent of the evidence about to be committed.
+  git(wt, 'checkout', '-q', '-b', 'elsewhere');
+  git(wt, 'commit', '--allow-empty', '-q', '-m', 'a commit beside the change');
+  const elsewhere = git(wt, 'rev-parse', 'HEAD').trim();
+  git(wt, 'checkout', '-q', branch);
+  bothRepairs(wt);
+  const draft = evidenceDraft(wt), text = read(draft), es = parseLedger(text).entries;
+  const one = es.find(e => e.header.some(h => h.key === 'task' && h.value === '1'));
+  assert.ok(one, 'the repair entry of task 1 is in the draft');
+  writeFileSync(draft, text.replace(one.raw, one.raw.replace(/^base: .*$/m, `base: ${elsewhere.slice(0, 9)}`)));
+  const head = git(wt, 'rev-parse', 'HEAD');
+  stopsWith(() => route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}), /evidence|base|repair|stale/i);
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head, 'the refused route writes nothing');
+}));
+
+test('correction evidence guard: an earlier valid-looking entry replaced by an incomplete result still refuses a passing verdict', () => inRepo(repo => {
+  const {wt} = approvedRepair(repo);
+  bothRepairs(wt);
+  assert.match(route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}).output, /^next: delivery-review for plan p1$/m, 'both genuine repairs reach the review');
+  const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
+  const es = parseLedger(text).entries, one = es.findLast(e => e.header.some(h => h.key === 'task' && h.value === '1'));
+  // A later result for the same task, incomplete: the earlier done entry may not stand for it.
+  writeFileSync(ledger, appendEntry(text, one.raw.replace(/^entry: .*$/m, `entry: ${es.at(-1).number + 1}`).replace(/^outcome: .*$/m, 'outcome: partly done')));
+  commit(wt, 'a later incomplete result');
+  start(ctx(wt), {action: 'delivery-review', ...P});
+  fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'), {extra: {summary: 'DELIVERY-REVIEW-MARK'}});
+  stopsWith(() => route(ctx(wt), {action: 'delivery-review', ...P, route: 'passed', owner: 'test: the planner reviews it'}), /repair|outstanding|incomplete|evidence/i);
+  assert.equal(parseLedger(read(ledger)).entries.filter(e => e.header.some(h => h.key === 'kind' && h.value === 'delivery-review') && e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 0, 'no passing verdict is recorded');
 }));

@@ -1387,3 +1387,35 @@ test('delivery disposition: corrected with a real reviewed task amendment and an
   assert.doesNotMatch(started, /--tasks 1,2/);
   assert.deepEqual(loopTasks(wt, 'p1'), [], 'the loop takes no ineligible task, so it cannot widen the repair');
 }));
+
+// ---- correction routing guard: a standing plan after an earlier approved task correction is the baseline for a mixed correction.
+test('correction routing guard: a mixed correction changes an approved task term, not the plan text anywhere', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const first = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}`);
+  assert.equal(first.length, 1);
+  settle(c, {name: 'p1', ref: first[0], status: 'corrected', touches: 'tasks', why: 'the task proof is tightened'});
+  writeFileSync(p, read(p).replace('Proof: `test -f search.txt` shows the file', 'Proof: `test -f search.txt && test -s search.txt` shows the file is not empty'));
+  // A pure planning correction of the tasks needs no delivery mapping and goes back to execute: the standing plan is committed.
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected'}).output, /^next: execute for plan p1$/m);
+  execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const second = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}`);
+  assert.equal(second.length, 1);
+  settle(c, {name: 'p1', ref: second[0], status: 'corrected', touches: 'delivery', why: 'the evidence is supplied'});
+  const head = git(wt, 'rev-parse', 'HEAD'), ledger = read(join(wt, 'plans/p1/ledger.md'));
+  // A change outside the task terms leaves the standing task unchanged: it is no task amendment, so corrected refuses it.
+  writeFileSync(p, read(p).replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1, reviewed again'));
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${second[0]}=review`]}), e =>
+    e instanceof Refusal && /^(bad-disposition|frozen-plan|plan-moved) \(retry-safe\):/.test(e.message), 'a change outside the task terms cannot count as an amendment');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(join(wt, 'plans/p1/ledger.md')), ledger, 'nothing is committed');
+  // The same unchanged task named by the mapping is still no amendment: corrected asks for work done in the plan.
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${second[0]}=1`], check: true}), e =>
+    e instanceof Refusal && /^(bad-disposition|frozen-plan|plan-moved) \(retry-safe\):/.test(e.message), 'an unchanged standing task cannot count as a task amendment');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(join(wt, 'plans/p1/ledger.md')), ledger, 'the check writes nothing');
+  // A genuine mixed repair changes the standing task's terms and carries the delivery line's mapping.
+  writeFileSync(p, read(p).replace('Proof: `test -f search.txt && test -s search.txt` shows the file is not empty', 'Proof: `test -f search.txt && test -s search.txt` shows a non-empty file'));
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${second[0]}=review`]}).output, /^next: execute for plan p1$/m, 'a genuine mixed repair still reopens work');
+}));

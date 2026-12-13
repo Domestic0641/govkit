@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {start, leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
@@ -602,7 +603,7 @@ ${first === 'worker' ? MX(1, {mechanical: 'eligible', profile: 'cheap-executor: 
 ${first === 'worker' ? MX(2, {where: 'here: one small correction'}) : MX(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'})}
 `);
 
-test('atomic mixed execute: the next eligible worker task is recommended beside a later planner-only task', () => inRepo(repo => {
+test('correction compatibility: atomic mixed execute: the next eligible worker task is recommended beside a later planner-only task', () => inRepo(repo => {
   const wt = planned(repo, undefined, false, MIXED('worker')); passReview(wt);
   const out = start(ctx(wt), {action: 'execute', ...P}).output;
   assert.match(out, /govkit hand p1 --unit tasks --tasks 1\n/, 'the eligible worker task is the next hand, named on its own');
@@ -615,4 +616,49 @@ test('atomic mixed execute: a worker task after planner work is not handed acros
   const out = start(ctx(wt), {action: 'execute', ...P}).output;
   assert.doesNotMatch(out, /govkit hand p1 --unit tasks/, 'no worker task is handed before the planner work before it is done');
   assert.ok(out.includes('## The plan as it stands'), 'mixed work keeps the full card');
+}));
+
+// ---- correction evidence guard: each repair hand gets its own linked lines and its approved assignment, and no planner-only task.
+const failHand = (wt, id) => {
+  const f = join(wt, '.govkit', 'hand', id, 'hand.json');
+  writeFileSync(f, JSON.stringify({...JSON.parse(readFileSync(f, 'utf8')), state: 'failed', why: 'not run in this test'}));
+};
+// Two repair tasks: task 1 is handed to a worker, task 2 is the planner's own work.
+const REPAIR_MIXED = HPLAN()
+  .replace('Where: here', 'Where: a worker')
+  .replace('Mechanical: ineligible: the find command needs judgment about its wording', 'Mechanical: eligible\nProfile: cheap-executor: a mechanical edit a command proves');
+test('correction evidence guard: an ordinary and a loop repair hand carry only their task\'s own lines, keep the assignment, and refuse the planner-only task', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, REPAIR_MIXED); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  writeFileSync(join(wt, 'search.txt'), 'SEARCH\n'); writeFileSync(join(wt, 'README.md'), 'README\n');
+  const evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  fillFile(evidence, {extra: {summary: 'ONE-EVIDENCE', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(evidence, readFileSync(evidence, 'utf8').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  const one = parseLedger(readFileSync(evidence, 'utf8')).entries[0].raw;
+  writeFileSync(evidence, appendEntry(readFileSync(evidence, 'utf8'), one.replace(/^task: .*$/m, 'task: 2').replace(/^summary: .*$/m, 'summary: TWO-EVIDENCE')));
+  route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
+  start(ctx(wt), {action: 'delivery-review', ...P});
+  const review = join(drafts(wt), 'plan-ledger.delivery-review.md'); fillFile(review);
+  writeFileSync(review, readFileSync(review, 'utf8').replace('## Findings\nFilled in.',
+    '## Findings\n- [open] REPAIR-ONE-MARK the search fix · evidence: the check · touches: delivery\n- [open] REPAIR-TWO-MARK the notes fix · evidence: the check · touches: delivery'));
+  route(ctx(wt), {action: 'delivery-review', ...P, route: 'findings', owner: 'test: the planner reviews it'});
+  start(ctx(wt), {action: 'planning', ...P});
+  const ids = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}`);
+  assert.deepEqual(ids.length, 2);
+  for (const ref of ids) settle(ctx(wt), {name: 'p1', ref, status: 'corrected', touches: 'delivery', why: 'the mapped repair was not made'});
+  route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=1`, `${ids[1]}=2`]});
+  start(ctx(wt), {action: 'execute', ...P});
+  const x = ctx(wt, {launcher: fake().l});
+  // The ordinary hand of task 1: its own line only, under the assignment the plan pins for it.
+  const ordinary = hand(x, {...P, unit: 'tasks', tasks: '1'}).id, op = packetOf(wt, ordinary);
+  assert.match(op, /REPAIR-ONE-MARK/); assert.doesNotMatch(op, /REPAIR-TWO-MARK/, 'the other repair line is not in this packet');
+  assert.match(op, /The pinned terms of task 1[\s\S]*Write: [^\n]*README\.md/, 'the approved assignment is given unchanged');
+  failHand(wt, ordinary);
+  // The loop's own hand of task 1: the same one line, not the other task's.
+  const looped = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 1, attempt: 1, profile: 'cheap-executor'}}).id, lp = packetOf(wt, looped);
+  assert.match(lp, /REPAIR-ONE-MARK/); assert.doesNotMatch(lp, /REPAIR-TWO-MARK/, 'the loop packet carries only its own repair line');
+  failHand(wt, looped);
+  // Task 2 is the planner's own work: neither hand may take it.
+  assert.throws(() => hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'cheap-executor'}}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the loop hand cannot take a planner-only task');
+  assert.throws(() => hand(x, {...P, unit: 'tasks', tasks: '2'}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the ordinary hand cannot take a planner-only task');
 }));
