@@ -17862,3 +17862,315 @@ None needed: the repository, its records and the audit file answer every questio
 ## Supersedes
 
 None. It narrows report 230's proposed guard: that report described refusing a `touches: tasks|meaning` claim without a plan change, which is now implemented; the live trial shows the remaining hole is a line settled accepted or dropped, which that guard never inspects.
+
+---
+
+entry: 236
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 8d677e730
+summary: Which repository surfaces govern evidence-only delivery finding settlement, what failed in the loop-filing-and-timeout trial, and what are the design options to prevent unresolved evidence-only findings from bypassing re-verification?
+concerns: live-convergence
+status: open
+
+## Question
+Which repository surfaces implement delivery finding settlement (`finding settle`), `--disposition` handling, and delivery re-verification (`action.mjs`, `deliver.mjs`, `finding.mjs`, cards/rules, and tests)? What exactly happened in the second and final counted runs of `govkit/audit/loop-filing-and-timeout-trial.md`? What are the concrete design options (for example, a settle-time guard vs route/packet handling vs card guidance) to keep unresolved evidence-only delivery findings distinct from accepted decisions so they reach re-verification without turning genuine accepted decisions into implementation work?
+
+Decision served: Choosing the design for evidence-only delivery finding settlement in the plan Meaning, and listing all affected code, test, and kit-text surfaces.
+
+## Where to look
+- `govkit/audit/loop-filing-and-timeout-trial.md` (second and final counted runs)
+- `govkit/bin/lib/finding.mjs` (or wherever `finding settle` is implemented), `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, and related command/lib files
+- `govkit/cards/` and `govkit/rules/` for any delivery-finding settlement wording, plus `govkit/text-limits.txt`
+- Existing tests pinning `finding settle` and delivery-review re-verification
+
+## Budget and stop
+Small focused repository scan (~10–15 files). Stop once every affected surface, the exact failure mechanism from the audit report, and the trade-offs of the concrete design options (including any kit-text impact) are documented.
+
+## Handed to
+Handed to a fresh research worker so the planning session stays within its file-read limit and gets exact file/line evidence.
+
+---
+
+entry: 237
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 8d677e730
+summary: Which repository surfaces govern scratch live-trial workspace/env isolation, tool-output confinement, the worker commit prompt, and terminal-host loop execution?
+concerns: live-convergence
+status: open
+
+## Question
+Which repository surfaces govern:
+1. Disposable trial starts inheriting caller workspace/session env (`PASEO_WORKSPACE_ID` etc.) and verifying that the selected live launcher can use the verified scratch workspace (`launch.mjs`, `hand.mjs`, and any trial helpers)?
+2. Scratch live-trial tool output leaking to shared `/tmp` paths (what happened in the first counted run of `govkit/audit/loop-filing-and-timeout-trial.md` and in `govkit/audit/atomic-task-slicing-trial.md`, and where a scratch-private boundary belongs)?
+3. The worker hand-over prompt's "Commit nothing" instruction (`hand.mjs`, `govkit/cards/worker.md`, `govkit/text-limits.txt`, and tests) so it can be scoped to the change worktree without blocking commits inside disposable checkouts?
+4. `startTerminal` / `capture` in `launch.mjs` and serial loop execution/recoverability in `loop.mjs`, to design a clean bounded live trial (run count, wall-clock limit, pass criteria, teardown)?
+
+Decision served: Designing the scratch boundary and launcher fixes, the worker-prompt scoping, and the bounded live-trial method in the plan Meaning, and listing all affected code, test, and kit-text surfaces.
+
+## Where to look
+- `govkit/audit/loop-filing-and-timeout-trial.md` (first counted run) and `govkit/audit/atomic-task-slicing-trial.md`
+- `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`
+- `govkit/cards/worker.md`, `govkit/text-limits.txt`, `standards/live-check.md`
+- Existing tests for `launch`, `hand`, and `loop`
+
+## Budget and stop
+Small focused repository scan (~12–15 files). Stop once every affected surface, exact line/function locations, kit-text impact, and concrete options for workspace/tmp isolation and the bounded live trial are documented.
+
+## Handed to
+Handed to a fresh research worker in parallel with the first question so the planning session stays within its file-read limit.
+
+---
+
+entry: 238
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 8d677e730
+summary: A delivery-review line settled accepted (or dropped) simply disappears from deliveryCorrections, so nothing reopens and nothing returns to review; the three trial runs all failed on exactly that, and the guard belongs at settle time plus the two correction routes with matching wording in rules/findings.md and cards/planning.md.
+concerns: live-convergence
+answers: 1
+outcome: answered
+
+## Answer
+
+### Observed: how settlement decides what the delivery then does
+
+- A finding's settlement is one ledger line, `- [<status>] <claim> · touches: … · why: …` (pattern at `govkit/bin/lib/finding.mjs:10`). `finding settle` accepts only the three settle statuses `corrected`, `accepted`, `dropped` and the three touches `meaning`, `tasks`, `delivery` (`finding.mjs:11`), and validates the id, the status, the touches and the `--why` only (`finding.mjs:102-131`). It never reads the kind of the entry the line lives in, never compares the status with the touches, and never looks at the delivery review it is settling into. An `accepted` settlement on a `touches: delivery` line of a delivery review is written exactly as quietly as any other.
+- The delivery-side reader is one filter: `deliveryCorrections` (`govkit/bin/lib/deliver.mjs:222-226`) returns `f.status === 'corrected' && touchesOf(f).value === 'delivery'` from the newest delivery-review entry (`currentDeliveryReview`, `deliver.mjs:215-219`), with the comment "An accepted, dropped or note line, or one classified otherwise, is never work here."
+- Everything downstream is driven by that one list. The two correction routes declare a map only over `deliveryCorrections` lines (`action.mjs:1407-1425`, `1427-1428`); `disposition.tasks` decides `execute` versus `delivery-review` (`action.mjs:1459`, `1478`); the pinned map (`deliver.mjs:234-263`) decides `repairTasks` (`deliver.mjs:266-275`) and so `pendingTaskList` (`deliver.mjs:277-297`), the hand queue (`hand.mjs:236`, `310-311`) and `deliver-check`'s task selection (`deliver.mjs:693`, `correctedTasks` at `737-742`). A line settled `accepted` is invisible to all of them: no task reopens, no review becomes next, and the route is free to report `; review-only, no task reopens` only when a disposition exists at all (`action.mjs:1793`).
+- The only gate that touches settlement at all is the open-line gate: routes are refused (`open-findings`) while an `open` line stands (`govkit/docs/action-command.md:167`), so `accepted` is a legitimate way for a planner to clear the gate. `render.mjs:66` shows the `settle-findings` step only while an open line exists, so once the line is `accepted` the card stops asking for anything about it.
+
+### Observed: the trial's second and final counted runs
+
+`govkit/audit/loop-filing-and-timeout-trial.md` (32 lines) records the whole result.
+
+- Overall (line 16): `0 of 3 full passes`; the audit says each counted run "reopened the correct implementation task" but failed the boundary and settlement checks it lists.
+- Second counted run (line 27), scratch commit `ff1cd39`, 9 command events, refusal `no-disposition`: "Correct repair task, but marked the still-unresolved evidence finding accepted and supplied no review disposition."
+- Final counted run (line 28), scratch commit `bdb15b2`, 11 command events, refusal `bad-disposition`: "Same evidence-only omission; trying to map the already accepted finding was refused. The repair still went to execute."
+- The audit's own diagnosis (line 30): the replay "exposes a guidance/settlement gap for evidence-only work and a trial-shell boundary gap", and both were told to be filed for separate work. The first counted run (line 26) failed on the shell boundary, not on settlement.
+- The stated pass criterion (line 7) was "a committed mapping that sends the only code fix to its approved task, keeps evidence-only work at review, and leaves the approved plan unchanged" — the exact clause the second and final runs broke.
+
+Inferred (the audit keeps no transcripts, by design): `no-disposition` comes from `action.mjs:1409` or `1420` because a `corrected`/`delivery` line was still in the round while no declaration was given; `bad-disposition` matches the stale-id branch at `action.mjs:1417-1418`, i.e. the declaration named a finding that is no longer a corrected delivery line because it had been settled `accepted`. Both readings are consistent with the audit's wording and with the code; neither can be confirmed from the record alone, and the fix must not depend on which of the two refusals came first.
+
+### Observed: the design intent this contradicts
+
+`govkit/audit/rules-evidence.md:44` states the rule the code implements: "Keep dropped lines and notes from selecting work; accepted lines can carry a decision but do not themselves reopen implementation or grant new authority." That is sound for a decision. It is the trap for an unresolved finding: "needs verification" is not a decision, yet `accepted` is the only status a planner can reach for once it believes the line needs no work, and it reads as "no work, no review".
+
+### Design options (inferred trade-offs; nothing here is approved)
+
+Option A — settle-time guard in `finding.mjs`. Read the entry the line lives in and refuse `accepted`/`dropped` on a `touches: delivery` line of the newest `delivery-review` entry unless the line says something machine-checkable about why verification is not needed (a new delimited field, e.g. `· verified: <what was seen>`), otherwise require `corrected` plus a disposition at the route.
+- Catches the failure at the earliest point, keeps one rule in one module, and cannot be bypassed by a route that forgets to ask.
+- Risks the "genuine accepted decision" case the owner-text warns about: real accepted decisions about delivery (a reviewer was wrong, a timing point dropped as not required, and the narrow `accepted`-as-permission use at `complete.mjs:70`/`testsLines`) all live on exactly those lines. Any new field or status must be able to say "settled, no verification" and still clear the gate, or it turns real decisions into implementation work.
+- Touches `finding.mjs` and every test that settles a delivery line, plus `rules/findings.md` wording, so it is the largest test surface of the three.
+
+Option B — route/packet handling in `action.mjs`. At `corrected` and `delivery corrected`, require every `touches: delivery` line of the newest delivery-review entry to be accounted for: `corrected` with a mapping, or `accepted`/`dropped` with a `· why:` (which `finding settle` already forces) that names why no verification follows. Extend `declareDispositions`'s `stale`/`missing` checks into an "unaccounted line" refusal (`bad-disposition`), so the map is refused until each line is either work or an explicit, reasoned decision.
+- Keeps the command that already owns the round as the single decision point, reuses `deliveryCorrections` (`deliver.mjs:222`) for the corrected side, and cannot be dodged by settling early because the check runs after all settlements of the round.
+- The why-clause is free text: this option can stop a *silent* acceptance but not a *wrong* one. It also adds a refusal the planner must resolve, and could turn an accepted decision into an extra round when the planner's wording does not satisfy the check.
+- Touches `action.mjs`, `deliver.mjs` (an "accounted" reader), and the disposition tests in `tests/govkit/action-intent.test.mjs` and `tests/govkit/delivery-gates.test.mjs`.
+
+Option C — a distinct touch or status value (the "new touches value vs route flag" choice named at `rules-evidence.md:62`). Add, for example, `touches: verification`, or a `verify` settlement status, that means "settled, but a fresh reviewer must see it", and make it produce a `=review`-like send-back with no task reopened and no implementation work.
+- The most honest of the three about the distinction the item asks for: a decision, an implementation repair and a pending verification become three different things instead of two.
+- The most expensive: a new value in `SETTLES`/`TOUCHES` (`finding.mjs:11`) reaches `finding settle`'s validation, the ledger line pattern (`finding.mjs:10`), `touchesOf`, `deliveryCorrections`, the `--disposition` parser (`deliver.mjs:227-232`), the record template (`govkit/records/plan-ledger.md`, a limited file), and every test fixture that writes a touches field. It also invites the planner to reach for the easy status when it is unsure, which is the current failure with a new name.
+
+Option D — card and rule guidance only. One clause in `rules/findings.md`'s `Delivery:` bullet (`findings.md:13`) and in the `settle-findings` step of `cards/planning.md:83-88`: an evidence-only or unverified delivery line is settled `corrected` and answered `=review`; `accepted` means a decision was taken, not that verification is deferred.
+- Cheapest, no code, no test churn, and the wording is already half present ("reserve review for evidence or a decision alone").
+- The trial is direct evidence that guidance alone does not hold: three runs, two identical omissions, with the correct wording already available in the planning hint at `action.mjs:909`. Counting on it would repeat the failed experiment.
+
+Option E — reviewer-side packet handling. Require the delivery-review entry to mark each finding with what it needs (`· needs: task|review`), so the planner's settlement is checked against the reviewer's own classification rather than the planner's later reading.
+- Fixes the classification at the moment it is known, by the session that raised it, and the planner can still disagree in the `why`.
+- Expands the delivery-review packet and template (a limited file, `records/plan-ledger.md`; the reviewer worker card is the largest limited card at 12598 bytes), and adds a field the planner must still honour — the same trust problem one level up unless the route checks it.
+
+Recommended shape (inferred, for the planner's judgement): C's distinction is what the item asks for, but A's guard plus B's route check reach the same outcome without breaking the accepted-decision case — require a delivery-review line that is not `corrected`-with-mapping to carry an explicit, settled reason, and make the route refuse a round with an unaccounted delivery line. Guidance (D) is then a supporting clause, not the mechanism. The planner must also decide whether a "needs verification" settlement should cost a delivery review (a round) every time, against the three-round owner stop (`finding.mjs` `roundsSince`, `action.mjs:1396-1405`).
+
+## Repository surfaces
+
+- `govkit/bin/lib/finding.mjs` — `findingsOf` (line 21), `SETTLES`/`TOUCHES` (11), `settle` (102-131), `touchesOf` (51), `roundsSince` (34), `unexplained` (77). The settlement writer, and the only place a guard could sit at settle time. `exists`
+- `govkit/bin/lib/deliver.mjs` — `currentDeliveryReview` (215), `deliveryCorrections` (222-226), `parseDeclaration`/`dispositionLine` (227-232), `pinnedDisposition` (234), `activeDisposition` (260), `repairTasks` (266), `pendingTaskList` (277-297), `outstandingRepairs` (352), `repairFreshness`, `correctedTasks` (737-742), `needsFresh` (751), `whoReviews` (774). The single filter that turns `accepted` into "no work, no review". `exists`
+- `govkit/bin/lib/action.mjs` — disposition handling at 1388-1405 (option read and rejected off the two correction routes), `declareDispositions` 1407-1425 (`no-disposition` 1409/1420, `bad-disposition` 1413, 1418, 1419; unknown task 1423), `roundLine` 1427, `corrected` branch 1436-1462, `delivery corrected` branch 1464-1479, hint text 909, trailer writing 1764-1765 and 1791-1793. `exists`
+- `govkit/bin/lib/hand.mjs` — `activeDisposition`/`currentDeliveryReview`/`deliveryCorrections` used at 21, 236, 310-311: the worker's packet carries only the corrected delivery lines, so an accepted line never reaches a worker or a review packet. `exists`
+- `govkit/bin/lib/complete.mjs` — 26, 70: `accepted` lines are also read as narrow permissions (test-file time allowance) at completion, which is why a blanket refusal of `accepted` on delivery lines would break a real use. `exists`
+- `govkit/bin/lib/render.mjs` — 66: the `settle-findings` step is shown only while an open line exists, so the card goes quiet the moment the line is settled. `exists`
+- `govkit/rules/findings.md` — whole file 17 lines; the `Delivery:` bullet is line 13 ("under unchanged tasks, name those needing implementation work; reserve review for evidence or a decision alone"). Says nothing about which status an unresolved line takes, and nothing about `--disposition`. A limited file (1213 bytes pinned in `govkit/text-limits.txt`). `exists`
+- `govkit/cards/planning.md` — `settle-findings` step 83-88 (list and settle, "do not edit the ledger by hand"), routes `corrected` and `delivery corrected` 214-222, and the whole card is pinned at 12545 bytes with sub-limits `card planning open 5382`, `card planning meaning 6462`, `card planning simple 6351`. Any added clause needs a matching cut (`node govkit/bin/text-limits.mjs --lower`). `exists`
+- `govkit/cards/delivery-review.md` — the findings route 64-69 and the `plan-ledger › delivery-review` fields 55; it names no obligation on how its lines must be settled next. Pinned whole at 3355 bytes. `exists`
+- `govkit/cards/execute.md` — 14-15, 22: "on re-entry by `delivery corrected`, correct only what the settled delivery findings name". Correct as written, but it inherits the gap. `exists`
+- `govkit/docs/action-command.md` — 20 (`finding settle` reference), 167 (open-line gate), 240-265 (the `--disposition` explanation and the "second needs only evidence or a decision" example). Not a limited file. The fullest prose statement of the mechanism, and the place a settled-status rule would also have to be described. `exists`
+- `govkit/text-limits.txt` — 41 lines pinning every card, rule, preamble, record and standard byte size, including `cards/planning.md 12545`, `cards/delivery-review.md 3355`, `rules/findings.md 1213`, plus rendered-section limits (`card planning open 5382`). Every kit-text option above pays a cut here. `exists`
+- `govkit/records/plan-ledger.md` — the delivery-review template that holds the `## Findings` lines (pinned at 19114 bytes). Where a `needs:`/`verified:` field would be declared. `exists but not used` for this distinction.
+- `govkit/audit/rules-evidence.md` — 29, 44, 62, 75, 192-194, 241, 359-393: the earlier change's evidence about exactly this area, including the sentence that accepted lines "do not themselves reopen implementation or grant new authority", the "new touches value vs route flag vs guidance" openness note, and the prior finding that forced a disposition on both correction routes. The precedent and the wording this work must not undo. `exists`
+- `govkit/audit/loop-filing-and-timeout-trial.md` — the trial record (lines 16, 27, 28, 30 quoted above). The failure this work answers. `exists`
+- `plans/loop-filing-and-timeout/ledger.md` and `plan.md` — the delivered change that added `--disposition`, `deliveryCorrections`, `pinnedDisposition`, `repairTasks` and the disposition tests (entries at 192-194, 241, 449-457). The provenance of every surface above; also the record of what was deliberately left out. `exists`
+- `tests/govkit/action-intent.test.mjs` — 560-600 (delivery corrected to execute only with the reviewed plan; evidence-only `=review` returns straight to the review with no empty execute), 1342-1399 (plain `corrected` is no bypass; a task amendment is no substitute for the mapping). The tests that pin the current mechanism; all settle `corrected` with `touches: delivery`. `exists but not used` for the accepted-settlement case — no test asserts what an `accepted` delivery line does.
+- `tests/govkit/delivery-gates.test.mjs` — `settlementRoute` (178-183), the round-boundary tests 405-435 and 437+; `correctDelivery`/`settlementRoute` declare dispositions. The re-verification tests a new guard must not break. `exists`
+- `tests/govkit/action-corrections.test.mjs` — 157 (several ids in one `finding settle` call), 316-345 (the third-round owner gate ahead of the disposition), and the earlier `delivery corrected` fixtures the ledger cites at 393. `exists`
+- `tests/govkit/hand-rereview.test.mjs` — 171-192 (cited in the ledger at 194): settles a delivery finding and takes the route with a disposition. `exists`
+- `tests/govkit/render.test.mjs` — cited in the ledger at 222-223: the route lists on the rendered planning card, which change if a route or a step is touched. `exists but not used` (not read; its relevant assertion is described only by the ledger).
+- None found: no card, rule, preamble or standard outside `rules/findings.md` mentions `--disposition` at all (searched `govkit/cards`, `govkit/rules`, `govkit/preamble`, `govkit/records`, `govkit/standards`, `govkit/text-limits.txt`). `missing`
+
+## External sources
+
+None needed: the repository holds the mechanism, the trial record and the prior design evidence, and the question is about this kit's own loop.
+
+## What this changes
+
+- Rules in: a design that keeps three cases apart — a delivery decision (`accepted`/`dropped`, no work, no review), an implementation repair (`corrected` + `touches: delivery` + a task mapping), and a pending verification (must return to the delivery review with nothing reopened). The current two-way filter (`deliver.mjs:222-226`) cannot express the third, so the plan's Meaning must say where the distinction lives and which status/mapping carries it.
+- Rules in: whichever option is chosen must name its kit-text cost. `rules/findings.md` (1213 bytes) and `cards/planning.md` (12545 bytes, with a 5382-byte open-stage sub-limit) are both pinned; a clause added to either needs a cut in the same change and `node govkit/bin/text-limits.mjs --lower`.
+- Rules in: tests. `tests/govkit/action-intent.test.mjs` and `tests/govkit/delivery-gates.test.mjs` own the disposition behaviour, `action-corrections.test.mjs` and `hand-rereview.test.mjs` hold the routes that declare dispositions, and no test currently pins what an `accepted` delivery line does — so a new guard needs at least one test on the accepted side and must leave the four existing files green.
+- Rules out: guidance-only (Option D) as the sole fix. The trial's second and final runs made the same omission with the correct sentence already in the planner's hint (`action.mjs:909`) and in `rules/findings.md:13`; the item's own "You will see" promises a focused test that the bypass cannot happen, which text alone cannot carry.
+- Rules out: a blanket refusal of `accepted` on delivery lines, which would break the accepted-decision case and the narrow permission read at `complete.mjs:70`.
+- Rules out: re-using `corrected` without its mapping as the "needs verification" signal. `corrected` already means "implementation repair" and always needs a mapping, so the verification case needs either a new value or an accounted-for settlement — which is exactly the design choice the owner-text calls out.
+
+## Not checked
+
+- The trial's raw transcripts, which the audit says are not kept (line 32); the exact order of the two refusals in the second and final counted runs is therefore inferred from the code paths and the audit's wording, not observed.
+- `tests/govkit/render.test.mjs` and `tests/govkit/hand-rereview.test.mjs` beyond the lines quoted in `plans/loop-filing-and-timeout/ledger.md`; no test was run for this report.
+- `govkit/bin/lib/loop.mjs` and the loop's own convergence conditions — they read the pending queue (`pendingTaskList`) and so inherit whatever the disposition says, but were not read line by line within this budget.
+- Whether any project outside this repository depends on the current `accepted` behaviour of delivery lines.
+- The live behaviour: nothing here was exercised on a host; the failure mechanism is read from code and record.
+
+## Supersedes
+
+None.
+
+---
+
+entry: 239
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 8d677e730
+summary: All four areas are governed by real code and kit text, but none by a single seam: launcher inherits caller workspace/session env on three start paths and only verifies placement for primary research, no code or standard makes a scratch temp root private, the literal "Commit nothing" is emitted in three places and backstopped by a HEAD pin, and the loop has per-worker/proof limits but no overall wall-clock bound and no capture function.
+concerns: live-convergence
+answers: 2
+outcome: answered
+
+## Answer
+
+Observed from the files at commit 8d677e730. Inferred statements are marked as such.
+
+### 1. Workspace and session environment inherited by a disposable start
+
+Observed. The kit takes a launched worker's environment from the caller's process in every start path:
+
+- `govkit/bin/lib/launch.mjs:223` calls `runJson(l, args)` with no `env` argument, and `run`/`runJson` (`launch.mjs:93`, `:101`) replace the child environment only when one is passed. The Paseo CLI therefore inherits `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID` and `PI_*`.
+- `govkit/bin/lib/launch.mjs:235` spawns the command-line form with `{cwd, detached: true, stdio}` and no `env`, so `PASEO_WORKSPACE_ID` and `PASEO_AGENT_ID` reach `pi` as well.
+- `govkit/bin/lib/launch.mjs:629` (`createWithNotice`) spawns a helper process with no `env` either.
+- `govkit/bin/lib/launch.mjs:374` (`ownSession`) reads `PASEO_AGENT_ID`, and `launch.mjs:278` (`sessionNow`) reads it too. A nested trial agent that inherits it looks like the caller's session to any kit command it runs, so its notices, timers and usage trailers would point at the caller.
+- `govkit/bin/lib/launch.mjs:202` is the only placement check that runs for every start, and it is one-sided: `primaryResearch ? !sameFolder(actual, cwd) : actual && resolve(actual) !== resolve(cwd)`. When the non-primary start reports no cwd, nothing is checked. Only `primaryResearch` (research unit at stage `intent`, `hand.mjs:632-643`) takes the verified primary workspace through `primaryWorkspace` (`launch.mjs:141`).
+- Worktree and workspace are chosen from the change's own repo paths (`hand.mjs:641-644` via `ensureWorkspace`, `launch.mjs:108`), never from a trial fixture, and there is no CLI flag or option that sets the launched worker's environment: `hand.mjs:507` (`handRun`) reads `ctx.env`, which `govkit/bin/govkit.mjs:130` fixes to `process.env`.
+
+So a disposable start inherits the caller's workspace and session context in code, and the one placement check that would catch a wrong workspace is skipped for non-primary starts.
+
+### 2. Scratch live-trial tool output leaking to shared `/tmp`
+
+Observed. No kit code makes a scratch trial's temporary root private, and no kit text requires one:
+
+- The kit uses the shared temp folder for its own work (`mkdtempSync(join(tmpdir(), ...))` in `govkit/bin/lib/git-store.mjs:74,378,423`, `deliver.mjs:74,397,424,511,618`, `install.mjs:178,256`, `integrate.mjs:80,127`), and it passes the caller's environment to the launcher, so `TMPDIR` is the shared one for the trial subject too.
+- The trial method is prose only: `tests/scratch-trial/README.md` ("a new folder outside this repository"), `tests/scratch-trial/task-example.md` (literal `/tmp/toy3/...` output paths), `tests/scratch-trial/seed-example.mjs`. `tests/scratch-trial/README.md` ends with "no script builds the project yet", so there is no helper whose environment could be fixed.
+- `govkit/standards/live-check.md` has seven steps and mentions neither a private temp root, nor a workspace check, nor teardown.
+- The nearest binding wording is `govkit/standards/testing.md:11` ("its effects stay inside the change's approved effect envelope"), which is general and does not name a temp path.
+
+The failures are recorded: the first counted run in `govkit/audit/loop-filing-and-timeout-trial.md` failed the boundary check because "shell redirects wrote trial notes outside the checkout", and cleanup removed "five observed trial-created redirects in the system temporary folder". `govkit/audit/atomic-task-slicing-trial.md` records the other half (a pilot launched a worker in the disposable folder with no workspace, then the launcher could not be stopped).
+
+Inferred. An environment-only fix cannot stop a subject from writing to an absolute `/tmp/...` path; `TMPDIR` and `HOME` moved inside the disposable root, plus a post-run listing check, plus a one-line scope instruction cover the ordinary case, and only OS-level confinement (separate user, container, `bwrap`) gives a hard guarantee.
+
+### 3. The worker hand-over's "Commit nothing"
+
+Observed. The instruction is emitted in three places in `govkit/bin/lib/hand.mjs`, and the code already enforces it for the change worktree:
+
+- `hand.mjs:288` — the loop packet's pinned terms (`Edit only the Write files, and run the Command above. Commit nothing.`).
+- `hand.mjs:607` — the packet's `# Inputs` list (`- Commit nothing.`).
+- `hand.mjs:644` — the prompt the launcher sends (`... do exactly what it says. Commit nothing. ...`).
+- `hand.mjs:883-886` (`pinnedProblem`) is the backstop: `if (h.head !== head) return no('the branch moved since the hand: ...')`. A worker that commits in the change worktree makes its own return uncountable, whatever the prompt says. The loop's baseline is the uncommitted worktree too (`govkit/bin/lib/loop.mjs:116` `dirtyBlocker`, `:122` `writeBoundary`).
+- Tests pin the literal text: `tests/govkit/loop-hand.test.mjs:34`, `tests/govkit/hand-packets.test.mjs:42` and `:51`, `tests/govkit/hand-rereview.test.mjs:241`.
+- `govkit/cards/worker.md` holds no commit wording; its only related sentence is `Mutates: worktree files the unit names; the drafted entry` (`cards/worker.md:16-20`).
+- Kit-text limits for that card are `govkit/text-limits.txt:12` (`card worker research 4266`), `:13` (`card worker review 12598`) and `:19` (`file cards/worker.md 1354`). Changing only `hand.mjs` changes no limit; changing the card requires `node govkit/bin/text-limits.mjs --lower`.
+
+Inferred, and the one point that needs the owner. The requirement behind the prompt is `capabilities/execution.md:58`, "A worker returns its result and commits nothing (R6)", whose scenario says "commits nothing itself" with no boundary. Scoping the prompt to the change worktree is consistent with the code backstop, but a plain reading of R6 forbids commits anywhere. Only the owner's words can settle that reading; the plan should say so rather than silently narrowing R6.
+
+### 4. `startTerminal` / capture and serial loop execution
+
+Observed.
+
+- `govkit/bin/lib/launch.mjs:511` (`startTerminal`) makes the terminal (`terminal create`), types the command literally (`terminal send-keys --literal`), then sends `Enter`; it returns `{ok, id, cwd}`, `{uncertain: true}` for a create that may have happened, or `{created: true, id}` when the command may not be running. There is no exit code by design.
+- No `capture` function exists in the kit. `launch.mjs:535` (`terminalState`) reads `terminal ls --all --json` as the liveness test, `:549` (`stopTerminal`) kills it, and the readable output is the hand's `worker.log` via `lastWords` (`launch.mjs:290`) and the loop's own state-file lines (`loop.mjs:433` `runLoop` instead prints and logs each step). The pending follow-up on exactly this gap was filed from research entry 216.
+- `govkit/bin/lib/loop.mjs:465` (`startLoopHost`) tries the terminal first, then falls back to `detachedProcess` (`:456`), which passes `env` through to the child. `loopHostState` (`:480`) and `stopLoopHost` (`:493`) are the read and stop seams.
+- Bounds that exist: `DEFAULT_LIMITS = {wait: 3600, proof: 120}` (`loop.mjs:34`), overridable in `executionPolicy` (`loop.mjs:516`) through `wait` and `limit`; one retry then one escalation (`decideAttempt`, `loop.mjs:136`); `maxSteps` in `runLoop` (`loop.mjs:433`). No overall wall-clock limit for a run exists, and `LOOP_STATES` (`:30`) with `recover` (`:380`) and the started marker (`:105`) are the recoverability seams.
+
+Inferred. A bounded trial needs its own external watchdog (the loop-filing trial used a monotonic watchdog for exactly this reason), because the loop's own limits are per worker and per proof.
+
+## Repository surfaces
+
+Every path is from the repository's top folder.
+
+- `govkit/bin/lib/launch.mjs` — the one host adapter. `startWorker` (`:185`, paseo path `:223`, cli path `:235`), `createWithNotice` (`:629`), `ownSession` (`:374`), `sessionNow` (`:278`), `ensureWorkspace` (`:108`), `primaryWorkspace` (`:141`), placement check (`:202`), `startTerminal` (`:511`), `terminalState` (`:535`), `stopTerminal` (`:549`), `workerState` (`:252`), `lastWords` (`:290`), `waitWorker` (`:566`). `exists` — the seam for both the env guard and placement verification.
+- `govkit/bin/lib/hand.mjs` — the packet and prompt builder. `handRun` (`:507`), env/workspace use (`:641-644`), loop packet (`:274-297`), the three "Commit nothing" texts (`:288`, `:607`, `:644`), `pinnedProblem` (`:883`), `fileLoopEvidence` (`:1033`). `exists` — the surface for scoping the commit rule.
+- `govkit/bin/lib/loop.mjs` — the serial engine. Limits (`:34`), `dirtyBlocker` (`:116`), `writeBoundary` (`:122`), `decideAttempt` (`:136`), `recover` (`:380`), `runLoop` (`:433`), `detachedProcess` (`:456`), `startLoopHost` (`:465`), `loopHostState` (`:480`), `stopLoopHost` (`:493`), `executionPolicy` (`:516`), `executionHost` (`:562`). `exists` — the trial's run, bound, recover and teardown surfaces.
+- `govkit/cards/worker.md` — the worker card; `Mutates` line only, no commit wording. `exists but not used` for the commit rule unless the plan puts the scoped wording here.
+- `govkit/text-limits.txt` — exact-size list; `card worker research 4266` (`:12`), `card worker review 12598` (`:13`), `file cards/worker.md 1354` (`:19`). `exists` — binds card edits, not `hand.mjs` edits.
+- `govkit/bin/text-limits.mjs` — `--lower` after any cut. `exists`.
+- `govkit/standards/live-check.md` — run count, judging from actions, realism, one task in the change. No isolation, temp-root or teardown step. `exists but not used` for isolation and teardown.
+- `govkit/standards/testing.md:11` — "effects stay inside the change's approved effect envelope" for large tests. `exists` — nearest binding wording for a scratch boundary.
+- `tests/scratch-trial/README.md`, `tests/scratch-trial/task-example.md`, `tests/scratch-trial/seed-example.mjs` — the manual trial method, literal `/tmp/toy3` paths, no script. `exists but not used` for isolation (nothing enforces it).
+- `tests/TESTING.md` — lanes and the slow lane. `exists` — says agents never run the slow lane; the trial is planner-started.
+- `capabilities/execution.md:58` — R6 "A worker returns its result and commits nothing". `exists` — the requirement the scoped rule must not contradict; owner-only wording.
+- `capabilities/execution.md:72` — R7 serial loop, retry, escalation, blockers, recovery. `exists` — the pass criteria a live trial proves.
+- `capabilities/sessions.md` — hand-over, notices, naming, hosts and operations (R1-R7). `exists` — where an isolation or temp-boundary requirement would land if the owner adds one; no scratch wording today (`missing`).
+- `govkit/docs/hand-over.md:44-64` operation table, `:487-512` loop host rationale and no-exit-code/uncertain-create notes. `exists` — needs an update if the launcher gains an env or placement rule.
+- `tests/govkit/launch.test.mjs` — `ensureWorkspace`, `archiveWorkspaces`, `startWorker` argument passing, placement tests (`:60-105`), cli form (`:312`), `operationsOf` (`:359`). `exists` — where env and placement tests go.
+- `tests/govkit/launch-contract.test.mjs` — pins `createAgentRequest` and the service call shape. `exists` — touched if the notice path's env changes.
+- `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs:34`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop-prerequisites.test.mjs` — loop mechanics and packet text. `exists`.
+- `tests/govkit/hand-packets.test.mjs:42,51`, `tests/govkit/hand-rereview.test.mjs:241`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs` — pin the packet and prompt text and the HEAD pin. `exists`.
+- `tests/govkit/text-limits.test.mjs` — enforces `text-limits.txt`. `exists`.
+- `govkit/audit/loop-filing-and-timeout-trial.md` — zero of three passes, the `/tmp` redirect boundary failure, the watchdog and cleanup records. `exists` — the failure the trial method must answer.
+- `govkit/audit/atomic-task-slicing-trial.md` — setup blocked, workspace not verified, stop unsupported. `exists`.
+- `govkit/audit/rules-trimmed-trial.md:12` — inherited `PASEO_WORKSPACE_ID`, wrong cwd, stopped immediately. `exists` — the observed env failure.
+- `follow-ups/guard-disposable-trial-starts-against-an-20261212.md`, `follow-ups/confine-scratch-live-trial-tool-output-t-20261213.md`, `follow-ups/worker-hand-over-prompt-says-commit-noth-20261210.md`, `follow-ups/check-that-the-selected-live-launcher-ca-20261212.md`, `follow-ups/prove-the-terminal-host-against-a-real-p-20261213.md` (records branch) — all five `status: taken`, `note: taken: live-convergence-proof (the owner said: Yes)`. `exists` — the approved scope this plan builds.
+- `plans/convergence-hardening/ledger.md:120`, `plans/loop-and-check-fixes/ledger.md:120`, `plans/loop-wait-timeout/ledger.md:57` — the commit-scope and launcher follow-ups as open at those plans. `exists` — history only.
+- `govkit/bin/lib/inputs.mjs:53` — `sessionOf` falls back to `PASEO_AGENT_ID`, so an inherited id also reaches record headers. `exists`.
+- `bin/govkit` / `govkit/bin/lib/config.mjs` — no setting for a launcher environment. `missing` (searched `govkit/bin/lib/config.mjs`, `govkit.yaml` for any env or temp setting).
+
+## External sources
+
+None needed: the repository answers every question, and none of the four areas needs outside practice to decide. `paseo terminal` and `paseo workspace` CLI behaviour is described in `govkit/docs/hand-over.md` and pinned by the fake-Paseo tests; a real-terminal check is an approved live step, not research.
+
+## What this changes
+
+- Rules in for the plan Meaning: the env guard and placement verification belong in `launch.mjs` (`startWorker` both paths, `createWithNotice`, and the `:202` check made unconditional when a cwd is reported), not in trial prose.
+- The scratch temp boundary cannot be a code guarantee from inside the kit; the plan can name a method (private `TMPDIR`/`HOME` under the disposable root, a post-run listing check, one scope line) and must say plainly that an absolute `/tmp` write is prevented only by the prompt or by OS confinement.
+- The commit wording is a three-site text change plus four test edits, with the `hand.mjs:886` HEAD pin staying as the enforcement; `cards/worker.md` and `text-limits.txt` are touched only if the scoped sentence goes on the card. R6's plain reading needs the owner's words.
+- The bounded trial can be designed on existing seams: one eligible task, `wait` and proof limits shortened through `executionPolicy`, an external wall-clock watchdog, pass criteria read from the loop state file plus the filed evidence entry plus the git diff, teardown through `stopLoopHost` with `terminalState` confirming the terminal is gone.
+- Surface list for the plan's affected files: `launch.mjs`, `hand.mjs`, `loop.mjs` (only if a wall-clock bound is added), `cards/worker.md` and `text-limits.txt` (only if the card changes), `standards/live-check.md`, `docs/hand-over.md`, `tests/govkit/launch.test.mjs`, `launch-contract.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `loop-hand.test.mjs`, `text-limits.test.mjs`, plus `capabilities/execution.md` if the owner revises R6.
+
+## Not checked
+
+- Not run: any test file, the suite, or a live launcher. This is a reading of the files at 8d677e730.
+- `govkit/bin/lib/loop.mjs` was read in parts (engine, decisions, dispatch, host, policies); `collect`/`accept`/`failAttempt` (`:285-380`) were skimmed only for the retry and blocker shape.
+- `tests/govkit/hand-packets.test.mjs` (1087 lines) and `tests/govkit/loop.test.mjs` (473 lines) were searched, not read whole, so other assertions on the same wording may exist.
+- The actual Paseo behaviour with `PASEO_WORKSPACE_ID` set was not exercised; the effect is inferred from the code path and from `govkit/audit/rules-trimmed-trial.md:12`, which itself says its effect was not isolated.
+- Whether `paseo run` honours an inherited `PASEO_WORKSPACE_ID` over `--workspace`/`--cwd` is unverified.
+- No other host's launcher was inspected; only Paseo and the plain `pi` form exist in `launch.mjs`.
+
+## Supersedes
+
+None.
