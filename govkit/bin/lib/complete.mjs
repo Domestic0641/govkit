@@ -20,7 +20,7 @@ import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval, checkIntakeCaller} from './action.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
-import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory} from './deliver.mjs';
+import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory, clearCheckWakeup} from './deliver.mjs';
 import {readTimes, timesPath, sumTests, totalsLine, pickBaseline, costAgainst, costLines, levelOf, figureOf, recommendMove, moveLine, perFileApplies, permissionOf, named as namesFile} from './test-times.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {Refusal} from './refusal.mjs';
@@ -480,6 +480,8 @@ export function removeChange(ctx, t, {force = false} = {}) {
     if (wt && within(process.cwd(), wt)) process.chdir(primary);
     // The workers the change's hand-overs started are closed, and their timed wake-ups removed, while their records are still in the worktree; a failure stops nothing.
     try { const e = endHands(ctx, {name: t.name}); removed.push(...e.ended); kept.push(...e.failed); } catch (e) { kept.push(`the workers of ${t.name} (${firstLine(e)})`); }
+    // The check's timed wake-up goes with the change, so that no timer remains for a change that has ended; a failure stops nothing.
+    try { const w = clearCheckWakeup(repo, {name: t.name, launcher: ctx.launcher, env: ctx.env}); removed.push(...w.removed.map(x => `wake-up ${x} of the check of ${t.name}`)); kept.push(...w.failed.map(f => `wake-up ${f.id} of the check of ${t.name} (${f.why})`)); } catch (e) { kept.push(`the check's wake-up of ${t.name} (${firstLine(e)})`); }
     const cl = cleanup({repo: primary, plan: t.name, force});
     removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
     if (ctx.launcher) {
