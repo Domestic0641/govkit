@@ -17,10 +17,11 @@ Reach: middle: Touches multiple cooperating modules across review, sessions, and
 - `govkit/bin/lib/action.mjs`: enforce `--disposition` coverage over both `corrected` and `accepted` `touches: delivery` lines on `corrected` and `delivery corrected` routes, refusing any unmapped `accepted` line or any attempt to map `accepted` to a code task · used by: `govkit/bin/govkit.mjs`, `deliver.mjs`
 - `govkit/bin/lib/launch.mjs`: strip inherited caller workspace/session env (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`) on worker/helper starts and enforce placement cwd verification unconditionally when a cwd is reported · used by: `hand.mjs`, `loop.mjs`, `govkit/bin/govkit.mjs`
 - `govkit/bin/lib/hand.mjs`: scope the three "Commit nothing" prompt/packet lines to the change worktree (`pinnedProblem` HEAD pin unchanged) · used by: `govkit/bin/govkit.mjs`, `loop.mjs`
+- `govkit/bin/lib/loop.mjs`: ensure passing tasks' changed paths are recorded in `st.authorized` so `dirtyBlocker` does not treat a prior passing task's uncommitted edits from the same loop run as external changes · used by: `govkit/bin/govkit.mjs`, serial execution loop
 - `govkit/docs/action-command.md`: document that `accepted` `touches: delivery` findings on a delivery review must be mapped to `=review` so the reviewer verifies the evidence/decision · used by: planners and maintainers reading command behaviour
 - `govkit/docs/hand-over.md`: document the stripped caller env and placement verification on worker starts · used by: maintainers and live-trial operators
 - `new: govkit/audit/live-convergence-trial.md`: record the bounded live-trial setup, counted runs, pass/fail outcomes, and teardown verification · used by: owner acceptance and future convergence audits
-- `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/loop-hand.test.mjs`: focused tests pinning the `accepted` delivery-finding `=review` requirement, env stripping, placement verification, and scoped commit wording · used by: everyday test suite
+- `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop.test.mjs`: focused tests pinning the `accepted` delivery-finding `=review` requirement, env stripping, placement verification, scoped commit wording, and serial-loop `authorized` dirty-worktree tracking · used by: everyday test suite
 - Evidence read: `govkit/audit/loop-filing-and-timeout-trial.md` (0 of 3 passes: `/tmp` redirect leak and `accepted` evidence-only finding bypass), `govkit/audit/rules-trimmed-trial.md` (inherited `PASEO_WORKSPACE_ID` wrong cwd), `govkit/audit/atomic-task-slicing-trial.md` (unverified scratch workspace/launcher), `govkit/audit/rules-evidence.md` (accepted-line semantics).
 
 ## Actions that need a yes
@@ -94,6 +95,7 @@ not applicable: no kit text changes (no files in `govkit/cards/`, `govkit/rules/
 - `tests/govkit/delivery-gates.test.mjs`: protects mixed delivery-correction rounds where one `corrected` finding reopens a task and one `accepted` finding maps to `=review` · regression risk: reopening a task could drop the review-only disposition or vice versa · cheapest faithful test: existing delivery-gates fixture · Task 1.
 - `tests/govkit/launch.test.mjs` and `tests/govkit/launch-contract.test.mjs`: protect stripping inherited `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, and `PI_*` on Paseo, CLI, and `createWithNotice` starts, plus unconditional placement cwd verification · regression risk: a future `runJson`/`spawn` call could omit the sanitized env or weaken `checkWhere` · cheapest faithful test: existing fake-Paseo and stub-spawn unit tests · Task 2.
 - `tests/govkit/loop-hand.test.mjs`, `tests/govkit/hand-packets.test.mjs`, and `tests/govkit/hand-rereview.test.mjs`: protect the scoped "Commit nothing in the change worktree." packet/prompt wording · regression risk: accidental revert to unscoped wording blocking live-check workers · cheapest faithful test: updating existing exact-contract assertions · Task 3.
+- `tests/govkit/loop.test.mjs`: protects multi-task serial loop `authorized` path tracking so `dirtyBlocker` does not block task 2 on task 1's own uncommitted edits · regression risk: any serial loop with 2+ tasks would stop after task 1 · cheapest faithful test: in-memory loop unit test · Task 6.
 - Bounded live trial (large test, run once as Task 5, not part of the everyday suite): proves real Paseo terminal host (`startTerminal`/`terminalState`/`stopTerminal`), serial loop execution, recoverability, end-to-end delivery convergence, private `TMPDIR` boundary, and clean teardown · distinct value: fake-Paseo unit tests cannot exercise a real Paseo daemon or real agent settlement behaviour · runs only during this change's Task 5 and is retired once recorded in `govkit/audit/live-convergence-trial.md` · Task 5.
 
 ### Documentation
@@ -160,9 +162,22 @@ Write: `new: govkit/audit/live-convergence-trial.md`
 Read: `govkit/standards/live-check.md`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`
 Mechanical: ineligible: bounded live trial requires real host execution, pilot/setup judgment, and audit reporting
 Actions: Create and remove a disposable scratch git repository and temporary Paseo workspace/terminal on this host outside the change's worktree to run the bounded live trial (1 pilot + 3 counted runs, 15 min per run / 60 min total wall-clock cap), and verify clean teardown afterwards.
-- 5.1 (no file): verify the selected live launcher can create and use a fresh scratch Paseo workspace and real Paseo terminal (`startTerminal`, `terminalState`, `stopTerminal`) in a disposable checkout outside this repository with private `TMPDIR` inside the disposable root and stripped caller env; run 1 pilot (at most 2 setup fixes per `standards/live-check.md`) under a 15-minute wall-clock watchdog.
+- 5.1 (no file): verify the selected live launcher can create and use a fresh scratch Paseo workspace and real Paseo terminal (`startTerminal`, `terminalState`, `stopTerminal`) in a disposable checkout outside this repository with private `TMPDIR` inside the disposable root and stripped caller env; seed the scratch change cleanly through `plan-review` passed and `start execute` before starting the loop, and run 1 pilot (at most 2 setup fixes per `govkit/standards/live-check.md`) under a 15-minute wall-clock watchdog.
 - 5.2 (no file): run 3 counted live runs (each bounded by a 15-minute wall-clock watchdog, 60 minutes total) exercising serial loop execution (`loop start`/`run`), recoverability, and end-to-end delivery convergence including an evidence-only delivery-review finding (`=review`), checking after each run that no files leaked to system `/tmp` or outside the disposable root and that `stopLoopHost` + `terminalState` + workspace archive + scratch folder removal leave a clean host.
 - 5.3 `new: govkit/audit/live-convergence-trial.md`: record the pre-stated pass criteria, pilot outcome, each of the 3 counted runs (`n of 3`), terminal-host proof, loop execution and recoverability evidence, boundary check results, and teardown verification (no raw transcripts).
 Proof: `test -s govkit/audit/live-convergence-trial.md && grep -q "of 3" govkit/audit/live-convergence-trial.md` exits 0, and the audit report records clean teardown with no leftover scratch workspaces, terminals, or `/tmp` files.
 Where: a worker
 Profile: normal-planner: live trial execution, setup judgment, and audit reporting
+
+
+### 6. Preserve passing task edits in loop authorized paths across serial tasks
+Realizes: live-convergence-proof
+Write: `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`
+Read: `govkit/bin/lib/hand.mjs`
+Mechanical: eligible
+Actions: none
+- 6.1 `govkit/bin/lib/loop.mjs`: ensure that when a task attempt passes (`collect` / `accept`), all paths modified by that passing task are recorded in `st.authorized` (including when `collect` compares baseline after the worker finishes or when `at.baseline` is absent) so `dirtyBlocker` does not treat a prior passing task's uncommitted edits from the same loop run as changes from outside the run.
+- 6.2 `tests/govkit/loop.test.mjs`: add a focused test proving a 2-task serial loop where task 1 leaves uncommitted edits in its `Write` files advances cleanly to task 2 without triggering `dirtyBlocker`, while genuinely external edits still block.
+Proof: `node --test tests/govkit/loop.test.mjs` exits 0 with all new and existing cases passing.
+Where: a worker
+Profile: cheap-executor: small mechanical bug fix and unit test with a command-run proof
