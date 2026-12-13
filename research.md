@@ -17622,3 +17622,29 @@ Can the raised openness take this unapproved branch back to Meaning approval bef
 ## Answer
 
 - [open] The Meaning-only route check refuses with plan-invalid (tasks missing): stage open and planUnapproved force review-first and govkit open refuses an existing branch. The owner must authorize withdrawing only the unapproved plan and restarting the already approved item on the ask-first path. No build or approval was taken. · evidence: plan-written check and documented approval order · touches: meaning
+
+---
+
+entry: 232
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: e21c10531
+summary: Owner authorized one local test-only checkpoint
+concerns: loop-filing-and-timeout
+
+## Question
+
+May the planner make one local test-only commit after review and before implementation?
+
+## What was read
+
+`govkit/standards/testing.md`, the single delivery commit in `govkit/bin/lib/action.mjs`, and the owner’s answer to the checkpoint ask.
+
+## Answer
+
+The owner answered “Yes” to one test-only commit on the change branch after plan review and before implementation. Only the reviewed regression test files may be committed; nothing is pushed or published and workers still commit nothing. The independent Meaning approval also directs every live attempt to use DeepSeek V4.1 Flash.
