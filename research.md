@@ -17648,3 +17648,29 @@ May the planner make one local test-only commit after review and before implemen
 ## Answer
 
 The owner answered “Yes” to one test-only commit on the change branch after plan review and before implementation. Only the reviewed regression test files may be committed; nothing is pushed or published and workers still commit nothing. The independent Meaning approval also directs every live attempt to use DeepSeek V4.1 Flash.
+
+---
+
+entry: 233
+kind: note
+record: research
+action: planning
+route: corrected
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: e21c10531
+summary: Owner authorized one corrective test checkpoint and requires successful live proof
+concerns: loop-filing-and-timeout
+
+## Question
+
+What may proceed now, and what must still be shown before acceptance?
+
+## What was read
+
+The delivery review, the live audit, the narrow second-checkpoint ask and the owner’s two replies.
+
+## Answer
+
+For the one local corrective test-only checkpoint the owner said “Yes but are we going in a loop .” and then directed “Ok proceed . We need a live trail to prove the workflow is workijg”. Continue the bounded mechanical correction without treating it as live proof. The previous one-trial authorization is already spent; return with the precise corrective replay scope and approval for a new launch before running it. Do not take the change to acceptance on the mechanical checks alone.
