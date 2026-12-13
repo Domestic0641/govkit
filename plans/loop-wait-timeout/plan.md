@@ -11,6 +11,7 @@ Reach: low: Touches only the loop wait handling (`launch.mjs`, `loop.mjs`), its 
 - `govkit/docs/hand-over.md`: document the bounded per-call repeat in `waitWorker` · used by: kit documentation
 - `tests/govkit/launch.test.mjs`: test `waitWorker` repeating across bounded `timeout` replies until `idle`, and returning `timeout` when the full budget expires · used by: `npm test`
 - `tests/govkit/loop.test.mjs`: test `executionHost.result` / loop waiting across bounded wait calls without declaring `launch-unknown` · used by: `npm test`
+- `tests/govkit/launch-contract.test.mjs`: update the `waitWorker` contract expectation for bounded 55 s per-call wait slices · used by: `npm test`
 - Evidence read: research report 221 (`records:research.md`).
 
 ## Actions that need a yes
@@ -35,3 +36,14 @@ Actions: none
 Proof: `node --test tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs` passes with all tests green.
 Where: a worker
 Profile: cheap-executor: bounded mechanical fix, doc note, and unit tests with direct command proof
+
+### 2. Update launcher contract test for bounded waitWorker slices
+Realizes: loop-wait-timeout
+Write: `tests/govkit/launch-contract.test.mjs`
+Read: `govkit/bin/lib/launch.mjs`
+Mechanical: eligible
+Actions: none
+- 2.1 `tests/govkit/launch-contract.test.mjs`: update the `waitWorker` contract assertion to expect the bounded per-call `--timeout` slice (55 s) instead of the whole 540 s budget in a single call.
+Proof: `node --test tests/govkit/launch-contract.test.mjs` passes with all tests green.
+Where: a worker
+Profile: cheap-executor: single contract test update with direct command proof
