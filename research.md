@@ -18174,3 +18174,322 @@ None needed: the repository answers every question, and none of the four areas n
 ## Supersedes
 
 None.
+
+---
+
+entry: 240
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: fa843adba
+summary: Which repository surfaces govern follow-up commands/storage, Phase 1 follow-up reading/asks/checks, and kit-text limits for phase-one-follow-up-hygiene?
+concerns: phase-one-follow-up-hygiene
+status: open
+
+## Question
+Which repository surfaces relate to `phase-one-follow-up-hygiene` ("Follow-ups are leveraged, merged and cleaned up in Phase 1"), what does each do today, and what constraints or design choices do they expose? Specifically:
+1. Follow-up commands, storage and schema: where are follow-ups added, listed, kept, taken, dropped, and stored (record format, statuses/dispositions, fields, CLI verbs/flags, tests)? How could `merge` (recording target disposition on the merged follow-up and folding extra detail into the kept follow-up), duplicate-similarity warning on `add`, and an owner-raised mark (preserving it across transitions) fit the existing format and commands? Also check the full text of the three taken-up follow-ups (`a-follow-up-can-be-merged-into-another-i-20261207`, `follow-up-add-warns-about-similar-follow-20261206`, `a-follow-up-the-owner-raised-is-marked-a-20261209`) in `records:follow-ups/`.
+2. Phase 1 planning card, templates, ask composition, and checks: where does Phase 1 currently read/skip follow-ups on simple and in-place paths vs beyond-simple, how does `governance-ledger.approval.md` (`Follow-ups read`) and `start planning` / `route planning` / `record submit` check and compose the Phase 1 ask, and how are offered, duplicate, or obsolete follow-ups currently presented to the owner at Phase 1?
+3. Kit-text limits and affected tests: which kit-text files (`govkit/cards/`, `govkit/rules/`, `govkit/records/`, `AGENTS.md`, `govkit/text-limits.txt`) would change, what are their current byte limits and headroom, and which existing tests pin follow-up commands, storage, or Phase 1 follow-up behaviour?
+
+Decision this serves: deciding the exact design choices (merge CLI/record format, similarity warning heuristic, owner-raised mark representation, Phase 1 card/template/ask/check changes, and whether any kit-text limit needs a raise) for the Meaning of `phase-one-follow-up-hygiene`.
+
+## Where to look
+Repository only (lower of risk=low and openness=middle is low):
+- `govkit/bin/` (follow-up commands/lib, `action.mjs`, `record-cmd.mjs`, `plan.mjs`, `render.mjs`, `text-limits.mjs`, and any helpers touching follow-ups or Phase 1)
+- `govkit/cards/planning.md`, `govkit/rules/follow-ups.md` (and any other rules mentioning follow-ups), `govkit/records/` (follow-up template and `governance-ledger.md` / `intent-approval`), `govkit/text-limits.txt`
+- `records:follow-ups/` for the three taken-up follow-ups
+- `tests/govkit/` for tests pinning follow-up behaviour and Phase 1 planning
+
+## Budget and stop
+Small, focused repository survey (10–15 minutes). Stop once all affected files, functions, current behaviours, kit-text limits, and pinning tests are mapped clearly enough to write the plan Meaning and identify any design choices for the owner.
+
+## Handed to
+Handed to a fresh research worker via `bin/govkit hand phase-one-follow-up-hygiene --unit research` so the planning session stays within its read limit.
+
+---
+
+entry: 241
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: fa843adba
+summary: Exact functions, line numbers, signatures and test hooks needed to write the tasks for phase-one-follow-up-hygiene
+concerns: phase-one-follow-up-hygiene
+status: open
+
+## Question
+For each part of the approved Meaning of `phase-one-follow-up-hygiene`, what are the exact function names, line numbers, signatures, and test hooks at the current commit so we can write crisp, well-sliced tasks:
+1. `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/foot.mjs`, `govkit/bin/govkit.mjs`: exact lines for `STATUSES`, `MOVES`, `countsLine`, `commitFollowUp`, `add`, `set`, `list`, `show`, `footChanges`, and CLI `FOLLOW_USAGE`/options/dispatch; also how `records.mjs` validates optional vs required foot keys (so legacy follow-ups without `raised-by` stay valid).
+2. `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/plan.mjs`: exact lines where `inputsBlock` formats open follow-ups, where `followUpsStatus` / `intentCapabilities` / `fillIntentApproval` check/fill `## Follow-ups read` (and how `When: beyond` is parsed/enforced), and where `intentShown`/`intentParts` compose the Phase 1 ask.
+3. Exact lines in `govkit/records/follow-ups.md`, `govkit/records/governance-ledger.md`, `govkit/cards/planning.md`, `govkit/rules/follow-ups.md`, `govkit/records/README.md` where the planned edits go, and whether any existing tests in `tests/govkit/` need updating when `## Follow-ups read` applies on simple/in-place paths or when `countsLine`/`status` changes.
+
+Decision this serves: slicing the tasks of `phase-one-follow-up-hygiene` with accurate file/function/test details before plan review.
+
+## Where to look
+Repository only: the exact files listed above and their corresponding test files in `tests/govkit/`.
+
+## Budget and stop
+Small, focused lookup (5–10 minutes). Stop once every function/line/signature needed to write the tasks is listed.
+
+## Handed to
+Handed to a fresh research worker via `bin/govkit hand phase-one-follow-up-hygiene --unit research`.
+
+---
+
+entry: 242
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: fa843adba
+summary: Follow-up storage is one append-only file per follow-up whose only mutable lines are status and note, so merge, similarity warning and an owner-raised mark all need stored fields or a stated relaxation; Phase 1 shows follow-ups only in start's inputs and the approval ledger, not in the owner's ask; every kit-text limit sits exactly at its current size, so any added text needs a cut or the owner's yes to a raise.
+concerns: planning
+answers: 1
+outcome: answered
+
+## Answer
+
+### 1. Follow-up commands, storage and form
+
+Observed. Storage: one file per follow-up on the records branch, `follow-ups/<id>.md`, body (title, Why it matters, What was seen, Owner's words, Possible approach, Not checked) then a foot under `## Record` holding entry, kind, record, action, route, date, session, authority, base, summary, for, seen-in, project, status, note (`govkit/records/follow-ups.md`). The id is the summary slugged, cut to 40 characters, plus the date, then -2, -3 on a clash (`govkit/bin/lib/follow-up.mjs`, `commitFollowUp`).
+
+Observed. The statuses are `offered | open | taken | dropped | done` and the allowed moves are a fixed map: offered→open, dropped or done; open→taken, dropped or done; dropped→done; nothing leaves taken or done (`STATUSES`, `MOVES` in `follow-up.mjs`). `set` requires the owner's words for open, dropped and done and names the taking item for taken; the note is then `taken: <item> (the owner said: …)`, `<status>: <owner>`, or `done: …` (`set`). Counts come from `countsLine`, a one-line set of five counts.
+
+Observed. Immutability is enforced twice: `footChanges` in `govkit/bin/lib/foot.mjs` refuses any change above the foot and any header line other than status and note, and `store.mjs` routes follow-up files through it on every commit. The record template says the same in words: "Only the `status` line and the `note` line change after the file is written." So "the kept follow-up carries what the merged one added" cannot be a body edit today unless that rule is relaxed.
+
+Observed. Commands are `add`, `set`, `list`, `show` only; usage lines are `FOLLOW_USAGE` and the per-verb option/positional tables in `govkit/bin/govkit.mjs` (lines 56–60, 100–108, 192–195). `add` flags: `--for --summary --why --seen --approach --not-checked --seen-in --owner --kit --project`. There is no `merge` verb and no `--into`. The verb `merge` is already taken by the publishing route, so a merge subcommand under `follow-up` is the fit.
+
+Observed. The owner-raised mark exists only as a side effect: `--owner` at `add` writes authority, the quoted "Owner's words" and status `open`; `fileImprovements` and workers' results file offered ones with no owner. Nothing distinguishes an agent follow-up that the owner later kept (`set open --owner`) from one the owner raised. That is exactly the gap the taken-up follow-up names.
+
+Observed. Similarity: nothing compares summaries or bodies. The only nearness helper is `nearest`/`didYouMean` in `govkit/bin/lib/suggest.mjs` (edit distance ≤2, single best match), built for command names and flags; it fits typos, not prose duplicates.
+
+Observed. `plan.mjs` reads an item's `## Follow-ups taken up` as `followUps`; `items.md` defines that section. So items are the link from a follow-up to approved work. `follow-up set --plan <name>` moves every follow-up that plan raised which can make the move.
+
+Inferred. Merge fits the existing shape best as: a new status (`merged`) reachable from offered, open and dropped, plus a note `merged: <kept id>` (the existing free-text slot), leaving `list` to hide merged ones and `show` to point to the kept one — all as the taken-up follow-up itself proposes. Folding detail into the kept one needs a decision, because the kept one changes neither its status nor its note: options are (a) append the merged material to the kept one's `note` (mechanically allowed, but a one-line note), (b) relax `footChanges` for follow-ups to allow appending to named body sections, or (c) leave kept ones untouched and rely on `show` following the note. Option (b) contradicts the record template's sentence and `records/README.md`'s "append-only … a later entry corrects an earlier one", so it is an owner-visible change of a stated rule, not a free choice.
+
+Inferred. An owner-raised mark fits as one more foot key fixed at filing (for example `raised-by: owner | agent`), written from whether `--owner` was given; `validateEntry` accepts it once the template lists it, and `footChanges` already freezes every key but status and note, so it stays marked across transitions. Lists and the Phase 1 inputs could then show owner-raised ones first. This grows `govkit/records/follow-ups.md`, which is at its limit.
+
+Inferred. A duplicate warning on `add` fits as a pre-commit read of `followUpsOf(repo)` over open and offered ones, compared by a cheap containment or shared-word overlap of summaries (plus same `for`), printing a named warning and still filing the follow-up — the requirement's scenario says "warns and names it", not "refuses".
+
+### 2. Phase 1 reading, asks and checks
+
+Observed. The only Phase 1 surfaces that read follow-ups are: the start inputs block (`inputs.mjs`, `inputsBlock`): "## Open follow-ups" (counts line plus every open one, whatever its capability) and "## Offered follow-ups to put to the owner" (offered ones no open plan will ask about); and the approval ledger sections. `start planning` prints those inputs on every path, so simple and in-place work already see the lists in the packet, but nothing requires the planner to answer them.
+
+Observed. "Which are read and answered" is enforced only on the beyond-simple approval: `intentCapabilities` collects the drafted items' and purposes' capabilities, `followUpsStatus` in `record-cmd.mjs` makes an empty `## Follow-ups read` incomplete while any follow-up is open for them, and `fillIntentApproval`/`fillApproval` write "none open" when the list is empty. On the simple path the corresponding section is `## What it serves` (governance-ledger, `When: simple`); on the beyond path it is `## Follow-ups read` (`When: beyond`).
+
+Observed. The owner-shown ask does not mention follow-ups at all. `route planning <name> "intent approved" --check` prints "Put this to the owner" from `intentShown`/`intentParts` (`plan.mjs`): first-look ratings, the item blocks, the decisions, the known actions and the "If you say yes" lines. `spec` carries no follow-up list. So offered, duplicate and obsolete follow-ups are shown only in the planner's inputs packet and in the ledger section the planner writes; they never reach the owner at the Phase 1 stop today.
+
+Observed. The completion side is where offered follow-ups are currently put to the owner (`complete.mjs`: raised counts and the offered set; `cards/completion.md` step 2; `accepted --check` lists them and the route refuses while one is offered).
+
+Inferred. Making Phase 1 the single stop for keep/merge/drop needs both a card step (Phase 1 only, so the cost lands on `card planning intent` and `file cards/planning.md`, not on the Phase 2 units) and a command-composed part of the ask, otherwise the requirement's Phase 1 scenario is unmet and the simple path keeps its exemption.
+
+### 3. Kit-text limits and pinning tests
+
+Observed. `node govkit/bin/text-limits.mjs` prints every entry at exactly its limit: 40 entries, all "N bytes, limit N". There is zero headroom in the whole kit, including `file records/follow-ups.md` 1569, `file rules/follow-ups.md` 1032, `file cards/planning.md` 12545, `card planning intent` 6851, `file records/governance-ledger.md` 5507, `records/README.md` 3209, `AGENTS.md` (not listed). Per `govkit/docs/placement.md` "The size limits", the check fails on over, under or missing lines, `--lower` only lowers, and a raise or a new line needs the owner's yes, printed at the start of completion and refused at merge without their words.
+
+Observed. Phase 1 card text reaches only the Phase 1 projection: `projectPlanning` filters steps by `Phase: 1` or `1 or 2`, so a new Phase 1 step or added Phase 1 sentences grow `card planning intent` and `file cards/planning.md` only; changing a `1 or 2` step also grows meaning/open/simple.
+
+Observed. Pinning tests: `tests/govkit/follow-up.test.mjs` (353 lines: add shape and every header line, ids and -2/-3, refused inputs, every allowed and refused status move, "--item only for taken", "set changes only the status and note lines", list filters and order, start planning listing every open follow-up and not offered ones, completion's raised list, `accepted` refusing while one is offered, `--kit`/`--project` filing). `tests/govkit/convenience.test.mjs` pins `follow-up add --help` usage and `set` for several ids and `--plan`. `tests/govkit/action-intent.test.mjs` pins the "## Open follow-ups" input line and counts, and both empty-`Follow-ups read` cases. `tests/govkit/check-route.test.mjs` pins "none open" filling and `accepted --check`'s offered list plus the route refusal. `tests/govkit/records.test.mjs` fills a follow-up template and pins the status enum message. `tests/govkit/text-limits.test.mjs` pins that the list equals the sizes and that the four planning keys cover the projected variants.
+
+Inferred. Any change here therefore needs either equal-size cuts in the same files or an owner-approved raise, and the tests to run are the follow-up, convenience, action-intent, check-route, records and text-limits files.
+
+## Repository surfaces
+
+- `govkit/bin/lib/follow-up.mjs` — the whole follow-up domain: `followUpsOf`, `openFor`, `countsLine`, `add`, `commitFollowUp`, `set`, `list`, `show`, `improvementsOf`, `fileImprovements`; `STATUSES`, `MOVES`, `SECTIONS`. Relates as the place merge, the warning and the owner-raised mark would live. `exists`
+- `govkit/bin/lib/foot.mjs` — `footEntry`, `setFoot`, `footChanges`; fixes that only status and note may change on a follow-up. Relates as the blocker for folding detail into the kept follow-up. `exists`
+- `govkit/bin/lib/store.mjs` — `commitRecords` and the `changes` switch that sends follow-ups through `footChanges`; also refuses a new file with no `## Record` foot. `exists`
+- `govkit/bin/lib/records.mjs` — `validateEntry` (template keys, enums, required keys, heading order), `appendOnly`, `newEntry`, `entryDef`. A new status or key must satisfy it. `exists`
+- `govkit/bin/govkit.mjs` — `FOLLOW_USAGE`, the per-verb `opts`/`need` tables and the four dispatch branches. A `merge` verb needs entries here. `exists`
+- `govkit/bin/lib/suggest.mjs` — `nearest`, `didYouMean`; the only string-nearness code. Reusable, but tuned for short names. `exists`
+- `govkit/records/follow-ups.md` — the follow-up template: sections, `for`, `seen-in`, `project`, `status` enum, `note`, and the sentence that only status and note change. `exists`
+- `govkit/rules/follow-ups.md` — the rule: file work for another target, offer at the next stop, planning reads open follow-ups as possible work and records taken up/left/not applicable. `exists`
+- `govkit/bin/lib/inputs.mjs` — `inputsBlock`: "## Open follow-ups" (counts line, every open one) and "## Offered follow-ups to put to the owner" (offered, seen outside an open plan). The only Phase 1 read of follow-ups today. `exists`
+- `govkit/bin/lib/record-cmd.mjs` — `intentCapabilities`, `followUpsStatus` (incomplete while open follow-ups exist for the drafted capabilities). The Phase 1 check. `exists`
+- `govkit/bin/lib/action.mjs` — `fillIntentApproval`/`fillApproval` write "none open" and the open list; `openFor(repo, caps)`; step 6 context. `exists`
+- `govkit/bin/lib/plan.mjs` — `intentShown`/`intentParts` compose the owner's ask with no follow-up content; `intentShown` is also the simple path's one ask. `exists but not used` for follow-ups
+- `govkit/cards/planning.md` — step 6 `shape-items` names follow-ups ("send it on as a follow-up") at Phase 1; no step reads or presents them, and no simple/in-place distinction exists because Phase 1 is the same on every path. `exists`
+- `govkit/records/governance-ledger.md` — `## What it serves` (when simple) and `## Follow-ups read` (when beyond). `exists`
+- `govkit/records/items.md` — `## Follow-ups taken up`; the link from item to follow-up. `exists`
+- `govkit/records/README.md` — record table and the append-only sentence with the follow-up status exception. Would need a merged-status mention. `exists`
+- `govkit/text-limits.txt` — 40 entries, each at its size. `exists`
+- `govkit/docs/placement.md` — "The size limits" and the kit-text proof rules. `exists`
+- `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs` — measure, compare, lower-only, raise/add/remove reporting. `exists`
+- `govkit/bin/render.mjs` (`projectPlanning`) — Phase filtering that decides which card entries a Phase 1 edit grows. `exists`
+- `tests/govkit/follow-up.test.mjs` — pins add, ids, refusals, every move, list/show, Phase 1 and completion listing, offered refusal, kit filing. `exists`
+- `tests/govkit/convenience.test.mjs` — pins `follow-up add --help` and `set` for several ids and `--plan`. `exists`
+- `tests/govkit/action-intent.test.mjs` — pins the inputs' follow-up counts line and both empty `Follow-ups read` outcomes. `exists`
+- `tests/govkit/check-route.test.mjs` — pins "none open" and `accepted --check`'s offered list with the route refusal. `exists`
+- `tests/govkit/records.test.mjs` — fills the follow-up template, pins the status enum refusal. `exists`
+- `tests/govkit/text-limits.test.mjs` — pins list-equals-size and the four planning keys against the projected variants. `exists`
+- `records:items/phase-one-follow-up-hygiene.md` (records branch) — the wanted item: its Changed requirement R5 and its six scenarios fix what the meaning must satisfy, and name the three follow-ups taken up. `exists`
+- `records:follow-ups/a-follow-up-can-be-merged-into-another-i-20261207.md` — taken; proposes a `merged` status with `merged into: <id>` and one command `govkit follow-up merge <id>… --into <id> --owner "<words>"`, folding evidence, owner's words and approach into the kept one; not checked: re-marking the ten closed on 2026-12-07, undoing a merge. `exists`
+- `records:follow-ups/follow-up-add-warns-about-similar-follow-20261206.md` — taken; a warning on add naming the similar follow-up, and a place for new evidence on an existing one; possible approach "none". `exists`
+- `records:follow-ups/a-follow-up-the-owner-raised-is-marked-a-20261209.md` — taken; one field set at filing and never changed, owner's first in lists and planning, no separate importance flag. `exists`
+- `govkit/audit/follow-ups-sorted-20261207.md` — cited by the merge follow-up; search of the worktree found no such folder. `missing`
+- A `merge` command or `--into` flag — none in `govkit.mjs` or `follow-up.mjs`; searched `govkit/bin` for `merge` (only publishing/merge routes). `missing`
+- A duplicate/similarity check on `add` — none in `follow-up.mjs`; only `didYouMean` over commands and flags. `missing`
+- An owner-raised field or flag — none in the template or in `commitFollowUp`; the mark is only `--owner`'s side effect. `missing`
+- Anything presenting follow-ups to the owner in the Phase 1 ask — none in `plan.mjs` `intentShown`/`intentParts` or the intent check output. `missing`
+- `AGENTS.md` — mentions follow-ups only through the shared rules block; it is not in the limits list, so it is not a limit cost. `exists`
+
+## External sources
+
+none needed: the question is about this repository's own surfaces and rules, and `govkit/docs/placement.md` is the project's own evidence for the limits.
+
+## What this changes
+
+- Rules in a `merged` status and a note `merged: <id>`, reachable from offered, open and dropped; rules out reusing `done` for a merge (the owner's complaint in the merge follow-up). It forces decisions on `MOVES`, `STATUSES`, `countsLine`, the template's status enum, `records/README.md`, `list`/`show` filtering, and whether `--plan` moves include merged ones.
+- Rules in a foot key fixed at filing for the owner-raised mark (`raised-by`), because `footChanges` already freezes it across transitions; rules out inferring it from `--owner` or from status. It grows the follow-up template, which is at its limit.
+- Leaves open how "the kept follow-up carries what the merged one added" is stored: note append (allowed today), body append (needs relaxing `footChanges` and two sentences of stated rule), or nothing on the kept one. This is the one choice that touches a rule the owner already relies on.
+- Rules in a warning, not a refusal, on `add`, needing the command to read `followUpsOf` before committing, and needing a comparison rule that is cheap and stable (shared words in summary, same `for`) rather than `didYouMean`'s edit distance.
+- Rules in Phase 1 presenting keep/merge/drop to the owner in the same ask: a Phase 1 card step plus a command-composed part of the ask, otherwise R5's "on any path" and "in the same Phase 1 ask" scenarios stay unmet.
+- Rules out growing kit text for free: every limit is at its size, so each affected file's additions must be paid by a cut in the same file, or listed for the owner's yes to a raise (printed at completion start, refused at merge).
+
+## Not checked
+
+- `govkit/audit/follow-ups-sorted-20261207.md` was not found in this worktree, so the ten follow-ups closed as `done` on 2026-12-07 and whether they should be re-marked were not looked at.
+- No test was run and no command was benchmarked; the sizes came from `node govkit/bin/text-limits.mjs` and the test list from reading the files.
+- The Phase 2 meaning/open/simple units were not re-rendered to confirm exactly which sentences they share with a Phase 1 edit beyond the `Phase: 1 or 2` steps.
+- How `start planning` behaves for a project with no records branch, and the migration path for existing follow-up files, were not examined.
+
+## Supersedes
+
+none
+
+---
+
+entry: 243
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: fa843adba
+summary: Follow-ups live in per-file records with offer/open/taken/dropped/done moves, are printed at every planning start, are checked only in governance (beyond) and plan-ledger approvals, and every kit-text file sits exactly at its limit; merge needs a body-append relaxation, raised-by an optional key, and the Phase 1 ask has no follow-up block today.
+concerns: phase-one-follow-up-hygiene
+answers: 1, 2
+outcome: answered
+
+## Answer
+
+### Question 1: follow-up commands, storage, Phase 1 reading/asks/checks, kit-text limits
+
+Follow-up storage. Observed: one file per follow-up on the `records` branch, `follow-ups/<id>.md` (`govkit/bin/lib/paths.mjs:17`, `followUpFile`). The file is a title (`# <summary>`), five body sections (`## Why it matters`, `## What was seen`, `## Owner's words`, `## Possible approach`, `## Not checked`) and a foot under `## Record` (`govkit/records/follow-ups.md`, whole file; `govkit/bin/lib/foot.mjs:4,9`). Foot keys are `header.md`'s ten plus `for`, `seen-in`, `project`, `status`, `note`; `project` and `note` are the only optional template keys today (`govkit/bin/lib/records.mjs:117`, `OPTIONAL = ['note', 're-check', 'level', 'project']`). `status` is a validated enum read from the template (`records.mjs:86` `entryDef`, `:225-235` `validateEntry`). Reads parse the foot (`followUpsOf`, `follow-up.mjs:41`) into `{id,status,for,seenIn,project,date,summary,note}`, newest first by `date` then `id`.
+
+Follow-up commands. Observed, `govkit/bin/lib/follow-up.mjs`: `STATUSES` (`:23`), `MOVES` (`:26`, `offered→open|dropped|done`, `open→taken|dropped|done`, `dropped→done`; `taken` and `done` are terminal), `followUpIds` (`:37`), `followUpsOf` (`:41`), `openFor` (`:54`), `countsLine` (`:56`, one line in `STATUSES` order), `entryText` (`:62`), `checkTarget` (`:71`), `add` (`:116`), `commitFollowUp` (`:128`), `improvementsOf` (`:154`), `fileImprovements` (`:169`), `set` (`:186`), `list` (`:222`), `show` (`:229`). CLI wiring is `govkit/bin/govkit.mjs`: usage comments `:21-23`, import `:51`, `FOLLOW` option/positional table `:57`, `FOLLOW_USAGE` `:58-59`, verb guard `:100`, allowed-flag table `:104`, arity table `:107`, `--kit`/`--project` guard `:108`, dispatch `:192-195`. `set` writes one commit for several ids, and only `status` and `note` may change on an existing file: `store.mjs:9` routes follow-ups through `footChanges` (`foot.mjs:39`), which refuses any change to the body above the foot or to any header line other than `status`/`note`.
+
+The three taken-up follow-ups (read whole from `records:follow-ups/`):
+- `a-follow-up-can-be-merged-into-another-i-20261207`: asks for a disposition saying where a merged follow-up went, the kept one carrying what it added; suggests a `merged` status with a `merged into: <id>` line set by one command, `show` pointing at the kept one and `list` leaving merged ones out. Owner's words: "follow-ups should have a disposition entry that indicates where they are when they are merged with another one? some solution to merge them safely and cleanly." Not checked then: re-marking the ten closed as `done` on 2026-12-07, and undoing a merge.
+- `follow-up-add-warns-about-similar-follow-20261206`: `add` warns about similar follow-ups and an existing one can take more evidence; target `records`; "Possible approach" is `none`.
+- `a-follow-up-the-owner-raised-is-marked-a-20261209`: one field set at filing and never changed (owner or agent), lists and planning show the owner's first, "No separate importance flag"; target `planning`.
+
+All three carry `status: taken`, `note: taken: phase-one-follow-up-hygiene (the owner said: i approve this. use deepseek provider but sounds good.)`.
+
+How the proposed features fit (inferred from the code, not written anywhere):
+- `merge`: add `merged` to `STATUSES` (`:23`) and a move into it from `offered`/`open` in `MOVES` (`:26`), set from one command; `set` already gives the shape (all ids checked before writing, one `commitRecords`, note `merged: <id> (the owner said: …)`). But `footChanges` (`foot.mjs:39`) will refuse a `## Merged from <id>` block on the kept file: its body comparison is exact and its header comparison covers every key but `status`/`note`. So either the kept follow-up's extra detail goes into the one-line `note` (no `foot.mjs` change), or `footChanges` gains a narrow append-only allowance (body old text must be a prefix of the new body, additions only, nothing removed or reordered). `setFoot` (`foot.mjs:27`) only writes header lines, so a body append needs a new helper. `list` (`:222`) filters by status and would need to hide `merged`; `show` (`:229`) would need the redirect.
+- `countsLine` enumerates `STATUSES`, so adding `merged` changes every counts line (`Follow-ups: N offered, … 0 merged, …`, `Follow-ups this change raised: …`) and the tests that pin those strings.
+- similarity warning on `add`: the natural seam is inside `add` (`:116`) before `commitFollowUp` (`:128`), using `followUpsOf` and the summary/`for` fields; the slug already normalises text. A warning printed only on a match leaves the exact-output assertions for distinct summaries untouched. `didYouMean` (`suggest.mjs`) is edit-distance based and is the wrong tool for reworded duplicates.
+- owner-raised mark: a new foot key (e.g. `raised-by: <owner | agent>`) must be added to the template (`govkit/records/follow-ups.md`) and to `OPTIONAL` (`records.mjs:117`) so existing files without it still validate; `footChanges` then freezes it automatically because it is neither `status` nor `note`. Writers: `commitFollowUp` (`:128`, header object) and the `record new` follow-up draft (`record-cmd.mjs:310`, which sets `status: 'offered'` but has no owner flag).
+
+Phase 1 reading, ask and checks. Observed:
+- The planning start prints follow-ups on every path, before ratings exist: `inputsBlock` (`inputs.mjs:409`) pushes `## Open follow-ups` with `Follow-ups: <countsLine>` and one line per `open` follow-up (`:418-422`), then `## Offered follow-ups to put to the owner` for offered ones no open plan will ask about (`:424-431`). This heading is one of `NAMED_INPUTS` (`:395`), so a repeat start can collapse it to one line.
+- The intent approval (`governance-ledger` entry `approval`) reads follow-ups differently per path. `govkit/records/governance-ledger.md:49` gives `## What it serves` with `> When: simple`, whose text asks the agent for "each open follow-up for that capability, read: taken up by the item, left or not applicable; or 'none open'" — agent-written and only checked for presence. `## Follow-ups read` (`:87-91`) carries `> When: beyond` and is command-filled. `fillIntentApproval` (`action.mjs:2103-2108`) fills it with `none open` only when nothing is open, leaving the agent's text alone otherwise; `followUpsStatus` (`record-cmd.mjs:520-523`) makes an empty one `missing: N open follow-up(s) to answer` when `openFor` finds any for the capabilities of the drafts (`intentCapabilities`, `:516-519`).
+- Section due-ness comes from the `When:` line: `entryDef` records it (`records.mjs:86-109`), `sectionsFor`/`dueHeadings` filter (`records.mjs:139`, `plan.mjs:1092`), `projectPlanning` and `render.mjs:59` supply `holds` with `simple`/`beyond`. So on the simple path the beyond-only `Follow-ups read` is not drafted, not asked, and not checked; only `What it serves` mentions follow-ups.
+- In-place work never writes a `governance-ledger` approval at all: `doneInPlaceRun` (`complete.mjs:618-661`) writes the plan and `inPlaceApproval` (`action.mjs:2141`), a `plan-ledger` approval. That template's `## Follow-ups read` (`govkit/records/plan-ledger.md:59-62`) has no `When:` and is command-filled by `fillApproval` (`action.mjs:2130`) with every open follow-up for the plan's items. So in-place work does get a command-written follow-up line, after the fact, in the plan ledger — but nothing in Phase 1's ask.
+- Simple work's plan ledger is filled the same way when the plan is recorded under the owner's yes (`byItem` branch of `fillApproval`).
+- The Phase 1 ask itself (`intentShown`, `plan.mjs:1120`; `intentParts`, `:1056`; inputs from `intentSpec`, `action.mjs:68`) has no follow-up block at all: it shows new capabilities, each item, the planner line, known actions needing a yes, and the way/next lines. Offered follow-ups are not put to the owner at the intent stop. The only follow-up text the owner sees at Phase 1 is whatever the agent wrote in `What it serves`/`Follow-ups read`.
+- Offered follow-ups raised by a change are gated at completion, not planning: `complete.mjs:334-337` refuses `accepted` with `follow-ups-offered` (owner-action) while a follow-up seen in that plan is still offered, and simple work is exempt (`:336`); the check prints them (`:416`) and `simpleReport` lists them as "put to the owner at the next ask about what is wanted" (`:229`).
+- Taking up is driven from the item: `takeFollowUps` (`action.mjs:2077`, called at `:1852` on `intent approved*`) reads an item's `## Follow-ups taken up` bullets and sets each `taken` with the item id; an offered one is first opened with the owner's words; one annotated `(answered …)` is left and listed. Note: the item's own text carries this section (`plan.mjs:301,334`), not the approval.
+
+Kit-text limits. Observed: `govkit/text-limits.txt` holds 41 entries and every one is exactly at its size, so headroom is zero in every file. Output of `node govkit/bin/text-limits.mjs` (limit = size for all): card planning intent 6851, simple 6351, meaning 6462, open 5382, always 4858; file cards/planning.md 12545; records/follow-ups.md 1569; records/governance-ledger.md 5507; records/README.md 3209; rules/follow-ups.md 1032; rules/always.md 4389. Only `govkit/{cards,rules,records,standards,preamble}/*.md` count as kit text (`text-size.mjs:12,129`); `govkit/docs/`, `AGENTS.md` and `text-limits.txt` itself are not measured. `text-limits.mjs` never raises a limit; `--lower` only lowers and removes lines. A raise or an added line needs the owner's words at acceptance — the merge route refuses `limit-raised` without them (`complete.mjs:389-392`), and the delivery check lists the change (`:275,416`). Consequence: any net growth in a touched kit-text file must be offset by cuts in the same file, or raised with the owner's yes recorded at the change's acceptance.
+
+Tests pinning this behaviour are listed under "Repository surfaces" below.
+
+### Question 2: exact hooks for the tasks
+
+All line numbers observed at `fa843adba`.
+
+Follow-up module (`govkit/bin/lib/follow-up.mjs`): `STATUSES` `:23`; `MOVES` `:26`; `followUpIds` `:37`; `followUpsOf` `:41`; `openFor` `:54`; `countsLine` `:56`; `entryText` `:62`; `checkTarget` `:71`; `add(ctx, opts)` `:116` (flags `for, summary, why, seen, approach, notChecked, seenIn, owner, kit, project`); `commitFollowUp(ctx, {target, summary, seenIn, owner, bodies, project})` `:128` (builds the header object with `status`, `note`, `authority: owner || 'none needed'`, and calls `validateEntry` before committing); `improvementsOf` `:154`; `fileImprovements` `:169`; `set(ctx, {ids, plan, status, owner, item})` `:186` (all ids checked before any write; `MOVES` check at `:213` region); `list(ctx, {for, status, plan})` `:222`; `show(ctx, {id})` `:229`.
+
+Foot (`govkit/bin/lib/foot.mjs`): `FOOT` `:4`; `footEntry` `:9`; `titleOf` `:24`; `setFoot(raw, key, value)` `:27`; `footText` `:36`; `footChanges(old, new)` `:39` — body compared whole, fixed header compared over every key except `status`/`note`. Store guard: `store.mjs:9` `changes`, used by `commitRecords` (`store.mjs:24`).
+
+Records validation (`govkit/bin/lib/records.mjs`): `entryDef(kitRoot, record, kind)` `:86` reads foot keys, enums, `fixed`, `words`, sections, `commandFilled`, `whens`; `OPTIONAL` `:117`; `REQUIRED` `:121`; `sectionsFor` `:139`; `dueHeadings` `:1092` lives in plan.mjs as noted; `newEntry` `:190`; `validateEntry(kitRoot, entry, holds)` `:215` (required keys `:225`, template keys non-optional `:226`, enum and placeholder checks `:230-235`). To keep legacy follow-ups valid, a new key must join `OPTIONAL` — that is the single switch the check reads.
+
+CLI (`govkit/bin/govkit.mjs`): comments `:21-23`; import `:51`; `FOLLOW` `:57`; `FOLLOW_USAGE` `:58-59`; example `:68`; verb guard `:100`; `allowed` `:104`; arity `need` `:107`; `--kit`/`--project` guard `:108`; dispatch `:192-195`.
+
+Phase 1 inputs/checks (`govkit/bin/lib/inputs.mjs`, `record-cmd.mjs`, `action.mjs`, `plan.mjs`): `NAMED_INPUTS` `inputs.mjs:395`; `changedInputs` `:397`; `inputsBlock` `:409`, open block `:418-422`, offered block `:424-431`. `record-cmd.mjs`: follow-up draft `:310`; `analyseLedger` `:365`; the governance `## Follow-ups read` row `:380`; `intentCapabilities` `:516`; `followUpsStatus` `:520`. `action.mjs`: `AFTER_SHOWN` `:54` (lists `Follow-ups read`, so section splitting already knows it); `comesNextOf` `:64`; `intentSpec` `:68`; `simpleAsk` `:81`; `holdsOfDraft` `:688`; intent check composition `:1644-1645` (`fillIntentApproval` then `intentShown` into `## Shown to the owner`); `putToOwner0` `:1710-1720`, `putToOwner` `:1722-1727`, `askFile` `:1729`; `takeFollowUps` `:2077`, called `:1852`; `fillIntentApproval` `:2103`; `fillApproval` `:2119` (`Follow-ups read` line `:2130`); `inPlaceApproval` `:2141`. `plan.mjs`: `CONDITIONS` `:665`; `follows` `:667-701` (holds); `startingItems` `:1085`; `dueHeadings` `:1092`; `intentParts` `:1056`; `intentShown` `:1120`; `askShown` `:1127`. `render.mjs`: `projectPlanning` from `:46`, `holds` `:59`. Completion gates: `complete.mjs` raised list `:284-285`, offered gate `:334-337`, check note `:416`, limit gate `:389-392`.
+
+Where the planned edits go (observed line anchors): `govkit/records/follow-ups.md` whole template — status enum line in the template foot, the header intro paragraph ("Only the `status` line and the `note` line change…"), and the `## Record` key list. `govkit/records/governance-ledger.md:49-53` (`What it serves`, `When: simple`) and `:87-91` (`Follow-ups read`, `When: beyond`). `govkit/records/plan-ledger.md:59-62` (command-filled `Follow-ups read`). `govkit/records/README.md` follow-up row (table row `| follow-ups | one file per follow-up | the records branch | follow-up | follow-ups.md |`) and the append-only exception sentence ("the status line of a follow-up"). `govkit/cards/planning.md`: Phase 1 steps `scope`/`shape-items` (`:40-53`), `approve-intent` ask (`:63-75`), and the `Records:` line for `governance-ledger › approval` (`:196-200` region). `govkit/rules/follow-ups.md` whole (12 lines). `govkit/text-limits.txt` after measuring.
+
+Tests needing update when the status set, the read line, or due-ness changes (observed): `tests/govkit/follow-up.test.mjs` — `HEADER` array `:43` and `deepEqual` `:59`; exact `add` outputs `:56`, `:142`; set semantics `:139-224`; `footChanges` only status/note `:213`; counts line `:270`; start-planning open list `:254`; completion `:274-330`. `tests/govkit/foot.test.mjs:35` (`footChanges` only status and note). `tests/govkit/convenience.test.mjs:57` (`add`/`set`, `--help` usage text). `tests/govkit/action-intent.test.mjs:58` (exact counts line), `:408-430` (`Follow-ups read` filled with `none open`; empty is `missing: 1 open follow-up to answer`). `tests/govkit/record.test.mjs:308-330` (approval draft headings by path; `BEYOND` includes `Follow-ups read`; simple heads end `What it serves`; `What it serves: missing`), `:227-231`, `:291-292` (`dueSections`). `tests/govkit/check-route.test.mjs:212-219` (offered follow-ups at completion; `:329` plan-ledger `Follow-ups read` `none open`). `tests/govkit/action-corrections.test.mjs:236-263` (taken on `intent approved`), `:368` (offered list at planning start). `tests/govkit/text-limits.test.mjs` first test (all sizes match) and second (planning projections). `tests/govkit/complete-merge.test.mjs:329`, `tests/govkit/deliver.test.mjs:353-358`, `tests/govkit/deliver-times.test.mjs:59,112` touch `followUpsOf` filtering but not the status set.
+
+### Confidence and limits
+
+High confidence on current behaviour: every claim above is read from the code or template at `fa843adba`, not inferred from another report. Medium confidence on the fit of merge and raised-by: the seams are exact, but the choice between a body block (needs `foot.mjs`) and a one-line `note` (needs nothing) is the owner's design decision, and the kit-text raise it implies is not yet quantified. Not exercised: no command was run against a scratch repository; counts-line and output-string changes are predicted from the source, not observed.
+
+## Repository surfaces
+
+- `govkit/bin/lib/follow-up.mjs` — statuses, moves, add/set/list/show, similarity seam, merge seam. `exists`
+- `govkit/bin/lib/foot.mjs` — foot parse/write and the body/header immutability check a merge must relax. `exists`
+- `govkit/bin/lib/store.mjs` — records-branch read/commit; routes follow-ups through `footChanges`. `exists`
+- `govkit/bin/lib/govkit.mjs` — CLI options, arity, dispatch for `follow-up`. `exists`
+- `govkit/bin/lib/records.mjs` — template-driven validation, `OPTIONAL`, `sectionsFor`, `newEntry`. `exists`
+- `govkit/bin/lib/inputs.mjs` — planning start's open/offered follow-up blocks. `exists`
+- `govkit/bin/lib/record-cmd.mjs` — draft making, section status, `followUpsStatus`/`intentCapabilities`. `exists`
+- `govkit/bin/lib/action.mjs` — intent ask composition, intent approval fill, take-up on `intent approved`, in-place approval. `exists`
+- `govkit/bin/lib/plan.mjs` — conditions, `intentParts`/`intentShown`, item `Follow-ups taken up` parse. `exists`
+- `govkit/bin/lib/render.mjs` — `holds` for the projected planning card (which Phase 1 steps print). `exists`
+- `govkit/bin/lib/complete.mjs` — completion's offered gate, limit gate, in-place route. `exists`
+- `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs` — measuring, lowering, raising rules, which folders count. `exists`
+- `govkit/records/follow-ups.md`, `govkit/records/governance-ledger.md`, `govkit/records/plan-ledger.md`, `govkit/records/README.md`, `govkit/records/header.md` — templates and overview the changes land in. `exists`
+- `govkit/cards/planning.md`, `govkit/rules/follow-ups.md` — the Phase 1 steps and the shared rule. `exists`
+- `govkit/text-limits.txt` — 41 entries, all exactly at size. `exists`
+- `records:follow-ups/a-follow-up-can-be-merged-into-another-i-20261207.md`, `…/follow-up-add-warns-about-similar-follow-20261206.md`, `…/a-follow-up-the-owner-raised-is-marked-a-20261209.md` — the three taken-up follow-ups, read whole. `exists`
+- `records:items/phase-one-follow-up-hygiene.md` — the approved item and R5 scenarios. `exists`
+- `plans/phase-one-follow-up-hygiene/plan.md` and `.govkit/drafts/plan-phase-one-follow-up-hygiene/` — the plan draft and its approval drafts, untracked at this commit. `exists`
+- `govkit/docs/what-every-record-asks.md:219-223,255,438` and `govkit/docs/action-command.md:191` — prose that describes `What it serves`/`Follow-ups read`; not kit text, so not counted, but it would go stale. `exists but not used` for limits.
+- `govkit/audit/open-follow-ups-*.md`, `govkit/audit/follow-ups-*.md` — earlier manual clean-ups, including the ten closed as `done` on 2026-12-07. `exists but not used`
+- Repository checks: `govkit.yaml` `check` runs `tests/govkit/*.test.mjs`; no separate follow-up check. `exists`
+- Nothing else found for merge, duplicate warning, or owner-raised marks: `grep` over `govkit/` and `tests/` for `merged`, `raised-by`, `similar follow-up` returns nothing outside the audit files and type/severity matches. `missing`
+
+## External sources
+
+None needed: the repository answers every question, and the work's ratings take research only as far as the repository and the project's own evidence.
+
+## What this changes
+
+- The approved item's premise is partly out of date: follow-ups are not "skipped" at planning start. They are printed at every start, beyond-simple approvals check them, plan-ledger approvals (simple and in-place) carry a command-written line, and the simple path reads them in `What it serves` (agent-written, presence-only). What is missing is that the Phase 1 ask never shows them and the simple/in-place Phase 1 approval has no enforced accounting. The plan's tasks should say "the ask and the simple/in-place check", not "nothing reads them".
+- Rules in: a `merge` verb and `merged` status are feasible in the existing shape, but the kept follow-up's body can only change if `footChanges` (`foot.mjs:39`) gains a narrow append-only allowance; otherwise the detail must fit the one-line `note`.
+- Rules in: `raised-by` must be `OPTIONAL` in `records.mjs:117` (legacy files) and is then frozen for free; writers are `commitFollowUp` and `record-cmd.mjs:310`.
+- Rules in: because every kit-text limit is exactly at its size, any net growth needs same-file cuts or a raise the owner states at acceptance; the plan must say which, and `node govkit/bin/text-limits.mjs --lower` runs after the edits.
+- Rules out: putting the Phase 1 follow-up summary inside `intentParts`' item blocks; it needs its own block in `intentShown`/`askShown` fed from `intentSpec` (`action.mjs:68`) and a new field on the approval, because `intentShown` composes only items, capabilities, planner, actions and way.
+- Rules out: requiring `Follow-ups read` on in-place work through `governance-ledger`; in-place writes only `plan-ledger` approval. The in-place route's check is `fillApproval`/`fillApproval`'s `Follow-ups read`, or a new `What it serves` on the plan-ledger approval.
+- Ripples the tasks must name: `countsLine` (every counts string and its tests), `HEADER` pin in `follow-up.test.mjs`, `BEYOND`/simple heading lists in `record.test.mjs`, `dueSections` assertions, and the two `text-limits.test.mjs` assertions.
+- Planning follow-up: the 2026-12-07 ten follow-ups marked `done` that were in fact duplicates (named in the merged follow-up's "Not checked") are unaddressed by this plan; do not reopen them inside it.
+
+## Not checked
+
+- No tests or commands were run; this is a read-only survey, so predicted output/refusal changes are unverified.
+- `govkit/bin/lib/action.mjs` (2420 lines) was read only where follow-ups, the intent ask and the in-place approval live; other route branches were skimmed.
+- `govkit/bin/lib/deliver.mjs:701-720` files follow-ups from delivery checks; not read in full, as it only reads `followUpsOf` and does not write statuses.
+- Whether `list`'s existing `--status` filter would report `merged` once added, and whether merged files should stay in `followUpsOf` (needed for `show`'s redirect) — a design choice left to the plan.
+- The docs under `govkit/docs/` that describe the sections were not read whole; they are not kit text and not measured.
+- Quantified kit-text byte cost of each planned edit was not computed; only the current sizes against the limits.
+
+## Supersedes
+
+None.
