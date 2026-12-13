@@ -2340,3 +2340,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 56
+kind: delivery-review
+record: plan-ledger
+plan: delivery-convergence
+action: delivery-review
+route: passed
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: 7b2d9850a
+summary: Both test-only findings (launch-contract.test.mjs and action-intent.test.mjs) are corrected; all 13 task proofs and the full 961-test project check pass in 289.5 s.
+reviewer: same context · model unknown
+
+
+## What was corrected
+Updated `tests/govkit/action-intent.test.mjs` (lines 563 and 582, +2 -2) in commit `7b2d9850a` to settle with `touches: 'tasks'` on the two tests that expect `delivery corrected` to route to `execute`, settling finding 44.1 (following `tests/govkit/launch-contract.test.mjs` in `b548cb942` for finding 40.1).
+
+## Checked against
+Read the mechanical check on `7b2d9850a`, finding 44.1, commit `7b2d9850a` (`tests/govkit/action-intent.test.mjs`: +2 -2), and task 10. All task proofs exit 0, and the full project check passes (961 tests, 289.5 s against 360 s at growing, no test files over 150 s). The only changes since the fresh independent review (entry 40, `8937530a8`) are the 9 lines across `tests/govkit/launch-contract.test.mjs` and `tests/govkit/action-intent.test.mjs`.
+
+## Findings
+none
