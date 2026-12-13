@@ -2458,3 +2458,30 @@ none
 ## Findings
 
 none
+
+---
+
+entry: 57
+kind: delivery-review
+record: plan-ledger
+plan: atomic-task-slicing
+action: delivery-review
+route: passed
+date: 2026-12-13
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: 23f1c06e7
+summary: The original packet observation is restored exactly; the focused proof and the full project check pass.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The final test-only hand restored the observation-only second task in the shared packet fixture and the original observation assertion in the delivery-packet test. It removed the substitute command assertion and made no product edit. The recorded delivery proof for this hand passed all 12 named cases, including both launch guards. The full project check passed in 339.1 seconds. The difference flag describes the exact two reversals, which were the task, not a weakened assertion.
+
+## Checked against
+Compared 23f1c06e7 to the last review at 2ee185446 and the earlier fixture reversal at 309c7bd21. Checked the full project result and current focused proof, the planned test paths, the approved assignment scenarios, and the earlier independent review and its recorded settlements. No test was rerun by the reviewer. The earlier edit-list, retry, launch-intent, and legacy guards remain unchanged by this test-only repair. The live trial still reports the precise setup blocker with zero counted runs, not a live pass. The two owner-approved workflow waivers are separate from proof results.
+
+To check: Open a new task draft and compare a mechanical task with one needing judgment. The former asks for a small outcome with its code and direct test together, or the reason they are separate; the latter states why it is not eligible. Both distinguish the exact files to edit from files that are only context.
+
+## Findings
+none
