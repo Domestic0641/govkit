@@ -238,3 +238,48 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: loop-wait-timeout
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: 96bd4470-f16a-4c49-b1a6-5ab10c8fb89a
+authority: none needed
+base: f4c9b7444
+summary: Delivery passed: waitWorker repeats bounded 55 s slices across the full wait budget, doc and contract/unit tests updated and verified (project check 332 s, all proofs green).
+reviewer: same context · model unknown · the owner said: Yes
+
+## Proofs run
+(the command fills it)
+
+## Mechanical check
+(the command fills it)
+
+## What was read and what the check flagged?
+Read the passed mechanical delivery check (`0001-e895cb40`, at `f4c9b7444`), the plan (`plans/loop-wait-timeout/plan.md`), both task evidence entries (Task 1 and Task 2), and the changed files (`govkit/bin/lib/launch.mjs`, `govkit/docs/hand-over.md`, `tests/govkit/launch.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/launch-contract.test.mjs`). The mechanical check flagged `differs from the task, task 1` (`loop.mjs` already passed the wait budget and needed no edit) and `differs from the task, task 2` (added a three-call slicing assertion in the same contract test); both are sound and improve verification.
+
+## Is each task delivered as planned?
+Yes. Task 1 updated `waitWorker` in `govkit/bin/lib/launch.mjs` to repeat bounded 55 s slices under `LIMIT_MS` across the full wait budget, documented it in `govkit/docs/hand-over.md`, and added tests in `tests/govkit/launch.test.mjs` and `tests/govkit/loop.test.mjs` (58/58 pass, 6.4 s). Task 2 updated `tests/govkit/launch-contract.test.mjs` for the 55 s slice and multi-slice repeat (13/13 pass, 3.6 s). The full project check passed in 332 s (within the 360 s growing limit).
+
+## Did anything unplanned change?
+No. Every changed file is listed in the plan's Parts affected and tasks; zero unplanned files changed.
+
+## Was every action taken covered by an approval?
+None taken: the plan's "Actions that need a yes" is `none`, both tasks have `Actions: none`, and both evidence entries report `none`.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes. Every change stays within the `loop-wait-timeout` item (bounded repeated wait slices, doc note, and unit/contract tests) and clear of its "Not included" items (global 60 s limit on other launcher calls, loop dispatch/proof/retry logic). Ratings (`risk: low`, `openness: low`, `reach: low`) remain accurate.
+
+## Were the planned tests and documents made?
+Yes. `tests/govkit/launch.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/launch-contract.test.mjs`, and `govkit/docs/hand-over.md` were all updated and pass.
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 1's evidence was recorded against `ca8079ad4` before the revised plan (`c8dba8074`); re-file Task 1's evidence against `c8dba8074` (Task 1's code and proof are unchanged and green).
