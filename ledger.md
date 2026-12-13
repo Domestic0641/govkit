@@ -7163,3 +7163,100 @@ concerns: loop-filing-receipt
 
 ## What was withdrawn
 The plan loop-filing-and-timeout, for the items loop-filing-receipt. Nothing was committed on change/loop-filing-and-timeout, so the command removed the branch, its worktree, its drafts and its workspaces.
+
+---
+
+entry: 67
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 9eb1ac5a-25ab-47ef-ae34-b57616bc4302
+authority: Yes
+base: fa843adba
+summary: Approve item draft-plan-open to draft plan Meaning when an open branch has no plan file yet
+concerns: draft-plan-open (planning)
+checked: 2026-12-13T23:26:46.737Z
+recorded: 2026-12-13T23:27:58.292Z
+
+## Approved
+- item draft-plan-open
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Single-condition guard in record-cmd.mjs; easily reverted, immediately caught by focused tests, and does not weaken any check.
+- Openness: low: Owner specified the exact condition and fallback; one obvious answer.
+- Reach: low: Touches only one part (record-cmd.mjs plan-draft branch) with no other parts depending on the change.
+
+### Item 1 of 1: Draft plan Meaning when change branch has no plan yet
+
+- Capability: planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: Allows a pre-open change branch without an existing plan file to draft its Meaning through the normal plan drafting path.
+- Objective: Outcome — ensures the kit's planning command behaves as intended when drafting a plan on a pre-open change branch.
+
+**Why**
+
+Today, creating a new plan draft on a change branch that is already open assumes the Meaning is already approved even when no plan file exists yet, blocking pre-open change branches from drafting their Meaning.
+
+**What changes**
+
+- When creating a new plan draft on an open change branch, the kit treats the Meaning as already approved only when the branch's plan file actually exists.
+- When the change branch is open but has no plan file yet, creating a new plan draft falls through to drafting the plan's Meaning.
+- Existing behavior when the plan file already exists on an open branch is unchanged.
+
+**Why this is the least that does it**
+
+Only the guard that decides whether a plan's Meaning is already approved needs to check for the plan file's existence; a smaller change would still block pre-open change branches from drafting their Meaning.
+
+**You will see**
+
+- A focused test showing that creating a new plan draft on an open change branch without a plan file drafts the Meaning instead of claiming Meaning is already approved.
+- A focused test showing that when the plan file exists on an open change branch, it still reports that Meaning is approved and points to the plan file for tasks.
+
+**Not included**
+
+- Changes to how `stage` is computed or how change branches are opened.
+- Changes to plan submission or task-stage validation beyond the new-plan draft check.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Draft plan Meaning when change branch has no plan yet (draft-plan-open).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Start `draft-plan-open` now (simple path). Nothing depends on anything.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+Owner request: "In record-cmd.mjs, only treat stage === 'open' as Meaning-already-approved when plans/<name>/plan.md actually exists; otherwise call draftPlan() so a pre-open change branch can draft its Meaning."
+No open questions; the scope is a single bounded bug fix in `record-cmd.mjs` with focused tests.
+
+## Research relied on
+none needed: the owner named the exact file (`record-cmd.mjs`), condition (`stage === 'open'` and `plans/<name>/plan.md` existence), and fallback (`draftPlan()`), and inspecting `govkit/bin/lib/record-cmd.mjs` confirmed lines 205-212 match directly.
+
+## Capabilities and overlaps
+- `planning` (existing): governs how work is planned and how plan drafts are created; no requirement changes, only a bug fix in the planning command.
+- Overlaps: none found with other wanted items or open plans.
+
+## Why these items
+One item (`draft-plan-open`) delivers the exact bug fix requested as a single self-contained outcome.
+
+## What comes next
+Start `draft-plan-open` now (simple path). Nothing depends on anything.
+
+## Follow-ups read
+none open
