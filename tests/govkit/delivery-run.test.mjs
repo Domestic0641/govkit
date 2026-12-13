@@ -31,9 +31,9 @@ const second = `
 ### 2. Confirm the readme
 
 Realizes: Notes can be searched
-Read: \`README.md\`
+Read: none
 Write: \`README.md\`
-Mechanical: eligible
+Mechanical: ineligible: fixture runs in this session
 - 2.1 \`README.md\`: confirm documentation
 Proof: \`echo two >> "\${GOVKIT_FIXTURE_TRACE:-/dev/null}"; test -s README.md\` exits 0
 Where: here

@@ -22,9 +22,9 @@ function buildDelivered(repo, {proof = PROOF, second = null} = {}) {
   const plan = PLAN().replace(/^Proof: .*/m, `Proof: ${proof}`) + (second ? `\n### 2. Check the second outcome
 
 Realizes: Notes can be searched
-Read: \`README.md\`
+Read: none
 Write: \`README.md\`
-Mechanical: eligible
+Mechanical: ineligible: fixture runs in this session
 - 2.1 \`README.md\`: it stays described
 Proof: ${second}
 Where: here
