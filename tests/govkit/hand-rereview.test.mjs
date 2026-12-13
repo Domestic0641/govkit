@@ -294,7 +294,7 @@ test('start: an execute whose tasks all name a worker is short, with the exact h
 }));
 
 test('start: an execute with a task done here prints as before', () => inRepo(repo => {
-  const wt = planned(repo); passReview(wt);
+  const wt = planned(repo, undefined, false, HPLAN().replace('Where: a worker', 'Where: here')); passReview(wt);
   assert.ok(start(ctx(wt), {action: 'execute', ...P}).output.includes('## The plan as it stands'));
 }));
 
@@ -450,9 +450,9 @@ test('route starts no second reviewer when it is taken again after it was cut sh
 
 // The plan written and passed on the fixture plan (its proof is real), the work done in the worktree and the execute action started with its evidence filled in;
 // `worker` is the evidence's worker ("this session" makes a fresh delivery review due).
-function deliverable(repo, worker) {
+function deliverable(repo, worker, plan) {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo); passPlanReview(wt);
+  const wt = openAndPlan(repo, plan ? {plan} : undefined); passPlanReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
   writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
   const file = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
@@ -495,7 +495,7 @@ test('route never hands tasks: after the plan review passes, no worker starts an
 }));
 
 test('route refused while a worker handed for its action is out; blocked, findings and withdrawn stop that worker first', () => inRepo(repo => {
-  const wt = deliverable(repo, 'w1 · test'), {l, calls} = fake({stop: {out: {}}}), c = ctx(wt, {launcher: l, env: ME});
+  const wt = deliverable(repo, 'w1 · test', PLAN('p1').replace('Where: here', 'Where: a worker')), {l, calls} = fake({stop: {out: {}}}), c = ctx(wt, {launcher: l, env: ME});
   const t = hand(c, {...P, unit: 'tasks', tasks: '1'});
   assert.equal(handJson(wt, t.id).state, 'running');
   const before = git(wt, 'rev-parse', 'HEAD').trim();
@@ -625,7 +625,7 @@ const failHand = (wt, id) => {
 };
 // Two repair tasks: task 1 is handed to a worker, task 2 is the planner's own work.
 const REPAIR_MIXED = HPLAN()
-  .replace('Where: here', 'Where: a worker')
+  .replace(/Where: a worker(\n?)$/, 'Where: here$1')
   .replace('Mechanical: ineligible: the find command needs judgment about its wording', 'Mechanical: eligible\nProfile: cheap-executor: a mechanical edit a command proves');
 test('correction evidence guard: an ordinary and a loop repair hand carry only their task\'s own lines, keep the assignment, and refuse the planner-only task', () => inRepo(repo => {
   const wt = planned(repo, undefined, false, REPAIR_MIXED); passReview(wt);

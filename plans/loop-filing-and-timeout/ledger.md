@@ -1649,3 +1649,40 @@ none
 
 ## Findings
 - [corrected] Updating `HPLAN` in `tests/govkit/hand-shared.mjs` to `Where: a worker` fixes 8 tests in `tests/govkit/hand-packets.test.mjs` and 5 in `tests/govkit/hand-rereview.test.mjs`, but requires updating two explicit `Where: here` test fixtures in `tests/govkit/hand-rereview.test.mjs` (`REPAIR_MIXED` and `start: an execute with a task done here prints as before`), which is already in Parts affected but not in task 12's Write set. · evidence: `tests/govkit/hand-rereview.test.mjs:627`, `tests/govkit/hand-shared.mjs:76-90` · touches: tasks · why: Added tests/govkit/hand-rereview.test.mjs to task 12's Write set and step 12.3 so the two explicit planner-only fixture lines stay Where: here when HPLAN switches to Where: a worker.
+
+---
+
+entry: 28
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: delivered
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: none needed
+base: bc8241a3c
+summary: Updated HPLAN in hand-shared.mjs to Where: a worker and preserved explicit planner-only fixtures in hand-rereview.test.mjs; all 111 tests across the four hand suites pass.
+task: 12
+outcome: done
+worker: this session
+
+## Done
+- `tests/govkit/hand-shared.mjs` (12.1): updated `HPLAN` so both synthetic tasks use `Where: a worker` instead of `Where: here`.
+- `tests/govkit/hand-packets.test.mjs` (12.2): no direct edit needed once `HPLAN` switched to `Where: a worker`; all 63 tests pass.
+- `tests/govkit/hand-rereview.test.mjs` (12.3): kept `start: an execute with a task done here prints as before` and `REPAIR_MIXED` explicitly using `Where: here` for their planner-only task(s), and passed a `Where: a worker` plan to `deliverable` in `route refused while a worker handed for its action is out`.
+
+## Proof observed
+- `node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-end.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hold.test.mjs` exited 0: 111 tests, 111 passed, 0 failed. passed
+
+## Differs from the task
+Done in this session after `tasks-20261213193358` stalled and `govkit hand` refused a retry with `retry-boundary` after task 12's Write set was amended (`govkit hand stop` explicitly allowed doing the work in this session).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

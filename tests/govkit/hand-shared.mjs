@@ -75,6 +75,7 @@ export const fill = (file, extra) => writeFileSync(file, fillText(readFileSync(f
 // The plan for alpha, with two tasks and marks to find in the packets.
 export const HPLAN = (review = 'check') => `${PLAN('p1')
   .replace(/^Review: .*/m, `Review: ${review}`)
+  .replace('Where: here', 'Where: a worker')
   .replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1 TESTS-MARK')
   .replace('the find command is described', 'TASK-ONE-MARK')}
 ### 2. Do more
@@ -86,7 +87,7 @@ Mechanical: ineligible: it needs judgment about the final wording
 Actions: ACTION-TWO-MARK
 - 2.1 \`README.md\`: TASK-TWO-MARK
 Proof: passes
-Where: here
+Where: a worker
 `;
 // The project seeded, alpha and beta wanted (by plan p0), and planning started for p1 at the intent stage. Returns its drafts folder.
 export function buildBegin(repo) {
