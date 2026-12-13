@@ -16,6 +16,7 @@ import {policyOf, noCheckLine, buildMerge, previewMerge, advance, publish, clean
 import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
 import {endHands} from './hand.mjs';
+import {forget} from './verification-run.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval, checkIntakeCaller} from './action.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
@@ -484,6 +485,13 @@ export function removeChange(ctx, t, {force = false} = {}) {
     try { const w = clearCheckWakeup(repo, {name: t.name, launcher: ctx.launcher, env: ctx.env}); removed.push(...w.removed.map(x => `wake-up ${x} of the check of ${t.name}`)); kept.push(...w.failed.map(f => `wake-up ${f.id} of the check of ${t.name} (${f.why})`)); } catch (e) { kept.push(`the check's wake-up of ${t.name} (${firstLine(e)})`); }
     const cl = cleanup({repo: primary, plan: t.name, force});
     removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
+    // The change's verification run storage goes with it, from the primary checkout; a run still starting, running or uncertain
+    // is kept, and nothing of it is removed.
+    try {
+      const fg = forget(primary, {name: t.name});
+      if (fg.removed) removed.push(`the verification run of ${t.name}`);
+      else if (fg.why) kept.push(`the verification run of ${t.name} (${fg.why})`);
+    } catch (e) { kept.push(`the verification run of ${t.name} (${firstLine(e)})`); }
     if (ctx.launcher) {
       const w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, wtPath], title: t.name, leave: [wtPath]}), t.name);
       removed.push(...w.removed); kept.push(...w.kept);

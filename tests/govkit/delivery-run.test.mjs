@@ -393,9 +393,13 @@ test('wakeup: the check wake-up is removed when the change ends', () => inRepo(r
   assert.deepEqual(R.readRun(wt, 'p1').wakeupIds, ['hb1']);
   waitTerminal(wt);
   assert.deepEqual(R.readRun(wt, 'p1').wakeupIds, ['hb1'], 'the timer no child could remove is still on the record');
+  // The run's storage is found where the kit keeps it, so that its removal can be seen as well as read.
+  const runDir = join(git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'govkit', 'verification', 'p1');
+  assert.ok(existsSync(join(runDir, 'run.json')), 'the finished check kept its record before the change ended');
   removeChange(hostCtx(wt, {env, launcher: host.l}), {name: 'p1', label: 'plan p1', n: 1}, {force: true});
   assert.deepEqual(wakeDeletes(host), ['hb1'], `the ended change did not remove the check timer: ${JSON.stringify(host.calls())}`);
-  assert.equal(R.readRun(wt, 'p1')?.wakeupIds, undefined, 'the ended change keeps no check timer');
+  assert.equal(R.readRun(wt, 'p1'), null, 'the ended change removed the check\'s run record');
+  assert.equal(existsSync(runDir), false, 'the ended change removed the check\'s storage');
 }));
 
 // The passed result of a background check is the start's result: a second start on the same code reads it as its own and claims
@@ -420,7 +424,9 @@ test('reuse: a second delivery start after a passed background check reuses the 
   // The start holds the very result the background run published, not a fresh one.
   assert.deepEqual(storedCheck(wt), passed, 'the passed result is reused as it stands');
   assert.equal(passed.state, 'passed');
-  assert.match(out, /## Mechanical check\n\nTasks: all\./);
+  // The start says it reused the passed check, in front of the stored result it carries unchanged.
+  assert.match(out, new RegExp(`## Mechanical check\\n\\nReused: the check of this code already passed \\(run ${done.id}\\); no new check was started\\.\\n\\nTasks: all\\.`), `the reuse start did not print the reuse line: ${out}`);
+  assert.deepEqual(storedCheck(wt), passed, 'the start printed the reuse line without changing the stored check');
   assert.match(out, /- Checked on: code [0-9a-f]{40} · default branch [0-9a-f]{40} · project check passed/);
   assert.match(out, /flags: none/);
 }));

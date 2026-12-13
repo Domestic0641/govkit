@@ -738,9 +738,10 @@ function startRun(ctx, opts) {
     try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
     // The same initiator as the explicit command: a host that can notify and wake a session leaves the check to a detached run, and
     // any other host checks here in the foreground, visibly. A run still going is stated, never read as a pass, and never replaced.
-    dc = initiateCheck(repo, t, {ctx, fresh: opts.fresh, held: prior?.deliverCheck, stored: true}).dc;
+    const started = initiateCheck(repo, t, {ctx, fresh: opts.fresh, held: prior?.deliverCheck, stored: true});
+    dc = started.dc;
     need = needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t)});
-    inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, need)}\n`;
+    inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${started.reuse ? `${started.reuse}\n\n` : ''}${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, need)}\n`;
     // A short re-check: the files changed since the commit the fresh review read, not the diff.
     if (need.recheck) inputs += `\n## Changed since the fresh review (${need.recheck.since.slice(0, 9)})\n\n${filesSince(repo, t.name, need.recheck.since).join('\n') || 'no file'}\n`;
   }
@@ -765,6 +766,15 @@ function startRun(ctx, opts) {
       let text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})}, {holds: due});
       if (d.entry === 'delivery-review' && need?.recheck) text = recheckText(ctx, text);
       else { if (d.entry === 'delivery-review' && dc) text = fillDelivery(text, dc); text = prefill(ctx, t, d.entry, text); }
+      // Evidence already filed in this draft (by an earlier execution cycle or the loop) is kept as it was, before the fresh skeleton: a new
+      // start makes the next cycle's draft, never discarding the entries a cycle settled. An unreadable file or one with no answered entry
+      // keeps the old behaviour.
+      if (d.id === 'plan-ledger' && d.entry === 'evidence' && existsSync(path)) {
+        try {
+          const answered = parseLedger(readFileSync(path, 'utf8')).entries.filter(e => hv(e, 'summary') !== '');
+          if (answered.length) text = [...answered.map(e => e.raw.replace(/\n+$/, '')), text.replace(/\n+$/, '')].join(SEP) + '\n';
+        } catch { /* not a ledger, or unreadable: made anew as before */ }
+      }
       toWrite.push({path, text});
       record.drafts[d.file] = {path, sha1: sha1(text), ...kept};
     }
@@ -1099,7 +1109,7 @@ function passEvidenceGate(repo, t) {
     throw refuse('check-unfinished', 'stop', `the last delivery check of ${t.name} ${run.state} (run ${run.id}); a passing verdict needs a passing check of this code: govkit deliver-check ${t.name}.`);
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const tasks = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').tasks.filter(x => x.n !== null), ev = es.filter(e => hv(e, 'kind') === 'evidence');
-  const rb = commitOf(repo, reviewBase(repo, t)) ?? reviewBase(repo, t);
+  const rb = commitOf(repo, reviewBase(repo, t)) ?? reviewBase(repo, t), done = deliveredTasks(repo, t.name);
   for (const task of tasks) {
     const e = ev.findLast(x => Number(hv(x, 'task')) === task.n);
     if (!e) throw refuse('evidence-missing', 'stop', `task ${task.n} has no evidence entry; a passing verdict needs every task's evidence, not a promise of it: govkit next ${t.name}.`);
@@ -1109,7 +1119,14 @@ function passEvidenceGate(repo, t) {
     if (!proof || /^(not verified|not run|pending|unavailable)\b/i.test(proof))
       throw refuse('evidence-unverified', 'stop', `task ${task.n}'s proof is ${proof ? `not verified: ${collapse(proof)}` : 'missing'}; a worker's account is not a verified result: run the delivery check and record what it observed.`);
     const base = hv(e, 'base') || '', at = base ? git(repo, ['rev-parse', '--verify', '--quiet', `${base}^{commit}`], {soft: true})?.trim() : null;
-    if (!at || git(repo, ['merge-base', '--is-ancestor', rb, at], {soft: true}) === null)
+    // A plan-only revision after the evidence (a task correction, or a review of the plan alone) moves the review base past it while the task and
+    // its code stay as they were: `deliveredTasks` holds the task and its code against the commit that added this entry, so its evidence stands and
+    // a pass does not need it recorded again. The entry's base must still be on this branch and after the plan's first write, or it is forged or unrelated.
+    const afterReview = at && git(repo, ['merge-base', '--is-ancestor', rb, at], {soft: true}) !== null;
+    const written = writtenFirst(repo, t), settled = at && done.has(task.n)
+      && git(repo, ['merge-base', '--is-ancestor', at, 'HEAD'], {soft: true}) !== null
+      && !!written && git(repo, ['merge-base', '--is-ancestor', written.commit, at], {soft: true}) !== null;
+    if (!afterReview && !settled)
       throw refuse('evidence-stale', 'stop', `task ${task.n}'s evidence was read against ${base || 'no base'}, which is not at or after the plan review (${String(rb).slice(0, 9)}); that evidence is stale: check the correction again.`);
     const who = hv(e, 'authority') || '';
     if (!/^(none needed|yes|the owner|waived)\b/i.test(who) && !/\bthe owner\b/i.test(who))

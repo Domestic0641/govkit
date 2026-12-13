@@ -146,3 +146,204 @@ first approval
 - a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
 - a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: unknown
+authority: none needed
+base: e83fd1f1c
+summary: The evidence gate accepts an unchanged task's evidence after a plan-only revision, and a regression test shows it while forged, changed-code and changed-task evidence stay refused.
+task: 1
+outcome: done
+worker: tasks-20261213145540 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: `passEvidenceGate` now computes `deliveredTasks(repo, t.name)` once before the task loop. When the review base is not an ancestor of the entry's `base`, the entry is accepted only if its base is an ancestor of `HEAD`, the task is in `deliveredTasks`, and its base is at or after the plan's first write (`writtenFirst`). The four existing refusals and the stale-base refusal are unchanged; only the stale-base condition gained this second way to stand.
+- `tests/govkit/delivery-gates.test.mjs`: two regression tests. `buildRevised` delivers the plan, raises reach, passes a fresh plan review on the plan alone, then takes a task-only `corrected` commit, so both plan-only commits sit after the task's evidence. The first test shows that unchanged evidence now passes the delivery route. The second shows a forged (root) base, a code change after the evidence, and a changed task after the evidence are still refused.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-gates.test.mjs
+- Expected: exits 0 with the revised-plan unchanged-evidence test and existing evidence-gate refusals passing.
+Observed: exit 0, 19 tests, 19 passed, 0 failed. The new unchanged-evidence test fails with the previous `action.mjs` (checked by reverting the file, running only that test, and restoring the change).
+
+## Differs from the task
+The planned clause `codeId(repo, t.name, base) === codeId(repo, t.name, 'HEAD')` cannot hold for a delivered task: an evidence entry's `base` is the commit before the execute route, so it does not contain the code that task delivered. I confirmed this in the revised state: `codeId(base) !== codeId(HEAD)` because the evidence commit itself adds `search.txt`, and `deliveredTasks` still reports task 1 delivered. With the literal clause the pinned regression test failed `evidence-stale`. The taken predicate therefore lets `deliveredTasks` hold the task's terms and the code at the commit that added the entry against `HEAD`, and keeps the forged/unrelated refusal by requiring the base to be an ancestor of `HEAD` and at or after the plan's first write (`writtenFirst`), which refuses the existing root-base case. `codeId` is not imported, since the condition that would use it was not taken.
+The test also records a fresh plan review after the evidence, because a `corrected` commit alone does not move `reviewedPlan` past a passed plan review; the review and the correction are both plan-only, and both sit between the evidence and the pass.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A plan-only revision could record which commit added each evidence entry, so a forged base is refused against that fact rather than a first-write floor · why: the entry's `base` alone cannot tell a genuine pre-work base from a forged one, which is why the planned `codeId(base)` condition could not be used · seen: task 1 of convergence-hardening, where `codeId(base) !== codeId(HEAD)` for a genuine entry · for: records
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: e83fd1f1c
+summary: a later start of execute keeps the evidence already filed in the draft, and a later filing is appended to it
+task: 2
+outcome: done
+worker: tasks-20261213150737 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`, in `startRun`'s draft loop: when the `plan-ledger` `evidence` draft is regenerated and the existing file parses as a ledger with answered entries (non-empty `summary`), those entries are kept as they are and the fresh skeleton follows them; a file that does not parse or holds no answered entry is made anew as before. Other drafts and non-ledger files keep their old behaviour.
+- `govkit/bin/lib/hand.mjs`, in `appendEntries`: a draft counts as `untouched` only when it is absent, or its sha1 still matches `started.drafts?.[draftFile].sha1` and no parsed entry in it has a non-empty `summary`; a draft already holding filed entries is concatenated to instead of replaced.
+- `tests/govkit/loop-hand.test.mjs`: new regression test "task evidence filed by the loop survives a later start of execute and a later filing, without loss or duplication" — files task 1 evidence through `fileLoopEvidence`, restarts with `start execute --fresh`, checks the filed entry is kept once before one fresh skeleton, files a second entry, and checks neither entry is lost or duplicated and their order holds.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-hand.test.mjs
+- Expected: exits 0 with the evidence-preservation regression test passing.
+- Result: 7 tests pass, 0 fail. The new test also fails (1 fail) with the two source edits reverted, so it is a real regression test for this behaviour.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: e83fd1f1c
+summary: Handed review packets now make their skeleton with the draft holds, and the packet test checks the headings against the plan's own delivery draft and record submit's heading check.
+task: 3
+outcome: done
+worker: tasks-20261213150859 · deepseek/deepseek-flash
+
+## Done
+`govkit/bin/lib/hand.mjs`: `holdsOfDraft` is imported from `./action.mjs`, and the packet skeleton for both single-entry units and `tasks` units passes `{holds: holdsOfDraft(repo, t, DRAFT[unit])}` to `newEntry`. A plan with ratings now gets a handed delivery-review skeleton with the same due headings as the delivery draft the command made for it; a plan without ratings keeps holds `null` and the old full template.
+
+`tests/govkit/hand-packets.test.mjs`: a new test builds a plan rated low/low/high (beyond the simple path), passes its independent plan review and delivery, starts the delivery review and hands it. It asserts the handed skeleton's `##` headings equal the plan delivery draft's headings in order, that the simple-work-only section is absent, and that, filled as a worker leaves it, the entry passes `validateEntry` with `holdsOfDraft` for the plan's path and scope with no heading refused.
+
+## Proof observed
+- Command: node --test tests/govkit/hand-packets.test.mjs
+- Expected: exits 0 with the packet-heading alignment assertion passing.
+- Observed: `# tests 63`, `# pass 63`, `# fail 0`, exit 0. The new packet-heading alignment assertion passes. Run again after temporarily removing the holds option from the skeleton: the new assertion failed (`not ok 1`), so it covers the change; the option was restored and the file run again, passing 63 of 63.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+No. The rated plan for the test is built from the shared `HPLAN` fixture with the ratings and the Parts affected and Actions sections a rated plan needs, because the plain fixture has no ratings and its draft headings would not differ.
+
+## Actions that needed a yes
+None.
+
+## What could be improved
+None.
+
+## Findings
+None.
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: e83fd1f1c
+summary: The delivery-review start prints the reuse line when it reuses a passed background check, and the stored check is unchanged.
+task: 4
+outcome: done
+worker: tasks-20261213151706 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: `initiateCheck`'s `held.state === 'passed'` reuse branch now builds the reuse notice as its own `reuse` field and returns it alongside `dc`, leaving `dc` (and so `dc.text`) untouched; its `output` still carries the same text.
+- `govkit/bin/lib/action.mjs`: the delivery-review start keeps the whole `initiateCheck` result and puts `reuse` at the top of `## Mechanical check`, before the stored check's own text, when it is present.
+- `tests/govkit/delivery-run.test.mjs`: the background-check reuse test now asserts the second start prints `Reused: the check of this code already passed (run <id>); no new check was started.` ahead of its check text, and that the stored `deliverCheck` record is still the passed one it was before the start.
+- Documentation: not applicable: the printed line already exists in the check's own output; only its placement in the start changed.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-run.test.mjs
+- Expected: exits 0 with the reuse-line assertion passing.
+- Observed: exit 0; 26 tests, 26 pass, 0 fail, including the reuse test with the new `Reused:` assertion.
+
+## Differs from the task
+The reuse test already asserted `## Mechanical check\n\nTasks: all.` on the second start's output. Because the reuse line now sits first, that assertion was tightened to expect the `Reused:` line before `Tasks: all.`; it is the same test and the same behaviour, only the expected text moved.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The worktree also holds uncommitted changes in `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs` (ledger merge and evidence gate), `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-packets.test.mjs` and `tests/govkit/loop-hand.test.mjs` that this unit did not make; they were already present and are left as they are. · evidence: `git status --porcelain` at base e83fd1f1c
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: e83fd1f1c
+summary: task 5: verification run storage is removed when a change ends, and kept with its reason while a check may still be running
+task: 5
+outcome: done
+worker: tasks-20261213151817 · deepseek/deepseek-flash
+
+## Done
+Added `forget(repo, {name})` to `govkit/bin/lib/verification-run.mjs`: it runs under `under(repo, name, ...)`, returns `{removed: false, why}` while the record's state is one of the blocking states (`starting`, `running`, `uncertain`) or the claim is held by another process, and otherwise removes `dirOf(repo, name)` recursively and returns `{removed: true}`. A storage that is already gone returns `{removed: false}` with no reason, so a finished change reports nothing false on a later call.
+
+`govkit/bin/lib/complete.mjs`: imports `forget` and calls it in `removeChange` after `cleanup(...)`, against the primary checkout; a removal is recorded in `removed` as `the verification run of <plan>`, a blocking run or a held claim in `kept` with its reason, and a thrown error in `kept` without stopping the rest of the cleanup.
+
+Tests: `tests/govkit/delivery-run.test.mjs` extends the `removeChange` test (the check wake-up one) — it finds the run storage beside the record, asserts it exists before `removeChange`, then asserts `readRun(...) === null` and that the storage directory is gone afterwards. `tests/govkit/complete-merge.test.mjs` updates the `removed:` output assertion of the cut-call finish to include `the verification run of p1`; that route's storage does exist there, so the item is a real removal.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-run.test.mjs tests/govkit/complete-merge.test.mjs
+- Expected: exits 0 with both cleanup assertions passing.
+- Observed: 63 tests, 63 pass, 0 fail, exit 0 (delivery-run 26/26, complete-merge 37/37); the two new assertions in the `removeChange` test pass, and the updated `removed:` assertion matches. The command was run once, on the final code; nothing it covers changed afterwards.
+
+## Differs from the task
+No. One detail made explicit: `forget` returns `{removed: false}` with no reason when no storage is kept, so a change that never kept a run reports no removal line and a second finish of an ended change still says "Nothing was changed".
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A refused verification-run cleanup is never retried · why: `removeChange` runs once, so storage kept for a check that was starting, running or uncertain stays on disk for good, and only `runNames` for status would show it · seen: `forget` in `govkit/bin/lib/verification-run.mjs` · for: delivery-evidence-convergence
+
+## Findings
+none

@@ -150,3 +150,32 @@ test('a valid result is still only the loop\'s to file: another hand is not loop
   assert.equal(ord.filed, true, 'an ordinary hand is filed by its own take-in');
   assert.throws(() => fileLoopEvidence(x, {id: r.id}), e => e instanceof Refusal && e.message.startsWith('not-loop-hand ('));
 }));
+
+// A cycle's filed evidence is part of the draft from then on: a later start of execute (a loop stop, a `--fresh` restart) makes the next cycle's
+// skeleton without discarding it, and a later filing is appended to it rather than put in its place.
+test('task evidence filed by the loop survives a later start of execute and a later filing, without loss or duplication', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), x = ctx(wt, {launcher: l}), evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  const pieces = t => t.replace(/\n+$/, '').split('\n\n---\n\n');
+  const fileTask = (run, mark) => {
+    const r = hand(x, {...P, unit: 'tasks', loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'}});
+    writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, mark));
+    assert.equal(handWait(x, {id: r.id}).state, 'returned');
+    assert.equal(fileLoopEvidence(x, {id: r.id}).filed, true);
+  };
+  fileTask('r1', 'FIRST-EVIDENCE-MARK');
+  assert.match(readFileSync(evidence, 'utf8'), /FIRST-EVIDENCE-MARK/);
+  // A new execution cycle regenerates the draft: the filed entry is kept, and the fresh skeleton comes after it.
+  start(ctx(wt), {action: 'execute', ...P, fresh: true});
+  const restarted = readFileSync(evidence, 'utf8');
+  assert.equal(restarted.match(/FIRST-EVIDENCE-MARK/g).length, 1, 'the filed entry is kept once');
+  assert.equal(pieces(restarted).length, 2, 'the filed entry and one fresh skeleton');
+  assert.match(pieces(restarted)[0], /FIRST-EVIDENCE-MARK/, 'the filed entry comes before the skeleton');
+  // A later filing is appended to the kept entry, not put in its place.
+  fileTask('r2', 'SECOND-EVIDENCE-MARK');
+  const both = readFileSync(evidence, 'utf8');
+  assert.equal(both.match(/FIRST-EVIDENCE-MARK/g).length, 1, 'the earlier entry is neither lost nor duplicated');
+  assert.equal(both.match(/SECOND-EVIDENCE-MARK/g).length, 1);
+  assert.ok(both.indexOf('FIRST-EVIDENCE-MARK') < both.indexOf('SECOND-EVIDENCE-MARK'), 'the earlier entry stays first');
+}));
