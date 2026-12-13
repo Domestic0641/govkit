@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: loop-and-check-fixes
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
