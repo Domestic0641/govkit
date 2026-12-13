@@ -327,4 +327,4 @@ Yes. `tests/govkit/launch.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit
 none
 
 ## Findings
-- [open] Task 1's evidence was read against `ca8079ad4`, before the revised plan (`c8dba8074`); re-file Task 1's evidence in `execute` so it is at or after `c8dba8074`.
+- [corrected] Task 1's evidence was read against `ca8079ad4`, before the revised plan (`c8dba8074`); re-file Task 1's evidence in `execute` so it is at or after `c8dba8074`. · touches: tasks · why: Route to execute to re-file Task 1's unchanged evidence against c8dba8074.
