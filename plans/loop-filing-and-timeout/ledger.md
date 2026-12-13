@@ -1096,3 +1096,128 @@ none
 ## Findings
 
 none
+
+---
+
+entry: 19
+kind: delivery-review
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: b5fc3e6cd
+summary: Filing and focused proofs passed; the project check failed three tests, and correction routing and evidence guards are incomplete.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · observation: not run by the command · Proof: Observe and record the named old-runtime assertions failing on receipt acceptance after real hand filing, not on fixture setup. Task 4 runs the green proof.
+- task 2 · observation: not run by the command · Proof: Observe and record the named group reaching the silent bounce and failing to supply mapped repair on the old runtime, not failing on setup. Task 5 runs the green proof.
+- task 3 · observation: not run by the command · Proof: Inspect the exact recorded checkpoint diff against its parent: only the reviewed test files changed, and no production change precedes the checkpoint. The delivery reviewer verifies that commit.
+- task 4 · `node --test --test-name-pattern='real filing receipt' tests/govkit/loop-hand.test.mjs` · exit 0 · 4.2 s · expected exit 0
+    # Subtest: real filing receipt: a real negative receipt blocks without filing or advancing, and says why it was refused
+    ok 2 - real filing receipt: a real negative receipt blocks without filing or advancing, and says why it was refused
+      ---
+      duration_ms: 952.727243
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4103.895776
+- task 5 · `node --test --test-name-pattern='delivery disposition' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 25 s · expected exit 0
+    # Subtest: delivery disposition: tasks: the plan review's notes, and after a delivery review with findings its lines to fix, are in the packet
+    ok 12 - delivery disposition: tasks: the plan review's notes, and after a delivery review with findings its lines to fix, are in the packet
+      ---
+      duration_ms: 4815.770375
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 24991.999387
+- task 6 · `node govkit/bin/text-limits.mjs` · exit 0 · 0.1 s · expected exit 0
+    file records/items.md: 4204 bytes, limit 4204
+    file records/plan-ledger.md: 19114 bytes, limit 19114
+    file records/plan.md: 11289 bytes, limit 11289
+    file records/research.md: 4310 bytes, limit 4310
+    file records/testing-guide.md: 2850 bytes, limit 2850
+    file rules/always.md: 4389 bytes, limit 4389
+    file rules/capabilities.md: 2390 bytes, limit 2390
+    file rules/findings.md: 1213 bytes, limit 1213
+    file rules/follow-ups.md: 1032 bytes, limit 1032
+    file rules/ratings.md: 2862 bytes, limit 2862
+    file rules/research.md: 1058 bytes, limit 1058
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/documentation.md: 1547 bytes, limit 1547
+    file standards/live-check.md: 835 bytes, limit 835
+    file standards/testing.md: 6770 bytes, limit 6770
+- task 7 · observation: not run by the command · Proof: Inspect the observed live commands and scratch route/state: three counted attempts use the exact model and each successful attempt maps repair and evidence without an empty execute or skipped implementation. Report failed and unreachable attempts, and stop at the first binding cap.
+
+## Mechanical check
+- Size: 1 file changed, +20 -0 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/loop-hand.test.mjs, tests/govkit/loop.test.mjs, tests/govkit/action-corrections.test.mjs, tests/govkit/action-intent.test.mjs, tests/govkit/delivery-gates.test.mjs, tests/govkit/hand-rereview.test.mjs, govkit/bin/lib/loop.mjs, govkit/bin/govkit.mjs, govkit/bin/lib/finding.mjs, govkit/bin/lib/action.mjs, govkit/bin/lib/deliver.mjs, govkit/bin/lib/hand.mjs, govkit/rules/findings.md, govkit/cards/planning.md, govkit/docs/action-command.md, govkit/text-limits.txt
+- Evidence that differs from the task: task 1 (entry 5): - The task's 1.1 asks one fixture to show advancement, replay and a real negative receipt. They are split into two tests in the same group and fixture so each failure names one behaviour; both use the same scratch execute fixture and helpers. - `tests/govkit/loop.test.mjs` had no existing throw or filing-blocker coverage to reuse, so the throw case was added there rather than widened into the scratch fixture. - No commit was made., task 2 (entry 18): This is a second filing of task 2 for the same work, on the hand's evidence-only direction. It adds no new evidence and claims no new run; entries 6 and 7 remain the records of the red, and entry 12 the record of the green that task 2's Proof delegates to task 5. Nothing in the task's files, proof or fixture set changed., task 4 (entry 9): - No. The change is confined to the `file` adapter in `govkit/bin/lib/loop.mjs`; the pinned command and expected result were used as given, and no other test file or suite was run. No commit was made., task 5 (entry 12): No. This continuation did exactly the remaining 5.8 and 5.9 fixture repairs and the single focused proof; no source edits and no extra tests. The earlier implementation and checkpointed refusals were retained., task 7 (entry 17): No change to the proof or trial envelope. Recording the completed trial as done does not record a successful result. The project guide sends failed slow-lane results to follow-ups rather than making them a release gate.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 356.6 s
+  Complete failure inventory: `/home/ubuntu/Dev/osgk-minimal/.git/govkit/runs/0001-2901c9e3/output.log`.
+- Proof lines: task 1 ddddf352737e; task 2 9834ce2d4055; task 3 85cc4a6d50ed; task 4 556c3e71f3c9; task 5 a19573a67568; task 6 f93cab7c475b; task 7 dc837b453f1c
+- Inputs: version 1 · project ba5c9f1074f5d66df5d287a156aab728713a23545610e730d46eb4348c0e3e12 · proof 1 076820c73406c8704261ab8cad65d095e3ac7603abe3e3c0cabc125bac598f03 · proof 2 080abac2bca1298072bbfcb0964f88aed10cf8550afdabe67bbb9b4905242034 · proof 3 6919365bf25c7c3ebe973b5ef568189f528812271738e2b19273a9464bd58be0 · proof 4 a29ad65e1731ec94b48574f571016b6770652275b11d65ff4bc15069b734f200 · proof 5 176e9f031734a8ea498fd53620be115a15f2a33c231462f0cf059e40da46a1a2 · proof 6 951ac085f545493f5d11fe75eb552de35583acaa4bb4122105cd4724faf3ef6c · proof 7 993bb993dc25c8aa3124421b54a2edf029c7d5fecd71ec693c4689eab9907e50
+- Verdicts: project failed; task 1 observation; task 2 observation; task 3 observation; task 4 passed; task 5 passed; task 6 passed; task 7 observation
+- Checked on: code 44dbf3d3dc8b8d6ae227cb6e95aba575a6f4fcd7 · default branch e21c105313b7a2f500f06d6686b98c3aab277931 · project check failed
+flags: proof is an observation only, task 1; proof is an observation only, task 2; proof is an observation only, task 3; proof is an observation only, task 7; differs from the task, task 1; differs from the task, task 2; differs from the task, task 4; differs from the task, task 5; differs from the task, task 7; project check failed
+
+## What was read and what the check flagged?
+Read the whole packet (all six parts), approved plan and ledger, recorded checkpoint authorization, evidence, changed-file inventory, cumulative diff `e21c10531..b5fc3e6cd`, checkpoint diff, delivery delta `40f38c45d..b5fc3e6cd`, changed guidance and audit, and the finished check stored in `.govkit/drafts/plan-loop-filing-and-timeout/.start.json`. The high-risk delivery was reviewed in a fresh session. No test was run by this reviewer. The project check took 356.6 s against the trusted 360 s expected time and failed, not timed out. Its complete inventory identifies three failures. The stored per-file time map is empty; no per-file budget verdict or comparable default-branch timing delta is established. The narrow size and unchanged-file report are relative to the latest plan review, not the cumulative delivery.
+
+## Is each task delivered as planned?
+- Filing regressions (task 1): real hand-policy receipts exercise two advancements, idempotent replay, and a negative receipt; the separate throw case is in memory. The old-runtime receipt failure observations (entry 5) identify the expected failure after filing and the loss of the refusal reason, not setup errors. The independent green proof passed both receipt tests.
+- Correction regressions (task 2): old-runtime observations (entries 6–7) reach the bounce and missing disposition. The evidence-only refile (entry 18) adds no claims. The 12-case green check covers mapped repair, evidence-only reuse, pending-loop selection and current-round refusals, but misses planned controls: no check-only assertion in the simple replay, no actual ordinary-and-loop packet isolation comparison, and no passing-verdict negative controls for partial or incomplete repairs. The pre-round verdict case uses the root base and a broad diagnostic match, so it can also be refused by older gates.
+- Test-only checkpoint (task 3): `099bf7650` changes exactly the six named tests from `0a7c61d5a`; implementation first appears after that checkpoint. The later three one-line changes are precisely the authorized fixture repairs; expected behavior and counts were preserved.
+- Filing adapter (task 4): `loop.mjs` maps fresh and already-filed success and preserves the negative receipt's reason; thrown failures still go through the engine. The independent check passed 2/2.
+- Delivery routing (task 5): mapping, round trailers, pending selection and repair inputs are wired. The independent focused check passed 12/12, but the full check caught two fixture mismatches and a mixed execution hand-off change. Static review found gaps below. The initial out-of-list fixture edits were restored and the earlier green run was not relied on; the final two edits match the corrected plan.
+- Guidance (task 6): the shared rule supplies the judgment; the planning card cuts the duplicate; the CLI reference describes the mapping and examples. The command's planning-start display still promises execute rather than showing the conditional destinations. The size proof passed: findings 1213 bytes; planning 12545; worker research/review 4266/12598; planning simple/meaning/open 6351/6462/5382; intent unchanged at 6851. Seven limits lowered, none raised, added or removed.
+- Live replay (task 7): the audit distinguishes the superseded preflight stop from the four launches on the changed candidate. All three counted runs selected the right repair with the plan unchanged; zero fully passed (one outside-checkout temporary write, two unresolved evidence findings marked accepted). The audit records model, source manifest, command counts, refusals, estimated US$0.0488, 372 s and teardown. This is an observed negative result, not live success; under the testing guide the slow-lane failures are follow-ups, not on their own a release gate.
+
+## Did anything unplanned change?
+All 17 non-record paths are listed in the approved Write sets. The other two are the plan and its ledger, including the reviewed corrections, approvals and evidence. No extra capability, project setting or unrelated file changed. Within a listed path, reassigning `Where: here` work to a worker is a behavior outside the named correction selection and conflicts with the plan's execution boundary.
+
+## Was every action taken covered by an approval?
+Compared the evidence Actions sections with the task Actions lines, the plan's approval envelope and the recorded owner decisions. The test-only checkpoint (task 3) has the owner's scoped Yes in `records:research.md`. The fixture correction is recorded in the fixture-fix owner answer (entry 11); there was no second checkpoint. The live replay and cleanup (task 7) have the one-trial exact-model waiver (approval entry 3) and timeout replacing the dollar cap (approval entry 15). Four launches including setup and three counted runs were within the limits; the audit says only trial-created files, including the stray temporary output, and owned registrations/workspaces were removed. That output failed the trial isolation control; no unrelated data removal, Windows action, settings change, push or publication is recorded. The earlier dollar-cap preflight launched nothing.
+
+## Were the planned tests and documents made?
+The six regression files and three guidance documents plus audit are present. Git fixtures are justified for real filing, saved routes, and evidence; the fake host avoids sessions, the throw test stays in memory, and scratch cleanup is handled by `inRepo`. Not all planned negative controls were written, and the repair-gate tests rebuild the same slow starting state instead of copying it as the Growing testing guide requires. The full suite failed; a focused pass is not a substitute. The shared rule and CLI reference substantially make their planned points, except for the unresolved routing behavior and fixed planning-start destination. The separately recorded slow-lane result is truthful.
+
+## Is each scenario shown by evidence?
+No capability scenario was added or changed. The receipt evidence shows the existing serial loop can advance after real filing and stop on refusal (execution R7); it does not demonstrate an end-to-end real-worker loop. The disposition evidence shows representative implementation and review-only paths (review R6–R7) but not the full promised guard, evidence and hand boundaries. The planned observation and proof formats are separate (planning R11); there is no owner confirmation line prescribed for a changed scenario.
+
+## What could be improved
+The failed live cases already have two offered follow-ups: `make-unresolved-evidence-only-delivery-f-20261213` and `confine-scratch-live-trial-tool-output-t-20261213`. The existing per-file timing follow-up `recover-per-file-timing-evidence-for-the-20261213` also applies; do not duplicate it.
+
+- Align the testing guide's figures with the trusted settings · why: the guide quotes 180 s and 60 s but the settings used by this check are 360 s and 150 s · seen: `tests/TESTING.md`, `govkit.yaml` and this mechanical check · for: review
+
+## Findings
+- [open] The execute-retry count regression cannot reach its second attempt: the fixture supplies review dispositions to execution findings outside any delivery review · evidence: project check, `tests/govkit/delivery-gates.test.mjs:185–206` · touches: delivery
+- [open] The grouped correction replay cannot reach either send-back: its map names task-classified lines and omits the corrected delivery line that actually needs a disposition; preserve the distinct settlements and routing assertions · evidence: project check, `tests/govkit/delivery-gates.test.mjs:396–425` · touches: delivery
+- [open] Ordinary mixed execution now recommends the loop instead of the individual hand next to a planner-only task; assess this behavior separately from the reopened repair queue and preserve the reviewed mixed-work boundary · evidence: project check, `tests/govkit/hand-rereview.test.mjs:605–608`, `govkit/bin/lib/action.mjs:846–850` · touches: delivery
+- [open] Unrelated routes silently ignore `--disposition` instead of rejecting it · evidence: `govkit/bin/lib/action.mjs:1220–1240,1355–1433` · touches: delivery
+- [open] `delivery corrected` can send a task or Meaning settlement on a frozen, fully delivered plan to empty execute; mixed `corrected` accepts any text difference from the old review instead of requiring a new task amendment against the standing plan · evidence: `govkit/bin/lib/action.mjs:1402–1433` · touches: delivery
+- [open] Third-round requests with malformed supplied dispositions can get a disposition error before the required owner stop · evidence: `govkit/bin/lib/action.mjs:1358–1365,1408–1428,1476–1485` · touches: delivery
+- [open] Repair freshness checks the latest entry's outcome and base ancestry only, not when the entry was added or whether its claimed base and proof/terms/code/authority are valid at the delivered route · evidence: `govkit/bin/lib/deliver.mjs:291–315`, `govkit/bin/lib/action.mjs:1124–1155,1643–1650` · touches: delivery
+- [open] Dispatch removes every named repair from the done set even after valid current-round evidence is committed, so a subsequent admission can repeat already repaired work · evidence: `govkit/bin/lib/deliver.mjs:277–287`, `govkit/bin/lib/action.mjs:735–738,1295–1304` · touches: delivery
+- [open] Mapping can turn an approved planner-only task into a recommended worker hand without an amendment or check that the task permits delegation · evidence: `govkit/bin/lib/action.mjs:622–632`, `govkit/bin/lib/hand.mjs:188–211` · touches: delivery
+- [open] The planning start still presents both correction routes with a fixed execute destination even if the route returns to delivery review · evidence: `govkit/cards/planning.md:214–221`, `govkit/bin/lib/render.mjs:83–88`, `govkit/bin/lib/action.mjs:682,1751–1755` · touches: delivery
+- [open] Planned check-only non-mutation, per-task exclusion in both actual hands, and passing-verdict partial/incomplete controls are not demonstrated; the repeated two-task repair fixtures also rebuild the same approved/repaired starting history instead of using a copied state · evidence: `tests/govkit/action-corrections.test.mjs:837–915`, `tests/govkit/action-intent.test.mjs:1385–1388`, `tests/govkit/hand-rereview.test.mjs:170–196`, `tests/govkit/delivery-gates.test.mjs:446–541`, `tests/TESTING.md` Growing “Starting states are copied” · touches: delivery
