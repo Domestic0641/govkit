@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: convergence-hardening
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: loop-filing-receipt (the owner said: Yes)
