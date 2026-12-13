@@ -16576,3 +16576,323 @@ The wanted item in `items/research-completeness.md` on records, `capabilities/se
 
 ## Answer
 The mechanical execution loop merge changed the worker-result requirement; its normative text is already identical to the item's proposed text except for the item's added research timing scenario. The kit refuses plan drafting as stale and refuses intent approval in this worktree because it is already at meaning. No change in item scope is needed; the owner must approve refreshing the item against current main through an intent-stage route before this plan can continue.
+
+---
+
+entry: 219
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 7ee50523-af54-4f3b-929f-208738dbac43
+authority: none needed
+base: 55b2ad1b9
+summary: Locate the root cause, affected surfaces, and tests for the mechanical execution loop paseo wait timeout
+concerns: execution, sessions
+status: open
+
+## Question
+Which repository surfaces govern the mechanical execution loop's `paseo wait` call and timeout handling? Specifically: why did `govkit loop run` exit with `blocked (launch-unknown): /home/ubuntu/.local/share/node-runtime/bin/paseo wait timed out` after ~1 minute while the worker was still running and making progress, what does `paseo wait --help` support for timeouts or waiting, and which code files, tests, and capabilities/requirements are affected?
+Decision served: shapes the wanted item and scope for fixing the mechanical execution loop's wait behavior without breaking real timeout/hang detection.
+
+## Where to look
+Repository code (`govkit/bin/lib/` loop, launch, paseo, hand modules), `tests/govkit/` loop tests, `capabilities/execution.md`, `capabilities/sessions.md`, and `paseo wait --help` on this host.
+
+## Budget and stop
+Short repository and local-CLI investigation. Stop once the exact call site, timeout value/behavior, `paseo wait` options, and affected test files are verified.
+
+## Handed to
+Research worker (worker 1), to keep planning context clean and inspect all relevant loop and launcher files thoroughly.
+
+---
+
+entry: 220
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 7ee50523-af54-4f3b-929f-208738dbac43
+authority: none needed
+base: 55b2ad1b9
+summary: Locate the root cause, affected surfaces, and tests for delivery-review check reuse failure and lingering schedules
+concerns: review, sessions
+status: open
+
+## Question
+Which repository surfaces govern async delivery-check reuse and schedule cleanup in `start delivery-review` and `next --timed`? Specifically: why did `start delivery-review` ignore passed runs (`0001-38fff339`, `0002-fb20a9a2`, `0003-df47aaf6`) right after `next --timed` reported `its result is kept for the review`, why did it launch a new check each time, why did old `check · stale-item-guidance` schedules keep firing after completion, and which code files, tests, and capabilities/requirements are affected?
+Decision served: shapes the wanted item and scope for fixing delivery-check reuse and schedule cleanup.
+
+## Where to look
+Repository code (`govkit/bin/lib/` deliver, action, next, hand/schedule modules), `tests/govkit/` deliver and review tests, `capabilities/review.md`, `capabilities/sessions.md`.
+
+## Budget and stop
+Short repository investigation. Stop once the exact reuse key / state mismatch, schedule cleanup path, and affected test files are verified.
+
+## Handed to
+Research worker (worker 2), to keep planning context clean and inspect all relevant delivery-check and schedule files thoroughly.
+
+---
+
+entry: 221
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 7ee50523-af54-4f3b-929f-208738dbac43
+authority: none needed
+base: 55b2ad1b9
+summary: The loop's `paseo wait` is killed by the launcher's fixed 60 s spawnSync limit, so a healthy worker is reported as launch-unknown
+concerns: execution, sessions
+answers: 1
+outcome: answered
+
+## Answer
+
+**Where the call is made.** `govkit loop run` waits on a worker in `executionHost(...).result` (`govkit/bin/lib/loop.mjs:569`), which calls `waitWorker(l, ref, {timeout: wait})` from `govkit/bin/lib/launch.mjs:562`. `waitWorker` runs `runJson(l, ['wait', ref, '--timeout', '3600', '--json'])`. The `3600` is `DEFAULT_LIMITS.wait` (`loop.mjs:34`); `executionHost` takes it as its default `wait` and `loopCommand` (`govkit/bin/lib/action.mjs:370,387`) constructs the host with no override, so nothing on the command line can change it.
+
+**Why it exits after about a minute.** Every launcher call goes through `run()` (`launch.mjs:93-104`), which is `spawnSync(..., {timeout: LIMIT_MS})` at line 94 with `const LIMIT_MS = 60_000` (`launch.mjs:12`), documented at the top of the file as "Every external call runs through spawnSync with an argument array and a 60 second limit". So the process asked to hold for up to an hour is killed by the kit after 60 seconds. Node sets `r.error.code = 'ETIMEDOUT'`, and `run()` turns exactly that into `${l.cli} ${args[0]} timed out` (`launch.mjs:96`) — the message seen, `/home/ubuntu/.local/share/node-runtime/bin/paseo wait timed out`, is that line verbatim and could come from nowhere else. `waitWorker` then returns `{ok: false, why}` (`launch.mjs:565`), `executionHost.result` returns `{state: 'unknown'}` (`loop.mjs:570`), `collect()` maps `unknown` to `blockLoop(..., {kind: 'launch-unknown'})` (`loop.mjs:309`), and `runLoop` prints `blocked (launch-unknown): <why>` (`loop.mjs:445`). The worker is untouched: only the `paseo wait` client process was killed, which is why it kept making progress.
+
+**What `paseo wait` supports.** On this host (`paseo --version` → 0.20.1), `paseo wait --help` offers `--timeout <seconds>` ("Maximum wait time (default: no limit)"), `--json`, `--host`, `--home`, `-o/--format`, `-q/--quiet`, `--no-headers`, `--no-color`. There is no resume, no polling interval, no "return after N seconds without ending" beyond `--timeout`, and no way to make one call report progress. The kit already knows the status is read from JSON because idle and timeout both exit 0 (`launch.mjs:556-561`, docs `hand-over.md` 520-527).
+
+**Root cause (observed + inferred).** Observed: the call site, the 60 s limit, the error text produced by `run()`, and `paseo wait`'s options. Inferred, not observed directly: that the kill happened at exactly 60 s for this run — no loop record (`loop-<plan>.json`) or loop log for that run is in the repository, so the timing comes from the mechanism, not from the artefact.
+
+The defect is kit-side and structural, not a worker or Paseo fault: one fixed 60 s bound is applied to the single operation whose whole purpose is to block for up to `DEFAULT_LIMITS.wait`. Two consequences follow. First, any worker that takes longer than ~60 s — normal for real tasks — blocks the loop with a false `launch-unknown`, waking the planner against the "planner stays asleep during ordinary progress" intent. Second, the genuine `timeout` path (`waitWorker` → `{state: 'timeout'}` → blocker `timeout`, `loop.mjs:307-308`) is unreachable in practice: `paseo wait` would have to answer `status: "timeout"` within 60 s, which it only does if it were passed a timeout well under 60 s, and it is passed 3600.
+
+**Contrast that shapes the fix.** The hand path does not have this problem because it never holds one long process: `handWait` (`govkit/bin/lib/hand.mjs:813-823`) polls `workerState` (`paseo inspect`) every 5 s against its own deadline and returns "still running" for the caller to repeat. So there is an existing in-repo pattern for a bounded, repeatable wait, and the loop is the only caller of `waitWorker` (`grep` over `govkit/` shows `launch.mjs`, `loop.mjs`, and the contract test only).
+
+**Confidence and limits.** High on the mechanism and on `paseo wait`'s options; medium on the precise minute, because no record of the failed run survives here. Not verified by rerunning the loop, which would start real sessions.
+
+## Repository surfaces
+
+- `govkit/bin/lib/launch.mjs` — `exists`. Holds `LIMIT_MS = 60_000` (line 12) and the file's stated invariant that every external call has a 60 second limit; `run`/`runJson` (94-104) produce the "… wait timed out" reason; `waitWorker` (562-575) is the loop's wait operation.
+- `govkit/bin/lib/loop.mjs` — `exists`. `DEFAULT_LIMITS = {wait: 3600, proof: 120}` (34); `executionHost.result` calls `waitWorker` (569) and returns `unknown` when it fails (570); `collect` blocks as `launch-unknown` on `unknown` (309) and has the `timeout` blocker branch (307); `runLoop` prints the blocker line (445); recovery (`progress`) reconciles a blocked run from `readLoopHands` (378-427).
+- `govkit/bin/lib/action.mjs` — `exists`. `loopCommand` builds `executionPolicy`/`executionHost` with the defaults (370, 387) and calls `runLoop` (394), so the 3600 s wait is not settable from the CLI.
+- `govkit/bin/govkit.mjs` — `exists`. `loop start|run|status|stop` takes no option (`allowed.loop = []`, line 104); the `loop` note (70) says nothing about a wait bound.
+- `govkit/bin/lib/hand.mjs` — `exists`. `handWait` (787-827) polls `workerState` at `ctx.pollMs ?? 5000` with a deadline and reports "still running after <n> s"; the existing bounded-wait pattern the loop does not use.
+- `govkit/docs/hand-over.md` — `exists`. Lines 519-528 state the loop waits through the launcher's `wait` operation and reads the outcome from JSON because idle and timeout both exit 0; the 60 s kill is not described anywhere, so the document currently overstates what the code does.
+- `capabilities/execution.md` — `exists`. R7 "Eligible tasks run through a serial, code-owned execution loop", with "a timeout occurs" among the genuine blockers (line 87-90) and the read-only example's "without applying execution timeouts" (98-101).
+- `capabilities/sessions.md` — `exists`. R13 "Mechanical execution runs as a visible background task…" (293-307): "Planner stays asleep during ordinary progress" is what a false `launch-unknown` violates; "Planner woken once at completion or blocker" is the boundary it miscounts. Line 26 references the hand-over's own wait.
+- `tests/govkit/launch-contract.test.mjs` — `exists`. Lines 216-228 pin `waitWorker`'s argument array (`['wait','a','--timeout','540','--json']`) and the status mapping; no case covers a wait that the process limit cuts short, and the fake `paseo` answers at once, so nothing here can catch the defect.
+- `tests/govkit/loop.test.mjs` — `exists`. Line 181-198 pins the `timeout` blocker from a host fake returning `{state: 'timeout'}`; lines 277-283 pin the `launch-unknown` blocker from `{state: 'unknown'}`. Neither exercises the real `waitWorker`, so the misclassification is invisible to both.
+- `tests/govkit/loop-cli.test.mjs` — `exists`. Covers `loop start|run|status|stop`, eligibility refusals and the blocked-record rendering (109-198) with a policy/host fake; no wait coverage.
+- `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop-prerequisites.test.mjs` — `exists`. Loop-owned hands, result validation and prerequisite conversion; no wait coverage.
+- `tests/govkit/hand-shared.mjs`, `tests/govkit/fixtures.mjs` — `exists`. Shared fake launcher/host helpers a fix's test would build on.
+- `.govkit/hand/loop-<plan>.json` (the loop record) — `missing`. No loop record for the failed run is present in this checkout (`find .govkit -name 'loop-*.json'` found none), so the run's own state file is not available as evidence.
+- `govkit/docs/`, `govkit/rules/`, `govkit/preamble/` — `not applicable` (searched, none found): no rule or preamble text states a wait bound for the loop; only `hand-over.md` describes the loop's wait.
+
+## External sources
+
+- `paseo wait --help` on this host, Paseo 0.20.1 (`paseo --version`), read 2026-12-13: "Wait for an agent to become idle"; options `--timeout <seconds>` (Maximum wait time, default: no limit), `--json`, `--host`, `--home`, `-o/--format`, `-q/--quiet`, `--no-headers`, `--no-color`. No polling, resume or partial-result option. This settles the question: the kit cannot ask `paseo wait` to report progress, so a long wait must be repeated in bounded calls or replaced by polling.
+
+## What this changes
+
+- Rules in: the loop must never map "the wait process was cut short" to `launch-unknown`; a cut-short wait means "still running", and the loop continues within its own time budget.
+- Rules out: simply raising the timeout passed to `paseo wait` as a fix, and raising `LIMIT_MS` globally. `--timeout 3600` is already passed; `LIMIT_MS` is a stated invariant covering every launcher call (`paseo run`, `inspect`, `heartbeat`, …) and changing it would widen the blast radius beyond this item and change a documented contract.
+- The wanted item therefore has a narrow shape: make the wait long-lived without holding one process past the 60 s bound, i.e. either (a) repeat `paseo wait` with a per-call timeout under 60 s, treating `status: "timeout"` as "still running" until `DEFAULT_LIMITS.wait` is used up, or (b) poll `workerState` as `handWait` does. Option (a) keeps `permission` and `error` statuses and needs a per-call limit parameter on `run`/`runJson` or an explicit limit in `waitWorker`; option (b) matches an existing pattern, loses `permission`, and needs the loop to distinguish failure from running.
+- Scope must include: `waitWorker` (and whatever limit handling it needs), `executionHost.result`'s mapping, and one test with a fake `paseo` whose `wait` outlives the per-call limit so a second call is made and the worker is not declared unknown. The `timeout` blocker and the `launch-unknown` blocker tests stay as they are, so real hang detection is not weakened.
+- `hand-over.md` 519-528 needs one sentence on the bound once the behaviour is fixed, so the document matches the code.
+
+## Not checked
+
+- No live `govkit loop run` was started, because that would create real Paseo sessions and workspaces outside this unit.
+- The failed run's loop record and terminal log were not found in this checkout, so the ~60 s figure rests on the mechanism (`LIMIT_MS`) and the exact error string, not on a timestamped artefact.
+- `paseo wait` behaviour under `--timeout` smaller than a minute (whether it answers `status: "timeout"` promptly) was read from `--help` and the contract test's fake, not from a real call against a running agent.
+- `.govkit/worktrees/research-completeness/` holds copies of `loop.mjs` and `launch.mjs`; they were not compared, being unrelated to this question.
+
+## Supersedes
+
+None.
+
+---
+
+entry: 222
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 7ee50523-af54-4f3b-929f-208738dbac43
+authority: none needed
+base: 55b2ad1b9
+summary: A terminal check run is never reuse evidence: the review start only looks for active runs and the detached child gets no prior results; the check's own wake-up id is stored nowhere, so nothing removes it
+concerns: review, sessions
+answers: 2
+outcome: answered
+
+## Answer
+
+### Observed (from the repository, not from memory)
+
+The three runs are not three plans: they are three generations of one plan's
+delivery check. `stale-item-guidance` is the only run folder under
+`.git/govkit/verification/`, and its three artifacts are stamped
+05:02:13, 05:08:46 and 05:15:06 on 2026-12-13 — three consecutive ~5.5–6 min
+runs, each ending `passed`. The current record is `0003-df47aaf6`, generation 3,
+state `passed`, `noticeTaken` by session `ed9b5be2…` at 05:15:12. The plan's
+ledger holds one delivery-review entry (`passed`, base `9983b97a0`), so the
+three starts produced one review — the extra runs bought nothing.
+
+Why a new check each time, part one: the review start only asks whether a run is
+still moving. `start delivery-review` calls `initiateCheck` (`deliver.mjs` 698-728);
+`initiateCheck` reads the run record with `recoverRun(repo, {name})` — no inputs
+— and uses the answer only to refuse while the state is `starting`, `running` or
+`uncertain` (line 705-708). Every terminal state falls through, and `beginRun`
+claims generation n+1. Underneath, `inspect` in `verification-run.mjs` returns
+`{safe: true}` for every terminal state (100-103, 116-137), so `begin` replaces a
+passed record instead of returning it.
+
+Why a new check each time, part two (the real cost): on a host that can notify
+and wake a session — Paseo — `initiateCheck` never calls `checkFor`. It claims a
+generation and hands it to the detached child, and `backgroundCheck`
+(`deliver.mjs` 670-687) calls `deliverCheck(repo, {name, base, limit, project,
+runId})` with **no `prior`**. `deliverCheck` already reuses a check whose input
+fingerprints match (`prior` → `projectPrior` / `proofPrior`, 399-404, with the
+`Reused:` line), and that path is tested. The child never feeds it, so every
+proof and the project's check ran again. The reuse key is not the problem:
+`checkInputs` (646-652) builds exactly the record `deliverCheck` builds
+(`{version, project, proofs}`), and `keyOf` fingerprints it the same way. The
+mismatch is in state and plumbing, not identity: a terminal record is read as
+"not active, start another", and the detached child is given no earlier result.
+The passed run's full text survives only in the start record
+`.govkit/drafts/plan-<name>/.start.json` (`deliverCheck`), which the child writes
+when `stored`; the run record keeps just `"passed: <name>"` and a log path
+(`finishRun`). The foreground branch does pass `held: prior?.deliverCheck` and
+reuses — so the failure is specific to the background path, which is the normal
+path on Paseo.
+
+Why the wake-ups lingered: `initiateCheck` sets one heartbeat with
+`setWakeup(l, {…, name: `check · ${name}`})` (line 724) and discards the returned
+ids. Nothing records them: the run record has no wake-up field
+(`verification-run.mjs`), the start record has none, and `backgroundCheck`
+notifies the session but deletes no timer. Removal exists only for hand-over
+timers whose ids sit in `.govkit/hand/<id>/hand.json` (`endHands` and take-in,
+`hand.mjs` 1059-1068); those are named `check · <kind of work> · <plan>`
+(`hand.mjs` 160). A check timer has no record, so the check's end, the review's
+route and completion all pass it by; and each later start sets another heartbeat
+under the same name without removing the earlier one (`moveWakeup` is called only
+from `rewake` for hand-overs). So several timers named
+`check · stale-item-guidance` can exist, each firing its minutes until its own
+expiry (last time + 10 min, inside one hour). That is what kept firing after the
+change was accepted at 05:5x.
+
+### Inferred (kept apart)
+
+The observed 5.5-minute repeats are the full check re-running, not a partial one:
+the durations match each other, and the code shows no prior reaching the child.
+The number of live timers (three) is inferred from three successful claims: the
+repository holds no list of Paseo schedules, and I did not query the host.
+
+Confidence: high for the code paths and the run timings (read directly); high for
+"no record of the check's wake-up id" (searched every writer of the run and start
+records); medium for exactly how many timers a given Paseo instance kept.
+
+## Repository surfaces
+
+- `govkit/bin/lib/deliver.mjs` — `initiateCheck` (698-728) claims a new
+  generation after any terminal record and drops `wake.ids`; `backgroundCheck`
+  (670-687) runs `deliverCheck` with no `prior`; `deliverCheck`'s `prior` reuse
+  (399-404) works but is never reached in background mode; `checkInputs`
+  (646-652) is the reuse key. Central cause. `exists`
+- `govkit/bin/lib/verification-run.mjs` — `inspect` (100-137) treats every
+  terminal state as safe to replace; `recover` (155-175) compares inputs but
+  callers pass none at the review start; `finish` keeps only a one-line output;
+  `takeNotice` (191-205) writes the misleading promise "its result is kept for
+  the review". `exists`
+- `govkit/bin/lib/action.mjs` — `start delivery-review` builds the check at
+  735-739 (`initiateCheck(…, held: prior?.deliverCheck, stored: true)`) and puts
+  `dc.text` in the packet; `held` reaches only the foreground branch. `exists`
+- `govkit/bin/lib/hand.mjs` — `handCheck`/`checkOne` (1181-1240) are about
+  workers; the check timer is untouched. `endHands` (1049-1075) removes only ids
+  in `hand.json`; the status line 1349 repeats "its result is kept for the
+  review". `exists`
+- `govkit/bin/lib/launch.mjs` — `setWakeup` (459-472) and `removeWakeup`
+  (579-590): the primitives are there; nothing calls `removeWakeup` for a check
+  timer. `exists but not used` (for this purpose)
+- `govkit/bin/lib/complete.mjs` — the end of a change closes workers and removes
+  their wake-ups through `endHands` (481-483); no check timer is in scope.
+  `exists but not used`
+- `govkit/bin/lib/record-cmd.mjs` — `mechanical` (180-196) reads the start's
+  check or a ledgered one for the review entry; it never starts or reuses a run
+  record. `exists but not used` for run reuse
+- `govkit/bin/lib/loop.mjs` — mechanical execution only; no delivery check or
+  schedule surface. `exists` (unrelated)
+- `capabilities/review.md` — R4: "The mechanical check", "A correction is
+  checked again", "The project's check runs once", and the "Trustworthy
+  cumulative checks" scenario (reuse matching results across stages for the same
+  code, base, checks, proofs and settings). It does not say a finished check run
+  is taken by a later review start. `exists`
+- `capabilities/sessions.md` — R6 "A worker that is out can be seen" (144-156)
+  covers worker timers only: `check · <kind of work> · <change>`, and none once
+  the result is filed, the worker stopped or the change ends. The delivery
+  check's timer is outside its words. `missing` (no requirement for the check's
+  own timer)
+- `tests/govkit/delivery-run.test.mjs` — lifecycle and background/notice tests
+  (294-357). Asserts one generation after one start; never a second start reusing
+  a passed run; never a timer delete. `exists`
+- `tests/govkit/deliver.test.mjs` — 220-250 the reuse contract, foreground only;
+  251-270 per-proof reuse. `exists`
+- `tests/govkit/delivery-gates.test.mjs` — 322 a running generation refuses a
+  pass. `exists`
+- `tests/govkit/hand-rereview.test.mjs` — starts a delivery review twice
+  (50, 58) on the foreground test host, so it never sees the background gap.
+  `exists`
+- `tests/govkit/launch.test.mjs` — 398-410 `setWakeup` / `removeWakeup`
+  behaviour and the one-timer-per-name rule. `exists`
+- `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-end.test.mjs` —
+  timer naming, moving and removal for hand-overs only. `exists`
+- `tests/govkit/hand-packets.test.mjs` — the packet reads the check and launches
+  none (110-112). `exists`
+- `plans/stale-item-guidance/` (via commit `076513754`) — the incident: one
+  delivery-review entry, `test-times.json` total 329 s. `exists`
+- `.git/govkit/verification/stale-item-guidance/` — `run.json` (generation 3,
+  passed, notice taken) and the three logs; the project-owned run storage.
+  `exists`
+- `.git/govkit/runs/<id>/output.log` — the checks' own output, kept outside the
+  worktree. `exists`
+- `govkit/docs/` — no document states the check's timer or its reuse; the
+  promise "its result is kept for the review" appears only in code.
+  (grep over `govkit/docs/`, `govkit/cards/`, `govkit/rules/`) `missing`
+
+## External sources
+
+None needed: the repository answers both questions. Paseo's own schedule list
+was not read (no launcher call was made during this investigation).
+
+## What this changes
+
+- Rules in a fix that must (a) let a terminal run whose inputs match be reuse
+  evidence for the review start — either by feeding `prior`/`held` into
+  `backgroundCheck` or by having `begin`/`recover` return the existing terminal
+  result — and (b) give the check's timer a stored id and remove it when the
+  check ends, the review passes, or the change ends.
+- Rules out treating this as an input-fingerprint problem: the fingerprints
+  agree; the state handling and the background plumbing are what fail.
+- Rules out a fix confined to `deliver.mjs`'s `prior` logic: the record-level
+  promise ("kept for the review") is unbacked for every background start until
+  the child is given earlier results.
+- Puts a requirement question to the planner: `capabilities/review.md` (R4) and
+  `capabilities/sessions.md` (R6) do not name the delivery check's own timer,
+  and no requirement says a finished check run is taken by a later review start.
+  A new or amended scenario is the owner's call, not a worker's.
+- Names the tests that a fix must extend: `delivery-run.test.mjs` (second start on
+  a passed run, and a timer removed at check end/change end), `deliver.test.mjs`
+  (background reuse), with `hand-rereview.test.mjs` and `hand-end.test.mjs` as
+  the review-start and change-end seams.
+
+## Not checked
+
+- The running suite: no test was run (the unit asked for repository
+  investigation, not proof).
+- Paseo's live schedule list, so the count of lingering timers is inferred.
+- `tests/govkit/delivery-results.test.mjs`, `deliver-times.test.mjs` and
+  `complete-times.test.mjs` were read only for their subject lines; they cover
+  verdicts and timings, not reuse or timers.
+- Whether Paseo dedupes heartbeats by name; `setWakeup` passes `--name` and the
+  kit never relies on dedupe, so the code path is the same either way.
+
+## Supersedes
+
+None.

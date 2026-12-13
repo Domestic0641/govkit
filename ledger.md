@@ -6648,3 +6648,139 @@ Build `stale-item-guidance` immediately as simple work. It depends on nothing, a
 
 ## Follow-ups read
 none open
+
+---
+
+entry: 61
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 7ee50523-af54-4f3b-929f-208738dbac43
+authority: Yes
+base: 55b2ad1b9
+summary: Wanted items for delivery-check reuse and execution-loop wait timeout fixes
+concerns: delivery-check-reuse (review, sessions); loop-wait-timeout (execution, sessions)
+checked: 2026-12-13T13:00:07.955Z
+recorded: 2026-12-13T13:03:08.759Z
+
+## Approved
+- item delivery-check-reuse
+- item loop-wait-timeout
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Fixes background reuse and wake-up timer cleanup without weakening any verification gate or check identity; reverting undoes it cleanly and tests verify both behaviors.
+- Openness: low: One clear fix: reuse matching passed runs on delivery-review start, pass prior results to backgroundCheck, and store/remove the check wake-up timer id.
+- Reach: middle: Touches deliver.mjs, verification-run.mjs, action.mjs, complete.mjs, and their tests.
+
+### Item 1 of 2: Reuse passed delivery checks and clean up check timers
+
+- Capability: review (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: Makes background delivery checks actually reuse a matching passed result when delivery review starts, as already promised.
+- sessions: Ensures delivery-check wake-up timers are tracked and removed when the check ends or the change ends.
+- Objective: Cost and Owner's time — stops repeated 5–6 minute full test runs and lingering wake-up schedules from blocking delivery review.
+
+**Why**
+
+When a background delivery check finishes and passes, starting delivery review ignores the kept result and launches a brand-new check in a loop. Meanwhile, the check's wake-up timer is never stored or removed, so stale schedules keep firing after the check and even after the change finishes.
+
+**What changes**
+
+- Starting delivery review when a matching passed background check already exists reuses that result instead of starting a new check generation.
+- Background delivery checks receive any prior matching check results so unchanged proofs and project checks are reused.
+- The wake-up timer created for a background delivery check is recorded and removed when the check finishes, when the review passes, or when the change ends.
+- Automated tests cover reusing a passed background check on a second delivery-review start and removing the check's wake-up timer at check end and change end.
+
+**Why this is the least that does it**
+
+Both the reuse gap and the unremoved wake-up timer live in the same background delivery-check lifecycle; fixing only reuse would still leave stale timers firing, and fixing only timers would still leave delivery review looping on new checks.
+
+**You will see**
+
+- After a background delivery check passes, running `govkit start delivery-review <plan>` reuses the passed result immediately without starting another check.
+- No `check · <plan>` wake-up schedule remains firing after the check finishes or the change completes.
+- The affected delivery-run and review tests pass.
+
+**Not included**
+
+- Changing how check input fingerprints are computed.
+- Changing foreground delivery-check reuse or worker hand-over timers.
+
+### Item 2 of 2: Keep the execution loop waiting past one minute
+
+- Capability: execution (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- execution: Lets the serial mechanical execution loop wait for workers across their full time budget while preserving real timeout and failure detection.
+- sessions: Keeps the planner asleep during ordinary worker progress instead of waking it on false launch-unknown blockers after one minute.
+- Objective: Owner's time and Outcome — makes the mechanical execution loop usable for real tasks that run longer than 60 seconds.
+
+**Why**
+
+The mechanical execution loop waits on each worker using a wait call that is killed after 60 seconds by the launcher's fixed process limit. Any healthy worker that takes longer than one minute is misreported as an unknown launch failure, aborting the loop and waking the planner prematurely.
+
+**What changes**
+
+- Waiting for a worker in the mechanical execution loop continues across bounded wait calls for the full configured wait budget instead of being killed after 60 seconds.
+- A bounded wait call that reaches its per-call limit while the worker is still running is treated as still running rather than an unknown launch failure.
+- Real worker timeouts (exceeding the full wait budget) and real launch failures still block the loop as before.
+- Automated tests verify that a worker outliving a single bounded wait call is waited on again until it finishes, without being declared launch-unknown.
+
+**You will see**
+
+- Running `govkit loop run <plan>` on a task that takes longer than 60 seconds waits for the worker to finish instead of exiting with `blocked (launch-unknown): paseo wait timed out`.
+- The affected loop and launcher contract tests pass.
+
+**Not included**
+
+- Changing the global 60-second limit on other launcher CLI calls.
+- Changing how the loop dispatches tasks, runs proofs, or retries failures.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Reuse passed delivery checks and clean up check timers (delivery-check-reuse); item 2, Keep the execution loop waiting past one minute (loop-wait-timeout).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Recommend starting with `delivery-check-reuse` first, then `loop-wait-timeout`. Neither depends on the other, but fixing `delivery-check-reuse` first restores normal delivery review on `main` without needing `GOVKIT_SELF_COMMIT`.
+
+How item 1 goes, the one to begin on: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner reported that `govkit loop run` failed with `blocked (launch-unknown): /home/ubuntu/.local/share/node-runtime/bin/paseo wait timed out`, and directed "Fix both" for the loop wait timeout and the delivery-check reuse bug observed during `stale-item-guidance`. Two independent bug-fix items were shaped from repository research.
+
+## Research relied on
+- Research report 1 (drafted in this action): traced `paseo wait timed out` to `launch.mjs`'s fixed 60 s `LIMIT_MS` killing `waitWorker`'s 3600 s `paseo wait` call, which `loop.mjs` maps to `launch-unknown`; ruled out raising the global 60 s limit.
+- Research report 2 (drafted in this action): traced repeated delivery checks to `initiateCheck` ignoring terminal passed runs and `backgroundCheck` passing no `prior` to `deliverCheck`, and traced lingering `check · <plan>` schedules to `initiateCheck` discarding `setWakeup`'s returned ids.
+
+## Capabilities and overlaps
+- `review` (existing) and `sessions` (existing) for `delivery-check-reuse`: covers background delivery-check reuse and check wake-up timer cleanup.
+- `execution` (existing) and `sessions` (existing) for `loop-wait-timeout`: covers the mechanical execution loop's long-lived wait behavior and keeping the planner asleep during normal progress.
+- Overlaps: none found with other wanted items or open plans.
+
+## Why these items
+- `delivery-check-reuse`: fixes background delivery-check reuse and wake-up timer cleanup, which currently blocks normal delivery review on `main`.
+- `loop-wait-timeout`: fixes the mechanical execution loop's 60-second `paseo wait` kill, which currently aborts any task taking longer than one minute.
+They are two independent defects in separate subsystems (`deliver.mjs`/`verification-run.mjs` vs `loop.mjs`/`launch.mjs`) and can be delivered and accepted separately.
+
+## What comes next
+Recommend starting with `delivery-check-reuse` first, then `loop-wait-timeout`. Neither depends on the other, but fixing `delivery-check-reuse` first restores normal delivery review on `main` without needing `GOVKIT_SELF_COMMIT`.
+
+## Follow-ups read
+Open follow-ups for `review`, `sessions`, and `execution` were reviewed; none directly duplicates these two newly observed regressions on `main`, so all existing open follow-ups are left.
