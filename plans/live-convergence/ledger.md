@@ -750,3 +750,27 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: live-convergence
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: d144edb6e
+summary: Short in-context delivery re-review found Task 4's git diff proof exits 129 in the materialized snapshot (no .git); all other proofs and the full project check pass.
+reviewer: same context · model unknown
+
+## What was corrected
+Task 4's proof command was updated to `git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md` (answering finding 12.1).
+
+## Checked against
+Finding 12.1 (entry 12), commit `d144edb6e`, Task 4 in `plans/live-convergence/plan.md`, and mechanical delivery check `run 0003-c179176a`.
+
+## Findings
+- [open] Task 4's mechanical proof (`git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md`) exits 129 because `deliver-check` runs proofs in a materialized HEAD snapshot without `.git`; replace it with a file-content check (`grep -q "=review" govkit/docs/action-command.md && grep -q "PASEO_WORKSPACE_ID" govkit/docs/hand-over.md`) · evidence: mechanical check `run 0003-c179176a` (task 4 · exit 129) · touches: tasks
