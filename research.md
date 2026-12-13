@@ -17596,3 +17596,29 @@ none needed: the repository, its records and three measurements answered all thr
 ## Supersedes
 
 none.
+
+---
+
+entry: 231
+kind: note
+record: research
+action: planning
+route: blocked
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: e21c10531
+summary: The open review-first branch cannot issue the newly required ask-first check
+concerns: loop-filing-and-timeout
+
+## Question
+
+Can the raised openness take this unapproved branch back to Meaning approval before writing tasks?
+
+## What was read
+
+`govkit/bin/lib/action.mjs`, `govkit/docs/action-command.md`, `plans/loop-filing-and-timeout/ledger.md`, the planning start and the plan-written check.
+
+## Answer
+
+- [open] The Meaning-only route check refuses with plan-invalid (tasks missing): stage open and planUnapproved force review-first and govkit open refuses an existing branch. The owner must authorize withdrawing only the unapproved plan and restarting the already approved item on the ask-first path. No build or approval was taken. · evidence: plan-written check and documented approval order · touches: meaning
