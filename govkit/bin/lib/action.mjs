@@ -23,7 +23,7 @@ import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNot
 import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, LOOP_MARKER} from './loop.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairTasks, parseDeclaration, dispositionLine, pendingTaskList} from './deliver.mjs';
+import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
 import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
@@ -252,6 +252,13 @@ function checkAction(doc, action, t, stage, tail) {
 }
 // The third review round with findings since the owner's last words stops the corrections that need no new approval.
 export const STOP_AT = 3;
+// What a task's terms are compared by in a mixed correction: its assignment as a hand pins it and the rest of its block.
+const taskTermsOf = t => JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile});
+// Whether a correction changed an approved task's terms: compared with the standing plan, never with arbitrary text against an old review.
+const taskTermsChanged = (then, now) => {
+  const a = parsePlan(then ?? '').tasks.filter(t => t.n !== null), b = parsePlan(now ?? '').tasks.filter(t => t.n !== null);
+  return a.length !== b.length || a.some((t, i) => b[i].n !== t.n || taskTermsOf(t) !== taskTermsOf(b[i]));
+};
 const runLine = (to, t) => `Run: govkit start ${to} ${t.name}`;
 // The routes the owner decides: those decided by a step that stops for the owner.
 // A step that is not due for this work (its `When:` does not hold for the plan's ratings, `fol`) does not stop it: simple work's yes was given at the plan.
@@ -316,7 +323,7 @@ function nextRun(ctx, {name} = {}) {
   const loops = loopLines(ctx, {name: t.name});
   lines.push(...loops);
   if (!loops.length && n.action === 'execute') {
-    const tasks = loopTasks(ctx.repo, t.name);
+    const tasks = loopQueue(ctx.repo, t.name);
     if (tasks.length) lines.push(`The remaining ${tasks.length === 1 ? `task ${tasks[0].n} runs` : `tasks ${tasks.map(x => x.n).join(', ')} run`} in the mechanical loop: govkit loop start ${t.name}`,
       'It runs in a visible background task, checks each task in code and wakes this session once when it finishes or stops.');
   }
@@ -341,6 +348,12 @@ export const loopTasks = (repo, name) => {
     out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null});
   }
   return out;
+};
+// What a start or `next` recommends the loop: only work whose every remaining task is eligible. A later task the planner does itself is gathered by the
+// direct hand, not by the mechanical loop, so a mixed plan keeps its approved shape.
+export const loopQueue = (repo, name) => {
+  const pending = pendingTasks(repo, name);
+  return pending.length && pending.every(t => t.mechanical?.eligible) ? loopTasks(repo, name) : [];
 };
 const loopWorkspace = (ctx, t) => { try { return ensureWorkspace(ctx.launcher, {repo: primaryTop(ctx.repo), path: ctx.repo, title: t.name}).id ?? null; } catch { return null; } };
 
@@ -619,19 +632,21 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (action === 'execute') {
     const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), tasks = all.filter(x => !done.has(x.n));
     if (all.length && !tasks.length) return {what: 'nothing: every task is already delivered', none: true};
-    // A reopened repair is handed under the selection the route pinned, even where the task was first to be done in this session: the
-    // planner declared it approved implementation work, and the hand keeps its original files, actions and proof.
-    const repairs = new Set(repairTasks(repo, t.name));
-    const firstPlanner = tasks.findIndex(x => !repairs.has(x.n) && /^here\b/i.test(String(x.where ?? '').trim()));
+    // A task the plan puts in the planner's own hands stays there, a reopened repair included: the hand keeps the original Where line, and only the
+    // tasks before it that a worker owns are gathered.
+    const firstPlanner = tasks.findIndex(x => /^here\b/i.test(String(x.where ?? '').trim()));
     if (firstPlanner === 0) return null;
-    const reopenedHere = tasks.some(x => repairs.has(x.n) && /^here\b/i.test(String(x.where ?? '').trim()));
-    const pending = (firstPlanner < 0 ? tasks : tasks.slice(0, firstPlanner))
-      .map(x => repairs.has(x.n) && /^here\b/i.test(String(x.where ?? '').trim()) ? {...x, where: 'a worker'} : x);
+    const pending = firstPlanner < 0 ? tasks : tasks.slice(0, firstPlanner);
     const batch = leadingWorkerTasks(pending), group = batch.tasks;
     // Mixed work (a task the planner does here is still to come) keeps the full card: only all-worker execution is a short start.
-    return group.length ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`, short: firstPlanner < 0 && !reopenedHere} : null;
+    return group.length ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`, short: firstPlanner < 0} : null;
   }
   return null;
+}
+// The evidence entries already filed in a draft this session keeps: a start reads them as the intended additions of the round in hand, so a task whose
+// evidence is already answered is not handed again. An entry with no summary is the fresh skeleton, not filed evidence.
+function answeredDraftEntries(file) {
+  try { return parseLedger(readFileSync(file, 'utf8')).entries.filter(e => hv(e, 'summary') !== ''); } catch { return []; }
 }
 // The key a check stores the fingerprint of the plan's rating lines under (the Meaning's fingerprint leaves them out).
 const ratingsKey = t => `${planFile(t.name)} (ratings)`;
@@ -733,9 +748,22 @@ function startRun(ctx, opts) {
   else if (action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
   // After a correction: a task with evidence, whose text in the plan and the code are as that evidence found them, needs no work.
   const done = action === 'execute' && stage === 'open' ? deliveredTasks(repo, t.name) : new Map(), allTasks = action === 'execute' && stage === 'open' ? parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null) : [];
-  // The selection is the same current one the route pinned: a named repair is not delivered from its pre-correction evidence.
-  if (action === 'execute' && stage === 'open') for (const n of repairTasks(repo, t.name)) done.delete(n);
-  if (done.size) inputs = inputs.replace(/\n+$/, '\n\n') + `## Already delivered\n\n${[...done].map(([n, e]) => `- task ${n}: evidence entry ${e}; neither the task's text in the plan nor the code changed since. It is not handed again.`).join('\n')}\n${allTasks.every(x => done.has(x.n)) ? `\nNo task needs work: take the route delivered, which needs no new evidence entry: govkit route execute ${t.name} delivered\n` : ''}`;
+  // The selection is the same current one the route pinned: a named repair is not delivered from its pre-correction evidence. One whose genuine
+  // current-round evidence is already committed, or filed in this round's draft, is done and is not handed again merely because the round exists.
+  const filedHere = new Set();
+  if (action === 'execute' && stage === 'open' && repairTasks(repo, t.name).length) {
+    const repairs = repairTasks(repo, t.name), extra = answeredDraftEntries(join(dir, 'plan-ledger.evidence.md'));
+    const fresh = repairFreshness(repo, t.name, {text: readLedger(repo, t.name), extra, plan: planText(repo, t.name), tree: worktreeTree(repo)});
+    for (const n of repairs) {
+      const was = done.get(n); done.delete(n);
+      const settled = fresh.genuine.get(n);
+      if (!settled) continue;
+      if (was) done.set(n, was); else { done.set(n, settled.number ?? 0); filedHere.add(n); }
+    }
+  }
+  if (done.size) inputs = inputs.replace(/\n+$/, '\n\n') + `## Already delivered\n\n${[...done].map(([n, e]) => filedHere.has(n)
+    ? `- task ${n}: its evidence is filed in this round's draft and not yet committed; neither the task's text in the plan nor the code changed since. It is not handed again.`
+    : `- task ${n}: evidence entry ${e}; neither the task's text in the plan nor the code changed since. It is not handed again.`).join('\n')}\n${allTasks.every(x => done.has(x.n)) ? `\nNo task needs work: take the route delivered, which needs no new evidence entry: govkit route execute ${t.name} delivered\n` : ''}`;
   // The mechanical delivery check (deliver.mjs): made at each start of a delivery review, for the corrected tasks only after an earlier review. On code an earlier check
   // covered, its proofs and the project's check are reused and the start says so; --fresh runs them again.
   const mech = action === 'delivery-review' && stage === 'open';
@@ -844,7 +872,7 @@ function startRun(ctx, opts) {
   if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true, short: handed.short};
   // A plan whose remaining tasks are all eligible runs in the mechanical loop: the start names it in place of the single hand, one task at a time.
   if (action === 'execute' && stage === 'open' && handed?.cmd && !was) {
-    const tasks = loopTasks(repo, t.name);
+    const tasks = loopQueue(repo, t.name);
     if (tasks.length) handed = {...handed, loop: true, cmd: `govkit loop start ${t.name}`,
       what: `${tasks.length === 1 ? `task ${tasks[0].n}` : `tasks ${tasks.map(x => x.n).join(', ')}`}, each handed to its own worker by the mechanical loop`};
   }
@@ -873,10 +901,12 @@ function startRun(ctx, opts) {
       '- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.',
       `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, ''];
   const free = action === 'planning' && stage === 'open' ? correctable(repo, t) : null;
+  // The newest delivery review round leaves corrected delivery lines: the start names the destination that answers them, not a fixed one.
+  const deliveryRound = (() => { try { const round = currentDeliveryReview(readLedger(repo, t.name)); return round && deliveryCorrections(round).length ? round : null; } catch { return null; } })();
   let hint = '';
   let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
   if (owned && free && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} rounds of findings or blocks (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "corrected" --owner "<their words>"\n`;
-  else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). A correction of the tasks needs no owner and no new review: govkit route ${action} ${t.name} "corrected"; it goes to execute, or to the delivery review when every task is delivered.\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). A correction of the tasks needs no owner and no new review: govkit route ${action} ${t.name} "corrected"; it goes to execute, or to the delivery review when every task is delivered.${deliveryRound ? ` A corrected delivery line is answered by govkit route ${action} ${t.name} "delivery corrected": =review returns to the delivery review, and =<approved task> reopens that task and goes to execute.` : ''}\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record, planningView)}`;
   let full;
@@ -1356,8 +1386,20 @@ function routeRun(ctx, opts) {
   // A corrected delivery line says what the delivery still needs: `review` returns to the review, a task reopens that approved task. The
   // option is read only here and on a mixed `corrected`; every other route rejects it before anything is written.
   const declared = opts.disposition === undefined ? null : [].concat(opts.disposition);
-  let disposition = null;
-  // A third round with no owner answer is refused as a stop first: its missing disposition is not what the planner is told before they are asked.
+  let disposition = null, answered = null;
+  // A disposition answers a corrected delivery line: only the two correction routes take it, and `corrected` only with a real task
+  // amendment. Every other route rejects it before anything is read or written, rather than swallowing it.
+  if (declared !== null && !(action === 'planning' && stage === 'open' && (corrects || name === 'delivery corrected')))
+    throw refuse('bad-disposition', 'retry-safe', `--disposition answers a corrected delivery line, and only the routes corrected and delivery corrected take it; "${name}" does not. Nothing was written.`, NOTHING_WRITTEN);
+  // A third round with no owner answer is refused as a stop before any declaration is read: on the two correction routes the supplied
+  // disposition is neither parsed nor accepted nor rejected until the owner has answered.
+  const thirdRound = () => {
+    let rs; try { rs = roundsSince(readLedger(repo, t.name)); } catch (e) { throw refuse('ledger-unreadable', 'stop', firstLine(e), NOTHING_WRITTEN); }
+    if (rs.count < STOP_AT) return;
+    if (!collapse(opts.owner)) throw refuse('owner-action', 'owner-action', `${name} is refused: ${rs.count} rounds of findings or blocks (ledger entries ${rs.entries.join(', ')}) have passed since the owner last answered. Show the owner what keeps failing and why, and ask how to go on; then take the route again with --owner "<their words>", which records their answer and starts the count again.`, NOTHING_WRITTEN);
+    answered = rs;
+  };
+  if (action === 'planning' && stage === 'open' && (corrects || name === 'delivery corrected')) thirdRound();
   const unansweredRound = () => {
     if (collapse(opts.owner)) return false;
     try { return roundsSince(readLedger(repo, t.name)).count >= STOP_AT; } catch { return false; }
@@ -1388,7 +1430,8 @@ function routeRun(ctx, opts) {
   let corrected = null;
   if (corrects && preYes) {
     // A correction before the owner's yes: the Meaning may change too. A fresh reviewer reads it again only when more than half of the Meaning was replaced since
-    // the last review; then it goes by plan written.
+    // the last review; then it goes by plan written. No delivery mapping belongs here: the delivery review has not happened.
+    if (declared !== null) throw refuse('bad-disposition', 'retry-safe', `--disposition answers a corrected delivery line of a delivery review, and this correction comes before the owner's yes, so there is none. Nothing was written.`, NOTHING_WRITTEN);
     if (!reviewedSinceWritten(repo, t)) throw refuse('meaning-changed', 'retry-safe', `no plan review was routed since the plan was written: the plan is reviewed before it is corrected.`);
     const last = trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.target === t.label);
     const was = approvedOf(readAt(repo, last.commit, planFile(t.name)) ?? ''), now = approvedOf(planNow()), d = was !== null && now !== null ? lineDiff(was, now) : null;
@@ -1408,9 +1451,9 @@ function routeRun(ctx, opts) {
     const {round, lines} = roundLine();
     if (lines.length && !unansweredRound()) {
       disposition = declareDispositions(lines, all, round.number);
-      const reviewed = reviewedPlan(repo, t), then = reviewed ? readAt(repo, reviewed.commit, planFile(t.name)) : null;
-      if (then === null || then === planNow())
-        throw refuse('bad-disposition', 'retry-safe', `the corrected delivery line${lines.length > 1 ? 's' : ''} ${lines.map(idOf).join(', ')} ${lines.length > 1 ? 'are' : 'is'} settled through corrected, but the plan itself did not change: a delivery correction goes by delivery corrected, with each line's disposition. Nothing was written.`, NOTHING_WRITTEN);
+      const stands = standingPlan(repo, t), then = stands ? readAt(repo, stands.commit, planFile(t.name)) : null;
+      if (then === null || !taskTermsChanged(then, planNow()))
+        throw refuse('bad-disposition', 'retry-safe', `the corrected delivery line${lines.length > 1 ? 's' : ''} ${lines.map(idOf).join(', ')} ${lines.length > 1 ? 'are' : 'is'} settled through corrected, but no approved task's terms changed since the standing plan${stands ? ` (${shortOf(repo, stands.commit)})` : ''}: a delivery correction goes by delivery corrected, with each line's disposition, and a repair through corrected changes the repaired task's terms. Nothing was written.`, NOTHING_WRITTEN);
     } else if (declared !== null)
       throw refuse('bad-disposition', 'retry-safe', 'corrected takes --disposition only when a real task amendment is made and the current delivery review also left corrected delivery lines; there is none here. Nothing was written.', NOTHING_WRITTEN);
     const done = doneTasksNow(), todo = all.filter(x => !done.has(x.n)), to = disposition?.tasks.size ? 'execute' : all.length && !todo.length ? 'delivery-review' : 'execute';
@@ -1422,14 +1465,17 @@ function routeRun(ctx, opts) {
   if (action === 'planning' && stage === 'open' && name === 'delivery corrected') {
     const {round, lines} = roundLine();
     const raised = round ? findingsOf(round.raw, round.number) : [];
+    // A task or Meaning settlement is an amendment to the plan, which this route cannot reopen: it is refused before it can promise execute.
+    const real = raised.some(f => f.status === 'corrected' && ['tasks', 'meaning'].includes(touchesOf(f).value));
+    if (round && real)
+      throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) settled a line that touches the ${raised.some(f => touchesOf(f).value === 'meaning') ? 'Meaning' : 'tasks'}: that amends the plan, so it goes by corrected, with the task repaired in planning; delivery corrected carries a corrected delivery line's mapping only. Nothing was written.`, NOTHING_WRITTEN);
     if (round && (lines.length || declared !== null) && !(unansweredRound() && declared === null)) {
       if (!lines.length) throw refuse('bad-disposition', 'retry-safe', `the newest delivery review (entry ${round.number}) left no corrected delivery line, so --disposition has nothing to answer; a plan or task point goes by corrected. Nothing was written.`, NOTHING_WRITTEN);
       disposition = declareDispositions(lines, parsePlan(planNow()).tasks.filter(x => x.n !== null), round.number);
     } else if (declared !== null) throw refuse('bad-disposition', 'retry-safe', 'there is no delivery review entry whose corrected delivery lines this disposition could answer. Nothing was written.', NOTHING_WRITTEN);
-    // A settlement that touches the tasks or the Meaning is implementation work; separated accepted, dropped and note lines are never work.
-    const real = raised.some(f => f.status === 'corrected' && ['tasks', 'meaning'].includes(touchesOf(f).value));
+    // A settlement that touches the tasks or the Meaning was refused above; separated accepted, dropped and note lines are never work.
     const all = parsePlan(planNow()).tasks.filter(x => x.n !== null), done = doneTasksNow(), todo = all.filter(x => !done.has(x.n));
-    const to = disposition?.tasks.size || real || !(all.length && !todo.length) ? 'execute' : 'delivery-review';
+    const to = disposition?.tasks.size || !(all.length && !todo.length) ? 'execute' : 'delivery-review';
     r = {...r, to};
   }
   // On the simple path nothing is reviewed: the plan written goes to execute.
@@ -1474,15 +1520,9 @@ function routeRun(ctx, opts) {
     const was = action === 'planning' && name === 'plan written' ? approvalCommit(repo, t) : null;
     throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner${was ? ` (the Meaning is not as it was when it was approved, ${shortOf(repo, was)})` : ''}; ask them, then pass their words: --owner "<their words>".`);
   }
-  // The third round: a correction that needs no new approval (the Meaning unchanged, a wording change, a corrected delivery) needs the owner's words first.
-  let answered = null;
-  if (stage === 'open' && action === 'planning' && ((onWritten && ownerless) || corrects || name === 'delivery corrected')) {
-    let rs; try { rs = roundsSince(readLedger(repo, t.name)); } catch (e) { throw refuse('ledger-unreadable', 'stop', firstLine(e), NOTHING_WRITTEN); }
-    if (rs.count >= STOP_AT) {
-      if (!owner) throw refuse('owner-action', 'owner-action', `${name} is refused: ${rs.count} rounds of findings or blocks (ledger entries ${rs.entries.join(', ')}) have passed since the owner last answered. Show the owner what keeps failing and why, and ask how to go on; then take the route again with --owner "<their words>", which records their answer and starts the count again.`, NOTHING_WRITTEN);
-      answered = rs;
-    }
-  }
+  // The third round: a plan written that needs no new approval (the Meaning unchanged or a wording change) needs the owner's words first.
+  // The two correction routes were stopped before their declaration was read.
+  if (stage === 'open' && action === 'planning' && onWritten && ownerless) thirdRound();
   // planning commits what the owner wants (purposes, items, their approval) only on intent approved and plan written.
   const intentRoute = action === 'planning' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name);
   // Collect the drafts.

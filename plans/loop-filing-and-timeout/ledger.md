@@ -1238,3 +1238,185 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: findings
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: b306388d3
+summary: Pinned the delivery-review correction guards against the delivered runtime and restored the three full-suite fixtures: the two compatibility fixtures pass, and ten new guard assertions are red at their intended points.
+task: 8
+outcome: done
+worker: tasks-20261213190856 · deepseek/deepseek-flash
+
+## Done
+Test-only work in the four permitted files; no source or existing assertion's requirement changed.
+
+- `tests/govkit/delivery-gates.test.mjs`
+  - 8.1 fixed both full-suite fixtures. The execute-retry count fixture now settles its execution findings and takes the planning `corrected` route with no delivery map, keeping both distinct attempts, the duplicate report and the round count. The grouped replay now amends the task's Proof in the plan and takes `corrected`, mapping only the corrected delivery line (`=review`); the two task settlements keep their own reasons, and both send-backs (execute, then delivery review) are unchanged.
+  - Renamed both fixed cases under `correction compatibility:`.
+  - Added a copied, reusable approved-repair fixture (`buildApprovedRepair`/`approvedRepair` over `built`) and three `correction evidence guard` cases: a committed pre-round entry plus no duplicate dispatch of an already repaired task; a base naming a commit beside the change (forged against the candidate); an earlier done entry replaced by a later incomplete result at a reachable passing verdict.
+- `tests/govkit/action-corrections.test.mjs`: added five `correction routing guard` cases: an unrelated route (`blocked`) no longer silently consumes a disposition; `delivery corrected` refuses a frozen plan's task or Meaning settlement (taken and check-only); `corrected` refuses a plan change outside the task terms (taken and check-only); a malformed declaration at the third-round owner stop is answered by the owner stop and only afterwards refused as malformed, with the check-only state compared; the planning start and the taken route name the actual conditional destination. Each guard compares HEAD, status, ledger and drafts.
+- `tests/govkit/action-intent.test.mjs`: added a `correction routing guard` case using the standing plan after an earlier approved task correction. A change outside task terms, and the same unchanged standing task named by a mapping, are refused as no amendment; a pure planning correction and a genuine mixed repair still reopen work. Check-only is covered.
+- `tests/govkit/hand-rereview.test.mjs`: kept the original ordinary mixed direct-hand compatibility assertion and renamed it under `correction compatibility:`. Added a `correction evidence guard` case with two repair tasks (task 1 a worker, task 2 the planner's own work): the ordinary and the fake-host loop hand for task 1 each carry only task 1's finding marker and the pinned assignment terms; a loop hand of the planner-only task is refused, and an ordinary hand of it is refused by the guard under test.
+
+## Proof observed
+- 8.6 focused run, once, against the still-unmodified correction runtime:
+  `node --test --test-name-pattern='correction routing guard|correction evidence guard|correction compatibility' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs`
+  exited 1 with 13 tests: 3 passed, 10 failed at the intended assertions. No fixture or import error occurred.
+  - Passed baselines: `correction compatibility: consecutive execute attempts…`, `correction compatibility: case-replay: grouped findings…`, `correction evidence guard: an earlier valid-looking entry replaced by an incomplete result…`.
+  - Red at the intended point: both fixture repairs (in the compatibility cases) are green; the `correction compatibility: atomic mixed execute…` direct-hand assertion stays red until task 11.4, as planned. Ten red points: unrelated-route disposition ignored; frozen task and Meaning settlements accepted by `delivery corrected`; corrected accepts a change outside task terms; the third-round owner stop is replaced by a malformed-declaration refusal; the planning start does not name `delivery corrected`'s conditional destination; the action-intent mixed amendment is accepted; the already repaired task is dispatched again (`--tasks 1,2`); the forged beside-the-change base clears the repairs; the ordinary hand takes a planner-only task.
+- 8.1 confirmation: the full `tests/govkit/delivery-gates.test.mjs` run exited 1 with 24 passed and only the two new evidence-guard cases failing; both previously failing full-suite fixtures pass.
+Expected result of the red baseline observed: passed.
+
+## Differs from the task
+- The grouped correction replay needed a real task Proof edit for the planning amendment route, as the task says; the two task-classified findings therefore carry no disposition, and only the delivery line is mapped.
+- `settlementRoute` gained an optional route name (default unchanged) so the replay can use `corrected`.
+- The committed pre-round case repairs task 1 (leaving task 2's committed pre-round entry as the latest) rather than adding an older entry for a repaired task; the forged-base case uses a commit made beside the change, which is after the correction but not an ancestor of the candidate.
+- The action-intent and hand cases keep their heavier commit-history setup in a scratch repository because the standing plan, pinned map and hand packets are commit-shaped; no in-memory seam exposes them.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step · why: it pins a user-visible command line · seen: tests/govkit/delivery-gates.test.mjs · for: review
+
+## Findings
+- [note] The third `correction compatibility` case (ordinary mixed direct hand) remains red by design until task 11.4 restores it · evidence: tests/govkit/hand-rereview.test.mjs, focused run · touches: delivery
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: findings
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: ca670b81d
+summary: Committed only the four corrective regression test files before runtime edits
+task: 9
+outcome: done
+worker: this session
+
+## Done
+
+The owner-authorized additional test-only checkpoint is `ca670b81d`, directly after `b306388d3`. The staged path list held only the four test paths on the task. After commit the worktree was clean and the corrective source changes were still absent.
+
+## Proof observed
+
+Inspected the staged paths and `git diff --cached --check` before committing. The focused baseline reached the original defects: 10 intended assertion failures and three passing controls. The independent fixtures retained their original requirements. The worker also reported an extra full run of the affected delivery-gates file; it is not used as new release evidence. No failing test was repeated by the planner. The checkpoint and its scope are verified. passed
+
+## Differs from the task
+
+no
+
+## Actions that needed a yes
+
+One local checkpoint on this change branch, authorized in the owner’s answers recorded with the corrective-checkpoint note and the planning correction. No worker commits, push, publication or live trial occurred here.
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: findings
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: ca670b81d
+summary: Closed the correction-route bypasses: dispositions are refused on every unrelated route, delivery corrected refuses task or Meaning settlements, mixed corrected compares task terms with the standing plan, and the third-round owner stop runs before any declaration is read; the correction routing guards pass 6/6.
+task: 10
+outcome: done
+worker: tasks-20261213191741 · deepseek/deepseek-flash
+
+## Done
+
+`govkit/bin/lib/action.mjs` only; `govkit/bin/govkit.mjs` needed no edit.
+
+- 10.1 The repeatable `--disposition` transport in `govkit/bin/govkit.mjs` is untouched (the `--why`/`--disposition` value accumulation and the route's `allowed` list already carry it). The route function now refuses a declaration on any route other than `corrected` (at planning, open) and `delivery corrected`, with `bad-disposition` and `NOTHING_WRITTEN`, so the CLI and direct callers share one rule.
+- 10.2 `routeRun` now admits a declaration only at `corrected` with a real task amendment and at `delivery corrected`; the pre-yes `corrected` branch refuses one explicitly. `delivery corrected` refuses a delivery-review round whose settled line touches `tasks` or `meaning` (before it can promise execute), and keeps the review-only/repair mapping unchanged. A mixed `corrected` compares each task's terms (assignment plus Proof, Realizes, steps, Where, Profile) with the standing plan commit and refuses when none changed, instead of comparing the whole plan text with the old review. The existing standing-plan and open-finding gates are unchanged.
+- 10.3 The third-round owner stop (`thirdRound`) now runs for `corrected` and `delivery corrected` before `declareDispositions` parses a supplied declaration; with no owner answer it refuses `owner-action`, after an answer a malformed or missing mapping is still refused (`bad-disposition`/`no-disposition`). Check-only calls write nothing.
+- 10.4 The planning start keeps the existing conditional `corrected` sentence and, when the newest delivery review leaves a corrected delivery line, adds the conditional `delivery corrected` destinations (`=review` to the delivery review, `=<approved task>` to execute). Check and taken routes already print the computed `destination:` line; no rendered size ceiling or card text was touched.
+
+## Proof observed
+
+`node --test --test-name-pattern='correction routing guard' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs` → 6 tests, 6 pass, 0 fail; the exact guards, owner ordering and check-only control are all green. No other test file was run, per the unit's proof rule; collateral regressions are for the ordinary delivery check.
+
+passed
+
+## Differs from the task
+
+One detail: the new `delivery corrected` destination sentence is printed only when the current delivery review round still leaves a corrected delivery line, rather than on every planning start. This keeps the existing start-text contract asserted in `tests/govkit/open.test.mjs` (which the unit does not name) true, while the route and its check still name the exact computed destination. The refusal codes and ordering follow the tests as written.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: findings
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: ca670b81d
+summary: One repair-freshness decision now judges a named repair at execute delivered, the passing verdict and the pending queue, with planner-only hands refused and ordinary mixed execution handed directly; the focused proof passes 7 of 7.
+task: 11
+outcome: done
+worker: tasks-20261213192047 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs` (11.1, 11.2): added `repairFreshness`, the one round-scoped decision shared by the delivered route, the passing verdict and the pending selection, and made `outstandingRepairs` its outstanding list. For each task the current correction named it takes the latest evidence entry, committed or the draft about to be committed, and judges it genuine only when: it is a new addition of this round (its first committed addition after the correction commit, or a draft added on the current candidate); its outcome is done; a committed entry's proof and authority are the ones the commands write; its base resolves to a commit at or after the correction and at or before the entry's own parent (a draft: the current candidate); the task's standing terms in the plan and the code the entry found still hold. Everything else leaves the task outstanding; a partial submission, a pre-round base and an incomplete result all refuse. Nothing is persisted and no proof is invented for work that did not run. `pendingTaskList` now keeps a repaired task out of the queue when that decision finds genuine evidence, and keeps it pending otherwise; unaffected tasks keep `deliveredTasks` unchanged.
+- `govkit/bin/lib/action.mjs` (11.2, 11.4): the execute start reads the evidence entries already filed in the round's draft and applies the same decision, so a named repair whose evidence is committed or already answered in the draft is not handed again merely because the round exists (`## Already delivered` states which of the two it is). Added `loopQueue`: a start or `next` recommends the mechanical loop only when every remaining task is eligible, so ordinary mixed execution is handed directly by its approved shape while the loop's own admission keeps the eligible prefix of the shared pending selection. The repaired task selection (`repairTasks`) still supplies the pending queue at execute and at the correction routes, keeping already delivered predecessors excluded.
+- `govkit/bin/lib/hand.mjs` (11.3): the ordinary task hand refuses a task whose `Where` line is `here` (`planner-only`), before any packet is made, and the loop hand refuses it too before its eligibility check. A planner-only task therefore stays with the planner; the ordinary and loop packets still carry only the corrected delivery lines the pinned map links to that hand's own tasks, with the assignment unchanged.
+- `govkit/bin/lib/loop.mjs` (11.5): no change needed. The admission queue already comes from the shared pending selection (`loopTasks` over `pendingTaskList`), the engine seeds and adopts exactly that saved queue, and the filing adapter is untouched; the new pending selection now also keeps a repaired task with genuine evidence out of the queue. Nothing rewrites the stored task scope.
+- Not applicable for documentation: this task changes code and behaviour only; no plan Documentation entry names it.
+
+## Proof observed
+- `node --test --test-name-pattern='correction evidence guard|correction compatibility' tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs` exited 0: 7 tests, 7 passed, 0 failed. The three previously failing cases now pass, and so do both compatibility fixtures. passed
+
+## Differs from the task
+- `govkit/bin/lib/loop.mjs` is listed in the task's Write set but needed no edit: its queue and filing adapter already follow the shared pending selection, and 11.5 asks to preserve them. The one behaviour it inherits is the corrected pending selection through `pendingTaskList`.
+- The task 10 changes already in the worktree for `govkit/bin/lib/action.mjs` (disposition route guards, standing-plan comparison, third-round ordering) were kept and built on; no committed source was changed.
+- The start's former conversion of a reopened `Where: here` repair into a worker hand was removed as part of 11.3, so a planner-only repair is no longer recommended as a worker hand.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- [open] The ordinary task hand now refuses a `Where: here` task, which an existing test expects to succeed: `tests/govkit/hand-packets.test.mjs` "B packet tasks" hands tasks 1, 2 and "1,2" of `HPLAN`, whose every task is `Where: here` (lines 61–73); the requirement in task 11.3 and delivery finding 1221 make that refusal correct, so that test needs a plan-approved correction (a worker `Where` line) that no task in this plan names. · evidence: `tests/govkit/hand-packets.test.mjs:61-73`, `tests/govkit/hand-shared.mjs:76-92`, 11.3 · touches: tasks

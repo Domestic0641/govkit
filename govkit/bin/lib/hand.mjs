@@ -188,6 +188,9 @@ function tasksInputs(repo, t, tasks) {
   if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
   const have = plan.tasks.map(x => x.n);
   for (const n of tasks) if (!have.includes(n)) throw no(`the plan has no task ${n}; its tasks are ${have.join(', ') || 'none'}.`);
+  // A task the plan puts in the planner's own hands stays there: no hand, ordinary or from the loop, may take it over the Where line the owner approved.
+  const mine = [...new Set(tasks)].filter(n => /^here\b/i.test(String(plan.tasks.find(x => x.n === n).where ?? '').trim()));
+  if (mine.length) throw refuse('planner-only', 'retry-safe', `task ${mine.join(', ')} names ${mine.length === 1 ? 'its' : 'their'} Where line as here: the planner does ${mine.length === 1 ? 'it' : 'them'}, and a hand cannot take that over; hand only the tasks a worker owns, and do ${mine.length === 1 ? 'this one' : 'these'} yourself.`, NOTHING_WRITTEN);
   // Tasks that call for different profiles are not handed in one call: the refusal says which go together.
   const profileOf = n => plan.tasks.find(x => x.n === n).profile, nameOf = n => profileOf(n)?.name ?? 'executor';
   if (new Set(tasks.map(nameOf)).size > 1) {
@@ -297,6 +300,8 @@ function loopInputs(repo, t, loop) {
   const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), no = why => refuse('not-eligible', 'retry-safe', why, NOTHING_WRITTEN);
   const task = (plan.tasks ?? []).find(x => x.n === loop.task);
   if (!task) throw no(`the plan has no task ${loop.task}.`);
+  // The same Where boundary the ordinary hand keeps: a task the planner does here is never dispatched, eligible or not.
+  if (/^here\b/i.test(String(task.where ?? '').trim())) throw refuse('planner-only', 'retry-safe', `task ${loop.task} names its Where line as here: the planner does it, and the loop cannot dispatch it.`, NOTHING_WRITTEN);
   if (!task.mechanical?.eligible) throw no(`task ${loop.task} is not eligible for the loop${task.mechanical?.reason ? ` (${task.mechanical.reason})` : ''}.`);
   const block = blocksOf(text, 'Tasks').find(x => new RegExp(`^${loop.task}\\.`).test(x.title));
   if (!block) throw no(`the plan's text has no block "### ${loop.task}." for task ${loop.task}.`);

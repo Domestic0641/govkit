@@ -274,7 +274,7 @@ export function repairTasks(repo, name, text = null) {
 }
 // The plan's tasks that still need work: not delivered by evidence that still holds and says done, and not reopened by the current round's
 // disposition. One selection for dispatch, the ordinary start and hand, completion and the readiness gates, so no caller reads a different queue.
-export function pendingTaskList(repo, name, text = null) {
+export function pendingTaskList(repo, name, text = null, {extra = [], plan = null, tree = 'HEAD'} = {}) {
   const done = deliveredTasks(repo, name);
   const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
   let es = [];
@@ -283,38 +283,70 @@ export function pendingTaskList(repo, name, text = null) {
     const e = es.findLast(x => Number(hv(x, 'task')) === n);
     if (!e || !/^done\b/i.test(hv(e, 'outcome'))) done.delete(n);
   }
-  for (const n of repairTasks(repo, name, ledgerText)) done.delete(n);
+  // A named repair is settled by the one round decision, not by whatever evidence the plan held before the correction: a repaired task with genuine
+  // current-round evidence (committed, or filed in this round's draft) is already done and is not dispatched again.
+  const repairs = repairTasks(repo, name, ledgerText), fresh = repairs.length ? repairFreshness(repo, name, {text: ledgerText, extra, plan, tree}) : null;
+  for (const n of repairs) { done.delete(n); if (fresh?.genuine.has(n)) done.set(n, fresh.genuine.get(n).number ?? 0); }
   return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.filter(x => x.n !== null && !done.has(x.n));
 }
 // The evidence entry that added a task's current answer after the correction, with a base at or after its commit and a done outcome.
 // `extra` carries the entries a route is about to commit (the delivered route's draft) beside those already in the ledger.
-function repairEvidence(repo, name, {text, extra = [], correction}) {
+function repairEvidence(repo, name, {text, extra = []}) {
   let es = [];
   try { es = parseLedger(text).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* none */ }
-  return [...es, ...extra.filter(e => hv(e, 'kind') === 'evidence')];
+  return [...es, ...(extra ?? []).filter(e => hv(e, 'kind') === 'evidence').map(e => ({...e, drafted: true}))];
 }
-// The repaired tasks whose current-round evidence is not genuine yet: each needs an evidence entry added after the correction commit, with a
-// base at or after that commit and a done outcome; a partial submission, a pre-round base or an incomplete outcome leaves it outstanding.
-export function outstandingRepairs(repo, name, {text = null, extra = [], plan = null, tree = 'HEAD'} = {}) {
+// The commit that first added each evidence entry after the correction, read from the ledger's own history: an entry that predates the correction is
+// not a new addition of this round however its base reads. An entry added with the correction itself is not one either.
+function entriesAddedAfter(repo, name, correction) {
+  const commits = (git(repo, ['log', '--reverse', '--format=%H', `${correction}..HEAD`, '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean), out = new Map();
+  for (const h of commits) {
+    let es = []; try { es = parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries; } catch { continue; }
+    for (const x of es) if (!out.has(x.number)) out.set(x.number, h);
+  }
+  return out;
+}
+// The proof and authority a persisted evidence entry carries, read as the passing delivery verdict reads them: a worker's account is not a verified
+// result, and an authority no command writes is no provenance.
+function entrySound(e) {
+  const proof = /^## Proof observed\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body ?? '')?.[1]?.trim() ?? '';
+  if (!proof || /^(not verified|not run|pending|unavailable)\b/i.test(proof)) return false;
+  const who = String(hv(e, 'authority') ?? '').trim();
+  return /^(none needed|yes|the owner|waived)\b/i.test(who) || /\bthe owner\b/i.test(who);
+}
+// The one repair-freshness decision: for each task the current correction named, its latest evidence entry is genuine only when it is a new addition of
+// this round (a committed one, or the draft about to be committed), it says done, its proof and authority hold, its base is at or after the correction
+// and at or before the entry's own parent or the current candidate, and the approved task's terms and the code its entry found still hold. Everything
+// else leaves the task outstanding. Returns the outstanding task numbers and, for the others, the entry that settled each.
+export function repairFreshness(repo, name, {text = null, extra = [], plan = null, tree = 'HEAD'} = {}) {
   const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
-  const pinned = activeDisposition(repo, name, ledgerText);
-  if (!pinned) return [];
+  const pinned = activeDisposition(repo, name, ledgerText), out = {outstanding: [], genuine: new Map()};
+  if (!pinned) return out;
   const named = [...new Set([...pinned.map.values()].flatMap(d => d.tasks))].sort((a, b) => a - b);
-  if (!named.length) return [];
-  const es = repairEvidence(repo, name, {text: ledgerText, extra, correction: pinned});
-  // Whether the correction commit is an ancestor of `at`, which binds the evidence to this round and refuses a pre-round base.
-  const after = at => at && git(repo, ['merge-base', '--is-ancestor', pinned.commit, at], {soft: true}) !== null;
-  const planText = plan ?? readAt(repo, tree, planFile(name)) ?? '', tasks = parsePlan(planText).tasks;
-  const finalLeft = named.filter(n => {
-    if (!tasks.some(t => t.n === n)) return true;
-    const e = es.findLast(x => Number(hv(x, 'task')) === n);
-    if (!e || hv(e, 'outcome') !== 'done') return true;
-    const base = String(hv(e, 'base') ?? '').trim();
-    const at = base ? git(repo, ['rev-parse', '--verify', '--quiet', `${base}^{commit}`], {soft: true})?.trim() : null;
-    return !after(at);
-  });
-  return finalLeft;
+  if (!named.length) return out;
+  const es = repairEvidence(repo, name, {text: ledgerText, extra}), added = entriesAddedAfter(repo, name, pinned.commit);
+  const head = git(repo, ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}'], {soft: true})?.trim() ?? null;
+  const tasks = parsePlan(plan ?? readAt(repo, tree, planFile(name)) ?? '').tasks, holds = at => at && git(repo, ['merge-base', '--is-ancestor', at[0], at[1]], {soft: true}) !== null;
+  const baseOf = e => { const b = String(hv(e, 'base') ?? '').trim(); return b ? git(repo, ['rev-parse', '--verify', '--quiet', `${b}^{commit}`], {soft: true})?.trim() ?? null : null; };
+  // The task's standing terms and the code its entry found: compared with the approved plan and the current candidate, never with arbitrary prose.
+  const holdsNow = (at, task) => {
+    let then; try { then = parsePlan(readAt(repo, at, planFile(name)) ?? '').tasks.find(t => t.n === task.n); } catch { then = null; }
+    if (!then || termsOf(then) !== termsOf(task)) return false;
+    const was = codeId(repo, name, at), now = codeId(repo, name, tree);
+    return was === now || laterTaskFiles(repo, was, now, task, tasks);
+  };
+  for (const n of named) {
+    const task = tasks.find(t => t.n === n), e = es.findLast(x => Number(hv(x, 'task')) === n), at = e ? baseOf(e) : null;
+    const addedAt = !e ? null : e.drafted ? head : Number.isInteger(e.number) ? added.get(e.number) ?? null : null;
+    // A draft has no code of its own yet: its terms are the correction's, and its base is bound by the candidate it will be added on.
+    const genuine = !!task && !!e && hv(e, 'outcome') === 'done' && (e.drafted || entrySound(e)) && !!at && !!addedAt
+      && holds([pinned.commit, at]) && holds([at, e.drafted ? head : `${addedAt}^`]) && holdsNow(e.drafted ? pinned.commit : addedAt, task);
+    if (genuine) out.genuine.set(n, {number: e.number, drafted: !!e.drafted}); else out.outstanding.push(n);
+  }
+  return out;
 }
+// The repaired tasks still outstanding this round, as the delivered route and the passing verdict both read them.
+export const outstandingRepairs = (repo, name, opts = {}) => repairFreshness(repo, name, opts).outstanding;
 // The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's
 // assignment terms in the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
 // `now`: {plan, tree} to read the plan text and the code from (a tree id, e.g. of the worktree) instead of HEAD, for a correction not yet committed.
