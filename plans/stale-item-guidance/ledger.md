@@ -99,3 +99,39 @@ first approval
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: stale-item-guidance
+action: execute
+route: delivered
+date: 2026-12-13
+session: 7ee50523-af54-4f3b-929f-208738dbac43
+authority: none needed
+base: 6bde3bfec
+summary: task 1: Update item-stale refusal guidance and verify both stages
+task: 1
+outcome: done
+worker: tasks-20261213045212
+
+## Done
+- `govkit/bin/lib/action.mjs`: added helper `staleItemMessage` that includes both `govkit draft <name> item <id>` and `govkit record submit <name> item --id <id>`, and distinguishes `stage === 'intent'` (owner approves against current requirements) from meaning/open stages (approved with the plan rather than through a separate intent-approval route); used it in both `checkPlanWritten` and `readyToPlan`.
+- `tests/govkit/open.test.mjs`: updated the intent-stage and open-stage `item-stale` assertions to verify the draft-and-submit commands and stage-specific approval guidance.
+
+## Proof observed
+Ran `node --test tests/govkit/open.test.mjs`: 33 tests, 33 passed, 0 failed (exit code 0). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

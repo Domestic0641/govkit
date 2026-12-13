@@ -2003,6 +2003,9 @@ export function kitProofOf(repo, plan) {
 }
 // The sizes of the proof as one line for the check's output; none for a plan with no rows.
 const sizesLine = kit => { const z = kit?.sizes; return z?.files.length ? `kit text sizes on the default branch, now and planned: ${z.files.map(f => `${f.file} ${f.before} -> ${f.after} (${f.change >= 0 ? '+' : ''}${f.change})`).join('; ')}; total ${z.total.before} -> ${z.total.after} (${z.total.change >= 0 ? '+' : ''}${z.total.change}) bytes` : null; };
+// The refusal of an item whose approved meaning has moved on: both steps that refresh it, and who approves it at this stage.
+// At the intent stage the owner approves the item on its own; once the change is at meaning or open, the plan carries the approval.
+const staleItemMessage = (repo, t, id, why, stage = stageOf(repo, t)) => `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}), submit it (govkit record submit ${t.name} item --id ${id}), and ${stage === 'intent' ? 'have the owner approve it against the requirements as they are now' : 'it is approved with the plan rather than through a separate intent-approval route'}.`;
 // plan written: the plan file, its items, its check, and the items' freshness.
 function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = false, forAsk = false}) {
   const {repo, kitRoot} = ctx, ref = defaultOrHead(repo);
@@ -2036,7 +2039,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   for (const id of plan.items) {
     if (id in intent.overlay) continue;   // drafted in this action: approved now, against the requirements as they are now
     const why = staleOf(repo, view.all[id], ref);
-    if (why.length) throw refuse('item-stale', 'owner-action', `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}) and have the owner approve it against the requirements as they are now.`);
+    if (why.length) throw refuse('item-stale', 'owner-action', staleItemMessage(repo, t, id, why));
   }
   checkApplicable(repo, plan.items, id => intent.overlay[id] ?? view.all[id], ref);
   return {pending, notes: [...planNotes(plan), ...[sizesLine(kit)].filter(Boolean)]};
@@ -2101,7 +2104,7 @@ function readyToPlan(ctx, t, wanted) {
     if (state !== 'ready') throw refuse('item-not-ready', 'stop', `the item ${id} is not ready: ${state ?? 'unknown'}.`, NOTHING_WRITTEN);
     if (id in intent.overlay) continue;
     const why = staleOf(repo, view.all[id], ref);
-    if (why.length) throw refuse('item-stale', 'owner-action', `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}) and have the owner approve it against the requirements as they are now.`, NOTHING_WRITTEN);
+    if (why.length) throw refuse('item-stale', 'owner-action', staleItemMessage(repo, t, id, why, stage), NOTHING_WRITTEN);
   }
   checkApplicable(repo, wanted, id => intent.overlay[id] ?? view.all[id], ref, NOTHING_WRITTEN);
   return {ref, branch, wt, dir, started, intent, view, stage};

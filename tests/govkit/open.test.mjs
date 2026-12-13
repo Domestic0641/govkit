@@ -127,7 +127,8 @@ test('open refuses, each before any write: no planning, bad items, an unknown id
   // old changes R1 as it was at its base; R1 now reads otherwise on main.
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
   git(repo, 'commit', '-q', '-am', 'R1 moved');
-  assert.throws(() => doOpen(repo, 'old'), e => e instanceof Refusal && new RegExp(`^item-stale \\(owner-action\\): the item old is stale: notes R1 changed since its base ${base}`).test(e.message));
+  // At the intent stage the guidance names both steps and the owner's approval against the requirements as they are now.
+  assert.throws(() => doOpen(repo, 'old'), e => e instanceof Refusal && new RegExp(`^item-stale \\(owner-action\\): the item old is stale: notes R1 changed since its base ${base}[^;]*; draft it again \\(govkit draft p1 item old\\), submit it \\(govkit record submit p1 item --id old\\), and have the owner approve it against the requirements as they are now\\. Nothing was written\\.$`).test(e.message));
   untouched(repo, dir, before);
   // a name taken: the folder, the plan on main, the branch
   mkdirSync(wtOf(repo), {recursive: true}); writeFileSync(join(wtOf(repo), 'kept.txt'), 'x\n');
@@ -279,7 +280,8 @@ test('plan written refuses a stale item; intent approved is refused on an open c
   git(repo, 'commit', '-q', '-am', 'R1 moved after open');
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['old']).replace('| old | Notes can be searched | A word finds a note | a test finds milk | proof |', '| old | Notes survive a restart | 1 | a restart test | proof |').replace('Realizes: Notes can be searched', 'Realizes: Notes survive a restart'));
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
-  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^item-stale \(owner-action\): the item old is stale: notes R1 changed since its base/.test(e.message));
+  // Once at open, the same steps are given, and the approval is the plan's rather than a separate intent approval.
+  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^item-stale \(owner-action\): the item old is stale: notes R1 changed since its base [^;]+; draft it again \(govkit draft p1 item old\), submit it \(govkit record submit p1 item --id old\), and it is approved with the plan rather than through a separate intent-approval route\. Nothing was committed\.$/.test(e.message));
   assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}), e => e instanceof Refusal && /^not-at-intent \(retry-safe\)/.test(e.message));
 }));
 
