@@ -255,12 +255,13 @@ Profile: executor: keep evidence and assignment checks consistent across actual 
 
 ### 12. Update synthetic hand fixture for planner-only refusal
 Realizes: loop-filing-receipt
-Write: `tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`
-Read: `tests/govkit/hand-end.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hold.test.mjs`, `govkit/bin/lib/hand.mjs`
+Write: `tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
+Read: `tests/govkit/hand-end.test.mjs`, `tests/govkit/hold.test.mjs`, `govkit/bin/lib/hand.mjs`
 Mechanical: eligible
 Actions: none
 - 12.1 `tests/govkit/hand-shared.mjs`: Update the synthetic `HPLAN` fixture so tasks that tests intentionally hand to workers use `Where: a worker` instead of `Where: here`.
 - 12.2 `tests/govkit/hand-packets.test.mjs`: Update any affected worker-handed test setup to match the planner-only hand refusal while keeping any explicit planner-only refusal test intact.
+- 12.3 `tests/govkit/hand-rereview.test.mjs`: Keep the explicit planner-only tests (`REPAIR_MIXED` and `start: an execute with a task done here prints as before`) explicitly using `Where: here` for their planner-only task(s) after `HPLAN` switches to `Where: a worker`.
 Proof: `node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-end.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hold.test.mjs` exits 0.
 Where: a worker
 Profile: cheap-executor: narrow test-fixture compatibility edit with command-run proof.
