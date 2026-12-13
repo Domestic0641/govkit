@@ -34,10 +34,13 @@ Reach: low: one file
 ### 1. Add search
 
 Realizes: Notes can be searched
-Read: \`README.md\`
+Write: \`README.md\`
+Read: \`capabilities/notes.md\`
+Mechanical: eligible
 - 1.1 \`README.md\`: the find command is described
 Proof: \`test -f README.md\` shows the file
 Where: a worker
+Profile: cheap-executor: one small edit a command proves
 `;
 const nextOf = (wt, o = {}) => next(ctx(wt), {name: 'p1'}).output;
 

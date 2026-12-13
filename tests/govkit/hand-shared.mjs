@@ -80,7 +80,9 @@ export const HPLAN = (review = 'check') => `${PLAN('p1')
 ### 2. Do more
 
 Realizes: Decisions
-Read: \`README.md\`
+Write: \`README.md\`
+Read: \`capabilities/notes.md\`
+Mechanical: ineligible: it needs judgment about the final wording
 Actions: ACTION-TWO-MARK
 - 2.1 \`README.md\`: TASK-TWO-MARK
 Proof: passes

@@ -7,16 +7,16 @@
 // and the size whether the delivery review is made by a fresh reviewer (govkit/rules/ratings.md).
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync} from 'node:fs';
+import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync, existsSync, copyFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {basename, join} from 'node:path';
+import {basename, join, isAbsolute, resolve} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
 import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, defaultHost as runHost} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
 import {planFile, planLedger} from './paths.mjs';
-import {parsePlan, pathsIn, follows} from './plan.mjs';
+import {parsePlan, pathsIn, PATH, follows, assignmentOf} from './plan.mjs';
 import {commandsOf, commandsFor, inventoryFailures} from './proof-results.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
@@ -172,23 +172,83 @@ export function passOfEntries(es) {
   }
   return null;
 }
-// The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's text in
-// the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
+// The terms a task's evidence is bound to. A legacy task is compared as the text earlier kits pinned it: its whole Proof and its raw Read prose.
+// A new-format task is compared by the assignment the hand record pins (`assignmentOf`, the one projection both use) plus its whole Proof, later
+// commands included, and the rest of what its block fixes (what it realizes, its steps, where it runs and its profile). A correction to any of them
+// invalidates the evidence even when the code did not change.
+const legacyTerms = t => [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n');
+const termsOf = t => t.fresh
+  ? JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile})
+  : legacyTerms(t);
+// The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's
+// assignment terms in the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
 // `now`: {plan, tree} to read the plan text and the code from (a tree id, e.g. of the worktree) instead of HEAD, for a correction not yet committed.
 export function deliveredTasks(repo, name, now = {}) {
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { return new Map(); }
   const latest = new Map(es.map(e => [Number(hv(e, 'task')), e]).filter(([n]) => Number.isInteger(n))), out = new Map();
   if (!latest.size) return out;
-  const text = x => [x.title, x.realizes, x.stepsText, x.proof, x.read, x.where].join('\n'), tasksAt = ref => parsePlan(readAt(repo, ref, planFile(name)) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
+  const tasksAt = ref => parsePlan(readAt(repo, ref, planFile(name)) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
   const commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
   for (const [n, e] of latest) {
     const at = commits.find(h => { try { return parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries.some(x => x.number === e.number); } catch { return false; } });
     if (!at) continue;
     const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n);
-    if (then && cur && text(then) === text(cur) && (codeId(repo, name, at) === code || (now.tree === undefined && sameOwnCode(repo, at)))) out.set(n, e.number);
+    if (then && cur && termsOf(then) === termsOf(cur) && (codeId(repo, name, at) === code || (now.tree === undefined && sameOwnCode(repo, at)))) out.set(n, e.number);
   }
   return out;
 }
+// A path's mode and content id, by path: the index's entries as the real index holds them (`ls-files -s`, which writes nothing), or the worktree's
+// files as a commit of it would hold them (`git add -A` into a throwaway index that starts as a copy of the real one, so every tracked path is
+// compared, a tracked deletion is seen, and only non-ignored untracked files join). A path the index holds twice (an unmerged entry) or a path git
+// cannot read makes the snapshot unusable: it throws, never a partial answer.
+function entriesOf(repo, env) {
+  const out = git(repo, ['ls-files', '-s', '-z'], env ? {env} : {}), map = {};
+  for (const row of String(out ?? '').split('\0').filter(Boolean)) {
+    const m = /^(\d{6}) ([0-9a-f]{40,64}) (\d)\t([\s\S]+)$/.exec(row);
+    if (!m) throw new Error(`an index entry cannot be read: ${row.slice(0, 80)}`);
+    if (m[3] !== '0' || map[m[4]] !== undefined) throw new Error(`the index holds ${m[4]} more than once (an unmerged or repeated entry)`);
+    map[m[4]] = `${m[1]} ${m[2]}`;
+  }
+  return map;
+}
+// The real index as a file, absolute, so that the worktree side can be read from a copy of it: a throwaway index that starts empty would treat
+// every path as untracked, and the ignore rules would then hide a tracked file that is now matched, or a tracked deletion.
+function indexFileOf(repo) {
+  const p = git(repo, ['rev-parse', '--path-format=absolute', '--git-path', 'index'], {soft: true})?.trim()
+    ?? git(repo, ['rev-parse', '--git-path', 'index']).trim();
+  if (!p) throw new Error('the index path cannot be read');
+  return isAbsolute(p) ? p : resolve(repo, p);
+}
+// What the index and the worktree hold, by content, taken without changing the real index or the worktree: {index: {path: "mode id"}, worktree: {...}}.
+// Paths already dirty are in it, so that a return is compared with what was there before the worker started, not with HEAD. The worktree side is a
+// copy of the real index brought up to the worktree (`git add -A` into it): every tracked path, ignored now or not, a tracked deletion, and the
+// non-ignored untracked files. A state that cannot be read makes the snapshot unusable: it throws, never a partial answer.
+export function snapshotOf(repo) {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-snapshot-'));
+  try {
+    const index = entriesOf(repo, null), copy = join(dir, 'index');
+    const real = indexFileOf(repo);
+    if (existsSync(real)) copyFileSync(real, copy);
+    const env = {GIT_INDEX_FILE: copy};
+    try {
+      if (!existsSync(copy)) git(repo, ['read-tree', 'HEAD'], {env});
+      git(repo, ['add', '-A'], {env});
+    } catch (e) { throw new Error(`the worktree cannot be read: ${firstLine(e)}`); }
+    return {index, worktree: entriesOf(repo, env)};
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}
+// Whether a stored snapshot can be compared at all: both sides are maps of repository path to "mode content id". A baseline that is absent or
+// malformed is never read as an empty one, which would make every path look either changed or unchanged.
+export const usableSnapshot = s => !!s && typeof s === 'object' && !Array.isArray(s) && ['index', 'worktree'].every(side => {
+  const m = s[side];
+  return !!m && typeof m === 'object' && !Array.isArray(m) && Object.entries(m).every(([k, v]) => typeof v === 'string' && k !== '');
+});
+// The paths whose presence, mode or content differs between two snapshots on one side (`index` or `worktree`), sorted.
+export const changedPaths = (was, now, side) => {
+  const a = was?.[side] ?? {}, b = now?.[side] ?? {};
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(p => a[p] !== b[p]).sort();
+};
+
 // The tree of the worktree as a commit would hold it (`git add -A` into a throwaway index), to compare the code before it is committed.
 export function worktreeTree(repo) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-index-')), env = {GIT_INDEX_FILE: join(dir, 'index')};

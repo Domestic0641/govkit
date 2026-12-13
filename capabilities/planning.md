@@ -240,3 +240,25 @@ Planning is one card rendered in two phases: Phase 1 works out and approves what
 - THEN the settle-findings step is not shown
 
 (plan `planning-redesign`)
+
+### Requirement: Tasks are sliced for cheap execution with clear edit boundaries (R16)
+Each task in a plan is scoped to one small behavior with its direct test paired where practical, separates allowed edit files from read-only files, and states whether it is eligible for cheap mechanical execution.
+
+#### Scenario: Code and direct test paired by default
+- WHEN a task changes behavior that has a direct test
+- THEN the task includes both the code change and its direct test in the same unit, unless the plan states why they must stay separate
+
+#### Scenario: Allowed edit files separated from read files
+- WHEN a task is written in a plan
+- THEN it lists the exact files the worker may edit separately from the files it only reads, so a check can verify the worker stayed inside its write boundary
+
+#### Scenario: Eligibility for cheap mechanical execution stated
+- WHEN a task covers one small behavior with a short command proof and requires no judgment or final wording
+- THEN it is marked eligible for cheap mechanical execution
+- THEN any task excluded because it needs judgment, wide cross-cutting changes, or manual checks states why it is excluded
+
+#### Scenario: A worker weakens a check
+- WHEN an eligible assignment is prepared or returned
+- THEN its identity, scope, read and write boundaries and proof are fixed against the committed task after the checks and approvals its path requires; altered criteria cannot count as a pass or expand owner authority
+
+(plan `atomic-task-slicing`)

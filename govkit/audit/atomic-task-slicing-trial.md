@@ -1,0 +1,11 @@
+# Atomic task slicing: local worker trial
+
+**Result: setup blocked; no counted runs.** Baseline source: `2b8bc26d096cc1e02fe3609a4cf25375f97f8660` with working diff SHA-256 `f60cdc94dda6d8d455d7443327718c327ab4651ff698d8f17a3098edc54eb2c2`. The fixture used the changed source directly, without installation or publishing.
+
+Pass planned before launch: a real cheap-executor worker uses the verified disposable workspace, edits only the blank-search implementation and its direct test, returns the fixed criteria, and leaves an independently observed passing proof without planner repair.
+
+- First setup attempt: the fixture builder replaced its initial Git state, so the plan check refused the missing search source. No worker launched. The second attempt used the direct fixture builder and the plan passed.
+- Pilot launch: verified a separate Paseo project and workspace at the intended fixture path, but the launch configuration selected the direct CLI launcher instead. The worker process was in the disposable folder, not the change's folder; the hand record had no workspace. The attempted kit stop said this launcher cannot interrupt the process; intake was then allowed to settle before cleanup.
+- What was observed, not counted: one real cheap-executor launch. Its hand record pinned `search.mjs`, `search.test.mjs`, and `node --test search.test.mjs`. The worker left exactly those two paths changed, and kit intake filed its evidence. The proof was reported by the worker, not independently observed for the trial. This does not verify the workspace or a trial pass.
+- Cost: the direct launcher reported no cost and saved no session usage. The worker's exact command count was likewise unavailable. Planner commands at the fixture boundary: two setup invocations, three project/workspace registration and verification commands, one hand, one stop attempt and one intake. Refusals: missing source at initial setup and unsupported stop. With spend unverified, no further worker was launched under the US$2 cap. Total launches: one; counted runs reached: zero; counted passes: zero.
+- Cleanup check: the worker had returned, the exact owned scratch folder and its path marker are absent, and the outer worktree status and binary diff matched their pre-trial fingerprint before adding this note. No host settings or other workspace files were removed.
