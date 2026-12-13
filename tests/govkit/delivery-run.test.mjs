@@ -32,6 +32,8 @@ const second = `
 
 Realizes: Notes can be searched
 Read: \`README.md\`
+Write: \`README.md\`
+Mechanical: eligible
 - 2.1 \`README.md\`: confirm documentation
 Proof: \`echo two >> "\${GOVKIT_FIXTURE_TRACE:-/dev/null}"; test -s README.md\` exits 0
 Where: here

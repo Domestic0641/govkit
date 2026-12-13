@@ -23,6 +23,8 @@ function buildDelivered(repo, {proof = PROOF, second = null} = {}) {
 
 Realizes: Notes can be searched
 Read: \`README.md\`
+Write: \`README.md\`
+Mechanical: eligible
 - 2.1 \`README.md\`: it stays described
 Proof: ${second}
 Where: here
