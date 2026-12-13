@@ -98,3 +98,38 @@ first approval
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: draft-plan-open
+action: execute
+route: findings
+date: 2026-12-13
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: a26095207
+summary: task 1: Guard open-branch plan drafting on plan file existence
+task: 1
+outcome: blocked
+worker: cheap-executor (loop-20261213232953)
+
+## Done
+Added the `existsSync(p)` guard in `govkit/bin/lib/record-cmd.mjs` and focused tests in `tests/govkit/record.test.mjs`, but `draftPlan` still fails on an open branch without a plan file because `readyToPlan` in `govkit/bin/lib/action.mjs` refuses `stage === 'open'`.
+
+## Proof observed
+`node --test tests/govkit/record.test.mjs` showed `recordNew` falling through to `draftPlan` and failing with `plan-exists (stop): the branch change/p1 already exists` from `readyToPlan` in `govkit/bin/lib/action.mjs`: not verified.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The fall-through cannot draft the plan's Meaning on an open change branch, because `draftPlan` refuses any existing branch (`plan-exists`, `readyToPlan` in `govkit/bin/lib/action.mjs`) · evidence: recordNew after removing the worktree's plan file returns `plan-exists (stop): the branch change/p1 already exists`; the new test records that refusal · touches: meaning

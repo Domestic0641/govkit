@@ -203,10 +203,9 @@ function recordNewRun(ctx, o) {
     return {output: r.output + describe(ctx, {name, kind, id: o.id, path: r.path, instr: firstTime(ctx, kind)}), path: r.path};
   }
   if (kind === 'plan') {
-    if (stage === 'open') {
-      const p = join(repo, planFile(t.name));
+    const p = join(repo, planFile(t.name));
+    if (stage === 'open' && existsSync(p))
       return {output: `record: plan for ${name}\nplan file: ${p}\nThe Meaning is approved; write the tasks in this file (its Tasks section carries the instructions), then submit: govkit record submit ${name} plan\n`, path: p};
-    }
     if (o.items === undefined) throw bad('bad-items', 'a plan is made with --items <id>[,<id>].');
     return {output: draftPlan(ctx, {name, items: o.items}).output, path: join(dir, 'plan.md')};
   }
