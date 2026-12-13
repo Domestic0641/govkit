@@ -20,7 +20,7 @@ import {hv, firstLine} from './target.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
 import {hand, handWait, fileLoopEvidence, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
-import {worktreeProof, snapshotOf, changedPaths, usableSnapshot} from './deliver.mjs';
+import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
 import {startTerminal, terminalState, stopTerminal, waitWorker, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
 
@@ -517,7 +517,9 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
   const tasks = () => {
     let plan;
     try { plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''); } catch { return []; }
-    return eligibleTasks(plan);
+    // The eligible prefix of the pending work, never the full plan's prefix: a delivered ineligible task before a reopened one is no obstacle.
+    const pending = new Set(pendingTaskList(repo, name).map(t => t.n));
+    return eligibleTasks({tasks: plan.tasks.filter(t => pending.has(t.n))});
   };
   const taskOf = n => {
     try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.find(t => t.n === Number(n)) ?? null; } catch { return null; }
@@ -538,9 +540,14 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
       if (!task) return {ok: false, verdict: 'failed', boundedOutput: `the plan no longer holds task ${rec.n}`, command: null};
       return worktreeProof(repo, {name, proof: assignmentOf(task, {actions: task.actions}).proof, limit, clock});
     },
+    // The hand helper answers with its filing receipt (`filed`), while the engine accepts a filing by `ok`. A receipt that filed — fresh or
+    // already filed, so replay writes nothing — is the engine's success; a refusal keeps the hand's own reason and blocks the run. A throw is
+    // left to the engine, whose own handling turns it into the same blocker.
     file: (loop, rec, got) => {
       if (!ctx) return {ok: true, skipped: true, why: 'no command context: nothing is filed'};
-      return fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand});
+      const receipt = fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand});
+      if (receipt?.filed === true) return {ok: true, filed: true, output: receipt.output};
+      return {ok: false, why: firstLine(receipt?.output) || 'the evidence could not be filed', output: receipt?.output};
     },
     notify: (loop, state, text) => {
       const planner = state?.plannerSession ?? me;

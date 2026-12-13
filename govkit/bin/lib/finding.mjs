@@ -44,6 +44,16 @@ export function roundsSince(text) {
   });
   return {count: entries.length, entries};
 }
+// The `touches` classification of a finding: its delimited `· touches: <meaning|tasks|delivery>` field only, never the claim, reason or
+// evidence prose. A settlement that the reviewer classified differently carries `· touches: <the planner's> (the reviewer said <theirs>)`.
+// Returns {state: 'absent'|'valid'|'malformed', value, reviewer}.
+export function touchesOf(f) {
+  const seg = String(f?.text ?? '').split(' · ').map(s => s.trim()).find(s => /^touches:/.test(s));
+  if (!seg) return {state: 'absent', value: null, reviewer: null};
+  const m = /^touches:\s*([^\s(]+)\s*(?:\(the reviewer said ([^)]+)\))?\s*$/.exec(seg);
+  if (!m) return {state: 'malformed', value: null, reviewer: null};
+  return {state: TOUCHES.includes(m[1]) ? 'valid' : 'malformed', value: TOUCHES.includes(m[1]) ? m[1] : null, reviewer: m[2]?.trim() ?? null};
+}
 // The cause a finding states (`· cause: <one phrase>`), or null. Findings of one cause are diagnosed together, each still settled on its own evidence.
 export const causeOf = f => /·\s*cause:\s*([^·\n]+)/.exec(String(f?.text ?? ''))?.[1]?.trim() ?? null;
 // The findings grouped by their stated cause, in the order each cause first appears; a finding without one is its own group.

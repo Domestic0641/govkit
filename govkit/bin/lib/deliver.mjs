@@ -15,11 +15,11 @@ import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './ve
 import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, defaultHost as runHost, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
-import {planFile, planLedger} from './paths.mjs';
+import {planFile, planLedger, CHANGE_PREFIX} from './paths.mjs';
 import {parsePlan, pathsIn, PATH, follows, assignmentOf} from './plan.mjs';
 import {commandsOf, commandsFor, inventoryFailures} from './proof-results.mjs';
 import {parseLedger} from './records.mjs';
-import {findingsOf, idOf} from './finding.mjs';
+import {findingsOf, idOf, touchesOf} from './finding.mjs';
 import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
@@ -210,6 +210,111 @@ const legacyTerms = t => [t.title, t.realizes, t.stepsText, t.proof, t.read, t.w
 const termsOf = t => t.fresh
   ? JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile})
   : legacyTerms(t);
+// ---- the delivery correction's disposition (plan loop-filing-and-timeout, task 5)
+// The delivery-review entry whose corrected delivery lines the current correction answers: the newest `delivery-review` entry of the ledger.
+export function currentDeliveryReview(text) {
+  let es = [];
+  try { es = parseLedger(text).entries; } catch { return null; }
+  return es.findLast(e => hv(e, 'kind') === 'delivery-review') ?? null;
+}
+// The corrected delivery lines of a delivery-review entry: settled `corrected` lines whose delimited touches field is exactly `delivery`.
+// An accepted, dropped or note line, or one classified otherwise, is never work here.
+export function deliveryCorrections(entry) {
+  if (!entry) return [];
+  return findingsOf(entry.raw, entry.number).filter(f => f.status === 'corrected' && touchesOf(f).value === 'delivery');
+}
+// One canonical `Govkit-Disposition` line from a parsed declaration, or null when it is not canonical.
+export const dispositionLine = ({id, review, tasks}) => `${id}=${review ? 'review' : tasks.join(',')}`;
+// A declaration the route pinned: `FINDING=review` or `FINDING=TASK[,TASK...]`, taken only from the delimited shape the CLI accepts.
+export function parseDeclaration(text) {
+  const m = /^(\d+\.\d+)=(review|[1-9]\d*(?:,[1-9]\d*)*)$/.exec(String(text ?? '').trim());
+  if (!m) return null;
+  return {id: m[1], review: m[2] === 'review', tasks: m[2] === 'review' ? [] : [...new Set(m[2].split(',').map(Number))].sort((a, b) => a - b)};
+}
+// The disposition commit the current round stands on: the newest planning route commit that pinned one, with the review entry it answers
+// and its parsed map. A correction is read only against the round it was made in; a later delivery review makes a fresh map.
+export function pinnedDisposition(repo, name) {
+  const ref = `refs/heads/${CHANGE_PREFIX}${name}`;
+  const out = git(repo, ['log', '--topo-order', '--format=%H%x1f%B%x1e', ref], {soft: true}) ?? '';
+  for (const piece of out.split('\x1e')) {
+    const at = piece.indexOf('\x1f');
+    if (at < 0) continue;
+    const body = piece.slice(at + 1), lines = [...body.matchAll(/^Govkit-Disposition: (.+)$/gm)].map(x => x[1].trim());
+    if (!lines.length) continue;
+    const label = `plan ${name}`;
+    if (!/^Govkit-Action: planning$/m.test(body) || !new RegExp(`^Govkit-Target: ${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm').test(body)) continue;
+    const reviewEntry = Number(/^Govkit-Review-Entry: (\d+)$/m.exec(body)?.[1]);
+    if (!Number.isInteger(reviewEntry)) continue;
+    const map = new Map();
+    let bad = false;
+    for (const line of lines) {
+      const d = parseDeclaration(line);
+      if (!d || map.has(d.id)) { bad = true; break; }
+      map.set(d.id, d);
+    }
+    if (bad) continue;
+    return {commit: piece.slice(0, at).trim(), reviewEntry, map};
+  }
+  return null;
+}
+// The disposition that still applies to a ledger: the pinned one when it answers the ledger's newest delivery-review entry, else null.
+export function activeDisposition(repo, name, text) {
+  const pinned = pinnedDisposition(repo, name), review = currentDeliveryReview(text);
+  return pinned && review && review.number === pinned.reviewEntry ? pinned : null;
+}
+// The approved tasks a current-round disposition reopens, in plan order: what the ordinary start, hand, loop queue and evidence gates share.
+export function repairTasks(repo, name, text = null) {
+  const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
+  const pinned = activeDisposition(repo, name, ledgerText);
+  if (!pinned) return [];
+  const named = new Set([...pinned.map.values()].flatMap(d => d.tasks));
+  let tasks = [];
+  try { tasks = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.filter(t => t.n !== null); } catch { return [...named]; }
+  return tasks.filter(t => named.has(t.n)).map(t => t.n);
+}
+// The plan's tasks that still need work: not delivered by evidence that still holds and says done, and not reopened by the current round's
+// disposition. One selection for dispatch, the ordinary start and hand, completion and the readiness gates, so no caller reads a different queue.
+export function pendingTaskList(repo, name, text = null) {
+  const done = deliveredTasks(repo, name);
+  const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
+  let es = [];
+  try { es = parseLedger(ledgerText).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* the route refuses an unreadable ledger */ }
+  for (const n of [...done.keys()]) {
+    const e = es.findLast(x => Number(hv(x, 'task')) === n);
+    if (!e || !/^done\b/i.test(hv(e, 'outcome'))) done.delete(n);
+  }
+  for (const n of repairTasks(repo, name, ledgerText)) done.delete(n);
+  return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '').tasks.filter(x => x.n !== null && !done.has(x.n));
+}
+// The evidence entry that added a task's current answer after the correction, with a base at or after its commit and a done outcome.
+// `extra` carries the entries a route is about to commit (the delivered route's draft) beside those already in the ledger.
+function repairEvidence(repo, name, {text, extra = [], correction}) {
+  let es = [];
+  try { es = parseLedger(text).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* none */ }
+  return [...es, ...extra.filter(e => hv(e, 'kind') === 'evidence')];
+}
+// The repaired tasks whose current-round evidence is not genuine yet: each needs an evidence entry added after the correction commit, with a
+// base at or after that commit and a done outcome; a partial submission, a pre-round base or an incomplete outcome leaves it outstanding.
+export function outstandingRepairs(repo, name, {text = null, extra = [], plan = null, tree = 'HEAD'} = {}) {
+  const ledgerText = text ?? readAt(repo, 'HEAD', planLedger(name)) ?? '';
+  const pinned = activeDisposition(repo, name, ledgerText);
+  if (!pinned) return [];
+  const named = [...new Set([...pinned.map.values()].flatMap(d => d.tasks))].sort((a, b) => a - b);
+  if (!named.length) return [];
+  const es = repairEvidence(repo, name, {text: ledgerText, extra, correction: pinned});
+  // Whether the correction commit is an ancestor of `at`, which binds the evidence to this round and refuses a pre-round base.
+  const after = at => at && git(repo, ['merge-base', '--is-ancestor', pinned.commit, at], {soft: true}) !== null;
+  const planText = plan ?? readAt(repo, tree, planFile(name)) ?? '', tasks = parsePlan(planText).tasks;
+  const finalLeft = named.filter(n => {
+    if (!tasks.some(t => t.n === n)) return true;
+    const e = es.findLast(x => Number(hv(x, 'task')) === n);
+    if (!e || hv(e, 'outcome') !== 'done') return true;
+    const base = String(hv(e, 'base') ?? '').trim();
+    const at = base ? git(repo, ['rev-parse', '--verify', '--quiet', `${base}^{commit}`], {soft: true})?.trim() : null;
+    return !after(at);
+  });
+  return finalLeft;
+}
 // The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's
 // assignment terms in the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
 // `now`: {plan, tree} to read the plan text and the code from (a tree id, e.g. of the worktree) instead of HEAD, for a correction not yet committed.
