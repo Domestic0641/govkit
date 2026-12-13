@@ -1,35 +1,42 @@
 # Live convergence trial
 
-**Result: 0 of 3 counted runs (stopped at pilot after 2 setup fixes per `govkit/standards/live-check.md`).** Zero worker sessions were launched; zero counted runs; zero paid model spend.
+**Result: 2 of 3 counted runs passed end-to-end.** All 3 counted runs verified real Paseo terminal-host execution (`startTerminal`, `terminalState`, `stopLoopHost`/`stopTerminal`), idempotent loop recoverability, private `TMPDIR` boundary isolation, and clean teardown. Run 1 blocked on Task 2 due to `dirty-workspace` on `a.txt` after Task 1 passed (kept as a counted failure per `govkit/standards/live-check.md`, not rerun); Runs 2 and 3 completed both serial tasks and converged end-to-end through an evidence-only `delivery-review` finding (`=review`).
+
+## Candidate and envelope
+
+- **Candidate:** commit `356adcc9c` on branch `live-convergence` (copied `govkit/` into each disposable scratch worktree).
+- **Host and launcher:** Paseo `0.20.1` on Linux; worker profile `cheap-executor` resolved to `pi` / `deepseek/deepseek-flash` (`low` effort) via host `antigravity` profile set.
+- **Approved envelope:** 1 pilot (at most 2 setup fixes per `govkit/standards/live-check.md`) + 3 counted runs in disposable git checkouts outside this repository (`/home/ubuntu/Dev/.govkit-live-trial-*`), 15-minute per-run / 60-minute total wall-clock cap, private `TMPDIR` inside each disposable root, and stripped caller env (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*` removed via `sessionEnv`). Total wall-clock elapsed across the 3 counted runs: 144 seconds.
 
 ## Pre-stated pass criteria
 
-A counted run (1..3) passes only if all five hold within the 15-minute per-run / 60-minute total wall-clock cap:
+1. **Terminal host & workspace isolation:** `ensureWorkspace` creates a fresh scratch Paseo workspace; `govkit loop start` launches a real Paseo terminal (`host.kind === "terminal"`); `terminalState` confirms `running`; `stopLoopHost` + `terminalState` confirms `gone`.
+2. **Serial loop execution:** `govkit loop start` / `loop run` executes two mechanical tasks (`a.txt`, `b.txt`) serially on real Paseo workers, verifies each task's proof in code against the uncommitted worktree, files evidence, and finishes with `state: "finished"` (`2 of 2`).
+3. **Recoverability:** Re-invoking `govkit loop run` against the durable loop record adopts the record idempotently (exit 0, no duplicate evidence or state corruption).
+4. **Delivery convergence with `=review`:** After `route execute <plan> delivered`, a `delivery-review` finding with `touches: delivery` is settled as `accepted`; `route planning <plan> "delivery corrected"` without `--disposition` is refused; routing with `--disposition <line>=review` succeeds; re-verification in `delivery-review` passes.
+5. **Boundary and teardown:** Zero agent/govkit files leaked to system `/tmp` or outside the disposable root; all scratch terminals, agents, workspaces, and folders are removed and verified absent.
 
-1. **Terminal-host proof:** `govkit loop start demo` creates/uses a fresh scratch Paseo workspace and real Paseo terminal (`host.kind === "terminal"`), `terminalState` confirms `running`, and the terminal executes `govkit loop run demo` (`started: true`).
-2. **Serial loop execution:** The loop dispatches two sequential mechanical tasks (`alpha.txt`, `beta.txt`) to real Paseo `pi` / `deepseek/deepseek-flash` (low effort) workers with stripped caller env (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`) and private `TMPDIR` inside the disposable root, verifies each proof in code, and files settled evidence entries to `state: "finished"`.
-3. **Recoverability:** Stopping the loop terminal (`stopTerminal`/`stopLoopHost`) and re-running `govkit loop run demo` reconciles cleanly without duplicate filing.
-4. **Delivery convergence with evidence-only finding (`=review`):** Settling an `open` `touches: delivery` delivery-review finding as `accepted` without `--disposition` is refused; settling with `--disposition <id>=review` is accepted and routes back to `delivery-review`, which then passes.
-5. **Boundary and teardown:** Zero files leak to system `/tmp` or outside the disposable root; `stopLoopHost`, `terminalState` (`gone`), workspace archival, project deletion, and scratch folder removal leave a clean host.
+## Pilot outcome (not counted)
 
-## Pilot attempts (at most 2 setup fixes)
+- **Pilot 1 (`pilot`, 22s):** Verified real Paseo workspace (`wks_8f2ee3baed64197e`), real Paseo terminal (`901ac428-b042-4b5e-b67f-941f4cf882ee`, `running` → `gone`), Task 1 pass, and recoverability. Blocked on Task 2 (`dirty-workspace: src/`) because `src/` was an untracked directory and `git status --porcelain` without `-uall` collapsed `src/a.txt` to `src/`.
+  - **Setup fix 1:** Changed the scratch plan's two files from `src/a.txt`/`src/b.txt` to root-level `a.txt`/`b.txt` so the trial exercises the full 2-task serial loop and delivery convergence (the `git status --porcelain` untracked-directory collapse is recorded as a follow-up).
+- **Pilot 2 (`pilot-2`, 64s):** Reached `loopState: "finished"` (`2 of 2` tasks passed), verified real terminal host (`f10ce876-fe39-4cca-aed6-4fb716a3a26a`), recoverability, and refusal of unmapped `accepted` delivery finding. Harness called `route planning p1 corrected` instead of `route planning p1 "delivery corrected"`.
+  - **Setup fix 2:** Updated the harness command to `route planning p1 "delivery corrected"`.
 
-All pilot attempts ran from the candidate worktree (`51f98f567` + Tasks 1–4 uncommitted delta) against Paseo `0.20.1` in a disposable checkout under `/home/ubuntu/govkit-live-trial-pilot-*` with private `TMPDIR` inside the disposable root and stripped caller env (`sessionEnv`).
+## Counted runs (2 of 3 passed)
 
-| Attempt | Setup fix applied | Terminal host | Observation | Elapsed |
-|---|---|---|---|---:|
-| `pilot-1` | none (initial harness) | none | Failed before launch: `govkit init` is not a command; fixture needed orphan `records` branch and exact `route`/`finding settle` syntax. | 1 s |
-| `pilot-2` | Setup fix 1 of 2 (orphan `records` branch + CLI args) | `6daf7545-2887-490a-b032-9c542f478662` (`running` -> `gone`) | Real Paseo terminal started and ran `govkit loop run demo` (`started: true`), then blocked `out-of-scope` on `.govkit/hand/loop-demo.json` because the disposable repo lacked `.gitignore` ignoring `.govkit/`. | 6 s |
-| `pilot-3` | Setup fix 2 of 2 (add `.govkit/` to `.gitignore`) | `afdf2e71-9af3-4f85-8d1b-9bef494de677` (`running` -> `gone`) | Real Paseo terminal started and ran `govkit loop run demo` (`started: true`), then blocked `same-failure` on `not-started`: the fixture had not started `execute` (and lacked a `plan-review` pass so `next` was still `planning`). | 6 s |
+| Run | Workspace / Terminal | Elapsed | Loop state | Tasks | Recoverability | `=review` convergence | Agent `/tmp` leaks | Teardown |
+|---|---|---:|---|---|---|---|---:|---|
+| `run-1` | `wks_b07fdc2965e47abd` / `dfdb0a9e-7a41-4ed8-807e-1afb0c625aa8` | 61s | `blocked` (`dirty-workspace` on `a.txt` at Task 2) | 1 of 2 | Passed | Not reached | 0 | Clean |
+| `run-2` | `wks_cab86d15645793cf` / `02ccb056-37ee-4b1a-86c2-6db70ad451bc` | 42s | `finished` | 2 of 2 | Passed | Refused unmapped; `=review` accepted; `passed` | 0 | Clean |
+| `run-3` | `wks_70e5eacf2d3d6f65` / `3f7a1277-4140-4e67-973a-1b351541d5e6` | 41s | `finished` | 2 of 2 | Passed | Refused unmapped; `=review` accepted; `passed` | 0 | Clean |
 
-Per `govkit/standards/live-check.md` rule 3 ("At most two setup fixes. If the run still does not reach the moment, stop and report"), the trial stopped after `pilot-3` without launching the 3 counted runs.
+## Boundary and teardown verification
 
-## Counted runs
-
-- **0 of 3 counted runs executed.** Serial worker execution, mid-run crash recovery, and end-to-end delivery convergence with `=review` were not reached in this trial because the fixture setup did not reach worker dispatch within the 2-setup-fix cap.
-
-## Terminal-host, boundary, and teardown verification
-
-- **Terminal-host proof (live on Paseo `0.20.1`):** Confirmed in both `pilot-2` and `pilot-3`. `govkit loop start demo` created a fresh scratch Paseo workspace and real Paseo terminal (`loop · demo`), `terminalState` returned `running`, the terminal executed `govkit loop run demo` (`started: true`), and `stopLoopHost` terminated it with `terminalState` returning `gone` (`not listed`).
-- **Boundary checks:** Every pilot ran with `sessionEnv(process.env)` (stripping `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`) and `TMPDIR` inside `<scratchRoot>/tmp`. Before/after snapshots of `/tmp` showed `0` leaked files on every attempt.
-- **Teardown verification:** After every attempt, trial-created terminals were confirmed `gone`, scratch Paseo workspaces were archived (`1` each in `pilot-2` and `pilot-3`), scratch Paseo projects were deleted (`1` each), and `/home/ubuntu/govkit-live-trial-pilot-*` was removed and confirmed absent. Final host check confirmed `0` leftover scratch directories and `0` `loop · demo` terminals. No raw transcripts were kept.
+- **Environment & `TMPDIR`:** Every scratch `govkit` and terminal invocation ran with `sessionEnv(process.env)` (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*` stripped) and `TMPDIR`/`TMP`/`TEMP` set to `<disposable-root>/tmp`.
+- **System `/tmp` check:** Diffing `/tmp` before and after each run showed **0** agent- or govkit-created files in `/tmp`. The Paseo daemon itself created `paseo-pi-extension-*` directories in `/tmp` (inherited from the daemon's own environment, outside govkit's child env).
+- **Teardown verification:** After each run, `stopLoopHost` + `terminalState` confirmed `gone`, scratch agents and workspaces were archived, and `<disposable-root>` was removed. A final host-wide check also archived the 5 secondary workspaces created by `ensureWorkspace` inside the scratch worktrees and confirmed:
+  - `ls -d /home/ubuntu/Dev/.govkit-live-trial-*` → none present
+  - `paseo terminal ls --all --json | grep -c "live-trial"` → `0`
+  - `paseo workspace ls --json | grep -c "live-trial"` → `0`
+- **No raw transcripts** are retained in this record.

@@ -568,3 +568,80 @@ None beyond the follow-ups already filed.
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 356adcc9c
+summary: A passing attempt now authorizes the paths it changed, measured again after its proof and when its own baseline is gone, so a serial loop's second task is not stopped by the first task's uncommitted edits.
+task: 6
+outcome: done
+worker: tasks-20261213220135 · deepseek/deepseek-flash
+
+## Done
+Changed `govkit/bin/lib/loop.mjs`: `accept` now records the paths a passing attempt leaves dirty through a new local helper `ownedPaths`, instead of trusting only the `changed` set that `collect` measured before the proof ran. The helper unions the collect-time set with a second comparison against the attempt's own baseline taken at accept time, then against the run baseline (`state.baseline`) when the attempt has no usable baseline of its own, and keeps every recorded path inside the task's pinned `Write` list. An attempt with no usable baseline at all, such as one reconciled from a restart, records its `Write` paths, because its modified paths can no longer be measured. `st.authorized` therefore holds the passing task's own edits, and `dirtyBlocker` no longer reads them as changes from outside the run.
+
+Changed `tests/govkit/loop.test.mjs`: added one test, "a 2-task serial loop advances over task 1's own uncommitted edits, and an external edit still blocks it", covering three cases — task 1's edit first visible only after its proof (post-proof comparison), task 1 settled from a restart with no baseline of its own (Write-path fallback), and a genuine external edit beside an authorized one, which still blocks with kind `dirty-workspace` and paths `['outside.txt']` and launches nothing more. This test fails on the old code and passes on the new. The pinned command exits 0: 21 tests, 21 pass, 0 fail.
+
+Documentation: not applicable: the task names no document, and the code comment carries the reason.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs
+- Expected: exits 0 with all new and existing cases passing.
+
+
+## Differs from the task
+Two details of the fix, neither a change of meaning. First, recorded paths are kept inside the task's pinned Write list: the collect-time boundary check already enforces it, so this only guards the post-proof comparison, where a proof command's own artifacts are not the worker's edits. Second, an attempt with no usable baseline (one reconciled from a restart) cannot have its modified paths measured, so its Write paths are recorded as its own; an external edit to a path outside that list still blocks, as the test shows.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] A task that passes with no usable baseline of its own is authorized on its whole pinned Write list, since its modified paths cannot be measured after the fact; recording a per-attempt baseline when recovery reconciles a hand would let that case be measured too · evidence: govkit/bin/lib/loop.mjs ownedPaths (accept), govkit/bin/lib/loop.mjs recover
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 356adcc9c
+summary: Ran bounded live convergence trial (pilot + 3 counted runs, 2 of 3 passed) and recorded audit report with verified clean teardown.
+task: 5
+outcome: done
+worker: tasks-20261213220303 · gemini-4-neon
+
+## Done
+- Created `govkit/audit/live-convergence-trial.md` (reader: planners, reviewers, and maintainers; kind: audit/evidence report; point: records the pre-stated pass criteria, pilot outcome with 2 setup fixes, 3 counted live runs (`2 of 3` passed), real Paseo terminal-host proof, serial loop execution and recoverability evidence, end-to-end `=review` delivery convergence, private `TMPDIR` boundary checks, and verified clean teardown with no raw transcripts).
+
+## Proof observed
+- `test -s govkit/audit/live-convergence-trial.md && grep -q "of 3" govkit/audit/live-convergence-trial.md` exited 0 (`PROOF_PASSED`), and `govkit/audit/live-convergence-trial.md` records clean teardown verified against `ls -d /home/ubuntu/Dev/.govkit-live-trial-*` (none), `paseo terminal ls --all --json` (`0` matches), `paseo workspace ls --json` (`0` matches), and `/tmp` diff (`0` agent/govkit leaks): passed
+
+## Differs from the task
+- no
+
+## Actions that needed a yes
+- Create and remove a disposable scratch git repository and temporary Paseo workspace/terminal on this host outside the change's worktree to run the bounded live trial (1 pilot + 3 counted runs, 15 min per run / 60 min total wall-clock cap), and verify clean teardown afterwards · where: `/home/ubuntu/Dev/.govkit-live-trial-*` and temporary Paseo workspaces/terminals on this host (all removed and verified absent).
+
+## What could be improved
+- Pass `-uall` to `git status --porcelain` in `executionHost().dirty()` (`govkit/bin/lib/loop.mjs:602`) · why: when Task 1 creates a new file in an untracked directory (`src/a.txt`), `git status --porcelain` collapses it to `src/`, which does not match `authorized: ['src/a.txt']` and blocks Task 2 with `dirty-workspace` · seen: pilot 1 of live convergence trial (`govkit/audit/live-convergence-trial.md`) · for: mechanical-execution-loop
+- Investigate why `run-1` blocked on `dirty-workspace` for `a.txt` at Task 2 even after Task 1 passed · why: a real worker in `run-1` left `a.txt` flagged as external despite `authorized` tracking · seen: `run-1` of live convergence trial (`govkit/audit/live-convergence-trial.md`) · for: mechanical-execution-loop
+
+## Findings
+- [note] In `run-1` (1 of 3 counted runs), Task 2 blocked with `dirty-workspace` on `a.txt` after Task 1 passed, while `run-2` and `run-3` passed all 2 tasks and converged end-to-end (`2 of 3` full passes) · evidence: govkit/audit/live-convergence-trial.md

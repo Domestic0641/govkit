@@ -178,6 +178,38 @@ test('a pre-existing edit blocks a run, while an earlier passing task\'s uncommi
   assert.deepEqual(host.calls.launch.map(x => x.task), [1, 2]);
 });
 
+test('a 2-task serial loop advances over task 1\'s own uncommitted edits, and an external edit still blocks it', () => {
+  const passing = () => ({ok: true, verdict: 'passed', boundedOutput: '', command: 'test -f f1.txt'});
+  // Task 1's edit only shows up after its proof ran, so the comparison taken while collecting saw nothing: what it wrote is still the run's own work.
+  const proven = new Set(); let filed = 0;
+  const late = hostOf({changed: loop => (proven.has(loop.state.current?.task) ? [`f${loop.state.current.task}.txt`] : []),
+    dirty: () => (filed ? ['f1.txt'] : []), result: results({'1:1': returned(1), '2:1': returned(2)})});
+  const one = policyOf({proof: (loop, rec) => { proven.add(rec.n); return passing(); }, file: () => { filed += 1; return {ok: true}; }});
+  const first = make({policy: one.p, host: late.host});
+  assert.equal(runLoop(first).state, 'finished', 'task 2 is not stopped by task 1\'s uncommitted edit');
+  assert.deepEqual(late.calls.launch.map(x => x.task), [1, 2]);
+  assert.deepEqual(first.state.authorized, ['f1.txt', 'f2.txt']);
+  // A loop restarted on task 1's returned result has no baseline of its own left to compare with: its Write paths still count as its own work.
+  const run = 'loop-20261213000000', store = memoryStore();
+  const back = hostOf({result: results({'2:1': returned(2)}), dirty: () => ['f1.txt']});
+  const two = policyOf();
+  const resumed = engine({plan: 'demo', run, policy: two.p, host: back.host, store, clock: () => 1000});
+  recover(resumed, [{id: 'hand-1', owner: 'loop', state: 'returned', awaitingFiling: true, loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'},
+    result: {text: result(1)}}]);
+  assert.equal(runLoop(resumed).state, 'finished', 'task 1\'s own edit does not read as an outside change after a restart');
+  assert.deepEqual(back.calls.launch.map(x => x.task), [2]);
+  // An edit the run did not make is still a stop, even beside a path the run does own.
+  let done = 0;
+  const outside = hostOf({changed: () => ['f1.txt'], dirty: () => (done ? ['f1.txt', 'outside.txt'] : []),
+    result: results({'1:1': returned(1), '2:1': returned(2)})});
+  const three = policyOf({file: () => { done += 1; return {ok: true}; }});
+  const loop = make({policy: three.p, host: outside.host});
+  assert.equal(runLoop(loop).state, 'blocked');
+  assert.equal(loop.state.blocker.kind, 'dirty-workspace');
+  assert.deepEqual(loop.state.blocker.paths, ['outside.txt']);
+  assert.deepEqual(outside.calls.launch.map(x => x.task), [1], 'nothing is launched over the outside edit');
+});
+
 test('the same failure repeating stops the loop instead of retrying it, and a timeout stops it without a second worker', () => {
   const same = hostOf({result: results({'1:1': returned(1), '1:2': returned(1)})});
   const p1 = policyOf({proof: () => failedProof('not ok 1 - the same failure')});
