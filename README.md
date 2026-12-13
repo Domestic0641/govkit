@@ -93,8 +93,3 @@ Run `bin/govkit status` to see where things stand, and `bin/govkit next
   merge. The GitHub workflow runs that check on each push.
 - `AGENTS.md`: the rules for agents working here.
 - `bin/govkit`: runs the kit as committed on `main`.
-
-## The old kit
-
-`legacy/` is the old kit (the OpenSpec Governance Kit), kept for reference.
-Nothing runs from it.
