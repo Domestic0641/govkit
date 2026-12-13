@@ -661,4 +661,27 @@ none
 - none
 
 ## Findings
-- [open] The reported green run used two changes to checkpointed tests outside the routing task’s Write list: remove an undefined assertion argument and count delivery verdicts rather than plan verdicts. The planner restored both files and saved the proposed two-file patch locally. Authorize only those fixture repairs in planning, then run the original focused group against the corrected candidate; do not weaken the assertions or make a second checkpoint. · evidence: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, and this entry’s deviations · touches: tasks
+- [corrected] The reported green run used two changes to checkpointed tests outside the routing task’s Write list: remove an undefined assertion argument and count delivery verdicts rather than plan verdicts. The planner restored both files and saved the proposed two-file patch locally. Authorize only those fixture repairs in planning, then run the original focused group against the corrected candidate; do not weaken the assertions or make a second checkpoint. · evidence: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, and this entry’s deviations · touches: tasks · why: Allow only the two identified fixture repairs, preserve the checkpointed behavioral assertions, and repeat the unchanged focused proof on the corrected fixtures. No additional local checkpoint is authorized.
+
+---
+
+entry: 11
+kind: owner-answer
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: planning
+route: corrected
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: Yes
+base: eec2fd125
+summary: the owner answered 7 rounds of findings
+
+## Rounds answered
+- entry 4
+- entry 5
+- entry 6
+- entry 7
+- entry 8
+- entry 9
+- entry 10

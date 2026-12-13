@@ -152,8 +152,8 @@ Profile: cheap-executor: a single contract adapter with focused command-run proo
 
 ### 5. Route delivery corrections to actual approved work or review
 Realizes: loop-filing-receipt
-Write: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`
-Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
+Write: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/delivery-gates.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
 Mechanical: ineligible: shared route, evidence, and hand authority boundary requires integration judgment
 Actions: none
 - 5.1 `govkit/bin/govkit.mjs`: Support the repeatable `--disposition FINDING=review|TASK[,TASK...]` argument on `delivery corrected` and on reviewed `corrected` when there is a real mixed correction within the approved Meaning. All other routes reject the option and retain existing guards.
@@ -163,6 +163,8 @@ Actions: none
 - 5.5 `govkit/bin/lib/hand.mjs`: In both ordinary and loop packets attach only the correction lines linked to that hand's approved tasks, with bounded context. Do not alter pinned write/read lists, allowed actions, proof or hand authority. The ordinary path and loop must both come from the same current selection rather than stale packet text.
 - 5.6 `govkit/bin/lib/action.mjs`: At real loop admission pass the computed pending task queue into the engine and check repair freshness on execute delivered and the passing verdict. Check-only refusal may not write.
 - 5.7 `govkit/bin/lib/loop.mjs`: Seed the actual queue from admission, preserving the eligible prefix of pending work (not the full plan prefix) and the pinned plan/terms for each task. Persist and adopt the same pending queue; do not revive an already-delivered task, silently drop a selected task, or continue through an outstanding ineligible task.
+- 5.8 `tests/govkit/action-corrections.test.mjs`: Remove the undefined assertion message that prevents the unqualified delivered-route assertion from running. Keep the refusal and validator exactly as checkpointed.
+- 5.9 `tests/govkit/delivery-gates.test.mjs`: Count only delivery-review verdicts in the two delivery assertions, not the plan review’s verdict. Keep the expected counts and scenarios exactly as checkpointed. For this correction, retain the previously filed implementation and do not change any other test or source; the two fixture repairs and the same focused proof are the remaining work.
 Proof: `node --test --test-name-pattern='delivery disposition' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs` exits 0 with the mapped repair, evidence-only, and compatibility cases passing.
 Where: a worker
 Profile: executor: keeps related routing, evidence and hand changes coherent; the independent review checks the boundaries.
