@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: delivery-convergence
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
