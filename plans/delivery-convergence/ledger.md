@@ -1919,3 +1919,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 44
+kind: delivery-review
+record: plan-ledger
+plan: delivery-convergence
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: none needed
+base: b548cb942
+summary: launch-contract.test.mjs now passes, but the project check fails in tests/govkit/action-intent.test.mjs:577 because the test expects execute after a delivery-only correction instead of delivery-review.
+reviewer: same context · model unknown
+
+
+## What was corrected
+Added `notify` coverage (`notifySession` and `send` answer) to `tests/govkit/launch-contract.test.mjs` in commit `b548cb942` to settle finding 40.1.
+
+## Checked against
+Read the mechanical check on `b548cb942`, finding 40.1, commit `b548cb942` (`tests/govkit/launch-contract.test.mjs`: +3 -2), and task 7. Both task 6 and task 7 proofs pass (`exit 0`), and `launch-contract.test.mjs` no longer fails, but the project check still exits 1 on `tests/govkit/action-intent.test.mjs:577` (`start execute after a correction`), where `start` now routes a delivery-only settlement directly to `delivery-review` per task 10.
+
+## Findings
+- [open] The project check fails in `tests/govkit/action-intent.test.mjs:577` (`start execute after a correction`) with `not-next (stop): the next action for plan p1 is delivery-review, not execute` because task 10 changed `delivery corrected` to return straight to `delivery-review` when no task was touched · evidence: Mechanical check project check output (exit 1, 312.4 s) and `tests/govkit/action-intent.test.mjs:577-584` · touches: delivery
