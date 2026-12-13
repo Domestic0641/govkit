@@ -1807,3 +1807,39 @@ summary: the owner answered 3 rounds of findings
 - entry 27
 - entry 29
 - entry 31
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: delivered
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: none needed
+base: d74633499
+summary: Fixed repairFreshness draft check in deliver.mjs so repair drafts with code edits pass; all 7 delivery disposition tests in action-corrections.test.mjs and action-intent.test.mjs pass.
+task: 13
+outcome: done
+worker: this session
+
+## Done
+- `tests/govkit/action-intent.test.mjs` (13.1): already updated in `3b05ac76d` so worker-handed tasks use `Where: a worker` and accept the short execute start.
+- `govkit/bin/lib/deliver.mjs` (13.2): split `termsHold` from `holdsNow` in `repairFreshness` so an uncommitted draft (`e.drafted`) checks standing task terms against `pinned.commit` without rejecting the draft's own code edits in `worktreeTree`.
+
+## Proof observed
+- `node --test --test-name-pattern='delivery disposition' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs` exited 0: 7 tests, 7 passed, 0 failed. passed
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

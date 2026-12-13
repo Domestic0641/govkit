@@ -329,9 +329,12 @@ export function repairFreshness(repo, name, {text = null, extra = [], plan = nul
   const tasks = parsePlan(plan ?? readAt(repo, tree, planFile(name)) ?? '').tasks, holds = at => at && git(repo, ['merge-base', '--is-ancestor', at[0], at[1]], {soft: true}) !== null;
   const baseOf = e => { const b = String(hv(e, 'base') ?? '').trim(); return b ? git(repo, ['rev-parse', '--verify', '--quiet', `${b}^{commit}`], {soft: true})?.trim() ?? null : null; };
   // The task's standing terms and the code its entry found: compared with the approved plan and the current candidate, never with arbitrary prose.
-  const holdsNow = (at, task) => {
+  const termsHold = (at, task) => {
     let then; try { then = parsePlan(readAt(repo, at, planFile(name)) ?? '').tasks.find(t => t.n === task.n); } catch { then = null; }
-    if (!then || termsOf(then) !== termsOf(task)) return false;
+    return !!then && termsOf(then) === termsOf(task);
+  };
+  const holdsNow = (at, task) => {
+    if (!termsHold(at, task)) return false;
     const was = codeId(repo, name, at), now = codeId(repo, name, tree);
     return was === now || laterTaskFiles(repo, was, now, task, tasks);
   };
@@ -340,7 +343,7 @@ export function repairFreshness(repo, name, {text = null, extra = [], plan = nul
     const addedAt = !e ? null : e.drafted ? head : Number.isInteger(e.number) ? added.get(e.number) ?? null : null;
     // A draft has no code of its own yet: its terms are the correction's, and its base is bound by the candidate it will be added on.
     const genuine = !!task && !!e && hv(e, 'outcome') === 'done' && (e.drafted || entrySound(e)) && !!at && !!addedAt
-      && holds([pinned.commit, at]) && holds([at, e.drafted ? head : `${addedAt}^`]) && holdsNow(e.drafted ? pinned.commit : addedAt, task);
+      && holds([pinned.commit, at]) && holds([at, e.drafted ? head : `${addedAt}^`]) && (e.drafted ? termsHold(pinned.commit, task) : holdsNow(addedAt, task));
     if (genuine) out.genuine.set(n, {number: e.number, drafted: !!e.drafted}); else out.outstanding.push(n);
   }
   return out;
