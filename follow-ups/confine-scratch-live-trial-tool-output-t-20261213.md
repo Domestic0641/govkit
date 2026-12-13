@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: loop-filing-and-timeout
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
