@@ -316,3 +316,50 @@ Answers the plan-review findings on the Meaning: raised Risk to middle for relax
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: phase-one-follow-up-hygiene
+action: plan-review
+route: passed
+date: 2026-12-13
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: 43833e52c
+summary: In-context re-check passed: all 6 findings from entry 2 are resolved in commit 43833e52c.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 43833e52c: plans/phase-one-follow-up-hygiene/plan.md; items phase-one-follow-up-hygiene; purposes planning; research reports #242 and #243; the inputs printed by the start.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Every file edited by Tasks 1–4 is listed in Parts affected (including `govkit/bin/lib/records.mjs` added in Task 1). Task ordering is fixed: Task 1 updates kit-text templates, `records.mjs` validation (`OPTIONAL` `raised-by` and `## Merged from <id>` headings), and `text-limits.txt` first, so Tasks 2, 3, and 4 each pass their own focused proofs in order. Task 2 includes the `tests/govkit/action-intent.test.mjs:58` `countsLine` update and rejects self/non-open merges. Task 4 specifies the exact `intentSpec` `followUps` contract for `action.mjs` and `plan.mjs`.
+
+## Are the Tests and Documentation sections sound?
+Yes. Every test file in `### Tests` names the behaviour protected, regression risk, cheapest method, and owning task; `### Documentation` covers `govkit/records/README.md` with its reader, kind, and point.
+
+## Are the stated risks true, and what was left out?
+Yes. Legacy follow-ups without `raised-by` remain valid because `records.mjs` adds `raised-by` to `OPTIONAL`; kit-text net growth is tracked for owner confirmation at completion; `footChanges` relaxation is strictly scoped to append-only `## Merged from <id>` blocks.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Tasks 1–4 deliver all six scenarios of `planning` R5 and serve the `planning` capability without duplicating kit text (`governance-ledger.md` and `rules/follow-ups.md` deduplicated).
+
+## Is the research enough to judge the approach?
+Yes. The plan now cites `#242` and `#243`, which mapped every affected file, line anchor, validation rule, and pinning test.
+
+## Is there a better way the plan did not list?
+No. The simpler alternatives (reusing `done`/`dropped` or leaving `## Follow-ups read` beyond-only) are weighed and rejected for clear reasons; the owner approved append-only `## Merged from <id>` blocks.
+
+## Is the plan's level right?
+Yes. Risk is now `middle` (matching the guard-relaxation floor in `govkit/rules/ratings.md`), Openness is `middle`, and Reach is `middle`.
+
+## What could be improved
+none
+
+## Findings
+none
