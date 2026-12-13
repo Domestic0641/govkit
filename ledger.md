@@ -7027,3 +7027,20 @@ Start `loop-filing-receipt` now with an independent plan review (risk middle, op
 - `reconcile-what-the-execution-loop-accept-20261213` (for `execution`): taken up by `loop-filing-receipt`.
 - `a-delivery-corrected-settlement-that-nam-20261213` (for `planning`): taken up by `loop-filing-receipt`.
 - Other open `execution`, `review`, and `planning` follow-ups: left for separate items.
+
+---
+
+entry: 64
+kind: withdrawn
+record: governance-ledger
+action: planning
+route: withdrawn
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: Yes and this is another kit defect
+base: 4cd48c288
+summary: the plan loop-filing-and-timeout was withdrawn; no approval was recorded on change/loop-filing-and-timeout, so it was removed with the plan and its review
+concerns: loop-filing-receipt
+
+## What was withdrawn
+The plan loop-filing-and-timeout, for the items loop-filing-receipt. No approval was recorded on change/loop-filing-and-timeout, so the command removed the branch, with the plan and its review, its worktree, its drafts and its workspaces.
