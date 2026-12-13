@@ -16896,3 +16896,144 @@ was not read (no launcher call was made during this investigation).
 ## Supersedes
 
 None.
+
+---
+
+entry: 223
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 80533278-24e5-4b3c-b6b1-5728be674141
+authority: none needed
+base: a75aba7c2
+summary: Map repository surfaces, requirement boundaries, and overlaps for execution-loop and delivery-convergence hardening
+concerns: review, execution, owner-approvals, planning, completion
+status: open
+
+## Question
+Which repository surfaces (code modules, `capabilities/` requirements, and tests) relate to hardening the execution loop and delivery-convergence workflow across two candidate items:
+1. **Delivery convergence & evidence-loop defect fixes:**
+   - `evidence-stale` deadlock when revising a simple multi-task plan (`revising-a-simple-multi-task-plan-deadlo-20261213`): `reviewBase` vs `passEvidenceGate` vs `deliveredTasks`, and why `execute` only files one evidence draft per cycle or drops completed task evidence when the loop stops (seen in `plans/loop-wait-timeout/ledger.md` and `plans/loop-and-check-fixes/ledger.md`).
+   - Delivery-review hand-packet template heading mismatch (`the-hand-packet-s-delivery-review-templa-20261212`, `make-handed-delivery-review-packets-use-20261211`, `the-delivery-review-packet-s-entry-to-fi-20261209`, `the-entry-a-delivery-review-packet-gives-20261208`).
+   - Background delivery-check reuse notice missing on `start` (`the-start-of-a-delivery-review-says-noth-20261213`) and stale `verification/<plan>/run.json` left behind by `removeChange`.
+   - Whether `execute` reuses incomplete evidence (`check-the-outcome-of-evidence-before-reu-20261211`, `review-whether-execute-should-reuse-inco-20261211`).
+2. **Simple-path plan revision without unnecessary owner stops:**
+   - Why amending `Parts affected` / adding a fix-up task within an approved simple item's scope, ratings, and `Actions: none` triggered a `revised meaning` owner stop in `plans/loop-wait-timeout/ledger.md` (entry 3), and what existing requirements in `capabilities/owner-approvals/`, `capabilities/authority/`, `capabilities/proportion/`, `capabilities/planning/`, and `capabilities/review/` say about simple-path revisions.
+   - Related plan-revision parser/validator friction: `allow-a-plan-revision-to-cite-paths-alre-20261212` and `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`.
+
+Decision served: Decide in Phase 1 (a) whether to split this into two independent items or one, (b) whether any requirement in `capabilities/` must be added or changed (or if all are defect fixes under existing requirements), and (c) confirm zero conflicts with `automatic-in-place` or open plan `research-completeness`.
+
+## Where to look
+Repository only:
+- `govkit/bin/lib/action.mjs` (`reviewedPlan`, `passEvidenceGate`, `plan written`, `onlyItemYes`, simple-path approval checks, `delivery-review` start)
+- `govkit/bin/lib/deliver.mjs` (`reviewBase`, `deliveredTasks`, `initiateCheck`, `checkFor`)
+- `govkit/bin/lib/hand.mjs` (delivery-review packet template, `fileLoopEvidence`, `appendEntries`)
+- `govkit/bin/lib/loop.mjs` and `govkit/bin/lib/complete.mjs` (`removeChange` / `verification-run.mjs`)
+- `govkit/bin/lib/plan.mjs` (`parseParts`, path checks on plan revisions)
+- `capabilities/review/requirements.md`, `capabilities/execution/requirements.md`, `capabilities/owner-approvals/requirements.md`, `capabilities/authority/requirements.md`, `capabilities/planning/requirements.md`, `capabilities/completion/requirements.md`
+- `plans/loop-wait-timeout/ledger.md`, `plans/loop-and-check-fixes/ledger.md`
+
+## Budget and stop
+Short, targeted repository-only pass (one research worker, ~5 minutes). Stop once each defect's exact file/function seam, its requirement status (existing vs. change needed), and any overlap with `automatic-in-place` or `research-completeness` are verified from the files.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand convergence-hardening --unit research`) to keep the planning session's context small and comply with research R4.
+
+---
+
+entry: 224
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 80533278-24e5-4b3c-b6b1-5728be674141
+authority: none needed
+base: a75aba7c2
+summary: Every candidate defect traced to a named code seam; all six are defect fixes under existing requirements, no requirement change is needed, and the two candidate items should be split
+concerns: review, execution, owner-approvals, planning, completion
+answers: 1
+outcome: answered
+
+## Answer
+
+Repository-only pass. The packet's "Where to look" names `capabilities/<name>/requirements.md`; the requirement files are `capabilities/<name>.md` (one file per capability, no subfolders). Every surface below was read at HEAD `a75aba7c2`.
+
+**Observed (read from the files).**
+
+1. Stale evidence deadlock on a revised simple plan. On the simple path there is no review, so `reviewedPlan` falls back to the `plan written` commit (`govkit/bin/lib/action.mjs:127-131`), and `reviewBase` is that commit (`govkit/bin/lib/deliver.mjs:29`). `passEvidenceGate` requires every task's evidence `base` to be at or after `reviewBase` and refuses `evidence-stale` otherwise (`govkit/bin/lib/action.mjs:1094-1114`, refusal at `:1113`). At the same time `deliveredTasks` reports a task as done, and so not to be handed again, whenever the task's assignment terms and the code are unchanged since its evidence commit (`govkit/bin/lib/deliver.mjs:216-230`). Revising a simple multi-task plan adds a new `plan written` commit: `reviewBase` moves forward, the earlier tasks' evidence bases are now behind it, so the gate rejects evidence for tasks the kit also refuses to re-run. The two predicates use different notions of "still valid" and nothing reconciles them. Inferred from the two functions read together; not reproduced by a run.
+
+2. One evidence draft per cycle, and evidence dropped when the loop stops. `execute` has one evidence draft file for the target, and every start records the draft's sha (`started.drafts[draftFile].sha1`, `govkit/bin/lib/hand.mjs:900`). `appendEntries` writes `written = (untouched ? added : cur + SEP + added)` (`govkit/bin/lib/hand.mjs:893-908`): when the draft still matches the sha the current start recorded, the appended entries replace the draft instead of adding to it. A loop that stops and is started again therefore has one draft whose baseline is whichever start wrote the skeleton last, so entries filed in an earlier cycle survive only if they were committed. `fileLoopEvidence` files each returned hand into that same draft (`govkit/bin/lib/hand.mjs:1006-1024`) and never commits. This is the mechanism behind the lost evidence in `plans/loop-and-check-fixes/ledger.md` and the delivery pass in `plans/loop-wait-timeout/ledger.md` entry 5 (which records a project check run and green proofs after the stop). Inference from code; the ledgers show the symptom.
+
+3. Delivery-review packet headings. The packet skeleton is made with `newEntry(kitRoot, tpl.id, tpl.entry, header)` and no `{holds}` (`govkit/bin/lib/hand.mjs:587`), while `record submit` passes the plan's holds (`govkit/bin/lib/record-cmd.mjs:139`) and refuses a heading that is not due (`govkit/bin/lib/records.mjs:204`). A section that is not due is therefore printed in the packet and refused on submission. The two headings named in the older follow-ups now exist in the template (`govkit/records/plan-ledger.md:272-273` "Does the result stay within its listed parts…" marked `> When: simple`, and `:293` "Is each scenario shown by evidence?"), so the 20261209/20261208 form of the defect ("not one of the template's headings") is stale; the 20261212 form ("a heading the template and submit do not accept") is current and is caused by the missing holds at `hand.mjs:587`.
+
+4. Reuse notice missing on a delivery-review start. `initiateCheck` adds its reuse line to the returned `output` (`govkit/bin/lib/deliver.mjs:747`) but not to `dc.text` (`:526`), and the start card builds its `## Mechanical check` section from `dc.text` only (`govkit/bin/lib/action.mjs:743`). So a start that reuses a passed held check prints no reuse line; the foreground `checkFor` path does. Confirmed at both seams.
+
+5. Stale verification record after `removeChange`. Verification runs live outside the worktree, under the git common dir: `<common>/govkit/verification/<plan>/run.json` (`govkit/bin/lib/verification-run.mjs:19-25`). `removeChange` removes the worktree, the branch, drafts, hands and workspaces through `cleanup` (`govkit/bin/lib/complete.mjs:475-497`), and `cleanup` removes only the worktree and branch (`govkit/bin/lib/integrate.mjs:198-221`). Nothing removes `verification/<plan>`. Confirmed by reading both.
+
+6. Simple-path revision forced an owner stop. `fillApproval` sets `revised = !reviewed && hasApproval(repo, t)` and then writes `approved: revised meaning` only with the owner's words (`govkit/bin/lib/action.mjs:1966-1975`), and the `plan written` route refuses to record it without them (`:1390-1400`). There is no exemption for a revision that a simple item's own yes already covers: any plan that already has an approval entry is treated as a revised meaning. In `plans/loop-wait-timeout` entry 1 recorded `approved: meaning` on a plan whose three ratings were all low and whose ask used the simple `after your yes` text; entry 3 then had to record `approved: revised meaning` for adding one test file to `Parts affected` and one fix-up task. So the stop was the code's behaviour, not a requirement's demand. Confidence high for the mechanism; the judgement that the revision was inside the item's scope is the planner's.
+
+**Inferred / judgement (not settled here).**
+- Whether each of items 1, 3, 4, 5, 6 is a defect or an intended safeguard: the requirements do not distinguish "the plan's Meaning" from "its parts and tasks" for simple work, so requirement R8 (owner stopped only to approve what is wanted, the plan and acceptance; simple work stops once, `capabilities/owner-approvals.md:133`) and R2 (`capabilities/authority.md:22-28`: a change to approved meaning needs the owner) pull in opposite directions for a simple plan's parts list. The planner decides; the code has no third position, which is the finding.
+- Sub-questions 1 and 2 are separate in code (evidence lifecycle vs approval routing) with no shared function; the packet's own two candidate items are cleanly separable on these files.
+
+## Repository surfaces
+
+- `govkit/bin/lib/action.mjs` · `reviewedPlan` (`:127-131`), `passEvidenceGate` and its `evidence-stale` refusal (`:1094-1114`), the `plan written` owner gate and `revised meaning` condition (`:1390-1400`), `fillApproval`/`changedParts` (`:1947-1990`), the start card's `## Mechanical check` (`:743`) · the seam for defects 1, 4, 6 · `exists`
+- `govkit/bin/lib/deliver.mjs` · `reviewBase` (`:29`), `deliveredTasks` (`:216-230`), `deliverCheck` reuse text (`:526`), `initiateCheck` reuse line (`:725-760`, line 747) · defect 1 and 4 · `exists`
+- `govkit/bin/lib/hand.mjs` · packet skeleton without `holds` (`:587`), `appendEntries` untouched-replacement (`:893-908`), `fileLoopEvidence` (`:1006-1024`) · defects 2 and 3 · `exists`
+- `govkit/bin/lib/loop.mjs` · the serial loop, `executionPolicy` (files one evidence entry per passed task, `:500-540`), `readOnlyPolicy` · defect 2 and the overlap with `research-completeness` · `exists`
+- `govkit/bin/lib/complete.mjs` · `removeChange` (`:475-497`) · defect 5 · `exists`
+- `govkit/bin/lib/integrate.mjs` · `cleanup` (`:198-221`): worktree and branch only · defect 5 · `exists`
+- `govkit/bin/lib/verification-run.mjs` · `root`/`dirOf`/`fileOf`: `<git-common-dir>/govkit/verification/<plan>/run.json` (`:19-25`) · defect 5 · `exists`
+- `govkit/bin/lib/records.mjs` · `newEntry` and `isDue` (holds), the heading refusal at `:204` · defect 3 · `exists`
+- `govkit/bin/lib/record-cmd.mjs` · `record submit` passing holds (`:139`) · defect 3, as the side that is right · `exists`
+- `govkit/bin/lib/plan.mjs` · `parseParts` and the path checks on a revised plan, `follows`/`followsOf` (`:637`, `:676-701`), the `Path: simple` line (`:649-656`) · the parser friction follow-ups and where the simple path is decided · `exists`
+- `govkit/records/plan-ledger.md` · delivery-review template headings, "Does the result stay within its listed parts…" (`:272-273`, `When: simple`) and "Is each scenario shown by evidence?" (`:293`) · defect 3 · `exists`
+- `govkit/records/governance-ledger.md` · states that a `> When: simple` section is due only on the simple path · defect 3 · `exists`
+- `capabilities/owner-approvals.md` · R8 "The owner is stopped only to approve what is wanted, to approve the plan and to accept the change" and the "Simple work" scenario (`:130-143`) · requirement status for defect 6 · `exists`
+- `capabilities/authority.md` · R2 "A change to what the owner approved needs the owner's approval" (`:22-28`) · requirement status for defect 6 · `exists`
+- `capabilities/review.md` · "A revised meaning" and "The ask for a revised meaning" (`:53-58`) · the rule the `revised meaning` header implements · `exists`
+- `capabilities/planning.md` · R8-adjacent text on the plan's path and the owner's yes; Phase 2 rendering per path (`:136`, `:220-236`) · requirement status · `exists`
+- `capabilities/execution.md` · R7 (serial code-owned loop, code-run proofs, no worker claim as a pass) and the task/evidence wording (`:59-99`) · requirement status for defects 1 and 2 · `exists`
+- `capabilities/completion.md` · completion, merge and cleanup duties · requirement status for defect 5 · `exists`
+- `capabilities/proportion.md` · the objectives and cost rules the "no unnecessary owner stop" item serves · requirement status · `exists`
+- `plans/loop-wait-timeout/ledger.md` · entry 1 `approved: meaning` on a low/low/low plan, entry 3 `approved: revised meaning` with `re-check: in context`, entry 5 delivery pass · the owner-stop evidence for defect 6 and the delivery evidence for defect 2 · `exists`
+- `plans/loop-and-check-fixes/ledger.md` · the `the-start-of-a-delivery-review-says-noth-20261213` follow-up line (`:352`) · defect 4 · `exists`
+- `plans/delivery-convergence/` (`plan.md`, `ledger.md`) · a completed, accepted plan whose meaning already covers check reuse, cumulative review, correction routing and readiness, accepted at ledger entry 57 · a boundary for candidate item 1: these are defect fixes under it, not new scope · `exists` (complete)
+- `plans/mechanical-execution-loop/` (on `change/research-completeness`, completed) and the open plan `research-completeness` · a read-only policy on the same `loop.mjs`; its plan says the full research loop belongs to `research-completeness` which "will reuse `loop.mjs`" · the overlap to check for defect 2 · `exists` (plan open, no plan file yet)
+- `tests/govkit/delivery-gates.test.mjs`, `delivery-run.test.mjs`, `delivery-results.test.mjs`, `deliver.test.mjs` · evidence, reuse and delivery-gate regressions · where defects 1, 4 and 5 would be pinned · `exists`
+- `tests/govkit/hand-packets.test.mjs`, `hand-rereview.test.mjs`, `records.test.mjs`, `record.test.mjs` · packet and heading regressions · defect 3 · `exists`
+- `tests/govkit/loop.test.mjs`, `loop-hand.test.mjs`, `loop-cli.test.mjs` · loop state and filing, with a fake host · defect 2 · `exists`
+- `tests/govkit/action-intent.test.mjs`, `action-corrections.test.mjs`, `reviewed-approval-form.test.mjs`, `flow.mjs` · route and approval-entry regressions · defect 6 · `exists`
+- `tests/govkit/plan.test.mjs` · `parseParts` and plan-revision checks · the parser friction follow-ups · `exists`
+- `plans/accurate-reviewed-approval/ledger.md` (`:512-514`), `plans/remove-legacy-folder/ledger.md` (`:287`), `plans/stale-item-guidance/ledger.md` (`:82-83`), `govkit/audit/open-follow-ups-20261208-part-1.md` (`:22`) · every named follow-up found open, with the same diagnosis · the candidate's provenance · `exists`
+- A plan named `automatic-in-place` · searched `plans/`, `.govkit/worktrees/*/plans/`, `capabilities/`, `govkit/`, `.govkit/drafts/`: the name appears only in this unit's own question · the overlap cannot be checked against it · `missing`
+- `plans/research-completeness/` in `main` · the plan is open on branch `change/research-completeness` with no plan file yet; only its prerequisite plan exists · overlap check · `missing` (plan not yet written)
+
+## External sources
+
+None needed: the repository answers every question in this unit.
+
+## What this changes
+
+- Rules in, for the planner: all six candidate defects are fixable inside existing requirements. R8 (owner stops), R2 (approved meaning), the review requirement on a revised meaning, R7 (execution loop evidence) and the completion/cleanup duties already say what is wanted; what is missing is code that distinguishes "the plan's parts and tasks" from "the meaning the owner approved", and code that treats a task's evidence as current by one rule instead of two.
+- Rules out: a new capability or requirement for the evidence-stale deadlock, the packet headings, the reuse notice, the stale verification record, or the simple-path revision stop. A requirement change would be needed only if the owner decides that a simple plan's `Parts affected` and tasks are part of what they approved, which would then have to be said in `capabilities/owner-approvals.md`.
+- On splitting: the two candidate items are separable on every surface above, with no shared function between the approval-routing fixes and the evidence/loop fixes. One item would carry two ratings profiles (the evidence work reaches delivery, review and loop; the approval work is a small routing fix), so two items are the cleaner reading. The planner decides; the repository does not force either.
+- On `automatic-in-place`: nothing in this checkout carries that name, so no conflict can be confirmed — it is either stale, or from another project. This is a finding for the planner, not a defect.
+- On `research-completeness`: no requirement conflict, but a file-level overlap in `govkit/bin/lib/loop.mjs` (its read-only policy and evidence filing) and `govkit/bin/lib/hand.mjs`. Any change to evidence filing for defect 2 must be written to be reused by that plan, or the two changes will collide on the same functions.
+- Also rules in: the older packet-heading follow-ups (20261209, 20261208) describe a state that no longer exists — their headings are now in the template. They should be settled as stale rather than fixed again.
+
+## Not checked
+
+- No test and no command was run: this unit was read-only and the packet's budget was a short repository pass.
+- The evidence-stale deadlock was not reproduced. The conclusion rests on reading `passEvidenceGate` and `deliveredTasks` together, not on a failing run.
+- Defect 2's exact loss path was traced to `appendEntries`' untouched-replacement rule and the single evidence draft; the sequence that loses entries in a real loop stop was read from the ledgers, not replayed.
+- `research-completeness` has no plan file, so its intended surfaces are known only from the completed prerequisite plan's references to it.
+- The parser follow-ups (`allow-a-plan-revision-to-cite-paths-alre-20261212`, `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`) were confirmed open and located, but `parseParts` itself was not read closely enough to name the exact failing expression.
+
+## Supersedes
+
+None. It narrows two older follow-up diagnoses: `the-delivery-review-packet-s-entry-to-fi-20261209` and `the-entry-a-delivery-review-packet-gives-20261208` describe headings that `govkit/records/plan-ledger.md` now carries, so their text is out of date; the live defect is the missing holds passed at `govkit/bin/lib/hand.mjs:587`.

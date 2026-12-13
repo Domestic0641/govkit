@@ -6784,3 +6784,153 @@ Recommend starting with `delivery-check-reuse` first, then `loop-wait-timeout`. 
 
 ## Follow-ups read
 Open follow-ups for `review`, `sessions`, and `execution` were reviewed; none directly duplicates these two newly observed regressions on `main`, so all existing open follow-ups are left.
+
+---
+
+entry: 62
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 80533278-24e5-4b3c-b6b1-5728be674141
+authority: Yes
+base: a75aba7c2
+summary: Harden delivery convergence, evidence filing, and simple-plan revisions in two independent items
+concerns: delivery-evidence-convergence (review, execution, completion); simple-revision-no-extra-stop (owner-approvals, planning)
+checked: 2026-12-13T14:39:43.643Z
+recorded: 2026-12-13T14:48:54.258Z
+
+## Approved
+- item delivery-evidence-convergence
+- item simple-revision-no-extra-stop
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Fixes concrete defects in evidence gating, draft preservation, packet holds, reuse display, and verification-run cleanup without weakening any verification gate; cleanly revertible and verified by focused tests.
+- Openness: low: Each defect has one direct fix traced to a specific function seam in research report 224.
+- Reach: middle: Touches action.mjs, deliver.mjs, hand.mjs, complete.mjs, verification-run.mjs, and their tests.
+
+### Item 1 of 2: Unblock delivery convergence and stop wasted review cycles
+
+- Capability: review (existing), execution (existing), completion (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: Makes delivery review accept unchanged task evidence after a task revision, gives handed reviewers valid headings, and shows when a background check was reused.
+- execution: Preserves completed task evidence across execution cycles and loop stops so finished tasks are not lost or re-filed through extra cycles.
+- completion: Removes a finished change's verification record during cleanup so completed plans leave no stale check state behind.
+- Objective: Cost and Owner's time — eliminates deadlocks and redundant execute-to-delivery-review cycles while preserving every verification gate.
+
+**Why**
+
+Revising a simple multi-task plan deadlocks delivery review on stale-evidence checks while execution can lose completed task evidence across cycles. Handed delivery reviewers are also given headings that submission refuses, background check reuse is hidden at start, and completed plans leave stale verification records behind.
+
+**What changes**
+
+- Unchanged tasks with verified passing evidence stay valid through delivery review after a later task-only plan revision, instead of triggering a stale-evidence deadlock.
+- Execution preserves previously filed task evidence across loop stops and multi-task cycles so completed tasks do not have to be re-filed through extra review rounds.
+- Handed delivery-review packets include only the headings that record submission accepts for that plan's path and scope.
+- Starting a delivery review explicitly states when a matching passed background check was reused.
+- Finishing or removing a change deletes its verification run record along with the rest of its temporary state.
+
+**Why this is the least that does it**
+
+Every item here is a direct defect in the same execution-to-delivery-review convergence loop; fixing only the stale-evidence gate would still leave multi-task cycles losing evidence or bouncing on invalid review-packet headings.
+
+**You will see**
+
+- A revised simple multi-task plan passes delivery review without re-running or re-filing unchanged tasks, and without losing earlier tasks' evidence across a loop stop.
+- A handed delivery-review draft filled from its packet passes submission without heading errors, and a reused background check prints a reuse line on review start.
+- Removing a completed change leaves no verification run record behind, and the affected execution, review, packet, and cleanup tests pass.
+
+**Not included**
+
+- Changing when a revised simple plan asks the owner for a second approval.
+- Changing how check input fingerprints, test timing limits, or the mechanical loop's retry policy work.
+
+### Item 2 of 2: Revise simple plans without unnecessary owner stops
+
+- Capability: owner-approvals (existing), planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- owner-approvals: Keeps simple work to one owner approval unless a revision raises ratings, adds an owner-only action, or goes outside the approved item.
+- planning: Removes false plan-revision check failures on backticked commands in affected parts and on paths already removed by earlier tasks.
+- Objective: Owner's time and Cost — avoids interrupting the owner and burning planner turns on routine in-scope simple-plan revisions.
+
+**Why**
+
+Adding a fix-up task or updating the affected-parts list inside an already-approved simple item currently forces a second owner approval stop. Plan revisions also fail on trivial path-parsing friction when citing backticked commands or files already removed by completed tasks.
+
+**What changes**
+
+- Revising a simple plan's affected parts or tasks while staying within the approved item's scope, ratings, and approved actions proceeds without asking the owner again.
+- Simple-plan revisions that raise any rating, add an action requiring owner approval, or step outside the approved item still stop and ask the owner.
+- Plan-revision checks accept backticked command examples in affected parts without treating them as repository paths.
+- Plan-revision checks allow citing paths that were already deleted by completed tasks on the same branch.
+
+**You will see**
+
+- Adding a fix-up task and its affected file to an in-scope simple plan commits and continues without a second owner approval stop, while raising a rating or adding a restricted action still stops.
+- Plan checks accept backticked commands in affected parts and paths removed by completed tasks, and the affected planning and approval-route tests pass.
+
+**Not included**
+
+- Changing approval rules for plans beyond the simple path.
+- Automatically selecting done-in-place work or scoped owner waivers (covered by the separate automatic-in-place item).
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Unblock delivery convergence and stop wasted review cycles (delivery-evidence-convergence); item 2, Revise simple plans without unnecessary owner stops (simple-revision-no-extra-stop).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Recommend starting with `delivery-evidence-convergence` first, then `simple-revision-no-extra-stop`. Neither depends on the other, but fixing `delivery-evidence-convergence` first removes the active deadlock and wasted delivery-review cycles on `main` immediately so subsequent changes converge cleanly.
+
+How item 1 goes, the one to begin on: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked what to prioritize next to fix defects in the execution loop and delivery convergence workflow that cause unnecessary owner stops for trivial paperwork and endless delivery/execution check cycles (citing `revising-a-simple-multi-task-plan-deadlo-20261213`), with the goal of reducing planner token burn while maintaining reliable governance outcomes. After reviewing recent ledgers (`loop-wait-timeout`, `loop-and-check-fixes`), open/offered follow-ups, and code seams, we recommended prioritizing the `evidence-stale` deadlock + multi-task evidence filing + delivery-review packet/reuse/cleanup fixes and eliminating revised-meaning owner stops on in-scope simple-plan revisions, split into two small items. The owner said "Yes" to starting planning.
+
+## Research relied on
+- 224 (answering 223): Traced all six candidate defects to exact code seams (`action.mjs`, `deliver.mjs`, `hand.mjs`, `complete.mjs`, `verification-run.mjs`, `plan.mjs`), confirmed all are defect fixes under existing requirements with no requirement changes needed, confirmed the two items share no functions and split cleanly, and noted that the older 20261208/20261209 packet-heading follow-ups are overtaken by the live missing-holds defect at `hand.mjs:587`.
+
+## Capabilities and overlaps
+- `review` (existing): covers delivery-review gating (`passEvidenceGate`), review-packet headings, and background-check reuse reporting.
+- `execution` (existing): covers preserving task evidence drafts across execution cycles and loop stops.
+- `completion` (existing): covers cleaning up the verification run record when a change ends.
+- `owner-approvals` (existing): covers keeping simple-path revisions to one owner stop when they stay within the approved item, ratings, and approved actions.
+- `planning` (existing): covers plan-revision path parsing and validation for affected parts and already-removed files.
+- Overlaps:
+  - `automatic-in-place` (ready wanted item): kept apart — covers automatic in-place selection and scoped owner waivers, whereas `simple-revision-no-extra-stop` covers in-scope revisions of already-approved simple plans.
+  - `research-completeness` (open plan, no plan file yet): kept apart — shares `hand.mjs`/`loop.mjs` at the file level only; `delivery-evidence-convergence` keeps evidence-draft preservation general so `research-completeness` can reuse it cleanly.
+
+## Why these items
+- `delivery-evidence-convergence`: unblocks the active `evidence-stale` deadlock, stops evidence loss across loop stops, fixes delivery-review packet headings that fail submission, shows background-check reuse on start, and cleans up stale verification run records.
+- `simple-revision-no-extra-stop`: removes unnecessary owner stops on in-scope simple-plan revisions and fixes plan-revision path-parsing friction.
+- Why two items: the two have no shared functions (evidence/review/cleanup lifecycle vs. approval/planning revision routing) and different reach, so each is an independent outcome the owner can accept on its own.
+
+## What comes next
+Recommend starting with `delivery-evidence-convergence` first, then `simple-revision-no-extra-stop`. Neither depends on the other, but fixing `delivery-evidence-convergence` first removes the active deadlock and wasted delivery-review cycles on `main` immediately so subsequent changes converge cleanly.
+
+## Follow-ups read
+- `revising-a-simple-multi-task-plan-deadlo-20261213`: taken up by `delivery-evidence-convergence`
+- `the-hand-packet-s-delivery-review-templa-20261212`: taken up by `delivery-evidence-convergence`
+- `make-handed-delivery-review-packets-use-20261211`: taken up by `delivery-evidence-convergence`
+- `the-delivery-review-packet-s-entry-to-fi-20261209`: taken up by `delivery-evidence-convergence` (overtaken by missing holds)
+- `the-entry-a-delivery-review-packet-gives-20261208`: taken up by `delivery-evidence-convergence` (overtaken by missing holds)
+- `the-start-of-a-delivery-review-says-noth-20261213`: taken up by `delivery-evidence-convergence`
+- `allow-a-plan-revision-to-cite-paths-alre-20261212`: taken up by `simple-revision-no-extra-stop`
+- `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`: taken up by `simple-revision-no-extra-stop`
+- All other open follow-ups for `review`, `execution`, `completion`, `owner-approvals`, and `planning` (including test-timing/budget items, `the-kit-should-decide-the-re-check-of-a-20261208`, `the-planner-is-shown-for-each-file-a-tas-20261207`, `each-task-s-proof-covers-only-its-own-fi-20261208`, `a-delivered-task-is-handed-again-wheneve-20261207`, and `check-the-outcome-of-evidence-before-reu-20261211`): left for separate items to keep these two fixes tight and low-risk.
