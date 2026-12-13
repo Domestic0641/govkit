@@ -811,3 +811,27 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 16
+kind: delivery-review
+record: plan-ledger
+plan: live-convergence
+action: delivery-review
+route: passed
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 99dc4a6a8
+summary: Short in-context delivery re-review passed: Task 4's amended file-content proof and all other task proofs plus the full project check passed in mechanical check run 0004-d952c583; no open findings.
+reviewer: same context · model unknown
+
+## What was corrected
+Replaced Task 4's `git diff` proof command in `plans/live-convergence/plan.md` with `grep -q "=review" govkit/docs/action-command.md && grep -q "PASEO_WORKSPACE_ID" govkit/docs/hand-over.md` (answering finding 14.1) and re-verified Task 4 (evidence entry 15).
+
+## Checked against
+Finding 14.1 (entry 14), commit `99dc4a6a8`, Task 4 in `plans/live-convergence/plan.md`, evidence entry 15, and mechanical delivery check `run 0004-d952c583` (all 6 task proofs and full project check passed).
+
+## Findings
+none
