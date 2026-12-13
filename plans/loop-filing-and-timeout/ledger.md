@@ -343,3 +343,51 @@ The loop queue, alternate correction route, repair evidence and guidance finding
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: plan-review
+route: findings
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: d12ff79dd
+summary: Findings: all seven entry 2 findings are resolved, but task 2 omits the existing third-round delivery-corrected test in action-corrections.test.mjs that will break under the new disposition requirement.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At d12ff79dd I read the revised Meaning and Tasks, approval entry 3, entry 2 findings and settlements, and research 228 and 230.
+Checked `action.mjs`, `loop.mjs`, `deliver.mjs`, `render.mjs`, `rules/findings.md`, `cards/planning.md`, `capabilities/kit-text.md`, `standards/testing.md`, `standards/live-check.md`, `standards/documentation.md`, `rules/ratings.md`, `tests/TESTING.md`, `tests/scratch-trial/README.md`, and existing `delivery corrected` / `corrected` callers in `tests/govkit/` (`hand-rereview.test.mjs`, `action-corrections.test.mjs`, `delivery-gates.test.mjs`, `open.test.mjs`, `render.test.mjs`). No tests run.
+
+## Do the tasks carry the whole meaning and nothing more?
+Almost. Every Write path in tasks 1–7 is now listed in Parts affected, including `tests/govkit/hand-rereview.test.mjs` and `new: govkit/audit/loop-filing-and-timeout-trial.md`. Tasks 2.1–2.4 and 5.1–5.7 now pin the computed pending queue at real loop admission and recovery, close the plain `corrected` bypass on unchanged plans, require the disposition map on mixed corrections, enforce current-round `done` evidence and post-correction base at both `execute delivered` and `passEvidenceGate`, and include `hand-rereview.test.mjs` in task 2 and the task 3 checkpoint. Task 7 now materializes the changed worktree candidate with a mechanical digest check rather than archiving HEAD, and its `Where: here` exception is expressly approved by the owner in entry 3. One task-level gap remains: `tests/govkit/action-corrections.test.mjs:316-345` settles a `delivery-review` finding (`touches: delivery`) and takes `delivery corrected` without `--disposition`, and is neither named in task 2.1 nor writable in task 5 (see finding 1).
+
+## Are the Tests and Documentation sections sound?
+Yes, apart from finding 1. The Tests section adds `hand-rereview.test.mjs` and covers current-round completion, passing verdict, and loop admission/recovery under the focused `delivery disposition` pattern. Kit text proof removes the `planning.md` card addition and keeps the shared `Tasks` and `Delivery` judgments in `govkit/rules/findings.md` with net byte reduction, meeting `kit-text` R1–R3. Documentation names file, reader, kind and point for each file. The live-check task matches the live-check standard and the owner's one-trial slow-lane waiver in approval entry 3.
+
+## Are the stated risks true, and what was left out?
+The added risk for irreversible paid-trial spend is accurate and matched by Risk: high, pre-launch model and cap checks, and fresh delivery review. The three risks left out in entry 2 (plain `corrected` bypass, loop queue mismatch, and pre-round or incomplete evidence at both delivery gates) are now covered in the Meaning and Tasks. No further Meaning risk is missing; the remaining gap is the omitted existing test fixture in finding 1.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes, once finding 1 is fixed. The revised Meaning and Tasks preserve execution R7, review R5–R7 and R10, planning R11, and kit-text R1–R3. Approval entry 3 provides the owner's explicit governing resolution for the one-trial planner-only slow-lane exception and fresh delivery review.
+
+## Is the research enough to judge the approach?
+unchanged since entry 2
+
+## Is there a better way the plan did not list?
+unchanged since entry 2
+
+## Is the plan's level right?
+Yes. Risk is now `high` (meeting the ratings high floor for irreversible monetary spend in the paid trial, requiring fresh delivery review), Openness `middle`, and Reach `middle`. All three ratings and reasons are right, and the revised Meaning was approved by the owner in entry 3.
+
+## What could be improved
+none
+
+## Findings
+- [open] Update the existing third-round delivery-corrected test in tests/govkit/action-corrections.test.mjs:316-345 in task 2 (and align guard order with task 5.3). That test settles delivery-review finding 6.1 as touches: delivery, asserts owner-action on unqualified corrected and delivery corrected at line 328, and takes delivery corrected with --owner and no disposition at line 339; the earlier instruction to update affected delivery-settlement fixtures was dropped in the task 2 revision, task 2.5 only runs the delivery disposition pattern, and task 5 cannot edit the checkpointed test file. · evidence: tests/govkit/action-corrections.test.mjs:318-345, govkit/bin/lib/action.mjs:1357-1428, plan tasks 2.1, 2.5, 3.1, 5.3 · touches: tasks
