@@ -135,3 +135,74 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: stale-item-guidance
+action: delivery-review
+route: passed
+date: 2026-12-13
+session: 7ee50523-af54-4f3b-929f-208738dbac43
+authority: none needed
+base: 9983b97a0
+summary: Task 1 delivered as planned; mechanical check and project test suite passed with no findings
+reviewer: same context · model unknown
+
+## Proofs run
+- task 1 · `node --test tests/govkit/open.test.mjs` · exit 0 · 36.7 s · expected exit 0
+    # Subtest: a later change of the same name is made in the emptied folder of an ended change
+    ok 33 - a later change of the same name is made in the emptied folder of an ended change
+      ---
+      duration_ms: 1225.508067
+      type: 'test'
+      ...
+    1..33
+    # tests 33
+    # suites 0
+    # pass 33
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 36613.188985
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 9983b97a0; not run again: the proofs of task 1 and the project's check (--fresh runs everything again).
+- Size: 2 files changed, +9 -4 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 329 s
+- Proof lines: task 1 73a55266832f
+- Checked on: code 8aadcecca86e1caec2fe8cfe875851164fac3692 · default branch f79edbb25f2a641868c06c2f68a077f6c73f5919 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the mechanical check above (reused from 9983b97a0: task 1 proof `node --test tests/govkit/open.test.mjs` exited 0 in 36.7 s with 33/33 passing; full project check passed in 329 s; 2 files changed, +9/-4 lines), the plan `plans/stale-item-guidance/plan.md`, the item `stale-item-guidance`, the task 1 evidence entry, and the diff of `govkit/bin/lib/action.mjs` and `tests/govkit/open.test.mjs`. The check flagged nothing (`flags: none`).
+
+## Is each task delivered as planned?
+Yes. Task 1 extracted `staleItemMessage` in `govkit/bin/lib/action.mjs` to include both `govkit draft <name> item <id>` and `govkit record submit <name> item --id <id>` and distinguish `stage === 'intent'` from non-intent stages (`meaning`/`open`: approved with the plan rather than through a separate intent-approval route), used it in both `checkPlanWritten` and `readyToPlan`, and updated the intent-stage and open-stage `item-stale` assertions in `tests/govkit/open.test.mjs`. Both the task proof and the full project check passed.
+
+## Did anything unplanned change?
+No. Only `govkit/bin/lib/action.mjs` and `tests/govkit/open.test.mjs` changed, and every edit is inside task 1.
+
+## Was every action taken covered by an approval?
+none taken (evidence reports `none`, matching task 1's `Actions: none` and the plan's `Actions that need a yes: none`).
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. Against the item `stale-item-guidance`: the result does exactly what `What changes` asks (draft + submit commands in `item-stale` refusals, stage-specific approval guidance for intent vs meaning/open, and unit tests for both) and stays clear of `Not included` (staleness detection, `intent.overlay`, session ownership rules, stray drafts).
+2. Against the plan: task 1 and `Parts affected` (`govkit/bin/lib/action.mjs`, `tests/govkit/open.test.mjs`) stay strictly inside the item.
+3. Every changed file is in `Parts affected`, the work remains low risk / low openness / low reach (simple path), and no unnamed requirement is made untrue.
+
+## Were the planned tests and documents made?
+Yes. The planned assertions in `tests/govkit/open.test.mjs` were written and passed (33/33 in 36.7 s), keeping the testing standard. No documentation changes were planned.
+
+## What could be improved
+none
+
+## Findings
+none
