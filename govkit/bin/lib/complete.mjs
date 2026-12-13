@@ -12,7 +12,7 @@ import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} 
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
 import {parsePlan, scenariosOf, shownFor, applyRequirements, follows, FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef, itemsHoldText} from './inputs.mjs';
-import {policyOf, noCheckLine, buildMerge, advance, publish, cleanup} from './integrate.mjs';
+import {policyOf, noCheckLine, buildMerge, previewMerge, advance, publish, cleanup} from './integrate.mjs';
 import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
 import {endHands} from './hand.mjs';
@@ -20,8 +20,8 @@ import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval, checkIntakeCaller} from './action.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
-import {passOfEntries, inPlaceFiles, changeKinds, timesHistory} from './deliver.mjs';
-import {readTimes, timesPath, sumTests, totalsLine, pickBaseline, costAgainst, costLines, levelOf, figureOf, recommendMove, moveLine, perFileApplies, named as namesFile} from './test-times.mjs';
+import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory} from './deliver.mjs';
+import {readTimes, timesPath, sumTests, totalsLine, pickBaseline, costAgainst, costLines, levelOf, figureOf, recommendMove, moveLine, perFileApplies, permissionOf, named as namesFile} from './test-times.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {Refusal} from './refusal.mjs';
 import {updateStart, readStart, draftDir, changeFolder, collapse} from './target.mjs';
@@ -64,8 +64,10 @@ export function testsLines(repo, t, tip) {
   const earlier = history.map(h => h.times.total).filter(x => typeof x === 'number');
   if (figure !== null && recommendMove({level, total: mine.total, earlier, figure})) L.push(`Recommendation: ${moveLine({level, total: mine.total, earlier, figure})}`);
   L.push(...(base ? costLines(costAgainst({before: base.times.files, now: mine.files, ...kinds})) : ['Test files this change touched, before and now: no baseline (no earlier change recorded its times)']));
-  const accepted = (() => { try { return findingsOf(readLedger(repo, t.name)).filter(f => f.status === 'accepted' && /^the test file `/.test(f.text)); } catch { return []; } })();
-  if (accepted.length) L.push(`Test files over the limit that your yes allows: ${accepted.map(f => /^the test file `([^`]+)`/.exec(f.text)[1]).join(', ')}`);
+  // An allowance is shown only while it still covers a measurement in front of the owner: an older free-text acceptance, an
+  // expired one or one scoped to another change is history, and is not repeated as a question or waived in the report.
+  const accepted = (() => { try { return findingsOf(readLedger(repo, t.name)).filter(f => f.status === 'accepted' && Object.entries(mine.files).some(([file, v]) => permissionOf(f.text, {file, seconds: v.seconds, name: t.name, today: today()}))); } catch { return []; } })();
+  if (accepted.length) L.push(`Test files over the limit that your yes allows: ${[...new Set(accepted.map(f => /the test file `([^`]+)`/.exec(f.text)?.[1]).filter(Boolean))].join(', ')}`);
   return L;
 }
 export const costBlock = (ctx, t) => ['## Cost', '', planCostLine(ctx, t), ''].join('\n');
@@ -94,6 +96,56 @@ export function requirementChanges(items, ids, textOf, plan) {
   const ops = new Map();
   for (const id of ids) for (const c of items[id]?.parsed?.capabilities ?? []) ops.set(c.name, [...(ops.get(c.name) ?? []), ...c.ops]);
   return [...ops].map(([capability, list]) => ({capability, ...applyRequirements(textOf(capability), list, {capability, plan})}));
+}
+// ---- read-only readiness: what the delivery gate and completion both check, evaluated without writing anything
+// The same planned requirement application, item state, approval, verified evidence and proposed merge, gathered into one verdict.
+// Every independent blocker is reported together, so a refusal is seen before the delivery passes, not as each one blocks the next.
+export function preflight(ctx, {name, check = null}) {
+  const {repo} = ctx, blockers = [];
+  const def = defaultName(repo), defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
+  const tip = sha(repo, `refs/heads/${CHANGE_PREFIX}${name}`) ?? commitOf(repo, 'HEAD');
+  const plan = parsePlan(tip ? readAt(repo, tip, planFile(name)) ?? '' : '');
+  let es = []; try { es = parseLedger(tip ? readAt(repo, tip, planLedger(name)) ?? '' : '').entries; } catch { /* none */ }
+  // The verified evidence: the check this request holds, or the check a passed delivery review recorded. Prose or a bare commit
+  // label is history only; a pending, failed or stale result is never a pass.
+  // A passed delivery review's own record is the evidence, including a project that declares no check (its state is
+  // `none declared`); the structured inputs and verdicts must be present, as they are for completion's reuse.
+  let recorded = passOfEntries(es);
+  if (!recorded) {
+    const rev = [...es].reverse().find(e => hv(e, 'kind') === 'delivery-review');
+    const r = rev ? recordedCheck(rev) : null;
+    if (r && r.inputs && r.verdicts && r.state === r.verdicts.project && ['passed', 'none declared'].includes(r.verdicts.project))
+      recorded = {code: r.code, onto: r.onto, at: 'the delivery review', inputs: r.inputs};
+  }
+  // The check this request holds counts only when its project check passed (or the project declares none) and every task's
+  // result is a pass or a stated observation; a failed or timed-out result is never readiness.
+  const checkReady = !!check && !!check.code && !!check.onto && ['passed', 'none declared'].includes(check.state)
+    && (!check.proofResults || check.proofResults.every(r => ['passed', 'observation'].includes(r.verdict)));
+  const current = checkReady ? {code: check.code, onto: check.onto, at: 'the mechanical check'} : recorded;
+  if (!current) blockers.push({code: 'evidence', detail: `no current delivery check is recorded as passed with its inputs and verdicts; run govkit deliver-check ${name}`});
+  const now = sha(repo, `refs/heads/${def}`);
+  // A recorded pass read against an earlier default is stale readiness. A check made for this very request is not: the default may
+  // move while it runs, and completion revalidates the actual merge inputs against the base then.
+  if (!checkReady && current?.onto && now && current.onto !== now)
+    blockers.push({code: 'base', detail: `the default branch moved from ${short(repo, current.onto)} to ${short(repo, now)} since the evidence was read against it; check the delivery again`});
+  // The item state and the approval, as completion reads them.
+  if (!plan.items.length) blockers.push({code: 'plan-invalid', detail: `the plan at ${short(repo, tip)} names no item`});
+  const got = planItems(repo, plan.items, defRef);
+  for (const x of got.notWanted) blockers.push({code: 'item-not-wanted', detail: x});
+  for (const x of got.stale) blockers.push({code: 'item-stale', detail: x});
+  if (!es.some(e => hv(e, 'kind') === 'approval')) blockers.push({code: 'approval', detail: `the plan ledger holds no approval of ${name}`});
+  // The planned requirement application, against the default branch as it stands: an item whose edit cannot be applied, or a
+  // duplicate requirement the default already holds, is named here, before any merge is built.
+  if (plan.items.length)
+    for (const r of requirementChanges(got.items, plan.items, c => { try { return readAt(repo, defRef, requirementsFile(c)); } catch { return null; } }, name))
+      for (const p of r.problems) blockers.push({code: /twice|already exists/.test(p) ? 'duplicate' : 'requirement', detail: `${r.capability}: ${p}`});
+  // The pinned candidate merge, evaluated in isolated storage: a conflict or a missing ref names itself and hides nothing else.
+  const preview = previewMerge({repo, plan: name});
+  if (!preview.ok) {
+    const detail = Array.isArray(preview.detail) ? `the merge of ${CHANGE_PREFIX}${name} into ${def} conflicts in ${preview.detail.join(', ') || '(unknown paths)'}` : String(preview.detail ?? '');
+    blockers.push({code: preview.code, detail});
+  }
+  return {ok: blockers.length === 0, blockers, evidence: current ? {at: current.at, code: current.code, onto: current.onto, recorded: recorded ?? null} : null, base: now ?? null, tip};
 }
 const changeLines = r => [...r.added.map(a => `added R${a.n} · ${a.name}`), ...r.changed.map(c => `changed R${c.n} · ${c.name}`), ...r.removed.map(x => `removed R${x.n} · ${x.name}`)];
 const deliveredText = changes => changes.flatMap(r => changeLines(r).map(l => `${r.capability}: ${l}`));

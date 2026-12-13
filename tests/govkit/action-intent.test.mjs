@@ -563,7 +563,7 @@ test('delivery corrected goes to execute only with the reviewed plan', () => inR
   passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
   refused('open-findings', () => route(ctx(wt), args), 'retry-safe');
-  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
+  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'tasks', why: 'the delivery was corrected'});
   // a plan changed since its review is refused, and nothing is committed
   const was = read(p), head = git(wt, 'rev-parse', 'HEAD');
   writeFileSync(p, was.replace('plain grep', 'a slower grep'));
@@ -582,7 +582,7 @@ test('start execute after a correction: a task whose text and code are as its ev
   const wt = openAndPlan(repo), back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
   passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
-  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
+  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'tasks', why: 'the delivery was corrected'});
   route(ctx(wt), back);
   const out = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
   assert.match(out, /## Already delivered\n\n- task 1: evidence entry 3; neither its text in the plan nor the code changed since\n/);

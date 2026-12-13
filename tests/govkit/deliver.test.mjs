@@ -85,6 +85,8 @@ test('deliver-check: a failing project check keeps every "not ok" line with its 
   writeFileSync(join(wt, 'out.txt'), `${lines.join('\n')}\n`);
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "cat out.txt; exit 1"]\n  timeout: 20\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  // The check a change is held to is the trusted default branch's, not the candidate's copy of the settings.
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
   const dc = check(wt);
   assert.match(dc.project, /failed \(exit 1\)[^\n]*\n {4}not ok 3 - the broken one\n {4} {2}---\n {4} {2}error: boom\n {4}…\n {4}ok 29 - fine\n/);
   assert.doesNotMatch(dc.project, /output cut/);
@@ -94,11 +96,13 @@ test('deliver-check: the project check runs in the worktree and is reported; a f
   const wt = delivered(repo);
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo checked; exit 1"]\n  timeout: 20\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
   const dc = check(wt);
   assert.match(dc.mech, /- Project check: `sh -c echo checked; exit 1` failed \(exit 1\) · [\d.]+ s\n {4}checked\n/);
   assert.ok(dc.flags.includes('project check failed'));
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["true"]\n');
   git(wt, 'commit', '-q', '-am', 'a passing one');
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted passing check');
   assert.match(check(wt).mech, /- Project check: `true` passed · [\d.]+ s\n/);
   assert.match(check(wt, {project: false}).mech, /not run \(--no-project-check\)/);
 }));
@@ -215,10 +219,13 @@ test('a re-check of a delivery after a fresh review: the start prints the change
 
 test('the check is not run again on the same code: reused from the start, from the ledger, and not with --fresh; changed code runs again', () => inRepo(repo => {
   const wt = delivered(repo, {proof: '`echo one` shows it'});
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo x >> ../../ran-count"]\n  timeout: 20\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo x >> ran-count"]\n  timeout: 20\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
   const said = [], c = {...ctx(wt), say: l => said.push(l)};
   const out = start(c, {action: 'delivery-review', name: 'p1', full: true}).output;
-  assert.match(said[0], /^running 1 proof and the project's check: 140 s expected, stopped at 560 s at most$/);
+  // The normal start states the foreground once on this host, then what it runs; the same initiator as the explicit command.
+  assert.match(said[0], /^checking in the foreground: /);
+  assert.ok(said.some(l => /^running 1 proof and the project's check: 140 s expected, stopped at 560 s at most$/.test(l)));
   assert.match(out, /Mechanical check\n\nTasks: all\./);
   assert.match(out, /\nWho reviews: /);
   const first = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
@@ -228,15 +235,17 @@ test('the check is not run again on the same code: reused from the start, from t
   git(wt, 'commit', '-q', '--allow-empty', '-m', 'nothing');
   said.length = 0;
   start(c, {action: 'delivery-review', name: 'p1'});
-  assert.deepEqual(said, [], 'nothing ran');
+  assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), [], 'nothing ran, though the foreground mode is still stated');
   assert.match(deliverCheckCommand(c, {name: 'p1'}).output, /Reused: the code is unchanged since the check at/);
-  assert.deepEqual(said, []);
+  // The foreground is stated visibly on a host that cannot notify and wake a session; nothing else is said or run.
+  assert.match(said.at(-1), /^checking in the foreground: /);
+  assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), []);
   deliverCheckCommand(c, {name: 'p1', fresh: true});
-  assert.match(said[0], /^running 1 proof and the project's check/);
+  assert.ok(said.some(l => /^running 1 proof and the project's check/.test(l)));
   said.length = 0;
   writeFileSync(join(wt, 'search.txt'), 'changed\n'); git(wt, 'commit', '-q', '-am', 'change the code');
   deliverCheckCommand(c, {name: 'p1'});
-  assert.match(said[0], /^running 1 proof and the project's check/);
+  assert.ok(said.some(l => /^running 1 proof and the project's check/.test(l)));
 }));
 
 test('a changed Proof line runs that task\'s proof again, alone; the other proofs are reused and no stale flag comes back', () => inRepo(repo => {
@@ -286,7 +295,7 @@ test('govkit deliver-check on the command line prints the check; it is stored on
   const wt = delivered(repo);
   const run = (...a) => execFileSync('node', [KIT, 'deliver-check', 'p1', ...a], {cwd: wt, env: NOLAUNCH, encoding: 'utf8'});
   const out = run('--no-project-check', '--tasks', '1');
-  assert.match(out, /^running 1 proof: 120 s expected, stopped at 480 s at most\n# Mechanical delivery check: plan p1\n\nTasks: 1\. /);
+  assert.match(out, /^(checking in the foreground: [^\n]*\n)?running 1 proof: 120 s expected, stopped at 480 s at most\n# Mechanical delivery check: plan p1\n\nTasks: 1\. /);
   assert.match(out, /flags: none\n\n\(Not stored: no delivery review is started for this plan\.\)\n$/);
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   assert.ok(!run('--timeout', '5').includes('Not stored'));
@@ -326,6 +335,7 @@ test('deliver-check: a proof or the check that runs past the expected time passe
   const wt = delivered(repo, {proof: '`sleep 0.3` shows it'});
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "sleep 1.1"]\n  timeout: 1\n  ceiling: 4\n  exclusive: project\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
   const dc = check(wt, {limit: 0.25});
   assert.match(dc.proofs, /`sleep 0\.3` · passed · 0\.[3-9] s \(expected 0\.25 s\)/);
   assert.match(dc.mech, /- Project check: `sh -c sleep 1\.1` passed · 1\.[1-9] s \(expected 1 s\)\n/);
@@ -333,6 +343,7 @@ test('deliver-check: a proof or the check that runs past the expected time passe
   assert.deepEqual(dc.flags, ['unplanned file (1)']); assert.equal(dc.state, 'passed');   // govkit.yaml is the only flag: nothing for running long
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo not ok 1 - slow; sleep 5"]\n  timeout: 1\n  ceiling: 2\n');
   git(wt, 'commit', '-q', '-am', 'a hanging one');
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted hanging check');
   const hung = check(wt, {limit: 0.25, prior: []});
   assert.match(hung.mech, /failed \(hang: stopped at 2 s\)/); assert.equal(hung.state, 'timed out'); assert.ok(hung.flags.includes('project check timed out'));
   assert.match(hung.project, /\n {4}\(output cut where the run was stopped\)$/);

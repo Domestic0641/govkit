@@ -7,7 +7,7 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync,
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawn} from 'node:child_process';
-import {startWorker, createAgentRequest, serviceAddress, operationsOf, OPERATIONS, ownSession, workerState, lastWords, usageOf, renameSession, ensureWorkspace, closeSession, stopSession, setWakeup, removeWakeup} from '../../govkit/bin/lib/launch.mjs';
+import {startWorker, createAgentRequest, serviceAddress, operationsOf, OPERATIONS, ownSession, workerState, lastWords, usageOf, renameSession, ensureWorkspace, closeSession, stopSession, setWakeup, removeWakeup, notifySession} from '../../govkit/bin/lib/launch.mjs';
 
 const made = [];
 after(() => { for (const d of made) rmSync(d, {recursive: true, force: true}); });
@@ -27,7 +27,7 @@ for (let n = argv.length; n > 0; n--) {
 process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
 `;
 const ANSWERS = {run: {out: {id: 'plain1'}}, 'agent detach': {out: {}}, archive: {out: {}}, stop: {out: {}}, inspect: {out: {Status: 'idle', Model: 'm', LastUsage: {InputTokens: 1, OutputTokens: 2, CachedTokens: 3}}}, logs: {out: 'words\n'},
-  'agent update': {out: {}}, 'project ls': {out: [{projectId: 'p1', path: '/r'}]}, 'workspace ls': {out: [{workspaceId: 'w1', name: 't', cwd: '/r'}]}, 'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}};
+  'agent update': {out: {}}, 'project ls': {out: [{projectId: 'p1', path: '/r'}]}, 'workspace ls': {out: [{workspaceId: 'w1', name: 't', cwd: '/r'}]}, 'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}, send: {out: {}}};
 function fakePaseo(over = {}) {
   const dir = tmp(), cli = join(dir, 'paseo');
   writeFileSync(cli, FAKE); chmodSync(cli, 0o755);
@@ -74,6 +74,7 @@ test('every adapter answers every operation: done when declared, otherwise missi
     close: () => { const r = closeSession(l, 'a'); return {done: r.ok === true, why: r.why}; },
     stop: () => { const r = stopSession(l, 'a'); return {done: r.ok === true, why: r.why}; },
     wakeup: () => { const r = setWakeup(l, {session: 's', first: new Date(Date.now() + 3_600_000), within: 0, prompt: 'p', name: 'n'}); const g = r.ok ? removeWakeup(l, r.ids) : r; return {done: r.ok === true && g.ok === true, why: r.why ?? g.why}; },
+    notify: () => { const r = notifySession(l, 's', 'm', env); return {done: r.ok === true, why: r.why}; },
     ownSession: () => ({done: ownSession(l, {PASEO_AGENT_ID: 'me'}) !== null}),
   });
   for (const [name, l] of Object.entries(adapters)) {

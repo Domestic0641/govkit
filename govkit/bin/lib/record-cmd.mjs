@@ -7,10 +7,10 @@ import {load} from './framework.mjs';
 import {templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry} from './foot.mjs';
-import {planFile, itemFile} from './paths.mjs';
+import {planFile, itemFile, planLedger} from './paths.mjs';
 import {readRecord} from './store.mjs';
-import {inCommand, git} from './git-store.mjs';
-import {checkFor, fillDelivery} from './deliver.mjs';
+import {inCommand, readAt, commitOf, git} from './git-store.mjs';
+import {recordedCheck, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, checkPlanRefs, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, PLAN_FORMAT} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
@@ -177,12 +177,16 @@ function shortInstructions(kitRoot) {
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n')]));
 }
 
-// The mechanical check of a delivery review, run now when the start holds none for this commit; null when it cannot run.
+// The mechanical check a delivery review consumes: the start's own for this commit, else a check recorded in the plan's ledger,
+// read as history. Record creation never starts, waits for or replaces a check; with neither, the section stays unanswered and
+// the gate refuses it as missing or explicitly pending, so nothing can be recorded as proof.
 function mechanical(ctx, t, started, dir) {
   try {
-    const dc = checkFor(ctx.repo, t, {held: started.deliverCheck, ctx});
-    if (dc !== started.deliverCheck) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
-    return dc;
+    const {repo} = ctx, head = commitOf(repo, 'HEAD'), held = started?.deliverCheck;
+    if (held && held.head === head) return held;
+    const es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries;
+    const e = [...es].reverse().find(x => hv(x, 'kind') === 'delivery-review'), r = e ? recordedCheck(e) : null;
+    return r ? {head, state: r.state, proofs: r.proofs, mech: r.mech, openLines: [], text: `# Mechanical delivery check: plan ${t.name}\n\n## Proofs run\n\n${r.proofs}\n\n## Mechanical check\n\n${r.mech}\n`} : null;
   } catch { return null; }
 }
 // ---- record new
@@ -375,6 +379,12 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'rechec
       const s = secs.find(x => x.heading === h), a = s ? answerOf(s.lines) : '';
       const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' && h === '## Follow-ups read' && record === 'governance-ledger' && entry === 'approval' ? followUpsStatus(ctx, dir, stage) : a === '' && h === '## Actions that need a yes' && record === 'governance-ledger' && entry === 'approval' ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
       rows.push({name: `${pre}${h.slice(3)}`, section: h.slice(3), status, ...at});
+    }
+    // An explicitly pending or unavailable mechanical result is not proof of a delivery: only a terminal result may be recorded.
+    if (entry === 'delivery-review') {
+      const sec = secs.find(x => x.heading === '## Mechanical check'), a = sec ? answerOf(sec.lines) : '';
+      if (a && /(^|\n)\s*(running|pending|unavailable|not available)\b/i.test(a))
+        problems.push({name: `${pre}Mechanical check`, what: 'the mechanical result is not terminal (running, pending or unavailable); it cannot be recorded as proof: run govkit deliver-check and record its terminal result', section: 'Mechanical check', ...at});
     }
     const known = new Set(fields), skip = new Set(['authority', 'entry', ...cmd]);
     for (const m of validateEntry(kitRoot, e, holds)) {

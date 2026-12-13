@@ -67,12 +67,12 @@ A fresh reviewer reviews every plan beyond the simple path, and on an open probl
 ### Requirement: Review is in proportion (R3) (removed)
 (plan `levels`)
 
-### Requirement: The delivery is checked mechanically, then reviewed against the plan (R4)
-Before anyone judges a delivery, a command runs its proofs and compares what changed with what was planned; the review then judges the delivery task by task.
+### Requirement: The delivery passes only after mechanical checks and review against the plan (R4)
+The review judges the delivery task by task using independently checked evidence before giving a verdict.
 
 #### Scenario: The mechanical check
 - WHEN a delivery review begins
-- THEN a command runs each task's proof once, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record
+- THEN a command checks each required proof once unless valid evidence is reused, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record
 
 #### Scenario: A proof that fails
 - WHEN a proof fails
@@ -88,15 +88,15 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 
 #### Scenario: A worker's account of a proof
 - WHEN a worker's evidence says a proof passed
-- THEN it is read as the worker's account, and the command's own run is the proof of record
+- THEN it is read as the worker's account, and the independent check is the proof of record
 
 #### Scenario: A correction is checked again
 - WHEN a corrected delivery is checked again
-- THEN only the proofs of the corrected tasks, and of tasks whose proof was reworded, are run again; the project's check is run again only when the code has changed
+- THEN only corrected, reworded or invalidated proofs are checked again; repeat the project check only when its inputs have changed or its result is invalid
 
 #### Scenario: The project's check runs once
 - WHEN the project's check has passed on the code as it stands
-- THEN it is not run again at acceptance or at the merge, unless the code or the default branch has changed since
+- THEN it is not run again at acceptance or at the merge, unless relevant inputs including code or the default branch have changed since
 
 #### Scenario: Who reviews the delivery
 - WHEN a delivery is to be reviewed
@@ -104,7 +104,7 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 
 #### Scenario: A reviewed delivery is corrected
 - WHEN a delivery that a fresh session has reviewed is corrected
-- THEN the planning session checks only what changed since that review, and no second fresh session is started
+- THEN the planning session checks what changed and all conclusions it could invalidate, and no second fresh session is started
 
 #### Scenario: What the review judges
 - WHEN the delivery is reviewed
@@ -114,7 +114,25 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 - WHEN the owner says who is to review a delivery
 - THEN that is done, and the owner's words are recorded with the review
 
-(plan `simple-work-approved-by-its-item`)
+#### Scenario: All failures remain visible
+- WHEN a check reports ten failures across four files, including early failures in either supported test format
+- THEN all ten remain individually retrievable with file and diagnostics despite summary limits, and incomplete, truncated or unrecognised output is identified rather than presented as complete
+
+#### Scenario: A proof states an expected result
+- WHEN evidence includes observations, quoted examples or commands with explicit exit and output expectations
+- THEN only commands are run, observations need independent verification, each result names the right task and tests, and ambiguous or unexpected results cannot pass, including for older proofs
+
+#### Scenario: Review overlaps a check
+- WHEN independent reading can begin while checks run
+- THEN the reviewer may read but no verdict is given before all required current results and doubts are available and the required reviewer is confirmed
+
+#### Scenario: Trustworthy cumulative checks
+- WHEN a correction is assessed
+- THEN compare the full delivery and the correction against their respective baselines, retaining attributable judgments only while their inputs hold; recheck affected conclusions and explain any reopening with new evidence
+- THEN use trusted default project settings, never a branch's weaker substitute, and reuse matching results across stages only for the same relevant code, base, checks, proofs and settings; stale or uncertain results cannot pass
+- THEN distinguish actual deviations from explanatory wording and judge the complete outcome against the approval
+
+(plan `delivery-convergence`)
 
 ### Requirement: A fresh reviewer sees the work, not the author's account of it (R5)
 A fresh reviewer works in a separate context from whoever wrote the work.
@@ -123,7 +141,11 @@ A fresh reviewer works in a separate context from whoever wrote the work.
 - WHEN a review is handed to a fresh reviewer
 - THEN the reviewer receives the work, its evidence and the record to fill, and no summary or opinion from the author
 
-(plan `direct-20261205`)
+#### Scenario: A bounded review receives its authority
+- WHEN a reviewer receives a limited first or repeat review packet
+- THEN the actual recorded approval, applicable project rules, all cited research and relevant prior findings and evidence are accessible without relying on the author's account
+
+(plan `delivery-convergence`)
 
 ### Requirement: Findings are settled where they are raised (R6)
 The planner decides each finding once, on the finding's own line, and the work does not go on while a finding is open.
@@ -169,7 +191,15 @@ The planning session settles what each review finding touches, and each correcti
 - WHEN a finding needs the approved meaning changed
 - THEN the planning session stops and asks the owner
 
-(plan `direct-20261206`)
+#### Scenario: Related symptoms appear
+- WHEN a delivery needs correction
+- THEN before execution assess the complete available set and related assumptions together, distinguish demonstrated failures from possible cases, separate product, fixture, verification and unrelated causes and coordinate in-scope repairs without weakening assertions or merging individual settlements
+
+#### Scenario: No implementation remains
+- WHEN settlement needs only an owner decision or evidence and no work remains to execute
+- THEN obtain required decisions and verify the evidence directly at the affected review without a token execution, bypassing no outstanding work or approval
+
+(plan `delivery-convergence`)
 
 ### Requirement: After two rounds of findings the owner is asked (R8)
 A change is not sent back for another try a third time without the owner, and the kit refuses it whether or not the agent remembers the rule.
@@ -195,7 +225,16 @@ A change is not sent back for another try a third time without the owner, and th
 - WHEN the kit needs the count
 - THEN it reads it from the change's own records, and keeps no count of its own
 
-(plan `direct-20261206`)
+#### Scenario: Consecutive execution retries
+- WHEN successive execution findings or blocks cause distinct retries without an intervening review
+- THEN each counts separately toward the same stop, but duplicate reports of one attempt do not count twice
+
+#### Scenario: Progress survives an answer
+- WHEN another correction is proposed after the first
+- THEN show what changed, what recurred and why the earlier correction fell short, retaining that history across answers and restarts
+- THEN before a third correction or any stalled repeat require a recorded cause assessment and a changed recovery approach or stop for direction; an answer resets only the applicable owner counter
+
+(plan `delivery-convergence`)
 
 ### Requirement: The delivery check shows what the tests cost (R9)
 The delivery check reports the project's check time and each test file over its limit, and a new or changed test file over its limit is settled at review.
@@ -210,7 +249,7 @@ The delivery check reports the project's check time and each test file over its 
 
 #### Scenario: A new test file over its limit
 - WHEN a test file the change added or changed is over its limit
-- THEN it is a finding of the delivery review, settled by trimming it or by the owner allowing it
+- THEN unless covered by a valid allowance it is a finding of the delivery review, settled by trimming it or by the owner allowing it
 
 #### Scenario: An old file over its limit
 - WHEN a file the change did not touch is over its limit
@@ -220,7 +259,16 @@ The delivery check reports the project's check time and each test file over its 
 - WHEN the project's test runner gives no time per file, or the project sets no limit
 - THEN the check's whole time is reported against its expected time, as today
 
-(plan `small-tests-by-default`)
+#### Scenario: An allowance is still valid
+- WHEN the owner allows a named file a stated timing range for this change or explicitly across changes
+- THEN report measurements within that scope without a repeated finding, but require fresh settlement for an uncovered overrun, expiry or material regression; never excuse functional failure or a hang
+
+#### Scenario: Measurements are not comparable
+- WHEN comparing with the trusted default baseline or deciding an allowance under differing load
+- THEN show contention and uncertainty, use comparable evidence or disclose its absence without guessing a range or rerunning a failure to obtain a pass
+- THEN consolidate repeated whole-check warnings for the same cause with their measurements rather than offering duplicate work
+
+(plan `delivery-convergence`)
 
 ### Requirement: The testing standard binds at review (R10)
 The testing standard says which of its paragraphs bind, and a planned, new or changed test that breaks one is a finding of the review that reads it.

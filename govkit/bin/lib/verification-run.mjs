@@ -1,0 +1,231 @@
+// One recoverable verification generation for a plan. A run is claimed atomically, in ignored project-owned storage, before
+// anything starts; the claim pins the input identity and the command ceiling, a generation is fenced by its id, and a
+// durable terminal result is published atomically. The read, the claim and every transition happen under one ownership
+// boundary (an exclusive folder), so two processes cannot claim or publish the same generation: a rename alone is not
+// serialization. A live run is reattached rather than competed with; a claim whose launch acknowledgement was lost, or whose
+// process tree is not proved stopped, is reported as uncertain and never replaced. Output stays in the same project-owned
+// folder. Only files this run writes are removed or replaced.
+import {readFileSync, writeFileSync, mkdirSync, renameSync, rmSync, statSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {randomBytes} from 'node:crypto';
+import {commonDir, git, readsChanged} from './git-store.mjs';
+import {fingerprint} from './verification-inputs.mjs';
+
+const VERSION = 1;
+const TERMINAL = new Set(['passed', 'failed', 'timed out']);
+// States from which nothing may be replaced: the work may still be running, or its stop is not proved.
+const BLOCKING = new Set(['starting', 'running', 'uncertain']);
+const root = repo => {
+  let dir;
+  try { dir = commonDir(repo); } catch { dir = undefined; }
+  if (!dir) dir = git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+  return join(dir, 'govkit', 'verification');
+};
+const dirOf = (repo, name) => join(root(repo), name);
+const fileOf = (repo, name) => join(dirOf(repo, name), 'run.json');
+const lockOf = (repo, name) => join(root(repo), `${name}.claim`);
+const keyOf = inputs => typeof inputs === 'string' ? inputs : fingerprint(inputs);
+const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const sleep = ms => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); readsChanged(); };
+
+// ---- the one ownership boundary: a claim folder, made exclusively. Its owner file names the process and the moment, so a
+// holder that died can be recognized, but a holder that is gone loses nothing that may still be running elsewhere.
+const HELD_MS = 30_000;
+function claimLock(repo, name, {timeout = 5000} = {}) {
+  const dir = lockOf(repo, name), owner = join(dir, 'owner');
+  mkdirSync(root(repo), {recursive: true, mode: 0o700});
+  for (let started = Date.now(); ;) {
+    try { mkdirSync(dir, {mode: 0o700}); writeFileSync(owner, JSON.stringify({pid: process.pid, at: Date.now()}), {mode: 0o600}); return dir; }
+    catch (e) { if (e.code !== 'EEXIST') throw e; }
+    let held = null;
+    try { held = JSON.parse(readFileSync(owner, 'utf8')); } catch { /* the holder has not written its owner yet */ }
+    // A holder's process is gone and the folder is old — or it never wrote its owner — then the lock itself was left behind.
+    // Nothing the holder guarded is inferred stopped; only the boundary is recovered.
+    const old = Date.now() - ((held?.at ?? statSync(dir, {throwIfNoEntry: false})?.mtimeMs) ?? Date.now());
+    if ((held ? !alive(held.pid) : old > HELD_MS) && old > HELD_MS / 10) { try { rmSync(dir, {recursive: true, force: true}); } catch { /* another removed it */ } continue; }
+    if (Date.now() - started > timeout) return null;
+    sleep(10);
+  }
+}
+function releaseLock(dir) { if (dir) try { rmSync(dir, {recursive: true, force: true}); } catch { /* already gone */ } }
+function under(repo, name, fn, opts) {
+  const lock = claimLock(repo, name, opts);
+  if (!lock) return null;
+  try { return fn(); } finally { releaseLock(lock); }
+}
+
+// The host a foreground run runs on: its liveness is the owning process's. A caller may pass its own {clock, launch, state, stopTree}.
+export function defaultHost() {
+  return {
+    clock: () => Date.now(),
+    launch: () => `pid-${process.pid}`,
+    state: id => { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m && alive(Number(m[1])) ? 'live' : 'unknown'; },
+    stopTree: () => false
+  };
+}
+const hostOf = options => options.host ?? defaultHost();
+const clockOf = host => typeof host.clock === 'function' ? host.clock() : Date.now();
+// A state the host can establish: 'live', 'stopped' (proved), or 'unknown'. Anything else is unknown, never stopped.
+const liveness = (host, child) => {
+  if (!child) return 'unknown';
+  let s; try { s = host.state(child); } catch { return 'unknown'; }
+  return s === 'live' || s === 'stopped' ? s : 'unknown';
+};
+
+export function readRun(repo, name) {
+  try {
+    const rec = JSON.parse(readFileSync(fileOf(repo, name), 'utf8'));
+    return rec && rec.version === VERSION && typeof rec.id === 'string' ? rec : null;
+  } catch { return null; }
+}
+function writeRun(repo, name, rec) {
+  const dir = dirOf(repo, name);
+  mkdirSync(dir, {recursive: true, mode: 0o700});
+  const tmp = join(dir, `.run-${process.pid}-${randomBytes(4).toString('hex')}`);
+  writeFileSync(tmp, JSON.stringify(rec, null, 2), {mode: 0o600});
+  renameSync(tmp, fileOf(repo, name));
+}
+// The output artifact of the current generation, written beside the record and published atomically.
+const artifactOf = (repo, name, id) => join(dirOf(repo, name), `${id}.log`);
+
+// The decision for a record read under the lock: what the current generation is, and whether a new one may start.
+function inspect(rec, {inputs, host, options, now}) {
+  const inKey = keyOf(inputs);
+  if (rec.state === 'starting' || rec.state === 'uncertain') return {blocked: rec.state};
+  if (rec.state === 'running') {
+    if (rec.inputs !== inKey) return {blocked: 'stale'};
+    const ceiling = options.ceiling ?? rec.ceiling;
+    if (now - rec.startedAt > ceiling * 1000) {
+      // Past its ceiling: stop only its own tree, then believe a stop the host can prove. A dead parent, or a stop that said
+      // nothing, is not proof that the tree stopped.
+      try { host.stopTree(rec.child); } catch { /* the state below decides */ }
+      if (liveness(host, rec.child) === 'stopped') return {finished: {...rec, state: 'timed out', endedAt: now}, safe: true};
+      return {blocked: 'uncertain'};
+    }
+    const live = liveness(host, rec.child);
+    if (live === 'live') return {live: true};
+    if (live === 'stopped') return {finished: {...rec, state: 'lost', endedAt: now}, safe: true};
+    return {blocked: 'uncertain'};
+  }
+  if (BLOCKING.has(rec.state)) return {blocked: rec.state};
+  return {safe: true};
+}
+
+// Claim a generation and launch it. Returns {id, state, started}: an existing live or unresolved generation is returned
+// with `started: false` and is never replaced by a competing launch. A host whose state cannot be established blocks.
+export function begin(repo, options = {}) {
+  const {name, inputs} = options;
+  if (!name) throw new Error('a verification run needs a plan name');
+  const host = hostOf(options);
+  const out = under(repo, name, () => {
+    const now = clockOf(host), rec = readRun(repo, name), seen = rec ? inspect(rec, {inputs, host, options, now}) : null;
+    if (seen?.blocked) return {id: rec.id, state: seen.blocked, started: false};
+    if (seen?.live) return {id: rec.id, state: 'running', started: false};
+    if (seen?.finished) { writeRun(repo, name, seen.finished); return {id: rec.id, state: seen.finished.state, started: false}; }
+    const generation = (rec?.generation ?? 0) + 1;
+    const id = `${String(generation).padStart(4, '0')}-${randomBytes(4).toString('hex')}`;
+    const ceiling = options.ceiling ?? rec?.ceiling ?? 600;
+    const claim = {version: VERSION, id, generation, name, inputs: keyOf(inputs), ceiling, state: 'starting', startedAt: now, child: null, ownerPid: process.pid, noticeFor: options.noticeFor ?? null};
+    writeRun(repo, name, claim);
+    try {
+      const child = host.launch(claim);
+      writeRun(repo, name, {...claim, state: 'running', child: child ?? null});
+      return {id, state: 'running', started: true, generation};
+    } catch (e) {
+      // The launch may have started: an acknowledgement lost is uncertain, never a second attempt.
+      writeRun(repo, name, {...claim, state: 'uncertain', error: String(e?.message ?? e)});
+      throw e;
+    }
+  });
+  if (!out) return {id: readRun(repo, name)?.id ?? null, state: 'uncertain', started: false};
+  return out;
+}
+
+// The result of the current generation without starting one: a live run is reattached, a finished one is recovered from
+// disk only when its input identity still matches, and anything uncertain or lost is named as such — never as a pass.
+export function recover(repo, options = {}) {
+  const {name, inputs} = options;
+  if (!name) throw new Error('a verification run needs a plan name');
+  const host = hostOf(options);
+  const out = under(repo, name, () => {
+    const now = clockOf(host), rec = readRun(repo, name);
+    if (!rec) return {id: null, state: 'none'};
+    const inKey = inputs === undefined ? rec.inputs : keyOf(inputs);
+    if (rec.inputs !== inKey) return {id: rec.id, state: 'stale'};
+    const seen = inspect(rec, {inputs: inKey, host, options, now});
+    if (seen.blocked) return {id: rec.id, state: seen.blocked};
+    if (seen.live) return {id: rec.id, state: 'running'};
+    if (seen.finished) { writeRun(repo, name, seen.finished); return {id: rec.id, state: seen.finished.state}; }
+    return {id: rec.id, state: rec.state, output: rec.output ?? null, outputPath: rec.outputPath ?? null};
+  });
+  return out ?? {id: readRun(repo, name)?.id ?? null, state: 'uncertain'};
+}
+
+// Publish the terminal result of the generation that claimed it, under the same boundary. A later generation's id, or a run
+// whose pinned inputs are not the ones the caller holds, is refused `stale` rather than overwriting a newer result.
+export function finish(repo, options = {}) {
+  const {name, id, state, output = null} = options;
+  if (!name || !id) return {refused: 'stale'};
+  if (!TERMINAL.has(state)) return {refused: 'invalid-state'};
+  const host = hostOf(options);
+  const out = under(repo, name, () => {
+    const rec = readRun(repo, name);
+    if (!rec || rec.id !== id) return {refused: 'stale'};
+    if (options.inputs !== undefined && keyOf(options.inputs) !== rec.inputs) return {refused: 'stale'};
+    if (rec.state !== 'running' && rec.state !== 'uncertain') return {refused: 'stale'};
+    let outputPath = null;
+    if (output !== null) {
+      outputPath = artifactOf(repo, name, id);
+      const tmp = `${outputPath}.tmp-${process.pid}`;
+      writeFileSync(tmp, String(output), {mode: 0o600});
+      renameSync(tmp, outputPath);
+    }
+    writeRun(repo, name, {...rec, state, endedAt: clockOf(host), output: output === null ? null : String(output), outputPath});
+    return {ok: true, id, state, outputPath};
+  });
+  return out ?? {refused: 'busy'};
+}
+
+// The line a finished run gives the session responsible for it, taken once and only once (a second delivery of the same
+// result is answered with `taken: true`), so that a restored session resumes without a duplicate filing.
+export function takeNotice(repo, {name, session = null, clock = Date.now} = {}) {
+  if (!name) return {output: ''};
+  const out = under(repo, name, () => {
+    const rec = readRun(repo, name);
+    if (!rec || !TERMINAL.has(rec.state)) return {output: '', state: rec?.state ?? 'none'};
+    if (rec.noticeTaken) return {output: '', state: rec.state, taken: true};
+    // The notice belongs to the session that asked for the check; another session reads the same record without consuming it.
+    if (rec.noticeFor && session && rec.noticeFor !== session) return {output: '', state: rec.state, notYours: true};
+    writeRun(repo, name, {...rec, noticeTaken: {session, at: clock()}});
+    const detail = rec.state === 'passed' ? 'passed' : rec.state === 'timed out' ? 'timed out and cannot pass' : rec.state === 'failed' ? 'failed' : rec.state;
+    return {output: `the delivery check of ${name} ${detail} (run ${rec.id}); ${rec.state === 'passed' ? `its result is kept for the review: govkit start delivery-review ${name}` : `read it: govkit deliver-check ${name}`}\n`, state: rec.state, taken: true};
+  });
+  return out ?? {output: ''};
+}
+
+// A short state line for a running, uncertain or finished check, for status and for a request that must not compete.
+export function checkState(repo, name) {
+  const rec = readRun(repo, name);
+  if (!rec) return null;
+  const age = Math.max(0, Math.round((Date.now() - rec.startedAt) / 1000));
+  return {id: rec.id, state: rec.state, seconds: age, output: rec.output ?? null,
+    line: `check ${name}: ${rec.state} (run ${rec.id}${rec.state === 'running' ? `, ${age} s in` : ''})`};
+}
+
+// The names of the plans with a run record, for status.
+export function runNames(repo) {
+  try { return readdirSync(root(repo), {withFileTypes: true}).filter(d => d.isDirectory() && !d.name.endsWith('.claim') && statSync(join(root(repo), d.name, 'run.json'), {throwIfNoEntry: false})).map(d => d.name); }
+  catch { return []; }
+}
+
+// Remove one generation's own artifact (never another generation's, never a shared folder).
+export function discard(repo, options = {}) {
+  const {name, id} = options;
+  if (!name || !id) return {removed: false};
+  return under(repo, name, () => {
+    const rec = readRun(repo, name);
+    if (!rec || rec.id !== id) return {removed: false};
+    try { rmSync(artifactOf(repo, name, id), {force: true}); } catch { /* nothing to remove */ }
+    return {removed: true};
+  }) ?? {removed: false};
+}

@@ -169,7 +169,8 @@ test('in a clone whose local and remote default diverged: delivered items come f
 test('a change that edits the publication policy: what the owner is shown is what completion does (the policy at the merge base)', () => {
   for (const cut of [false, true]) inRepo(repo => {
     let bare;
-    const wt = reviewed(repo, {origin: r => { bare = bareOrigin(r); }, files: {'govkit.yaml': 'publication: always\n'}});
+    // The proof's file is written too: the check is what makes the delivery pass, so the fixture must not leave it failing.
+    const wt = reviewed(repo, {origin: r => { bare = bareOrigin(r); }, files: {'govkit.yaml': 'publication: always\n', 'search.txt': 'DELIVERED-FILE\n'}});
     const shown = readyCompletion(wt);
     assert.match(shown, /\n- publication: policy manual: nothing is pushed\n/);
     const originMain = git(bare, 'rev-parse', 'main').trim();

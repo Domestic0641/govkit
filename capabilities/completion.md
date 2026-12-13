@@ -86,3 +86,16 @@ A change has no cost limit that stops it; what it cost can be seen once it is do
 - THEN the kit can report what it cost in money and time, and how many messages the owner sent
 
 (plan `direct-20261205`)
+
+### Requirement: Predictable completion refusals are visible before delivery passes (R6)
+A delivery cannot pass with a known obstacle to applying the approved change.
+
+#### Scenario: The proposed result cannot be accepted
+- WHEN delivery is checked before a pass
+- THEN check merge compatibility, exact requirement application including duplicates and stale items, approval coverage, exceptions and evidence without changing project state or consuming acceptance, and report all discoverable blockers together
+
+#### Scenario: The default branch moves
+- WHEN completion acts after a readiness check
+- THEN revalidate final safeguards against the actual merge inputs and invalidate affected evidence without discarding unrelated valid results
+
+(plan `delivery-convergence`)

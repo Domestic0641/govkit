@@ -269,3 +269,17 @@ A change can have several research workers out at the same time, each holding it
 - THEN each has its own timed check, whose name says which questions it holds
 
 (plan `parallel-research-workers`)
+
+### Requirement: Long verification returns without the owner chasing it (R12)
+Long proofs and project checks remain visible and recoverable until their results reach the responsible session.
+
+#### Scenario: A check is running
+- WHEN a host supports background work
+- THEN the session can continue independent work while a single identifiable run checks a fixed snapshot, showing waiting, running, reused, invalidated or finished status and preserving exclusive access and timeout rules
+- THEN on a host without background support give a visible safe foreground path
+
+#### Scenario: Notification is interrupted
+- WHEN a run finishes, times out, is interrupted or a session restarts
+- THEN recover the result and notify the responsible session without duplicate work or reliance on a single notice, and never treat a pending, stale or lost result as success
+
+(plan `delivery-convergence`)

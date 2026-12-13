@@ -28,6 +28,25 @@ export function withCheckLock(repo, scope, say, fn, pollMs = 2000) {
   try { return fn(); } finally { if (read(file) === mine) rmSync(file, {force: true}); }
 }
 
+// ---- A child tree that can outlive the process that started it. A dead parent, or a stop that said nothing, does not show that the
+// tree stopped: only a tree the host can see to be gone does. `treeState` answers 'live', 'stopped' (proved) or 'unknown', and
+// `stopOwnedTree` stops the process group the kit itself started (a detached child is its group's leader), then reports what it sees.
+const groupAlive = pid => { try { process.kill(-pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+export function treeState(pid) {
+  const n = Number(pid);
+  if (!Number.isInteger(n) || n <= 0) return 'unknown';
+  if (process.platform === 'win32') return alive(n) ? 'live' : 'unknown';
+  return groupAlive(n) ? 'live' : 'stopped';
+}
+// Stops only the group this kit started, and confirms it is gone; a group that cannot be seen to be gone stays 'unknown'.
+export function stopOwnedTree(pid) {
+  const n = Number(pid);
+  if (!Number.isInteger(n) || n <= 0 || process.platform === 'win32') return 'unknown';
+  try { process.kill(-n, 'SIGKILL'); } catch { /* already gone, or not ours */ }
+  for (let i = 0; i < 100 && groupAlive(n); i++) sleep(10);
+  return groupAlive(n) ? 'unknown' : 'stopped';
+}
+
 // The project's check `c` (command, timeout = expected seconds, ceiling, exclusive) run in `cwd` for the merge check and the release: waits its turn, stops it
 // at the ceiling. Returns {ok, why, out, seconds}; a pass past the expected time is said, and is a pass.
 export function runProjectCheck(repo, c, cwd, say) {

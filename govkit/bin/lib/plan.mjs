@@ -722,7 +722,8 @@ export function parsePlan(text) {
       ...(ratings.present ? {Risk: ratings.risk.line, Openness: ratings.openness.line, Reach: ratings.reach.line, ...(ratings.path.line ? {Path: ratings.path.line} : {})} : {})};
     for (const s of sections) meaning[s.heading] = s.lines.join('\n').trim();
     const M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
-    const research = firstBullet(M('Research relied on').split('\n')) || M('Research relied on');
+    const researchSection = M('Research relied on');
+    const research = firstBullet(researchSection.split('\n')) || researchSection;
     const body = b => b.lines.join('\n').trim(), find = re => blocks.find(b => re.test(b.title)), tests = find(/^tests$/i), docs = find(/^documentation$/i);
     return {
       name: /^# Plan:[ \t]*(.+?)\s*$/m.exec(head)?.[1] ?? '',
@@ -737,7 +738,8 @@ export function parsePlan(text) {
       actions: actionsOfMeaning(M(ACTIONS_LABEL)),
       review,
       ratings,
-      research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
+      // Every citation of the whole section, in order and once each: later bullets and continuation lines count.
+      research: {none: startsNone(research), cited: [...new Set([...researchSection.matchAll(/#(\d+)/g)].map(m => Number(m[1])))]},
       tests: parseNoneSection(tests ? body(tests) : ''),
       documentation: parseNoneSection(docs ? body(docs) : ''),
       tasks: blocks.filter(b => b !== tests && b !== docs && /^(\S+?)\.\s*/.test(b.title)).map(parseTask),

@@ -410,8 +410,11 @@ test('simple work with an open finding: nothing is merged and the route says the
 
 test('simple work whose project check fails is not merged', () => inRepo(repo => {
   commitOnMain(repo, {'govkit.yaml': 'check:\n  command: ["node", "-e", "process.exit(1)"]\n'});
-  const wt = simpleToCompletion(repo), main = tipOf(repo, 'main');
-  assert.throws(() => merge(wt), /check-failed/);
+  // The failing check is a predictable refusal, and it is now visible before the delivery passes rather than only at the merge.
+  seed(repo); approveIntent(repo, {items: {alpha: {noChange: false}}});
+  const wt = openAndPlan(repo, {plan: SIMPLE(false)}), main = tipOf(repo, 'main');
+  execute(wt, 'p1', undefined, 'no', 'w1 · test');
+  assert.throws(() => passDeliveryReview(wt), /check-failed|not-ready|project check/);
   assert.equal(tipOf(repo, 'main'), main);
 }));
 

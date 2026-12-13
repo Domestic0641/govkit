@@ -29,15 +29,31 @@ export function roundsSince(text) {
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { throw new Error(`the plan ledger cannot be read, so its rounds cannot be counted: ${e.message}`); }
   const get = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-  let entries = [], last = null;
+  // A report delivered again is the same attempt, not another: the same action, task, summary, worker and base, with the same body.
+  const sameAttempt = (a, b) => !!a && !!b && ['action', 'task', 'summary', 'worker', 'base'].every(k => get(a, k) === get(b, k)) && a.body.trim() === b.body.trim();
+  let entries = [], last = null, lastE = null;
   ledger.entries.forEach((e, k) => {
     const authority = get(e, 'authority'), kind = get(e, 'kind');
     // An owner-answer entry that answers no round (the owner's words on a route that needed none) does not restart the count.
-    if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) { entries = []; last = null; }
-    else if (['findings', 'blocked'].includes(get(e, 'route'))) { if (kind !== 'evidence' || last !== 'evidence') entries.push(e.number ?? k + 1); last = kind; }
-    else last = null;
+    if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) { entries = []; last = null; lastE = null; }
+    else if (['findings', 'blocked'].includes(get(e, 'route'))) {
+      if (kind !== 'evidence') { entries.push(e.number ?? k + 1); lastE = null; }
+      else if (last !== 'evidence' || !sameAttempt(lastE, e)) { entries.push(e.number ?? k + 1); lastE = e; }
+      last = kind;
+    } else { last = null; lastE = null; }
   });
   return {count: entries.length, entries};
+}
+// The cause a finding states (`· cause: <one phrase>`), or null. Findings of one cause are diagnosed together, each still settled on its own evidence.
+export const causeOf = f => /·\s*cause:\s*([^·\n]+)/.exec(String(f?.text ?? ''))?.[1]?.trim() ?? null;
+// The findings grouped by their stated cause, in the order each cause first appears; a finding without one is its own group.
+export function groupRelated(found) {
+  const groups = new Map();
+  for (const f of found ?? []) {
+    const key = causeOf(f) ?? `finding ${idOf(f)}`;
+    groups.set(key, [...(groups.get(key) ?? []), f]);
+  }
+  return [...groups.values()];
 }
 // The settled findings (not open, not a note) of the last review entry and of every entry after it that carry no `· why:` (as `finding settle` writes it).
 export function unexplained(text) {
