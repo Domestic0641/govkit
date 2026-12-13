@@ -29,5 +29,5 @@ An explicit fresh workspace or a fixture-only command-line launcher was not trie
 - for: sessions
 - seen-in: rules-trimmed
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: live-convergence-proof (the owner said: Yes)
