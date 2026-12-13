@@ -18493,3 +18493,148 @@ None needed: the repository answers every question, and the work's ratings take 
 ## Supersedes
 
 None.
+
+---
+
+entry: 244
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: df3a0e5c-5222-4d81-bf84-34455c026f16
+authority: none needed
+base: fa843adba
+summary: Exact code seams, edge cases, follow-ups, and tests for loop dirty-path tracking and draft-evidence queue selection
+concerns: loop-dirty-and-draft
+status: open
+
+## Question
+Which repository surfaces (code, tests, and the two taken-up follow-ups `loop-dirtyblocker-treats-prior-passed-ta-20261213` and `pass-uall-to-git-status-porcelain-in-exe-20261213`) govern:
+1. Authorizing worktree edits from prior passed tasks in the execution loop so the next task in the same run is not stopped as an external change;
+2. Matching new files in previously untracked directories individually (e.g. `git status --porcelain -uall`) rather than collapsing them to a directory path;
+3. Counting tasks whose draft evidence already records a `done` outcome when starting the execution loop, and recognizing uncommitted edits left by those manually completed draft tasks while keeping the external-edit guard intact for genuinely unrelated changes?
+
+Decision served: exact files, functions, data shapes, edge cases, and test seams for writing the plan's Meaning and atomic Tasks for `loop-dirty-and-draft`.
+
+## Where to look
+Repository only (risk low, openness low): execution loop implementation under `govkit/lib/` and `govkit/bin/`, draft evidence storage/reading, task queue selection and dirty-workspace checks, existing loop/execution tests under `tests/`, and the two follow-ups on the `records` branch (`follow-ups/loop-dirtyblocker-treats-prior-passed-ta-20261213.md` and `follow-ups/pass-uall-to-git-status-porcelain-in-exe-20261213.md`).
+
+## Budget and stop
+Short, targeted repository trace (one research worker turn). Stop once every affected file, function, line range, edge case, and test file/helper is named with enough detail to write the plan's Meaning and Tasks without guesswork.
+
+## Handed to
+Handed to a research worker via `govkit hand loop-dirty-and-draft --unit research`, because tracing the execution loop, draft evidence, and test suite touches more than 3 files.
+
+---
+
+entry: 245
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: df3a0e5c-5222-4d81-bf84-34455c026f16
+authority: none needed
+base: fa843adba
+summary: Loop dirty guard traces to dirtyBlocker exact-path matching, executionHost.dirty without -uall, the never-seeded authorized set (including recover's passed branch), and a task queue that reads only the committed ledger
+concerns: loop-dirty-and-draft
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed = read in the code or run in a throwaway directory; inferred = the reading I put on it. No test in this repository was run (the packet forbids running a test other than a task's own Proof, and this unit has none).
+
+### 1. Authorizing worktree edits from prior passed tasks
+
+Observed, the guard's whole path:
+- `govkit/bin/lib/loop.mjs:232-250` (`startTask`): before a task is dispatched, unless it is a retry, `loop.host.dirty(loop)` is read and `dirtyBlocker({paths: dirty, authorized: st.authorized})` decides. A block is `blockLoop(..., {kind: 'dirty-workspace', paths: b.external})`.
+- `govkit/bin/lib/loop.mjs:114-121` (`dirtyBlocker`): `external = [...new Set(paths)].filter(p => !authorized.includes(p))` — an exact string comparison, no folder or prefix rule.
+- `govkit/bin/lib/loop.mjs:333-340` (`withinWrite`, `ownedPaths`): the only place `authorized` grows. Paths an attempt changed that sit inside the task's Write list are added; when no baseline is usable, the raw `rec.write` strings are added instead.
+- `govkit/bin/lib/loop.mjs:342-356` (`accept`): `st.authorized = [...new Set([...st.authorized, ...ownedPaths(...)])]` is saved **after** `policy.file()` succeeds, in the same `loop.save()` as `rec.state = 'passed'`.
+- `govkit/bin/lib/loop.mjs:334-339`: the second comparison is against `at.baseline` or `state.baseline`, via `changedSince`, which is the snapshot diff (`deliver.mjs:418-421`), not `git status`.
+- `govkit/bin/lib/loop.mjs:77-90` (`emptyLoop`): `authorized: []` — always empty on a new record.
+
+Observed defects in that path, each confirmed by reading or by a node one-liner on the exported function:
+1. **`recover()` never authorizes a pass.** `govkit/bin/lib/loop.mjs:393-440`: the branch `if (rec.state === 'passed' || h.filed === true || h.state === 'filed') { rec.state = 'passed'; report.passed.push(rec.n); continue; }` marks a task passed with no `st.authorized` update, and the other branches never touch it either. A pass reached only by recovery (worker's result filed, then the loop process stopped before `accept()` saved) leaves the task's uncommitted edits unauthorized, so the next task's dirty check reports exactly those files. This is the only code path I found where a task of the same run passes yet its edits are not authorized, and it is the most likely cause of the live-convergence failure (`govkit/audit/live-convergence-trial.md:21-27`, run-1 blocked on `a.txt` at Task 2). Inferred, not proven: run-1's `loop-<plan>.json` was in a disposable folder that no longer exists, so the record cannot be read to confirm.
+2. **`dirtyBlocker` does not honour folder entries.** Confirmed: `dirtyBlocker({paths:['govkit/bin/lib/action.mjs'], authorized:['govkit/bin/lib']})` and the same with `'govkit/bin/lib/'` both return `blocked: true`. `authorized` must name exactly the dirty files.
+3. **A trailing slash in a Write entry breaks the boundary check itself.** Confirmed: `writeBoundary({changed:['govkit/bin/lib/action.mjs'], write:['govkit/bin/lib/']})` is `ok: false` because `` `${f}/` `` becomes `dir//` (same bug in `withinWrite`). A folder Write entry therefore has to be written without the trailing slash today, and `ownedPaths`' no-baseline fallback then adds a bare folder name to `authorized`, which `dirtyBlocker`'s exact match never accepts.
+4. **`authorized` does not survive a new run.** `govkit/bin/lib/action.mjs:370-385`: `loop start` on an ended record passes a new `run`, so `engine()` (`loop.mjs:93-105`) builds a new state with `authorized: []` while the worktree may still hold the earlier run's uncommitted edits. `executionPolicy().tasks()` (`loop.mjs:530-537`) then re-queues every task whose evidence is uncommitted, so those edits are reported as external.
+5. `dirty()` reads paths with `x.slice(3)` only, so a rename line (`R  old -> new`, confirmed by a `/tmp` demo) becomes the non-path `old -> new`, and quoted paths are only trimmed at both ends.
+
+### 2. Matching new files in previously untracked directories individually
+
+Observed:
+- The single reader is `govkit/bin/lib/loop.mjs:602` (`executionHost().dirty()`): `git status --porcelain`, no `-uall`.
+- Confirmed by a `/tmp` demo: a new `src/a.txt` and `src/b.txt` report as `?? src/` without the flag and as `?? src/a.txt` and `?? src/b.txt` with `-uall`. So `authorized: ['src/a.txt']` can never match `src/`.
+- The loop's other worktree reader is different and already exact: `executionHost().changed()` (`loop.mjs:600-601`) uses `snapshotOf` + `changedPaths`, which name files from `git ls-files`/a throwaway index (`deliver.mjs:390-421`) and never collapse a directory.
+- For contrast, other status readers in the kit (not this guard): `action.mjs:1790` already passes `-uall`; `action.mjs:1706` and `hand.mjs:380` (review guards) do not; `complete.mjs:338` uses `--untracked-files=no`; `integrate.mjs:203` uses `--untracked-files=all --ignored`; `level.mjs:212` uses `--untracked-files=all`; `install.mjs:211` and `release.mjs:31` do not.
+- `.govkit/` is excluded through `.git/info/exclude` (`target.mjs:101-107`), so `dirty()`'s `?? .govkit/` filter is a belt-and-braces guard; the draft evidence and hand folders never appear in the status at all in this repository (observed with `git check-ignore`).
+- Observed from `govkit/docs/…` and the trial record: the pilot's fix was to move the trial's files out of `src/` rather than to change the code, which is why the untracked-directory case is still live as a follow-up.
+
+Edge cases to decide in the plan: `-uall` must be combined with rename handling (`-uall` does not split `R  old -> new`; `--no-renames` or splitting on ` -> ` does), and with the existing quote rule for paths with spaces or non-ASCII characters.
+
+### 3. Counting draft evidence at loop start, and recognizing the edits of those tasks
+
+Observed:
+- Draft evidence lives at `<draftDir>/plan-ledger.evidence.md` (`record-cmd.mjs:29-42`, `hand.mjs:35`), written by `fileLoopEvidence` (`hand.mjs:1033-1051`) and by hand through `govkit record new/submit <name> evidence`.
+- The queue reads **only the committed ledger**: `pendingTaskList` (`deliver.mjs:278-301`) starts from `deliveredTasks` (`deliver.mjs:357-369`), which parses `readAt(repo,'HEAD',planLedger(name))`. Its `extra` option feeds `repairFreshness` only (named repair tasks); a normal task's draft `done` entry is invisible to it.
+- Loop callers of that queue: `pendingTasks`, `loopTasks`, `loopQueue` (`action.mjs:340-357`), `loopCommand` `start` (`action.mjs:376-384`), and `executionPolicy().tasks()` (`loop.mjs:530-537`). `govkit next` and `execute` name the loop through `loopQueue` (`action.mjs:326`, `875`).
+- The one place that does read draft evidence is the hand path for *repair* tasks: `answeredDraftEntries` (`action.mjs:648-650`, keeps entries whose `summary` is non-empty) into `repairFreshness` (`deliver.mjs:322-352`), plus the "Already delivered" block of the `execute` start (`action.mjs:748-763`). Neither covers a non-repair task.
+- Confirmed consequence: a loop that finishes (or a planner who completes tasks by hand) leaves the evidence in the draft and the files uncommitted; `pendingTaskList` still calls every such task pending, so the next `loop start` re-queues them, re-dispatches worker sessions over completed work, and its empty `authorized` set reports their edits as external.
+- `loop start` also does not seed `authorized` anywhere; the record's only writer is `accept()` and `recover()` (the latter not at all, see question 1).
+
+Inferred shape of the fix (for the planner to settle, not a decision here): give `pendingTaskList` a draft-evidence input (a general version of `extra`, gated like the repair path on `outcome: done` and, where the code must still hold, on the same terms/code comparison), use it in `pendingTasks`/`loopTasks`/`loopQueue`/`executionPolicy().tasks()`, and let `loop start`/`engine` seed `authorized` from the dirty paths that fall under the Write lists of the tasks it has just excluded as already done (prefix match, so a genuinely unrelated dirty path still blocks `dirtyBlocker`). The guard the owner's requirement keeps is `capabilities/execution.md:87-91` ("the workspace is dirty … the loop stops").
+
+### Confidence and limits
+High confidence in every code reading and in the two `/tmp` confirmations (the `-uall` collapse, the exact/prefix mismatch, the trailing-slash bug). Lower confidence in the exact cause of run-1: the loop record and the scratch plan are gone, so defect 1 is the remaining code-consistent explanation, not an observation. A plan written on this report should make defect 1 provable by a unit test rather than rely on the inference.
+
+## Repository surfaces
+
+- `govkit/bin/lib/loop.mjs` — `exists`. The engine: `emptyLoop` (77-90, `authorized: []`), `engine` (93-105), `dirtyBlocker` (114-121), `startTask` (232-250), `collect` (285-331), `withinWrite`/`ownedPaths` (333-340), `accept` (342-356), `failAttempt` (358-391), `recover` (393-443), `executionPolicy` (529-573), `executionHost` (575-615, `dirty()` at 602). Every seam of the three questions is here.
+- `govkit/bin/lib/deliver.mjs` — `exists`. `pendingTaskList` (278-301), `repairEvidence` (302-306), `repairFreshness` (322-352), `deliveredTasks` (357-369), `snapshotOf` (397-410), `usableSnapshot` (413-416), `changedPaths` (418-421), `worktreeTree` (424-427). The queue and the exact-diff reader.
+- `govkit/bin/lib/action.mjs` — `exists`. Loop verbs and queue: `pendingTasks`/`loopTasks`/`loopQueue` (340-357), `loopCommand` (360-435, `start` record write at 380-395), `next`/`execute` loop recommendation (326, 872-878), `answeredDraftEntries` (648-650), the `execute` start's repair-only "Already delivered"/`filedHere` block (748-763). Other porcelain readers at 1706-1707 and 1790-1791.
+- `govkit/bin/lib/hand.mjs` — `exists`. `DRAFT` map (35, `tasks: 'plan-ledger.evidence.md'`), `fileLoopEvidence` (1033-1051), loop record reading for `status`/`outFor`/`endHands` (`LOOP_ACTIVE`, `loopActive` 1292-1293, `loopRecords` 1295+), `dirty` review guard at 380. Where the loop's draft evidence is written.
+- `govkit/bin/lib/target.mjs` — `exists`. `draftDir` (73), `ensureExcluded` (101-107, writes `.govkit/` into `.git/info/exclude`), `readStart`/`updateStart`/`hv`. Explains why `.govkit` never shows in `git status`.
+- `govkit/bin/lib/paths.mjs` — `exists`. `draftsDir` (29), `planLedger` (26), `planFile`, `HAND`. The paths any fix must use.
+- `govkit/bin/lib/record-cmd.mjs` — `exists`. `LEDGER` kinds including `evidence` (29-42), `kindOfFile`, the draft description and the receipt gate (~360-410). The shape of a draft evidence entry.
+- `govkit/bin/lib/records.mjs` — `exists`. `parseLedger`, `hv`, `validateEntry`: how `outcome: done` and `task:` are read from a draft.
+- `govkit/bin/lib/complete.mjs` — `exists`. Completion's own `dirty-worktree` guard at 338 (`--untracked-files=no`): uncommitted loop edits must be committed before completion, which is why draft evidence is the normal state at loop start.
+- `govkit/bin/lib/level.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/install.mjs`, `govkit/bin/lib/release.mjs` — `exists`, not used by this guard. Other worktree-status readers (212, 156/203, 211, 31) recorded so the plan does not change them by accident.
+- `capabilities/execution.md` — `exists`. R7 (lines ~72-95): the loop's clean stops, "the workspace is dirty" and "recovery … neither loses progress nor repeats verified work on unchanged inputs". The requirement a fix must keep true; owner-only text.
+- `tests/govkit/loop.test.mjs` — `exists`. The unit seam: `dirtyBlocker` calls and the two-task serial test at 162-180 ("a pre-existing edit blocks a run, while an earlier passing task's uncommitted edit is recognized as the run's own") and 181-211 ("a 2-task serial loop advances over task 1's own uncommitted edits, and an external edit still blocks it"), with the restart case in 181-211 and the recovered pass at 272-302; `authorized` asserted at 116 and 191; `writeBoundary` fixture at 149-160; `executionPolicy().tasks()` mixed-plan test at 406-417.
+- `tests/govkit/loop-cli.test.mjs` — `exists`. The record/CLI seam: `saved()` fixture at 46-55 already carries `authorized: ['search.txt']`; `engineOf()` fake host with `snapshot/changed/dirty` at 79-88; tests at 109-266 for start/run/stop/status, `execute` naming the loop (213-221), and the evidence draft at 258-266.
+- `tests/govkit/loop-hand.test.mjs` — `exists`. Reads the real draft evidence file: 131, 161 (`fileLoopEvidence` through a fake session), 245-264 (two real filings, one entry per task), 266-290 (a refused filing blocks). The seam for "draft evidence already says done".
+- `tests/govkit/loop-prerequisites.test.mjs` — `exists`. 64+ (`laterTaskFiles`): whether an earlier task's evidence still holds when later tasks change other files — the soundness question a draft-evidence queue must answer.
+- `tests/govkit/hand-shared.mjs` — `exists`. Shared fixtures `ctx`, `planned`, `passReview`, `drafts` (108), `packetOf`, `skeleton`, `fake`, `HPLAN`, `P`; the fixtures any new loop test should reuse.
+- `tests/govkit/flow.mjs` — `exists`. `draftsIn` (9), `openAndPlan`, `fill` (86-119): how a test writes a draft evidence entry.
+- `tests/govkit/delivery-gates.test.mjs` — `exists`. `evidenceDraft` (453) and `buildDeliveredTwo`: how a test fills a draft evidence entry with `outcome: done` and a task number.
+- `tests/govkit/deliver.test.mjs`, `tests/govkit/action-corrections.test.mjs` — `exists`. `deliveredTasks`/`pendingTaskList` and repair-fit coverage (356 in action-corrections uses the evidence draft).
+- `follow-ups/loop-dirtyblocker-treats-prior-passed-ta-20261213.md` (records branch) — `exists`. Status `taken`, base `51f98f567`; the observed stop and the four paths.
+- `follow-ups/pass-uall-to-git-status-porcelain-in-exe-20261213.md` (records branch) — `exists`. Status `taken`, base `356adcc9c`; names `loop.mjs:602` and the `src/a.txt` → `src/` collapse.
+- `govkit/audit/live-convergence-trial.md` — `exists`. Pilot 1 and run-1 outcomes (lines 21-32); base `356adcc9c`.
+- `plans/live-convergence/plan.md` — `exists`. Task 1's Write list is four exact file paths, so run-1's blocked paths were task 1's own writes, not folder entries.
+- `govkit/design.md`, `govkit/docs/example-agent-run.md` (1292, 1333) — `exists`, not binding: the latter shows a planner editing `plan-ledger.evidence.md` by hand.
+
+Searched and not found: no other reader of `authorized` anywhere in `govkit/` or `tests/` (only `loop.mjs` and the test fixtures); no existing option of `pendingTaskList` or `deliveredTasks` that reads the draft ledger; no test that exercises `loop start` over a worktree already holding draft-evidence task edits.
+
+## External sources
+
+None needed: the repository, two follow-ups and the trial record answer the question. The one outside check was a `/tmp` git demo of `git status --porcelain` with and without `-uall` and of a rename line, run with the host's git.
+
+## What this changes
+
+Rules in: the guard's decision is one exact-string set comparison fed by `authorized`, so any fix has to change how `authorized` is built (seed at start, seed on recovery) and how the dirty list is read (`-uall`, renames, and one prefix rule shared with `withinWrite`). Rules in: draft evidence can only be counted by extending the queue reader, because `pendingTaskList`/`deliveredTasks` are the single selection every caller shares. Rules out: a fix inside `dirtyBlocker` alone, which would either over-authorize (folder prefixes) or leave recovery's missing authorization. Rules out: changing `capabilities/execution.md` — the dirty-workspace stop stays; the change is what counts as the run's own work. Leaves open for the plan: whether the draft-evidence check needs the full terms/code soundness of `repairFreshness` or only `outcome: done`, and whether `authorized` should be a prefix list (folder-aware) or an exact file list expanded from the dirty paths.
+
+## Not checked
+
+- No test file was run (the unit has no Proof and the packet forbids running others).
+- The loop JSON of live-convergence run-1 and its scratch plan are gone, so the exact cause of that stop stays inferred.
+- The other four follow-ups and the whole `plans/` corpus were not read.
+- `govkit/preamble/`, `govkit/cards/`, `govkit/rules/` were not read: the question is code, and the plan's meaning is the planner's.
+- The Windows hosts and offload testing were not used or considered.
+
+## Supersedes
+
+None.
