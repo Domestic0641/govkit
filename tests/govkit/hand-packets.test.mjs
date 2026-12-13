@@ -109,9 +109,7 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   // The packet carries the mechanical check, the steps of the card, and a skeleton with the check already written in.
   assert.match(q, /### Mechanical check\n\n`{4}text\nTasks: all\.[\s\S]*unplanned file \(1\)/);
   assert.ok(q.includes('### Steps to do') && q.includes('This is the delivery review. Do these steps'));
-  assert.match(skeleton(q), /## Proofs run\n- task 1 · `test -f search\.txt` · exit 1[\s\S]*## Mechanical check\n- Size: 1 file changed/);
-  // The second task's proof names its command and the observation it shows once that command runs.
-  assert.match(skeleton(q), /- task 2 · `test -f README\.md` · exit [\s\S]*?## Mechanical check/);
+  assert.match(skeleton(q), /## Proofs run\n- task 1 · `test -f search\.txt` · exit 1[\s\S]*observation: not run by the command[\s\S]*## Mechanical check\n- Size: 1 file changed/);
   // A task whose text names the file, by its base name or its path, is listed with its number.
   const text = readFileSync(join(wt, 'plans', 'p1', 'plan.md'), 'utf8');
   assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'shows the file for alpha.txt')), ['- alpha.txt · task 1']);

@@ -2415,3 +2415,46 @@ summary: the owner answered 3 rounds of findings
 - entry 41
 - entry 50
 - entry 54
+
+---
+
+entry: 56
+kind: evidence
+record: plan-ledger
+plan: atomic-task-slicing
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a26a33-9be3-754f-9a65-f835e02bc163
+authority: none needed
+base: b8120f795
+summary: Restored the observation-only proof in HPLAN task 2 and the packet observation assertion, removing the substitute task 2 command assertion.
+task: 14
+outcome: done
+worker: tasks-20261213000928 · deepseek/deepseek-flash
+
+## Done
+
+- `tests/govkit/hand-shared.mjs`: in HPLAN task 2 the Proof line is `Proof: passes` again instead of the backticked README command. All other task fields and shared fixtures are unchanged (task 2 keeps `Write:`, `Read:` and `Mechanical:`).
+- `tests/govkit/hand-packets.test.mjs`: in the existing "B packet plan-review and delivery-review" case the original assertion is back — `assert.match(skeleton(q), /## Proofs run\n- task 1 · \`test -f search\.txt\` · exit 1[\s\S]*observation: not run by the command[\s\S]*## Mechanical check\n- Size: 1 file changed/)`. The substituted task 2 command assertion and its comment are removed. No other assertion, the new launch-intent test, and no product code were touched.
+- Documentation is not applicable: this task changes test material only.
+
+## Proof observed
+
+Ran `node --test --test-name-pattern="B packet plan-review and delivery-review|atomic task dispatch|atomic prelaunch pin|atomic unresolved launch|atomic launch intent guard|B packet kit text" tests/govkit/hand-packets.test.mjs`. All 12 named cases passed (1 failure would have failed the run), including "B packet plan-review and delivery-review" with the restored `observation: not run by the command` assertion, and both launch guards "atomic launch intent guard" and "atomic unresolved launch". No other test file and no suite run. passed
+
+## Differs from the task
+
+No. The edited lines are the exact inverse of the delivery commit that reversed the observation (`309c7bd21`): the two added lines go, and the assertion's removed `observation: not run by the command` segment returns.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
