@@ -16553,3 +16553,26 @@ No test, hand-over or loop run; no live Paseo session (question 215 covers that)
 ## Supersedes
 
 None. This report does not overturn report 131 or 199; it re-verifies their shared-layer recommendation at current main and records that report 205's predicted gaps (Write/Mechanical fields, the assignment projection, the cheap-executor pairing, the pinned baseline and pinned proof fields) are now implemented, while its warning that `deliverCheck`'s aggregate report is not a per-attempt boundary still holds.
+
+---
+
+entry: 218
+kind: note
+record: research
+action: planning
+route: blocked
+date: 2026-12-13
+session: 01a26db4-c077-777f-a8a4-7309577cf2f8
+authority: none needed
+base: f79edbb25
+summary: Plan drafting is blocked until the owner refreshes the unchanged item against the merged sessions requirement
+concerns: research-completeness
+
+## Question
+Can the approved research completeness item proceed to plan drafting after its dependency merged? The answer determines whether Phase 2 can continue.
+
+## What was read
+The wanted item in `items/research-completeness.md` on records, `capabilities/sessions.md` at the item's base and current main, and the plan-draft and intent-route checks.
+
+## Answer
+The mechanical execution loop merge changed the worker-result requirement; its normative text is already identical to the item's proposed text except for the item's added research timing scenario. The kit refuses plan drafting as stale and refuses intent approval in this worktree because it is already at meaning. No change in item scope is needed; the owner must approve refreshing the item against current main through an intent-stage route before this plan can continue.
