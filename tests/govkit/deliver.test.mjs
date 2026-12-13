@@ -13,7 +13,8 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks} from '../../govkit/bin/lib/deliver.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks} from '../../govkit/bin/lib/deliver.mjs';
+import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route, built} from './fixtures.mjs';
@@ -445,4 +446,30 @@ test('needsFresh: work done in place is not asked for a delivery review; a plan 
   assert.match(whoReviews(repo, 'p1', none), /^Who reviews: nobody: the work was done in place/);
   const own = needsFresh(repo, {name: 'p1', es: [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: 'this session'}]}], dc, base: start0});
   assert.equal(own.none, undefined); assert.equal(own.fresh, true); assert.match(own.why, /carried out task 1 itself/);
+}));
+
+test('backgroundCheck: the prior check is forwarded, so a background run reuses unchanged proofs and the project check', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: '`echo proof >> "${GOVKIT_FIXTURE_TRACE:-/dev/null}"; test -f search.txt` shows the file'});
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo project >> ${GOVKIT_FIXTURE_TRACE:-/dev/null}; test -f search.txt"]\n  timeout: 20\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
+  const trace = join(git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'background.trace');
+  const was = process.env.GOVKIT_FIXTURE_TRACE;
+  writeFileSync(trace, ''); process.env.GOVKIT_FIXTURE_TRACE = trace;
+  try {
+    const first = check(wt);
+    assert.equal(first.state, 'passed');
+    assert.deepEqual(read(trace).split('\n').filter(Boolean), ['proof', 'project'], 'the first check runs the proof and the project check');
+    writeFileSync(trace, '');
+    const claim = beginRun(wt, {name: 'p1', inputs: first.inputs, ceiling: 600});
+    assert.equal(claim.started, true);
+    // The clear proof of the forwarding: with every result reused nothing runs again, and the run still ends as passed.
+    const dc = backgroundCheck({repo: wt, name: 'p1', base: reviewedPlan(wt, T).commit, runId: claim.id, prior: first});
+    assert.equal(dc.state, 'passed');
+    assert.equal(dc.reused, true);
+    assert.match(dc.mech, /- Reused: the code is unchanged since the check at \w+; not run again: the proofs of task 1 and the project's check/);
+    assert.deepEqual(read(trace).split('\n').filter(Boolean), [], 'no proof or project check ran again');
+    assert.equal(readRun(wt, 'p1').state, 'passed', 'the reuse publishes the generation as passed');
+    assert.equal(dc.inputs.project, first.inputs.project);
+  } finally { if (was === undefined) delete process.env.GOVKIT_FIXTURE_TRACE; else process.env.GOVKIT_FIXTURE_TRACE = was; }
 }));

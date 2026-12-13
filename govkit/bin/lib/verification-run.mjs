@@ -186,6 +186,36 @@ export function finish(repo, options = {}) {
   return out ?? {refused: 'busy'};
 }
 
+// The timed wake-ups a claimed generation set. They belong to that generation's record and are stored, read and cleared under the same
+// boundary, so a late call for an older generation never touches a newer one's timer.
+export function wakeupIds(repo, {name} = {}) {
+  const rec = name ? readRun(repo, name) : null;
+  return {id: rec?.id ?? null, ids: Array.isArray(rec?.wakeupIds) ? [...rec.wakeupIds] : []};
+}
+// Stores the wake-up ids on the generation `id` that set them; a record of another generation is refused `stale`, never written.
+export function setWakeupIds(repo, {name, id, ids = []} = {}) {
+  if (!name || !id) return {refused: 'stale'};
+  const out = under(repo, name, () => {
+    const rec = readRun(repo, name);
+    if (!rec || rec.id !== id) return {refused: 'stale'};
+    writeRun(repo, name, {...rec, wakeupIds: ids.length ? [...ids] : undefined});
+    return {ok: true, ids: [...ids]};
+  });
+  return out ?? {refused: 'busy'};
+}
+// Drops `ids` from the record they were stored on (all of them when `ids` is null) and returns the ones still stored.
+export function clearWakeupIds(repo, {name, id = null, ids = null} = {}) {
+  if (!name) return {ids: []};
+  const out = under(repo, name, () => {
+    const rec = readRun(repo, name);
+    if (!rec || (id && rec.id !== id)) return {ids: []};
+    const had = Array.isArray(rec.wakeupIds) ? rec.wakeupIds : [], left = ids === null ? [] : had.filter(x => !ids.includes(x));
+    if (had.length !== left.length) writeRun(repo, name, {...rec, wakeupIds: left.length ? left : undefined});
+    return {ids: left};
+  });
+  return out ?? {ids: []};
+}
+
 // The line a finished run gives the session responsible for it, taken once and only once (a second delivery of the same
 // result is answered with `taken: true`), so that a restored session resumes without a duplicate filing.
 export function takeNotice(repo, {name, session = null, clock = Date.now} = {}) {

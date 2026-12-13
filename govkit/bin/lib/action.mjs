@@ -23,7 +23,7 @@ import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNot
 import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, LOOP_MARKER} from './loop.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
+import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
 import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
@@ -1733,6 +1733,11 @@ function routeRun(ctx, opts) {
     }
   }
   if (!lines.length) lines.push('commit: none');
+  // The delivery review has passed: the check's timed wake-up is removed with it, so no timer lingers for a review that is done.
+  if (action === 'delivery-review' && name === 'passed') {
+    const w = clearCheckWakeup(repo, {name: t.name, launcher: ctx.launcher, env: ctx.env});
+    if (w.failed.length) lines.push(`kept: the check's wake-up ${w.failed.map(f => f.id).join(', ')} was not removed (${w.failed[0].why})`);
+  }
   const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(stage === 'open' && !bare ? [branch] : [])];
   lines.push(...publishAlways(repo, committed));
   // Approve and plan now: the drafts committed are removed and the start record stays, so that `open` and `plan written` follow in this session.

@@ -149,3 +149,47 @@ first approval
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: loop-and-check-fixes
+action: execute
+route: delivered
+date: 2026-12-13
+session: 96bd4470-f16a-4c49-b1a6-5ab10c8fb89a
+authority: none needed
+base: 418ce1187
+summary: a second delivery start after a passed background check reuses the passed result, and a background run reuses the prior proofs and project check
+task: 2
+outcome: done
+worker: tasks-20261213131425 · deepseek/deepseek-flash
+
+## Done
+Task 1 (worker `tasks-20261213130526 · deepseek-flash`): the delivery check's timed wake-up timer is now owned by its run record (`wakeupIds` in `govkit/bin/lib/verification-run.mjs`) and removed via `clearCheckWakeup` (`govkit/bin/lib/deliver.mjs`) when the background check ends, when `delivery-review` passes (`govkit/bin/lib/action.mjs`), or when the change ends (`govkit/bin/lib/complete.mjs`), verified by two new `wakeup:` tests in `tests/govkit/delivery-run.test.mjs` (25/25 green).
+
+Task 2: a passed background check is no longer run a second time, and a background run is given the earlier check so its unchanged proofs and the project check are reused.
+
+- `govkit/bin/lib/deliver.mjs`: added `sameCheckInputs(was, now)`, which calls two checks' inputs the same only when the version, the project and every proof the current check would run match. `initiateCheck` now, when `!fresh` and the start already holds a `passed` check, asks `recoverRun(repo, {name, inputs})` for the run of exactly those inputs; when that run is `passed` and its check's inputs match, it removes any timer left on that run (`clearCheckWakeup`) and returns the held passed result as it stands, without claiming a generation. `backgroundCheck` takes `prior` and forwards it to `deliverCheck` (`prior: [prior]`), so the detached run reuses an unchanged proof and the project's check; `initiateCheck` sends `prior: fresh ? null : held` with the background request.
+- `govkit/bin/lib/deliver.mjs`: `backgroundCheck` also publishes the generation's terminal state itself when `deliverCheck` reused every result and therefore ran nothing, since a check that runs nothing never reaches `deliverCheck`'s own `finishRun`. The call is refused `stale` when the check that ran already published it.
+- `tests/govkit/delivery-run.test.mjs`: added `reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation`. On a fake launcher host it starts a background check, waits for its terminal record and the check stored with the start, then starts the delivery review again: the run keeps generation 1 and the same id, no wake-up is set, the stored check is deeply the same passed result, and the start prints its `Checked on` line and `flags: none`.
+- `tests/govkit/deliver.test.mjs`: added `backgroundCheck: the prior check is forwarded, so a background run reuses unchanged proofs and the project check`. A first check runs a traced proof and a traced project check; a claimed generation is then handed `backgroundCheck` with that check as `prior`. Nothing runs again (the trace stays empty), the result is `passed` and `reused`, its mechanical check says the proof of task 1 and the project's check were not run again, and the generation's record ends `passed`.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-run.test.mjs tests/govkit/deliver.test.mjs
+- Expected: passes with all tests green.
+- Observed: 58 tests, 58 pass, 0 fail (about 54 s).
+
+## Differs from the task
+The step list did not name it, but the forwarded `prior` (2.2) can cover every result, and a background `deliverCheck` that runs nothing never reaches its own `finishRun`: the claimed generation would stay `running` and block every later check of the plan. `backgroundCheck` therefore also publishes the terminal state with `finishRun` when the check is terminal and nothing ran; a check that did run has already published it, and that second call is refused `stale`. The reuse step (2.1) is placed after the foreground branch in `initiateCheck`, so a host that cannot notify and wake a session keeps its visible "checking in the foreground" line and its existing reuse through `checkFor`; the new shortcut governs the background path, which is the one that could claim a second generation.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The start of a delivery review says nothing when a background check's passed result was reused: `initiateCheck` returns the held result, but `start` prints `dc.text`, which carries no reuse line of its own (the foreground path's `checkFor` does add one) · why: the planner cannot tell from the start whether the check just ran or was reused, and so cannot say so in the review · seen: `initiateCheck` and `backgroundCheck` in govkit/bin/lib/deliver.mjs, and the `dc.text` insertion in govkit/bin/lib/action.mjs · for: review
+
+## Findings
+none

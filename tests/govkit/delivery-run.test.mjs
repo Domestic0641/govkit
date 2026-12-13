@@ -10,8 +10,9 @@ import {join} from 'node:path';
 import {deliverCheck, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {removeChange} from '../../govkit/bin/lib/complete.mjs';
 import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute} from './flow.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
 
 async function plannedModule(name) {
   try { return await import(`../../govkit/bin/lib/${name}.mjs`); }
@@ -354,4 +355,72 @@ test('notification: the normal delivery start launches one background check, and
   const done = waitTerminal(wt);
   assert.ok(done && ['passed', 'failed', 'timed out'].includes(done.state), `the run did not reach a terminal state: ${JSON.stringify(done)}`);
   assert.equal(done.generation, 1, 'no second generation was ever claimed');
+}));
+// The check's timed wake-up is kept with the claimed run it was set for, and removed with it: the record loses its ids and the host
+// loses the timer, so a check that has ended and a change that has ended leave none behind.
+const wakeDeletes = host => host.calls().filter(a => a[0] === 'schedule' && a[1] === 'delete').map(a => a[2]);
+const unless = (fn, ms = 20000) => {
+  for (let end = Date.now() + ms; Date.now() < end;) { const v = fn(); if (v) return v; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25); }
+  return fn();
+};
+const SLOW_PROOF = '`sleep 3; cat search.txt` exits 0 and prints `DELIVERED-FILE`';
+// The detached child reads its launcher from this process's environment, as it does in a real run; the parent's fake is given here.
+const withLauncherEnv = (host, fn) => {
+  const was = {GOVKIT_PASEO_CLI: process.env.GOVKIT_PASEO_CLI, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID};
+  process.env.GOVKIT_PASEO_CLI = host.l.cli; process.env.PASEO_AGENT_ID = 'responsible-session';
+  try { return fn(); } finally {
+    for (const [k, v] of Object.entries(was)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+};
+test('wakeup: the check wake-up is stored on its run record and removed when the background check ends', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: SLOW_PROOF}), host = fake(),
+    env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  withLauncherEnv(host, () => {
+    start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'});
+    assert.ok(host.calls().some(a => a[0] === 'heartbeat' && a[1] === 'create'), 'the check set its timed wake-up');
+    assert.deepEqual(R.readRun(wt, 'p1').wakeupIds, ['hb1'], 'the timer is kept with the run it was set for');
+    const done = waitTerminal(wt);
+    assert.equal(done.state, 'passed');
+    assert.deepEqual(unless(() => wakeDeletes(host).length ? wakeDeletes(host) : null), ['hb1'], 'the ended check removed its timer');
+    assert.equal(unless(() => R.readRun(wt, 'p1').wakeupIds === undefined), true, 'the ended check keeps no timer on its record');
+  });
+}));
+test('wakeup: the check wake-up is removed when the change ends', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: SLOW_PROOF}), host = fake(),
+    env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  // This child finds no launcher, so it cannot remove the timer: it stays on the record, as a timer that outlived its check does.
+  start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'});
+  assert.deepEqual(R.readRun(wt, 'p1').wakeupIds, ['hb1']);
+  waitTerminal(wt);
+  assert.deepEqual(R.readRun(wt, 'p1').wakeupIds, ['hb1'], 'the timer no child could remove is still on the record');
+  removeChange(hostCtx(wt, {env, launcher: host.l}), {name: 'p1', label: 'plan p1', n: 1}, {force: true});
+  assert.deepEqual(wakeDeletes(host), ['hb1'], `the ended change did not remove the check timer: ${JSON.stringify(host.calls())}`);
+  assert.equal(R.readRun(wt, 'p1')?.wakeupIds, undefined, 'the ended change keeps no check timer');
+}));
+
+// The passed result of a background check is the start's result: a second start on the same code reads it as its own and claims
+// no second generation, so the same check is never run twice for one delivery.
+const storedCheck = wt => { try { return JSON.parse(readFileSync(join(draftsIn(wt), '.start.json'), 'utf8')).deliverCheck; } catch { return null; } };
+test('reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation', () => inRepo(repo => {
+  const wt = delivered(repo), host = fake(),
+    env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  assert.match(start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'}).output, /the check is running \(run [^)]+\)/);
+  const done = waitTerminal(wt);
+  assert.equal(done.state, 'passed');
+  assert.equal(done.generation, 1);
+  // The child stores the check after it publishes the run: wait for the record the second start reads, not for the state alone.
+  assert.equal(unless(() => storedCheck(wt)?.state === 'passed'), true, `the passed check was not stored with the start: ${JSON.stringify(storedCheck(wt))}`);
+  const passed = storedCheck(wt), wakes = () => host.calls().filter(a => a[0] === 'heartbeat' && a[1] === 'create').length, before = wakes();
+  const out = start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'}).output;
+  const after = R.readRun(wt, 'p1');
+  assert.equal(after.generation, 1, 'the passed check is reused: no second generation is claimed');
+  assert.equal(after.id, done.id);
+  assert.equal(after.state, 'passed');
+  assert.equal(wakes(), before, 'no wake-up is set for a check that is not started');
+  // The start holds the very result the background run published, not a fresh one.
+  assert.deepEqual(storedCheck(wt), passed, 'the passed result is reused as it stands');
+  assert.equal(passed.state, 'passed');
+  assert.match(out, /## Mechanical check\n\nTasks: all\./);
+  assert.match(out, /- Checked on: code [0-9a-f]{40} · default branch [0-9a-f]{40} · project check passed/);
+  assert.match(out, /flags: none/);
 }));

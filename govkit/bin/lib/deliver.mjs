@@ -12,7 +12,7 @@ import {tmpdir} from 'node:os';
 import {basename, join, isAbsolute, resolve} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
-import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, defaultHost as runHost} from './verification-run.mjs';
+import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, defaultHost as runHost, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
 import {planFile, planLedger} from './paths.mjs';
@@ -28,7 +28,7 @@ import {reviewedPlan, checkReviewedPlan} from './action.mjs';
 // The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
 export const reviewBase = (repo, t) => reviewedPlan(repo, t).commit;
 import {withCheckLock} from './check-lock.mjs';
-import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup} from './launch.mjs';
+import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup, removeWakeup} from './launch.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, unsettled, slowLine, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, oldSummary, levelOf, groupWarnings, warningLine} from './test-times.mjs';
 
@@ -642,6 +642,10 @@ export function whoReviews(repo, name, need) {
 // ---- The check of the pinned candidate, as one claimed run. A detached child (its own process group) carries the check; the
 // session is told when it ends and woken to collect the result, so no agent supervises it. A host that cannot both notify and
 // wake a session runs the check in the foreground.
+// Whether an earlier check's recorded inputs are exactly the current ones: its version, its project and every proof the
+// current check would run. A proof the earlier check did not cover makes them different results, never the same one.
+const sameCheckInputs = (was, now) => !!was && !!now && was.version === now.version && was.project === now.project
+  && Object.keys(now.proofs ?? {}).every(n => was.proofs?.[n] === now.proofs[n]);
 function checkInputs(repo, {name, base, tasks = null, context = {}}) {
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const code = codeId(repo, name, 'HEAD'), checker = context.checker ?? CHECKER, env = context.env ?? {};
@@ -664,18 +668,37 @@ function backgroundHost(request) {
     stopTree(id) { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m ? stopOwnedTree(Number(m[1])) : 'unknown'; }
   };
 }
+// The check's timed wake-ups belong to its claimed run: removed from the host and cleared from the record, so a check that has ended
+// leaves no timer behind. A call with no launcher cannot remove them, so it keeps them on the record and says why. {removed, failed, why}.
+export function clearCheckWakeup(repo, {name, id = null, launcher = null, env = process.env} = {}) {
+  const cur = wakeupIds(repo, {name});
+  if (id && cur.id !== id) return {removed: [], failed: []};   // an older generation's timer is not this check's to remove
+  if (!cur.ids.length) return {removed: [], failed: []};
+  const l = launcher ?? paseoFor(env);
+  if (!l) return {removed: [], failed: [], why: 'this call has no launcher'};
+  const r = removeWakeup(l, cur.ids);
+  clearWakeupIds(repo, {name, id: cur.id, ids: r.removed});
+  return {removed: r.removed, failed: r.failed, why: r.ok ? undefined : r.why};
+}
+
 // The detached child: run the claimed generation, publish its terminal result once, then tell the session. Its own result record
 // is what `govkit next <plan> --timed` recovers, so a lost notice costs nothing.
 export function backgroundCheck(request) {
-  const {repo, name, base, limit = 120, project = true, runId, session = null, stored = false} = request;
+  const {repo, name, base, limit = 120, project = true, runId, session = null, stored = false, prior = null} = request;
   let dc = null, why = null;
-  try { dc = deliverCheck(repo, {name, base, limit, project, runId, say: () => {}}); }
+  try { dc = deliverCheck(repo, {name, base, limit, project, runId, prior: prior ? [prior] : [], say: () => {}}); }
   catch (e) { why = firstLine(e?.message ?? e); }
+  // A check that reused every recorded result ran nothing, so it publishes this generation's terminal state here; one that ran
+  // has already published it, and the same call is refused `stale`.
+  if (dc && runId && ['passed', 'failed', 'timed out'].includes(dc.state))
+    try { finishRun(repo, {name, id: runId, state: dc.state, output: `${dc.state}: ${name}`}); } catch { /* already published, or not this generation's */ }
   if (dc && stored) { try { updateStart(draftDir(repo, targetOf(name, NOTHING_WRITTEN), 'open'), cur => ({...cur, deliverCheck: dc})); } catch { /* the result is still in its own record */ } }
   if (!dc) {
     const rec = readRun(repo, name);
     if (rec && rec.id === runId && rec.state === 'running') { try { finishRun(repo, {name, id: runId, state: 'failed', output: `failed: the check could not be completed: ${why}`}); } catch { /* reported below */ } }
   }
+  // The generation is over: its timed wake-up goes with it, so no timer outlives the check it was set for.
+  try { clearCheckWakeup(repo, {name, id: runId, launcher: paseoFor(process.env), env: process.env}); } catch { /* the record still names it */ }
   if (session) {
     const l = paseoFor(process.env);
     if (l && l.kind === 'paseo') {
@@ -714,8 +737,18 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
     return {dc, running: false, state: dc.state, output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n')};
   }
   const base = reviewBase(repo, t), planNow = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null && (!tasks || tasks.includes(x.n)));
+  // A passed run for exactly these inputs, with the check this start already holds for them, is the result: it is reused as it
+  // stands, no new generation is claimed, and any timer its run left is removed.
+  if (!fresh && held?.state === 'passed') {
+    const inputs = checkInputs(repo, {name, base, tasks}), done = recoverRun(repo, {name, inputs});
+    if (done.state === 'passed' && sameCheckInputs(held.inputs, inputs)) {
+      try { clearCheckWakeup(repo, {name, id: done.id, launcher: l, env}); } catch { /* the record still names it */ }
+      return {dc: held, running: false, state: 'passed', id: done.id,
+        output: `${held.text}Reused: the check of this code already passed (run ${done.id}); no new check was started.\n`};
+    }
+  }
   let expected = 60; try { const c = readConfig(repo, trustRef(repo)).check; expected = chosen.length * limit + (project && c ? c.timeout : 0) || 60; } catch { /* the check's own default */ }
-  const request = {repo, name, base, limit, project, session, stored};
+  const request = {repo, name, base, limit, project, session, stored, prior: fresh ? null : held};
   const claimed = beginRun(repo, {name, inputs: checkInputs(repo, {name, base, tasks}), ceiling: Math.max(60, expected) * 4, host: backgroundHost(request), noticeFor: session});
   if (!claimed.started)
     return {dc: pendingCheck(repo, name, claimed.id, claimed.state), running: claimed.state === 'running', state: claimed.state, id: claimed.id,
@@ -723,6 +756,12 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
   // The timed recovery path: one wake, moved by the check itself if that ever needs it. The notice is a courtesy; the record is the result.
   const wake = setWakeup(l, {session, first: new Date(Date.now() + Math.max(60, expected) * 1000), every: 10, within: 60,
     prompt: `The delivery check of ${name} is running in the background. Run govkit next ${name} --timed and do what it says.`, name: `check · ${name}`, env});
+  // The timer is kept with the run it was set for, so that the end of that run (or of the change) can remove it and nothing lingers.
+  if (wake.ok) {
+    setWakeupIds(repo, {name, id: claimed.id, ids: wake.ids});
+    // A check that ended before its timer was stored is cleared here, in the same turn the timer was made.
+    if (['passed', 'failed', 'timed out'].includes(readRun(repo, name)?.state)) clearCheckWakeup(repo, {name, id: claimed.id, launcher: l, env});
+  }
   return {dc: pendingCheck(repo, name, claimed.id, 'running'), running: true, state: 'running', id: claimed.id,
     output: `the delivery check of ${name} is running in the background (run ${claimed.id}); ${wake.ok ? `the next check is at ${wake.times[0].toISOString()}` : `no wake-up could be set (${wake.why})`}; this session is told when it ends, or run: govkit next ${name} --timed\n`};
 }
