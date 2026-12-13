@@ -14,6 +14,7 @@ import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
 import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} from './fixtures.mjs';
+import {level} from '../../govkit/bin/lib/level.mjs';
 import {openAndPlan, passPlanReview, execute, passDeliveryReview, draftsIn} from './flow.mjs';
 import {fake, packetOf, cleanup as handCleanup, ctx as hostCtx} from './hand-shared.mjs';
 import {reviewed, commitOnMain, cleanup as completeCleanup} from './complete-shared.mjs';
@@ -327,6 +328,66 @@ test('verdict: a passing verdict is refused while a check generation is still ru
   R.begin(wt, {name: 'p1', inputs: {}});
   stopsWith(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}), /running|unfinished|check/i);
 }));
+
+// A plan delivered and then revised only in the plan: a raised rating needs a fresh review of the plan, which passes on the plan alone, and then a
+// task-only correction commits the plan and its ledger. Both commits sit after the task's evidence; `evidence` breaks that entry as breakEvidence
+// names, and `after` breaks what a pass must still refuse: a code change, or a changed task, after the evidence.
+const RATED = () => PLAN()
+  .replace(/^Review: .*\nWhy: .*/m, 'Risk: middle: it changes a file others read\nOpenness: low: one clear way\nReach: low: one file')
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered')
+  .replaceAll('Where: here', 'Where: a worker');
+// A first plan review by a fresh reviewer, as a hand-over would return it, so the reviews that follow may be made in this context.
+function independentReview(wt) {
+  const ledger = join(wt, 'plans/p1/ledger.md'), file = join(draftsIn(wt), 'plan-ledger.plan-review.md');
+  start(ctx(wt), {action: 'plan-review', ...P, fresh: true});
+  fill(file);
+  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+  commit(wt, 'an independent review');
+}
+function buildRevised(repo, {evidence = 'done', after = null} = {}) {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: RATED()}), c = ctx(wt), plan = join(wt, 'plans/p1/plan.md');
+  independentReview(wt);
+  passPlanReview(wt);
+  execute(wt, 'p1');
+  if (evidence !== 'done') breakEvidence(wt, evidence);
+  level(c, {name: 'p1', words: ['reach', 'high'], why: 'a later fact'});
+  passPlanReview(wt);
+  start(c, {action: 'planning', ...P});
+  writeFileSync(plan, read(plan).replace('none, because no user-facing text changes.', 'none, because nothing user-facing changes.'));
+  route(c, {action: 'planning', ...P, route: 'corrected'});
+  if (after === 'code') { writeFileSync(join(wt, 'search.txt'), 'CHANGED-AFTER-EVIDENCE\n'); commit(wt, 'a later code change'); }
+  if (after === 'task') { writeFileSync(plan, read(plan).replace('`test -f search.txt` shows the file', '`test -f search.txt` shows the file and it is not empty')); commit(wt, 'a later task change'); }
+  // A base forged to the plan-only correction made after the evidence: the entry was added before it, so the claim is false.
+  if (after === 'forged') {
+    const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger), later = git(wt, 'rev-parse', 'HEAD').trim();
+    const ev = parseLedger(text).entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence'));
+    const raw = ev.raw.replace(/^base: .*$/m, `base: ${later.slice(0, 9)}`);
+    assert.notEqual(raw, ev.raw, 'the evidence base is forged');
+    writeFileSync(ledger, text.replace(ev.raw, raw));
+    commit(wt, 'a forged base');
+  }
+  return wt;
+}
+const revised = (repo, o = {}) => built(repo, buildRevised, o);
+
+test('verdict: a plan-only review and correction after the evidence keep an unchanged task\'s evidence valid', () => inRepo(repo => {
+  const wt = revised(repo), ledger = join(wt, 'plans/p1/ledger.md');
+  const base = parseLedger(read(ledger)).entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence')).header.find(h => h.key === 'base').value;
+  const corrected = git(wt, 'log', '--format=%H', '--grep=^Govkit-Route: corrected', '-1').trim();
+  assert.ok(corrected && /[0-9a-f]{7,}/.test(base), 'the corrected commit and the evidence base are on the branch');
+  assert.equal(git(wt, 'merge-base', '--is-ancestor', base, corrected), '', 'the correction follows the evidence');
+  assert.doesNotThrow(() => passDeliveryReview(wt));
+}));
+
+test('verdict: forged, changed-code and changed-task evidence is still refused after a plan-only revision', () => {
+  // Each refusal is named, not any refusal that happens to mention evidence: an out-of-window root base, an in-window base forged to the commit
+  // after the evidence and a code change after it stop as stale evidence; a task change after it is caught first as a plan that moved.
+  for (const [o, why] of [[{evidence: 'stale'}, /\bevidence-stale\b/], [{after: 'forged'}, /\bevidence-stale\b/], [{after: 'code'}, /\bevidence-stale\b/], [{after: 'task'}, /\b(plan-moved|evidence-stale)\b/]]) inRepo(repo => {
+    const wt = revised(repo, o);
+    stopsWith(() => passDeliveryReview(wt), why);
+  });
+});
 
 // ---- case-replay
 const fail = ['- [open] the proofs of tasks 1 and 2 fail the same way · cause: proof-capture · evidence: the check · touches: tasks', '- [open] the second proof also misses its file · cause: proof-capture · evidence: the check · touches: tasks'];

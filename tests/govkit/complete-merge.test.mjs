@@ -249,7 +249,7 @@ test('a call cut after the default branch moved is finished by a second call fro
   assert.ok(existsSync(wt));
   assert.match(itemsView(ctx(repo), {all: true}).output, /- alpha: outcome of alpha — delivered/, 'delivered as soon as the merge is on main');
   const out = finish(repo).output;
-  assert.match(out, /^merged: [0-9a-f]+ into main \(by an earlier call\)\nnot pushed: the policy is manual\nremoved: .*p1, change\/p1\n/);
+  assert.match(out, /^merged: [0-9a-f]+ into main \(by an earlier call\)\nnot pushed: the policy is manual\nremoved: .*p1, change\/p1, the verification run of p1\n/);
   assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
   assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '');
   assert.equal(tipOf(repo, 'records'), records);

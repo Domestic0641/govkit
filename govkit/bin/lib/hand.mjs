@@ -5,7 +5,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync,
 import {basename, join} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
-import {newEntry, parseLedger, SEP} from './records.mjs';
+import {newEntry, parseLedger, serializeLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
@@ -24,7 +24,7 @@ import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
 import {fileStore, loopHostState, stopLoopHost} from './loop.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf, holdsOfDraft} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -584,7 +584,8 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
   const level = unit === 'plan-review' ? planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? '') : '';
   const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
-  const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
+  // The sections of the draft the packet's skeleton is made from are the ones due where the draft was made: a review asked for fewer than the template holds gets a skeleton of the same shape as its draft, so the two headings agree.
+  const tpl = TEMPLATE[unit], holds = holdsOfDraft(repo, t, DRAFT[unit]), skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n}, {holds})) : [newEntry(kitRoot, tpl.id, tpl.entry, header, {holds})])
     .map(e => (got.assignment ? pinProofFields(e, got.assignment) : e)).map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
     'The result is the entry (or entries) in that section, filled in. Keep every header line as given; fill `summary` and the lines after `base`. The command writes `authority`.', '',
@@ -897,12 +898,21 @@ function appendEntries(ctx, {h, t, repo, dir, started, draftFile, draftPath, ent
     // A taken evidence entry names the hand that did the task, with its model; the worker leaves the line empty.
     const taken = h.unit === 'tasks' ? entries.map(e => ({...e, raw: setHeader(e.raw, 'worker', `${id} · ${h.model}`)})) : entries;
     const added = taken.map(e => e.raw.replace(/\n+$/, '')).join(SEP);
-    const untouched = cur === null || (started.drafts?.[draftFile] && sha1(cur) === started.drafts[draftFile].sha1);
-    let have = []; try { have = cur === null ? [] : parseLedger(cur).entries.map(e => e.raw.trim()); } catch { /* not a ledger: append */ }
+    // A draft is untouched only when it is absent, or still exactly as the start made it and holding no answered entry: a draft that already
+    // holds filed entries (an earlier cycle's evidence, kept by a later start) is concatenated to, never replaced.
+    let parsed = null; try { parsed = cur === null ? null : parseLedger(cur); } catch { /* not a ledger: append */ }
+    const answered = parsed ? parsed.entries.some(e => hv(e, 'summary') !== '') : false;
+    const untouched = cur === null || (started.drafts?.[draftFile] && sha1(cur) === started.drafts[draftFile].sha1 && !answered);
+    // A draft that holds filed entries may still end in the blank skeleton a later start put after them. It carries no result, and filing after it
+    // would leave it between the filed entries, where submission reads it as an unanswered entry and refuses the draft: it is dropped first.
+    let kept = cur;
+    if (parsed && answered) { let last = -1; parsed.entries.forEach((e, i) => { if (hv(e, 'summary') !== '') last = i; });
+      if (last >= 0 && last < parsed.entries.length - 1) kept = serializeLedger({...parsed, entries: parsed.entries.slice(0, last + 1)}); }
+    let have = []; try { have = kept === null ? [] : parseLedger(kept).entries.map(e => e.raw.trim()); } catch { /* not a ledger: append */ }
     // Taken before (a wait cut short after the draft was written): not appended again.
     let written;
-    if (!untouched && taken.every(e => have.includes(e.raw.trim()))) written = cur;
-    else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
+    if (!untouched && taken.every(e => have.includes(e.raw.trim()))) { written = kept; if (kept !== cur) writeFileSync(draftPath, kept); }
+    else { written = (untouched ? added : kept.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
     const k = kindOfFile(draftFile), receipt = receive(ctx, {t, stage: stageOf(repo, t), dir, file: draftFile, path: draftPath, text: written, kind: k.kind});
     return {written: receipt.text, receipt};
   } finally { unlock(); }

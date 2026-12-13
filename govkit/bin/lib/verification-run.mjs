@@ -259,3 +259,16 @@ export function discard(repo, options = {}) {
     return {removed: true};
   }) ?? {removed: false};
 }
+
+// A plan's run storage is removed when the change ends. A run that may still be starting, running or uncertain holds it: nothing is
+// removed while its stop is not proved, and the caller keeps it with the reason. Storage that is already gone is not reported.
+export function forget(repo, {name} = {}) {
+  if (!name) return {removed: false};
+  return under(repo, name, () => {
+    const rec = readRun(repo, name), dir = dirOf(repo, name);
+    if (rec && BLOCKING.has(rec.state)) return {removed: false, why: `its check is ${rec.state} (run ${rec.id}), so nothing of it was removed`};
+    if (!statSync(dir, {throwIfNoEntry: false})) return {removed: false};
+    rmSync(dir, {recursive: true, force: true});
+    return {removed: true};
+  }) ?? {removed: false, why: 'its storage is claimed by another process'};
+}

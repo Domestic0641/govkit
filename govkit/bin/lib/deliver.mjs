@@ -743,8 +743,8 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
     const inputs = checkInputs(repo, {name, base, tasks}), done = recoverRun(repo, {name, inputs});
     if (done.state === 'passed' && sameCheckInputs(held.inputs, inputs)) {
       try { clearCheckWakeup(repo, {name, id: done.id, launcher: l, env}); } catch { /* the record still names it */ }
-      return {dc: held, running: false, state: 'passed', id: done.id,
-        output: `${held.text}Reused: the check of this code already passed (run ${done.id}); no new check was started.\n`};
+      const reuse = `Reused: the check of this code already passed (run ${done.id}); no new check was started.`;
+      return {dc: held, reuse, running: false, state: 'passed', id: done.id, output: `${held.text}${reuse}\n`};
     }
   }
   let expected = 60; try { const c = readConfig(repo, trustRef(repo)).check; expected = chosen.length * limit + (project && c ? c.timeout : 0) || 60; } catch { /* the check's own default */ }

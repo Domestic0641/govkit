@@ -7,12 +7,12 @@ import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync,
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, holdsOfDraft, targetOf} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
-import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
+import {newEntry, SEP, parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {git, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody} from './fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {draftsIn} from './flow.mjs';
@@ -114,6 +114,29 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   const text = readFileSync(join(wt, 'plans', 'p1', 'plan.md'), 'utf8');
   assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'shows the file for alpha.txt')), ['- alpha.txt · task 1']);
   assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'see xalpha.txt')), ['- alpha.txt · no task']);
+}));
+
+
+// A plan with ratings that leave the simple path: its delivery draft holds no section only simple work is asked, and the handed packet's skeleton must agree.
+const RATED_HPLAN = () => HPLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: high: more files')
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered');
+test('B packet delivery-review: the handed skeleton holds the headings due for the plan, the same as its delivery draft, so record submit refuses none of them', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, RATED_HPLAN()), {l} = fake();
+  // the plan has ratings, so its first review is a fresh reviewer's
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const pr = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
+  writeResult(wt, pr.id); handWait(ctx(wt, {launcher: l}), {id: pr.id});
+  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
+  delivered(wt);
+  start(ctx(wt), {action: 'delivery-review', ...P, full: true});
+  const d = hand(ctx(wt, {launcher: l}), {...P, unit: 'delivery-review'}), sk = skeleton(packetOf(wt, d.id));
+  const heads = text => [...text.matchAll(/^## (.+)$/gm)].map(m => m[1]);
+  const draftText = readFileSync(join(drafts(wt), 'plan-ledger.delivery-review.md'), 'utf8');
+  assert.deepEqual(heads(sk), heads(draftText), 'the handed skeleton has the plan draft\'s due headings, in its order');
+  assert.ok(!heads(sk).includes('Does the result stay within its listed parts, its ratings and every requirement the item did not name?'), 'the section asked only of simple work is not in it');
+  // Filled as a worker leaves it, the skeleton passes the heading check `record submit` makes for this plan and scope: no heading is refused.
+  const entry = parseLedger(fillText(sk)).entries[0], holds = holdsOfDraft(wt, targetOf('p1'), 'plan-ledger.delivery-review.md');
+  assert.deepEqual(validateEntry(kitRoot, entry, holds).filter(m => /headings?/.test(m)), []);
 }));
 
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;
