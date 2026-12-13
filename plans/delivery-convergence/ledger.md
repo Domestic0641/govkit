@@ -856,5 +856,22 @@ none
 none
 
 ## Findings
-- [open] Task 7's proof pattern `notification|verdict` also selects `preflight: a moved default branch changes the verdict and keeps the earlier delivery evidence`, which asserts `complete.preflight`; that shared readiness evaluation is task 11's deliverable, so the proof cannot exit 0 until task 11 lands · evidence: tests/govkit/delivery-gates.test.mjs:270 calls `complete.preflight`, which task 11.2/11.3 builds; the run of the named proof above exits 1 on that test alone · touches: tasks
-- [open] Make the normal delivery start use the same background-capable initiation path as the explicit command. Packet construction and record creation must read current, pending or unavailable evidence without starting a run. Prove normal initiation on a capable fake host, no launch on packet/record reads with missing or stale state, and safe foreground fallback. · evidence: action.mjs start invokes checkFor synchronously; hand.mjs reviewInputs and record-cmd.mjs mechanical still call checkFor, whose missed cache path calls deliverCheck and can run proofs or the project check. The return's notification proof drives the explicit command, not these other entry points. · touches: tasks
+- [corrected] Task 7's proof pattern `notification|verdict` also selects `preflight: a moved default branch changes the verdict and keeps the earlier delivery evidence`, which asserts `complete.preflight`; that shared readiness evaluation is task 11's deliverable, so the proof cannot exit 0 until task 11 lands · evidence: tests/govkit/delivery-gates.test.mjs:270 calls `complete.preflight`, which task 11.2/11.3 builds; the run of the named proof above exits 1 on that test alone · touches: tasks · why: Anchor the notification/verdict selector to group prefixes and deliver the real preflight in the same batch. Verify all affected groups together rather than spending a separate model round on selection.
+- [corrected] Make the normal delivery start use the same background-capable initiation path as the explicit command. Packet construction and record creation must read current, pending or unavailable evidence without starting a run. Prove normal initiation on a capable fake host, no launch on packet/record reads with missing or stale state, and safe foreground fallback. · evidence: action.mjs start invokes checkFor synchronously; hand.mjs reviewInputs and record-cmd.mjs mechanical still call checkFor, whose missed cache path calls deliverCheck and can run proofs or the project check. The return's notification proof drives the explicit command, not these other entry points. · touches: tasks · why: The combined hand now requires one initiating boundary for normal and explicit checks, read-only evidence consumers, and end-to-end fake-host controls. Carry forward the verified lifecycle rather than redesigning it.
+
+---
+
+entry: 22
+kind: owner-answer
+record: plan-ledger
+plan: delivery-convergence
+action: planning
+route: corrected
+date: 2026-12-13
+session: 01a26b5c-62f1-73a7-9e4f-e5447f509651
+authority: Yes
+base: b5534b637
+summary: the owner's words on the route corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
