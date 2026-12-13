@@ -7260,3 +7260,103 @@ Start `draft-plan-open` now (simple path). Nothing depends on anything.
 
 ## Follow-ups read
 none open
+
+---
+
+entry: 68
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 713282ee-5367-46dd-99da-ba10cbd18333
+authority: Approve
+base: fa843adba
+summary: Fix three mechanical execution loop failures (dirtyBlocker on prior tasks, missing -uall, and draft-evidence queue/dirty handling)
+concerns: loop-dirty-and-draft (execution)
+checked: 2026-12-13T23:31:14.937Z
+recorded: 2026-12-13T23:32:06.683Z
+
+## Approved
+- item loop-dirty-and-draft
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Targeted bug fixes to loop dirty-path tracking and draft-evidence queue selection; external-edit guard stays intact and covered by focused tests
+- Openness: low: One clear intended behaviour for each of the three bugs with no design choice
+- Reach: low: Touches only the execution loop code and tests under execution R7
+
+### Item 1 of 1: Keep the execution loop moving across passed and draft tasks
+
+- Capability: execution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- execution: Makes the serial execution loop advance cleanly across multi-task plans and mixed plans without false workspace or queue stops.
+- Objective: Owner's time and Cost — lets eligible tasks run hands-free in the loop instead of falling back to manual planner-driven task hand-overs.
+
+**Why**
+
+The mechanical execution loop stops prematurely on worktree edits from its own prior passed tasks (including new files in untracked directories) and refuses to start after an earlier ineligible task has been completed manually because its evidence is still in draft.
+
+**What changes**
+
+- A task that passes in the execution loop authorizes its own worktree edits so the next task in the same run is not stopped as an external change.
+- New files created in previously untracked directories are matched individually rather than collapsed to a directory path, so they do not trigger a false dirty-workspace stop.
+- Starting the execution loop counts tasks whose draft evidence already records a done outcome, so an earlier ineligible task completed manually no longer blocks the remaining eligible tasks from starting.
+- Uncommitted edits left by those manually completed draft tasks are recognized when the loop starts, rather than stopping the first looped task as external changes.
+
+**Why this is the least that does it**
+
+All three failures stem from the same boundary: the loop treating already-completed task work in the change worktree as uncompleted or external. Fixing only one or two leaves mixed-plan and multi-task loop runs still failing in practice.
+
+**You will see**
+
+- A multi-task loop run where Task 1 edits existing files or creates a file in a new directory advances through Task 2 without a dirty-workspace stop.
+- Starting the loop after manually completing an earlier ineligible task (with draft done evidence and uncommitted edits) queues and runs the remaining eligible tasks.
+
+**Not included**
+
+- Changing when task evidence is committed (it still commits at delivery).
+- Relaxing the external-edit guard for genuinely unrelated worktree changes.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Keep the execution loop moving across passed and draft tasks (loop-dirty-and-draft).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Start `loop-dirty-and-draft` next: it depends on nothing and unblocks the mechanical execution loop on both multi-task and mixed plans.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner reported that the mechanical execution loop is still failing, asked to check related follow-ups and a new failure mode from `phase-one-follow-up-hygiene` (where `govkit loop start` refused after Task 1 finished with draft evidence), and said yes to planning a change to fix all three loop issues together.
+
+## Research relied on
+none needed: the two open loop follow-ups and the relevant code paths in `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/action.mjs`, and `govkit/bin/lib/deliver.mjs` were read directly in the repository.
+
+## Capabilities and overlaps
+- `execution` (existing): covers how tasks of a change are carried out, including the serial execution loop (R7). Leaves out planning, review, and completion.
+- Overlaps: `loop-filing-receipt` and `loop-wait-timeout` are separate ready items with their own plans; none of them cover `dirtyBlocker` authorization, `git status --porcelain -uall`, or draft-evidence task skipping on `loop start`. Kept apart.
+
+## Why these items
+One item (`loop-dirty-and-draft`) covers all three closely related loop bugs because they all block the same serial execution loop from advancing across tasks in one change worktree.
+
+## What comes next
+Start `loop-dirty-and-draft` next: it depends on nothing and unblocks the mechanical execution loop on both multi-task and mixed plans.
+
+## Follow-ups read
+- `loop-dirtyblocker-treats-prior-passed-ta-20261213`: taken up by `loop-dirty-and-draft`
+- `pass-uall-to-git-status-porcelain-in-exe-20261213`: taken up by `loop-dirty-and-draft`
+- `a-delivered-task-is-handed-again-wheneve-20261207`: left (separate stale-evidence re-hand issue)
+- `a-project-s-slow-lane-runs-apart-from-th-20261206`: left (separate remote slow-lane execution)
