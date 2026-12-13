@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: live-convergence
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: loop-dirty-and-draft (the owner said: Approve)
