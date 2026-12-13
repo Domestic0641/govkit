@@ -17356,3 +17356,243 @@ None needed: the repository and its records answer every question.
 ## Supersedes
 
 None.
+
+---
+
+entry: 229
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: 0c84d0e0-8157-409e-ba48-058edd20e1c1
+authority: none needed
+base: e21c10531
+summary: Exact code seams, edge cases, kit-text byte budgets, and test files for loop filing receipt and simple-path delivery-corrected routing
+concerns: execution, review, planning
+status: open
+
+## Question
+Building on report 228 (at `e21c10531`), give the exact code, edge cases, kit-text byte limits, and test surfaces needed to write the Meaning and Tasks for `loop-filing-receipt`:
+1. **Loop filing receipt (`govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`):**
+   - Exact lines and return shapes of `fileLoopEvidence` (`hand.mjs`) and the filing check in `loop.mjs` (`executionPolicy().file` and engine).
+   - What happens on genuine filing failure, duplicate/already-filed calls, and what `tests/govkit/loop-hand.test.mjs`, `loop.test.mjs`, and `loop-cli.test.mjs` currently assert.
+   - The cleanest way to add a real-policy integration test (`executionPolicy().file` wired into the loop engine) without slow git setup or flakiness.
+2. **Simple-path `delivery corrected` routing guard (`govkit/bin/lib/action.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, and any other tests pinning `delivery corrected`):**
+   - Exact lines of `delivery corrected` handling in `action.mjs` (around lines 942, 1359–1376) and how `touches` (`delivery` vs `tasks` vs `meaning`) and simple-path vs beyond-simple are determined.
+   - What the taken-up follow-up `a-delivery-corrected-settlement-that-nam-20261213` and `reconcile-what-the-execution-loop-accept-20261213` say verbatim.
+   - How to guard `delivery corrected` cleanly on the simple path (e.g., refusing or routing when findings are settled `touches: delivery` vs `touches: tasks`, or when a delivery-only settlement has no code/ledger change or contradicts code/task fixes) without breaking valid delivery-only corrections (such as a ledger-only or check-rerun correction) or beyond-simple paths. List every existing test that exercises `delivery corrected`.
+3. **Kit-text guidance and byte limits (`govkit/rules/findings.md`, `govkit/cards/planning.md`, `govkit/text-limits.txt`, `tests/govkit/render.test.mjs`, `tests/govkit/text-limits.test.mjs`):**
+   - Exact current text and byte counts of `govkit/rules/findings.md`, `govkit/cards/planning.md` (around line 219), and their limits (file and rendered stage limits) in `govkit/text-limits.txt`.
+   - Whether clarifying the simple-path `delivery corrected` route in `findings.md` and/or `planning.md` fits within existing `text-limits.txt` without raising any limit (and if tight, what redundant wording in the same file can be trimmed to stay at or under limit).
+
+Decision served: determines the exact edit boundaries, guard semantics, kit-text wording/limits, and test files for the plan's Meaning and Tasks.
+
+## Where to look
+Repository and project records only (at `e21c10531`):
+- `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/action.mjs`
+- `govkit/rules/findings.md`, `govkit/cards/planning.md`, `govkit/text-limits.txt`
+- `records:follow-ups/reconcile-what-the-execution-loop-accept-20261213.md` and `records:follow-ups/a-delivery-corrected-settlement-that-nam-20261213.md`
+- `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/text-limits.test.mjs` (and grep for `delivery corrected` across `tests/`).
+
+## Budget and stop
+Focused repository read (5 minutes). Stop once all three areas have exact line numbers, verbatim follow-up text, byte counts, and test pin lists sufficient to write the plan's Meaning and Tasks.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand loop-filing-and-timeout --unit research`) to keep the planning session within its 3-file read limit before research.
+
+---
+
+entry: 230
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-13
+session: 0c84d0e0-8157-409e-ba48-058edd20e1c1
+authority: none needed
+base: e21c10531
+summary: The loop blocks on `filing-failed` because `fileLoopEvidence` returns `{output, filed}` and `accept()` requires `ok === true`; the delivery-corrected gap is a claimed `touches: tasks|meaning` with no plan change; every kit-text limit is exactly at its size, so the wording must be a byte-neutral swap.
+concerns: execution, review, planning
+answers: 1
+outcome: answered
+
+## Answer
+
+Work done at `e21c10531` in the change worktree. Sections 1–3 follow the question's numbering; what I observed is separated from what I infer.
+
+### 1. Loop filing receipt
+
+**Observed — the two contracts.**
+
+- `govkit/bin/lib/hand.mjs:1016-1034`, `fileLoopEvidence(ctx, {id})`. Its own comment (line 1015) says "Returns {output, filed}". The four exits:
+  - `:1018` throws `refuse('not-loop-hand', 'retry-safe', …, NOTHING_WRITTEN)` when `!isLoopHand(h)`.
+  - `:1019` `if (h.filed === true) return {output: `${id}: already filed\n`, filed: true}` — idempotent, writes nothing.
+  - `:1020` `if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false}` — a plain value, **not** a refusal.
+  - `:1022` throws `refuse('no-result', 'retry-safe', …)`; `:1024` throws `refuse('not-started', 'stop', …)` (the execute start is gone).
+  - `:1032-1033` on success writes `hand.json` with `filed: true` and returns `{output: '<id>: filed\ntaken into: …\n', filed: true}` (plus a `receipt: …` line when one was taken).
+  - There is **no `ok` field on any path**.
+- `govkit/bin/lib/loop.mjs:541-544`, `executionPolicy().file`: `if (!ctx) return {ok: true, skipped: true, why: 'no command context: nothing is filed'};` then `return fileLoopEvidence(ctx, {id: got?.hand ?? rec.attempts.at(-1)?.hand});` — the helper's value is returned **unmapped**.
+- `govkit/bin/lib/loop.mjs:329-343`, `accept()`: `:331` default `{ok: true, skipped: true}`; `:332` `try { filed = loop.policy?.file?.(…) } catch (e) { filed = {ok: false, why: firstLine(e)} }`; `:333` `if (filed.ok !== true) { at.settled = true; return blockLoop(loop, {kind: 'filing-failed', …, why: filed.why ?? 'the evidence could not be filed'}); }`.
+
+**Observed — the defect, proved.** I ran a throwaway script in `/tmp` (no repository file written) that drove `engine`/`runLoop` with a fake host and a policy whose `file` returns exactly `{output: 'h1: filed\ntaken into: x\n', filed: true}`. Result: `state: "blocked"`, `blocker.kind: "filing-failed"`, `blocker.why: "the evidence could not be filed"` — the entry had been written and the run still stopped. The same happens on the `already filed` path (`filed: true`, no `ok`) and on the `state !== 'returned'` path (`filed: false`, no `ok`), and a thrown refusal keeps its code in `why` through the `catch` at `:332`. So today **every** accepted task blocks after its evidence is filed, and the blocker text carries no hint that the entry exists. This is the defect the taken-up follow-up `reconcile-what-the-execution-loop-accept-20261213` describes.
+
+**An edge the plan should carry.** A run already blocked at `filing-failed` does not resume by itself. The hand already has `filed: true`, so `recover()` (`loop.mjs:389`) marks the task `passed` — but `recover()` only recomputes `st.state` when it is not already `blocked` (`loop.mjs:428`), and `progress()` returns `blocked` straight away on a blocked state (`loop.mjs:212`). `govkit loop run` recovers before running (`action.mjs:393`), so an existing blocked record stays blocked until it is re-started or the planner acts. Confidence: high on the code path; I did not run a real blocked record through `loop run` (no such record in this worktree).
+
+**Inferred — the cleanest fix.** Map the helper's value in `executionPolicy().file` rather than changing the helper, e.g. `const r = fileLoopEvidence(…); return {ok: r.filed === true, why: r.filed === true ? null : firstLine(r.output), output: r.output};`. Reasons: (a) `fileLoopEvidence` has no production caller except this policy (`grep fileLoopEvidence govkit/` gives `hand.mjs:1016`, `loop.mjs:22/543` only), so the mapping is one line at the boundary that owns the engine contract; (b) the helper's `filed` contract is already pinned by three tests and is documented in its own comment; (c) the `already filed` case must map to `ok: true`, otherwise a recovered loop blocks forever. The alternative — adding `ok` to `fileLoopEvidence` — also works and puts one contract in one place, but it pushes the engine's vocabulary into the hand layer and would still need `filed` kept for the existing assertions. Either way, `ok` must be `true` for `already filed` and `false` for `state !== 'returned'`.
+
+**Observed — what the three test files assert today.**
+
+- `tests/govkit/loop-hand.test.mjs`
+  - `:109-141` "a loop-owned hand sets no planner notice or timer, its packet is minimal, and its valid result returns to the loop unfiled": `handWait` gives `{state: 'returned', filed: false}` (`:127`), `hand.json` holds `passed: true` and `awaitingFiling: true` (`:129-130`), the evidence draft is untouched (`:131`); then `fileLoopEvidence(x, {id})` gives `filed: true` (`:133-134`), `hand.json.filed === true` (`:137`), a second call gives `filed: true` and `/already filed/` with the draft byte-identical (`:138-140`). It never asserts an `ok` field.
+  - `:143-153` a non-loop hand is refused: `e.message.startsWith('not-loop-hand (')`.
+  - `:157-186` filed evidence survives a later `start execute` and a later filing; `:166` and `:177` assert `.filed === true`.
+- `tests/govkit/loop.test.mjs`
+  - `:76-88` `policyOf()`'s fake `file` pushes to `filed` and returns **`{ok: true}`** (`:85`). Every engine filing assertion goes through that fake: `:113`, `:131`, `:144`, `:158`, `:175`, `:215`, `:260` (`:260` "only the unfiled task is filed, once").
+  - `:240-262` recovery of saved hands, including `{filed: true}` at `:243`.
+  - **No test anywhere asserts `filing-failed`** (`grep -rn filing-failed tests/` finds nothing), so the blocker kind and its message are unpinned.
+- `tests/govkit/loop-cli.test.mjs`
+  - `:89-96` its fake `file` also returns `{ok: true}`; `:155` asserts one filing per task.
+  - `:255-280` uses the real `hand`, real `handWait` and real `fileLoopEvidence` in the `ready(repo)` change worktree, but calls the helper **directly**, never through `executionPolicy().file` or the engine. So the contract mismatch is invisible to all three files.
+
+**Inferred — the cheapest real-policy tests (three, cheapest first).**
+
+1. *Contract unit, no extra git* (`loop-hand.test.mjs`, extend the `:109` test after its `r.id` exists): `const p = executionPolicy({repo: wt, name: 'p1', ctx: x}); const one = p.file(null, {n: 1, attempts: [{hand: r.id}]}, {hand: r.id});` assert `one.ok === true && one.filed === true`, then call again and assert `ok === true`, `/already filed/`, and the draft unchanged. This exercises the real policy, the real helper and idempotence through the policy in a repository the test already built. It needs the `executionPolicy` import added to that file's `loop.mjs` import line.
+2. *Engine against the real policy, one scratch repo, no launcher and no worker* (`loop.test.mjs`, new `inRepo` test next to `:374`): `planned`-style scratch repo whose plan is committed at `HEAD` with one eligible task and `Proof: \`test -f f1.txt\``; write `f1.txt`; create the hand with `hand(ctx, {name, unit: 'tasks', loop: {run, task: 1, attempt: 1, profile: 'cheap-executor'}})`, write a `result.md` (the fixtures' `result(n)` text already validates), and take it with `handWait` so `state === 'returned'`; then `engine({plan, policy: executionPolicy({repo, name, ctx}), host: fakeHost, store: memoryStore()})` with the fake host's `result` returning `{state: 'returned', text, hand: id, run: loop.run, task: 1}`. Assert `runLoop` ends `finished` and the draft holds one entry. Cost: `test -f` is instant; no session, no worker, no `sleep`.
+3. *Blocked-receipt test*: the same shape with `policy.file` returning `{output: 'x', filed: false}` (or a throwing fake) asserts `blocker.kind === 'filing-failed'` — pins the genuine-failure half, which is untested today.
+
+If the planner prefers one test only, test 2 subsumes the contract; test 1 is the cheapest guard against drift and should be kept either way.
+
+### 2. Simple-path `delivery corrected` routing
+
+**Observed — the code seams.**
+
+- `govkit/bin/lib/action.mjs:1311` `if (REVIEWED_ACTIONS.includes(action) || (action === 'planning' && name === 'delivery corrected')) checkReviewedPlan(repo, t, NOTHING_COMMITTED);` — so `delivery corrected` is gated exactly like a review: `plan-moved`, `recheck-due`, `plan-not-approved`, `plan-raised` all apply (`checkReviewedPlan` at `:212-240`).
+- `govkit/bin/lib/action.mjs:1366-1377`, the whole routing rule:
+  ```
+  1368  if (action === 'planning' && stage === 'open' && name === 'delivery corrected') {
+  1371    const review = [...es].reverse().find(e => hv(e, 'kind') === 'delivery-review');
+  1372    const raised = review ? findingsOf(review.raw, review.number) : [];
+  1373    const real = raised.some(f => /touches: *(tasks|meaning)/.test(f.text));
+  1374    const all = parsePlan(planNow()).tasks.filter(x => x.n !== null), done = doneTasksNow(), todo = all.filter(x => !done.has(x.n));
+  1375    const to = !real && all.length && !todo.length ? 'delivery-review' : 'execute';
+  1376    r = {...r, to};
+  1377  }
+  ```
+  Note `:1373` reads the **settled** line, not the reviewer's original: `govkit finding settle` rewrites the line inside the delivery-review entry (`finding.mjs:107`, `:118-124`), so `review.raw` holds the planner's `touches:` and `why:`. This is the same rule requirement `A correction goes only as far back as it must` (R7) states (`capabilities/review.md:171-176`).
+- The block does **not** look at the path at all: the only simple/beyond test near it is `:1379` (`if (onWritten && followsOf(planNow())?.path === 'simple') r = {...r, to: 'execute'}`), which belongs to `plan written`.
+- Other places that treat this route specially: `:1422-1428` the three-round owner stop (`name === 'delivery corrected'`), `:1582-1584` `open-findings` refusal for `delivery corrected`, `:1582` includes it in the routes no open finding may pass. `render.mjs:85` keeps `corrected`/`delivery corrected` visible while `correctionDue` (`action.mjs:660`).
+- `touches` is a plain word in the finding line: `TOUCHES = ['meaning', 'tasks', 'delivery']` (`finding.mjs:11`), validated at `:95`, rewritten at `:107`. It is read back **only** by `:1373` and by the delivery-review packet builder (`hand.mjs:230-233`, which picks `corrected` lines whose text matches `/touches: *delivery\b/`). Nothing else consults it.
+- Simple vs beyond: `plan.mjs:680-702` `follows()` — `simple` is `Path: simple` in the plan **or** risk low, openness low, reach not high (`:691`), which also gives `way` and `holds.simple`. `simpleOnBranch(repo, t)` (`action.mjs:126`) reads the plan on the branch tip; `planNow()` (`:1283`) is the worktree plan. On the simple path there is no plan review, and `reviewedPlan()` falls back to the `plan written` commit (`action.mjs:127-130`), so `checkReviewedPlan` compares the plan text against the `plan written` commit (`:234-239`) — **the simple plan's `plan.md` is frozen after `plan written`**; any edit is `plan-moved`.
+- Consequence, observed from those lines: on the simple path `delivery corrected` needs no owner (`settle-findings` has no `Stop:` line, so `ownerRoutes` at `:257` does not list the route; `corrects` at `:946` is false for it), and a `touches: tasks` settlement sends it to `execute` (`:1375`) while the tasks it claims cannot have changed. A `touches: delivery` settlement with every task delivered sends it back to `delivery-review` with only the ledger changed — the bounce in the follow-up.
+- The requirement tension worth knowing, not necessarily changing: scenario "A delivery-only finding" in `capabilities/review.md:191-194` says a delivery-only finding "goes to the execute step", while `:1375` and the pinned test `tests/govkit/delivery-gates.test.mjs:141` ("an evidence-only settlement returns to the delivery review without a do-nothing execute") send it to `delivery-review` when every task is delivered. The code reads the scenario as inapplicable when nothing is left to execute. Do not disturb it: that test is the valid case the guard must keep green.
+
+**Observed — the two taken-up follow-ups, verbatim** (from the `records` branch, `git show records:follow-ups/<id>.md`; the local worktree has no `records/` folder — they live on that branch):
+- `a-delivery-corrected-settlement-that-nam-20261213` — title: "A `delivery corrected` settlement that names corrected tasks should be refused when the plan's tasks did not change"; Why it matters: "entry 8 recorded that tasks 1, 2 and 5 were updated for findings 7.1–7.4, but the settlement commit only edited the ledger, so this handed unit's named edits were already committed and one cycle was spent re-proving them"; What was seen: "`16727654c` and `plans/convergence-hardening/plan.md` (unchanged since `e83fd1f1c`)"; `for: planning`; `status: taken`, note "taken: loop-filing-receipt (the owner said: Yes)".
+- `reconcile-what-the-execution-loop-accept-20261213` — title: "Reconcile what the execution loop accepts as a filing receipt"; Why it matters: "the existing loop host returns `fileLoopEvidence`'s `filed` result but the loop engine expects `ok === true`, so this independent issue can stop a real loop even after evidence was written"; What was seen: "`govkit/bin/lib/loop.mjs` filing gate and host adapter, and `govkit/bin/lib/hand.mjs` `fileLoopEvidence`; both contracts predate this diff"; `for: execution`; `status: taken`, same note.
+
+**Observed — every existing test that exercises `delivery corrected`** (`grep -rn "delivery corrected" tests/`):
+1. `tests/govkit/open.test.mjs:390` — taken from a non-planning session it is refused `plan-moved (stop): … This session is in planning: …`.
+2. `tests/govkit/action-intent.test.mjs:560-578` "delivery corrected goes to execute only with the reviewed plan" — `open-findings` refusal while a line is open; a plan edited after its review is refused `plan-moved` with HEAD unmoved; then it routes to `execute` and the trailers are `Govkit-Route: delivery corrected`, `Govkit-To: execute`.
+3. `tests/govkit/action-intent.test.mjs:580-590` — after that route, `start execute` prints `## Already delivered`, no new evidence entry (`:590`).
+4. `tests/govkit/delivery-gates.test.mjs:118-140` helper `correctDelivery` (`:133` the route) and `:141-145` "correction: an evidence-only settlement returns to the delivery review without a do-nothing execute" — the valid delivery-only case, `saved.action === 'delivery-review'`.
+5. `tests/govkit/delivery-gates.test.mjs:147-151` — the same with a later incomplete task, `saved.action === 'execute'`.
+6. `tests/govkit/delivery-gates.test.mjs:195-210` (`settlementRoute` at `:192`, called `:203`) — the later review packet carries the earlier settlement and only the changed diff.
+7. `tests/govkit/delivery-gates.test.mjs:232-250` — a third round's `delivery corrected` needs the owner's words; the answer is recorded as an `owner-answer` entry with `route: delivery corrected`.
+8. `tests/govkit/action-corrections.test.mjs:318-345` "rounds since the owner: a third round's correction needs the owner" — `owner-action` refusal for `corrected`, `delivery corrected` and the `--check` form; with `--owner` the entry is an `owner-answer` with `route: delivery corrected`.
+9. `tests/govkit/hand-rereview.test.mjs:189-195` — after `delivery corrected`, the tasks packet carries `### Delivery review entry N: the lines to fix` with the `[corrected] … · touches: delivery · why: …` line.
+10. `tests/govkit/render.test.mjs:257-263` — deciders for `corrected` and `delivery corrected` disappear once settled and are absent when `correctionDue` is false.
+No test exercises `delivery corrected` on the **simple** path (`action-corrections.test.mjs` has low-low-low fixtures, e.g. `:383` `RATED`, `:493`, `:725`, but none routes this way).
+
+**Inferred — the cleanest guard.** One check, not a new rule: a settlement whose line says `touches: tasks` (or `meaning`) claims the plan was corrected, so require the plan to have changed; the step that must redo it is planning, not execute (R7). Concretely, inside the `:1368` block before computing `to`:
+
+- take the latest `delivery-review` trailer commit (`trailersWhere(repo, refOf(t), '^Govkit-Action: delivery-review$', c => c.target === t.label)`) and compare the plan now (`planText(repo, t.name)`, and the committed `readAt(repo, 'HEAD', planFile(t.name))`) with `readAt(repo, thatCommit, planFile(t.name))`, ignoring the level lines exactly as `checkReviewedPlan` does (`core = withoutLevel`, `action.mjs:234`);
+- if any settled line with status `corrected` matches `/touches: *(tasks|meaning)/` and the plan text is unchanged, refuse `stop` (a new code, e.g. `tasks-unchanged`) with a message that names the three ways on: settle that line `--touches delivery` when the existing tasks already prescribe the code change (then `delivery corrected` → `execute`), or write the task change in `plan.md` and take it (beyond simple: the route then passes; simple: a plan edit needs the owner, `plan written --owner "<their words>"`), or take `blocked` and put it to the owner.
+
+Why this shape:
+- it implements the follow-up verbatim ("refused when the plan's tasks did not change") and the meaning's "cannot silently bounce … when findings require code/task fixes";
+- it leaves the valid delivery-only case alone: the pinned `delivery-gates.test.mjs:141` case settles `touches: delivery` and is never inspected, so ledger-only and check-rerun corrections keep working;
+- on the simple path a `touches: tasks` claim can never be honest (plan frozen), so the same check covers the simple case without a path branch; the message can add one clause for simple work;
+- it is cheap: `parseLedger` + two `readAt`/`planText` reads, all already imported in `action.mjs`, and no new git plumbing beyond one trailer lookup (the same call shape as `:1350`).
+- restrict the match to `corrected` lines: today `:1373` also matches `[note]` lines and `[dropped]` lines in that entry, which can send a run to `execute` for a finding nobody is fixing. That is a second, smaller defect the same edit can fix; it needs a test of its own if the planner takes it.
+
+What I recommend **against**: refusing whenever nothing outside `plans/` changed since the review. `delivery-gates.test.mjs:141` is exactly that shape (the settlement writes only the ledger, the missing evidence is supplied in the review's own rerun) and it is the pinned valid case. The delivery-only bounce therefore stays, bounded by the two-round/three-round owner stop at `:1422-1428`; I found no structural signal that separates "code fix needed but settled delivery" from "check rerun" without guessing at the finding's prose.
+
+### 3. Kit text and byte limits
+
+**Observed — every figure, from `node govkit/bin/text-limits.mjs` at `e21c10531`.** Every entry equals its limit exactly; nothing is under, nothing is over:
+
+- `file rules/findings.md` — 1265 bytes, limit 1265.
+- `file cards/planning.md` — 12666 bytes, limit 12666.
+- `card planning intent` — 6851 / 6851; `card planning simple` — 6472 / 6472; `card planning meaning` — 6583 / 6583; `card planning open` — 5503 / 5503.
+- `card worker research` — 4318 / 4318; `card worker review` — 12650 / 12650 (relevant because `findings.md` is inlined there).
+
+So there is **no headroom at all**: any added byte needs an equal cut, or a raise the owner must agree to (`govkit/docs/placement.md:64-84`, "A limit equals the size … A raise … needs the owner's yes, so prefer paying for added text by removing other text"). `compare`/`isClean` treat *under* as a failure too (`text-size.mjs:82`), so a cut alone must be followed by `node govkit/bin/text-limits.mjs --lower` in the same change.
+
+**Observed — exactly where each edit lands** (measured on a copy of `govkit/` in `/tmp`, `measure()` with a loaded doc, no repository file changed; 1 byte added = 1 byte reported):
+
+- Any edit in `rules/findings.md` changes **only** `file rules/findings.md`, `card worker research` and `card worker review` (+N each). It does **not** change any `card planning …` entry.
+- An edit in `cards/planning.md`'s procedure (tested on step 12, `settle-findings`, lines 83-94) changes `file cards/planning.md`, `card planning simple`, `card planning meaning` and `card planning open` (+N each), not `intent`.
+- An edit to the `delivery corrected` route block (`planning.md:219-222`) changes `file cards/planning.md`, `simple`, `meaning` and `open` (+N), not `intent`.
+- An edit to the `Notes:` prose (`planning.md:243-259`) changes all five planning entries including `intent`.
+- Trimming works the same way in reverse: a 15-byte cut in step 12 measured −15 on the file and on `simple`, `meaning` and `open`.
+
+**Inferred — it fits only as a byte-neutral swap.** Both files are at their limit and a raise needs the owner's words at acceptance, so the clarification should be a replacement of equal byte length in the same file, then `text-limits.txt` needs no edit at all. Concretely feasible trims (byte counts are exact, from `awk`/`wc -c`):
+- `rules/findings.md`: line 8 is 280 bytes. `Diagnose together; settle each on its own evidence. ` = 52; `Use \`govkit finding settle\` on the same line. ` = 46; `including where it disagrees, ` = 30. Line 6 is 144 bytes: `A finding is anything a review, a worker or the owner raises against the work. ` = 79 and `Owner feedback on written work is a finding in the owner's words.` = 65 — the first sentence overlaps the `Summary:` line ("A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it."), so the definition is not lost by shortening it. Rewriting the `Delivery:` bullet (line 13, 42 bytes) to name the simple-path case is where the clarification belongs, at roughly +40…+80 bytes, paid for by the same file's trims.
+- `cards/planning.md`: step 12 already carries the findings procedure and is the natural place, e.g. extending "A finding that touches a purpose, a wanted item or the meaning sends the work back through the stop that approved it." to also say that a task correction means `plan.md` must change and that on the simple path that needs the owner. Any bytes added there must be cut from step 12 itself (or from text rendered in the same stages) to keep `simple`, `meaning` and `open` at their limits.
+
+I recommend `findings.md` for the rule-level wording (it is what a reviewer and a planner both read, and it does not touch the planning stage limits at all) and, if the planning card also needs a line, a same-length reword of step 12. Both are judgeable only against the final wording; `Profile:` should be strong architect for the text itself (`govkit rule ratings`).
+
+## Repository surfaces
+
+- `govkit/bin/lib/hand.mjs` — `fileLoopEvidence` at `:1016-1034`, its comment at `:1014-1015`, the loop-owned take-in that deliberately does not file at `:982-989`. `exists`.
+- `govkit/bin/lib/loop.mjs` — `executionPolicy().file` `:541-544`; `accept()`/`filing-failed` `:329-343`; `recover()` `:380-431` (filed hand → passed at `:389`; blocked state not recomputed at `:428`); `progress()` blocked short-circuit `:212`; `blockLoop` and `LOOP_STATES`; `readOnlyPolicy` as the second policy on the engine. `exists`.
+- `govkit/bin/lib/action.mjs` — `checkReviewedPlan` `:212-240`; `reviewedPlan`/`standingPlan`/`writtenPlan` `:123-139`; `simpleOnBranch` `:126`; `planUnapproved` `:191`; `correctable` `:942`; `planNow` `:1283`; the reviewed-plan gate `:1311`; the `delivery corrected` block `:1366-1377`; the simple `plan written` block `:1379`; the third-round stop `:1420-1428`; `open-findings` `:1582-1584`; `loopCommand` `run` recovery `:392-395`. `exists`.
+- `govkit/bin/lib/finding.mjs` — `TOUCHES` `:11`, `touches` validation `:95`, the settlement rewrite `:107`, `findingsOf` `:14-22`, `roundsSince` `:28+`, `openLine`. `exists`.
+- `govkit/bin/lib/plan.mjs` — `follows()` `:680-702`, `simple` at `:691`. `exists`.
+- `govkit/bin/lib/text-size.mjs` — `measure`, `compare`, `isClean` `:82`, `lower`, `changes`/`changesText`; `planningVariants` at `:26-31` (the four planning keys are maxima over projected variants). `exists`.
+- `govkit/bin/lib/render.mjs` — `projectPlanning` `:52-88`, correction-route retention `:85`. `exists`.
+- `govkit/cards/planning.md` — routes `:201-242`, `delivery corrected` at `:219-222`, `settle-findings` step at `:83-94`, `Notes:` at `:243-259`. `exists`.
+- `govkit/rules/findings.md` — 17 lines, 1265 bytes; the `Delivery:` bullet at line 13. `exists`.
+- `govkit/text-limits.txt` — 41 lines; `file rules/findings.md 1265`, `file cards/planning.md 12666`, `card planning simple 6472`, `card planning meaning 6583`, `card planning open 5503`, `card planning intent 6851`, `card worker research 4318`, `card worker review 12650`. `exists`.
+- `govkit/docs/placement.md` — "The size limits" `:64-84` (a limit equals the size; a raise needs the owner's yes; `--lower` never raises). `exists`.
+- `capabilities/review.md` — `A correction goes only as far back as it must` (R7) `:171-194`, including "A delivery-only finding" `:191-194`. `exists`.
+- `capabilities/planning.md`, `capabilities/proportion.md` — other `touches` uses, unrelated wording. `exists but not used`.
+- `tests/govkit/loop-hand.test.mjs` — `:109-141`, `:143-153`, `:157-186`; asserts `.filed`, never `.ok`. `exists`.
+- `tests/govkit/loop.test.mjs` — `policyOf` `:76-88` (fake `file` returns `{ok: true}`), filing assertions `:113/:131/:144/:158/:175/:215/:260`, recovery `:240-262`, real `executionPolicy().tasks()` `:374-383`, `executionPolicy` in `engine` `:393-404`, `executionHost().result` `:441/:449`. `exists`.
+- `tests/govkit/loop-cli.test.mjs` — fake policy `:89-100`, `:155`, real hand + `fileLoopEvidence` `:255-280`. `exists`.
+- `tests/govkit/delivery-gates.test.mjs` — `correctDelivery` `:118-140` and the three correction tests `:141-151`, `:195-210`, `:232-250`. `exists`.
+- `tests/govkit/action-intent.test.mjs` — `:560-590`. `exists`.
+- `tests/govkit/action-corrections.test.mjs` — `:318-345`; low-low-low fixtures `:383`, `:493`, `:725`. `exists`.
+- `tests/govkit/hand-rereview.test.mjs` — `:170-196`. `exists`.
+- `tests/govkit/open.test.mjs` — `:390`. `exists`.
+- `tests/govkit/render.test.mjs` — `:240-263` (projection and correction deciders). `exists`.
+- `tests/govkit/text-limits.test.mjs` — `:16-18` "the kit's text matches its list of limits" (fails on over, under, missing or stale), `:20-36` the four planning keys pinned to the maxima over projected variants. `exists`.
+- `tests/govkit/flow.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/fixtures.mjs` — `openAndPlan`, `passReview`, `planned`, `ctx`, `fake`, `inRepo`, `git`, `PLAN`. `exists`.
+- `.govkit/drafts/plan-loop-filing-and-timeout/research.question.md`, `owner-text.md`, `governance-ledger.approval.md` — this unit's question and the owner text for item 1 (`loop-filing-receipt`), which names exactly the three changes above. `exists`.
+- `plans/convergence-hardening/ledger.md` — the recorded case: entry 7's settled lines `:500-504`, entry 8 `:508-532` (the `touches: delivery` mis-settlement and the `touches: tasks` finding), follow-ups raised `:705-707`. `exists` (useful as the replay case for the new guard, with the caveat that its "tasks updated" claim was false).
+- `records` branch `follow-ups/a-delivery-corrected-settlement-that-nam-20261213.md` and `follow-ups/reconcile-what-the-execution-loop-accept-20261213.md` — the two taken-up follow-ups, verbatim above. Neither exists in the working tree; they are on the `records` branch only. `exists` (on `records`), and `missing` from the worktree.
+- `govkit/audit/samples/plan.md` — `:9`, `:28`, `:124-125`, `:138` show the original intent of the route: "delivery-only finding goes back through a new planning route, `delivery corrected`, to execute". `exists`.
+- `loop-filing-receipt` plan — `missing`: no `plans/loop-filing-and-timeout/plan.md` yet, so the Meaning and Tasks are the planner's to write.
+
+## External sources
+
+none needed: the repository, its records and three measurements answered all three questions. No outside practice bears on a contract between two of the kit's own functions, on a route guard inside `action.mjs`, or on the project's own byte limits.
+
+## What this changes
+
+- Rules in: the loop fix is a one-line mapping at `loop.mjs:541-544` (or an `ok` field added to `fileLoopEvidence`) plus tests that drive the real `executionPolicy().file` through the engine; the simple-path guard is one structural check inside `action.mjs:1368-1377` that requires a claimed `touches: tasks|meaning` settlement to come with a plan change; the kit-text clarification must be a byte-neutral swap in `findings.md` (and optionally step 12 of `cards/planning.md`), with no `text-limits.txt` edit and no owner raise.
+- Rules out: raising any text limit; refusing on "nothing outside `plans/` changed" (it breaks the pinned valid case `delivery-gates.test.mjs:141`); a new path branch for the simple case (the claim check covers it); touching the delivery-only routing itself, which requirement R7's "delivery-only finding" scenario and the pinned test both constrain.
+- Two defects this unit did not fix and that are not its to settle, both inside the Meaning's area: (a) `:1373` matches `[note]` and `[dropped]` lines as well as settled `corrected` ones, so a harmless note can send a run to `execute`; (b) a run already blocked at `filing-failed` is not resumed by `recover()` because a `blocked` state short-circuits `progress()`, so real projects need the record re-started after the fix. Both are worth a task line or a finding for the planner to decide.
+- Confidence: high on every line number, return shape and byte count (all read or measured at `e21c10531`); high on the `filing-failed` proof (run in `/tmp`); medium on the blocked-record resume (read in code, not replayed); the exact guard wording and the exact kit-text sentences are the planner's and the plan reviewer's to judge.
+
+## Not checked
+
+- No test was run against the suite; I ran only the throwaway `/tmp` script and `node govkit/bin/text-limits.mjs`, so no timing or file-limit claim is made here.
+- I did not replay `plans/convergence-hardening` as a guard fixture, and did not build a simple-path delivery-corrected scenario end to end in a scratch repo: the simple-path facts are read from `reviewedPlan`/`checkReviewedPlan`/`planNow` and the projections, not replayed.
+- `govkit/docs/action-command.md` (`:167`, `:228`, `:242-245`) documents this route and was read only at those lines; it may also need a wording edit, which the planner should weigh against its own size limits (that file is not in `text-limits.txt`).
+- I did not measure whether any other rule file inlined in the worker cards also carries this text; `findings.md`, `ratings.md`, `workers.md`, `research.md`, `always.md` and `capabilities.md` are the rule files the cards cite, and only `findings.md` was measured.
+
+## Supersedes
+
+none.
