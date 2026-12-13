@@ -1,0 +1,280 @@
+// The `govkit loop` verbs and their reach into the rest of the kit (plan mechanical-execution-loop, task 5): `start|run|status|stop` with the named,
+// writes and held guards, the `## Loop` section of `status`, the loop line `next` prints, a route refused while the loop is between its workers, the
+// end of a change stopping a loop, `execute` naming the loop for eligible work, and a loop attempt leaving one settled evidence entry whose route stays
+// pending so it never counts as a round. Focused tests with a fake host and a fake clock; the loop engine's own decisions are tested in loop.test.mjs.
+import {test, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync, writeFileSync, rmSync, mkdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {start, route, next, loopCommand, loopTasks} from '../../govkit/bin/lib/action.mjs';
+import {hold} from '../../govkit/bin/lib/level.mjs';
+import {status, outFor, endHands, loopLines, hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
+import {roundsSince} from '../../govkit/bin/lib/finding.mjs';
+import {parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {usableSnapshot} from '../../govkit/bin/lib/deliver.mjs';
+import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
+import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
+import {inRepo, ctx, planned, passReview, P, drafts, packetOf, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
+
+after(cleanup);
+
+const TASK = (n, title, file, mark) => `### ${n}. ${title}
+
+Realizes: Notes can be searched
+
+Write: \`${file}\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- ${n}.1 \`new: ${file}\`: ${mark}
+Proof: \`test -f ${file}\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${TASK(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
+${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
+// Opened for the plan, the plan reviewed, and execute started: the state the loop verbs run in.
+const ready = repo => { const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; };
+const record = repo => JSON.parse(readFileSync(join(repo, '.govkit', 'hand', 'loop-p1.json'), 'utf8'));
+const store = (repo, state) => { const f = join(repo, '.govkit', 'hand', 'loop-p1.json'); mkdirSync(join(repo, '.govkit', 'hand'), {recursive: true}); writeFileSync(f, JSON.stringify(state, null, 2) + '\n'); };
+const saved = (over = {}) => ({version: 1, plan: 'p1', run: 'loop-20261213000000', mode: 'execution', state: 'running', started: true,
+  createdAt: '2026-12-13T00:00:00.000Z', updatedAt: '2026-12-13T00:00:00.000Z',
+  tasks: [{n: 1, write: ['search.txt'], read: [], profile: 'cheap-executor', state: 'passed', attempts: [{attempt: 1, profile: 'cheap-executor', state: 'passed', settled: true, verdict: 'passed'}], hand: 'h1', retry: null},
+    {n: 2, write: ['notes.txt'], read: [], profile: 'cheap-executor', state: 'waiting', attempts: [{attempt: 1, profile: 'cheap-executor', state: 'waiting', settled: false, verdict: null}], hand: 'h2', retry: null}],
+  current: {task: 2, attempt: 1, profile: 'cheap-executor'}, authorized: ['search.txt'], baseline: null, seen: [], notified: false, notify: null, blocker: null,
+  host: {kind: 'terminal', id: 't1', pid: null, at: '2026-12-13T00:00:00.000Z', why: null}, ...over});
+const refused = (code, fn) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (`), `expected ${code}`);
+
+// ---- the fake loop engine's outside world: every launch answers at once, and each task's result arrives as a returned entry of its own.
+const EMPTY = {index: {}, worktree: {}};
+const entry = (task, {route: line = 'pending'} = {}) => `entry: 1
+kind: evidence
+record: plan-ledger
+plan: p1
+action: execute
+route: ${line}
+date: 2026-12-13
+session: s1
+base: abc1234
+summary: task ${task} done
+task: ${task}
+outcome: done
+worker: hand-${task}
+
+## Done
+
+all of it
+
+## Proof observed
+
+passed
+
+## Findings
+
+none
+`;
+function engineOf({tasks = [1, 2], files = {1: 'search.txt', 2: 'notes.txt'}, result: resultOf = null} = {}) {
+  const calls = {launch: [], notify: [], filed: []};
+  const policy = {
+    mode: 'execution',
+    tasks: () => tasks.map(n => ({n, write: [files[n]], read: [], profile: 'cheap-executor'})),
+    profileFor: rec => (rec?.profile === 'executor' ? 'executor' : 'cheap-executor'),
+    retries: 1, escalate: escalateProfile,
+    proof: (loop, rec) => ({ok: true, verdict: 'passed', boundedOutput: '', command: `test -f ${files[rec.n]}`}),
+    file: (loop, rec, got) => { calls.filed.push({task: rec.n, hand: got?.hand}); return {ok: true}; },
+  };
+  const host = {
+    snapshot: () => EMPTY, usable: usableSnapshot, changed: () => [], dirty: () => [], diff: () => '',
+    launch(loop, req) { calls.launch.push({...req}); return {ok: true, hand: `hand-${req.task}-${req.attempt}`, ref: `ref-${req.task}-${req.attempt}`}; },
+    result: (loop, req) => (resultOf ? resultOf(req) : {state: 'returned', text: entry(req.task), hand: `hand-${req.task}-${req.attempt}`, run: loop.run, task: req.task}),
+    notify(loop, state, text) { calls.notify.push(text); return {ok: true}; },
+    sleep() {},
+  };
+  return {policy, host, calls};
+}
+
+// ---- status and start
+test('`loop status` on a plan with no record says so and writes nothing', () => inRepo(repo => {
+  const r = loopCommand(ctx(repo), {sub: 'status', name: 'p1'});
+  assert.match(r.output, /no loop is recorded for plan p1/);
+  assert.equal(existsSync(join(repo, '.govkit', 'hand', 'loop-p1.json')), false);
+}));
+
+test('`loop start` refuses a plan whose remaining tasks are not all eligible, naming the hand path instead', () => inRepo(repo => {
+  const wt = planned(repo); passReview(wt);
+  assert.deepEqual(loopTasks(wt, 'p1'), []);
+  refused('no-loop-tasks', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1'}));
+}));
+
+test('`loop start` refuses work the owner holds, naming their words', () => inRepo(repo => {
+  const wt = ready(repo);
+  hold(ctx(wt), {name: 'p1', owner: 'not yet'});
+  refused('held', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1'}));
+}));
+
+test('`loop start` writes the launching record, starts the visible host once, and a second start is refused while it is active', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {policy, host} = engineOf(), started = [];
+  const r = loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: o => { started.push(o); return {kind: 'terminal', id: 't1'}; }});
+  assert.equal(started.length, 1);
+  assert.deepEqual(started[0].command.slice(1, 4), [join(ctx(wt).kitRoot, 'bin', 'govkit.mjs'), 'loop', 'run']);
+  assert.equal(started[0].plan, 'p1'); assert.equal(started[0].repo, wt, 'the loop runs in the change\'s worktree');
+  assert.match(r.output, /started in a terminal \(t1\)/);
+  assert.match(r.output, /govkit loop status p1/);
+  assert.match(r.output, /end this turn now/);
+  const saved = record(wt);
+  assert.equal(saved.state, 'launching'); assert.equal(saved.started, false);
+  assert.deepEqual(saved.host, {kind: 'terminal', id: 't1', pid: null, at: saved.host.at, why: null});
+  assert.deepEqual(saved.tasks.map(t => t.n), [1, 2], 'the record holds the plan\'s eligible tasks');
+  refused('loop-active', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't2'})}));
+  assert.equal(started.length, 1, 'a refused start starts no second host');
+}));
+
+// ---- run, stop, status
+test('`loop run` adopts the record, passes each task, files one entry each and wakes the planner once', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {policy, host, calls} = engineOf();
+  loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'detached', pid: 4242})});
+  const r = loopCommand(ctx(wt), {sub: 'run', name: 'p1', policy, host});
+  assert.equal(r.state, 'finished');
+  assert.match(r.output, /loop started/, 'the loop process writes its started marker');
+  assert.match(r.output, /task 1: passed/);
+  assert.match(r.output, /task 2: passed/);
+  assert.deepEqual(calls.filed.map(x => x.task), [1, 2]);
+  assert.deepEqual(calls.launch.map(x => x.task), [1, 2]);
+  assert.equal(calls.notify.length, 1);
+  assert.match(calls.notify[0], /finished/);
+  const saved = record(wt);
+  assert.equal(saved.state, 'finished');
+  assert.equal(saved.host.kind, 'detached');
+  // A finished record is not run again.
+  const again = loopCommand(ctx(wt), {sub: 'run', name: 'p1', policy, host});
+  assert.equal(again.state, 'finished'); assert.match(again.output, /nothing is run/);
+  assert.equal(calls.launch.length, 2, 'no worker is started for the finished run');
+}));
+
+test('`loop stop` ends the host and records the stop, so nothing goes on from the record', () => inRepo(repo => {
+  const wt = ready(repo), x = ctx(wt);
+  store(wt, saved());
+  const asked = [];
+  const r = loopCommand(x, {sub: 'stop', name: 'p1', stopHost: o => { asked.push(o); return {ok: true, did: true}; }});
+  assert.equal(asked.length, 1); assert.equal(asked[0].host.id, 't1');
+  assert.match(r.output, /stopped/);
+  const rec = record(wt);
+  assert.equal(rec.state, 'blocked'); assert.equal(rec.blocker.kind, 'stopped'); assert.equal(rec.notified, true);
+  assert.match(rec.blocker.why, /stopped by a govkit command/);
+  const idle = loopCommand(x, {sub: 'stop', name: 'p1', stopHost: () => ({ok: true, did: true})});
+  assert.match(idle.output, /is blocked already/);
+}));
+
+test('`status` renders a ## Loop section from the record, with the state, the current task and attempt, and how many tasks passed', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {l} = fake({'terminal ls --all --json': {out: [{id: 't1', name: 'loop · p1'}]}}), x = ctx(wt, {launcher: l});
+  store(wt, saved());
+  const out = status(x).output;
+  assert.match(out, /## Loop/);
+  const line = out.split('\n').find(l => l.startsWith('- p1: running'));
+  assert.ok(line, 'the loop line names the plan and its state');
+  assert.match(line, /run loop-20261213000000/);
+  assert.match(line, /1 of 2 tasks passed/);
+  assert.match(line, /task 2 · attempt 1 on the cheap-executor profile/);
+  assert.match(line, /host running/);
+  // A blocked record shows its blocker and how to settle it.
+  store(wt, saved({state: 'blocked', current: null, blocker: {kind: 'escalated-failure', task: 2, why: 'the failure stands on the executor profile'}}));
+  const blocked = status(x).output.split('\n').find(l => l.startsWith('- p1: blocked'));
+  assert.match(blocked, /stopped: the failure stands on the executor profile/);
+  assert.match(blocked, /settle it: govkit next p1/);
+}));
+
+test('`next` prints the loop before the next command, and names the loop command when the remaining mechanical work is all eligible', () => inRepo(repo => {
+  const wt = ready(repo), x = ctx(wt);
+  store(wt, saved());
+  const out = next(x, {name: 'p1'}).output;
+  assert.match(out, /^next: execute for plan p1/m);
+  assert.match(out, /- p1: running \(run loop-20261213000000\)/);
+  // With no record, the eligible tasks themselves are named as the loop's work.
+  rmSync(join(wt, '.govkit', 'hand', 'loop-p1.json'));
+  assert.match(next(x, {name: 'p1'}).output, /in the mechanical loop: govkit loop start p1/);
+}));
+
+// ---- the loop and the rest of the change
+test('`execute` names the loop instead of a single hand when every remaining task is eligible', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  const out = start(ctx(wt), {action: 'execute', ...P}).output;
+  assert.match(out, /by the mechanical loop/);
+  assert.match(out, /- Start it: govkit loop start p1/);
+  assert.match(out, /govkit loop status p1/);
+  assert.ok(!/govkit hand p1 --unit tasks/.test(out), 'no single hand is named for work the loop takes');
+}));
+
+test('`outFor` reports a loop between its workers, and leaves a worker still out to the hand record', () => inRepo(repo => {
+  const wt = ready(repo), x = ctx(wt);
+  store(wt, saved({state: 'running', current: {task: 2, attempt: 1, profile: 'cheap-executor'}}));
+  const out = outFor(x, {target: 'plan p1', action: 'execute'});
+  assert.equal(out.length, 1); assert.match(out[0].id, /the loop loop-20261213000000/);
+  assert.match(out[0].unit, /mechanical loop, task 2 in hand/);
+  assert.equal(outFor(x, {target: 'plan p1', action: 'plan-review'}).length, 0, 'another action is not the loop\'s');
+  // A loop whose worker is out is reported by that hand; waiting adds nothing here.
+  store(wt, saved({state: 'waiting'}));
+  assert.equal(outFor(x, {target: 'plan p1', action: 'execute'}).length, 0);
+  store(wt, saved({state: 'finished'}));
+  assert.equal(outFor(x, {target: 'plan p1', action: 'execute'}).length, 0, 'a finished loop is not out');
+  // A route for the change is refused while the loop works, naming the loop.
+  store(wt, saved({state: 'running'}));
+  refused('worker-out', () => route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}));
+}));
+
+test('the end of a change stops the loop\'s terminal and records that it ended', () => inRepo(repo => {
+  const wt = ready(repo), x = ctx(wt);
+  store(wt, saved({state: 'launching', current: null}));
+  const {l, calls} = fake({'terminal kill': {out: {}}});
+  const r = endHands(ctx(wt, {launcher: l}), {name: 'p1'});
+  assert.ok(r.ended.some(line => /stopped the loop loop-20261213000000/.test(line)), r.ended.join(' | '));
+  assert.ok(calls().some(c => c[0] === 'terminal' && c[1] === 'kill' && c[2] === 't1'), 'the loop terminal is killed');
+  const rec = record(wt);
+  assert.equal(rec.state, 'blocked'); assert.equal(rec.notified, true);
+  assert.equal(rec.blocker.why, 'the change ended');
+}));
+
+// ---- the loop's evidence is internal: one settled entry per task, and no round counted against the owner
+function doneResult(wt, id, mark, routeLine = 'pending') {
+  const skel = skeleton(packetOf(wt, id));
+  const proof = /## Proof observed\n([\s\S]*?)(?=\n## |$)/.exec(skel)[1].trim();
+  return fillText(skel, {outcome: 'done', summary: mark}).replace(/## Proof observed\n[\s\S]*?(?=\n## |$)/, `## Proof observed\n${proof}`)
+    .replace(/^route: .*$/m, `route: ${routeLine}`);
+}
+test('two loop attempts leave one settled evidence entry each, their route pending, and count no round since the owner\'s last answer', () => inRepo(repo => {
+  const wt = ready(repo);
+  const {l} = fake(), x = ctx(wt, {launcher: l});
+  const evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  const before = existsSync(evidence) ? readFileSync(evidence, 'utf8') : '';
+  const rounds = before ? roundsSince(before).count : 0;
+  for (const n of [1, 2]) {
+    const r = hand(x, {...P, unit: 'tasks', loop: {run: 'loop-20261213000000', task: n, attempt: 1, profile: 'cheap-executor'}});
+    // A worker that names a route in its entry must not make the loop's internal attempt a findings round.
+    writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, `LOOP-MARK-${n}`, 'findings'));
+    const got = handWait(x, {id: r.id});
+    assert.equal(got.state, 'returned'); assert.equal(got.filed, false);
+    assert.equal(fileLoopEvidence(x, {id: r.id}).filed, true);
+  }
+  const text = readFileSync(evidence, 'utf8'), entries = parseLedger(text).entries;
+  assert.equal(entries.length, 2, 'one settled evidence entry for each task');
+  assert.match(text, /LOOP-MARK-1/); assert.match(text, /LOOP-MARK-2/);
+  assert.equal((text.match(/^task: 1$/gm) ?? []).length, 1);
+  assert.equal((text.match(/^task: 2$/gm) ?? []).length, 1);
+  assert.equal((text.match(/^route: pending$/gm) ?? []).length, 2, 'the loop files each entry as pending');
+  assert.ok(!/^route: findings$/m.test(text), 'the worker\'s own route is not the loop\'s');
+  assert.equal(roundsSince(text).count, rounds, 'a loop attempt counts no round since the owner last answered');
+}));

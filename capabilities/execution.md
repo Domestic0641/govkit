@@ -56,7 +56,7 @@ A change's work is kept on a branch of its own until it is merged, and nothing i
 (plan `simple-work-approved-by-its-item`)
 
 ### Requirement: A worker returns its result and commits nothing (R6)
-Whoever is handed a piece of work, whether tasks, research or a review, gives it back to the planning session.
+Workers return evidence to the planner directly or through the mechanical loop without committing anything.
 
 #### Scenario: A worker has finished
 - WHEN a worker has finished
@@ -64,6 +64,38 @@ Whoever is handed a piece of work, whether tasks, research or a review, gives it
 
 #### Scenario: A worker is blocked
 - WHEN a worker cannot go on
-- THEN it returns what blocks it to the planning session, which decides
+- THEN it reports the obstacle; outside the loop the planner decides, and inside it only authorized recovery runs before unresolved blockers return to the planner
+- THEN recovery cannot bypass a required finding, correction limit or owner decision
 
-(plan `direct-20261205`)
+(plan `mechanical-execution-loop`)
+
+### Requirement: Eligible tasks run through a serial, code-owned execution loop (R7)
+Eligible tasks are dispatched serially by deterministic code with minimal context, mechanical write-boundary and proof checks, bounded retry and one-step executor escalation, and clean stops on genuine blockers.
+
+#### Scenario: Minimal task packet sent to worker
+- WHEN the loop dispatches an eligible task to a worker
+- THEN the worker receives only that task's scope, allowed edit files, read files, and approved proof command, and not the full plan, ledger, or conversation history
+
+#### Scenario: Code verifies write boundary and runs proof
+- WHEN a worker finishes an attempt
+- THEN code checks that only allowed files were modified or created and runs the task's approved proof command itself, never accepting the worker's claim alone
+
+#### Scenario: Bounded retry and one-step executor escalation
+- WHEN the proof command fails on an in-scope change by a cheap executor
+- THEN the loop records the attempt and runs at most one automatic retry with only the bounded failure output and current diff, keeping the proof command fixed
+- THEN if the cheap executor is still blocked or fails in scope, the loop escalates automatically by one step to the standard executor profile for a bounded attempt
+
+#### Scenario: Stop and escalate on genuine blockers
+- WHEN the escalated attempt fails, the same failure repeats, an out-of-scope file is touched, the workspace is dirty, a timeout occurs, or the worker reports a spec or authority blocker
+- THEN the loop stops without advancing to the next task, preserves the failed state for diagnosis, and escalates one clear blocker to the planning agent
+
+#### Scenario: Recovering a recorded attempt
+- WHEN the loop restarts or receives a duplicate, malformed or mismatched result
+- THEN it reconciles the assignment and saved attempts before advancing, rejects invalid results with specific reasons, and neither loses progress nor repeats verified work on unchanged inputs
+- THEN routine corrections stay within the approved retry limits and failures never silently become passes
+
+#### Scenario: Two different kinds of work
+- WHEN the execution loop is verified before research is implemented
+- THEN the same dispatch, result validation, progress, recovery and notification mechanics can carry a read-only example with evidence checks instead of command proofs, without applying execution timeouts or model escalation to research
+
+(plan `mechanical-execution-loop`)

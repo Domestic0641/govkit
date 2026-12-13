@@ -19,7 +19,8 @@ import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
-import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands} from './hand.mjs';
+import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands, loopLines, loopActive} from './hand.mjs';
+import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, LOOP_MARKER} from './loop.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
@@ -311,7 +312,99 @@ function nextRun(ctx, {name} = {}) {
   }
   const t = targetOf(name, NOTHING_COMMITTED), n = nextOf(ctx, doc, t);
   const lines = [n.action ? `next: ${n.action} for ${t.label}` : n.held ? `held: ${t.label} is held by the owner` : `nothing: the plan ended with ${n.ended}`, n.why];
+  // The loop's own state comes next: work it holds is not repeated here, and a stopped loop is settled before the next command.
+  const loops = loopLines(ctx, {name: t.name});
+  lines.push(...loops);
+  if (!loops.length && n.action === 'execute') {
+    const tasks = loopTasks(ctx.repo, t.name);
+    if (tasks.length) lines.push(`The remaining ${tasks.length === 1 ? `task ${tasks[0].n} runs` : `tasks ${tasks.map(x => x.n).join(', ')} run`} in the mechanical loop: govkit loop start ${t.name}`,
+      'It runs in a visible background task, checks each task in code and wakes this session once when it finishes or stops.');
+  }
   return {output: lines.join('\n') + '\n', action: n.action, last: n.last};
+}
+
+// ---- the mechanical execution loop: `govkit loop start|run|status|stop <plan>` (lib/loop.mjs runs it)
+// A plan whose remaining tasks are all eligible for a mechanical executor is run by one code-owned loop in a visible background task: it hands each task
+// to its own worker, runs the task's approved proof in code, files the one settled evidence entry and wakes the planner once, when it finishes or stops.
+// `start` writes the record and starts the host, `run` is the loop process itself and adopts that record, `status` reads it, `stop` ends the host and
+// records the stop. The planner's own lib/loop.mjs decisions are tested there; these verbs carry the record and its guards.
+const newLoopRun = () => `loop-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`;
+// The tasks of a plan that still need work: every task not delivered by evidence that still holds and says done.
+export function pendingTasks(repo, name) {
+  const done = deliveredTasks(repo, name);
+  let es = [];
+  try { es = parseLedger(readLedger(repo, name)).entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { /* the route refuses an unreadable ledger */ }
+  for (const n of [...done.keys()]) {
+    const e = es.findLast(x => Number(hv(x, 'task')) === n);
+    if (!e || !/^done\b/i.test(hv(e, 'outcome'))) done.delete(n);
+  }
+  return parsePlan(planText(repo, name) ?? '').tasks.filter(x => x.n !== null && !done.has(x.n));
+}
+// The tasks the loop takes: the plan's remaining tasks when every one of them is eligible. Mixed work is handed task by task instead, so the loop never
+// runs a later task before an earlier one the planner does itself.
+export const loopTasks = (repo, name) => {
+  const pending = pendingTasks(repo, name);
+  return pending.length && pending.every(x => x.mechanical?.eligible) ? pending : [];
+};
+const loopWorkspace = (ctx, t) => { try { return ensureWorkspace(ctx.launcher, {repo: primaryTop(ctx.repo), path: ctx.repo, title: t.name}).id ?? null; } catch { return null; } };
+
+export function loopCommand(ctx, {sub, name, host = null, policy = null, startHost = startLoopHost, stopHost = stopLoopHost}) {
+  const {repo, env} = ctx, t = targetOf(name), stage = stageOf(repo, t), store = fileStore(repo, t.name), saved = store.load();
+  if (sub === 'status') {
+    const lines = loopLines(ctx, {name: t.name});
+    return {output: lines.length ? lines.join('\n') + '\n' : `no loop is recorded for ${t.label}: start one with govkit loop start ${t.name}.\n`};
+  }
+  if (stage !== 'open')
+    throw refuse('not-open', 'stop', `the loop runs an open change's tasks, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet (nothing is committed on ${CHANGE_PREFIX}${t.name} before it is)` : `there is no branch ${CHANGE_PREFIX}${t.name}`}; the owner's yes opens it (govkit open).`, NOTHING_WRITTEN);
+  checkout(repo, t, NOTHING_WRITTEN, stage);
+  if (sub !== 'stop') {
+    const held = holdOf(repo, t);
+    if (held?.state === 'held') throw refuse('held', 'stop', `the loop is not ${sub === 'run' ? 'run' : 'started'}: ${heldLine(t, held)}`, NOTHING_WRITTEN);
+  }
+  if (sub === 'start') {
+    if (loopActive(saved))
+      throw refuse('loop-active', 'stop', `the loop of ${t.label} is already ${saved.state} (run ${saved.run}); watch it with govkit loop status ${t.name}, or stop it: govkit loop stop ${t.name}.`, NOTHING_WRITTEN);
+    const tasks = loopTasks(repo, t.name);
+    if (!tasks.length)
+      throw refuse('no-loop-tasks', 'retry-safe', `the loop runs a plan's remaining tasks when every one of them is eligible for a mechanical executor, and ${t.label} has ${pendingTasks(repo, t.name).length ? 'work that is not all eligible' : 'none left'}; hand its work one task at a time: govkit hand ${t.name} --unit tasks`, NOTHING_WRITTEN);
+    const p = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
+    // The record says `launching` before anything is made, and a run from an earlier, ended record is replaced by one of its own name.
+    const loop = engine({plan: t.name, run: loopActive(saved) ? null : newLoopRun(), policy: p, host: h, repo});
+    let made;
+    try { made = startHost({repo, plan: t.name, workspace: loopWorkspace(ctx, t), launcher: ctx.launcher,
+      command: [process.execPath, join(ctx.kitRoot, 'bin', 'govkit.mjs'), 'loop', 'run', t.name], env}); }
+    catch (e) { made = {kind: 'unknown', why: firstLine(e)}; }
+    loop.state.host = {kind: made.kind ?? 'unknown', id: made.id ?? null, pid: made.pid ?? null, at: new Date().toISOString(), why: made.why ?? null};
+    loop.save();
+    const where = made.kind === 'terminal' ? `a terminal (${made.id})` : made.kind === 'detached' ? `a detached process (pid ${made.pid})` : null;
+    return {output: [`loop ${loop.run} of ${t.label}: ${where ? `started in ${where}` : `not started (${made.why ?? 'the host did not say'})`}`,
+      `tasks: ${tasks.map(x => x.n).join(', ')}, each handed to its own worker one at a time`,
+      ...(where ? [`watch: govkit loop status ${t.name}`, `stop it: govkit loop stop ${t.name}`,
+        'The planner is woken once, when every task has passed or the loop stops on a blocker: end this turn now and leave the loop to it.'] : [`look for it before starting another: govkit loop status ${t.name}`])].join('\n') + '\n', state: made.kind === 'unknown' ? 'unknown' : 'running', run: loop.run};
+  }
+  if (sub === 'run') {
+    if (saved?.state === 'finished') return {output: `the loop of ${t.label} has finished (run ${saved.run}); nothing is run.\n`, state: 'finished'};
+    const p = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
+    const loop = engine({plan: t.name, policy: p, host: h, repo});
+    // This process is the host the record names: it writes the started marker before recovery reads that record, so its own launch is never read as an
+    // interrupted one that never entered.
+    const marker = loop.state.started ? null : markStarted(loop);
+    let rec = null;
+    try { rec = recover(loop, readLoopHands(repo, loop.state.run)); } catch (e) { rec = {action: 'unknown', why: firstLine(e)}; }
+    const r = runLoop(loop);
+    return {output: [marker ?? LOOP_MARKER, ...r.lines].join('\n') + '\n', state: r.state, recovered: rec?.action ?? null};
+  }
+  if (sub === 'stop') {
+    if (!saved) return {output: `no loop is recorded for ${t.label}; nothing was stopped.\n`};
+    if (!loopActive(saved)) return {output: `the loop of ${t.label} is ${saved.state} already (run ${saved.run}); nothing was stopped.\n`};
+    const stopped = stopHost({launcher: ctx.launcher, host: saved.host, env});
+    const at = new Date().toISOString();
+    store.exclusive(() => store.save({...saved, state: 'blocked', notified: true, updatedAt: at,
+      blocker: {...(saved.blocker ?? {}), kind: saved.blocker?.kind ?? 'stopped', why: 'stopped by a govkit command', at}}));
+    return {output: [`loop ${saved.run} of ${t.label}: ${stopped.ok === true ? (stopped.did === false ? 'its host was already gone' : 'stopped') : `its host could not be stopped (${stopped.why})`}`,
+      `recorded: ${saved.state} → blocked, so nothing goes on from it`, `look at what it left, then settle it: govkit next ${t.name}`].join('\n') + '\n', state: 'blocked'};
+  }
+  throw refuse('no-such-loop-command', 'retry-safe', `the loop takes start, run, status or stop, not "${sub}".`, NOTHING_WRITTEN);
 }
 
 // ---- the drafts a card asks for: [{file, id, entry, whens}], one per ledger entry kind. The plan's ledger is drafted only
@@ -733,6 +826,12 @@ function startRun(ctx, opts) {
   // A reviewer a route (or an earlier hand) already started for this commit is not handed again: the text says so and names no command.
   const reviewUnit = handed && handed.cmd ? (action === 'plan-review' ? 'plan-review' : action === 'delivery-review' ? 'delivery-review' : null) : null, was = reviewUnit ? handedAtHead(ctx, {target: t.label, unit: reviewUnit}) : null;
   if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true, short: handed.short};
+  // A plan whose remaining tasks are all eligible runs in the mechanical loop: the start names it in place of the single hand, one task at a time.
+  if (action === 'execute' && stage === 'open' && handed?.cmd && !was) {
+    const tasks = loopTasks(repo, t.name);
+    if (tasks.length) handed = {...handed, loop: true, cmd: `govkit loop start ${t.name}`,
+      what: `${tasks.length === 1 ? `task ${tasks[0].n}` : `tasks ${tasks.map(x => x.n).join(', ')}`}, each handed to its own worker by the mechanical loop`};
+  }
   // A short start prints no input section. A handed action whose card is printed whole (mixed work) shows its inputs as usual, so they are recorded as given.
   const shortStart = Boolean(opts.auto) || Boolean(handed && handed.short !== false);
   remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: shortStart ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
@@ -748,6 +847,15 @@ function startRun(ctx, opts) {
   const hash = sha1(renderCard(doc, action, kitRoot, cardOptions)), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
   const a0 = planningView ? projectPlanning(doc, planningView) : doc.actions.find(x => x.id === action);
   const owned = ownerRoutes(a0, planningView ? null : fol)[0] ?? (action === 'planning' && stage === 'open' ? 'plan written' : undefined);
+  // What is handed and what follows from it: the loop leads its own workers, so its return and the commands after it are its own.
+  const handedTail = h => h.loop
+    ? [`- Start it: ${h.cmd}`, '', '## When it returns', '',
+      '- The loop gives each task to its own worker, runs the task\'s proof in code and files its one settled evidence entry; it wakes this session once, when every task has passed or it stops on a blocker.',
+      `- Watch it: govkit loop status ${t.name}; stop it: govkit loop stop ${t.name}`,
+      `- When it ends: govkit next ${t.name}, then submit the drafts and take a route.`, '']
+    : [`- Hand it: ${h.cmd}`, '', '## When it returns', '',
+      '- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.',
+      `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, ''];
   const free = action === 'planning' && stage === 'open' ? correctable(repo, t) : null;
   let hint = '';
   let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
@@ -760,8 +868,7 @@ function startRun(ctx, opts) {
     const found = parts.sections.find(x => x.title === 'Open findings')?.text ?? '## Open findings\n\nnone';
     full = [`# Start (short, the work is handed): ${action} for ${t.label}`, '', parts.head.replace(/^# .*\n+/, '').trimEnd(), '', found, '',
       ...(done.size ? ['## Already delivered', '', ...[...done].map(([n, e]) => `- task ${n}: evidence entry ${e}; neither its text in the plan nor the code changed since`), ''] : []),
-      '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : handed.started ? [''] : [`- Hand it: ${handed.cmd}`, '',
-      '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, '']),
+      '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : handed.started ? [''] : handedTail(handed)),
       `To print the plan, the items, the requirements, the standards and the card: govkit start ${action} ${t.name} --full`].join('\n') + '\n' + `\nThe drafts are in ${shownPath(ctx, dir)}.\n` + hint;
   } else {
     const card = holds ? renderCard(doc, action, kitRoot, {notice: `You hold the ${action} card (printed earlier in this session). To print it again: govkit start ${action} ${t.name} --full`})
@@ -773,8 +880,7 @@ function startRun(ctx, opts) {
     const known = (title, h) => before?.sections?.[title] === h || (NAMED_INPUTS.includes(title) && given.some(g => g[title] === h));
     const shown = (before?.sections || given.length) && !opts.full && !opts.fresh ? changedInputs(parts, known, sha1, {action, name: t.name}) : inputs;
     // Mixed work keeps this card whole and names the next hand below it: that is a recommendation, not a short start.
-    const recommend = !handed ? '' : ['', '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : handed.started ? [''] : [`- Hand it: ${handed.cmd}`, '',
-      '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, '']), ''].join('\n');
+    const recommend = !handed ? '' : ['', '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : handed.started ? [''] : handedTail(handed)), ''].join('\n');
     full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + recommend + drafted + hint;
   }
   const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t, {phaseOne: action === 'planning' && stage === 'intent'}) : null;

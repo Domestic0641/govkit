@@ -7,7 +7,7 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync,
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawn} from 'node:child_process';
-import {startWorker, createAgentRequest, serviceAddress, operationsOf, OPERATIONS, ownSession, workerState, lastWords, usageOf, renameSession, ensureWorkspace, closeSession, stopSession, setWakeup, removeWakeup, notifySession} from '../../govkit/bin/lib/launch.mjs';
+import {startWorker, createAgentRequest, serviceAddress, operationsOf, OPERATIONS, ownSession, workerState, lastWords, usageOf, renameSession, ensureWorkspace, closeSession, stopSession, setWakeup, removeWakeup, notifySession, startTerminal, terminalState, stopTerminal, waitWorker, shellQuote, shellInvocation} from '../../govkit/bin/lib/launch.mjs';
 
 const made = [];
 after(() => { for (const d of made) rmSync(d, {recursive: true, force: true}); });
@@ -27,7 +27,9 @@ for (let n = argv.length; n > 0; n--) {
 process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
 `;
 const ANSWERS = {run: {out: {id: 'plain1'}}, 'agent detach': {out: {}}, archive: {out: {}}, stop: {out: {}}, inspect: {out: {Status: 'idle', Model: 'm', LastUsage: {InputTokens: 1, OutputTokens: 2, CachedTokens: 3}}}, logs: {out: 'words\n'},
-  'agent update': {out: {}}, 'project ls': {out: [{projectId: 'p1', path: '/r'}]}, 'workspace ls': {out: [{workspaceId: 'w1', name: 't', cwd: '/r'}]}, 'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}, send: {out: {}}};
+  'agent update': {out: {}}, 'project ls': {out: [{projectId: 'p1', path: '/r'}]}, 'workspace ls': {out: [{workspaceId: 'w1', name: 't', cwd: '/r'}]}, 'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}, send: {out: {}},
+  'terminal create': {out: {id: 't1', name: 'loop', cwd: '/r/wt', workspaceId: 'w1'}}, 'terminal ls': {out: [{id: 't1', name: 'loop', cwd: '/r/wt', workspaceId: 'w1'}]}, 'terminal send-keys': {out: {}}, 'terminal kill': {out: {terminalId: 't1', success: true}},
+  wait: {out: {agentId: 'a', status: 'idle', message: 'Agent is idle.'}}};
 function fakePaseo(over = {}) {
   const dir = tmp(), cli = join(dir, 'paseo');
   writeFileSync(cli, FAKE); chmodSync(cli, 0o755);
@@ -76,6 +78,8 @@ test('every adapter answers every operation: done when declared, otherwise missi
     wakeup: () => { const r = setWakeup(l, {session: 's', first: new Date(Date.now() + 3_600_000), within: 0, prompt: 'p', name: 'n'}); const g = r.ok ? removeWakeup(l, r.ids) : r; return {done: r.ok === true && g.ok === true, why: r.why ?? g.why}; },
     notify: () => { const r = notifySession(l, 's', 'm', env); return {done: r.ok === true, why: r.why}; },
     ownSession: () => ({done: ownSession(l, {PASEO_AGENT_ID: 'me'}) !== null}),
+    terminal: () => { const r = startTerminal(l, {workspace: 'w1', cwd: quiet, name: 'loop', command: 'true', env}); return {done: r.ok === true, why: r.why}; },
+    wait: () => { const r = waitWorker(l, 'a', {timeout: 5, env}); return {done: r.ok === true, why: r.why}; },
   });
   for (const [name, l] of Object.entries(adapters)) {
     const ops = operationsOf(l), run = calls(l, svc.env);
@@ -160,4 +164,71 @@ test('a session the service made in another folder is archived and refused, as t
 test('plain pi started with a notice to give says it has none and starts as before', () => {
   const dir = tmp(), r = startWorker({kind: 'cli', cli: '/bin/true'}, {...OPTS, cwd: dir, logFile: join(dir, 'w.log'), notify: 'planner'});
   assert.equal(r.kind, 'cli'); assert.equal(r.notice, false); assert.match(r.noticeWhy, /^this host cannot tell a session/);
+});
+
+// ---- terminals and the queued notice
+test('a terminal is created in the workspace and started with one short quoted line, then Enter', () => {
+  const {l, calls} = fakePaseo();
+  const command = shellInvocation(['node', 'govkit/bin/govkit.mjs', 'loop', 'run', 'my plan', "it's"]);
+  assert.deepEqual(startTerminal(l, {workspace: 'w1', cwd: '/r/wt', name: 'loop · p', command}), {ok: true, id: 't1', cwd: '/r/wt'});
+  assert.deepEqual(calls(), [
+    ['terminal', 'create', '--workspace', 'w1', '--cwd', '/r/wt', '--name', 'loop · p', '--json'],
+    ['terminal', 'send-keys', 't1', '--literal', command],
+    ['terminal', 'send-keys', 't1', 'Enter'],
+  ]);
+  assert.equal(command, `'node' 'govkit/bin/govkit.mjs' 'loop' 'run' 'my plan' 'it'\\''s'`);
+  assert.equal(shellQuote('a b'), "'a b'");
+  assert.deepEqual(startTerminal({kind: 'cli', cli: '/bin/true'}, {cwd: '/r', name: 'n', command: 'true'}), {ok: false, cannot: true, why: 'this host cannot open a terminal'});
+});
+
+test('a terminal create that may have made one is uncertain; a terminal made but not typed into says so and keeps its id', () => {
+  const timedOut = fakePaseo({'terminal create': {out: {id: ''}, code: 0}});
+  assert.deepEqual(startTerminal(timedOut.l, {workspace: 'w1', cwd: '/r/wt', name: 'n', command: 'true'}), {ok: false, uncertain: true, why: 'paseo terminal create gave no terminal id'});
+  assert.equal(timedOut.calls().length, 1, 'nothing is typed into a terminal with no id');
+  const refused = fakePaseo({'terminal create': {out: {error: {message: 'no such workspace'}}, code: 1, err: 'Error: no such workspace'}});
+  assert.deepEqual(startTerminal(refused.l, {workspace: 'w1', cwd: '/r/wt', name: 'n', command: 'true'}), {ok: false, why: 'no such workspace'});
+  const untyped = fakePaseo({'terminal send-keys': {code: 1, err: 'terminal is read only'}});
+  const r = startTerminal(untyped.l, {workspace: 'w1', cwd: '/r/wt', name: 'n', command: 'true'});
+  assert.equal(r.ok, false); assert.equal(r.id, 't1'); assert.equal(r.created, true); assert.match(r.why, /not typed into it \(terminal is read only\)/);
+  assert.deepEqual(startTerminal(fakePaseo().l, {cwd: '/r/wt', command: 'true'}), {ok: false, why: 'a terminal needs a name'});
+});
+
+test('a terminal is running while it is listed, gone when it is not, and unknown when the list cannot be read', () => {
+  const a = fakePaseo();
+  assert.equal(terminalState(a.l, 't1').state, 'running');
+  assert.equal(terminalState(a.l, 'loop').state, 'running', 'a terminal can be found by its name');
+  assert.equal(terminalState(fakePaseo({'terminal ls': {out: []}}).l, 't1').state, 'gone');
+  assert.equal(terminalState(fakePaseo({'terminal ls': {code: 1, err: 'daemon down'}}).l, 't1').state, 'unknown');
+  assert.equal(terminalState({kind: 'cli', cli: '/bin/true'}, 't1').state, 'unknown');
+});
+
+test('stopping a terminal kills it; one already gone counts as stopped; a refusal says why', () => {
+  const a = fakePaseo();
+  assert.deepEqual(stopTerminal(a.l, 't1'), {ok: true, did: true});
+  assert.deepEqual(a.calls(), [['terminal', 'kill', 't1', '--json']]);
+  const gone = fakePaseo({'terminal kill': {code: 1, err: 'Error: No terminal found matching: t1'}});
+  assert.deepEqual(stopTerminal(gone.l, 't1'), {ok: true, did: false, state: 'gone'});
+  const refused = fakePaseo({'terminal kill': {code: 1, err: 'Error: daemon refused the kill'}});
+  assert.deepEqual(stopTerminal(refused.l, 't1'), {ok: false, why: 'Error: daemon refused the kill'});
+  assert.deepEqual(stopTerminal({kind: 'cli', cli: '/bin/true'}, 't1'), {ok: false, cannot: true, why: 'this host cannot open a terminal'});
+});
+
+test('waiting for a worker reads the JSON status, since idle and timeout both exit 0', () => {
+  const a = fakePaseo({wait: {out: {agentId: 'a', status: 'idle', message: 'Agent is idle.'}}});
+  assert.deepEqual(waitWorker(a.l, 'a', {timeout: 540}), {ok: true, state: 'idle', detail: 'Agent is idle.'});
+  assert.deepEqual(a.calls(), [['wait', 'a', '--timeout', '540', '--json']]);
+  const timed = fakePaseo({wait: {out: {agentId: 'a', status: 'timeout', message: 'Agent wait timed out.'}}});
+  assert.deepEqual(waitWorker(timed.l, 'a', {timeout: 5}), {ok: true, state: 'timeout', detail: 'Agent wait timed out.'});
+  for (const [answer, state] of [['permission', 'permission'], ['error', 'error'], ['wedged', 'unknown']]) {
+    assert.equal(waitWorker(fakePaseo({wait: {out: {agentId: 'a', status: answer}}}).l, 'a').state, state);
+  }
+  assert.deepEqual(waitWorker(fakePaseo({wait: {out: {}}}).l, 'a'), {ok: false, why: 'paseo wait gave no status'});
+  assert.equal(waitWorker(fakePaseo({wait: {code: 1, err: 'Error: agent not found'}}).l, 'a').ok, false);
+  assert.deepEqual(waitWorker({kind: 'cli', cli: '/bin/true'}, 'pid:1'), {ok: false, cannot: true, why: 'this host cannot wait for a session to go idle'});
+});
+
+test('a notice to a session is queued and does not wait, so an active turn is never interrupted or steered', () => {
+  const a = fakePaseo();
+  assert.deepEqual(notifySession(a.l, 'planner', 'The loop finished.'), {ok: true});
+  assert.deepEqual(a.calls(), [['send', 'planner', '--behavior', 'queue', '--no-wait', 'The loop finished.']]);
 });

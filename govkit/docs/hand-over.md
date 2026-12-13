@@ -58,7 +58,10 @@ same operations. They are described here and nowhere else.
 | close | archive a session, and say whether a named session is still open | yes | no |
 | stop | interrupt a running session and leave it open | yes | no |
 | timed wake-up | wake a session at set times: one named timer; set it, move it in place and remove it | yes | no |
+| notify | send a session a queued message without waiting, so a running turn is not interrupted | yes | no |
 | own session | name the session a command runs in | yes | no |
+| terminal | open a visible workspace terminal for a long-lived command, check whether it is still listed, and kill it | yes | no |
+| wait | hold one process until a session goes idle, times out, asks permission or errors | yes | no |
 
 - **Three are needed and the rest are optional.** A host must start a
   worker, read its state and read its last words. Each adapter lists the
@@ -316,7 +319,9 @@ how long the card is). It prints nothing when no worker is out.
   because only its own commands file, nothing writes its drafts behind its
   back and no result is filed that it has not seen: a watcher or a worker
   that filed would be a second writer on those drafts.
-- **Who owns a hand-over that is out:** the session that made it. When
+- **Who owns a hand-over that is out:** the session that made it (except a
+  loop-dispatched worker, which the loop owns; see "The mechanical execution
+  loop" below). When
   that session is closed or gone, which the host can tell, the session that
   next runs a kit command for the change takes the hand-over as its own,
   files the result, has the wake-ups set for itself and says so first. A
@@ -466,6 +471,113 @@ evidence.
   change checks the worker", and names no wait.
 - **No close or no stop:** a filed worker's session stays as it is, and
   `govkit hand stop` is refused and changes nothing.
+
+## The mechanical execution loop
+
+For maintainers and future kit planners. `capabilities/sessions.md` sets the
+requirement that mechanical execution runs as a visible background task and
+wakes the planner only at boundaries; this section records the constraints and
+contracts that shaped the code (`bin/lib/loop.mjs`, `bin/lib/hand.mjs`,
+`bin/lib/launch.mjs`).
+
+- **Rejected:** running the loop synchronously inside a blocking `govkit hand`
+  command during the planner's turn. That would keep the planner's turn open
+  while execution runs instead of letting the planner sleep until a boundary.
+
+### The loop host: Paseo terminal and detached fallback
+
+On Paseo, the loop runs in a visible workspace terminal titled `loop · <plan>`,
+so the owner can watch or stop it directly.
+
+- **Two-call launch and no exit code.** Paseo creates a terminal and types the
+  command into it in separate calls (`terminal create`, then
+  `terminal send-keys --literal`, then `Enter`). Because the command arrives as
+  keystrokes, the terminal yields no exit code, and an unready shell prompt or
+  special characters could drop or mis-quote a complex line. The loop therefore
+  sends one short, shell-quoted invocation typed literally so paths with spaces,
+  quotes or `$` need no second escaping, and writes a started marker to its
+  state file as soon as the loop process enters. That marker is the only proof
+  that the loop actually started: a terminal whose state stayed at `launching`
+  without the marker is recovered as `unknown`, never silently started a second
+  time.
+- **Uncertain create.** A `terminal create` call that times out or exits
+  without a readable id may have created a terminal; the host records it as
+  `unknown` rather than retrying blindly.
+- **Liveness and stop.** A Paseo terminal is listed while alive and absent once
+  killed, so liveness is checked from `terminal ls --all` and stopping kills
+  the terminal.
+- **Detached fallback.** On a host without the `terminal` operation, or when
+  starting the terminal fails without uncertainty, the loop starts as a
+  detached background process (`detached`), tracked by pid and stopped with
+  `SIGTERM`.
+
+### Loop-owned hand-over identity
+
+A worker dispatched by the loop carries the loop's own identity (`owner:
+'loop'`, with its run, task, attempt and profile) instead of a planner session.
+
+- **No planner notice or timer.** Loop-owned hands set neither a finish notice
+  nor a timed wake-up on the planner. The loop itself waits on each worker
+  through the launcher's `wait` operation (`paseo wait --json`, reading the
+  outcome from the JSON status because `paseo wait` exits 0 for both `idle` and
+  `timeout`) and collects the return.
+- **Ownership guards stay intact for other hands.** The loop's own commands may
+  act on a loop-owned hand from wherever the loop runs; outside-session and
+  other-session guards remain unchanged for every non-loop hand-over.
+- **Proof in code before filing.** Taking in a loop-owned hand validates the
+  return and hands it back to the loop (`awaitingFiling`) without appending it
+  to the change's evidence draft. The loop checks the task's Write boundary and
+  runs the task's approved proof in code against the uncommitted worktree; only
+  after the proof passes does it file the one settled evidence entry, with
+  `route: pending`, so internal loop attempts never clutter the drafts or
+  inflate the round counter since the owner's last answer.
+- **Minimal packet and escalation ceiling.** A loop-dispatched task receives
+  only its own scope, its pinned terms (Write/Read lists, approved proof and
+  approved actions), and on a retry only bounded failure output and the current
+  diff; the full plan, ledger and earlier conversation are omitted. The loop
+  dispatches only on `cheap-executor` and `executor`: at most one automatic
+  retry on the same profile (skipped if the same failure repeats), then at most
+  one automatic escalation to `executor`, and never above it.
+
+### Single queued planner wake
+
+Routine task passes, retries and escalations inside a run wake nobody. The loop
+wakes the planner only when the run reaches a boundary: all eligible tasks
+passed (`finished`), a blocker stopped the run (`blocked`), or an unverified
+launch requires the planner to inspect it (`unknown`).
+
+- **Queued, non-blocking delivery.** The wake uses the launcher's `notify`
+  operation (`paseo send <session> --behavior queue --no-wait`). `--behavior
+  queue` ensures a notice arriving during an active planner turn waits for that
+  turn to end instead of interrupting or steering it; `--no-wait` keeps the
+  loop from holding a process open waiting on the planner.
+- **Once per run.** The state file records `notified` and the send outcome
+  whether the notice succeeded or failed, so a run never wakes the planner
+  twice, including across restarts. A failed notice is recorded as a fact for
+  the next kit command to report and never stands in for the run's state. When
+  started outside any session or on a host without `notify`, no wake is sent.
+
+### The `.govkit/hand/loop-<plan>.json` state contract
+
+Each plan's loop keeps one durable state file at
+`.govkit/hand/loop-<plan>.json` in the change's checkout, updated under an
+exclusive pid-bearing lock and replaced atomically.
+
+- **State, not a process.** Any checkout's commands (`status`, `next`, `loop
+  status|stop`), route guards, change-end cleanup, and future tools (such as a
+  GUI control panel) read this one file. A state file that cannot be read is
+  never treated as empty or idle.
+- **Six states.** `launching`, `running`, `waiting`, `finished`, `blocked` and
+  `unknown`. Only `finished` and `blocked` are terminal. `launching` is saved
+  before invoking the loop host or dispatching a worker so an interrupted start
+  is recovered as `unknown`, never retried blind.
+- **Recovery and route boundaries.** On restart, reconciliation matches the
+  record against loop-owned hand-overs on disk: verified passes stay passed and
+  are never repeated; duplicate, malformed or mismatched results never file or
+  advance a task; external dirty worktree edits or out-of-scope file edits stop
+  the loop as a blocker. While a loop is active (`launching`, `running`,
+  `unknown`), routes in `execute` are refused just as when a worker is out, and
+  ending a change stops any active loop with its workers.
 
 ## Models
 
@@ -888,7 +1000,8 @@ written on every route, whatever the plan says. A reviewer line that says
 
 One screen: each capability with its number of live requirements; the
 wanted items, with their state; each open plan, its items, what is next and
-its cost; each worker handed out, its unit and state. It runs the check
+its cost; each worker handed out, its unit and state; and any mechanical
+execution loop for a plan, with its state and host. It runs the check
 first, for every change.
 
 ## Not carried

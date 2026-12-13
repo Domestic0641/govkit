@@ -23,6 +23,7 @@ import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
+import {fileStore, loopHostState, stopLoopHost} from './loop.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -36,13 +37,18 @@ const ID = /^(planning|research|tasks|plan-review|delivery-review)-\d{14}(-\d+)?
 const REVIEWS = ['plan-review', 'delivery-review'];
 
 const fence = (body, lang = 'markdown') => { const n = Math.max(4, ...[...String(body).matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + lang, String(body).replace(/\n+$/, ''), f]; };
-// A worker's file as text to parse: no BOM, LF line ends, no blank lines at either end, and one enclosing code fence removed.
+// A returned result as it is compared and filed: blank lines at either end and one code fence's worth of wrapper are taken off, and so is a
+// blockquote a worker put round a result it quoted, fence and all (each round taken off in turn, until neither is left).
 export function normalResult(text) {
   if (text === null) return null;
   const trim = ls => { let i = 0, j = ls.length; while (i < j && ls[i].trim() === '') i++; while (j > i && ls[j - 1].trim() === '') j--; return ls.slice(i, j); };
   let ls = trim(String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n'));
-  const open = /^(`{3,})[\w+.-]*[ \t]*$/.exec(ls[0] ?? ''), close = ls.length > 1 ? /^(`{3,})[ \t]*$/.exec(ls.at(-1)) : null;
-  if (open && close && close[1].length >= open[1].length) ls = trim(ls.slice(1, -1));
+  for (let again = true; again && ls.length;) {
+    again = false;
+    if (ls.every(l => l.trim() === '' || /^>/.test(l))) { ls = trim(ls.map(l => l.replace(/^> ?/, ''))); again = true; }
+    const open = /^(`{3,})[\w+.-]*[ \t]*$/.exec(ls[0] ?? ''), close = ls.length > 1 ? /^(`{3,})[ \t]*$/.exec(ls.at(-1)) : null;
+    if (open && close && close[1].length >= open[1].length) { ls = trim(ls.slice(1, -1)); again = true; }
+  }
   return ls.length ? ls.join('\n') + '\n' : '';
 }
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
@@ -227,6 +233,69 @@ function tasksInputs(repo, t, tasks) {
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
   return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
+// ---- the loop-owned hand-over of an eligible task (plan mechanical-execution-loop, tasks 3-5; docs/hand-over.md)
+// A loop-dispatched hand belongs to the loop, not to a planner's turn: it gets no planner notice or timed wake-up, and its valid result comes back
+// to the loop instead of being appended to the change's evidence draft. The loop files the one settled entry itself, after it has run the task's
+// proof in code. A hand without this identity keeps every guard that keeps a worker's result from being filed by whoever finds it.
+export const LOOP_OWNER = 'loop';
+export const isLoopHand = h => h?.owner === LOOP_OWNER;
+// The profiles the loop may dispatch: the executors only, so that one step from the cheap executor is as far as escalation goes.
+export const LOOP_PROFILES = ['cheap-executor', 'executor'];
+// What the loop records of itself with a hand: its run, the task, the attempt and the profile of that attempt. Nothing else of the loop is put in
+// the hand, and a profile above the executors is refused, so a hand can never be dispatched past the one escalation step.
+export function loopIdentity(loop) {
+  const no = why => refuse('bad-loop-hand', 'retry-safe', `the loop's hand ${why}.`, NOTHING_WRITTEN);
+  if (!loop || typeof loop !== 'object' || Array.isArray(loop)) throw no('needs its run, task, attempt and profile');
+  const {run, task, attempt, profile} = loop, pos = n => Number.isInteger(n) && n > 0;
+  if (typeof run !== 'string' || !run.trim()) throw no('has no run name');
+  if (!pos(task)) throw no(`names task "${task}", and a task is a positive whole number`);
+  if (!pos(attempt)) throw no(`names attempt "${attempt}", and an attempt is a positive whole number`);
+  if (!LOOP_PROFILES.includes(profile)) throw no(`runs on "${profile}"; the loop dispatches on ${LOOP_PROFILES.join(' or ')} only, so escalation stops at executor`);
+  const text = v => (typeof v === 'string' && v.trim() ? v : null);
+  return {run, task, attempt, profile, failure: text(loop.failure), diff: text(loop.diff)};
+}
+// A bounded piece of a loop packet: the failure output and the current diff are cut so that a cheap executor is not handed an unbounded log.
+export const LOOP_MAX = 4000;
+const boundedText = (v, max = LOOP_MAX) => {
+  const s = String(v ?? '').replace(/\s+$/, '');
+  return s.length > max ? `${s.slice(0, max)}\n… (cut after ${max} characters)` : s;
+};
+// The packet of one eligible task dispatched by the loop: the task's scope, the files it may write and read, its approved proof, and on a retry
+// only the bounded failure and current diff. The plan, its ledger and the handing conversation are left out: a cheap executor gets nothing else.
+export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = null} = {}) {
+  if (!a || typeof a !== 'object' || a.task === undefined || a.task === null) throw new Error('a loop packet needs the task it dispatches');
+  const out = ['Nothing else of the change is given to you: no plan, no ledger, no earlier conversation.', '',
+    `## Task ${a.task}${a.title ? `. ${a.title}` : ''}`, '',
+    String(steps ?? '').trim() || a.title || '', '',
+    `## The pinned terms of task ${a.task}`, '',
+    `- Command: \`${a.proof?.command ?? ''}\``,
+    `- Expected: ${a.proof?.expected ?? ''}`,
+    `- Write: ${(a.write ?? []).join(', ') || 'none'}`,
+    `- Read: ${(a.read ?? []).join(', ') || 'none'}`,
+    `- Actions: ${(a.actions ?? []).join('; ') || 'none'}`, '',
+    'Edit only the Write files, and run the Command above. Commit nothing.', ''];
+  const f = boundedText(failure), d = boundedText(diff);
+  if (f || d) {
+    out.push(`## The previous attempt (attempt ${attempt})`, '');
+    if (f) out.push('The failure:', '', '```text', f, '```', '');
+    if (d) out.push('The current diff:', '', '```diff', d, '```', '');
+  }
+  return out.join('\n');
+}
+// The inputs of a loop-dispatched eligible task: its minimal packet, its pinned assignment and the state before it started, read exactly as an
+// ordinary task hand pins them, so that its return is checked against the same terms.
+function loopInputs(repo, t, loop) {
+  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), no = why => refuse('not-eligible', 'retry-safe', why, NOTHING_WRITTEN);
+  const task = (plan.tasks ?? []).find(x => x.n === loop.task);
+  if (!task) throw no(`the plan has no task ${loop.task}.`);
+  if (!task.mechanical?.eligible) throw no(`task ${loop.task} is not eligible for the loop${task.mechanical?.reason ? ` (${task.mechanical.reason})` : ''}.`);
+  const block = blocksOf(text, 'Tasks').find(x => new RegExp(`^${loop.task}\\.`).test(x.title));
+  if (!block) throw no(`the plan's text has no block "### ${loop.task}." for task ${loop.task}.`);
+  const assignment = {...assignmentOf(task, {actions: task.actions}), commit: git(repo, ['rev-parse', 'HEAD']).trim(), taskSha1: sha1(block.text)};
+  return {numbers: [loop.task], inputs: [{heading: `Task ${loop.task}`, body: loopPacket(assignment, {steps: task.stepsText, attempt: loop.attempt, failure: loop.failure, diff: loop.diff})}],
+    taskProfile: task.profile, assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
+}
+
 // The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
 // started: what an eligible retry is checked against, so that the edits a refused or partly done attempt left cannot be adopted as authorized
 // by the next hand. A taken result that did not pass is one of those attempts, not a clean end of the chain.
@@ -418,7 +487,7 @@ const clock = (date, timeZone) => new Intl.DateTimeFormat('en-GB', {timeZone, ho
 // the others from inside the open change's worktree. Planning itself is handed on from any action or none.
 export const hand = (...a) => inCommand(() => handRun(...a));
 const noSuchModelWhy = role => `the host does not offer the model ${role.model} on provider ${role.provider} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), chosen at the ${role.modelLevel} level${role.providerLevel && role.providerLevel !== role.modelLevel ? ` (provider at the ${role.providerLevel} level)` : ''}`;
-function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, brief, wait = false, minutes}) {
+function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, brief, wait = false, minutes, loop}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   if (unit === 'planning') refuseUncertainPlanner(ctx, name);
@@ -426,6 +495,9 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   if (unit === 'planning' && items !== undefined) return handPlannerFor(ctx, {t, items, brief, provider, model, thinking});
   checkout(repo, t, NOTHING_WRITTEN);
   if (!UNITS[unit]) throw refuse('no-such-unit', 'retry-safe', `"${unit}" is not a unit; the units are ${Object.keys(UNITS).join(', ')}.`, NOTHING_WRITTEN);
+  // A hand the loop dispatches carries the loop's identity: only an eligible task is handed that way, and only the loop's own profiles are used.
+  const looped = loop === undefined || loop === null ? null : loopIdentity(loop);
+  if (looped && unit !== 'tasks') throw refuse('bad-loop-hand', 'retry-safe', 'the loop dispatches a task and nothing else.', NOTHING_WRITTEN);
   // Work the owner holds is not built: no task is handed until they say to go ahead.
   if (unit === 'tasks') { const held = nextOf(ctx, doc, t).held; if (held) throw refuse('held', 'stop', `tasks are not handed: ${heldLine(t, held)}`, NOTHING_WRITTEN); }
   const dir = draftDir(repo, t), on = t.name;
@@ -478,7 +550,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   }
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
-    : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started, ctx);
+    : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks))) : reviewInputs(repo, t, unit, doc, started, ctx);
   // The state of the index and the worktree before the worker starts, pinned with an eligible task's assignment: a snapshot that cannot be taken
   // stops the hand here, before anything is written or launched, because no return could then be checked against what was there.
   if (got.assignment) {
@@ -493,11 +565,11 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   let role;
   // The ratings are the plan's as committed at the commit handed (before a plan is committed, the draft's or the first look's); a task's profile is its Profile line.
   const ratings = ratingWords(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').ratings) ?? ratingsOf(repo, t.name);
-  try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, taskProfile: got.taskProfile ?? null, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
+  try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, ratings, taskProfile: looped ? {name: looped.profile, reason: `the loop's attempt ${looped.attempt} of run ${looped.run}`} : got.taskProfile ?? null, choice: provider !== undefined || model !== undefined || thinking !== undefined ? {provider, model, thinking} : null}); }
   catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `${noSuchModelWhy(role)}.`, NOTHING_WRITTEN);
   // Nothing has been written so far.
-  for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`});
+  for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`, awaitingResult: true});
   const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [], standards = got.bounded ? [] : named;
   if (got.bounded && named.length) got.inputs.push({heading: 'Standards (not included)', body: named.map(n => `- \`govkit standard ${n}\``).join('\n')});
   ensureExcluded(repo);
@@ -535,11 +607,13 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   partPaths.forEach((f, k) => writeFileSync(f, parts[k]));
   const logFile = join(folder, 'worker.log');
   // A hand-over made without --wait from a session the launcher can name starts its worker with the notice to that session.
-  const me = ownSession(l, env), tell = !wait && me && operationsOf(l).startNotify === true ? me.id : null;
+  // A loop-dispatched hand tells no planner and sets no planner timer: the loop owns the attempt and waits for it itself.
+  const me = ownSession(l, env), tell = !looped && !wait && me && operationsOf(l).startNotify === true ? me.id : null;
   const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes)), startedAt = new Date().toISOString();
   // What every later reading of this hand is built on: the pinned assignment, its fixed terms and the state before it started. It is saved before
   // the launcher is invoked, so a start that is interrupted, uncertain or answered still has its pin on disk, and no second hand is taken over it.
   const baseRecord = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null,
+    ...(looped ? {owner: LOOP_OWNER, loop: {run: looped.run, task: looped.task, attempt: looped.attempt, profile: looped.profile}} : {}),
     role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, started: startedAt, logFile,
     expected: {minutes: expected.minutes, source: expected.source, n: expected.n}};
   let ws = {id: null}, ref, started0;
@@ -565,7 +639,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     ...(tell ? {notice: started0.notice === true, ...(started0.notice === true ? {} : {noticeWhy: started0.noticeWhy ?? 'not said'})} : {})};
   // The timed wake-up of the session that handed the work: first at twice the expected time, then every ten minutes (hand-over.md, "The timer").
   let timer = null, firstAt = null;
-  if (!wait && me && operationsOf(l).wakeup === true) {
+  if (!looped && !wait && me && operationsOf(l).wakeup === true) {
     firstAt = new Date(Date.now() + 2 * expected.minutes * 60_000);
     timer = setWakeup(l, {session: me.id, first: firstAt, every: 10, within: 60, name: timerName({unit, numbers: got.numbers, plan: t.name}), env,
       prompt: wakePrompt(id, t.name)});
@@ -585,7 +659,8 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const noticeSet = record.notice === true, timerSet = timer?.ok === true;
   const common = [...(auto ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !primaryResearch && !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
     ...(started0.detachFailed ? [`not detached: the session is a subagent of this one (${started0.detachFailed})`] : []),
-    `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`, `packet: ${shownPath(ctx, packetPath)}`, ...closedNow];
+    `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`, `packet: ${shownPath(ctx, packetPath)}`,
+    ...(looped ? [`loop: run ${looped.run}, task ${looped.task}, attempt ${looped.attempt} (${looped.profile}); the result returns to the loop, not to a planner`] : []), ...closedNow];
   if (!wait && (noticeSet || timerSet)) {
     return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`,
       noticeSet ? `notice: set; session ${me.id} is told within seconds when the worker finishes, errors or is stopped` : `notice: not set (${record.noticeWhy ?? operationsOf(l).startNotify?.cannot ?? 'not asked for'})`,
@@ -724,8 +799,14 @@ export function handWait(ctx, {id, timeout = 540}) {
     // writing it. It stays unresolved, with its pinned assignment and the state before it started, so a late return can still be checked and
     // no second hand is taken over it; the owner settles it by stopping it when no worker is there.
     if (h.assignment) return {output: `${id}: unresolved: the start may have happened and no result has come back; the pinned assignment and the state before it are kept, and no second hand may be taken over it. Look in Paseo for a session labelled govkit-hand=${id}; if one is there, stop it: govkit hand stop ${id} --why "<reason>".\n`, state: 'unknown'};
-    writeJson(file, {...h, state: 'failed', why: 'the start was uncertain and no result came back', ended: new Date().toISOString()}); dropParts(folder);
+    writeJson(file, {...h, state: 'failed', why: 'the start was uncertain and no result came back', awaitingResult: true, ended: new Date().toISOString()}); dropParts(folder);
     return {output: `${id}: failed: the start was uncertain and no result came back\n${retryLine(h)}\n`, state: 'failed'};
+  }
+  // A result repaired after its hand-over failed is taken in without running the worker again; one left unrepaired keeps its failed state.
+  if (h.state === 'failed' && h.awaitingResult === true) {
+    const r = withHandLock(folder, () => takeIn(ctx, {repo, folder, file, id, s: {state: h.workerState ?? 'failed', cost: h.cost ?? null}}));
+    if (r.state === 'returned') r.output += afterTakeIn(ctx, {file, ref: h.ref, filed: r.filed}).map(x => x + '\n').join('');
+    return r;
   }
   if (h.state !== 'running' && h.state !== 'unknown') return {output: `${id}: ${h.state}${h.taken ? ' (taken into the drafts)' : ''}${h.why ? `: ${h.why}` : ''}\n${h.state === 'failed' ? retryLine(h) + '\n' : ''}`, state: h.state};
   if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so the worker cannot be read.', NOTHING_WRITTEN);
@@ -807,27 +888,53 @@ function pinnedProblem(repo, h, text) {
   return null;
 }
 
+// The entries of a returned result appended to the action's draft, once: the read of the draft, the append and the receipt are made under one lock
+// of the drafts folder, so that a second caller reads what the first wrote and appends nothing twice. Returns {written, receipt}.
+function appendEntries(ctx, {h, t, repo, dir, started, draftFile, draftPath, entries, id}) {
+  const unlock = takeLock(draftsLockPath(dir), `the drafts of ${h.target}`);
+  try {
+    let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* absent */ }
+    // A taken evidence entry names the hand that did the task, with its model; the worker leaves the line empty.
+    const taken = h.unit === 'tasks' ? entries.map(e => ({...e, raw: setHeader(e.raw, 'worker', `${id} · ${h.model}`)})) : entries;
+    const added = taken.map(e => e.raw.replace(/\n+$/, '')).join(SEP);
+    const untouched = cur === null || (started.drafts?.[draftFile] && sha1(cur) === started.drafts[draftFile].sha1);
+    let have = []; try { have = cur === null ? [] : parseLedger(cur).entries.map(e => e.raw.trim()); } catch { /* not a ledger: append */ }
+    // Taken before (a wait cut short after the draft was written): not appended again.
+    let written;
+    if (!untouched && taken.every(e => have.includes(e.raw.trim()))) written = cur;
+    else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
+    const k = kindOfFile(draftFile), receipt = receive(ctx, {t, stage: stageOf(repo, t), dir, file: draftFile, path: draftPath, text: written, kind: k.kind});
+    return {written: receipt.text, receipt};
+  } finally { unlock(); }
+}
 // The take-in of a result: the one place a worker's result is filed or its hand-over failed, run under the lock of the hand-over by the wait and by the
 // check. A second caller finds the record as the first left it and writes nothing. `came` says how the result came back (the notice, a timed check or a
 // later command); `s` is the worker's state, read from the host by the caller. Returns {output, state, filed}.
 function takeIn(ctx, {repo, folder, file, id, s, came}) {
   const l = ctx.launcher, h = readJson(file);
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
-  if (h.state !== 'running' && h.state !== 'unknown') return {output: `${id}: ${h.state}${h.taken ? ' (taken into the drafts)' : ''}${h.why ? `: ${h.why}` : ''}\n${h.state === 'failed' ? retryLine(h) + '\n' : ''}`, state: h.state, filed: false};
+  // A hand-over failed because its result could not be read or could not count keeps its failed state while its result stays as it was, and a
+  // result.md repaired since is taken in as it stands: the worker is not run again to produce it.
+  const repairing = h.state === 'failed' && h.awaitingResult === true,
+    stillFailed = () => ({output: `${id}: failed${h.taken ? ' (taken into the drafts)' : ''}${h.why ? `: ${h.why}` : ''}\n${retryLine(h)}\n`, state: 'failed', filed: false});
+  if (h.state !== 'running' && h.state !== 'unknown' && !repairing) return {output: `${id}: ${h.state}${h.taken ? ' (taken into the drafts)' : ''}${h.why ? `: ${h.why}` : ''}\n${h.state === 'failed' ? retryLine(h) + '\n' : ''}`, state: h.state, filed: false};
   let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }
   // What the worker used, kept whether or not its result is taken, for the route's Govkit-Worker-Usage trailer (docs/completion.md, "Cost").
   const usage = h.ref ? usageOf(l, h.ref) : null, kept = usage ? {usage} : {};
   const {t, dir, started, live, noteHand} = draftsOf(repo, h);
   const why = resultProblem(h, text);
   if (why) {
+    if (repairing) return stillFailed();   // not repaired: the record and the drafts are left as the failure found them
     const words = h.ref ? lastWords(l, h.ref, {logFile: h.logFile}) : '';
-    writeJson(file, {...h, state: 'failed', why, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
+    writeJson(file, {...h, state: 'failed', why, awaitingResult: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
     if (live && usage) noteHand();
     return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)', retryLine(h)].join('\n') + '\n', state: 'failed', filed: false};
   }
   // Take the result into the calling action's drafts.
-  if (!live)
+  if (!live) {
+    if (repairing) return {output: `${id}: failed: its result reads now, but ${h.action} is not started for ${h.target}; start it again, then wait again: govkit hand wait ${id}. No worker is run again.\n`, state: 'failed', filed: false};
     throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then ${l && operationsOf(l).wakeup === true ? `the next kit command for this change checks the worker (govkit next ${h.plan})` : `run govkit hand wait ${id}`}.`, NOTHING_WRITTEN);
+  }
   if (REVIEWS.includes(h.unit) && h.head !== headOf(repo)) {
     const moved = "the plan's branch moved since the review was handed; hand it again";
     writeJson(file, {...h, state: 'failed', why: moved, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
@@ -840,20 +947,37 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
   if (h.unit === 'tasks') {
     const bad = h.assignment ? pinnedProblem(repo, h, text) : pinMissing(repo, h);
     if (bad) {
-      const draftPath = join(dir, DRAFT.tasks), line = `- [open] the return of task ${(h.assignment?.task ?? h.numbers?.[0]) || '?'} (hand ${id}) cannot count: ${bad.why} · evidence: .govkit/hand/${id}/result.md, compared in its comparison.md with the pinned assignment in its hand.json · touches: tasks`;
-      let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* none */ }
-      if (cur !== null && !cur.split('\n').includes(line)) writeFileSync(draftPath, cur.replace(/\n+$/, '') + SEP + line + '\n');
+      if (repairing) return stillFailed();   // not repaired: no second finding and no second comparison are written
+      // A loop-owned return that cannot count goes back to the loop as its blocker; the loop decides what reaches the drafts.
+      if (!isLoopHand(h)) {
+        const draftPath = join(dir, DRAFT.tasks), line = `- [open] the return of task ${(h.assignment?.task ?? h.numbers?.[0]) || '?'} (hand ${id}) cannot count: ${bad.why} · evidence: .govkit/hand/${id}/result.md, compared in its comparison.md with the pinned assignment in its hand.json · touches: tasks`;
+        let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* none */ }
+        if (cur !== null && !cur.split('\n').includes(line)) writeFileSync(draftPath, cur.replace(/\n+$/, '') + SEP + line + '\n');
+      }
       const {snapshot, ...pins} = h.assignment ?? {};
       writeFileSync(join(folder, 'comparison.md'), ['# The pinned terms and the returned result', '', `Refused: ${bad.why}`, '',
         '## Pinned with the hand', '', h.assignment ? '```json' : '(the hand holds no pinned assignment)', ...(h.assignment ? [JSON.stringify(pins, null, 2), '```'] : []), '',
         `The state before the hand: ${Object.keys(snapshot?.index ?? {}).length} paths in the index, ${Object.keys(snapshot?.worktree ?? {}).length} in the worktree.`, ''].join('\n'));
-      writeJson(file, {...h, state: 'failed', why: `the return cannot count: ${bad.why}`, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()});
+      writeJson(file, {...h, state: 'failed', why: `the return cannot count: ${bad.why}`, awaitingResult: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()});
       dropParts(folder);
       if (usage) noteHand();
       return {output: [`${id}: failed: the return cannot count: ${bad.why}`, `kept: the returned result and its comparison in ${shownPath(ctx, folder)}`, 'No evidence was filed; the edits are left as they are, and no retry is made.', retryLine(h)].join('\n') + '\n', state: 'failed', filed: false};
     }
   }
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), entries = parseLedger(text).entries;
+  // The minutes the worker ran, from the host's own times for its session (its start to the end of its last turn), not from the time of filing: a result
+  // filed hours later by a later command must not spoil the expected times. Recorded only for a result that came back.
+  const times = h.ref ? workerTimes(l, h.ref) : null, ran = times ? Math.round((times.updated - times.created) / 6000) / 10 : null;
+  // A loop-owned hand returns its validated result to the loop and is not filed here: the loop runs the task's proof in code and files the one
+  // settled entry with `fileLoopEvidence`. Being taken by the loop does not file it, and the outside-session guards above are unchanged for others.
+  if (isLoopHand(h)) {
+    const passed = entries.every(e => /^done$/i.test(String(hv(e, 'outcome') ?? '').trim()));
+    const {why: wasWhy, awaitingResult: wasAwaiting, ...base} = h;
+    writeJson(file, {...base, state: 'returned', taken: true, passed, awaitingFiling: true, workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()});
+    dropParts(folder);
+    noteHand();
+    return {output: [`${id}: returned to the loop`, `task: ${h.assignment?.task ?? h.numbers?.[0]} · attempt ${h.loop?.attempt} · ${passed ? 'the result says done' : 'the result does not say done'}`, 'Not filed: the loop runs the proof and files the one settled entry.', ...resultSummary(text)].join('\n') + '\n', state: 'returned', filed: false, passed, text};
+  }
   let written, receipt = null;
   // The result is a submitted record: it gets its receipt as `govkit record submit` gives one.
   const receiveBody = body => { const k = kindOfFile(draftFile); receipt = receive(ctx, {t, stage: stageOf(repo, t), dir, file: draftFile, path: draftPath, text: body, kind: k.kind}); return receipt.text; };
@@ -864,32 +988,39 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
     const independent = {unit: h.unit, hand: id, head: h.head, sha1: sha1(written)};
     updateStart(dir, cur => ({...(cur ?? started), independent}));
   } else {
-    // Two results of one change taken in at the same moment: the read of the draft, the append and the receipt are made under one lock of the drafts folder, so the second reads what the first wrote.
-    const unlock = takeLock(draftsLockPath(dir), `the drafts of ${h.target}`);
-    try {
-      let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* absent */ }
-      // A taken evidence entry names the hand that did the task, with its model; the worker leaves the line empty.
-      const taken = h.unit === 'tasks' ? entries.map(e => ({...e, raw: setHeader(e.raw, 'worker', `${id} · ${h.model}`)})) : entries;
-      const added = taken.map(e => e.raw.replace(/\n+$/, '')).join(SEP);
-      const untouched = cur === null || (started.drafts?.[draftFile] && sha1(cur) === started.drafts[draftFile].sha1);
-      let have = []; try { have = cur === null ? [] : parseLedger(cur).entries.map(e => e.raw.trim()); } catch { /* not a ledger: append */ }
-      // Taken before (a wait cut short after the draft was written): not appended again.
-      if (!untouched && taken.every(e => have.includes(e.raw.trim()))) written = cur;
-      else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
-      written = receiveBody(written);
-    } finally { unlock(); }
+    ({written, receipt} = appendEntries(ctx, {h, t, repo, dir, started, draftFile, draftPath, entries, id}));
   }
   noteHand();
-  // The minutes the worker ran, from the host's own times for its session (its start to the end of its last turn), not from the time of filing: a result
-  // filed hours later by a later command must not spoil the expected times. Recorded only for a result that came back.
-  const times = h.ref ? workerTimes(l, h.ref) : null, ran = times ? Math.round((times.updated - times.created) / 6000) / 10 : null;
   // Whether a taken eligible result was a pass, kept on the record: a partly done or blocked entry is an attempt a later retry must account for.
   const passed = h.unit === 'tasks' && h.assignment ? entries.every(e => /^done$/i.test(String(hv(e, 'outcome') ?? '').trim())) : undefined;
-  writeJson(file, {...h, state: 'returned', taken: true, ...(passed !== undefined ? {passed} : {}), workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()}); dropParts(folder);
+  const {why: wasWhy, awaitingResult: wasAwaiting, ...base} = h;
+  writeJson(file, {...base, state: 'returned', taken: true, ...(passed !== undefined ? {passed} : {}), ...(repairing ? {repaired: true} : {}), workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()}); dropParts(folder);
   const filed = fileImprovements(ctx, {entries, plan: h.plan});
   return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), ...filed, costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
     ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`, ...rowLines(ctx, {name: h.plan, kind: receipt.label, rows: receipt.rows, all: false}), `answer them in the draft, then run ${submitLine(h.plan, draftFile)}`]) : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned', filed: true};
+}
+
+// The one settled evidence entry of a loop-owned hand, filed after the loop has run the task's proof in code. A hand that is not the loop's, or that
+// has not returned, is refused; a second call finds the entry in the draft and writes nothing. Returns {output, filed}.
+export function fileLoopEvidence(ctx, {id}) {
+  const {repo, folder, file, h} = locateHand(ctx, id);
+  if (!isLoopHand(h)) throw refuse('not-loop-hand', 'retry-safe', `the hand ${id} is not the loop's; its branch files it through its own take-in.`, NOTHING_WRITTEN);
+  if (h.filed === true) return {output: `${id}: already filed\n`, filed: true};
+  if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false};
+  let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }
+  if (text === null) throw refuse('no-result', 'retry-safe', `the hand ${id} has no result file to file.`, NOTHING_WRITTEN);
+  const {t, dir, started, live, noteHand} = draftsOf(repo, h);
+  if (!live) throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}.`, NOTHING_WRITTEN);
+  const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile);
+  // The loop's attempts are internal: the entry is the task's one settled evidence, and its route stays `pending` whatever the worker wrote there. A route
+  // the worker named (findings, say) is the planner's to take, not the loop's, and a loop attempt never counts as a round since the owner's last answer.
+  const entries = parseLedger(text).entries.map(e => ({...e, raw: setHeader(e.raw, 'route', 'pending')}));
+  const {receipt} = appendEntries(ctx, {h, t, repo, dir, started, draftFile, draftPath, entries, id});
+  noteHand();
+  const {awaitingFiling, why: wasWhy, awaitingResult: wasAwaiting, ...base} = h;
+  writeJson(file, {...base, filed: true});
+  return {output: [`${id}: filed`, `taken into: ${shownPath(ctx, draftPath)}`, ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`]) : [])].join('\n') + '\n', filed: true};
 }
 
 // ---- what routes and the end of a change need to know of the hand-overs
@@ -900,6 +1031,9 @@ export function outFor(ctx, {target, action}) {
     const h = readJson(join(d, 'hand.json'));
     if (isOut(h) && h.target === target && (!action || h.action === action)) out.push({id: h.id, unit: h.unit, action: h.action, folder: d, file: join(d, 'hand.json')});
   }
+  // A loop that is between its workers is out too: a route taken now would step into work the loop is still doing. The loop's own current task is named.
+  const loop = activeLoopFor(ctx.repo, {target, action});
+  if (loop) out.push({id: `the loop ${loop.state.run}`, unit: `mechanical loop, task ${loop.state.current?.task ?? '?'} in hand`, action: 'execute', folder: loop.file, file: loop.file, loop: loop.state});
   return out;
 }
 // The hand-over of `unit` for a target made at the commit now at HEAD and not failed, or null: a route taken again must not hand a second reviewer.
@@ -915,7 +1049,7 @@ export function handedAtHead(ctx, {target, unit}) {
 // the launcher (a worker still running is interrupted by the close) and each timed wake-up is removed. The records are read in every checkout (the change's
 // worktree and the primary one). Returns {ended: [line], failed: [line]}; it never throws, and what it could not do is a line, not a stop.
 export function endHands(ctx, {name}) {
-  const ended = [], failed = [], l = ctx.launcher;
+  const ended = [], failed = [], loopsStopped = [], l = ctx.launcher;
   try {
     for (const wt of checkouts(ctx.repo)) for (const d of handDirs(wt)) {
       const file = join(d, 'hand.json'), h = readJson(file);
@@ -947,13 +1081,26 @@ export function endHands(ctx, {name}) {
         if (JSON.stringify(rec) !== JSON.stringify(h)) { try { writeJson(file, rec); } catch { /* the folder is already gone */ } }
       } catch (e) { failed.push(`${h.id} was not ended: ${firstLine(e)}`); }
     }
+    // The change's loop is stopped with its workers: its host is ended and the record says so, so nothing goes on from it.
+    for (const {repo: at, state: s} of loopRecords(ctx.repo)) {
+      if (s.plan !== name || !loopActive(s)) continue;
+      try {
+        const stopped = stopLoopHost({launcher: l, host: s.host, env: ctx.env});
+        if (stopped.ok !== true) failed.push(`the loop ${s.run} of ${name} was not stopped: ${stopped.why}`);
+        else loopsStopped.push(`stopped the loop ${s.run} of ${name}${stopped.did === false ? ' (its host was already gone)' : ''}`);
+        fileStore(at, s.plan).save({...s, state: 'blocked', notified: true, updatedAt: new Date().toISOString(),
+          blocker: {...(s.blocker ?? {}), kind: s.blocker?.kind ?? 'stopped', why: 'the change ended', at: new Date().toISOString()}});
+      } catch (e) { failed.push(`the loop ${s.run} of ${name} was not ended: ${firstLine(e)}`); }
+    }
   } catch (e) { failed.push(`the workers of ${name} were not ended: ${firstLine(e)}`); }
-  return {ended: ended.map(x => `closed: ${x}`), failed};
+  return {ended: [...ended.map(x => `closed: ${x}`), ...loopsStopped], failed};
 }
 
 // ---- stop, again and the check
 // Who may act on a hand-over from where the command is run: the session that made it, or a command outside any session; another session is refused.
 function notOwner(ctx, h) {
+  // A loop-owned hand is acted on by the loop's own commands, wherever the loop runs: it has no handing session to compare with.
+  if (isLoopHand(h)) return null;
   const own = ownSession(ctx.launcher, ctx.env);
   return own && h.session && own.id !== h.session ? refuse('not-owner', 'retry-safe', `the hand-over ${h.id} belongs to session ${h.session}; this is session ${own.id}. Run it there.`, NOTHING_WRITTEN) : null;
 }
@@ -1112,6 +1259,44 @@ function checkOne(ctx, {repo, folder, id, timed}) {
   return noActing([...(takeover && mayAct ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : []), head, ...(mayAct ? [`Reschedule: govkit hand again ${id} --minutes <n>; stop: govkit hand stop ${id} --why "<reason>" (see govkit rule workers).`] : [])]);
 }
 
+// ---- the mechanical execution loop's record (lib/loop.mjs does the running)
+// Each plan's loop keeps one state in `.govkit/hand/loop-<plan>.json`, in whichever checkout the change runs in. It is read here for `status`, for the
+// routes that must not step in while the loop works (`outFor`) and for the end of a change (`endHands`); the loop itself is lib/loop.mjs.
+export const LOOP_ACTIVE = ['launching', 'running', 'waiting', 'unknown'];
+export const loopActive = state => !!state && LOOP_ACTIVE.includes(state.state);
+const loopFiles = top => { const d = join(top, HAND); try { return readdirSync(d).filter(x => /^loop-.+\.json$/.test(x)).map(x => join(d, x)); } catch { return []; } };
+export function loopRecords(repo) {
+  const out = [];
+  for (const at of checkouts(repo)) for (const file of loopFiles(at)) {
+    const state = readJson(file);
+    if (state?.plan) out.push({repo: at, file, state});
+  }
+  return out;
+}
+const planOfTarget = target => (typeof target === 'string' ? /^plan (.+)$/.exec(target)?.[1] : null) ?? target;
+// The loop of a target that is between its workers: a route must not step in while the loop itself goes on. A worker that is still out is already in
+// `outFor`'s own list, so the states that carry no out hand are the ones that stop a route here.
+export function activeLoopFor(repo, {target, action} = {}) {
+  if (action && action !== 'execute') return null;
+  const plan = planOfTarget(target);
+  return loopRecords(repo).find(x => x.state.plan === plan && ['launching', 'running', 'unknown'].includes(x.state.state)) ?? null;
+}
+// The lines `status`, `next` and `govkit loop status` print for a plan's loop: its state, run, current task and attempt, how many tasks passed, its host
+// and any blocker. One line for each plan, and nothing invented: a record that cannot be read is not read as an empty one.
+export function loopLines(ctx, {name = null} = {}) {
+  const out = [];
+  for (const {state: s} of loopRecords(ctx.repo)) {
+    if (name !== null && s.plan !== name) continue;
+    const tasks = s.tasks ?? [], passed = tasks.filter(t => t.state === 'passed').length;
+    const cur = s.current ? `task ${s.current.task} · attempt ${s.current.attempt} on the ${s.current.profile} profile`
+      : s.blocker?.task !== undefined ? `task ${s.blocker.task}` : 'nothing in hand';
+    const host = loopHostState({launcher: ctx.launcher, host: s.host, state: s, env: ctx.env});
+    const tail = s.state === 'blocked' ? ` · stopped: ${s.blocker?.why ?? 'a blocker stands'} · settle it: govkit next ${s.plan}` : ['finished', 'unknown'].includes(s.state) ? ` · settle it: govkit next ${s.plan}` : '';
+    out.push(`- ${s.plan}: ${s.state} (run ${s.run}) · ${passed} of ${tasks.length} tasks passed · ${cur} · host ${host.state}${tail}`);
+  }
+  return out;
+}
+
 // ---- status
 export function status(ctx) {
   const {repo, kitRoot} = ctx, doc = load(kitRoot), L = ['## Capabilities', ''], ref = defaultOrHead(repo);
@@ -1157,6 +1342,8 @@ export function status(ctx) {
     seen.push(`- ${h.id}: ${h.unit} for ${h.target} · ${state} · session ${h.ref ?? 'none'} · ${h.model}`);
   }
   L.push(...(seen.length ? seen : ['none']));
+  const loops = loopLines(ctx);
+  if (loops.length) L.push('', '## Loop', '', ...loops);
   // Running and finished checks, as their own record holds them: a state, never a guess.
   const checks = [];
   for (const p of plans) { if (p.ended) continue; const c = checkState(repo, p.plan); if (c) checks.push(`- ${p.plan}: ${c.state} (run ${c.id}${c.state === 'running' ? `, ${c.seconds} s in` : ''})${c.state === 'passed' ? '; its result is kept for the review' : c.state === 'running' ? '; govkit next ' + p.plan + ' --timed takes it when it ends' : ''}`); }

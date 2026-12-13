@@ -93,6 +93,36 @@ const pathsOf = (s, slash) => String(s ?? '').split('\n').flatMap(l => pathsIn(l
 const section = (e, title) => new RegExp(`^## ${title}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(e.body)?.[1].trim() ?? '';
 const list = a => a.length ? a.join(', ') : 'none';
 
+// ---- the proof of one loop attempt (plan mechanical-execution-loop, task 4.1)
+// The task's pinned Proof command, run in the change's worktree as it stands, so that a worker's uncommitted edits can be verified before anything is
+// committed. It is not the delivery check: nothing is claimed as a verification run (no `begin`), no project check runs, no files are compared with the
+// tasks and no evidence is read. Its input record is the proof's own (`proofInputs`), and a failed run's output is read with `inventoryFailures`, so what
+// it reports of a failure is the same kind of reading the delivery check reports. `boundedOutput` is cut to `max` characters: a loop hands a cheap
+// executor a bounded failure, never an unbounded log. Returns {ok, verdict: 'passed' | 'failed' | 'timed out', boundedOutput, command, inputs}.
+export const WORKTREE_PROOF_MAX = 4000;
+export function worktreeProof(repo, {name = null, proof, limit = 120, clock = Date.now, env = null, max = WORKTREE_PROOF_MAX} = {}) {
+  const line = typeof proof === 'string' ? proof : `\`${String(proof?.command ?? '').trim()}\``;
+  const inputs = proofInputs(repo, {name, proof: line, ...(env ? {env} : {})});
+  const specs = commandsFor(line).filter(s => s.command);
+  if (!specs.length) return {ok: false, verdict: 'failed', boundedOutput: 'the task pins no proof command, so its work cannot be verified', command: null, inputs};
+  const bound = s => { const t = String(s ?? '').replace(/\s+$/, ''); return t.length > max ? `${t.slice(0, max)}\n… (cut after ${max} characters)` : t; };
+  let ok = true, verdict = 'passed', command = null; const kept = [];
+  for (const spec of specs) {
+    const r = run('sh', ['-c', spec.command], repo, limit, ceilingOf(limit), null, clock, spec.exit ?? null);
+    const matches = spec.expected === null || expectedMatches(r.text, spec.expected);
+    const exitOk = spec.exit === null || spec.exit === undefined ? r.code === 0 : r.code === spec.exit;
+    const v = r.timedOut ? 'timed out' : !exitOk || !matches ? 'failed' : 'passed';
+    command = command ?? spec.command;
+    if (v !== 'passed') { ok = false; verdict = v; }
+    // A failure is said by the run's own failure inventory, then its last lines: an inventory that cannot be made never stands in for a pass.
+    const inv = inventoryFailures(r.text, {exit: r.code, root: repo, truncated: r.truncated});
+    const failures = inv.items.map(i => `- ${i.file ?? 'the run'}${i.line === null ? '' : `:${i.line}`}: ${i.text}${i.diagnostic ? `\n${i.diagnostic}` : ''}`).join('\n');
+    kept.push([v === 'passed' ? null : `\`${spec.command}\` ${r.timedOut ? `hang: stopped at ${ceilingOf(limit)} s` : `exit ${r.code}`}`,
+      failures, r.tail].filter(Boolean).join('\n'));
+  }
+  return {ok, verdict, boundedOutput: bound(kept.join('\n\n')), command, inputs};
+}
+
 // What a check records of the code it ran on (`- Checked on: …`), so that a later check or the completion can read it: an id of the code, the default
 // branch's commit it stood on, and what the project's check did.
 const CHECKED = /^- Checked on: code ([0-9a-f]{40,64}) · default branch (\S+) · project check (.+)$/m;
@@ -192,8 +222,8 @@ export function deliveredTasks(repo, name, now = {}) {
   for (const [n, e] of latest) {
     const at = commits.find(h => { try { return parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries.some(x => x.number === e.number); } catch { return false; } });
     if (!at) continue;
-    const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n);
-    if (then && cur && termsOf(then) === termsOf(cur) && (codeId(repo, name, at) === code || (now.tree === undefined && sameOwnCode(repo, at)))) out.set(n, e.number);
+    const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n), was = codeId(repo, name, at);
+    if (then && cur && termsOf(then) === termsOf(cur) && (was === code || (now.tree === undefined && sameOwnCode(repo, at)) || laterTaskFiles(repo, was, code, then, cur0))) out.set(n, e.number);
   }
   return out;
 }
@@ -268,6 +298,18 @@ function sameOwnCode(repo, at) {
   const files = [...new Set([...then, ...now])], at2 = ref => files.length ? git(repo, ['ls-tree', '-r', ref, '--', ...files], {soft: true}) : '';
   return at2(at) === at2('HEAD');
 }
+// Whether a later task's commit is all that changed since an earlier task's evidence was filed: every file that differs is named by another task's Write
+// list and none by the evidence's own task, or by the paths its Proof runs over. A serial loop commits each task on its own, so the code tree a later task
+// commits is never the tree the earlier task's evidence was filed on; the evidence stands while the change belongs to other tasks, and any change to a
+// file the task names, to a file it proves, or to a file no other task names, does not.
+function laterTaskFiles(repo, then, now, task, tasks) {
+  if (!task?.fresh) return false;
+  const under = (p, f) => p === f || p.startsWith(`${f}/`), written = t => [...new Set((t.write ?? []).map(x => x.path))];
+  const changed = (git(repo, ['diff', '--name-only', '--no-renames', then, now], {soft: true}) ?? '').split('\n').filter(Boolean),
+    mine = [...written(task), ...pathsIn(task.proof ?? '').map(x => x.path)], others = tasks.filter(t => t.n !== task.n).flatMap(written);
+  return changed.length > 0 && changed.every(p => !mine.some(f => under(p, f)) && others.some(f => under(p, f)));
+}
+
 // How many changed lines (added and removed) the change has since the plan review, leaving out the plan's own folder and what a merge of the default branch brought in.
 export function changedLines(repo, name, base, head = 'HEAD') {
   const own = ownFiles(repo, head), stat = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, base), codeTree(repo, head), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t')).filter(x => !own || own.has(x[2]));

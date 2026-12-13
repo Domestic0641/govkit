@@ -44,10 +44,29 @@ function parseEntry(piece, at) {
   const n = header[0].value.trim();
   return {number: /^\d+$/.test(n) ? Number(n) : null, header, body: lines.slice(j + 1).join('\n'), raw: piece};
 }
+// The pieces around each separator line: a line that is exactly `---` with only blank lines about it, however many. The blank lines just
+// about a separator belong to it, so that extra blank lines around `---` do not make an entry unreadable, while blank lines elsewhere in a
+// piece are kept as written and a piece written the usual way reads and writes back byte for byte.
+function splitPieces(text) {
+  const lines = String(text).split('\n'), blank = l => l.trim() === '', pieces = [];
+  let cur = [], i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^---[ \t]*$/.test(l) && (i === 0 || blank(lines[i - 1])) && (i + 1 >= lines.length || blank(lines[i + 1]))) {
+      while (cur.length && blank(cur.at(-1))) cur.pop();
+      pieces.push(cur.join('\n')); cur = []; i++;
+      while (i < lines.length && blank(lines[i])) i++;
+      continue;
+    }
+    cur.push(l); i++;
+  }
+  pieces.push(cur.join('\n'));
+  return pieces;
+}
 export function parseLedger(text) {
   text = String(text ?? '').replace(/\r\n/g, '\n');   // a file saved with Windows line endings reads the same
   if (text === '') return {title: '', entries: []};
-  const pieces = text.split(SEP);
+  const pieces = splitPieces(text);
   let title = '';
   if (!/^entry:/.test(pieces[0])) {
     if (pieces[0] === '') throw new Error('ledger starts with a separator and no title');

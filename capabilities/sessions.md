@@ -28,7 +28,12 @@ A session that hands work to a worker is free as soon as the worker has started.
 (plan `session-orchestration`)
 
 ### Requirement: A worker's result comes back without the owner acting (R2)
-When a worker stops, its result reaches the session that handed the work on, and that session goes on by itself.
+Worker results return automatically to the handing session or, for work dispatched by the mechanical loop, to that loop.
+
+#### Scenario: A loop worker returns
+- WHEN the mechanical loop dispatches a worker
+- THEN the loop handles notices, checks, filing, monitoring and recovery in place of the handing session in the scenarios below, retaining their safeguards and waking the planner only at completion or when intervention is needed
+- THEN duplicate notices or an uncertain launch never trigger duplicate assignments; unresolved uncertainty is escalated rather than guessed
 
 #### Scenario: A worker finishes
 - WHEN a worker has written its result and its session ends its turn
@@ -74,7 +79,7 @@ When a worker stops, its result reaches the session that handed the work on, and
 - WHEN a worker's result is filed or its failure recorded
 - THEN the record says, from what happened and not from the clock, whether it came by the host's notice, by a timed check or by a later command, and how long the worker ran
 
-(plan `session-orchestration`)
+(plan `mechanical-execution-loop`)
 
 ### Requirement: A step starts the hand-over that must follow it (R3)
 Where a step can be followed by only one hand-over, recording the step starts that hand-over.
@@ -283,3 +288,20 @@ Long proofs and project checks remain visible and recoverable until their result
 - THEN recover the result and notify the responsible session without duplicate work or reliance on a single notice, and never treat a pending, stale or lost result as success
 
 (plan `delivery-convergence`)
+
+### Requirement: Mechanical execution runs as a visible background task that wakes the planner only at boundaries (R13)
+The mechanical execution loop runs in a visible Paseo background task with visible worker sessions and monitorable status, keeping the planning agent asleep during ordinary task progress.
+
+#### Scenario: Visible background task and worker sessions with status monitoring
+- WHEN the mechanical execution loop starts for a plan
+- THEN the planner's turn ends and the loop runs as a visible Paseo background task whose launched worker sessions are also visible and whose live status can be monitored
+
+#### Scenario: Planner stays asleep during ordinary progress
+- WHEN a worker finishes an eligible task attempt and the loop advances to the next task, runs its bounded retry, or performs its one-step executor escalation
+- THEN the planning agent is not woken
+
+#### Scenario: Planner woken once at completion or blocker
+- WHEN the mechanical execution loop finishes all eligible tasks or stops on a genuine blocker
+- THEN the planning agent is woken once with the recorded outcome or blocker so it can settle the blocker or proceed to delivery review
+
+(plan `mechanical-execution-loop`)
