@@ -16,7 +16,7 @@ Reach: middle: Changes the loop receipt, delivery-correction routing, evidence s
 - `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`: keep selected tasks outstanding until fresh evidence, pass each task only its own repair findings and keep the same approved boundaries · used by: execute, ordinary hands, loop hands and delivery gates.
 - `govkit/rules/findings.md`, `govkit/cards/planning.md`, `govkit/docs/action-command.md`, `govkit/text-limits.txt`: replace misleading guidance with one judgment, describe the two valid destinations, and lower measured file/render limits without raises · used by: planners, reviewers, command users and the text limit check.
 - `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop.test.mjs`: cover the real filing policy, including two task advancements with a scratch execute draft, refused filing, replay, and the narrow throw case.
-- `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-rereview.test.mjs`: cover the reproduced refusal, executable repair and review-only route, preserving frozen-plan and valid evidence reuse assertions. Use existing fixtures and add only the paths each proof needs.
+- `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`: cover the reproduced refusal, executable repair and review-only route, preserving frozen-plan and valid evidence reuse assertions, and align synthetic worker-handed fixtures with the planner-only hand boundary. Use existing fixtures and add only the paths each proof needs.
 - `govkit/audit/loop-filing-and-timeout-trial.md`: record the sanitized scratch result, source identity, session model, spend, command counts, refusals and cleanup. Also use the existing text-limits proof.
 
 ## Actions that need a yes
@@ -252,3 +252,15 @@ Actions: none
 Proof: `node --test --test-name-pattern='correction evidence guard|correction compatibility' tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs` exits 0 with the repair gates, actual hand boundaries and all three previously failing cases passing.
 Where: a worker
 Profile: executor: keep evidence and assignment checks consistent across actual consumers.
+
+### 12. Update synthetic hand fixture for planner-only refusal
+Realizes: loop-filing-receipt
+Write: `tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`
+Read: `tests/govkit/hand-end.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hold.test.mjs`, `govkit/bin/lib/hand.mjs`
+Mechanical: eligible
+Actions: none
+- 12.1 `tests/govkit/hand-shared.mjs`: Update the synthetic `HPLAN` fixture so tasks that tests intentionally hand to workers use `Where: a worker` instead of `Where: here`.
+- 12.2 `tests/govkit/hand-packets.test.mjs`: Update any affected worker-handed test setup to match the planner-only hand refusal while keeping any explicit planner-only refusal test intact.
+Proof: `node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-end.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hold.test.mjs` exits 0.
+Where: a worker
+Profile: cheap-executor: narrow test-fixture compatibility edit with command-run proof.
