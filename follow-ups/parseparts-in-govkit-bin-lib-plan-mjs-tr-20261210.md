@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: planning-redesign
 - project: none
-- status: open
-- note: open: yes
+- status: taken
+- note: taken: simple-revision-no-extra-stop (the owner said: Yes)
