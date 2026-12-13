@@ -316,12 +316,15 @@ function loopInputs(repo, t, loop) {
 // The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
 // started: what an eligible retry is checked against, so that the edits a refused or partly done attempt left cannot be adopted as authorized
 // by the next hand. A taken result that did not pass is one of those attempts, not a clean end of the chain.
-function previousAttempt(repo, t, n) {
+function previousAttempt(repo, t, n, commit) {
   let last = null;
   for (const wt of checkouts(repo)) for (const d of handDirs(wt)) {
     const h = readJson(join(d, 'hand.json'));
     if (!h || h.target !== t.label || h.unit !== 'tasks' || !h.assignment || h.assignment.task !== n) continue;
     if (h.state === 'returned' && h.passed === true) continue;   // a verified pass ends the chain
+    // A task revised and committed after a failed attempt pins different terms at a different commit: that hand-over is history, and the retry
+    // starts a fresh chain rather than being compared with terms the plan no longer holds.
+    if (commit && h.assignment.commit && h.assignment.commit !== commit) continue;
     if (!last || String(h.started ?? '') > String(last.started ?? '')) last = h;
   }
   return last;
@@ -330,7 +333,7 @@ function previousAttempt(repo, t, n) {
 // pinned, and the state before this hand must differ from the state before that attempt only inside its Write list; a state that cannot be read or
 // attributed refuses the launch and never becomes authorization. Nothing is reset: the earlier work stays where it is.
 function retryProblem(repo, t, assignment, now) {
-  const prev = previousAttempt(repo, t, assignment.task), p = prev?.assignment;
+  const prev = previousAttempt(repo, t, assignment.task, assignment.commit), p = prev?.assignment;
   if (!p) return null;
   // A taken result whose disposition was never recorded cannot be read: it is not assumed to have been a pass, and the history it would hide
   // stops the retry rather than opening a fresh chain.

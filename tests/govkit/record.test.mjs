@@ -365,15 +365,19 @@ test('plan submission checks the revised item scenarios in meaning and open stag
   });
 });
 
-test('a plan record on an open change branch without a plan file is never reported as an approved Meaning', () => inRepo(repo => {
+test('a plan record on an open change branch without a plan file drafts the Meaning instead of reporting it approved', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt), plan = join(wt, 'plans', 'p1', 'plan.md');
+  const primary = ctx(repo);
+  start(primary, {action: 'planning', name: 'p1'});
+  const wt = openChange(primary, {name: 'p1', items: 'alpha', plan: PLAN('p1')}).worktree, c = ctx(wt), plan = join(wt, 'plans', 'p1', 'plan.md');
   assert.equal(existsSync(plan), true, 'the opened change has its plan file');
   rmSync(plan);
-  // the branch reads as open and no plan file is there: the call goes to the drafting path, and never says the Meaning is approved
-  refused('plan-exists', () => recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'}), 'stop');
-  refused('bad-items', () => recordNew(c, {name: 'p1', kind: 'plan'}), 'retry-safe');
-  assert.equal(existsSync(join(draftsIn(wt), 'plan.md')), false, 'no draft claims a Meaning that was not drafted');
+  // the branch reads as open and no plan file is there: the call drafts the plan's Meaning, and never says it is approved
+  const r = recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+  assert.doesNotMatch(r.output, /The Meaning is approved/);
+  assert.equal(r.path, join(draftsIn(wt), 'plan.md'));
+  assert.equal(existsSync(join(draftsIn(wt), 'plan.md')), true, 'the Meaning is drafted in the worktree');
+  assert.match(r.output, /The plan's Meaning is written here/);
 }));
 
 test('a plan record on an open change branch with its plan file says the Meaning is approved and gives the plan file path', () => inRepo(repo => {

@@ -320,3 +320,44 @@ Added `govkit/bin/lib/hand.mjs` (`previousAttempt` / `retryProblem`) and `tests/
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: draft-plan-open
+action: execute
+route: delivered
+date: 2026-12-13
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: 4de8dbb35
+summary: Open branches without a plan draft again, and a revised task committed after a failed attempt is no longer refused by retry-boundary.
+task: 1
+outcome: done
+worker: tasks-20261213234218 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/record-cmd.mjs` (step 1.1) already held the guard at the base commit: the "Meaning is approved" response is returned only when `stage === 'open' && existsSync(p)`. No edit was needed.
+- `govkit/bin/lib/action.mjs` (step 1.2): `readyToPlan` refuses an open change only when its plan file exists (`plan-exists` kept for that case), and computes `wt` for an open branch without a plan file the same way as the meaning stage (`changeFolder`). Drafting the plan's Meaning on such a branch now passes the guard instead of refusing on the branch alone.
+- `govkit/bin/lib/hand.mjs` (step 1.4): `previousAttempt` takes the retry's `assignment.commit` and skips a prior failed hand-over whose `assignment.commit` differs from it (only when both are present); `retryProblem` passes the current assignment's commit. A task revised and committed after `execute: findings` therefore starts a fresh attempt chain instead of refusing with `retry-boundary`.
+- `tests/govkit/record.test.mjs` (step 1.3): the earlier open-branch test, which asserted the old `plan-exists`/`bad-items` refusals, now opens a change without committing its plan, removes the plan file and shows `recordNew` for `kind: 'plan'` drafting the Meaning (no "The Meaning is approved", the draft at `.govkit/drafts/plan-p1/plan.md`, "The plan's Meaning is written here"). The companion test keeps the plan-file-present case reporting the approved Meaning and the plan file path.
+- `tests/govkit/loop-hand.test.mjs` (step 1.5): a loop attempt whose result says "partly done" is taken in with `passed: false`; after the task is revised, committed and reviewed again, the next hand is not refused. A second test shows a hand pinned at the same commit whose pinned terms drifted is still refused with `retry-boundary`.
+
+## Proof observed
+- Command: `node --test tests/govkit/record.test.mjs tests/govkit/loop-hand.test.mjs`
+- Result: 36 tests, 36 passed, 0 failed, exit 0, including the new open-branch drafting test and the two retry-boundary tests — passed.
+
+## Differs from the task
+- Step 1.1 was already in the tree at the base commit (committed with the earlier `execute: findings`), so no edit was made for it.
+- The same-commit half of step 1.5 is shown with a hand record read as pinned at the current commit while carrying the terms the plan no longer holds. A real hand always pins the terms of the commit it is made at, so the drifted same-commit state cannot be produced by handing alone; the record is a copy of a real failed attempt with its `taskSha1` changed. Nothing outside the named test files was touched, and nothing was committed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

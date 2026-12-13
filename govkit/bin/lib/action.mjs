@@ -2233,10 +2233,10 @@ function itemsOf(opts) {
 const folderTaken = wt => existsSync(wt) && !(statSync(wt).isDirectory() && readdirSync(wt).length === 0);
 function readyToPlan(ctx, t, wanted) {
   const {repo, kitRoot} = ctx, stage = stageOf(repo, t), branch = CHANGE_PREFIX + t.name;
-  if (stage === 'open') throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
+  if (stage === 'open' && existsSync(join(repo, planFile(t.name)))) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
   checkDiverged(repo, NOTHING_WRITTEN);
-  const ref = defaultOrHead(repo), wt = stage === 'meaning' ? changeFolder(repo, t.name) : join(primaryTop(repo), worktreeDir(t.name));
+  const ref = defaultOrHead(repo), wt = stage === 'meaning' || stage === 'open' ? changeFolder(repo, t.name) : join(primaryTop(repo), worktreeDir(t.name));
   const dir = draftDir(repo, t, stage), started = readStart(dir);
   if (!started || started.action !== 'planning' || started.target !== t.label)
     throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
