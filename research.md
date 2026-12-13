@@ -17674,3 +17674,191 @@ The delivery review, the live audit, the narrow second-checkpoint ask and the ow
 ## Answer
 
 For the one local corrective test-only checkpoint the owner said “Yes but are we going in a loop .” and then directed “Ok proceed . We need a live trail to prove the workflow is workijg”. Continue the bounded mechanical correction without treating it as live proof. The previous one-trial authorization is already spent; return with the precise corrective replay scope and approval for a new launch before running it. Do not take the change to acceptance on the mechanical checks alone.
+
+---
+
+entry: 234
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 4ae0dcfa-7d27-472e-a815-3946ef8c3451
+authority: none needed
+base: 8d677e730
+summary: Map repository surfaces, follow-ups, overlaps, and live-trial requirements for evidence-only settlement, scratch live-trial boundary, and bounded live convergence proof
+concerns: live-convergence
+status: open
+
+## Question
+Which repository surfaces, capability requirements, open follow-ups, and open plans/items relate to:
+1. Fixing evidence-only delivery settlement (`make-unresolved-evidence-only-delivery-f-20261213` and related review/settlement code).
+2. Fixing the scratch live-trial boundary (`confine-scratch-live-trial-tool-output-t-20261213`, `guard-disposable-trial-starts-against-an-20261212`, and any related trial/launcher/worker boundary follow-ups such as `worker-hand-over-prompt-says-commit-noth-20261210` or `check-that-the-selected-live-launcher-ca-20261212`).
+3. Proving mechanical execution loop execution, recoverability, and end-to-end convergence in a bounded live trial (including how `loop-filing-and-timeout` / `loop-filing-receipt`, `loop-wait-timeout`, and `prove-the-terminal-host-against-a-real-p-20261213` overlap or depend on this work).
+
+Decision this serves:
+- Which capabilities are touched and whether any requirement changes are needed (or if all fixes sit under existing requirements).
+- Whether the work should be one wanted item or split, and the exact boundary with `loop-filing-and-timeout` and `loop-wait-timeout`.
+- Which open follow-ups are taken up vs kept apart, and what ratings (risk, openness, reach) the facts support.
+
+## Where to look
+Repository code under `govkit/lib/` and `govkit/bin/`, `capabilities/` (`review`, `sessions`, `execution`, `planning`), `standards/live-check.md`, open follow-ups on the records branch (especially `make-unresolved-evidence-only-delivery-f-20261213`, `confine-scratch-live-trial-tool-output-t-20261213`, `guard-disposable-trial-starts-against-an-20261212`, `prove-the-terminal-host-against-a-real-p-20261213`, `worker-hand-over-prompt-says-commit-noth-20261210`, `check-that-the-selected-live-launcher-ca-20261212`), open plan `loop-filing-and-timeout`, wanted items `loop-filing-receipt` and `loop-wait-timeout`, and recent research reports 224–230 and 233 if relevant. No outside reading needed.
+
+## Budget and stop
+Focused repository and records survey; stop once every relevant code seam, follow-up body, open-plan overlap, requirement check, and bounded live-trial prerequisite is verified from current `main` (base `8d677e730`).
+
+## Handed to
+Handed to a fresh research worker via `bin/govkit hand live-convergence --unit research` to keep the planning session's context clean and stay within the 3-file read limit.
+
+---
+
+entry: 235
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: 4ae0dcfa-7d27-472e-a815-3946ef8c3451
+authority: none needed
+base: 8d677e730
+summary: The evidence-only gap is one seam: a corrected delivery line settled accepted or dropped leaves deliveryCorrections, so no disposition, packet line or evidence gate follows it; the scratch-trial boundary has no code at all and sits in inherited Paseo workspace env, the unscoped Commit nothing prompt and an unshipped trial method; the loop filing receipt and wait-timeout code are already on main; the settlement and boundary seams are disjoint, so a split into two items is supported, and a new bounded live trial needs the owner's fresh launch approval because report 233 says the last one is spent.
+concerns: live-convergence
+answers: 1
+outcome: answered
+
+## Answer
+
+Repository-only pass at `8d677e730` (current `main`, the merge of `change/loop-filing-and-timeout`). Nothing was run but two read-only `govkit next` calls and the greps and reads below. Observed and inferred are kept apart.
+
+### 1. Evidence-only delivery settlement
+
+**Observed — what exists now.** The disposition machinery added by the merged change is complete for one class of line: a delivery-review finding settled `corrected` with `touches: delivery`.
+
+- `govkit/bin/lib/deliver.mjs:222` `deliveryCorrections(entry)` selects only `f.status === 'corrected' && touchesOf(f).value === 'delivery'`. Its comment says so explicitly: "An accepted, dropped or note line, or one classified otherwise, is never work here."
+- `govkit/bin/lib/action.mjs:1427` `roundLine()` is this function plus `currentDeliveryReview`; the two planning routes use it. `action.mjs:1409` refuses `no-disposition` when a corrected delivery line has none, and `:1420` refuses a partially answered set. `action.mjs:1471` refuses a `touches: tasks|meaning` settlement on `delivery corrected`, and `:1473` refuses `--disposition` when there is no corrected delivery line.
+- `govkit/bin/lib/deliver.mjs:261` `activeDisposition` binds the pinned `Govkit-Disposition` map to the newest delivery-review entry; `:265` `repairTasks` and `:277` `pendingTaskList` share one queue; `:321` `repairFreshness` requires a genuine current-round evidence entry. `govkit/bin/lib/action.mjs:1159` (the passing verdict) and `:1686` (the delivered route) enforce it.
+- `govkit/bin/lib/hand.mjs:236-242` builds the worker and loop packet section "Delivery review entry N: the lines to fix" only from `open`, `note` and `corrected`/`touches: delivery` lines.
+- `govkit/bin/lib/action.mjs:905` sets the start hint only when the newest delivery review still holds corrected delivery lines; `:1792` prints the computed destination.
+
+**Observed — the gap the trial met.** A corrected delivery line cannot be settled `corrected` without a disposition, but it can be settled `accepted` or `dropped` with only `--why`, and then every path above drops it:
+
+- `govkit/bin/lib/finding.mjs:102` `settle` accepts `corrected|accepted|dropped` with any `--touches`; it has no notion of the delivery round and no check that the line claimed missing evidence.
+- Because `deliveryCorrections` no longer returns the line, `action.mjs:1409` never asks for a disposition, `hand.mjs:240` never shows it in the next packet, `action.mjs:905` stops naming the route, and `passEvidenceGate` (`action.mjs:1150`) checks only tasks, never a line's evidence pointer.
+- No test pins this: `tests/govkit/delivery-gates.test.mjs:141` pins the valid `corrected`/`touches: delivery` case; `tests/govkit/action-corrections.test.mjs:171` pins `finding settle … accepted` only as plain settlement syntax.
+- This is exactly what the two counted live runs did: "marked the still-unresolved evidence finding accepted and supplied no review disposition". The command then has nothing to ask again, as the follow-up `make-unresolved-evidence-only-delivery-f-20261213` records.
+
+**Inferred.** This is a defect under review R6/R7, not a missing requirement: R6 makes settlement the planner's act with a reason, and R7's "No implementation remains" scenario (`capabilities/review.md:198-200`) already says that evidence-only settlement is verified directly at the affected review. What is missing is code or guidance that distinguishes "the finding is accepted as it stands, nothing to verify" from "the finding needs evidence checked at the next review". The seam is small: `finding.mjs` settle and/or the two route blocks in `action.mjs`, with the packet filter in `hand.mjs` and the rule at `govkit/rules/findings.md:13`. A design that adds a new finding value or a `work:` field is a larger change and was already rejected in the plan's Decisions; the two cheap shapes are (a) refuse accepting a current-round corrected delivery line unless its reason names the evidence that stands, or (b) keep the line in the round's report so the route must say `=review` and the next review re-checks it.
+
+### 2. Scratch live-trial boundary
+
+**Observed — there is no trial code.** The kit has no scratch-trial command and no scratch verb (`govkit/bin/govkit.mjs` verb table). The whole method is prose: `tests/scratch-trial/README.md` (manual setup, Paseo project and workspace per run, `GOVKIT_LAUNCHER=none`) and `govkit/standards/live-check.md` (7 rules: one real case, one run, two setup fixes, three counted runs, judge by actions, realistic, one task of the plan). `tests/` is not in `govkit/install-manifest.txt`, which lists only `bin`, `cards`, `records`, `rules`, `standards`, `preamble`, `examples`, `config`, `design.md`, `install-manifest.txt`; so no scratch method ships to hosted projects.
+
+**Observed — the launcher boundary.** `govkit/bin/lib/launch.mjs:185` `startWorker` passes `env = process.env` through to the Paseo call; only `primaryResearch` verifies the actual workspace with `inspect` (`:191-200`); the ordinary `checkWhere` compares only the reported cwd (`:202`), so a session started in the caller's workspace with the right cwd passes. `startTerminal` (`:511`) takes a workspace and cwd but strips nothing from the inherited environment. `ensureWorkspace` (`:107`) and `primaryWorkspace` (`:141`) exist only for the kit's own primary research and change workspaces; nothing creates or verifies a disposable workspace.
+
+**Observed — the prompt boundary.** `govkit/bin/lib/hand.mjs:288` (the worker card step) says "Edit only the Write files, and run the Command above. Commit nothing."; the packet line `:607` says "- Commit nothing."; the launch prompt `:644` says "Commit nothing." with no scope. That is the follow-up `worker-hand-over-prompt-says-commit-noth-20261210`, and it blocks a live-check worker that must commit inside a disposable checkout.
+
+**Observed — no output confinement.** Nothing in the kit governs where a trial subject's shell writes. The kit's own temporary paths are unrelated (`deliver.mjs` `mkdtempSync(tmpdir())`, `verification-run.mjs` under the git common dir, `install.mjs`). The live trial's shell redirects to shared `/tmp` were a plan/prompt instruction only; that is the follow-up `confine-scratch-live-trial-tool-output-t-20261213`.
+
+**Inferred.** Requirement coverage is absent, not broken. Sessions R8 (`capabilities/sessions.md:181`) places a change's planner and workers in the change's workspace; a scratch trial's agent is not a change worker, and nothing says a scratch run stays in its own folder. The wanted item `scratch-runs-leave-nothing` adds a sessions requirement that covers hiding and removing a scratch run and telling workers to use the kit's way, but not confining its tool output; it is ready, unapproved, and depends on delivered work, so a new item either takes it up or must avoid duplicating it. If the boundary fix is to be requirement-backed, that item is the vehicle; if it stays an implementation/standard fix, no requirement change is needed, but the plan should say which.
+
+### 3. Bounded live convergence proof
+
+**Observed — the proof has never been taken.** No loop record exists (`.govkit/hand/loop-*.json` is absent). The only real loop attempt is in `plans/mechanical-execution-loop/ledger.md` (`notified` with no planner session); every later loop proof uses a fake host and fake policy (`tests/govkit/loop.test.mjs`, `loop-cli.test.mjs`). The one live trial on this path, `govkit/audit/loop-filing-and-timeout-trial.md`, was a delivery-correction replay in a disposable project (candidate `40f38c45d`, DeepSeek V4.1 Flash, 3 counted runs, 372 s, US$0.0488, 0 of 3 passes), not a loop run.
+
+**Observed — what is already on main.**
+
+- The loop filing receipt is fixed: `govkit/bin/lib/loop.mjs:540-551` maps `fileLoopEvidence`'s `{filed}` receipt to the engine's `{ok}`, fresh and already-filed alike; `govkit/bin/lib/loop.mjs:333` still blocks a genuine refusal with `filing-failed`. The taken follow-up `reconcile-what-the-execution-loop-accept-20261213` is therefore landed.
+- The wait past 60 s is on main: `govkit/bin/lib/launch.mjs:559+` `WAIT_SLICE_MS = 55_000` and `waitWorker`. `plans/loop-wait-timeout/ledger.md` ends at entry 7 `route: delivered`, and `records:items/loop-wait-timeout.md` still says `- status: wanted`, because a status only changes on a completion entry. Its remaining work is a delivery review and completion of the existing plan, not a build.
+- `plans/loop-filing-and-timeout/ledger.md` ends at entry 33 `route: delivered`; `bin/govkit next loop-filing-and-timeout` answers `next: delivery-review`. Its task 7 (the paid replay) is the trial above, whose two gaps are the follow-ups this unit is about.
+
+**Observed — the terminal-host follow-up.** `govkit/bin/lib/launch.mjs:511` `startTerminal` is the loop host's Paseo path (`govkit/docs/hand-over.md` "The loop host", ~:475-530) and is exercised only through fakes; the follow-up `prove-the-terminal-host-against-a-real-p-20261213` records that the two-call create-then-type gap and `capture` were checked in help text only. A trial that runs `govkit loop start <plan>` and watches the loop finish would exercise it.
+
+**Inferred.** A bounded live convergence proof is not a separate build: it is the live-check task of the change whose fixes it proves (live-check standard rule 7, "A task inside the change"), and it needs three things at once — the settlement fix, a safe trial boundary, and the already-landed loop receipt and wait slice. It also needs fresh owner approval: report 233 records the owner's words "Ok proceed . We need a live trail to prove the workflow is workijg" and that "The previous one-trial authorization is already spent; return with the precise corrective replay scope and approval for a new launch before running it."
+
+### 4. One item or split, and the boundaries
+
+**Facts that support a split.** The two fixes share no function: the settlement fix is `finding.mjs`/`action.mjs`/`deliver.mjs`/`hand.mjs` packet plus `rules/findings.md`, all under review; the trial boundary is `launch.mjs` env and workspace checks, `hand.mjs` prompt text, and the trial method, under sessions. They are independently provable by focused tests, and the boundary fix is a prerequisite for a safe paid trial — so the boundary item can land first without a trial.
+
+**Facts that support one item.** Only the live trial couples them, and the owner's aim is one bounded end-to-end proof. One item with the boundary work as a prerequisite task and the settlement fix plus the trial as the rest is also consistent; it concentrates the high risk (paid trial) in one approval.
+
+**Boundary with `loop-filing-and-timeout` (open plan).** It owes a delivery review at entry 33. Its tasks 5 and 10-13 already own the disposition contract for `corrected`/`touches: delivery` lines and the repair-evidence queue; the accepted/dropped line and the trial boundary are outside its task list, so a new item can cover them without amending it. Do not reopen its plan; its delivery review may itself raise findings, and the new plan should either wait for that close or say it does not depend on it. The new trial must not rerun its passed scope (the disposition cases must stay green).
+
+**Boundary with `loop-wait-timeout`.** No code overlap; its code is on main. Its item stays `wanted` until its own plan takes `delivery-review` and completion. If it is left, the item lists keep calling it ready while its fix is already delivered. It is not part of the new build, but the live trial may rely on the wait slice and should include one task or step that outlives a single slice if it is to prove that behaviour.
+
+### 5. Follow-ups taken up vs kept apart
+
+- **Taken up with the settlement fix:** `make-unresolved-evidence-only-delivery-f-20261213` (review).
+- **Taken up with the trial boundary:** `guard-disposable-trial-starts-against-an-20261212`, `confine-scratch-live-trial-tool-output-t-20261213`, `worker-hand-over-prompt-says-commit-noth-20261210` (all `for: sessions`, the last one `for: execution`).
+- **Taken up with the trial, as its verification:** `check-that-the-selected-live-launcher-ca-20261212` (verify the launcher uses the verified scratch workspace and can report spend) and `prove-the-terminal-host-against-a-real-p-20261213` (the terminal host, if the trial runs `loop start`). A dollar cap cannot be promised: the last trial's own record says the usage interface reports quotas and balances, not per-run spend, and the owner replaced the dollar cap with a 30-minute wall clock.
+- **Already taken and landed:** `reconcile-what-the-execution-loop-accept-20261213` (code on main at `loop.mjs:540-551`); no further work.
+- **Kept apart:** `the-scratch-trial-becomes-a-tool-one-com-20261207` (building the throwaway project and shipping the method; it overlaps the item `scratch-runs-leave-nothing`), `a-way-for-a-scratch-project-to-be-given-20261207` (a purpose for the first change in a fresh install), `the-scratch-trial-has-no-written-method-20261207` (done).
+- **Kept apart as items:** `scratch-runs-leave-nothing` (ready, sessions; adds the requirement and the worker instruction — either take it up or scope the boundary fix under it), `loop-wait-timeout` (close by route).
+
+### 6. Ratings the facts support
+
+- **Evidence-only settlement:** risk middle (changes what a settled delivery line means at the next route and gate; a guard drawn too wide would refuse a genuine accepted decision); openness middle (settle-time refusal vs route-time report vs guidance only are materially different designs); reach middle (`finding.mjs`, `action.mjs`, `deliver.mjs`, `hand.mjs`, `rules/findings.md`, three test files). A guidance-only shape would be reach low and risk low, but would not stop the observed run.
+- **Scratch-trial boundary:** risk middle (workspace and env selection affect every hand-over; a wrong strip breaks ordinary workers); openness low to middle (the env guard and the prompt wording are mechanical; confinement could be a standard or an enforced wrapper); reach middle (`launch.mjs`, `hand.mjs`, `standards/live-check.md`, `tests/scratch-trial/README.md`, launch tests). A standard-and-prompt-only shape is reach low.
+- **Bounded live trial:** risk high (paid, unrecoverable, and a live agent writes to the host); openness low (the standard fixes the method); reach low to middle (one audit record plus the plan's trial task).
+
+## Repository surfaces
+
+- `govkit/bin/lib/deliver.mjs` · `currentDeliveryReview` (:215), `deliveryCorrections` (:222, only `corrected` + `touches: delivery`), `pinnedDisposition`/`activeDisposition` (:234-262), `repairTasks` (:265), `pendingTaskList` (:277), `repairFreshness` (:321) · the settlement selection and the accepted-line gap · `exists`
+- `govkit/bin/lib/action.mjs` · disposition declaration and refusals (:1392-1478), start hint (:905), passing evidence gate (:1150), delivered repair check (:1686), route output (:1792) · where the missing disposition question would appear · `exists`
+- `govkit/bin/lib/finding.mjs` · `settle` (:102) accepts any of the three statuses with any `--touches` and a `--why`; `touchesOf`, `findingsOf`, `roundsSince` · the only place an accepted evidence-only line could be caught at settlement · `exists but not used` for this distinction
+- `govkit/bin/lib/hand.mjs` · delivery packet filter (:236-242), worker card step (:288), packet input "- Commit nothing." (:607), launch prompt (:644) · the packet-side gap and the unscope prompt · `exists`
+- `govkit/rules/findings.md` · `Delivery:` bullet, line 13 ("reserve review for evidence or a decision alone") · the rule a fix would clarify; says nothing about accepting a line that needs evidence · `exists`
+- `govkit/cards/planning.md` · the `settle-findings` step and the `delivery corrected` route block · the planner-facing procedure · `exists`
+- `govkit/docs/action-command.md` · `--disposition` reference (:240-262), refusal remedies (:555) · user reference for the route · `exists`
+- `govkit/records/plan-ledger.md` · `## Findings` headings for plan-review (:130-149), delivery-review (:218-225), the correction entry (:164-175) · no field records an evidence pointer still owed · `exists`
+- `govkit/bin/lib/launch.mjs` · `ensureWorkspace` (:107), `primaryWorkspace` (:141), `startWorker`/`checkWhere` (:185-230), `startTerminal` (:511), `waitWorker` (:559+) · inherited env, cwd-only verification, no scratch workspace, the loop's terminal host and wait slice · `exists`
+- `govkit/standards/live-check.md` · the 7-rule live-check method · shipped, and it says nothing about a scratch workspace or confined output · `exists but not used` for the boundary
+- `tests/scratch-trial/README.md` · the manual scratch-trial method (`GOVKIT_LAUNCHER=none`, a project and workspace per run, `seed-example.mjs`, `task-example.md`) · the boundary is the agent's own conduct here · `exists but not used` (not shipped; `tests/` is absent from the manifest)
+- `govkit/install-manifest.txt` · the released paths (`bin`, `cards`, `records`, `rules`, `standards`, `preamble`, `examples`, `config`, `design.md`) · no `tests/`, so no trial method reaches a hosted project · `exists`
+- `govkit/bin/lib/loop.mjs` · `accept`/`filing-failed` (:329-343), `executionPolicy().file` receipt mapping (:540-551), loop host and recipes · the landed receipt fix and the engine a trial would exercise · `exists`
+- `govkit/docs/hand-over.md` · "The loop host: Paseo terminal and detached fallback" (~:475-530), loop-owned hand identity · what a terminal-host trial would prove · `exists`
+- `govkit/bin/lib/deliver.mjs`, `verification-run.mjs`, `install.mjs` · `mkdtempSync(tmpdir())` and the git-common verification folder · the kit's own temp use, unrelated to a subject's output · `exists but not used` for the trial boundary
+- `capabilities/review.md` · R6 (:150) and R7 (:171), "A delivery-only finding" (:186), "No implementation remains" (:198-200) · the requirements the settlement fix serves · `exists`, no change needed
+- `capabilities/sessions.md` · R8 (:181) a change's sessions in the change's workspace; R13 (:292) the loop as a visible background task · coverage check for the trial boundary · `exists`, R8 does not reach a scratch trial
+- `capabilities/execution.md` · R6 (:58) a worker commits nothing; R7 (:72) the serial loop and its recovery · the loop requirements the trial would show · `exists`
+- `govkit/cards/execute.md`, `govkit/cards/delivery-review.md` · re-entry by `delivery corrected` and the review's reading of findings · affected by any settlement change · `exists`
+- `tests/govkit/delivery-gates.test.mjs` · `correctDelivery` (:118-140), evidence-only corrected case (:141), later-round cases (:147, :195, :232) · pins the valid case the fix must keep green; no accepted-line case · `exists but not used` for the gap
+- `tests/govkit/action-corrections.test.mjs` · plain `finding settle … accepted` (:171), simple-path fixtures (:383, :493, :725) · where an accepted-line guard would be pinned · `exists`
+- `tests/govkit/action-intent.test.mjs`, `hand-rereview.test.mjs` · reviewed `delivery corrected` routing and the packet's "lines to fix" · collateral pins · `exists`
+- `tests/govkit/loop.test.mjs`, `loop-cli.test.mjs`, `loop-hand.test.mjs` · fake policy/host filing; the real receipt and the real `executionPolicy().file` · the proof the receipt fix is landed and the shape a trial's loop test would extend · `exists` (the engine half is covered; no live run)
+- `tests/govkit/launch.test.mjs`, `launch-contract.test.mjs` · the launcher operations, wait slices, terminal contract in fakes · where an env/workspace guard would be pinned · `exists but not used` for a real terminal
+- `govkit/audit/loop-filing-and-timeout-trial.md` · the live replay: candidate and digest, model, 3 counted runs, 372 s, US$0.0488, 0 of 3, the redirect and evidence-only failures, cleanup · the immediate provenance of both new gaps · `exists`
+- `plans/mechanical-execution-loop/ledger.md` · the only real `loop run` record, a `notified` stop with no planner session; every later loop proof is a fake host · the prior live attempt · `exists`
+- `plans/loop-filing-and-timeout/plan.md`, `ledger.md` (entry 33 `delivered`, task 7 the trial, tasks 5/10-13 the disposition contract) · the open plan the new item must not duplicate · `exists`
+- `plans/loop-wait-timeout/plan.md`, `ledger.md` (entry 7 `delivered`) · finished code, unfinished records · `exists`
+- `records:items/loop-filing-receipt.md` · `- status: wanted`, plan in progress · the item whose trial raised the gaps · `exists`
+- `records:items/loop-wait-timeout.md` · `- status: wanted` · reads ready while its code is on main · `exists`
+- `records:items/scratch-runs-leave-nothing.md` · adds a sessions requirement: hidden while running, removed when it ends, workers told to use the kit's way; "not included: building the throwaway project"; depends on delivered work · the item that would own a requirement-backed boundary fix · `exists`
+- `records:follow-ups/make-unresolved-evidence-only-delivery-f-20261213.md`, `confine-scratch-live-trial-tool-output-t-20261213.md`, `guard-disposable-trial-starts-against-an-20261212.md`, `prove-the-terminal-host-against-a-real-p-20261213.md`, `worker-hand-over-prompt-says-commit-noth-20261210.md`, `check-that-the-selected-live-launcher-ca-20261212.md`, `reconcile-what-the-execution-loop-accept-20261213.md` · all open except `reconcile…`, which reads `taken: loop-filing-receipt` · the six candidates for take-up · `exists` on `records` only, `missing` from the worktree
+- `records:follow-ups/the-scratch-trial-becomes-a-tool-one-com-20261207.md`, `a-way-for-a-scratch-project-to-be-given-20261207.md`, `scratch-sessions-live-checks-scratch-tri-20261207.md` (taken), `the-scratch-trial-has-no-written-method-20261207.md` (done) · the neighbouring scratch work kept apart · `exists` (records branch)
+- `records:research.md` reports 224 (:17253 for 228; entry 224 for the split and defect classification), 228, 230, 233 · the prior facts on seams, the split, and the spent trial authorization · `exists` (records branch)
+- `.govkit/hand/loop-<plan>.json` · a loop run record · `missing`: no loop has ever run in this repository
+- `govkit/bin/govkit.mjs` verb table · no `scratch` verb · `missing` as a scratch-run way
+
+## External sources
+
+None needed: the repository, its records and the audit file answer every question. No outside practice bears on a contract between the kit's own functions, on the kit's own launcher env handling, or on the project's own trial method.
+
+## What this changes
+
+- **Rules in:** the evidence-only gap is a defect under review R6/R7 with one narrow seam (settle, route or packet for a current-round corrected delivery line settled accepted/dropped) and no requirement change; the trial boundary is not covered by any current requirement, so it is either an implementation/standard fix under sessions or it takes up the item `scratch-runs-leave-nothing`; the loop receipt (`loop.mjs:540-551`) and the wait slice (`launch.mjs:559+`) are already on main, so no code overlap with them; `loop-wait-timeout` closes by delivery review and completion only; a bounded live trial is a task of the change whose fixes it proves and needs a new, explicit launch approval (report 233).
+- **Rules out:** re-fixing the loop filing receipt; rebuilding wait-timeout; treating the blank `entry:` header as a defect (it is renumbered on commit); promising a dollar cap (per-run spend is not readable; the last trial used a 30-minute wall clock instead); refusing every accepted delivery line (the pinned valid `delivery-gates.test.mjs:141` case and genuine accepted decisions must stay allowed); adding a new finding status or `work:` field (already rejected in the merged plan's Decisions).
+- **On splitting:** the facts support two items — trial boundary first (sessions, no paid trial), then the settlement fix with the bounded live trial (review, high risk) — and also support one item that carries the boundary as a prerequisite task and the trial as its proof. The planner decides; the seams and capabilities are disjoint either way.
+- **For the meaning:** the plan must name the new launch (attempted runs, model, wall-clock stop, no dollar cap) in "Actions that need a yes", and must keep the merged disposition contract green rather than re-owning it.
+
+## Not checked
+
+- No test was run and no full check was run; this unit was read-only. The accepted-line gap is read from the code, not reproduced: I did not replay a delivery review whose only corrected line was settled accepted.
+- `govkit/bin/lib/launch.mjs` was read at the seams named (workspace creation, `startWorker`, `checkWhere`, `startTerminal`, `waitWorker`), not whole; `action.mjs` and `deliver.mjs` likewise at the disposition, gate and repair seams.
+- The terminal host and the Paseo service were not touched: no Windows or Paseo call was made, so `prove-the-terminal-host-against-a-real-p-20261213` and `check-that-the-selected-live-launcher-ca-20261212` are only located, not verified.
+- Kit-text byte budgets were not re-measured at `8d677e730`; the merged change lowered them, and any wording fix must be measured before it is promised.
+- The delivery review of `loop-filing-and-timeout` has not been taken (no entry), so its findings are unknown; the boundary with it may need revising once that review exists.
+- The `records` branch was read at the named follow-ups, items and reports only; no other open follow-ups were surveyed for an overlap with these two fixes.
+
+## Supersedes
+
+None. It narrows report 230's proposed guard: that report described refusing a `touches: tasks|meaning` claim without a plan change, which is now implemented; the live trial shows the remaining hole is a line settled accepted or dropped, which that guard never inspects.

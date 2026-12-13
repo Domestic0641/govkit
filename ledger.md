@@ -7044,3 +7044,105 @@ concerns: loop-filing-receipt
 
 ## What was withdrawn
 The plan loop-filing-and-timeout, for the items loop-filing-receipt. No approval was recorded on change/loop-filing-and-timeout, so the command removed the branch, with the plan and its review, its worktree, its drafts and its workspaces.
+
+---
+
+entry: 65
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-13
+session: unknown
+authority: Yes
+base: 8d677e730
+summary: Approve wanted item live-convergence-proof to fix evidence-only settlement and scratch live-trial boundary and prove loop convergence in a bounded live trial.
+concerns: live-convergence-proof (review, sessions, execution)
+checked: 2026-12-13T21:15:11.358Z
+recorded: 2026-12-13T21:17:48.972Z
+
+## Approved
+- item live-convergence-proof
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: Includes a paid, unrecoverable bounded live trial running real agent sessions on the host, plus changes to delivery-finding settlement and launcher environment/workspace handling.
+- Openness: middle: Evidence-only settlement has a design choice (settle-time guard vs route/packet handling), while the scratch boundary and live-trial method are constrained by existing seams and standards/live-check.md.
+- Reach: middle: Touches multiple modules across review, sessions, and execution (finding, action, deliver, hand, launch, rules/standards, and tests).
+
+### Item 1 of 1: Prove end-to-end loop convergence in a bounded live trial
+
+- Capability: review (existing), sessions (existing), execution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: ensures unresolved evidence-only delivery findings stay distinct from accepted decisions and reach re-verification.
+- sessions: confines disposable scratch live trials to their own workspace and checkout boundary and proves the real terminal host.
+- execution: scopes the worker commit rule to the change worktree and proves serial loop execution, recoverability, and convergence live.
+- Objective: Outcome — proves with live evidence that the kit's execution loop and delivery convergence work end to end without leaking outside a disposable boundary.
+
+**Why**
+
+Today, an agent can settle an unresolved evidence-only delivery finding as accepted so no verification follows it, and scratch live trials leak tool output outside their disposable checkout or inherit the caller's workspace. Because of those two gaps, the mechanical execution loop and end-to-end delivery convergence have still not been proved in a clean live run.
+
+**What changes**
+
+- Unresolved evidence-only delivery findings can no longer be silently closed as accepted decisions without verification at the next review.
+- Disposable scratch live trials are guarded against inheriting the caller's host workspace and keep their tool output confined to the disposable checkout.
+- The worker prompt's commit restriction is scoped to the change worktree so live-check workers can commit inside disposable checkouts.
+- A bounded live trial proves real terminal-host execution, serial loop execution, recoverability, and end-to-end delivery convergence, with the selected launcher verified on the scratch workspace.
+
+**You will see**
+
+- Focused tests showing unresolved evidence-only delivery findings cannot bypass re-verification and disposable trial launches stay confined to their own workspace and checkout.
+- A recorded bounded live-trial audit report showing real terminal-host loop execution, recoverability, and end-to-end delivery convergence with clean teardown.
+
+**Not included**
+
+- Shipping a general scratch-trial CLI command or hiding/removing scratch runs as a new sessions requirement (covered by `scratch-runs-leave-nothing`).
+- Re-fixing the already-landed loop filing receipt or wait-timeout code, or closing `loop-filing-and-timeout` / `loop-wait-timeout` records.
+- Promising a per-run dollar spend cap (the host usage interface reports quotas/balances rather than per-run spend; the trial uses a bounded run count and wall-clock limit).
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Prove end-to-end loop convergence in a bounded live trial (live-convergence-proof).
+
+Recommended next step: Start planning `live-convergence-proof` immediately. Nothing depends on anything else.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+Owner requested: "Fix evidence-only settlement and scratch live-trial boundary, and prove loop execution, recoverability, and end-to-end convergence in a bounded live trial". Research verified that the loop filing receipt and wait-timeout fixes are already on main, that the evidence-only settlement gap and scratch live-trial boundary are narrow defect fixes under existing requirements, and that a new bounded live trial requires fresh launch approval in the plan. Shaped as one wanted item (`live-convergence-proof`) so the two prerequisite fixes and the bounded live convergence proof are delivered and verified together.
+
+## Research relied on
+- 234 (draft report): located the evidence-only settlement seam (`finding.mjs`, `action.mjs`, `deliver.mjs`, `hand.mjs`, `rules/findings.md`), confirmed no scratch-trial code exists and mapped the inherited-workspace env and unscoped commit-prompt seams (`launch.mjs`, `hand.mjs`, `standards/live-check.md`, `tests/scratch-trial/README.md`), verified that loop filing receipt and wait-timeout code are already on `main`, and mapped the six open follow-ups and open-plan boundaries.
+
+## Capabilities and overlaps
+- `review` (existing): covers how written work and delivery evidence are checked and how findings are settled; leaves out session placement and execution-loop mechanics. No requirement changes.
+- `sessions` (existing): covers session placement, workspaces, launcher boundaries, and the terminal host; leaves out review settlement rules. No requirement changes.
+- `execution` (existing): covers worker task rules and the serial execution loop; leaves out review settlement and general scratch-run requirements. No requirement changes.
+- Overlaps:
+  - `loop-filing-and-timeout` / `loop-filing-receipt` (open plan at `delivery-review`): kept apart; its disposition contract for `corrected`/`touches: delivery` lines is already on `main`, and this item only closes the remaining `accepted`/`dropped` evidence-only gap and runs a fresh bounded live trial.
+  - `loop-wait-timeout` (wanted item, code on `main`): kept apart; only needs its own delivery review and completion route.
+  - `scratch-runs-leave-nothing` (wanted item, ready): kept apart; it adds a new `sessions` requirement for hidden/self-cleaning scratch runs, whereas this item fixes the immediate disposable-trial boundary without changing requirements.
+
+## Why these items
+One item (`live-convergence-proof`) is the fewest items that deliver what the owner wants: both defect fixes are small prerequisites for a trustworthy bounded live trial, and the owner's outcome is proving loop execution, recoverability, and end-to-end convergence live. Splitting them would require two separate plans and approvals before the live proof could run.
+
+## What comes next
+Start planning `live-convergence-proof` immediately. Nothing depends on anything else.
+
+## Follow-ups read
+- `make-unresolved-evidence-only-delivery-f-20261213` (review): taken up by `live-convergence-proof`.
+- `confine-scratch-live-trial-tool-output-t-20261213` (sessions): taken up by `live-convergence-proof`.
+- `guard-disposable-trial-starts-against-an-20261212` (sessions): taken up by `live-convergence-proof`.
+- `worker-hand-over-prompt-says-commit-noth-20261210` (execution): taken up by `live-convergence-proof`.
+- `check-that-the-selected-live-launcher-ca-20261212` (sessions): taken up by `live-convergence-proof`.
+- `prove-the-terminal-host-against-a-real-p-20261213` (sessions): taken up by `live-convergence-proof`.
+- Other open follow-ups for `review`, `sessions`, and `execution` (including `the-scratch-trial-becomes-a-tool-one-com-20261207`): left for separate work.
