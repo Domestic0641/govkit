@@ -328,3 +328,43 @@ none
 
 ## Findings
 - [corrected] Task 1's evidence was read against `ca8079ad4`, before the revised plan (`c8dba8074`); re-file Task 1's evidence in `execute` so it is at or after `c8dba8074`. · touches: tasks · why: Route to execute to re-file Task 1's unchanged evidence against c8dba8074.
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: loop-wait-timeout
+action: execute
+route: delivered
+date: 2026-12-13
+session: 96bd4470-f16a-4c49-b1a6-5ab10c8fb89a
+authority: none needed
+base: cb510f6f2
+summary: waitWorker repeats bounded 55 s slices across the full wait budget, documented and verified (re-filed against c8dba8074)
+task: 1
+outcome: done
+worker: tasks-20261213135219 · deepseek/deepseek-flash
+
+## Done
+Task 1 (completed by worker `tasks-20261213135219 · deepseek/deepseek-flash` at `494ad3aa4`, unchanged since):
+- `govkit/bin/lib/launch.mjs`: `waitWorker` spends the wait budget in bounded 55 s slices under `LIMIT_MS`, repeating `paseo wait` on per-call `status: "timeout"` until the worker finishes or the full wait budget is exhausted.
+- `govkit/docs/hand-over.md`: documented the bounded per-call repeat in `waitWorker`.
+- `tests/govkit/launch.test.mjs` and `tests/govkit/loop.test.mjs`: added tests proving bounded slice repetition and full-budget timeout handling.
+
+## Proof observed
+- Command: `node --test tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs`
+- Expected: passes with all tests green.
+- Observed: 58/58 tests pass (6.4 s in mechanical delivery check `0002-ce5667f2`).
+
+## Differs from the task
+`govkit/bin/lib/loop.mjs` already passed the configured wait budget to `waitWorker` and needed no edit.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
