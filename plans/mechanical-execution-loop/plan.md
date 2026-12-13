@@ -207,3 +207,16 @@ Actions: none
 Proof: Inspect `govkit/docs/hand-over.md` against `govkit/standards/documentation.md` and the built `launch.mjs`, `hand.mjs`, and `loop.mjs` code; every claim matches the code and states only policy/constraints or user guidance.
 Where: a worker
 Profile: strong-architect: final wording for maintainer documentation
+
+### 7. Fix loop planner-session wake target and mixed-plan task ordering
+Realizes: Mechanical execution runs as a visible background task that wakes the planner only at boundaries; Eligible tasks run through a serial, code-owned execution loop
+Write: `govkit/bin/lib/loop.mjs`, `tests/govkit/loop.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/launch.mjs`
+Mechanical: eligible
+Actions: none
+- 7.1 `govkit/bin/lib/loop.mjs`: Persist the starting planner's session id (`plannerSession` from `ownSession`) in `.govkit/hand/loop-<plan>.json` when `startLoop` launches the loop, and use `state.plannerSession` (falling back to `ownSession` only when absent) in `executionPolicy().notify` so a loop hosted in a Paseo terminal or detached process wakes the planner that started it.
+- 7.2 `govkit/bin/lib/loop.mjs`: Stop `executionPolicy().tasks()` at the first ineligible task in plan order so a direct `executionPolicy` caller on a mixed plan cannot dispatch a later eligible task out of order.
+- 7.3 `tests/govkit/loop.test.mjs`: Add tests verifying that a loop running outside the planner session wakes the persisted `plannerSession` once and that `executionPolicy().tasks()` stops at the first ineligible task.
+Proof: `node --test tests/govkit/loop.test.mjs` exits 0 with all cases passing
+Where: a worker
+Profile: cheap-executor: small targeted bug fix in loop.mjs with direct unit proofs
