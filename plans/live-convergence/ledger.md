@@ -774,3 +774,40 @@ Finding 12.1 (entry 12), commit `d144edb6e`, Task 4 in `plans/live-convergence/p
 
 ## Findings
 - [corrected] Task 4's mechanical proof (`git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md`) exits 129 because `deliver-check` runs proofs in a materialized HEAD snapshot without `.git`; replace it with a file-content check (`grep -q "=review" govkit/docs/action-command.md && grep -q "PASEO_WORKSPACE_ID" govkit/docs/hand-over.md`) · evidence: mechanical check `run 0003-c179176a` (task 4 · exit 129) · touches: tasks · why: Replaced Task 4's git diff proof with grep -q '=review' govkit/docs/action-command.md && grep -q 'PASEO_WORKSPACE_ID' govkit/docs/hand-over.md so it runs cleanly in a materialized HEAD snapshot without .git.
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: delivered
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 189c195c7
+summary: Verified Task 4 documentation updates in action-command.md and hand-over.md against source and ran the amended content proof.
+task: 4
+outcome: done
+worker: tasks-20261213223647 · gemini-4-neon
+
+## Done
+Verified both documentation updates already committed on the branch against `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, and `govkit/bin/lib/launch.mjs`; no further file edits were needed:
+- `govkit/docs/action-command.md` · reader: planners and maintainers · kind: policy/context · point: `--disposition` applies to both `corrected` and `accepted` `touches: delivery` findings on the latest delivery review, and an `accepted` delivery finding reopens no task and must be mapped to `=review` so the delivery reviewer verifies the evidence or decision before delivery passes (task mappings on `accepted` findings are refused with `bad-disposition`).
+- `govkit/docs/hand-over.md` · reader: maintainers and live-trial operators · kind: policy/context · point: every worker or helper start (`paseo run`, the local-service finish-notice start, `paseo terminal`, and plain `pi`) strips inherited caller workspace/session env (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`) and verifies reported placement `cwd` canonically on both Paseo start paths (force-archiving and failing on mismatch, with positive folder/workspace confirmation for Phase 1 primary-checkout research).
+
+## Proof observed
+Ran `grep -q "=review" govkit/docs/action-command.md && grep -q "PASEO_WORKSPACE_ID" govkit/docs/hand-over.md`, which exited 0 with both doc updates present: passed
+
+## Differs from the task
+No edits were needed in `govkit/docs/action-command.md` or `govkit/docs/hand-over.md` because both documentation updates were already committed in an earlier execute round and verified accurate against the implementation; only the amended Task 4 proof was run. Re-run Task 4's proof in the delivery check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
