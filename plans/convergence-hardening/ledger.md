@@ -526,4 +526,4 @@ not applicable: settling findings 7.1–7.4 with `touches: delivery` routed `del
 Delivery-review entry 7 (`5a62687a6`), settlement commit `16727654c`, and `git diff 6e238a99a..HEAD` (0 code lines changed).
 
 ## Findings
-- [open] Code and test fixes for findings 7.1–7.4 have not been executed yet because the settlement used `touches: delivery` instead of `touches: tasks` · evidence: `16727654c` changed only `plans/convergence-hardening/ledger.md` · touches: tasks
+- [corrected] Code and test fixes for findings 7.1–7.4 have not been executed yet because the settlement used `touches: delivery` instead of `touches: tasks` · evidence: `16727654c` changed only `plans/convergence-hardening/ledger.md` · touches: tasks · why: Updated Tasks 1, 2, and 5 in plan.md to address findings 7.1–7.4 and routing through execute.
