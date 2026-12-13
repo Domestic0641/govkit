@@ -209,3 +209,38 @@ Added `govkit/bin/lib/action.mjs` (`readyToPlan`) to Parts affected and Task 1, 
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: draft-plan-open
+action: execute
+route: findings
+date: 2026-12-13
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: 225f7dd1e
+summary: task 1: Guard open-branch plan drafting on plan file existence
+task: 1
+outcome: blocked
+worker: loop-20261213233800
+
+## Done
+No edits made in this attempt: the execution loop refused to launch revised task 1 due to `retry-boundary`.
+
+## Proof observed
+Not run because `govkit hand` refused launch with `retry-boundary`: not verified.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] `retryProblem` in `govkit/bin/lib/hand.mjs` blocks retrying a revised eligible task after a plan revision because `previousAttempt` matches prior failed hand-overs from earlier commits · evidence: loop-20261213233800 failed with `retry-boundary (stop): the retry of task 1 pins terms that differ from the hand-over tasks-20261213232954, which did not pass (write, taskSha1)` · touches: meaning
