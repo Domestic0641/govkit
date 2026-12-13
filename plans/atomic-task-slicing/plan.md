@@ -293,3 +293,13 @@ Actions: Create and use a disposable test project inside this change's folder, t
 Proof: The trial record shows reached runs, pass counts and cost, based on the saved hand-off, allowed diff, intake and observed proof, or reports the precise setup blocker.
 Where: here: the owner expressly approved only the outer planner setup and orchestration exception for this one disposable trial. A real low-cost worker performs the fixture task without commits.
 
+### 14. Restore the existing packet observation case
+
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Read: `tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`
+Actions: none
+- 14.1 `tests/govkit/hand-shared.mjs`: In HPLAN task 2 change only its Proof line from the backticked README command back to `Proof: passes`, the original observation-only proof present immediately before the delivery commit that reversed it. Keep all task fields and other shared fixtures unchanged.
+- 14.2 `tests/govkit/hand-packets.test.mjs`: In the existing “B packet plan-review and delivery-review” case restore only its original `assert.match(skeleton(q), …)` assertion that checks `observation: not run by the command` between the task 1 command result and the mechanical check. Remove only the substitute task 2 command assertion and its comment. The delivery commit that reversed the observation shows the exact lines to undo. Do not edit the new launch-intent test, any other assertion, or product code. The owner answered “Yes” to this restoration and continuing the existing delivery.
+Proof: `node --test --test-name-pattern="B packet plan-review and delivery-review|atomic task dispatch|atomic prelaunch pin|atomic unresolved launch|atomic launch intent guard|B packet kit text" tests/govkit/hand-packets.test.mjs` passes, including the restored observation assertion and both launch guards.
+Where: a worker
+Profile: cheap-executor: two exact test-only reversals with one focused proof
