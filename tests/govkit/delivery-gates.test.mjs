@@ -358,6 +358,15 @@ function buildRevised(repo, {evidence = 'done', after = null} = {}) {
   route(c, {action: 'planning', ...P, route: 'corrected'});
   if (after === 'code') { writeFileSync(join(wt, 'search.txt'), 'CHANGED-AFTER-EVIDENCE\n'); commit(wt, 'a later code change'); }
   if (after === 'task') { writeFileSync(plan, read(plan).replace('`test -f search.txt` shows the file', '`test -f search.txt` shows the file and it is not empty')); commit(wt, 'a later task change'); }
+  // A base forged to the plan-only correction made after the evidence: the entry was added before it, so the claim is false.
+  if (after === 'forged') {
+    const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger), later = git(wt, 'rev-parse', 'HEAD').trim();
+    const ev = parseLedger(text).entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence'));
+    const raw = ev.raw.replace(/^base: .*$/m, `base: ${later.slice(0, 9)}`);
+    assert.notEqual(raw, ev.raw, 'the evidence base is forged');
+    writeFileSync(ledger, text.replace(ev.raw, raw));
+    commit(wt, 'a forged base');
+  }
   return wt;
 }
 const revised = (repo, o = {}) => built(repo, buildRevised, o);
@@ -372,9 +381,11 @@ test('verdict: a plan-only review and correction after the evidence keep an unch
 }));
 
 test('verdict: forged, changed-code and changed-task evidence is still refused after a plan-only revision', () => {
-  for (const o of [{evidence: 'stale'}, {after: 'code'}, {after: 'task'}]) inRepo(repo => {
+  // Each refusal is named, not any refusal that happens to mention evidence: an out-of-window root base, an in-window base forged to the commit
+  // after the evidence and a code change after it stop as stale evidence; a task change after it is caught first as a plan that moved.
+  for (const [o, why] of [[{evidence: 'stale'}, /\bevidence-stale\b/], [{after: 'forged'}, /\bevidence-stale\b/], [{after: 'code'}, /\bevidence-stale\b/], [{after: 'task'}, /\b(plan-moved|evidence-stale)\b/]]) inRepo(repo => {
     const wt = revised(repo, o);
-    stopsWith(() => passDeliveryReview(wt), /base|stale|evidence|code|task|moved|ready|check/i);
+    stopsWith(() => passDeliveryReview(wt), why);
   });
 });
 

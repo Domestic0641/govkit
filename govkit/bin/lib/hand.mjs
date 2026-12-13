@@ -5,7 +5,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync,
 import {basename, join} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
-import {newEntry, parseLedger, SEP} from './records.mjs';
+import {newEntry, parseLedger, serializeLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
@@ -903,11 +903,16 @@ function appendEntries(ctx, {h, t, repo, dir, started, draftFile, draftPath, ent
     let parsed = null; try { parsed = cur === null ? null : parseLedger(cur); } catch { /* not a ledger: append */ }
     const answered = parsed ? parsed.entries.some(e => hv(e, 'summary') !== '') : false;
     const untouched = cur === null || (started.drafts?.[draftFile] && sha1(cur) === started.drafts[draftFile].sha1 && !answered);
-    let have = []; try { have = cur === null ? [] : parseLedger(cur).entries.map(e => e.raw.trim()); } catch { /* not a ledger: append */ }
+    // A draft that holds filed entries may still end in the blank skeleton a later start put after them. It carries no result, and filing after it
+    // would leave it between the filed entries, where submission reads it as an unanswered entry and refuses the draft: it is dropped first.
+    let kept = cur;
+    if (parsed && answered) { let last = -1; parsed.entries.forEach((e, i) => { if (hv(e, 'summary') !== '') last = i; });
+      if (last >= 0 && last < parsed.entries.length - 1) kept = serializeLedger({...parsed, entries: parsed.entries.slice(0, last + 1)}); }
+    let have = []; try { have = kept === null ? [] : parseLedger(kept).entries.map(e => e.raw.trim()); } catch { /* not a ledger: append */ }
     // Taken before (a wait cut short after the draft was written): not appended again.
     let written;
-    if (!untouched && taken.every(e => have.includes(e.raw.trim()))) written = cur;
-    else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
+    if (!untouched && taken.every(e => have.includes(e.raw.trim()))) { written = kept; if (kept !== cur) writeFileSync(draftPath, kept); }
+    else { written = (untouched ? added : kept.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
     const k = kindOfFile(draftFile), receipt = receive(ctx, {t, stage: stageOf(repo, t), dir, file: draftFile, path: draftPath, text: written, kind: k.kind});
     return {written: receipt.text, receipt};
   } finally { unlock(); }

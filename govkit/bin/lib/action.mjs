@@ -9,7 +9,7 @@ import {renderCard, templateOf, projectPlanning} from './render.mjs';
 import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
-import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
+import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, codeId, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {intakeText, standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT} from './plan.mjs';
@@ -1099,6 +1099,16 @@ function withdrawnEntry(ctx, t, started, owner, bare, unapproved = false) {
   return raw;
 }
 
+// The commit that added each plan-ledger entry, by entry number: the first commit on this branch whose ledger holds it (a plan's ledger is short).
+function addedCommits(repo, t) {
+  const commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(t.name)], {soft: true}) ?? '').split('\n').filter(Boolean), out = new Map();
+  for (const h of commits) {
+    let es = []; try { es = parseLedger(readAt(repo, h, planLedger(t.name)) ?? '').entries; } catch { continue; }
+    for (const x of es) if (!out.has(x.number)) out.set(x.number, h);
+  }
+  return out;
+}
+
 // The gate a passing delivery verdict passes: one active check generation, then each task's current evidence with a verified proof, a
 // base at or after the plan review, and an authority the commands write. A refusal names what is missing; it never substitutes a guess.
 function passEvidenceGate(repo, t) {
@@ -1109,7 +1119,7 @@ function passEvidenceGate(repo, t) {
     throw refuse('check-unfinished', 'stop', `the last delivery check of ${t.name} ${run.state} (run ${run.id}); a passing verdict needs a passing check of this code: govkit deliver-check ${t.name}.`);
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const tasks = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').tasks.filter(x => x.n !== null), ev = es.filter(e => hv(e, 'kind') === 'evidence');
-  const rb = commitOf(repo, reviewBase(repo, t)) ?? reviewBase(repo, t), done = deliveredTasks(repo, t.name);
+  const rb = commitOf(repo, reviewBase(repo, t)) ?? reviewBase(repo, t), done = deliveredTasks(repo, t.name), addedBy = addedCommits(repo, t);
   for (const task of tasks) {
     const e = ev.findLast(x => Number(hv(x, 'task')) === task.n);
     if (!e) throw refuse('evidence-missing', 'stop', `task ${task.n} has no evidence entry; a passing verdict needs every task's evidence, not a promise of it: govkit next ${t.name}.`);
@@ -1121,13 +1131,16 @@ function passEvidenceGate(repo, t) {
     const base = hv(e, 'base') || '', at = base ? git(repo, ['rev-parse', '--verify', '--quiet', `${base}^{commit}`], {soft: true})?.trim() : null;
     // A plan-only revision after the evidence (a task correction, or a review of the plan alone) moves the review base past it while the task and
     // its code stay as they were: `deliveredTasks` holds the task and its code against the commit that added this entry, so its evidence stands and
-    // a pass does not need it recorded again. The entry's base must still be on this branch and after the plan's first write, or it is forged or unrelated.
-    const afterReview = at && git(repo, ['merge-base', '--is-ancestor', rb, at], {soft: true}) !== null;
-    const written = writtenFirst(repo, t), settled = at && done.has(task.n)
-      && git(repo, ['merge-base', '--is-ancestor', at, 'HEAD'], {soft: true}) !== null
-      && !!written && git(repo, ['merge-base', '--is-ancestor', written.commit, at], {soft: true}) !== null;
+    // a pass does not need it recorded again. Whichever way it stands, the base is bound to that commit: no earlier than the plan's first write (a
+    // forged root is unrelated), no later than the entry's own commit (a base after the evidence is forged in, which the review-base way would take),
+    // and it must hold the code the entry was added on (its parent's; a later plan-only commit is the same code, a changed one is stale evidence).
+    const written = writtenFirst(repo, t), added = at ? addedBy.get(e.number) ?? null : null;
+    const genuine = !!written && git(repo, ['merge-base', '--is-ancestor', written.commit, at], {soft: true}) !== null
+      && !!added && git(repo, ['merge-base', '--is-ancestor', at, added], {soft: true}) !== null;
+    const afterReview = genuine && git(repo, ['merge-base', '--is-ancestor', rb, at], {soft: true}) !== null;
+    const settled = genuine && done.has(task.n) && codeId(repo, t.name, at) === codeId(repo, t.name, `${added}^`);
     if (!afterReview && !settled)
-      throw refuse('evidence-stale', 'stop', `task ${task.n}'s evidence was read against ${base || 'no base'}, which is not at or after the plan review (${String(rb).slice(0, 9)}); that evidence is stale: check the correction again.`);
+      throw refuse('evidence-stale', 'stop', `task ${task.n}'s evidence was read against ${base || 'no base'}, which is neither at or after the plan review (${String(rb).slice(0, 9)}) nor the code its entry (${added ? String(added).slice(0, 9) : 'none found'}) was added on; that evidence is stale: check the correction again.`);
     const who = hv(e, 'authority') || '';
     if (!/^(none needed|yes|the owner|waived)\b/i.test(who) && !/\bthe owner\b/i.test(who))
       throw refuse('evidence-authority', 'stop', `task ${task.n}'s evidence carries the authority "${who}", which no command writes; its provenance is not established, so it cannot support a pass.`);

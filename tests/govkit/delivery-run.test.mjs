@@ -402,6 +402,27 @@ test('wakeup: the check wake-up is removed when the change ends', () => inRepo(r
   assert.equal(existsSync(runDir), false, 'the ended change removed the check\'s storage');
 }));
 
+// A run that may still be going holds its own storage: cleanup keeps it with the reason, and only a run whose stop is known
+// is removed. This is the refusal side of the change's cleanup, not just its removal.
+test('forget: a run that may still be running keeps its storage and says why; a terminal one is removed', () => inRepo(repo => {
+  seed(repo);
+  const began = R.begin(repo, {name: 'p1', inputs: 'inputs-1'});
+  assert.equal(began.state, 'running');
+  const runDir = join(git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'govkit', 'verification', 'p1');
+  assert.ok(existsSync(join(runDir, 'run.json')), 'the claimed run kept its record');
+  const fg = R.forget(repo, {name: 'p1'});
+  assert.equal(fg.removed, false, 'a run that may still be going is not removed');
+  assert.match(String(fg.why), /running/, `the refusal names the run and its state: ${fg.why}`);
+  assert.ok(existsSync(runDir), 'its storage is kept');
+  assert.equal(R.readRun(repo, 'p1')?.id, began.id, 'its record is kept as it was');
+  // Once the run reaches a terminal state, the same call removes it: the refusal was about the live run, not the storage.
+  R.finish(repo, {name: 'p1', id: began.id, state: 'failed'});
+  const after = R.forget(repo, {name: 'p1'});
+  assert.equal(after.removed, true, 'a terminal run is removed');
+  assert.equal(existsSync(runDir), false, 'its storage is gone');
+  assert.equal(R.readRun(repo, 'p1'), null, 'its record is gone');
+}));
+
 // The passed result of a background check is the start's result: a second start on the same code reads it as its own and claims
 // no second generation, so the same check is never run twice for one delivery.
 const storedCheck = wt => { try { return JSON.parse(readFileSync(join(draftsIn(wt), '.start.json'), 'utf8')).deliverCheck; } catch { return null; } };

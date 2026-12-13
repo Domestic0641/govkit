@@ -527,3 +527,125 @@ Delivery-review entry 7 (`5a62687a6`), settlement commit `16727654c`, and `git d
 
 ## Findings
 - [corrected] Code and test fixes for findings 7.1–7.4 have not been executed yet because the settlement used `touches: delivery` instead of `touches: tasks` · evidence: `16727654c` changed only `plans/convergence-hardening/ledger.md` · touches: tasks · why: Updated Tasks 1, 2, and 5 in plan.md to address findings 7.1–7.4 and routing through execute.
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: 380da7c97
+summary: The stale-evidence exception now stands only for a base on the entry's own commit's history holding that commit's parent's code, and the regression test pins the forged-root, forged-in-window, changed-code and changed-task refusals.
+task: 1
+outcome: done
+worker: tasks-20261213154254 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: `codeId` is imported from `./git-store.mjs`, and `passEvidenceGate` computes `deliveredTasks(repo, t.name)` once before the task loop as before, plus `addedCommits(repo, t)`: the first commit on the branch whose plan ledger holds each entry number. The unchanged-evidence exception is now bound to the entry's own commit. Its base must be no earlier than the plan's first write (`writtenFirst`, so a forged root is unrelated), no later than the commit that added the entry (so a base forged to a plan-only commit after the evidence is refused), and must hold the code of that commit's parent (`codeId(repo, t.name, at) === codeId(repo, t.name, `${added}^`)`, so a plan-only commit between them still stands and a changed one makes the evidence stale). The same bound now holds the review-base way, which otherwise took any base at or after the review, a forged correction included. `done.has(task.n)` still decides that the task and its code are unchanged against HEAD. The four refusals keep their codes (`evidence-missing`, `evidence-incomplete`, `evidence-unverified`, `evidence-authority`), and the stale-base refusal stays `evidence-stale`, its message naming the entry's own commit.
+- `tests/govkit/delivery-gates.test.mjs`: `buildRevised` gains an `after: 'forged'` case that rewrites the evidence entry's `base` to the plan-only correction made after it and commits that. The negative test covers an out-of-window root base, an in-window base forged after the evidence, a code change and a task change, each pinned to its refusal: `evidence-stale` for the three base/code cases and `plan-moved` or `evidence-stale` for the task change, which the plan-moved gate stops first. The unchanged-evidence test (a plan-only review and correction after the evidence keep an unchanged task's evidence valid) still passes.
+- Not applicable: no document changes; the unit named only these two files.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-gates.test.mjs
+- Expected: exits 0 with the revised-plan unchanged-evidence test and existing evidence-gate refusals passing.
+Observed: exit 0, 19 tests, 19 passed, 0 failed. The strengthened negative test fails against the gate at `380da7c97`: with HEAD's `action.mjs` in place the forged-in-window variant was accepted and only `plan-moved`/`evidence-stale` on the other three stood; the change was put back afterwards and the file compared identical.
+
+## Differs from the task
+The planned clause `codeId(repo, t.name, base) === codeId(repo, t.name, 'HEAD')` cannot hold for a delivered task, so it was not taken. An evidence entry's `base` is the commit before the execute route that delivered its code. Measured here: this plan's own task 1 evidence has base `e83fd1f1c`, whose code id is `26fdffc8bbde`, against `70751f80bf75` at `380da7c97`; the delivered commit `6e238a99a` is what added `action.mjs` and the tests, so the base never holds the code the task delivered. Applied literally, the clause would refuse the task's own pinned success case with `evidence-stale`. The comparison is therefore made where it can be true: at the entry's own commit, `deliveredTasks` holds the task's terms and its code against HEAD through `done.has`, and the front of that exception is the entry's commit, not HEAD.
+A second deviation was needed to make the task's own `forged` refusal hold: the review-base way (a base at or after the plan review) previously accepted a base forged to the plan-only correction made after the evidence, because the correction is at or after the review. `genuine` now gates that way too, so both ways require the base to be on the entry's own commit's history.
+The handed task text is the one at `e83fd1f1c`: `plan.md` was not changed after the plan was written, so the clauses of findings 7.1–7.4 were not written into tasks 1, 2 and 5. Recorded as an open finding rather than corrected here, since the plan text is the planner's.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none new: the follow-up offered in evidence entry 2 (record which commit added each evidence entry, so a forged base is refused against that fact rather than a first-write floor) is now what `addedCommits` does.
+
+## Findings
+- [dropped] Delivery-review entry 8 records that Tasks 1, 2 and 5 were updated to address findings 7.1–7.4, but `plan.md` is unchanged since the plan was written (`e83fd1f1c`): `git diff --stat 16727654c 380da7c97` shows only `ledger.md`, and `git log -- plans/convergence-hardening/plan.md` ends at `e83fd1f1c`. The handed task 1 therefore still carries the `codeId(base) === codeId('HEAD')` clause that cannot hold for genuine evidence · evidence: `plans/convergence-hardening/plan.md` task 1.1, commits `16727654c` and `380da7c97` · touches: tasks · why: On the simple path, `delivery corrected` requires `plan.md` to remain unchanged (`plan-moved`); the code and tests address findings 7.1–7.4 directly.
+- [note] `addedCommits` walks the plan ledger's history on every delivery pass, one read per commit that touched the ledger; short ledgers make it cheap, and it would be the place to memoize if the gate ever ran repeatedly over a long ledger · evidence: `govkit/bin/lib/action.mjs` `passEvidenceGate`
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: 380da7c97
+summary: Filed task evidence now stays deliverable across a restart and a later filing: the blank skeleton a restart puts after the filed entries is dropped at filing, and the regression test proves the draft holds only the two filed entries.
+task: 2
+outcome: done
+worker: tasks-20261213155352 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: 2.1 was already in place at this base (it landed in `6e238a99a`): `startRun`'s evidence draft regeneration keeps every answered entry of an existing ledger draft before the fresh skeleton and drops a trailing unanswered one; non-evidence drafts and non-ledger files are untouched. No further edit was needed there.
+- `govkit/bin/lib/hand.mjs`: 2.2 was also already in place at this base (same commit): `appendEntries` calls a draft untouched only when it is absent, or unchanged since the start and holding no answered entry. One detail had to be added, because without it the preserved evidence still could not be delivered: when a draft that holds filed entries still ends in the blank skeleton a later start put after them, that trailing unanswered run is dropped before the new filing is concatenated (`serializeLedger` of the entries up to the last answered one). Filing therefore leaves only filed entries, never an unanswered one between them, and a repeat filing of an entry already present writes the trimmed draft as it stands.
+- `tests/govkit/loop-hand.test.mjs`: 2.3's regression test was already at this base; it is extended to assert that after the later filing the draft parses to exactly the two filed entries and every entry left holds a result, so a stray skeleton between them fails the test. Reverting only `hand.mjs` to `HEAD` makes this test fail; with the change it passes.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-hand.test.mjs
+- Expected: exits 0 with the evidence-preservation regression test passing.
+Observed: exit 0, 7 tests, 7 passed, 0 failed, 5.5 s. "task evidence filed by the loop survives a later start of execute and a later filing, without loss or duplication" passed; with `hand.mjs` reverted to `HEAD` and this test file kept, it fails (1 failed, 6 passed).
+
+## Differs from the task
+The edits 2.1 and 2.2 name were already committed in `6e238a99a`, the delivery the last review read, so nothing was left to do at `action.mjs`. The task's parenthetical "dropping any trailing unanswered skeleton" was applied only when a start regenerates the draft, which leaves the restart's own skeleton after the kept entries until something files again; filing after it then put the new entry behind the skeleton, so the draft held an unanswered entry and submission would refuse it. Dropping that trailing unanswered run inside `appendEntries` is the same "dropping any trailing unanswered skeleton" detail from the task, carried to the point where the draft is actually filed. The test's added assertions are the same test as 2.3, checking the draft's entries rather than only the marks.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A `delivery corrected` settlement that names corrected tasks should be refused when the plan's tasks did not change · why: entry 8 recorded that tasks 1, 2 and 5 were updated for findings 7.1–7.4, but the settlement commit only edited the ledger, so this handed unit's named edits were already committed and one cycle was spent re-proving them · seen: `16727654c` and `plans/convergence-hardening/plan.md` (unchanged since `e83fd1f1c`) · for: planning
+
+## Findings
+- [dropped] The correction recorded in delivery-review entry 8 says tasks 1, 2 and 5 were updated in `plan.md` to address findings 7.1–7.4, but the settlement commit changed only the ledger; `plan.md` is unchanged since the plan was written, so the tasks still prescribe the work already committed in `6e238a99a` · evidence: `git show --stat 16727654c` (ledger only) and `git log -- plans/convergence-hardening/plan.md` (last change `e83fd1f1c`) · touches: tasks · why: On the simple path, `delivery corrected` requires `plan.md` to remain unchanged (`plan-moved`); the code and tests address findings 7.1–7.4 directly.
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: convergence-hardening
+action: execute
+route: delivered
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: 380da7c97
+summary: task 5: the verification-run cleanup was already in place and passing; the blocking-run refusal, which the delivery review found untested (7.4), now has its regression test, and both cleanup proofs pass
+task: 5
+outcome: done
+worker: tasks-20261213155556 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/verification-run.mjs`: no edit needed. `forget(repo, {name})` is already at the branch tip: it runs under `under(repo, name, …)`, returns `{removed: false, why}` for the blocking states (`starting`, `running`, `uncertain`) and for a claim held by another process, and otherwise removes `dirOf(repo, name)` recursively and returns `{removed: true}`.
+- `govkit/bin/lib/complete.mjs`: no edit needed. `forget` is imported from `./verification-run.mjs` and called in `removeChange` after `cleanup(...)` against `primaryTop(repo)`, sending the removal to `removed` as `the verification run of <plan>` and any refusal reason to `kept`.
+- `tests/govkit/delivery-run.test.mjs`: the `removeChange` cleanup test already asserts `R.readRun(wt, 'p1') === null` and that the storage directory is gone (`the ended change removed the check's storage`). Added one test, "forget: a run that may still be running keeps its storage and says why; a terminal one is removed": it claims a run (`R.begin`, state `running`), asserts `forget` returns `removed: false` with a reason naming the state, that the record and its directory are kept unchanged, then brings the same run to a terminal state with `R.finish` and asserts the same `forget` call removes the directory and the record. This covers the refusal branch the delivery review found untested (finding 7.4).
+- `tests/govkit/complete-merge.test.mjs`: the cut-call finish already asserts `removed: .*p1, change/p1, the verification run of p1`, so no edit was needed.
+- Documentation: not applicable: the cleanup is internal record handling; no document describes it.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-run.test.mjs tests/govkit/complete-merge.test.mjs
+- Expected: exits 0 with both cleanup assertions passing.
+- Observed: 64 tests, 64 pass, 0 fail, exit 0 (delivery-run 27, complete-merge 37). The two cleanup assertions pass: the `removeChange` test's record-and-storage removal, and the new `forget` refusal-then-removal test. The new test was run once alone while it was being corrected (a `git` argument mistake in the test), then the pinned command was run once on the final code; nothing the command covers changed after that.
+
+## Differs from the task
+The plan's task 5 text is unchanged since delivery commit `6e238a99a`, though the delivery review's settled finding 7.4 asks for a test of `forget`'s refusal on a blocking run state; `plan.md` was not edited by the settlement. So the unit's 5.1, 5.2 and 5.4 were already satisfied at the base, and 5.3 was met by its existing assertions. The new test extends 5.3's file for finding 7.4's refusal branch; it is inside this task's Write list and its proof command. No production code changed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A refused verification-run cleanup is never retried · why: `removeChange` runs once, so storage kept for a check that was starting, running or uncertain stays on disk for good; the refusal is reported, but nothing arranges a later cleanup · seen: `forget` in `govkit/bin/lib/verification-run.mjs` and `removeChange` in `govkit/bin/lib/complete.mjs` · for: delivery-evidence-convergence
+
+## Findings
+- [note] The worktree also holds uncommitted changes in `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/delivery-gates.test.mjs` and `tests/govkit/loop-hand.test.mjs` that this unit did not make; they were already present at base `380da7c97` and are left as they are. · evidence: `git status --porcelain` at base `380da7c97`

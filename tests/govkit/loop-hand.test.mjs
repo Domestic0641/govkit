@@ -9,6 +9,7 @@ import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
+import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
 
 after(cleanup);
@@ -178,4 +179,9 @@ test('task evidence filed by the loop survives a later start of execute and a la
   assert.equal(both.match(/FIRST-EVIDENCE-MARK/g).length, 1, 'the earlier entry is neither lost nor duplicated');
   assert.equal(both.match(/SECOND-EVIDENCE-MARK/g).length, 1);
   assert.ok(both.indexOf('FIRST-EVIDENCE-MARK') < both.indexOf('SECOND-EVIDENCE-MARK'), 'the earlier entry stays first');
+  // The skeleton the restart put after the kept entry carries no result: filing drops it rather than leaving it between the filed entries,
+  // where submission would read it as another unanswered entry and refuse the draft.
+  const filed = parseLedger(both).entries;
+  assert.equal(filed.length, 2, 'the two filed entries and no stray skeleton');
+  for (const e of filed) assert.notEqual((e.header.find(h => h.key === 'summary')?.value ?? '').trim(), '', 'every entry left holds a result');
 }));
