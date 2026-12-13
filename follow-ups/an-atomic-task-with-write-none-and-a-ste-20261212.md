@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: atomic-task-slicing
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Accept merge
