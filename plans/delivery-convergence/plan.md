@@ -237,7 +237,7 @@ Profile: normal-planner: crash boundaries, lease ownership and final result fenc
 
 ### 7. Deliver and recover notifications without an early verdict
 Realizes: The delivery passes only after mechanical checks and review against the plan; Long verification returns without the owner chasing it
-Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/delivery-run.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/deliver.test.mjs`, `new: govkit/bin/lib/verification-run.mjs`
+Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/record-cmd.mjs`, `tests/govkit/delivery-run.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/launch-contract.test.mjs`, `new: govkit/bin/lib/verification-run.mjs`
 Actions: none
 - 7.1 `govkit/bin/lib/launch.mjs`: Use the fenced lifecycle from task 6 in the same hand-over. Deliver check-ended notices through the existing host-adapter boundary and its timed recovery path without launching an agent to supervise the check. A host without demonstrated notification/recovery capability uses foreground verification.
 - 7.2 `govkit/bin/govkit.mjs`: Expose run status and retrieval via existing check/next/status surfaces; keep prior flags usable without letting a partial or fresh request bypass one-active-run or final-verdict checks.
@@ -245,8 +245,9 @@ Actions: none
 - 7.4 `govkit/bin/lib/hand.mjs`: Represent running checks in status and keep reviewer dispatch on the existing independence boundary; safely resume when the same result is delivered again. Packet assembly is a consumer only, including missing, pending and stale evidence; it never launches, waits for, or replaces a check.
 - 7.5 `govkit/bin/lib/record-cmd.mjs`: Keep an explicitly pending or unavailable mechanical result out of the record of proof. Promote only the matching terminal effect once through a governed record. Record creation, reads and submission likewise only consume validated evidence or explicitly pending, stale or unavailable state. Never call an entry point that can launch verification from these readers.
 - 7.6 `tests/govkit/delivery-run.test.mjs`: Add bounded fake-host controls that drive the normal delivery start, verify no duplicate launch when packet or record creation sees absent, pending or stale evidence, and retain the existing dropped-notice and foreground controls. Do not weaken any pinned assertion.
+- 7.7 `tests/govkit/launch-contract.test.mjs`: Exercise `notify` in the adapter contract `calls` map so every operation in `OPERATIONS` is covered.
 Proof: `node --test --test-name-pattern="^(notification|verdict):" tests/govkit/delivery-run.test.mjs tests/govkit/delivery-gates.test.mjs`; expect exit 0 with both groups exercised, including dropped-notice recovery through the host/next boundary and refusal of an early verdict.
-Where: a worker
+Where: this session
 Profile: normal-planner: session wake-up, verdict and combined record boundary
 
 ### 8. Give reviewers current authority and attributable prior evidence

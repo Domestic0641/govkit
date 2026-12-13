@@ -1825,5 +1825,24 @@ All 32 proof-confirmed scenarios are backed by passing task proofs in the mechan
 none
 
 ## Findings
-- [open] The project check fails because adding `notify` to `OPERATIONS` in `govkit/bin/lib/launch.mjs` broke the adapter contract test in `tests/govkit/launch-contract.test.mjs` (`assert.deepEqual(Object.keys(run), OPERATIONS)`), which does not yet exercise `notify` · evidence: Mechanical check project check output (exit 1, 311.6 s), `govkit/bin/lib/launch.mjs` line 353, and `tests/govkit/launch-contract.test.mjs` lines 66-81 · touches: delivery
+- [corrected] The project check fails because adding `notify` to `OPERATIONS` in `govkit/bin/lib/launch.mjs` broke the adapter contract test in `tests/govkit/launch-contract.test.mjs` (`assert.deepEqual(Object.keys(run), OPERATIONS)`), which does not yet exercise `notify` · evidence: Mechanical check project check output (exit 1, 311.6 s), `govkit/bin/lib/launch.mjs` line 353, and `tests/govkit/launch-contract.test.mjs` lines 66-81 · touches: delivery · why: added `tests/govkit/launch-contract.test.mjs` to task 7 (step 7.7) to exercise `notify` in the adapter contract test
 - [note] `tests/govkit/test-times.test.mjs` was updated by task 9 without being listed on task 9's Read or step lines; the edit is required by the new structured permission contract and stays within `tests/govkit/` · evidence: Mechanical check `unplanned file (1)` and `git diff ab106bf56..8937530a8 -- tests/govkit/test-times.test.mjs`
+
+---
+
+entry: 41
+kind: owner-answer
+record: plan-ledger
+plan: delivery-convergence
+action: planning
+route: corrected
+date: 2026-12-13
+session: 73ebe1ce-c6f2-4000-9af6-98d9e00c9985
+authority: Yes
+base: 1ca807482
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 14
+- entry 17
+- entry 40
