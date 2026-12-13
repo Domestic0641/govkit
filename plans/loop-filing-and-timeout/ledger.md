@@ -1686,3 +1686,53 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 29
+kind: delivery-review
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: none needed
+base: 603bcd222
+summary: Code, diff, Meaning, and evidence for tasks 8–12 address all 11 findings from entry 19, but the mechanical check (run 0002-640cdb74) is still running and no proof or project-check result is available yet.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+the check is running (run 0002-640cdb74): no result may be recorded until it ends
+
+## Mechanical check
+the check is running (run 0002-640cdb74): no result may be recorded until it ends
+
+## What was read and what the check flagged?
+Read the packet in full (parts 1–6), `plans/loop-filing-and-timeout/plan.md` at HEAD (`603bcd222`), the Meaning diff and code diff `b5fc3e6cd..603bcd222`, commit history including checkpoint `ca670b81d`, evidence entries 21, 22, 23, 24, 27, and 28, and the changed files list. The mechanical check (`run 0002-640cdb74`) is still running (`no result may be recorded until it ends`), so neither the task proofs nor the project check have completed results to read.
+
+## Is each task delivered as planned?
+- Task 8 (evidence entry 21): diff adds the `correction routing guard`, `correction evidence guard`, and `correction compatibility` tests across `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, and `tests/govkit/hand-rereview.test.mjs`, restoring both full-suite fixtures and using a copied approved-repair fixture (`approvedRepair`). Matches plan.
+- Task 9 (evidence entry 22): commit `ca670b81d` (parent `b306388d3`) contains only the four permitted test files from task 8, preceding all corrective runtime edits. Matches plan.
+- Task 10 (evidence entry 23): `govkit/bin/lib/action.mjs` rejects `--disposition` on unrelated routes and pre-yes `corrected`, refuses `delivery corrected` when a settled line touches `tasks` or `meaning`, compares task terms against `standingPlan` for mixed `corrected`, runs `thirdRound` before disposition parsing, and prints conditional `delivery corrected` destinations in `startRun`. Matches plan.
+- Task 11 (evidence entry 24): `govkit/bin/lib/deliver.mjs` adds `repairFreshness` (checking latest entry addition after correction, `done` outcome, `entrySound` proof/authority, base ancestry, and standing terms/code) shared by `outstandingRepairs` and `pendingTaskList`; `govkit/bin/lib/action.mjs` reads `answeredDraftEntries` in `startRun` so repaired tasks are not re-handed, adds `loopQueue` so ordinary mixed execution stays on direct hand, and removes `Where: here` override in `handedWork`; `govkit/bin/lib/hand.mjs` refuses `Where: here` in both `tasksInputs` and `loopInputs`. Matches plan.
+- Task 12 (evidence entries 27–28): `tests/govkit/hand-shared.mjs` updates `HPLAN` to `Where: a worker`, and `tests/govkit/hand-rereview.test.mjs` preserves explicit `Where: here` for planner-only tests and passes a worker plan to `deliverable`. Matches plan.
+- Proof verification: cannot be confirmed because mechanical check `run 0002-640cdb74` is still running; no task proof or project check result is recorded yet.
+
+## Did anything unplanned change?
+No. Every file changed in `b5fc3e6cd..603bcd222` (`govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-shared.mjs`) is named by tasks 8–12 and the revised Meaning, and every edit stays within its task scope.
+
+## Was every action taken covered by an approval?
+Compared evidence entries 21, 22, 23, 24, 27, and 28 against the tasks' `Actions:` lines and the plan's `Actions that need a yes`. Only entry 22 (task 9) recorded an action: the one local test-only checkpoint commit `ca670b81d` on the change branch, which is covered by task 9's `Actions:` line and the owner's authorization. All other entries since entry 19 recorded `none`.
+
+## Were the planned tests and documents made?
+The planned corrective tests in tasks 8 and 12 were written in the four test files and `tests/govkit/hand-shared.mjs`, keeping the testing standard (copied starting state via `built` for `approvedRepair`, no duplicated builders, check-only non-mutation assertions, and preserved compatibility assertions). No new documentation was planned in tasks 8–12. However, the mechanical check (`run 0002-640cdb74`) has not finished, so the proof of record that all planned tests and the project check pass is not yet available.
+
+## Is each scenario shown by evidence?
+unchanged since entry 19
+
+## What could be improved
+none
+
+## Findings
+- [open] The mechanical delivery check (run 0002-640cdb74) is still running, so no proof or project-check result is available to verify tasks 8–12 and the full suite at 603bcd222 · evidence: packet Mechanical check / Proofs run, `.govkit/drafts/plan-loop-filing-and-timeout/plan-ledger.delivery-review.md` · touches: delivery
