@@ -347,3 +347,158 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: delivery-review
+record: plan-ledger
+plan: convergence-hardening
+action: delivery-review
+route: findings
+date: 2026-12-13
+session: cec6751a-6686-4472-ae2a-bb8123845ce7
+authority: none needed
+base: 6e238a99a
+summary: All five proofs and the project check passed, but the review found weakened evidence provenance, an incomplete draft after restart, and gaps in the regression proofs.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test tests/govkit/delivery-gates.test.mjs` · exit 0 · 48.2 s · expected exit 0
+    # Subtest: case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused
+    ok 19 - case-replay: grouped findings, their own settlements, distinct send-backs, a timing-only resume and a duplicate requirement refused
+      ---
+      duration_ms: 4039.939374
+      type: 'test'
+      ...
+    1..19
+    # tests 19
+    # suites 0
+    # pass 19
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 48193.537417
+- task 2 · `node --test tests/govkit/loop-hand.test.mjs` · exit 0 · 5.5 s · expected exit 0
+    # Subtest: task evidence filed by the loop survives a later start of execute and a later filing, without loss or duplication
+    ok 7 - task evidence filed by the loop survives a later start of execute and a later filing, without loss or duplication
+      ---
+      duration_ms: 1757.816701
+      type: 'test'
+      ...
+    1..7
+    # tests 7
+    # suites 0
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5491.671835
+- task 3 · `node --test tests/govkit/hand-packets.test.mjs` · exit 0 · 80.5 s · expected exit 0
+    # Subtest: atomic unresolved launch: a wait with no result leaves the launch unresolved, and a second hand refuses without launching
+    ok 63 - atomic unresolved launch: a wait with no result leaves the launch unresolved, and a second hand refuses without launching
+      ---
+      duration_ms: 1199.873393
+      type: 'test'
+      ...
+    1..63
+    # tests 63
+    # suites 0
+    # pass 63
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 80428.047859
+- task 4 · `node --test tests/govkit/delivery-run.test.mjs` · exit 0 · 28.3 s · expected exit 0
+    # Subtest: reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation
+    ok 26 - reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation
+      ---
+      duration_ms: 842.730799
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 28263.279686
+- task 5 · `node --test tests/govkit/delivery-run.test.mjs tests/govkit/complete-merge.test.mjs` · exit 0 · 105.1 s · expected exit 0
+    # Subtest: reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation
+    ok 63 - reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation
+      ---
+      duration_ms: 919.43789
+      type: 'test'
+      ...
+    1..63
+    # tests 63
+    # suites 0
+    # pass 63
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 105052.425287
+
+## Mechanical check
+- Size: 10 files changed, +165 -14 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 2): The planned clause `codeId(repo, t.name, base) === codeId(repo, t.name, 'HEAD')` cannot hold for a delivered task: an evidence entry's `base` is the commit before the execute route, so it does not contain the code that task delivered. I confirmed this in the revised state: `codeId(base) !== codeId(HEAD)` because the evidence commit itself adds `search.txt`, and `deliveredTasks` still reports task 1 delivered. With the literal clause the pinned regression test failed `evidence-stale`. The taken predicate therefore lets `deliveredTasks` hold the task's terms and the code at the commit that added the entry against `HEAD`, and keeps the forged/unrelated refusal by requiring the base to be an ancestor of `HEAD` and at or after the plan's first write (`writtenFirst`), which refuses the existing root-base case. `codeId` is not imported, since the condition that would use it was not taken. The test also records a fresh plan review after the evidence, because a `corrected` commit alone does not move `reviewedPlan` past a passed plan review; the review and the correction are both plan-only, and both sit between the evidence and the pass., task 3 (entry 4): No. The rated plan for the test is built from the shared `HPLAN` fixture with the ratings and the Parts affected and Actions sections a rated plan needs, because the plain fixture has no ratings and its draft headings would not differ., task 4 (entry 5): The reuse test already asserted `## Mechanical check\n\nTasks: all.` on the second start's output. Because the reuse line now sits first, that assertion was tightened to expect the `Reused:` line before `Tasks: all.`; it is the same test and the same behaviour, only the expected text moved., task 5 (entry 6): No. One detail made explicit: `forget` returns `{removed: false}` with no reason when no storage is kept, so a change that never kept a run reports no removal line and a second finish of an ended change still says "Nothing was changed".
+- Open or note findings in the evidence: 5.1 [note] The worktree also holds uncommitted changes in `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs` (ledger merge and evidence gate), `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-packets.test.mjs` and `tests/govkit/loop-hand.test.mjs` that this unit did not make; they were already present and are left as they are. · evidence: `git status --porcelain` at base e83fd1f1c
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 354.3 s
+    Time: 354.3 s in the run, against 360 s at growing
+- Proof lines: task 1 0863d5b67d38; task 2 36e1feca761a; task 3 638de4016bb5; task 4 953dc37ecf62; task 5 933d1f355c69
+- Inputs: version 1 · project f0ce3bb07a39ca7cba7c3cb25ae5d367dc564bc03e92876985fcc099949ba9cc · proof 1 f59a1b571dd31821bd66e4a01c4a2f2348152dba465e2317af34e116944a4035 · proof 2 89328253f77bb0cabb8b2785ce52d553d5b2f341af74bc70516192072a91007f · proof 3 73a2581d679c9378527826ae1ac55b50419c295ff4d6ca1ad107764334929211 · proof 4 f7e23bded7cfa1f8464c65bb4246146d00fca303c9d96c73bbcb20d0367b815d · proof 5 de04c482327be058758ce76021cb13234491bd0a3446d0e26ce50c841d55b952
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed
+- Checked on: code 70751f80bf750d7c3b0408db952a2bf79a75fd03 · default branch a75aba7c2849376568085a688ad1b705b402a1af · project check passed
+flags: differs from the task, task 1; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5
+
+## What was read and what the check flagged?
+
+Read the approved item and capability requirements, plan and Parts affected, ledger approval and evidence, the draft's mechanical check, the complete delivery diff and changed-file list, and both testing standards. The recorded check passed all five proofs and the project check (354.3 s against 360 s), with no unmatched files. It flagged the evidence-gate substitution and test/reporting details for the packet, reuse and cleanup tasks. The reuse worker's dirty-worktree note describes the other delivered tasks; the reviewed HEAD has no separate tracked edits. The stored check has no per-file timing rows, so no per-file limit conclusion is drawn from the standalone proof times. No tests were rerun.
+
+## Is each task delivered as planned?
+
+- Accept unchanged evidence after revision (task 1): the success case passes on the rated, beyond-simple fixture. Using the evidence-introducing commit for code comparison rather than the pre-work base is justified. The replacement `writtenFirst` floor does not, however, bind the declared base to that evidence: an incorrect on-branch commit between the plan write and review can satisfy both ancestry checks, while `deliveredTasks` uses the entry number and does not authenticate its base. The negative test only forges the root and accepts broad refusals, and the positive test does not exercise a simple multi-task correction.
+- Preserve filed evidence across cycles (task 2): the restart keeps the earlier entry and the later append keeps both marks. But the new blank skeleton remains between the entries after filing, so the receipt is incomplete. The proof files the same task twice and checks marks, not a complete receipt or a deliverable multi-task draft.
+- Match packet headings (task 3): draft holds now reach both skeleton paths, and the rated packet's headings match its draft and pass the heading validator. The running governor is still on main: this hand’s original packet included an extra scenario heading that submission refused, so the scenario answer is kept under scope. The reviewed branch now passes the same holds used by submission. The rated test is an appropriate regression for the extra-heading case.
+- Show reused check (task 4): the proof exercises a second start, checks the displayed reuse line and preservation of the stored result; `dc.text`, input matching and generation ownership are unchanged.
+- Clean verification storage (task 5): the finished-run and resumed-finish assertions show real directory/record removal and reporting. Active/uncertain records and contended claims are kept as the task directs, but those refusal branches have no regression assertion.
+
+## Did anything unplanned change?
+
+The ten implementation and test paths are all named in Parts affected and the changed hunks correspond to the five tasks. The additional path in the delivery range, `plans/convergence-hardening/ledger.md`, is the expected evidence record. No unrelated implementation, requirement or settings edit was found. The stale-base substitution is a behavioural deviation inside a named file, not an extra file.
+
+## Was every action taken covered by an approval?
+
+None taken. The evidence entries' “Actions that needed a yes” all say none, matching every task's `Actions: none` and the plan's “Actions that need a yes”. The plan-written entry records the owner's “Yes” to the item; there is no later yes on the plan ledger and none is relied on for the reported work. Fixture cleanup and local branch edits described in the evidence are not external changes.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+
+Reviewed first against the approved item. Packet headings, the reuse notice and terminal-run cleanup are within scope. The incomplete restart draft leaves evidence convergence unfinished, and accepting an incorrect base broadens what can pass beyond the approved exception for unchanged, verified evidence. No second-approval policy, fingerprint calculation, time limit or loop retry policy changed. The five planned tasks and their Parts affected fit the item and all ten product/test files are listed. Reach remains middle and the defects have bounded seams, but the low-risk rationale that every verification gate is preserved does not hold for this delivery. No requirement text changed; the findings concern the existing safeguards for trustworthy cumulative review and recovery of filed evidence.
+
+Scenario evidence: Not applicable to new or changed requirement scenarios: the item changes no requirement and asks for no owner observation. Of the promised outcomes, the record and diff support heading alignment, the background reuse notice, and cleanup of terminal verification storage. They do not establish safe reuse after a simple multi-task revision or a complete evidence draft after restarting execution.
+
+## Were the planned tests and documents made?
+
+All five planned proof commands passed and the planned test files were changed; no document edit was planned. Read `govkit/standards/testing.md` and `tests/TESTING.md`: local temporary repositories are appropriate for these Git and draft lifecycle checks. The proof needs to assert the intended refusals and successful resumed filing, not just a refusal mentioning evidence or the presence of two marks. The cleanup guard also needs coverage (or a reason it is untested). The planned regression edits and production edits appear together in the one delivery commit, not as independently committed proof before behaviour as required by the testing standard. No per-file project-run timings are available; the trusted whole-check result is under its 360 s target.
+
+## What could be improved
+
+- Reconcile what the execution loop accepts as a filing receipt · why: the existing loop host returns `fileLoopEvidence`'s `filed` result but the loop engine expects `ok === true`, so this independent issue can stop a real loop even after evidence was written · seen: `govkit/bin/lib/loop.mjs` filing gate and host adapter, and `govkit/bin/lib/hand.mjs` `fileLoopEvidence`; both contracts predate this diff · for: execution
+- Retry cleanup of verification storage kept for an active check once its stop is known · why: it is right not to remove possibly live storage, but clearing a wake-up and reporting retention do not arrange a later cleanup · seen: `govkit/bin/lib/complete.mjs` `removeChange` and `govkit/bin/lib/verification-run.mjs` `forget` · for: completion
+- Recover per-file timing evidence for the everyday check · why: the whole check passed but its stored timing map is empty, so the individual file limit could not be assessed · seen: the stored delivery check for `convergence-hardening`, 354.3 s total and no file rows · for: review
+
+## Findings
+
+- [open] The stale-evidence exception accepts a forged in-window base: the first-write floor and ancestry checks do not bind `base` to the recorded execution, contrary to the approved unchanged-evidence exception and the task's explicit forged-base refusal · evidence: `govkit/bin/lib/action.mjs` `passEvidenceGate`, `govkit/bin/lib/deliver.mjs` `deliveredTasks`, and the root-only forged-base fixture in `tests/govkit/delivery-gates.test.mjs` · touches: delivery
+- [open] After regeneration, filing the next result concatenates it after an unanswered skeleton; submission checks that skeleton as another entry and refuses a complete receipt, so evidence is kept but the draft still cannot be delivered as filed · evidence: `govkit/bin/lib/action.mjs` `startRun`, `govkit/bin/lib/hand.mjs` `appendEntries` and `fileLoopEvidence`, `govkit/bin/lib/record-cmd.mjs` `analyseLedger`; the new loop proof checks marks but neither a complete receipt nor a second task · touches: delivery
+- [open] The evidence regression does not prove the approved simple multi-task case, and its negative assertion accepts unrelated refusals instead of pinning the stale-evidence guard · evidence: `tests/govkit/delivery-gates.test.mjs` `RATED`, `buildRevised` and the broad `stopsWith` pattern; testing standard “Tests earn their cost” and “The plan's tests and the executor's” · touches: delivery
+- [open] Cleanup's new also-observable refusal to remove possibly live or claimed verification storage is neither tested nor justified as untested · evidence: `govkit/bin/lib/verification-run.mjs` `forget`, terminal-only cleanup cases in `tests/govkit/delivery-run.test.mjs` and `tests/govkit/complete-merge.test.mjs`; testing standard “The plan's tests and the executor's” · touches: delivery
+- [open] The planned regression tests were committed together with the production fixes rather than committed before the code they prove · evidence: range `e83fd1f1c..6e238a99a`, one delivery commit for all code and test hunks; testing standard “The plan's tests and the executor's” · touches: delivery
