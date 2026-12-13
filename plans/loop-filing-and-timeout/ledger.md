@@ -1614,3 +1614,38 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: findings
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: none needed
+base: 864aa7554
+summary: Task 12 worker stalled because updating HPLAN in hand-shared.mjs to Where: a worker also requires updating two planner-only fixture lines in tests/govkit/hand-rereview.test.mjs, which is not in task 12's Write set.
+task: 12
+outcome: blocked
+worker: this session
+
+## Done
+No source or test files were changed (the stopped worker's partial edit to `tests/govkit/hand-shared.mjs` was reverted). Observed baseline failures: 8 in `tests/govkit/hand-packets.test.mjs` and 5 in `tests/govkit/hand-rereview.test.mjs` from `HPLAN` using `Where: here`.
+
+## Proof observed
+not run: task 12 requires `tests/govkit/hand-rereview.test.mjs` in its Write set to keep the two explicit planner-only tests (`REPAIR_MIXED` and `start: an execute with a task done here prints as before`) using `Where: here` when `HPLAN` switches to `Where: a worker`.
+
+## Differs from the task
+Stopped before editing because `tests/govkit/hand-rereview.test.mjs` is outside task 12's Write set.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] Updating `HPLAN` in `tests/govkit/hand-shared.mjs` to `Where: a worker` fixes 8 tests in `tests/govkit/hand-packets.test.mjs` and 5 in `tests/govkit/hand-rereview.test.mjs`, but requires updating two explicit `Where: here` test fixtures in `tests/govkit/hand-rereview.test.mjs` (`REPAIR_MIXED` and `start: an execute with a task done here prints as before`), which is already in Parts affected but not in task 12's Write set. · evidence: `tests/govkit/hand-rereview.test.mjs:627`, `tests/govkit/hand-shared.mjs:76-90` · touches: tasks
