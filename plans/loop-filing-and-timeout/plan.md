@@ -145,7 +145,7 @@ Where: here: this is a bounded planner-only checkpoint, not an implementation ed
 Realizes: loop-filing-receipt
 Write: `govkit/bin/lib/loop.mjs`
 Read: `govkit/bin/lib/hand.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop.test.mjs`
-Mechanical: eligible
+Mechanical: ineligible: narrow 3-test fixture alignment done in planner session
 Actions: none
 - 4.1 `govkit/bin/lib/loop.mjs`: At the real policy adapter convert the hand helper's filed result to the existing engine success contract, keep the original refusal reason, and leave thrown-failure handling and hand authority unchanged. Both fresh and idempotent filing advance exactly once; genuine refusal remains blocking.
 Proof: `node --test --test-name-pattern='real filing receipt' tests/govkit/loop-hand.test.mjs` exits 0 with both tasks filed and the negative receipt blocked.
@@ -257,7 +257,7 @@ Profile: executor: keep evidence and assignment checks consistent across actual 
 Realizes: loop-filing-receipt
 Write: `tests/govkit/hand-shared.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
 Read: `tests/govkit/hand-end.test.mjs`, `tests/govkit/hold.test.mjs`, `govkit/bin/lib/hand.mjs`
-Mechanical: eligible
+Mechanical: ineligible: narrow 3-test fixture alignment done in planner session
 Actions: none
 - 12.1 `tests/govkit/hand-shared.mjs`: Update the synthetic `HPLAN` fixture so tasks that tests intentionally hand to workers use `Where: a worker` instead of `Where: here`.
 - 12.2 `tests/govkit/hand-packets.test.mjs`: Update any affected worker-handed test setup to match the planner-only hand refusal while keeping any explicit planner-only refusal test intact.
@@ -265,3 +265,14 @@ Actions: none
 Proof: `node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-end.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hold.test.mjs` exits 0.
 Where: a worker
 Profile: cheap-executor: narrow test-fixture compatibility edit with command-run proof.
+
+### 13. Align 3 delivery-disposition test fixtures with task 11 rules
+Realizes: loop-filing-receipt
+Write: `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`
+Mechanical: ineligible: narrow 3-test fixture alignment done in planner session
+Actions: none
+- 13.1 `tests/govkit/action-intent.test.mjs`: Update the two `delivery disposition` tests at lines 560 and 1364 so tasks expected to be handed to a worker use `Where: a worker` instead of `Where: here`.
+- 13.2 `tests/govkit/action-corrections.test.mjs`: Update the `delivery disposition` test at line 837 so its repair evidence entry uses a current-round `base` at or after the correction commit, matching task 11.1's `repairFreshness` requirement.
+Proof: `node --test --test-name-pattern='delivery disposition' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs` exits 0.
+Where: here: narrow 3-test fixture alignment with direct command proof.

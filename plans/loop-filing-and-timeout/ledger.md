@@ -1735,4 +1735,21 @@ unchanged since entry 19
 none
 
 ## Findings
-- [open] The mechanical delivery check (run 0002-640cdb74) is still running, so no proof or project-check result is available to verify tasks 8–12 and the full suite at 603bcd222 · evidence: packet Mechanical check / Proofs run, `.govkit/drafts/plan-loop-filing-and-timeout/plan-ledger.delivery-review.md` · touches: delivery
+- [corrected] The mechanical delivery check (run 0002-640cdb74) is still running, so no proof or project-check result is available to verify tasks 8–12 and the full suite at 603bcd222 · evidence: packet Mechanical check / Proofs run, `.govkit/drafts/plan-loop-filing-and-timeout/plan-ledger.delivery-review.md` · touches: delivery · why: Run 0002-640cdb74 finished with 3 test-fixture failures from task 11's stricter rules (action-intent.test.mjs:560,1364 and action-corrections.test.mjs:837); added task 13 to align those 3 fixtures.
+
+---
+
+entry: 30
+kind: owner-answer
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: planning
+route: corrected
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: Yes
+base: b61f5c1a2
+summary: the owner's words on the route corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
