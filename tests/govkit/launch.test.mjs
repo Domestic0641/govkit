@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
 import {openAndPlan} from './flow.mjs';
-import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -28,6 +28,25 @@ for (let n = argv.length; n > 0; n--) {
 }
 process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
 `;
+// A fake paseo whose `wait` answers come in order, one per call, the last one repeating: enough to show a wait that is repeated across slices.
+const SEQUENCED_PASEO = `#!/usr/bin/env node
+const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2), calls = path.join(dir, 'calls.jsonl');
+const before = fs.existsSync(calls) ? fs.readFileSync(calls, 'utf8').trim().split('\\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+fs.appendFileSync(calls, JSON.stringify(argv) + '\\n');
+if (argv[0] !== 'wait') { process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2); }
+const answers = JSON.parse(fs.readFileSync(path.join(dir, 'waits.json'), 'utf8'));
+const status = answers[Math.min(before.filter(a => a[0] === 'wait').length, answers.length - 1)];
+process.stdout.write(JSON.stringify({agentId: argv[1], status, message: status === 'timeout' ? 'Agent wait timed out.' : 'Agent is idle.'}));
+`;
+function sequencedPaseo(statuses) {
+  const dir = mkdtempSync(join(tmpdir(), 'fake-paseo-'));
+  const cli = join(dir, 'paseo');
+  writeFileSync(cli, SEQUENCED_PASEO); chmodSync(cli, 0o755);
+  writeFileSync(join(dir, 'waits.json'), JSON.stringify(statuses));
+  const calls = () => existsSync(join(dir, 'calls.jsonl')) ? readFileSync(join(dir, 'calls.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
+  return {l: {kind: 'paseo', cli}, dir, calls};
+}
+
 function fakePaseo(answers) {
   const dir = mkdtempSync(join(tmpdir(), 'fake-paseo-'));
   const cli = join(dir, 'paseo');
@@ -472,4 +491,31 @@ test('a first check at minute 57, at minute 30 and across midnight gives a line 
     assert.deepEqual(mins.split(',').map(Number), r.times.map(t => Number(cronAt(t, tz).split(' ')[0])), `${at}: the minutes`);
     r.times.forEach(t => assert.deepEqual(cronAt(t, tz).split(' ').slice(1, 4), [hour, day, month], `${at}: one clock hour of ${tz}`));
   }
+});
+
+test('waiting repeats bounded wait calls across the full budget and reports timeout only when it is spent', () => {
+  const a = sequencedPaseo(['timeout', 'timeout', 'idle']);
+  try {
+    assert.deepEqual(waitWorker(a.l, 'a', {timeout: 30, slice: 10_000, clock: () => 0}), {ok: true, state: 'idle', detail: 'Agent is idle.'});
+    assert.deepEqual(a.calls(), Array(3).fill(['wait', 'a', '--timeout', '10', '--json']), 'three bounded slices, then the worker is there');
+    // A worker still out when the whole budget is spent: timeout, and no call past it.
+    const t = sequencedPaseo(['timeout']);
+    try {
+      assert.deepEqual(waitWorker(t.l, 'a', {timeout: 30, slice: 15_000, clock: () => 0}), {ok: true, state: 'timeout', detail: 'Agent wait timed out.'});
+      assert.deepEqual(t.calls().map(c => c[3]), ['15', '15'], 'two slices spend the 30 s budget');
+    } finally { rmSync(t.dir, {recursive: true, force: true}); }
+    // Each slice stays strictly under the 60 s process limit, however large the slice asked for.
+    const big = sequencedPaseo(['idle']);
+    try {
+      waitWorker(big.l, 'a', {timeout: 540, slice: 120_000, clock: () => 0});
+      assert.ok(Number(big.calls()[0][3]) < 60, 'the slice is capped under the process limit');
+    } finally { rmSync(big.dir, {recursive: true, force: true}); }
+    // Time spent, not only answers, counts against the budget: a clock past it ends the wait after that answer.
+    let now = 0;
+    const spending = sequencedPaseo(['timeout']);
+    try {
+      assert.equal(waitWorker(spending.l, 'a', {timeout: 30, slice: 10_000, clock: () => (now += 60_000)}).state, 'timeout');
+      assert.equal(spending.calls().length, 1, 'no second call once the budget is gone');
+    } finally { rmSync(spending.dir, {recursive: true, force: true}); }
+  } finally { rmSync(a.dir, {recursive: true, force: true}); }
 });

@@ -520,7 +520,10 @@ A worker dispatched by the loop carries the loop's own identity (`owner:
   nor a timed wake-up on the planner. The loop itself waits on each worker
   through the launcher's `wait` operation (`paseo wait --json`, reading the
   outcome from the JSON status because `paseo wait` exits 0 for both `idle` and
-  `timeout`) and collects the return.
+  `timeout`) and collects the return. The launcher's `waitWorker` repeats those
+  wait calls in slices strictly under the 60 second process limit across the
+  whole wait budget, so a worker that outlives one slice is still waited for
+  and only a spent budget is a `timeout`.
 - **Ownership guards stay intact for other hands.** The loop's own commands may
   act on a loop-owned hand from wherever the loop runs; outside-session and
   other-session guards remain unchanged for every non-loop hand-over.

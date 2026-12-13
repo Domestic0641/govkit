@@ -79,3 +79,44 @@ first approval
 - a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
 - a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: loop-wait-timeout
+action: execute
+route: findings
+date: 2026-12-13
+session: 96bd4470-f16a-4c49-b1a6-5ab10c8fb89a
+authority: none needed
+base: ca8079ad4
+summary: The launcher's wait repeats bounded wait calls across the full budget, with launcher and loop tests; the adapter contract test still pins the old single call.
+task: 1
+outcome: done
+worker: tasks-20261213135219 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/launch.mjs`: `waitWorker` now spends the wait budget in slices of `WAIT_SLICE_MS` (55 s), capped below `LIMIT_MS`, and repeats `paseo wait` on each per-call `status: "timeout"` until the worker answers or the full budget is gone; it returns `timeout` only then, keeps `LIMIT_MS` for every other launcher call, and takes optional `slice` and `clock` options so tests need no real waiting.
+- `govkit/bin/lib/loop.mjs`: verified only, no change needed. `executionHost.result` already passes the policy's configured `wait` budget to `waitWorker` and maps `timeout` to the loop's timeout stop and an unreadable launch to the `launch-unknown` stop; the new loop test exercises both.
+- `govkit/docs/hand-over.md`, section “Loop-owned hand-over identity”, bullet “No planner notice or timer”: its reader is an owner or agent following how the loop waits on a worker, and it now says `waitWorker` repeats the wait calls in slices under the 60 second process limit across the whole budget, so only a spent budget is a `timeout`.
+- `tests/govkit/launch.test.mjs`: a sequenced fake `paseo` shows three bounded slices ending in `idle`, a spent 30 s budget ending in `timeout` after two 15 s calls, a slice cap under 60 s, and a test clock past the budget ending the wait after one answer.
+- `tests/govkit/loop.test.mjs`: an `executionHost.result` case with a real loop hand returns `returned` after two per-call timeouts and a third `idle` call, all slices under 60 s; a 1 s budget of timeouts returns `timeout` after one call; and a host result of `unknown` still blocks the run as `launch-unknown`.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs tests/govkit/loop.test.mjs
+- Expected: passes with all tests green.
+Observed: passed, 58 tests, 58 pass, 0 fail, 6.1 s.
+
+## Differs from the task
+`govkit/bin/lib/loop.mjs` needed no change: 1.2 is a verification and the existing `executionHost.result` already passes the configured wait budget and keeps both stops. Nothing was split among workers. The adapter contract test `tests/govkit/launch-contract.test.mjs` pins the old single wait call and is outside this task's Write list; it is returned open under Findings rather than edited.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] `tests/govkit/launch-contract.test.mjs` still expects one `wait` call with the whole 540 s budget, so it now fails against the repeated bounded waits · evidence: `node --test tests/govkit/launch-contract.test.mjs` fails at line 216-218, actual `['wait','a','--timeout','55','--json']` against expected `'540'`; the file is not in task 1's Write list · touches: tasks

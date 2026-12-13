@@ -556,20 +556,33 @@ export function stopTerminal(l, ref, env = process.env) {
   } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
 }
 
-// Holds one process until a session goes idle (hand-over.md, "The launcher"). The command exits 0 for `idle` and for `timeout` alike, so the state
-// is read from the JSON status: {ok: true, state: 'idle' | 'timeout' | 'permission' | 'error' | 'unknown', detail}; `ok` says the command answered,
-// never that the worker finished. {ok: false, why} otherwise. Never throws.
-export function waitWorker(l, ref, {timeout = 540, env = process.env} = {}) {
+// One `paseo wait` call is held to a slice strictly under the 60 second process limit, so a longer wait budget is spent in several bounded calls
+// rather than one call the limit would kill. `slice` and `clock` are options so a test can use a short slice and a clock of its own.
+const WAIT_SLICE_MS = 55_000;
+// Holds one process until a session goes idle, repeating bounded wait calls across the whole budget (hand-over.md, "The launcher"). Each command
+// exits 0 for `idle` and for `timeout` alike, so the state is read from the JSON status: {ok: true, state: 'idle' | 'timeout' | 'permission' |
+// 'error' | 'unknown', detail}; `timeout` only when the full budget is spent, and `ok` says the command answered, never that the worker finished.
+// {ok: false, why} otherwise. Never throws.
+export function waitWorker(l, ref, {timeout = 540, env = process.env, slice = WAIT_SLICE_MS, clock = () => Date.now()} = {}) {
   if (!has(l, 'wait')) return cannot('wait');
   if (!ref) return {ok: false, why: 'no session to wait for'};
   if (String(ref).startsWith('pid:')) return {ok: false, why: 'a wait takes a session, not a process'};
+  const sliceMs = Math.min(Number(slice) > 0 ? Number(slice) : WAIT_SLICE_MS, LIMIT_MS - 1_000);
+  const budgetMs = Math.max(0, Math.floor(Number(timeout)) || 0) * 1000, started = clock();
+  let remaining = budgetMs, detail = 'the wait budget was already spent';
   try {
-    const seconds = Math.max(0, Math.floor(Number(timeout)) || 0);
-    const r = runJson(l, ['wait', String(ref), '--timeout', String(seconds), '--json'], env);
-    if (!r.ok) return {ok: false, why: r.why};
-    const status = typeof r.json?.status === 'string' ? r.json.status.toLowerCase() : '';
-    if (!status) return {ok: false, why: 'paseo wait gave no status'};
-    return {ok: true, state: ['idle', 'timeout', 'permission', 'error'].includes(status) ? status : 'unknown', detail: String(r.json.message ?? '')};
+    while (remaining > 0) {
+      const callMs = Math.max(1_000, Math.min(sliceMs, remaining));
+      const r = runJson(l, ['wait', String(ref), '--timeout', String(Math.ceil(callMs / 1000)), '--json'], env);
+      if (!r.ok) return {ok: false, why: r.why};
+      const status = typeof r.json?.status === 'string' ? r.json.status.toLowerCase() : '';
+      if (!status) return {ok: false, why: 'paseo wait gave no status'};
+      detail = String(r.json.message ?? '');
+      // `idle`, `permission`, `error` and anything unrecognised are the worker's answer; only a per-call timeout spends the budget and repeats.
+      if (status !== 'timeout') return {ok: true, state: ['idle', 'permission', 'error'].includes(status) ? status : 'unknown', detail};
+      remaining = Math.min(remaining - callMs, budgetMs - (clock() - started));
+    }
+    return {ok: true, state: 'timeout', detail};
   } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
 }
 // Whether this host can both tell a session its check ended and wake it to collect the result: the check may then run in the background.

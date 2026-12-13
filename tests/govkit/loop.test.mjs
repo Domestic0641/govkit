@@ -8,7 +8,7 @@ import {writeFileSync, existsSync, chmodSync, mkdirSync, mkdtempSync, readFileSy
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {engine, memoryStore, fileStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
-  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, executionPolicy, startLoopHost, loopHostState, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
+  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, executionPolicy, executionHost, startLoopHost, loopHostState, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
 import {usableSnapshot, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {inRepo, git} from './fixtures.mjs';
@@ -407,4 +407,55 @@ test('a loop running outside the planner session wakes the planner session saved
     assert.deepEqual(sent[0].slice(0, 5), ['send', 'planner-1', '--behavior', 'queue', '--no-wait'], 'the session woken is the one that started the loop');
     assert.match(sent[0].at(-1), /stopped/);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+// A fake `paseo` whose `wait` answers come in order, one per call, the last repeating; `inspect` reports an idle worker. Nothing else is needed.
+const WAIT_PASEO = `#!/usr/bin/env node
+const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2), calls = path.join(dir, 'calls.jsonl');
+fs.appendFileSync(calls, JSON.stringify(argv) + '\\n');
+if (argv[0] === 'inspect') { process.stdout.write(JSON.stringify({Status: 'idle'})); process.exit(0); }
+if (argv[0] !== 'wait') { process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2); }
+const before = fs.readFileSync(calls, 'utf8').trim().split('\\n').filter(Boolean).map(l => JSON.parse(l));
+const answers = JSON.parse(fs.readFileSync(path.join(dir, 'waits.json'), 'utf8'));
+const status = answers[Math.min(before.filter(a => a[0] === 'wait').length - 1, answers.length - 1)];
+process.stdout.write(JSON.stringify({status, message: status === 'timeout' ? 'Agent wait timed out.' : 'Agent is idle.'}));
+`;
+function waitPaseo(statuses) {
+  const dir = mkdtempSync(join(tmpdir(), 'fake-loop-wait-'));
+  const cli = join(dir, 'paseo');
+  writeFileSync(cli, WAIT_PASEO); chmodSync(cli, 0o755);
+  writeFileSync(join(dir, 'waits.json'), JSON.stringify(statuses));
+  const calls = () => existsSync(join(dir, 'calls.jsonl')) ? readFileSync(join(dir, 'calls.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
+  return {l: {kind: 'paseo', cli}, dir, calls};
+}
+
+test('the loop host waits across bounded wait calls for a worker that outlives one slice, and a spent budget still stops the loop', () => {
+  inRepo(repo => {
+    const id = 'tasks-20261213120000';
+    mkdirSync(join(repo, '.govkit', 'hand', id), {recursive: true});
+    writeFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), JSON.stringify({state: 'returned', owner: 'loop', ref: 'a1'}));
+    writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), result(1));
+    const waits = waitPaseo(['timeout', 'timeout', 'idle']);
+    try {
+      const ctx = {repo, launcher: waits.l, env: {}};
+      const got = executionHost({repo, ctx, wait: 120}).result({run: 'r1'}, {task: 1, attempt: 1, hand: id, ref: 'a1'});
+      assert.equal(got.state, 'returned', 'the worker is waited for past its first slice, not read as an unverified launch');
+      const slices = waits.calls().filter(c => c[0] === 'wait');
+      assert.equal(slices.length, 3, 'the wait repeats until the worker is there');
+      for (const c of slices) assert.ok(Number(c[3]) < 60, 'each call is a slice under the 60 s process limit');
+      // A whole budget of timeouts is still the loop's timeout stop, and the hand is not read.
+      const timed = waitPaseo(['timeout']);
+      try {
+        const host = executionHost({repo, ctx: {...ctx, launcher: timed.l}, wait: 1});
+        assert.equal(host.result({}, {task: 1, attempt: 1, hand: id, ref: 'a1'}).state, 'timeout');
+        assert.equal(timed.calls().filter(c => c[0] === 'wait').length, 1, 'the 1 s budget is one slice');
+      } finally { rmSync(timed.dir, {recursive: true, force: true}); }
+    } finally { rmSync(waits.dir, {recursive: true, force: true}); }
+  });
+  // An unreadable launch is still a launch-unknown stop, never a timeout or a pass.
+  const unknown = hostOf({result: () => ({state: 'unknown', why: 'the worker cannot be read'})});
+  const {p} = policyOf({tasks: [1]});
+  const loop = make({policy: p, host: unknown.host});
+  assert.equal(runLoop(loop).state, 'blocked');
+  assert.equal(loop.state.blocker.kind, 'launch-unknown');
 });
