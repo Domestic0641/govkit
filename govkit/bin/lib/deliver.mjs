@@ -211,17 +211,18 @@ const termsOf = t => t.fresh
   ? JSON.stringify({...assignmentOf(t, {actions: t.actions}), proofText: t.proof, realizes: t.realizes, steps: t.stepsText, where: t.where, profile: t.profile})
   : legacyTerms(t);
 // ---- the delivery correction's disposition (plan loop-filing-and-timeout, task 5)
-// The delivery-review entry whose corrected delivery lines the current correction answers: the newest `delivery-review` entry of the ledger.
+// The delivery-review entry whose delivery lines the current correction answers: the newest `delivery-review` entry of the ledger.
 export function currentDeliveryReview(text) {
   let es = [];
   try { es = parseLedger(text).entries; } catch { return null; }
   return es.findLast(e => hv(e, 'kind') === 'delivery-review') ?? null;
 }
-// The corrected delivery lines of a delivery-review entry: settled `corrected` lines whose delimited touches field is exactly `delivery`.
-// An accepted, dropped or note line, or one classified otherwise, is never work here.
+// The delivery lines of a delivery-review entry that are still work: settled `corrected` and `accepted` lines whose delimited touches field is
+// exactly `delivery`. Each line keeps its own status, so a caller can tell a line the review corrected from one it accepted: both need a
+// disposition, and an accepted line takes `=review` only. A dropped or note line, or one classified otherwise, is never work here.
 export function deliveryCorrections(entry) {
   if (!entry) return [];
-  return findingsOf(entry.raw, entry.number).filter(f => f.status === 'corrected' && touchesOf(f).value === 'delivery');
+  return findingsOf(entry.raw, entry.number).filter(f => (f.status === 'corrected' || f.status === 'accepted') && touchesOf(f).value === 'delivery');
 }
 // One canonical `Govkit-Disposition` line from a parsed declaration, or null when it is not canonical.
 export const dispositionLine = ({id, review, tasks}) => `${id}=${review ? 'review' : tasks.join(',')}`;

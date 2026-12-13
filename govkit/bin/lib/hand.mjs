@@ -285,7 +285,7 @@ export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = n
     `- Write: ${(a.write ?? []).join(', ') || 'none'}`,
     `- Read: ${(a.read ?? []).join(', ') || 'none'}`,
     `- Actions: ${(a.actions ?? []).join('; ') || 'none'}`, '',
-    'Edit only the Write files, and run the Command above. Commit nothing.', ''];
+    'Edit only the Write files, and run the Command above. Commit nothing in the change worktree.', ''];
   const f = boundedText(failure), d = boundedText(diff);
   if (f || d) {
     out.push(`## The previous attempt (attempt ${attempt})`, '');
@@ -604,7 +604,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   // The sections of the draft the packet's skeleton is made from are the ones due where the draft was made: a review asked for fewer than the template holds gets a skeleton of the same shape as its draft, so the two headings agree.
   const tpl = TEMPLATE[unit], holds = holdsOfDraft(repo, t, DRAFT[unit]), skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n}, {holds})) : [newEntry(kitRoot, tpl.id, tpl.entry, header, {holds})])
     .map(e => (got.assignment ? pinProofFields(e, got.assignment) : e)).map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
-  const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
+  const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing in the change worktree.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
     'The result is the entry (or entries) in that section, filled in. Keep every header line as given; fill `summary` and the lines after `base`. The command writes `authority`.', '',
     '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
   // The result section ends the packet, and the last part, so that it is read last.
@@ -641,7 +641,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null, state: 'launching', why: 'the launcher was invoked and has not answered'});
     started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
-      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile, env});
+      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing in the change worktree. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile, env});
     ref = started0.ref;
     if (primaryResearch) ws.id = started0.workspace ?? null;
   } catch (e) {

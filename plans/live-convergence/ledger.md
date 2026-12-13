@@ -186,3 +186,213 @@ Route: beyond simple with a choice, plan review at `challenge`, and fresh delive
 - [note] Documenting `deliveryCorrections` in `deliver.mjs` so callers know it returns both `corrected` and `accepted` delivery lines avoids future callers assuming all returned lines are `corrected`; `hand.mjs:311` is already safe because `=review` maps no tasks · evidence: govkit/bin/lib/deliver.mjs:220-225, govkit/bin/lib/hand.mjs:311
 - [note] Openness, Decisions, and Task 5.1 cite `standards/live-check.md` instead of `govkit/standards/live-check.md`, and `Research relied on` cites question entries `#236`/`#237` rather than report entries `#238`/`#239` · evidence: plans/live-convergence/plan.md, records:research.md
 - [note] Alternative noted: a planner could still bypass delivery re-verification by settling an unresolved finding as `dropped` instead of `accepted`; leaving `dropped` excluded is acceptable because `dropped` explicitly rejects the finding, whereas `accepted` was the trial's failure trap · evidence: govkit/bin/lib/finding.mjs:11, govkit/audit/loop-filing-and-timeout-trial.md
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: findings
+date: 2026-12-13
+session: unknown
+authority: none needed
+base: 51f98f567
+summary: Accepted delivery-review lines now need a disposition like corrected ones: unmapped is refused, a task mapping is refused, and =review returns to the review with no task reopened; both suites pass (105 tests).
+task: 1
+outcome: done
+worker: tasks-20261213213707 · deepseek/deepseek-flash
+
+## Done
+
+- `govkit/bin/lib/deliver.mjs`: `deliveryCorrections` returns the settled `accepted` `touches: delivery` lines of a delivery review beside the `corrected` ones, each line keeping its own `status`; the comment documents both statuses and that an accepted line takes `=review` only. The comment above `currentDeliveryReview` says "delivery lines" rather than "corrected delivery lines".
+- `govkit/bin/lib/action.mjs`: `declareDispositions` gathers the accepted line ids, builds one wanted set of corrected and accepted lines (so an unmapped accepted line is refused `no-disposition`), and refuses an accepted line mapped to a task with `bad-disposition` — "finding … is accepted, not corrected: it reopens no task, so its disposition is =review only" — while allowing `=review`. Its refusal and missing-answer messages name both statuses. `roundLine` keeps its shape and now carries both statuses through `deliveryCorrections`. The hint and refusal messages on the misplaced-option, pre-yes, `corrected` and `delivery corrected` paths now say "corrected or accepted delivery line", and the start hint names `=review` for an accepted line.
+- `tests/govkit/action-intent.test.mjs`: an accepted `touches: delivery` line with no `--disposition` is refused `no-disposition` on both `corrected` and `delivery corrected` with nothing written; `=1` is refused `bad-disposition` with the accepted-specific message; `=review` goes to `delivery-review`, records `Govkit-Disposition: <id>=review`, and leaves `repairTasks` empty. The file imports `repairTasks` from `deliver.mjs`.
+- `tests/govkit/delivery-gates.test.mjs`: on the two-task delivered state, a round with one corrected delivery line mapped to task 1 and one accepted delivery line mapped to `=review` goes to execute, records both `Govkit-Disposition` lines, and hands only task 1; task 2 is not reopened.
+- Documentation: not applicable. No document changes: no reader-facing behaviour or policy is described here, and the words a caller sees are the command's own refusals and hints, proven by the tests.
+
+## Proof observed
+- Command: node --test tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs
+- Expected: exits 0 with all new and existing cases passing.
+- Observed: exit 0; `# tests 105`, `# pass 105`, `# fail 0`, with the two new cases among them.
+
+## Differs from the task
+
+No change of scope. Two details the task left open: the accepted-to-task refusal sits in `declareDispositions`, so both correction routes share it, and it runs after the stale and missing checks so a stale id still reports as stale; the `delivery corrected` real-settlement refusal now says "a delivery line's mapping" rather than "a corrected delivery line's mapping", since the map carries both statuses. `govkit/bin/lib/hand.mjs` keeps the comment "only the corrected delivery lines the pinned map links to this task"; it is not a Write file, and its filter still holds because an accepted line maps to no task.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: findings
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 51f98f567
+summary: Every start now hands the session it starts a sanitized environment with the caller's own PASEO_AGENT_ID, PASEO_WORKSPACE_ID and PI_* removed, on the Paseo plain start, the command-line start, the start with the notice and the terminal; and startWorker compares a reported cwd against the cwd it asked for as a folder, with sameFolder, on both start paths.
+task: 2
+outcome: done
+worker: tasks-20261213214528 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/launch.mjs`: added the exported helper `sessionEnv(env)`, which copies an environment without `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID` and every `PI_*` key.
+- `govkit/bin/lib/launch.mjs`: `startWorker` passes `sessionEnv(env)` to the `paseo run` call on the Paseo path and to `spawn` on the command-line path; `createWithNotice` passes it as the environment of the service-call child; `startTerminal` passes it to the terminal create and both key sends.
+- `govkit/bin/lib/launch.mjs`: `checkWhere` now takes a reported `actual` cwd and compares it with `cwd` through `sameFolder(actual, cwd)` on both start paths. Phase 1's existing inspect branch is unchanged: no cwd and a matching workspace id passes, no workspace id is uncertain, another workspace is archived and refused. No new inspect branch was added for the case where no cwd is reported.
+- `tests/govkit/launch.test.mjs`: the fake `paseo` now records the inherited workspace/session/pi variables plus a marker key it was given (`probe.jsonl`). Two tests added: one shows a reported folder in another form (a trailing slash, and the same folder through a symlink) is accepted and another folder is archived and refused; one shows the Paseo start, the terminal and the command-line start each get the sanitized environment (the marker key kept, none of the inherited keys present).
+- `tests/govkit/launch-contract.test.mjs`: one test uses a `callService` stub to show `createWithNotice` passes the sanitized environment, with the caller's `PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID` and `PI_*` gone and other keys kept.
+- Documentation: not applicable: doc wording for this task is Task 4's.
+
+## Proof observed
+- Command: node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs
+- Expected: exits 0 with all new and existing cases passing.
+- Observed: 55 tests, 55 pass, 0 fail, exit 0 (the three new cases are `ok 32`, `ok 33` and contract `ok 3`).
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+- 2.1 says to pass the sanitized env to `runJson` on the Paseo start path; I did that for the start's own `paseo run` call only, leaving the `inspect` and `archive` reads of `checkWhere` on the caller's environment, since those do not start a session and so inherit nothing.
+- `sameFolder` is used exactly as it stands, and it accepts only a report that starts with `/`. A host that reports a Windows-style cwd (`C:\…`) would therefore have every reported start refused as mismatched, where the old string comparison accepted it. No such start is exercised by these tests or by this change; it is recorded as a note below rather than changed here, because the comparison the task pins is the one asked for.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Teach `sameFolder` the host's own path forms (a Windows drive path, a case-insensitive folder), so placement verification does not refuse every start on a host that reports `C:\…` · why: this task made the folder comparison universal on every reported cwd, and it now assumes a POSIX absolute path · seen: `govkit/bin/lib/launch.mjs`, `sameFolder` and `checkWhere` · for: live-convergence-proof
+
+## Findings
+- [note] `sameFolder` requires the reported cwd to start with `/`, so a Windows-style report would be refused as a mismatched folder now that the comparison is unconditional on both paths · evidence: govkit/bin/lib/launch.mjs `sameFolder`, `checkWhere`
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: findings
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 51f98f567
+summary: Scoped the worker hand-over "Commit nothing" wording in hand.mjs (loop packet pinned terms, packet `# Inputs`, launcher prompt) and its three test files to "Commit nothing in the change worktree.", leaving the pinnedProblem HEAD check unchanged; all 105 cases in the three named test files pass.
+task: 3
+outcome: done
+worker: tasks-20261213214720 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand.mjs`: the three "Commit nothing." lines now read "Commit nothing in the change worktree." — the loop packet pinned terms line (`Edit only the Write files, and run the Command above. Commit nothing in the change worktree.`), the packet `# Inputs` line (`- Commit nothing in the change worktree.`), and the launcher prompt (`Read the file … in full and do exactly what it says. Commit nothing in the change worktree. …`). The `pinnedProblem` HEAD check is unchanged.
+- `tests/govkit/loop-hand.test.mjs`: pinned packet assertion updated to the scoped wording.
+- `tests/govkit/hand-packets.test.mjs`: both pinned packet and prompt assertions updated to the scoped wording.
+- `tests/govkit/hand-rereview.test.mjs`: pinned prompt assertion updated to the scoped wording.
+- Documentation: not applicable: Task 3 changes no document; the handbook docs for this change are Task 4's.
+
+## Proof observed
+- Command: node --test tests/govkit/loop-hand.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs
+- Expected: exits 0 with all cases passing.
+- Result: 105 tests, 105 pass, 0 fail, 0 cancelled, 0 skipped, 0 todo (duration 78779.572058 ms).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: findings
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 51f98f567
+summary: Document delivery-disposition and launcher env/placement policy
+task: 4
+outcome: done
+worker: tasks-20261213214907 · gemini-4-neon
+
+## Done
+- `govkit/docs/action-command.md` (reader: planners and maintainers; kind: policy/context): updated the `--disposition` policy section (`## What route checks, for every action`, step 5) to state that both `corrected` and `accepted` `touches: delivery` findings from the latest delivery review require a `--disposition`, and that an `accepted` delivery finding reopens no task and must be mapped to `=review` (with task mappings refused as `bad-disposition`) so the delivery reviewer verifies the evidence or decision before delivery passes. Verified against `govkit/bin/lib/deliver.mjs` and `govkit/bin/lib/action.mjs`.
+- `govkit/docs/hand-over.md` (reader: maintainers and live-trial operators; kind: policy/context): added `### Start environment and placement` under `## The launcher` stating that every worker/helper start (`paseo run`, the local-service finish-notice start, `paseo terminal`, and plain `pi`) strips inherited caller workspace/session environment variables (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`), and that both Paseo start paths verify any reported placement `cwd` canonically against the requested folder (force-archiving and failing on mismatch, with positive folder or workspace confirmation for Phase 1 primary-checkout research). Verified against `govkit/bin/lib/launch.mjs`.
+
+## Proof observed
+Ran `git diff --stat govkit/docs/action-command.md govkit/docs/hand-over.md`:
+- `govkit/docs/action-command.md | 15 +++++++++------`
+- `govkit/docs/hand-over.md      | 20 ++++++++++++++++++++`
+- `2 files changed, 29 insertions(+), 6 deletions(-)`
+Confirmed with `git status -s` that only the two documentation files were modified by this task: passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: live-convergence
+action: execute
+route: findings
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: 51f98f567
+summary: Verified real Paseo terminal host, boundary isolation, and clean teardown across pilot attempts; stopped at 0 of 3 counted runs after 2 setup fixes per live-check standard and recorded audit report in govkit/audit/live-convergence-trial.md
+task: 5
+outcome: partly done
+worker: tasks-20261213215039 · gemini-4-neon
+
+## Done
+- Verified live Paseo `0.20.1` terminal-host lifecycle (`ensureWorkspace`, `startTerminal`, `terminalState` -> `running`, `loop start`/`loop run` execution with `started: true`, `stopLoopHost`, `terminalState` -> `gone`) in disposable checkouts under `/home/ubuntu/govkit-live-trial-pilot-*` with stripped caller env (`sessionEnv`) and private `TMPDIR` inside the disposable root.
+- Ran 1 pilot with 2 setup fixes per `govkit/standards/live-check.md` rule 3 (`pilot-1` -> fix 1: orphan `records` branch and CLI syntax; `pilot-2` -> fix 2: `.gitignore` ignoring `.govkit/`; `pilot-3` -> blocked `not-started` because the fixture had not started `execute` / seeded `plan-review`). Stopped before the 3 counted runs (`0 of 3`) rather than exceeding the 2-setup-fix limit.
+- Wrote `govkit/audit/live-convergence-trial.md` (reader: owner, planners, and delivery reviewers; point: records the pre-stated pass criteria, pilot outcome, `0 of 3` counted runs, live Paseo terminal-host proof, boundary check results, and clean teardown verification with no raw transcripts).
+
+## Proof observed
+`test -s govkit/audit/live-convergence-trial.md && grep -q "of 3" govkit/audit/live-convergence-trial.md` exited 0 (`PROOF_OK`), and the audit report records clean teardown with 0 leftover scratch folders, 0 leftover `loop · demo` terminals, 0 leftover scratch workspaces/projects, and 0 leaked `/tmp` files: passed
+
+## Differs from the task
+Stopped at the pilot stage (`0 of 3` counted runs) after 2 setup fixes per `govkit/standards/live-check.md` rule 3; Task 5.2 (3 counted runs exercising serial worker execution, mid-run recovery, and `=review` delivery convergence) was not reached.
+
+## Actions that needed a yes
+- Create and remove disposable scratch git repositories and temporary Paseo workspaces/terminals outside the change's worktree · where: `/home/ubuntu/govkit-live-trial-pilot-1`, `/home/ubuntu/govkit-live-trial-pilot-2`, `/home/ubuntu/govkit-live-trial-pilot-3` and their temporary Paseo workspaces/projects/terminals (`6daf7545-2887-490a-b032-9c542f478662`, `afdf2e71-9af3-4f85-8d1b-9bef494de677`), all removed and verified absent.
+
+## What could be improved
+none
+
+## Findings
+- [open] The bounded live convergence trial stopped at 0 of 3 counted runs after 2 setup fixes per `govkit/standards/live-check.md` rule 3 (`pilot-3` blocked `not-started` because the scratch fixture had not started `execute` and lacked a `plan-review` pass); serial worker execution, mid-run recovery, and `=review` delivery convergence were not exercised live · evidence: govkit/audit/live-convergence-trial.md · touches: delivery

@@ -39,7 +39,7 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
   assert.ok(!p.includes('## Why') && !p.includes('governance-ledger'), 'nothing of the other drafts');
   assert.ok(p.includes('## Rule `research` · Research') && p.includes('## Rule `findings` · Findings') && !p.includes('govkit rule'), 'a worker gets its rules whole: it cannot run a command to read one');
   assert.match(p, /^# Inputs\n\n- Target: plan p1\n- Unit: research 2\n/);
-  assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
+  assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing in the change worktree.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
   assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);
   const run = calls().find(c => c[0] === 'run');
   assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'research 2 · p1']);
@@ -48,7 +48,7 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
   assert.equal(run[run.indexOf('--cwd') + 1], repo);
   assert.ok(!run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
   assert.ok(run.includes('claude-bridge/claude-sonnet-5-5'));
-  assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing\./);
+  assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing in the change worktree\./);
   assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'), 'the verified primary workspace is reused');
   assert.match(r.output, /^workspace: primary checkout \(primary\)$/m);
   const h = handJson(repo, r.id);

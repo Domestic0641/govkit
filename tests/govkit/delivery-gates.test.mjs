@@ -497,6 +497,24 @@ const bothRepairs = wt => {
   writeFileSync(f, appendEntry(read(f), two));
 };
 
+test('delivery disposition: a mixed round reopens only the corrected line\'s task and keeps the accepted line\'s review disposition', () => inRepo(repo => {
+  const wt = buildDeliveredTwo(repo), ledger = join(wt, 'plans/p1/ledger.md');
+  deliveryReview(wt, ['- [open] the search fix was never made · evidence: the check · touches: delivery',
+    '- [open] the notes timing evidence is missing · evidence: the check · touches: delivery']);
+  start(ctx(wt), {action: 'planning', ...P});
+  const ids = finding.findingsOf(read(ledger)).filter(f => f.status === 'open').map(finding.idOf);
+  assert.equal(ids.length, 2);
+  finding.settle(ctx(wt), {name: 'p1', ref: ids[0], status: 'corrected', touches: 'delivery', why: 'the mapped repair was not made'});
+  finding.settle(ctx(wt), {name: 'p1', ref: ids[1], status: 'accepted', touches: 'delivery', why: 'the timing evidence is accepted as it stands'});
+  const shown = route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=1`, `${ids[1]}=review`]}).output;
+  assert.match(shown, /^next: execute for plan p1$/m, 'the corrected line\'s task is the work this round');
+  // Both settlements are recorded as they were made: the task mapping and the accepted line\'s return to the review.
+  assert.match(git(wt, 'log', '-1', '--format=%B'), new RegExp(`Govkit-To: execute\\n[\\s\\S]*Govkit-Disposition: ${ids[0]}=1\\nGovkit-Disposition: ${ids[1]}=review\\n`), 'the review disposition stands beside the task mapping');
+  const started = start(ctx(wt), {action: 'execute', ...P}).output;
+  assert.match(started, /--tasks 1(?!,)/, 'only the corrected line\'s task reopens');
+  assert.doesNotMatch(started, /--tasks 1,2\b|--tasks 2\b/, 'the accepted line reopens no task');
+}));
+
 test('delivery disposition: a mapped repair is not cleared at the delivered route by one of two repairs, a pre-round base or an incomplete result', () => {
   for (const [name, breakIt] of [
     ['one of two repairs', wt => oneRepair(wt, 1)],

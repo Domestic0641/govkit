@@ -12,6 +12,15 @@ import {readsChanged} from './git-store.mjs';
 const LIMIT_MS = 60_000;
 const firstLine = s => String(s ?? '').trim().split('\n')[0];
 
+// The environment a session the kit starts is given: the caller's own, without the workspace and session it runs in and without its pi
+// settings, so a start never inherits where it runs or what it uses. Every start path passes this, never the caller's environment as it is.
+const INHERITED = new Set(['PASEO_AGENT_ID', 'PASEO_WORKSPACE_ID']);
+export function sessionEnv(env = process.env) {
+  const out = {};
+  for (const [k, v] of Object.entries(env ?? {})) if (!INHERITED.has(k) && !k.startsWith('PI_')) out[k] = v;
+  return out;
+}
+
 // The role covering a workflow, with its model and effort and the level each was chosen at (models.mjs). The provider defaults to 'pi': the
 // model string names the backend. `opts` is optional: {repo, env, plan, choice: {model, thinking}, ratings, taskProfile: {name, reason}}; without it the kit's defaults apply.
 // The role's profile and what picked it come back too (null for a role with none).
@@ -187,7 +196,8 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
     // A run that timed out, or exited 0 without a readable id, may have started the agent: the error says so.
     const uncertain = why => Object.assign(new Error(why), {uncertain: true});
     if (primaryResearch) workspace = primaryWorkspace(l, cwd);
-    // Only Phase 1 needs positive evidence: its worker can never inherit the caller's workspace.
+    // Every start is held to the folder it was asked for: a reported cwd is compared as a folder, on both paths. Only Phase 1 also needs
+    // positive evidence when no cwd is reported, since its worker can never inherit the caller's workspace.
     const checkWhere = (ref, where) => {
       let actual = where;
       if (primaryResearch && !actual) {
@@ -197,11 +207,15 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
           const id = idOf(inspected.json, ['workspaceId', 'WorkspaceId']);
           if (id === workspace) return;
           if (!id) throw uncertain(`placement of session ${ref} could not be verified in ${cwd}`);
+          const archived = runJson(l, ['archive', ref, '--force', '--json']);
+          const why = `paseo started session ${ref} in another workspace, not in ${cwd}`;
+          if (!archived.ok) throw uncertain(`${why}; it could not be confirmed archived`);
+          throw new Error(`${why}; it was stopped and archived`);
         }
       }
-      if (primaryResearch ? !sameFolder(actual, cwd) : actual && resolve(actual) !== resolve(cwd)) {
+      if (actual && !sameFolder(actual, cwd)) {
         const archived = runJson(l, ['archive', ref, '--force', '--json']);
-        const why = actual ? `paseo started the session in ${actual}, not in ${cwd}` : `paseo started session ${ref} in another workspace, not in ${cwd}`;
+        const why = `paseo started the session in ${actual}, not in ${cwd}`;
         if (primaryResearch && !archived.ok) throw uncertain(`${why}; it could not be confirmed archived`);
         throw new Error(`${why}; it was stopped and archived`);
       }
@@ -220,7 +234,7 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
     args.push('--cwd', cwd, '--title', title, '--provider', provider, '--model', model, '--thinking', thinking);
     for (const [k, v] of Object.entries(labels ?? {})) args.push('--label', `${k}=${v}`);
     args.push(prompt);
-    const r = runJson(l, args);
+    const r = runJson(l, args, sessionEnv(env));
     if (!r.ok) throw r.timedOut || r.exitedZero ? uncertain(r.why) : new Error(r.why);
     const ref = idOf(r.json, ['id', 'agentId', 'Id']);
     if (!ref) throw uncertain('paseo run gave no agent id');
@@ -232,7 +246,7 @@ export function startWorker(l, {workspace, cwd, primaryResearch = false, title, 
   // Command line: a session of its own, so it outlives this process; its output goes to the log for lastWords.
   const fd = openSync(logFile, 'a');
   try {
-    const child = spawn(l.cli, ['-p', '--no-session', '--model', `${model}:${thinking}`, prompt], {cwd, detached: true, stdio: ['ignore', fd, fd]});
+    const child = spawn(l.cli, ['-p', '--no-session', '--model', `${model}:${thinking}`, prompt], {cwd, detached: true, stdio: ['ignore', fd, fd], env: sessionEnv(env)});
     child.on('error', () => {}); // a missing command shows as no pid below, not as a crash later
     if (!child.pid) throw new Error(`could not start ${l.cli}`);
     child.unref(); readsChanged();
@@ -513,18 +527,18 @@ export function startTerminal(l, {workspace = null, cwd, name, command, env = pr
   if (!name) return {ok: false, why: 'a terminal needs a name'};
   if (!command) return {ok: false, why: 'a terminal needs a command to start'};
   try {
-    const args = ['terminal', 'create'];
+    const childEnv = sessionEnv(env), args = ['terminal', 'create'];
     if (workspace) args.push('--workspace', String(workspace));
     args.push('--cwd', String(cwd ?? process.cwd()), '--name', String(name), '--json');
-    const made = runJson(l, args, env);
+    const made = runJson(l, args, childEnv);
     // A create that timed out, or answered 0 without a readable id, may have made the terminal: that is uncertain, not a failure to retry.
     if (!made.ok) return made.timedOut || made.exitedZero ? {ok: false, uncertain: true, why: made.why} : {ok: false, why: made.why};
     const id = idOf(made.json, ['id', 'terminalId']);
     if (!id) return {ok: false, uncertain: true, why: 'paseo terminal create gave no terminal id'};
     // Literal keys carry the line as it is; a key token in the command is never read as one. Enter goes on its own, unliteral.
-    const typed = run(l, ['terminal', 'send-keys', id, '--literal', String(command)], env);
+    const typed = run(l, ['terminal', 'send-keys', id, '--literal', String(command)], childEnv);
     if (!typed.ok) return {ok: false, id, created: true, why: `the terminal was made, but the command was not typed into it (${typed.why})`};
-    const entered = run(l, ['terminal', 'send-keys', id, 'Enter'], env);
+    const entered = run(l, ['terminal', 'send-keys', id, 'Enter'], childEnv);
     if (!entered.ok) return {ok: false, id, created: true, why: `the terminal was made and the command typed, but Enter was not sent (${entered.why})`};
     return {ok: true, id, ...(cwd ? {cwd: String(cwd)} : {})};
   } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
@@ -630,7 +644,7 @@ function createWithNotice(l, {env, caller, workspace, title, provider, model, th
   const at = serviceAddress(env);
   if (!at.ok) return {why: at.why};
   const body = JSON.stringify(createAgentRequest({workspace, title, provider, model, thinking, labels, prompt}));
-  const r = (l.callService ?? spawnSync)(process.execPath, ['-e', CALL, `${at.url}?callerAgentId=${encodeURIComponent(caller)}`, body], {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe']});
+  const r = (l.callService ?? spawnSync)(process.execPath, ['-e', CALL, `${at.url}?callerAgentId=${encodeURIComponent(caller)}`, body], {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe'], env: sessionEnv(env)});
   readsChanged();
   if (r.error) return r.error.code === 'ETIMEDOUT' ? {uncertain: true, why: 'the service did not answer in time'} : {why: `the service call could not be made (${firstLine(r.error.message)})`};
   let got; try { got = JSON.parse(r.stdout); } catch { return {why: `the service call gave no answer (${firstLine(r.stderr) || 'exit ' + r.status})`}; }

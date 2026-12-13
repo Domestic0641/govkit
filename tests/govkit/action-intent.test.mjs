@@ -8,7 +8,7 @@ import {dirname, join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan, loopTasks} from '../../govkit/bin/lib/action.mjs';
-import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {deliverCheck, repairTasks} from '../../govkit/bin/lib/deliver.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {checkout, targetOf} from '../../govkit/bin/lib/target.mjs';
@@ -1386,6 +1386,30 @@ test('delivery disposition: corrected with a real reviewed task amendment and an
   assert.match(started, /govkit hand p1 --unit tasks --tasks 1/, 'the ordinary hand takes only the repair task');
   assert.doesNotMatch(started, /--tasks 1,2/);
   assert.deepEqual(loopTasks(wt, 'p1'), [], 'the loop takes no ineligible task, so it cannot widen the repair');
+}));
+
+test('delivery disposition: an accepted delivery line needs a review disposition; a task mapping is refused and =review returns to the review without reopening a task', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const open = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open');
+  assert.equal(open.length, 1);
+  const ref = `${open[0].entry}.${open[0].n}`;
+  settle(c, {name: 'p1', ref, status: 'accepted', touches: 'delivery', why: 'the timing evidence is accepted as it stands'});
+  const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
+  // An accepted line is a delivery line too: leaving it unanswered is refused on both correction routes, and nothing is written.
+  refused('no-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'}), 'retry-safe');
+  refused('no-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'corrected'}), 'retry-safe');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
+  // An accepted line reopens no task, so naming one is refused.
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=1`]}), e =>
+    e instanceof Refusal && e.exit === 1 && /^bad-disposition \(retry-safe\): finding \d+\.\d+ is accepted, not corrected/.test(e.message), 'an accepted line takes =review only');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head, 'the refusal writes nothing'); assert.equal(read(ledger), text);
+  // =review returns to the delivery review, records the line as it was accepted, and reopens no task.
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=review`]}).output, /^next: delivery-review for plan p1$/m);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), new RegExp(`Govkit-Route: delivery corrected\\nGovkit-Target: plan p1\\nGovkit-To: delivery-review\\n[\\s\\S]*Govkit-Disposition: ${ref.replace('.', '\\.')}=review\\n`));
+  assert.deepEqual(repairTasks(wt, 'p1'), [], 'an accepted line reopens no task');
 }));
 
 // ---- correction routing guard: a standing plan after an earlier approved task correction is the baseline for a mixed correction.
