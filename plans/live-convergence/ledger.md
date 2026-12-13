@@ -122,3 +122,67 @@ first approval
 - a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
 - a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: live-convergence
+action: plan-review
+route: findings
+date: 2026-12-13
+session: c8a87ffc-5e89-4f8e-a6ed-5deb9db2cc3c
+authority: none needed
+base: eb735c85c
+summary: Challenge review of live-convergence: Meaning, ratings, and approach are sound, with three open task findings (Task 2.2 exceeds Meaning and breaks fake-Paseo tests, Task 2.1 omits startTerminal env stripping, and Task 4 uses executor instead of strong-architect for docs).
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Read commit `eb735c85c` (`plans/live-convergence/plan.md`, `plans/live-convergence/ledger.md` approval entry 1), capabilities `review`, `sessions`, and `execution` (purposes and requirements), wanted item `live-convergence-proof`, research questions `#236` and `#237` plus their reports `#238` and `#239` (`records:research.md` / `.govkit/hand/research-*/result.md`), `AGENTS.md`, `govkit/rules/ratings.md`, `govkit/standards/testing.md`, `govkit/standards/documentation.md`, `govkit/standards/live-check.md`, `tests/TESTING.md`, `govkit.yaml`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, and the named test files (`tests/govkit/launch.test.mjs`, `tests/govkit/launch-contract.test.mjs`, and targeted searches across `tests/govkit/`).
+
+## Do the tasks carry the whole meaning and nothing more?
+Tasks 1–5 cover every part of the approved Meaning and item `live-convergence-proof`: `accepted` `touches: delivery` disposition enforcement (Task 1), launcher env stripping and cwd placement check (Task 2), scoped worker commit wording (Task 3), policy docs (Task 4), and the bounded live trial (Task 5). Every file a task writes is listed in Parts affected and exists (except `new: govkit/audit/live-convergence-trial.md`). All `Where` lines name `a worker`, which is appropriate, and every proof is a focused test file command, a `git diff --stat`, or a bounded audit-report check (no full suite). Three task issues must be corrected before execution:
+- Task 2.2 goes beyond the approved Meaning ("when a cwd is reported") by adding an `inspect` call whenever `workspace` is requested and `actual` is omitted, which will break existing fake-Paseo tests (`tests/govkit/launch.test.mjs:191-211`, `tests/govkit/launch-contract.test.mjs:29,69,129-150`) that pass `workspace` without returning `cwd` or mocking `inspect` (see finding 1).
+- Task 2.1 omits `startTerminal` (`launch.mjs:511-531`) from env stripping even though the live trial exercises `startTerminal` from inside a host session (see finding 2).
+- Task 4 sets `Profile: executor` for documentation edits, contradicting `AGENTS.md` which requires `strong-architect` for documents and final wording (see finding 3).
+
+## Are the Tests and Documentation sections sound?
+The Tests section is sound under `govkit/standards/testing.md` and `tests/TESTING.md` (`check.level: growing`): Tasks 1–3 add or update focused in-process/fake-host tests in existing everyday-suite files without introducing a new slow file over 20 s, and each names the behaviour protected, regression risk, and cheapest faithful method. Task 5 is properly declared as a large test kept out of the everyday suite, justified because fake-Paseo unit tests cannot exercise a real Paseo daemon/terminal or real agent settlement, bounded by the approved effect envelope, and retired once recorded in `govkit/audit/live-convergence-trial.md`. The Documentation section is sound under `govkit/standards/documentation.md`: both `govkit/docs/action-command.md` and `govkit/docs/hand-over.md` name the file, reader, kind (`policy/context`), point, and task (Task 4), documenting policy rather than repeating code structure.
+
+## Are the stated risks true, and what was left out?
+The stated assumptions and risks are accurate and honestly bounded:
+- Assumption 1 (`paseo` honours `--workspace`/`--cwd` once inherited env is stripped) is properly marked `(not checked)` and deferred to the Task 5 pilot.
+- Assumption 2 (no existing test asserts `accepted` on a `touches: delivery` delivery-review line) was checked against `tests/govkit/`: `deliver-times.test.mjs:107` and `delivery-results.test.mjs:436` use `accepted` timing-allowance lines without `· touches: delivery`, so they are unaffected.
+- Risks 1 and 2 (hardcoded `/tmp` writes despite private `TMPDIR`; hung Paseo terminals/agents) have sound mitigations (scope line + post-run boundary check; external 15 min / 60 min watchdog + `stopLoopHost`/`terminalState` teardown).
+Left out: `startTerminal` in `govkit/bin/lib/launch.mjs:511-531` also passes raw `env` to `runJson(l, ['terminal', 'create', ...], env)`. Because Task 5 runs `startTerminal` via `loop.mjs:startLoopHost` from inside a host session, leaving `startTerminal` unsanitized leaves the exact inherited `PASEO_WORKSPACE_ID`/`PASEO_AGENT_ID` workspace-leak risk open on the terminal path (see finding 2). Also checked `action.mjs:905`, `hand.mjs:311`, and `complete.mjs:70`: `hand.mjs:311` is safe because `=review` maps no tasks, `complete.mjs:70` remains compatible, and `action.mjs:909,1409,1420,1473` wording can be refreshed as a note.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Once findings 1–3 are settled in Tasks 2 and 4, the tasks can deliver the Meaning, satisfy `live-convergence-proof`, and serve the purposes of `review`, `sessions`, and `execution`. Every touched capability requirement stays true: `review` R6 and R7 are upheld because `accepted` `touches: delivery` findings remain settled on their own line and route through `=review` for direct re-verification without a token execution; `sessions` R8 and R13 are upheld by env isolation, cwd verification, and the real terminal-host trial; `execution` R6 and R7 are upheld because scoping the worker prompt in `hand.mjs` matches `pinnedProblem` (`hand.mjs:883-886`) and was explicitly approved by the owner in both `live-convergence-proof` and plan approval entry 1 (`eb735c85c`).
+
+## Is the research enough to judge the approach?
+Yes. Reports `#238` and `#239` (answering questions `#236` and `#237`, read from `records:research.md` and `.govkit/hand/research-*/result.md`) completed within budget, mapped the exact code, test, doc, and audit surfaces, and transparently stated what was not checked (live Paseo CLI behaviour with `PASEO_WORKSPACE_ID` stripped, deferred to the pilot). Every decision in the Meaning rests on `#238` or `#239`, and no unasked research question blocks judging the approach. (The `startTerminal` env gap was visible directly in `launch.mjs` and is a task omission rather than missing research.)
+
+## Is there a better way the plan did not list?
+The rejected alternatives (guidance-only, prose-only scratch instructions, settle-time `--decision` flag, new status/touch value, OS container sandboxing, fake-Paseo tests alone) are soundly weighed. One subtle edge case the plan did not list: a planner could still bypass delivery re-verification by settling an unresolved finding as `dropped` rather than `accepted`, since `dropped` stays excluded from `deliveryCorrections`; that is an acceptable trade-off because `dropped` explicitly rejects the finding as invalid whereas `accepted` was the natural trap for "valid finding, no code work" in the trial. Keeping one helper (`deliveryCorrections`) rather than splitting a second helper is simpler as long as its doc comment notes that it returns both `corrected` and `accepted` delivery lines (`hand.mjs:311` already filters by mapped tasks). What would make the approach fail: leaving `startTerminal` unsanitized (finding 2), or a live-trial subject writing to a hardcoded `/tmp/...` path despite `TMPDIR` (already mitigated by the post-run check).
+
+## Is the plan's level right?
+Yes, all three ratings match `govkit/rules/ratings.md`:
+- Risk: high — agreed. The bounded live trial spends money on real agent sessions and creates/removes host resources outside the change branch, hitting the high-risk floor.
+- Openness: middle — agreed. Evidence-only delivery settlement admits a few distinct designs (route-level disposition over `accepted` lines vs settle-time flag vs new status/touch value), while the scratch boundary and live trial follow existing seams and `govkit/standards/live-check.md`.
+- Reach: middle — agreed. Touches four cooperating modules (`deliver.mjs`, `action.mjs`, `launch.mjs`, `hand.mjs`) plus docs and tests across review, sessions, and execution, not everything in the kit.
+Route: beyond simple with a choice, plan review at `challenge`, and fresh delivery review at delivery — right for these ratings.
+
+## What could be improved
+- When a plan's `Research relied on` cites a research question entry instead of its report entry, include the answering report entry in the review packet (or validate at plan check) so fresh reviewers do not have to look up `records:research.md` separately · why: the plan cited `#236`/`#237` (questions) so the packet omitted reports `#238`/`#239` · seen: `.govkit/hand/plan-review-20261213213247/packet.2.md:297-367`, `records:research.md` · for: review
+
+## Findings
+- [open] Task 2.2 adds an unapproved session-inspection branch when `workspace` is requested and `actual` is omitted, going beyond the approved Meaning ("when a cwd is reported") and breaking existing fake-Paseo tests that omit `cwd` and `inspect` stubs · evidence: plans/live-convergence/plan.md (What changes where, Task 2.2), govkit/bin/lib/launch.mjs:191-208, tests/govkit/launch.test.mjs:191-211, tests/govkit/launch-contract.test.mjs:29,69,129-150 · touches: tasks
+- [open] Task 2.1 strips inherited caller env (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`) on `startWorker` and `createWithNotice` but omits `startTerminal`, which also passes raw `env` to `paseo terminal create` and is exercised by the live trial from inside a host session · evidence: plans/live-convergence/plan.md (Task 2.1), govkit/bin/lib/launch.mjs:511-531, govkit/bin/lib/loop.mjs:465-472 · touches: tasks
+- [open] Task 4 assigns `Profile: executor` to documentation updates despite declaring editorial judgment and despite `AGENTS.md` requiring `strong-architect` for documents and final wording · evidence: plans/live-convergence/plan.md (Task 4), AGENTS.md ("Working here") · touches: tasks
+- [note] Updating `action.mjs` refusal messages (`:1409,:1420,:1473`) and the `start planning` hint (`:909`) to mention `accepted` alongside `corrected` delivery lines will keep operator guidance accurate when an `accepted` delivery finding is unmapped · evidence: govkit/bin/lib/action.mjs:905-909,1409,1420,1473
+- [note] Documenting `deliveryCorrections` in `deliver.mjs` so callers know it returns both `corrected` and `accepted` delivery lines avoids future callers assuming all returned lines are `corrected`; `hand.mjs:311` is already safe because `=review` maps no tasks · evidence: govkit/bin/lib/deliver.mjs:220-225, govkit/bin/lib/hand.mjs:311
+- [note] Openness, Decisions, and Task 5.1 cite `standards/live-check.md` instead of `govkit/standards/live-check.md`, and `Research relied on` cites question entries `#236`/`#237` rather than report entries `#238`/`#239` · evidence: plans/live-convergence/plan.md, records:research.md
+- [note] Alternative noted: a planner could still bypass delivery re-verification by settling an unresolved finding as `dropped` instead of `accepted`; leaving `dropped` excluded is acceptable because `dropped` explicitly rejects the finding, whereas `accepted` was the trial's failure trap · evidence: govkit/bin/lib/finding.mjs:11, govkit/audit/loop-filing-and-timeout-trial.md
