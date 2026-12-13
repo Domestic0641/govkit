@@ -13,11 +13,11 @@ Reach: high: The loop connects execution dispatch, return validation, worker ses
 - Leaves out parallel workers, escalation beyond `executor`, changes to delivery review or owner acceptance gates, and a GUI control panel (which can read `.govkit/hand/loop-<plan>.json` in a future change).
 
 ## Parts affected
-- `new: govkit/bin/lib/loop.mjs`: Shared serial loop engine (`dispatch`, `validate`, `progress`, `recover`, `notify`), durable loop state (`.govkit/hand/loop-<plan>.json`), execution policy (minimal packet, boundary/proof gate via `deliverCheck` + `proof-results.mjs` + `verification-inputs.mjs`, 1 retry, 1-step escalation, blocker stop), and read-only example policy · used by: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
+- `new: govkit/bin/lib/loop.mjs`: Shared serial loop engine (`dispatch`, `validate`, `progress`, `recover`, `notify`), durable loop state (`.govkit/hand/loop-<plan>.json`), execution policy (minimal packet, boundary/proof gate via worktree proof runner + `proof-results.mjs` + `verification-inputs.mjs`, 1 retry, 1-step escalation, blocker stop), and read-only example policy · used by: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
 - `govkit/bin/govkit.mjs`: Add loop CLI subcommands (`loop start|run|status|stop`) and surface loop state in `next` and `status` · used by: planners, owners, and the background loop process
 - `govkit/bin/lib/hand.mjs`: Minimal task packet builder for loop-dispatched eligible tasks, loop-owned hand identity so the loop can dispatch/reconcile/file without waking the planner, `## Loop` section in `status`, and `normalResult` blockquote stripping + repaired-result re-read · used by: `loop.mjs`, `govkit.mjs`, `action.mjs`
 - `govkit/bin/lib/launch.mjs`: Add Paseo terminal operations (`startTerminal`, `terminalState`, `stopTerminal`) and `waitWorker` (`paseo wait --json`) behind `operationsOf`, and ensure `notifySession` passes `--behavior queue --no-wait` so waking the planner never interrupts an active turn · used by: `loop.mjs`, `hand.mjs`
-- `govkit/bin/lib/deliver.mjs`: Expose per-attempt single-task proof execution using `proof-results.mjs` and `verification-inputs.mjs`, and fix sequential `deliveredTasks` revalidation so later tasks do not un-deliver earlier tasks · used by: `loop.mjs`, `action.mjs`
+- `govkit/bin/lib/deliver.mjs`: Expose a per-attempt worktree proof runner using `proof-results.mjs` and `verification-inputs.mjs` (running against uncommitted worktree edits without calling `deliverCheck` or `beginRun`), and fix sequential `deliveredTasks` revalidation so later tasks do not un-deliver earlier tasks · used by: `loop.mjs`, `action.mjs`
 - `govkit/bin/lib/records.mjs`: Tolerate extra blank lines around `---` entry separators in `parseLedger` · used by: `hand.mjs`, `record-cmd.mjs`
 - `govkit/bin/lib/action.mjs`: Start/surface the mechanical execution loop at `execute` for eligible tasks and keep internal loop attempts out of `roundsSince` · used by: `govkit.mjs`
 - `govkit/bin/lib/models.mjs`: One-step escalation helper from `cheap-executor` to `executor` · used by: `loop.mjs`
@@ -71,7 +71,7 @@ not applicable: no kit text changes
 
 ## Risks and assumptions
 - Assumes: Paseo 0.20.1 `terminal create --workspace --cwd --name`, `send-keys`, `capture`, `kill`, `paseo wait --json`, and `paseo send --behavior queue --no-wait` behave as documented in `--help` and research `#39`/`#42` (checked: CLI help and records `#39`/`#42`; live multi-hour terminal soak not checked).
-- Assumes: `deliverCheck(repo, {name, tasks: [n], project: false})` with `proof-results.mjs` and `verification-inputs.mjs` can run a single task's proof command cleanly on `a72428384` (checked: exports verified after merge; will be verified by focused tests).
+- Assumes: A per-attempt worktree proof runner in `deliver.mjs` can run a task's approved proof command directly against uncommitted worktree edits using `proof-results.mjs` (`commandsFor`, `inventoryFailures`) and `verification-inputs.mjs` (`proofInputs`) without calling `deliverCheck` or `beginRun` (checked: exports verified at `a72428384`; will be verified by focused tests).
 - Risk: Two-call gap between `terminal create` and `send-keys` starting the loop process could leave an unstarted terminal → Mitigated by writing `launching` before creation and a loop-started marker on process entry, so recovery detects and refuses duplicate starts (`unknown` state escalates rather than guessing).
 - Risk: `paseo send` without `--behavior queue` would interrupt or steer a running planner turn → Mitigated by adding `--behavior queue --no-wait` in `launch.mjs` `notifySession` and pinning it in `launch-contract.test.mjs`.
 
@@ -134,7 +134,7 @@ Write: `govkit/bin/lib/records.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/
 Read: `govkit/bin/lib/plan.mjs`, `tests/govkit/hand-return.test.mjs`
 Mechanical: eligible
 Actions: none
-- 1.1 `govkit/bin/lib/hand.mjs`: Update `normalResult` to strip leading `> ` blockquote prefixes on quoted worker results, and allow re-reading a repaired `result.md` on a failed hand without re-running the worker.
+- 1.1 `govkit/bin/lib/hand.mjs`: Update `normalResult` to strip leading `> ` blockquote prefixes on quoted worker results, and allow re-reading a repaired `result.md` on a failed hand without re-running the worker while preserving `failed` state for un-repaired hands.
 - 1.2 `govkit/bin/lib/records.mjs`: Update `parseLedger` to tolerate extra blank lines around `---` entry separators while preserving exact round-trip serialization.
 - 1.3 `govkit/bin/lib/deliver.mjs`: Update `deliveredTasks` revalidation so a later task editing disjoint files does not un-deliver an earlier task's verified evidence.
 - 1.4 `new: tests/govkit/loop-prerequisites.test.mjs`: Add focused unit tests covering blockquote results, extra blank lines around `---`, repaired-result re-read, and sequential `deliveredTasks` preservation.
@@ -148,7 +148,7 @@ Write: `govkit/bin/lib/launch.mjs`, `tests/govkit/launch-contract.test.mjs`
 Read: `tests/govkit/hand-shared.mjs`, `govkit/bin/lib/hand.mjs`
 Mechanical: eligible
 Actions: none
-- 2.1 `govkit/bin/lib/launch.mjs`: Add `terminal` and `wait` to `OPERATIONS` and `operationsOf`, and implement `startTerminal`, `terminalState`, `stopTerminal`, and `waitWorker` (`paseo wait --json`, reading JSON `status` since exit code is 0 for both `idle` and `timeout`).
+- 2.1 `govkit/bin/lib/launch.mjs`: Add `terminal` and `wait` to `OPERATIONS` and `operationsOf`, and implement `startTerminal` (using a short quoted launch invocation), `terminalState`, `stopTerminal`, and `waitWorker` (`paseo wait --json`, reading JSON `status` since exit code is 0 for both `idle` and `timeout`).
 - 2.2 `govkit/bin/lib/launch.mjs`: Update `notifySession` to pass `--behavior queue --no-wait` to `paseo send` so waking a planner never interrupts or steers an active turn.
 - 2.3 `tests/govkit/launch-contract.test.mjs`: Add contract tests pinning `startTerminal`, `terminalState`, `stopTerminal`, `waitWorker`, and `notifySession` (`--behavior queue --no-wait`).
 Proof: `node --test tests/govkit/launch-contract.test.mjs` exits 0 with all cases passing
@@ -163,7 +163,7 @@ Mechanical: eligible
 Actions: none
 - 3.1 `govkit/bin/lib/models.mjs`: Add `escalateProfile(profile)` returning `executor` for `cheap-executor` and `null` for all other profiles.
 - 3.2 `govkit/bin/lib/hand.mjs`: Add a minimal packet builder for loop-dispatched eligible tasks containing only the task scope, allowed `Write` files, `Read` files, and approved `Proof` command (plus optional bounded failure output and current diff on retry/escalation), omitting the full plan, ledger, and conversation history.
-- 3.3 `govkit/bin/lib/hand.mjs`: Support an explicit loop-owned hand identity so loop-dispatched hands skip per-attempt planner notices/timers and allow `takeIn` / reconciliation by the loop without bypassing outside-session guards for non-loop hands.
+- 3.3 `govkit/bin/lib/hand.mjs`: Support an explicit loop-owned hand identity so loop-dispatched hands skip per-attempt planner notices/timers and return validated results to the loop without appending to `plan-ledger.evidence.md`, letting the loop gate draft filing behind the code-run proof without bypassing outside-session guards for non-loop hands.
 - 3.4 `new: tests/govkit/loop-hand.test.mjs`: Add unit tests verifying minimal packet contents, loop-owned hand reconciliation, and one-step escalation boundaries.
 Proof: `node --test tests/govkit/loop-hand.test.mjs` exits 0 with all cases passing
 Where: a worker
@@ -175,9 +175,9 @@ Write: `new: govkit/bin/lib/loop.mjs`, `govkit/bin/lib/deliver.mjs`, `new: tests
 Read: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/proof-results.mjs`, `govkit/bin/lib/verification-inputs.mjs`, `govkit/bin/lib/models.mjs`
 Mechanical: ineligible: designs the core state machine, recovery reconciliation, and dual-policy contract
 Actions: none
-- 4.1 `govkit/bin/lib/deliver.mjs`: Expose a per-attempt single-task proof runner using `proof-results.mjs` (`commandsFor`, `inventoryFailures`) and `verification-inputs.mjs` (`proofInputs`) that returns `{ok, verdict, boundedOutput, command}`.
-- 4.2 `new: govkit/bin/lib/loop.mjs`: Implement the mode-agnostic serial loop engine (`dispatch`, `validate`, `progress`, `recover`, `notify`) with locked durable state in `.govkit/hand/loop-<plan>.json` (`launching`, `running`, `waiting`, `finished`, `blocked`, `unknown`), Paseo terminal launch with detached-process fallback, restart reconciliation against `hand.json` and `previousAttempt`, duplicate/malformed result rejection, and idempotent single planner wake (`notified` marker).
-- 4.3 `new: govkit/bin/lib/loop.mjs`: Implement the execution policy (minimal packet, pinned write-boundary check, code-run proof, at most one cheap retry with bounded failure output and current diff, at most one automatic escalation to `executor`, and clean blocker stop preserving failed state) and a read-only evidence-check example policy (evidence validation, no execution timeouts or model escalation).
+- 4.1 `govkit/bin/lib/deliver.mjs`: Expose a per-attempt worktree proof runner that executes the task's approved proof command directly against uncommitted worktree edits using `proof-results.mjs` (`commandsFor`, `inventoryFailures`) and `verification-inputs.mjs` (`proofInputs`) — without calling `deliverCheck` or claiming `verification-run` (`beginRun`) — returning `{ok, verdict, boundedOutput, command}`.
+- 4.2 `new: govkit/bin/lib/loop.mjs`: Implement the mode-agnostic serial loop engine (`dispatch`, `validate`, `progress`, `recover`, `notify`) with locked durable state in `.govkit/hand/loop-<plan>.json` (`launching`, `running`, `waiting`, `finished`, `blocked`, `unknown`), Paseo terminal launch (short quoted invocation + loop-started marker) with detached-process fallback, baseline + cumulative authorized-write tracking across serial passing tasks, restart reconciliation against `hand.json` and `previousAttempt`, duplicate/malformed result rejection, and idempotent single planner wake (`notified` marker).
+- 4.3 `new: govkit/bin/lib/loop.mjs`: Implement the execution policy (minimal packet, pinned write-boundary check, dirty-workspace blocker check distinguishing pre-existing/external edits from authorized uncommitted edits of earlier passing tasks in the same run, code-run worktree proof gating `plan-ledger.evidence.md` filing so only one settled evidence entry per task is appended, at most one cheap retry with bounded failure output and current diff, at most one automatic escalation to `executor`, and clean blocker stops on escalated failure, out-of-scope edit, dirty workspace, same failure repeating, timeout, or spec/authority blocker) and a read-only evidence-check example policy (evidence validation, no execution timeouts or model escalation).
 - 4.4 `new: tests/govkit/loop.test.mjs`: Add in-memory and fake-host/fake-clock tests covering happy path, 1 cheap retry, 1-step `executor` escalation, genuine blocker stops, restart recovery, duplicate/malformed returns, single planner wake, and the read-only example policy.
 Proof: `node --test tests/govkit/loop.test.mjs` exits 0 with all cases passing
 Where: a worker
@@ -189,8 +189,8 @@ Write: `govkit/bin/govkit.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/han
 Read: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/finding.mjs`, `tests/govkit/hand-shared.mjs`
 Mechanical: ineligible: integrates CLI verbs, execute routing, status rendering, and ledger isolation across three modules
 Actions: none
-- 5.1 `govkit/bin/govkit.mjs`: Add `govkit loop start|run|status|stop <plan>` subcommands and surface active loop state in `next`.
-- 5.2 `govkit/bin/lib/hand.mjs`: Render a `## Loop` section in `status` showing loop state, current task, attempt/profile, completed count, and any blocker.
+- 5.1 `govkit/bin/govkit.mjs`: Add `govkit loop start|run|status|stop <plan>` subcommands with `named`/`writes` and `held` guards, and surface active loop state in `next`.
+- 5.2 `govkit/bin/lib/hand.mjs`: Render a `## Loop` section in `status` showing loop state, current task, attempt/profile, completed count, and any blocker; integrate active loops into `outFor` (refusing routes while a loop is active between workers) and `endHands` (stopping the loop terminal/process on completion, withdrawal, or giving up).
 - 5.3 `govkit/bin/lib/action.mjs`: Start or surface the mechanical execution loop at `execute` for eligible tasks and ensure internal loop attempts record one settled evidence entry per task without incrementing `roundsSince`.
 - 5.4 `new: tests/govkit/loop-cli.test.mjs`: Add focused fake-host tests for `govkit loop` subcommands, `status`/`next` loop rendering, and `roundsSince` isolation.
 Proof: `node --test tests/govkit/loop-cli.test.mjs` exits 0 with all cases passing
@@ -203,7 +203,7 @@ Write: `govkit/docs/hand-over.md`
 Read: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`
 Mechanical: ineligible: documentation wording requiring editorial judgment
 Actions: none
-- 6.1 `govkit/docs/hand-over.md`: Document the Paseo terminal host + detached fallback, loop-owned hand-over identity, queued single planner wake (`--behavior queue --no-wait`), and `.govkit/hand/loop-<plan>.json` state contract (policy and constraints only, nothing readable from code).
-Proof: `node --test tests/govkit/loop.test.mjs` exits 0 with all cases passing
+- 6.1 `govkit/docs/hand-over.md`: Update the launcher operations table (`terminal`, `wait`, `notify`) and document the Paseo terminal host + detached fallback, loop-owned hand-over identity, queued single planner wake (`--behavior queue --no-wait`), and `.govkit/hand/loop-<plan>.json` state contract (policy and constraints only, nothing readable from code).
+Proof: Inspect `govkit/docs/hand-over.md` against `govkit/standards/documentation.md` and the built `launch.mjs`, `hand.mjs`, and `loop.mjs` code; every claim matches the code and states only policy/constraints or user guidance.
 Where: a worker
 Profile: strong-architect: final wording for maintainer documentation
