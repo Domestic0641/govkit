@@ -949,3 +949,60 @@ The live trial preflight finding (14.1) was settled by the owner’s direction t
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 16
+kind: plan-review
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: plan-review
+route: passed
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: 44b77e23d
+summary: The owner’s wall-clock trial limit resolves the preflight finding without changing implementation
+reviewer: same context · gpt-6.2-sol
+level: challenge
+meaning-unchanged: yes
+
+## Read
+
+Compared only the approved live-trial revision at `44b77e23d` with its parent and the blocked trial preflight finding, under the recorded in-context re-check. Read the current trial task, testing and live-check standards, and the launch/stop command interfaces. The prior independent challenge stands for implementation. No tests run.
+
+## Do the tasks carry the whole meaning and nothing more?
+
+The only task change is the live trial: the existing audit file is writable; the planner will stop the real agent under a shared wall deadline rather than treat a CLI wait timeout as a stop. Attempt and cleanup limits remain. The owner’s scoped planner exception remains.
+
+## Are the Tests and Documentation sections sound?
+
+The test selection, checkpoint, proof commands and documentation are unchanged. The live record still separates setup failures, observed results, identity, timing, spend if available and cleanup.
+
+## Are the stated risks true, and what was left out?
+
+A wall deadline is not a spend guarantee; that residual risk is expressly retained and accepted by the owner. A launch stops if isolation, identity or actual cancellation cannot be established. No other risk is changed by this revision.
+
+## Can the tasks deliver the meaning and serve the purposes?
+
+The revised proof can run under the approved disposable boundary, exact model and attempt count without changing the correction or filing behavior. Independent delivery review is unchanged.
+
+## Is the research enough to judge the approach?
+
+The prior challenge stands. Read the local launch wait and agent stop interfaces and the blocked preflight audit: a wait timeout alone does not control the agent. The revision now requires stopping and verifying it.
+
+## Is there a better way the plan did not list?
+
+A hard currency cap remains unverified in the approved environment. The owner chose a bounded wall clock instead. A per-session wait timeout alone was rejected because it could leave the underlying model active.
+
+## Is the plan's level right?
+
+Risk high because the paid action is irreversible and time does not guarantee spend; openness and reach remain middle because the approved design and parts are unchanged. The in-context re-check covers only this narrowly revised trial; delivery still needs a fresh reviewer.
+
+## What could be improved
+
+none
+
+## Findings
+
+none
