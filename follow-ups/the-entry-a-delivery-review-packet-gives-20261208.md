@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: session-orchestration
 - project: none
-- status: open
-- note: open: Approve all
+- status: taken
+- note: taken: delivery-evidence-convergence (the owner said: Yes)
