@@ -152,7 +152,7 @@ Mechanical: ineligible: documentation wording requires editorial judgment
 Actions: none
 - 4.1 `govkit/docs/action-command.md`: update the `--disposition` policy section to state that `accepted` `touches: delivery` findings on a delivery review must be mapped to `=review` so the reviewer verifies the evidence or decision before delivery passes.
 - 4.2 `govkit/docs/hand-over.md`: update the launcher/start policy section to state that worker/helper starts strip inherited caller workspace/session env (`PASEO_AGENT_ID`, `PASEO_WORKSPACE_ID`, `PI_*`) and verify placement cwd.
-Proof: `git diff --stat main...HEAD -- govkit/docs/action-command.md govkit/docs/hand-over.md` exits 0 and confirms both docs were updated.
+Proof: `grep -q "=review" govkit/docs/action-command.md && grep -q "PASEO_WORKSPACE_ID" govkit/docs/hand-over.md` exits 0 and confirms both doc updates are present.
 Where: a worker
 Profile: strong-architect: AGENTS.md requires strong-architect for documents and final wording
 
