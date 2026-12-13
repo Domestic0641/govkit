@@ -116,7 +116,7 @@ test('packet: a repeat delivery packet locates the earlier review and its eviden
 }));
 
 // ---- correction
-function correctDelivery(wt, {incomplete = false} = {}) {
+function correctDelivery(wt, {incomplete = false, disposition = 'review'} = {}) {
   const c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
   deliveryReview(wt, ['- [open] the check has no timing evidence · evidence: the check · touches: delivery']);
   const f = finding.findingsOf(read(ledger)).findLast(x => x.status === 'open');
@@ -130,7 +130,7 @@ function correctDelivery(wt, {incomplete = false} = {}) {
   }
   start(c, {action: 'planning', name: 'p1'});
   finding.settle(c, {name: 'p1', ref: finding.idOf(f), status: 'corrected', touches: 'delivery', why: 'Only the missing timing evidence was supplied.'});
-  const actual = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'});
+  const actual = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${finding.idOf(f)}=${disposition}`]});
   return {shown: actual.output, saved: next(c, {name: 'p1'})};
 }
 
@@ -175,10 +175,10 @@ function deliveryReview(wt, lines) {
   writeFileSync(file, read(file).replace('## Findings\nFilled in.', `## Findings\n${lines.join('\n')}`));
   return route(ctx(wt), {action: 'delivery-review', ...P, route: 'findings'});
 }
-const settlementRoute = (wt) => {
+const settlementRoute = (wt, disposition = []) => {
   const c = ctx(wt);
   start(c, {action: 'planning', name: 'p1'});
-  const actual = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'});
+  const actual = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition});
   return {shown: actual.output, saved: next(c, {name: 'p1'})};
 };
 
@@ -200,7 +200,7 @@ test('correction: consecutive execute attempts each count once, and two reports 
       const refs = finding.findingsOf(read(ledger)).filter(x => x.status === 'open').map(finding.idOf);
       start(c, {action: 'planning', name: 'p1'});
       finding.settle(c, {name: 'p1', refs, status: 'corrected', touches: 'delivery', why: 'Retry with a different fixture input.'});
-      route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'});
+      route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: refs.map(r => `${r}=review`)});
     }
   }
   assert.equal(finding.roundsSince(read(ledger)).count, 2, 'two execute routes, three reports and no intervening review');
@@ -409,7 +409,7 @@ test('case-replay: grouped findings, their own settlements, distinct send-backs,
   const settled = finding.findingsOf(read(ledger)).filter(f => f.status === 'corrected');
   assert.deepEqual(settled.map(f => /· why: (.*)$/.exec(f.text)[1]), ['the proof now captures the check', 'the second proof names its file', 'the run is inside the owner timing range'], 'each line keeps its own settlement');
   // Send-back 1: real implementation remains, so the correction goes to execute and the shown next action agrees.
-  const one = settlementRoute(wt);
+  const one = settlementRoute(wt, [finding.idOf(found[0]) + '=1', finding.idOf(found[1]) + '=1']);
   assert.equal(one.saved.action, 'execute', 'real corrections still go to execute');
   assert.match(one.shown, /^next: execute for plan p1$/m);
   // The retry returns nothing: a second delivery review with the timing failure alone. Round 2.
@@ -420,7 +420,7 @@ test('case-replay: grouped findings, their own settlements, distinct send-backs,
   start(ctx(wt), {action: 'planning', name: 'p1'});
   finding.settle(ctx(wt), {name: 'p1', ref: finding.idOf(alone), status: 'corrected', touches: 'delivery', why: 'the timing range was recorded, and nothing else changed'});
   commit(wt, 'settle the timing finding alone');
-  const two = settlementRoute(wt);
+  const two = settlementRoute(wt, [finding.idOf(alone) + '=review']);
   assert.equal(two.saved.action, 'delivery-review', 'a timing-only settlement resumes the review directly');
   assert.match(two.shown, /^next: delivery-review for plan p1$/m);
   assert.equal(finding.roundsSince(read(ledger)).count, 2, 'the two send-backs are counted separately');
@@ -428,4 +428,132 @@ test('case-replay: grouped findings, their own settlements, distinct send-backs,
   const caps = read(join(repo, 'capabilities/notes.md'));
   commitOnMain(repo, {'capabilities/notes.md': `${caps}\n### Requirement: Notes can be searched (R2)\nAdded independently.\n\n#### Scenario: A word is given\n- WHEN a word is given\n- THEN notes are found\n\n(plan \`other\`)\n`}, 'the default applies the planned requirement');
   stopsWith(() => passDeliveryReview(wt), /duplicate|requirement|merge|blocker/i);
+}));
+
+// ---- delivery disposition: the round boundary at execute delivered and at the passing verdict.
+const DTASK = (n, title, file) => `### ${n}. ${title}
+
+Realizes: Notes can be searched
+
+Write: \`${file}\`
+
+Read: \`README.md\`
+
+Mechanical: ineligible: it needs judgment about the wording
+- ${n}.1 \`new: ${file}\`: the ${title.toLowerCase()} is made
+Proof: \`test -f ${file}\` shows the file is there
+Where: a worker
+Profile: executor: the wording is judged
+`;
+const TWO_PLAN = PLAN().replace(/### 1\. Add search[\s\S]*$/, `${DTASK(1, 'Add search', 'search.txt')}${DTASK(2, 'Add notes', 'notes.txt')}`);
+const evidenceDraft = wt => join(draftsIn(wt), 'plan-ledger.evidence.md');
+function buildDeliveredTwo(repo) {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: TWO_PLAN});
+  passPlanReview(wt);
+  // One execution round: both tasks' settled entries, then the one delivered route.
+  start(ctx(wt), {action: 'execute', ...P});
+  writeFileSync(join(wt, 'search.txt'), 'SEARCH-DELIVERED\n'); writeFileSync(join(wt, 'notes.txt'), 'NOTES-DELIVERED\n');
+  const f = evidenceDraft(wt);
+  fill(f, {extra: {summary: 'ONE-EVIDENCE', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(f, read(f).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  const one = parseLedger(read(f)).entries[0].raw;
+  writeFileSync(f, appendEntry(read(f), one.replace(/^task: .*$/m, 'task: 2').replace(/^summary: .*$/m, 'summary: TWO-EVIDENCE')));
+  route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
+  return wt;
+}
+// Two delivery findings, each settled as delivery and mapped to its own task; returns the two finding ids and the commit before the correction.
+function repairing(repo) {
+  const wt = buildDeliveredTwo(repo), ledger = join(wt, 'plans/p1/ledger.md');
+  deliveryReview(wt, ['- [open] the search fix was never made · evidence: the check · touches: delivery',
+    '- [open] the notes fix was never made · evidence: the check · touches: delivery']);
+  start(ctx(wt), {action: 'planning', ...P});
+  const ids = finding.findingsOf(read(ledger)).filter(f => f.status === 'open').map(finding.idOf);
+  assert.equal(ids.length, 2);
+  for (const id of ids) finding.settle(ctx(wt), {name: 'p1', ref: id, status: 'corrected', touches: 'delivery', why: 'the mapped repair was not made'});
+  const pre = git(wt, 'rev-parse', 'HEAD').trim();
+  const shown = route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: [`${ids[0]}=1`, `${ids[1]}=2`]}).output;
+  return {wt, ids, pre, shown};
+}
+// An evidence entry for one task as a worker would leave it, with its base and outcome as the case breaks them.
+function oneRepair(wt, task, {base = null, outcome = 'done'} = {}) {
+  start(ctx(wt), {action: 'execute', ...P});
+  const f = evidenceDraft(wt);
+  fill(f, {extra: {summary: `REPAIR-${task}`, outcome, task: String(task), worker: 'w1 · test'}});
+  writeFileSync(f, read(f).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  if (base) writeFileSync(f, read(f).replace(/^base: .*$/m, `base: ${base}`));
+}
+const bothRepairs = wt => {
+  start(ctx(wt), {action: 'execute', ...P});
+  const f = evidenceDraft(wt);
+  fill(f, {extra: {summary: 'REPAIR-1', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(f, read(f).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  const one = parseLedger(read(f)).entries[0].raw;
+  const two = one.replace(/^task: .*$/m, 'task: 2').replace(/^summary: .*$/m, 'summary: REPAIR-2');
+  writeFileSync(f, appendEntry(read(f), two));
+};
+
+test('delivery disposition: a mapped repair is not cleared at the delivered route by one of two repairs, a pre-round base or an incomplete result', () => {
+  for (const [name, breakIt] of [
+    ['one of two repairs', wt => oneRepair(wt, 1)],
+    ['a fresh-looking entry with a pre-round base', (wt, pre) => oneRepair(wt, 1, {base: pre.slice(0, 9)})],
+    ['an incomplete result', wt => oneRepair(wt, 1, {outcome: 'partly done'})],
+  ]) inRepo(repo => {
+    const {wt, pre, shown} = repairing(repo);
+    assert.match(shown, /^next: execute for plan p1$/m, `${name}: the mapped repair goes to execute, not straight to review`);
+    breakIt(wt, pre);
+    const ledger = join(wt, 'plans/p1/ledger.md'), before = read(ledger);
+    // The delivered route refuses over a repair that is still outstanding, and does not bounce to review.
+    stopsWith(() => route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}), /repair|outstanding|evidence|record-missing|stale/i);
+    assert.equal(read(ledger), before, `${name}: the refusal writes no delivered route`);
+    assert.equal(next(ctx(wt), {name: 'p1'}).action, 'execute', `${name}: the repair stays outstanding instead of returning to review`);
+  });
+});
+
+test('delivery disposition: the passing verdict refuses repair evidence read against a base before the round', () => inRepo(repo => {
+  const {wt} = repairing(repo);
+  bothRepairs(wt);
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  assert.match(route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}).output, /^next: delivery-review for plan p1$/m);
+  // The round's own entry, rewritten to a base taken before the correction: a pre-round entry still leaves the repair outstanding.
+  const es = parseLedger(read(ledger)).entries, last = es.at(-1);
+  const early = git(wt, 'rev-list', '--max-parents=0', 'HEAD').trim().slice(0, 9);
+  assert.notEqual(last.header.find(h => h.key === 'base').value.slice(0, 9), early);
+  writeFileSync(ledger, read(ledger).replace(last.raw, last.raw.replace(/^base: .*$/m, `base: ${early}`)));
+  commit(wt, 'the repair evidence read against an older base');
+  // The review itself is next, so reaching the verdict is not stopped by the stage: the gate has to refuse it.
+  assert.match(start(ctx(wt), {action: 'delivery-review', ...P}).output, /delivery-review/);
+  fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'), {extra: {summary: 'DELIVERY-REVIEW-MARK'}});
+  stopsWith(() => route(ctx(wt), {action: 'delivery-review', ...P, route: 'passed', owner: 'test: the planner reviews it'}), /base|stale|repair|round|evidence/i);
+  assert.equal(parseLedger(read(ledger)).entries.filter(e => e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 0, 'no passing verdict is recorded');
+}));
+
+test('delivery disposition: genuine current-round evidence completes the repair, and the next review round inherits no mapping', () => inRepo(repo => {
+  const {wt, ids, shown} = repairing(repo);
+  assert.match(shown, /^next: execute for plan p1$/m);
+  bothRepairs(wt);
+  assert.match(route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}).output, /^next: delivery-review for plan p1$/m);
+  assert.doesNotThrow(() => passDeliveryReview(wt));
+  assert.equal(parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 1, 'the passing verdict is recorded on genuine current-round evidence');
+  // A later delivery review's finding is new work: the earlier round's mapping does not stand for it.
+  deliveryReview(wt, ['- [open] the notes wording is still unclear · evidence: the check · touches: delivery']);
+  start(ctx(wt), {action: 'planning', ...P});
+  const next = finding.findingsOf(read(join(wt, 'plans/p1/ledger.md'))).filter(f => f.status === 'open').map(finding.idOf);
+  assert.equal(next.length, 1);
+  finding.settle(ctx(wt), {name: 'p1', ref: next[0], status: 'corrected', touches: 'delivery', why: 'the wording is plainer'});
+  stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: ids.map(id => `${id}=review`)}), /no-disposition|bad-disposition/);
+  stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected'}), /no-disposition/);
+}));
+
+test('delivery disposition: an unknown finding, an unknown task and a contradictory choice are refused, and nothing is written', () => inRepo(repo => {
+  const wt = delivered(repo);
+  deliveryReview(wt, ['- [open] the check has no timing evidence · evidence: the check · touches: delivery']);
+  start(ctx(wt), {action: 'planning', ...P});
+  const f = finding.findingsOf(read(join(wt, 'plans/p1/ledger.md'))).findLast(x => x.status === 'open'), id = finding.idOf(f);
+  finding.settle(ctx(wt), {name: 'p1', ref: id, status: 'corrected', touches: 'delivery', why: 'the timing evidence was supplied'});
+  const head = git(wt, 'rev-parse', 'HEAD');
+  for (const bad of [[`99.1=review`], [`${id}=99`], [`${id}=review`, `${id}=1`]]) {
+    stopsWith(() => route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: bad}), /bad-disposition|no-disposition/);
+    assert.equal(git(wt, 'rev-parse', 'HEAD'), head, `${bad}: nothing is written`);
+  }
 }));

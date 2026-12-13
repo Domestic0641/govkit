@@ -459,3 +459,15 @@ test('the loop host waits across bounded wait calls for a worker that outlives o
   assert.equal(runLoop(loop).state, 'blocked');
   assert.equal(loop.state.blocker.kind, 'launch-unknown');
 });
+
+test('a filing policy that throws blocks the loop on the filing, files nothing and advances nothing', () => {
+  const {host, calls} = hostOf({result: results({'1:1': returned(1), '2:1': returned(2)})});
+  const {p, filed} = policyOf({file: () => { throw new Error('the draft cannot be written'); }});
+  const loop = make({policy: p, host});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'blocked'); assert.equal(loop.state.blocker.kind, 'filing-failed');
+  assert.match(loop.state.blocker.why, /draft cannot be written/);
+  assert.equal(calls.launch.length, 1, 'the next task is never dispatched');
+  assert.deepEqual(loop.state.tasks.map(t => t.state), ['blocked', 'pending']);
+  assert.equal(filed.length, 1, 'the attempt reached filing, and nothing more');
+});

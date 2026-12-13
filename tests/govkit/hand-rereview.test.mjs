@@ -169,7 +169,7 @@ test('re-review: only the newest earlier review gives its finding lines; the oth
   assert.match(p, /Entry \d+ \(findings\):\n- \[corrected\] a finding · touches: meaning · why: done in the test\n\nThe findings of the earlier entries 2 were settled before entry \d+\./);
 }));
 
-test('tasks: the plan review\'s notes, and after a delivery review with findings its lines to fix, are in the packet', () => inRepo(repo => {
+test('delivery disposition: tasks: the plan review\'s notes, and after a delivery review with findings its lines to fix, are in the packet', () => inRepo(repo => {
   const wt = planned(repo);
   start(ctx(wt), {action: 'plan-review', ...P});
   const f = reviewDraft(wt); fill(f);
@@ -185,8 +185,10 @@ test('tasks: the plan review\'s notes, and after a delivery review with findings
   start(ctx(wt), {action: 'delivery-review', ...P});
   findings(wt, 'delivery-review');
   start(ctx(wt), {action: 'planning', ...P});
+  const repair = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}=1`);
+  assert.ok(repair.length, 'the delivery finding is open');
   settleOpen(wt, 'delivery');
-  route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected'});
+  route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: repair});
   start(ctx(wt), {action: 'execute', ...P});
   const again = handed(wt, 'tasks', {tasks: '1'});
   assert.match(again, /### Delivery review entry \d+: the lines to fix\n\n- \[corrected\] a finding · touches: delivery · why: done in the test\n/);

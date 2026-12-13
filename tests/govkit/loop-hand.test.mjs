@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
+import {engine, memoryStore, runLoop, taskRec, executionPolicy} from '../../govkit/bin/lib/loop.mjs';
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
@@ -184,4 +185,101 @@ test('task evidence filed by the loop survives a later start of execute and a la
   const filed = parseLedger(both).entries;
   assert.equal(filed.length, 2, 'the two filed entries and no stray skeleton');
   for (const e of filed) assert.notEqual((e.header.find(h => h.key === 'summary')?.value ?? '').trim(), '', 'every entry left holds a result');
+}));
+
+// ---- real filing receipt: the engine drives the execution policy's own filing over the real draft store, through the scratch hand fixture.
+const ETASK = (n, title, file, mark) => `### ${n}. ${title}
+
+Realizes: Notes can be searched
+
+Write: \`${file}\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- ${n}.1 \`new: ${file}\`: ${mark}
+Proof: \`test -f ${file}\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+const TWO_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${ETASK(1, 'Add search', 'search.txt', 'REAL-FILING-ONE')}
+${ETASK(2, 'Add notes', 'notes.txt', 'REAL-FILING-TWO')}`);
+// A fake host over the real hand-over: each launch makes the loop's own hand in the scratch repository and writes the worker's filled result; reading
+// it back takes the hand exactly as the execution host does. The proof and the wake are fake; the filing and the draft are real.
+function realHost(wt, x, taken = true) {
+  const launches = [], calls = {launch: [], notify: [], sleep: 0};
+  const host = {
+    snapshot: () => null, changed: () => [], dirty: () => [], diff: () => '',
+    launch(loop, req) {
+      const r = hand(x, {...P, unit: 'tasks', loop: {run: loop.run, task: req.task, attempt: req.attempt, profile: req.profile}});
+      writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, `REAL-FILING-TASK-${req.task}`));
+      launches.push({task: req.task, id: r.id});
+      calls.launch.push({...req});
+      return {ok: true, hand: r.id, ref: `ref-${req.task}`};
+    },
+    result(loop, req) {
+      const id = launches.find(l => l.task === req.task)?.id;
+      if (!taken) return {state: 'returned', text: readFileSync(join(wt, '.govkit', 'hand', id, 'result.md'), 'utf8'), hand: id, run: loop.run, task: req.task};
+      const got = handWait(x, {id, timeout: 0});
+      return {state: 'returned', text: got.text ?? readFileSync(join(wt, '.govkit', 'hand', id, 'result.md'), 'utf8'), hand: id, run: loop.run, task: req.task};
+    },
+    notify(loop, state, text) { calls.notify.push(text); return {ok: true}; },
+    sleep() { calls.sleep += 1; },
+  };
+  return {host, launches, calls};
+}
+const realPolicy = (wt, x, over = {}) => ({...executionPolicy({repo: wt, name: 'p1', ctx: x}),
+  proof: () => ({ok: true, verdict: 'passed', boundedOutput: 'the proof passed in the test', command: 'true'}), ...over});
+
+test('real filing receipt: two real filings each advance the loop and leave one identified evidence entry per task', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, TWO_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const x = ctx(wt, {launcher: fake().l}), {host, launches, calls} = realHost(wt, x);
+  const loop = engine({plan: 'p1', policy: realPolicy(wt, x), host, store: memoryStore()});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'finished', 'a real filing receipt is accepted, so the run finishes');
+  assert.deepEqual(launches.map(l => l.task), [1, 2], 'the second task is dispatched after the first filing');
+  assert.deepEqual(loop.state.tasks.map(t => t.state), ['passed', 'passed']);
+  assert.equal(calls.notify.length, 1);
+  const evidence = join(drafts(wt), 'plan-ledger.evidence.md'), entries = parseLedger(readFileSync(evidence, 'utf8')).entries;
+  assert.equal(entries.length, 2, 'one settled evidence entry for each task, and no duplicate');
+  assert.deepEqual(entries.map(e => Number(e.header.find(h => h.key === 'task').value)), [1, 2]);
+  assert.deepEqual(entries.map(e => e.header.find(h => h.key === 'summary').value), ['REAL-FILING-TASK-1', 'REAL-FILING-TASK-2']);
+  // Replay: filing the same hand again is a success that writes nothing.
+  const before = readFileSync(evidence, 'utf8');
+  const replay = loop.policy.file(loop, taskRec(loop.state, 1), {hand: launches[0].id});
+  assert.equal(replay.ok, true, 'an already-filed receipt is a success, not a failure');
+  assert.equal(readFileSync(evidence, 'utf8'), before, 'replay adds no duplicate');
+}));
+
+test('real filing receipt: a real negative receipt blocks without filing or advancing, and says why it was refused', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, TWO_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const x = ctx(wt, {launcher: fake().l}), {host, launches, calls} = realHost(wt, x, false);
+  const loop = engine({plan: 'p1', policy: realPolicy(wt, x), host, store: memoryStore()});
+  const r = runLoop(loop);
+  assert.equal(r.state, 'blocked'); assert.equal(loop.state.blocker.kind, 'filing-failed');
+  // The refusal is the hand's own reason (the hand has not returned), not the adapter failing to understand the receipt.
+  assert.match(loop.state.blocker.why, /nothing is filed/, 'the receipt reason is carried, not a bare adapter failure');
+  assert.match(loop.state.blocker.why, new RegExp(launches[0].id));
+  assert.equal(launches.length, 1, 'nothing is dispatched after the refused filing');
+  assert.deepEqual(loop.state.tasks.map(t => t.state), ['blocked', 'pending']);
+  const evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  assert.ok(!existsSync(evidence) || !readFileSync(evidence, 'utf8').includes('REAL-FILING-TASK-1'), 'the refused entry is not filed');
+  // The receipt itself, read on the same fixture, carries its reason.
+  const receipt = realPolicy(wt, x).file(loop, taskRec(loop.state, 1), {hand: launches[0].id});
+  assert.equal(receipt.ok, false);
+  assert.match(receipt.why, /nothing is filed/);
+  assert.equal(calls.notify.length, 1);
 }));

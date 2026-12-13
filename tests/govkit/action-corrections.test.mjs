@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import {writeFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {next, start, open, draftPlan, itemsMoved} from '../../govkit/bin/lib/action.mjs';
+import {next, start, open, draftPlan, itemsMoved, loopCommand} from '../../govkit/bin/lib/action.mjs';
+import {executionPolicy} from '../../govkit/bin/lib/loop.mjs';
 import {draft, items} from '../../govkit/bin/lib/items.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -313,7 +314,7 @@ test('rounds since the owner: counted from the ledger text alone', () => {
   assert.throws(() => roundsSince('# title\n\n---\n\nentry: 1\nnot a header line\n'), /cannot be counted/);
 });
 
-test('rounds since the owner: a third round\'s correction needs the owner, whose answer is recorded', () => inRepo(repo => {
+test('delivery disposition: rounds since the owner: a third round\'s correction needs the owner, whose answer is recorded', () => inRepo(repo => {
   seededIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), written = {action: 'planning', name: 'p1', route: 'corrected'}, back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
   // two plan-review rounds, each corrected freely
@@ -325,7 +326,7 @@ test('rounds since the owner: a third round\'s correction needs the owner, whose
   start(c, {action: 'planning', name: 'p1'});
   settle(c, {name: 'p1', ref: '6.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
   const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
-  for (const o of [written, back, {...written, check: true}]) {
+  for (const o of [written, back, {...written, check: true}, {...back, check: true}]) {
     assert.throws(() => route(c, o), e => e.message.startsWith('owner-action (owner-action): ') && e.message.includes('3 rounds of findings or blocks') && e.message.includes('--owner "<their words>"'));
     assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
   }
@@ -336,7 +337,9 @@ test('rounds since the owner: a third round\'s correction needs the owner, whose
   assert.match(out, /The owner's answer is needed first: 3 rounds of findings or blocks/);
   assert.doesNotMatch(out, /no owner is needed/);
   // with the owner's words the route is taken and the answer is recorded; the count starts again
-  route(c, {...back, owner: 'Carry on, I have seen the failures'});
+  // The owner's words alone do not substitute for the delivery finding's disposition.
+  refused('no-disposition', () => route(c, {...back, owner: 'Carry on, I have seen the failures'}), 'retry-safe');
+  route(c, {...back, owner: 'Carry on, I have seen the failures', disposition: ['6.1=review']});
   const last = parseLedger(read(ledger)).entries.at(-1), has = k => last.header.find(h => h.key === k).value;
   assert.deepEqual([has('kind'), has('authority'), has('route'), has('summary')], ['owner-answer', 'Carry on, I have seen the failures', 'delivery corrected', 'the owner answered 3 rounds of findings']);
   assert.match(last.body, /- entry 2\n- entry 3\n- entry 6\n/);
@@ -789,3 +792,157 @@ test('plan written --check refuses what plan written refuses: a weaker session, 
     assert.match(route(ctx(wt), args).output, /^next: plan-review for plan p1$/m);
   });
 });
+
+// ---- delivery disposition: a corrected delivery line says what the work still needs, and only a mapped repair goes to execute.
+const DTASK = (n, title, file) => `### ${n}. ${title}
+
+Realizes: Notes can be searched
+
+Write: \`${file}\`
+
+Read: \`README.md\`
+
+Mechanical: ineligible: it needs judgment about the wording
+- ${n}.1 \`new: ${file}\`: the ${title.toLowerCase()} is made
+Proof: \`test -f ${file}\` shows the file is there
+Where: a worker
+Profile: executor: the wording is judged
+`;
+const SIMPLE_TWO = SIMPLE()
+  .replace('- `new: search.txt`: the search file · used by: the find command', '- `new: search.txt`: the search file · used by: the find command\n- `new: notes.txt`: the notes file · used by: the notes task')
+  .replace(/### 1\. Add search[\s\S]*$/, `${DTASK(1, 'Add search', 'search.txt')}\n${DTASK(2, 'Add notes', 'notes.txt')}`);
+const deliveryFinding = c => {
+  const fs = listFindings(c, {name: 'p1'}).output.split('\n').filter(Boolean);
+  const one = fs.find(l => / \[open\] /.test(l));
+  assert.ok(one, `a delivery finding is open: ${fs.join(' | ')}`);
+  return one.match(/^(\d+\.\d+)/)[1];
+};
+// One execution round: both tasks' settled entries in the one evidence draft, then the delivered route; the code is what a worker left.
+const deliverTwo = wt => {
+  start(ctx(wt), {action: 'execute', name: 'p1'});
+  writeFileSync(join(wt, 'search.txt'), 'SEARCH-DELIVERED\n'); writeFileSync(join(wt, 'notes.txt'), 'NOTES-DELIVERED\n');
+  const f = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(f, {extra: {summary: 'ONE-EVIDENCE-MARK', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(f, read(f).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  const one = parseLedger(read(f)).entries[0].raw;
+  writeFileSync(f, appendEntry(read(f), one.replace(/^task: .*$/m, 'task: 2').replace(/^summary: .*$/m, 'summary: TWO-EVIDENCE-MARK')));
+  route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'});
+};
+const repairEvidence = (wt, task, mark, base) => {
+  const f = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(f, {extra: {summary: mark, outcome: 'done', task: String(task), worker: 'w1 · test'}});
+  if (base) writeFileSync(f, read(f).replace(/^base: .*$/m, `base: ${base}`));
+};
+
+test('delivery disposition: a corrected delivery line without a disposition is refused, and a mapped repair reopens the named task even with no code diff', () => inRepo(repo => {
+  const {wt} = planSimple(repo, {plan: SIMPLE_TWO}), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
+  deliverTwo(wt);
+  findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const ref = deliveryFinding(c);
+  settle(c, {name: 'p1', ref, status: 'corrected', touches: 'delivery', why: 'the search fix was never made'});
+  const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
+  // The old unqualified route is the silent bounce: it must refuse and write nothing.
+  refused('no-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'}), 'retry-safe');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
+  // The mapped repair names the approved task, and only it.
+  const out = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=1`]}).output;
+  assert.match(out, /^next: execute for plan p1$/m);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-To: execute\n/);
+  const started = start(c, {action: 'execute', name: 'p1'}).output;
+  assert.doesNotMatch(started, /## Already delivered[\s\S]*- task 1:/, 'the repaired task is not read as delivered from its pre-correction evidence');
+  assert.match(started, /## Already delivered[\s\S]*- task 2:/, 'the unaffected task keeps its evidence');
+  assert.match(started, /govkit hand p1 --unit tasks --tasks 1/, 'the named task, and only it, is handed again');
+  assert.doesNotMatch(started, /--tasks 1,2/);
+  // Old evidence cannot deliver the repair: the unqualified delivered route refuses instead of bouncing to review.
+  assert.throws(() => route(c, {action: 'execute', name: 'p1', route: 'delivered'}), e =>
+    /^(record-missing|data-missing|evidence-stale|repair-outstanding) \(/.test(e.message), e.message);
+  // Fresh, verifier-eligible evidence after the real repair returns to review; task 2's old evidence is reused.
+  writeFileSync(join(wt, 'search.txt'), 'SEARCH-REPAIRED\n');
+  start(c, {action: 'execute', name: 'p1'});
+  repairEvidence(wt, 1, 'REPAIR-EVIDENCE-MARK');
+  const back = route(c, {action: 'execute', name: 'p1', route: 'delivered'}).output;
+  assert.match(back, /^next: delivery-review for plan p1$/m);
+  const es = parseLedger(read(ledger)).entries.filter(e => /^kind: evidence$/m.test(e.raw));
+  assert.deepEqual(es.map(e => Number(/^task: (.*)$/m.exec(e.raw)[1])), [1, 2, 1], 'the repair adds one current-round entry and reuses the other task');
+}));
+
+test('delivery disposition: the loop starts and recovers on the computed pending queue, not on every task in the plan', () => inRepo(repo => {
+  seededIntent(repo);
+  const eligible = `### 2. Add notes
+
+Realizes: Notes can be searched
+
+Write: \`notes.txt\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- 2.1 \`new: notes.txt\`: the notes file is made
+Proof: \`test -f notes.txt\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+  const LOOP_PLAN = PLAN().replace(/### 1\. Add search[\s\S]*$/, `${DTASK(1, 'Add search', 'search.txt')}${eligible}`);
+  // Both tasks delivered in one round; task 1 is ineligible and stays delivered, and only task 2 is reopened by the correction.
+  const wt = openAndPlan(repo, {plan: LOOP_PLAN});
+  passPlanReview(wt);
+  start(ctx(wt), {action: 'execute', name: 'p1'});
+  writeFileSync(join(wt, 'search.txt'), 'SEARCH-DELIVERED\n'); writeFileSync(join(wt, 'notes.txt'), 'NOTES-DELIVERED\n');
+  const f = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(f, {extra: {summary: 'ONE-EVIDENCE', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(f, read(f).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  const one = parseLedger(read(f)).entries[0].raw;
+  writeFileSync(f, appendEntry(read(f), one.replace(/^task: .*$/m, 'task: 2').replace(/^summary: .*$/m, 'summary: TWO-EVIDENCE')));
+  route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'});
+  findingsOnDelivery(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  const ref = deliveryFinding(ctx(wt));
+  settle(ctx(wt), {name: 'p1', ref, status: 'corrected', touches: 'delivery', why: 'the notes fix was never made'});
+  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=2`]}).output;
+  assert.match(out, /^next: execute for plan p1$/m, 'the reopened task 2 is what remains');
+  const launches = [];
+  const host = {
+    snapshot: () => ({index: {}, worktree: {}}), changed: () => [], dirty: () => [], diff: () => '',
+    launch(loop, req) { launches.push(req.task); return {ok: true, hand: `hand-${req.task}`, ref: `ref-${req.task}`}; },
+    result(loop, req) { return {state: 'returned', hand: `hand-${req.task}`, run: loop.run, task: req.task, text: LOOP_ENTRY(req.task)}; },
+    notify: () => ({ok: true}), sleep() {},
+  };
+  const policy = {...executionPolicy({repo: wt, name: 'p1', ctx: ctx(wt)}),
+    proof: () => ({ok: true, verdict: 'passed', boundedOutput: '', command: 'true'}), file: () => ({ok: true})};
+  loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't1'})});
+  const file = join(wt, '.govkit', 'hand', 'loop-p1.json'), saved = () => JSON.parse(read(file));
+  assert.deepEqual(saved().tasks.map(t => t.n), [2], 'the saved queue is the reopened task only, though task 1 is ineligible and delivered');
+  assert.deepEqual(launches, [], 'starting the loop dispatches nothing');
+  const ran = loopCommand(ctx(wt), {sub: 'run', name: 'p1', policy, host});
+  assert.deepEqual(launches, [2], 'only the second task is dispatched');
+  assert.equal(ran.state, 'finished');
+  assert.deepEqual(saved().tasks.map(t => t.n), [2], 'adoption keeps exactly the saved task, and the delivered ineligible predecessor never empties the queue');
+}));
+const LOOP_ENTRY = task => `entry: 1
+kind: evidence
+record: plan-ledger
+plan: p1
+action: execute
+route: pending
+date: 2026-12-13
+session: s1
+base: abc1234
+summary: task ${task} done
+task: ${task}
+outcome: done
+worker: hand-${task}
+
+## Done
+
+all of it
+
+## Proof observed
+
+passed
+
+## Findings
+
+none
+`;
