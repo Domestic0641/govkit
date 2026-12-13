@@ -7146,3 +7146,20 @@ Start planning `live-convergence-proof` immediately. Nothing depends on anything
 - `check-that-the-selected-live-launcher-ca-20261212` (sessions): taken up by `live-convergence-proof`.
 - `prove-the-terminal-host-against-a-real-p-20261213` (sessions): taken up by `live-convergence-proof`.
 - Other open follow-ups for `review`, `sessions`, and `execution` (including `the-scratch-trial-becomes-a-tool-one-com-20261207`): left for separate work.
+
+---
+
+entry: 66
+kind: withdrawn
+record: governance-ledger
+action: planning
+route: withdrawn
+date: 2026-12-13
+session: 50a9492c-4fe6-4742-aa34-e4daa7a9dfa2
+authority: With draw it and start research completeness
+base: ce57d2f71
+summary: the plan loop-filing-and-timeout was withdrawn; nothing was committed on change/loop-filing-and-timeout, so it was removed
+concerns: loop-filing-receipt
+
+## What was withdrawn
+The plan loop-filing-and-timeout, for the items loop-filing-receipt. Nothing was committed on change/loop-filing-and-timeout, so the command removed the branch, its worktree, its drafts and its workspaces.
