@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {start} from '../../govkit/bin/lib/action.mjs';
+import {start, leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
@@ -522,4 +523,94 @@ test('re-review: a plan reviewed before the owner is asked: the packet says it i
   const p = handed(wt, 'plan-review');
   assert.match(p, /Not yet approved: this plan is reviewed before the owner is asked/);
   assert.doesNotMatch(p, /Unchanged since its approval: yes/);
+}));
+
+// ---- atomic task lifecycle: the next task or group the command names (plan atomic-task-slicing)
+const GTASK = (n, o = {}) => `### ${n}. Small job ${n}
+
+Realizes: Notes can be searched
+Write: \`README.md\`
+Read: \`README.md\`
+Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
+- ${n}.1 \`README.md\`: it changes
+Proof: \`test -f README.md\` prints ok
+Where: ${o.where ?? 'a worker'}
+Profile: ${o.profile ?? 'executor: it needs care'}
+
+`;
+const GTPLAN = (...tasks) => `# Plan: p1
+
+Items: alpha
+
+## Tasks
+
+${tasks.join('')}`;
+const groupTasks = (...tasks) => parsePlan(GTPLAN(...tasks)).tasks;
+
+test('atomic task lifecycle: an eligible task is named alone, before the next eligible task', () => {
+  const g = leadingWorkerTasks(groupTasks(
+    GTASK(1, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
+    GTASK(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
+    GTASK(3)));
+  assert.deepEqual(g.tasks.map(t => t.n), [1], 'the eligible task goes alone');
+  assert.equal(g.remaining, true, 'the task after it still remains');
+});
+
+test('atomic task lifecycle: an ordinary contiguous same-profile group is still batched', () => {
+  const g = leadingWorkerTasks(groupTasks(GTASK(1), GTASK(2), GTASK(3, {profile: 'strong-architect: final wording'})));
+  assert.deepEqual(g.tasks.map(t => t.n), [1, 2]);
+  assert.equal(g.remaining, true);
+  assert.deepEqual(leadingWorkerTasks(groupTasks(GTASK(1), GTASK(2))).tasks.map(t => t.n), [1, 2]);
+});
+
+test('atomic task lifecycle: a task the planner does here is left out of the group it prints', () => {
+  const g = leadingWorkerTasks(groupTasks(GTASK(1, {where: 'here: one small correction'}), GTASK(2), GTASK(3)));
+  assert.deepEqual(g.tasks.map(t => t.n), [2, 3], 'the planner-only task is not handed to a worker');
+  assert.deepEqual(leadingWorkerTasks(groupTasks(GTASK(1, {where: 'here: one small correction'}))).tasks, []);
+});
+
+// ---- atomic mixed execute: the command that prints the next hand names the eligible worker task beside planner-only work, and never
+// hands a task across work the planner has yet to do (plan atomic-task-slicing, task 2.5).
+const MX = (n, o = {}) => `### ${n}. Small job ${n}
+
+Realizes: Notes can be searched
+
+Write: \`capabilities/notes.md\`
+
+Read: \`README.md\`
+
+Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
+
+- ${n}.1 \`capabilities/notes.md\`: it changes
+Proof: \`test -f README.md\` prints ok
+Where: ${o.where ?? 'a worker'}
+Profile: ${o.profile ?? 'executor: it needs care'}
+`;
+const MIXED = first => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${first === 'worker' ? MX(1, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}) : MX(1, {where: 'here: one small correction'})}
+${first === 'worker' ? MX(2, {where: 'here: one small correction'}) : MX(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'})}
+`);
+
+test('atomic mixed execute: the next eligible worker task is recommended beside a later planner-only task', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, MIXED('worker')); passReview(wt);
+  const out = start(ctx(wt), {action: 'execute', ...P}).output;
+  assert.match(out, /govkit hand p1 --unit tasks --tasks 1\n/, 'the eligible worker task is the next hand, named on its own');
+  assert.doesNotMatch(out, /--tasks 1,2/, 'the planner-only task that follows is not grouped with it');
+  assert.ok(out.includes('## The plan as it stands'), 'mixed work keeps the full card');
+}));
+
+test('atomic mixed execute: a worker task after planner work is not handed across it', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, MIXED('here')); passReview(wt);
+  const out = start(ctx(wt), {action: 'execute', ...P}).output;
+  assert.doesNotMatch(out, /govkit hand p1 --unit tasks/, 'no worker task is handed before the planner work before it is done');
+  assert.ok(out.includes('## The plan as it stands'), 'mixed work keeps the full card');
 }));

@@ -17,12 +17,9 @@ executor
    that no "Actions:" line names) is a blocker for the planner: take
    `findings`; the executor never approves it.
    - Blocked if: a task cannot be done as written
-2. delegate `hand-tasks` · Use the fewest workers. Hand tasks sequentially
-   by the profile each calls for (the executor, or its `Profile:` line),
-   grouping contiguous tasks of one profile into one hand (`govkit hand
-   <name> --unit tasks --tasks 1,2,3`), and hand the next group when the
-   last one is back. A task whose Where line says why it is small enough to
-   do here is done here. On re-entry by `delivery corrected`, the planner
+2. delegate `hand-tasks` · Hand the next task or group the command names
+   when the last one is back. A task whose Where line says why it is small enough
+   to do here is done here. On re-entry by `delivery corrected`, the planner
    makes a fix itself when it is a small, bounded, low-risk edit; otherwise
    it hands it, and the worker is given the lines to fix in its packet.
    - Ref: rules `workers`

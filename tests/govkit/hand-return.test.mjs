@@ -3,15 +3,15 @@
 // and a stub of the local service in the OS temp folder; the real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, readFileSync, existsSync} from 'node:fs';
+import {writeFileSync, readFileSync, existsSync, rmSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {hand, handWait, handStop, handAgain, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
-import {git, KIT, toMeaning} from './fixtures.mjs';
+import {git, KIT, toMeaning, built} from './fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, passReview, P, fillText} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -518,4 +518,251 @@ test('research returned at meaning is filed in the started change workspace, and
   assert.match(reportOf(wt), /summary: meaning-stage report/);
   assert.equal(JSON.parse(readFileSync(startFile, 'utf8')).action, 'planning');
   assert.equal(stageOf(wt, t), 'meaning');
+}));
+
+// ---- atomic task return: the pinned terms and the edit boundary decide whether a pass counts (plan atomic-task-slicing)
+const RTASK = `### 1. Add search
+
+Realizes: Notes can be searched
+
+Write: \`search.txt\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+const RPLAN = () => `# Plan: p1
+
+Items: alpha
+Review: check
+Why: a fixture plan, reviewed in the test's own context
+
+## Executive summary
+
+- A sample.
+
+## Simpler alternatives considered
+
+- Reading the file by hand: slower, and no better.
+
+## Decisions
+
+### Search
+- **Choice:** plain grep.
+- **Why:** it is enough.
+- **Rejected:** an index, as too big.
+
+## Risks and assumptions
+
+- Assumes: the notes file stays small (checked: read the sample)
+- Risk: a long file is slow to search → the search stops at the first match
+
+## How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see | Confirmed by |
+|---|---|---|---|---|
+| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |
+
+## Not included
+
+- sync.
+
+## Research relied on
+
+- none needed, because nothing is unknown.
+
+## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${RTASK}`;
+const evidenceText = wt => { const f = join(drafts(wt), 'plan-ledger.evidence.md'); return existsSync(f) ? readFileSync(f, 'utf8') : ''; };
+// A successful pass leaves an entry marked done, with its verdict passed; a refused return leaves neither.
+const passedFiled = wt => /^outcome: *done$/m.test(evidenceText(wt)) && /^- Verdict: *passed$/m.test(evidenceText(wt));
+const pinOf = (text, key) => { const m = new RegExp(`^- ${key}: (.*)$`, 'm').exec(text); return m ? m[1] : null; };
+// The result a worker returns: the packet's own skeleton, with its pinned Command and Expected, unless the test changes or omits them.
+const proofBody = (sk, o) => {
+  const command = o.command !== undefined ? o.command : (pinOf(sk, 'Command') ?? '`test -f search.txt`');
+  const expected = o.expected !== undefined ? o.expected : (pinOf(sk, 'Expected') ?? 'shows the file is there');
+  return [command === null ? null : `- Command: ${command}`, expected === null ? null : `- Expected: ${expected}`,
+    '- Observation: exit 0', `- Verdict: ${o.verdict ?? 'passed'}`].filter(Boolean).join('\n');
+};
+const resultText = (repo, id, o = {}) => {
+  const sk = skeleton(packetOf(repo, id));
+  return fillText(sk, {summary: 'atomic task 1', outcome: o.outcome ?? 'done', task: o.task ?? '1', worker: 'test'})
+    .replace(/## Proof observed\n[\s\S]*?(?=\n## )/, `## Proof observed\n${proofBody(sk, o)}\n`);
+};
+// Built once per test process and copied into each case, rather than reviewed and started again for every row: the bounded fixture the
+// delivery review asked for. The state each case starts from is the same one, with its paths and refs rewritten to the case's folder.
+function buildAtWork(repo) { const wt = planned(repo, undefined, false, RPLAN()); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; }
+const atWork = repo => built(repo, buildAtWork);
+const dispatch = (wt, over = {}) => hand(ctx(wt, {launcher: fake(over).l}), {...P, unit: 'tasks', tasks: '1'});
+// One return, written as the packet asks, then waited for.
+function returned(repo, {o = {}, before = null, pre = null} = {}) {
+  const wt = atWork(repo);
+  pre?.(wt);
+  const f = fake(), r = dispatch(wt);
+  before?.(wt, r);
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), resultText(wt, r.id, o));
+  const out = handWait(ctx(wt, {launcher: f.l}), {id: r.id});
+  return {wt, id: r.id, h: handJson(wt, r.id), out};
+}
+const refusedReturn = (run, re) => {
+  assert.notEqual(run.h.state, 'returned', 'a return that breaks the pinned terms is not taken as a pass');
+  assert.equal(passedFiled(run.wt), false, 'no successful evidence is filed');
+  assert.match(run.out.output + JSON.stringify(run.h), re);
+};
+
+test('atomic task return: an in-scope pass is filed as evidence for its task, with the pins the packet gave', () => inRepo(repo => {
+  const run = returned(repo);
+  assert.equal(run.h.state, 'returned');
+  assert.match(run.out.output, new RegExp(`${run.id}: returned`));
+  const sk = skeleton(packetOf(run.wt, run.id));
+  assert.match(sk, /^- Command: .*test -f search\.txt/m, 'the packet pins the Command to run');
+  assert.match(sk, /^- Expected: .*shows the file is there/m, 'the packet pins what the command should show');
+  const filed = evidenceText(run.wt);
+  assert.match(filed, /\ntask: 1\n/);
+  assert.match(filed, /\noutcome: done\n/);
+  assert.match(filed, new RegExp(`\\nworker: ${run.id} `), 'the filed entry names the hand that did the task');
+  assert.match(filed, /^- Command: .*test -f search\.txt$/m);
+  assert.match(filed, /^- Expected: .*shows the file is there$/m);
+  assert.match(filed, /^- Verdict: passed$/m);
+  assert.equal(passedFiled(run.wt), true);
+}));
+
+// The terms the worker returns are the packet's, so a change to any of them is the only difference from the pass above.
+for (const [name, o, re] of [
+  ['a changed Command', {command: '`test -e search.txt`'}, /Command|criteri|terms|pinned/i],
+  ['a changed Expected result', {expected: 'prints nothing'}, /Expected|criteri|terms|pinned/i],
+  ['an omitted Command', {command: null}, /Command|criteri|terms|missing|pinned/i],
+  ['an omitted Expected result', {expected: null}, /Expected|criteri|terms|missing|pinned/i],
+]) test(`atomic task return: ${name} is refused, though the manifest, HEAD and files did not change`, () => inRepo(repo => refusedReturn(returned(repo, {o}), re)));
+
+for (const [name, change, re] of [
+  ['a read-only edit', (wt) => writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nread only edit\n'), /outside|Write|read.?only|boundary/i],
+  ['an untracked file', (wt) => writeFileSync(join(wt, 'loose.txt'), 'loose\n'), /outside|Write|boundary/i],
+  ['a deletion', (wt) => rmSync(join(wt, 'README.md')), /outside|Write|delete|boundary/i],
+  ['a rename into the write list', (wt) => renameSync(join(wt, 'README.md'), join(wt, 'search.txt')), /outside|Write|rename|boundary/i],
+  ['a rename out of the write list', (wt) => { writeFileSync(join(wt, 'search.txt'), 'made\n'); renameSync(join(wt, 'search.txt'), join(wt, 'search-elsewhere.txt')); }, /outside|Write|rename|boundary/i],
+  ['a staged edit the worktree hides', (wt) => { const f = join(wt, 'README.md'); writeFileSync(f, readFileSync(f, 'utf8') + '\nstaged\n'); git(wt, 'add', 'README.md'); writeFileSync(f, readFileSync(f, 'utf8').replace('\nstaged\n', '\n')); }, /outside|Write|index|staged|boundary/i],
+]) test(`atomic task return: ${name} is an open finding, not a pass`, () => inRepo(repo => refusedReturn(returned(repo, {before: change}), re)));
+test('atomic task return: an out-of-scope path already dirty at dispatch, edited again, is an open finding', () => inRepo(repo => refusedReturn(returned(repo, {pre: wt => writeFileSync(join(wt, 'loose.txt'), 'first\n'), before: wt => writeFileSync(join(wt, 'loose.txt'), 'again\n')}), /outside|Write|boundary/i)));
+
+test('atomic task return: a plan changed since the hand is refused', () => inRepo(repo => refusedReturn(returned(repo, {before: wt => {
+  const plan = join(wt, 'plans/p1/plan.md');
+  writeFileSync(plan, readFileSync(plan, 'utf8').replace('a mechanical edit a command proves', 'a mechanical edit, reworded'));
+}}), /plan|HEAD|changed|moved/i)));
+test('atomic task return: a commit on the branch since the hand is refused', () => inRepo(repo => refusedReturn(returned(repo, {before: wt => git(wt, 'commit', '--allow-empty', '-q', '-m', 'the branch moved')}), /HEAD|commit|moved|changed/i)));
+test('atomic task return: unusable metadata is refused', () => inRepo(repo => refusedReturn(returned(repo, {o: {task: '9'}}), /task|metadata|unusable/i)));
+
+test('atomic task return: an eligible retry pins the same terms and counts only the task\'s own earlier edits', () => inRepo(repo => {
+  const wt = atWork(repo), f = fake(), first = dispatch(wt);
+  // The first attempt edits its own file, then returns a changed Command: refused, and nothing is filed.
+  writeFileSync(join(wt, 'search.txt'), 'first attempt\n');
+  writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), resultText(wt, first.id, {command: '`test -e search.txt`'}));
+  handWait(ctx(wt, {launcher: f.l}), {id: first.id});
+  assert.notEqual(handJson(wt, first.id).state, 'returned');
+  assert.equal(passedFiled(wt), false, 'the first attempt files no successful evidence');
+  // Handed again: the same task, so the same pinned terms; the earlier in-scope edit is attributable and carries over.
+  const second = dispatch(wt), pins = id => ['Command', 'Expected'].map(k => `${k}: ${pinOf(skeleton(packetOf(wt, id)), k)}`).join('\n');
+  assert.equal(pins(second.id), pins(first.id), 'the retry pins the same terms as the first hand');
+  assert.equal(readFileSync(join(wt, 'search.txt'), 'utf8'), 'first attempt\n', 'the task\'s own earlier edit is still in the worktree');
+  writeFileSync(join(wt, '.govkit', 'hand', second.id, 'result.md'), resultText(wt, second.id));
+  handWait(ctx(wt, {launcher: f.l}), {id: second.id});
+  assert.equal(handJson(wt, second.id).state, 'returned', 'the retry counts the task\'s own edits under the same terms');
+  assert.match(evidenceText(wt), new RegExp(`\\nworker: ${second.id} `), 'the evidence is attributable to the retry hand');
+}));
+
+test('atomic task return: a repeated bad return does not add the same finding twice', () => inRepo(repo => {
+  const wt = atWork(repo), f = fake(), r = dispatch(wt), bad = resultText(wt, r.id, {command: '`test -e search.txt`'});
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), bad);
+  handWait(ctx(wt, {launcher: f.l}), {id: r.id});
+  const count = () => (evidenceText(wt).match(/^- \[open\]/gm) ?? []).length;
+  const first = count();
+  assert.ok(first > 0, 'the refusal files its finding once');
+  handWait(ctx(wt, {launcher: f.l}), {id: r.id});
+  assert.equal(count(), first, 'the second refusal files no second copy of the finding');
+}));
+
+// ---- atomic retry boundary and tracked ignored path: a refused attempt's leftover work, and a tracked file the ignore rules match,
+// are both seen, so neither can be carried into an accepted pass (plan atomic-task-slicing, task 4.2).
+test('atomic retry boundary: an edit left outside the list by a refused attempt stops the re-hand before it launches', () => inRepo(repo => {
+  const wt = atWork(repo), f = fake(), first = hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'});
+  // The attempt edits a file outside its Write list, and its return is refused on that edit; the edit is left where it is.
+  writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nleft outside the write list\n');
+  writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), resultText(wt, first.id));
+  handWait(ctx(wt, {launcher: f.l}), {id: first.id});
+  assert.notEqual(handJson(wt, first.id).state, 'returned', 'the first attempt is refused, not taken as a pass');
+  assert.equal(passedFiled(wt), false, 'the refused attempt files no evidence');
+  const runs = () => f.calls().filter(c => c[0] === 'run').length, before = runs();
+  let said = '';
+  try { hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.match(said, /outside|boundary|retry|previous|left/i, 'the re-hand is refused over the edits the refused attempt left outside the list');
+  assert.equal(runs(), before, 'nothing is launched for the refused re-hand');
+  assert.ok(readFileSync(join(wt, 'README.md'), 'utf8').includes('left outside the write list'), 'the refused work is left as it was, not reset');
+}));
+
+// A file tracked before the ignore rules matched it: the worktree comparison must still see it, so an edit or a deletion to it alone
+// cannot pass as work inside the task's Write list.
+for (const [name, change] of [
+  ['an edit only in the worktree', wt => writeFileSync(join(wt, 'loose.txt'), 'edited only in the worktree\n')],
+  ['a deletion only in the worktree', wt => rmSync(join(wt, 'loose.txt'))],
+]) test(`atomic tracked ignored path: ${name} is an open finding, though the ignore rules hide it`, () => inRepo(repo => {
+  const wt = atWork(repo), rules = join(wt, '.gitignore');
+  writeFileSync(rules, (existsSync(rules) ? readFileSync(rules, 'utf8') : '') + '\nloose.txt\n');
+  writeFileSync(join(wt, 'loose.txt'), 'tracked before it was excluded\n');
+  git(wt, 'add', '.gitignore'); git(wt, 'add', '-f', 'loose.txt');
+  git(wt, 'commit', '-q', '-m', 'a tracked file the ignore rules now match');
+  const f = fake(), r = hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'});
+  change(wt);
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), resultText(wt, r.id));
+  refusedReturn({wt, id: r.id, h: handJson(wt, r.id), out: handWait(ctx(wt, {launcher: f.l}), {id: r.id})}, /outside|Write|boundary|delete|tracked/i);
+}));
+
+// ---- atomic unusable baseline and atomic partial retry (plan atomic-task-slicing, task 4.3): a pin whose state before the hand cannot be
+// read is refused by name, never compared as though nothing had changed; and a taken partial result does not open a clean chain for an
+// edit nothing attributes to the task.
+for (const [name, broken] of [
+  ['an absent snapshot', () => undefined],
+  ['a malformed index map', s => ({...s, index: 'not a map of paths'})],
+  ['a malformed worktree map', s => ({...s, worktree: 42})],
+]) test(`atomic unusable baseline: ${name} is refused explicitly, never read as "nothing changed"`, () => inRepo(repo => {
+  const run = returned(repo, {before: (wt, r) => {
+    const f = join(wt, '.govkit', 'hand', r.id, 'hand.json'), h = JSON.parse(readFileSync(f, 'utf8'));
+    h.assignment.snapshot = broken(h.assignment.snapshot);
+    writeFileSync(f, JSON.stringify(h));
+  }});
+  assert.notEqual(run.h.state, 'returned', 'a return against a pin that cannot be read is not a pass');
+  assert.equal(passedFiled(run.wt), false, 'and no successful evidence is filed');
+  assert.match(run.out.output, /baseline|snapshot|state before|unusable|cannot be checked|no usable state/i, 'the refusal names the state before the hand it cannot read');
+}));
+
+test('atomic partial retry: a taken partial result does not open a clean chain for an unattributed edit', () => inRepo(repo => {
+  const wt = atWork(repo), f = fake(), first = dispatch(wt);
+  assert.ok(wt.startsWith(repo), 'the reviewed and started fixture is a copy at this case\'s own path');
+  assert.ok(git(wt, 'rev-parse', '--absolute-git-dir').trim().startsWith(repo), 'and its worktree points at this case\'s repository');
+  // The attempt's own work is inside its Write list, and its result is taken as a partial one, not a pass.
+  writeFileSync(join(wt, 'search.txt'), 'part of the search\n');
+  writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), resultText(wt, first.id, {outcome: 'partly done'}));
+  handWait(ctx(wt, {launcher: f.l}), {id: first.id});
+  assert.equal(handJson(wt, first.id).state, 'returned', 'the partial result was taken');
+  assert.equal(passedFiled(wt), false, 'and no pass was recorded for the task');
+  // An edit nothing attributes to the task appears before it is handed again.
+  writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nunattributed edit\n');
+  const runs = () => f.calls().filter(c => c[0] === 'run').length, before = runs();
+  let said = '';
+  try { hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.match(said, /outside|boundary|retry|previous|left|attribut/i, 'the re-hand is refused over the edit nothing attributes to the task');
+  assert.equal(runs(), before, 'nothing is launched for the refused re-hand');
 }));

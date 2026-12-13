@@ -9,7 +9,7 @@ import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf} from './plan.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf, assignmentOf, PLAN_FORMAT} from './plan.mjs';
 import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
@@ -18,11 +18,11 @@ import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {checkFor, fillDelivery} from './deliver.mjs';
+import {checkFor, fillDelivery, snapshotOf, changedPaths, usableSnapshot} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -111,8 +111,9 @@ function locateHand(ctx, id) {
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
   return {repo, folder, file, h};
 }
-const OUT_STATES = ['running', 'unknown'];
-// A hand-over whose worker is out: started, and neither filed nor failed. Planning handed on is not waited for.
+// A saved launch whose launcher has not answered yet is out too: it may already have started a worker, so it is never read as if there were none.
+const OUT_STATES = ['launching', 'running', 'unknown'];
+// A hand-over whose worker is out: started (or possibly started), and neither filed nor failed. Planning handed on is not waited for.
 const isOut = h => !!h && h.unit !== 'planning' && OUT_STATES.includes(h.state);
 // A lock kept as one file made exclusively and holding its owner's pid: a holder whose process is gone loses it; the wait is at most half a minute.
 // Returns the release, which only removes the lock if it is still this one's.
@@ -186,7 +187,17 @@ function tasksInputs(repo, t, tasks) {
     const groups = new Map(); for (const n of [...new Set(tasks)]) groups.set(nameOf(n), [...(groups.get(nameOf(n)) ?? []), n]);
     throw no(`tasks ${[...new Set(tasks)].join(',')} call for different profiles, so they are not handed together; hand each group on its own: ${[...groups].map(([p, ns]) => `${ns.join(',')} (${p})`).join('; ')}.`);
   }
-  const blocks = blocksOf(text, 'Tasks'), inputs = [], rows = [], parts = [];
+  // An eligible task is handed on its own: its return is checked against the terms pinned with it now, which a batch would blur.
+  const atomic = (planFormatOf(repo, t) ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh), picked = tasks.map(n => plan.tasks.find(x => x.n === n));
+  if (atomic && picked.length > 1 && picked.some(x => x.mechanical?.eligible))
+    throw no(`tasks ${tasks.join(',')} include an eligible task, and an eligible task is handed on its own so that its return can be checked: hand one eligible task per call, and the other tasks separately.`);
+  // One eligible task is pinned with the commit, its identity, its fixed terms, its exact boundaries, its proof and its actions, so that its return
+  // is checked against what was committed and what the tree held before the worker started (never against a guess at HEAD alone).
+  const blocks = blocksOf(text, 'Tasks'), one = picked.length === 1 ? picked[0] : null,
+    block = one ? blocks.find(x => new RegExp(`^${one.n}\\.`).test(x.title)) : null;
+  const assignment = one?.mechanical?.eligible && block
+    ? {...assignmentOf(one, {actions: one.actions}), commit: git(repo, ['rev-parse', 'HEAD']).trim(), taskSha1: sha1(block.text)} : null;
+  const inputs = [], rows = [], parts = [];
   const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
   for (const n of tasks) {
     const b = blocks.find(x => new RegExp(`^${n}\\.`).test(x.title));
@@ -196,6 +207,8 @@ function tasksInputs(repo, t, tasks) {
     for (const r of plan.shown.rows) if (realizes.includes(r.requirement.toLowerCase()) && !rows.includes(r.raw)) rows.push(r.raw);
     for (const label of ['What changes where', 'Decisions']) if (realizes.includes(label.toLowerCase()) && plan.meaning[label] && !parts.includes(label)) parts.push(label);
   }
+  // An eligible task's fixed terms are shown with its packet, in the form its return is checked against: the command it runs and what that shows.
+  if (assignment) inputs.push({heading: `The pinned terms of task ${assignment.task}`, body: [`- Command: \`${assignment.proof.command}\``, `- Expected: ${assignment.proof.expected}`, `- Write: ${assignment.write.join(', ') || 'none'}`, `- Read: ${assignment.read.join(', ') || 'none'}`].join('\n')});
   // The worker is given the Executive summary, the rows of the scenario table for the requirements its tasks realize, and any other part they name.
   inputs.push({heading: 'Meaning: Executive summary', body: plan.meaning['Executive summary'] ?? ''});
   if (rows.length) inputs.push({heading: 'Meaning: How each scenario is shown (the rows for the requirements these tasks realize)', body: [...plan.shown.head, ...rows].join('\n')});
@@ -211,7 +224,40 @@ function tasksInputs(repo, t, tasks) {
   const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
   const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text)))).map(f => f.line) : [];
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
-  return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
+  return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
+}
+// The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
+// started: what an eligible retry is checked against, so that the edits a refused or partly done attempt left cannot be adopted as authorized
+// by the next hand. A taken result that did not pass is one of those attempts, not a clean end of the chain.
+function previousAttempt(repo, t, n) {
+  let last = null;
+  for (const wt of checkouts(repo)) for (const d of handDirs(wt)) {
+    const h = readJson(join(d, 'hand.json'));
+    if (!h || h.target !== t.label || h.unit !== 'tasks' || !h.assignment || h.assignment.task !== n) continue;
+    if (h.state === 'returned' && h.passed === true) continue;   // a verified pass ends the chain
+    if (!last || String(h.started ?? '') > String(last.started ?? '')) last = h;
+  }
+  return last;
+}
+// Why an eligible retry cannot be launched over what an earlier attempt left, or null. The retry's fixed terms must be the ones the earlier hand
+// pinned, and the state before this hand must differ from the state before that attempt only inside its Write list; a state that cannot be read or
+// attributed refuses the launch and never becomes authorization. Nothing is reset: the earlier work stays where it is.
+function retryProblem(repo, t, assignment, now) {
+  const prev = previousAttempt(repo, t, assignment.task), p = prev?.assignment;
+  if (!p) return null;
+  // A taken result whose disposition was never recorded cannot be read: it is not assumed to have been a pass, and the history it would hide
+  // stops the retry rather than opening a fresh chain.
+  if (prev.state === 'returned' && typeof prev.passed !== 'boolean')
+    return `the hand-over ${prev.id} was taken but whether it passed was never recorded, so the history of task ${assignment.task} cannot be verified`;
+  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(p[k]) !== JSON.stringify(assignment[k]));
+  if (moved.length) return `the retry of task ${assignment.task} pins terms that differ from the hand-over ${prev.id}, which did not pass (${moved.join(', ')}), so the two attempts cannot be compared`;
+  if (!usableSnapshot(p.snapshot)) return `the hand-over ${prev.id} kept no usable state from before its attempt, so the edits it left cannot be attributed to task ${assignment.task}`;
+  let changed;
+  try { changed = [...new Set([...changedPaths(p.snapshot, now, 'index'), ...changedPaths(p.snapshot, now, 'worktree')])]; }
+  catch (e) { return `the edits the hand-over ${prev.id} left cannot be compared with the state now: ${firstLine(e)}`; }
+  const outside = changed.filter(f => !p.write.includes(f));
+  if (outside.length) return `the hand-over ${prev.id} did not pass and left ${outside.length === 1 ? 'an edit' : 'edits'} outside task ${p.task}'s Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}; this retry does not adopt them, and they are not reset`;
+  return null;
 }
 // The finding lines (with their settlements) of an entry, as the ledger holds them.
 const findingLines = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
@@ -387,11 +433,12 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const stale = [];
   for (const wt of checkouts(repo)) for (const d of handDirs(wt)) {
     const h = readJson(join(d, 'hand.json'));
-    if (!h || h.target !== t.label || !['running', 'unknown'].includes(h.state)) continue;
+    if (!h || h.target !== t.label || !OUT_STATES.includes(h.state)) continue;
     // Research beside research on other questions: the other worker is not in the way. Every other pair of units is.
     if (unit === 'research' && h.unit === 'research' && Array.isArray(h.numbers) && h.numbers.length && myNumbers() && !myNumbers().some(n => h.numbers.includes(n))) continue;
     const settle = operationsOf(l).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`;
     const unitWords = h.unit === 'research' && h.numbers?.length ? `research, question${h.numbers.length > 1 ? 's' : ''} ${h.numbers.join(',')}` : h.unit;
+    if (h.state === 'launching') throw refuse('worker-out', 'stop', `the hand ${h.id} (${unitWords}) for ${t.label} was interrupted after its launcher was invoked, so it may have started; look in Paseo for a session labelled govkit-hand=${h.id}, then run ${settle}.`, NOTHING_WRITTEN);
     if (h.state === 'unknown') throw refuse('worker-out', 'stop', `the worker ${h.id} (${unitWords}) for ${t.label} may have started; look in Paseo for a session labelled govkit-hand=${h.id}, then run ${settle}.`, NOTHING_WRITTEN);
     const s = workerState(l, h.ref);
     if (s.state === 'running') throw refuse('worker-out', 'stop', `the worker ${h.id} (${unitWords}) is still out for ${t.label}; ${operationsOf(l).wakeup === true ? `check it: ${settle}` : `wait for it: ${settle}`}.`, NOTHING_WRITTEN);
@@ -402,6 +449,16 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
     : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started, ctx);
+  // The state of the index and the worktree before the worker starts, pinned with an eligible task's assignment: a snapshot that cannot be taken
+  // stops the hand here, before anything is written or launched, because no return could then be checked against what was there.
+  if (got.assignment) {
+    ensureExcluded(repo);
+    try { got.assignment.snapshot = snapshotOf(repo); }
+    catch (e) { throw refuse('no-baseline', 'stop', `the state before the hand cannot be read, so the return could not be checked: ${firstLine(e)}.`, NOTHING_WRITTEN); }
+    // An eligible retry over an earlier attempt that did not pass: checked before anything is written or launched.
+    const why = retryProblem(repo, t, got.assignment, got.assignment.snapshot);
+    if (why) throw refuse('retry-boundary', 'stop', `${why}.`, NOTHING_WRITTEN);
+  }
   // The role's model and effort: kit, host, project, this plan's change choice, and this hand-over's own options (models.mjs).
   let role;
   // The ratings are the plan's as committed at the commit handed (before a plan is committed, the draft's or the first look's); a task's profile is its Profile line.
@@ -426,7 +483,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const level = unit === 'plan-review' ? planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? '') : '';
   const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
-    .map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
+    .map(e => (got.assignment ? pinProofFields(e, got.assignment) : e)).map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
     'The result is the entry (or entries) in that section, filled in. Keep every header line as given; fill `summary` and the lines after `base`. The command writes `authority`.', '',
     '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
@@ -449,9 +506,17 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   const logFile = join(folder, 'worker.log');
   // A hand-over made without --wait from a session the launcher can name starts its worker with the notice to that session.
   const me = ownSession(l, env), tell = !wait && me && operationsOf(l).startNotify === true ? me.id : null;
+  const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes)), startedAt = new Date().toISOString();
+  // What every later reading of this hand is built on: the pinned assignment, its fixed terms and the state before it started. It is saved before
+  // the launcher is invoked, so a start that is interrupted, uncertain or answered still has its pin on disk, and no second hand is taken over it.
+  const baseRecord = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head, assignment: got.assignment ?? null,
+    role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, started: startedAt, logFile,
+    expected: {minutes: expected.minutes, source: expected.source, n: expected.n}};
   let ws = {id: null}, ref, started0;
   try {
     if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
+    // The launch intent: complete, and written before the prompt can start a worker.
+    writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null, state: 'launching', why: 'the launcher was invoked and has not answered'});
     started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: primaryResearch ? primaryTop(repo) : repo, primaryResearch, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
       prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile, env});
@@ -459,18 +524,14 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     if (primaryResearch) ws.id = started0.workspace ?? null;
   } catch (e) {
     if (e?.uncertain) {
-      writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
-        role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null,
-        state: 'unknown', why: `the start may have happened: ${firstLine(e)}`, started: new Date().toISOString(), logFile});
+      writeJson(join(folder, 'hand.json'), {...baseRecord, workspace: ws.id ?? null,
+        state: 'unknown', why: `the start may have happened: ${firstLine(e)}`});
       throw refuse('launch-uncertain', 'stop', `the worker may have started; look in Paseo for a session labelled govkit-hand=${id} before handing again.`, `The hand ${id} was written in state unknown; govkit hand wait ${id} settles it.`);
     }
     rmSync(folder, {recursive: true, force: true});
     throw refuse('launch-failed', 'stop', `the worker could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
-  const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes));
-  const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
-    role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, providerLevel: role.providerLevel, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref, workspace: ws.id ?? null,
-    state: 'running', started: new Date().toISOString(), logFile, session: me?.id ?? null, expected: {minutes: expected.minutes, source: expected.source, n: expected.n},
+  const record = {...baseRecord, ref, workspace: ws.id ?? null, state: 'running', session: me?.id ?? null,
     ...(tell ? {notice: started0.notice === true, ...(started0.notice === true ? {} : {noticeWhy: started0.noticeWhy ?? 'not said'})} : {})};
   // The timed wake-up of the session that handed the work: first at twice the expected time, then every ten minutes (hand-over.md, "The timer").
   let timer = null, firstAt = null;
@@ -620,11 +681,19 @@ function dropWakeups(ctx, file) {
 
 export function handWait(ctx, {id, timeout = 540}) {
   const l = ctx.launcher;
-  const {repo, folder, file, h} = locateHand(ctx, id);
+  const found = locateHand(ctx, id), {repo, folder, file} = found;
+  // A hand interrupted after its launcher was invoked is settled as an uncertain start, never started again until this has been read: the record
+  // keeps the pin, so a worker that did begin can still be taken in, and one that did not is failed as an uncertain start.
+  let h = found.h;
+  if (h.state === 'launching') { h = {...h, state: 'unknown', why: 'the start was interrupted after its launcher was invoked'}; writeJson(file, h); }
   // Independent planners do not return result.md; its absence cannot settle their launch.
   if (h.unit === 'planning' && h.state === 'unknown')
     return {output: `${id}: launch still uncertain; look in Paseo for govkit-hand=${id}. If found, use that planner; do not start another while the launch is unverified.\n`, state: 'unknown'};
   if (h.state === 'unknown' && !existsSync(join(folder, 'result.md'))) {
+    // An eligible task's hand keeps a pin: a result file that is not there yet does not settle its launch, because the worker may still be
+    // writing it. It stays unresolved, with its pinned assignment and the state before it started, so a late return can still be checked and
+    // no second hand is taken over it; the owner settles it by stopping it when no worker is there.
+    if (h.assignment) return {output: `${id}: unresolved: the start may have happened and no result has come back; the pinned assignment and the state before it are kept, and no second hand may be taken over it. Look in Paseo for a session labelled govkit-hand=${id}; if one is there, stop it: govkit hand stop ${id} --why "<reason>".\n`, state: 'unknown'};
     writeJson(file, {...h, state: 'failed', why: 'the start was uncertain and no result came back', ended: new Date().toISOString()}); dropParts(folder);
     return {output: `${id}: failed: the start was uncertain and no result came back\n${retryLine(h)}\n`, state: 'failed'};
   }
@@ -658,6 +727,56 @@ function afterTakeIn(ctx, {file, ref, filed}) {
   return out;
 }
 
+// The proof fields a pinned assignment asks its worker to return, written where its entry's "Proof observed" section is: the exact Command and
+// Expected the return is checked against, so that a pass cannot quietly substitute weaker criteria.
+function pinProofFields(raw, a) {
+  const command = `- Command: ${a.proof.command}`, expected = `- Expected: ${a.proof.expected}`;
+  return raw.replace(/(^## Proof observed\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m,
+    (all, head) => `${head}${command}\n${expected}\n\nReturn these two lines as pinned; a different, missing or repeated one is refused.\n\n`);
+}
+// The value of each `- <name>:` line of an entry's "Proof observed" section.
+function proofFieldOf(entry, name) {
+  const body = /^## Proof observed\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(entry?.body ?? '')?.[1] ?? '';
+  return [...body.matchAll(new RegExp(`^- ${name}: (.*)$`, 'gm'))].map(m => m[1].trim());
+}
+// Why an eligible task's hand cannot be read the ordinary way when its pin is missing: a new-format plan's eligible task is never taken as
+// a task from before the format, because that would drop the very check its hand was given.
+function pinMissing(repo, h) {
+  const t = targetOf(h.plan, NOTHING_WRITTEN), text = readAt(repo, 'HEAD', planFile(h.plan)) ?? '', plan = parsePlan(text);
+  const atomic = (planFormatOf(repo, t) ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh);
+  if (!atomic) return null;
+  const task = (plan.tasks ?? []).find(x => x.n === (h.numbers ?? [])[0]);
+  return task?.mechanical?.eligible ? {why: `the hand holds no pinned assignment for eligible task ${task.n}, so its return cannot be checked`} : null;
+}
+// Why a returned result cannot count as a pass for its pinned task, or null. The pinned terms are checked against the committed task, the branch
+// against the commit the hand pinned, and the index and the worktree against the state taken before the worker started; both returned proof fields
+// must be the pinned ones, once each. A state that cannot be checked is a reason to refuse, never a pass.
+function pinnedProblem(repo, h, text) {
+  const a = h.assignment, no = why => ({why});
+  const head = git(repo, ['rev-parse', 'HEAD']).trim();
+  if (h.head !== head) return no(`the branch moved since the hand: HEAD is ${head.slice(0, 9)}, and the hand pinned ${String(h.head).slice(0, 9)}`);
+  const planText = readAt(repo, 'HEAD', planFile(h.plan)) ?? '', plan = parsePlan(planText);
+  const task = (plan.tasks ?? []).find(x => x.n === a.task), block = blocksOf(planText, 'Tasks').find(x => new RegExp(`^${a.task}\\.`).test(x.title));
+  if (!task || !block) return no(`the committed plan no longer holds task ${a.task}, so its pinned terms cannot be checked`);
+  const cur = {...assignmentOf(task, {actions: task.actions}), taskSha1: sha1(block.text)};
+  const moved = ['task', 'title', 'write', 'read', 'mechanical', 'proof', 'actions', 'taskSha1'].filter(k => JSON.stringify(cur[k]) !== JSON.stringify(a[k]));
+  if (moved.length) return no(`the committed task's terms changed since the hand (${moved.join(', ')}), so the pinned criteria no longer apply`);
+  if (!usableSnapshot(a.snapshot)) return no(`the state before the hand cannot be read: the pinned baseline is absent or malformed, so neither side of the return can be compared with it`);
+  let now;
+  try { now = snapshotOf(repo); } catch (e) { return no(`the index and the worktree cannot be checked against the pin: ${firstLine(e)}`); }
+  const changed = [...new Set([...changedPaths(a.snapshot, now, 'index'), ...changedPaths(a.snapshot, now, 'worktree')])];
+  const outside = changed.filter(f => !a.write.includes(f));
+  if (outside.length) return no(`the return changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`);
+  const pinned = [['Command', a.proof.command], ['Expected', a.proof.expected]];
+  for (const [name, want] of pinned) {
+    const got = proofFieldOf(parseLedger(text).entries[0], name);
+    if (!got.length) return no(`the returned proof has no ${name} field; the pinned ${name} must be returned exactly, or the return cannot count`);
+    if (got.length > 1) return no(`the returned proof holds ${got.length} ${name} fields; the pinned ${name} is returned once`);
+    if (got[0] !== want) return no(`the returned ${name} differs from the pinned terms: "${got[0]}" is not "${want}"`);
+  }
+  return null;
+}
+
 // The take-in of a result: the one place a worker's result is filed or its hand-over failed, run under the lock of the hand-over by the wait and by the
 // check. A second caller finds the record as the first left it and writes nothing. `came` says how the result came back (the notice, a timed check or a
 // later command); `s` is the worker's state, read from the host by the caller. Returns {output, state, filed}.
@@ -684,6 +803,25 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
     writeJson(file, {...h, state: 'failed', why: moved, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
     if (usage) noteHand();
     return {output: `${id}: failed: ${moved}\n${retryLine(h)}\n`, state: 'failed', filed: false};
+  }
+  // An eligible task's return counts only if it keeps the pinned terms, the pinned branch and its edits inside the Write list, and returns the
+  // pinned proof fields. Anything else is an open finding in the drafts: the returned material and the comparison are kept beside it, no evidence is
+  // filed, the worker's edits are left as they are, and nothing is retried here.
+  if (h.unit === 'tasks') {
+    const bad = h.assignment ? pinnedProblem(repo, h, text) : pinMissing(repo, h);
+    if (bad) {
+      const draftPath = join(dir, DRAFT.tasks), line = `- [open] the return of task ${(h.assignment?.task ?? h.numbers?.[0]) || '?'} (hand ${id}) cannot count: ${bad.why} · evidence: .govkit/hand/${id}/result.md, compared in its comparison.md with the pinned assignment in its hand.json · touches: tasks`;
+      let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* none */ }
+      if (cur !== null && !cur.split('\n').includes(line)) writeFileSync(draftPath, cur.replace(/\n+$/, '') + SEP + line + '\n');
+      const {snapshot, ...pins} = h.assignment ?? {};
+      writeFileSync(join(folder, 'comparison.md'), ['# The pinned terms and the returned result', '', `Refused: ${bad.why}`, '',
+        '## Pinned with the hand', '', h.assignment ? '```json' : '(the hand holds no pinned assignment)', ...(h.assignment ? [JSON.stringify(pins, null, 2), '```'] : []), '',
+        `The state before the hand: ${Object.keys(snapshot?.index ?? {}).length} paths in the index, ${Object.keys(snapshot?.worktree ?? {}).length} in the worktree.`, ''].join('\n'));
+      writeJson(file, {...h, state: 'failed', why: `the return cannot count: ${bad.why}`, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()});
+      dropParts(folder);
+      if (usage) noteHand();
+      return {output: [`${id}: failed: the return cannot count: ${bad.why}`, `kept: the returned result and its comparison in ${shownPath(ctx, folder)}`, 'No evidence was filed; the edits are left as they are, and no retry is made.', retryLine(h)].join('\n') + '\n', state: 'failed', filed: false};
+    }
   }
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), entries = parseLedger(text).entries;
   let written, receipt = null;
@@ -715,7 +853,9 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
   // The minutes the worker ran, from the host's own times for its session (its start to the end of its last turn), not from the time of filing: a result
   // filed hours later by a later command must not spoil the expected times. Recorded only for a result that came back.
   const times = h.ref ? workerTimes(l, h.ref) : null, ran = times ? Math.round((times.updated - times.created) / 6000) / 10 : null;
-  writeJson(file, {...h, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()}); dropParts(folder);
+  // Whether a taken eligible result was a pass, kept on the record: a partly done or blocked entry is an attempt a later retry must account for.
+  const passed = h.unit === 'tasks' && h.assignment ? entries.every(e => /^done$/i.test(String(hv(e, 'outcome') ?? '').trim())) : undefined;
+  writeJson(file, {...h, state: 'returned', taken: true, ...(passed !== undefined ? {passed} : {}), workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()}); dropParts(folder);
   const filed = fileImprovements(ctx, {entries, plan: h.plan});
   return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), ...filed, costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
     ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`, ...rowLines(ctx, {name: h.plan, kind: receipt.label, rows: receipt.rows, all: false}), `answer them in the draft, then run ${submitLine(h.plan, draftFile)}`]) : []),
@@ -794,6 +934,9 @@ const notOut = (ctx, h) => refuse('not-out', 'retry-safe', `the worker ${h.id} i
 export function handStop(ctx, {id, why}) {
   const l = ctx.launcher, {repo, folder, file, h: h0} = locateHand(ctx, id);
   if (!isOut(h0)) throw notOut(ctx, h0);
+  // A launch with no worker reference yet cannot be stopped: nobody knows what to stop, so the pin and the fence stay until a worker can be named.
+  if (h0.state === 'launching' || !h0.ref)
+    throw refuse('no-worker-ref', 'retry-safe', `the hand ${id} may have started, but no worker reference was recorded, so nothing can be stopped and nothing was changed. Look in Paseo for a session labelled govkit-hand=${id}: if one is there, stop it there and settle this hand with: govkit hand wait ${id}.`, NOTHING_WRITTEN);
   if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so the worker cannot be stopped.', NOTHING_WRITTEN);
   const bad = notOwner(ctx, h0); if (bad) throw bad;
   const reason = String(why ?? '').trim() || 'stopped by the session that handed it';
@@ -970,7 +1113,8 @@ export function status(ctx) {
     if (!h) continue;
     let state = h.state;
     const out = `out for ${Math.round((Date.now() - Date.parse(h.started)) / 60_000)} minutes`;
-    if (state === 'unknown') state = `unknown (the start was uncertain); run: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
+    if (state === 'launching') state = `unresolved (interrupted after its launcher was invoked, and it has not answered); look in Paseo for govkit-hand=${h.id}, then settle it: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
+    else if (state === 'unknown') state = `unknown (the start was uncertain); run: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
     else if (state === 'running') {
       state = out;
       if (ctx.launcher) {

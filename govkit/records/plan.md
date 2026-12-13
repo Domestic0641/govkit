@@ -146,7 +146,8 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > Read the code each task changes, at the current commit, before writing it.
 > Hand a task whose feasibility is unclear to a research worker (`govkit hand
 > --unit research`). Add no decision about the meaning and omit none.
-> A task states outcomes. Each step names one file and says what becomes true
+> A task states one small outcome and includes its direct test, or records
+> why they must stay separate. Each step names one file and says what becomes true
 > there; a step with no file says `(no file)`. Do not prescribe wording: the
 > task writes it. A task of more than about eight steps is two tasks. Each task
 > traces to a requirement of the items.
@@ -176,33 +177,29 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ### <n>. <task>
 > Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements; some task names each of them.
-> Read: the files read to write the task: the code, the tests and the texts it
-> changes, and any test, card or rule that today says the opposite. Write each
-> path in backticks, relative to the top folder: `dir/file.ext`. For a file the
-> task creates, write `new: dir/file.ext`.
+> Mechanical: use `eligible` for a small task with one short proof command,
+> no judgment or final wording, and the `cheap-executor` profile.
 > Actions: the approved actions the task takes, each from the Meaning's section
 > "Actions that need a yes" or a later yes of the owner with its ledger line,
 > separated by semicolons; or `none`. A task without the line takes none.
-> Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the
-> file is written the same way as in Read, or `(no file)`.
+> Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order.
 > Proof: one named test or one short check, and its expected result. A proof
 > is small: the delivery review can run it once within two minutes. A suite or
 > a long job is not a proof, and a plan that gives one has a finding.
 > Where: `a worker` is the default, and simple work is always done by a
 > worker. Say `here` only for other work, and only for a small, bounded,
 > low-risk edit that is cheaper to do in the planning session, and say why it
-> is small enough. The test is what it costs in money and in the planning
-> session's context: will the tasks crowd that context, or is starting a
-> worker for one small correction wasteful. A task done here means a fresh
-> session reviews the delivery, or the owner says the planner may. A task
-> handed to a worker lets the planning session review it.
+> is small enough. A task done here means a fresh session reviews the delivery,
+> or the owner says the planner may. A task handed to a worker lets the planning session review it.
 > Profile: optional, one line `<profile>: <reason>`. A task runs on the executor
 > unless it has this line. Use `cheap-executor` for small mechanical work whose
 > proof a command runs, `normal-planner` for work that needs judgment, and any
 > other profile (`executor`, `strong-planner`, `normal-architect`,
 > `strong-architect`) with the reason it is needed.
 Realizes: <the names of the requirements it realizes, separated by semicolons>
-Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>
+Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>
+Read: <read-only files in backticks, or none>
+Mechanical: <eligible, or ineligible: reason>
 Actions: <the approved actions the task takes, separated by semicolons, or none>
 - <n>.1 <file>: <what becomes true there>
 - <n>.2 (no file): <what becomes true>

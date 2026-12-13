@@ -3,12 +3,13 @@
 // This file: the packets, refusals, waits, review levels, workspaces and the corrections after the review of the hand-over.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
+import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, chmodSync, mkdtempSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
-import {hand, handWait, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
@@ -843,7 +844,8 @@ const withKitList = repo => {
   writeFileSync(join(repo, 'capabilities', 'kit-text.md'), '# kit-text\n\n## Requirements\n\n### Requirement: KIT-TEXT-MARK (K1)\nKit text is held.\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'size list and kit-text requirements');
 };
-const KIT_PLAN = HPLAN('check').replace('- 1.1 `README.md`: TASK-ONE-MARK', '- 1.1 new: `govkit/cards/new-card.md`: TASK-ONE-MARK')
+const KIT_PLAN = HPLAN('check').replace('Write: `README.md` `new: search.txt`', 'Write: `govkit/cards/new-card.md` `new: search.txt`')
+  .replace('- 1.1 `README.md`: TASK-ONE-MARK', '- 1.1 new: `govkit/cards/new-card.md`: TASK-ONE-MARK')
   .replace('## Simpler alternatives considered', '## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n| `govkit/cards/new-card.md` | add | A card sentence. | card | because |\n\n## Simpler alternatives considered');
 test('B packet kit text: a plan under another capability that names a card gets the kit-text requirements once in its review and task packets', () => inRepo(repo => {
   withKitList(repo);
@@ -866,4 +868,197 @@ test('B packet kit text: a plan that names no kit text, in a project with a size
   const wt = planned(repo); start(ctx(wt), {action: 'plan-review', ...P});
   const review = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
   assert.ok(!review.includes('KIT-TEXT-MARK') && !review.includes('Kit text requirements'));
+}));
+
+// ---- atomic task dispatch: one committed task pinned with its terms and baseline (plan atomic-task-slicing)
+const ATASK1 = `### 1. Add search
+
+Realizes: Notes can be searched
+
+Write: \`search.txt\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+const ATASK2 = (o = {}) => `### 2. Do more
+
+Realizes: Decisions
+
+Write: \`README.md\`
+
+Read: \`capabilities/notes.md\`
+
+Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
+
+- 2.1 \`README.md\`: TASK-TWO-MARK
+Proof: \`test -f README.md\` shows the file is there
+Where: a worker
+Profile: ${o.profile ?? 'cheap-executor: a mechanical edit'}
+`;
+const ATOMIC_PLAN = (o = {}) => HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${ATASK1}
+${ATASK2(o)}`);
+const pinned = h => { const a = h.assignment ?? {}; return {task: a.task, write: a.write, read: a.read, mechanical: a.mechanical, command: a.proof?.command, expected: a.proof?.expected, baseline: a.commit, actions: a.actions}; };
+const headOf = wt => git(wt, 'rev-parse', 'HEAD').trim();
+
+test('atomic task dispatch: a committed eligible task is pinned with its terms, actions and baseline, and the packet asks for Command and Expected', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'});
+  assert.deepEqual(pinned(handJson(wt, r.id)), {task: 1, write: ['search.txt'], read: ['README.md'], mechanical: 'eligible',
+    command: 'test -f search.txt', expected: 'shows the file is there', baseline: headOf(wt), actions: []});
+  const p = packetOf(wt, r.id);
+  assert.match(p, /Command: `test -f search\.txt`/, 'the packet generates the Command field the return is checked against');
+  assert.match(p, /Expected: shows the file is there/, 'the packet generates the Expected field the return is checked against');
+}));
+
+test('atomic task dispatch: a mixed batch is refused before anything starts', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN({mechanical: 'ineligible: it needs judgment about the wording'})); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake();
+  refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'}), /eligible|single|one task/);
+  assert.ok(!calls().some(c => c[0] === 'run'), 'no worker is started for a mixed batch');
+  assert.ok(noHand(wt), 'no hand folder is left');
+}));
+
+test('atomic task dispatch: a snapshot that cannot be taken stops the hand before it launches', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  writeFileSync(join(wt, 'search.txt'), 'NEW\n');
+  chmodSync(join(wt, 'search.txt'), 0o000);   // its content cannot be read for the baseline
+  const {l, calls} = fake();
+  assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), e => e instanceof Refusal);
+  assert.ok(!calls().some(c => c[0] === 'run'), 'nothing is launched without a baseline');
+  chmodSync(join(wt, 'search.txt'), 0o644);
+}));
+
+test('atomic task dispatch: an uncertain start keeps the same pinned contract', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake({run: {out: 'started, maybe'}});
+  let id;
+  assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}),
+    e => e instanceof Refusal && e.message.startsWith('launch-uncertain (stop)') && Boolean(id = /govkit-hand=(\S+?) before/.exec(e.message)?.[1]));
+  const h = handJson(wt, id);
+  assert.equal(h.state, 'unknown');
+  assert.deepEqual({task: h.assignment?.task, baseline: h.assignment?.commit, command: h.assignment?.proof?.command}, {task: 1, baseline: headOf(wt), command: 'test -f search.txt'});
+}));
+
+test('atomic task dispatch: an eligible task runs on cheap-executor, and an authorized model override wins', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const a = fake(), one = hand(ctx(wt, {launcher: a.l}), {...P, unit: 'tasks', tasks: '1'});
+  assert.equal(handJson(wt, one.id).profile, 'cheap-executor');
+  const run = a.calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--model') + 1], 'claude-bridge/claude-haiku-5-5');
+  const b = fake(), two = hand(ctx(wt, {launcher: b.l}), {...P, unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high'});
+  const over = b.calls().find(c => c[0] === 'run');
+  assert.deepEqual([over[over.indexOf('--model') + 1], over[over.indexOf('--thinking') + 1]], ['claude-bridge/claude-opus-5-5', 'high']);
+  assert.notEqual(two.id, one.id);
+}));
+
+// ---- atomic prelaunch pin: the saved assignment and its baseline are on disk before the launcher can act (plan atomic-task-slicing)
+// The launcher is a fake `paseo` that answers in-process calls: its `run` answer reads the hand folder in the same call that starts the worker,
+// so what it sees is what was there when the launcher was invoked, not what a later write put beside it.
+const PIN_FAKE = `#!/usr/bin/env node
+const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
+fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
+const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));
+if (argv[0] === 'run') {
+  const m = /Read the file (\\S+) in full/.exec(argv.at(-1) || '');
+  let hand = null;
+  try { hand = JSON.parse(fs.readFileSync(path.join(path.dirname(m[1]), 'hand.json'), 'utf8')); } catch (e) { hand = null; }
+  fs.writeFileSync(path.join(dir, 'seen.json'), JSON.stringify({packet: Boolean(m), hand}));
+}
+for (let n = argv.length; n > 0; n--) {
+  const a = answers[argv.slice(0, n).join(' ')];
+  if (!a) continue;
+  if (a.out !== undefined) process.stdout.write(typeof a.out === 'string' ? a.out : JSON.stringify(a.out));
+  if (a.err) process.stderr.write(a.err);
+  process.exit(a.code ?? 0);
+}
+process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
+`;
+const PIN_ANSWERS = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
+  run: {out: {id: 'a1'}}, inspect: {out: {Status: 'idle'}}, 'agent detach': {out: {}}, archive: {out: {}}};
+
+test('atomic prelaunch pin: the saved assignment, its immutable terms and the original baseline are there before the start can act', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const dir = mkdtempSync(join(tmpdir(), 'kit-pin-launch-')), cli = join(dir, 'paseo');
+  try {
+    writeFileSync(cli, PIN_FAKE); chmodSync(cli, 0o755); writeFileSync(join(dir, 'answers.json'), JSON.stringify(PIN_ANSWERS));
+    const r = hand(ctx(wt, {launcher: {kind: 'paseo', cli}}), {...P, unit: 'tasks', tasks: '1'});
+    const at = JSON.parse(readFileSync(join(dir, 'seen.json'), 'utf8'));
+    assert.equal(at.packet, true, 'the packet was written before the launcher ran');
+    assert.ok(at.hand, 'the hand record is saved before the launcher is invoked, so an interrupted start still has its pin');
+    assert.deepEqual({task: at.hand.assignment?.task, write: at.hand.assignment?.write, read: at.hand.assignment?.read, mechanical: at.hand.assignment?.mechanical,
+      command: at.hand.assignment?.proof?.command, expected: at.hand.assignment?.proof?.expected},
+    {task: 1, write: ['search.txt'], read: ['README.md'], mechanical: 'eligible', command: 'test -f search.txt', expected: 'shows the file is there'},
+    'the terms the return is checked against are already saved');
+    assert.equal(at.hand.assignment?.commit, headOf(wt), 'the baseline is the commit the hand was taken at, saved before the start');
+    assert.equal(at.hand.id, r.id, 'the record seen at the launcher is the hand this command reports');
+    assert.equal(handJson(wt, r.id).assignment?.commit, at.hand.assignment?.commit, 'the same assignment is kept after the start returns');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}));
+
+// ---- atomic launch intent guard (plan atomic-task-slicing, task 3.4): the saved launch, left by a command killed after it wrote the intent and before
+// the launcher answered, is visible and fences a second hand in that form; a stop that has no verified worker reference may not clear either.
+test('atomic launch intent guard: a saved launch is visible, fences a second hand, and a stop with no worker keeps the pin and the fence', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake(), runs = () => runsOf(calls);
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'});
+  const file = join(wt, '.govkit', 'hand', r.id, 'hand.json'), saved = handJson(wt, r.id);
+  // The record the kit writes at the launch intent and no later: the pin on disk, and no worker reference to read, because the launcher never answered.
+  const intent = {...saved, state: 'launching', why: 'the launcher was invoked and has not answered'};
+  for (const k of ['ref', 'session', 'notice', 'noticeWhy', 'wakeups', 'firstCheck', 'wakeupWhy']) delete intent[k];
+  writeFileSync(file, JSON.stringify(intent, null, 2));
+  const pin = () => { const a = handJson(wt, r.id).assignment ?? {}; return JSON.stringify([a.task, a.commit, a.write, a.read, a.mechanical, a.proof, a.actions]); };
+  const before = pin(), started = runs(), shown = status(ctx(wt, {launcher: l})).output;
+  let stopSaid = '';
+  try { handStop(ctx(wt, {launcher: l}), {id: r.id, why: 'no worker can be found to stop'}); } catch (e) { stopSaid = e.message; }
+  const kept = handJson(wt, r.id), keptPin = pin() === before, unresolved = !['failed', 'returned', 'taken'].includes(kept.state);
+  let said = '';
+  try { hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.deepEqual({visible: new RegExp(`${r.id}: .*(interrupted|not answered|may have started|unresolved|uncertain)`, 'i').test(shown),
+    pinKept: keptPin && unresolved, relaunched: runs() > started, fenced: /interrupted|may have started|uncertain|unresolved|may still/i.test(said)},
+  {visible: true, pinKept: true, relaunched: false, fenced: true},
+  `a saved launch is visible and fences the next hand until it is settled, and a stop with no verified worker keeps its pin and its fence (stop said: ${stopSaid || 'nothing'}; status said: ${shown})`);
+}));
+
+// ---- atomic unresolved launch (plan atomic-task-slicing, task 3.3): a start whose answer never came cannot be waited into a failure, and
+// handed again, while the first worker may still be running. It stays unresolved and visible until it is settled.
+test('atomic unresolved launch: a wait with no result leaves the launch unresolved, and a second hand refuses without launching', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake({run: {out: 'started, maybe'}}), runs = () => runsOf(calls);
+  let id;
+  assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}),
+    e => e instanceof Refusal && Boolean(id = /govkit-hand=(\S+?) before/.exec(e.message)?.[1]), 'the start is uncertain, with its hand recorded');
+  assert.equal(handJson(wt, id).state, 'unknown');
+  // The worker is gone from the host and no result came back: the intent before the launch is kept, and the launch is unresolved, not failed.
+  // Then the same task is handed again, whatever the wait decided.
+  const w = handWait(ctx(wt, {launcher: l}), {id}), shown = status(ctx(wt, {launcher: l})).output, before = runs();
+  let said = '';
+  try { hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}); } catch (e) { said = e.message; }
+  assert.deepEqual({state: handJson(wt, id).state, visible: new RegExp(`${id}: .*(unknown|uncertain)`).test(shown),
+    refused: /uncertain|unresolved|may still|may have started|still out/i.test(said), launched: runs() > before},
+  {state: 'unknown', visible: true, refused: true, launched: false},
+  `a missing result leaves the first launch unresolved and visible, and a second hand refuses without launching: ${w.output}`);
 }));

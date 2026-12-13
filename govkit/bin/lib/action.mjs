@@ -12,7 +12,7 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {intakeText, standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
-import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary} from './plan.mjs';
+import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
@@ -96,7 +96,7 @@ export function configOf(repo, tail) {
 }
 
 // ---- trailers
-const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged|Continuation|Planner-Hand): (.*)$/;
+const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items|Item-Drafts|Meaning-Unchanged|Plan-Format|Continuation|Planner-Hand): (.*)$/;
 // The trailers of the newest commit reachable from `ref` whose message matches `grep` and that `wanted` accepts, or null.
 // With `oldest`, the oldest such commit.
 export function trailersWhere(repo, ref, grep, wanted, oldest = false) {
@@ -135,6 +135,9 @@ const standingPlan = (repo, t) => {
 // written again after it, or an item that reads otherwise now, needs a new review.
 export const writtenPlan = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
 const writtenFirst = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label, true);
+// The task format a plan was first written in, from the kit-written commit that first wrote it: a plan whose first write carries no
+// record is a plan from before the format, whatever labels its tasks hold. Null when that write is not on the branch.
+export const planFormatOf = (repo, t) => writtenFirst(repo, t)?.['plan-format'] ?? null;
 export function itemsMoved(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) {
   const then = parseItemsTrailer(reviewed.items);
   if (!then) return ids.length ? `the review (${shortOf(repo, reviewed.commit)}) recorded no version of the plan's items` : null;
@@ -497,9 +500,15 @@ export function cheaperPlannerPrompt(called, call, name) {
 // The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
 // or challenge, an execute whose tasks all name a worker in Where, a delivery review that needs a fresh session.
 export function leadingWorkerTasks(tasks) {
+  // A caller-provided task may leave Where out: that is ordinary worker work, not a reason to throw before grouping.
+  const whereOf = x => String(x.where ?? '').trim();
+  tasks = tasks.filter(x => !/^here\b/i.test(whereOf(x)));
   if (!tasks.length) return {tasks: [], remaining: false};
+  // Cheap mechanical assignments are deliberately handed one at a time. They
+  // must also break an ordinary group immediately before the next eligible job.
+  if (tasks[0].mechanical?.eligible) return {tasks: tasks.slice(0, 1), remaining: tasks.length > 1};
   const profile = tasks[0].profile?.name ?? 'executor';
-  const end = tasks.findIndex(x => (x.profile?.name ?? 'executor') !== profile);
+  const end = tasks.findIndex(x => x.mechanical?.eligible || (x.profile?.name ?? 'executor') !== profile);
   return {tasks: end < 0 ? tasks : tasks.slice(0, end), remaining: end >= 0};
 }
 
@@ -517,8 +526,12 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (action === 'execute') {
     const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), tasks = all.filter(x => !done.has(x.n));
     if (all.length && !tasks.length) return {what: 'nothing: every task is already delivered', none: true};
-    const batch = leadingWorkerTasks(tasks), group = batch.tasks;
-    return group.length && tasks.every(x => !/^here\b/i.test(x.where.trim())) ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`} : null;
+    const firstPlanner = tasks.findIndex(x => /^here\b/i.test(String(x.where ?? '').trim()));
+    if (firstPlanner === 0) return null;
+    const pending = firstPlanner < 0 ? tasks : tasks.slice(0, firstPlanner);
+    const batch = leadingWorkerTasks(pending), group = batch.tasks;
+    // Mixed work (a task the planner does here is still to come) keeps the full card: only all-worker execution is a short start.
+    return group.length ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`, short: firstPlanner < 0} : null;
   }
   return null;
 }
@@ -689,6 +702,15 @@ function startRun(ctx, opts) {
   if (keep && stage === 'open' && action === 'planning') for (const k of ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check']) {
     if (prior[k] !== undefined) record[k] = prior[k];
   }
+  // The task format a plan is held to: recorded at a fresh start and kept through opening, every plan write and every correction. A later
+  // action replaces the start draft, so it is also read back from the kit-written first-plan commit when the draft no longer holds it.
+  // A plan already written on its branch before a start recorded none is a plan from before the format, and keeps the old checks.
+  if (action === 'planning') {
+    const committed = planFormatOf(repo, t);
+    if (prior?.planFormat) record.planFormat = prior.planFormat;
+    else if (committed) record.planFormat = committed;
+    else if (!(stage === 'open' && readAt(repo, 'HEAD', planFile(t.name)) !== null)) record.planFormat = PLAN_FORMAT;
+  }
   if (keep && Array.isArray(prior.hands)) record.hands = prior.hands;
   // A kept review draft that is still as the independent reviewer returned it keeps its record.
   const ind = prior?.independent, indFile = ind ? join(dir, `plan-ledger.${ind.unit}.md`) : null;
@@ -707,8 +729,10 @@ function startRun(ctx, opts) {
   let handed = opts.auto || opts.full ? null : handedWork(repo, t, action, stage, dc, done);
   // A reviewer a route (or an earlier hand) already started for this commit is not handed again: the text says so and names no command.
   const reviewUnit = handed && handed.cmd ? (action === 'plan-review' ? 'plan-review' : action === 'delivery-review' ? 'delivery-review' : null) : null, was = reviewUnit ? handedAtHead(ctx, {target: t.label, unit: reviewUnit}) : null;
-  if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true};
-  remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto || handed ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
+  if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true, short: handed.short};
+  // A short start prints no input section. A handed action whose card is printed whole (mixed work) shows its inputs as usual, so they are recorded as given.
+  const shortStart = Boolean(opts.auto) || Boolean(handed && handed.short !== false);
+  remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: shortStart ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
   if (planningView) planningView.hasRevisionDraft = Boolean(record.drafts['governance-ledger.approval.md']);
   if (opts.auto) return {output: '', drafts: paths, dir, records: startRecords(ctx, t, dir, record, planningView)};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
@@ -729,7 +753,7 @@ function startRun(ctx, opts) {
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record, planningView)}`;
   let full;
-  if (handed) {
+  if (handed && handed.short !== false) {
     const found = parts.sections.find(x => x.title === 'Open findings')?.text ?? '## Open findings\n\nnone';
     full = [`# Start (short, the work is handed): ${action} for ${t.label}`, '', parts.head.replace(/^# .*\n+/, '').trimEnd(), '', found, '',
       ...(done.size ? ['## Already delivered', '', ...[...done].map(([n, e]) => `- task ${n}: evidence entry ${e}; neither its text in the plan nor the code changed since`), ''] : []),
@@ -745,7 +769,10 @@ function startRun(ctx, opts) {
     // What this session was given: by an earlier start of this action (any input), or of another action of this plan (the named inputs).
     const known = (title, h) => before?.sections?.[title] === h || (NAMED_INPUTS.includes(title) && given.some(g => g[title] === h));
     const shown = (before?.sections || given.length) && !opts.full && !opts.fresh ? changedInputs(parts, known, sha1, {action, name: t.name}) : inputs;
-    full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + drafted + hint;
+    // Mixed work keeps this card whole and names the next hand below it: that is a recommendation, not a short start.
+    const recommend = !handed ? '' : ['', '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : handed.started ? [''] : [`- Hand it: ${handed.cmd}`, '',
+      '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, '']), ''].join('\n');
+    full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + recommend + drafted + hint;
   }
   const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t, {phaseOne: action === 'planning' && stage === 'intent'}) : null;
   if (named) full = `${named}\n\n${full}`;   // first, so the last lines stay the next command
@@ -1423,7 +1450,9 @@ function routeRun(ctx, opts) {
   const hand = host && currentPlannerHands(repo, placeToken).get(t.name);
   const withdrawnHand = hand && hand.launcher === ctx.launcher.kind && hand.ref === host.id ? plannerProof(hand) : null;
   const withdrawnPlace = withdrawnHand && !opts.check ? ensurePlaceToken(withdrawalFolder) : placeToken(withdrawalFolder);
-  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + (withdrawnPlace ? `Govkit-Continuation: ${withdrawnPlace}\n` : '') + (withdrawnHand ? `Govkit-Planner-Hand: ${withdrawnHand}\n` : '') + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
+  // A fresh plan's format is written into the kit's own first-plan commit, so it survives every later action that replaces the drafts.
+  const firstPlanWrite = action === 'planning' && (name === 'plan written' || name === 'corrected') && started?.planFormat === PLAN_FORMAT && !writtenPlan(repo, t);
+  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + (firstPlanWrite ? `Govkit-Plan-Format: ${PLAN_FORMAT}\n` : '') + (withdrawnPlace ? `Govkit-Continuation: ${withdrawnPlace}\n` : '') + (withdrawnHand ? `Govkit-Planner-Hand: ${withdrawnHand}\n` : '') + reviewedItems + (action === 'plan-review' && name === 'passed' || corrects ? `Govkit-Item-Drafts: ${revisionPrint(dir, itemRevisionFiles(dir, started))}\n` : '') + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
   const artifacts = deferredItems ? [] : [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: commitText(p.text, {route: name, owner, base, session}), draft: p})),
     ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session}), draft: x}))];
@@ -1820,12 +1849,14 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   // A plan written on the simple path and raised since is still the short plan: it is not refused for the sections it lacks.
   const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && (w => !!w && followsOf(readAt(repo, w.commit, planFile(t.name)))?.path === 'simple')(writtenPlan(repo, t));
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
-  const kit = kitProofOf(repo, plan), bad = checkPlan(asShort, {items, researchCount, placeholders, forAsk, raised, due: dueOf(kitRoot, asShort, kitTextOf(repo)), blocks: dueBlocksOf(kitRoot, asShort, kitTextOf(repo)), kit});
+  const kit = kitProofOf(repo, plan), bad = checkPlan(asShort, {items, researchCount, placeholders, forAsk, raised, due: dueOf(kitRoot, asShort, kitTextOf(repo)), blocks: dueBlocksOf(kitRoot, asShort, kitTextOf(repo)), kit, format: started?.planFormat});
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);
-  const refs = checkPlanRefs(plan, {items, has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null, entries: numbers});
-  if (refs.length) throw refuse('plan-invalid', 'retry-safe', [...bad, ...refs].map((l, i) => `${i ? '\n  ' : ''}${l}`).join('') + '.');
+  const refs = checkPlanRefs(plan, {items, format: started?.planFormat, entries: numbers,
+    has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null,
+    isFile: path => git(repo, ['cat-file', '-t', `HEAD:${path}`], {soft: true})?.trim() === 'blob'});
+  if (refs.length) throw refuse('plan-invalid', 'retry-safe', [...new Set([...bad, ...refs])].map((l, i) => `${i ? '\n  ' : ''}${l}`).join('') + '.');
   // Under --check, a Meaning that passes its own checks is fingerprinted though Tests, Documentation or the tasks are not yet written.
   const pending = partly && bad.length && bad.every(tasksPartProblem) ? bad : [];
   if (bad.length && !pending.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);

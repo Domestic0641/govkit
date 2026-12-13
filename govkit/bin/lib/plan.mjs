@@ -529,7 +529,48 @@ function parseStep(line) {
   const f = FILE_PART.exec(rest);
   return {n: Number(m[1]), m: Number(m[2]), file: f && PATH.test(f[3]) ? f[3].replace(/^\.\//, '') : null, isNew: !!(f && (f[1] || f[2])), noFile: false, text: f ? f[4].trim() : rest};
 }
-const TASK_LABEL = /^(Realizes|Read|Actions|Proof|Where|Profile):[ \t]*(.*)$/;
+const TASK_LABEL = /^(Realizes|Write|Read|Actions|Proof|Mechanical|Where|Profile):[ \t]*(.*)$/;
+// The task format a new plan is written in, and the mark a start records for it (action.mjs). A plan whose start holds none was
+// written in the old shape, and is read as before; a new plan is never read that way because of a missing line.
+export const PLAN_FORMAT = 'atomic-1';
+// The exact file lists a task may edit (Write) and read (Read): each entry is a path in backticks, `new:` marking the one it makes,
+// or the word "none". A path that is not exact (a glob, a folder, a path outside the repository) is kept as it was written, so that
+// the check refuses it rather than a parse quietly widening what a worker may edit.
+const pathEntries = text => [...String(text ?? '').matchAll(/`([^`]+)`/g)].map(m => {
+  const raw = m[1].trim(), isNew = /^new:\s*/i.test(raw);
+  return {path: raw.replace(/^new:\s*/i, '').trim(), isNew, raw};
+});
+// The eligibility a task states before it is handed: `eligible`, or `ineligible: <why>`.
+function parseMechanical(text) {
+  const t = collapse(text);
+  if (!t) return null;
+  if (/^eligible\b/i.test(t)) return {eligible: true};
+  const m = /^ineligible\b[ \t]*[:;,—–-]?[ \t]*(.*)$/i.exec(t);
+  if (m) return {eligible: false, reason: m[1].trim()};
+  return null;
+}
+// A task's Proof line as the one command it runs and what that command should show: the first span in backticks and the rest.
+function parseProof(text) {
+  const t = String(text ?? '').trim(), spans = [...t.matchAll(/`([^`]+)`/g)];
+  if (!spans.length) return {command: '', expected: collapse(t), spans: 0};
+  const first = spans[0];
+  return {command: first[1].trim(), expected: collapse(`${t.slice(0, first.index)} ${t.slice(first.index + first[0].length)}`), spans: spans.length};
+}
+// The fixed fields of a task's assignment, the same ones a hand pins and a return is checked against: no other field is compared, so
+// pinning and freshness cannot drift apart. `actions` are the task's approved actions that need a yes.
+export function assignmentOf(task, {actions = []} = {}) {
+  const t = task ?? {}, paths = v => (Array.isArray(v) ? v.map(x => (x && typeof x === 'object' ? x.path : x)) : []);
+  const m = t.mechanical;
+  return {
+    task: t.n,
+    title: t.title ?? '',
+    write: paths(t.write),
+    read: paths(t.readPaths ?? t.read),
+    mechanical: m ? (m.eligible ? 'eligible' : `ineligible: ${m.reason}`) : null,
+    proof: {command: t.proofCommand || null, expected: t.proofExpected || null},
+    actions: [...(actions ?? [])],
+  };
+}
 // A task block: its labelled lines (a line with no label goes on the one before it, up to a blank line or a bullet) and its steps.
 // A task's `Profile: <name>: <reason>` line as {name, reason}, or null when the task has none. The names are checked by the plan check against PROFILES (profiles.mjs).
 function parseProfileLine(text) {
@@ -548,8 +589,15 @@ function parseTask(b) {
     else if (!l.trim() || /^[-*] /.test(l)) cur = null;
     else if (cur) cur.push(l.trim());
   }
-  const lines = steps.map(s => s.join(' ')), actionsText = (labels.actions ?? []).join('\n');
-  return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'), read: (labels.read ?? []).join('\n'), actionsText, actions: actionsOfTask(actionsText), proof: (labels.proof ?? []).join('\n'),
+  const lines = steps.map(s => s.join(' ')), actionsText = (labels.actions ?? []).join('\n'), readText = (labels.read ?? []).join('\n');
+  const writeText = (labels.write ?? []).join('\n'), mechanicalText = (labels.mechanical ?? []).join(' ');
+  const fresh = 'write' in labels || 'mechanical' in labels, proof = parseProof((labels.proof ?? []).join('\n'));
+  // Read stays the text it was written in for the checks, reports and deliveries that read it as prose (checkPlanRefs, the changed-files
+  // view, the delivery's file comparison); the exact paths it names live beside it, used only by the new format's validator and assignment.
+  return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'),
+    read: readText, readText, readPaths: fresh ? pathEntries(readText) : null, write: fresh ? pathEntries(writeText) : undefined, writeText,
+    mechanical: parseMechanical(mechanicalText), mechanicalText, fresh,
+    actionsText, actions: actionsOfTask(actionsText), proof: (labels.proof ?? []).join('\n'), proofCommand: proof.command, proofExpected: proof.expected, proofSpans: proof.spans,
     where: (labels.where ?? []).join('\n'), profile: parseProfileLine((labels.profile ?? []).join(' ')), steps: lines.map(parseStep), stepsText: lines.join('\n')};
 }
 // The actions a task takes: the text of its "Actions:" line split at semicolons; "none", or no line at all, is no action.
@@ -716,12 +764,65 @@ export function renumberSteps(text) {
 // A problem checkPlan reports about the Tests, the Documentation or the tasks: the part written after the Meaning is approved.
 export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?:|task \S+ still|the plan has no task)/.test(s);
 
+// Why a path a task's Write or Read list gives is not exact, and so cannot be used as an edit boundary.
+function pathProblem(path) {
+  if (!path) return 'is empty';
+  if (/^\.\//.test(path)) return 'is written with a leading dot-slash; give the exact path without it, as the repository names it';
+  if (/[*?\[\]{}]/.test(path)) return 'is a glob; list the exact files, never a pattern';
+  if (path.startsWith('/') || path.startsWith('\\') || path.split('/').includes('..')) return 'points outside the repository; give a path relative to its top folder';
+  if (path.endsWith('/')) return 'is a folder; list the exact files inside it';
+  if (/\s/.test(path)) return 'holds a space; give one repository path at a time';
+  if (!PATH.test(path)) return 'is not an exact repository path, relative to the top folder';
+  return '';
+}
+// The problems of a task in the new format, one line each: its exact Write and Read lists, its eligibility, and for an eligible task
+// the worker on `cheap-executor` and one command with its expected result. A list entry is never normalized away: a path that is not
+// exact, a duplicate or a file on both lists is refused, so no check silently widens what a worker may edit.
+function atomicTaskProblems(t, who) {
+  const out = [], list = (label, raw, entries) => {
+    if (!String(raw ?? '').trim()) { out.push(`${who}: ${label} is missing or empty; list each exact file in backticks, or write "none"`); return []; }
+    // "none" empties the list only as the word alone: a path or any other text after it is refused, never read as an empty list.
+    if (/^none$/i.test(String(raw).trim())) return [];
+    if (startsNone(raw)) { out.push(`${who}: ${label} holds text after "none"; write "none" alone for no path, or list each exact path in backticks`); return []; }
+    const outside = String(raw).replace(/`[^`]*`/g, ' ').replace(/\bnew:\s*/gi, ' ').replace(/[\s,;]/g, '');
+    if (outside) out.push(`${who}: ${label} holds "${quote(outside)}" outside backticks; write each exact path in backticks, or write "none"`);
+    const seen = new Set();
+    for (const e of (Array.isArray(entries) ? entries : [])) {
+      const problem = pathProblem(e.path);
+      if (problem) { out.push(`${who}: ${label} lists "${quote(e.raw)}", which ${problem}`); continue; }
+      if (seen.has(e.path)) { out.push(`${who}: ${label} lists "${e.path}" twice; remove the copy`); continue; }
+      seen.add(e.path);
+    }
+    return [...seen];
+  };
+  const write = list('Write', t.writeText, t.write), read = list('Read', t.readText, t.readPaths);
+  for (const p of write) if (read.includes(p)) out.push(`${who}: Write and Read both list "${p}"; a file is edited or read, not both`);
+  const m = t.mechanical;
+  if (!String(t.mechanicalText ?? '').trim()) out.push(`${who}: Mechanical is missing or empty; write "eligible", or "ineligible: <why>"`);
+  else if (!m) out.push(`${who}: Mechanical is neither "eligible" nor "ineligible: <why>"`);
+  else if (!m.eligible && !m.reason) out.push(`${who}: Mechanical is ineligible with no reason; write "ineligible: <why it needs judgment or final wording>"`);
+  // Every step that names a file must fit the edit boundary. A task that edits nothing ("Write: none") has none, so a file step
+  // against it is refused too, never passed because the list it would be checked against is empty.
+  for (const s of t.steps ?? []) if (s.file && !write.includes(s.file)) out.push(`${who}: step ${s.n}.${s.m} edits ${s.file}, which is not on its Write list`);
+  if (m?.eligible) {
+    if (t.profile?.name !== 'cheap-executor') out.push(`${who}: an eligible task is handed to the cheap-executor profile; write "Profile: cheap-executor: <why>"`);
+    if (!String(t.where ?? '').trim() || /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: an eligible task is handed to a worker; write "Where: a worker"`);
+    const command = String(t.proofCommand ?? '').trim(), expected = String(t.proofExpected ?? '').trim();
+    if (!command) out.push(`${who}: Proof of an eligible task gives no command; write \`<one command>\` <what it should show>`);
+    else if ((t.proofSpans ?? 0) > 1) out.push(`${who}: Proof of an eligible task holds more than one command; write one command and its expected result`);
+    else if (!expected) out.push(`${who}: Proof of an eligible task gives no expected result; say what the command should show`);
+  }
+  return out;
+}
 // `due`: for a plan with ratings, the headings of the Meaning's sections that the template makes due and required (records.mjs `dueSections`); the plan check requires those and no others.
 // Without it a plan with ratings is asked for every section. `blocks`: likewise for the `### ` blocks of the tasks part (records.mjs `dueBlocksOf`).
 // `kit`: for a project that keeps a size list for its kit text, `{isText(path), isFolder(path), sizes}` (text-size.mjs `isKitText`, `isKitTextFolder` and `proofSizes` of the plan's rows),
 // given by the caller so that this file does not read the kit's text; without it the proof of kit text is not checked.
-export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null} = {}) {
+export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null, kit = null, format = undefined} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
+  // The format a plan's tasks are held to: the one its start recorded (`format`), else, where the caller recorded none, whether the
+  // plan itself carries a new-shape label. A plan from before the format has neither, and keeps the checks it always had.
+  const atomic = format !== undefined ? format === PLAN_FORMAT : (p.tasks ?? []).some(t => t.fresh);
   if (!p.name) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
   hasPlaceholder("the plan's name", p.name, out, placeholders);
@@ -834,6 +935,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     });
     // Simple work is built by a worker the owner can see; a plan raised off the simple path since it was written is not refused for it.
     if (simplePath && !raised && /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"`);
+    if (atomic && (format !== undefined || t.fresh)) out.push(...atomicTaskProblems(t, who));
     hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.actionsText, t.proof, t.where].join(' '), out, placeholders);
   }
   return out;
@@ -1044,9 +1146,12 @@ export function pathsIn(line, slash) {
 }
 // Problems, one line each, in the plan's tasks: a requirement no task names, a path that is not in the repository, a ledger entry
 // that does not exist, a missing or empty Read line. `has(path)`: the file is in the repository at HEAD; `entries`: the numbers of the plan ledger's entries.
-export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []} = {}) {
+export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = has, entries = [], format = undefined} = {}) {
   const out = [], tasks = plan?.tasks ?? [];
   if (!tasks.length) return out;
+  // The new format's lists are exact files, so they are checked against the file predicate the command supplies (a tree is not a
+  // file) and a task that reads nothing says "none". A plan from before the format keeps the rules it always had, below.
+  const atomic = format !== undefined ? format === PLAN_FORMAT : tasks.some(t => t.fresh);
   const named = new Set(), realized = new Set(tasks.flatMap(t => realizesOf(t.realizes)));
   for (const s of scenariosOf(items, [...new Set(plan.items ?? [])])) {
     const key = `${s.item} · ${s.requirement}`;
@@ -1059,24 +1164,43 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
     if (!parts.length) out.push('Parts affected: lists no path; write one bullet for each part, its path in backticks, then a last bullet naming the evidence read');
     else if (!real.length) out.push(`Parts affected: no listed path exists at HEAD (${parts.map(p => p.path).join(', ')}); list at least one part that exists`);
     for (const t of tasks) for (const s of t.steps) if (s.file && !inParts(s.file, parts)) out.push(`task ${t.n ?? '?'}: step ${s.n}.${s.m} names ${s.file}, which lies outside every part listed in Parts affected; list its part, or its folder ending in "/"`);
+    // Every file a task may edit lies inside the plan's parts too, not only the files its steps happen to name.
+    for (const t of tasks) for (const e of (Array.isArray(t.write) ? t.write : [])) if (!inParts(e.path, parts)) out.push(`task ${t.n ?? '?'}: Write lists ${e.path}, which lies outside every part listed in Parts affected; list its part, or its folder ending in "/"`);
   }
   const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD; write the path in backticks, relative to the top folder (\`new: ${p}\` if the task makes it)`;
   const made = new Set();   // a path any step or line of a task marks `new:` is known for that whole task and for the tasks after it
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
     for (const s of t.steps) if (s.file && s.isNew) made.add(s.file);
-    for (const text of [t.proof, t.read]) for (const line of String(text ?? '').split('\n')) for (const p of pathsIn(line, false)) if (p.isNew) made.add(p.path);
+    for (const text of [t.proof, t.readText]) for (const line of String(text ?? '').split('\n')) for (const p of pathsIn(line, false)) if (p.isNew) made.add(p.path);
     for (const s of t.steps) if (s.file && !made.has(s.file) && !has(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
-    for (const [label, text] of [['Proof', t.proof], ['Read', t.read]]) {
-      for (const line of String(text ?? '').split('\n'))
-        for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !made.has(p.path) && !has(p.path)) out.push(missing(who, label, p.path));
+    if (atomic) {
+      // A list says "none" alone or names exact paths; text after "none" is refused here too, so that a route that has not yet
+      // written the rest of the plan cannot let a malformed list through as "tasks not yet written".
+      for (const [label, raw] of [['Write', t.writeText], ['Read', t.readText]]) {
+        const text = String(raw ?? '').trim();
+        if (text && !/^none$/i.test(text) && startsNone(text)) out.push(`${who}: ${label} holds text after "none"; write "none" alone for no path, or list each exact path in backticks`);
+      }
+      // Each allowed edit and each read input is an exact file: it exists at HEAD (unless the task makes it) and it is a file, not a tree.
+      for (const [label, list] of [['Write', t.write], ['Read', t.readPaths]])
+        for (const e of Array.isArray(list) ? list : []) {
+          if (pathProblem(e.path)) continue;   // checkPlan refuses a path that is not exact; this checks what only Git knows
+          // A file the task may edit need not exist yet; a read input it does not make must be there already. Neither may be a tree.
+          if (label === 'Read' && !e.isNew && !made.has(e.path) && !has(e.path)) out.push(missing(who, label, e.path));
+          else if (has(e.path) && !isFile(e.path)) out.push(`${who}: ${label} lists ${e.path}, which is not a file; a folder or a tree is no file, so list the exact files`);
+        }
+    } else {
+      for (const [label, text] of [['Proof', t.proof], ['Read', t.readText]]) {
+        for (const line of String(text ?? '').split('\n'))
+          for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !made.has(p.path) && !has(p.path)) out.push(missing(who, label, p.path));
+      }
+      if (!String(t.readText ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder`);
+      else if (!String(t.readText).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);
     }
-    if (!String(t.read ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder`);
-    else if (!String(t.read).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);
-    const text = [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n'), cited = new Set();
+    const text = [t.title, t.realizes, t.stepsText, t.proof, t.readText, t.where].join('\n'), cited = new Set();
     for (const m of text.matchAll(/(?<!records |research |governance )\bentry (\d+)/gi)) cited.add(Number(m[1]));
     for (const m of text.matchAll(/(?<!records |research |governance )\bentries (\d+(?:(?:,| and| to|-)\s*\d+)*)/gi)) for (const n of m[1].match(/\d+/g)) cited.add(Number(n));
-    for (const n of [...cited].sort((a, b) => a - b)) if (!entries.includes(n)) out.push(`${who}: cites entry ${n}, and the plan's ledger holds no such entry`);
+    for (const n of [...cited].sort((a, b) => a - b)) if (Array.isArray(entries) && !entries.includes(n)) out.push(`${who}: cites entry ${n}, and the plan's ledger holds no such entry`);
   }
   return out;
 }

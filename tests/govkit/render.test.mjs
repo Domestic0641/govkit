@@ -6,7 +6,9 @@ import {fileURLToPath} from 'node:url';
 import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {load, STEP_PARTS} from '../../govkit/bin/lib/framework.mjs';
-import {follows} from '../../govkit/bin/lib/plan.mjs';
+import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
+import {leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {measure, readList} from '../../govkit/bin/lib/text-size.mjs';
 import {routeDue} from '../../govkit/bin/lib/action.mjs';
 import {renderCard, renderStatic, templateOf, splitOf, standardNames, projectPlanning} from '../../govkit/bin/lib/render.mjs';
 
@@ -274,4 +276,19 @@ test('the direct in-place card has just the edit step and its terminal route', (
   assert.deepEqual(stepLabels(card), ['edit-in-place']);
   assert.deepEqual(routeNames(card), ['done in place', 'blocked', 'findings']);
   assert.doesNotMatch(card, /^ +- (Phase|When):/m);
+});
+
+// ---- atomic execution guidance: the card and the command's own grouping say the same thing (plan atomic-task-slicing)
+test('atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone', () => {
+  const card = renderCard(doc, 'execute', kit, {standards: ['testing']});
+  assert.match(card, /Hand the next task or group the command names/i,
+    'the execution card tells the session to hand what the command names');
+  assert.ok(!card.includes('Use the fewest workers.'), 'the old grouping advice is gone');
+  // The instruction matches what the command really groups: one eligible mechanical task on its own.
+  const plan = parsePlan(`# Plan: p1\n\nItems: alpha\n\n## Tasks\n\n### 1. Small job\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`README.md\`\nMechanical: eligible\n- 1.1 \`README.md\`: it changes\nProof: \`test -f README.md\` prints ok\nWhere: a worker\nProfile: cheap-executor: one mechanical edit\n\n### 2. Another small job\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`README.md\`\nMechanical: eligible\n- 2.1 \`README.md\`: it changes\nProof: \`test -f README.md\` prints ok\nWhere: a worker\nProfile: cheap-executor: one mechanical edit\n`);
+  assert.deepEqual(leadingWorkerTasks(plan.tasks).tasks.map(t => t.n), [1], 'the grouping the card points to names one eligible task');
+  // The sizes are the real bytes, against the list the project keeps.
+  const sizes = measure(kit), limits = readList(kit);
+  assert.equal(sizes.get('card execute whole'), limits.get('card execute whole'), 'the rendered execute card is exactly its listed size');
+  assert.equal(sizes.get('file cards/execute.md'), limits.get('file cards/execute.md'), 'the execute card source is exactly its listed size');
 });
