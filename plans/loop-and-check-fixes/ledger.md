@@ -237,4 +237,4 @@ Yes. Both wake-up cleanup tests in `tests/govkit/delivery-run.test.mjs`, the sec
 none
 
 ## Findings
-- [open] Task 1 has no separate evidence entry in the plan ledger because the mechanical loop timed out before filing it; file Task 1's evidence entry from `.govkit/hand/tasks-20261213130526/result.md`.
+- [corrected] Task 1 has no separate evidence entry in the plan ledger because the mechanical loop timed out before filing it; file Task 1's evidence entry from `.govkit/hand/tasks-20261213130526/result.md`. · touches: delivery · why: File Task 1's evidence entry from its completed worker result (.govkit/hand/tasks-20261213130526/result.md) in execute.
