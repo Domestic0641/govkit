@@ -1787,4 +1787,23 @@ none
 none
 
 ## Findings
-- [open] `repairFreshness` in `govkit/bin/lib/deliver.mjs:343` calls `holdsNow(pinned.commit, task)` for an uncommitted draft (`e.drafted`), comparing `pinned.commit` code against `worktreeTree` and rejecting any repair draft that actually modified the repaired task's files (failing `tests/govkit/action-corrections.test.mjs:837`). `govkit/bin/lib/deliver.mjs` is already in Parts affected and needs to be in task 13's Write set. · evidence: `govkit/bin/lib/deliver.mjs:341-344`, `tests/govkit/action-corrections.test.mjs:861-864` · touches: tasks
+- [corrected] `repairFreshness` in `govkit/bin/lib/deliver.mjs:343` calls `holdsNow(pinned.commit, task)` for an uncommitted draft (`e.drafted`), comparing `pinned.commit` code against `worktreeTree` and rejecting any repair draft that actually modified the repaired task's files (failing `tests/govkit/action-corrections.test.mjs:837`). `govkit/bin/lib/deliver.mjs` is already in Parts affected and needs to be in task 13's Write set. · evidence: `govkit/bin/lib/deliver.mjs:341-344`, `tests/govkit/action-corrections.test.mjs:861-864` · touches: tasks · why: Added govkit/bin/lib/deliver.mjs to task 13's Write set and step 13.2 to check standing task terms on drafts without rejecting the draft's own code edits.
+
+---
+
+entry: 32
+kind: owner-answer
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: planning
+route: corrected
+date: 2026-12-13
+session: 12944e3a-3f47-4bf5-8c86-5d3cdec8c45e
+authority: Yes
+base: 3b05ac76d
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 27
+- entry 29
+- entry 31

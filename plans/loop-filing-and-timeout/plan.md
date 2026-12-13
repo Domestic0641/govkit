@@ -268,11 +268,11 @@ Profile: cheap-executor: narrow test-fixture compatibility edit with command-run
 
 ### 13. Align 3 delivery-disposition test fixtures with task 11 rules
 Realizes: loop-filing-receipt
-Write: `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs`
-Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`
+Write: `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `govkit/bin/lib/deliver.mjs`
+Read: `govkit/bin/lib/action.mjs`
 Mechanical: ineligible: narrow 3-test fixture alignment done in planner session
 Actions: none
 - 13.1 `tests/govkit/action-intent.test.mjs`: Update the two `delivery disposition` tests at lines 560 and 1364 so tasks expected to be handed to a worker use `Where: a worker` instead of `Where: here`.
-- 13.2 `tests/govkit/action-corrections.test.mjs`: Update the `delivery disposition` test at line 837 so its repair evidence entry uses a current-round `base` at or after the correction commit, matching task 11.1's `repairFreshness` requirement.
+- 13.2 `govkit/bin/lib/deliver.mjs`: In `repairFreshness`, check standing task terms against `pinned.commit` for an uncommitted draft (`e.drafted`) without rejecting the draft's own code edits in `worktreeTree`.
 Proof: `node --test --test-name-pattern='delivery disposition' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs` exits 0.
 Where: here: narrow 3-test fixture alignment with direct command proof.
