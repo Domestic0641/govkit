@@ -282,4 +282,4 @@ Yes. `tests/govkit/launch.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit
 none
 
 ## Findings
-- [open] Task 1's evidence was recorded against `ca8079ad4` before the revised plan (`c8dba8074`); re-file Task 1's evidence against `c8dba8074` (Task 1's code and proof are unchanged and green).
+- [corrected] Task 1's evidence was recorded against `ca8079ad4` before the revised plan (`c8dba8074`); re-file Task 1's evidence against `c8dba8074` (Task 1's code and proof are unchanged and green). · touches: delivery · why: Re-file Task 1's unchanged evidence against c8dba8074.
