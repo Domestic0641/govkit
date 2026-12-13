@@ -1006,3 +1006,93 @@ none
 ## Findings
 
 none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: 40f38c45d
+summary: Ran the DeepSeek V4.1 Flash live trial; all three counted runs reopened the repair, none met the full criteria
+task: 7
+outcome: done
+worker: this session
+
+## Done
+
+Ran the approved disposable replay on the 30-minute wall-clock limit without a dollar cap. Recorded actual models, checked source identity, measured route/queue state and verified cleanup in `govkit/audit/loop-filing-and-timeout-trial.md`.
+
+## Proof observed
+
+Observed 0 of 3 full passes, with the correct implementation task reopened in all 3. The first counted run mapped both findings but wrote temporary output outside its checkout. The next two omitted the evidence-only disposition after marking the evidence finding accepted. The source-reading setup attempt was uncounted. Total session-reported cost was US$0.0488; all subjects were idle well before the 30-minute stop, and owned resources were cleaned. Full live success was not verified; this is a result of the actual slow-lane trial, not a claimed pass. not verified
+
+## Differs from the task
+
+No change to the proof or trial envelope. Recording the completed trial as done does not record a successful result. The project guide sends failed slow-lane results to follow-ups rather than making them a release gate.
+
+## Actions that needed a yes
+
+- Ran the one approved DeepSeek V4.1 Flash trial with the owner’s 30-minute timeout in place of the dollar cap · where: four short-lived private Linux fixtures (one setup and three counted runs).
+- Removed the trial-owned scratch root, agents, registrations, workspaces and identified temporary output · where: the disposable Linux resources enumerated in the audit. No default settings, external remotes, or real project data changed.
+
+## What could be improved
+
+- Distinguish unresolved evidence-only delivery findings from accepted decisions (`make-unresolved-evidence-only-delivery-f-20261213`).
+- Confine trial-shell output to the disposable worktree (`confine-scratch-live-trial-tool-output-t-20261213`).
+
+## Findings
+
+none; the slow-lane results are filed separately as follow-ups.
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: loop-filing-and-timeout
+action: execute
+route: delivered
+date: 2026-12-13
+session: 01a27065-3107-7757-ae27-cc4e680d9477
+authority: none needed
+base: 40f38c45d
+summary: Re-filed task 2 as evidence only: the delivery disposition group's old-runtime red is entries 6 and 7, its green 12/12 is entry 12 after the two approved fixture repairs, and the tests are unchanged from cdcfb80f9 to today's HEAD 40f38c45d
+task: 2
+outcome: done
+worker: tasks-20261213185315 · deepseek/deepseek-flash
+
+## Done
+
+No file was edited, no test was run and nothing was committed. This entry re-files and completes task 2 from the existing records, checked against the current tree.
+
+- Checked boundary of the old-runtime observation: the pinned group was written and first observed at `0a7c61d5a`, committed as the test-only checkpoint `099bf7650`. The checkpoint holds only the six test files (`action-corrections`, `action-intent`, `delivery-gates`, `hand-rereview`, `loop-hand`, `loop`) and no source file.
+- Old-runtime proof, as recorded in ledger entry 6: `node --test --test-name-pattern='delivery disposition' tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/hand-rereview.test.mjs` on the old runtime gave 8 tests, 1 passed, 7 failed as intended — the silent bounce at the simple replay, the loop queue (`next: delivery-review` where `next: execute` was expected), both `action-intent` corrections, both `delivery-gates` round boundaries and the invalid-map case, with the hand re-review packet test the one pass. Ledger entry 7 recorded the three newly selected legacy cases separately: 3 tests, 1 pass, 2 fail, reaching the new refusal at `action-corrections.test.mjs:341` and the bounce at `action-intent.test.mjs:575`, and the evidence-only reuse case passing because the old runtime sends every delivery correction to review. No setup, import or fixture error appeared in any of those failures.
+- Later green evidence, as recorded in ledger entry 12: after the two authorized fixture corrections, which were the planner's saved patch `.govkit/task-5-test-corrections.euP3jw.patch` applied verbatim, the same focused command exited 0 with `# tests 12`, `# pass 12`, `# fail 0`, 0 skipped. The two approved deltas are exactly: in `tests/govkit/action-corrections.test.mjs` removing the undefined `e.message` argument from the unqualified delivered-route `assert.throws`; in `tests/govkit/delivery-gates.test.mjs` filtering both verdict counts by `kind === 'delivery-review'` so plan-review verdicts are not counted. No assertion, scenario or expected count was weakened.
+- Checked against today's HEAD `40f38c45d`: `git diff 099bf7650 HEAD -- tests/` is exactly those two files and those three one-line hunks, identical to the saved patch, so no test changed after the green run committed them in `cdcfb80f9`. No `govkit/bin/` source changed after `eec2fd125`, the implementation the green run measured. The group still holds 12 tests at HEAD, by name: 3 in `action-corrections`, 4 in `action-intent`, 4 in `delivery-gates`, 1 in `hand-rereview`.
+- Kept every worktree change as found: `govkit/audit/loop-filing-and-timeout-trial.md` stays modified and uncommitted, together with the saved patch under `.govkit/`.
+
+## Proof observed
+
+Not rerun by this hand, by its instruction (entries 6 and 7 already hold the observations). The proof of record is the pair above: the group's intended red on the old runtime, where the silent bounce and the missing mapped repair were observed rather than a setup failure, and the 12/12 green after only the two approved fixture repairs. Re-read against today's checked base `40f38c45d`, the test tree is byte-identical to the one the green run covered and the measured implementation is unchanged, so both observations still apply to HEAD. passed
+
+## Differs from the task
+
+This is a second filing of task 2 for the same work, on the hand's evidence-only direction. It adds no new evidence and claims no new run; entries 6 and 7 remain the records of the red, and entry 12 the record of the green that task 2's Proof delegates to task 5. Nothing in the task's files, proof or fixture set changed.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+- none
+
+## Findings
+
+none
