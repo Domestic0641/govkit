@@ -238,3 +238,46 @@ none
 
 ## Findings
 - [corrected] Task 1 has no separate evidence entry in the plan ledger because the mechanical loop timed out before filing it; file Task 1's evidence entry from `.govkit/hand/tasks-20261213130526/result.md`. · touches: delivery · why: File Task 1's evidence entry from its completed worker result (.govkit/hand/tasks-20261213130526/result.md) in execute.
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: loop-and-check-fixes
+action: execute
+route: delivered
+date: 2026-12-13
+session: 96bd4470-f16a-4c49-b1a6-5ab10c8fb89a
+authority: none needed
+base: f2d07ca20
+summary: the check's wake-up timer is kept with its run and removed when the check, the review or the change ends
+task: 1
+outcome: done
+worker: tasks-20261213130526 · deepseek/deepseek-flash
+
+## Done
+Task 1: the delivery check's timed wake-up timer is now owned by its run record and removed with it, instead of outliving the check.
+
+- `govkit/bin/lib/verification-run.mjs`: three helpers under the one run lock — `wakeupIds` reads the ids and the generation they belong to, `setWakeupIds` stores them only on the generation that set them (another generation's record is refused `stale`, never written), and `clearWakeupIds` drops named ids or all of them from their own record.
+- `govkit/bin/lib/deliver.mjs`: added `clearCheckWakeup(repo, {name, id, launcher, env})`, which removes the stored ids through the launcher's `removeWakeup` and clears the ones removed from the record (a call with no launcher keeps them and says why, as the hand-over's wake-ups do). `initiateCheck` now records `wake.ids` on the claimed run through `setWakeupIds`, and clears them at once if that run had already ended before the timer was stored. `backgroundCheck` calls `clearCheckWakeup` for its own run as it finishes, so an ended check leaves no timer.
+- `govkit/bin/lib/action.mjs`: a passing `delivery-review` route calls `clearCheckWakeup` after its commits, so no timed wake-up lingers for a review that is done; a removal that failed is reported as a kept line.
+- `govkit/bin/lib/complete.mjs`: `removeChange` calls `clearCheckWakeup` beside `endHands`, so a change that ends leaves no check timer behind; a failure is reported among what was kept and stops nothing.
+- `tests/govkit/delivery-run.test.mjs`: two tests — the timer id is stored on the run record at the claim and is both removed from the host and cleared from the record when the background check ends; and a timer the check's child could not remove is removed, and cleared, when the change ends.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-run.test.mjs
+- Expected: passes with all tests green.
+- Observed: 25 tests, 25 pass, 0 fail (36.6 s), including the two new "wakeup:" tests (and 26/26 pass in the mechanical delivery check).
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A change that ends keeps its verification run record (`<git common dir>/govkit/verification/<plan>/run.json`), so `runNames` still lists a plan that no longer exists · why: a stale record can be read by status and by later checks of a same-named plan · seen: govkit/bin/lib/verification-run.mjs, runNames and removeChange in govkit/bin/lib/complete.mjs · for: completion
+
+## Findings
+none
