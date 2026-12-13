@@ -7,7 +7,7 @@ import {writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} 
 import {dirname, join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan, loopTasks} from '../../govkit/bin/lib/action.mjs';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
@@ -557,13 +557,13 @@ test('draft: several draft processes at once each leave their registration in .s
 
 // ---- corrections go only as far back as they must
 
-test('delivery corrected goes to execute only with the reviewed plan', () => inRepo(repo => {
+test('delivery disposition: delivery corrected goes to execute only with the reviewed plan', () => inRepo(repo => {
   seededIntent(repo);
-  const wt = openAndPlan(repo), p = join(wt, 'plans/p1/plan.md'), args = {action: 'planning', name: 'p1', route: 'delivery corrected'};
+  const wt = openAndPlan(repo, {plan: PLAN('p1').replace('Where: here', 'Where: a worker')}), p = join(wt, 'plans/p1/plan.md'), args = {action: 'planning', name: 'p1', route: 'delivery corrected'};
   passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
   refused('open-findings', () => route(ctx(wt), args), 'retry-safe');
-  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'tasks', why: 'the delivery was corrected'});
+  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
   // a plan changed since its review is refused, and nothing is committed
   const was = read(p), head = git(wt, 'rev-parse', 'HEAD');
   writeFileSync(p, was.replace('plain grep', 'a slower grep'));
@@ -571,25 +571,32 @@ test('delivery corrected goes to execute only with the reviewed plan', () => inR
   assert.equal(git(wt, 'rev-parse', 'HEAD'), head);
   // the reviewed plan: no owner, no check, no approval entry; execute can then be started
   writeFileSync(p, was);
-  const out = route(ctx(wt), args).output;
+  const out = route(ctx(wt), {...args, disposition: ['4.1=1']}).output;
   assert.match(out, /\nnext: execute for plan p1\nRun: govkit start execute p1\n/);
   assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: delivery corrected\nGovkit-Target: plan p1\nGovkit-To: execute\n/);
-  assert.match(start(ctx(wt), {action: 'execute', name: 'p1'}).output, /# Action: execute|You hold the execute card|## Already delivered/);
+  const started = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
+  assert.match(started, /# Action: execute|You hold the execute card|# Start \(short, the work is handed\): execute/);
+  assert.match(started, /govkit hand p1 --unit tasks --tasks 1/, 'the mapped task is handed again though its code did not change');
+  assert.doesNotMatch(started, /## Already delivered[\s\S]*- task 1:/, 'its pre-correction evidence does not deliver the repair');
 }));
 
-test('start execute after a correction: a task whose text and code are as its evidence found them is already delivered; the route delivered needs no new evidence', () => inRepo(repo => {
+test('delivery disposition: start execute after a correction: a task whose text and code are as its evidence found them is already delivered; the route delivered needs no new evidence', () => inRepo(repo => {
   seededIntent(repo);
   const wt = openAndPlan(repo), back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
   passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
   start(ctx(wt), {action: 'planning', name: 'p1'});
-  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'tasks', why: 'the delivery was corrected'});
-  route(ctx(wt), back);
-  const out = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
-  assert.match(out, /## Already delivered\n\n- task 1: evidence entry 3; neither its text in the plan nor the code changed since\n/);
-  assert.match(out, /- nothing: every task is already delivered\n- Take the route, which needs no new evidence entry: govkit route execute p1 delivered\n/);
+  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  const evidence = () => parseLedger(read(ledger)).entries.filter(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence')).map(e => e.raw);
+  const before = evidence();
+  // Evidence only: the explicit review-only disposition returns straight to the review, with no empty execute to start.
+  const out = route(ctx(wt), {...back, disposition: ['4.1=review']}).output;
+  assert.match(out, /^next: delivery-review for plan p1$/m, 'the review is next, not an execute');
+  assert.doesNotMatch(out, /^next: execute for plan p1$/m);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: delivery corrected\nGovkit-Target: plan p1\nGovkit-To: delivery-review\n/);
+  // The evidence the task already recorded is unchanged, and no new entry was needed for the review to be next.
+  assert.deepEqual(evidence(), before, 'the unchanged evidence stands as the record of the task');
   assert.doesNotMatch(out, /govkit hand p1 --unit tasks/);
-  assert.match(route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'}).output, /next: delivery-review/);
-  assert.equal(parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => /^evidence$/m.test(e.header.find(h => h.key === 'kind')?.value ?? '')).length, 1, 'no new evidence entry');
 }));
 
 test('a re-review may be made in context after an independent review', () => inRepo(repo => {
@@ -1330,4 +1337,85 @@ test('atomic Read reporting: a path named only on Read by a new-format task is a
   assert.deepEqual({report: changedFilesLines(wt, 'p1', text).filter(l => /README\.md/.test(l)),
     unplanned: /- Changed, and no step or Read line names it: (.*)$/m.exec(dc.mech)?.[1], flag: dc.flags.includes('unplanned file (1)')},
   {report: ['- README.md · task 1'], unplanned: 'none', flag: false}, 'a Read-only path is attributed to its task by both reports');
+}));
+
+// ---- delivery disposition: neither route may leave a corrected delivery finding without saying what it needs.
+test('delivery disposition: plain corrected is no bypass on an unchanged plan, and a mixed correction carries the delivery repair mapping', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const open = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open');
+  assert.equal(open.length, 1);
+  const ref = `${open[0].entry}.${open[0].n}`;
+  settle(c, {name: 'p1', ref, status: 'corrected', touches: 'delivery', why: 'the check needs its timing evidence'});
+  const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
+  // The same unchanged plan through plain corrected: without a disposition it must not bounce to review.
+  refused('no-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'corrected'}), 'retry-safe');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
+  // Nor may a mapping stand in for an amendment: a delivery-only correction is no task change, so plain corrected refuses it too.
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${ref}=review`]}), e =>
+    e instanceof Refusal && e.exit === 1 && /disposition|amendment|corrected/i.test(e.message), 'the mapping cannot make corrected a bypass');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head, 'the refusal writes nothing'); assert.equal(read(ledger), text);
+  // The evidence-only destination is reached through the delivery route, with the explicit review-only choice.
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=review`]}).output, /^next: delivery-review for plan p1$/m);
+}));
+
+test('delivery disposition: corrected with a real reviewed task amendment and an unchanged delivery repair needs the repair mapping', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo, {plan: PLAN('p1').replace('Where: here', 'Where: a worker')}), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  passPlanReview(wt); execute(wt);
+  // A delivery review with a task wording point and a delivery point, each settled on its own.
+  start(c, {action: 'delivery-review', name: 'p1'});
+  const file = join(draftsIn(wt), 'plan-ledger.delivery-review.md');
+  fill(file);
+  writeFileSync(file, read(file).replace('## Findings\nFilled in.', '## Findings\n- [open] the task wording is unclear · evidence: plan.md · touches: tasks\n- [open] the check has no timing evidence · evidence: the check · touches: delivery'));
+  route(c, {action: 'delivery-review', name: 'p1', route: 'findings'});
+  start(c, {action: 'planning', name: 'p1'});
+  const [taskPoint, deliveryPoint] = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}`);
+  settle(c, {name: 'p1', ref: taskPoint, status: 'corrected', touches: 'tasks', why: 'the task wording is clearer'});
+  settle(c, {name: 'p1', ref: deliveryPoint, status: 'corrected', touches: 'delivery', why: 'the timing evidence was supplied'});
+  writeFileSync(p, read(p).replace('the search file is made', 'the search file is made, with a line'));
+  const head = git(wt, 'rev-parse', 'HEAD');
+  // A task amendment is no substitute for the delivery finding's disposition.
+  refused('no-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'corrected'}), 'retry-safe');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head, 'nothing is committed without it');
+  const out = route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${deliveryPoint}=1`]}).output;
+  assert.match(out, /^next: execute for plan p1$/m);
+  const started = start(c, {action: 'execute', name: 'p1'}).output;
+  assert.match(started, /govkit hand p1 --unit tasks --tasks 1/, 'the ordinary hand takes only the repair task');
+  assert.doesNotMatch(started, /--tasks 1,2/);
+  assert.deepEqual(loopTasks(wt, 'p1'), [], 'the loop takes no ineligible task, so it cannot widen the repair');
+}));
+
+// ---- correction routing guard: a standing plan after an earlier approved task correction is the baseline for a mixed correction.
+test('correction routing guard: a mixed correction changes an approved task term, not the plan text anywhere', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const first = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}`);
+  assert.equal(first.length, 1);
+  settle(c, {name: 'p1', ref: first[0], status: 'corrected', touches: 'tasks', why: 'the task proof is tightened'});
+  writeFileSync(p, read(p).replace('Proof: `test -f search.txt` shows the file', 'Proof: `test -f search.txt && test -s search.txt` shows the file is not empty'));
+  // A pure planning correction of the tasks needs no delivery mapping and goes back to execute: the standing plan is committed.
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected'}).output, /^next: execute for plan p1$/m);
+  execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  const second = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}`);
+  assert.equal(second.length, 1);
+  settle(c, {name: 'p1', ref: second[0], status: 'corrected', touches: 'delivery', why: 'the evidence is supplied'});
+  const head = git(wt, 'rev-parse', 'HEAD'), ledger = read(join(wt, 'plans/p1/ledger.md'));
+  // A change outside the task terms leaves the standing task unchanged: it is no task amendment, so corrected refuses it.
+  writeFileSync(p, read(p).replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1, reviewed again'));
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${second[0]}=review`]}), e =>
+    e instanceof Refusal && /^(bad-disposition|frozen-plan|plan-moved) \(retry-safe\):/.test(e.message), 'a change outside the task terms cannot count as an amendment');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(join(wt, 'plans/p1/ledger.md')), ledger, 'nothing is committed');
+  // The same unchanged task named by the mapping is still no amendment: corrected asks for work done in the plan.
+  assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${second[0]}=1`], check: true}), e =>
+    e instanceof Refusal && /^(bad-disposition|frozen-plan|plan-moved) \(retry-safe\):/.test(e.message), 'an unchanged standing task cannot count as a task amendment');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(join(wt, 'plans/p1/ledger.md')), ledger, 'the check writes nothing');
+  // A genuine mixed repair changes the standing task's terms and carries the delivery line's mapping.
+  writeFileSync(p, read(p).replace('Proof: `test -f search.txt && test -s search.txt` shows the file is not empty', 'Proof: `test -f search.txt && test -s search.txt` shows a non-empty file'));
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${second[0]}=review`]}).output, /^next: execute for plan p1$/m, 'a genuine mixed repair still reopens work');
 }));

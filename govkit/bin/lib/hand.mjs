@@ -16,9 +16,9 @@ import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere} from './launch.mjs';
 import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
-import {findingsOf} from './finding.mjs';
+import {findingsOf, idOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {recordedCheck, fillDelivery, snapshotOf, changedPaths, usableSnapshot} from './deliver.mjs';
+import {recordedCheck, fillDelivery, snapshotOf, changedPaths, usableSnapshot, activeDisposition, currentDeliveryReview, deliveryCorrections} from './deliver.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
@@ -188,6 +188,9 @@ function tasksInputs(repo, t, tasks) {
   if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
   const have = plan.tasks.map(x => x.n);
   for (const n of tasks) if (!have.includes(n)) throw no(`the plan has no task ${n}; its tasks are ${have.join(', ') || 'none'}.`);
+  // A task the plan puts in the planner's own hands stays there: no hand, ordinary or from the loop, may take it over the Where line the owner approved.
+  const mine = [...new Set(tasks)].filter(n => /^here\b/i.test(String(plan.tasks.find(x => x.n === n).where ?? '').trim()));
+  if (mine.length) throw refuse('planner-only', 'retry-safe', `task ${mine.join(', ')} names ${mine.length === 1 ? 'its' : 'their'} Where line as here: the planner does ${mine.length === 1 ? 'it' : 'them'}, and a hand cannot take that over; hand only the tasks a worker owns, and do ${mine.length === 1 ? 'this one' : 'these'} yourself.`, NOTHING_WRITTEN);
   // Tasks that call for different profiles are not handed in one call: the refusal says which go together.
   const profileOf = n => plan.tasks.find(x => x.n === n).profile, nameOf = n => profileOf(n)?.name ?? 'executor';
   if (new Set(tasks.map(nameOf)).size > 1) {
@@ -227,9 +230,15 @@ function tasksInputs(repo, t, tasks) {
   const kindOf = n => hv(ledger.find(e => e.number === n) ?? {header: []}, 'kind');
   const notes = found.filter(f => f.status === 'note' && kindOf(f.entry) === 'plan-review').map(f => `Entry ${f.entry}: ${f.line}`);
   if (notes.length) inputs.push({heading: 'Notes from the plan review', body: notes.join('\n')});
-  // Handed again after a delivery review with findings: the lines it left for the delivery to correct (open, note, or corrected with `touches: delivery`).
+  // Handed again after a delivery review with findings: only the lines linked to this hand's approved tasks, under the correction's pinned map.
+  // Without a pinned map (an older settlement) the earlier lines stand, so a hand is never left without the reason it was reopened.
   const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
-  const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text)))).map(f => f.line) : [];
+  const pinned = activeDisposition(repo, t.name, ledgerText), handedLines = f => {
+    if (!pinned) return true;
+    const d = pinned.map.get(idOf(f));
+    return !!d && d.tasks.some(n => tasks.includes(n));
+  };
+  const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text))) && handedLines(f)).map(f => f.line) : [];
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
   return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
@@ -262,11 +271,14 @@ const boundedText = (v, max = LOOP_MAX) => {
 };
 // The packet of one eligible task dispatched by the loop: the task's scope, the files it may write and read, its approved proof, and on a retry
 // only the bounded failure and current diff. The plan, its ledger and the handing conversation are left out: a cheap executor gets nothing else.
-export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = null} = {}) {
+export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = null, corrections = []} = {}) {
   if (!a || typeof a !== 'object' || a.task === undefined || a.task === null) throw new Error('a loop packet needs the task it dispatches');
+  // Only the correction lines the pinned map links to this task, bounded: a cheap executor gets the reason it was reopened, nothing else of the ledger.
+  const fix = (Array.isArray(corrections) ? corrections : []).slice(0, 20).join('\n');
+  const fixText = fix.length > 2000 ? `${fix.slice(0, 2000)}\n… (cut after 2000 characters)` : fix;
   const out = ['Nothing else of the change is given to you: no plan, no ledger, no earlier conversation.', '',
     `## Task ${a.task}${a.title ? `. ${a.title}` : ''}`, '',
-    String(steps ?? '').trim() || a.title || '', '',
+    String(steps ?? '').trim() || a.title || '', ...(fixText ? ['', `## The delivery review's lines to fix for task ${a.task}`, '', fixText] : []), '',
     `## The pinned terms of task ${a.task}`, '',
     `- Command: \`${a.proof?.command ?? ''}\``,
     `- Expected: ${a.proof?.expected ?? ''}`,
@@ -288,11 +300,16 @@ function loopInputs(repo, t, loop) {
   const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), no = why => refuse('not-eligible', 'retry-safe', why, NOTHING_WRITTEN);
   const task = (plan.tasks ?? []).find(x => x.n === loop.task);
   if (!task) throw no(`the plan has no task ${loop.task}.`);
+  // The same Where boundary the ordinary hand keeps: a task the planner does here is never dispatched, eligible or not.
+  if (/^here\b/i.test(String(task.where ?? '').trim())) throw refuse('planner-only', 'retry-safe', `task ${loop.task} names its Where line as here: the planner does it, and the loop cannot dispatch it.`, NOTHING_WRITTEN);
   if (!task.mechanical?.eligible) throw no(`task ${loop.task} is not eligible for the loop${task.mechanical?.reason ? ` (${task.mechanical.reason})` : ''}.`);
   const block = blocksOf(text, 'Tasks').find(x => new RegExp(`^${loop.task}\\.`).test(x.title));
   if (!block) throw no(`the plan's text has no block "### ${loop.task}." for task ${loop.task}.`);
   const assignment = {...assignmentOf(task, {actions: task.actions}), commit: git(repo, ['rev-parse', 'HEAD']).trim(), taskSha1: sha1(block.text)};
-  return {numbers: [loop.task], inputs: [{heading: `Task ${loop.task}`, body: loopPacket(assignment, {steps: task.stepsText, attempt: loop.attempt, failure: loop.failure, diff: loop.diff})}],
+  // The same current selection the ordinary hand reads: only the corrected delivery lines the pinned map links to this task.
+  const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '', pinned = activeDisposition(repo, t.name, ledgerText), round = currentDeliveryReview(ledgerText);
+  const corrections = pinned && round ? deliveryCorrections(round).filter(f => pinned.map.get(idOf(f))?.tasks.includes(loop.task)).map(f => f.line) : [];
+  return {numbers: [loop.task], inputs: [{heading: `Task ${loop.task}`, body: loopPacket(assignment, {steps: task.stepsText, attempt: loop.attempt, failure: loop.failure, diff: loop.diff, corrections})}],
     taskProfile: task.profile, assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
 
