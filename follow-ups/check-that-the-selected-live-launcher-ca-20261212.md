@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: atomic-task-slicing
 - project: none
-- status: open
-- note: open: Accept merge
+- status: taken
+- note: taken: live-convergence-proof (the owner said: Yes)
