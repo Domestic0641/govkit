@@ -182,12 +182,137 @@ The plan cites `#1` in `Parts affected`, `Risks and assumptions`, and `Research 
 none
 
 ## Findings
-- [open] Risk is rated low, but relaxing footChanges in govkit/bin/lib/foot.mjs to allow body additions weakens an existing append-only guard; govkit/rules/ratings.md requires at least middle for work that weakens or removes a check or guard · evidence: plan.md (Risk line and Decisions), govkit/bin/lib/foot.mjs:39-46, govkit/rules/ratings.md:21 · touches: meaning
-- [open] The plan cites research #1 (a 2026-12-04 question for stale-item-in-lists) instead of the actual reports #242 and #243 for phase-one-follow-up-hygiene, so the review packet loaded the wrong research entry · evidence: plan.md (Parts affected, Risks and assumptions, Research relied on), records:research.md entries 1, 242, 243 · touches: meaning
-- [open] Kit text proof duplicates the Phase 1 follow-up cleanup instruction in both govkit/cards/planning.md and govkit/rules/follow-ups.md (violating kit-text R1, "Text said in two places") and omits both the keep/merge/drop guidance promised in Parts affected for govkit/records/governance-ledger.md and removal of the duplicate follow-up prompt in ## What it serves · evidence: plan.md (Parts affected, Kit text proof), govkit/records/governance-ledger.md:49-53,87-91, govkit/rules/follow-ups.md:12, capabilities/kit-text.md R1/R3 · touches: meaning
-- [open] govkit/bin/lib/records.mjs is missing from Parts affected and every task Write list, yet OPTIONAL (records.mjs:117) must include raised-by so legacy follow-ups stay valid and validateEntry (records.mjs:246) rejects extra ## Merged from <id> headings on merged-into follow-ups · evidence: plan.md (Parts affected, Risks and assumptions, Task 2), govkit/bin/lib/records.mjs:117,231,246 · touches: tasks
-- [open] Tasks 2 and 3 cannot pass their own proofs before Task 4: Task 2 writes raised-by via commitFollowUp/newEntry/validateEntry before Task 4.1 adds raised-by to govkit/records/follow-ups.md, and Task 3 tests ## Follow-ups read on simple paths before Task 4.2 removes > When: beyond from govkit/records/governance-ledger.md · evidence: plan.md (Tasks 2, 3, 4), govkit/bin/lib/follow-up.mjs:63,136, govkit/bin/lib/records.mjs:209,230, govkit/records/governance-ledger.md:88 · touches: tasks
-- [open] Task 3 does not specify how action.mjs parses keep/merge/drop proposals from ## Follow-ups read (or how in-place/askShown paths carry them), making it unimplementable by a cheap executor from the repository alone; and Task 1 adds merged to STATUSES/countsLine without updating the pinned countsLine assertion in tests/govkit/action-intent.test.mjs:58 · evidence: plan.md (Tasks 1, 3), govkit/bin/lib/follow-up.mjs:23,56, govkit/bin/lib/action.mjs:68,1644-1645, tests/govkit/action-intent.test.mjs:58 · touches: tasks
+- [corrected] Risk is rated low, but relaxing footChanges in govkit/bin/lib/foot.mjs to allow body additions weakens an existing append-only guard; govkit/rules/ratings.md requires at least middle for work that weakens or removes a check or guard · evidence: plan.md (Risk line and Decisions), govkit/bin/lib/foot.mjs:39-46, govkit/rules/ratings.md:21 · touches: meaning · why: Raised Risk to middle via govkit level for relaxing footChanges on append-only merge blocks.
+- [corrected] The plan cites research #1 (a 2026-12-04 question for stale-item-in-lists) instead of the actual reports #242 and #243 for phase-one-follow-up-hygiene, so the review packet loaded the wrong research entry · evidence: plan.md (Parts affected, Risks and assumptions, Research relied on), records:research.md entries 1, 242, 243 · touches: meaning · why: Updated research citations in Parts affected, Risks and assumptions, and Research relied on to #242 and #243.
+- [corrected] Kit text proof duplicates the Phase 1 follow-up cleanup instruction in both govkit/cards/planning.md and govkit/rules/follow-ups.md (violating kit-text R1, "Text said in two places") and omits both the keep/merge/drop guidance promised in Parts affected for govkit/records/governance-ledger.md and removal of the duplicate follow-up prompt in ## What it serves · evidence: plan.md (Parts affected, Kit text proof), govkit/records/governance-ledger.md:49-53,87-91, govkit/rules/follow-ups.md:12, capabilities/kit-text.md R1/R3 · touches: meaning · why: Removed Phase 1 cleanup duplication from rules/follow-ups.md and added governance-ledger.md keep/merge/drop prompt and What it serves removal to Kit text proof.
+- [corrected] govkit/bin/lib/records.mjs is missing from Parts affected and every task Write list, yet OPTIONAL (records.mjs:117) must include raised-by so legacy follow-ups stay valid and validateEntry (records.mjs:246) rejects extra ## Merged from <id> headings on merged-into follow-ups · evidence: plan.md (Parts affected, Risks and assumptions, Task 2), govkit/bin/lib/records.mjs:117,231,246 · touches: tasks · why: Added govkit/bin/lib/records.mjs to Parts affected and Task 1 Write list for OPTIONAL raised-by and Merged-from heading validation.
+- [corrected] Tasks 2 and 3 cannot pass their own proofs before Task 4: Task 2 writes raised-by via commitFollowUp/newEntry/validateEntry before Task 4.1 adds raised-by to govkit/records/follow-ups.md, and Task 3 tests ## Follow-ups read on simple paths before Task 4.2 removes > When: beyond from govkit/records/governance-ledger.md · evidence: plan.md (Tasks 2, 3, 4), govkit/bin/lib/follow-up.mjs:63,136, govkit/bin/lib/records.mjs:209,230, govkit/records/governance-ledger.md:88 · touches: tasks · why: Moved kit-text templates, records.mjs, and text-limits to Task 1 so Tasks 2-4 pass their own proofs in order.
+- [corrected] Task 3 does not specify how action.mjs parses keep/merge/drop proposals from ## Follow-ups read (or how in-place/askShown paths carry them), making it unimplementable by a cheap executor from the repository alone; and Task 1 adds merged to STATUSES/countsLine without updating the pinned countsLine assertion in tests/govkit/action-intent.test.mjs:58 · evidence: plan.md (Tasks 1, 3), govkit/bin/lib/follow-up.mjs:23,56, govkit/bin/lib/action.mjs:68,1644-1645, tests/govkit/action-intent.test.mjs:58 · touches: tasks · why: Specified intentSpec followUps contract in Task 4 and added action-intent.test.mjs countsLine update to Task 2.
 - [note] Placing the duplicate-similarity warning in commitFollowUp (or a shared helper called by both add and followSubmit in record-cmd.mjs:346) would also cover long-form follow-ups filed via govkit record submit · evidence: govkit/bin/lib/record-cmd.mjs:346, govkit/bin/lib/follow-up.mjs:116-149
 - [note] Task 1.2 should reject merging a follow-up into itself or into a non-open/non-offered target (e.g. merged, dropped, done, taken) and keep footChanges' append-only allowance strictly scoped to ## Merged from <id> blocks · evidence: plan.md (Task 1.1, 1.2), govkit/bin/lib/foot.mjs:39-46
 - [note] govkit/docs/what-every-record-asks.md:219-223,255,438 and govkit/docs/action-command.md:191 mention What it serves and Follow-ups read and may go stale when governance-ledger.md changes · evidence: records:research.md entry 243
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: phase-one-follow-up-hygiene
+action: planning
+route: plan written
+date: 2026-12-13
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: Yes
+base: d8752526d
+summary: Every Phase 1 planning path (including simple and in-place work) will read and account for open follow-ups, and bundle offered, duplicate, or obsolete follow-up
+approved: revised meaning
+re-check: in context: answers the 3 meaning findings from plan-review (risk floor middle, research citations #242/#243, kit-text proof deduplication and governance-ledger prompt) and adds records.mjs to Parts affected
+checked: 2026-12-13T23:20:47.491Z
+recorded: 2026-12-13T23:21:38.718Z
+
+## Approved
+The Meaning part of plans/phase-one-follow-up-hygiene/plan.md as checked (fingerprint e87bf407a3bb).
+## Shown to the owner
+### Decisions for you
+
+A yes to the plan takes the recommended choice of each; say which you want otherwise.
+
+**1. When a duplicate follow-up is merged into a kept follow-up, should we append a ## Merged from <id> block to the kept follow-up's body (relaxing the body-immutability check for append-only merge blocks only), or keep the body strictly untouched and append a one-line summary to the kept follow-up's note?**
+
+- Recommended: Append a ## Merged from <id> block (carrying what the merged follow-up added: why, what was seen, owner's words, approach) to the kept follow-up's body, and relax footChanges in govkit/bin/lib/foot.mjs only for append-only additions before ## Record.
+- Other options, not recommended: Appending to the one-line note field (truncates/crams multi-line evidence) or leaving the kept follow-up untouched (fails R5's "the kept follow-up carries what the merged one added").
+- Why: Preserves full multi-line evidence and owner words on the kept follow-up without losing detail in a one-line note, while still preventing edits or deletions of existing lines.
+
+### How it will be built
+
+- Every Phase 1 planning path (including simple and in-place work) will read and account for open follow-ups, and bundle offered, duplicate, or obsolete follow-up keep/merge/drop recommendations into the same Phase 1 owner ask.
+- A new `govkit follow-up merge <id>... --into <kept-id> --owner "<words>"` command will mark merged follow-ups as `merged` pointing to the kept follow-up and preserve what they added on the kept follow-up.
+- `govkit follow-up add` will warn and name similar open or offered follow-ups before filing, and every follow-up will record a permanent `raised-by: owner | agent` mark at filing, labelled visibly (`[owner]`) in lists and Phase 1 so owner-identified issues stand out as a priority signal alongside critical agent-raised defects.
+- Filtering `start` inputs by capability on demand (`starts-show-only-what-is-needed`) and project-local custom follow-up kinds are left out.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Follow-up CLI | `govkit follow-up merge <id>... --into <kept-id> --owner "<words>"` | Marks each `<id>` as `status: merged` with `note: merged: <kept-id> (the owner said: <words>)` and appends what it added to `<kept-id>` |
+| Follow-up add | `govkit follow-up add` | Warns on stdout/stderr naming similar open/offered follow-ups (still files); writes `raised-by: owner` when `--owner` is given, else `raised-by: agent` |
+| Follow-up list & inputs | `govkit follow-up list`, `start planning` | Hides `merged` by default; labels `raised-by: owner` visibly (`[owner]`) as a priority signal without forcing it ahead of critical agent-raised defects |
+| Phase 1 approval & ask | `governance-ledger.md`, `record-cmd.mjs`, `plan.mjs` | `## Follow-ups read` applies on every Phase 1 path (simple, in-place, beyond); `intentShown` prints proposed keep/merge/drop actions in the single Phase 1 ask |
+
+### Simpler alternatives considered
+
+- Reuse `dropped` or `done` with a free-text note instead of a `merged` status: rejected because it loses the distinction between completed, discarded, and merged follow-ups and leaves the kept follow-up without the merged evidence.
+- Leave `## Follow-ups read` on `beyond` only and rely on the planner remembering to check follow-ups on simple/in-place work: rejected because R5 requires Phase 1 on any path to account for open follow-ups and bundle keep/merge/drop into the same ask.
+
+### Risks and assumptions
+
+- Assumes: Existing follow-up files on the `records` branch without `raised-by` will still pass `records.mjs` validation when `raised-by` is in `OPTIONAL` (checked: `follow-up.mjs` and `records.mjs` surveyed in `#242` and `#243`).
+- Assumes: Any net byte growth in kit-text files that cannot be offset by equal cuts in the same file will be presented for the owner's yes at completion per `kit-text` R2 (checked: `text-limits.mjs` output in `#242` and `#243`).
+- Risk: Overly broad similarity matching on `add` could produce noisy warnings → mitigated by filtering common stopwords and requiring >= 50% overlap of significant words (and never blocking `add`).
+- Risk: Requiring `## Follow-ups read` on simple/in-place paths could break existing test fixtures that omit it → mitigated by updating affected tests in `action-intent.test.mjs` and `check-route.test.mjs` and auto-filling `none open` when no follow-ups are open.
+
+### The ratings
+
+- Risk: middle: All code, record-format, and kit-text changes are reversible in git and covered by focused tests; no live or external side effects. · raised: Relaxes footChanges in govkit/bin/lib/foot.mjs to allow append-only Merged-from body additions on follow-ups (weakens an existing guard, floor middle per ratings rule); all changes are reversible in git and covered by tests.
+- Openness: middle: How a kept follow-up stores merged detail (append-only body block vs one-line note) is a genuine design choice affecting a stated record rule, alongside similarity-matching and Phase 1 ask format choices.
+- Reach: middle: Touches follow-up commands and storage (follow-up.mjs, foot.mjs, govkit.mjs), Phase 1 inputs/checks/ask (inputs.mjs, record-cmd.mjs, action.mjs, plan.mjs), kit text (planning.md, follow-ups.md, governance-ledger.md, README.md, text-limits.txt), and tests.
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### What this does to the size of kit text
+
+- All kit text: 17992 words now, 18041 words planned (+49 words, +0.3%)
+- govkit/records/follow-ups.md: 293 words now, 303 words planned (+10 words, +3.4%)
+- govkit/records/governance-ledger.md: 1016 words now, 1012 words planned (−4 words, −0.4%)
+- govkit/cards/planning.md: 2026 words now, 2049 words planned (+23 words, +1.1%)
+- govkit/rules/follow-ups.md: 185 words now, 195 words planned (+10 words, +5.4%)
+- govkit/records/README.md: 525 words now, 535 words planned (+10 words, +1.9%)
+
+Removed to pay for it:
+- govkit/records/follow-ups.md: "- status: <offered \| open \| dropped \| taken \| done>" (11 words)
+- govkit/records/follow-ups.md: "Only the status line and the note line change after the file is written." (14 words)
+- govkit/records/governance-ledger.md: "> When: beyond" (2 words)
+- govkit/records/governance-ledger.md: "> Then each open follow-up for that capability, read: taken up by the item, left or not applicable; or "none open"." (20 words)
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+Answers the plan-review findings on the Meaning: raised Risk to middle for relaxing `footChanges` on append-only merge blocks, corrected research citations to `#242` and `#243`, added `govkit/bin/lib/records.mjs` to Parts affected, and deduplicated Kit text proof (`governance-ledger.md` and `rules/follow-ups.md`).
+
+## Follow-ups read
+- grep-downstream-test-fixtures-before-wri-20261213 · Grep downstream test fixtures before writing a correction pass that tightens a shared contract (open when the Meaning was checked)
+- an-unapproved-review-first-plan-cannot-s-20261213 · An unapproved review-first plan cannot switch to ask-first when openness rises (open when the Meaning was checked)
+- catch-plan-tasks-that-hand-edit-requirem-20261212 · Catch plan tasks that hand-edit requirements applied by completion (open when the Meaning was checked)
+- this-repository-s-agent-rules-list-the-k-20261209 · This repository's agent rules list the kit's stages and concerns without `distribution` and `proportion`, and will lack `kit-text` (open when the Meaning was checked)
+- the-messages-of-the-mark-show-the-look-i-20261208 · The messages of the mark show the look in double quotes, where a command in backticks would be run by the shell before the kit sees it (open when the Meaning was checked)
+- the-live-check-standard-asks-that-a-live-20261208 · The live-check standard asks that a live check be approved with its run count and a cost cap, but the plan's sections and the owner's ask have no place for either, so a plan can pass without them (open when the Meaning was checked)
+- each-task-s-proof-covers-only-its-own-fi-20261208 · Each task's proof covers only its own files, so a behaviour change that breaks pins in files no task names (here `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`) is found only at the delivery review, after every task is done (open when the Meaning was checked)
+- a-test-for-the-two-10-2-items-that-have-20261208 · A test for the two 10.2 items that have none yet: starting planning again after the first look keeps the mark of work done in place, and `next` at the meaning stage names the route `done in place` (open when the Meaning was checked)
+- a-change-that-adds-a-setting-cannot-use-20261208 · A change that adds a setting cannot use that setting in the same change, because the kit on main reads the settings file of the change's branch and refuses a key it does not know; nothing tells a planner so (open when the Meaning was checked)
+- the-planner-is-shown-for-each-file-a-tas-20261207 · The planner is shown, for each file a task changes, the test files that pin it (open when the Meaning was checked)
+- the-plan-check-in-record-submit-record-c-20261207 · The plan check in `record submit` (`record-cmd.mjs`, `dueOf`) still asks a raised short plan for the sections of the new path; only the route's check was relaxed (open when the Meaning was checked)
+- stale-texts-after-levels-the-where-here-20261207 · Stale texts after levels: the Where here line of the plan template, the capability count in AGENTS.md, the reviewer-model line in the ratings rule, and at any level in review R2 (open when the Meaning was checked)
+- make-the-record-check-s-rows-plangap-ana-20261207 · Make the record check's rows (`planGap`, `analysePlan` in record-cmd.mjs) name the Risk, Openness and Reach lines for a plan with ratings (open when the Meaning was checked)
+- a-way-for-a-scratch-project-to-be-given-20261207 · A way for a scratch project to be given a purpose for an existing capability without a plan (the first change in a fresh install always needs the owner to approve a purpose text too) (open when the Meaning was checked)
+- a-wanted-item-is-the-first-section-of-it-20261207 · A wanted item is the first section of its plan for all work, not a separate record: a wanted thing not yet planned is a plan with only that section written (open when the Meaning was checked)
+- a-planning-hand-over-can-open-with-a-ver-20261207 · A planning hand-over can open with a very large chat summary that the new session misreads (open when the Meaning was checked)
+- a-plan-s-scenario-table-needs-a-row-for-20261207 · A plan's scenario table needs a row for every unchanged scenario of a requirement the item changes (open when the Meaning was checked)
+- a-plan-has-no-command-to-add-or-revise-o-20261207 · A plan has no command to add or revise one task, so the planner types whole task blocks into the plan by script (open when the Meaning was checked)
+- work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
+- a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
+- show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
