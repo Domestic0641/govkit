@@ -6,7 +6,7 @@
 
 **What the owner decides.** The owner does not approve ordinary tests, as they do not approve code: planning and review judge them. Only the owner decides, each time on a measurement, to allow a test over its time budget (a long test), to raise a limit or budget, to move tests between lanes, to delete a quarantined test, and to set or change the project's level.
 
-**One behaviour, small by default.** Each test proves one named behaviour that no other test already proves, through the code's outside interface, so that reorganising the code does not break it. It is small, running in-process, and it passes from a clean checkout. A decision (what to route, refuse or write) is a plain function of its inputs, with file, git and clock work kept at the edge, so its test needs no repository. A test does not sleep on the real clock: it is given the time, or a fake clock. A test that needs a real repository or service says why no in-memory test proves its claim. `govkit/examples/` holds a fast test, a fake clock and the times reporter to copy.
+**One behaviour, small by default.** Each test proves one named behaviour that no other test already proves, through the code's outside interface, so that reorganising the code does not break it. It is small, running in-process, and it passes from a clean checkout. A test does not sleep on the real clock: it is given the time, or a fake clock. A test that needs a real repository or service says why no in-memory test proves its claim. `govkit/examples/` holds a fast test, a fake clock and the times reporter to copy.
 
 **Large tests.** A large test crosses into the network, real services or a whole system. It is justified only when no smaller test proves its claim, it runs only in the slow lane, apart from the everyday run of every change, and its effects stay inside the change's approved effect envelope. The plan names each large test, and a change adds no other.
 
@@ -14,7 +14,9 @@
 
 **Slow and flaky tests.** A slow test or run is reported, never failed. A flaky test, one that passes and fails on the same code, is fixed or quarantined, never rerun until it passes.
 
-**Text assertions.** Exact-text assertions are tests only for stable machine-consumed contracts. Prose presence is never proof of writing quality, procedure, judgment or a governed event, and a prose search is not replaced by a classifier or another harness: inspect the artifact, exercise the behaviour or perform the review.
+**Text assertions.** Exact-text assertions are tests only for stable machine-consumed contracts. Prose presence is never proof of writing quality, procedure, judgment or a governed event, and a prose search is not replaced by a classifier or another harness: inspect the artifact, exercise the behaviour or perform the review. An integration or cross-module test asserts only its own workflow contract and never another module's prose, blank lines or incidental layout. Do not assert source text or AST structure unless the test is a named structural-contract check.
+
+**Isolation, fakes and test files.** Fake or stub only at an owned external boundary (clock, filesystem, git, network or third-party adapter); never mock internal collaborators, import private symbols from production code, or add test-only hooks to shipped code. Test files never import helpers from another test file; shared test helpers live in test support and do not duplicate production policy logic. Keep one clear claim area per test file rather than growing a monolithic test file, and keep project test-runner failure output visible without hiding root causes behind tail truncation.
 
 **The testing guide.** Where the project has no testing guide or time target yet, say so in the plan's Tests section and go on with this standard alone. Otherwise read the project's testing guide for its sizes, budgets and limits, and apply them to every test you add or change. To create a guide, copy `govkit/records/testing-guide.md`.
 

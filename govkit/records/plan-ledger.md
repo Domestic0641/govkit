@@ -44,7 +44,9 @@ meaning-unchanged: <yes, no, or "wording: <reason>"> (written by the command)
 
 ## Are the Tests and Documentation sections sound?
 > Tests and Documentation are sound; each document names its file, reader and
-> point. State what you checked and what it showed.
+> point. When code or tests change, check planned boundaries and tests against
+> the code-design and testing standards. State what you checked and what it
+> showed.
 
 ## Are the stated risks true, and what was left out?
 > Level review. Test each risk and assumption the plan states (is it true, is
@@ -168,7 +170,8 @@ reviewer: written by the command: "same context" or "independent", and the model
 
 ## Were the planned tests and documents made?
 > Each planned test was written and run. Each document makes its planned point
-> to its reader and is true of what was built.
+> to its reader and is true of what was built. When code or tests changed,
+> check the diff against the code-design and testing standards.
 
 ## Is each scenario shown by evidence?
 > When: beyond or requirement-text
