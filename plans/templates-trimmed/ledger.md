@@ -788,4 +788,21 @@ unchanged since entry 9
 none
 
 ## Findings
-- [open] The project check fails (exit 1) at `tests/govkit/open.test.mjs:78:10` because `draftPlanRun` in `govkit/bin/lib/action.mjs` inserts a blank line between the shared `> Any section may be answered "not applicable: <why>".` line and the `> Items:` instruction line, breaking `open.test.mjs:78`'s contiguous-`> ` regex (`/^# Plan: p1\n\n(?:> [^\n]*\n)*Items: alpha\n.../`). · evidence: mechanical check at `3b4b56bbc` (`Project check`) and `tests/govkit/open.test.mjs:78` · touches: delivery
+- [corrected] The project check fails (exit 1) at `tests/govkit/open.test.mjs:78:10` because `draftPlanRun` in `govkit/bin/lib/action.mjs` inserts a blank line between the shared `> Any section may be answered "not applicable: <why>".` line and the `> Items:` instruction line, breaking `open.test.mjs:78`'s contiguous-`> ` regex (`/^# Plan: p1\n\n(?:> [^\n]*\n)*Items: alpha\n.../`). · evidence: mechanical check at `3b4b56bbc` (`Project check`) and `tests/govkit/open.test.mjs:78` · touches: delivery · why: Remove the extra blank line after sharedGuidance in draftPlanRun (govkit/bin/lib/action.mjs)
+
+---
+
+entry: 12
+kind: owner-answer
+record: plan-ledger
+plan: templates-trimmed
+action: planning
+route: delivery corrected
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: Yes
+base: 9fd9cbbae
+summary: the owner's words on the route delivery corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
