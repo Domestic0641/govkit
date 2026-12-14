@@ -34,7 +34,7 @@ Write: `govkit/bin/lib/proof-results.mjs`, `tests/govkit/delivery-results.test.m
 Read: none
 Mechanical: eligible
 Actions: none
-- 1.1 `govkit/bin/lib/proof-results.mjs`: pass `root` through `withLine` to `relativeTo(file, root)` so extracted file paths are relative to the run root, and add exported `formatFailureInventory(output, {exit, root, truncated})` that lists every failing test name with its file and first diagnostic lines for both TAP and Node spec formats and explicitly flags incomplete, truncated, or unrecognised output (with a short fallback tail when no failing test names were extracted).
+- 1.1 `govkit/bin/lib/proof-results.mjs`: pass `root` through `withLine` to `relativeTo(file, root)` so extracted file paths are relative to the run root, and add exported `formatFailureInventory(output, {exit, root, truncated})` that lists every failing test name with its file and first diagnostic lines (bounding each diagnostic line to at most 200 characters with `…` so huge diagnostic lines stay compact) for both TAP and Node spec formats and explicitly flags incomplete, truncated, or unrecognised output (with a short fallback tail when no failing test names were extracted).
 - 1.2 `tests/govkit/delivery-results.test.mjs`: add unit tests covering root-relative path stripping, full failure formatting for multi-file TAP and spec outputs, and explicit incomplete, truncated, and unrecognised flags.
 Proof: `node --test tests/govkit/delivery-results.test.mjs` passes with 0 failures.
 Where: a worker
@@ -62,9 +62,9 @@ Read: `govkit/bin/lib/proof-results.mjs`, `govkit/bin/lib/launch.mjs`
 Mechanical: eligible
 Actions: none
 - 3.1 `govkit/bin/lib/verification-run.mjs`: persist optional `wakeupAt` ISO timestamp alongside `wakeupIds` on the verification run record.
-- 3.2 `govkit/bin/lib/deliver.mjs`: use `formatFailureInventory` for project-check display, `runProofSpec`, and `worktreeProof` (preserving incomplete/truncated/unrecognised flags), pass the actual run root to `saveDiagnostics` and `formatFailureInventory`, save `times[0]` as `wakeupAt` in `initiateCheck`, and include `the next check is at <wakeupAt>` in `pendingCheck(run)` when `run.wakeupAt` is present.
+- 3.2 `govkit/bin/lib/deliver.mjs`: use `formatFailureInventory` for project-check display, `runProofSpec`, and `worktreeProof` (preserving incomplete/truncated/unrecognised flags), pass the actual run root to `saveDiagnostics` and `formatFailureInventory`, save `times[0]` as `wakeupAt` in `initiateCheck`, include `the next check is at <wakeupAt>` in `pendingCheck(run)` when `run.wakeupAt` is present, and populate `code` and `onto` from `CHECKED.exec(mech)` in `adoptedCheck` on reused passed background runs (owner-directed follow-up `populate-code-onto-and-inputs-on-reused-20261214`).
 - 3.3 `tests/govkit/deliver.test.mjs`: update the project-check failure test from the old tail-cap assertion to assert full failing-test names, diagnostics, and incomplete output flagging.
-- 3.4 `tests/govkit/delivery-run.test.mjs`: add test coverage asserting that starting a delivery review while a background check is running prints `the next check is at <ISO>`.
+- 3.4 `tests/govkit/delivery-run.test.mjs`: add test coverage asserting that starting a delivery review while a background check is running prints `the next check is at <ISO>`, and that reusing a passed background run populates `code`, `onto`, and `inputs`.
 Proof: `node --test tests/govkit/deliver.test.mjs tests/govkit/delivery-run.test.mjs` passes with 0 failures.
 Where: a worker
 Profile: cheap-executor: bounded wiring of shared formatter and persisted wake time with direct command-run proof.
