@@ -2199,3 +2199,59 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 50
+kind: delivery-review
+record: plan-ledger
+plan: delivery-check-coordination
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 799cf2a9c
+summary: Blocked: mechanical check run 0001-bcd9f6c8 is still running, so no delivery verdict can be recorded until it completes
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+the check is running (run 0001-bcd9f6c8): no result may be recorded until it ends
+
+## Mechanical check
+the check is running (run 0001-bcd9f6c8): no result may be recorded until it ends
+
+## What was read and what the check flagged?
+Read the full 14-part delivery-review packet: capabilities (`review`, `execution`, `owner-approvals`, `planning`, `sessions`, `completion`), item `delivery-check-coordination`, cited research reports (#208, #212, #222, #226, #249, #250, #251, #254, #257, #258), the approved plan and its 24 tasks, all filed evidence entries (5–14, 16–27, 30–37, 39–41, 43–49), the changed-files list, the diff stat (`c57899419..799cf2a9c`), the test-only checkpoint commit `e82bc6579` (`497e30b2c..e82bc6579`), selected diffs (`inputs.mjs`, `test-times.mjs`, `launch.mjs`, `integrate.mjs`, `govkit/docs/action-command.md`), and `.git/govkit/verification/delivery-check-coordination/run.json`.
+
+The mechanical check has not finished: both `## Proofs run` and `## Mechanical check` in the packet state `the check is running (run 0001-bcd9f6c8): no result may be recorded until it ends`, and `run.json` confirms `state: "running"` (`child: "pid:608300"`). No proofs or project-check results or doubts are available yet.
+
+## Is each task delivered as planned?
+Cannot be verified until the mechanical check completes. The mechanical check is the proof of record (`review` R4), and while `run 0001-bcd9f6c8` is still running, none of the task proofs (tasks 12–23) or the project check have independent results in the packet.
+
+Observations from reading the repository while the check runs:
+- Task 11 (local test-only checkpoint): verified in git history — commit `e82bc6579` has parent `497e30b2c` (unchanged runtime) and modifies only the 10 named test files (`complete-clones-and-checks.test.mjs`, `deliver-times.test.mjs`, `deliver.test.mjs`, `delivery-gates.test.mjs`, `delivery-run.test.mjs`, `hand-rereview.test.mjs`, `loop-hand.test.mjs`, `loop.test.mjs`, `plan.test.mjs`, `test-times.test.mjs`), preceding all runtime edits.
+- Tasks 12–23: worker evidence entries 30, 34–36, 39–40, 43–48 report passing focused proofs, and sampled diffs (`inputs.mjs`, `test-times.mjs`, `launch.mjs`, `integrate.mjs`) match their planned tasks, but independent proof-of-record verification is blocked on `run 0001-bcd9f6c8`.
+- Task 24 (`govkit/docs/action-command.md`): inspected diff accurately documents snapshot checks in a temporary copy of `HEAD`, waiting for completed results before choosing or handing a fresh reviewer (`check-not-ready` / `govkit next <plan> --timed`), and exact-file default versus explicit trailing-`/` `Write:` folder grants.
+
+## Did anything unplanned change?
+No unplanned files appear in the changed-files list: all 24 changed files outside `plans/delivery-check-coordination/` are named by tasks in the plan (tasks 1–24), and the diff stat (`c57899419..799cf2a9c`) shows only planned runtime, test, documentation, and plan/ledger files. Full task-by-task diff confirmation waits on the completed mechanical check.
+
+## Was every action taken covered by an approval?
+Yes. Compared the evidence entries' `Actions that needed a yes` sections against the tasks' `Actions:` lines and the plan's `Actions that need a yes` section:
+- Only task 11 (evidence entry 26) recorded an action needing a yes: one local test-only checkpoint commit on `change/delivery-check-coordination` at `e82bc6579`, committed by the planner with no push or rewrite.
+- That action is explicitly covered by the plan's `## Actions that need a yes` section and task 11's `Actions:` line.
+- Every other evidence entry records `Actions that needed a yes: none`.
+
+## Were the planned tests and documents made?
+- Planned tests: all 10 planned test files were written and pinned in checkpoint `e82bc6579` before runtime changes, and compatibility updates were made in `action-intent.test.mjs` and `hand-packets.test.mjs` as planned in tasks 12 and 13. Independent execution proof of those tests and the project check is still pending `run 0001-bcd9f6c8`.
+- Planned document: `govkit/docs/action-command.md` (task 24) was updated for command users and accurately makes its planned points (candidate snapshot checks, waiting for completion before reviewer launch, and exact-file versus explicit folder `Write:` scope).
+
+## Is each scenario shown by evidence?
+Not yet. All four scenarios of `planning` R16 ("Tasks are sliced for cheap execution with clear edit boundaries") are marked `Confirmed by: proof` in the plan's scenario table. Because the mechanical check (`run 0001-bcd9f6c8`) is still running and no independent proof results exist in the packet yet, none of the four scenarios can be confirmed as shown by proof of record.
+
+## What could be improved
+none
+
+## Findings
+- [open] Mechanical check run 0001-bcd9f6c8 is still running, so no proofs or project-check results are available to judge the delivery or give a verdict (the host's current `main` kit launched this fresh delivery reviewer before the background check finished). Wait for run 0001-bcd9f6c8 to reach a terminal state (via finish notice or `govkit next delivery-check-coordination --timed`) and supply the completed mechanical check to delivery review. · evidence: packet `## Proofs run` and `## Mechanical check` ("the check is running (run 0001-bcd9f6c8): no result may be recorded until it ends") and `.git/govkit/verification/delivery-check-coordination/run.json` (`state: "running"`) · touches: delivery
