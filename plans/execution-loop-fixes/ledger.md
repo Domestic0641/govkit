@@ -495,3 +495,211 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: execution-loop-fixes
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: a14e8071e
+summary: Delivery not ready: three task proofs and the project check failed, and stop, return, close and launch paths have unresolved gaps.
+reviewer: independent · openai-codex/gpt-6.2-sol
+
+## Proofs run
+- task 1 · `node --test tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs` · exit 0 · 14.3 s
+    # Subtest: a returned result finds the hand of a `pid:` worker, so a plain `cli` launcher reaches its result
+    ok 44 - a returned result finds the hand of a `pid:` worker, so a plain `cli` launcher reaches its result
+      ---
+      duration_ms: 71.080141
+      type: 'test'
+      ...
+    1..44
+    # tests 44
+    # suites 0
+    # pass 44
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 14279.070328
+- task 2 · `node --test tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs` · exit 0 · 15 s
+    # Subtest: a returned result finds the hand of a `pid:` worker, so a plain `cli` launcher reaches its result
+    ok 48 - a returned result finds the hand of a `pid:` worker, so a plain `cli` launcher reaches its result
+      ---
+      duration_ms: 60.149962
+      type: 'test'
+      ...
+    1..48
+    # tests 48
+    # suites 0
+    # pass 48
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 14971.978566
+- task 3 · `node --test tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs` · exit 0 · 15.5 s
+    # Subtest: a returned result finds the hand of a `pid:` worker, so a plain `cli` launcher reaches its result
+    ok 48 - a returned result finds the hand of a `pid:` worker, so a plain `cli` launcher reaches its result
+      ---
+      duration_ms: 59.832841
+      type: 'test'
+      ...
+    1..48
+    # tests 48
+    # suites 0
+    # pass 48
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 15469.041713
+- task 4 · `node --test tests/govkit/hand-return.test.mjs tests/govkit/loop-hand.test.mjs` · exit 1 · 49.6 s
+    not ok 35 - hand reconcile is a form of hand on the command line, and its two forms are checked first
+      ---
+      duration_ms: 441.248688
+      type: 'test'
+    …
+    # Subtest: a folder Write target is accepted by both the return check and the retry check, and a path outside it is refused by both
+    ok 72 - a folder Write target is accepted by both the return check and the retry check, and a path outside it is refused by both
+      ---
+      duration_ms: 245.582117
+      type: 'test'
+      ...
+    1..72
+    # tests 72
+    # suites 0
+    # pass 71
+    # fail 1
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 49564.622402
+- task 5 · `node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs` · exit 0 · 6.8 s
+    # Subtest: waiting repeats bounded wait calls across the full budget and reports timeout only when it is spent
+    ok 57 - waiting repeats bounded wait calls across the full budget and reports timeout only when it is spent
+      ---
+      duration_ms: 269.770088
+      type: 'test'
+      ...
+    1..57
+    # tests 57
+    # suites 0
+    # pass 57
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6759.958868
+- task 6 · `node --test tests/govkit/hand-return.test.mjs` · exit 1 · 50.8 s
+    not ok 35 - hand reconcile is a form of hand on the command line, and its two forms are checked first
+      ---
+      duration_ms: 451.17738
+      type: 'test'
+    …
+    # Subtest: atomic partial retry: a taken partial result does not open a clean chain for an unattributed edit
+    ok 59 - atomic partial retry: a taken partial result does not open a clean chain for an unattributed edit
+      ---
+      duration_ms: 912.105413
+      type: 'test'
+      ...
+    1..59
+    # tests 59
+    # suites 0
+    # pass 58
+    # fail 1
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 50784.649152
+- task 7 · `node --test tests/govkit/loop-integration.test.mjs` · exit 0 · 4.5 s
+    # Subtest: the real execution loop runs a retried task and a following task over subdirectory Write targets, with routine worker checks interleaved
+    ok 1 - the real execution loop runs a retried task and a following task over subdirectory Write targets, with routine worker checks interleaved
+      ---
+      duration_ms: 4238.695782
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4422.358448
+- task 8 · `bin/govkit items --ready` · exit 128 · 0 s
+    fatal: not a git repository (or any of the parent directories): .git
+
+## Mechanical check
+- Size: 12 files changed, +824 -127 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 3): No change of meaning. Detail: `pinnedProblem` and `retryProblem` were made `export`ed so the focused test can exercise them; the plan check refuses a tree in a `Write` list, so a folder `Write` target cannot be produced through a governed hand-over, and a direct call with a fabricated pinned assignment is the faithful bounded way to prove the two checks read it the same way. The new hand test calls `ensureExcluded` in its scratch repository so the hand folder is outside the snapshot comparison as it is in a change's worktree., task 2 (entry 4): No change of meaning. Detail: the lock had to cope with two things the task did not name — the hand folder may not exist when the first `start` takes the lock, so `withLock` creates it, and `loopCommand start` locks the record and then builds the engine, which locks the same record, so `fileStore.exclusive` became re-entrant for a record this process already holds. `ownedPaths` uses `loop.host.dirty()` as the worktree reading when no baseline exists, the same reading the dirty-workspace check already uses. `loopLines` bounds the printed findings to 2000 characters so one long result cannot flood `status`., task 3 (entry 5): No change of meaning. Detail: the shared queue helper reads the ledger as committed at `HEAD` (the worktree file only as a fallback when nothing is committed), because that is what the queue's delivered-task decision already reads; making both callers use that one reading is what ends the drift. `workerCheck` is a new exported function rather than logic inside `result`, so the `pid:`/`cli` check and the permission mapping are decided without a hand folder or a session. The pause between reads is the loop's existing `Atomics.wait` sleep, injected in tests so no case waits on a real clock., task 5 (entry 7): No change of meaning. Detail: `sameFolder` is exported so its Windows and POSIX comparison can be tested directly, as task 5.4 asks, instead of only through a fake `paseo run` answer. The pre-send test uses port 1 rather than a syntactically invalid port because `127.0.0.1:99999` is refused by URL parsing (`Invalid URL`, which carries `ERR_INVALID_URL` as a cause code) while port 1 is refused by fetch as `bad port` with no code, which is the case the task names., task 7 (entry 9): No change of meaning. Detail: the plan's own check refuses a folder Write entry (`plan-invalid (retry-safe)`: "Write lists \"notes/\", which is a folder; list the exact files inside it"), so the "subdirectory write target" is written as exact files inside a subdirectory (`notes/a.txt`, `docs/b.txt`) rather than a trailing-slash folder entry; the paths a worker edits still carry a folder component, and the loop and hand-over matchers are compared on the same paths.
+- Open or note findings in the evidence: 6.1 [note] The session-close-and-record step is now written twice (`afterTakeIn` and `fileLoopEvidence`), with the `pid:` skip only in the second; a shared helper would keep it in one place · evidence: govkit/bin/lib/hand.mjs, `afterTakeIn` and `fileLoopEvidence`, 8.1 [note] The message `plannerNotStarted` prints right after an uncertain planner start still says only "If found, use that planner" without naming `govkit hand reconcile`; the hand-wait and the later refusals do name it, so the owner is not left without the command · evidence: `plannerNotStarted` in `govkit/bin/lib/hand.mjs`
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 383 s (expected 360 s)
+          at TestContext.<anonymous> (file:///tmp/govkit-snapshot-gvJcbB/tests/govkit/hand-return.test.mjs:620:10)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+          at Test.postRun (node:internal/test_runner/test:1173:19)
+          at Test.run (node:internal/test_runner/test:1101:12)
+          at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+          at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: 'not-a-checkout (stop): this folder is not inside a git checkout. Nothing was written or committed.\n',
+        expected: /is not a hand id/,
+        operator: 'match',
+        diff: 'simple'
+      }
+- Proof lines: task 1 ceab103abcd9; task 2 75c09ec9949e; task 3 75c09ec9949e; task 4 5f440138b89d; task 5 7e7882e6b29a; task 6 298232b44142; task 7 95b833986b30; task 8 a67f496a719b
+- Inputs: version 1 · project be5f3276f697b283c165cb3331dc58cfa700b466e349be8c30c8e23a6161fd07 · proof 1 3763a3f9d78b4dae27cd267218dca900427f68541da36c024ec1c66a6423c0a8 · proof 2 79354f4ffed41863363af5c4034b719dceeff6b0989a0c3e3c4049963236ef77 · proof 3 79354f4ffed41863363af5c4034b719dceeff6b0989a0c3e3c4049963236ef77 · proof 4 fcf8f1dff157ce47303d2b1bf0df7bcfcfd6f0b2d8867a9c948c363e978763fc · proof 5 11599fb6cd39bbb9990cffc2ecf442021df615fe1b763bdd6a869e9090c17bc9 · proof 6 f0bb5d66ccd4df7d724ba05b4768e6f13f7b53acaad2ffdc9c4b940bb3c47413 · proof 7 8fed2595b1480f9898d5514cd1c460b36c3697fdd4f8cef5ce7b800fc8ca66b5 · proof 8 25ffb501e348fcafaddb2723143e5b2f603c1698a792619178325e7ed9634f08
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 failed; task 5 passed; task 6 failed; task 7 passed; task 8 failed
+- Checked on: code 333056d63b4b86b65d33237344a51ceb891882cf · default branch 6c2158e58ac98393d39a149a8b1ddc3f7af5bce0 · project check failed
+flags: proof failed, task 4; proof failed, task 6; proof failed, task 8; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 5; differs from the task, task 7; project check failed
+
+## What was read and what the check flagged?
+Read all three packet parts, the approved plan and its eight tasks, evidence entries 3–10, the changed-file index and full diff `0a8dc47c0..a14e8071e`, the approval and records commits, the testing standard and `tests/TESTING.md`, and the terminal mechanical check saved for `a14e8071e` (run `0001-04f6c3e3`). I ran no tests or replacement check. The write-boundary, locking, shared-queue, launch and integration proofs passed. The isolation and reconciliation proofs and the project suite failed on the same CLI assertion; the landed-item proof failed because the snapshot is not a Git checkout. The project check took 383 s against 360 s expected, but exited 1 and was not timed out. The check found no unmatched files or missing named edits. It flagged explanatory differences for the write-boundary, locking, queue, launch and integration tasks and carried two evidence notes (duplicated close logic and missing reconcile guidance in the initial uncertainty message). I checked those against the diff; the material gaps and failed proofs are below.
+
+## Is each task delivered as planned?
+- Shared write-boundary matcher (task 1): `pathIn` is shared by loop admission, dirty and boundary checks and hand return/retry checks. Waiting returns do skip the boundary and the result is checked before proof. The gate is nevertheless after any non-waiting outcome, not specifically a returned result; a timeout or unreadable worker can be misreported as a boundary violation while its edits are still changing.
+- Locked saves and stop handling (task 2): engine initialization and CLI start/stop decisions gained locks, `endHands` locks its final write, and blocked findings are displayed. Recovery without a snapshot no longer seeds the entire Write list. The live run still writes without the lock after startup and can overwrite a stop; the regression test writes the stop only after task 1 was accepted, not during collection or just before launch.
+- Shared queue and worker check (task 3): `pendingQueue` is the common committed-ledger/draft selector; PID inspection and permission waiting have focused tests. The shortcut for a host error bypasses the hand return and can strand a valid result or an unsettled hand, as detailed below.
+- Loop-hand isolation and closing (task 4): `handCheck` and the Workers display skip loop hands; normal filing archives a session, marks it closed, and skips a PID. The close is not recoverable if the loop is interrupted between filing and archiving; a host with no close operation is also silently skipped instead of reported.
+- Launch error and folder placement (task 5): the fetch cause is surfaced, the doubled prefix is removed, and Windows/POSIX path styles are compared with mismatch cases. The bad-port fallback works for the case tested, but the classifier can also treat a response-parser failure as definitely not sent.
+- Uncertain planner reconciliation (task 6): both forms are wired to the CLI and tested; one attaches the operator-confirmed session and the other records a confirmed non-start with its reason. The command trusts the operator's confirmed host evidence, as the plan describes; it does not query the host to confirm it.
+- Cross-module retry (task 7): the test uses real policy, host snapshots, store, hand-over, and proofs, with a fake Paseo CLI. It checks retry, task ordering, interleaved checks, no timers, and closure of the two filed sessions. It uses exact files in subdirectories because governed plans reject folder entries; the actual folder-entry matcher is exercised separately by the pinned-hand test.
+- Closing landed items (task 8): the two records commits contain the approved words and the landing hashes; both landing commits are ancestors of `main`. The ready-list observation is evidence entry 10, not a new review command.
+
+## Did anything unplanned change?
+Compared the full change range, the changed-file index, the tasks' Write lists and the committed evidence. All 12 implementation/test paths are named by a task that accounts for the changes; the other file is the required `plans/execution-loop-fixes/ledger.md`. The index also lists read-only consumers against some tasks (notably the integration task); the implementation hunks are attributable to other tasks that authorize those files. No standalone documentation, requirement, version or unrelated routing edits found. The mismatches in behavior are findings below, not additional scope.
+
+## Was every action taken covered by an approval?
+Yes. Evidence entries 3–9 report none. Evidence entry 10 names only dropping the two landed items from the `records` branch. Both drops match the task's Actions line and the plan's Actions that need a yes; the plan-approval entry (ledger entry 2) records “Approve follow up and plan.” The records commits (`912c37528`, `7396913a4`) preserve those words and their respective landing hashes. No Windows host action was reported or needed for the path-string tests.
+
+## Were the planned tests and documents made?
+The project suite and two focused commands cannot validate the reconcile CLI assertion from the generated snapshot; the records proof also could not run there. Focused tests exist for the write checks, stop visibility, queue/PID/permission paths, isolation and closing, launch classification and path placement, and both reconcile outcomes. The repository-backed integration test is justified by the real snapshots, filing and recovery boundaries; it uses a fake host and is a medium test under `tests/TESTING.md`, not a real-agent live check. The focused stop test does not exercise the in-flight race it claims to prevent; see findings. Git history shows that the planned tests and the behaviors they prove were first committed together, not tests first as the packet's testing standard requires. No separate documents were planned; the new CLI help and refusal text are present and describe the two reconciliation forms.
+
+## Is each scenario shown by evidence?
+No requirement scenario or Delivered text is added or changed, and no owner-run scenario is prescribed. For the affected existing scenarios: evidence entries 3 and 9 support the minimal hand, write-before-proof check, and one bounded retry on the happy path; entries 4 and 5 support blocker visibility and steady-state permission/PID handling, but not the in-flight stop or error-return paths. Entries 6 and 9 show loop-owned take-in, no routine planner timers and normal session closure, not interrupted closure. Entries 7 and 8 show host refusal wording, placement and operator reconciliation, but not safe classification of malformed service replies. The integration test does not exercise a real host or establish a live planner wake-up; none was planned. No new claim is made about the unchanged escalation, notification or read-only-policy scenarios.
+
+## What could be improved
+- Start independent delivery review only with the terminal proof attached · why: this reviewer was handed a draft whose required proof sections still said no result could be recorded · seen: the mechanical check embedded in the delivery packet arrived as running · for: review
+
+## Findings
+- [open] The reconcile CLI regression test assumes its current directory is a Git checkout. In the mechanical snapshot its final assertion sees `not-a-checkout` rather than the invalid hand-ID refusal, failing the isolation and reconciliation proofs and the whole project check · evidence: `tests/govkit/hand-return.test.mjs:615–620`; terminal mechanical check and `.git/govkit/runs/0001-04f6c3e3/output.log` · touches: delivery
+- [open] The landed-item proof command is incompatible with the delivery snapshot: `bin/govkit items --ready` exits 128 without Git metadata. The records commits corroborate the drops but do not turn the failed proof of record into a pass · evidence: landed-item closure (task 8), terminal Mechanical check, and evidence entry 10 · touches: tasks
+- [open] A stop written while a worker wait or proof is in flight can be overwritten by the loop's next save, and a stop after the pre-dispatch read can still allow a launch; the test stops between steps and misses both windows · evidence: `govkit/bin/lib/loop.mjs` `loop.save`, `progress`, `dispatch`, `collect` and `accept`; `govkit/bin/lib/action.mjs` `loopCommand stop`; `tests/govkit/loop.test.mjs` stop case · touches: delivery
+- [open] The boundary check is not gated on `returned`: timeout and uncertain waits reach the filesystem comparison before being classified, so a still-running or unconfirmed worker's edits can mask the genuine blocker · evidence: `govkit/bin/lib/loop.mjs` `collect`, boundary before timeout/unknown branches; the focused test covers only waiting and returned · touches: delivery
+- [open] A host-reported error bypasses `handWait`, so the loop can call a finished attempt failed without reading its result or settling its hand. If the worker already wrote a result, the next hand then refuses because that result is still waiting; routine checks intentionally ignore it · evidence: `govkit/bin/lib/loop.mjs` `executionHost.result`; `govkit/bin/lib/hand.mjs` pending-result admission check, `handWait`, and `handCheck` · touches: delivery
+- [open] An interrupted or unsuccessful archive after `filed: true` leaves the worker open: repeated filing exits early and recovery adopts the pass without retrying the close. Hosts that lack close are also silently skipped despite the planned report · evidence: `govkit/bin/lib/hand.mjs` `fileLoopEvidence`; `govkit/bin/lib/loop.mjs` `recover` filed-pass branch; `govkit/bin/lib/launch.mjs` `closeSession` · touches: delivery
+- [open] A malformed response header can trigger a second plain start after the service received the POST: the same fetch catch covers responses and `PRE_SEND` matches response-parser errors such as Node's “Invalid header value char” even when an error code is present · evidence: `govkit/bin/lib/launch.mjs` `CALL`, `PRE_SEND`, `notSent` and `createWithNotice`; `tests/govkit/launch-contract.test.mjs` covers the true pre-send bad-port case but not this response case · touches: delivery
+- [open] The planned regression tests were not committed before the code they prove, so the history cannot establish the required test-first proof · evidence: `0a8dc47c0..a14e8071e` contains only plan approval and one delivery commit introducing both the new cases and the implementation; packet Testing standard “The plan's tests and the executor's” · touches: delivery
+- [note] The integration test's opening comment says its Write targets are folders; its fixture uses exact files in subdirectories, as governed plans require · evidence: `tests/govkit/loop-integration.test.mjs` opening comment and `FOLDER_TASK`; evidence entry 9
