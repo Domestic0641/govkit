@@ -133,7 +133,7 @@ Write: `govkit/bin/lib/plan.mjs`, `tests/govkit/plan.test.mjs`
 Read: none
 Mechanical: eligible
 Actions: none
-- 2.1 `govkit/bin/lib/plan.mjs`: Update `parseParts` so a multi-word backticked span contributes parts only when every word matches a path (allowing a trailing `/` for folders), preventing command spans like `` `govkit rule ratings` `` from yielding bare directory parts.
+- 2.1 `govkit/bin/lib/plan.mjs`: Update `parseParts` so a multi-word backticked span contributes parts only when every word matches `PATH` (requiring a `/` or dotted file extension) or a trailing `/` for folders, preventing command spans like `` `govkit rule ratings` `` from yielding bare directory parts.
 - 2.2 `govkit/bin/lib/plan.mjs`: Add optional `wasThere = () => false` predicate to `checkPlanRefs` and consult it wherever `!has(p)` is refused so revisions can cite paths deleted or moved by completed tasks.
 - 2.3 `govkit/bin/lib/plan.mjs`: Refuse `capabilities/` targets in `pathProblem(path, true)` (for `Write` lists) while keeping `Read` of `capabilities/` allowed.
 - 2.4 `govkit/bin/lib/plan.mjs`: Add exported pure helper `itemCoverageProblems({startedItems, plan, items})` checking item-id equality, requirement coverage, and write-within-parts containment.
@@ -148,8 +148,8 @@ Write: `govkit/bin/lib/finding.mjs`, `tests/govkit/action-corrections.test.mjs`
 Read: none
 Mechanical: eligible
 Actions: none
-- 3.1 `govkit/bin/lib/finding.mjs`: Update `roundsSince(text)` so evidence entries sharing the same routed return event (`action`, `route`, `base`) count as one round regardless of distinct `task`/`summary` or interleaved non-findings entries, while distinct routed returns or blocks count together and duplicate reports of one attempt never count twice.
-- 3.2 `tests/govkit/action-corrections.test.mjs`: Add unit tests for `roundsSince` covering multi-task single-return = 1 round, interleaved recovery hand = 1 round, and two separate routed returns = 2 rounds, keeping existing restart and unparseable-ledger tests passing.
+- 3.1 `govkit/bin/lib/finding.mjs`: Update `roundsSince(text)` so contiguous `evidence` entries with the same `findings`/`blocked` route count as one round regardless of distinct `task`, `summary`, or `base` (broken by any non-evidence entry such as `plan-review`), while distinct routed returns or blocks count together and duplicate reports of one attempt never count twice.
+- 3.2 `tests/govkit/action-corrections.test.mjs`: Add unit tests for `roundsSince` covering multi-task single-return (including differing `base` commits) = 1 round, interleaved `plan-review` separating two `blocked` rounds = 2 rounds, and two separate routed returns = 2 rounds, keeping existing restart and unparseable-ledger tests passing.
 Proof: `node --test --test-name-pattern="roundsSince" tests/govkit/action-corrections.test.mjs` exits 0 with all matching cases passing.
 Where: a worker
 Profile: cheap-executor: single pure function and unit tests in finding.mjs with a direct command proof.
@@ -188,7 +188,7 @@ Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/target.mjs`
 Mechanical: ineligible: coordinates multiple routing, governance-ledger, and start-record guards in action.mjs
 Actions: none
 - 6.1 `govkit/bin/lib/action.mjs`: Allow simple-plan in-scope revisions to `Parts affected` or `Tasks` to proceed without a second owner stop when `onlyItemYes` holds and no protected meaning changed, while still stopping on rating raises, restricted actions, drafted item changes, or item-coverage failures.
-- 6.2 `govkit/bin/lib/action.mjs`: Before collecting/appending a governance-ledger approval entry in `routeRun`, check `readRecord(repo, GOVERNANCE_LEDGER)` for an existing approval covering the same items/purposes and skip minting a duplicate entry.
+- 6.2 `govkit/bin/lib/action.mjs`: Skip (or refuse) collecting `governance-ledger.approval.md` on `plan written` when `wants === 0` (nothing in items or purposes was drafted), while still requiring and committing it when `wants > 0` so real Phase 2 item revisions are always recorded.
 - 6.3 `govkit/bin/lib/action.mjs`: Preserve recorded approvals (`approved`, `yesFor`, `yesItem`, `reviewFirst`, `check`, `itemYes`) in `startRun` whenever `prior.target === t.label` across `--fresh` and action switches, without resurrecting fields deliberately cleared by `openRun`.
 - 6.4 `govkit/bin/lib/action.mjs`: Wire `wasThere` (branch deletions/moves) and `itemCoverageProblems` into `checkPlanWritten`, refusing mechanical item-coverage failures while keeping prose comparison on `compare-with-item`.
 - 6.5 `tests/govkit/action-corrections.test.mjs`: Add tests for simple-plan Parts/Tasks revision without a second stop, single governance-ledger entry on repeated simple `plan written`, approval preservation across `--fresh`/action restarts, and mechanical `itemCovered` refusal/pass.
@@ -203,7 +203,7 @@ Mechanical: ineligible: spans action.mjs and hand.mjs with cross-surface re-revi
 Actions: none
 - 7.1 `govkit/bin/lib/action.mjs`: Extract one enforced `freshPlanDecision` helper and use it in `fillApproval` (refusing contradictory draft `re-check:` lines), `recheckSaid`, `planNeedsFresh`, `checkIndependent`, and `handedWork`.
 - 7.2 `govkit/bin/lib/hand.mjs`: Use the same `freshPlanDecision` in `reviewInputs` so packet generation, approval check, ask text, and verdict always agree, and pin raised-simple plan-review packets.
-- 7.3 `govkit/bin/lib/action.mjs`: Filter `Parts affected` and `Kit text proof` out of `changedParts`, render revised-meaning asks via `revisedShown` in `putToOwner0`/`shownBlock` (matching the stored `--check` fingerprint), and allow `partly` meaning-only `--check` when an unapproved review-first plan has switched to ask-first.
+- 7.3 `govkit/bin/lib/action.mjs`: Filter `Parts affected` and `Kit text proof` out of `changedParts`; compose `revisedShown` in `fillApproval` (when `revised`), `fingerprints()`, and `putToOwner0`/`shownBlock` so checked, shown, and recorded text match; and update `preYes` (and `deferredItems`/`ownerless`/`stopped`/`partly`) so an opened unapproved plan whose current `follows(planNow()).way === 'ask-first'` stops for the owner before review and allows `partly` meaning-only `--check`.
 - 7.4 `tests/govkit/check-route.test.mjs`: Add tests covering delta-only revised asks, enforced re-check lines, and `partly` check after a review-first-to-ask-first switch.
 - 7.5 `tests/govkit/hand-rereview.test.mjs`: Add tests covering all four re-review decision surfaces (<=half in-context, >half fresh, first-after-raise fresh, beyond-findings fresh) and pinning raised-simple plan-review packets.
 Proof: `node --test --test-name-pattern="revised|re-check|fresh|raised" tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs` exits 0 with all matching cases passing.
