@@ -83,7 +83,7 @@ The agent looks for what could improve the project or the way it works, and offe
 
 #### Scenario: Something is noticed
 - WHEN the agent notices a bug, or a way the project or its way of working could be better, that belongs to other work
-- THEN it offers a follow-up for the capability it belongs to, saying what was seen and why it matters, and carries on with what it was doing
+- THEN it offers a follow-up for the capability it belongs to, saying what was seen and why it matters, and carries on with what it was doing; if a similar open follow-up exists, the command warns and names it
 
 #### Scenario: The agent is asked
 - WHEN a task's evidence or a review is recorded
@@ -91,17 +91,21 @@ The agent looks for what could improve the project or the way it works, and offe
 
 #### Scenario: The owner decides
 - WHEN a follow-up is offered
-- THEN it is kept only if the owner agrees, and the owner's words are recorded with it
+- THEN it is kept only if the owner agrees, and the owner's words are recorded with it; a follow-up raised by the owner is marked as coming from the owner and keeps that mark
 
 #### Scenario: New work is planned
-- WHEN planning works out what is wanted
-- THEN it always reads the open follow-ups, takes up those that fit, and names them in the item
+- WHEN Phase 1 planning works out what is wanted, on any path
+- THEN it always reads the open follow-ups, takes up those that fit into the items and their order, and puts offered, duplicate or obsolete follow-ups to the owner to keep, merge or drop in the same Phase 1 ask
 
 #### Scenario: A follow-up is taken up
 - WHEN the owner approves an item that takes up a follow-up
 - THEN the follow-up is marked taken and names the item
 
-(plan `direct-20261205`)
+#### Scenario: A follow-up is merged into another
+- WHEN a duplicate or overlapping follow-up is merged into another follow-up with the owner's approval
+- THEN the merged follow-up records a disposition naming the kept follow-up, and the kept follow-up carries what the merged one added
+
+(plan `phase-one-follow-up-hygiene`)
 
 ### Requirement: The wanted items are one set, planned as a whole (R6)
 The project has one list of wanted items, and it shows what each depends on.

@@ -72,6 +72,26 @@ test('follow-up add says offered; set takes several ids, or --plan, in one commi
   assert.throws(() => set(c, {plan: 'p3', status: 'open', owner: 'x'}), /no-such-follow-up/);
 }));
 
+test('follow-up merge: its usage names --into, bad arity or an unknown option is a usage error, and it dispatches', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo);
+  const kept = add(c, {for: 'new', summary: 'Keep this one', why: 'w', seen: 's'}).id;
+  const dup = add(c, {for: 'new', summary: 'Merge that one', why: 'w', seen: 's'}).id;
+  const h = spawnSync('node', [KIT, 'help', 'follow-up'], {encoding: 'utf8'});
+  assert.equal(h.status, 0);
+  assert.ok(h.stdout.includes('govkit follow-up merge <id>… --into <kept-id> --owner "<their words>"'), h.stdout);
+  const bare = cli(repo, 'follow-up', 'merge');
+  assert.equal(bare.status, 2);
+  assert.ok(bare.stderr.startsWith('usage:') && bare.stderr.includes('govkit follow-up merge <id>… --into'), bare.stderr);
+  assert.equal(cli(repo, 'follow-up', 'merge', dup, '--into').status, 2);
+  assert.equal(cli(repo, 'follow-up', 'merge', dup, '--into', kept, '--owner', 'yes', '--nope').status, 2);
+  const ok = cli(repo, 'follow-up', 'merge', dup, '--into', kept, '--owner', 'yes, keep the first');
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, new RegExp(`follow-up: ${dup} · merged · into ${kept}`));
+  assert.equal(followUpsOf(repo).find(f => f.id === dup).status, 'merged');
+  assert.equal(cli(repo, 'follow-up', 'list', '--status', 'merged').stdout, `- ${dup} · merged · for new capability · seen in direct work · Merge that one\n`);
+}));
+
 test('measure: one line per session from pi logs, cache writes priced, a share by role, and a missing session named', () => inRepo(repo => {
   const home = mkdtempSync(join(tmpdir(), 'kit-measure-home-'));
   mkdirSync(join(repo, 'plans', 'pl'), {recursive: true});

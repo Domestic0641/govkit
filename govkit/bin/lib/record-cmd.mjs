@@ -19,7 +19,7 @@ import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
 import {draftPlan, holdsOfDraft, kitProofOf, planFormatOf} from './action.mjs';
-import {checkTarget, seenInOf, commitFollowUp, openFor} from './follow-up.mjs';
+import {checkTarget, seenInOf, commitFollowUp, followUpsOf} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded} from './target.mjs';
@@ -306,7 +306,7 @@ function followNew(ctx, o) {
   const path = followPath(ctx, name), fresh = !existsSync(path);
   if (fresh) {
     const target = o.for === undefined ? '' : checkTarget(repo, o.for);
-    let text = newEntry(kitRoot, 'follow-ups', 'follow-up', {action: 'follow-up', route: 'none', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), status: 'offered', 'seen-in': name === '-' ? 'direct work' : name, ...(target ? {for: target === 'new capability' ? 'new' : target} : {})});
+    let text = newEntry(kitRoot, 'follow-ups', 'follow-up', {action: 'follow-up', route: 'none', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), 'raised-by': 'agent', status: 'offered', 'seen-in': name === '-' ? 'direct work' : name, ...(target ? {for: target === 'new capability' ? 'new' : target} : {})});
     text = text.replace(/^- entry: \?$/m, '- entry: 1');
     ensureExcluded(repo);
     mkdirSync(join(path, '..'), {recursive: true});
@@ -517,8 +517,10 @@ export function intentCapabilities(dir, stage) {
   return new Set([...Object.values(draftedItems(dir, stage)).flatMap(it => it.parsed.capabilities.map(c => c.name)), ...files.map(f => /^purpose\.(.+)\.md$/.exec(f)?.[1]).filter(Boolean)]);
 }
 function followUpsStatus(ctx, dir, stage) {
-  const open = openFor(ctx.repo, intentCapabilities(dir, stage));
-  return open.length ? `missing: ${open.length} open follow-up${open.length > 1 ? 's' : ''} to answer: ${open.map(f => f.id).join(', ')}` : 'ok';
+  // Every Phase 1 path, simple and in place included: an open follow-up for a capability drafted here must be answered, and an offered
+  // one is settled in the same ask (keep, merge or drop), so it is asked for too.
+  const caps = intentCapabilities(dir, stage), due = followUpsOf(ctx.repo).filter(f => (f.status === 'open' || f.status === 'offered') && caps.has(f.for));
+  return due.length ? `missing: ${due.length} open or offered follow-up${due.length > 1 ? 's' : ''} to answer: ${due.map(f => f.id).join(', ')}` : 'ok';
 }
 // The item drafts in planning, as the route check reads them: {id: item}.
 function draftedItems(dir, stage) {

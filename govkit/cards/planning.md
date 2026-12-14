@@ -42,7 +42,9 @@ planner
 6. judge `shape-items` · Propose the pieces of work, with the items each
    depends on. Talk it through. Settle each
    overlap with another item or an open plan: take it in, keep it apart
-   with the boundary written down, or send it on as a follow-up.
+   with the boundary written down, or send it on as a follow-up. Read open
+   and offered follow-ups on every path; take up fitting ones and bundle
+   keep, merge or drop into the Phase 1 ask.
    - Phase: 1
    - Ref: rules `research`, `follow-ups`
    - Produces: `items` › item

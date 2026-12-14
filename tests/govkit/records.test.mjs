@@ -232,3 +232,25 @@ test('a ledger saved with Windows line endings parses as the same ledger', () =>
   const text = '# Title\n\n---\n\nentry: 1\nkind: x\n\n## Body\nline\n';
   assert.deepEqual(parseLedger(text.replace(/\n/g, '\r\n')).entries.map(e => e.number), parseLedger(text).entries.map(e => e.number));
 });
+
+test('follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings', () => {
+  const def = entryDef(kit, 'follow-ups', 'follow-up');
+  assert.ok(def.enums.status.includes('merged'));
+  assert.deepEqual(def.enums['raised-by'], ['owner', 'agent']);
+  const base = filled('follow-ups', 'follow-up', {for: 'capability', 'seen-in': 'direct work', status: 'merged', note: 'merged: kept-id'});
+  assert.deepEqual(validateEntry(kit, parsed(base)), [], 'merged status and empty raised-by are accepted');
+  assert.deepEqual(validateEntry(kit, parsed(base.replace(/^- raised-by:.*\n/m, ''))), [], 'legacy follow-up without raised-by is accepted');
+  assert.deepEqual(validateEntry(kit, parsed(base.replace(/^- raised-by:.*$/m, '- raised-by: owner'))), []);
+  assert.deepEqual(validateEntry(kit, parsed(base.replace(/^- raised-by:.*$/m, '- raised-by: agent'))), []);
+  assert.ok(validateEntry(kit, parsed(base.replace(/^- raised-by:.*$/m, '- raised-by: bot'))).some(m => /"raised-by"/.test(m) && /owner \| agent/.test(m)));
+  const withMerged = base.replace('\n## Record\n', '\n\n## Merged from dup-1\nExtra evidence.\n\n## Merged from dup-2\nMore detail.\n\n## Record\n');
+  assert.deepEqual(validateEntry(kit, parsed(withMerged)), [], 'trailing Merged-from headings are accepted');
+  const emptyMerged = base.replace('\n## Record\n', '\n\n## Merged from dup-1\n\n## Record\n');
+  assert.ok(validateEntry(kit, parsed(emptyMerged)).some(m => /section "## Merged from dup-1" is empty/.test(m)));
+  const dupMerged = base.replace('\n## Record\n', '\n\n## Merged from dup-1\nA.\n\n## Merged from dup-1\nB.\n\n## Record\n');
+  assert.ok(validateEntry(kit, parsed(dupMerged)).some(m => /Merged from dup-1/.test(m)));
+  const badName = base.replace('\n## Record\n', '\n\n## Merged from Bad Name\nA.\n\n## Record\n');
+  assert.ok(validateEntry(kit, parsed(badName)).some(m => /"## Merged from Bad Name" is not one of the template's headings/.test(m)));
+  const nonFollowUp = filled('research', 'question', {status: 'open'}) + '\n## Merged from dup-1\nA.\n';
+  assert.ok(validateEntry(kit, parsed(nonFollowUp)).some(m => /"## Merged from dup-1" is not one of the template's headings/.test(m)));
+});

@@ -1053,7 +1053,18 @@ export function reviewedShown(plan, review, {sizes, delivered = false} = {}) { r
 // `start`: IDs chosen to begin (defaults to the first). `whole`: starting items are shown whole, as the ask for simple work shows it: also why it is the least that does it (`least`) and the exact text of each requirement it adds, changes or removes (`capabilityOps`: [{name, ops}]).
 // Returns {blocks, yes, next}: the blocks (to be followed by "If you say yes") and the lines a yes sets going.
 const OPS = {add: 'Added', change: 'Changed', remove: 'Removed'};
-export function intentParts({items = [], newCapabilities = [], existing = [], next = '', planner = '', whole = false, start} = {}) {
+// The follow-ups block of the Phase 1 ask: the offered follow-ups the owner settles here, and what the planner proposes to keep, merge or
+// drop among the offered, duplicate or obsolete ones. Empty when there is nothing to settle; the simple and the beyond ask both hold it.
+export const FOLLOW_UPS_HEAD = '### Follow-ups';
+export function followUpsShown(followUps) {
+  const clean = s => collapse(String(s ?? '').replace(/`/g, '')), offered = followUps?.offered ?? [], proposals = (followUps?.proposals ?? []).map(clean).filter(Boolean);
+  if (!offered.length && !proposals.length) return [];
+  const blocks = [[FOLLOW_UPS_HEAD, '', 'These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.'].join('\n')];
+  if (offered.length) blocks.push(['Offered, waiting for your word:', '', ...offered.map((f, i) => `${i + 1}. ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · for ${clean(f.for)} · ${clean(f.summary)}`)].join('\n'));
+  if (proposals.length) blocks.push(['What I propose for the others:', '', ...proposals.map(p => `- ${p}`)].join('\n'));
+  return blocks;
+}
+export function intentParts({items = [], newCapabilities = [], existing = [], next = '', planner = '', whole = false, start, followUps} = {}) {
   const number = new Map(items.map((it, i) => [it.id, i + 1])), fresh = new Set(newCapabilities.map(c => c.name)), old = new Set(existing), blocks = [];
   const mark = n => `${n} (${old.has(n) || !fresh.has(n) ? 'existing' : 'new'})`, text = s => String(s ?? '').trim();
   for (const c of newCapabilities.filter(c => !old.has(c.name))) blocks.push(['### New capability: ' + c.name, '', text(c.whatItIs)].join('\n'));
@@ -1065,6 +1076,7 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
       ...part('Contributes to', it.contributesText), ...part('Why', it.why), ...part('What changes', it.whatChanges), ...(whole && starting.has(it) ? part('Why this is the least that does it', it.least) : []), ...part('You will see', it.see), ...part('Not included', it.notIncluded),
       ...(whole && starting.has(it) ? (it.capabilityOps ?? []).flatMap(c => (c.ops ?? []).flatMap(o => part(`${OPS[o.op] ?? o.op} requirement, in ${c.name}`, o.raw))) : [])].join('\n'));
   });
+  blocks.push(...followUpsShown(followUps));
   if (text(planner)) blocks.push(text(planner));   // the planner's profile, model and effort, and the ratings that picked it (where a planner can start; work done in place has none)
   const created = newCapabilities.filter(c => !old.has(c.name)).map(c => c.name);
   const yes = [`The wanted ${items.length === 1 ? 'item is' : 'items are'} recorded${items.length > 1 ? ', in this order' : ''}: ${items.map((it, i) => `item ${i + 1}, ${text(it.title)} (${it.id})`).join('; ')}.`,
