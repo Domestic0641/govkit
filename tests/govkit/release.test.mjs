@@ -74,6 +74,56 @@ describe('release', () => {
     r = release(d, 'patch'); assert.equal(r.status, 0, r.stderr); assert.deepEqual(tags(d), ['govkit-v0.1.0']);
   });
 
+  test('a failed check reports every failing test name and flags incomplete or unrecognised output', () => {
+    const tap = `TAP version 13
+not ok 1 - alpha fails
+  ---
+  location: test/alpha.test.mjs:3:1
+  error: AssertionError
+  ...
+not ok 2 - beta fails
+  ---
+  location: test/beta.test.mjs:7:1
+  error: Error: beta broke
+  ...
+1..2
+# tests 2
+# pass 0
+# fail 2
+`;
+    const {d} = kitRepo();
+    const yamlWith = script => `publication: manual\ncheck:\n  command: ["node", "${script}"]\n  timeout: 30\n`;
+    writeFileSync(join(d, 'check.mjs'), `process.stdout.write(${JSON.stringify(tap)}); process.exit(1);`);
+    writeFileSync(join(d, 'govkit.yaml'), yamlWith('check.mjs'));
+    git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'tap check');
+    let r = release(d, 'patch');
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /Complete failure inventory \(tap\): 2 failing tests/);
+    assert.match(r.stderr, /- alpha fails · test\/alpha\.test\.mjs:3/);
+    assert.match(r.stderr, /- beta fails · test\/beta\.test\.mjs:7/);
+    assert.match(r.stderr, /AssertionError/);
+    assert.match(r.stderr, /Error: beta broke/);
+    assert.deepEqual(tags(d), []);
+
+    writeFileSync(join(d, 'check.mjs'), "console.log('plain output only'); process.exit(2);");
+    git(d, 'commit', '-q', '-am', 'plain check');
+    r = release(d, 'patch');
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /Exit: 2/);
+    assert.match(r.stderr, /Unrecognised output/);
+    assert.match(r.stderr, /plain output only/);
+    assert.deepEqual(tags(d), []);
+
+    writeFileSync(join(d, 'check.mjs'), `process.stdout.write(${JSON.stringify('TAP version 13\nnot ok 1 - lone failure\n')}); process.exit(1);`);
+    git(d, 'commit', '-q', '-am', 'partial check');
+    r = release(d, 'patch');
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /Incomplete failure inventory \(tap\)/);
+    assert.match(r.stderr, /did not finish/);
+    assert.match(r.stderr, /- lone failure/);
+    assert.deepEqual(tags(d), []);
+  });
+
   test('no tag off the default branch, with uncommitted changes, outside the kit\'s repository, or for a bad kind', () => {
     const {d} = kitRepo();
     git(d, 'checkout', '-q', '-b', 'side');

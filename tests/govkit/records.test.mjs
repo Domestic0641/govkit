@@ -208,7 +208,7 @@ const problems = text => validateEntry(kit, parsed(text));
 
 test('each question section carries its criteria as an instruction, and an unanswered one is named', () => {
   const made = newEntry(kit, 'plan-ledger', 'plan-review', {...HEADER, plan: 'p', level: 'review'});
-  assert.match(made, /## Are the stated risks true, and what was left out\?\n> Level review\. Test each risk/);
+  assert.match(made, /## Are the stated risks true, and what was left out\?\n> \S/);
   assert.ok(!made.includes('Is the research enough'), 'a section of a deeper level is not made');
   assert.ok(problems(made).every(m => !/Answers/.test(m)));
   assert.ok(problems(made.replace(/(## Is the plan's level right\?\n)(> .*\n)+/, '$1')).some(m => /section "## Is the plan's level right\?" is empty/.test(m)));

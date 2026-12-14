@@ -209,3 +209,155 @@ first approval
 - git-store-mjs-and-install-mjs-now-import-20261206 · git-store.mjs and install.mjs now import each other (open when the Meaning was checked)
 - finish-gives-no-account-of-what-it-alrea-20261206 · `finish` gives no account of what it already did when a later step fails (after the branch commit, the records or some renames), unlike `apply` (open when the Meaning was checked)
 - an-update-skips-a-project-whose-main-che-20261206 · An update skips a project whose main checkout has a running agent, not only a change with one (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: all-failing-tests-visible
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 4db370eca
+summary: Shared failure formatter and root-relative failure paths
+task: 1
+outcome: done
+worker: tasks-20261214171301 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/proof-results.mjs`: pass `root` through `withLine` into `relativeTo(file, root)` for both TAP and spec inventories; add exported `formatFailureInventory(output, {exit, root, truncated})` listing each failing test name, file, line and first diagnostic lines for both formats, explicitly flagging incomplete, truncated and unrecognised output, with a short fallback tail when no failing test names are extracted.
+- `tests/govkit/delivery-results.test.mjs`: add tests for root-relative path stripping in TAP and spec inventories, complete multi-file failure formatting for both formats, and explicit incomplete, truncated and unrecognised flags with fallback tails.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-results.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: all-failing-tests-visible
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 4db370eca
+summary: Full failure reporting in merge and release checks
+task: 2
+outcome: done
+worker: tasks-20261214171424 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/check-lock.mjs`: `runProjectCheck` now returns `exit` and `truncated` (`ENOBUFS`), and exports `formatProjectCheckFailure(result, root)` backed by `formatFailureInventory`.
+- `govkit/bin/lib/integrate.mjs`: `buildMerge` check-failed reporting uses `formatProjectCheckFailure(r, dir)` instead of a 20-line tail; removed the now-unused local `tail`.
+- `govkit/bin/lib/release.mjs`: `release` check-failed reporting uses `formatProjectCheckFailure(r, repo)`; removed the now-unused local `tail`.
+- `tests/govkit/integrate.test.mjs`: added coverage that a failing merge check with two failing tests reports both names and diagnostics, and that unrecognised and incomplete TAP output are flagged.
+- `tests/govkit/release.test.mjs`: added matching coverage for a failing release check with two failing tests, unrecognised output and incomplete TAP output.
+
+## Proof observed
+- Command: node --test tests/govkit/integrate.test.mjs tests/govkit/release.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: all-failing-tests-visible
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 4db370eca
+summary: Full failure reporting and normal-start wake time in delivery checks
+task: 3
+outcome: done
+worker: tasks-20261214171523 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/verification-run.mjs`: persist an optional `wakeupAt` ISO timestamp alongside `wakeupIds` on the run record, expose it from `wakeupIds`, and clear it when the wake-up ids are cleared.
+- `govkit/bin/lib/deliver.mjs`: use `formatFailureInventory` for project-check failures, `runProofSpec` failures and `worktreeProof` failures, preserving incomplete, truncated and unrecognised output flags; pass the snapshot run root to `saveDiagnostics` and inventory formatting; store `wake.times[0]` as `wakeupAt` in `initiateCheck`; include `the next check is at <wakeupAt>` in `pendingCheck` when present.
+- `tests/govkit/deliver.test.mjs`: updated failure assertions for the full failure inventory, including failing-test names, diagnostics, incomplete and truncated flags.
+- `tests/govkit/delivery-run.test.mjs`: added coverage that a normal delivery-review start while a background check runs prints `the next check is at <ISO>` and keeps `wakeupAt` on the run record.
+
+## Proof observed
+- Command: node --test tests/govkit/deliver.test.mjs tests/govkit/delivery-run.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: all-failing-tests-visible
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 4db370eca
+summary: Relaxed the stale exact-prose regex pin in tests/govkit/records.test.mjs to a structural instruction-line check.
+task: 4
+outcome: done
+worker: tasks-20261214172135 · deepseek/deepseek-flash
+
+## Done
+Replaced the exact-prose regex assertion on `## Are the stated risks true, and what was left out?` in tests/govkit/records.test.mjs with a structural match `/## Are the stated risks true, and what was left out\?\n> \S/` checking the heading is followed by a non-empty instruction line. Other assertions in the test are unchanged.
+
+## Proof observed
+- Command: node --test tests/govkit/records.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

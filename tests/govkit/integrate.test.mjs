@@ -15,12 +15,12 @@ const write = (dir, path, text) => { mkdirSync(join(dir, path, '..'), {recursive
 const commit = (dir, files, msg) => { for (const [p, t] of Object.entries(files)) write(dir, p, t); g(dir, 'add', '-A'); g(dir, 'commit', '-q', '-m', msg); return g(dir, 'rev-parse', 'HEAD'); };
 
 // A repository on main with a change/p1 branch checked out in its own worktree. kit: the govkit.yaml text on main, if any.
-function setup({kit, conflict = false, plan = 'p1'} = {}) {
+function setup({kit, conflict = false, plan = 'p1', files = {}} = {}) {
   const top = join(ROOT, `r${++seq}`), repo = join(top, 'repo'), wt = join(top, 'wt');
   mkdirSync(repo, {recursive: true});
   g(repo, 'init', '-q', '-b', 'main');
   g(repo, 'config', 'user.name', 'T'); g(repo, 'config', 'user.email', 't@example.com');
-  commit(repo, {'a.txt': 'a\n', ...(kit ? {'govkit.yaml': kit} : {})}, 'init');
+  commit(repo, {'a.txt': 'a\n', ...files, ...(kit ? {'govkit.yaml': kit} : {})}, 'init');
   g(repo, 'worktree', 'add', '-q', '-b', `change/${plan}`, wt);
   const tip = commit(wt, {'b.txt': 'b\n', ...(conflict ? {'a.txt': 'from change\n'} : {})}, 'change work');
   const base = conflict ? commit(repo, {'a.txt': 'from main\n'}, 'main work') : g(repo, 'rev-parse', 'main');
@@ -134,6 +134,52 @@ test('buildMerge: the project check fails, passes, or is skipped', () => {
   assert.match(said.join('\n'), /up to 1 s expected, stopped at 4 s[\s\S]*passed · 1\.[5-9] s \(expected 1 s\)/);
   const hang = build(setup({kit: 'check:\n  command: ["node", "-e", "setTimeout(() => {}, 5000)"]\n  timeout: 1\n  ceiling: 2\n'}));
   assert.equal(hang.code, 'check-failed'); assert.match(hang.detail, /hang: stopped at 2 s/);
+});
+
+test('buildMerge: a failed check reports every failing test name and flags incomplete or unrecognised output', () => {
+  const tap = `TAP version 13
+not ok 1 - alpha fails
+  ---
+  location: test/alpha.test.mjs:3:1
+  error: AssertionError
+  ...
+not ok 2 - beta fails
+  ---
+  location: test/beta.test.mjs:7:1
+  error: Error: beta broke
+  ...
+1..2
+# tests 2
+# pass 0
+# fail 2
+`;
+  const check = `check:\n  command: ["node", "check.mjs"]\n  timeout: 30\n`;
+  const tapRun = setup({kit: check, files: {'check.mjs': `process.stdout.write(${JSON.stringify(tap)}); process.exit(1);`}});
+  const f = build(tapRun);
+  assert.equal(f.ok, false); assert.equal(f.code, 'check-failed');
+  assert.match(f.detail, /Complete failure inventory \(tap\): 2 failing tests/);
+  assert.match(f.detail, /- alpha fails · test\/alpha\.test\.mjs:3/);
+  assert.match(f.detail, /- beta fails · test\/beta\.test\.mjs:7/);
+  assert.match(f.detail, /AssertionError/);
+  assert.match(f.detail, /Error: beta broke/);
+  assert.equal(scratchCount(tapRun.repo), 0);
+
+  const plainRun = setup({kit: check, files: {'check.mjs': "console.log('plain output only'); process.exit(2);"}});
+  const p = build(plainRun);
+  assert.equal(p.code, 'check-failed');
+  assert.match(p.detail, /Exit: 2/);
+  assert.match(p.detail, /Unrecognised output/);
+  assert.match(p.detail, /plain output only/);
+  assert.equal(scratchCount(plainRun.repo), 0);
+
+  const partial = 'TAP version 13\nnot ok 1 - lone failure\n';
+  const partialRun = setup({kit: check, files: {'check.mjs': `process.stdout.write(${JSON.stringify(partial)}); process.exit(1);`}});
+  const c = build(partialRun);
+  assert.equal(c.code, 'check-failed');
+  assert.match(c.detail, /Incomplete failure inventory \(tap\)/);
+  assert.match(c.detail, /did not finish/);
+  assert.match(c.detail, /- lone failure/);
+  assert.equal(scratchCount(partialRun.repo), 0);
 });
 
 test('buildMerge: already merged with a completion commit', () => {

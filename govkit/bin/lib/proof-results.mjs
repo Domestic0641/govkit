@@ -63,10 +63,10 @@ export function relativeTo(value, root = null) {
   return p.replace(/^\.\//, '');
 }
 const unquote = v => String(v ?? '').trim().replace(/^(['"])(.*)\1$/, '$2');
-const withLine = (item, loc) => {
+const withLine = (item, loc, root = null) => {
   const m = /^(.*?):(\d+):(\d+)$/.exec(String(loc ?? ''));
-  if (!m) return {...item, file: relativeTo(loc), line: null};
-  return {...item, file: relativeTo(m[1]), line: Number(m[2])};
+  if (!m) return {...item, file: relativeTo(loc, root), line: null};
+  return {...item, file: relativeTo(m[1], root), line: Number(m[2])};
 };
 const numberIn = (text, re) => { const m = re.exec(text); return m ? Number(m[1]) : null; };
 const finished = (problems) => ({complete: problems.length === 0, why: problems.length ? problems.join('; ') : null});
@@ -83,7 +83,7 @@ function tapInventory(text, {root, truncated}) {
     const item = {id: Number(m[1]), text: m[2].trim(), diagnostic: null};
     const error = field('error'), code = field('code'), name = field('name'), operator = field('operator');
     item.diagnostic = [error && `error: ${error}`, code && `code: ${code}`, name && `name: ${name}`, operator && `operator: ${operator}`].filter(Boolean).join('\n') || null;
-    items.push(withLine(item, unquote(field('location'))));
+    items.push(withLine(item, unquote(field('location')), root));
   });
   const tests = numberIn(text, /^# tests (\d+)$/m), fail = numberIn(text, /^# fail (\d+)$/m), pass = numberIn(text, /^# pass (\d+)$/m);
   const cancelled = numberIn(text, /^# cancelled (\d+)$/m), skipped = numberIn(text, /^# skipped (\d+)$/m), todo = numberIn(text, /^# todo (\d+)$/m), planned = numberIn(text, /^1\.\.(\d+)$/m);
@@ -108,7 +108,7 @@ function specInventory(text, {root, truncated}) {
       const nm = /^\s*✖\s+(.*?)(?:\s+\([\d.]+m?s\))?\s*$/.exec(named);
       const diagnostic = lines.filter(l => /^\s{2,}\S/.test(l) && !/✖/.test(l)).map(l => l.trim()).filter(Boolean).join('\n') || null;
       const item = {id: items.length + 1, text: nm ? nm[1] : named.trim(), diagnostic};
-      items.push(withLine(item, loc));
+      items.push(withLine(item, loc, root));
     }
   }
   const tests = numberIn(text, /^ℹ tests (\d+)$/m), fail = numberIn(text, /^ℹ fail (\d+)$/m), pass = numberIn(text, /^ℹ pass (\d+)$/m);
@@ -131,4 +131,42 @@ export function inventoryFailures(output, {exit = null, root = null, truncated =
   if (/^ℹ tests \d+$/m.test(text) || /^✖ failing tests:/m.test(text)) return {exit, ...specInventory(text, {root, truncated})};
   return {format: null, exit, complete: false, items: [],
     why: text.trim() ? 'the output is in neither supported reporter format (TAP or spec), so no failure inventory was made' : 'the output was empty, so no failure inventory was made'};
+}
+
+// A short fallback tail of an output that named no failing tests, so the text still shows what happened.
+function shortTail(text, maxLines = 12, maxChars = 1500) {
+  const trimmed = String(text ?? '').trimEnd();
+  if (!trimmed) return '';
+  let tail = trimmed.split('\n').slice(-maxLines).join('\n');
+  if (tail.length > maxChars) tail = tail.slice(-maxChars);
+  return tail;
+}
+
+// A human-readable failure inventory of a run's output: every failing test name with its file and first diagnostic
+// lines, plus explicit flags for incomplete, truncated or unrecognised output. A short fallback tail is included when
+// no failing test names were extracted, so there is always something to read.
+export function formatFailureInventory(output, {exit = null, root = null, truncated = false} = {}) {
+  const inv = inventoryFailures(output, {exit, root, truncated});
+  const lines = [];
+  if (exit !== null) lines.push(`Exit: ${exit}`);
+  if (!inv.format) {
+    lines.push(`Unrecognised output: ${inv.why}`);
+    const tail = shortTail(output);
+    if (tail) lines.push('Tail:', ...tail.split('\n').map(l => `  ${l}`));
+    return lines.join('\n');
+  }
+  if (inv.complete) lines.push(`Complete failure inventory (${inv.format}): ${inv.items.length} failing test${inv.items.length === 1 ? '' : 's'}`);
+  else lines.push(`Incomplete failure inventory (${inv.format}): ${inv.why}`);
+  if (truncated) lines.push('Truncated output: only its first part was kept');
+  for (const item of inv.items) {
+    const at = item.file ? ` · ${item.file}${item.line !== null ? `:${item.line}` : ''}` : '';
+    lines.push(`- ${item.text}${at}`);
+    for (const d of String(item.diagnostic ?? '').split('\n').filter(Boolean).slice(0, 3)) lines.push(`  ${d}`);
+  }
+  if (!inv.items.length) {
+    const tail = shortTail(output);
+    lines.push('No failing test names were extracted' + (tail ? '; tail:' : '.'));
+    if (tail) lines.push(...tail.split('\n').map(l => `  ${l}`));
+  }
+  return lines.join('\n');
 }

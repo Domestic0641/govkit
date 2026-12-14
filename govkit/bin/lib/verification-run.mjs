@@ -201,16 +201,18 @@ export function finish(repo, options = {}) {
 // boundary, so a late call for an older generation never touches a newer one's timer.
 export function wakeupIds(repo, {name} = {}) {
   const rec = name ? readRun(repo, name) : null;
-  return {id: rec?.id ?? null, ids: Array.isArray(rec?.wakeupIds) ? [...rec.wakeupIds] : []};
+  return {id: rec?.id ?? null, ids: Array.isArray(rec?.wakeupIds) ? [...rec.wakeupIds] : [],
+    wakeupAt: typeof rec?.wakeupAt === 'string' ? rec.wakeupAt : null};
 }
-// Stores the wake-up ids on the generation `id` that set them; a record of another generation is refused `stale`, never written.
-export function setWakeupIds(repo, {name, id, ids = []} = {}) {
+// Stores the wake-up ids and their optional first wake time on the generation `id` that set them; a record of another generation is refused `stale`, never written.
+export function setWakeupIds(repo, {name, id, ids = [], wakeupAt = null} = {}) {
   if (!name || !id) return {refused: 'stale'};
   const out = under(repo, name, () => {
     const rec = readRun(repo, name);
     if (!rec || rec.id !== id) return {refused: 'stale'};
-    writeRun(repo, name, {...rec, wakeupIds: ids.length ? [...ids] : undefined});
-    return {ok: true, ids: [...ids]};
+    const at = ids.length ? (wakeupAt ?? rec.wakeupAt ?? null) : null;
+    writeRun(repo, name, {...rec, wakeupIds: ids.length ? [...ids] : undefined, wakeupAt: at ?? undefined});
+    return {ok: true, ids: [...ids], wakeupAt: at};
   });
   return out ?? {refused: 'busy'};
 }
@@ -221,7 +223,7 @@ export function clearWakeupIds(repo, {name, id = null, ids = null} = {}) {
     const rec = readRun(repo, name);
     if (!rec || (id && rec.id !== id)) return {ids: []};
     const had = Array.isArray(rec.wakeupIds) ? rec.wakeupIds : [], left = ids === null ? [] : had.filter(x => !ids.includes(x));
-    if (had.length !== left.length) writeRun(repo, name, {...rec, wakeupIds: left.length ? left : undefined});
+    if (had.length !== left.length) writeRun(repo, name, {...rec, wakeupIds: left.length ? left : undefined, wakeupAt: left.length ? rec.wakeupAt : undefined});
     return {ids: left};
   });
   return out ?? {ids: []};

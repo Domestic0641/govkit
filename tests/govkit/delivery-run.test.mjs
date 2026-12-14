@@ -460,6 +460,21 @@ test('wakeup: the check wake-up is stored on its run record and removed when the
     assert.equal(unless(() => R.readRun(wt, 'p1').wakeupIds === undefined), true, 'the ended check keeps no timer on its record');
   });
 }));
+test('wakeup: starting a delivery review while a background check is running prints the next check time', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: SLOW_PROOF}), host = fake(),
+    env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  withLauncherEnv(host, () => {
+    const first = start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'}).output;
+    const scheduled = /the next check is at (\d{4}-\d\d-\d\dT[\d:.]+Z)/.exec(first);
+    assert.ok(scheduled, `the normal delivery-review start printed the next check time: ${first}`);
+    const running = R.readRun(wt, 'p1');
+    assert.equal(running.state, 'running');
+    assert.equal(running.wakeupAt, scheduled[1], 'the run record keeps the scheduled wake time');
+    const again = start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1', full: true}).output;
+    assert.ok(again.includes(`the next check is at ${scheduled[1]}`), `a start while the check is still running printed its wake time: ${again}`);
+    waitTerminal(wt);
+  });
+}));
 test('wakeup: the check wake-up is removed when the change ends', () => inRepo(repo => {
   const wt = delivered(repo, {proof: SLOW_PROOF}), host = fake(),
     env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
@@ -753,5 +768,11 @@ test('coordination: check wake — the first wake follows the check\u2019s obser
     assert.equal(spawnSync(process.execPath, ['-e', WAIT_CLEAR, runFile, '15000'], {timeout: 20000}).status, 0, 'the ended check left no timer on its record');
     assert.deepEqual(deletes(), ['hb1'], 'the ended check removed its own timer');
     assert.equal(creates().length, 1, 'no timer was set for the ended generation');
+    // Reusing the passed background run populates code, onto, and inputs from the published check.
+    const reused = deliverCheckCommand(hostCtx(wt, {env}), {name: 'p1', limit: 120});
+    assert.equal(reused.dc.reused, true, 'the passed background run is reused');
+    assert.ok(reused.dc.inputs?.project, 'reused check carries pinned inputs');
+    assert.match(reused.dc.code ?? '', /^[0-9a-f]+$/, 'reused check populates code');
+    assert.match(reused.dc.onto ?? '', /^[0-9a-f]+$/, 'reused check populates onto');
   });
 }));

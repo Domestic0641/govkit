@@ -1,6 +1,6 @@
 // Completion's integration: build the merge apart in a scratch worktree, move the default branch to it, publish as the
 // policy says, and clean up. Git runs with argument arrays, never a shell. Every function leaves no scratch worktree behind.
-import {runProjectCheck} from './check-lock.mjs';
+import {runProjectCheck, formatProjectCheckFailure} from './check-lock.mjs';
 import {mkdtempSync, rmSync, realpathSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -61,8 +61,6 @@ function removeWorktree(repo, dir, parent) {
   return detail;
 }
 
-const tail = (s, n = 20) => String(s ?? '').replace(/\s+$/, '').split('\n').slice(-n).join('\n');
-
 // ---- build the merge in a scratch worktree; the default branch does not move
 // `change({dir, plan, base, tip})` edits the merged tree before the check; what it returns as `delivered` comes back untouched.
 // `covered(expected, {code, base, settings})`: the recorded pass that full-candidate coverage validates for the actual merged
@@ -107,8 +105,8 @@ export function buildMerge({repo, plan, message, change, runCheck = true, covere
         if (pass) check = 'covered';
         else {
           say?.(`running the project's check: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
-          const r = runProjectCheck(repo, c, dir, say), out = tail(r.out);
-          if (!r.ok) return fail('check-failed', `${c.command.join(' ')}: ${r.why}${out ? `\n${out}` : ''}`);
+          const r = runProjectCheck(repo, c, dir, say);
+          if (!r.ok) return fail('check-failed', `${c.command.join(' ')}: ${r.why}\n${formatProjectCheckFailure(r, dir)}`);
           check = 'passed';
         }
       }
