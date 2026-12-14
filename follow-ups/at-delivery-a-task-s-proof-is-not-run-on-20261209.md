@@ -29,5 +29,5 @@ How many past changes had proofs outside the project's check
 - for: review
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: delivery-check-coordination (the owner said: Yes)
