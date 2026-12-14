@@ -1030,3 +1030,125 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: delivery-review
+record: plan-ledger
+plan: templates-trimmed
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 3b0836e74
+summary: Re-review passed: finding 14.1 is resolved in records.mjs and record.test.mjs, and the project check passes (1184 tests).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/record.test.mjs` · exit 0 · 14.5 s
+    # Subtest: shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+    ok 26 - shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+      ---
+      duration_ms: 349.167848
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 14440.177678
+- task 2 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/plan.test.mjs tests/govkit/records.test.mjs` · exit 0 · 2.4 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 214 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 32.184134
+      type: 'test'
+      ...
+    1..214
+    # tests 214
+    # suites 0
+    # pass 214
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2117.038567
+- task 3 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs` · exit 0 · 1.1 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 53 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 41.907387
+      type: 'test'
+      ...
+    1..53
+    # tests 53
+    # suites 0
+    # pass 53
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 837.338487
+- task 4 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.3 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 12 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.765724
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 210.685259
+- task 5 · observation: not run by the command · Proof: `govkit/audit/templates-trimmed-trial.md` exists and records 3/3 passing runs within the $12 cap with verified cleanup.
+
+## Mechanical check
+- Size: 17 files changed, +548 -852 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 16): - Delivery correction for finding 14.1: re-run Task 1 proof (`node --test tests/govkit/record.test.mjs`) and project check., task 2 (entry 5): Kept the exact prefix `> Level review. Test each risk` on `## Are the stated risks true, and what was left out?` in `govkit/records/plan-ledger.md` because `tests/govkit/records.test.mjs:211` asserts that exact regex (`plan-ledger.md` still lands at 7,572 B, well below the ~8.6–9.0 KB target)., task 4 (entry 7): No. The reference doc also includes a Testing guide template section because `govkit/records/testing-guide.md` was one of the ten trimmed templates named in Read., task 5 (entry 8): No. One setup fault was caught before counting: the first clones for runs 2 and 3 had the post-setup merged `main`; those starts were stopped at their first clarifying question, not counted, removed, and the clone baseline fixed to the install commit; one setup fix, still 3 counted runs from the identical correct baseline. The setup lifecycle is reported separately and not counted.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 436 s (expected 360 s)
+    Time: 436 s in the run, against 360 s at growing; 1184 tests
+    Test files over 150 s: none
+- Ran long: the project's check took 436 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 f2ebe7235274; task 2 e83f9f8c996e; task 3 83c2a127b7d3; task 4 fe8f12a9eea9; task 5 1d93b1b4b222
+- Inputs: version 1 · project ea83e07823c43e1fd5b4d5e5692bcfffdc1dce2944aa9fbf3e21732349dd3734 · proof 1 421f20cb1285077d7bd407623a82a884b481f1a79d58231546f917efc7336b04 · proof 2 c96ae8ed28dddbd61acc6051a3f9465cdfdd9d16ab031db6c0a0b3f1c84b1a13 · proof 3 72cc4de1a7bb866abf2580fc26bfcc98c9dd0c524b5b50fcc2a3d8d10e876063 · proof 4 9a96ae65bb50e8ad964b43dfc4ff0259e84d15d3401e14361767618284dc8a4e · proof 5 6b3ac71eec6bbba3020117ecad2d138350a409230160bfd85c00168c7efc2b56
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 observation
+- Checked on: code 95380043e8e77f1d520e5d9e47df688780bb9bdb · default branch 48af87a7590dfaf5ff973978bc49d52853f6a3a2 · project check passed
+flags: proof is an observation only, task 5; differs from the task, task 1; differs from the task, task 2; differs from the task, task 4; differs from the task, task 5
+
+## What was read and what the check flagged?
+Read the mechanical check at `3b0836e74`, the diff since entry 14 (`dff4b7684..3b0836e74`), evidence entry 16, `plans/templates-trimmed/plan.md`, `govkit/bin/lib/records.mjs` around `newEntry`, and the changed-files list. The check flagged `differs from the task, task 1` (evidence entry 16 recording the delivery correction for finding 14.1) along with the flags already reviewed in entry 14 (`proof is an observation only, task 5`; `differs from the task` for tasks 2, 4, 5). The project check now passes (1184 tests, 436 s against 360 s expected; ran long is non-blocking and a follow-up is offered).
+
+## Is each task delivered as planned?
+Task 1's correction (`dff4b7684..3b0836e74`) places the shared `> ` guidance line right before `## Record` on foot records (`foot >= 0`) in `govkit/bin/lib/records.mjs`, preserving the `# <title>\n\n## ` top layout expected by `tests/govkit/action-intent.test.mjs:172,174`, and updates the foot-record assertion in `tests/govkit/record.test.mjs` to match. Task 1's proof (`node --test tests/govkit/record.test.mjs`, 26/26, exit 0) and the full project check (1184 tests, passed) confirm finding 14.1 is resolved. Tasks 2–5 are unchanged since entry 14.
+
+## Did anything unplanned change?
+Only `govkit/bin/lib/records.mjs` and `tests/govkit/record.test.mjs` changed since `dff4b7684`, both within Task 1's write scope; the mechanical check confirms no files changed outside task write scopes. Everything else is unchanged since entry 14.
+
+## Was every action taken covered by an approval?
+Evidence entry 16 records `none` under "Actions that needed a yes", matching Task 1 (`Actions: none`) and the plan (`Actions that need a yes: - none`). Everything else is unchanged since entry 14.
+
+## Were the planned tests and documents made?
+The updated foot-record assertion in `tests/govkit/record.test.mjs` keeps the testing standard and passes in Task 1's proof (26/26) and the full project check (1184 tests). Everything else is unchanged since entry 14.
+
+## Is each scenario shown by evidence?
+unchanged since entry 14
+
+## What could be improved
+none
+
+## Findings
+none
