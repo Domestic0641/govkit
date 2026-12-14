@@ -148,9 +148,6 @@ test('start refuses what is not allowed, each before any write', () => inRepo(re
   refused('worker-only', () => start(ctx(repo), {action: 'worker', name: 'p1'}), 'stop');
   assert.throws(() => start(ctx(repo), {action: 'purpose', name: 'p1'}), e => e instanceof Refusal && /^no-such-action \(retry-safe\): "purpose" is not an action/.test(e.message));
   assert.throws(() => start(ctx(repo), {action: 'plan-review', name: 'p1'}), e => e instanceof Refusal && /^not-open \(stop\): plan-review runs on an open change.*govkit open p1 --items <id> --approved "<their words>"\)\. Nothing was written\.$/.test(e.message));
-  mkdirSync(join(repo, 'plans', 'p1'), {recursive: true}); writeFileSync(join(repo, 'plans', 'p1', 'plan.md'), '# Plan: p1\n');
-  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'an old plan');
-  refused('plan-exists', () => plan(repo), 'stop');
   git(repo, 'checkout', '-q', '-b', 'change/other');
   assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^active-change \(stop\): this session is in active change other and cannot take unrelated intake\./.test(e.message));
   assert.ok(!existsSync(join(repo, '.govkit')));

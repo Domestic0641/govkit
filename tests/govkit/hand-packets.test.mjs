@@ -57,18 +57,12 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
 }));
 
-test('B packet tasks: the tasks asked, their actions line, the Meaning they realize, Tests and Documentation; evidence entries per task', () => inRepo(repo => {
+test('B tasks hand: the packet reaches the launcher with its title and workspace, one entry per task', () => inRepo(repo => {
   const wt = planned(repo); passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), p = packetOf(wt, r.id);
   assert.deepEqual(templates(p), []);
-  assert.ok(p.includes('TASK-TWO-MARK') && !p.includes('TASK-ONE-MARK') && p.includes('TESTS-MARK'));
-  assert.ok(p.includes('### Meaning: Decisions') && p.includes('### Meaning: Executive summary') && !p.includes('### Meaning: How each scenario is shown') && !p.includes('### Meaning: Not included'), 'task 2 realizes Decisions: no scenario rows');
-  assert.ok(p.includes('### Tests') && p.includes('### Documentation'));
   assert.match(skeleton(p), /\ntask: 2\n/);
-  assert.ok(p.includes('\nActions: ACTION-TWO-MARK\n') && p.includes('take only those actions'), 'the task\'s Actions line reaches the packet, which says the worker takes only those');
-  const one = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}).id);
-  assert.ok(one.includes('### Meaning: How each scenario is shown (the rows for the requirements these tasks realize)\n\n| Item |') && one.includes('| alpha | Notes can be searched | A word finds a note |') && !one.includes('### Meaning: Decisions'));
   assert.equal(calls().find(c => c[0] === 'run').at(calls().find(c => c[0] === 'run').indexOf('--title') + 1), 'execution · tasks 2 · p1');
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')));
   const two = hand(ctx(wt, {launcher: fake({inspect: {out: {Status: 'idle'}}}).l}), {...P, unit: 'tasks', tasks: '1,2'});
@@ -142,18 +136,13 @@ test('B packet delivery-review: the handed skeleton holds the headings due for t
 }));
 
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;
-test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-questions, no-such-task, dirty-worktree, no-such-model; nothing written', () => inRepo(repo => {
+test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, dirty-worktree, no-such-model; nothing written', () => inRepo(repo => {
   const {l, calls} = fake();
   refused('not-started', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   const dir = begin(repo);
   for (const k of ['question', 'report', 'note']) researchDraft(repo, k);
   refused('wrong-unit', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'tasks', tasks: '1'}), /planning cannot hand tasks; it can hand planning, research/);
   refused('no-launcher', () => hand(ctx(repo), {name: 'p1', unit: 'research'}));
-  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), /not filled in/);
-  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research', questions: '2'}), /no question 2/);
-  writeFileSync(join(dir, 'research.question.md'), 'not a ledger\n\n---\n\nentry: ?\nbad line here\n');
-  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   refused('no-such-model', () => hand(ctx(repo, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {name: 'p1', unit: 'research'}));
   hand(ctx(repo, {launcher: fakeResearch(repo, {'provider models pi': {err: 'cannot say', code: 1}}).l}), {name: 'p1', unit: 'research'});   // null: accepted
@@ -166,8 +155,6 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-quest
   git(wt, 'checkout', 'README.md');
   passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
-  refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks'}), /give --tasks/);
-  refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '3'}), /no task 3/);
   assert.ok(noHand(wt) && noHand(repo));
   assert.ok(!calls().some(c => c[0] === 'run'));
 }));
@@ -478,13 +465,6 @@ test('fix 7: a result taken twice (a wait cut short) is not appended twice', () 
   writeFileSync(file, JSON.stringify({...handJson(repo, r.id), state: 'running', taken: undefined, taking: true}));
   assert.equal(handWait(ctx(repo, {launcher: l}), {id: r.id}).state, 'returned');
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8'), report);
-}));
-
-test('fix 8: a task the plan text has no "### <n>." block for refuses no-such-task', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, HPLAN().replace('### 1. Add search', '### 01. Add search')), {l} = fake();
-  passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
-  refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /no block "### 1\."/);
 }));
 
 test('fix 9: starting the same review again keeps the independent record while the draft is as taken', () => inRepo(repo => {
@@ -1108,7 +1088,7 @@ test('pure research packet: selected questions are fenced, and missing, unfilled
 });
 
 test('pure tasks packet: task scope, pinned eligible terms, related meaning and plan-review notes over plain plan and ledger data', () => {
-  const text = ATOMIC_PLAN(), plan = parsePlan(text);
+  const text = ATOMIC_PLAN().replace('Mechanical: ineligible: it needs judgment about the wording', 'Mechanical: ineligible: it needs judgment about the wording\nActions: ACTION-TWO-MARK'), plan = parsePlan(text);
   const note = `entry: 2\nkind: plan-review\nrecord: plan-ledger\nplan: p1\naction: plan-review\nroute: findings\ndate: 2026-12-14\nsession: s\nbase: a\nsummary: s\n\n- [note] NOTE-MARK · evidence: x\n`;
   const r = tasksPacket({text, plan, tasks: [1], commit: 'abc123', planFormat: '', itemCaps: ['notes'], kt: null, ledgerText: note, pinned: null});
   assert.deepEqual(r.numbers, [1]);
@@ -1121,8 +1101,20 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.ok(heads.includes('The pinned terms of task 1'));
   assert.ok(heads.includes('Meaning: Executive summary'));
   assert.ok(heads.includes('Notes from the plan review'));
+  assert.ok(heads.some(h => h.startsWith('Meaning: How each scenario is shown')));
+  assert.ok(r.inputs.some(x => x.heading.startsWith('Meaning: How each scenario is shown') && x.body.includes('| alpha | Notes can be searched |')));
+  assert.ok(heads.includes('Tests') && heads.includes('Documentation'));
   assert.ok(r.intro.includes('Actions:" line are approved'));
   assert.match(r.inputs.find(x => x.heading === 'Task 1').body, /search\.txt/);
+  const two = tasksPacket({text, plan, tasks: [2], commit: 'abc123', planFormat: ''});
+  const body2 = two.inputs.find(x => x.heading === 'Task 2').body;
+  assert.match(body2, /TASK-TWO-MARK/);
+  assert.match(body2, /Actions: ACTION-TWO-MARK/);
+  assert.ok(!two.inputs.some(x => /TASK-ONE-MARK/.test(x.body)), 'only the tasks asked are included');
+  const heads2 = two.inputs.map(x => x.heading);
+  assert.ok(heads2.includes('Meaning: Executive summary') && heads2.includes('Meaning: Decisions'));
+  assert.ok(!heads2.some(h => h.startsWith('Meaning: How each scenario is shown')), 'task 2 realizes Decisions: no scenario rows');
+  assert.ok(heads2.includes('Tests') && heads2.includes('Documentation'));
   assert.throws(() => tasksPacket({text, plan, tasks: [9], commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
   assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
   const noBlock = text.replace(/### 1\. [^\n]*/, '### One');

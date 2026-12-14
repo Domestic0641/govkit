@@ -12,7 +12,7 @@ import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {hold, level} from '../../govkit/bin/lib/level.mjs';
-import {hand, handWait, status, sizeOf, splitPacket, packetDiffSection, settledFindings, meaningReReview, costLine} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, status, sizeOf, packetDiffSection, settledFindings, meaningReReview, costLine} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
@@ -161,19 +161,6 @@ test('re-review: after --unchanged the packet gives the reason to judge and the 
   assert.ok(!p.includes('Unchanged since its approval') && !p.includes('Against the Meaning the owner last approved'), 'the same diff is not printed twice');
 }));
 
-test('re-review: only the newest earlier review gives its finding lines; the others are named', () => inRepo(repo => {
-  const wt = planned(repo);
-  findings(wt, 'plan-review');
-  sendBack(wt, fixMeaning, true);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  fillFile(reviewDraft(wt), {open: true}); route(ctx(wt), {...P, action: 'plan-review', route: 'findings'});
-  sendBack(wt, t => t.replace('plain grep and an index', 'plain grep and two indexes'), true);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const p = handed(wt, 'plan-review');
-  assert.equal(count(p, /^Entry \d+ \(findings\):$/gm), 1);
-  assert.match(p, /Entry \d+ \(findings\):\n- \[corrected\] a finding · touches: meaning · why: done in the test\n\nThe findings of the earlier entries 2 were settled before entry \d+\./);
-}));
-
 test('delivery disposition: tasks: the plan review\'s notes, and after a delivery review with findings its lines to fix, are in the packet', () => inRepo(repo => {
   const wt = planned(repo);
   start(ctx(wt), {action: 'plan-review', ...P});
@@ -227,13 +214,6 @@ test('re-review: a changed Meaning gives the bounded delivery-review packet with
 }));
 
 test('packet: a short packet is one file; a long one is part files cut at a heading or blank line, the result section in the last', () => inRepo(repo => {
-  assert.equal(sizeOf('a\n'.repeat(420)), 'It is 420 lines.');
-  assert.equal(sizeOf('a\n', ['/x/packet.1.md', '/x/packet.2.md']), 'It is in 2 parts: read /x/packet.1.md, /x/packet.2.md in order, each whole.');
-  const body = Array.from({length: 40}, (_, k) => `## Part ${k}\n\n${'word '.repeat(60)}\n`).join('\n'), tail = '## Result to fill\n\nTAIL\n';
-  const parts = splitPacket(body, tail, 3000);
-  assert.ok(parts.length > 2 && parts.every(x => x.length <= 3000) && parts.join('') === body + tail && parts.slice(1).every(x => x.startsWith('## ')) && parts.at(-1).endsWith('TAIL\n'));
-  assert.deepEqual(splitPacket('short\n', 'tail\n'), ['short\ntail\n']);
-  assert.equal(splitPacket('x'.repeat(50) + '\n', 'T', 40).join(''), 'x'.repeat(50) + '\nT');
   const wt = planned(repo, undefined, false, HPLAN().replace('TASK-ONE-MARK', `TASK-ONE-MARK\n${'filler line of some length\n\n'.repeat(1500)}`));
   start(ctx(wt), {action: 'plan-review', ...P});
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), p = packetOf(wt, r.id), dir = join(wt, '.govkit', 'hand', r.id);
@@ -259,15 +239,6 @@ test('packet: the research rule is carried whole for research and a first plan r
   const t = handed(wt, 'tasks', {tasks: '1'});
   assert.ok(!t.includes('## Rule `research`') && !t.includes('already holds') && /## Not included here\n\n- \*\*Research\*\*[^\n]*`govkit rule research` prints it\./.test(t));
   assert.equal(count(t, /^kind: evidence$/gm), 1);
-}));
-
-test('wait: a cost of 0 prints no cost figure, only that the launcher reported none', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fakeResearch(repo, {inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0}}}});
-  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
-  writeResult(repo, r.id, {summary: 'REPORT-MARK', outcome: 'answered'});
-  const out = handWait(ctx(repo, {launcher: l}), {id: r.id}).output;
-  assert.ok(out.includes('cost: not reported by the launcher\n') && !/cost: 0/.test(out));
 }));
 
 test('wait: when the launcher reports no cost, the worker\'s session log gives it, and says so; with no log, not reported', () => inRepo(repo => {

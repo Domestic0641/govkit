@@ -590,7 +590,6 @@ test('simple work by the yes to its item, raised off the path after its plan was
   const n = nextAction(wt);
   assert.equal(n.action, 'planning'); assert.match(n.why, /yes to what is wanted is not an approval of the plan, so the reviewed plan is put to the owner next/);
   refused('not-next', () => start(ctx(wt), {action: 'execute', name: 'p1'}), 'stop');
-  refused('plan-not-approved', () => checkReviewedPlan(wt, {name: 'p1', kind: 'plan', label: 'plan p1'}, ''), 'owner-action');
   // the ratings stay raised: lowering back to the simple path needs the owner
   refused('lower-needs-owner', () => raise(wt, ['reach', 'low'], 'lowered again'), 'stop');
 }));
@@ -621,7 +620,6 @@ test('reviewed first: plan written with no owner commits the plan and its ledger
   const n = nextAction(wt);
   assert.equal(n.action, 'planning'); assert.match(n.why, /reviewed before the owner was asked, and they have not approved it yet[^\n]*govkit route planning p1 "plan approved"/);
   for (const a of ['execute', 'delivery-review', 'completion']) assert.throws(() => start(ctx(wt), {action: a, name: 'p1'}), /(not-next|plan-not-approved) \((stop|owner-action)\)/, a);
-  refused('plan-not-approved', () => checkReviewedPlan(wt, T, ''), 'owner-action');
 }));
 
 test('reviewed first: a plan with openness middle or high is refused without the owner\'s words, as before', () => inRepo(repo => {

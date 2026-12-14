@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, readFileSync, existsSync, rmSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
-import {hand, handWait, handStop, handAgain, handReconcile, handCheck, status, expectedMinutes, expectedFrom, expectedWords, wakeTimesOf, firstCheckOf, timerName, kindOfWork, STARTING_MINUTES, draftsLockPath, refuseWhilePlanner, closeDecision} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, handStop, handAgain, handReconcile, handCheck, status, expectedFrom, expectedWords, wakeTimesOf, firstCheckOf, timerName, kindOfWork, STARTING_MINUTES, draftsLockPath, refuseWhilePlanner, closeDecision} from '../../govkit/bin/lib/hand.mjs';
 import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
 import {git, KIT, toMeaning, built} from './fixtures.mjs';
@@ -16,8 +16,6 @@ import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writ
 after(cleanup);
 
 const asked = repo => writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));
-// A commit on a branch that records `minutes` for a kind, as a route does.
-const recorded = (repo, kind, minutes, i = 0) => git(repo, 'commit', '--allow-empty', '-q', '-m', `planning: x ${i}\n\nGovkit-Worker-Result: kind=${kind};minutes=${minutes};came=later`);
 const zoneOf = args => args[args.indexOf('--timezone') + 1];
 const heartbeats = calls => calls().filter(c => c[0] === 'heartbeat' && c[1] === 'create');
 
@@ -50,30 +48,6 @@ test('a hand-over returns at once: the worker has the notice, one timer named fo
     assert.match(r.output, /end this turn now\. Do not run govkit hand wait: the host tells this session when the worker ends/);
     assert.match(r.output, /see govkit rule workers/);
     assert.ok(!/Then: govkit hand wait/.test(r.output) && !/run: govkit hand wait/.test(r.output), 'no wait command: the session does not wait');
-  });
-});
-
-test('the expected time is the starting figure below five recorded results, their middle from five, or the minutes given; and it says which', async () => {
-  const svc = await service();
-  inRepo(repo => {
-    begin(repo); asked(repo);
-    const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, run = (extra = {}) => { const {l} = fakeResearch(repo); return hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research', ...extra}); };
-    assert.deepEqual(expectedMinutes(repo, 'research'), {minutes: 10, source: 'starting figure', n: 0});
-    for (const [i, m] of [4, 6, 8, 12].entries()) recorded(repo, 'research', m, i);
-    recorded(repo, 'tasks', 90, 9);   // another kind does not count
-    assert.deepEqual(expectedMinutes(repo, 'research'), {minutes: 10, source: 'starting figure', n: 4});
-    assert.match(run().output, /^expected: 10 minutes \(the starting figure for research; only 4 recorded, five are needed to measure it\)$/m);
-    recorded(repo, 'research', 30, 5);
-    assert.deepEqual(expectedMinutes(repo, 'research'), {minutes: 8, source: 'measured', n: 5}, 'the middle of 4, 6, 8, 12, 30');
-    const measured = run();
-    assert.match(measured.output, /^expected: 8 minutes \(the middle of 5 recorded research results\)$/m);
-    assert.equal(handJson(repo, measured.id).expected.source, 'measured');
-    const given = run({minutes: 45});
-    assert.match(given.output, /^expected: 45 minutes \(as given with the hand-over\)$/m);
-    assert.deepEqual(handJson(repo, given.id).expected, {minutes: 45, source: 'given', n: 0});
-    recorded(repo, 'research', 2, 6);
-    assert.equal(expectedMinutes(repo, 'research').minutes, 7, 'the middle of an even count is the mean of the two in the middle: 2, 4, 6, 8, 12, 30');
-    refused('bad-minutes', () => run({minutes: 0}), /--minutes/);
   });
 });
 

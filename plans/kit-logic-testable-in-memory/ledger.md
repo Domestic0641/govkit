@@ -678,3 +678,155 @@ summary: the owner answered 3 rounds of findings
 - entry 2
 - entry 3
 - entry 10
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: bf4f720f0
+summary: Ran the mechanical hotspot audit over the 5 targeted govkit/bin/lib modules and 11 targeted tests/govkit files, and recorded the ranked candidate baseline.
+task: 1
+outcome: done
+worker: tasks-20261214231423 · deepseek/deepseek-flash
+
+
+## Done
+Mechanical hotspot audit completed read-only (Write: none in the worktree); findings recorded here as the four-step methodology baseline.
+
+Module hotspot table (504 git history looked at over the last 100 commits touching each file; I/O-call counts are grep hits for filesystem/git/subprocess/network call tokens):
+
+| Rank | Module | LOC | Commits (last 100) | Diff churn | I/O-call hits |
+| 1 | govkit/bin/lib/action.mjs | 2643 | 100 | 3929 | 114 |
+| 2 | govkit/bin/lib/hand.mjs | 1739 | 80 | 2929 | 50 |
+| 3 | govkit/bin/lib/deliver.mjs | 1312 | 45 | 2516 | 79 |
+| 4 | govkit/bin/lib/complete.mjs | 749 | 40 | 1317 | 41 |
+| 5 | govkit/bin/lib/loop.mjs | 834 | 10 | 1060 | 20 |
+
+Test hotspot table (duration from plans/code-design-and-test-separation-standard/test-times.json; helper counts are grep occurrences of the named helpers/fake* identifiers):
+
+| Rank | Test file | Seconds | Tests | LOC | inRepo | openAndPlan | toCompletion | fake* |
+| 1 | tests/govkit/action-corrections.test.mjs | 113.9 | 50 | 1243 | 56 | 20 | 0 | 0 |
+| 2 | tests/govkit/complete-merge.test.mjs | 110.5 | 37 | 634 | 41 | 5 | 3 | 2 |
+| 3 | tests/govkit/delivery-gates.test.mjs | 100.7 | 29 | 725 | 28 | 7 | 0 | 4 |
+| 4 | tests/govkit/action-intent.test.mjs | 98.7 | 81 | 1541 | 80 | 21 | 0 | 12 |
+| 5 | tests/govkit/hand-packets.test.mjs | 86.1 | 63 | 1160 | 64 | 0 | 0 | 77 |
+| 6 | tests/govkit/complete-clones-and-checks.test.mjs | 85.4 | 22 | 406 | 20 | 3 | 5 | 0 |
+| 7 | tests/govkit/deliver.test.mjs | 74.4 | 36 | 624 | 31 | 7 | 0 | 0 |
+| 8 | tests/govkit/hand-rereview.test.mjs | 73.5 | 37 | 791 | 39 | 2 | 0 | 24 |
+| 9 | tests/govkit/hand-return.test.mjs | 51.2 | 59 | 990 | 47 | 0 | 0 | 22 |
+| 10 | tests/govkit/check-route.test.mjs | 42.6 | 32 | 619 | 30 | 2 | 4 | 4 |
+| 11 | tests/govkit/open.test.mjs | 41.7 | 33 | 720 | 36 | 0 | 0 | 0 |
+
+Baseline totals: 5 modules = 7277 LOC; 11 test files = 9453 LOC. The 11 targeted test files account for 878.7 recorded test-seconds (recorded project total 419.7 s).
+
+Step-1 ranked candidate order by combined cost/duplication signal:
+1. action.mjs + action-corrections.test.mjs / action-intent.test.mjs (largest module, 100/100 commits, 3929 churn, 114 I/O hits; slowest tests, heavy inRepo/openAndPlan use).
+2. hand.mjs + hand-packets.test.mjs / hand-rereview.test.mjs / hand-return.test.mjs (second-largest, high churn and I/O, 77 fake helpers and high inRepo counts).
+3. deliver.mjs + deliver.test.mjs / delivery-gates.test.mjs (high I/O mixing, 79 hits; two ~75-100 s tests with many inRepo cases).
+4. complete.mjs + complete-merge.test.mjs / complete-clones-and-checks.test.mjs (40 commits, 1317 churn, 41 I/O; slowest per-test durations).
+5. loop.mjs + check-route.test.mjs / open.test.mjs (lowest churn/commits but 20 I/O hits; tests 41-43 s each).
+
+## Proof observed
+- Command: wc -l govkit/bin/lib/action.mjs govkit/bin/lib/hand.mjs govkit/bin/lib/deliver.mjs govkit/bin/lib/complete.mjs govkit/bin/lib/loop.mjs
+- Expected: exits 0 and prints non-zero line counts for all 5 modules (snapshot-safe, no git directory required).
+- Observed: exit 0; output "2643 action.mjs, 1739 hand.mjs, 1312 deliver.mjs, 749 complete.mjs, 834 loop.mjs, 7277 total".
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: bf4f720f0
+summary: Fixed routeRun's const r reassignment and verified the restored open-findings and task-format refusals; removed duplicated scratch-repo pure-decision tests and pure assertions from the four action test suites while retaining shell wiring and real-git lifecycle coverage.
+task: 7
+outcome: done
+worker: tasks-20261214231453 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: changed `routeRun`'s `const {r, routes} = routeNamed(...)` to `let` so the route destination reassignments work and the `open-findings` and `/task 1|Write|Mechanical/` refusals execute as before.
+- `tests/govkit/action-corrections.test.mjs`: removed the two duplicate `checkReviewedPlan` plan-not-approved assertions already covered by the in-memory `reviewedPlanRefusal` test, retaining all real-git correction, fresh-plan, routing and disposition lifecycle tests.
+- `tests/govkit/action-intent.test.mjs`: removed the scratch-repo `plan-exists` default-branch decision case from the start refusal test (already covered by the in-memory `startAdmission` test), retaining the shell wiring checks.
+- `tests/govkit/check-route.test.mjs`: removed the duplicated `--check` no-check decision tests for intent approval and accepted completion, both covered by the in-memory `routeCheckGate` test, retaining the check shell, summary and lifecycle tests.
+- `tests/govkit/open.test.mjs`: removed the pure item-not-submitted draft test and pure item/plan validation assertions in the open refusal and plan-written tests, retaining shell preconditions, branch/worktree lifecycle and live item/draft checks.
+
+## Proof observed
+`node --test --test-name-pattern="pure|open-findings|Write|Mechanical" tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs` passed: 25 tests, 25 pass, 0 fail (6.4 s).
+
+## Differs from the task
+No; action-corrections had no whole scratch-repo test devoted only to a pure decision still uncovered elsewhere, so its duplicated pure assertions were removed while real-git lifecycle coverage stayed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: bf4f720f0
+summary: Removed duplicated scratch-repo pure-decision tests from the five hand, complete and delivery-gates suites while retaining shell-wiring and real-git/fake-launcher lifecycle coverage, and moved the task-packet content assertions into the in-memory pure tasksPacket test; the pure proof passes 17 tests with 0 failures.
+task: 8
+outcome: done
+worker: tasks-20261214231751 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/hand-packets.test.mjs`: trimmed the duplicated task-packet content test to shell wiring (launcher title/workspace and multi-task skeleton), removed duplicated pure refusal cases from the refusal test and the duplicate task-no-block refusal test, and moved the task content assertions (Actions line, Decisions, scenario rows, Tests/Documentation, scope) into the in-memory pure tasksPacket test.
+- `tests/govkit/hand-rereview.test.mjs`: removed the duplicated scratch finding-section test, moved the cost-zero branch to the existing pure costLine coverage while keeping the session-log cost wiring test, and removed direct splitPacket/sizeOf assertions from the shell split-packet test while keeping its long-packet file-splitting wiring.
+- `tests/govkit/hand-return.test.mjs`: removed the scratch expected-time test and its helper, retaining the pure expectedFrom/expectedWords tests and the fake-launcher/git hand-return lifecycle tests.
+- `tests/govkit/complete-clones-and-checks.test.mjs`: removed duplicated scratch project-check reuse pure-decision cases (code changed, default moved, no recorded pass, merge coverage matching/other inputs), retaining the project-check-once/start-check shell wiring, the in-context re-check lifecycle test, and all real clone/bare-origin/fetch tests.
+- `tests/govkit/delivery-gates.test.mjs`: removed duplicated scratch correction destination tests, the verdict-running pure-currentResult case and its helper/import, retaining the pure correction/verdict tests and the real repository settlement and evidence-guard lifecycle tests.
+
+## Proof observed
+`node --test --test-name-pattern="pure" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` — 17 tests, 17 pass, 0 fail · passed.
+
+## Differs from the task
+Minor: moved the task-packet content assertions from the removed scratch packet test into the existing pure tasksPacket test, and kept the record-new and project-check-once/in-context-recheck shell tests because they are not duplicated by the in-memory pure tests.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

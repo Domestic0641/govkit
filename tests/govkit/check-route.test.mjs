@@ -202,19 +202,6 @@ test('an approval changed after the check is refused and the check prints its su
   assert.ok(entry.body.includes(`## Shown to the owner\n${LOOK}${ITEM_BLOCK('notes', 'alpha', 'existing', 'Notes can be searched')}\n\n### Actions that need your yes`) && !entry.body.includes('Alpha adds search; nothing else.'), 'the record holds the composed text, not the hand-written one');
 }));
 
-test('an owner route refuses without a check', () => inRepo(repo => {
-  seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
-  const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'};
-  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
-  fill(join(dir, 'governance-ledger.approval.md'));
-  refused('no-check', () => route(ctx(repo), args), 'stop');
-  assert.equal(readRecord(repo, 'items/alpha.md'), null);
-  // with the check taken, the same call goes through
-  route(ctx(repo), {...args, check: true});
-  assert.match(route(ctx(repo), args).output, /^commit: /);
-}));
-
 test('the early plan check does not refuse on the template\'s untouched Tasks part', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md'), opened = readFileSync(plan, 'utf8');
@@ -269,13 +256,6 @@ test('accepted compares nothing written after the answer, and needs a check', ()
   assert.match(out, /\nstill to write after the owner answers: plan-ledger\.completion\.md\n/);
   fill(join(draftsIn(wt), 'plan-ledger.completion.md'), {extra: {outcome: 'accepted', summary: 'COMPLETION-MARK'}});
   assert.match(route(ctx(wt), {...args, owner: 'Yes, accepted'}).output, /merge/);
-}));
-
-test('accepted compares: no check was run, so it is refused', () => inRepo(repo => {
-  seed(repo); approveIntent(repo);
-  const wt = toCompletion(repo);
-  readyCompletion(wt);
-  refused('no-check', () => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', owner: 'Yes'}), 'stop');
 }));
 
 // A real records commit and worktree are needed to verify the sequence survives the handoff.

@@ -23,8 +23,6 @@ import {fake, packetOf, cleanup as handCleanup, ctx as hostCtx} from './hand-sha
 import {reviewed, commitOnMain, cleanup as completeCleanup} from './complete-shared.mjs';
 
 after(() => { handCleanup(); completeCleanup(); });
-// The verification-run module is what task 7 adds; until then an early verdict cannot be pinned to a real run.
-const R = await import('../../govkit/bin/lib/verification-run.mjs').catch(() => null);
 const commit = (wt, m) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
 const P = {name: 'p1'};
 const PROOF = '`test -f search.txt` shows the file';
@@ -119,24 +117,6 @@ test('packet: a repeat delivery packet locates the earlier review and its eviden
 }));
 
 // ---- correction
-function correctDelivery(wt, {incomplete = false, disposition = 'review'} = {}) {
-  const c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
-  deliveryReview(wt, ['- [open] the check has no timing evidence · evidence: the check · touches: delivery']);
-  const f = finding.findingsOf(read(ledger)).findLast(x => x.status === 'open');
-  assert.ok(f, 'the delivery review recorded an open finding');
-  if (incomplete) {
-    const es = parseLedger(read(ledger)).entries;
-    const worker = es.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence'));
-    assert.ok(worker);
-    writeFileSync(ledger, appendEntry(read(ledger), worker.raw.replace(/^entry: .*$/m, `entry: ${es.at(-1).number + 1}`).replace(/^outcome: .*$/m, 'outcome: partly done')));
-    commit(wt, 'record a later incomplete task');
-  }
-  start(c, {action: 'planning', name: 'p1'});
-  finding.settle(c, {name: 'p1', ref: finding.idOf(f), status: 'corrected', touches: 'delivery', why: 'Only the missing timing evidence was supplied.'});
-  const actual = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${finding.idOf(f)}=${disposition}`]});
-  return {shown: actual.output, saved: next(c, {name: 'p1'})};
-}
-
 test('pure: correction declarations and delivery lines are decided from plain ledger text', () => {
   assert.deepEqual(parseDeclaration('1.2=review'), {id: '1.2', review: true, tasks: []});
   assert.deepEqual(parseDeclaration('1.2=2,1,2'), {id: '1.2', review: false, tasks: [1, 2]});
@@ -170,18 +150,6 @@ test('pure: verdict state and current result are decided from plain verdicts, in
   assert.equal(currentResult({...rec, request: {...request, limit: 60}}, {inputs, request}), null);
   assert.equal(currentResult(rec, {inputs: {...inputs, proofs: {1: 'e'.repeat(64)}}, request}), null);
 });
-
-test('correction: an evidence-only settlement returns to the delivery review without a do-nothing execute', () => inRepo(repo => {
-  const {shown, saved} = correctDelivery(delivered(repo));
-  assert.equal(saved.action, 'delivery-review', 'only evidence was missing, so no execute is saved as next');
-  assert.match(shown, /^next: delivery-review for plan p1$/m, 'the shown next action agrees with the saved one');
-}));
-
-test('correction: a later incomplete task is not skipped, and the displayed next action agrees', () => inRepo(repo => {
-  const {shown, saved} = correctDelivery(delivered(repo), {incomplete: true});
-  assert.equal(saved.action, 'execute', 'an incomplete task still needs work');
-  assert.match(shown, /^next: execute for plan p1$/m);
-}));
 
 test('correction: a later review carries the earlier conclusions and re-examines only what changed', () => inRepo(repo => {
   const wt = delivered(repo);
@@ -357,15 +325,6 @@ test('verdict: evidence read against an older base, or asserted without provenan
     stopsWith(() => passDeliveryReview(wt), /base|stale|authority|provenance|evidence/i);
   });
 });
-
-test('verdict: a passing verdict is refused while a check generation is still running', () => inRepo(repo => {
-  const wt = delivered(repo);
-  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
-  fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'));
-  assert.ok(R, 'the verification-run module is not yet built');
-  R.begin(wt, {name: 'p1', inputs: {}});
-  stopsWith(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}), /running|unfinished|check/i);
-}));
 
 // A plan delivered and then revised only in the plan: a raised rating needs a fresh review of the plan, which passes on the plan alone, and then a
 // task-only correction commits the plan and its ledger. Both commits sit after the task's evidence; `evidence` breaks that entry as breakEvidence

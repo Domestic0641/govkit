@@ -282,32 +282,6 @@ test('project check once: the delivery review runs it, --check and the merge reu
   assert.equal(n.runs(), 1, 'never again');
 }));
 
-test('project check: code changed since the pass, the check runs once and --check records it for the merge', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  writeFileSync(join(wt, 'search.txt'), 'changed after the review\n'); git(wt, 'commit', '-q', '-am', 'change the code');
-  readyCompletion(wt);
-  assert.match(checkOut(wt), /\nproject check: passed\n/);
-  assert.equal(n.runs(), 2);
-  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
-  assert.equal(n.runs(), 2);
-}));
-
-test('project check: the default branch moved since the pass, the check runs again', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  commitOnMain(repo, {'other.txt': 'main moved\n'});
-  readyCompletion(wt);
-  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
-  assert.equal(n.runs(), 2);
-}));
-
-test('project check: no recorded pass, the check runs once at the merge', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo);
-  commitOnMain(repo, {'govkit.yaml': n.config}, 'config');
-  readyCompletion(wt);
-  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
-  assert.equal(n.runs(), 1);
-}));
-
 test('project check: completion reuses the passing project check recorded by an in-context delivery re-check', () => inRepo(repo => {
   const n = counted();
   seed(repo);
@@ -340,30 +314,6 @@ test('project check: completion reuses the passing project check recorded by an 
   assert.equal(n.runs(), reviewed, 'no project check ran for the completion check');
   assert.match(accept(wt).output, /\nproject check: passed at the delivery review on this code; not run again\n/);
   assert.equal(n.runs(), reviewed, 'no project check ran at the merge');
-}));
-
-// ---- merge coverage (plan delivery-check-coordination, task 6): the recorded pass covers the candidate and inputs it was
-// made for, and nothing else.
-test('coordination: merge coverage — the matching candidate reuses the delivery review\'s pass, so the check runs once', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  assert.equal(n.runs(), 1, 'the delivery review ran it');
-  readyCompletion(wt);
-  assert.match(checkOut(wt), /\nproject check: passed at the delivery review on this code; not run again\n/);
-  assert.equal(n.runs(), 1, 'the merge runs no second check for the same candidate');
-}));
-test('coordination: merge coverage — a pass recorded for other inputs is not coverage, so the merge runs the full check', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
-  const m = /^- Inputs: version (\d+) · project ([0-9a-f]{64})/m.exec(text);
-  assert.ok(m, 'the delivery review recorded its input identity');
-  // The same candidate and base, with the check's own input identity changed: a result of other inputs cannot stand for this merge.
-  const other = m[2] === 'f'.repeat(64) ? 'e'.repeat(64) : 'f'.repeat(64);
-  writeFileSync(ledger, text.replace(m[0], `- Inputs: version ${m[1]} · project ${other}`));
-  git(wt, 'add', '-A'); git(wt, 'commit', '-qa', '--amend', '--no-edit');
-  readyCompletion(wt);
-  const out = checkOut(wt);
-  assert.match(out, /\nproject check: passed\n/, `the check ran for the merge: ${out}`);
-  assert.equal(n.runs(), 2, 'the merge ran the project check itself');
 }));
 
 // ---- deferred cleanup (plan delivery-check-coordination, task 7): a run that may still be going keeps its storage, a later

@@ -1436,7 +1436,7 @@ function routeRun(ctx, opts) {
   const a = doc.actions.find(x => x.id === action);
   const phaseOneApproval = action === 'planning' && ['intent approved', 'intent approved and planning'].includes(name);
   if (opts.start !== undefined && !phaseOneApproval) throw refuse('bad-start', 'retry-safe', '--start is only for intent approval.');
-  const {r, routes} = routeNamed({a, action, name});
+  let {r, routes} = routeNamed({a, action, name});
   // A step cannot be recorded as done while a worker handed for it is out; the three routes that give a step up stop that worker instead (below, before they commit).
   const givingUp = ['blocked', 'findings', 'withdrawn'].includes(name), outNow = outFor(ctx, {target: t.label, action});
   routeWorkerOutRefusal({action, name, t, outNow});
