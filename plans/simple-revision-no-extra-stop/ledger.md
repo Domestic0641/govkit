@@ -877,3 +877,108 @@ reviewer: same context · model unknown
 
 ## Findings
 - [corrected] Merging main (f3a7f7148, 1391e737c) changed the code tree after execute: delivered (478fee732), so repairFreshness requires fresh evidence entries for tasks 3, 5, 7 on the merged tree · evidence: route delivery-review passed refused with repair-outstanding · touches: delivery · why: Re-record evidence for tasks 3, 5, 7 on the merged tree (1391e737c) where delivery check 0010-8e0a6305 already passed all 7 task proofs and the full suite.
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d53af222-c558-4ae0-8a6b-896032d6d81c
+authority: none needed
+base: 0a2645e4b
+summary: task 3: Key execution-findings rounds to routed return events (verified on merged tree)
+task: 3
+outcome: done
+worker: this session
+
+## Done
+- Confirmed Task 3's `roundsSince` changes in `govkit/bin/lib/finding.mjs` and `tests/govkit/action-corrections.test.mjs` remain intact and passing after merging `main` (`f3a7f7148`, `1391e737c`).
+
+## Proof observed
+- Mechanical check `0010-8e0a6305` on `1391e737c` ran `node --test --test-name-pattern="roundsSince" tests/govkit/action-corrections.test.mjs` (exit 0, 2/2 passing) and the full project suite (exit 0) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d53af222-c558-4ae0-8a6b-896032d6d81c
+authority: none needed
+base: 0a2645e4b
+summary: task 5: Allow unapproved review-first plans to switch to ask-first when openness rises (verified on merged tree)
+task: 5
+outcome: done
+worker: this session
+
+## Done
+- Confirmed Task 5's changes in `govkit/bin/lib/level.mjs` and `tests/govkit/action-intent.test.mjs` remain intact and passing after merging `main` (`f3a7f7148`, `1391e737c`).
+
+## Proof observed
+- Mechanical check `0010-8e0a6305` on `1391e737c` ran `node --test --test-name-pattern="review-first|ask-first|level" tests/govkit/action-intent.test.mjs` (exit 0, 9/9 passing) and the full project suite (exit 0) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d53af222-c558-4ae0-8a6b-896032d6d81c
+authority: none needed
+base: 0a2645e4b
+summary: task 7: Unify fresh-plan re-review decision and render delta-only revised asks (verified on merged tree)
+task: 7
+outcome: done
+worker: this session
+
+## Done
+- Confirmed Task 7's changes in `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/check-route.test.mjs`, and `tests/govkit/hand-rereview.test.mjs` remain intact and passing after merging `main` (`f3a7f7148`, `1391e737c`).
+
+## Proof observed
+- Mechanical check `0010-8e0a6305` on `1391e737c` ran `node --test --test-name-pattern="revised|re-check|fresh|raised" tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs` (exit 0, 9/9 passing) and the full project suite (exit 0) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
