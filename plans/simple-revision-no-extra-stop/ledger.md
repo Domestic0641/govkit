@@ -982,3 +982,60 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 21
+kind: delivery-review
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: d53af222-c558-4ae0-8a6b-896032d6d81c
+authority: none needed
+base: 5ecc0b25d
+summary: Delivery passed: all 7 task proofs and the full 1204-test project check pass at 5ecc0b25d (merged cleanly with main).
+reviewer: same context · model unknown
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern="approvedOf|revisedShown|protectedChanges" tests/govkit/plan.test.mjs` · exit 0 · expected exit 0
+- task 2 · `node --test --test-name-pattern="parseParts|checkPlanRefs|capabilities|itemCoverage" tests/govkit/plan.test.mjs` · exit 0 · expected exit 0
+- task 3 · `node --test --test-name-pattern="roundsSince" tests/govkit/action-corrections.test.mjs` · exit 0 · expected exit 0
+- task 4 · `node --test --test-name-pattern="raised|Risk|Openness|Reach|record submit" tests/govkit/record.test.mjs` · exit 0 · expected exit 0
+- task 5 · `node --test --test-name-pattern="review-first|ask-first|level" tests/govkit/action-intent.test.mjs` · exit 0 · expected exit 0
+- task 6 · `node --test --test-name-pattern="simple|governance|restart|itemCovered" tests/govkit/action-corrections.test.mjs` · exit 0 · expected exit 0
+- task 7 · `node --test --test-name-pattern="revised|re-check|fresh|raised" tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · expected exit 0
+
+## Mechanical check
+- Size: 12 files changed, +662 -101 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 426.9 s (expected 360 s); 1204 tests
+- Inputs: version 1 · project 1f5d131b205af7cf434c3464bc6f4e380f967b468ccd3b55a02ff1976635c3a9 · proof 1 265bc8bab6fa6369b7e3149a93dc9a7a58de60320fe08c5a0de8ee0f1341b80a · proof 2 7a13f0bb7d01838ff6beb8800ef70d02e51203ebfe681225ff83cd7cbd4cdfc5 · proof 3 0f4736c74f725245e72535c5a65da62246365a208e62df387931f39cb1fb6eec · proof 4 d8fb12523aa848a54d1f91b60227eb093bc327077a6af587b8b2b072ac6667ac · proof 5 c1ac3e29ef69bda2321f155cd4d36416d170e3b6fd1d59eebb3385791db60e38 · proof 6 594ffd341a2876f11647f5e645b8aa7f9d1514ede0bbec3c1e89521dc3a39bfe · proof 7 da2a156894928c35ec00acd260cc1ddb8d07ca24032583121f217e9d9f4c822e
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed
+- Checked on: code 1a86743c80075f335570a2aab1b811d815b8f7b8 · default branch f19a118115f975788d2858e39984081072148350 · project check passed
+
+## What was read and what the check flagged?
+Read the mechanical check (`run 0010-8e0a6305`, reused at `5ecc0b25d`), the plan, all evidence entries including fresh entries for Tasks 3, 5, and 7 on the merged tree, and the changed files. The check flagged only that the project suite ran long (426.9 s vs 360 s expected, already offered as a follow-up) and no code or scope issues.
+
+## Is each task delivered as planned?
+Yes: all 7 tasks are delivered as planned, with all 7 task proofs and all 1204 project tests passing, and all prior findings (10.1, 10.2, 12.1, 17.1) resolved.
+
+## Did anything unplanned change?
+No: `Changed outside all task write scopes: none`, `Named by a step, and not changed: none`.
+
+## Was every action taken covered by an approval?
+Yes: none taken outside the change's own branch and the project's publishing setting.
+
+## Were the planned tests and documents made?
+Yes: all planned unit and integration tests in `tests/govkit/` were added and pass; no kit-text documents needed changes.
+
+## Is each scenario shown by evidence?
+Yes: every scenario in item `simple-revision-no-extra-stop` is covered by the passing task proofs and full 1204-test suite.
+
+## What could be improved
+- Merging `main` during `delivery-review` to resolve a conflict should not trip `repair-outstanding` when a fresh `deliver-check` has already passed on the merged tree (`govkit/bin/lib/deliver.mjs`).
+
+## Findings
+none
