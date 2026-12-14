@@ -18638,3 +18638,856 @@ Rules in: the guard's decision is one exact-string set comparison fed by `author
 ## Supersedes
 
 None.
+
+---
+
+entry: 246
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+authority: none needed
+base: 6c2158e58
+summary: Map capabilities, existing requirements, and ready-item overlaps for the four execution-loop recovery items
+concerns: execution-loop-fixes
+status: open
+
+## Question
+Which repository surfaces, existing capability requirements (`capabilities/execution.md`, `capabilities/review.md`, `capabilities/planning.md`, `capabilities/owner-approvals.md`, `capabilities/sessions.md`, `capabilities/completion.md`), and overlapping ready items (`simple-revision-no-extra-stop`, `loop-filing-receipt`, `loop-wait-timeout`, `research-completeness`) relate to the four proposed items: (1) execution loop runtime, isolation, and hand-over integrity (`collect()` check-after-wait, directory `Write:` matching in `hand.mjs`, loop save locking, `handCheck` excluding loop hands, refusal/retry/`cli`/session-close/stop fixes); (2) mechanical check timing, reuse, and delivery-review coordination (`backgroundHost` PID format, gating `needsFresh`/fresh reviewer on completed mechanical checks, eliminating triple proof runs and aligning file-boundary checks, `hold`/`go` review preservation); (3) protected-meaning boundary and simple-path revision (moving `Parts affected` and `Kit text proof` out of `approvedMeaning`, ownerless in-scope simple-plan revisions, per-cycle `execute: findings` round counting, non-escalating `Differs from the task`); and (4) kit verification blind spots (independent re-review after incomplete/substantive independent findings, seam-test and production-topology live-trial standards, reconciling already-landed ready items)?
+
+Decision served: for each of the four items, determine (a) which existing requirements already cover the defects vs which requirements need new or amended scenarios, (b) exact capability placement under rule `capabilities`, and (c) how to settle overlaps with `simple-revision-no-extra-stop`, `loop-filing-receipt`, `loop-wait-timeout`, and `research-completeness` (replace/update, drop, or keep apart with a written boundary).
+
+## Where to look
+Repository only: `capabilities/execution.md`, `capabilities/review.md`, `capabilities/planning.md`, `capabilities/owner-approvals.md`, `capabilities/sessions.md`, `capabilities/completion.md`, `records:items/` (especially `simple-revision-no-extra-stop`, `loop-filing-receipt`, `loop-wait-timeout`, `research-completeness`, `kit-logic-testable-in-memory`, `wanted-items-compatible`), `govkit/standards/testing.md`, `govkit/standards/live-checks.md`, `govkit/records/plan.md`, and `govkit/bin/lib/` (`loop.mjs`, `hand.mjs`, `deliver.mjs`, `action.mjs`, `plan.mjs`, `finding.mjs`, `verification-run.mjs`, `launch.mjs`).
+
+## Budget and stop
+Short repository-only survey (under 10 minutes). Stop once every requirement touched by the four items, every overlapping ready item, and the exact defect-fix vs requirement-change boundary for each item is verified with file and requirement ID citations.
+
+## Handed to
+Handed to a govkit research worker (`govkit hand execution-loop-fixes --unit research`) so Phase 1 stays within the planner's read limit and commits a repository research record.
+
+---
+
+entry: 247
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+authority: none needed
+base: 6c2158e58
+summary: Classify all open and offered follow-ups relevant to the four execution-loop recovery items and Phase 1 hygiene
+concerns: execution-loop-fixes
+status: open
+
+## Question
+Across all open and offered follow-ups in `records:follow-ups/` (especially those targeting `execution`, `review`, `planning`, `owner-approvals`, `sessions`, `completion`, or `new capability`), which follow-ups belong in each of the four proposed items (loop runtime/hand-over integrity; mechanical check timing/reuse/delivery-review coordination; protected-meaning boundary & simple-path revision; kit verification blind spots & suite/queue hygiene), which offered/duplicate/obsolete follow-ups should be recommended for keep, merge, or drop in the Phase 1 ask, and which remain open for other work?
+
+Decision served: populate `## Follow-ups read` in the Phase 1 approval draft completely and accurately, attach taken-up follow-ups to the right items, and bundle exact keep/merge/drop recommendations for offered, duplicate, or obsolete follow-ups into the single Phase 1 owner ask.
+
+## Where to look
+Repository only: `records:follow-ups/` (via `git show` or `bin/govkit follow-up list` / `show`) for all `open` and `offered` follow-ups, cross-checked against `plans/loop-wait-timeout/`, `plans/loop-filing-and-timeout/`, `plans/live-convergence/`, `plans/loop-dirty-and-draft/`, `plans/draft-plan-open/`, and `plans/phase-one-follow-up-hygiene/` to spot already-fixed or duplicate follow-ups.
+
+## Budget and stop
+Short repository-only inventory (under 10 minutes). Stop once every `offered` follow-up (all 18) and every relevant `open` follow-up across the affected capabilities is classified with exact follow-up IDs and recommended disposition (take up in item X / keep open / merge into Y / drop as already fixed).
+
+## Handed to
+Handed to a govkit research worker (`govkit hand execution-loop-fixes --unit research`) so the full follow-up inventory is complete and recorded in `records:research.md`.
+
+---
+
+entry: 248
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+authority: none needed
+base: 6c2158e58
+summary: Assess whether monolithic files and weak decision/I/O separation in govkit/bin/lib/ caused the loop failures and how to sequence refactoring with kit-logic-testable-in-memory
+concerns: execution-loop-fixes
+status: open
+
+## Question
+Is the way `govkit/bin/lib/` is structured (large multi-thousand-line files like `action.mjs`, `hand.mjs`, `plan.mjs`, `deliver.mjs`, `loop.mjs`, `launch.mjs` mixing pure decisions with git/filesystem/process I/O and duplicating boundaries across modules) a core underlying cause of the execution-loop, check-coordination, and testing failures? Specifically:
+1. Measure line counts and responsibility/I/O coupling across `govkit/bin/lib/*.mjs`, and map which concrete loop/check/meaning defects came from duplicated logic or tangled decision-vs-interface boundaries (e.g., three separate `Write:` matchers, `pid:` vs `pid-` split, `handCheck` vs loop ownership, `startReviewer`/`initiateCheck`/`needsFresh` coupling, and why tests mocked entire policies instead of testing pure cores + thin seams).
+2. Read prior research (`records:research.md` entry 88), ready item `records:items/kit-logic-testable-in-memory.md`, and follow-up `records:follow-ups/a-code-design-standard-ownership-of-stat-20261207.md`.
+3. Recommend whether to (a) refactor first (sequence `kit-logic-testable-in-memory` or a targeted functional-core/imperative-shell split ahead of the loop fixes), (b) do surgical boundary extraction inside Items 1–3 while fixing the live bugs and keep `kit-logic-testable-in-memory` after them, or (c) combine them into a single refactor-and-fix item — with concrete trade-offs on risk, cost, and testability.
+
+Decision served: whether the Phase 1 item set and order should pull forward or incorporate a code-structure / functional-core-imperative-shell refactor to give the execution loop clear boundaries before or during its fixes.
+
+## Where to look
+Repository only: `govkit/bin/lib/*.mjs` (line counts and module responsibilities/imports), `records:research.md` (entry 88), `records:items/kit-logic-testable-in-memory.md`, `records:follow-ups/a-code-design-standard-ownership-of-stat-20261207.md`, and `govkit/standards/testing.md`.
+
+## Budget and stop
+Short repository-only structural assessment (under 10 minutes). Stop once module sizes, coupling hotspots tied to the observed loop/check failures, prior research/item contents, and a clear sequencing recommendation are documented.
+
+## Handed to
+Handed to a govkit research worker (`govkit hand execution-loop-fixes --unit research --questions 3`) so the architectural assessment is recorded in `records:research.md` before finalizing the Phase 1 items and order.
+
+---
+
+entry: 249
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+authority: none needed
+base: 6c2158e58
+summary: Each of the four items is placed on existing requirements; items 1 and 2 are mostly defect fixes under requirements already stating the rule, item 3 changes the Meaning boundary (planning R9) and the round count (review R8), item 4 changes reviewer independence (review R4); the four named ready items are settled as landed-and-reconcile (loop-wait-timeout, loop-filing-receipt), keep apart with a boundary (simple-revision-no-extra-stop, research-completeness) with item 3 sequenced first, and no new capability is needed
+concerns: execution-loop-fixes
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed means read in the repository at this worktree; inferred means judged
+from those reads and not run.
+
+### Item 1: execution loop runtime, isolation, hand-over integrity
+
+**(a) Coverage. Two of the named defects are already fixed on main; two are
+present.** Observed:
+
+- `collect()` check-after-wait is fixed. In `govkit/bin/lib/loop.mjs`, `collect()`
+  compares the worktree with the attempt's baseline (lines 300-312) and
+  `ownedPaths()` (349-356) takes the comparison again after the proof has run, so
+  an edit made after the collect-time comparison still counts as the run's own.
+  It came in `c62ecbf51` (plan `loop-dirty-and-draft`, delivered).
+- Loop save locking is fixed. The record is written "under a lock and replaced
+  atomically" (loop.mjs:7), with a pid-named lock, atomic replace and a holder
+  whose process is gone losing it (loop.mjs:41-72). It came in `db4558bce` (plan
+  `mechanical-execution-loop`, delivered).
+- Directory `Write:` matching in `hand.mjs` is present as a defect. The loop
+  accepts a folder entry: `under()` in loop.mjs:118-119 matches a path inside a
+  listed folder, and `deliver.mjs:473` has its own copy of the same rule. The
+  hand's return check uses an exact list test instead: `pinnedProblem()` in
+  `govkit/bin/lib/hand.mjs` refuses when `changed.filter(f => !a.write.includes(f))`
+  is non-empty. So a task whose Write names a folder (`dir/`) has an honest return
+  inside it refused as "outside the task's Write list".
+- `handCheck` does not exclude loop hands. `isLoopHand` exists (hand.mjs:249-250)
+  and is used by the take-in (982, 1003, 1038, 1133), but `handCheck` (1211) walks
+  every `handDirs()` folder filtered only by plan name, and `checkOne` (1218)
+  carries no owner test. A loop-dispatched hand (`owner: loop`, hand.mjs:637) can
+  therefore be taken, filed or stopped by the timed check while the loop is
+  running, competing with the loop for the same hand.
+- The filing-receipt contract is already reconciled. `executionPolicy().file`
+  accepts `receipt.filed === true` and maps it to `{ok: true}` (loop.mjs:586-590).
+
+Inferred from those reads: the remaining item-1 work is defect fixing under
+requirements that already state the rule. `execution` R7 states the write
+boundary, the proof run in code, bounded retry and one-step escalation, stops on
+genuine blockers, and recovery without repeating verified work.
+`sessions` R2 ("A loop worker returns": the loop handles notices, checks, filing
+and recovery in place of the handing session) states that the timed check must not
+do the loop's work, and R4, R6, R10 and R13 state session closure, visible state,
+refusals and the single wake. No scenario is missing for any of the four defects.
+
+**(b) Placement.** `execution` R7 for the write-boundary matcher, the loop's
+refusal/retry/stop handling and the lock; `sessions` R2 for the check-side
+exclusion of loop hands, with R4 (a finished session is closed), R10 (a refused
+start is reported) and R13 (single wake) as the other rules the fixes must keep
+true. The defect sits where the rule already is, so no text moves (rule
+`capabilities`, tests 3 and 4: say it once, file by the THEN).
+
+**(c) Overlaps.** `loop-filing-receipt` is landed (see the table below) and item 1
+must not restate it. `loop-wait-timeout` is landed. If the owner wants the check's
+exclusion of loop hands stated as its own sentence, that is a defect under
+`sessions` R2's loop scenario, which already says it; adding a second statement
+would break test 4.
+
+Recommendation: item 1 changes no requirement, fixes four defects (two of which
+are the folder matcher and the check's loop hands), and carries the one
+reconciliation task for `loop-filing-receipt` and `loop-wait-timeout`.
+
+### Item 2: mechanical check timing, reuse, delivery-review coordination
+
+**(a) Coverage. One defect is plain, three are defect fixes under rules already
+written, one may need one clause.**
+
+- `backgroundHost` PID format is present as a defect. In
+  `govkit/bin/lib/deliver.mjs`, `launch()` returns `pid:${child.pid}` (833) while
+  `state()` and `stopTree()` parse `/^pid-(\d+)$/` (835-836). Every check launched
+  in the background therefore reads back `unknown`, and cannot be stopped by id.
+  The hyphen form belongs to `verification-run.mjs:61-62` (its own fake host);
+  `launch.mjs:253, 267` use the `pid:` colon convention, so the parsers are the
+  wrong side of the mismatch.
+- Gating the fresh reviewer on a completed mechanical check is covered.
+  `needsFresh` (deliver.mjs:779) answers `{missing: true}` while the check's head
+  is not HEAD, and `whoReviews` (deliver.mjs:805-812) prints "not known until the
+  mechanical check is made". `review` R4 states both halves: "Who reviews the
+  delivery" and "Review overlaps a check" ("the reviewer may read but no verdict
+  is given before all required current results and doubts are available").
+- Triple proof runs are covered. `review` R4 "The mechanical check" says each
+  required proof is checked once unless valid evidence is reused; "A correction is
+  checked again" limits a recheck to corrected, reworded or invalidated proofs;
+  "The project's check runs once". Reuse by inputs is already implemented
+  (`sameCheckInputs`, deliver.mjs:810-813, on `checkInputs`, 812-820).
+- Aligning the file-boundary checks is mostly covered, with one gap. R7 and R4
+  state the boundary, but the kit holds three matchers: loop.mjs:118 (folders
+  allowed), deliver.mjs:473 (`p === f || p.startsWith(f + '/')`), hand.mjs
+  `pinnedProblem` (exact `includes`). `planning` R16 says a task "lists the exact
+  files the worker may edit", and no requirement says what a folder entry means,
+  so folder entries are a practice no requirement defines.
+- `hold`/`go` review preservation is covered by `owner-approvals` R10 and
+  `action.mjs:319` ("the plan is still written and reviewed, and `held` is the
+  next"). A `go` that re-asks for a review is a defect against R10 and `review`
+  R1 "A correction after a review".
+
+**(b) Placement.** `review` R4 for the check's launch, reuse, timing and reviewer
+choice (its THEN is what the check observed and who reviews); `owner-approvals`
+R10 for hold and go; `execution` R7 only because the loop shares the boundary
+matcher. No new capability, no new requirement.
+
+**(c) Overlaps.** None with the four named ready items. `kit-logic-testable-in-memory`
+touches the same code but changes no requirement, and its restructure must not be
+assumed by these fixes; it stays separate.
+
+Recommendation: item 2 fixes four defects under existing R4/R7/R10, and adds one
+short clause to `planning` R16 only if the owner wants folder entries in Write to
+stay allowed (otherwise the hand's exact rule is the one to keep, and all three
+matchers align to it).
+
+### Item 3: protected-meaning boundary and simple-path revision
+
+**(a) Coverage. The boundary is real and is set in two places.**
+
+- Observed: `meaningOf` (plan.mjs:461) takes every line from `Items:` to
+  `## Tasks`, and `approvedOf` (plan.mjs:42) is that text with the ratings lines
+  removed. In `govkit/records/plan.md`, `## Parts affected` is line 36 and
+  `## Kit text proof` is line 68, both inside that range, so a plan revision that
+  only re-lists a part or a kit-text row changes the approved Meaning and stops
+  the owner. `MEANING_LABELS` (plan.mjs:10) already excludes both, and
+  `plan.mjs:838` adds `Parts affected` to the plan-review render, so the kit
+  already treats it as review material, not as meaning.
+- Inferred: this is a requirement change, not a defect. `planning` R9 measures the
+  meaning by what the owner will observe, and its scenario "A test detail changes"
+  is the same shape ("corrected as implementation and is not put to the owner as a
+  change of meaning"); a new scenario there is the right home. `owner-approvals`
+  R6 stays true unchanged (the approval still records what was shown), and R8's
+  "A question the agent can settle" already covers the reduced stops.
+- Ownerless in-scope simple-plan revisions: covered in intent by
+  `owner-approvals` R8 "Simple work" and by the ready item
+  `simple-revision-no-extra-stop`, which already claims this outcome and states
+  "No requirement changes" for both capabilities. Doing both without a boundary
+  would have two items claim one outcome.
+- Per-cycle `execute: findings` round counting: this contradicts what is written.
+  `review` R8 "Every unsupervised retry counts" says plan findings, delivery
+  findings and blocks "count together", "Consecutive execution retries" says each
+  counts "toward the same stop", and "No separate counter" says the count is read
+  from the records. `action.mjs:1417` enforces it with the `--owner` refusal. Per-
+  cycle counting is therefore a requirement change to R8, and one the owner must
+  decide, because it weakens a guard.
+- Non-escalating `Differs from the task`: `deliver.mjs:633` turns non-"none" lines
+  into `dc.flags`, and `needsFresh` escalates on `dc.flags`. `review` R4 "Who
+  reviews the delivery" names the trigger as "when the mechanical check raises a
+  doubt". Removing task differences from that test is a one-clause change to R4's
+  scenario.
+
+**(b) Placement.** `planning` R9 for the Meaning boundary (new scenario naming the
+sections that are listing, not meaning, and that they are corrected as
+implementation); `review` R8 for the round count; `review` R4 for what raises a
+doubt. `owner-approvals` is left alone. No new capability.
+
+**(c) Overlaps.** `simple-revision-no-extra-stop` is the nearest item and must be
+settled explicitly, not silently, because the same outcome is claimed twice; see
+the table. `research-completeness` does not overlap item 3. The round-count change
+must be checked against `wanted-items-compatible`: R8 is edited by one wanted item
+only, and if `research-completeness` or another wanted item also edits R8, planning
+will refuse `intent approved` until they are sequenced.
+
+Recommendation: the Meaning-boundary half is a clean requirement change with no
+conflict; the per-cycle round count is a separate decision the planner should put
+to the owner on its own, since it removes a guard, and it may deserve its own item.
+
+### Item 4: kit verification blind spots
+
+**(a) Coverage. One rule explicitly says the opposite of what is proposed.**
+
+- Independent re-review. `review` R4 "A reviewed delivery is corrected" says: when
+  a delivery a fresh session reviewed is corrected, "the planning session checks
+  what changed ... and no second fresh session is started", and `needsFresh`
+  (deliver.mjs:797-803) implements exactly that. `review` R1 "A correction that
+  changes most of the delivery" re-opens the review only for more than half of the
+  delivered lines. So "re-review independently after an incomplete or substantive
+  independent finding" contradicts R4's stated rule and needs that scenario
+  amended (and probably R1's size trigger, since a substantive finding can be
+  small in lines).
+- Seam-test standard. Observed: `govkit/standards/testing.md` has no paragraph on
+  seams between decisions and their edges, although its "One behaviour, small by
+  default" paragraph comes close. `review` R10 already binds the testing
+  standard's paragraphs, so adding one is kit text under an existing requirement,
+  with no requirement change, provided the new paragraph says it binds.
+- Production-topology live trial. Observed: `govkit/standards/live-check.md` is 15
+  lines and seven points; point 6 says "Realistic. The real agent, a prompt as the
+  owner would write it, and no hint that it is a test", but nothing names the
+  production topology (real hosts, real Paseo, worktrees). A grep of
+  `capabilities/` for the standards files and for "live check" finds no
+  requirement: the only hits for "live" are `authority.md:74` (actions that need a
+  yes) and `proportion.md:17` (effects). So a live trial on the real topology has
+  no requirement to bind it, and its absence is why the loop's real-host failures
+  reached the owner: those fixes are all in `review` R4's territory.
+- Reconciling landed ready items: observed from the logs and ledgers; see the
+  table. `loop-wait-timeout`'s `waitWorker` slices are on main
+  (`govkit/bin/lib/launch.mjs`) and its plan sits at delivery review;
+  `loop-filing-receipt`'s plan `loop-filing-and-timeout` is at `execute: delivered`
+  (entry 33); the collect and lock fixes are delivered. Reconciliation is a task,
+  not a requirement.
+
+**(b) Placement.** `review` for all of it: R4 for the re-review rule and for a new
+scenario requiring evidence from the topology the work runs on, R10 for a binding
+seam-test paragraph, and R1 if the size trigger also moves. Nothing belongs in
+`execution` (the loop is the stage, not the check) and nothing new is a capability.
+
+**(c) Overlaps.** `research-completeness` changes `review` with a new requirement
+"Reviewers receive complete and attributable research". Item 4 changes R4 and R1.
+These are different requirements, so they can be kept apart, but item 4 must not
+edit the research-evidence requirement, and both would be checked by
+`wanted-items-compatible` for duplicate names.
+
+Recommendation: item 4 needs a genuine requirement change (R4's no-second-fresh-
+session rule), a new R4 scenario for real-topology evidence, a new binding
+paragraph in `testing.md`, and no `research` change.
+
+### Overlap settlements
+
+| Ready item | Where it stands (observed) | Settlement |
+|---|---|---|
+| `loop-filing-receipt` | plan `loop-filing-and-timeout` open at `execute: delivered` (ledger entry 33, 2026-12-13); the receipt adapter is in loop.mjs:586-590 | Landed. Item 1 must not restate it; it carries only the reconciliation task (finish the delivery review and close the plan). |
+| `loop-wait-timeout` | plan open at delivery review; `waitWorker` slices in launch.mjs; item says its code is on main at `a75aba7c2` | Landed. Same: reconcile and close, do not rebuild. |
+| `simple-revision-no-extra-stop` | wanted, no plan folder, no branch | Keep apart with a written boundary, and sequence it after item 3: item 3 owns what the Meaning contains and the R9 scenario; the older item owns simple-plan revision routing and the two plan-revision path checks. If the planner would rather hold one outcome, replace the older item with item 3's revision half and send its path checks to a follow-up. Never both editing `owner-approvals` R8. |
+| `research-completeness` | wanted; worktree `change/research-completeness` exists; it adds requirements in `research`, amends `sessions` R2 and adds one in `review` | Keep apart. Item 4 must not touch the research-evidence requirement; the boundary is evidence completeness (that item) against reviewer independence and topology evidence (item 4). |
+
+Two more items the packet names: `kit-logic-testable-in-memory` stays separate
+(restructure, no requirement change; the new seam-test paragraph should not
+conflict with it) and `wanted-items-compatible` constrains item 3, since two
+wanted items may not edit `review` R8 or planning R9 without sequencing.
+
+## Repository surfaces
+
+- `capabilities/execution.md` — R5 (own branch), R6 (a worker returns and commits
+  nothing), R7 (serial code-owned loop: write boundary, proof in code, bounded
+  retry and escalation, stops, recovery). R7 is the home of item 1's defects and of
+  the loop's side of item 2's boundary matcher. `exists`.
+- `capabilities/sessions.md` — R2 (a worker's result comes back, including "A loop
+  worker returns": the loop handles notices, checks, filing and recovery), R4
+  (finished session closed), R6 (worker state visible), R10 (refused start
+  reported), R13 (background task, single wake). Item 1's check-side defects belong
+  here. `exists`.
+- `capabilities/review.md` — R1 (everything checked at least once; correction
+  scenarios; >half triggers), R4 (mechanical check, reuse, "Who reviews the
+  delivery", "A reviewed delivery is corrected" = no second fresh session, "Review
+  overlaps a check", "Trustworthy cumulative checks"), R5 (fresh reviewer sees the
+  work), R8 (two rounds, counts together, consecutive retries), R9 (check cost),
+  R10 (testing standard binds). Home of items 2 and 4, and of item 3's round count.
+  `exists`.
+- `capabilities/planning.md` — R9 (meaning measured by what the owner observes; "A
+  test detail changes"); R15 (two rendered phases); R16 (task slicing, "exact
+  files" write boundary, no folder form). Home of item 3's Meaning boundary and the
+  possible R16 clause. `exists`.
+- `capabilities/owner-approvals.md` — R6 (what is recorded as approved is what was
+  shown), R8 (simple work stops once; question the agent can settle), R10 (approve
+  and hold, then go). Unchanged by items 1-3 except as a rule they must keep true;
+  R10 is item 2's hold/go home. `exists`.
+- `capabilities/completion.md` — R3 (acceptance changes the requirements exactly as
+  the items say), R4 (a completed plan is never reopened), R6 (completion refusals
+  visible before a pass). Not touched by the four items; relevant only as a check
+  that moving `Parts affected` out of the Meaning changes no acceptance text.
+  `exists but not used` by these items.
+- `govkit/records/plan.md` — the plan record layout. `Items:` at 22,
+  `## Parts affected` at 36, `## Kit text proof` at 68, `## Tasks` at 137: the
+  layout, not the code, is what puts both sections inside the approved Meaning.
+  `exists`.
+- `govkit/bin/lib/plan.mjs` — `MEANING_LABELS` (10), `approvedOf` (42),
+  `meaningOf` (461-466), `withoutLevel`, `parseParts`/`parseKitProof` (736-737),
+  `plan.mjs:838` (Parts affected rendered for review), kit-text problems
+  (945-961), Parts-affected problems (1178-1182). Proves the boundary's mechanism.
+  `exists`.
+- `govkit/bin/lib/action.mjs` — `approvedMeaning` (980), `correctable` (995),
+  `meaningUnchanged` (960), plan-review fingerprints (2032), hold handling (319),
+  the R8 refusal with `--owner` (1417). Proves the stop behaviour and the round
+  count. `exists`.
+- `govkit/bin/lib/hand.mjs` — `LOOP_OWNER`/`isLoopHand` (249-250), the loop packet
+  (273-292), `pinnedProblem` (exact Write list test), `handCheck` (1211) and
+  `checkOne` (1218, no loop-owner test), `handDirs` (109), `checkouts` (112).
+  Proves the two item-1 hand defects. `exists`.
+- `govkit/bin/lib/loop.mjs` — record lock and atomic replace (7, 41-72),
+  `under`/`writeBoundary` (118-138), `collect` (300-343), `ownedPaths` (349-356),
+  `decideAttempt` (149-160), recovery (392-455), `executionPolicy` with the filing
+  adapter (586-590) and the notify policy (591-600). Shows two named defects fixed
+  and the loop's boundary rule. `exists`.
+- `govkit/bin/lib/deliver.mjs` — the check-as-claimed-run comment (813-823),
+  `backgroundHost` (824-838) with the `pid:`/`pid-` mismatch, `needsFresh`
+  (779-805), `whoReviews` (805-812), `filesSince` (813-820), `under` (473),
+  `Differs from the task` flag (633). Proves three item-2 defects and one item-3
+  behaviour. `exists`.
+- `govkit/bin/lib/launch.mjs` — `pid:` convention (253, 267, 306, 397, 583) and
+  the bounded wait slices that `loop-wait-timeout` landed. Shows which side of the
+  PID mismatch is wrong and that the wait item is landed. `exists`.
+- `govkit/bin/lib/verification-run.mjs` — its own `pid-<pid>` fake host (61-62),
+  the source of the hyphen form. `exists`.
+- `govkit/standards/testing.md` — 33 lines; "One behaviour, small by default",
+  "Fixtures and harnesses", "Broad runs", levels. No seam paragraph. Item 4's first
+  standard gap. `exists but not used` for seams; `exists` for R10 binding.
+- `govkit/standards/live-check.md` — 15 lines, seven points, "Realistic" naming the
+  real agent but never the production topology. The packet calls it
+  `live-checks.md`; the file is `live-check.md`. Item 4's second standard gap.
+  `missing` for a topology requirement; the file `exists`.
+- `tests/govkit/loop.test.mjs`, `loop-hand.test.mjs`, `loop-cli.test.mjs`,
+  `loop-prerequisites.test.mjs`, `launch.test.mjs`, `launch-contract.test.mjs`
+  (item 1 proof sites); `hand-return.test.mjs`, `hand-packets.test.mjs`,
+  `hand-end.test.mjs`, `hand-rereview.test.mjs` (folder Write and loop hands);
+  `deliver.test.mjs`, `delivery-gates.test.mjs`, `delivery-run.test.mjs`,
+  `delivery-results.test.mjs`, `hold.test.mjs` (items 2 and 3). All `exists`; none
+  were run.
+- `records` branch, `items/` (71 files) — `simple-revision-no-extra-stop`,
+  `loop-filing-receipt`, `loop-wait-timeout`, `research-completeness`,
+  `kit-logic-testable-in-memory`, `wanted-items-compatible` read whole. Read from
+  the `records` ref, because the worktree has no `items/` folder. `exists`.
+- Plans: `plans/loop-filing-and-timeout/ledger.md` (entry 33, execute delivered),
+  `plans/loop-wait-timeout/ledger.md` (delivery review with findings, entry 7),
+  `plans/mechanical-execution-loop`, `plans/loop-dirty-and-draft`,
+  `plans/loop-and-check-fixes` (all completed). Show which ready items are landed.
+  `exists`.
+- `govkit/audit/final-review-worker-w*.md` and `plans/convergence-hardening`,
+  `plans/live-convergence` — earlier accounts that mention the same defects; read
+  only as file lists, not as evidence. `exists but not used`.
+- `.govkit/drafts/plan-execution-loop-fixes/research.question.md` — the question
+  this packet carries, with the four items as the planner framed them. `exists`.
+
+## External sources
+
+none needed: the repository answers every question. No outside practice was
+consulted; the four items are defects and rule changes inside this kit, and the
+work's ratings are not known to call for outside evidence.
+
+## What this changes
+
+- Rules out a requirement change for item 1: the loop lock, the post-proof boundary
+  comparison and the filing-receipt adapter are already delivered, and the two live
+  defects (folder Write in `pinnedProblem`, `handCheck` acting on loop hands) are
+  covered by `execution` R7 and `sessions` R2 as written.
+- Rules out three requirement changes for item 2: reuse, the check's timing and the
+  reviewer gate are stated in `review` R4; only the `pid:`/`pid-` mismatch, the
+  three-way boundary matcher and the hold/go behaviour are code work, plus at most
+  one clause in `planning` R16.
+- Rules in one requirement change for item 3 (new `planning` R9 scenario setting
+  `Parts affected` and `Kit text proof` outside the Meaning) and one more that needs
+  the owner's decision on its own (`review` R8 per-cycle counting, which weakens a
+  guard); the `Differs from the task` change is a one-clause amendment to `review`
+  R4.
+- Rules in two requirement changes for item 4: `review` R4's "no second fresh
+  session is started" must be amended for substantive or incomplete independent
+  findings, and a new R4 scenario must require evidence from the topology the work
+  runs on. The seam-test paragraph is kit text under R10 and changes no requirement.
+- Settles the four named ready items: two are landed and only need reconciling, two
+  are kept apart with written boundaries, and item 3 is sequenced before
+  `simple-revision-no-extra-stop`.
+- Rules out a new capability and any capability split: each item is one stage
+  (`execution`, `sessions`, `review`, `planning`), and `owner-approvals` is only
+  touched by item 2's hold/go defect.
+- Shows a planning risk: `wanted-items-compatible` will refuse if item 3 and
+  `simple-revision-no-extra-stop`, or item 3 and `research-completeness` for R8,
+  edit the same requirement without sequencing.
+
+## Not checked
+
+- No test was run. Every defect above is read from the code, not reproduced.
+- The worktree is at main `866051e67`, one commit past the packet's base
+  `6c2158e58`; the only difference is a follow-up record commit
+  (`.../session-did-not-use-govkit-planning-20261214.md`), and no code moved.
+- `loop.mjs`'s stop, refusal and session-close paths were read only around
+  `collect`, `failAttempt`, `resumeFailure` and `executionPolicy`; the CLI and
+  restart paths (lines 400-660) were skimmed, not read whole.
+- `hand.mjs` was read at the named sites only (109-116, 249-250, 273-292,
+  960-1010, 1205-1240, 1133); its 1542 lines were not read whole, and the exact
+  behaviour of `stillFailed`, `retryLine` and the takeover rule for a worker whose
+  session is gone was not followed.
+- `deliver.mjs`'s proof-run bookkeeping was read as `checkInputs`/`sameCheckInputs`
+  and the check-run comment; the actual run loop that would show a triple proof run
+  was not traced, so "triple proof run" is placed by its requirement, not proved in
+  code.
+- The `items/` files were read on the `records` branch; whether each is still
+  wanted (as opposed to delivered) was taken from plans and completion entries, not
+  from a derived-state run of the kit.
+- The `research-completeness` worktree `change/research-completeness` was not read;
+  only the item text and its requirement changes.
+- `govkit/standards/` files were read whole (15 and 33 lines); no other standard
+  was consulted for the seam-test question.
+- Outside practice was not looked at, per the rating the work was handed with.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 250
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+authority: none needed
+base: 6c2158e58
+summary: Classified all 18 offered and the relevant open follow-ups against the four execution-loop recovery items, with exact keep/merge/drop proposals for the Phase 1 ask
+concerns: execution-loop-fixes
+answers: 2
+outcome: answered
+
+## Answer
+
+Source of truth: the `records` branch, read through `git ls-tree`/`git archive` (`follow-ups/*.md`), cross-checked with code on `main` at `6c2158e58` and the plans named in the packet. There are 463 follow-up files; 204 are `open` or `offered`. All 18 `offered` follow-ups are covered below, plus the open follow-ups in `execution`, `review`, `planning`, `owner-approvals`, `sessions`, `completion` and `new capability` that bear on the four items. The remaining 69 open follow-ups in those capabilities are listed under "Keep open, outside the four items" with their target capability.
+
+### Items and the follow-ups that belong in them
+
+**Item 1 — loop runtime, isolation and hand-over integrity.**
+
+Take up (offered):
+- `retry-cleanup-of-verification-storage-ke-20261213` (completion). `forget` in `govkit/bin/lib/verification-run.mjs:265-274` still returns `removed: false` for a blocking state and nothing arranges a later retry.
+
+Take up (open):
+- `teach-samefolder-the-host-s-own-path-for-20261213` (new capability). `sameFolder` at `govkit/bin/lib/launch.mjs:148` still requires `reported.startsWith('/')`, so a Windows `C:\…` cwd refuses placement (lines 156, 216).
+- `a-service-call-that-fails-with-no-error-20261208` (sessions). `createWithNotice` in `launch.mjs:641-659` still maps a code-less service break-off (`got.error` without a `NOT_SENT` code) to `uncertain`; only `NOT_SENT` codes count as "not sent".
+- `the-thrown-error-for-a-refused-start-rea-20261209` (sessions). `tests/govkit/launch.test.mjs:318` still asserts `/^Error: Error: Model …/`, so the doubled prefix is current behaviour.
+- `add-a-way-to-reconcile-an-uncertain-plan-20261211` (sessions), with `a-hand-left-unresolved-by-an-interrupted-20261212` (sessions) merged into it. Both ask for the same thing: a way to settle an uncertain hand from host evidence instead of a person looking in Paseo. `handCheck` (`govkit/bin/lib/hand.mjs:1211-1245`) can now take over a hand whose session is closed or gone, but an `unknown` start with no `ref` is still unresolvable.
+
+Drop as already fixed (open):
+- `a-delivered-task-is-handed-again-wheneve-20261207` (execution). `deliveredTasks` plus `laterTaskFiles` (`govkit/bin/lib/deliver.mjs:382-395, 471-477`) keep a delivered task delivered when only later tasks' files change, and `action.mjs:767` excludes delivered tasks from the execute hand list. Delivered by `mechanical-execution-loop` and extended by `loop-filing-and-timeout`.
+- `investigate-why-run-1-blocked-on-dirty-w-20261213` (new capability). The cause is recorded in `govkit/audit/live-convergence-trial.md:21` (untracked `src/` collapsed to `src/` by `git status --porcelain` without `-uall`) and is fixed by `worktreeDirty` at `govkit/bin/lib/loop.mjs:135`, the taken follow-up `pass-uall-to-git-status-porcelain-in-exe-20261213`.
+
+**Item 2 — mechanical check timing, reuse and delivery-review coordination.**
+
+Take up (offered):
+- `check-the-outcome-of-evidence-before-reu-20261211` (execution), with `review-whether-execute-should-reuse-inco-20261211` (execution) merged into it. `deliveredTasks` (`deliver.mjs:382-395`) takes the latest evidence per task without filtering its `outcome`, so `partly done`/`blocked` evidence can count as delivered.
+- `recover-per-file-timing-evidence-for-the-20261213` (review). The convergence-hardening check passed with an empty per-file timing map, so the file limit could not be judged (`checkFor`/run record path in `deliver.mjs`).
+- `the-delivery-check-credits-a-changed-fil-20261212` (review). `deliver.mjs:627` still credits a changed file by `bare.has(basename(f))`, so a same-named file anywhere in the tree is credited to a task.
+
+Take up (open):
+- `wait-for-mechanical-delivery-check-to-fi-20261213` (review), with `wait-for-mechanical-delivery-check-to-fi-20261214` (review) merged into it. Same defect, filed twice from `loop-filing-and-timeout` and `phase-one-follow-up-hygiene`; the newer one adds the owner's "multiple wasted delivery reviews" words.
+- `hold-and-release-commits-should-not-inva-20261213` (review). `needsFresh` (`deliver.mjs:779-795`) requires `dc.head === head`, so an empty hold/go commit invalidates a passing fresh review.
+- `do-not-flag-pre-implementation-red-basel-20261213` (review). The `evidence-stale` refusal (`action.mjs:1194-1201`) still decides from base placement and does not exempt a test-only red-baseline task.
+- `at-delivery-a-task-s-proof-is-not-run-on-20261209` (review). Task proofs are still run in full even when the project check runs the same files; no skip/credit exists in `deliver.mjs`.
+- `the-delivery-check-skips-or-narrows-the-20261207` (review). No skip/narrow path exists for a change no test reads (no such branch in `deliver.mjs`).
+- `reassess-heartbeat-check-timing-and-expe-20261213` (sessions, owner-raised). Belongs chiefly to check timing here; the loop-wake half overlaps item 1 (owner: heartbeats fire before normal runs finish).
+
+Live defect with no follow-up yet, and worth naming in the item: `backgroundHost` (`deliver.mjs:827-838`) returns `pid:${child.pid}` from `launch`, while `state(id)` parses `pid-(\d+)`. A check started in the background therefore always reports `unknown`. This is the item's "backgroundHost PID format" defect, not a follow-up.
+
+**Item 3 — protected-meaning boundary and simple-path revision.**
+
+Take up (offered):
+- `count-one-execute-findings-route-as-one-20261213` (review). `roundsSince` (`govkit/bin/lib/finding.mjs:28-46`) groups only identical re-deliveries (`sameAttempt`: same action/task/summary/worker/base and identical body); six evidence entries for six tasks from one `execute: findings` route still count as six rounds.
+
+Take up (open):
+- `the-kit-should-decide-the-re-check-of-a-20261208` (review, owner yes).
+- `the-owner-text-for-a-revised-meaning-say-20261209` (new capability).
+- `a-revised-meaning-s-ask-shows-only-what-20261208` (new capability), with `after-the-owner-s-feedback-on-an-ask-the-20261207` (owner-approvals) merged into it; both ask that a revised ask show only what changed.
+- `an-unapproved-review-first-plan-cannot-s-20261213` (planning, owner: "another kit defect").
+- `catch-plan-tasks-that-hand-edit-requirem-20261212` (planning). A task that hand-edits requirements is a protected-meaning boundary failure.
+- `restarting-an-action-on-an-open-change-d-20261207` (owner-approvals, owner: "series defect"). Losing the recorded yes on restart is a protected-meaning/approval-integrity failure.
+- `the-plan-check-in-record-submit-record-c-20261207` (planning) and `a-plan-in-govkit-whose-simple-path-was-r-20261207` (new capability). Both are the raised-simple-plan/ratings check that item 3 must bring into line.
+- `have-plan-written-check-refuse-to-call-t-20261209` (owner-approvals). Parts naming a file the item does not is exactly the `Parts affected` boundary.
+
+**Item 4 — kit verification blind spots and suite/queue hygiene.**
+
+Take up (open):
+- `include-a-real-code-edit-repair-case-in-20261213` (review, owner yes). Focused proofs missed a repair-gate bug until the full suite ran.
+- `the-testing-standard-says-agents-never-r-20261208` (review), `the-live-check-standard-says-the-real-ag-20261208` (review) and `the-live-check-standard-asks-that-a-live-20261208` (planning): who runs a trial, on which model, with what run count and cost cap. These are the seam/live-trial standard gaps the item names.
+- `the-testing-standard-s-paragraph-label-f-20261209` (review), `bring-the-testing-guide-template-s-openi-20261209` (review): document hygiene around the testing standard.
+- `reconcile-the-testing-guide-s-repeated-t-20261212` (review, open), with `align-the-testing-guide-s-figures-with-t-20261213` (review, offered) merged into it. `tests/TESTING.md:39-42` still quotes 60 s and 180 s while `govkit.yaml` has `file_limit: 150` and `timeout: 360`.
+- `trim-or-investigate-the-everyday-project-20261213` (review): 372.1 s against 360 s.
+- `consider-moving-the-project-s-testing-le-20261210` (review, owner decides).
+- `the-test-file-tests-govkit-deliver-test-20261212` (review): `deliver.test.mjs` 66 s.
+- `tests-govkit-complete-clones-and-checks-20261209`, `tests-govkit-complete-merge-test-mjs-110-20261209`, `tests-govkit-hand-packets-test-mjs-68-0-20261209`, `offer-a-follow-up-for-each-old-test-file-20261209`, `a-test-for-the-simple-work-refusal-of-a-20261209`, `the-lifecycle-tests-take-several-seconds-20261212` (all new capability): the slow-file/slow-fixture set.
+- `let-the-delivery-check-take-its-run-time-20261209` and `the-project-check-s-expected-time-and-ce-20261209` (review): the seam/clock the item's seam-test standard needs.
+- `the-copy-helper-keys-its-cache-by-the-bu-20261209` (review): test-fixture state leak.
+- `ci-runs-the-kit-s-check-on-node-20-11-wh-20261209` (review): CI/host version gap.
+- `when-a-plan-s-research-relied-on-cites-a-20261213` (review, open), with `include-the-filed-answer-when-a-plan-cit-20261213` (research, offered) merged into it. Both are the same packet-completeness blind spot: a cited research question drags in its answer report.
+
+### Offered follow-ups: complete disposition (all 18)
+
+| # | Follow-up | Disposition |
+|---|---|---|
+| 1 | `retry-cleanup-of-verification-storage-ke-20261213` | Take up in item 1 |
+| 2 | `recover-per-file-timing-evidence-for-the-20261213` | Take up in item 2 |
+| 3 | `count-one-execute-findings-route-as-one-20261213` | Take up in item 3 |
+| 4 | `check-the-outcome-of-evidence-before-reu-20261211` | Take up in item 2 (keep of a pair) |
+| 5 | `the-delivery-check-credits-a-changed-fil-20261212` | Take up in item 2 |
+| 6 | `align-the-testing-guide-s-figures-with-t-20261213` | Merge into `reconcile-the-testing-guide-s-repeated-t-20261212`, item 4 |
+| 7 | `include-the-filed-answer-when-a-plan-cit-20261213` | Merge into `when-a-plan-s-research-relied-on-cites-a-20261213`, item 4 |
+| 8 | `review-whether-execute-should-reuse-inco-20261211` | Merge into `check-the-outcome-of-evidence-before-reu-20261211`, item 2 |
+| 9 | `a-refused-verification-run-cleanup-is-ne-20261213` | Merge into `retry-cleanup-of-verification-storage-ke-20261213`, item 1 |
+| 10 | `reuse-stored-failed-timed-out-delivery-c-20261214` | Drop: already fixed. Reuse of stored failed/timed-out results is at `deliver.mjs:911-918` (delivered in `loop-and-check-fixes`, `e5cd9277b`); full check text on `finishRun` is at `deliver.mjs:862` (delivered in `draft-plan-open`, `74fdcf580`). |
+| 11 | `remove-stale-parked-list-in-the-plan-ref-20261211` | Drop: already fixed. `AGENTS.md` no longer contains "parked list"; the current rule reads "Park unproven needs in the plan until work shows the need." |
+| 12 | `the-project-s-check-ran-long-in-plan-sta-20261211` (245.9 s) | Drop: obsolete. All three are under the current 360 s `check.timeout`; the live timing follow-up is `trim-or-investigate-the-everyday-project-20261213`. |
+| 13 | `the-project-s-check-ran-long-in-plan-res-20261211` (246.4 s) | Drop: obsolete, same reason. |
+| 14 | `the-project-s-check-ran-long-in-plan-acc-20261211` (276.6 s) | Drop: obsolete, same reason. |
+| 15 | `the-correction-evidence-guard-red-for-du-20261213` | Keep open: the assertion is still there (`tests/govkit/delivery-gates.test.mjs:515, 614`); it is a note for the next hand-grouping change, not this item's work. |
+| 16 | `git-apply-of-a-patch-kept-under-govkit-i-20261213` | Keep open: planner/worker correction mechanics, outside the four items. |
+| 17 | `the-audit-inventories-still-cite-the-old-20261212` | Keep open: still true (`govkit/audit/questions.md:3-4, 28, 55, 59` cite `legacy/`); belongs to `distribution`. |
+| 18 | `avoid-crediting-unrelated-test-count-cha-20261212` | Keep open: completion-report test-count attribution is a measure fix, not a loop/check/review defect in these items. |
+
+### Duplicates to merge in the Phase 1 ask (with the owner's yes)
+
+1. `wait-for-mechanical-delivery-check-to-fi-20261213` (keep, item 2) ← `wait-for-mechanical-delivery-check-to-fi-20261214`.
+2. `check-the-outcome-of-evidence-before-reu-20261211` (keep, item 2) ← `review-whether-execute-should-reuse-inco-20261211`.
+3. `retry-cleanup-of-verification-storage-ke-20261213` (keep, item 1) ← `a-refused-verification-run-cleanup-is-ne-20261213`.
+4. `reconcile-the-testing-guide-s-repeated-t-20261212` (keep, item 4) ← `align-the-testing-guide-s-figures-with-t-20261213`.
+5. `when-a-plan-s-research-relied-on-cites-a-20261213` (keep, item 4) ← `include-the-filed-answer-when-a-plan-cit-20261213`.
+6. `a-revised-meaning-s-ask-shows-only-what-20261208` (keep, item 3) ← `after-the-owner-s-feedback-on-an-ask-the-20261207`.
+7. `add-a-way-to-reconcile-an-uncertain-plan-20261211` (keep, item 1) ← `a-hand-left-unresolved-by-an-interrupted-20261212`.
+
+### Keep open with a note (adjacent, but not these items)
+
+- `main-session-did-not-use-govkit-planning-20261214` (planning, owner-raised). This change's Phase 1 does use the governed path, but the intake defect it names (audit treated as read-only, native subagents used) is a process decision for the owner; ask at Phase 1 whether this change's process is enough to close it.
+- `a-handed-worker-commits-nothing-and-a-ro-20261204` (new capability): conflicts with the testing standard's commit order; a wider design change.
+- `the-pinned-snapshot-writes-every-path-of-20261212`, `the-new-task-fields-and-the-pinned-assig-20261212`, `the-legacy-and-new-format-reuse-terms-ar-20261212` (new capability): hand-record weight and drift; real, but not the loop/runtime defects.
+- `a-plan-step-cannot-name-a-top-level-dotf-20261208` (new capability): `PATH` at `plan.mjs:523` still rejects a bare dotfile.
+- `a-test-for-the-empty-folder-rule-itself-20261208`, `update-govkit-docs-action-command-md-del-20261213`, `a-live-check-of-heartbeat-update-with-a-20261208`, `the-delivery-review-packet-s-result-to-f-20261208`, `grep-downstream-test-fixtures-before-wri-20261213`, `make-the-record-check-s-rows-plangap-ana-20261207`, `the-kit-omits-the-background-mark-so-a-w-20261208`.
+
+### Keep open, outside the four items (open, affected capabilities)
+
+| Follow-up | For | What it is |
+|---|---|---|
+| `a-host-level-publication-setting-that-pr-20261207` | completion | host-level publication setting |
+| `a-route-done-in-place-that-is-killed-dur-20261209` | completion | killed in-place route leaves a commit |
+| `completion-s-record-can-say-follow-ups-r-20261207` | completion | completion claims no follow-ups raised |
+| `the-ask-to-accept-a-change-is-written-by-20261209` | completion | accept ask is not recorded |
+| `the-route-not-accepted-wrote-none-under-20261209` | completion | `not accepted` loses the reason |
+| `when-main-moves-while-the-project-s-chec-20261209` | completion | passing check thrown away when main moves |
+| `a-later-item-on-model-selection-and-cont-20261204` | execution | model/context research item |
+| `a-project-s-slow-lane-runs-apart-from-th-20261206` | execution | slow lane on the home laptop |
+| `a-trial-harness-script-that-makes-the-pr-20261209` | execution | trial harness command |
+| `an-escalation-ladder-and-an-inbox-where-20261207` | execution | escalation ladder/inbox |
+| `choose-the-tests-a-change-runs-from-the-20261209` | execution | tests chosen from touched files |
+| `no-test-makes-a-workspace-s-archive-fail-20261208` | execution | missing archive-failure test |
+| `the-fake-paseo-s-base-answers-have-no-ag-20261208` | execution | fake Paseo lacks `agent detach` |
+| `a-capability-for-self-improvement-the-pr-20261207` | new capability | new capability proposal |
+| `a-capability-for-strategy-deciding-what-20261207` | new capability | new capability proposal |
+| `a-code-design-standard-ownership-of-stat-20261207` | new capability | code-design standard |
+| `a-long-wait-for-the-owner-s-acceptance-e-20261204` | new capability | cache expiry on long wait |
+| `a-model-with-a-provider-style-prefix-tha-20261209` | new capability | bad provider prefix accepted |
+| `a-planner-s-research-result-cannot-be-fi-20261208` | new capability | research filing before approval |
+| `a-project-setting-that-serves-the-projec-20261209` | new capability | project rules served by touched files |
+| `a-refactoring-path-measure-existing-test-20261207` | new capability | refactoring path |
+| `after-an-accepted-change-the-kit-could-n-20261209` | new capability | worktree removal blocked by caches |
+| `for-simple-work-main-session-executor-me-20261208` | new capability | executor as sub-agent |
+| `git-store-mjs-treats-merge-tree-as-a-cal-20261208` | new capability | git memo cleared by `merge-tree` |
+| `hand-over-and-cost-recording-work-only-u-20261204` | new capability | cost recording only under Paseo/pi |
+| `one-call-that-answers-several-sections-o-20261205` | new capability | multi-section record call |
+| `small-robustness-defects-found-by-readin-20261204` | new capability | assorted robustness defects |
+| `the-built-test-helper-silently-accepts-a-20261212` | new capability | `built` helper double build |
+| `the-meaning-stage-steps-print-only-after-20261204` | new capability | meaning steps print after open |
+| `the-review-entry-s-sections-for-a-delive-20261207` | new capability | review sections filtered by `holdsOf` |
+| `the-scratch-trial-becomes-a-tool-one-com-20261207` | new capability | scratch trial as a tool |
+| `the-simple-work-cases-in-complete-merge-20261209` | new capability | test helper reuse |
+| `a-change-to-the-constitution-that-the-re-20261205` | owner-approvals | unnamed constitution change |
+| `a-one-word-yes-is-recorded-with-a-long-a-20261207` | owner-approvals | yes recorded with invented text |
+| `count-how-often-a-plan-review-sends-an-a-20261207` | owner-approvals | second yes after review |
+| `sessions-put-an-offer-of-a-cheaper-or-st-202609` | owner-approvals | model offer in the work ask |
+| `the-one-ask-for-simple-work-is-long-for-20261207` | owner-approvals | long simple ask |
+| `what-the-agent-says-to-the-owner-at-the-20261207` | owner-approvals | shown text not compared |
+| `when-an-item-changes-a-requirement-the-t-20261208` | owner-approvals | only changed scenarios shown |
+| `a-change-that-adds-a-setting-cannot-use-20261208` | planning | new setting unusable in same change |
+| `a-follow-up-filed-from-a-project-the-lis-20261206` | planning | list line omits the project |
+| `a-plan-has-no-command-to-add-or-revise-o-20261207` | planning | no per-task add/revise command |
+| `a-plan-s-scenario-table-needs-a-row-for-20261207` | planning | unchanged scenarios missing |
+| `a-planning-hand-over-can-open-with-a-ver-20261207` | planning | large chat summary misread |
+| `a-test-for-the-two-10-2-items-that-have-20261208` | planning | missing 10.2 tests |
+| `a-wanted-item-is-the-first-section-of-it-20261207` | planning | item as plan section |
+| `a-way-for-a-scratch-project-to-be-given-20261207` | planning | scratch project purpose |
+| `each-task-s-proof-covers-only-its-own-fi-20261208` | planning | proof covers only its own files |
+| `show-the-wanted-items-as-one-dependency-20261205` | planning | one dependency graph |
+| `stale-texts-after-levels-the-where-here-20261207` | planning | stale level texts |
+| `the-messages-of-the-mark-show-the-look-i-20261208` | planning | quote/backtick messages |
+| `the-planner-is-shown-for-each-file-a-tas-20261207` | planning | pinning tests per file |
+| `this-repository-s-agent-rules-list-the-k-20261209` | planning | agent rules list stages wrong |
+| `work-whose-result-a-person-reads-or-uses-20261206` | planning | person-facing result proof |
+| `a-change-that-the-plan-says-must-merge-a-20261208` | review | must-merge change not rebased |
+| `for-simple-work-of-a-few-lines-with-a-co-20261207` | review | self-review of tiny simple work |
+| `a-later-kit-command-closes-the-workspace-20261208` | sessions | lingering workspace |
+| `a-planner-on-a-stronger-profile-than-the-20261208` | sessions | late planner downgrade |
+| `a-planner-whose-change-was-withdrawn-is-20261208` | sessions | withdrawn planner rename |
+| `ask-paseo-s-makers-for-a-finish-notice-o-20261208` | sessions | finish-notice request to Paseo |
+| `automatically-start-independent-intake-f-20261212` | sessions | automatic intake |
+| `correct-the-separate-branch-created-noti-20261211` | sessions | wrong branch-created notice |
+| `govkit-design-md-what-the-kit-does-not-g-20261208` | sessions | design.md sessions wording |
+| `status-shows-whole-minutes-only-a-hand-o-20261208` | sessions | status minutes/takeover mark |
+| `tests-govkit-move-from-old-kit-test-mjs-20261209` | sessions | test fails under `GOVKIT_LAUNCHER=none` |
+| `the-kit-omits-the-background-mark-so-a-w-20261208` | sessions | background mark not set |
+| `when-govkit-open-and-the-route-that-star-20261208` | sessions | two workspaces for one change |
+
+### Overlap with ready items (for `## Capabilities and overlaps`)
+
+- Item 1 overlaps `loop-filing-receipt` and `loop-wait-timeout` (both ready). They already take up `reconcile-what-the-execution-loop-accept-20261213` and `a-delivery-corrected-settlement-that-nam-20261213`; those stay taken whichever item carries the code.
+- Item 3 overlaps `simple-revision-no-extra-stop` (ready), which already takes up `allow-a-plan-revision-to-cite-paths-alre-20261212` and `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`; those stay taken.
+- `wanted-items-compatible` (ready) takes up no follow-up. `research-completeness` is stale in `govkit next`, not ready.
+- Item 2 has no ready-item overlap; `delivery-check-reuse` is not in `govkit next` and the reuse code is already on main.
+
+## Repository surfaces
+
+- `records:follow-ups/` (463 files; 204 open/offered): the inventory classified here. `exists`.
+- `govkit/bin/lib/deliver.mjs`: `deliveredTasks` (382), `laterTaskFiles` (471), same-name credit (627), `needsFresh` (779), `backgroundHost`/`state` (827-838), `finishRun` text (862), failed/timed-out reuse (911-918). `exists`.
+- `govkit/bin/lib/verification-run.mjs`: `forget` keeps storage for a blocking state and arranges no retry (265-274). `exists but not used` for the retry it lacks.
+- `govkit/bin/lib/launch.mjs`: `sameFolder` POSIX-only (148), `NOT_SENT` vs uncertain classification (634, 655-657). `exists`.
+- `govkit/bin/lib/hand.mjs`: `handCheck`/`checkOne` takeover and `unknown` start (1211-1260). `exists`.
+- `govkit/bin/lib/finding.mjs`: `roundsSince`/`sameAttempt` (28-46). `exists`.
+- `govkit/bin/lib/action.mjs`: execute hand list excludes delivered tasks (767), `evidence-stale` decision (1194-1201), round counting (924, 1415-1423). `exists`.
+- `govkit/bin/lib/loop.mjs`: `collect` proof after wait (300+), `worktreeDirty -uall` (135), loop record/lock (41-72). `exists`.
+- `govkit/bin/lib/plan.mjs`: `PATH` rejects bare dotfiles (523). `exists`.
+- `govkit/audit/live-convergence-trial.md`: records the run-1 dirty-workspace cause (line 21). `exists but not used` as the answer to that follow-up.
+- `tests/TESTING.md`: quotes 60 s/180 s against 150 s/360 s settings (39-42). `exists but not used`.
+- `govkit.yaml`: `check.timeout: 360`, `file_limit: 150`, `level: growing`. `exists`.
+- `tests/govkit/launch.test.mjs` (318), `delivery-gates.test.mjs` (515, 614), `delivery-run.test.mjs`: pins for the above. `exists`.
+- `plans/draft-plan-open/` (task 2 + `74fdcf580`), `plans/loop-and-check-fixes/` (`e5cd9277b`), `plans/loop-filing-and-timeout/`, `plans/live-convergence/`, `plans/phase-one-follow-up-hygiene/`: show which offered follow-ups are already delivered. `exists`.
+- `records:items/loop-filing-receipt.md`, `loop-wait-timeout.md`, `simple-revision-no-extra-stop.md`, `wanted-items-compatible.md`: ready items and their taken follow-ups. `exists`.
+- `govkit next` at `6c2158e58`: lists the ready items and marks `research-completeness` stale. `exists`.
+
+## External sources
+
+None needed: the question is entirely repository-internal.
+
+## What this changes
+
+- The Phase 1 `## Follow-ups read` can name every offered follow-up with a disposition, so no offered item is silently left out of the single ask.
+- It rules in, for item 1: the verification-storage retry, the Windows-path placement refusal, the code-less service call, the doubled refusal message, and the uncertain-hand reconcile.
+- It rules in, for item 2: outcome filtering of reused evidence, per-file timing evidence, same-name file crediting, the two duplicate wait-for-check follow-ups, hold/go invalidation, red-baseline staleness, triple proof runs, and check skipping.
+- It rules in, for item 3: one-round counting per execute findings route, the re-check decision, revised-ask wording, ask-first switching, requirement hand-edits, restart losing the yes, and the raised-simple-plan check.
+- It rules in, for item 4: the repair-gate proof case, the three live-trial/standard gaps, the testing-guide figures (merged), the slow-file set, the seam/clock, the copy-helper state leak, CI Node version, and research-citation packet completeness.
+- It rules out: the four already-fixed follow-ups (`reuse-stored…`, `remove-stale-parked-list…`, `a-delivered-task-is-handed-again…`, `investigate-why-run-1…`) and three obsolete long-check follow-ups.
+- It corrects one premise in the item list: the "backgroundHost PID format" defect has no follow-up; it must be carried by the item itself.
+
+## Not checked
+
+- I did not read the full body of all 463 follow-ups; I parsed every file's `summary`, `for`, `seen-in`, `status` and `note`, and read the bodies of the ~60 that bear on the four items and of the 18 offered ones.
+- I did not verify the currency of the 69 residual open follow-ups beyond their status and summary; some may be stale for reasons outside these four items.
+- I did not run the test suite or any reproduction; the `exists`/fixed claims come from reading the code at `6c2158e58` and the cited commits, not from executing it.
+- I did not read `records:research.md`, so I did not cross-check earlier reports that might already classify some of these follow-ups.
+- I did not inspect the `records` branch tip commit hash, only the working tree extracted from it.
+
+## Supersedes
+
+None.
+
+---
+
+entry: 251
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+authority: none needed
+base: 6c2158e58
+summary: Structure is a contributory cause, not the root one. The defect evidence sits at module seams where the same boundary is held in two places (the loop's task queue in both loop.mjs and action.mjs; the worker check by both handCheck and the loop; two process-id conventions; the review-start decision split across action.mjs and deliver.mjs), not inside the large files' pure cores. `plan.mjs` (1240 lines, zero I/O) and the newer `loop.mjs` (injected host, store, policy and clock, 24 in-memory tests) already show the split works. Recommend (b): extract the one boundary each fix touches inside Items 1-3, keep `kit-logic-testable-in-memory` after them, and do not pull a whole-kit refactor ahead of the plan.
+concerns: execution-loop-fixes
+answers: 3
+outcome: answered
+
+## Answer
+
+Observed (repository at `6c2158e58`, this run).
+
+### 1. Sizes and coupling
+
+| File | Lines | Lines with file/git/process/clock work | Imports | Exports | Largest function |
+|---|---|---|---|---|---|
+| `action.mjs` | 2441 | 151 | 32 | 54 | `routeRun` 718 |
+| `hand.mjs` | 1542 | 63 | 24 | 38 | `handRun` 186 |
+| `plan.mjs` | 1240 | 0 | 2 | 83 | `checkPlan` 121 |
+| `deliver.mjs` | 983 | 72 | 24 | 42 | `deliverCheck` 148 |
+| `complete.mjs` | 698 | 46 | 22 | 20 | — |
+| `loop.mjs` | 671 | 22 | 12 | 37 | `recover` 55 |
+| `launch.mjs` | 661 | 11 | 7 | 41 | `startWorker` 63 |
+
+`govkit/bin/lib/` is 46 modules and about 15,197 lines. `action.mjs` is the outlier on every column: it imports 32 of the other modules, exports 54 things, and `routeRun` alone is 718 lines with the routing decision, the ledger write, the git commit and the packet text in one body.
+
+Two files break the pattern and matter to the answer: `plan.mjs` has no I/O at all and its tests run in memory; `loop.mjs`, the newest large module, takes its outside world as injected ports (`store`, `host`, `policy`, `clock`) and its 24 tests use a fake host and a fake clock, 21 of them with a fabricated policy. So "large file" is not the same as "untestable" here.
+
+### 2. Which defects came from duplication or tangled boundaries
+
+Observed, each with its locator:
+
+- **The loop's task queue is decided twice.** `executionPolicy().tasks()` in `govkit/bin/lib/loop.mjs` takes the plan's tasks in order; the actual rule (the eligible *prefix of pending* work) lives in `loopTasks` in `govkit/bin/lib/action.mjs:356`, and `loopCommand` replaces the policy's `tasks` with it (`action.mjs:389-394`). The divergence is already recorded as a follow-up (`executionpolicy-tasks-in-lib-loop-mjs-ta-20261213`, "worked around in `loopTasks` in `action.mjs`"). This is a boundary owned in two modules, not a long function.
+- **The worker check has two owners.** `handCheck` (`hand.mjs:1211`) files results and sets wake-ups for every hand-over under `.govkit/hand/`, and the loop does the same for its own hands (`readLoopHands`, `loop.mjs:657`). The split is carried by a verb special case in the dispatcher: `verb !== 'loop'` in `govkit/bin/govkit.mjs:139`, with a comment saying the loop's hands are checked by the loop, never by the session. Nothing in `hand.mjs` knows a hand can be loop-owned; the rule lives in the CLI.
+- **Two process-id conventions.** `launch.mjs` writes and tests references as `pid:<n>` (six sites, 267-583); `deliver.mjs:835-836` and `verification-run.mjs:61-62` write and match `pid-<n>`. Two shapes for one concept in three modules, and `backgroundHost` in `deliver.mjs` returns `pid:` from `launch` while its own `state`/`stopTree` regexes expect `pid-`.
+- **The review-start decision is split across modules.** `startReviewer` (`action.mjs:1233`) decides whether a fresh reviewer is due, and does so by calling `autoStart`, then `needsFresh(repo, …)` and `reviewBase(repo, t)` from `deliver.mjs`, then `hand(...)` from `hand.mjs`; `initiateCheck` (`deliver.mjs:893`) is the one initiator of a check but is reached from the review start through that chain. So "who reviews" (`needsFresh`/`whoReviews`, both plain and testable) is separated from "start it" (in `action.mjs`) and from "check it" (in `deliver.mjs`), and the ordering lives in the caller.
+- **Three producers of the `Write:` line.** The card text (`framework.mjs:249`, the record entry's write mode), the packet's pinned terms (`hand.mjs:221` and `hand.mjs:285`), and the task's write list (`plan.mjs:561` `assignmentOf`, checked at `plan.mjs:800` and `plan.mjs:1194`). Each has its own field names (`e.write`, `a.write`, `t.writeText`/`t.write`) and its own formatting; a change to what "Write" means has to find all four.
+- **Duplicated helper names across modules** confirm the same drift at the small end: `readJson` is defined separately in `hand.mjs:55` and `inputs.mjs:97`, and eleven function names are defined in more than one module.
+
+Inferred: what these have in common is that a decision is made in one place and the boundary around it is re-derived in another. A test of either half passes while the pair is wrong, which is why the loop and check defects were found live rather than by the suite. That is a boundary problem, and only weakly a file-size problem.
+
+### 3. Why the tests mocked whole policies
+
+Observed: `tests/govkit/loop.test.mjs` builds a fabricated policy in 21 of its 24 cases and drives the real engine through it. That is the right shape for the engine's decisions, and it is why that file is fast and in memory. What it cannot show is whether the *real* `executionPolicy`/`executionHost` agree with the queue the caller seeds — the seam where the follow-up above lives. The same holds for `loop-cli.test.mjs:93-95`, which replaces `profileFor`, `proof` and `escalate` and so exercises the CLI's guards with the production policy absent. Mocking the policy was not laziness; it was the only seam that existed, and it stops exactly at the boundary that failed.
+
+### Recommendation
+
+**(b): do surgical boundary extraction inside Items 1-3, while fixing the live defects; keep `kit-logic-testable-in-memory` after them.** Reasons:
+
+- The defect evidence is at seams (three of the five above), so a fix that does not also collapse the seam will leave the same defect possible. Each of the three items already has to touch its seam, so extracting the boundary there costs a fraction of a separate item and lands with the test that proves the fix.
+- A whole-kit or whole-file refactor first (a) would rewrite `routeRun` (718 lines) and `handRun` (186) — the two bodies every change touches — before the defects are fixed, and entry 88 put that work at a large effort for a 150-200 s test saving. It also front-loads risk without front-loading the bug fixes the owner is waiting for.
+- Combining the two into one item (c) would put a structure rework into the protected meaning of fixes whose value is behavioural; item records say what is wanted, never how, and a merged item's review surface would cover both the behaviour and the rework. It also invites the plan-check refusal on an item that says how it will be built.
+- What *should* be pulled forward is one sentence of discipline inside the existing items, not a new item: within Items 1-3, a boundary that a defect touches is left in one place, with the decision as a plain function and the I/O at the edge, and the item's plan names the seam and its in-memory test. The structural rule for this already exists at the base commit (`govkit/standards/testing.md:9`, "A decision … is a plain function of its inputs, with file, git and clock work kept at the edge"), so no prerequisite rule is missing and `small-tests-by-default` need not be finished first.
+- `kit-logic-testable-in-memory` then covers what the three items do not: `action.mjs`'s routing body, the packet builder, the completion report and the remaining `readJson`-style drift — the places with no live defect but the largest test-time ceiling. Its own dependency on `small-tests-by-default` is already satisfied by the rule text now on `main`, and its order after the fixes is consistent with entry 88's advice to do it seam by seam, each time a change already touches that code.
+
+Concrete sequencing for the plan: Items 1 and 2 (execution loop runtime, delivery-check coordination) each collapse one seam — the loop's task queue (one owner), and the check's single initiator plus `pid-` convention. Item 3 (verification integrity) collapses the `Write:` boundary to one producer. `kit-logic-testable-in-memory` follows, scoped to `action.mjs` routing and the packet/report builders.
+
+Confidence: high that the five duplications exist as described (read directly). Middle that they are the main cause of the loop and check failures rather than a contributing one: I traced the defects to the seams, but I did not replay each historical failure against a fixed boundary, and fixes for other causes may still be needed. The sizes and I/O counts are observed; "I/O lines" is a grep over file, git, process and clock calls and undercounts work hidden inside helpers.
+
+## Repository surfaces
+
+- `govkit/bin/lib/action.mjs`: exists. 2441 lines, 151 I/O lines, 32 imports, 54 exports; `routeRun` 718, `startRun` 237; `loopTasks` 356 and `loopQueue` 368 re-decide the loop's queue; `startReviewer` 1233 reaches into `deliver.mjs` decisions. The main coupling hotspot.
+- `govkit/bin/lib/hand.mjs`: exists. 1542 lines, 63 I/O lines; `handCheck` 1211 owns every hand-over's check; `checkOne` 1227; `readJson`/`writeJson` local 55-56. Ownership split with the loop.
+- `govkit/bin/lib/plan.mjs`: exists. 1240 lines, zero I/O lines, 83 exports. The working model of a pure core; no structural change needed.
+- `govkit/bin/lib/deliver.mjs`: exists. 983 lines, 72 I/O lines; `needsFresh` 779 and `whoReviews` 802 are plain; `initiateCheck` 893 and `backgroundHost` 835 hold the `pid-` convention and the check's process control.
+- `govkit/bin/lib/loop.mjs`: exists. 671 lines, 22 I/O lines, injected `store`/`host`/`policy`/`clock`; `executionPolicy` 51, `executionHost` 601, `readLoopHands` 657. The seam model that works.
+- `govkit/bin/lib/launch.mjs`: exists. 661 lines; `pid:` references at 267-583. The second process-id convention.
+- `govkit/bin/lib/verification-run.mjs`: exists. `pid-` at 61-62. The third place the process-id shape is written.
+- `govkit/bin/lib/framework.mjs`: exists. `Write:` produced at 249. Card-side producer.
+- `govkit/bin/lib/complete.mjs`: exists. 698 lines, 46 I/O lines; `acceptedRun` does the real merge. Real I/O that cannot be extracted.
+- `govkit/bin/govkit.mjs`: exists. The dispatcher carries the hand-vs-loop rule as `verb !== 'loop'` at 139, and a `writes` table at 130 that repeats what each command writes. Boundary knowledge outside the modules.
+- `govkit/bin/lib/inputs.mjs`: exists. A second `readJson` at 97.
+- `tests/govkit/loop.test.mjs`: exists. 24 cases, 21 with a fabricated policy, fake host and fake clock. In-memory engine tests; does not cross the real policy seam.
+- `tests/govkit/loop-cli.test.mjs`: exists. 15 cases; fake `profileFor`/`proof` at 93-95.
+- `tests/govkit/loop-hand.test.mjs`: exists. 11 cases; a fake policy at 244.
+- `tests/govkit/fixtures.mjs`, `flow.mjs`, `hand-shared.mjs`: exist. Real-repository builders that the slow tests use; unchanged by this question.
+- `govkit/standards/testing.md:9`: exists. Already holds the plain-function rule at the base commit, so the prerequisite rule is in place.
+- `govkit/records` on branch `records`: `items/kit-logic-testable-in-memory.md` exists (status wanted), `items/small-tests-by-default.md` exists (status wanted), `follow-ups/a-code-design-standard-ownership-of-stat-20261207.md` exists (open), `follow-ups/executionpolicy-tasks-in-lib-loop-mjs-ta-20261213.md` exists (open, records the queue workaround). Read from the `records` branch.
+- `research.md` entry 88 (branch `records`): exists. The prior structural and test-time assessment; its numbers are for an earlier base and its recommendation is "seam by seam, when a change already touches that code".
+- `.govkit/drafts/plan-execution-loop-fixes/`: exists. Four item drafts; `item.simple-revision-no-extra-stop.md` is written, the other three are still templates, so their scope is not yet fixed and this report's sequencing can still be applied to them.
+- A dependency or layering check in the kit: missing. Nothing enforces which module may import which, or that a boundary is owned once.
+- A rule on code structure beyond the one sentence in `testing.md`: missing (consistent with entry 88).
+
+## External sources
+
+None needed: the question is about this repository's own structure, and entry 88 already carries the external practice for functional core / imperative shell and ports and adapters, which I did not re-gather.
+
+## What this changes
+
+- Rules in: a whole-kit or whole-file refactor pulled ahead of the Phase 1 items; a merged "refactor and fix" item.
+- Rules in: for Items 1-3, each fix is expected to leave the seam it touches owned in one place, with the decision plain and the I/O at the edge, named in the item's tasks and verified by an in-memory test. The structural rule already on `main` supports this without a new rule or a new item.
+- Rules in: `kit-logic-testable-in-memory` stays after the Phase 1 items and is scoped to what no live defect touches.
+- Rules out: waiting for `small-tests-by-default` to complete before applying the plain-function rule; its rule text is already at the base commit.
+- The three still-empty item drafts (execution-loop-runtime, delivery-check-coordination, verification-integrity) should each name the seam they collapse, so the plan's tasks show it rather than leaving it to the executor.
+
+## Not checked
+
+- I did not replay any historical loop or check failure; the causal link between each seam and each defect is inferred from the code, not reproduced.
+- I did not run the suite, so no times here; entry 88's timings are for an earlier base and are cited, not re-measured.
+- The I/O line counts come from a grep for file, git, process and clock calls; work inside helpers (`git-store`, `inputs`) is undercounted for the importing module.
+- I read the largest functions' bodies only around the named hotspots; I did not read all 15,197 lines.
+- I did not read the other research reports for this plan, by the packet's instruction, so this assessment is independent of them and may duplicate their findings.
+- The three empty item drafts have no scope text yet, so the mapping of seams to items 1-3 is my proposal, not something the drafts state.
+
+## Supersedes
+
+none

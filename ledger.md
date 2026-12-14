@@ -7360,3 +7360,266 @@ Start `loop-dirty-and-draft` next: it depends on nothing and unblocks the mechan
 - `pass-uall-to-git-status-porcelain-in-exe-20261213`: taken up by `loop-dirty-and-draft`
 - `a-delivered-task-is-handed-again-wheneve-20261207`: left (separate stale-evidence re-hand issue)
 - `a-project-s-slow-lane-runs-apart-from-th-20261206`: left (separate remote slow-lane execution)
+
+---
+
+entry: 69
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+authority: Yes
+base: 6c2158e58
+summary: Record four consolidated execution-loop, check-coordination, meaning-boundary, and verification-integrity items with follow-up triage
+concerns: execution-loop-runtime (execution, sessions); delivery-check-coordination (review, execution, owner-approvals, planning, sessions, completion); simple-revision-no-extra-stop (planning, owner-approvals, review); verification-integrity (review, planning)
+checked: 2026-12-14T01:11:55.936Z
+recorded: 2026-12-14T01:17:14.771Z
+
+## Approved
+- item execution-loop-runtime
+- item delivery-check-coordination
+- item simple-revision-no-extra-stop
+- item verification-integrity
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: execution-loop-runtime governs every future change's execution and subtle race or isolation defects can slip past unit tests if seams are not verified
+- Openness: low: each defect has one clear behavioral fix under existing execution and sessions requirements with no open design choice
+- Reach: middle: touches a few interdependent runtime modules (loop, hand, action, launch, deliver) that execution relies on
+
+### Item 1 of 4: Fix execution loop runtime, isolation, and hand-over integrity
+
+- Capability: execution (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- execution: Makes the serial code-owned execution loop enforce write boundaries, retries, recovery, and task ordering reliably on real runs, and reconciles the two landed loop records.
+- sessions: Keeps loop-owned worker hands isolated from session timed checks, closes finished loop worker sessions cleanly, and handles refused, uncertain, and Windows-path starts truthfully.
+- Objective: Outcome and Owner's time — delivers a working execution loop that finishes eligible tasks without spurious stops or manual rescue.
+
+**Why**
+
+The mechanical execution loop still fails on real multi-task runs: write boundaries are checked before a worker finishes, folder write targets are rejected, concurrent loop saves clobber state, session checks hijack active loop workers, and retries/stops mishandle refusals, sessions, and baselines. Two earlier loop items also landed code on main without closing their records.
+
+**What changes**
+
+- The execution loop waits for each worker to finish before checking its write boundary, accepts folder write targets consistently with the hand-over return check, and keeps loop state saves locked against concurrent startup races.
+- Routine session status and next checks ignore loop-owned workers so they never hijack active loop hands or schedule planner timers, and finished loop worker sessions close cleanly once filed.
+- Refused or uncertain launches, permission waits, plain command-line launchers, retries across attempts, and stopping an active loop on findings or blockers are handled without spawning duplicate workers or corrupting recovery baselines.
+- Uncertain hands can be reconciled from confirmed host evidence, placement verification handles host-native folder paths, and the two already-landed loop items are reconciled and closed cleanly.
+- The duplicated loop task-queue and worker-check boundaries are collapsed to single owners and proved by an un-stubbed cross-module integration test.
+
+**You will see**
+
+- A multi-task change with subdirectory write targets, a failed-proof retry, and interleaved status checks runs end-to-end through the execution loop without spurious dirty-workspace blocks, hijacked timers, or leaked worker sessions.
+- The un-stubbed cross-module loop integration test passes alongside the focused loop, hand, and launch tests, and the two landed loop items no longer appear as ready work.
+
+**Not included**
+
+- Changing delivery-check background tracking, fresh-reviewer timing, or triple proof runs (covered by `delivery-check-coordination`).
+- Changing protected-meaning boundaries or simple-path revision stops (covered by `simple-revision-no-extra-stop`).
+- Changing independent re-review rules or testing/live-check standards (covered by `verification-integrity`).
+- Whole-kit refactoring of unrelated routing or packet builders (left for `kit-logic-testable-in-memory`).
+
+### Item 2 of 4: Fix mechanical check timing, reuse, and delivery-review coordination
+
+- Capability: review (existing), execution (existing), owner-approvals (existing), planning (existing), sessions (existing), completion (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- review: Tracks background delivery checks reliably, waits for completed check results before choosing or launching a fresh reviewer, reuses verified proofs and narrows checks safely, and recovers per-file timing evidence.
+- execution: Filters incomplete task outcomes out of reused delivery evidence and shares one unified write-boundary rule across execution and checking.
+- owner-approvals: Preserves a passing fresh delivery review across hold and release commits.
+- planning: Clarifies allowed write boundaries so folder targets and exact files follow one shared rule across planning, hand-overs, loop execution, and delivery checks.
+- sessions: Reassesses heartbeat check timing and expected duration estimates so checks do not fire prematurely on normal runs.
+- completion: Retries cleanup of verification storage kept for an active check once its stop is known.
+- Objective: Cost and Owner's time — eliminates wasted fresh delivery reviews and repeated six-to-eight-minute check runs.
+
+**Why**
+
+Background mechanical checks cannot be tracked or stopped because of a process-identifier mismatch, fresh delivery reviewers are launched before checks finish, task proofs run three times across stages, and hold/release commits invalidate passing fresh reviews.
+
+**What changes**
+
+- Background delivery checks use one consistent process-identifier format so recovery and timeout stops work reliably, and storage kept for an active check is cleaned up once it stops.
+- Delivery review never decides who reviews or launches a fresh reviewer against an unfinished pending check; the fresh reviewer starts only once current check results and doubts are complete.
+- Verified task proofs and unchanged checks are reused cleanly instead of running every task proof three times, checks narrow or skip when no test reads the changed files, per-file timing evidence is preserved, same-name files are credited only by exact path, incomplete task outcomes are not reused as delivered, and red-baseline test tasks are not falsely flagged stale.
+- Hold and release commits preserve an already-passing fresh delivery review, and documentation accurately describes snapshot-based delivery checks.
+- Write-boundary matching, check initiation, and process-identifier handling are each collapsed to a single owner across the kit.
+
+**You will see**
+
+- Delivering a change that needs a fresh reviewer waits for the background check to complete before starting the reviewer, never handing an unfinished check notice.
+- Background checks report accurate running/stopped state, hold and release commits do not force a second fresh review, and focused delivery-check and review tests pass.
+
+**Not included**
+
+- Fixing execution-loop worker dispatch, isolation, or retries (covered by `execution-loop-runtime`).
+- Moving implementation listings out of protected meaning or changing simple-path revision stops (covered by `simple-revision-no-extra-stop`).
+- Changing independent re-review requirements or testing/live-check standards (covered by `verification-integrity`).
+
+### Item 3 of 4: Separate implementation details from meaning and avoid extra stops
+
+- Capability: planning (existing), owner-approvals (existing), review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: Draws a clear boundary between observable protected meaning and implementation listings, catches tasks that hand-edit requirements, and fixes plan-revision path parsing and ask-first switching.
+- owner-approvals: Keeps simple-plan in-scope revisions to one owner stop, preserves recorded approvals across restarts, shows only what changed on a revised ask, and aligns check text with actual review routing.
+- review: Counts one execution-findings cycle as a single round instead of one per task and lets the kit decide revised-plan re-checks consistently.
+- Objective: Owner's time and Outcome — stops routine implementation escalations from interrupting the owner while keeping real meaning and scope boundaries strictly protected.
+
+**Why**
+
+Implementation file lists and kit-text proof tables sit inside the approved meaning slice, so adding a single test fixture or fix-up file during execution forces an owner re-approval—even on simple plans whose plan was never shown to the owner. Counting every task in one execution-findings cycle as a separate round also triggers spurious owner stops.
+
+**What changes**
+
+- Affected file lists and kit-text proof tables are treated as implementation listings outside owner-approved meaning, so amending them without changing observable behavior, items, scenarios, exclusions, owner decisions, or restricted actions requires no owner stop.
+- In-scope revisions to a simple plan's affected parts or tasks proceed without a second owner approval, while revisions that raise ratings, add a restricted action, hand-edit requirements, or step outside the approved item still stop and ask the owner.
+- One execution-findings cycle counts as one round toward the two-round owner stop regardless of how many tasks it returned, while distinct unsupervised retries still count together.
+- Revised-meaning asks show only what changed and match the actual re-check decision, unapproved review-first plans can switch to ask-first when openness rises, restarting an action preserves the recorded yes, and plan-revision checks handle backticked commands, already-deleted paths, and raised simple plans cleanly.
+
+**You will see**
+
+- Adding a fix-up task or test fixture file to affected parts during execution commits and continues without asking the owner again on both simple and beyond-simple plans, while changing observable behavior, ratings, or restricted actions still stops.
+- Returning several tasks in one execution-findings route counts as one round, revised asks show only the delta, and focused planning, approval, and round-count tests pass.
+
+**Not included**
+
+- Automatically selecting done-in-place work or scoped owner waivers (covered by `automatic-in-place`).
+- Changing fresh delivery-reviewer rules for task differences or re-reviews (covered by `verification-integrity`).
+
+### Item 4 of 4: Close kit verification blind spots in reviews, tests, and live trials
+
+- Capability: review (existing), planning (existing)
+- Depends on: item 2
+
+**Contributes to**
+
+- review: Requires independent re-review after incomplete or substantive independent findings, requires real-topology and seam-test evidence for orchestration changes, stops benign task-difference notes from forcing fresh reviews, and brings the testing standard, guide, and slow test suite back under budget.
+- planning: Aligns live-check planning fields (model, run count, cost cap) and research-citation packets so reviewers receive complete evidence.
+- Objective: Self-improvement and Outcome — prevents broken kit changes from passing verification and keeps the everyday check fast enough to trust.
+
+**Why**
+
+Broken execution-loop code passed tests, live trials, and delivery reviews repeatedly because unit tests mocked entire seams, final re-reviews ran in the planner's own context after incomplete or substantive independent findings, live trials skipped the real session topology, and the everyday test suite outgrew its budget.
+
+**What changes**
+
+- When an independent delivery review could not observe completed mechanical checks or raised substantive code or behavior findings, the passing re-review remains independent rather than falling back to the planner's own context unless the owner waives it.
+- Benign implementation or proof adjustments recorded as differences from a task do not by themselves force a fresh delivery reviewer.
+- The binding testing and live-check standards require un-stubbed cross-module seam tests for orchestration changes and real production-topology evidence (including model, run count, and cost cap) with no unexplained counted-run failures for live trials.
+- Review packets automatically include the answering research report when a plan cites a research question, and the everyday project check, testing guide figures, slow test files, clock seams, and CI runtime version are brought back into alignment.
+
+**You will see**
+
+- A delivery whose independent review lacked completed checks or raised substantive findings requires an independent re-review to pass.
+- The testing and live-check standards state binding seam-test and production-topology rules, the testing guide matches active settings, and the everyday project check finishes within its target budget.
+
+**Not included**
+
+- Changing research completeness requirements (kept apart in `research-completeness`; this item only fixes packet inclusion of already-filed answers for cited questions).
+- Refactoring the remaining non-defective kit modules into pure in-memory cores (left for `kit-logic-testable-in-memory` after these items).
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+Offered, waiting for your word:
+
+1. reuse-stored-failed-timed-out-delivery-c-20261214 · for review · Reuse stored failed/timed-out delivery checks in initiateCheck and write full check text in finishRun
+2. the-correction-evidence-guard-red-for-du-20261213 · for review · The correction evidence guard red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records --tasks 2 in the admission line, so a future change to hand grouping will need the same assertion kept in step
+3. retry-cleanup-of-verification-storage-ke-20261213 · for completion · Retry cleanup of verification storage kept for an active check once its stop is known
+4. recover-per-file-timing-evidence-for-the-20261213 · for review · Recover per-file timing evidence for the everyday check
+5. git-apply-of-a-patch-kept-under-govkit-i-20261213 · for planning · git apply of a patch kept under .govkit/ is a manual step a planner could avoid by committing the test-only correction through a worker's own diff
+6. count-one-execute-findings-route-as-one-20261213 · for review · Count one execute findings route as one correction round
+7. align-the-testing-guide-s-figures-with-t-20261213 · for review · Align the testing guide's figures with the trusted settings
+8. the-delivery-check-credits-a-changed-fil-20261212 · for review · The delivery check credits a changed file to a task when any step or Read line names a path with the same file name, so step 1.5's README.md covered legacy/README.md and legacy/vendor/README.md
+9. avoid-crediting-unrelated-test-count-cha-20261212 · for review · Avoid crediting unrelated test count changes to a settings edit
+10. the-project-s-check-ran-long-in-plan-sta-20261211 · for review · the project's check ran long in plan stale-roadmap-reference: 245.9 s, expected 180 s
+11. the-project-s-check-ran-long-in-plan-res-20261211 · for review · the project's check ran long in plan research-filing-workspace: 246.4 s, expected 180 s
+12. the-project-s-check-ran-long-in-plan-acc-20261211 · for review · the project's check ran long in plan accurate-reviewed-approval: 276.6 s, expected 180 s
+13. review-whether-execute-should-reuse-inco-20261211 · for execution · Review whether execute should reuse incomplete task evidence
+14. remove-stale-parked-list-in-the-plan-ref-20261211 · for planning · Remove stale "parked list in the plan" reference in AGENTS.md
+15. check-the-outcome-of-evidence-before-reu-20261211 · for execution · Check the outcome of evidence before reusing it
+
+What I propose for the others:
+
+- All 18 offered follow-ups and all relevant open follow-ups across execution, sessions, review, planning, owner-approvals, completion, and new capability were classified in report 250:
+- Taken up:
+- By execution-loop-runtime: teach-samefolder-the-host-s-own-path-for-20261213, a-service-call-that-fails-with-no-error-20261208, the-thrown-error-for-a-refused-start-rea-20261209, add-a-way-to-reconcile-an-uncertain-plan-20261211.
+- By delivery-check-coordination: wait-for-mechanical-delivery-check-to-fi-20261213, hold-and-release-commits-should-not-inva-20261213, check-the-outcome-of-evidence-before-reu-20261211, recover-per-file-timing-evidence-for-the-20261213, the-delivery-check-credits-a-changed-fil-20261212, do-not-flag-pre-implementation-red-basel-20261213, at-delivery-a-task-s-proof-is-not-run-on-20261209, the-delivery-check-skips-or-narrows-the-20261207, reassess-heartbeat-check-timing-and-expe-20261213, retry-cleanup-of-verification-storage-ke-20261213, update-govkit-docs-action-command-md-del-20261213.
+- By simple-revision-no-extra-stop: allow-a-plan-revision-to-cite-paths-alre-20261212, parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210, count-one-execute-findings-route-as-one-20261213, the-kit-should-decide-the-re-check-of-a-20261208, the-owner-text-for-a-revised-meaning-say-20261209, a-revised-meaning-s-ask-shows-only-what-20261208, an-unapproved-review-first-plan-cannot-s-20261213, catch-plan-tasks-that-hand-edit-requirem-20261212, restarting-an-action-on-an-open-change-d-20261207, the-plan-check-in-record-submit-record-c-20261207, a-plan-in-govkit-whose-simple-path-was-r-20261207, have-plan-written-check-refuse-to-call-t-20261209.
+- By verification-integrity: include-a-real-code-edit-repair-case-in-20261213, the-testing-standard-says-agents-never-r-20261208, the-live-check-standard-says-the-real-ag-20261208, the-live-check-standard-asks-that-a-live-20261208, the-testing-standard-s-paragraph-label-f-20261209, bring-the-testing-guide-template-s-openi-20261209, reconcile-the-testing-guide-s-repeated-t-20261212, trim-or-investigate-the-everyday-project-20261213, consider-moving-the-project-s-testing-le-20261210, the-test-file-tests-govkit-deliver-test-20261212, tests-govkit-complete-clones-and-checks-20261209, tests-govkit-complete-merge-test-mjs-110-20261209, tests-govkit-hand-packets-test-mjs-68-0-20261209, offer-a-follow-up-for-each-old-test-file-20261209, a-test-for-the-simple-work-refusal-of-a-20261209, the-lifecycle-tests-take-several-seconds-20261212, let-the-delivery-check-take-its-run-time-20261209, the-project-check-s-expected-time-and-ce-20261209, the-copy-helper-keys-its-cache-by-the-bu-20261209, ci-runs-the-kit-s-check-on-node-20-11-wh-20261209, when-a-plan-s-research-relied-on-cites-a-20261213.
+- Bundled Phase 1 follow-up hygiene (for owner yes):
+- Merge 7 duplicate pairs: wait-for-mechanical-delivery-check-to-fi-20261214 into wait-for-mechanical-delivery-check-to-fi-20261213; review-whether-execute-should-reuse-inco-20261211 into check-the-outcome-of-evidence-before-reu-20261211; a-refused-verification-run-cleanup-is-ne-20261213 into retry-cleanup-of-verification-storage-ke-20261213; align-the-testing-guide-s-figures-with-t-20261213 into reconcile-the-testing-guide-s-repeated-t-20261212; include-the-filed-answer-when-a-plan-cit-20261213 into when-a-plan-s-research-relied-on-cites-a-20261213; after-the-owner-s-feedback-on-an-ask-the-20261207 into a-revised-meaning-s-ask-shows-only-what-20261208; a-hand-left-unresolved-by-an-interrupted-20261212 into add-a-way-to-reconcile-an-uncertain-plan-20261211.
+- Drop 7 already-fixed or obsolete follow-ups: reuse-stored-failed-timed-out-delivery-c-20261214, remove-stale-parked-list-in-the-plan-ref-20261211, a-delivered-task-is-handed-again-wheneve-20261207, investigate-why-run-1-blocked-on-dirty-w-20261213, the-project-s-check-ran-long-in-plan-sta-20261211, the-project-s-check-ran-long-in-plan-res-20261211, the-project-s-check-ran-long-in-plan-acc-20261211.
+- Keep open (4 remaining offered follow-ups outside these items): the-correction-evidence-guard-red-for-du-20261213, git-apply-of-a-patch-kept-under-govkit-i-20261213, the-audit-inventories-still-cite-the-old-20261212, avoid-crediting-unrelated-test-count-cha-20261212.
+- Left open (unrelated to these four items): main-session-did-not-use-govkit-planning-20261214 (owner-raised today; stays open unless owner wants it closed) and the 69 residual open follow-ups listed in report 250.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Fix execution loop runtime, isolation, and hand-over integrity (execution-loop-runtime); item 2, Fix mechanical check timing, reuse, and delivery-review coordination (delivery-check-coordination); item 3, Separate implementation details from meaning and avoid extra stops (simple-revision-no-extra-stop); item 4, Close kit verification blind spots in reviews, tests, and live trials (verification-integrity).
+
+Recommended next step: Start with `execution-loop-runtime` (depends on nothing): it fixes the live execution-loop runtime and isolation defects first and reconciles the two already-landed loop items. Follow with `delivery-check-coordination` (depends on `execution-loop-runtime`) and `simple-revision-no-extra-stop` (depends on nothing, can run alongside or right after), then `verification-integrity` (depends on `delivery-check-coordination`), and finally `kit-logic-testable-in-memory` for broader non-defective refactoring.
+
+How item 1 goes, the one to begin on: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked for a comprehensive review of all evidence from recent changes since `live-convergence` because the mechanical execution loop is still non-functional, with specific concern about inappropriate owner stops on small implementation escalations, mistimed/duplicated mechanical checks and delivery reviews, and the deep kit defect that allowed broken code to pass tests and reviews repeatedly. After reviewing the four-item consolidation, the owner directed recording these items through govkit, taking up related follow-ups, filing a follow-up that this session did not start through govkit planning, and assessing whether monolithic code structure and weak decision/interface separation caused the failures and should be refactored first.
+
+Three govkit research reports settled the exact requirement placements, follow-up triage (all 18 offered + relevant open follow-ups), and structural assessment: the defects trace to boundaries owned twice across modules rather than file size alone, so each item collapses the specific seam it touches while `kit-logic-testable-in-memory` stays sequenced after them. The owner-raised follow-up `main-session-did-not-use-govkit-planning-20261214` was filed open immediately.
+
+## Research relied on
+- 249: Placed all four items on existing capabilities with no new capability needed, identified exact defect-fix vs requirement-change boundaries (`planning` R9 and R16, `review` R4 and R8), and settled overlaps with `loop-filing-receipt`, `loop-wait-timeout`, `simple-revision-no-extra-stop`, and `research-completeness`.
+- 250: Classified all 18 offered follow-ups and all relevant open follow-ups across `execution`, `review`, `planning`, `owner-approvals`, `sessions`, `completion`, and `new capability`, producing exact take-up, merge (7 pairs), drop (7 already-fixed/obsolete), and keep-open dispositions.
+- 251: Measured `govkit/bin/lib/` sizes and coupling (confirming `plan.mjs` 1,240 lines / 0 I/O vs `action.mjs` 2,441 lines / 32 imports) and showed that the loop/check failures trace to boundaries owned twice across modules; recommended collapsing one seam per fix inside Items 1–3 and keeping `kit-logic-testable-in-memory` after them.
+- 88: Prior structural assessment establishing functional core / imperative shell seam-by-seam as the right pattern for `kit-logic-testable-in-memory`.
+
+## Capabilities and overlaps
+All four items fit existing capabilities (no new capability):
+- `execution` (existing): covers serial code-owned execution loop runtime, write boundaries, retries, and task evidence; leaves out delivery review and session host checks.
+- `sessions` (existing): covers worker hand-overs, loop-hand isolation from timed checks, session closure, refusals, placement, and heartbeat timing; leaves out task execution logic.
+- `review` (existing): covers mechanical delivery checks, reviewer selection/independence, round counting, testing standards, and live-trial evidence; leaves out plan-meaning definition.
+- `planning` (existing): covers protected meaning vs implementation listings, write-boundary syntax, and live-check planning fields; leaves out review execution.
+- `owner-approvals` (existing): covers single-stop simple-path revisions, approval preservation, revised asks, and hold/go review preservation; leaves out mechanical checks.
+- `completion` (existing): covers retrying verification-run storage cleanup after an active check stops; leaves out delivery checks.
+
+Overlaps settled:
+- `loop-filing-receipt` and `loop-wait-timeout` (ready, code already landed on `main`): taken in as a reconciliation/closure task in `execution-loop-runtime` rather than rebuilt.
+- `simple-revision-no-extra-stop` (ready, unstarted): updated in place as Item 3 to unify simple-path revision and the protected-meaning boundary in one outcome, keeping both of its already-taken follow-ups.
+- `research-completeness` (stale, open worktree): kept apart; `verification-integrity` edits `review` R4 only and does not touch research-completeness requirements (only packet inclusion of already-filed answers for cited questions).
+- `kit-logic-testable-in-memory` (ready): kept apart and sequenced after these items; Items 1–3 collapse the specific defective seams they touch, while `kit-logic-testable-in-memory` handles the remaining non-defective routing/packet refactors.
+- No two items in this set edit the same requirement (`execution-loop-runtime`: none; `delivery-check-coordination`: `planning` R16; `simple-revision-no-extra-stop`: `planning` R9 and `review` R8; `verification-integrity`: `review` R4).
+
+## Why these items
+Four items are the fewest cohesive outcomes the owner would accept independently: (1) `execution-loop-runtime` makes the serial loop actually work on real runs; (2) `delivery-check-coordination` fixes background check tracking, reviewer launch timing, and proof reuse; (3) `simple-revision-no-extra-stop` fixes the protected-meaning vs implementation boundary and removes spurious owner stops; (4) `verification-integrity` closes the review, seam-test, and live-trial blind spots and restores the test-suite budget. Combining runtime fixes with requirement/standard changes would mix urgent bug fixes with policy decisions; splitting further would scatter coupled seams across too many plans.
+
+## What comes next
+Start with `execution-loop-runtime` (depends on nothing): it fixes the live execution-loop runtime and isolation defects first and reconciles the two already-landed loop items. Follow with `delivery-check-coordination` (depends on `execution-loop-runtime`) and `simple-revision-no-extra-stop` (depends on nothing, can run alongside or right after), then `verification-integrity` (depends on `delivery-check-coordination`), and finally `kit-logic-testable-in-memory` for broader non-defective refactoring.
+
+## Follow-ups read
+All 18 offered follow-ups and all relevant open follow-ups across `execution`, `sessions`, `review`, `planning`, `owner-approvals`, `completion`, and `new capability` were classified in report 250:
+
+Taken up:
+- By `execution-loop-runtime`: `teach-samefolder-the-host-s-own-path-for-20261213`, `a-service-call-that-fails-with-no-error-20261208`, `the-thrown-error-for-a-refused-start-rea-20261209`, `add-a-way-to-reconcile-an-uncertain-plan-20261211`.
+- By `delivery-check-coordination`: `wait-for-mechanical-delivery-check-to-fi-20261213`, `hold-and-release-commits-should-not-inva-20261213`, `check-the-outcome-of-evidence-before-reu-20261211`, `recover-per-file-timing-evidence-for-the-20261213`, `the-delivery-check-credits-a-changed-fil-20261212`, `do-not-flag-pre-implementation-red-basel-20261213`, `at-delivery-a-task-s-proof-is-not-run-on-20261209`, `the-delivery-check-skips-or-narrows-the-20261207`, `reassess-heartbeat-check-timing-and-expe-20261213`, `retry-cleanup-of-verification-storage-ke-20261213`, `update-govkit-docs-action-command-md-del-20261213`.
+- By `simple-revision-no-extra-stop`: `allow-a-plan-revision-to-cite-paths-alre-20261212`, `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`, `count-one-execute-findings-route-as-one-20261213`, `the-kit-should-decide-the-re-check-of-a-20261208`, `the-owner-text-for-a-revised-meaning-say-20261209`, `a-revised-meaning-s-ask-shows-only-what-20261208`, `an-unapproved-review-first-plan-cannot-s-20261213`, `catch-plan-tasks-that-hand-edit-requirem-20261212`, `restarting-an-action-on-an-open-change-d-20261207`, `the-plan-check-in-record-submit-record-c-20261207`, `a-plan-in-govkit-whose-simple-path-was-r-20261207`, `have-plan-written-check-refuse-to-call-t-20261209`.
+- By `verification-integrity`: `include-a-real-code-edit-repair-case-in-20261213`, `the-testing-standard-says-agents-never-r-20261208`, `the-live-check-standard-says-the-real-ag-20261208`, `the-live-check-standard-asks-that-a-live-20261208`, `the-testing-standard-s-paragraph-label-f-20261209`, `bring-the-testing-guide-template-s-openi-20261209`, `reconcile-the-testing-guide-s-repeated-t-20261212`, `trim-or-investigate-the-everyday-project-20261213`, `consider-moving-the-project-s-testing-le-20261210`, `the-test-file-tests-govkit-deliver-test-20261212`, `tests-govkit-complete-clones-and-checks-20261209`, `tests-govkit-complete-merge-test-mjs-110-20261209`, `tests-govkit-hand-packets-test-mjs-68-0-20261209`, `offer-a-follow-up-for-each-old-test-file-20261209`, `a-test-for-the-simple-work-refusal-of-a-20261209`, `the-lifecycle-tests-take-several-seconds-20261212`, `let-the-delivery-check-take-its-run-time-20261209`, `the-project-check-s-expected-time-and-ce-20261209`, `the-copy-helper-keys-its-cache-by-the-bu-20261209`, `ci-runs-the-kit-s-check-on-node-20-11-wh-20261209`, `when-a-plan-s-research-relied-on-cites-a-20261213`.
+
+Bundled Phase 1 follow-up hygiene (for owner yes):
+- Merge 7 duplicate pairs: `wait-for-mechanical-delivery-check-to-fi-20261214` into `wait-for-mechanical-delivery-check-to-fi-20261213`; `review-whether-execute-should-reuse-inco-20261211` into `check-the-outcome-of-evidence-before-reu-20261211`; `a-refused-verification-run-cleanup-is-ne-20261213` into `retry-cleanup-of-verification-storage-ke-20261213`; `align-the-testing-guide-s-figures-with-t-20261213` into `reconcile-the-testing-guide-s-repeated-t-20261212`; `include-the-filed-answer-when-a-plan-cit-20261213` into `when-a-plan-s-research-relied-on-cites-a-20261213`; `after-the-owner-s-feedback-on-an-ask-the-20261207` into `a-revised-meaning-s-ask-shows-only-what-20261208`; `a-hand-left-unresolved-by-an-interrupted-20261212` into `add-a-way-to-reconcile-an-uncertain-plan-20261211`.
+- Drop 7 already-fixed or obsolete follow-ups: `reuse-stored-failed-timed-out-delivery-c-20261214`, `remove-stale-parked-list-in-the-plan-ref-20261211`, `a-delivered-task-is-handed-again-wheneve-20261207`, `investigate-why-run-1-blocked-on-dirty-w-20261213`, `the-project-s-check-ran-long-in-plan-sta-20261211`, `the-project-s-check-ran-long-in-plan-res-20261211`, `the-project-s-check-ran-long-in-plan-acc-20261211`.
+- Keep open (4 remaining offered follow-ups outside these items): `the-correction-evidence-guard-red-for-du-20261213`, `git-apply-of-a-patch-kept-under-govkit-i-20261213`, `the-audit-inventories-still-cite-the-old-20261212`, `avoid-crediting-unrelated-test-count-cha-20261212`.
+- Left open (unrelated to these four items): `main-session-did-not-use-govkit-planning-20261214` (owner-raised today; stays open unless owner wants it closed) and the 69 residual open follow-ups listed in report 250.
