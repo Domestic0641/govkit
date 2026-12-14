@@ -620,3 +620,38 @@ none
 
 ## Findings
 - [corrected] Task 1 proof (`node --test tests/govkit/record.test.mjs`) and the project check failed (exit 1) because three exact-prose assertions in `tests/govkit/record.test.mjs` (test 2 line 42 `/a line \`---\`/`, test 5 line 85 `/\nQuestion: missing\n  instruction: The question, and the decision/`, and test 10 line 168 `/## Do the tasks carry the whole meaning and nothing more\?\ninstruction: Level check\./`) broke after tasks 2 and 3 trimmed `govkit/records/research.md` and `govkit/records/plan-ledger.md`. · evidence: mechanical check at `11e1c37e5` (`Proofs run` task 1 and `Project check`) and `tests/govkit/record.test.mjs:42,85,168` · touches: delivery · why: Update the three stale exact-prose assertions in tests/govkit/record.test.mjs (lines 42, 85, 168) to match the trimmed research.md and plan-ledger.md templates in Task 1
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 518b312f4
+summary: Updated three stale exact-prose assertions in tests/govkit/record.test.mjs to match trimmed templates
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- `tests/govkit/record.test.mjs` (lines 42, 85, 168): replaced three stale exact-prose assertions that pinned pre-trim `research.md` and `plan-ledger.md` wording with structural `instruction:` assertions, settling delivery-review finding 9.1.
+
+## Proof observed
+- `node --test tests/govkit/record.test.mjs`: 26/26 passed (16.9 s): passed.
+
+## Differs from the task
+- Delivery correction for finding 9.1: re-run Task 1 proof (`node --test tests/govkit/record.test.mjs`) and project check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -39,7 +39,7 @@ test('record new prints the path, the fields and the section names with instruct
   const second = recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output;
   assert.match(second, /\n## Why\n/);
   assert.doesNotMatch(second, /What is wrong today/, 'the instructions were given once');
-  assert.match(recordNew(ctx(repo), {name: 'p1', kind: 'question'}).output, /a line `---`/, 'the question says how several are written');
+  assert.match(recordNew(ctx(repo), {name: 'p1', kind: 'question'}).output, /## Question\ninstruction: /, 'the question prints its section instruction');
 }));
 
 test('record submit with no kind: a draft nothing was answered in is one line; an answered one has its receipt', () => inRepo(repo => {
@@ -82,7 +82,7 @@ test('record submit: a receipt per section, instructions stripped, answered by s
   const file = join(intentDir(repo), 'research.question.md');
   let r = recordSubmit(ctx(repo), {name: 'p1', kind: 'question'});
   assert.match(r.output, /^received: question for p1\n/);
-  assert.match(r.output, /\nQuestion: missing\n  instruction: The question, and the decision[^]*\n  answer: edit the draft, then govkit record submit p1 question\n/);
+  assert.match(r.output, /\nQuestion: missing\n  instruction: [^\n]+[^]*\n  answer: edit the draft, then govkit record submit p1 question\n/);
   assert.match(r.output, /\nsummary: missing\n[^\n]*\n  answer: edit the draft, then govkit record submit p1 question\n/);
   assert.doesNotMatch(r.output, /\nstatus: /, 'a field the command fills is never asked');
   assert.match(r.output, /incomplete: 4 sections, 2 fields\n$/);
@@ -165,7 +165,7 @@ test('a review is one record with a section per question of its level; a short r
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt);
   const out = start(c, {action: 'plan-review', name: 'p1'}).output;   // the start makes the plan-review draft and prints it with its instructions
-  assert.match(out, /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: Level check\./);
+  assert.match(out, /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: /);
   assert.doesNotMatch(out, /Is the research enough/);
   assert.doesNotMatch(out, /## Answers/);
   assert.match(out, /filled by the command \(leave them\): authority, meaning-unchanged/);
