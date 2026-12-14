@@ -506,3 +506,81 @@ none
 ## Findings
 - [corrected] Task 1 proof and project check fail in `tests/govkit/delivery-results.test.mjs:320` (`result: a capped display does not lose early failures from private, retrievable diagnostics`) because `formatFailureInventory` in `govkit/bin/lib/proof-results.mjs` does not bound individual diagnostic line length, causing a 32,000-character diagnostic line to break `dc.project.length < output.length / 2` · evidence: mechanical check `proof failed, task 1; project check failed`, `delivery-results.test.mjs:320-326`, `proof-results.mjs` line 266 · touches: tasks (the reviewer said delivery) · why: Updated Task 1 to bound individual diagnostic line length in formatFailureInventory to 200 chars so huge diagnostic lines stay compact
 - [corrected] Unplanned change outside Task 3 and the approved item: `adoptedCheck` in `govkit/bin/lib/deliver.mjs` was modified to populate `code` and `onto` from `CHECKED.exec(mech)` with matching assertions in `tests/govkit/delivery-run.test.mjs` · evidence: diff `4db370eca..7b463d4dc` in `deliver.mjs` lines 1007–1008 and `delivery-run.test.mjs` lines 771–776 vs item `What changes` and Task 3 · touches: tasks (the reviewer said delivery) · why: Updated Task 3 to include owner-directed follow-up populate-code-onto-and-inputs-on-reused-20261214
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: all-failing-tests-visible
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 9c45b9b68
+summary: Bounded diagnostic lines in the shared failure formatter and added a unit test for the 200-character limit; all 34 tests pass.
+task: 1
+outcome: done
+worker: tasks-20261214173640 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/proof-results.mjs`: `withLine` already passed `root` to `relativeTo`, and `formatFailureInventory` already handled both reporters and flags; added the missing 200-character bound on each printed diagnostic line, ending longer lines with `…`.
+- `tests/govkit/delivery-results.test.mjs`: added a test covering the 200-character diagnostic bound for both TAP and spec output, alongside the existing root-relative path, full failure formatting, and incomplete/truncated/unrecognised flag tests.
+
+## Proof observed
+- Command: node --test tests/govkit/delivery-results.test.mjs
+- Expected: passes with 0 failures.
+- Observed: 34 tests, 34 pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: all-failing-tests-visible
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 9c45b9b68
+summary: Full failure reporting and normal-start wake time in delivery checks
+task: 3
+outcome: done
+worker: tasks-20261214173828 · deepseek/deepseek-flash
+
+## Done
+- Verified `govkit/bin/lib/verification-run.mjs` already persists optional `wakeupAt` alongside `wakeupIds` in `setWakeupIds`, returns it from `wakeupIds`, and clears it with the ids.
+- Verified `govkit/bin/lib/deliver.mjs` already uses `formatFailureInventory` for project-check display, `runProofSpec`, and `worktreeProof`; passes the snapshot run root to `saveDiagnostics` and `formatFailureInventory`; stores `wake.times[0]` as `wakeupAt` in `initiateCheck`; prints `the next check is at <wakeupAt>` in `pendingCheck`; and populates `code` and `onto` from `CHECKED.exec(mech)` in `adoptedCheck` for reused passed background runs.
+- Verified `tests/govkit/deliver.test.mjs` already asserts full failing-test names, diagnostics, and incomplete inventory flagging for the failing project check.
+- Verified `tests/govkit/delivery-run.test.mjs` already covers printing `the next check is at <ISO>` when starting a delivery review while a background check is running, and reusing a passed background run populating `code`, `onto`, and `inputs`.
+- Made no new edits: every task 3 requirement is present in the base and the pinned proof passes.
+
+## Proof observed
+- Command: node --test tests/govkit/deliver.test.mjs tests/govkit/delivery-run.test.mjs
+- Expected: passes with 0 failures.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

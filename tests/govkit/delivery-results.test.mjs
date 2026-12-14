@@ -303,6 +303,19 @@ test('result: failure formatting lists every failing test name, file and diagnos
   }
 });
 
+test('result: failure formatting bounds long diagnostic lines to 200 characters', () => {
+  const long = `LONG-${'x'.repeat(400)}`;
+  const tap = formatFailure(TAP10.replace("error: 'boom'", `error: '${long}'`), {exit: 1, root: '/candidate'});
+  const spec = formatFailure(SPEC10.replace('AssertionError [ERR_ASSERTION]: boom', `AssertionError [ERR_ASSERTION]: ${long}`), {exit: 1, root: '/candidate'});
+  for (const text of [tap, spec]) {
+    const line = text.split('\n').find(l => l.includes('LONG-'));
+    assert.ok(line, 'the long diagnostic line is present');
+    assert.ok(line.trim().length <= 200, `diagnostic line is too long: ${line.trim().length}`);
+    assert.ok(line.includes('…'), 'a bounded diagnostic line ends with an ellipsis');
+    assert.ok(!text.includes('x'.repeat(201)), 'the rest of the long diagnostic line is clipped');
+  }
+});
+
 test('result: failure formatting flags incomplete, truncated and unrecognised output', () => {
   const incomplete = formatFailure(partialTAP, {exit: 1, root: '/candidate'});
   assert.match(incomplete, /Incomplete failure inventory/);

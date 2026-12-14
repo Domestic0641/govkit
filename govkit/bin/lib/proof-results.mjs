@@ -161,7 +161,9 @@ export function formatFailureInventory(output, {exit = null, root = null, trunca
   for (const item of inv.items) {
     const at = item.file ? ` · ${item.file}${item.line !== null ? `:${item.line}` : ''}` : '';
     lines.push(`- ${item.text}${at}`);
-    for (const d of String(item.diagnostic ?? '').split('\n').filter(Boolean).slice(0, 3)) lines.push(`  ${d}`);
+    for (const d of String(item.diagnostic ?? '').split('\n').filter(Boolean).slice(0, 3)) {
+      lines.push(`  ${d.length > 200 ? `${d.slice(0, 199)}…` : d}`);
+    }
   }
   if (!inv.items.length) {
     const tail = shortTail(output);
