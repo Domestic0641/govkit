@@ -30,5 +30,5 @@ none
 - seen-in: simple-revision-no-extra-stop
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: dropped
+- note: dropped: yes
