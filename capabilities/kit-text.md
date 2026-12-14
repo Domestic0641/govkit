@@ -74,3 +74,20 @@ Whenever a plan changes kit text, whatever capability its items belong to, the k
 - THEN no one is given the kit-text requirements for it
 
 (plan `kit-text-changes-show-proof`)
+
+### Requirement: An action is shown only what its stage needs (R5)
+The start of an action shows the inputs its stage reads and the follow-ups and research of the capabilities the work touches; anything else is counted and can be fetched by one command.
+
+#### Scenario: Follow-ups of other capabilities
+- WHEN planning starts for a request that touches one capability
+- THEN the start shows the open follow-ups of that capability, and the number of the others with the command that lists them
+
+#### Scenario: Research of other work
+- WHEN planning starts
+- THEN the start shows the research entries that concern the capabilities the work touches, and the number of the others with the command that shows them
+
+#### Scenario: An input the stage does not read
+- WHEN an action starts at a stage that does not read an input
+- THEN that input is named in one line and not printed
+
+(plan `starts-show-only-what-is-needed`)

@@ -16,7 +16,8 @@ import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEli
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained, touchesOf} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
-import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair} from './inputs.mjs';
+import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, kitTextOf, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, capsOfItems, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged, defaultPair} from './inputs.mjs';
+import {capabilitiesFromRequest} from './start-inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands, loopLines, loopActive} from './hand.mjs';
@@ -786,7 +787,11 @@ function startRun(ctx, opts) {
   const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
   const look = action === 'planning' && (keep || stage !== 'intent') ? phaseOneRatingsOf(prior) : undefined;
   const planningView = action === 'planning' ? planningViewOf(repo, t, stage, same ? prior : null, stage === 'open' ? planText(repo, t.name) : planDrafted ? readFileSync(planPath, 'utf8') : null) : undefined;
-  let inputs = inputsBlock(ctx, t, action, n, request, {stage, items, config, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
+  const effectiveStage = stage === 'open' ? 'open' : stage === 'meaning' || planningView?.phase === 2 || planDrafted ? 'meaning' : 'intent';
+  const capabilities = items.length ? capsOfItems(repo, t.name, items)
+    : opts.capability != null ? String(opts.capability).split(',').map(c => c.trim()).filter(Boolean)
+    : request != null ? capabilitiesFromRequest(request, capabilityNames(repo)) : [];
+  let inputs = inputsBlock(ctx, t, action, n, request, {stage: effectiveStage, capabilities, full: !!opts.full, items, config, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
   // The start of planning says which profile this session is measured against and where it stands: the profile the project takes requests in on for a session that
   // takes in a request, the planner's profile the ratings give for the change's planner (profileText); it stops nothing.
   if (action === 'planning') { let line; try { line = profileText(ctx, t, planningView.phase === 2 && stage === 'intent' ? 'meaning' : stage); } catch (e) { line = `The profile this project takes requests in on could not be worked out: ${firstLine(e)}.`; } inputs = inputs.replace(/\n+$/, '\n\n') + `## Profile\n\n${line}\n`; }

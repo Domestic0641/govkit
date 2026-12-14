@@ -5,10 +5,12 @@ import {readFileSync, readdirSync, existsSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard, renderStatic} from './render.mjs';
+import {renderInputs} from './start-inputs.mjs';
 import {follows, LEVELS} from './plan.mjs';
 
 export const LIST_FILE = 'text-limits.txt';
-export const LIST_PATH = `govkit/${LIST_FILE}`;   // where the list is in this repository (a project that installs the kit has none)
+export const START_LIST_FILE = 'start-limits.txt';
+export const LIST_PATH = `govkit/${LIST_FILE}`;   // where the lists are in this repository (a project that installs the kit has none)
 const FOLDERS = ['cards', 'rules', 'records', 'standards', 'preamble'];
 const bytes = text => Buffer.byteLength(String(text), 'utf8');
 // Words: runs of characters between spaces (any whitespace).
@@ -48,11 +50,93 @@ function cardSizes(doc, kitRoot) {
 }
 const mdFiles = (kitRoot, dir) => !existsSync(join(kitRoot, dir)) ? [] : readdirSync(join(kitRoot, dir), {recursive: true}).map(String).filter(f => f.endsWith('.md')).map(f => `${dir}/${f}`);
 
+// A fixed multi-capability fixture for measuring `start` output, pinned to one date and session and touching no repository, disk or clock.
+const START_PLAN = `# Plan: p1
+
+Items: alpha, beta
+
+## Executive summary
+- Two items deliver the capability changes.
+
+## Meaning
+- Notes can be searched and exported.
+
+## Tasks
+
+### 1. Do the thing
+- Body of the first task.
+`;
+const START_ITEM = `# Alpha
+
+## Capability: notes
+### No requirement changes
+It serves notes.
+`;
+function startFixture(action, stage) {
+  const planning = action === 'planning';
+  return {
+    action, name: 'p1', stage: planning ? stage : 'open', full: false,
+    target: 'plan p1', date: '2026-12-14', session: 's1',
+    next: {action: 'planning', why: 'the work goes on'},
+    request: null, touched: ['notes', 'search', 'export'],
+    capabilities: [
+      {name: 'notes', whatItIs: 'keeps notes.', requirements: [{n: 1, name: 'Notes survive'}, {n: 2, name: 'Notes are searched'}]},
+      {name: 'search', whatItIs: 'searches notes.', requirements: [{n: 1, name: 'Search finds notes'}]},
+      {name: 'export', whatItIs: 'exports notes.', requirements: [{n: 1, name: 'Exports keep notes'}]},
+    ],
+    wantedItems: [
+      '- alpha: search notes — ready · touches notes, search · depends on nothing',
+      '- beta: export notes — ready · touches notes, export · depends on alpha',
+    ],
+    followUps: [
+      {id: 'f-notes', status: 'open', for: 'notes', raisedBy: 'owner', summary: 'Notes follow-up', note: 'n1', seenIn: 'direct work', project: 'none'},
+      {id: 'f-search', status: 'open', for: 'search', raisedBy: 'agent', summary: 'Search follow-up', note: 'n2', seenIn: 'direct work', project: 'none'},
+      {id: 'f-export', status: 'open', for: 'export', raisedBy: 'agent', summary: 'Export follow-up', note: 'n3', seenIn: 'direct work', project: 'none'},
+      {id: 'f-other', status: 'open', for: 'other', raisedBy: 'agent', summary: 'Other follow-up', note: '', seenIn: 'direct work', project: 'none'},
+      {id: 'f-offer', status: 'offered', for: 'notes', raisedBy: 'agent', summary: 'Offered follow-up', note: '', seenIn: 'direct work', project: 'none'},
+    ],
+    offeredFollowUps: [{id: 'f-offer', for: 'notes', seenIn: 'direct work', project: 'none', summary: 'Offered follow-up'}],
+    research: {
+      readable: true, total: 4, names: ['p1', 'alpha', 'beta'],
+      entries: [
+        {number: 1, kind: 'report', date: '2026-12-01', summary: 'Notes report', status: 'answered', outcome: 'kept', concerns: 'notes', flag: false},
+        {number: 2, kind: 'note', date: '2026-12-02', summary: 'Search note', status: 'answered', outcome: 'kept', concerns: 'search', flag: false},
+        {number: 3, kind: 'report', date: '2026-12-03', summary: 'Export report', status: 'answered', outcome: 'kept', concerns: 'export', flag: false},
+        {number: 4, kind: 'note', date: '2026-12-04', summary: 'Other note', status: 'answered', outcome: 'kept', concerns: 'other', flag: false},
+      ],
+    },
+    openPlans: [{plan: 'p0', items: ['beta'], files: ['a.txt']}],
+    projectRules: {rules: ['rule one'], read: [{path: 'docs/a.md', missing: false}]},
+    plan: stage === 'intent' && planning ? null : {path: '/repo/plans/p1/plan.md', text: START_PLAN},
+    planItems: {ids: ['alpha', 'beta'], items: [{id: 'alpha', text: START_ITEM, drafted: false}, {id: 'beta', text: START_ITEM, drafted: false}], scenarios: ['| alpha | shown |']},
+    kitText: null, findings: [], rounds: "Rounds since the owner's last answer: 0.",
+    changedFiles: ['- a.txt · task 1'],
+    requirements: [
+      {cap: 'notes', text: '# notes\n'},
+      {cap: 'search', text: '# search\n'},
+      {cap: 'export', text: '# export\n'},
+    ],
+    cited: [1, 2],
+  };
+}
+// The seven start entries: the inputs a stage reads plus the card it prints, in bytes. The card is the largest one the stage can print.
+function startSizes(doc, kitRoot) {
+  const out = new Map(), planningCard = key => Math.max(...planningVariants[key].map(planning => bytes(renderCard(doc, 'planning', kitRoot, {planning}))));
+  const add = (name, action, stage, options = {}) => out.set(name, bytes(renderInputs(startFixture(action, stage))) + bytes(renderCard(doc, action, kitRoot, options)));
+  for (const stage of ['intent', 'meaning', 'open']) out.set(`start planning ${stage}`, bytes(renderInputs(startFixture('planning', stage))) + planningCard(stage));
+  add('start plan-review whole', 'plan-review', 'open', {standards: STANDARDS});
+  add('start execute whole', 'execute', 'open', {standards: STANDARDS});
+  add('start delivery-review whole', 'delivery-review', 'open', {standards: STANDARDS});
+  add('start completion whole', 'completion', 'open', {});
+  return out;
+}
+
 // The size of every entry of the kit at `kitRoot`: a Map from the entry's name to its bytes, sorted by name. `doc` is the loaded kit
 // (`load(kitRoot)`); a test passes one it has changed in memory.
 export function measure(kitRoot, doc = load(kitRoot)) {
   const sizes = new Map(FOLDERS.flatMap(d => mdFiles(kitRoot, d)).map(f => [`file ${f}`, bytes(readFileSync(join(kitRoot, f), 'utf8'))]));
   for (const [k, v] of cardSizes(doc, kitRoot)) sizes.set(k, v);
+  for (const [k, v] of startSizes(doc, kitRoot)) sizes.set(k, v);
   return sorted(sizes);
 }
 const sorted = map => new Map([...map].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
@@ -63,15 +147,27 @@ export function parseList(text) {
   const out = new Map();
   for (const line of String(text ?? '').replace(/\r\n/g, '\n').split('\n')) {
     if (!line.trim()) continue;
-    const m = /^((?:file \S+|card \S+ \S+)) (\d+)$/.exec(line.trim());
-    if (!m) throw new Error(`${LIST_FILE}: not a line of the list: "${line}" (expected "file <path> <bytes>" or "card <action> <stage> <bytes>")`);
+    const m = /^((?:file \S+|card \S+ \S+|start \S+ \S+)) (\d+)$/.exec(line.trim());
+    if (!m) throw new Error(`${LIST_FILE}: not a line of the list: "${line}" (expected "file <path> <bytes>", "card <action> <stage> <bytes>" or "start <action> <stage> <bytes>")`);
     out.set(m[1], Number(m[2]));
   }
   return out;
 }
-// The list at `kitRoot`, or null when the kit has none.
-export const readList = kitRoot => existsSync(join(kitRoot, LIST_FILE)) ? parseList(readFileSync(join(kitRoot, LIST_FILE), 'utf8')) : null;
-export const writeList = (kitRoot, limits) => writeFileSync(join(kitRoot, LIST_FILE), formatList(limits));
+// The lists at `kitRoot` together (file and card limits in text-limits.txt, start limits in start-limits.txt), or null when the kit has none.
+export function readList(kitRoot) {
+  const files = [LIST_FILE, START_LIST_FILE].map(f => join(kitRoot, f)).filter(f => existsSync(f));
+  if (!files.length) return null;
+  const out = new Map();
+  for (const f of files) for (const [k, v] of parseList(readFileSync(f, 'utf8'))) out.set(k, v);
+  return sorted(out);
+}
+// Split the list back into its two files: start entries in start-limits.txt, the rest in text-limits.txt.
+export function writeList(kitRoot, limits) {
+  const text = new Map(), start = new Map();
+  for (const [k, v] of limits ?? []) (k.startsWith('start ') ? start : text).set(k, v);
+  writeFileSync(join(kitRoot, LIST_FILE), formatList(text));
+  writeFileSync(join(kitRoot, START_LIST_FILE), formatList(start));
+}
 
 // Each entry over its limit, under it, with no line, and each line with no entry. `limits` null is an empty list.
 export function compare(sizes, limits) {

@@ -45,9 +45,11 @@ test('a restart after commits prints the inputs that changed, a line for the res
   start(ctx(wt), {action: 'planning', name: 'p1'});
   writeFileSync(join(wt, 'y.txt'), 'y\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'work');
   const again = start(ctx(wt), {action: 'planning', name: 'p1'}).output;
-  assert.ok(/- Capabilities[^\n]*: unchanged/.test(again) || /: unchanged/.test(again), again.slice(0, 600));
+  assert.match(again, /- Capabilities: unchanged since you were given it/);
   assert.ok(!/^## Capabilities$/m.test(again));
-  assert.ok(/^## Capabilities$/m.test(start(ctx(wt), {action: 'planning', name: 'p1', full: true}).output));
+  const full = start(ctx(wt), {action: 'planning', name: 'p1', full: true}).output;
+  assert.match(full, /^## Capabilities$/m);
+  assert.match(full, /- notes: keeps notes\./);
 }));
 
 test('after open, the planning inputs show the drafted item from the drafts folder once it differs from the one first drafted', () => inRepo(repo => {

@@ -377,9 +377,10 @@ test('the other actions: their inputs name the plan\'s items and the requirement
   passReview(wt);
   // plan-review gave this session the items and the requirements: execute prints its own card, the Tasks part, and names them
   const e0 = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
-  assert.ok(/^# Procedure$/m.test(e0) && e0.includes('### 1. Add search') && e0.includes('- Items of this plan: unchanged since you were given it') && e0.includes('- Requirements now: unchanged since you were given it') && !e0.includes('### alpha'));
+  assert.ok(/^# Procedure$/m.test(e0) && e0.includes('### 1. Add search') && e0.includes('## Items of this plan\n\nitems alpha; collapsed at this stage; to print it: govkit start execute p1 --full') && e0.includes('## Requirements now\n\nrequirements for notes; collapsed at this stage; to print it: govkit start execute p1 --full') && !e0.includes('### alpha'));
   const e = start(ctx(wt), {action: 'execute', name: 'p1', full: true}).output;
   assert.match(e, /## Items of this plan\n\n### alpha\n/);
+  assert.match(e, /## Requirements now\n\n### notes\n/);
   assert.match(e, /The Tasks part as it stands[^\n]*\n\n`+markdown\n## Tasks\n\n### Tests\n/);
   assert.ok(e.includes('### 1. Add search') && !e.includes('- **Decisions:**'));
   const p = join(wt, 'plans/p1/plan.md');

@@ -133,7 +133,7 @@ test('start: the hint for the owner route at each stage, and the number of the n
   seed(repo);
   let out = start(ctx(repo), {action: 'planning', name: 'p1'}).output; firstLook(ctx(repo), 'p1');
   assert.match(out, /\nBefore you ask the owner, check the drafts\. The check exits 0 and prints the text to put to the owner: govkit route planning p1 "intent approved" --check\n$/);
-  assert.match(out, /## Research entries\n\nnone\nThe next research entry will be number 1\. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes\.\n/);
+  assert.match(out, /## Research entries\n\nnone\nOther research entries: 0 — list them: govkit research list; show one: govkit research show <n>\nThe next research entry will be number 1\. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes\.\n/);
   const dir = intentDir(repo), qf = researchDraft(repo);
   fill(qf, {extra: {status: 'answered'}});
   const one = read(qf); writeFileSync(qf, one.replace(/\n+$/, '') + SEP + one);
