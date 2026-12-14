@@ -278,14 +278,41 @@ function alive(pid) {
 
 // ---- The process reference a check host hands out and reads back. One form and one validation, so a launch, a status read, a
 // recovery and a timeout all name the same process: `pid:<number>`. Reading the number back says only what the host was asked to
-// start; it is never proof that the run is still owned, still alive, or safe to stop.
-export const processRef = pid => Number.isInteger(Number(pid)) && Number(pid) > 0 ? `pid:${Number(pid)}` : null;
-export const pidOfRef = ref => { const m = /^pid:([1-9]\d*)$/.exec(String(ref ?? '')); return m ? Number(m[1]) : null; };
+// start; it is never proof that the run is still owned, still alive, or safe to stop. So the reference also carries the moment the
+// host recorded that process starting (`pid:<number>@<start>`), which is what tells the process it launched from another one that
+// later reuses the pid. A host that keeps no such record hands out the bare number, and a bare reference proves no ownership.
+const REF = /^pid:([1-9]\d*)(?:@(\d+))?$/;
+// The start of a process as its host records it: field 22 of /proc/<pid>/stat. null where the host keeps no such record.
+function processStart(pid) {
+  try {
+    const stat = readFileSync(`/proc/${pid}/stat`, 'utf8');
+    const fields = stat.slice(stat.lastIndexOf(')') + 2).trim().split(/\s+/);
+    return /^\d+$/.test(fields[19] ?? '') ? fields[19] : null;
+  } catch { return null; }
+}
+export const processRef = pid => {
+  const n = Number(pid);
+  if (!Number.isInteger(n) || n <= 0) return null;
+  const started = processStart(n);
+  return started ? `pid:${n}@${started}` : `pid:${n}`;
+};
+export const pidOfRef = ref => { const m = REF.exec(String(ref ?? '')); return m ? Number(m[1]) : null; };
+// What a reference says about ownership: 'owned' when the pid is alive and its recorded start is the one the reference carries, 'gone'
+// when that pid is no longer there, and 'unknown' when the reference carries no proof, the pid now names another process, or the probe
+// failed. Only 'owned' may authorize a signal; 'gone' says nothing may be signalled because nothing is left.
+export function refOwner(ref) {
+  const m = REF.exec(String(ref ?? ''));
+  if (!m) return 'unknown';
+  const pid = Number(m[1]), started = m[2] ?? null;
+  if (!alive(pid)) return 'gone';
+  const now = processStart(pid);
+  return started && now && started === now ? 'owned' : 'unknown';
+}
 
 export function workerState(l, ref) {
   if (String(ref).startsWith('pid:')) {
-    const pid = Number(String(ref).slice(4));
-    return alive(pid) ? {state: 'running', cost: null, detail: `process ${pid}`} : {state: 'idle', cost: null, detail: `process ${pid} ended`};
+    const pid = pidOfRef(ref);
+    return pid !== null && alive(pid) ? {state: 'running', cost: null, detail: `process ${pid}`} : {state: 'idle', cost: null, detail: `process ${pid ?? '?'} ended`};
   }
   const r = runJson(l, ['inspect', ref, '--json']);
   if (!r.ok) {

@@ -7,10 +7,10 @@
 // folder. Only files this run writes are removed or replaced.
 import {readFileSync, writeFileSync, mkdirSync, renameSync, rmSync, statSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {randomBytes} from 'node:crypto';
+import {randomBytes, createHash} from 'node:crypto';
 import {commonDir, git, readsChanged} from './git-store.mjs';
 import {fingerprint} from './verification-inputs.mjs';
-import {processRef, pidOfRef} from './launch.mjs';
+import {processRef, pidOfRef, refOwner} from './launch.mjs';
 
 const VERSION = 1;
 const TERMINAL = new Set(['passed', 'failed', 'timed out']);
@@ -25,7 +25,10 @@ const root = repo => {
 const dirOf = (repo, name) => join(root(repo), name);
 const fileOf = (repo, name) => join(dirOf(repo, name), 'run.json');
 const lockOf = (repo, name) => join(root(repo), `${name}.claim`);
-const keyOf = inputs => typeof inputs === 'string' ? inputs : fingerprint(inputs);
+export const keyOf = inputs => typeof inputs === 'string' ? inputs : fingerprint(inputs);
+// The digest a published result's own text carries, so that adoption reads back the very text the run published: a record whose
+// output was edited afterwards is not that result, whatever its headline state says.
+export const resultDigest = text => createHash('sha256').update(String(text ?? '')).digest('hex');
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 const sleep = ms => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); readsChanged(); };
 
@@ -59,10 +62,12 @@ function under(repo, name, fn, opts) {
 // It issues and reads the one process reference form (launch.mjs), so a record it wrote is read back here and at recovery.
 export function defaultHost() {
   return {
+    name: 'foreground',
     clock: () => Date.now(),
     launch: () => processRef(process.pid),
-    // A dead or unreadable process is not proof that the run stopped: it stays unknown, and nothing is stopped on its word.
-    state: id => { const pid = pidOfRef(id); return pid !== null && alive(pid) ? 'live' : 'unknown'; },
+    // A dead or unreadable process is not proof that the run stopped: it stays unknown, and nothing is stopped on its word. Only the
+    // very process the reference was issued for is live; a pid another process now holds is unknown, never that run.
+    state: id => { const pid = pidOfRef(id); return pid !== null && refOwner(id) === 'owned' && alive(pid) ? 'live' : 'unknown'; },
     // A foreground run is this process's own work, not a child tree: it stops nothing it did not start.
     stopTree: () => 'unknown'
   };
@@ -129,7 +134,8 @@ export function begin(repo, options = {}) {
     const generation = (rec?.generation ?? 0) + 1;
     const id = `${String(generation).padStart(4, '0')}-${randomBytes(4).toString('hex')}`;
     const ceiling = options.ceiling ?? rec?.ceiling ?? 600;
-    const claim = {version: VERSION, id, generation, name, inputs: keyOf(inputs), ceiling, state: 'starting', startedAt: now, child: null, ownerPid: process.pid, noticeFor: options.noticeFor ?? null};
+    // The record names the host that launched it, so a later recovery reads and stops it through the same adapter, never the foreground one.
+    const claim = {version: VERSION, id, generation, name, inputs: keyOf(inputs), request: options.request ?? null, ceiling, owner: host.name ?? null, state: 'starting', startedAt: now, child: null, ownerPid: process.pid, noticeFor: options.noticeFor ?? null};
     writeRun(repo, name, claim);
     try {
       const child = host.launch(claim);
@@ -184,7 +190,8 @@ export function finish(repo, options = {}) {
       writeFileSync(tmp, String(output), {mode: 0o600});
       renameSync(tmp, outputPath);
     }
-    writeRun(repo, name, {...rec, state, endedAt: clockOf(host), output: output === null ? null : String(output), outputPath});
+    const text = output === null ? null : String(output);
+    writeRun(repo, name, {...rec, state, endedAt: clockOf(host), output: text, digest: text === null ? null : resultDigest(text), outputPath});
     return {ok: true, id, state, outputPath};
   });
   return out ?? {refused: 'busy'};

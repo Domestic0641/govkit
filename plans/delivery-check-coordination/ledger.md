@@ -1793,3 +1793,126 @@ summary: the owner answered 8 rounds of findings
 - entry 35
 - entry 36
 - entry 37
+
+---
+
+entry: 39
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 99cb38cc3
+summary: A check's process reference now carries the process start the host recorded, so a stop is authorized only for the very process the launch made; detached recovery and timeout use the launch's adapter, which refuses a reused, bare or unreadable reference, and a killed leader that is still an unreaped zombie counts as stopped.
+task: 16
+outcome: done
+worker: tasks-20261214052908 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/launch.mjs`: the check host's one reference form is now `pid:<n>@<start>`, where `<start>` is field 22 of `/proc/<pid>/stat` read at launch; a host that keeps no such record hands out the bare `pid:<n>`. `pidOfRef` accepts both forms and returns the number. New `refOwner(ref)` answers `owned` only when the pid is alive and its recorded start is the one the reference carries, `gone` when that pid is no longer there, and `unknown` otherwise (no proof, reused pid, failed probe). `workerState` reads a `pid:` reference through `pidOfRef`; worker service-launch policy and the Paseo paths are untouched.
+- `govkit/bin/lib/verification-run.mjs`: `defaultHost` now names itself `foreground` and reports `live` only while `refOwner` is `owned` and the process is alive; it still never stops anything. `begin` stores the launching host's name as `owner` on the claim, so a record names the adapter that must read and stop it. Lifecycle classification (`inspect`) is unchanged and remains pure over the host's facts: live, proved stopped past the ceiling as timed out, a stopped child as lost, and anything else as uncertain, which blocks replacement.
+- `govkit/bin/lib/deliver.mjs`: `backgroundHost` names itself `detached`, is exported for the proof, and its `state`/`stopTree` gate on `refOwner`. It signals only a group still `owned` by the launched generation and reports `stopped` only after a confirmed stop. A local `groupState` reads the group from `/proc` and treats a killed leader that this process has not yet reaped (a zombie) as ended, because `stopOwnedTree` waits in `Atomics.wait` and so cannot let its own child be reaped during that wait; a group with any non-zombie member is `live`, and a host that cannot list members falls back to `treeState`. New `hostForRecord` chooses the adapter from the record's `owner`, so routine detached recovery and the ceiling stop in `initiateCheck` go through the launch adapter instead of the foreground host; the foreground host stays separate and the one generation and timer handling are unchanged.
+- `tests/govkit/delivery-run.test.mjs`: kept the checkpointed live-child case. Added a named case that runs the production adapter over one controlled detached child with injected time: the owned group is live before the ceiling and not signalled, the real run recovers as running, and past the ceiling it is stopped, confirmed and reported timed out; a reused start marker, a bare pid and an unreadable reference each read `unknown`, send no signal, and leave the child running. `killOwned` now takes the pid from the reference prefix, so the start marker is never misread as a pid.
+- Documentation: not applicable: the command's user-facing wording is task 24's document (`govkit/docs/action-command.md`); this unit changes no policy the code comments do not carry.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="coordination: process reference" tests/govkit/delivery-run.test.mjs`
+- Expected: exits 0; the named cases pass and at least one case is selected, within two minutes.
+- Observed: exit 0; 3 selected, 3 passed, 0 failed, 0 skipped, ~3.8 s wall. Selected cases: "a launched check is live at the production recovery boundary, not an unknown state", "a proved stop, a lost owner and an unknown or unowned reference stay separate", and the new "the production adapter stops only an owned timeout and never signals a reused or unowned one". Before the fix the same command failed the new case once with `expected 'timed out', actual 'uncertain'`; the cause was `treeState` reading a killed but unreaped leader's group as live, which the `/proc` group classification now resolves; the command was run once more after that change and passed. passed
+
+## Differs from the task
+No change of meaning. Three implementation details the delivery review should see: `backgroundHost` is exported so the test can drive the production adapter, the zombie-only group classification was needed for the stop to be confirmable, and `refOwner`/`groupState` are separate small functions at the edge rather than a change to `check-lock.mjs`, which the task names read-only.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `check-lock.mjs`'s `treeState` and `stopOwnedTree` report a killed group as live while the caller blocks in `Atomics.wait` and cannot reap its own child · why: any future caller that trusts their verdict will never confirm a stop it caused itself · seen: the confirmed-stop failure of the new process-reference case before `groupState` · for: sessions
+
+## Findings
+- [note] `check-lock.mjs`'s tree helpers cannot see a zombie-only group as ended from the process that owns the unreaped child; this unit works around it in `deliver.mjs` and leaves the file unchanged · evidence: `govkit/bin/lib/check-lock.mjs` `treeState`/`stopOwnedTree`, `govkit/bin/lib/deliver.mjs` `groupState`
+
+---
+
+entry: 40
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 99cb38cc3
+summary: The check's one initiator now adopts the current generation's published terminal result for exactly the same pinned inputs, project mode, task selection and time limit, and only when that result's own text carries the verdicts it published and the digest published with it; a forged, incomplete, late or differently scoped result is no result, so nothing is loaded, spawned or run on a hit.
+task: 17
+outcome: done
+worker: tasks-20261214053200 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/verification-run.mjs`: a claim now stores the pinned `request` (project mode, task selection, time limit) beside its inputs, and `finish` publishes a `digest` of the very output text it stores in the same record. `keyOf` is exported so the claim and its adoption compare one input key, and `resultDigest` is the one digest both publication and adoption use. A late generation is still refused by `finish`'s id check, and a record already terminal is never overwritten. No second store was added.
+- `govkit/bin/lib/deliver.mjs`, the decision: new pure `currentResult(rec, {inputs, request})` accepts a published terminal result only when the record's inputs equal the current ones, its `request` is the same project mode, task selection and limit, its output is the text its digest was taken over, the text carries the `- Verdicts:` line, those verdicts give the state the record publishes, and the verdicts name exactly the tasks the inputs pinned. `checkSections`, `stateOfVerdicts` and the existing `verdictsOfMech` read the published text; `adoptedCheck` rebuilds the whole check and its flags from that text. It does no Git, snapshot or runner call.
+- `govkit/bin/lib/deliver.mjs`, the initiator: `initiateCheck` now pins the base, chosen tasks, inputs and scope once, and every outcome below uses that one record. A `starting`, `running` or `uncertain` run still blocks everything, so a `--fresh` request is only honoured once the previous run is known terminal. On a launcher host an authenticated current result is returned as the whole check with the reuse line and no spawn; the start's stored check is used only when the record shows it as that generation's terminal result by state and digest. On any other host the same result and the authenticated stored check are handed to `checkFor` as priors, so `deliverCheck` reuses them and runs nothing (no snapshot, no command), keeping the existing reuse wording and measured times.
+- `govkit/bin/lib/deliver.mjs`, the boundary: `deliverCheck` computes its identity through the same `checkInputs` projection (now taking the already-computed code snapshot), stores the scope with the claim, refuses a `runId` whose claim was pinned for other inputs, and passes its inputs to `finish`. `backgroundCheck` receives the pinned `tasks` and `inputs` through the detached request and refuses a generation that is not current or was claimed for other inputs. `checkFor` takes extra priors ahead of the ledger's.
+- Documentation: not applicable: the user-facing wording of the command is task 24's document (`govkit/docs/action-command.md`); this unit changes no policy that the code comments do not carry.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="coordination: current result" tests/govkit/delivery-run.test.mjs`
+- Expected: exits 0; the named cases pass and at least one case is selected, within two minutes.
+- Observed: exit 0; 1 selected, 1 passed, 0 failed, 0 skipped, ~3.2 s wall. Selected case: "coordination: current result — the published terminal result of the same inputs is adopted, and a forged, incomplete or changed one is not". The command was invoked three times: once before any change (the pre-fix observation, which failed at `the adopted result ran nothing: ["one","two","project"]`, because the initiator had no way to read the published result), once after the implementation, and once more after the adoption code it covers was refactored to read the published sections through the existing verdict parser. The last two invocations passed; no failing case was rerun unchanged. passed
+
+## Differs from the task
+No change of meaning. Four implementation details the delivery review should see: the adoption in the foreground host travels as an extra prior into `checkFor`/`deliverCheck` rather than as a returned synthetic check, so that the existing reuse wording, the measured times and the review's inputs stay one path; the record also carries the request scope and an output digest, which is the mechanism that makes mutable or incomplete evidence inadmissible; `checkInputs` gained an optional code snapshot so the identity is computed once per check; and the start's stored check is trusted only when the record matches it by state and digest.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The sentence that says a check is reused is written in three places with two forms (the delivered check's internal line, the initiator's line for a returned result) · why: one fact with three wordings drifts and each place has to be kept true by hand · seen: `deliverCheck`'s reuse line, `initiateCheck`'s reuse line and the internal reuse line of the foreground result · for: delivery-check-coordination
+
+## Findings
+- [note] A record completed as `passed` with no output is still reported as passed by `recover`, `checkState` and `takeNotice`, though adoption alone refuses it for want of verdicts and a digest · evidence: `govkit/bin/lib/verification-run.mjs` `finish`, `govkit/bin/lib/deliver.mjs` `currentResult`
+
+---
+
+entry: 41
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 99cb38cc3
+summary: Reviewer admission reads one completed current check; a hold and its release keep that check, but the admission case still fails on its own fixture.
+task: 18
+outcome: partly done
+worker: tasks-20261214053701 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: added the one readiness decision and the currency test it rests on, before any reviewer selection. `sameInputs` compares two input records (version, project, every proof); `checkCurrent` says whether a check is the completed result for the code now (made at this commit, or — after a hold, or a plan-only commit — with exactly the inputs the code now has), and never for a pending, running or uncertain record; `reviewReadiness` returns the current terminal result of this plan's whole delivery check as `{ready: true, dc}`, or `{ready: false, state, why}` for no check, a check still running, or a finished result that is not this code's. `needsFresh` now asks `checkCurrent` instead of comparing commits, so a hold no longer discards the check, and a pending check is `{missing: true, wait}` instead of reading as a made check. `whoReviews` states the wait, that no reviewer is chosen from a check with no result, and never names a reviewer while the check is unfinished.
+- `govkit/bin/lib/action.mjs`: the review start, the automatic route and terminal recovery now take that outcome — a pending check yields the wait line and a plain `next`, and no reviewer is started. Added `timedReviewRecovery`, the timed check's own recovery: when this plan's check has ended and the delivery review is next, the reviewer the completed result makes due is admitted through the existing automatic route, and only a session the host can name takes it. The delivery review's over-limit file gate and its timing filing now test the check's currency with `checkCurrent`, so a hold or a plan-only commit keeps the verdict and the times while a changed input still drops them.
+- `govkit/bin/lib/hand.mjs`: a direct hand (and the reuse the same path makes through `autoStart`) is refused before a packet is made, a folder is created or a worker is launched, with the readiness reason and the command that supplies a result; nothing here starts a check. On admission the packet is built from that current result only: the ledger's fallback to a check of another commit is gone, and a stored draft is used only when `checkCurrent` holds. The timed wake-up (`govkit next <plan> --timed`) runs that recovery in `handCheck`, after the workers it already checks.
+- Not applicable for a document: tests and runtime only.
+
+## Proof observed
+Ran once on the final files: `node --test --test-name-pattern="coordination: (review admission|hold continuity)" tests/govkit/delivery-run.test.mjs tests/govkit/hand-rereview.test.mjs`. Two cases were selected, one per named file. `coordination: hold continuity` passed (3.3 s): a hold and its release keep the completed check and the passing review, and a substantive input change still invalidates it. `coordination: review admission` failed in 2.7 s at its own command trace: expected `['one', 'project', 'two']`, actual `['project', 'two']`. The steps before it held — one claimed generation and still running, no reviewer handed while pending, record reads claiming none, the direct hand refused, the same generation publishing its own passed result. The named command therefore did not pass. `not verified`
+
+## Differs from the task
+- The timed flag is read where it is already available: `handCheck` receives `timed` from `govkit.mjs`'s existing call, and the recovery runs there (hand.mjs, action.mjs). `govkit/bin/govkit.mjs` is not in this task's Write list, so it was not changed.
+- The admission case cannot reach green against its own fixture, which I judged a test-side defect rather than a reason to bend the reviewer policy (findings below). To confirm the second defect I ran the same file once from a temporary local copy with only the trace expectation changed to the actual commands; that copy was deleted and `tests/govkit/delivery-run.test.mjs` carries no edit of mine (its diff is the earlier process-reference work). That run is diagnosis, not proof.
+- The production gate, the hold-continuity case and the packet changes are in place; the admission case's two failing expectations are left to the planner's correction of that case.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The admission case expects a command its own gated proof never runs: task 1's Proof is replaced by `GATED_PROOF`, which waits for the gate and cats `search.txt` without the `echo one` the expected trace requires, so the expected `['one', 'project', 'two']` cannot be produced by any production behaviour. · evidence: tests/govkit/delivery-run.test.mjs:49 (`GATED_PROOF`), :414 (expected trace), and one run of the named proof showing actual `['project', 'two']` · touches: tasks
+- [open] The admission case expects exactly one reviewer handed after the check ends, but its own fixture makes the delivery review an in-context one: the plan's `Review: check` and evidence worker `w1 · test` give `needsFresh` no reason (`flags: none`, one changed line, risk not rated), so `whoReviews` rightly names the planning session and nothing is handed. A fresh reviewer is due only if the reviewer policy is to be contradicted or the fixture's evidence worker says "this session" for a task the plan puts in the planner's hands (`Where: here`). · evidence: tests/govkit/delivery-run.test.mjs:418 (one hand required), tests/govkit/fixtures.mjs:265-320 (`PLAN`), and a diagnostic run with the trace expectation corrected, where `hands()` stayed empty · touches: tasks

@@ -9,6 +9,7 @@ import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {deliverCheck, deliverCheckCommand, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
+import {processRef} from '../../govkit/bin/lib/launch.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {removeChange} from '../../govkit/bin/lib/complete.mjs';
 import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot, ctx, fill, route} from './fixtures.mjs';
@@ -56,7 +57,7 @@ setTimeout(() => { w.close(); process.exit(ok() ? 0 : 1); }, Math.max(0, end - D
 const waitRunTerminal = (file, ms = 20000) => spawnSync(process.execPath, ['-e', WAITER, file, 'passed,failed,timed out', String(ms)], {timeout: ms + 5000});
 // Sends SIGKILL to a detached child's whole process group, which is the child the fixture launched: no production stop is assumed.
 const killOwned = ref => {
-  const pid = Number(/(\d+)\s*$/.exec(String(ref ?? ''))?.[1]);
+  const pid = Number(/^pid:(\d+)/.exec(String(ref ?? ''))?.[1]);
   if (!Number.isInteger(pid) || pid <= 1) return false;
   try { process.kill(-pid, 'SIGKILL'); return true; } catch { try { process.kill(pid, 'SIGKILL'); return true; } catch { return false; } }
 };
@@ -632,6 +633,42 @@ test('coordination: process reference — a proved stop, a lost owner and an unk
   now += 61000;
   assert.equal(R.recover(repo, {name: 'p4', inputs: 'coordination', host: unowned}).state, 'uncertain', 'an unknown reference is uncertain');
   assert.equal(killed, 1, 'the stop of an unknown reference proved nothing, so the run is uncertain, never stopped');
+}));
+
+// The production adapter's own stop decision, over one controlled owned child and injected time: the owned group is stopped and
+// its stop confirmed past the ceiling, and a reused pid, a bare reference or a failed probe sends no signal and stays unknown.
+test('coordination: process reference — the production adapter stops only an owned timeout and never signals a reused or unowned one', () => inRepo(repo => {
+  seed(repo);
+  const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], {detached: true, stdio: 'ignore'});
+  child.on('error', () => {});
+  child.unref();
+  const pid = child.pid, owned = processRef(pid);
+  // Whether the controlled child can still run: a killed leader stays a zombie until this process reaps it, and a zombie runs nothing.
+  const running = () => { try { return !/^\S+ \(.*\) Z/.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return false; } };
+  try {
+    assert.match(String(owned), new RegExp(`^pid:${pid}@\\d+$`), 'the launched child carries the start that proves its ownership');
+    let now = 0;
+    const host = {...D.backgroundHost({repo}), launch: () => owned, clock: () => now};
+    assert.equal(host.state(owned), 'live', 'the owned group is live');
+    // A reused pid, the bare number for the same pid, and a reference the host cannot read are not that authority: no signal, and unknown.
+    for (const ref of [`pid:${pid}@0`, `pid:${pid}`, null]) {
+      assert.equal(host.state(ref), 'unknown', `${ref} is not a state this generation owns`);
+      assert.equal(host.stopTree(ref), 'unknown', `${ref} is never signalled`);
+    }
+    assert.equal(running(), true, 'a reference that does not own the process sent no signal');
+    // The real run: claimed on the detached adapter with injected time, running before its ceiling, and not stopped.
+    assert.equal(R.begin(repo, {name: 'p5', inputs: 'ownership', ceiling: 60, host}).state, 'running');
+    assert.equal(R.recover(repo, {name: 'p5', inputs: 'ownership', host}).state, 'running', 'a live owned run is running');
+    assert.equal(running(), true, 'a live run is not stopped before its ceiling');
+    // Past the ceiling: the owned group is stopped and its stop is confirmed, so the generation is timed out, never replaced.
+    now = 61000;
+    assert.equal(R.recover(repo, {name: 'p5', inputs: 'ownership', host}).state, 'timed out', 'the owned timeout path is stopped and proved');
+    assert.equal(running(), false, 'the owned group was stopped');
+    assert.equal(R.readRun(repo, 'p5').state, 'timed out', 'the generation ends timed out on proof, not unknown');
+  } finally {
+    killOwned(owned);
+    try { process.kill(-pid, 'SIGKILL'); } catch { /* already gone */ }
+  }
 }));
 
 test('coordination: current result — the published terminal result of the same inputs is adopted, and a forged, incomplete or changed one is not', () => inRepo(repo => {

@@ -23,7 +23,7 @@ import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNot
 import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, authorizedPaths, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList, draftEvidence} from './deliver.mjs';
+import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList, draftEvidence} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
 import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
@@ -1259,6 +1259,18 @@ function startReviewer(ctx, doc, t, {action, name, to}) {
     return [`${what} was not started: ${firstLine(e).replace(/^[a-z-]+ \([a-z-]+\): /, '')}; the route stands; run: ${by}`];
   }
 }
+// The timed check's recovery of the delivery review: when this plan's check has ended and the delivery review is next, the reviewer
+// that its completed current result makes due is started and, when a fresh one is due, handed — as the delivered route does. A check
+// with no result admits nobody, and this path never starts a check of its own.
+export function timedReviewRecovery(ctx, t) {
+  // Only a session the host can name takes a check's end: a command run from outside any session only shows the state.
+  if (!ownSession(ctx.launcher, ctx.env)) return null;
+  const doc = load(ctx.kitRoot);
+  let next; try { next = nextOf(ctx, doc, t); } catch { return null; }
+  if (next.action !== 'delivery-review') return null;
+  if (!readRun(ctx.repo, t.name)) return null;
+  return startReviewer(ctx, doc, t, {action: 'execute', name: 'delivered', to: 'delivery-review'});
+}
 export const route = (...a) => inCommand(() => routeRun(...a));
 function routeRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
@@ -1681,7 +1693,7 @@ function routeRun(ctx, opts) {
   }
   // A new or changed test file over its limit (the stored check lists it) is settled before the delivery review passes: `accepted`, by the owner's yes, on a line naming it. Simple work has no acceptance, so it passes with none over.
   // A review whose entry dropped the line still has a route: `findings` writes the line into the entry.
-  if (action === 'delivery-review' && stage === 'open' && ['passed', 'findings'].includes(name) && started.deliverCheck?.head === commitOf(repo, 'HEAD') && started.deliverCheck.over?.length) {
+  if (action === 'delivery-review' && stage === 'open' && ['passed', 'findings'].includes(name) && checkCurrent(repo, {name: t.name, base: reviewBase(repo, t), dc: started.deliverCheck}) && started.deliverCheck.over?.length) {
     const dc = started.deliverCheck, mineEntries = entries.filter(x => x.d.id === 'plan-ledger' && x.d.entry === 'delivery-review');
     const lines = [...findingsOf(readLedger(repo, t.name)), ...mineEntries.flatMap(x => findingsOf(x.raw, x.d.file))], slow = dc.over.filter(o => o.mark !== 'old');
     if (name === 'passed') {
@@ -1873,7 +1885,8 @@ function routeRun(ctx, opts) {
       writeFileSync(abs, text);
     }
     // The delivery review's route writes the check's times beside the ledger (plans/<name>/test-times.json), for the baseline of later changes.
-    const stored = action === 'delivery-review' && mine.length && started.deliverCheck?.head === commitOf(repo, 'HEAD') ? started.deliverCheck.times : null, timesRel = stored ? timesPath(t.name) : null;
+    // The check's times go with its verdict, under the same current-result test: a hold or a plan-only commit keeps them.
+    const stored = action === 'delivery-review' && mine.length && checkCurrent(repo, {name: t.name, base: reviewBase(repo, t), dc: started.deliverCheck}) ? started.deliverCheck.times : null, timesRel = stored ? timesPath(t.name) : null;
     let timesWas; if (timesRel) { try { timesWas = readFileSync(join(repo, timesRel), 'utf8'); } catch { timesWas = null; } writeFileSync(join(repo, timesRel), timesText(stored.total, stored.files)); }
     const review = isReview(a), spec = review && mine.length ? ['--', rel, ...(timesRel ? [timesRel] : [])] : [];
     const saved = git(repo, ['write-tree'], {soft: true})?.trim() || null;   // the index as the user left it
