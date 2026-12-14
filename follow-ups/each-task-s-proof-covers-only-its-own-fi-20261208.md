@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: one-place-and-owner
 - project: none
-- status: open
-- note: open: Accept
+- status: merged
+- note: merged: the-planner-is-shown-for-each-file-a-tas-20261207 (the owner said: Yes)

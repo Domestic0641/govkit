@@ -15,6 +15,23 @@ none
 ## Not checked
 none
 
+## Merged from each-task-s-proof-covers-only-its-own-fi-20261208
+Each task's proof covers only its own files, so a behaviour change that breaks pins in files no task names (here `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`) is found only at the delivery review, after every task is done
+### Why it matters
+a whole round of rework that one search for the changed output would have caught at planning
+
+### What was seen
+this change, tasks 5 and 6 and the nine failures
+
+### Owner's words
+none yet
+
+### Possible approach
+none
+
+### Not checked
+none
+
 ## Record
 - entry: 1
 - kind: follow-up
