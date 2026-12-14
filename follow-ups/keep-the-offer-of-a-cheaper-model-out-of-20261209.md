@@ -29,5 +29,5 @@ none
 - for: model-selection
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note: open: Accept
+- status: merged
+- note: merged: the-offer-of-a-cheaper-planner-is-put-as-20261208 (the owner said: Yes)

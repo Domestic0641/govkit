@@ -15,6 +15,57 @@ none
 ## Not checked
 none
 
+## Merged from sessions-put-an-offer-of-a-cheaper-or-st-20261209
+Sessions put an offer of a cheaper or stronger model in the same ask as the work in nearly every run
+### Why it matters
+it doubles the owner's decisions on the smallest work
+
+### What was seen
+moments 1, 2, 4, 5, 6 of the trial
+
+### Owner's words
+none yet
+
+### Possible approach
+none
+
+### Not checked
+none
+
+## Merged from the-ask-about-what-is-wanted-still-adds-20261209
+The ask about what is wanted still adds the "Cheaper planner" block for a main session that does the work in place on the intake profile
+### Why it matters
+every trial run of a listed edit offered the owner a cheaper thinking setting in its one ask, for an edit of one word; the kit asks for it
+
+### What was seen
+govkit/audit/four-ways-trial.md, "Seen in many runs"; govkit/bin/lib/action.mjs, putToOwner
+
+### Owner's words
+none yet
+
+### Possible approach
+none
+
+### Not checked
+none
+
+## Merged from keep-the-offer-of-a-cheaper-model-out-of-20261209
+Keep the offer of a cheaper model out of the main session's ask for work done in place
+### Why it matters
+every main session of moments 1 and 2 still put a model choice next to the ask about the work. At "Leave this session as it is" each ran an extra `models set` for the planner, though this work has no planner
+
+### What was seen
+the second round, moments 1 and 2, all seven runs
+
+### Owner's words
+none yet
+
+### Possible approach
+none
+
+### Not checked
+none
+
 ## Record
 - entry: 1
 - kind: follow-up
