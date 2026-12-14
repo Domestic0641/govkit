@@ -544,3 +544,140 @@ none
 
 ## Findings
 - [note] The check-route test's message says the follow-ups block "reaches the owner on the simple path", while its fixture's ratings make the beyond ask · evidence: tests/govkit/check-route.test.mjs:89
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: phase-one-follow-up-hygiene
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: e594f22e5
+summary: All four tasks are delivered as planned with passing proofs and project check, no unplanned changes or unapproved actions, and all R5 scenarios and kit-text proofs satisfied.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/records.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 1.6 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 33 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.764244
+      type: 'test'
+      ...
+    1..33
+    # tests 33
+    # suites 0
+    # pass 33
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1407.04377
+- task 2 · `node --test tests/govkit/foot.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/convenience.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 102.1 s · expected exit 0
+    # Subtest: parseItem: the old layout gives an item that checkItem refuses
+    ok 123 - parseItem: the old layout gives an item that checkItem refuses
+      ---
+      duration_ms: 3.831261
+      type: 'test'
+      ...
+    1..123
+    # tests 123
+    # suites 0
+    # pass 123
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 102035.473622
+- task 3 · `node --test tests/govkit/follow-up.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 94.2 s · expected exit 0
+    # Subtest: add --kit with no kit found refuses, names where it looked, and writes nothing
+    ok 110 - add --kit with no kit found refuses, names where it looked, and writes nothing
+      ---
+      duration_ms: 886.075319
+      type: 'test'
+      ...
+    1..110
+    # tests 110
+    # suites 0
+    # pass 110
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 94077.187537
+- task 4 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/record.test.mjs` · exit 0 · 110.4 s · expected exit 0
+    # Subtest: an item draft overwritten without its foot is restored by submit, and the follow-up too
+    ok 133 - an item draft overwritten without its foot is restored by submit, and the follow-up too
+      ---
+      duration_ms: 747.327581
+      type: 'test'
+      ...
+    1..133
+    # tests 133
+    # suites 0
+    # pass 133
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 110332.512235
+
+## Mechanical check
+- Size: 21 files changed, +438 -73 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/text-limits.test.mjs
+- Evidence that differs from the task: task 1 (entry 5): no (`tests/govkit/text-limits.test.mjs` required no code edits because its existing tests already verify exact byte limits and all four planning projections)., task 2 (entry 6): - The two pinned `countsLine` lines in `tests/govkit/follow-up.test.mjs` ("Follow-ups: …" in the start planning test and "Follow-ups this change raised: …" in the start completion test) had to gain `, 0 merged` too, because `countsLine` reads `STATUSES`. The task named only the `action-intent.test.mjs:58` line; these two are the same forced change. - The existing `bad-move` assertions in `tests/govkit/follow-up.test.mjs` now read "done or merged" and "open, dropped, done or merged" (the moves `set` lists), which the added `merged` move changes. No behaviour of `set` changed apart from the wording it prints. - `tests/govkit/follow-up.test.mjs` pins each new follow-up's header keys (`HEADER`); that list now holds `raised-by` (and the value is asserted empty), because the follow-up template gained the optional `raised-by` key in Task 1. Filing it is Task 3's work; this task only keeps the test true to the template. - `merged` is placed last in `STATUSES` and in each `MOVES` list, so the counts line reads `… 0 done, 0 merged` and the moves read "… done or merged". - The merged block carries the merged follow-up's title as its first line and its sections demoted to `###`, so the block adds only one `## ` heading and `validateEntry` accepts the kept file. The task did not name the block's inner layout., task 4 (entry 8): - The first full run of the pinned command failed one of 4.5's own new tests: it expected one offered follow-up in the block, but the fixture filed three and filing leaves each `offered`. The block was right (the task asks for the offered list); the fixture was not. The test now marks its kept and duplicate follow-ups `open` after filing, so only the offered one is listed, and the pinned command passed again after that change. - 4.1's message changed from "N open follow-up to answer" to "N open or offered follow-up(s) to answer", because an offered one is settled in the same ask; the existing action-intent assertion that pins it was updated to match.
+- Open or note findings in the evidence: 8.1 [note] The check-route test's message says the follow-ups block "reaches the owner on the simple path", while its fixture's ratings make the beyond ask · evidence: tests/govkit/check-route.test.mjs:89
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 423.3 s (expected 360 s)
+    Time: 423.3 s in the run, against 360 s at growing
+- Ran long: the project's check took 423.3 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 f383703d9721; task 2 05f9ec38cbe9; task 3 fa55251655ab; task 4 aff95699d14c
+- Inputs: version 1 · project d287a30e6161752233ed2a0053adc7be2cf3b9db7e396cb62866c4c5f049ac15 · proof 1 35f68025a701fa5a6b4ea60c1f32b70ab5fbca95253eaa35193cfd8f21f4d32a · proof 2 cff10e3da1abb4fba9bae2850e6c3de52c513a4e46c335363c5e07dc2b7ccabe · proof 3 e14281c0e3162b5139c33af32dcf33d44db6d9581792af54c25c1bbdd9a81e1f · proof 4 8f8f6825e35017472b3a713f5e7c29e25388986fc2479407a2c7aef02a0e8a78
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed
+- Checked on: code 2a7265efc929dffe1f36e4047a803a6c96bf84c2 · default branch 61ccded38217485b9bc79a5c0dadbb22cdf8a2ad · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 4
+
+## What was read and what the check flagged?
+Read the mechanical check (`c2fc9c0f4..e594f22e5`, 21 files changed, +438 -73 lines), the plan (`phase-one-follow-up-hygiene`), evidence entries 5–8, the changed-files list, and the diffs across all 21 changed files.
+
+The mechanical check passed all four task proofs and the full project check (423.3 s against 360 s expected; ran long, follow-up offered). It flagged:
+- `tests/govkit/text-limits.test.mjs` named by Task 1 and unchanged (existing tests already assert exact byte limits and all four planning projections).
+- `differs from the task` on Tasks 1, 2, and 4: all minor, expected ripples (two extra pinned `countsLine` strings, `bad-move` wording, and `HEADER` key in `follow-up.test.mjs`; merged block inner layout; a fixture fix in 4.5's new test and `open or offered` wording in 4.1).
+- One `[note]` finding in evidence entry 8 (`8.1`: an assertion message in `tests/govkit/check-route.test.mjs:89` says "on the simple path" while the fixture's ratings produce the beyond ask).
+
+## Is each task delivered as planned?
+- **Task 1:** Delivered as planned. `govkit/records/follow-ups.md`, `govkit/records/governance-ledger.md`, `govkit/records/README.md`, `govkit/cards/planning.md`, and `govkit/rules/follow-ups.md` match every row of `## Kit text proof` and satisfy `kit-text` R1 (no duplication of command behaviour, Phase 1-only card wording, shared merge rule in `rules/follow-ups.md`). `govkit/bin/lib/records.mjs` adds `'raised-by'` to `OPTIONAL` and validates unique trailing `## Merged from <id>` headings on `follow-ups` records. `govkit/text-limits.txt` matches exact byte sizes (1 lowered, 7 raised for owner acceptance at completion per `kit-text` R2). Proof passed (33/33, 1.6 s).
+- **Task 2:** Delivered as planned. `govkit/bin/lib/foot.mjs` exports `MERGED_HEADING`, `mergeBlocksAdded`, and `appendMergedBlock`, relaxing `footChanges` only for append-only `## Merged from <id>` blocks before `## Record`. `govkit/bin/lib/follow-up.mjs` adds `merged` to `STATUSES` and `MOVES`, implements `merge(ctx, {ids, into, owner})` with target/self/move validation and single-commit writes, hides `merged` from default `list` (shown with `--status merged`), and prints the redirect in `show`. `govkit/bin/govkit.mjs` wires `follow-up merge`. Proof passed (123/123, 102.1 s).
+- **Task 3:** Delivered as planned. `govkit/bin/lib/follow-up.mjs` writes `raised-by: owner | agent` at filing, prints a duplicate-similarity warning for matching `open`/`offered` follow-ups (normalised non-stopword overlap >= 50% or substring containment, same `for` first) without refusing, exposes `raisedBy` in `followUpsOf`, and labels `[owner]` in `list` without reordering. `govkit/bin/lib/record-cmd.mjs` sets `raised-by: 'agent'` on new follow-up drafts. `govkit/bin/lib/inputs.mjs` labels `[owner]` in `start planning` open follow-ups. Proof passed (110/110, 94.2 s).
+- **Task 4:** Delivered as planned. `govkit/bin/lib/record-cmd.mjs` checks `## Follow-ups read` for `open` or `offered` follow-ups on every Phase 1 path. `govkit/bin/lib/action.mjs` auto-fills `none open` only when neither open nor offered follow-ups are due and passes `followUps: {offered, proposals}` in `intentSpec`. `govkit/bin/lib/plan.mjs` renders `### Follow-ups` via `followUpsShown` in `intentParts`, covering both simple and beyond Phase 1 asks. Proof passed (133/133, 110.4 s).
+
+## Did anything unplanned change?
+No. Every changed file is named by its task (`Changed, and no step or Read line names it: none`), and all diffs stay within their planned tasks.
+
+## Was every action taken covered by an approval?
+none taken — all four evidence entries (5–8) report `none` under "Actions that needed a yes", matching all four tasks' `Actions: none` and the plan's `Actions that need a yes: none`.
+
+## Were the planned tests and documents made?
+- **Tests:** All planned tests (`records.test.mjs`, `text-limits.test.mjs`, `foot.test.mjs`, `follow-up.test.mjs`, `convenience.test.mjs`, `action-intent.test.mjs`, `check-route.test.mjs`, `record.test.mjs`) were written or verified and passed in the mechanical check. New and changed tests follow the testing standard (small, in-process, deterministic, no real-clock sleeps, clean up temporary repos).
+- **Documents:** `govkit/records/README.md` was updated for agents and kit maintainers to document `merged` status and append-only merge detail in the follow-up immutability exception; it makes its planned point and is true of what was built.
+
+## Is each scenario shown by evidence?
+All six scenarios of `Every opportunity to improve is offered as a follow-up (R5)` are shown by evidence:
+- **Something is noticed:** shown by `tests/govkit/follow-up.test.mjs` (duplicate warning naming similar open/offered follow-ups while still filing).
+- **The agent is asked:** preserved and shown by `tests/govkit/follow-up.test.mjs` and `tests/govkit/record.test.mjs` in the passing project check.
+- **The owner decides:** shown by `tests/govkit/follow-up.test.mjs` and `tests/govkit/action-intent.test.mjs` (permanent `raised-by: owner | agent` surviving status transitions and `[owner]` label in `list` and `start planning`).
+- **New work is planned:** shown by `tests/govkit/action-intent.test.mjs`, `tests/govkit/check-route.test.mjs`, and `tests/govkit/record.test.mjs`.
+  To check: run `bin/govkit route planning <name> "intent approved" --check` on a Phase 1 draft (including a simple-path draft) with an offered or open follow-up for its capability, and see `### Follow-ups` listing the offered follow-ups and keep/merge/drop proposals in the same Phase 1 ask.
+- **A follow-up is taken up:** preserved and shown by `tests/govkit/action-corrections.test.mjs` and `tests/govkit/follow-up.test.mjs` in the passing project check.
+- **A follow-up is merged into another:** shown by `tests/govkit/foot.test.mjs`, `tests/govkit/follow-up.test.mjs`, and `tests/govkit/convenience.test.mjs`.
+  To check: run `bin/govkit follow-up merge <dup-id> --into <kept-id> --owner "<words>"`, then `bin/govkit follow-up show <dup-id>` and `bin/govkit follow-up show <kept-id>`, and see `<dup-id>` marked `status: merged` with its redirect to `<kept-id>` and `<kept-id>` carrying the appended `## Merged from <dup-id>` block.
+
+## What could be improved
+none
+
+## Findings
+none
