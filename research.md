@@ -22118,3 +22118,454 @@ none needed.
 ## Supersedes
 
 none.
+
+---
+
+entry: 277
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: ab9e7643b
+summary: Map start-action input rendering, per-stage input usage, capability-scoped follow-up/research filtering, and fetch commands
+concerns: kit-text, starts-show-only-what-is-needed
+status: open
+
+## Question
+Which repository surfaces build and render the `# Inputs` (and other sections) of `govkit start <action> <name>` across all actions and stages (planning Phase 1 intake, planning Phase 2 meaning/tasks, plan-review, execute, delivery-review, completion)? Specifically:
+1. For every action and stage, which input sections are currently printed, how large is each today, and which does that stage's card/procedure actually read vs. not read?
+2. How does `start` know which capabilities the work touches at each stage (Phase 1 with `--request` / no items yet, Phase 2 with items, open change, etc.)?
+3. How are follow-ups and research entries stored and tagged with capabilities (`concerns`, capability field, etc.) today? Can existing research entries be matched to capabilities reliably, or what gaps exist?
+4. What commands already exist to fetch follow-ups (`govkit follow-up list ...`) and research entries (is there a `govkit research` or `govkit record show` command?), and what is missing so any omitted follow-up or research entry can be fetched by one command?
+5. What does `--full` on `govkit start` currently do, if anything?
+
+Decision served: Designing the per-stage input matrix (printed vs. one-line summary), the capability-scoping rules for follow-ups and research, and the exact fetch-on-request CLI commands for the Meaning of `starts-show-only-what-is-needed`.
+
+## Where to look
+- `govkit/bin/lib/action.mjs` and any input-building/rendering modules under `govkit/bin/lib/` (e.g., `inputs.mjs`, `render.mjs`, `follow-up.mjs`, `record-cmd.mjs`, `plan.mjs`)
+- `govkit/bin/govkit.mjs` (CLI dispatch and help text)
+- `govkit/cards/*.md` (to verify which inputs each action/stage actually reads)
+- `govkit/records/research.md` and `govkit/records/follow-ups.md` (templates and stored fields)
+- Sample real records on the `records` branch (e.g. research entries and follow-ups) to see actual `concerns:` / capability values in practice
+- Existing tests under `tests/govkit/` that assert `start` output or `--full`
+
+## Budget and stop
+10 minutes. Stop once every `start` input surface, stage-read matrix, capability-matching seam, and fetch command is mapped with file paths and line numbers.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand starts-show-only-what-is-needed --unit research`) because this is a multi-file repository inventory and the planning session reads at most 3 files before research.
+
+---
+
+entry: 278
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: ab9e7643b
+summary: Map kit-text per-stage limits, kit-text requirements/follow-ups, and brief established practice for on-demand context fetching
+concerns: kit-text, starts-show-only-what-is-needed
+status: open
+
+## Question
+1. How do `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`, and `capabilities/kit-text.md` currently define, measure, and enforce per-stage limits on what `start` prints? What does `text-limits.mjs` measure today (rendered cards only, or full `start` output including inputs)?
+2. Which open `kit-text` follow-ups (and any other open follow-ups) overlap with or are relevant to `starts-show-only-what-is-needed`, and which tests pin `text-limits.txt` or `kit-text`?
+3. Briefly (risk middle, openness middle): what is established practice in CLI-driven agent workflows for progressive disclosure (showing a count + one-line fetch command instead of full lists) and for scoping historical entries when older entries lack clean tags?
+
+Decision served: Deciding how per-stage limits in `govkit/text-limits.txt` are defined and lowered, whether any `kit-text` follow-ups should be taken up or left, and ensuring the progressive-disclosure format avoids known pitfalls.
+
+## Where to look
+- `capabilities/kit-text.md`
+- `govkit/text-limits.txt` and `govkit/bin/text-limits.mjs`
+- `govkit/docs/placement.md`
+- Open `kit-text` follow-ups on the `records` branch
+- Tests under `tests/govkit/` that test `text-limits` or `kit-text`
+- Brief web/external check (1-2 primary sources) on progressive disclosure / on-demand context loading for coding agents
+
+## Budget and stop
+8 minutes. Stop once `text-limits.mjs` measurement, `kit-text` requirements/follow-ups, and brief established practice are settled.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand starts-show-only-what-is-needed --unit research`) in parallel with question 1.
+
+---
+
+entry: 279
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: ab9e7643b
+summary: Map exact code seams, function signatures, edge cases, and test pins for writing tasks of starts-show-only-what-is-needed
+concerns: kit-text, starts-show-only-what-is-needed
+status: open
+
+## Question
+For writing the atomic tasks of the approved Meaning of `starts-show-only-what-is-needed`:
+1. `govkit/bin/lib/research.mjs` (new) and `govkit/bin/govkit.mjs`: what exact parser/reader functions already exist in `inputs.mjs` (`researchEntries`, `researchBlock`) or `record.mjs`/`ledger.mjs` for reading `records:research.md`? What are their exact signatures, and how should `govkit research list [--for <cap>]` and `govkit research show <n> [<n> ...]` wire into `govkit.mjs` (including `VERBS`, usage, help, exit codes)?
+2. `govkit/bin/lib/inputs.mjs` and `govkit/bin/lib/action.mjs`: what are the exact signatures and line numbers of `inputsBlock`, `researchBlock`, `capabilitiesBlock`, `itemLines`, `openFollowUps`/`followUpsOf`, `startRun`, and `planningViewOf`? How does `startRun` parse `--request` / options, and where should `--capability` be parsed and threaded? What happens with `changedInputs` / `NAMED_INPUTS` when a section is collapsed to one line?
+3. `govkit/bin/lib/text-size.mjs` and `govkit/text-limits.txt`: what are the exact functions (`measure`, `readList`, `compare`, `lower`, `describe`, `changes`) and line format assumptions in `text-size.mjs` and `tests/govkit/text-limits.test.mjs`? How can `measure(kitRoot)` build a deterministic in-memory or pure-function fixture for `start <action> <stage>` without spawning git or mutating disk?
+4. Existing tests in `tests/govkit/`: which exact test files and line numbers assert sections that will now be collapsed to one line (e.g. `Requirements now` in execute/delivery-review/completion, `Capabilities`/`Wanted items`/`Open follow-ups` in planning meaning/open, or unfiltered follow-ups/research in planning intent)?
+
+Decision served: Writing exact, atomic, `Mechanical: eligible`-ready tasks and the Tests section in `plans/starts-show-only-what-is-needed/plan.md`.
+
+## Where to look
+- `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/govkit.mjs`
+- `govkit/bin/lib/text-size.mjs`, `govkit/text-limits.txt`, `tests/govkit/text-limits.test.mjs`
+- `tests/govkit/` (grep for `Requirements now`, `Open follow-ups`, `Research entries`, `Items of this plan`, `start planning`, `start execute`, `start delivery-review`, `start completion`)
+
+## Budget and stop
+8 minutes. Stop once exact signatures, line numbers, edge cases, and pinning test lines are collected.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand starts-show-only-what-is-needed --unit research --questions 3`) to keep task writing grounded in exact code.
+
+---
+
+entry: 280
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: ab9e7643b
+summary: text-limits measures rendered cards and kit files only, not start inputs; map open kit-text follow-ups, tests, and progressive-disclosure practice
+concerns: kit-text, starts-show-only-what-is-needed
+answers: 2
+outcome: answered
+
+## Answer
+
+### Question 1: how per-stage limits are defined, measured and enforced
+
+Observation (files read: `capabilities/kit-text.md`, `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs`, `govkit/docs/placement.md`, `govkit/bin/lib/action.mjs`, `tests/govkit/text-limits.test.mjs`):
+
+- **Definition.** `kit-text` R2 says each file of kit text and "the text each action shows at each stage" has a size limit measured in bytes, enforced by the project's check; limits fall when text shrinks and rise only on the owner's yes. `govkit/docs/placement.md` ("The size limits") says the list has one line per kit text file and per card "as an action prints it at a stage", limit equals size, and lowering/raising rules apply.
+- **What the list holds today.** `govkit/text-limits.txt` has two entry kinds: `file <path>` for every `.md` under `govkit/{cards,rules,records,standards,preamble}`, and `card <action> <stage>` for the rendered card variants. Current card entries are `planning intent/simple/meaning/open`, `plan-review challenge/check/review`, `delivery-review whole`, `completion whole`, `execute whole`, `worker research`, `worker review`, `always block`.
+- **What `text-size.mjs` measures.** `measure(kitRoot)` computes (a) raw UTF-8 byte size of every kit text file, and (b) for each card entry, the **maximum** `renderCard(...)` render over enumerated variant flags in `PATHS`/`planningVariants`/`phaseTwo` (or `renderStatic` for `always block`). `renderCard` output is the action card body (steps, record/rule/standard lines, routes), not the `start` inputs.
+- **What it does not measure.** `startRun` prints a card plus `inputsBlock(...)` and additional blocks (`Profile`, `Mechanical check`, `Changed since the fresh review`, `Already delivered`, `costBlock`, `completionBlocks`, `levelText`, unchanged-review line). None of that `start` output is in `measure`: no item/follow-up/finding/ledger/plan/input text, and no full `start` stdout size. The only "stages" measured are the static card-render variants listed above. In particular, any per-stage list/count lines added to what `start` prints in inputs are not covered unless the card render itself changes or the measurement is extended.
+- **Enforcement path.** `tests/govkit/text-limits.test.mjs` test "limit: the kit's text matches its list of limits" asserts `isClean(compare(measure(kit), readList(kit)))`; `govkit.yaml` runs all `tests/govkit/*.test.mjs`. `govkit/bin/text-limits.mjs` itself only prints sizes/limits (and `--lower` writes lowered limits); it exits 0 even when entries are over/under/missing/stale (open follow-up `govkit-bin-text-limits-mjs-exits-0-even-20261210`). `--lower` lowers limits, removes stale lines, and never raises or adds a line. Plan proof accounting (`proofSizes`) measures file bytes/words from proof rows; it does not compute printed-card line changes.
+
+Inference: "per-stage limit" in current code is effectively "max bytes of the rendered action card for that stage/variant", not "bytes printed by `govkit start <action>`". If the change intends to bound full `start` output (including inputs), that is a new measurement surface, not an existing one.
+
+### Question 2: open kit-text follow-ups, related follow-ups, and pinning tests
+
+Open follow-ups for `kit-text` on the `records` branch (all `status: open`):
+
+1. `follow-ups/govkit-bin-text-limits-mjs-exits-0-even-20261210.md` — CLI exits 0 even when entries are over/under/missing/stale. **Relevant**: lowering/checking workflow must rely on the test check, or this should be fixed; workaround is run the limit test.
+2. `follow-ups/the-plan-check-could-list-every-size-lim-20261209.md` — plan check proof counts files and misses printed-card lines, so plan asks can undercount raises. **Relevant**: directly affects how a plan's ask covers changes to card-stage limit lines.
+3. `follow-ups/the-ask-on-a-kit-text-plan-counts-growth-20261209.md` — ask counts growth by file size, so prose no agent sees can pay for text every planner reads. **Relevant**: bears on whether per-stage shown text should be counted separately from raw file size.
+4. `follow-ups/count-a-removal-s-words-the-same-way-as-20261209.md` — word counting differs for removed quoted lines vs files. **Tangential**: only matters if this plan removes quoted blocks and quotes word counts.
+5. `follow-ups/the-kit-text-requirements-reach-the-plan-20261209.md` — planner gets requirements only after plan names kit text. **Tangential**: process timing, not limits.
+6. `follow-ups/give-task-workers-the-kit-text-requireme-20261212.md` — task workers miss kit-text requirements when the item itself names kit-text. **Tangential**: packet requirements, not limits.
+7. `follow-ups/govkit-design-md-how-guidance-is-deliver-20261209-2.md` — `govkit/design.md` names only two kit-text requirements as binding. **Documentation follow-up**; left unless this change touches design.md.
+
+Other open follow-ups relevant to starts-show-only-what-is-needed (not `for: kit-text`): `follow-ups/reduce-information-shown-to-the-owner-at-20261214.md` (owner-facing asks/stops; adjacent goal, different surface), `follow-ups/the-limit-on-what-a-planning-session-rea-20261208.md` (research read limit; only adjacent). None is a kit-text limit follow-up.
+
+Tests pinning `text-limits.txt` / `kit-text`:
+- `tests/govkit/text-limits.test.mjs`: full limit equality, planning variant coverage, compare/lower/describe/changes, `isKitText`/`isKitTextFolder`/`keepsSizeList`, `proofSizes` bytes/words/removals, lowering behavior.
+- `tests/govkit/plan.test.mjs`: imports `isKitText`, `isKitTextFolder`, `proofSizes`; kit-text proof validation/refusal and ask word/size output; `holds` includes `kit-text`.
+- `tests/govkit/complete-merge.test.mjs`: merge/completion behavior for kit-text limit raises, owner words, recorded change lines.
+- `tests/govkit/hand-packets.test.mjs`: kit-text requirements reaching review/task packets (and not when no kit text named).
+
+### Question 3: established practice
+
+Observation from external sources (below): Anthropic's context-engineering guidance advocates the smallest high-signal context, just-in-time retrieval via lightweight identifiers, and progressive disclosure (incrementally discovering context on demand). Agent Skills practice preloads only name/description metadata and reads the skill body/extra files when relevant. It also notes the trade-off: runtime exploration is slower and needs clear tools/heuristics so agents do not chase dead ends.
+
+Inference on format for count + one-line fetch command (middle confidence; not a formal study):
+- Show a short count and one actionable command/identifier that retrieves the full list on demand, rather than the full list; give enough signal (kind + count + exact fetch command) that the agent can decide whether to fetch. Keep stable retrieval commands and avoid silent truncation (say "N more" explicitly and how to fetch). This matches the just-in-time/progressive-disclosure pattern; validate that needed items are not hidden behind an extra round-trip when the next step always requires them.
+- Scoping historical entries without clean tags: prefer explicit structured fields; for untagged older entries, do not silently drop them. Either include them conservatively, or group them as untagged/older with a count and the command to show all; add clean tags to new entries going forward. Filtering by prose inference is fragile and makes histories disappear unpredictably. Confidence: medium-low as general practice; no single primary source found on this exact legacy-tag case.
+
+## Repository surfaces
+
+- `capabilities/kit-text.md` — R1-R4 requirements, including R2 per-file/per-stage limits, R3 plan proof, R4 requirements delivery. `exists`.
+- `govkit/text-limits.txt` — current 37 line-based limits (file and card entries). `exists`.
+- `govkit/bin/text-limits.mjs` — CLI printer/lowering wrapper; does not fail on dirty limits. `exists`.
+- `govkit/bin/lib/text-size.mjs` — definition/measurement/compare/lower/changes/proofSizes; measures rendered cards and files, not `start` inputs. `exists`.
+- `govkit/docs/placement.md` — "The size limits" and kit-text change process. `exists`.
+- `govkit/bin/lib/action.mjs` (`startRun`) — builds `inputs` plus card; shows current full `start` output composition, not measured by `text-size.mjs`. `exists`.
+- `govkit/bin/lib/inputs.mjs` — builds inputs blocks; items/follow-ups/findings/kit-text blocks. `exists`.
+- `tests/govkit/text-limits.test.mjs` — pins measurement, limits, lowering, proofSizes. `exists`.
+- `tests/govkit/plan.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/hand-packets.test.mjs` — pin kit-text proof, merge raise handling, and requirement delivery. `exists`.
+- `records:follow-ups/*` (on `records` branch) — 7 open `kit-text` follow-ups listed above. `exists`.
+- A per-stage limit covering full `start` printed input/output bytes — `missing` (no measurement or list entry exists today).
+
+## External sources
+
+- Anthropic, "Effective context engineering for AI agents", https://www.anthropic.com/research/effective-context-engineering-for-ai-agents (fetched 2026-12-14): argues for the smallest high-signal token set, just-in-time retrieval using lightweight identifiers, and progressive disclosure; notes the trade-off that runtime exploration is slower and needs thoughtful tools/heuristics.
+- Anthropic, "Equipping agents with Agent Skills", https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills (search result 2026-12-14): skill metadata is preloaded and `SKILL.md`/additional files are read when relevant, matching progressive disclosure.
+
+## What this changes
+
+- Rules in: per-stage limits today can only be lowered/raised for what `text-size.mjs` measures (raw kit files and rendered card variants); lowering limits for changes to those entries is the existing `text-limits.mjs --lower` + test path.
+- Rules out: assuming `text-limits.txt` already bounds what `govkit start` prints for inputs/lists; it does not. Any new count + one-line fetch presentation printed via `inputsBlock` will not be capped by existing stage entries unless measurement is extended or the presentation lives in the card text (which is measured).
+- The plan-proof ask will count file size changes, not printed-card line changes (open follow-up `the-plan-check-could-list-every-size-lim-20261209`), so verify card stage entries after drafting and lower with `--lower`; never rely on `text-limits.mjs` exit code alone.
+- Progressive disclosure format should show explicit count + exact fetch command, avoid silent hiding, and for untagged historical entries keep a conservative fallback or explicit untagged group rather than dropping them.
+
+## Not checked
+
+- Did not run the test suite (not needed for this question; tests were read).
+- Did not inspect all 60+ open follow-ups in full, only titles/summaries and the kit-text/start-relevant ones.
+- Did not locate a primary source specifically on scoping legacy untagged history; that part is stated as inference.
+- Did not read `govkit/bin/lib/hand.mjs` beyond grep for kit-text references.
+
+## Supersedes
+
+none
+
+---
+
+entry: 281
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: ab9e7643b
+summary: Start renders all inputs from inputsBlock; planning prints all capabilities, all open follow-ups and all 276 research entries (about 120 KB), while later actions print plan/items/requirements; capability scoping is absent and no command shows a committed research entry.
+concerns: starts-show-only-what-is-needed
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed at base ab9e7643b, with live records-branch counts on 2026-12-14. Inference is marked.
+
+### 1. Surfaces that build sections, and what each stage prints/reads
+
+One builder, `inputsBlock` (`govkit/bin/lib/inputs.mjs:409-479`), called once in `startRun` (`govkit/bin/lib/action.mjs:789`). Extra sections are appended in `action.mjs`: planning `## Profile` (792), completion blocks (`complete.mjs:250-303`, called at `action.mjs:796`), execute `## Cost` (`complete.mjs:75`, called at `action.mjs:797`), delivery `## Mechanical check` / `## Changed since...` (827-829), `## Already delivered` (813), planning `Written with --unchanged...` (795), review level text (794). Section splitting and reuse are `splitInputs`/`changedInputs` (`inputs.mjs:383-406`); only five titles are reused across actions (`NAMED_INPUTS`, `inputs.mjs:395`); all other sections reprint on every restart unless `--full`/`--fresh` (see 5).
+
+Printed sections (`inputs.mjs`):
+- Planning, all phases/stages (`414-452`): `The owner's request` if given; `Capabilities` (all project capabilities with every live requirement name); `Wanted items` (all wanted/undelivered); `Open follow-ups` (all open, with two lines each); `Offered follow-ups to put to the owner`; `Research entries` (all ledger entries, one line each); `Open plans`; project rules; `Standards`; `Drafting`. Only when a plan is drafted or change open (`445-451`): `The plan as it stands` (planning gets path only, `359-368`), `Items of this plan` (full item files plus scenarios), optional `Kit text requirements...`, `Open findings`, and at open `Rounds since the owner's last answer`.
+- plan-review (`454-478`): `Open findings`; `The plan as it stands` (whole plan); `Items of this plan`; `Requirements now` (full requirements files for the items' capabilities); `Research the plan relies on` (only # entries cited in the plan); rules. Plus level text in `action.mjs:794`.
+- execute: `Open findings`; plan `Tasks` part only (`361-368`); `Items of this plan`; `Requirements now`; rules; `## Cost` (`action.mjs:797`).
+- delivery-review: `Open findings`; whole plan; `Items of this plan`; `Changed files` (`inputs.mjs:458`); `Requirements now`; rules; `## Mechanical check` and maybe `## Changed since...` (`action.mjs:827-829`).
+- completion: `Open findings`; plan `Meaning` part (`inputs.mjs:361-368`); `Items of this plan`; `Requirements now`; rules; then `completionBlocks`: `Scenarios`, `Evidence`, `Reviews`, `Ratings...`, `Requirement changes`, optional `Kit text limits`, refusal list, `Follow-ups this change raised`, `What a yes sets going`, optional `What the tests cost`, `Cost` (`complete.mjs:250-303`).
+
+Measured today on plan `reuse-passing-project-check` by calling `inputsBlock` read-only (lines/bytes of each printed section):
+- planning intent / meaning (726 lines, about 120 KB): Capabilities 102/7019; Wanted items 13/2371; Open follow-ups 294/36164; Offered follow-ups 3/47; Research entries 279/74035; Open plans 6/159; Standards 3/185; Drafting 6/225. Planning open (801 lines, about 124 KB) adds plan 3/153, Items of this plan 65/3465, Open findings 4/63.
+- plan-review (769 lines, 47 KB): plan 71/7765; Items 65/3465; Requirements now 610/35814; Research relied on 3/36.
+- execute (742 lines, 45 KB): plan Tasks 48/5127; Items 65/3465; Requirements now 610/35814.
+- delivery-review (769 lines, 47 KB): same as plan-review plus Changed files 3/22.
+- completion (722 lines, 42 KB, before completionBlocks): plan Meaning 28/2884; Items 65/3465; Requirements now 610/35814.
+Observed counts on the records branch today: 276 research entries (`research.md`, 22,120 lines, 3.1 MB), 492 follow-up files (145 open, 197 taken, 74 done, 66 dropped, 10 merged); 116 follow-ups are `for: new capability`.
+
+Stage-read matrix from the cards (`govkit/cards/*.md`), judged against the printed sections (inference from card text, high confidence where the input is named):
+- planning Phase 1 (planning steps 1-11): reads Capabilities (scope, shape-requirements), Wanted items, Open follow-ups and Offered follow-ups (shape-items), Research entries (plan-research/conduct-research), Open plans (overlap), Standards/Drafting/rules/Profile. Does not need plan, items-of-plan, findings, rounds (not printed in Phase 1).
+- planning Phase 2 (steps 12-21): reads plan from its file (only path printed for planning), Items of this plan, Open findings, rounds, Research entries (research can occur in either phase); also still prints the whole Phase 1 input set even though Phase 2 steps do not reference follow-ups, wanted-item list or open plans except through carried-over conversation.
+- plan-review (`cards/plan-review.md:1-70`): `read-plan` reads the inputs; checks use whole plan, Items of this plan, Requirements now, Research relied on, Open findings, rules, level text. The card's Purpose/`review-meaning` names purposes and its checks name capabilities, but no `Capabilities`/purpose block is printed for plan-review (gap). It does not read all Research entries (only cited ones), wanted-item list or open plans.
+- execute (`cards/execute.md`): `read-tasks` reads the plan Tasks part (printed) and for each task the lines of the Meaning it realizes (from the plan file named by path, not printed whole); hands tasks. It does not read Items of this plan, Requirements now or Open findings, though all are printed (findings does not appear in the card at all, only in routes).
+- delivery-review (`cards/delivery-review.md`): `read-delivery` reads the mechanical check, plan (whole), evidence and changed files; checks against items, plan tasks, evidence. Evidence comes from the draft/ledger, not from # Inputs (delivery `inputsBlock` prints no Evidence section); Requirements now is printed but no delivery step explicitly names it (items' requirements are referenced through scenarios in Items).
+- completion (`cards/completion.md`): `read-evidence` reads what the command printed; `completionBlocks` carries scenarios, evidence, reviews, ratings, requirement changes, kit limits, follow-ups raised and what a yes sets going. Base plan Meaning, items and Requirements now are printed; Capabilities and Research entries are not printed and no completion step reads them. Mechanical `What a yes sets going`, cost/tests are appended and used by the acceptance ask.
+
+### 2. How start knows the capabilities touched at each stage
+
+Observed:
+- Items passed to `inputsBlock` are computed in `startRun` (`action.mjs:781-784`): at `open`, the committed plan's items (else the start record's); at `meaning`/`intent`, the retained start record's items only when the same action is restarted; a fresh `--request` Phase 1 has no items.
+- Planning does not use item capabilities to scope any input. `inputsBlock` calls `capabilitiesBlock` for all capabilities (`inputs.mjs:415`, `290-300`), `itemLines(view)` with no capability filter (`416`; `itemLines` has a `capability` option at `inputs.mjs:231`), all open/offered follow-ups (`419-426`), and all research entries (`431`, `301-308`). Item capabilities are used only for `kitTextBlock` when an item carries requirement text (`448`, `capsOfItems` at `55-56` using drafted or committed items).
+- Non-planning actions derive `caps` from `ids` by reading item files on the records branch only (`inputs.mjs:460`); drafted/unapproved item edits are not used there. This scopes only `Requirements now` and `kitTextBlock` (`459-466`).
+- A helper `openFor(repo, caps)` exists (`follow-up.mjs:56`) but is used only to fill an approval draft's "Follow-ups read" (`action.mjs:2222-2237`), not by `start`. Research entries have no capability-derived filtering anywhere; plan-review uses only the plan's cited numbers (`inputs.mjs:468-475`, parsed at `plan.mjs:765`).
+- Phase 1 with `--request` and no items therefore has no programmatic capability signal; the only capability knowledge available before the owner/planner shapes items is the owner's request text, the project capability list, and the planner's own reading. Inferred: capability-scoped follow-up filtering is impossible in Phase 1 until proposed capability names are derived (from drafted purposes/items or the request) and passed to the input builder.
+
+### 3. Follow-ups and research storage and capability tagging today
+
+Follow-ups (`govkit/records/follow-ups.md`, `follow-up.mjs:43-56`):
+- One file per follow-up under `follow-ups/<slug>.md` on the records branch; header foot fields `summary`, `for`, `seen-in`, `project`, `raised-by`, `status`, `note` (`follow-up.mjs:43-51`). `for` is a single capability name or `new capability` (`TARGET_NEW`, `follow-up.mjs:21`), exact string; observed 14 distinct values across 492 files, 116 `new capability`. `followUpsOf` parses them reliably; `openFor(repo, caps)` matches exactly `f.for` against a Set of capability names, so capability matching is reliable for named capabilities but `new capability` cannot match any named capability.
+- Research (`govkit/records/research.md`): one ledger `research.md` on the records branch with entries `question`/`report`/`note`; header has `concerns: <capability, item, or plan name>` but it is free text. Observed values include multiple capabilities, plan names, request quotes and prose ("owner-approvals, work-contexts; plan observed-proofs-and-cheap-corrections..."; "review R8 ...; plan correction-rounds-stop"; "The two model comparisons ..."). `researchEntries` (`inputs.mjs:278`) returns entries without parsing `concerns`; no code reads `concerns` for matching. Therefore existing research entries cannot be matched to capabilities reliably without a new structured field or an explicit convention/index; only plan citation `Research relied on: #n` gives a reliable link to a plan.
+
+### 4. Fetch commands today and gaps
+
+- Follow-ups: `govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>]` (`follow-up.mjs:304-311`, CLI `govkit.mjs:200`) lists id/status/for/seen-in/summary and can filter by one capability and status; `govkit follow-up show <id>` (`follow-up.mjs:312-319`, CLI `govkit.mjs:201`) prints the whole follow-up by id. Gaps: no multi-capability `--for` filter; `--for new` only (targetOf maps `new` to `new capability`); no way to fetch several ids at once; the start line prints id, so `govkit follow-up show <id>` is already a one-command fetch of an omitted open follow-up.
+- Research: there is no `govkit research` verb (`VERBS` in `govkit.mjs:84` has no research), and no command reads a committed research entry by number. `govkit record new <name> question|report|note` only drafts a new entry in the current action's drafts folder (`record-cmd.mjs:32`, `LEDGER`); `govkit record show <name> [kind]` (`record-cmd.mjs:379-386`) shows only the started action's draft files in `.govkit/drafts` (`describe` reads `join(dir, fileOf(kind,id))`), not the committed `records:research.md`. `govkit start planning` is the only command that lists committed research entries (all of them, via `researchBlock`), and `plan-review` lists only cited ones. Missing for one-command fetch: a read command for committed research entries by number(s), e.g. `govkit research show <n>` or extending `record show` to committed ledger entries; optionally capability-scoped listing once concerns are structured.
+
+### 5. What `--full` does on `govkit start`
+
+Observed (`action.mjs:918-919, 939-941, 973-980`; CLI flag `govkit.mjs:4,56,106,152`):
+- It disables the short handed start: `handed` is null with `--full` (`919`), so a plan-review/execute/delivery-review that would print only target, findings, what is handed and routes prints the full card and inputs instead. It also suppresses the `## What will be handed` recommendation, because that block is only rendered when `handed` is non-null (`978-979`); this is an observed side effect.
+- It forces the card to print whole even if this session already holds it (`941`, notice suppressed), and forces all input sections whole instead of `changedInputs` one-line reuse (`977`).
+- It does not refresh or recreate drafts (`--fresh` does that); it does not bypass admission, review checks, mechanical checks or planning profile blocks. Tests covering it: `tests/govkit/action-intent.test.mjs:84-95, 649-658` (start twice/--full, short vs full plan-review), `tests/govkit/batch3b.test.mjs:41-50` (unchanged inputs vs --full), `tests/govkit/hand-packets.test.mjs:99,132` (full delivery-review start).
+
+## Repository surfaces
+
+- `govkit/bin/lib/inputs.mjs` (`exists`; builder: `inputsBlock` 409-479, `capabilitiesBlock` 290-300, `researchBlock` 301-308, follow-ups 418-430, plan/items/findings 330-369, `splitInputs`/`changedInputs` 383-406, capability helpers 55-56, 226-249, researchEntries 278).
+- `govkit/bin/lib/action.mjs` (`exists`; `startRun` 750-987, items 781-784, inputs call 789, appended sections 792-830, handed/short/full 918-981, `handedWork` 670-695).
+- `govkit/bin/lib/complete.mjs` (`exists`; `completionBlocks` 250-303, `costBlock` 75, `testsBlock` 305).
+- `govkit/bin/lib/follow-up.mjs` (`exists`; `followUpsOf` 43-51, `openFor` 56, `list` 304-311, `show` 312-319, `TARGET_NEW` 21).
+- `govkit/bin/lib/record-cmd.mjs` (`exists`; `LEDGER` research kinds 32, `startRecords` 246-263, `recordShow` 379-386, drafts-only `showAll` 283-292).
+- `govkit/bin/govkit.mjs` (`exists`; usage/verbs 4, 55-56, 84, 106, dispatch 152, follow-up 197-201).
+- `govkit/records/research.md` and `govkit/records/follow-ups.md` (`exists`; free-text `concerns`; one-file follow-up fields `for`, `seen-in`, `status`, `project`, `raised-by`).
+- `govkit/cards/planning.md`, `plan-review.md`, `execute.md`, `delivery-review.md`, `completion.md` (`exists`; stage reads mapped above).
+- `tests/govkit/action-intent.test.mjs`, `batch3b.test.mjs`, `hand-packets.test.mjs`, `follow-up.test.mjs` (`exists`; assertions for start output, short start, --full, follow-up list/show).
+- `records` branch `research.md` (`exists but not used` by any filter; 276 entries, free-text concerns), `follow-ups/*.md` (`exists but not used` by start scoping; 492 files, only exact `for` matching helper exists).
+- Missing: capability-scoped research metadata, any committed-research read command, any `govkit research` verb, multi-capability or id fetch for follow-ups, and capability/purpose block for non-planning actions such as plan-review.
+
+## External sources
+
+none needed.
+
+## What this changes
+
+Rules in/out for the design:
+- A per-stage input matrix must be keyed to action/stage and probably planning phase (`planningViewOf`, `action.mjs:722-735`); `inputsBlock` currently conflates all planning phases, so it must receive phase/capability context and may need card-read metadata rather than printing everything.
+- Reuse mechanism already exists (`changedInputs`, `NAMED_INPUTS`); the Meaning can extend it per stage, but current reuse only covers five named inputs and `--full` disables it and the short handed start.
+- Capability scoping is feasible for follow-ups via `f.for` (exact capability names) with a rule for `new capability`; Phase 1 needs a capability source before items exist (request-derived or planner-proposed), and non-planning actions currently derive caps from records-branch items only.
+- Research capability scoping is not reliably possible from current records because `concerns` is free prose; options are a new structured field/new entries only, matching by explicit plan citation (`Research relied on`) or an explicit capability map. Existing 276 entries need a decision if scoping is required.
+- Fetch-on-request already exists for one follow-up (`govkit follow-up show <id>`); it does not exist for committed research entries and must be added (plus optional scoped list/multi-id fetch) if omitted entries are to be retrievable by one command.
+- Plan-review lacks a capabilities/purposes input block despite its card naming them; completion/execute print large sections their cards do not read (Requirements now in delivery/completion, Open findings in execute, items/requirements in completion base).
+
+## Not checked
+
+- Did not run `govkit start` against a live change (would mutate `.govkit/drafts`); section sizes were measured by calling `inputsBlock` read-only with the existing plan `reuse-passing-project-check`, so appended blocks (`completionBlocks`, `## Cost`, mechanical check, `## Profile`, drafts printout) are cited from code but not measured there. Sizes vary with record count.
+- Did not enumerate every individual card line or every test assertion; card-read classification is inferred from the card procedures and cross-checked only for the main steps.
+- Did not inspect non-`records` branches for other record stores; only the current `records` branch was sampled for concerns/for values.
+- Did not check how a future structured research capability field would be validated or migrated; out of this unit's mapping scope.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 282
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: ab9e7643b
+summary: Mapped exact start/inputs/text-size seams, parser signatures, CLI wiring, deterministic fixture constraints, and pinning test lines for starts-show-only-what-is-needed.
+concerns: kit-text, starts-show-only-what-is-needed
+answers: 3
+outcome: answered
+
+## Answer
+
+All line numbers are at base `ab9e7643b`.
+
+### 1. Research reading and `govkit research list|show` wiring
+
+**Existing readers (observation).**
+- `govkit/bin/lib/inputs.mjs:278`:
+  `export const researchEntries = repo => { try { return parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { return null; } };`
+  It returns `{number, header, body, raw}[]` via `parseLedger`, or `null` when the file cannot be read/parsed. `RESEARCH_FILE = 'research.md'` is at `govkit/bin/lib/paths.mjs:19`; `readRecord(repo, path)` is at `govkit/bin/lib/store.mjs:14` and reads the `records` branch tip through `git-store.mjs`, returning `null` when the branch/file is absent.
+- `govkit/bin/lib/records.mjs:35` `parseEntry(piece, at)` builds `{number, header: [{key, value}], body, raw}`; `number` is `Number` for numeric `entry:` or `null`. `govkit/bin/lib/records.mjs:66` `parseLedger(text)` returns `{title, entries}` and throws on malformed ledgers. `inputs.mjs:55` has a private `hv(e, key)` header lookup (`(e.header.find(h => h.key === key)?.value ?? '').trim()`), not exported.
+- `govkit/bin/lib/inputs.mjs:301` private `researchBlock(repo, ref, L, cache)` prints `## Research entries`: each entry line is `- <number>  <kind>  <date>  <summary>[ [status]][ [sources changed]]`, then `The next research entry will be number <entries.length + 1>...`; it uses `sourcesChanged(repo, ref, e, cache)` (`inputs.mjs:265`) for report/note entries. It is not exported.
+- No `govkit/bin/lib/research.mjs` exists today (missing). No `research` verb exists in `govkit/bin/govkit.mjs` (observation).
+
+**Entry fields for capability matching (observation).** Research headers use `summary`, `concerns`, `status` (question), `answers`/`outcome` (report), plus shared `kind`, `date`, etc. `concerns` is free text naming a capability, item, or plan (`govkit/records/research.md:15-16,46`). The plan's Decision 2 therefore matches whole tokens from live capability names against `hv(e, 'concerns')`, optionally plan/item names; there is no structured capability field.
+
+**CLI wiring (observation of existing seams).**
+- `VERBS` is a literal array at `govkit/bin/govkit.mjs:84`; add `'research'`.
+- `USAGE` is one long string at `govkit.mjs:55`; `COMMANDS` derives from it at line 63 by splitting on ` | ` before `govkit `, and `usageOf(v)` filters commands whose second word is the verb (line 65). Add both forms as separate `| govkit research ...` commands so help lists both; `EXAMPLE` at line 66 and optional `NOTE` at line 72 need a `research` entry.
+- Generic option parser is lines 90-99: `VALUE` (line 56) already includes `--for` and `--capability`; values go to `flags[key]`, switches to `true`, unknown option or missing value calls `usage()` which exits 2 (line 80).
+- Add subcommand validation next to the `item`/`follow-up`/`record`/`finding`/`loop` guards around lines 101-105: `research` accepts `list` or `show`, otherwise `usage(...)` (exit 2).
+- `allowed` per verb at line 106 currently has no `research` entry: add `research: pos[0] === 'list' ? ['for'] : []` (or `show: []`). Add `research` to `need` positional counts at line 109: `list: [0, 0]`, `show: [1, Infinity]` (at least one entry number; multiple numbers allowed).
+- Dispatch: import from new `./lib/research.mjs` near lines 16-29, and add an `else if (verb === 'research' && pos[0] === 'list') ...` / `else if (verb === 'research') ...` branch before the final `route` fallback around lines 186-201. Pass `{ctx, for: flags.for}` for list and `{ctx, ids: pos.slice(1)}` for show.
+- Exit codes: normal success returns `{output}` and exits 0; `Refusal` is caught at lines 204-207 and exits with `e.exit` (default 1, set by `refuse` in `refusal.mjs:7`); usage errors exit 2. Follow the `follow-up` list/show shape (`govkit/bin/lib/follow-up.mjs:304,312`): list returns `{output, items}`, show returns original text + newline; missing/invalid numbers should throw `refuse('no-such-research', 'retry-safe', ...)` (or analogous code) so exit is 1 and nothing is written. `didYouMean` can be reused for bad entry numbers/tokens, as follow-up does.
+- Note: adding a verb and `--capability` option should be reflected in `tests/govkit/action-intent.test.mjs:386-390`, which checks only selected help strings; no test hard-codes the full VERBS list (observed).
+
+### 2. `inputs.mjs` / `action.mjs` seams and `--capability`
+
+**Exact signatures and lines (observation).**
+- `govkit/bin/lib/inputs.mjs:409`: `export function inputsBlock(ctx, t, action, n, request, o = {})`; `o` currently documented/used as `{stage: 'intent' | 'meaning' | 'open', items, config, plan}`. Planning path at lines 414-451; non-planning from line 454.
+- `govkit/bin/lib/inputs.mjs:290`: `function capabilitiesBlock(repo, ref, L)` (private).
+- `govkit/bin/lib/inputs.mjs:301`: `function researchBlock(repo, ref, L, cache)` (private).
+- `govkit/bin/lib/inputs.mjs:231`: `export function itemLines(view, {capability = null, ready = false, all = false} = {})`.
+- `govkit/bin/lib/inputs.mjs:330`: private `itemsOfPlanBlock(repo, name, ids, L)`; line 341 `findingsBlock(repo, t, L)`; line 352 `roundsLine(repo, t, L)`; line 323 `draftedItem(repo, name, id)`; line 374 `changedFilesLines(repo, name, text)`.
+- `govkit/bin/lib/follow-up.mjs:43`: `export function followUpsOf(repo)`; line 56 `export const openFor = (repo, caps) => followUpsOf(repo).filter(f => f.status === 'open' && caps.has(f.for));` and line 57 `countsLine`. There is no `openFollowUps` function in tracked code (only stale audit mentions at `govkit/audit/final-review-worker-w4c.md:116` and `w4b.md:216`; observation). The inputs planning block uses `followUpsOf(repo)` and filters inline at `inputs.mjs:419`.
+- `govkit/bin/lib/action.mjs:722`: `function planningViewOf(repo, t, stage, started, text)` returns `{phase, way, hasOpenFindings, correctionDue, reviewPassed, approved}` (used for planning card/profile projection, not for filtering inputs).
+- `govkit/bin/lib/action.mjs:749-750`: `export const start = (...a) => inCommand(() => startRun(...a)); function startRun(ctx, opts)`. `startRun` does not parse `--request`; the global CLI parser already turned argv into `flags`/`pos` (`govkit.mjs:90-99`), and `govkit.mjs:152` passes `{action, name, request, requestFile, fresh, full}`. `startRun` reads `opts.request` / `opts.requestFile` at lines 773-778, `opts.fresh` at 779 and later, `opts.full` at 977.
+
+**Where `--capability` goes (observation + inference).**
+- `--capability` is already in `VALUE` (`govkit.mjs:56`) and allowed only for `items` (`govkit.mjs:106`). Add `'capability'` to `allowed.start` at line 106, and pass `capability: flags.capability` in the `start(...)` call at line 152. Accept comma-separated names consistently with `items` (`capability` is one string there; `items` filters by a single capability name at `items.mjs:169`; inference: parse split on commas, trim, drop empty, or choose single value if matching existing convention).
+- Thread it into `inputsBlock` at `action.mjs:789`, adding `capability`/`capabilities` to `o`.
+- Derivation order per Decision 3 needs items/drafts at `startRun`: `items` is already computed at line 786; capability names from touched items can be obtained by `capsOfItems(repo, t.name, items)` (`inputs.mjs:43`, private today) or by exporting a helper. For planning at intent with no plan items, use explicit `--capability`, else live capability names found as whole tokens in `request` (`capabilityNames(repo)` at `inputs.mjs:101`). Note `planningView`/phase is available at order line 788 but `inputsBlock` is called at 789, so phase can be derived from `stage` + drafted plan/items or `o.plan` passed there.
+
+**`changedInputs` / `NAMED_INPUTS` with collapsed sections (observation).**
+- `NAMED_INPUTS` is `govkit/bin/lib/inputs.mjs:395`: `['The plan as it stands', 'Items of this plan', 'Requirements now', 'Capabilities', 'Open follow-ups']`. It is used in `action.mjs:976` so a section already given by another action can be collapsed to `- <title>: unchanged since you were given it`, and `changedInputs` at `inputs.mjs:397-407` reprints sections whose hash changed.
+- `splitInputs(inputs)` (`inputs.mjs:383`) only starts a section on a line matching `/^## /` outside a fence; its `title` is `line.slice(3).trim()`. Therefore a colloquially “one-line collapsed section” must still be emitted as a `## <title>` heading followed by the one line (or `splitInputs`/`NAMED_INPUTS` matching and hashing must be updated). If the heading is removed and only `- Capabilities: ...` is emitted, that text becomes part of the previous section/head, its hash changes with unrelated text, and the section can no longer be independently named or replaced by `changedInputs`.
+- Reusing a collapsed section also means its hash reflects the collapsed body, so changing the collapsed count/fetch text (for example, new follow-ups) correctly causes reprint. `NAMED_INPUTS` only applies across actions when the same title/hash was given earlier; new titles (e.g. `Research entries`) are not in `NAMED_INPUTS` unless added, so they are only omitted across same-action/same-session starts via `before.sections` (observed at `action.mjs:974-977`).
+
+### 3. `text-size.mjs`, `text-limits.txt`, and deterministic start fixture
+
+**Functions and line numbers (observation).**
+- `govkit/bin/lib/text-size.mjs:53` `export function measure(kitRoot, doc = load(kitRoot))` returns sorted `Map<name, bytes>`; file entries read `readFileSync(join(kitRoot, f))` through `mdFiles` (line 49); card entries come from `cardSizes` (lines 35-47) using pure `renderCard`/`renderStatic` with in-memory `doc` and fixed variant lists (`PATHS` 18-20, `planningVariants` 23-28, `STANDARDS` 30).
+- `readList` line 73 (`readList(kitRoot)`); `writeList` line 74; `parseList(text)` line 62; `formatList(limits)` line 61; `compare(sizes, limits)` line 77 returns `{over, under, missing, stale}`; `isClean` line 83; `lower(sizes, limits)` line 87 returns `{list, lowered, removed, left}`; `describe(r)` line 111; `changes(before, after)` line 97 returns `{raised, added, removed}`; `changed` line 104; `changesText` line 106; `changesBetween` line 123; `changeLines` line 125.
+- `tests/govkit/text-limits.test.mjs:12-17` imports and runs `compare(measure(kit), readList(kit))`; line 19-35 pins planning card keys against `renderCard`; lines 37-96 test comparison/lowering/list/changes; lines 100-142 test path predicates and proof sizes. Line 68-74 demonstrates the established in-memory pattern: load `doc`, mutate action text, call `measure(kit, doc)`, assert only `card ...` entries changed and files on disk did not.
+- `govkit/text-limits.txt` is 41 lines of `file <path> <bytes>` and `card <action> <stage> <bytes>` entries; no `start` lines today.
+
+**Line format assumptions (observation).**
+- `parseList` line 66 regex is `/^((?:file \S+|card \S+ \S+)) (\d+)$/`. It rejects any new prefix such as `start <action> <stage> <bytes>` with `not a line of the list`; adding `start` entries requires extending this regex (e.g. `start \S+ \S+` or `start \S+ \S+ \S+` depending on naming) and updating the error text, while `formatList` already emits `${name} ${bytes}` unchanged. `compare`/`lower` are name-agnostic and need no change for new names.
+
+**Deterministic in-memory fixture for `start <action> <stage>` (inference grounded in dependencies).**
+- Today `measure(kitRoot)` itself only spawns nothing, but `inputsBlock` is not pure: it calls `defaultOrHead(repo)` (`inputs.mjs:64` → `git-store.mjs` git), `capabilitiesBlock`/`projectItems`/`openPlans`/`followUpsOf`/`researchEntries` (records branch reads through git), `sourcesChanged` (`git diff`/`ls-tree`), `changedFilesLines` (`git diff`), reads ledgers/plans from the worktree (`findingsBlock`, `roundsLine`, `planText`), and prints `today()` and `sessionOf(ctx.env)` (`inputs.mjs:52-53`, non-deterministic date/session). Passing a fake `repo` path to the current `inputsBlock` would still spawn git and fail or vary, and creating a temp repo would spawn git and mutate disk (both contrary to the requirement).
+- Recommended seam: extract a pure renderer (or make `inputsBlock` accept an injected source/adapter object) that receives all data the block needs: `stage`, `action`, `request`, `items`, `config`, `capabilities`, `date`/`session` pinned, capability purposes/requirements, wanted/delivered items/open plans/follow-ups/research entries, plan text, findings/rounds counts, rules, and a `sourcesChanged` flag/file lookup. `inputsBlock` in production populates that object from current git/records readers; `measure` calls the same pure renderer with a fixed multi-capability fixture constructed in memory (parse fixture texts with `parseLedger`, `parseRequirements`, `parseItem`, `parsePlan`, or provide pre-parsed objects). This mirrors how `cardSizes` passes an in-memory `doc` and how `text-limits.test.mjs:68-74` mutates `doc` without disk changes. Pin date/session in the fixture (or pass fixed strings) because `## Inputs` prints both; otherwise byte counts change each day/session. If measuring full `start` output, also avoid `profileText`/usage-dependent additions or make them fixture inputs; measuring the inputs block plus rendered card (as plan Decision 1 says) is the narrower pure variant.
+
+### 4. Pinning tests that assert sections/filtering affected by the new matrix
+
+**Direct assertions on sections that change (observation; test line numbers at base).**
+- `tests/govkit/action-intent.test.mjs:56-59` — `start planning` at intent asserts full `## Capabilities`, `## Wanted items`, unfiltered `## Open follow-ups` exact line including counts, and `## Research entries` exact text. At intent, Capabilities/Wanted items remain printed per matrix, but follow-ups/research will gain capability scoping/count/fetch lines; line 58-59 need updating, and 56-57 should be kept/checked.
+- `tests/govkit/action-intent.test.mjs:444-454` — `start planning p1` with no request/items asserts both `notes` follow-ups appear. With Decision 3 derivation and no touched capability, these would be scoped out unless `--capability` or an item/request names `notes`; update fixture/assertion or add `--capability`.
+- `tests/govkit/check-route.test.mjs:136` — `start planning` asserts exact `## Research entries\n\nnone\nThe next research entry will be number 1...` wording; filtered/research block format change will need updating.
+- `tests/govkit/follow-up.test.mjs:26-27` (`openBlock` helper) and `353-364` — asserts every open follow-up is listed regardless of target and exact `Follow-ups:` counts. This is the main unfiltered-follow-ups pin; must change to capability-scoped expectation plus count/fetch line (or pass capability).
+- `tests/govkit/open.test.mjs:380-382` — execute re-entry asserts `- Items of this plan: unchanged since you were given it` and `- Requirements now: unchanged since you were given it` (with no `### alpha`), then `--full` execute asserts `## Items of this plan\n\n### alpha`. If execute collapses/renames those sections even under `--full`, lines 380-382 need reconciliation; clear the intended `--full` interaction.
+- `tests/govkit/batch3b.test.mjs:48-50` — `start planning p1` (no `--full`) asserts `- Capabilities...: unchanged` and no `## Capabilities`, while `--full` asserts `## Capabilities`. At its stage, if Capabilities is collapsed to one line, the “no full heading” check still holds but the “unchanged” line may change if collapse is not via `changedInputs`; inspect stage setup before editing.
+- `tests/govkit/action-intent.test.mjs:657` — plan-review short start asserts absence of `Requirements now` etc; plan-review keeps all sections per matrix, so this remains a guard, not a change, unless short-start logic changes.
+- `tests/govkit/open.test.mjs:371-372` — these are `start plan-review ... full` assertions for `Requirements now` and `Research the plan relies on`; matrix keeps plan-review whole, so expected unchanged (guard against over-collapsing).
+- `tests/govkit/open.test.mjs:318-320,370` — planning `Items of this plan` at open/meaning stays printed per matrix; assert unchanged unless planning meaning/open collapses it (matrix says keep items in planning meaning/open).
+- `tests/govkit/hand-packets.test.mjs:85,91,101,104,363,369,374` and `govkit/status` headings — worker packets/status are outside `govkit start` scope; keep unchanged and do not update.
+- `tests/govkit/deliver.test.mjs:117-136`, `tests/govkit/complete-merge.test.mjs:261-269`, `tests/govkit/action-intent.test.mjs:606-665` — start delivery-review/completion/execute assertions checked by grep do not assert `Requirements now` or `Items of this plan` exact bodies; they should still pass unless output-length/short-start thresholds (`LONG_START`, 40 lines in `action.mjs:129`) change the emitted header/next-command lines. Recheck if size cuts alter those headers.
+
+## Repository surfaces
+
+- `govkit/bin/lib/inputs.mjs` — input blocks, research reader, `itemLines`, `inputsBlock`, `splitInputs`, `NAMED_INPUTS`, `changedInputs`; `exists`.
+- `govkit/bin/lib/action.mjs` — `startRun`, `planningViewOf`, input wiring and session reuse; `exists`.
+- `govkit/bin/govkit.mjs` — CLI parser, `VERBS`, `USAGE`, `allowed`, `need`, dispatch; `exists`.
+- `govkit/bin/lib/records.mjs` — `parseLedger`, `parseEntry`, ledger entry shape; `exists`.
+- `govkit/bin/lib/store.mjs` — `readRecord`, `listRecords` on `records` branch; `exists`.
+- `govkit/bin/lib/follow-up.mjs` — `followUpsOf`, `openFor`, `countsLine`, list/show command pattern; `exists`.
+- `govkit/bin/lib/paths.mjs` — `RESEARCH_FILE = 'research.md'`, `RECORDS_BRANCH`; `exists`.
+- `govkit/bin/lib/research.mjs` — new research list/show/matching module; `missing`.
+- `govkit/bin/lib/text-size.mjs` — `measure`, `parseList`, `formatList`, `compare`, `lower`, `describe`, `changes`; `exists`.
+- `govkit/text-limits.txt` — current 41 file/card limits, no start entries; `exists but not used` for start measurements.
+- `tests/govkit/text-limits.test.mjs` — limit pins and in-memory doc fixture pattern; `exists`.
+- `tests/govkit/action-intent.test.mjs`, `tests/govkit/follow-up.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/batch3b.test.mjs` — pinning tests listed above; `exists`.
+- `plans/starts-show-only-what-is-needed/plan.md` — approved plan decisions/matrix used as context; `exists` (untracked in worktree).
+
+## External sources
+
+none needed.
+
+## What this changes
+
+- Rules in exact CLI wiring points: add `research` to `VERBS`/`USAGE`/guards/`allowed`/`need`/dispatch, reuse `parseLedger`/`readRecord` for reads, and mirror follow-up list/show behavior/refusals; no existing research command exists to break.
+- Rules in exact input seams: derive capabilities in `startRun` and pass them plus `--capability` into `inputsBlock`; preserve `## <title>` headings for any collapsed section so `splitInputs`/`changedInputs`/`NAMED_INPUTS` keep working; keep plan-review uncollapsed and worker/status output untouched.
+- Rules in deterministic size limits: extend `parseList` for `start <action> <stage>` before adding lines; build a pure in-memory fixture seam for `inputsBlock` with pinned date/session and no git/disk mutation, rather than invoking real git in `measure`.
+- Rules out assuming `openFollowUps` exists (it does not) and relying on current `researchBlock` being exported (it is private).
+- Flags test pins to update under the matrix, especially `follow-up.test.mjs:353-364`, `check-route.test.mjs:136`, `action-intent.test.mjs:58-59,444-454`, and the `--full` execute expectations at `open.test.mjs:380-382`.
+
+## Not checked
+
+- No code was changed or tests run (research-only unit; stop rule followed). Test outcomes are inferred from static assertions and line numbers, not executed.
+- Did not inspect live `records:research.md` content or its `concerns:` distribution; only the template and parser were read.
+- Did not trace `profileText`/cost-block/usage output in full for deterministic `start` size measurement, so the exact pure measurement seam design remains a writing-task decision.
+- Did not read the rest of `action.mjs` outside referenced ranges or other test files beyond grep matches for the named sections.
+
+## Supersedes
+
+none.
