@@ -1435,3 +1435,30 @@ revised meaning; changed since the last approval: Parts affected, What changes w
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 29
+kind: plan-review
+record: plan-ledger
+plan: delivery-check-coordination
+action: plan-review
+route: passed
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: c1d6325a5
+summary: The reviewer report and delivery check will share the approved write scope; focused tests and executor choice are corrected
+reviewer: same context · gpt-6.2-sol
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+The explicit-folder compatibility finding (27.1) is covered by amending the existing directory assertion, without weakening rejection of ambiguous paths. The reviewer-report mismatch (27.2) is covered by the owner-approved addition of `govkit/bin/lib/inputs.mjs` to the write-boundary task and the plan parts. It will call the same ownership rule as the mechanical check; Read and basename matches give no write grant. Existing report checks are corrected, and the pinned scope tests stay part of the focused proof. No second checkpoint. The remaining runtime assignments are for the regular executor; new judgment or authority questions return to the planner. The worker model choice is recorded separately on the owner's words.
+
+## Checked against
+Compared revised Meaning and task against the findings at 6063daf50, the prior independent review at 1e792d914 and the revised approval at 6bdd15ee3. `govkit/bin/lib/inputs.mjs` serves both normal delivery start and the fresh review packet; one shared path rule avoids branching the policy by entry point. The named filter includes the existing directory, read-only attribution and mechanical report cases alongside the checkpointed scope tests. The change adds one omitted reader of the same decision, not a new permission or a new design. The risk, openness and reach still hold. No new tests were run in this re-check.
+
+## Findings
+none
