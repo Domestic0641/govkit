@@ -912,3 +912,39 @@ Both scenarios of `review` R11 (*Code and tests follow the code-design and test-
 ## Findings
 - [corrected] `isCodePath()` in `govkit/bin/lib/inputs.mjs` rejects single-segment code folders (e.g. `src/`, `lib/`, `bin/`, `tests/`) on `Tests: none` plans because it strips the trailing `/` into `core` before running `PATH.test(core)`, and `PATH` (`govkit/bin/lib/plan.mjs:537`) requires either a dot-extension or an internal `/` (which also makes `'docs'` and `'capabilities'` in `DOC_FOLDERS` unreachable for top-level `docs/` and `capabilities/`); validate folder `core` with `/^[\w.@-]+(?:\/[\w.@-]+)*$/` (matching `partWord` at `plan.mjs:627`) and add a top-level code-folder case such as `src/` in `tests/govkit/inputs.test.mjs` · evidence: `govkit/bin/lib/inputs.mjs:283-291`, `govkit/bin/lib/plan.mjs:537,625-629`, `tests/govkit/inputs.test.mjs:470-475` · touches: delivery · why: Fix isCodePath() folder validation for single-segment folders (src/, docs/, capabilities/), extract shared planPaths() helper, skip test-operations text scan when p.tests.none, and add top-level folder + Tests:none unit tests in inputs.test.mjs via Task 2
 - [note] `planTouchesTestOps()` in `govkit/bin/lib/inputs.mjs:310-311` scans `p.tests?.text` even when `p.tests.none` is true (so a `Tests: none` justification mentioning e.g. "large test" or "Growing" would load `test-operations`), `planChangesCode()` and `planTouchesTestOps()` repeat the same 6-line plan-path extraction loop, and the comment at lines 281–282 omits `test-operations`; easy to tidy in the same `inputs.mjs` edit if desired · evidence: `govkit/bin/lib/inputs.mjs:281-312`
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: delivered
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 183e506a3
+summary: Applied the delivery-review correction to Task 2: fixed single-segment folder validation in isCodePath(), shared planPaths(), skipped the test-operations Tests scan when Tests is none, and added top-level folder and Tests:none unit tests
+task: 2
+outcome: done
+worker: tasks-20261214221904 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/inputs.mjs`: `isCodePath()` now validates folders with `/^[\w.@-]+(?:\/[\w.@-]+)*$/` (matching `partWord` in `plan.mjs`) so top-level folders such as `src/`, `lib/`, `bin/`, and `tests/` count as code while `docs/` and `capabilities/` stay documentation; file paths still require `PATH` and a non-`.md`/`.txt` suffix. Extracted `planPaths()` and used it in both `planChangesCode()` and `planTouchesTestOps()`. `planTouchesTestOps()` now skips the `Tests` text scan when `p.tests.none` is true, and the comment above the standards selection names `test-operations`.
+- `tests/govkit/inputs.test.mjs`: extended folder coverage to top-level code folders (`src/`, `lib/`, `bin/`, `tests/`) in `Parts affected` and task `Write:` and added a test that a `Tests: none` justification mentioning `large test`/`Growing` does not load `test-operations`. `govkit/bin/lib/start-inputs.mjs` was already current from Task 7 (its Standards line names all four standards) and needed no change.
+
+## Proof observed
+`node --test tests/govkit/inputs.test.mjs` · exit 0 · 11 tests passed, 0 failed · passed
+
+## Differs from the task
+This unit repeated Task 2 to apply delivery-review entry 15's correction line: fixed `isCodePath()` folder validation for single-segment folders, extracted `planPaths()`, skipped `test-operations` text scan when `Tests: none`, and added top-level folder plus `Tests: none` tests. `start-inputs.mjs` was left unchanged because Task 7 already made its Standards line name all four standards. Nothing was committed in the change worktree.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
