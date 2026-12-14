@@ -131,3 +131,148 @@ none
 ## Findings
 - [note] In Task 1, placing shared `> ` lines before `# <title>` in `newEntry()` on foot records would trip `record-cmd.mjs:473` (`purpose` must start with `# <id>\n`), and `describe()` (`record-cmd.mjs:155-156`) already prints `> ` lines from non-ledger drafts, so the executor should place shared lines after `# <title>` on foot records and avoid duplicating them in `describe()` · evidence: `govkit/bin/lib/records.mjs:216-217`, `govkit/bin/lib/record-cmd.mjs:155-156,473`
 - [note] Alternative considered (refinement, no meaning change): centralize the shared-instruction text in one helper in `govkit/bin/lib/records.mjs` consumed by `newEntry()`, `draftPlanRun`, and ledger branches of `describe()` rather than duplicating string literals across the three files; putting the text in `govkit/rules/always.md` was rejected as worse under `kit-text` R1/R2 · evidence: `govkit/bin/lib/records.mjs:201-218`, `govkit/bin/lib/record-cmd.mjs:134-161`, `govkit/bin/lib/action.mjs:2322-2339`
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: templates-trimmed
+action: planning
+route: plan approved
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: Approve
+base: 9a16e74fe
+summary: Trim all ten files in `govkit/records/` to keep only structural fields, `When:` conditions, `(written by the command)` markers, the ` Realizes:` injection line,
+approved: meaning
+checked: 2026-12-14T14:32:28.603Z
+recorded: 2026-12-14T14:36:26.235Z
+
+## Approved
+The plan plans/templates-trimmed/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint 149b534284dc; the plan at 9a16e74fe).
+## Shown to the owner
+### Decisions for you
+
+A yes to the plan takes the recommended choice of each; say which you want otherwise.
+
+**1. Should we cut the 13 no-evidence kept sentences in plan.md and plan-ledger.md listed below (saving ~1 KB so plan.md hits ~6.1 KB and plan-ledger.md ~8.6 KB) while keeping the section-judgment prompts in the remaining templates? - plan.md (8 sentences, ~615 B, recommended to cut): (1) "What changes where": "The concrete thing the owner is most likely to correct later..."; (2) "What changes where": "Not a description of it..."; (3) "Decisions": "Leave the line out of a decision that is the planner's..."; (4) "Not included" instruction; (5) Tasks header: "Read the code each task changes, at the current commit, before writing it"; (6) "Do not prescribe wording: the task writes it"; (7) "A task of more than about eight steps is two tasks"; (8) "A task states one small outcome and includes its direct test, or records why they must stay separate." - plan-ledger.md (5 sentences, ~406 B, recommended to cut): (9) approval: "For a revised meaning add the finding that caused it..."; (10) plan-review: "A cheap executor can do each task as written from the repository alone"; (11) "Name one [risk] the plan leaves out, or say why there is none"; (12) challenge: "If it is not [enough research], the finding is the question that must be answered first..."; (13) "Write each alternative under Findings too: as a note, or as an open line...". - Remaining templates (recommended to keep as core section prompts): governance-ledger.md (capability/how-worked-out/research-relied-on/overlaps/what-comes-next/follow-ups-read instructions), items.md ("An item says what is wanted, never how it will be built"; "A requirement is one plain sentence..."), research.md (Answer/External-sources/What-this-changes/Not-checked/Supersedes/Budget/note instructions), follow-ups.md (Why-it-matters/What-was-seen/Possible-approach/Not-checked), capability.md (purpose-field orientation). testing-guide.md embedded definitions are replaced with a pointer to standards/testing.md.**
+
+- Recommended: Cut the 13 no-evidence keeps in plan.md and plan-ledger.md and trim testing-guide.md definitions to reference standards/testing.md; keep the section-judgment prompts in the remaining five templates.
+- Other options, not recommended: Keeping all 13 no-evidence sentences in plan.md/plan-ledger.md (leaves plan.md at ~6.7 KB) or cutting all no-evidence section prompts in the other templates (breaks check-cards.mjs or leaves sections without guidance).
+- Why: Kit text proof (+569 B) and atomic task fields were added to plan.md after the original audit, so cutting its 8 no-evidence keeps is needed to reach ~6.1 KB; keeping the other templates' section prompts preserves check-cards.mjs invariants and writer clarity.
+
+### How it will be built
+
+- Trim all ten files in `govkit/records/` to keep only structural fields, `When:` conditions, `(written by the command)` markers, the `> Realizes:` injection line, and genuine writer judgments, removing command-owned explanations, duplicates, outside-fence prose, and the dead governance `review` entry.
+- Emit repeated cross-template instructions ("not applicable", Findings format, and follow-up offer) once per draft/packet across `records.mjs` (`newEntry()`), `record-cmd.mjs` (`describe()`), and `action.mjs` (`draftPlanRun`) instead of copying them across fences.
+- Lower `govkit/text-limits.txt` to the new measured sizes and sync `govkit/docs/what-every-record-asks.md`.
+- Verify with affected structural tests plus a 3-run live end-to-end trial ($12 cost cap) in a disposable Linux project with the changed kit installed.
+- Leaves out any requirement changes, changes to command output text other than the single shared-instruction block, and moving header/foot key lists out of `header.md` into code.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| `govkit/records/plan.md` | 11,289 B → ~6.1–6.7 KB | Cut outside-fence prose, command-owned refusal/field explanations, duplicates of `ratings`/`testing`/`documentation`, and repeated "not applicable" lines; optionally cut 8 no-evidence keeps (~615 B). Keep `Kit text proof`, `Write`/`Read`/`Mechanical`, `^> Realizes: .*$`, all headings and `When:` lines. |
+| `govkit/records/plan-ledger.md` | 19,114 B → ~8.6–9.0 KB | Cut outside-fence prose, prose under `(written by the command)` markers, duplicates of cards/rules/standards, and repeated Findings / follow-up / not-applicable blocks; optionally cut 5 no-evidence keeps (~406 B). Keep both `plan-review` fences, all markers, headings, and `When:` lines. |
+| `govkit/records/README.md` | 3,272 B → ~985 B | Keep title and first catalogue table (dropping `review` from the governance-ledger row); cut all prose outside the table. |
+| `govkit/records/governance-ledger.md` | 5,478 B → ~1.9 KB | Remove dead `review` entry (824 B), outside-fence prose, command-filled prose under markers, and `capabilities` duplicate. |
+| `govkit/records/items.md`, `research.md`, `capability.md`, `follow-ups.md`, `header.md` | 13,200 B → ~6.7 KB | Cut outside-fence prose, duplicates of `rules/research.md` and purpose placeholders, untrue research-status line, and repeated "not applicable" lines. Keep `header.md` key lines, foot `## Record` shapes, and at least one `> ` line per section. |
+| `govkit/records/testing-guide.md` | 2,850 B → ~2.5 KB | Replace embedded `standards/testing.md` definitions with a reference to `standards/testing.md`, keeping the copyable guide structure. |
+| `govkit/bin/lib/records.mjs`, `record-cmd.mjs`, `action.mjs` | `newEntry()`, `describe()`, `draftPlanRun` | Emit shared instructions (not-applicable, Findings format, follow-up offer) once per draft/packet across all three entry points; remove unused `intent-review` mapping. |
+| `govkit/text-limits.txt` | `file records/*.md` | Lower all ten entries via `node govkit/bin/text-limits.mjs --lower`. |
+
+### Simpler alternatives considered
+
+- Template-only trim without touching `records.mjs`/`record-cmd.mjs`/`action.mjs`: rejected because research #267 and #268 showed there is no global instruction channel today, so deleting repeated "not applicable" / Findings / follow-up lines without emitting them in code would silently drop guidance from drafts and worker packets.
+- Migrating `header.md` and foot key lists into code to shave another ~2 KB: rejected as out of scope for a template trim and higher risk than needed when the main savings (~25 KB) come from prose, duplicates, and the dead `review` entry.
+
+### Risks and assumptions
+
+- Assumes: `govkit/bin/check-cards.mjs` requires at least one `> ` instruction line per `## ` section in every template (checked: research #268 read `check-cards.mjs:12-17`).
+- Assumes: `govkit/records/README.md`'s first table is the sole source of `framework.mjs` `recordSections` (checked: research #268 read `framework.mjs:454-458`).
+- Risk: Trimming a heading, `When:` condition, `(written by the command)` marker, `^> Realizes: .*$` line, or `<placeholder>` breaks `records.mjs`, `plan.mjs`, `action.mjs`, or `tests/govkit/` → limited by keeping all structural lines intact and running `check-cards.mjs` plus the affected test files on every task.
+- Risk: Trimming instruction prose causes a real agent to omit required detail in a record → limited by the 3-run live end-to-end trial ($12 cap) on the trimmed templates before delivery passes.
+
+### The ratings
+
+- Risk: middle: Reversible and checked by tests, but trimming all ten record templates and emitting shared instructions across records.mjs, record-cmd.mjs, and action.mjs risks dropping required governance fields, When conditions, or prompts.
+- Openness: middle: The item leaves no-evidence keep-or-cut choices to the owner, and delivering shared cross-template instructions across describe(), newEntry() worker skeletons, and plan drafts admits multiple workable designs.
+- Reach: high: Record templates and record-cmd.mjs/records.mjs/action.mjs are used by every governed stage and action across the kit.
+
+After your yes: it is built and checked, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What this does to the size of kit text
+
+- All kit text: 18039 words now, 17957 words planned (−82 words, −0.5%)
+- govkit/records/plan.md: 2084 words now, 2076 words planned (−8 words, −0.4%)
+- govkit/records/plan-ledger.md: 3559 words now, 3535 words planned (−24 words, −0.7%)
+- govkit/records/README.md: 535 words now, 529 words planned (−6 words, −1.1%)
+- govkit/records/governance-ledger.md: 1010 words now, 1006 words planned (−4 words, −0.4%)
+- govkit/records/research.md: 757 words now, 748 words planned (−9 words, −1.2%)
+- govkit/records/items.md: 756 words now, 748 words planned (−8 words, −1.1%)
+- govkit/records/capability.md: 392 words now, 384 words planned (−8 words, −2.0%)
+- govkit/records/follow-ups.md: 303 words now, 295 words planned (−8 words, −2.6%)
+- govkit/records/header.md: 130 words now, 115 words planned (−15 words, −11.5%)
+- govkit/records/testing-guide.md: 483 words now, 491 words planned (+8 words, +1.7%)
+
+Removed to pay for it:
+- govkit/records/plan.md: "Any section may be answered "not applicable: … "." (8 words)
+- govkit/records/plan-ledger.md: "Any section may be answered "not applicable: … "." (8 words)
+- govkit/records/plan-ledger.md: "Each planned test keeps the testing standard." (7 words)
+- govkit/records/plan-ledger.md: "Each new or changed test keeps the testing standard." (9 words)
+- govkit/records/README.md: "Two kinds of record, kept apart" (6 words)
+- govkit/records/governance-ledger.md: "## Entry kind: review" (4 words)
+- govkit/records/research.md: "Written after the owner has said what is wanted." (9 words)
+- govkit/records/items.md: "Any section may be answered "not applicable: … "." (8 words)
+- govkit/records/capability.md: "Any section may be answered "not applicable: … "." (8 words)
+- govkit/records/follow-ups.md: "Any section may be answered "not applicable: … "." (8 words)
+- govkit/records/header.md: "In an item, a capability purpose and a follow-up the header is at the foot" (15 words)
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised 6 points; what was done about each is below, and the plan above is the plan as it now stands.
+
+1. Found: Plan cites #259, #260, and #261 (which belong to simple-revision-no-extra-stop) instead of the actual templates-trimmed delta reports #266, #267, and #268 in Openness, Parts affected, Simpler alternatives considered, Decisions, Risks and assumptions, Research relied on, and Task 2 (research #260 §5)
+   Corrected: Updated all research citations from #259/#260/#261 to #266/#267/#268 in plan.md
+2. Found: Emitting shared "not applicable", Findings format, and follow-up instructions only in govkit/bin/lib/record-cmd.mjs (describe()) omits handed worker packets (govkit/bin/lib/hand.mjs:630-640, which builds skeletons via newEntry() directly) and plan.md drafts (govkit/bin/lib/action.mjs:2322-2336 and record-cmd.mjs:205-211,243), so deleting those lines from template fences silently drops them for workers and plan drafts
+   Corrected: Expanded shared-instruction emission to records.mjs (newEntry), record-cmd.mjs (describe), and action.mjs (draftPlanRun) in Meaning and Task 1
+3. Found: The plan does not list the kept sentences with no evidence found for the owner to keep or cut, as item templates-trimmed requires ("Kept sentences with no evidence found are listed in the plan for you to keep or cut"); its Decisions ask only points to research reports (with wrong entry numbers) that the owner ask does not show
+   Corrected: Listed all 13 plan/plan-ledger no-evidence keeps and the remaining templates' section prompts directly in Decisions for the owner ask
+4. Found: Task 5 (live end-to-end trial) specifies the run count (3 runs) but omits the cost cap required by govkit/standards/live-check.md rule 7 ("approved once with its run count and cost cap")
+   Corrected: Added 2 cost cap to the 3-run live trial in Executive summary, Decisions, Tests, and Task 5
+5. Found: Task 2.1 removes command-owned field explanations from govkit/records/plan.md without preserving the ^> Realizes: .*$ line that draftPlanRun (govkit/bin/lib/action.mjs:2332) replaces to inject realizable requirement names into new plan drafts
+   Corrected: Preserved the Realizes instruction line replaced by draftPlanRun in Executive summary, What changes where, Risks, and Task 2.1
+6. Found: Openness is rated low but should be middle: the item explicitly leaves no-evidence keep-or-cut choices to the owner (reflected in the plan's - **Ask:**), and delivering shared cross-template instructions across record-cmd.mjs, hand.mjs, and action.mjs admits multiple workable designs; rating it low improperly routes away from ask-first and challenge review
+   Corrected: Raised Openness to middle in plan.md to reflect owner keep-or-cut and shared-instruction design choices
+
+It also left 2 notes for the build, which change nothing you are asked to approve.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- give-task-workers-the-kit-text-requireme-20261212 · Give task workers the kit-text requirements even when the item itself names kit-text (open when the Meaning was checked)
+- govkit-bin-text-limits-mjs-exits-0-even-20261210 · govkit/bin/text-limits.mjs exits 0 even when kit-text entries are over, under, missing, or stale (open when the Meaning was checked)
+- the-plan-check-could-list-every-size-lim-20261209 · The plan check could list every size-limit line a planned edit of kit text will raise, the printed-card lines included, since a plan's proof counts the files and misses the cards as printed (open when the Meaning was checked)
+- the-kit-text-requirements-reach-the-plan-20261209 · The kit-text requirements reach the planner only once the plan names kit text, after the proof rows are first written (open when the Meaning was checked)
+- the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
+- govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
+- count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
