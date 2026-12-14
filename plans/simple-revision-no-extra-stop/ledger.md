@@ -135,3 +135,58 @@ first approval
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: plan-review
+route: findings
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 4473a1ce6
+summary: Challenge plan review of simple-revision-no-extra-stop: meaning, ratings, and scope are sound, with four open task-seam findings and one note.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Reviewed commit `4473a1ce6` (`plans/simple-revision-no-extra-stop/plan.md` and approval entry 1 in `plans/simple-revision-no-extra-stop/ledger.md`), the four capability purposes and current requirements (`planning`, `owner-approvals`, `review`, `records`), wanted item `simple-revision-no-extra-stop`, research reports `#261` and `#262`, `govkit/rules/ratings.md`, `tests/TESTING.md`, kit-text files (`govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/findings.md`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md`), follow-up `a-planner-of-simple-work-that-fills-the-20261209`, and the six target modules (`govkit/bin/lib/plan.mjs`, `action.mjs`, `finding.mjs`, `hand.mjs`, `record-cmd.mjs`, `level.mjs`) plus existing test files in `tests/govkit/`.
+
+## Do the tasks carry the whole meaning and nothing more?
+`Parts affected` lists every file and folder touched by Tasks 1–7 (`plan.mjs`, `action.mjs`, `finding.mjs`, `hand.mjs`, `record-cmd.mjs`, `level.mjs`, `tests/govkit/`), every named source, read, and test file exists, every `Where: a worker` line is appropriate, and every proof is a short, targeted `node --test --test-name-pattern=...` command on one or two existing test files (judged by reading; no tests were run). However, four task-level seams in Tasks 3, 5, 6, and 7 do not match the actual codebase and will either fail existing tests, miss the intended behavior, or violate record truth — see Findings 1–4. One minor regex ambiguity in Task 2.1 (`parseParts`) is recorded as Finding 5 (note).
+
+## Are the Tests and Documentation sections sound?
+The `Tests` section is sound against `govkit/standards/testing.md` and `tests/TESTING.md` (Growing level): every entry names an existing test file, the accepted behavior protected, the credible regression risk, the cheapest faithful method (pure in-memory unit tests for `plan.mjs` and `finding.mjs`; focused repository tests only where git/route/record-submit/hand-over lifecycles are tested), and the task that writes it, with no new large tests or >20 s files. `Documentation` (`none`) is sound because all changes are internal kit enforcement and ask rendering under requirements applied to `capabilities/` at completion, and no kit-text file contradicts the plan.
+
+## Are the stated risks true, and what was left out?
+Checked `git log -n 1 main` (`48af87a75` matches) and checked `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/rules/findings.md`, `govkit/records/plan.md`, and `govkit/records/plan-ledger.md` against the no-kit-text-edits assumption (true: no card, rule, or template contradicts code-only enforcement). Both stated risks (narrowing protected meaning; under-counting distinct retries) are real and appropriately bounded in the Meaning, except that Task 3's implementation key (`action`, `route`, `base`) fails to deliver the stated round-counting mitigation (see Finding 1). Left-out risk: suppressing legitimate Phase 2 item-revision governance-ledger approvals if duplicate detection keys only on item IDs already in `GOVERNANCE_LEDGER` (see Finding 3), and splitting what is shown to the owner from what `fillApproval` records as approved if `revisedShown` is wired only in `putToOwner0`/`shownBlock` (see Finding 4).
+
+## Can the tasks deliver the meaning and serve the purposes?
+The approved Meaning delivers item `simple-revision-no-extra-stop` and serves the purposes of `planning`, `owner-approvals`, `review`, and `records` while keeping every unchanged capability requirement true. As currently specified, however, the tasks cannot fully deliver the Meaning without four task corrections: Task 3.1 breaks an existing `roundsSince` test and miscounts multi-task returns whose `base` headers differ (Finding 1); Tasks 5 and 7.3 leave `preYes` driven by `planUnapproved(repo, t)` at `open` stage, so a `review-first` plan raised to `ask-first` still bypasses the owner ask (Finding 2); Task 6.2 would skip governance-ledger approval on genuine Phase 2 item revisions instead of blocking unneeded `governance-ledger.approval.md` collection when `wants === 0` (Finding 3); and Task 7.3 omits `fillApproval` and `fingerprints()` for `revisedShown`, risking a mismatch between what the owner sees and what is recorded as approved under `owner-approvals` R1/R6 (Finding 4).
+
+## Is the research enough to judge the approach?
+Research `#261` and `#262` are sufficient to judge the overall approach, scope boundaries, follow-up dispositions, overlaps with other open items, and kit-text headroom (`govkit/text-limits.txt` has zero headroom). Two seams `#261` explicitly left under `Not checked` (`level.mjs` + `preYes` interaction at `open` stage, and reproducing Group 5's duplicate governance-ledger entry) led directly to Findings 2 and 3 in the tasks, but those are concrete code seams verifiable directly from the repository rather than unanswered architectural questions.
+
+## Is there a better way the plan did not list?
+The three rejected alternatives in `Simpler alternatives considered` are reasonable, and no better high-level architecture is missing for the Meaning. At the task-implementation level, two simpler and more faithful designs were not listed: (1) for Task 3 (`roundsSince`), grouping contiguous `evidence` entries of the same `route` broken by non-evidence entries (or stamping/reading the routed commit event) instead of keying on `(action, route, base)` across interleaved reviews (see Finding 1); and (2) for Task 6.2, skipping or refusing `governance-ledger.approval.md` collection on `plan written` when `wants === 0` (no drafted item or purpose change) instead of scanning `GOVERNANCE_LEDGER` by item ID (see Finding 3).
+
+## Is the plan's level right?
+Rated by `govkit/rules/ratings.md`:
+- **Risk: middle** — agree. Changes are reversible in git, focused tests and governed runs catch regressions, nothing published or external is altered immediately, and the rule's floor requires at least `middle` when narrowing checks or guards.
+- **Openness: middle** — agree. The problem admits a few clear design choices (protected-meaning boundary, delta-only revised asks, round key, unified re-review decision) while remaining well-defined.
+- **Reach: high** — agree. Touches six core planning, routing, and review modules (`plan.mjs`, `action.mjs`, `finding.mjs`, `hand.mjs`, `record-cmd.mjs`, `level.mjs`) used by every governed change.
+The resulting route (`ask-first`) and review level (`challenge`) are right.
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 3.1 keys `roundsSince(text)` on `(action, route, base)` regardless of interleaved non-findings entries, which breaks `tests/govkit/action-corrections.test.mjs:302` (where two `evidence`/`blocked` entries separated by `plan-review`/`passed` share `action: x`, `route: blocked`, `base: abc` and must count as 2 rounds) and still over-counts a single multi-task execute return when earlier tasks committed and changed `base` (`action.mjs:1670` stamps only `route`, not `base`). Group by actual routed return (contiguous `evidence` entries broken by non-evidence entries, or a shared routed-event/commit key) so interleaved reviews still separate rounds and multi-task single returns count once · evidence: `govkit/bin/lib/finding.mjs:28-46`, `govkit/bin/lib/action.mjs:1670`, `tests/govkit/action-corrections.test.mjs:292,302` · touches: tasks
+- [open] Tasks 5 and 7.3 cannot deliver switching an unapproved `review-first` plan to `ask-first` at `stage === 'open'`: deleting `started.reviewFirst` in `level.mjs` does not clear `preYes` in `action.mjs:1424`, because `planUnapproved(repo, t)` (`action.mjs:204`) stays true, keeping `ownerless = true` and `stopped = false` so `plan written` skips the approval entry, refuses `partly`, and routes to `plan-review` without asking the owner. Update `preYes` (and `deferredItems`/`ownerless`/`stopped` where needed) in `action.mjs` so an opened unapproved plan whose current `follows(planNow()).way === 'ask-first'` stops for the owner before review · evidence: `govkit/bin/lib/action.mjs:204,1424,1554-1557,1591,1752`, `govkit/bin/lib/level.mjs:142-155` · touches: tasks
+- [open] Task 6.2 checks `readRecord(repo, GOVERNANCE_LEDGER)` for an existing approval covering the same items/purposes and skips minting an entry, which targets the wrong seam and would suppress recording a real Phase 2 item revision's approval (whose item ID is already in `GOVERNANCE_LEDGER`). Follow-up `a-planner-of-simple-work-that-fills-the-20261209` occurs when `wants === 0` (nothing in items/purposes was drafted) and a simple planner still fills `governance-ledger.approval.md`, which `action.mjs:1601` collects under `byItem`. Skip or refuse `governance-ledger.approval.md` collection on `plan written` when `wants === 0` while still requiring and committing it when `wants > 0` · evidence: `govkit/bin/lib/action.mjs:1582-1601,1623`, follow-up `a-planner-of-simple-work-that-fills-the-20261209` · touches: tasks
+- [open] Task 7.3 wires `revisedShown` only in `putToOwner0`/`shownBlock`, omitting `fillApproval` (`action.mjs:2185`) and `fingerprints()` (`action.mjs:1778`). Because `shownBlock` reads `## Shown to the owner` written by `fillApproval` and `fingerprints()` hashes `planShown(...)`, updating only `putToOwner0`/`shownBlock` either records the full `planShown` as approved while showing only the delta (breaking `owner-approvals` R1/R6) or breaks `--check` fingerprint matching. Compose `revisedShown` in `fillApproval` (when `revised`) and in `fingerprints()` so checked, shown, and recorded text match · evidence: `govkit/bin/lib/action.mjs:62,1762,1778,2185-2186` · touches: tasks
+- [note] In Task 2.1 (`parseParts`), ensure the per-word path test uses `PATH` (requiring a `/` or file extension) or a trailing `/`, because the existing regex `/^[\w.@-]+(?:\/[\w.@-]*)*$/` matches bare words like `govkit`, `rule`, and `ratings` in `` `govkit rule ratings` `` · evidence: `govkit/bin/lib/plan.mjs:523,616`
