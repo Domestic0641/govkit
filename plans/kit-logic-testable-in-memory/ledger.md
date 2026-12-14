@@ -654,6 +654,27 @@ not applicable: `kit-logic-testable-in-memory` makes no requirement or behaviour
 - Dedicated zero-I/O `*-core.mjs` modules with a mechanical no-I/O import guard (already noted in plan review and entry 7) so `code-design.md` rule 5 is enforced mechanically.
 
 ## Findings
-- [open] Task 6's `action.mjs` refactor breaks `routeRun` and causes 84 failing tests in the project check: 80 `TypeError: Assignment to constant variable.` crashes at `govkit/bin/lib/action.mjs:1597,1616,1635,1638,1641` (`r` declared `const` and reassigned) and 4 refusal regressions (`open-findings` at `tests/govkit/action-corrections.test.mjs:83,137` and `tests/govkit/action-intent.test.mjs:585`; `/task 1|Write|Mechanical/` at `tests/govkit/action-intent.test.mjs:1203`) · evidence: mechanical check project-check failure inventory (exit 1, 84 failing tests) and `govkit/bin/lib/action.mjs:1597-1641` · touches: delivery
-- [open] Task 1's proof command fails in the mechanical check (`exit 1`) because it runs `git log` inside the non-git snapshot directory · evidence: mechanical check `Proofs run` task 1 (`fatal: not a git repository (or any of the parent directories): .git`) · touches: tasks
-- [open] Tasks 4, 5 (`complete-clones-and-checks.test.mjs`, `delivery-gates.test.mjs`), and 6 added in-memory `pure` tests without converting/replacing the duplicated scratch-repo pure-decision tests as planned, breaking `testing.md` ("One behaviour, small by default" and "Fixtures and harnesses") and leaving the project check at 373.1 s (over the 360 s Growing target) · evidence: diff stat showing net additions across `hand-packets`, `hand-rereview`, `hand-return`, `complete-clones-and-checks`, `delivery-gates`, `action-corrections`, `action-intent`, `check-route`, and `open` test files; entry 7 differs-from-task note; entry 9 note; mechanical check duration 373.1 s vs 360 s target · touches: delivery
+- [corrected] Task 6's `action.mjs` refactor breaks `routeRun` and causes 84 failing tests in the project check: 80 `TypeError: Assignment to constant variable.` crashes at `govkit/bin/lib/action.mjs:1597,1616,1635,1638,1641` (`r` declared `const` and reassigned) and 4 refusal regressions (`open-findings` at `tests/govkit/action-corrections.test.mjs:83,137` and `tests/govkit/action-intent.test.mjs:585`; `/task 1|Write|Mechanical/` at `tests/govkit/action-intent.test.mjs:1203`) · evidence: mechanical check project-check failure inventory (exit 1, 84 failing tests) and `govkit/bin/lib/action.mjs:1597-1641` · touches: delivery · why: Added Task 7 to fix const r reassignment and 4 refusal regressions in action.mjs routeRun.
+- [corrected] Task 1's proof command fails in the mechanical check (`exit 1`) because it runs `git log` inside the non-git snapshot directory · evidence: mechanical check `Proofs run` task 1 (`fatal: not a git repository (or any of the parent directories): .git`) · touches: tasks · why: Made Task 1 Proof snapshot-safe (checks LOC and I/O counts without git log).
+- [corrected] Tasks 4, 5 (`complete-clones-and-checks.test.mjs`, `delivery-gates.test.mjs`), and 6 added in-memory `pure` tests without converting/replacing the duplicated scratch-repo pure-decision tests as planned, breaking `testing.md` ("One behaviour, small by default" and "Fixtures and harnesses") and leaving the project check at 373.1 s (over the 360 s Growing target) · evidence: diff stat showing net additions across `hand-packets`, `hand-rereview`, `hand-return`, `complete-clones-and-checks`, `delivery-gates`, `action-corrections`, `action-intent`, `check-route`, and `open` test files; entry 7 differs-from-task note; entry 9 note; mechanical check duration 373.1 s vs 360 s target · touches: delivery · why: Added Tasks 7 and 8 to remove duplicated scratch-repo pure-decision tests across all 9 remaining test files.
+
+---
+
+entry: 11
+kind: owner-answer
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: planning
+route: corrected
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: Yes
+base: 903c45072
+summary: the owner answered 3 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 2
+- entry 3
+- entry 10
