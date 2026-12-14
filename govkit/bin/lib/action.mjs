@@ -2233,7 +2233,10 @@ function itemsOf(opts) {
 const folderTaken = wt => existsSync(wt) && !(statSync(wt).isDirectory() && readdirSync(wt).length === 0);
 function readyToPlan(ctx, t, wanted) {
   const {repo, kitRoot} = ctx, stage = stageOf(repo, t), branch = CHANGE_PREFIX + t.name;
-  if (stage === 'open' && existsSync(join(repo, planFile(t.name)))) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
+  // An open change that already has its plan has it in the checkout that runs the call or on its branch: neither place is drafted again.
+  if (stage === 'open' && (existsSync(join(repo, planFile(t.name))) || listAt(repo, branch, `plans/${t.name}`).length)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
+  // An open change with no plan file is drafted only in its own checkout; from another one the branch it cannot reach is the answer.
+  if (stage === 'open' && branchOf(repo) !== branch) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
   checkDiverged(repo, NOTHING_WRITTEN);
   const ref = defaultOrHead(repo), wt = stage === 'meaning' || stage === 'open' ? changeFolder(repo, t.name) : join(primaryTop(repo), worktreeDir(t.name));

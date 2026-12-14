@@ -483,3 +483,47 @@ Added `govkit/bin/lib/deliver.mjs`, `tests/govkit/open.test.mjs`, and `tests/gov
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: draft-plan-open
+action: execute
+route: delivered
+date: 2026-12-14
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: 58f4357b9
+summary: An open change's plan is refused from the branch as well as the checkout, and a stored terminal delivery check is reused instead of re-run (only --fresh starts a new run); run records now carry the whole check text.
+task: 2
+outcome: done
+worker: tasks-20261214000852 · deepseek/deepseek-flash
+
+## Done
+
+- `govkit/bin/lib/action.mjs`, `readyToPlan`: refuses `plan-exists` for an open change whose plan file exists in the calling checkout (`existsSync(join(repo, planFile(t.name)))`) or on `change/<name>` (`listAt(repo, branch, 'plans/<name>')`), and for an open change called from any checkout but its own (`branchOf(repo) !== branch`). An open branch with no plan file still falls through to draft when the call runs in its own worktree.
+- `govkit/bin/lib/deliver.mjs`, `initiateCheck`: a stored terminal result (`passed`, `failed`, `timed out`) with matching `inputs` is returned as it stands when `!fresh`, its lingering wakeup is cleared, and no new generation is claimed; `--fresh` still starts one.
+- `govkit/bin/lib/deliver.mjs`, `deliverCheck` and `backgroundCheck`: the run's terminal output is the whole check text (`fullText` / `dc.text`), with the old state line only as the fallback for a check that could not be built.
+- `tests/govkit/delivery-run.test.mjs`: added one test — a stored failed result is returned by `deliverCheckCommand` without a second generation or wakeup, then `--fresh` claims a new generation — after the existing reuse helpers.
+
+## Proof observed
+
+`node --test tests/govkit/open.test.mjs tests/govkit/record.test.mjs tests/govkit/delivery-run.test.mjs` → `# tests 86`, `# pass 86`, `# fail 0`, 37.0 s. passed
+
+## Differs from the task
+
+Yes. Task 2.1's condition alone did not make the proof pass: with only the plan-file/branch-plan guard, `open` called from `main` for an existing open branch with no plan (`tests/govkit/open.test.mjs`, "open refuses, each before any write…") reached `checkout` and refused `wrong-checkout` instead of `plan-exists`, and that test was already failing at base 58f4357b9. Added the second guard (`branchOf(repo) !== branch`), which keeps the drafting path in the change's own worktree with no plan (the `record.test.mjs` case the previous delivery added) while refusing from any other checkout. The `held?.text` condition on the reuse branch is an extra safety so a stored check without text is never reused silently.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+- [note] the base commit already left `tests/govkit/open.test.mjs` failing at the branch-taken refusal (the loosened guard from commit feb95f83b); task 2.1 closes it · evidence: `node --test` on this worktree before the edit, and the git history of `readyToPlan`
