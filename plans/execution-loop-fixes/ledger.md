@@ -854,5 +854,25 @@ none
 none
 
 ## Findings
-- [open] A stop during worker wait or proof can be overwritten, and a stop immediately before launch does not prevent dispatch · evidence: failing tests in `tests/govkit/loop.test.mjs` at lines 678, 697, 710 · touches: delivery
-- [open] Timeout/unreadable worker handling checks changed paths too early, and a finished worker's returned result can be lost · evidence: failing tests in `tests/govkit/loop.test.mjs` at lines 731 and 746 · touches: delivery
+- [corrected] A stop during worker wait or proof can be overwritten, and a stop immediately before launch does not prevent dispatch · evidence: failing tests in `tests/govkit/loop.test.mjs` at lines 678, 697, 710 · touches: tasks (the reviewer said delivery) · why: The prior worker repeated the known red and made no repair. Task 2 now names locked save/dispatch admission, stop checks after wait and proof, and a proof limited to stop/locking work.
+- [corrected] Timeout/unreadable worker handling checks changed paths too early, and a finished worker's returned result can be lost · evidence: failing tests in `tests/govkit/loop.test.mjs` at lines 731 and 746 · touches: tasks (the reviewer said delivery) · why: Split the existing timeout ordering and finished-error findings into independent proofs in tasks 1 and 3. These are not part of the stop-race proof.
+
+---
+
+entry: 16
+kind: owner-answer
+record: plan-ledger
+plan: execution-loop-fixes
+action: planning
+route: corrected
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: Yes use sol for planning and deepseek for execution . You must follow gov kit rules
+base: a946b19c5
+summary: the owner answered 4 rounds of findings
+
+## Rounds answered
+- entry 11
+- entry 13
+- entry 14
+- entry 15

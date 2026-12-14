@@ -106,9 +106,10 @@ Actions: none
 - 1.3 `govkit/bin/lib/hand.mjs`: Import and use `pathIn` in `pinnedProblem` and `retryProblem` instead of exact `Array.includes` matching.
 - 1.4 `tests/govkit/loop.test.mjs`: Add a test proving `collect` does not trip `out-of-scope` while `host.result` is `waiting`, and still trips before the proof once `returned`.
 - 1.5 `tests/govkit/loop-hand.test.mjs`: Add a test proving folder `Write` targets are accepted consistently by `pinnedProblem` and `retryProblem`.
-Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs` passes with all new cases green.
+- 1.6 `govkit/bin/lib/loop.mjs`: When the host returns timeout or unknown, preserve that blocker without comparing paths. Compare against the pinned Write list only for a returned result and still before proof; retain folder matching. Do not edit the checkpointed tests.
+Proof: `node --test --test-name-pattern="write boundary waits|edit outside the task|timed-out or unreadable|folder Write target" tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs` runs the named cases and passes. The full project check remains the cross-task proof.
 Where: a worker
-Profile: cheap-executor: bounded two-file boundary fix with direct node --test proofs
+Profile: cheap-executor: bounded repair with a focused proof; the owner selected DeepSeek for the execution hand-over
 
 ### 2. Locked loop-state saves, stop honouring, and blocked-finding visibility
 Realizes: execution-loop-runtime
@@ -121,9 +122,10 @@ Actions: none
 - 2.3 `govkit/bin/lib/hand.mjs`: Use `fileStore.exclusive` in `endHands` when stopping a loop record, and print `blocker.findings` in `loopLines` when present.
 - 2.4 `tests/govkit/loop.test.mjs`: Add tests for locked `fileStore` saves, a stop written while a step is out halting the next dispatch, and recovery baseline handling.
 - 2.5 `tests/govkit/loop-cli.test.mjs`: Add a test proving `loopLines` surfaces `blocker.findings` on `worker-blocked`.
-Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs` passes with all new cases green.
+- 2.6 `govkit/bin/lib/loop.mjs`: Give loop saves one locked compare-and-save seam for this run. Adopt the persisted stop without writing stale state back; stop collection after a worker wait or proof if that stop landed. Put the final persisted-state check and launch admission under the same lock as CLI stop; serialize the bounded host launch with it, never worker waits or proofs. Preserve notification and run identity. Prove the three pinned stop windows. Do not fix or rerun the separate timeout and worker-return regressions in this task.
+Proof: `node --test --test-name-pattern="a stop written|makes its first save|records the stop|blocked worker.*own findings|the end of a change stops" tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs` runs the named cases and passes. The full project check remains the cross-task proof.
 Where: a worker
-Profile: cheap-executor: bounded locking and stop-visibility fix with direct node --test proofs
+Profile: cheap-executor: bounded repair with a focused proof; the owner selected DeepSeek for the execution hand-over
 
 ### 3. Single-owner task queue and unified worker-check for Paseo and CLI launchers
 Realizes: execution-loop-runtime
@@ -136,23 +138,26 @@ Actions: none
 - 3.3 `govkit/bin/lib/loop.mjs`: In `executionHost.result`, use `handWait`/`workerState` when `waitWorker` is unavailable or the ref is `pid:` (plain `cli` launcher), and map `waitWorker`'s `permission` state to a non-attempt-spending waiting/paused answer.
 - 3.4 `tests/govkit/loop.test.mjs`: Add tests covering `pid:` / `cli` launcher worker checks and `permission` waits not spending retry attempts.
 - 3.5 `tests/govkit/loop-cli.test.mjs`: Add a test proving `loop start` and `loop run` see the same task queue.
-Proof: `node --test tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs` passes with all new cases green.
+- 3.6 `govkit/bin/lib/loop.mjs`: When the host reports a finished error, take in the loop-owned result or settle the failed hand before retry. Prefer a valid filed result over the terminal host error; if take-in is unresolved, do not turn it into permission to launch again. Keep timeouts, uncertain answers and permission waits distinct.
+Proof: `node --test --test-name-pattern="finished worker that reports an error|permission prompt|returned result finds the hand|read one task queue" tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs` runs the named cases and passes. The full project check remains the cross-task proof.
 Where: a worker
-Profile: cheap-executor: bounded queue and worker-check unification with direct node --test proofs
+Profile: cheap-executor: bounded repair with a focused proof; the owner selected DeepSeek for the execution hand-over
 
 ### 4. Isolate loop hands from routine session checks and close finished loop worker sessions
 Realizes: execution-loop-runtime
-Write: `govkit/bin/lib/hand.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/loop-hand.test.mjs`
-Read: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/launch.mjs`
+Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/loop-hand.test.mjs`
+Read: `govkit/bin/lib/launch.mjs`
 Mechanical: eligible
 Actions: none
 - 4.1 `govkit/bin/lib/hand.mjs`: Skip `isLoopHand(h)` in `handCheck` and in `status`'s `## Workers` list so routine `status`/`next` checks never hijack active loop hands or schedule planner timers.
 - 4.2 `govkit/bin/lib/hand.mjs`: After `fileLoopEvidence` succeeds, close the worker's session via `closeSession` (recording `closed: true` and reporting without failing if the host cannot close or the ref is `pid:`).
 - 4.3 `tests/govkit/hand-return.test.mjs`: Add a test proving `handCheck` ignores loop-owned hands in `launching`, `running`, and `unknown` states and schedules no planner timer for them.
 - 4.4 `tests/govkit/loop-hand.test.mjs`: Add a test proving `fileLoopEvidence` closes the loop worker session and marks it closed.
-Proof: `node --test tests/govkit/hand-return.test.mjs tests/govkit/loop-hand.test.mjs` passes with all new cases green.
+- 4.5 `govkit/bin/lib/hand.mjs`: Route repeated filing and recovery of a filed pass through one idempotent close path; never append evidence twice. Keep PID references distinct, report unsupported close, and retry an interrupted or refused close without undoing successful filing. Do not alter routine hand isolation.
+- 4.6 `govkit/bin/lib/loop.mjs`: Apply the same close path when recovery adopts a filed pass.
+Proof: `node --test --test-name-pattern="filing a loop-owned result closes|close refused after the filing|host that cannot close a session|recovered filed pass|loop-owned hands" tests/govkit/hand-return.test.mjs tests/govkit/loop-hand.test.mjs` runs the named cases and passes. The full project check remains the cross-task proof.
 Where: a worker
-Profile: cheap-executor: bounded isolation and session-close fix with direct node --test proofs
+Profile: cheap-executor: bounded repair with a focused proof; the owner selected DeepSeek for the execution hand-over
 
 ### 5. Fix launch error classification, doubled Error prefix, and Windows-path placement
 Realizes: execution-loop-runtime
@@ -165,9 +170,10 @@ Actions: none
 - 5.3 `govkit/bin/lib/launch.mjs`: Normalize host-native folder paths in `sameFolder` (drive letters, separators, case-insensitive comparison on Windows paths) while still rejecting mismatched or non-native paths.
 - 5.4 `tests/govkit/launch.test.mjs`: Update the doubled-`Error:` test to expect a single `Error:` prefix and add `sameFolder` tests for Windows and POSIX paths.
 - 5.5 `tests/govkit/launch-contract.test.mjs`: Add a test proving a no-code pre-send fetch error (`bad port`) falls back cleanly instead of returning `uncertain`.
-Proof: `node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs` passes with all new cases green.
+- 5.6 `govkit/bin/lib/launch.mjs`: Restrict text-based pre-send classification to truly uncoded pre-send cases; preserve known not-sent transport codes and keep coded parser or ambiguous response errors uncertain without another start. Keep the bad-port, error-prefix and path-placement successes; use the pinned synthetic transport regression.
+Proof: `node --test --test-name-pattern="fails before it is sent|coded failure that may have arrived|without doubling|sameFolder compares" tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs` runs the named cases and passes. The full project check remains the cross-task proof.
 Where: a worker
-Profile: cheap-executor: bounded launch.mjs fixes with direct node --test proofs
+Profile: cheap-executor: bounded repair with a focused proof; the owner selected DeepSeek for the execution hand-over
 
 ### 6. Add `govkit hand reconcile` for uncertain planner hands
 Realizes: execution-loop-runtime
@@ -178,9 +184,10 @@ Actions: none
 - 6.1 `govkit/bin/lib/hand.mjs`: Add `handReconcile(ctx, {id, ref, notStarted, why})` to settle an `unknown` planner hand either by attaching a confirmed session `--ref` (marking `handed-on`) or recording a confirmed `--not-started` with `--why` (marking `failed`), and update the refusal messages in `handWait`/`refuseUncertainPlanner` to name `govkit hand reconcile`.
 - 6.2 `govkit/bin/govkit.mjs`: Dispatch `govkit hand reconcile <id> [--ref <session> | --not-started --why "<reason>"]` and add it to the usage text.
 - 6.3 `tests/govkit/hand-return.test.mjs`: Add tests covering both confirmed-session and confirmed-non-start reconciliation of an `unknown` planner hand.
-Proof: `node --test tests/govkit/hand-return.test.mjs` passes with the new reconcile cases green.
+- 6.4 `tests/govkit/hand-return.test.mjs`: Use the already checkpointed disposable Git fixture. Do not change the reconcile command or the assertion just to satisfy the proof; record focused evidence on the corrected fixture.
+Proof: `node --test --test-name-pattern="hand reconcile|reconciles an unknown planner" tests/govkit/hand-return.test.mjs` runs the named cases and passes. The full project check remains the cross-task proof.
 Where: a worker
-Profile: cheap-executor: bounded CLI verb and hand reconciliation with direct node --test proof
+Profile: cheap-executor: bounded repair with a focused proof; the owner selected DeepSeek for the execution hand-over
 
 ### 7. Un-stubbed cross-module execution loop integration test
 Realizes: execution-loop-runtime
