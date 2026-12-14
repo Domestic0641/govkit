@@ -29,5 +29,5 @@ Whether other actions' restarts lose owner decisions the same way; whether `--fr
 - for: owner-approvals
 - seen-in: profiles
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: simple-revision-no-extra-stop (the owner said: Yes)
