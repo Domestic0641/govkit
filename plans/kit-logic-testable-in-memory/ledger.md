@@ -100,3 +100,79 @@ first approval
 - avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: plan-review
+route: findings
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: 2a532a76a
+summary: Challenge review found 4 open issues: Task 7 cannot measure all 11 files under worker rules, Task 1's proof does not verify its hotspot table, Tasks 2–6 use slow multi-file proofs (and Task 2 misses loop.mjs tests), and the plan cites research question #293 instead of report #294. Ratings and approach are otherwise sound.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+- Plan commit `2a532a76aadca0d0a0712e0ab8156066c8822ed5` (`plans/kit-logic-testable-in-memory/plan.md` Meaning and Tasks, and owner approval in entry 1 of `plans/kit-logic-testable-in-memory/ledger.md`).
+- Capability `review` purpose and requirements (`R1`–`R11`), wanted item `kit-logic-testable-in-memory`, and research entries `#88`, `#251`, and `#293` (question) from the packet.
+- Read beyond the packet: `records:research.md` entry `#294` (the actual answered research report for `#293`, omitted from the packet because the plan cited `#293`), `records:follow-ups/the-close-after-a-filing-exists-in-three-20261214.md`, `records:follow-ups/the-sentence-that-says-a-check-is-reused-20261214.md`, `plans/code-design-and-test-separation-standard/test-times.json`, `govkit.yaml`, `govkit/rules/ratings.md`, `tests/TESTING.md`, and source/test locations in `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/deliver.test.mjs`, and `tests/govkit/delivery-run.test.mjs`.
+
+## Do the tasks carry the whole meaning and nothing more?
+- `Parts affected` covers all five production modules (`hand.mjs`, `loop.mjs`, `deliver.mjs`, `complete.mjs`, `action.mjs`) and all 11 targeted test files. Grepping `closeSession`/`closeLoopWorker`, `Reused:`, and `reviewInputs`/`tasksInputs`/`loopInputs`/`researchInputs` confirmed no other production modules own those boundaries.
+- No task uses `Where: here`; all tasks go to workers.
+- However, three task-level problems block approval of the task list as written (see Findings 1–3):
+  1. **Task 7** asks a worker to compare measured durations across all 11 refactored test files against `test-times.json` and summarize methodology lessons, but the worker card and `tests/TESTING.md` forbid workers from running tests outside their Proof, Task 7's Proof runs only 2 of the 11 files without `test-times.mjs`, and `deliver-check` is the single owner of suite timing measurement. Task 7 also marks methodology synthesis as `Mechanical: eligible` / `cheap-executor`.
+  2. **Task 1** has a Proof that only prints `Object.keys(t.files || t).length` from an existing JSON file on `main`, which does not prove LOC, git commit frequency, diff churn, I/O-call presence, or fixture-helper counts; its `Read:` list also names only 4 `govkit/bin/lib/` files while step 1.1 queries `govkit/bin/lib/*.mjs` and `tests/govkit/*.test.mjs`.
+  3. **Tasks 2–6** use multi-file slow test suites as Proofs (baseline 86–371 file-seconds per task). Because `deliver.mjs:531` (`proofCoveredByCheck`) only deduplicates exact matches against the full project check command, `deliver-check` will execute all of those multi-file proofs in addition to the full project check. In addition, Task 2 modifies `govkit/bin/lib/loop.mjs` (`recover`) and `hand.mjs` (`fileLoopEvidence`/`closeLoopWorker`), which are tested by `tests/govkit/loop.test.mjs` (1.6 s) and `tests/govkit/loop-hand.test.mjs`, neither of which is run by Task 2's proof (`hand-return.test.mjs`, `hand-end.test.mjs`).
+
+## Are the Tests and Documentation sections sound?
+- **Tests:** The planned tests align with `govkit/standards/testing.md` and `govkit/standards/code-design.md`: each pure boundary gets in-memory unit tests over plain data, and bullet 6 explicitly justifies the retained real-git lifecycle tests (merges, branches, worktrees, clones, remotes, repository commits) in the project check lane. No new test file is added (so `tests/TESTING.md`'s >20 s new-file cost review does not trigger), and Tasks 2–3 order tests before code. The task Proofs themselves violate the short-proof rule (Finding 3).
+- **Documentation:** "none" is accurate for kit text and user-facing docs; however, it relies on Task 7's execution report for the after-measurements, which should instead come from the delivery check's `test-times.json` once Task 7 is corrected or removed (Finding 1).
+
+## Are the stated risks true, and what was left out?
+- **Byte-for-byte preservation assumption:** Largely true for unchanged tests, but **leaves out shell-wiring regression risk**: when Tasks 4–6 replace scratch-repo tests with in-memory pure-core tests, an I/O wrapper (`reviewInputs`, `tasksInputs`, `loopInputs`, `researchInputs`, `deliverCheck`, `initiateCheck`, `completionBlocks`, `preflight`, `nextOf`, `routeRun`) could mis-pass arguments or drop a field while the pure-core tests still pass. Retaining at least one end-to-end shell test per extracted seam mitigates this (recorded as a note).
+- **35–50% pure share assumption:** Correctly marked unchecked, though it cites `#293` instead of `#294` (Finding 4). Because `complete-merge.test.mjs` (110.5 s) and `complete-clones-and-checks.test.mjs` (85.4 s) are mostly real merges/clones, hitting 35–50% across all 11 files relies heavily on high conversion rates in `action-corrections`, `action-intent`, `delivery-gates`, `hand-packets`, and `hand-rereview`.
+- **`action.mjs` (`routeRun`) risk and >330 s fallback risk:** Both are true. Note that invoking the "draft builders" fallback (`items.mjs`, `records.mjs`, `render.mjs`) is outside `Parts affected` and `Not included`, so it would require a task/plan amendment rather than an ad-hoc delivery edit.
+- **Left out:** Keeping extracted pure functions inside the existing I/O-importing files (`action.mjs` 2,548 LOC, `hand.mjs` 1,667 LOC, `deliver.mjs` 1,281 LOC, `complete.mjs` 739 LOC) means a mechanical zero-I/O import check (`code-design.md` rule 5) cannot guard them from future I/O creep (recorded as a note).
+- **Surface check:** Verified directly against `hand.mjs`, `loop.mjs`, `deliver.mjs`, `test-times.json`, and `records:research.md` `#294`; research `#294` covers every surface the Meaning touches.
+
+## Can the tasks deliver the meaning and serve the purposes?
+- Once Findings 1–4 are settled (fixing Task 1's proof/read scope, tightening Tasks 2–6's proofs and adding `loop.test.mjs` to Task 2, removing/reworking Task 7, and fixing `#293` → `#294`), Tasks 1–6 deliver the Meaning: both taken-up follow-ups are collapsed to single owners, pure decision/text seams are extracted across `hand.mjs`, `deliver.mjs`, `complete.mjs`, and `action.mjs`, and pure cases in the 11 slowest test files move in memory while real-git lifecycle tests remain.
+- The Meaning delivers wanted item `kit-logic-testable-in-memory`, serves the `review` capability's purpose (keeping checks short as the kit grows), and keeps untouched `review` requirements (`R1`–`R11`) true.
+
+## Is the research enough to judge the approach?
+- **Substantively yes, once `#294` is read:** Research report `#294` (supported by `#88` and `#251`) directly measured `plans/code-design-and-test-separation-standard/test-times.json`, located every duplicated close and check-reuse site with exact line numbers, mapped the mixed pure/I/O seams, and compared three bounded slice options with explicit wall-time estimates and confidence limits.
+- **Record defect (Finding 4):** The plan cited entry `#293` (the open question) instead of `#294` (the answered report) in `Parts affected`, `Risks and assumptions`, and `Research relied on`, causing `#294` to be omitted from the review packet. Fixing the citation to `#294` resolves this.
+
+## Is there a better way the plan did not list?
+- Tested all three listed alternatives (smaller packets+reports slice, routing-only slice, snapshot caching alone) against `test-times.json` and `#294`: all three are accurately rejected for either missing the 360 s Growing target or leaving duplicated/mixed seams in place.
+- **Two unlisted alternatives worth noting:**
+  1. **Dedicated zero-I/O `*-core.mjs` modules** (e.g., `hand-core.mjs`, `deliver-core.mjs`, `complete-core.mjs`, `action-core.mjs`, modelled on `plan.mjs` with 0 I/O imports) instead of keeping pure functions inside the existing 739–2,548-line mixed files. That would shrink the overgrown modules and let a mechanical import test enforce `code-design.md` rule 5. It is not required to meet the approved Meaning (so it is a note/follow-up, not a finding), but is cleaner long-term.
+  2. **Smaller per-module tasks instead of bundling Tasks 4–6** (e.g., separating `deliver.mjs` from `complete.mjs` in Task 5, and splitting `action-corrections`/`check-route` from `action-intent`/`open` in Task 6) to lower worker blast radius and keep proofs small.
+- **What would make the approach fail:** (a) Replacing scratch-repo tests with pure-core tests without keeping a thin shell test per seam, letting wrapper drift pass unnoticed; (b) overestimating the pure share in `complete-merge`, `complete-clones-and-checks`, and `action-intent`, leaving wall time above 360 s; (c) subtle string/refusal drift in `action.mjs:routeRun` breaking governed workflows.
+
+## Is the plan's level right?
+- Rated independently by `govkit/rules/ratings.md`:
+  - **Risk: middle** — Agree. Changes are fully reversible by revert (low), mistakes in core routes/packets/reports are caught quickly by the suite or first use (low–middle), and core kit reliability plus 11 rewritten test files put meaningful objective value at stake and trigger the "touching checks/guards" floor (middle). Nothing irreversible or published is affected (not high).
+  - **Openness: middle** — Agree. The item admits a few well-defined slice and seam-boundary options rather than one obvious answer or an undefined problem.
+  - **Reach: high** — Agree. Touches 5 core library modules used by every governed change (`action.mjs`, `hand.mjs`, `loop.mjs`, `deliver.mjs`, `complete.mjs`) and 11 of the main test suites.
+- **Review level (`challenge`):** Right for Risk=middle, Openness=middle, Reach=high.
+
+## What could be improved
+- Extract dedicated zero-I/O `*-core.mjs` modules (modelled on `plan.mjs`) in a follow-up once these seams stabilize, and add a fast structural test enforcing `code-design.md` rule 5 (zero I/O imports in pure cores) across `govkit/bin/lib/`.
+- File the hosted-project follow-up (already planned in Executive summary / Not included) to turn the four-step standards-alignment refactoring methodology into a repeatable govkit workflow after delivery measurements confirm what worked.
+- Improve `govkit/bin/lib/hand.mjs` research-citation resolution so that citing a `kind: question` entry either warns at plan check or automatically pulls its answering `kind: report` entry into review packets, preventing silent omission of cited research under R5.
+
+## Findings
+- [open] Task 7 asks a worker to compare measured test durations across all 11 refactored test files and synthesize methodology lessons, which violates the worker test-run rule (`packet.4.md` / `tests/TESTING.md`: run only the task's Proof, not other files or the suite), cannot be satisfied by its 2-file Proof without the `test-times.mjs` reporter, duplicates `deliver-check`'s single suite-timing role, and mislabels synthesis as `Mechanical: eligible` / `cheap-executor` · evidence: `plans/kit-logic-testable-in-memory/plan.md` Task 7 vs `tests/TESTING.md:32-36` and worker procedure · touches: tasks
+- [open] Task 1's Proof only counts keys in the existing `plans/code-design-and-test-separation-standard/test-times.json` file and does not verify file LOC, git commit frequency, diff churn, I/O-call presence, or fixture-helper counts; its `Read:` list also names only 4 `govkit/bin/lib/` files while step 1.1 queries `govkit/bin/lib/*.mjs` and `tests/govkit/*.test.mjs` · evidence: `plans/kit-logic-testable-in-memory/plan.md` Task 1 vs R4 ("Each proof shows what it claims") · touches: tasks
+- [open] Tasks 2–6 use slow multi-file test suites as Proofs (baseline 86–371 file-seconds per task, which `deliver.mjs:531` `proofCoveredByCheck` will not deduplicate against the full project check), and Task 2's Proof omits `tests/govkit/loop.test.mjs` (1.6 s) / `tests/govkit/loop-hand.test.mjs` even though Task 2 edits `govkit/bin/lib/loop.mjs` (`recover`) and `hand.mjs` (`fileLoopEvidence`/`closeLoopWorker`) · evidence: `plans/kit-logic-testable-in-memory/plan.md` Tasks 2–6, `plans/code-design-and-test-separation-standard/test-times.json`, `govkit/bin/lib/deliver.mjs:531-540`, `tests/govkit/loop.test.mjs:239,622` · touches: tasks
+- [open] The plan cites research question `#293` (`kind: question`, `status: open`) instead of research report `#294` (`kind: report`, `outcome: answered`) in `Parts affected`, `Risks and assumptions`, and `Research relied on`, which caused `#294` to be omitted from the plan-review packet (a reference fix that leaves the approved meaning unchanged under R7) · evidence: `records:research.md` entries `#293` and `#294` vs `plans/kit-logic-testable-in-memory/plan.md` · touches: meaning
+- [note] When Tasks 4–6 replace scratch-repo tests with in-memory pure-core tests, each thin I/O wrapper (`reviewInputs`, `tasksInputs`, `loopInputs`, `researchInputs`, `deliverCheck`, `initiateCheck`, `completionBlocks`, `preflight`, `nextOf`, `routeRun`) should retain at least one end-to-end shell test so wrapper/argument-mapping drift cannot pass unnoticed.
+- [note] Keeping extracted pure functions inside the existing mixed files (`action.mjs`, `hand.mjs`, `deliver.mjs`, `complete.mjs`) meets the approved Meaning, but does not allow a mechanical zero-I/O import guard (`code-design.md` rule 5); dedicated zero-I/O `*-core.mjs` modules are worth considering in a follow-up.
