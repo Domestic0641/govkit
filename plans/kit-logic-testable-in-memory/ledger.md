@@ -176,3 +176,56 @@ meaning-unchanged: yes
 - [corrected] The plan cites research question `#293` (`kind: question`, `status: open`) instead of research report `#294` (`kind: report`, `outcome: answered`) in `Parts affected`, `Risks and assumptions`, and `Research relied on`, which caused `#294` to be omitted from the plan-review packet (a reference fix that leaves the approved meaning unchanged under R7) · evidence: `records:research.md` entries `#293` and `#294` vs `plans/kit-logic-testable-in-memory/plan.md` · touches: meaning · why: Fixed research citation from #293 to #294 across Parts affected, Risks and assumptions, and Research relied on (meaning unchanged under R7).
 - [note] When Tasks 4–6 replace scratch-repo tests with in-memory pure-core tests, each thin I/O wrapper (`reviewInputs`, `tasksInputs`, `loopInputs`, `researchInputs`, `deliverCheck`, `initiateCheck`, `completionBlocks`, `preflight`, `nextOf`, `routeRun`) should retain at least one end-to-end shell test so wrapper/argument-mapping drift cannot pass unnoticed.
 - [note] Keeping extracted pure functions inside the existing mixed files (`action.mjs`, `hand.mjs`, `deliver.mjs`, `complete.mjs`) meets the approved Meaning, but does not allow a mechanical zero-I/O import guard (`code-design.md` rule 5); dedicated zero-I/O `*-core.mjs` modules are worth considering in a follow-up.
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: plan-review
+route: findings
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: c3532d27c
+summary: Meaning wording change (#293 to #294 in Research relied on) leaves approved meaning unchanged and brings #294 into the packet; Task 7 removal, Task 1 audit proof, and Tasks 3-6 focused proofs resolve entry 2's findings, but one open finding remains on Task 2's Proof (its --test-name-pattern="close" matches 0 of 39 tests in tests/govkit/loop.test.mjs).
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: wording: Fixed research citation #293 to #294 (report) in Research relied on; approved meaning unchanged under R7.
+
+## Read
+Commit `c3532d27c` (re-review over diff `2a532a76a..c3532d27c`). Read `plans/kit-logic-testable-in-memory/plan.md` at HEAD, `plans/kit-logic-testable-in-memory/ledger.md` entries 1 (approval at `2a532a76a`) and 2 (findings and settlements at `c3532d27c`), research report `#294` (now included in the packet) alongside `#88` and `#251`, `govkit/bin/lib/deliver.mjs:525-560`, `tests/govkit/loop.test.mjs:230-260,615-645`, and inspected test names across `tests/govkit/hand-return.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/deliver.test.mjs`, and all 11 targeted test files; also verified Task 1's Proof command directly.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked all corrections from entry 2 against the Meaning and R4:
+- Task 7 was removed cleanly; `deliver-check` owns suite timing and `test-times.json`.
+- Task 1 now lists all 5 targeted `govkit/bin/lib/` modules and all 11 targeted `tests/govkit/` files in `Read:`, and its Proof command was verified to exit 0 in <1 s and print non-zero LOC, commit counts (last 100 commits), and I/O counts for all 5 modules.
+- Task 3's Proof (`--test-name-pattern="reuse" tests/govkit/deliver.test.mjs`) matches 3 existing reuse tests plus the new in-memory `reuse` tests added in step 3.1.
+- Tasks 4–6's Proofs (`--test-name-pattern="pure"` over each task's test files) match 0 existing slow tests in the 11 files, so they will execute only the fast in-memory `pure` tests converted by those tasks while `deliver-check` covers the retained real-git shell wiring and lifecycle tests.
+- **Finding on Task 2:** Task 2's Proof (`node --test --test-name-pattern="close" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs`) silently skips all 39 tests in `tests/govkit/loop.test.mjs` (0 test names match `/close/i`; its `recover` tests use `restart` and `recovered`), and `loop.test.mjs` is not in Task 2's `Write:` list, leaving the `govkit/bin/lib/loop.mjs` change unproven by Task 2's Proof. See Findings.
+
+## Are the Tests and Documentation sections sound?
+Yes. `### Tests` now includes `loop.test.mjs` recover coverage for Task 2 and explicitly specifies retaining at least one end-to-end shell wiring path per extracted I/O wrapper alongside real-git lifecycle tests in Tasks 4–6. `### Documentation` cleanly drops the Task 7 reference and attributes after-measurements to the delivery check's `test-times.json`.
+
+## Are the stated risks true, and what was left out?
+Checked against research report `#294` (newly included in the packet): the 419.7 s wall / 1,240.2 file-seconds baseline, the 35–50% pure-share assumption, the `routeRun` risk, and the ~330 s fallback seam mitigation match `#294`'s observations and `Not checked` caveats. Noted in Findings that `plan.md:66` (and `plan.md:22`) still say `#293` instead of `#294`, though `#294` is now cited in `Research relied on`.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Removing Task 7 and narrowing Tasks 2–6 Proofs to focused patterns preserves full delivery of the Meaning (both follow-ups, the three seam families, and in-memory test conversion) and leaves untouched requirements of `review` true, once Task 2's Proof is corrected to actually exercise `loop.test.mjs`.
+
+## Is the research enough to judge the approach?
+Yes. Research report `#294` is now present in the packet and was read in full. It profiles `plans/code-design-and-test-separation-standard/test-times.json` (419.7 s wall, 1,240.2 file-seconds across 52 files), locates exact line numbers for both taken-up follow-ups (`hand.mjs:708,884,1070,1104,1168`, `loop.mjs:497,514`, `deliver.mjs:779,790,1204`), maps mixed pure/I/O seams across `hand.mjs`, `action.mjs`, `deliver.mjs`, and `complete.mjs`, and compares three bounded slice options with explicit caveats in `Not checked`. Combined with `#88` and `#251`, every decision and claim in the Meaning rests on a report with no key question unasked.
+
+## Is there a better way the plan did not list?
+unchanged since entry 2
+
+## Is the plan's level right?
+unchanged since entry 2
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 2's Proof (`node --test --test-name-pattern="close" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs`) silently runs 0 tests in `tests/govkit/loop.test.mjs` because none of its 39 test names match `close` (its `recover` cases are named with `restart` / `recovered`) and `loop.test.mjs` is not in Task 2's `Write:` list, leaving the `govkit/bin/lib/loop.mjs` edit unproven by Task 2's Proof; broaden the pattern to `close|restart|recover` or run `tests/govkit/loop.test.mjs` (1.6 s) unfiltered · evidence: `plans/kit-logic-testable-in-memory/plan.md:109-116`, `tests/govkit/loop.test.mjs:234,616` (0 of 39 test names match `/close/i`) · touches: tasks
+- [note] Entry 2's settlement for finding 4 states `#293` was changed to `#294` across `Parts affected`, `Risks and assumptions`, and `Research relied on`, but only `Research relied on` (`plan.md:80`) was updated; `Parts affected` (`plan.md:22`) and `Risks and assumptions` (`plan.md:66`) still cite `#293`. Because `#294` is now in `Research relied on` and included in the packet, the approved meaning is unchanged.
