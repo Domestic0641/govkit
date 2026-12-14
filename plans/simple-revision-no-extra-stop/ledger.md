@@ -190,3 +190,280 @@ none
 - [corrected] Task 6.2 checks `readRecord(repo, GOVERNANCE_LEDGER)` for an existing approval covering the same items/purposes and skips minting an entry, which targets the wrong seam and would suppress recording a real Phase 2 item revision's approval (whose item ID is already in `GOVERNANCE_LEDGER`). Follow-up `a-planner-of-simple-work-that-fills-the-20261209` occurs when `wants === 0` (nothing in items/purposes was drafted) and a simple planner still fills `governance-ledger.approval.md`, which `action.mjs:1601` collects under `byItem`. Skip or refuse `governance-ledger.approval.md` collection on `plan written` when `wants === 0` while still requiring and committing it when `wants > 0` · evidence: `govkit/bin/lib/action.mjs:1582-1601,1623`, follow-up `a-planner-of-simple-work-that-fills-the-20261209` · touches: tasks · why: Task 6.2 now skips governance-ledger.approval.md collection when wants is zero while keeping nonzero wants committed.
 - [corrected] Task 7.3 wires `revisedShown` only in `putToOwner0`/`shownBlock`, omitting `fillApproval` (`action.mjs:2185`) and `fingerprints()` (`action.mjs:1778`). Because `shownBlock` reads `## Shown to the owner` written by `fillApproval` and `fingerprints()` hashes `planShown(...)`, updating only `putToOwner0`/`shownBlock` either records the full `planShown` as approved while showing only the delta (breaking `owner-approvals` R1/R6) or breaks `--check` fingerprint matching. Compose `revisedShown` in `fillApproval` (when `revised`) and in `fingerprints()` so checked, shown, and recorded text match · evidence: `govkit/bin/lib/action.mjs:62,1762,1778,2185-2186` · touches: tasks · why: Task 7.3 now composes revisedShown in fillApproval, fingerprints(), and putToOwner0/shownBlock so checked, shown, and recorded text match.
 - [note] In Task 2.1 (`parseParts`), ensure the per-word path test uses `PATH` (requiring a `/` or file extension) or a trailing `/`, because the existing regex `/^[\w.@-]+(?:\/[\w.@-]*)*$/` matches bare words like `govkit`, `rule`, and `ratings` in `` `govkit rule ratings` `` · evidence: `govkit/bin/lib/plan.mjs:523,616`
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 401de1a5b
+summary: task 1: Exclude implementation listings from approval fingerprint and add revised-ask delta helper
+task: 1
+outcome: done
+worker: tasks-20261214144252 · deepseek/deepseek-flash
+
+## Done
+Changed `govkit/bin/lib/plan.mjs`:
+- `approvedOf` now drops the `Parts affected` and `Kit text proof` sections case-insensitively via `withoutSections`, while keeping the rest of the Meaning (including the Items line, so simple plans stay non-empty); `checkPlan` and `dueOf` are untouched.
+- Added exported pure helper `revisedShown(was, now, opts)`, which renders only changed protected-meaning sections, lists unchanged protected sections by name, and includes new or changed owner decisions, changed restricted actions, optional re-check text (`opts.recheck`), and kit-size growth (`opts.sizes`).
+Changed `tests/govkit/plan.test.mjs`: added tests named for `approvedOf` and `revisedShown` covering listing exclusion (case-insensitive, protected sections still moving the fingerprint, simple non-empty), changed-section-only output with unchanged names, and delta inclusion of owner decisions, restricted actions and kit-size growth.
+
+## Proof observed
+- Command: node --test --test-name-pattern="approvedOf|revisedShown|protectedChanges" tests/govkit/plan.test.mjs
+- Expected: exits 0 with all matching cases passing.
+- Result: 5 matching tests passed, exit 0.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 401de1a5b
+summary: task 2: Fix parseParts, deleted-path refs, capabilities write guard, and item-coverage helper
+task: 2
+outcome: done
+worker: tasks-20261214144420 · deepseek/deepseek-flash
+
+## Done
+Changed `govkit/bin/lib/plan.mjs`:
+- `parseParts` now treats a multi-word backticked span as parts only when every word is a path-like word (PATH or a folder ending in `/`), so command spans such as `govkit rule ratings` contribute nothing; `new:` and folder parsing are preserved.
+- `checkPlanRefs` takes an optional `wasThere = () => false` predicate and consults it wherever `!has(p)` is refused: Parts affected existence, step files, atomic Read entries, legacy Proof/Read paths, and the legacy "Read names no file that exists" rule.
+- `pathProblem(path, true)` refuses targets under `capabilities/` as protected write targets; Read of `capabilities/` remains allowed.
+- Added exported pure helper `itemCoverageProblems({startedItems, plan, items})`, checking item-id equality against `startedItems`, requirement coverage by task Realizes lines, and Write paths lying inside Parts affected.
+Changed `tests/govkit/plan.test.mjs`: added unit tests named for `parseParts`, `checkPlanRefs`, `capabilities`, and `itemCoverage` covering command spans, `wasThere` acceptance for deleted/moved paths, capabilities Write refusal vs. Read allowed, and all three item-coverage checks.
+
+## Proof observed
+- Command: node --test --test-name-pattern="parseParts|checkPlanRefs|capabilities|itemCoverage" tests/govkit/plan.test.mjs
+- Expected: exits 0 with all matching cases passing.
+- Result: 7 matching tests passed, exit 0.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 401de1a5b
+summary: roundsSince counts contiguous same-route evidence entries as one round across tasks, summaries and bases, while reviews and separate returns break the run and count again.
+task: 3
+outcome: done
+worker: tasks-20261214144547 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/finding.mjs`: `roundsSince(text)` now treats contiguous `evidence` entries with the same `findings`/`blocked` route as one round regardless of differing `task`, `summary` or `base`; any non-evidence entry or a different route starts another round, and duplicate evidence of one attempt still adds none.
+- `tests/govkit/action-corrections.test.mjs`: renamed the existing rounds-since-owner unit test to match `roundsSince` and added unit cases for multi-task single return with differing base commits (1 round), an interleaved `plan-review` separating two `blocked` rounds (2 rounds), two separate routed returns (2 rounds), and a different route with a duplicate (2 rounds).
+
+## Proof observed
+- Command: node --test --test-name-pattern="roundsSince" tests/govkit/action-corrections.test.mjs
+- Expected: exits 0 with all matching cases passing.
+- Observed: exit 0; 2 matching cases passed, including the existing restart and unparseable-ledger cases.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 401de1a5b
+summary: Applied the raised-simple relaxation, named Risk/Openness/Reach/Path gap rows, and branch-deleted wasThere checks in record-cmd with focused record tests.
+task: 4
+outcome: done
+worker: tasks-20261214144625 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/record-cmd.mjs`: `analysePlan` now detects a plan raised off the simple path from Git history (`writtenCommit` via `git log` trailers plus `readAt`) and applies the same `asShort`/`raised:true` due-section relaxation as `checkPlanWritten`; `planGap` now gives `Risk`, `Openness`, `Reach` and `Path` their own named field rows before the `(the draft)` fallback; `templateNotes` distributes the shared rating instruction to `Risk`, `Openness` and `Reach`; and `analysePlan` passes a merge-base `wasThere` predicate (paths deleted or renamed since the merge-base) into `checkPlanRefs`.
+- `tests/govkit/record.test.mjs`: Added tests for raised-simple `record submit` relaxation and named `Risk`/`Openness`/`Reach` gap rows (plus `Path`) with their template instructions.
+
+## Proof observed
+- Command: node --test --test-name-pattern="raised|Risk|Openness|Reach|record submit" tests/govkit/record.test.mjs
+- Expected: exits 0 with all matching cases passing.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 401de1a5b
+summary: Clearing persisted reviewFirst when the path changes away from review-first, and announcing the ask-first switch when openness rises on an unapproved review-first plan, with a focused level test.
+task: 5
+outcome: done
+worker: tasks-20261214144823 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/level.mjs`: In `finish()`, when the computed way changes and the new way is not `review-first`, the start record update now deletes `reviewFirst` alongside `check` (and still updates when only `reviewFirst` is present). Added `hasPlanApproval` from the committed plan ledger and, in `setRatings`, a note when an unapproved review-first plan at open stage switches to ask-first: the plan is now ask-first and must be put to the owner before its review.
+- `tests/govkit/action-intent.test.mjs`: Added a focused test opening an unapproved review-first plan, raising openness to middle, checking the ask-first notice is printed and the persisted `reviewFirst` flag is cleared.
+
+## Proof observed
+- Command: node --test --test-name-pattern="review-first|ask-first|level" tests/govkit/action-intent.test.mjs
+- Expected: exits 0 with all matching cases passing.
+- Observed: exit 0; 9 matching cases passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 401de1a5b
+summary: Simple-plan in-scope Parts/Tasks revisions avoid a second owner stop while rating raises, restricted actions, drafted item changes and mechanical item-coverage failures still stop; duplicate governance approval is skipped when wants is zero, approvals carry across restarts, and branch-deleted paths and item coverage are checked.
+task: 6
+outcome: done
+worker: tasks-20261214145031 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: Guarded the simple-plan revision so an in-scope `Parts affected`/`Tasks` edit proceeds without a second owner stop only while `onlyItemYes` holds, protected meaning is unchanged and the plan stays on the simple path; rating raises, restricted-action changes and drafted item changes still stop for the owner.
+- `govkit/bin/lib/action.mjs`: On `plan written`, dropped collected `governance-ledger.approval.md` when `wants === 0`, while keeping it required and committed when items or purposes were drafted.
+- `govkit/bin/lib/action.mjs`: Carried `approved`, `yesFor`, `yesItem`, `reviewFirst`, `check` and `itemYes` from any prior start record for the same target across `--fresh` and action switches, leaving cleared fields absent.
+- `govkit/bin/lib/action.mjs`: Wired branch `wasThere` deletion/move paths and `itemCoverageProblems` into `checkPlanWritten`, refusing mechanical item-coverage failures for simple plans while prose comparison stays with `compare-with-item`.
+- `tests/govkit/action-corrections.test.mjs`: Added tests for simple Parts/Tasks revision without a second stop (and its refusals), single governance-ledger approval on repeated simple `plan written`, approval carry across restarts, and mechanical `itemCovered` refusal/pass.
+
+## Proof observed
+`node --test --test-name-pattern="simple|governance|restart|itemCovered" tests/govkit/action-corrections.test.mjs` exited 0 with all 15 matching tests passing: passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 401de1a5b
+summary: Unified the fresh-plan re-review decision across approval checks, ask text, hand-over and verdict; revised asks now show protected-meaning deltas; review-first-to-ask-first plans stop for the owner and allow partly meaning-only --check.
+task: 7
+outcome: done
+worker: tasks-20261214145611 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: added exported `freshPlanDecision` and used it in `fillApproval` (refusing an `in context` re-check when a fresh reviewer is due), `recheckSaid`, `planNeedsFresh`, `checkIndependent` and `handedWork`; filtered `Parts affected` and `Kit text proof` out of `changedParts`; composed `revisedShown` in `fillApproval`, `fingerprints()`, `putToOwner0` and `shownBlock`; made `preYes`/`deferredItems`/`ownerless` ignore an opened unapproved plan whose current way is `ask-first`, so it stops for the owner and permits partly meaning-only `--check`.
+- `govkit/bin/lib/hand.mjs`: used `freshPlanDecision` in `reviewInputs` for bounded-vs-full packets, made raised-simple plan-review packets say the item yes is not a plan approval, and kept the full first-review packet for fresh re-reviews and raised-simple plans.
+- `tests/govkit/check-route.test.mjs`: updated the revised-ask expectation and added tests for delta-only revised asks, enforced re-check lines, and partly meaning-only check after a review-first-to-ask-first switch.
+- `tests/govkit/hand-rereview.test.mjs`: added tests for bounded in-context, over-half fresh, beyond-findings fresh, first-after-raise fresh, and raised-simple plan-review packets.
+
+## Proof observed
+- Command: node --test --test-name-pattern="revised|re-check|fresh|raised" tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs
+- Expected: exits 0 with all matching cases passing.
+- Observed: exit 0; 9 matching cases passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -12,7 +12,7 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf, codeId, inspectCallerOrigin, decideIntakeCaller} from './git-store.mjs';
 import {HAND, NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {intakeText, standing, standingLine, standingText, readingLimitLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
-import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf} from './plan.mjs';
+import {follows, holdsOf, isDue, RATINGS, FACTORS, phaseOneRatingsOf, inPlaceEligible, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, itemCoverageProblems, planNotes, protectedChanges, planShown, askShown, reviewedShown, intentParts, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary, PLAN_FORMAT, assignmentOf, revisedShown} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained, touchesOf} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';
@@ -53,13 +53,47 @@ export const printOf = (file, text, shown) => sha1(/\.approval\.md$/.test(file) 
 // It ends at the next heading of the approval templates, so a `## ` line inside the summary stays in it.
 const AFTER_SHOWN = ['Actions that need a yes', 'What it serves', 'What changed', 'Follow-ups read', 'How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items', 'What comes next'];
 const shownOf = raw => new RegExp(`^## Shown to the owner\\n([\\s\\S]*?)(?=\\n## (?:${AFTER_SHOWN.join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
-// What the owner is shown of an approval entry: the summary, and a plan's re-check line under it.
+// The one enforced decision on whether a plan review needs a fresh reviewer. It reads the plan's ledger (or takes `es`),
+// the plan text (or takes `nowText`), and the re-check line (or takes `rc`), and returns why `fresh` holds:
+// `replaced` (over half of the protected Meaning replaced since the last plan review), `first` (first independent review due),
+// `beyond` (the revised Meaning's re-check line asks for a fresh reviewer), or `missing` (a revised Meaning without an in-context line).
+// A revision answering findings with at most half replaced is checked in context unless its re-check line asks for a fresh reviewer.
+export function freshPlanDecision({repo = null, t = null, action = 'plan-review', es = null, yes = true, nowText = null, rc = undefined, replaced: replacedIn = undefined, first: firstIn = undefined, revised: revisedIn = undefined} = {}) {
+  if (es === null && repo && t) { try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { es = []; } }
+  es = es ?? [];
+  const last = f => es.findLastIndex(f), prior = last(e => hv(e, 'kind') === action), ap = last(e => hv(e, 'kind') === 'approval');
+  const indAt = last(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer') ?? ''));
+  const approved = ap >= 0 ? hv(es[ap], 'approved') : '';
+  const revised = revisedIn !== undefined ? revisedIn : (prior >= 0 && ap > prior && approved === 'revised meaning');
+  const rcText = rc !== undefined ? rc : (revised && ap >= 0 ? hv(es[ap], 're-check') : '');
+  const freshLine = /^fresh reviewer(?:: \S.*)?$/.test(rcText ?? ''), inContext = /^in context: \S.*$/.test(rcText ?? '');
+  let replaced = replacedIn;
+  if (replaced === undefined) {
+    replaced = false;
+    if (prior >= 0 && repo && t) {
+      const base = hv(es[prior], 'base');
+      const was = base && commitOf(repo, base) !== null ? approvedOf(readAt(repo, base, planFile(t.name)) ?? '') : null;
+      const nowText0 = nowText !== null ? nowText : readAt(repo, 'HEAD', planFile(t.name)) ?? '';
+      const now = was === null ? null : approvedOf(nowText0);
+      if (was !== null && now !== null) { const d = lineDiff(was, now); replaced = d.changed * 2 > d.length; }
+    }
+  }
+  const first = firstIn !== undefined ? firstIn : ((es.length || repo || t) ? yes && indAt < 0 : false);
+  const why = replaced ? 'replaced' : first ? 'first' : revised ? (freshLine ? 'beyond' : !inContext ? 'missing' : null) : null;
+  const fresh = why !== null;
+  const reason = why === 'replaced' ? 'over half of the protected Meaning was replaced since the last plan review'
+    : why === 'first' ? 'this is the first independent plan review due'
+    : why === 'beyond' ? ((/^fresh reviewer:\s*(.*)$/.exec(rcText ?? '')?.[1] ?? '').trim() || 'the revision goes beyond the findings that caused it')
+    : why === 'missing' ? 'the revised Meaning has no in-context re-check line' : '';
+  return {fresh, why, reason, replaced, first, revised, rc: rcText ?? '', freshLine, inContext, prior};
+}
 // How a revised Meaning is checked after the owner's yes, said to the owner in plain words with the planner's reason and the word that changes it.
 const recheckSaid = rc => { const m = /^(in context|fresh reviewer)(?:: (\S.*))?$/.exec(rc ?? ''); if (!m) return rc ? `re-check: ${rc}` : '';
-  const why = m[2] ? ` Why: ${m[2]}` : '';
-  return m[1] === 'in context' ? `After your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review.${why} Say "fresh review" to have one.`
+  const d = freshPlanDecision({rc, revised: true}), why = m[2] ? ` Why: ${m[2]}` : '';
+  return !d.fresh ? `After your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review.${why} Say "fresh review" to have one.`
     : `After your yes: a new fresh reviewer reviews the revised plan (recommended).${why} Say "no fresh review" to have the planner check it instead.`; };
-const shownBlock = raw => { const rc = hv(parseLedger(raw).entries[0], 're-check'); return shownOf(raw) + (rc ? `\n\n${recheckSaid(rc)}` : ''); };
+// What the owner is shown of an approval entry: the summary, and a plan's re-check line under it. A revised meaning's plan show is its delta.
+const shownBlock = (raw, revised = null) => { const rc = hv(parseLedger(raw).entries[0], 're-check'), shown = revised ? revisedShown(revised.was, revised.now, {sizes: revised.sizes}) : shownOf(raw); return shown + (rc ? `\n\n${recheckSaid(rc)}` : ''); };
 // The text the owner is shown of an intent approval, composed by the command from the drafted items and purposes and the entry's "What comes next".
 const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n## (?:${[...AFTER_SHOWN, 'Approved', 'Shown to the owner', 'Follow-ups read'].join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 const specItem = (id, p) => ({id, title: p.title, capabilities: p.capabilities.map(c => c.name), dependsOn: p.dependsOn, contributesText: p.contributesText, why: p.why, whatChanges: p.whatChanges, see: p.see, notIncluded: p.notIncluded, least: p.least,
@@ -637,8 +671,8 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (stage !== 'open') return null;
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   if (action === 'plan-review') {
-    const level = planLevel(planText(repo, t.name) ?? ''), n = planNeedsFresh(repo, t, action, es, ratedPlan(planText(repo, t.name)) || level !== 'check');
-    return n.fresh || n.replaced || n.first ? {what: `the plan review, at the level ${level}, by a fresh reviewer`, cmd: `govkit hand ${t.name} --unit plan-review`} : null;
+    const level = planLevel(planText(repo, t.name) ?? ''), d = freshPlanDecision({repo, t, action, es, yes: ratedPlan(planText(repo, t.name)) || level !== 'check'});
+    return d.fresh ? {what: `the plan review, at the level ${level}, by a fresh reviewer`, cmd: `govkit hand ${t.name} --unit plan-review`} : null;
   }
   if (action === 'delivery-review') {
     const need = dc ? needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t)}) : {};
@@ -854,7 +888,7 @@ function startRun(ctx, opts) {
   if ((stage === 'meaning' || (stage === 'intent' && look && (prior?.inPlace || prior?.carriedOn))) && action === 'planning' && prior?.itemYes && prior.target === t.label) record.itemYes = prior.itemYes;
   if (keep && prior.usage0) record.usage0 = prior.usage0;
   else if (ctx.launcher?.kind === 'paseo' && agent) { const u = usageOf(ctx.launcher, agent); if (u) record.usage0 = {ref: agent, ...u}; }
-  if (keep && stage === 'open' && action === 'planning') for (const k of ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check']) {
+  if (prior?.target === t.label) for (const k of ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check', 'itemYes']) {
     if (prior[k] !== undefined) record[k] = prior[k];
   }
   // The task format a plan is held to: recorded at a fresh start and kept through opening, every plan write and every correction. A later
@@ -1075,11 +1109,7 @@ const isReviewEntry = x => x === 'plan-review' || x === 'delivery-review';
 // on the branch, a later one, a re-review of corrections, may be made in context. After a revised Meaning that holds only when the newest approval entry says
 // `re-check: in context: …`. A plan with over half of its Meaning replaced since the last review is new: its review is a first review. `yes`: the level needs one.
 function planNeedsFresh(repo, t, action, es, yes) {
-  const last = f => es.findLastIndex(f), indAt = last(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer'))), prior = last(e => hv(e, 'kind') === action), ap = last(e => hv(e, 'kind') === 'approval');
-  const fresh = prior >= 0 && ap > prior && hv(es[ap], 'approved') === 'revised meaning' && !/^in context: \S/.test(hv(es[ap], 're-check'));
-  const was = yes && prior >= 0 ? approvedOf(readAt(repo, hv(es[prior], 'base'), planFile(t.name)) ?? '') : null, now = was === null ? null : approvedOf(readAt(repo, 'HEAD', planFile(t.name)) ?? '');
-  const replaced = was !== null && now !== null && (d => d.changed * 2 > d.length)(lineDiff(was, now));
-  return {fresh, replaced, first: yes && indAt < 0};
+  return freshPlanDecision({repo, t, action, es, yes});
 }
 // On every route of a review action (hand-over.md, "Independent review"). Returns the owner's words when they let the planner review in context what needed a fresh reviewer.
 function checkIndependent(repo, t, action, dir, started, name, owner) {
@@ -1104,11 +1134,12 @@ function checkIndependent(repo, t, action, dir, started, name, owner) {
     if (owner) return owner;
     throw refuse('needs-independent', 'stop', `${need.why}; this review is independent: run govkit hand ${t.name} --unit ${action}, or, if the owner says the planner may review it, route again with --owner "<their words>".`);
   }
-  const {fresh, replaced, first} = planNeedsFresh(repo, t, action, es, yes);
-  if (fresh || replaced || first)
-    throw refuse('needs-independent', 'stop', fresh ? `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`
-      : replaced ? `over half of the Meaning was replaced since the last plan review, so the plan is new and its review is a first review, independent: run: govkit hand ${t.name} --unit ${action}.`
-        : ratedPlan(readAt(repo, 'HEAD', planFile(t.name))) ? `the plan has ratings, so its first review is by a fresh reviewer (level ${level}); run: govkit hand ${t.name} --unit ${action}.` : `the plan's Review line gives this review the level ${level}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`);
+  const decision = freshPlanDecision({repo, t, action, es, yes});
+  if (decision.fresh)
+    throw refuse('needs-independent', 'stop', decision.why === 'replaced' ? `over half of the Meaning was replaced since the last plan review, so the plan is new and its review is a first review, independent: run: govkit hand ${t.name} --unit ${action}.`
+      : decision.why === 'first' ? (ratedPlan(readAt(repo, 'HEAD', planFile(t.name))) ? `the plan has ratings, so its first review is by a fresh reviewer (level ${level}); run: govkit hand ${t.name} --unit ${action}.` : `the plan's Review line gives this review the level ${level}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`)
+        : decision.why === 'beyond' ? `the revised Meaning's re-check line asks for a fresh reviewer (${decision.reason}); the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`
+          : `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`);
   return null;
 }
 
@@ -1421,9 +1452,12 @@ function routeRun(ctx, opts) {
   const drafted = revised(dir, started), onWritten = action === 'planning' && stage === 'open' && name === 'plan written', corrects = action === 'planning' && stage === 'open' && name === 'corrected';
   // Before the owner's yes to a plan reviewed first (its ledger holds no approval of it): the plan written that the meaning stage took with no ask, and the corrections
   // of the review's findings, the Meaning's too, need no owner; the owner is asked once, on the reviewed plan (the route plan approved).
-  const preYes = action === 'planning' && stage === 'open' && (planUnapproved(repo, t) || (onWritten && !!started.reviewFirst && !hasApproval(repo, t) && !writtenPlan(repo, t)));
+  const askFirstNow = action === 'planning' && stage === 'open' && followsOf(planNow())?.way === 'ask-first';
+  const preYes = action === 'planning' && stage === 'open' && !askFirstNow && (planUnapproved(repo, t) || (onWritten && !!started.reviewFirst && !hasApproval(repo, t) && !writtenPlan(repo, t)));
   // `plan written` is for a Meaning that changed and for the first writing of the tasks: once the plan was reviewed, a Meaning as approved goes by `corrected`.
-  const free = onWritten && !drafted ? approvedMeaning(repo, t) : null;
+  const approvedBase = onWritten && !drafted ? approvedMeaning(repo, t) : null;
+  const simpleOnlyItem = onWritten && !drafted && onlyItemYes(repo, t);
+  const free = approvedBase && !(simpleOnlyItem && (followsOf(planNow())?.path !== 'simple' || protectedChanges(approvedPlan(repo, t), planNow()).length)) ? approvedBase : null;
   if (free && !preYes && reviewedSinceWritten(repo, t))
     throw refuse('use-corrected', 'retry-safe', `the Meaning is unchanged since its approval and the plan was reviewed, so a correction of the tasks needs no owner and no new review: take the route corrected (govkit route planning ${t.name} corrected).`);
   // A corrected or accepted delivery line says what the delivery still needs: `review` returns to the review, a task reopens that approved
@@ -1551,8 +1585,8 @@ function routeRun(ctx, opts) {
     const was = approvedPlan(repo, t), differs = was === null ? [] : protectedChanges(was, planText(repo, t.name) ?? '');
     if (differs.length) throw refuse('unchanged-refused', 'retry-safe', `${differs.length > 1 ? 'the lines' : 'the line'} ${differs.map(l => `"${l}"`).join(', ')} differ${differs.length > 1 ? '' : 's'} from the approved Meaning; that is not a change in wording (a wording change is possible only in Decisions and Research relied on), so take plan written with --owner.`);
   }
-  const deferredItems = reviewFirst || preYes && (onWritten || corrects);
-  const ownerless = !!free || wording !== null || corrects || (preYes && onWritten);
+  const deferredItems = !askFirstNow && (reviewFirst || preYes && (onWritten || corrects));
+  const ownerless = !!free || wording !== null || corrects || (!askFirstNow && preYes && onWritten);
   const folHere = followsOf(planNow()), simpleEnd = action === 'completion' && name === 'accepted' && folHere?.path === 'simple';
   const stopped = ownerRoutes(a, folHere).includes(name) && !ownerless, kept = corrected ?? (free ? `the Meaning is unchanged since its approval (${shortOf(repo, free)}): no approval is needed to send the corrected tasks back` : wording !== null ? `the Meaning was changed in wording only, as you say: ${wording}; the plan review judges it` : null);
   // A route decided by a step that stops for the owner needs the owner's words, whatever drafts there are.
@@ -1617,6 +1651,9 @@ function routeRun(ctx, opts) {
     ? checkIntentDrafts(ctx, {t, dir, started, route: name, ownerRoute: stopped || deferredItems || action === 'planning' && !intentRoute && planUnapproved(repo, t), collect: intentRoute || deferredItems, earlier})
     : {purposes: [], items: [], overlay: {}, view: null};
   const wants = intent.purposes.length + intent.items.length;
+  if (action === 'planning' && name === 'plan written' && wants === 0) {
+    for (let i = collected.length - 1; i >= 0; i--) if (collected[i].id === 'governance-ledger' && collected[i].entry === 'approval') collected.splice(i, 1);
+  }
   if (!phaseOneApproval && started.items?.length && intent.items.some(x => !started.items.includes(x.id)))
     throw refuse('bad-items', 'retry-safe', 'Phase 2 may revise only the starting items selected for this plan.');
   if (deferredItems && intent.purposes.length) throw refuse('needs-owner-route', 'retry-safe', 'A purpose revision needs the owner before taking this route.');
@@ -1756,10 +1793,18 @@ function routeRun(ctx, opts) {
     // it is then asked as the ask on a plan of any other work, composed below.
     // An intent approval and a plan approval put together are one text: the items, how it will be built, one "If you say yes".
     if (gov && pl && wants) {
-      const rc = hv(parseLedger(pl.raw).entries[0], 're-check');
-      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw, look, plannerLine(ctx, t, look, Boolean(started.inPlace))), parsePlan(planNow()), {sizes: kitProofOf(repo, parsePlan(planNow()))?.sizes}) + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
+      const rc = hv(parseLedger(pl.raw).entries[0], 're-check'), plan = parsePlan(planNow()), sizes = kitProofOf(repo, plan)?.sizes;
+      const spec = intentSpec(repo, intent, gov.raw, look, plannerLine(ctx, t, look, Boolean(started.inPlace)));
+      const body = hv(parseLedger(pl.raw).entries[0], 'approved') === 'revised meaning'
+        ? [...intentParts(spec).blocks, revisedShown(approvedPlan(repo, t) ?? '', planNow(), {sizes})].filter(Boolean).join('\n\n')
+        : askShown(spec, plan, {sizes});
+      return ['Put this to the owner:', '', body + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
     }
-    return ['Put this to the owner:', '', ...approvals.map(x => shownBlock(x.raw)).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
+    const plan = parsePlan(planNow()), sizes = kitProofOf(repo, plan)?.sizes;
+    return ['Put this to the owner:', '', ...approvals.map(x => {
+      const revised = x.d.id === 'plan-ledger' && hv(parseLedger(x.raw).entries[0], 'approved') === 'revised meaning';
+      return shownBlock(x.raw, revised ? {was: approvedPlan(repo, t) ?? '', now: planNow(), sizes} : null);
+    }).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
   };
   // While the session is stronger than the work calls for and no recorded choice of planner covers that profile, the text ends with one block offering the cheaper planner; nothing is refused for it.
   const putToOwner = list => {
@@ -1775,7 +1820,11 @@ function routeRun(ctx, opts) {
     if (!CHECKED_ROUTES.includes(name) || !stopped) return null;
     const drafts = {};
     for (const x of [...intent.purposes, ...intent.items]) drafts[x.file] = sha1(x.text);
-    for (const c of collected) if (c.entry !== 'completion') drafts[c.file] = printOf(c.file, c.text, () => { const pl = parsePlan(planNow()); return planShown(pl, {sizes: kitProofOf(repo, pl)?.sizes}); });
+    for (const c of collected) if (c.entry !== 'completion') drafts[c.file] = printOf(c.file, c.text, () => {
+      const pl = parsePlan(planNow()), sizes = kitProofOf(repo, pl)?.sizes;
+      if (c.id === 'plan-ledger' && c.entry === 'approval' && hasApproval(repo, t)) return revisedShown(approvedPlan(repo, t) ?? '', planNow(), {sizes});
+      return planShown(pl, {sizes});
+    });
     if (phaseOneApproval) drafts['what starts now and its ratings'] = sha1(JSON.stringify({selected, look, inPlace: started.inPlace ?? null}));
     if (name === 'plan written') drafts[`${planFile(t.name)} (Meaning)`] = sha1(approvedOf(planNow()) ?? '');
     // The Meaning's fingerprint leaves the rating lines out, so they are fingerprinted here: a rating changed after the check was not what the owner was shown.
@@ -2143,9 +2192,11 @@ function takeFollowUps(ctx, items, owner) {
   return out;
 }
 // A revised Meaning's "What changed" as the command writes it when the draft has none: the parts of the Meaning that differ from the approved plan.
+const LISTING_KEY = /^(parts affected|kit text proof)$/i;
 function changedParts(was, plan) {
   if (was === null) return 'a revised meaning';
-  const then = parsePlan(was), keys = [...new Set([...Object.keys(then.meaning), ...Object.keys(plan.meaning)])].filter(k => collapse(then.meaning[k] ?? '') !== collapse(plan.meaning[k] ?? ''));
+  const then = parsePlan(was), keys = [...new Set([...Object.keys(then.meaning), ...Object.keys(plan.meaning)])]
+    .filter(k => !LISTING_KEY.test(k.trim()) && collapse(then.meaning[k] ?? '') !== collapse(plan.meaning[k] ?? ''));
   if ([...then.items].sort().join() !== [...plan.items].sort().join()) keys.unshift('Items');
   return keys.length ? `revised meaning; changed since the last approval: ${keys.join(', ')}` : 'revised meaning; only the Review and Why lines differ';
 }
@@ -2172,6 +2223,11 @@ function fillApproval(ctx, raw, {t, d, text, intent, started = null, byItem = fa
   raw = setHeader(raw, 'approved', byItem ? ITEM_YES : revised ? 'revised meaning' : 'meaning');
   if (!revised) { const l = raw.split('\n'), end = l.indexOf(''); raw = [...l.slice(0, end).filter(x => !x.startsWith('re-check:')), ...l.slice(end)].join('\n'); }
   else if (!/^(in context: \S.*|fresh reviewer(: \S.*)?)$/.test(rc)) throw refuse('draft-invalid', 'retry-safe', `${d.file}: a revised meaning needs its "re-check:" line: "in context: <which findings the revision answers>" (the default), or "fresh reviewer: <why: over half the meaning is replaced, or the revision goes beyond what the findings asked>". The owner is shown it and may change it with a word.`);
+  let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  if (revised) {
+    const d = freshPlanDecision({repo, t, action: 'plan-review', es, yes: ratedPlan(text) || planLevel(text) !== 'check', nowText: text, rc});
+    if (d.fresh && !d.freshLine) throw refuse('draft-invalid', 'retry-safe', `${d.file}: the re-check line says "in context", but ${d.reason}; the plan review needs a fresh reviewer, so write "re-check: fresh reviewer: <why>".`);
+  }
   const plan = parsePlan(text);
   const caps = new Set(plan.items.flatMap(id => NAME.test(id) ? (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name) : []));
   const open = openFor(repo, caps);
@@ -2182,7 +2238,9 @@ function fillApproval(ctx, raw, {t, d, text, intent, started = null, byItem = fa
   // A plan on the simple path has no Executive summary: its summary is the title of its item.
   const titleOf = collapse(((intent?.items ?? []).find(x => plan.items.includes(x.id))?.item.parsed ?? (NAME.test(plan.items[0] ?? '') ? readItem(readRecord(repo, itemFile(plan.items[0])))?.parsed : null))?.title ?? '').slice(0, 160);
   if (hv(e, 'summary') === '') raw = setHeader(raw, 'summary', collapse(firstLine(plan.meaning['Executive summary'] ?? '').replace(/^- /, '').replace(/[<>]/g, '')).slice(0, 160) || titleOf || `the Meaning of ${t.name}`);
-  const shown = reviewed ? reviewed.shown : byItem ? (started?.yesItem?.shown || simpleAsk(repo, intent ?? {items: [], purposes: []}, plan, started ?? {})) : planShown(plan, {sizes: kitProofOf(repo, plan)?.sizes});   // a simple plan put to the owner was shown the ask on a plan
+  const sizes = kitProofOf(repo, plan)?.sizes;
+  const shown = reviewed ? reviewed.shown : byItem ? (started?.yesItem?.shown || simpleAsk(repo, intent ?? {items: [], purposes: []}, plan, started ?? {}))
+    : revised ? revisedShown(approvedPlan(repo, t) ?? '', text, {sizes}) : planShown(plan, {sizes});   // a simple plan put to the owner was shown the ask on a plan
   raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`);
   for (const [h, to] of Object.entries(fills))
     raw = raw.replace(new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}${to}` : all);
@@ -2232,10 +2290,19 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);
+  const mb = (git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true}) ?? '').trim(), gone = new Set();
+  if (mb) for (const line of (git(repo, ['diff', '--name-status', '-M', '--diff-filter=DR', mb, 'HEAD'], {soft: true}) ?? '').split('\n')) {
+    const [st, from] = line.split('\t');
+    if (from && /^[DR]/.test(st)) gone.add(from);
+  }
   const refs = checkPlanRefs(plan, {items, format: started?.planFormat, entries: numbers,
     has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null,
+    wasThere: path => gone.has(path),
     isFile: path => git(repo, ['cat-file', '-t', `HEAD:${path}`], {soft: true})?.trim() === 'blob'});
-  if (refs.length) throw refuse('plan-invalid', 'retry-safe', [...new Set([...bad, ...refs])].map((l, i) => `${i ? '\n  ' : ''}${l}`).join('') + '.');
+  // A simple plan stays inside the item it was written for: items match, every requirement is named, every Write is in Parts affected.
+  const coverage = !partly && plan.ratings?.present && follows(plan).path === 'simple' ? itemCoverageProblems({startedItems: expected, plan, items}) : [];
+  const mechanical = [...new Set([...refs, ...coverage])];
+  if (mechanical.length) throw refuse('plan-invalid', 'retry-safe', [...new Set([...bad, ...mechanical])].map((l, i) => `${i ? '\n  ' : ''}${l}`).join('') + '.');
   // Under --check, a Meaning that passes its own checks is fingerprinted though Tests, Documentation or the tasks are not yet written.
   const pending = partly && bad.length && bad.every(tasksPartProblem) ? bad : [];
   if (bad.length && !pending.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);

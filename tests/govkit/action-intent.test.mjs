@@ -790,6 +790,21 @@ test('a raise off the simple path names the plan review as next and says the own
   assert.match(next(ctx(wt), args).output, /next: plan-review for plan p1/);
 }));
 
+test('raising openness on an unapproved review-first plan clears reviewFirst and says the plan is now ask-first', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'low', 'reach', 'low']});
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+  const dir = draftsIn(wt), file = join(dir, 'plan.md');
+  writeFileSync(file, ratedPlan().replace(/ \(first guess\)/g, '').replace('Risk: low', 'Risk: middle'));
+  const opened = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}).output;
+  assert.match(opened, /no ask: the plan has no design choice/);
+  mkdirSync(dir, {recursive: true});
+  writeFileSync(join(dir, '.start.json'), JSON.stringify({reviewFirst: true}));
+  const said = level(ctx(wt), {name: 'p1', words: ['openness', 'middle'], why: 'a design choice'}).output;
+  assert.match(said, /now ask-first: it must be put to the owner before its review/);
+  assert.equal(startOf(dir).reviewFirst, undefined);
+}));
+
 test('the routes refuse a plan whose rating is lower than at the approval, or that has gained a Path line, with no level commit holding the owner\'s words', () => inRepo(repo => {
   seededIntent(repo);
   const wt = openAndPlan(repo, {plan: ratedPlan().replace(/ \(first guess\)/g, '').replace('Risk: low', 'Risk: high')}), p = join(wt, 'plans/p1/plan.md'), args = {name: 'p1'}, was = read(p);

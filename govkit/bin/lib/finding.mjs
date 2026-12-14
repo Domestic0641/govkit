@@ -29,18 +29,16 @@ export function roundsSince(text) {
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { throw new Error(`the plan ledger cannot be read, so its rounds cannot be counted: ${e.message}`); }
   const get = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-  // A report delivered again is the same attempt, not another: the same action, task, summary, worker and base, with the same body.
-  const sameAttempt = (a, b) => !!a && !!b && ['action', 'task', 'summary', 'worker', 'base'].every(k => get(a, k) === get(b, k)) && a.body.trim() === b.body.trim();
-  let entries = [], last = null, lastE = null;
+  let entries = [], last = null, lastRoute = null;
   ledger.entries.forEach((e, k) => {
-    const authority = get(e, 'authority'), kind = get(e, 'kind');
+    const authority = get(e, 'authority'), kind = get(e, 'kind'), route = get(e, 'route');
     // An owner-answer entry that answers no round (the owner's words on a route that needed none) does not restart the count.
-    if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) { entries = []; last = null; lastE = null; }
-    else if (['findings', 'blocked'].includes(get(e, 'route'))) {
-      if (kind !== 'evidence') { entries.push(e.number ?? k + 1); lastE = null; }
-      else if (last !== 'evidence' || !sameAttempt(lastE, e)) { entries.push(e.number ?? k + 1); lastE = e; }
-      last = kind;
-    } else { last = null; lastE = null; }
+    if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) { entries = []; last = null; lastRoute = null; }
+    else if (['findings', 'blocked'].includes(route)) {
+      // Contiguous evidence entries of one route are one round, whatever their task, summary or base; any non-evidence entry breaks the run.
+      if (kind !== 'evidence' || last !== 'evidence' || lastRoute !== route) entries.push(e.number ?? k + 1);
+      last = kind; lastRoute = route;
+    } else { last = null; lastRoute = null; }
   });
   return {count: entries.length, entries};
 }

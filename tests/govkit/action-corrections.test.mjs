@@ -292,7 +292,7 @@ test('a route out of planning that starts planning itself at the open stage make
 const entryText = (n, kind, route, authority = 'none needed') => `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\nplan: p1\naction: x\nroute: ${route}\ndate: 2026-12-05\nsession: s\nauthority: ${authority}\nbase: abc\nsummary: s\n\n## Findings\nnone\n`;
 const ledgerOf = (...es) => ['# Plan ledger: p1', ...es.map((e, i) => entryText(i + 1, ...e).replace(/\n$/, ''))].join('\n\n---\n\n') + '\n';
 
-test('rounds since the owner: counted from the ledger text alone', () => {
+test('roundsSince: counted from the ledger text alone', () => {
   const same = (es, count, entries) => assert.deepEqual(roundsSince(ledgerOf(...es)), {count, entries});
   same([], 0, []);
   // plan and delivery reviews with findings count together, after the approval
@@ -312,6 +312,31 @@ test('rounds since the owner: counted from the ledger text alone', () => {
   same([['plan-review', 'findings'], ['approval', 'plan written', 'a revised meaning, yes']], 0, []);
   // a ledger that cannot be read is refused, not counted as none
   assert.throws(() => roundsSince('# title\n\n---\n\nentry: 1\nnot a header line\n'), /cannot be counted/);
+});
+
+test('roundsSince: contiguous evidence of one route is one round, across tasks or bases; a review, a separate return or another route counts again', () => {
+  const ev = (n, route, {task = '1', summary = 's', base = 'abc'} = {}) => entryText(n, 'evidence', route)
+    .replace(/^base: abc$/m, `base: ${base}`)
+    .replace(/^summary: s$/m, `summary: ${summary}`)
+    .replace(/^action: x$/m, `action: x\ntask: ${task}`);
+  const ledger = (...es) => ['# Plan ledger: p1', ...es].join('\n\n---\n\n') + '\n';
+  const approval = ['approval', 'plan written', 'yes'];
+  // multi-task single-return, with differing base commits and summaries, is one round
+  assert.deepEqual(
+    roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings', {task: '1', summary: 'a', base: '111'}), ev(3, 'findings', {task: '2', summary: 'b', base: '222'}))),
+    {count: 1, entries: [2]});
+  // an interleaved plan-review breaks the run: two blocked rounds
+  assert.deepEqual(
+    roundsSince(ledger(entryText(1, ...approval), ev(2, 'blocked'), entryText(3, 'plan-review', 'passed'), ev(4, 'blocked'))),
+    {count: 2, entries: [2, 4]});
+  // two separate routed returns are two rounds
+  assert.deepEqual(
+    roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings'), entryText(3, 'plan-review', 'passed'), ev(4, 'findings'))),
+    {count: 2, entries: [2, 4]});
+  // a different route is a distinct round, and a duplicate report of one attempt adds none
+  assert.deepEqual(
+    roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings'), ev(3, 'blocked'), ev(4, 'blocked'))),
+    {count: 2, entries: [2, 3]});
 });
 
 test('delivery disposition: rounds since the owner: a third round\'s correction needs the owner, whose answer is recorded', () => inRepo(repo => {
@@ -1021,4 +1046,94 @@ test('correction routing guard: the planning start names the actual conditional 
   const out = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=review`]}).output;
   assert.match(out, /^next: delivery-review for plan p1$/m, 'the taken route names the computed destination');
   assert.match(start(c, {action: 'planning', name: 'p1'}).output, /Next for the target: delivery-review/, 'the next start agrees with the saved destination');
+}));
+
+test('simple plan revision: Parts affected and Tasks stay in scope without a second owner stop, while rating raises, restricted actions and drafted item changes stop', () => inRepo(repo => {
+  const {wt} = planSimple(repo, {plan: SIMPLE()}), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  const approvalCount = () => parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => /^kind: approval$/m.test(e.raw)).length;
+  const before = approvalCount(), text = read(p);
+  start(c, {action: 'planning', name: 'p1', fresh: true});
+  writeFileSync(p, text
+    .replace('- `new: search.txt`: the search file · used by: the find command', '- `new: search.txt`: the search file · used by: the find command\n- `new: extra.txt`: the extra file · used by: the find command')
+    .replace('shows the file', 'shows the file is present'));
+  const out = route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output;
+  assert.match(out, /^next: execute for plan p1$/m);
+  assert.equal(approvalCount(), before, 'no second approval entry');
+  // a rating raise in the plan stops for the owner
+  start(c, {action: 'planning', name: 'p1', fresh: true});
+  writeFileSync(p, read(p).replace('Reach: low: one file', 'Reach: high: every project'));
+  refused('needs-owner', () => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
+  writeFileSync(p, read(p).replace('Reach: high: every project', 'Reach: low: one file'));
+  // a restricted action change stops for the owner
+  writeFileSync(p, read(p).replace('- none, because nothing here needs one.', '- publish the branch'));
+  refused('needs-owner', () => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
+  writeFileSync(p, read(p).replace('- publish the branch', '- none, because nothing here needs one.'));
+  // a drafted item change stops for the owner
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  writeItem(join(draftsIn(wt), 'item.alpha.md'), itemBody().replace('It works.', 'It works better.'));
+  refused('needs-owner', () => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
+}));
+
+test('governance approval: repeated simple plan written keeps one governance-ledger entry, while a real Phase 2 item revision records its approval', () => {
+  inRepo(repo => {
+    const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
+    const dir = join(wt, '.govkit/drafts/plan-p1');
+    start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+    writeFileSync(join(dir, 'plan.md'), SIMPLE());
+    fill(join(dir, 'governance-ledger.approval.md'));
+    checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, this plan'});
+    const gov = parseLedger(readRecord(repo, 'ledger.md')).entries.filter(e => /^record: governance-ledger$/m.test(e.raw) && /^kind: approval$/m.test(e.raw));
+    assert.equal(gov.length, 1, 'one governance approval entry, not a duplicate from plan written');
+  });
+  inRepo(repo => {
+    const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'middle', 'reach', 'low']});
+    const dir = join(wt, '.govkit/drafts/plan-p1');
+    start(ctx(wt), {action: 'planning', name: 'p1'});
+    draft(ctx(wt), {name: 'p1', kind: 'item', id: 'alpha'});
+    writeItem(join(dir, 'item.alpha.md'), itemBody().replace('A word finds a note', 'A revised word finds a note').replace('- It works.\n\n## Why this is the least', '- The revised search works.\n\n## Why this is the least'));
+    fill(join(dir, 'governance-ledger.approval.md'));
+    draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+    writeFileSync(join(dir, 'plan.md'), PLAN('p1').replace('A word finds a note', 'A revised word finds a note'));
+    route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+    const opened = open(ctx(wt), {name: 'p1', items: 'alpha', approved: 'yes, build it'}).worktree;
+    checked(ctx(opened), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, build it'});
+    const gov = parseLedger(readRecord(repo, 'ledger.md')).entries.filter(e => /^record: governance-ledger$/m.test(e.raw) && /^kind: approval$/m.test(e.raw));
+    assert.equal(gov.length, 2, 'the intent approval and the revised item approval are both recorded');
+    assert.match(readRecord(repo, 'items/alpha.md'), /The revised search works/);
+  });
+});
+
+test('restart: recorded approvals survive --fresh and action switches, and cleared fields are not resurrected', () => {
+  inRepo(repo => {
+    const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'low', 'reach', 'low']});
+    openChange(ctx(wt), {name: 'p1', items: 'alpha', plan: REVIEW_FIRST()});
+    const dir = join(wt, '.govkit/drafts/plan-p1'), file = join(dir, '.start.json'), editStart = fn => writeFileSync(file, JSON.stringify(fn(JSON.parse(read(file))), null, 2) + '\n');
+    editStart(s => ({...s, yesItem: {words: 'yes, plan it', shown: ''}, itemYes: {words: 'yes, plan it', shown: ''}, reviewFirst: true}));
+    const want = ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check', 'itemYes'];
+    start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
+    let now = JSON.parse(read(file)); for (const k of want) assert.ok(now[k] !== undefined, `${k} kept across --fresh`);
+    start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
+    now = JSON.parse(read(file)); for (const k of want) assert.ok(now[k] !== undefined, `${k} kept across an action switch`);
+  });
+  inRepo(repo => {
+    const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'low', 'reach', 'low']});
+    openChange(ctx(wt), {name: 'p1', items: 'alpha', plan: REVIEW_FIRST()});
+    const dir = join(wt, '.govkit/drafts/plan-p1'), file = join(dir, '.start.json'), editStart = fn => writeFileSync(file, JSON.stringify(fn(JSON.parse(read(file))), null, 2) + '\n');
+    editStart(s => { for (const k of ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check', 'itemYes']) delete s[k]; return s; });
+    start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
+    const now = JSON.parse(read(file));
+    for (const k of ['approved', 'yesFor', 'yesItem', 'reviewFirst', 'check', 'itemYes']) assert.equal(now[k], undefined, `${k} not resurrected`);
+  });
+});
+
+test('itemCovered: mechanical item coverage refuses a simple plan outside its item and passes inside it', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
+  const dir = join(wt, '.govkit/drafts/plan-p1');
+  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+  fill(join(dir, 'governance-ledger.approval.md'));
+  writeFileSync(join(dir, 'plan.md'), SIMPLE().replace('- `new: search.txt`: the search file · used by: the find command\n', ''));
+  assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}), e => e.message.startsWith('plan-invalid (retry-safe): ') && e.message.includes('Write lists search.txt, which lies outside every part listed in Parts affected'));
+  writeFileSync(join(dir, 'plan.md'), SIMPLE());
+  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output, /^check passed: planning for plan p1: plan written can be taken\.$/m);
+  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: execute for plan p1$/m);
 }));

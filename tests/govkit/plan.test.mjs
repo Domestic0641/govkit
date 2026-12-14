@@ -8,7 +8,7 @@ import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/reco
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
@@ -772,6 +772,41 @@ test('a trailing full stop after an Assumes line is accepted; an Item\'s Depends
   assert.deepEqual(deps('none'), []);
 });
 
+test('approvedOf ignores Parts affected and Kit text proof edits, case-insensitively, while protected sections still move it', () => {
+  const withListings = PLAN.replace('## Simpler alternatives considered', '## Parts affected\n\n- `govkit/bin/lib/`: the find command\n\n## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n| `govkit/cards/a.md` | add | One. | p | w |\n\n## Simpler alternatives considered');
+  assert.equal(approvedOf(withListings), approvedOf(withListings.replace('- `govkit/bin/lib/`: the find command', '- `govkit/bin/lib/`: another description')));
+  assert.equal(approvedOf(withListings), approvedOf(withListings.replace('| `govkit/cards/a.md` | add | One. | p | w |', '| `govkit/cards/a.md` | remove | Two. | q | z |')));
+  assert.equal(approvedOf(withListings), approvedOf(withListings.replace('## Parts affected', '## PARTS AFFECTED').replace('## Kit text proof', '## kit text PROOF')));
+  assert.notEqual(approvedOf(withListings), approvedOf(withListings.replace('- Notes can be searched with `find`.', '- Notes can be searched another way.')));
+  const simple = '# Plan: simple\n\nItems: item-a\n\n## Parts affected\n\n- `a.js`: a file\n';
+  assert.ok(approvedOf(simple).includes('Items: item-a'));
+  assert.equal(approvedOf(simple), approvedOf(simple.replace('- `a.js`: a file', '- `b.js`: another file')));
+});
+test('revisedShown renders only changed protected sections and names the unchanged ones', () => {
+  const was = PLAN;
+  const now = mutate(PLAN, '- Notes can be searched with `find`.', '- Notes can be searched with `find` and `grep`.');
+  const shown = revisedShown(was, now);
+  assert.ok(shown.includes('#### Executive summary'));
+  assert.ok(shown.includes('- Notes can be searched with `find` and `grep`.'));
+  assert.ok(!shown.includes('- Notes can be searched with `find`.\n'));
+  assert.ok(!shown.includes('- Reading the file by hand'), 'an unchanged section is not reprinted');
+  assert.ok(!shown.includes('- syncing.'), 'an unchanged section is not reprinted');
+  assert.ok(shown.includes('Unchanged protected sections:') && shown.includes('What changes where') && shown.includes('Not included'));
+  assert.ok(!shown.includes('Parts affected') && !shown.includes('Kit text proof'), 'implementation listings are not part of the delta');
+});
+test('revisedShown includes changed owner decisions, changed restricted actions and kit-size growth', () => {
+  const was = PLAN.replace('## Decisions\n\n### How to search\n- **Choice:** plain grep over the file.', '## Decisions\n\n### How to search\n- **Ask:** Should search use plain grep?\n- **Choice:** plain grep over the file.');
+  const now = was.replace('- **Choice:** plain grep over the file.', '- **Choice:** an index over the file.');
+  const decided = revisedShown(was, now);
+  assert.ok(decided.includes('### Decisions for you') && decided.includes('Should search use plain grep?') && decided.includes('an index over the file.'), decided);
+  assert.ok(!decided.includes('- Notes can be searched with `find`.'), 'unchanged sections stay out');
+  const acted = revisedShown(PLAN, PLAN.replace('## Simpler alternatives considered', '## Actions that need a yes\n\n- Push the branch.\n\n## Simpler alternatives considered'));
+  assert.ok(acted.includes('#### Actions that need a yes') && acted.includes('- Push the branch.'), acted);
+  const sizes = {files: [{file: 'govkit/cards/a.md', wordsBefore: 10, wordsAfter: 12, wordsChange: 2}], kit: {wordsBefore: 10, wordsAfter: 12, wordsChange: 2}, removed: []};
+  const grown = revisedShown(PLAN, PLAN, {sizes});
+  assert.ok(grown.includes('### What this does to the size of kit text') && grown.includes('govkit/cards/a.md'), grown);
+  assert.ok(revisedShown(PLAN, PLAN).includes('No protected section changed.'));
+});
 test('protectedChanges: the Items line and the parts a wording change may not touch', () => {
   const a = REF_PLAN();
   assert.deepEqual(protectedChanges(a, a.replace('- s\n', '- a wording\n')), ['Executive summary']);
@@ -1433,4 +1468,50 @@ test('coordination: write scope — a folder entry is read from the repository a
   // The repository says `src/` exists and is a folder; the folder grant is the path type it is, not a file that is missing.
   const has = p => ['src/', 'README.md'].includes(p), isFile = p => p === 'README.md';
   assert.deepEqual(checkPlanRefs(plan, {items: {'item-a': itemA()}, has, isFile, entries: []}).filter(m => /^task 1:/.test(m)), []);
+});
+
+test('parseParts: a multi-word span contributes parts only when every word is a path, so a command is not a part', () => {
+  const p = parsePlan(`# Plan: p
+
+Items: a
+
+## Parts affected
+
+- \`govkit rule ratings\` and \`govkit/bin/lib/\` and \`tests/x.test.mjs\`: why
+- \`node --test tests/x.test.mjs\`: why
+- \`a/b.c d/e.f\`: two paths
+- Evidence read: none
+
+`);
+  assert.deepEqual(p.affected.parts.map(x => [x.path, x.folder]), [['govkit/bin/lib', true], ['tests/x.test.mjs', false], ['a/b.c', false], ['d/e.f', false]]);
+});
+test('checkPlanRefs: wasThere accepts a path deleted or moved since the branch began, wherever has refuses it', () => {
+  const gone = 'tests/govkit/gone.test.mjs', was = p => p === gone;
+  const bare = task => checkPlanRefs(parsePlan(REF_PLAN(task)), {items: REF_ITEMS, has: HAS, entries: []});
+  const withGone = task => checkPlanRefs(parsePlan(REF_PLAN(task)), {items: REF_ITEMS, has: HAS, wasThere: was, entries: []});
+  assert.ok(bare({step: `\`${gone}\``}).some(m => /is not in the repository at HEAD/.test(m)));
+  assert.deepEqual(withGone({step: `\`${gone}\``}), []);
+  assert.deepEqual(withGone({read: `\`${gone}\``}), []);
+  assert.deepEqual(withGone({proof: `run \`${gone}\``}), []);
+  const parts = `## Parts affected\n\n- \`${gone}\`: old test\n- Evidence read: none\n\n`;
+  const plan = parsePlan(RATED_REF(`\`${gone}\``, parts));
+  assert.ok(checkPlanRefs(plan, {items: REF_ITEMS, has: HAS, entries: []}).some(m => /^Parts affected: no listed path exists/.test(m)));
+  assert.deepEqual(checkPlanRefs(plan, {items: REF_ITEMS, has: HAS, wasThere: was, entries: []}), []);
+});
+test('capabilities writes are refused while reads are allowed', () => {
+  const out = scopeProblems('`capabilities/notes.md`', '`README.md`', '(no file)');
+  assert.ok(out.some(m => /capabilities|protected/.test(m)), out.join(' | '));
+  assert.ok(scopeProblems('`capabilities/`', '`README.md`', '(no file)').some(m => /Write lists/.test(m)), 'a capabilities folder write is refused');
+  assert.deepEqual(scopeProblems('`src/`', '`capabilities/notes.md`', 'src/child.mjs'), []);
+});
+test('itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked', () => {
+  const items = {a: {capabilities: [{name: 'notes', ops: [{op: 'add', name: 'Notes can be searched', scenarios: []}]}]}};
+  const plan = (o = {}) => parsePlan(`# Plan: cov\n\nItems: ${o.items ?? 'a'}\n\n${RATED}\n\n## Parts affected\n\n${o.parts ?? '- \`govkit/bin/lib/\`: code\n- Evidence read: none\n'}\n\n## Tasks\n\n### 1. T\n\nRealizes: ${o.realizes ?? 'Notes can be searched'}\nWrite: ${o.write ?? '\`govkit/bin/lib/plan.mjs\`'}\nRead: none\nMechanical: ineligible: test\n- 1.1 (no file): changed\nProof: run it\nWhere: a worker\n`);
+  assert.deepEqual(itemCoverageProblems({startedItems: ['a'], plan: plan(), items}), []);
+  const ids = itemCoverageProblems({startedItems: ['a', 'b'], plan: plan(), items});
+  assert.equal(ids.length, 1); assert.match(ids[0], /plan's items are a; the change was opened for a, b/);
+  const req = itemCoverageProblems({startedItems: ['a'], plan: plan({realizes: 'Decisions'}), items});
+  assert.equal(req.length, 1); assert.match(req[0], /no task's Realizes line names the requirement "Notes can be searched" \(item a\)/);
+  const write = itemCoverageProblems({startedItems: ['a'], plan: plan({write: '\`tests/govkit/other.test.mjs\`'}), items});
+  assert.equal(write.length, 1); assert.match(write[0], /^task 1: Write lists tests\/govkit\/other\.test\.mjs, which lies outside every part listed in Parts affected/);
 });
