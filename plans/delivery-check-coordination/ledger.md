@@ -1914,5 +1914,24 @@ none
 none
 
 ## Findings
-- [open] The admission case expects a command its own gated proof never runs: task 1's Proof is replaced by `GATED_PROOF`, which waits for the gate and cats `search.txt` without the `echo one` the expected trace requires, so the expected `['one', 'project', 'two']` cannot be produced by any production behaviour. · evidence: tests/govkit/delivery-run.test.mjs:49 (`GATED_PROOF`), :414 (expected trace), and one run of the named proof showing actual `['project', 'two']` · touches: tasks
-- [open] The admission case expects exactly one reviewer handed after the check ends, but its own fixture makes the delivery review an in-context one: the plan's `Review: check` and evidence worker `w1 · test` give `needsFresh` no reason (`flags: none`, one changed line, risk not rated), so `whoReviews` rightly names the planning session and nothing is handed. A fresh reviewer is due only if the reviewer policy is to be contradicted or the fixture's evidence worker says "this session" for a task the plan puts in the planner's hands (`Where: here`). · evidence: tests/govkit/delivery-run.test.mjs:418 (one hand required), tests/govkit/fixtures.mjs:265-320 (`PLAN`), and a diagnostic run with the trace expectation corrected, where `hands()` stayed empty · touches: tasks
+- [corrected] The admission case expects a command its own gated proof never runs: task 1's Proof is replaced by `GATED_PROOF`, which waits for the gate and cats `search.txt` without the `echo one` the expected trace requires, so the expected `['one', 'project', 'two']` cannot be produced by any production behaviour. · evidence: tests/govkit/delivery-run.test.mjs:49 (`GATED_PROOF`), :414 (expected trace), and one run of the named proof showing actual `['project', 'two']` · touches: tasks · why: added tests/govkit/delivery-run.test.mjs to task 18 write scope (18.4) to fix the GATED_PROOF trace and fresh-reviewer fixture
+- [corrected] The admission case expects exactly one reviewer handed after the check ends, but its own fixture makes the delivery review an in-context one: the plan's `Review: check` and evidence worker `w1 · test` give `needsFresh` no reason (`flags: none`, one changed line, risk not rated), so `whoReviews` rightly names the planning session and nothing is handed. A fresh reviewer is due only if the reviewer policy is to be contradicted or the fixture's evidence worker says "this session" for a task the plan puts in the planner's hands (`Where: here`). · evidence: tests/govkit/delivery-run.test.mjs:418 (one hand required), tests/govkit/fixtures.mjs:265-320 (`PLAN`), and a diagnostic run with the trace expectation corrected, where `hands()` stayed empty · touches: tasks · why: added tests/govkit/delivery-run.test.mjs to task 18 write scope (18.4) to fix the GATED_PROOF trace and fresh-reviewer fixture
+
+---
+
+entry: 42
+kind: owner-answer
+record: plan-ledger
+plan: delivery-check-coordination
+action: planning
+route: corrected
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: Yes
+base: 60566acad
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 39
+- entry 40
+- entry 41

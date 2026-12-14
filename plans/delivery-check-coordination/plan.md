@@ -339,13 +339,14 @@ Profile: executor: implement the pinned behavior and run its named proof; return
 
 ### 18. Require the completed check before choosing or handing a reviewer
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
-Read: `tests/govkit/delivery-run.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-packets.test.mjs`
+Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/delivery-run.test.mjs`
+Read: `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-packets.test.mjs`
 Mechanical: ineligible: review and approval hand-off needs judgment
 Actions: none
 - 18.1 govkit/bin/lib/deliver.mjs: Decide reviewer readiness from the current terminal result before applying the existing reviewer-selection policy; return a wait or refusal without picking a reviewer if it is not ready. The current failing result remains a failure with its doubts. Serves review R4 (Who reviews the delivery and The mechanical check), review R5 (fresh reviewer packet), and owner-approvals R10 (Approved work can be held).
 - 18.2 govkit/bin/lib/action.mjs: Use the readiness outcome at review start, automatic route and terminal recovery, and verdict/timing filing; retain a passing fresh review over hold and release only while the reviewed inputs and approval still hold.
 - 18.3 govkit/bin/lib/hand.mjs: Apply the same readiness gate to a direct hand and reuse at the last boundary before launching; assemble the packet from this current result only, with no pending or unrelated ledger fallback. Never start a new check from packet assembly.
+- 18.4 tests/govkit/delivery-run.test.mjs: Fix the admission fixture so `GATED_PROOF` records its expected trace (finding 41.1) and the fixture's plan/evidence requires a fresh reviewer under the existing reviewer policy (finding 41.2).
 Proof: `node --test --test-name-pattern="coordination: (review admission|hold continuity)" tests/govkit/delivery-run.test.mjs tests/govkit/hand-rereview.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: executor: implement the pinned behavior and run its named proof; return any design or authority decision to the planner
