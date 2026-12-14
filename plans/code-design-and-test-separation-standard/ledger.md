@@ -485,4 +485,97 @@ none
 none
 
 ## Findings
-- [open] Owner chose to split `govkit/standards/testing.md` into test design vs test-suite operations/tiering before finishing this change · evidence: owner message ("2") · touches: meaning
+- [corrected] Owner chose to split `govkit/standards/testing.md` into test design vs test-suite operations/tiering before finishing this change · evidence: owner message ("2") · touches: meaning · why: Revised Meaning and added Tasks 6-7 to split testing.md into test design (testing.md) and suite operations/tiering (test-operations.md) with just-in-time loading
+
+---
+
+entry: 10
+kind: approval
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: yes
+base: 43ebdc654
+summary: Ship a concise, language-agnostic code-design standard (`govkit/standards/code-design.md`) alongside `testing.md` so govkit and every hosted project enforce sin
+approved: revised meaning
+re-check: in context: 9.1
+checked: 2026-12-14T21:39:58.289Z
+recorded: 2026-12-14T21:43:29.711Z
+
+
+## Approved
+The Meaning part of plans/code-design-and-test-separation-standard/plan.md as checked (fingerprint 9908de9ca00f).
+## Shown to the owner
+#### Executive summary
+
+- Ship a concise, language-agnostic code-design standard (`govkit/standards/code-design.md`) alongside `testing.md` so govkit and every hosted project enforce single-owner boundaries, pure decisions with thin I/O shells, deep narrow interfaces, conditional seam extraction before growing mixed modules, and project-native structural tests.
+- Split `govkit/standards/testing.md` into two focused standards: `testing.md` (~4 KB, test design & separation, forbidding cross-module prose/layout pinning, internal/private-symbol mocking, test-only production hooks, cross-test-module imports, monolithic test files, and truncated project test-runner output) and `govkit/standards/test-operations.md` (~3.5 KB, suite operations, lanes, budgets, broad runs, and `Start`/`Growing`/`Large` tiering), moving the pure-decision sentence to `code-design.md` (`kit-text` R1).
+- Deliver `code-design.md` just in time via `standardsFor()` whenever a plan changes code or tests, `testing.md` when `Tests` is not `none`, and `test-operations.md` only when a plan touches test lanes, budgets, broad runs, or testing levels (cutting ordinary worker/review packet size below `main`), add concise review triggers in `govkit/records/plan-ledger.md`, and verify the review trigger with a live check (1 setup run + 3 counted runs, $1.00 cost cap).
+- Leaves out refactoring govkit's existing modules/slow tests (`kit-logic-testable-in-memory`) and built-in mechanical enforcement tooling (recorded as open follow-up `language-agnostic-mechanical-enforcement-20261214` to plan separately while keeping govkit language-agnostic).
+
+#### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Code-design standard | `new: govkit/standards/code-design.md` | New ~2 KB standard with 5 core rules and 4 "Who does what" duties |
+| Testing standard (design) | `govkit/standards/testing.md` | Shrinks to ~4 KB of pure test design & separation; removes pure-decision sentence (to `code-design.md`) and 9 suite-operations/tiering paragraphs (to `test-operations.md`); adds 5 test-separation sentences |
+| Test operations standard | `new: govkit/standards/test-operations.md` | New ~3.5 KB standard holding the 9 suite-operations, lane, budget, broad-run, and `Start`/`Growing`/`Large` tiering paragraphs moved from `testing.md` |
+| Testing guide template | `govkit/records/testing-guide.md` | Points line 1 comment to `test-operations.md` alongside `testing.md` |
+| Review triggers | `govkit/records/plan-ledger.md` | 1 concise trigger sentence added to `plan-review` template; 1 concise trigger sentence added to `delivery-review` template |
+| Capability spec | `capabilities/review.md` | Add R11 *Code and tests follow the code-design and test-separation standard* and its 2 scenarios (integrated at completion) |
+| Just-in-time delivery | `govkit/bin/lib/inputs.mjs`, `start-inputs.mjs` | `standardsFor()` selects `code-design` for code/test plans and `test-operations` only for suite/lane/tiering plans; planning `## Standards` names all four |
+| Size tracking | `govkit/bin/lib/text-size.mjs`, `govkit/text-limits.txt`, `govkit/start-limits.txt` | Include `'code-design'` and `'test-operations'` in `STANDARDS` and record exact new/lowered/raised byte limits |
+| Tests & live check | `tests/govkit/*.test.mjs` and live check task | Update pinned standard-name/packet assertions; add pure unit tests for `standardsFor()`; run 1 setup + 3 counted live-check runs ($1.00 cap) |
+
+#### Simpler alternatives considered
+
+- Keep all test-design and test-suite-tiering rules in one 7.4 KB `govkit/standards/testing.md`: rejected at owner direction because ordinary task workers writing unit tests do not need `Growing`/`Large` tiering or lane-migration rules; splitting into `testing.md` (~4 KB) and `test-operations.md` (~3.5 KB) cuts ordinary worker/review packet context roughly in half and gives each standard one coherent concern.
+- Add new dedicated steps to `cards/planning.md`, `cards/plan-review.md`, and `cards/delivery-review.md`: rejected because `govkit/docs/placement.md` row 2 puts reviewer judgments in `records/plan-ledger.md` and row 5 puts work-specific criteria in standards; keeping cards untouched avoids card-size bloat across every action stage.
+- Build a static dependency-graph or complexity-linter tool into govkit now: rejected as out of scope for this item and because govkit is language/platform agnostic; recorded as follow-up `language-agnostic-mechanical-enforcement-20261214` to plan language-agnostic ratchets and project check hooks separately.
+
+#### Risks and assumptions
+
+- Assumes: `govkit/install-manifest.txt` line 7 (`standards`) and `render.mjs` `standardNames()` automatically ship and expose any new `govkit/standards/*.md` file without manifest or command changes (checked: research `#288` inspected `install-manifest.txt:7`, `install.mjs:87-100`, `release.mjs:48-50`, `render.mjs:43-44`).
+- Assumes: `hand.mjs:625` and `action.mjs:787` already pass `standardsFor(planText)` into `plan-review`, `execute`, task workers, and `delivery-review` (checked: read `hand.mjs:625-653` and research `#288`).
+- Risk: Raising `text-limits.txt` and `start-limits.txt` lines could conflict with concurrent changes (such as `research-completeness`) at merge, and `changesBetween()` currently reports only `text-limits.txt` → `govkit/docs/placement.md` gives the merge resolution procedure, and at completion both `text-limits.txt` and `start-limits.txt` old/new sizes will be presented for the owner's explicit yes under `kit-text` R2.
+- Risk: Adding `'code-design'` to `standardsFor()` could include `code-design.md` in a non-code change that only edits a `.json` or `.yaml` config file → acceptable minor overhead (~2 KB) compared to the risk of missing a code file in an unfamiliar language extension; pure `.md`/`.txt` doc/kit-text plans remain excluded.
+- Risk: Adding a standard without a live check could leave agent compliance unverified → Task 5 runs a bounded live check (1 setup + 3 counted runs, $1.00 cap) per `standards/live-check.md` to verify the fresh delivery reviewer catches both scenarios against the final split standards.
+
+### What this does to the size of kit text
+
+- All kit text: 12280 words now, 12787 words planned (+507 words, +4.1%)
+- govkit/standards/code-design.md: 0 words now, 311 words planned (+311 words, new)
+- govkit/standards/testing.md: 1161 words now, 692 words planned (−469 words, −40.4%)
+- govkit/standards/test-operations.md: 0 words now, 633 words planned (+633 words, new)
+- govkit/records/testing-guide.md: 299 words now, 301 words planned (+2 words, +0.7%)
+- govkit/records/plan-ledger.md: 1300 words now, 1330 words planned (+30 words, +2.3%)
+
+Removed to pay for it:
+- govkit/standards/testing.md: "**Who runs what, and when.** … every change waits for it." (53 words)
+- govkit/standards/testing.md: "**What the owner decides.** … change the project's level." (66 words)
+- govkit/standards/testing.md: "A decision (what to route, refuse or write) is a plain function of its inputs, with file, git and clock work kept at the edge, so its test needs no repository." (31 words)
+- govkit/standards/testing.md: "**Large tests.** … a change adds no other." (63 words)
+- govkit/standards/testing.md: "**Slow and flaky tests.** … rerun until it passes." (34 words)
+- govkit/standards/testing.md: "**The testing guide.** … govkit/records/testing-guide.md." (56 words)
+- govkit/standards/testing.md: "**Broad runs.** … and record why." (42 words)
+- govkit/standards/testing.md: "**Start: every project with tests.** … in case it is needed." (123 words)
+- govkit/standards/testing.md: "**Growing.** … watched as a trend." (90 words)
+- govkit/standards/testing.md: "**Large.** … under way a grace period." (86 words)
+- govkit/records/testing-guide.md: "terms and level rules are in govkit/standards/testing.md." (7 words)
+
+Unchanged protected sections: Items, Actions that need a yes, How each scenario is shown, Not included.
+## What changed
+Per owner direction (finding 9.1), split `govkit/standards/testing.md` into two focused standards: `govkit/standards/testing.md` (~4 KB, test design and separation) and `new: govkit/standards/test-operations.md` (~3.5 KB, suite operations, lanes, budgets, broad runs, and `Start`/`Growing`/`Large` tiering), updated `govkit/records/testing-guide.md` line 1 to point to both, extended `standardsFor()` to load `test-operations` only when a plan touches test lanes/levels/budgets, updated `Kit text proof` with the exact move rows, and added Tasks 6 and 7 before running the Task 5 live check.
+
+## Follow-ups read
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- project-check-ran-493-9-s-against-the-36-20261214 · Project check ran 493.9 s against the 360 s expected time (open when the Meaning was checked)
+- language-agnostic-mechanical-enforcement-20261214 · Language-agnostic mechanical enforcement for code-design and test-separation standards (open when the Meaning was checked)
+- allow-govkit-to-recover-or-clear-a-deliv-20261214 · Allow govkit to recover or clear a delivery check orphaned by a server restart (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
