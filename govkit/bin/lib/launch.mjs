@@ -644,11 +644,14 @@ const CALL = `const [url, body] = process.argv.slice(1);
 fetch(url, {method: 'POST', headers: {'content-type': 'application/json', accept: 'application/json, text/event-stream'}, body, signal: AbortSignal.timeout(45000)})
   .then(async r => process.stdout.write(JSON.stringify({status: r.status, text: await r.text()})))
   .catch(e => process.stdout.write(JSON.stringify({error: String(e?.message ?? e), code: e?.cause?.code ?? e?.code ?? null, cause: String(e?.cause?.message ?? '')})));`;
-const NOT_SENT = ['ECONNREFUSED', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'EADDRNOTAVAIL'];
-// A fetch that refuses before it sends anything, because of the URL or the port it was given, and carries an error code of its own only
-// sometimes (`ERR_INVALID_URL`): nothing was made, so the caller falls back to the plain start instead of calling the start uncertain.
-const PRE_SEND = /bad port|invalid url|failed to parse url|unknown scheme|unsupported (protocol|scheme)|invalid header/i;
-const notSent = got => NOT_SENT.includes(got.code) || PRE_SEND.test(`${got.cause ?? ''} ${got.error ?? ''}`);
+// The error codes that mean a fetch never sent the request: a connection that was refused or could not be found or reached, and a URL that
+// never parsed. Only these authorize the plain start when the failure carries a code.
+const NOT_SENT = ['ECONNREFUSED', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'EADDRNOTAVAIL', 'ERR_INVALID_URL'];
+// A fetch that refuses before it sends anything because of the URL or the port it was given sometimes carries no error code at all (`bad
+// port`): its text is read only for such an uncoded failure. A failure that carries a code is never read by its text, since a coded
+// response-parser error says the service received the POST, and a plain start after it would be a second worker for one task.
+const PRE_SEND = /bad port|invalid url|failed to parse url|unknown scheme|unsupported (protocol|scheme)/i;
+const notSent = got => (got.code ? NOT_SENT.includes(got.code) : PRE_SEND.test(`${got.cause ?? ''} ${got.error ?? ''}`));
 // The request body the service takes (pinned by tests/govkit/launch-contract.test.mjs): MCP `tools/call` of `create_agent`.
 export function createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, notify = true}) {
   return {jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'create_agent', arguments: {

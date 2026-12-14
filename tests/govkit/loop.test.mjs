@@ -770,3 +770,29 @@ test('a finished worker that reports an error is settled by the result its hand 
     } finally { rmSync(waits.dir, {recursive: true, force: true}); }
   });
 });
+
+test('a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again', () => {
+  inRepo(repo => {
+    // The session ends with an error while its hand is still uncertain and holds no result: the take-in cannot settle it, so the run stops for the
+    // planner instead of reading the host's terminal state as a failed attempt and spending the one retry on a second worker.
+    const id = 'tasks-20261214020000';
+    mkdirSync(join(repo, '.govkit', 'hand', id), {recursive: true});
+    writeFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), JSON.stringify({id, plan: 'demo', target: 'demo', action: 'execute', unit: 'tasks', numbers: [1],
+      state: 'unknown', owner: 'loop', ref: 'a1', assignment: {task: 1}, loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}}));
+    const waits = waitPaseo(['error']);
+    try {
+      const real = executionHost({repo, ctx: {repo, launcher: waits.l, env: {}}, wait: 60});
+      const got = real.result({run: 'r1'}, {task: 1, attempt: 1, hand: id, ref: 'a1'});
+      assert.equal(got.state, 'unknown', 'an unsettled hand is not a failed attempt');
+      assert.match(got.why, /cannot be settled/);
+      const {host, calls} = hostOf();
+      const loop = make({policy: policyOf({tasks: [1]}).p, host: {...host, launch: () => ({ok: true, hand: id, ref: 'a1'}), result: (l, req) => real.result(l, req)}});
+      assert.equal(progress(loop).action, 'dispatched');
+      assert.equal(progress(loop).action, 'blocked');
+      assert.equal(loop.state.blocker.kind, 'launch-unknown');
+      assert.equal(taskRec(loop.state, 1).attempts.length, 1, 'no retry is spent on a hand that could not be settled');
+      assert.equal(taskRec(loop.state, 1).retry, null);
+      assert.deepEqual(calls.launch, [], 'no second worker is launched over it');
+    } finally { rmSync(waits.dir, {recursive: true, force: true}); }
+  });
+});

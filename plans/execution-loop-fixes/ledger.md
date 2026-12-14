@@ -876,3 +876,284 @@ summary: the owner answered 4 rounds of findings
 - entry 13
 - entry 14
 - entry 15
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: c607cbea1
+summary: The write-boundary check now runs only on a returned result, after the timeout and unknown stops, so a still-running or unconfirmed worker can no longer mask the real blocker; the shared `pathIn` matcher is already in use on both sides.
+task: 1
+outcome: done
+worker: tasks-20261214024102 · deepseek/deepseek-flash
+
+## Done
+
+- `govkit/bin/lib/loop.mjs`, `collect`: the wait-timeout and unreadable-worker stops are now decided first, straight from `host.result`'s own answer, and the write-boundary comparison moved below them and is gated on `got.state === 'returned'` only. It still lands before the proof runs, so an out-of-scope edit is still stopped before anything is proven.
+- The rest of the unit was already in place at the base commit and needed no edit: the single folder-tolerant `pathIn` matcher, used by `writeBoundary`, `dirtyBlocker`, `authorizedPaths` and `withinWrite`; its use in `pinnedProblem` and `retryProblem` in `govkit/bin/lib/hand.mjs`; and the checkpointed tests for the waiting/returned boundary and for a folder `Write` target. No checkpointed test was edited.
+- Not applicable: documentation. This is a behaviour correction in code whose contract is carried by the checkpointed tests and the delivery-review line; no document's reader or point changes.
+
+## Proof observed
+- Command: node --test --test-name-pattern="write boundary waits|edit outside the task|timed-out or unreadable|folder Write target" tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs
+- Expected: runs the named cases and passes. The full project check remains the cross-task proof.
+
+Return these two lines as pinned; a different, missing or repeated one is refused.
+
+Result: 4 tests, 4 pass, 0 fail. Before the change the same command failed one case — `timed-out or unreadable` stopped as `out-of-scope` instead of `timeout` — so the fix is shown by a test that failed on the old code.
+
+## Differs from the task
+
+- Correction of the delivery review's line (evidence, no meaning change): the boundary comparison now runs only on `returned`, and the timeout and unknown stops are decided before it. No test or proof text changed; the pinned proof above was already the corrected one and is what was run again.
+- Steps 1.1 to 1.5 needed no work: they were already carried out and checkpointed at the base commit, so only 1.6 changed code. `govkit/bin/lib/hand.mjs` stayed unedited.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+- [note] A `failed` result from a worker that did return edits is no longer boundary-checked, since only a `returned` result is compared. This follows the task's own wording; the failure path still settles the attempt and the loop's own dirty-workspace check covers the next start · evidence: `govkit/bin/lib/loop.mjs` `collect`
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: c607cbea1
+summary: The loop record now has one locked compare-and-save seam, so a stop that lands while a worker is out, during a proof, or just before a launch is adopted instead of overwritten, and the final stop check and the host launch share the lock CLI stop takes.
+task: 2
+outcome: done
+worker: tasks-20261214024139 · deepseek/deepseek-flash
+
+## Done
+`govkit/bin/lib/loop.mjs` (the engine's durable record):
+- One locked compare-and-save seam. `loop.save` runs under the store's lock and reads the persisted record before writing; `adoptPersistedEnd` adopts a persisted `finished`/`blocked` record of the same plan and run in place (end state, blocker, `notified`/`notify`, `updatedAt`) and skips the write, so the loop's next save never puts a stale `running` state back over a stop. The tasks this process settled are kept and the run name is unchanged, so a stop made elsewhere neither renames the run nor wakes the planner twice.
+- `reloadStop` is now that same adoption, with no save of its own: the persisted record already holds the stop.
+- `dispatch` is the launch admission. It holds the store's lock across the final persisted-state read, the `launching` write and the bounded `host.launch`, so a `govkit loop stop` is either seen before any worker exists (the step returns `blocked`) or written after the launch is recorded. Worker waits and proofs are never inside the lock.
+- `collect` stops settling an attempt once a stop has landed: right after the worker wait returns and right after the proof returns, an adopted stop ends the run through `stoppedStep` (one wake) without comparing, validating, filing or accepting into it.
+
+The rest of the task was already in the tree and is left as it stands: `fileStore.exclusive` around the engine's load and first save and around `loopCommand start`/`stop`, the baseline-less `ownedPaths` recovery rule, `fileStore.exclusive` in `endHands`, and `findingsLines` in `loopLines`. No test file needed a change: the four pinned cases in `tests/govkit/loop.test.mjs` and the three in `tests/govkit/loop-cli.test.mjs` stand as committed at `c607cbea1`.
+
+## Proof observed
+- Command: node --test --test-name-pattern="a stop written|makes its first save|records the stop|blocked worker.*own findings|the end of a change stops" tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs
+- Expected: runs the named cases and passes. The full project check remains the cross-task proof.
+
+## Differs from the task
+The three pinned stop-window cases already existed and failed; nothing was added to either test file, because the task's test writes were already committed at `c607cbea1`. The command was observed after the change: 8 tests, 8 pass, 0 fail — `makes its first save`, the three stop windows (a stop written while a worker is still out, during a proof, and after the last read before a dispatch), the older stop-halts-the-next-dispatch case, `loop stop` recording the stop, `the end of a change stops` the terminal, and `status` printing a blocked worker's own findings. Before the change the three stop-window cases failed and the rest passed.
+That command was also run once over the two whole proof files, a superset of the pinned names, to be sure the save seam and the `collect` changes broke nothing else there: 52 of 53 pass. The one failure, "a finished worker that reports an error is settled by the result its hand holds", also fails on `HEAD`'s `govkit/bin/lib/loop.mjs` (checked once to place it, not to see it pass), so it is the separate worker-return regression task 2.6 excludes, not a regression of this task.
+A pre-existing uncommitted change in `govkit/bin/lib/loop.mjs` (the timeout and worker-return ordering in `collect`) was in the worktree on arrival and is left in place. Nothing was committed in the change worktree.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] A finished worker that reports a session error still loses the result its hand already holds, and the attempt is retried as a failure · evidence: `tests/govkit/loop.test.mjs` "a finished worker that reports an error is settled by the result its hand holds", failing on `HEAD` too; the worker-return regression task 2.6 excludes.
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: c607cbea1
+summary: The loop's finished-error result path now settles the attempt through its hand — the filed result is taken in, or the failed hand is settled — and an unsettled take-in stops the run instead of spending a retry.
+task: 3
+outcome: done
+worker: tasks-20261214024402 · deepseek/deepseek-flash
+
+## Done
+
+Task 3's remaining item is 3.6, the delivery review's corrected finding on `govkit/bin/lib/loop.mjs`.
+
+- `govkit/bin/lib/loop.mjs`, new `settleThroughHand(ctx, {repo, loop, task, id, hostWhy})`: the one reading of a hand whose worker is no longer running. A take-in that returns `returned` gives the loop the worker's result text (the hand's own text, else `result.md`); a take-in that settled `failed` is a failed attempt, whose reason carries the host's terminal error; anything else — a hand still out, uncertain, unreadable, or a thrown take-in — is `unknown`, a stop for the planner, never a seed for the next launch. The terminal host error is carried into the reason, so what the session said is never lost.
+- `govkit/bin/lib/loop.mjs`, `executionHost.result`: the `failed` short-circuit is gone. `timeout`, `waiting` (a permission prompt costs no attempt) and `unknown` still return before anything is read, so they stay distinct; a worker that has finished, quietly or with an error, now goes through `settleThroughHand`. A worker that already wrote its result is therefore read and accepted by its proof, rather than called failed and retried over the result still waiting in its hand.
+- `tests/govkit/loop.test.mjs`: one new test, "a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again" — an uncertain loop hand that holds no result, with a session that reports an error, yields `unknown`, blocks the run on `launch-unknown`, spends no retry and launches no second worker. It fails on the old code, which read the host's error as a failed attempt.
+
+Items 3.1 to 3.5 were already in the worktree at the base and were left as they were: the shared queue helper in `govkit/bin/lib/loop.mjs` (`queueLedger`/`pendingQueue`/`loopTasks`/`loopQueue`, used by `executionPolicy.tasks`), `govkit/bin/lib/action.mjs` reading that helper, `workerCheck` in `executionHost.result`, and the tests named by the pinned proof.
+
+## Proof observed
+- Command: node --test --test-name-pattern="finished worker that reports an error|permission prompt|returned result finds the hand|read one task queue" tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs
+- Expected: runs the named cases and passes. The full project check remains the cross-task proof.
+
+Observed: 4 tests, 4 pass, 0 fail (2.7 s), run once before the new test was added and again after it, since the change is inside the behaviour those cases cover. The new test passed on its own, and the two files ran whole together once (54 tests, 54 pass, 0 fail, 15.6 s) because `executionHost.result` is on a path every case in them may take; that run is the reason the two files are reported here, and it is not a suite run.
+
+
+## Differs from the task
+
+No change of meaning. Two things a reviewer needs to judge the diff by:
+
+- `govkit/bin/lib/loop.mjs` already held uncommitted changes when this unit started: the stop-adoption work (`adoptPersistedEnd`, `loop.save` and `dispatch` under the store's lock, the timeout/unknown order in `collect`), with its tests ("a stop written while a worker is still out…", "…during a proof", "…after the last read before a dispatch", "a timed-out or unreadable worker…"). They belong to another task of this plan and are left exactly as found; this unit's own change is `settleThroughHand` and `executionHost.result`. Nothing was committed in the change worktree.
+- One test beyond the planned ones, added under the testing standard for behaviour that no planned case would have failed on: the unsettled take-in path, which is the half of item 3.6 that keeps an unresolved result from becoming leave to launch again.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+- One settled worker costs two reads of its session state, and the two can disagree: `workerCheck` reads the session, then `handWait` reads it again on the same ref · why: a host that answers differently on the second read (a session closing between them) makes the loop's own answer depend on which read it uses, and it is an extra launcher call per settled attempt · seen: `govkit/bin/lib/loop.mjs` `executionHost.result` and `settleThroughHand` · for: mechanical-execution-loop
+
+## Findings
+
+- [note] An unrelated task's implementation sits uncommitted in `govkit/bin/lib/loop.mjs` in this worktree, so a diff of that file carries more than this unit's change · evidence: `git diff govkit/bin/lib/loop.mjs` (stop adoption, locked save and dispatch) · touches: delivery
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: c607cbea1
+summary: Filing, repeated filing and recovery of a filed loop pass now share one idempotent close of the loop worker's session, so an interrupted or refused close is retried without filing the evidence again and a host without close is reported instead of skipped.
+task: 4
+outcome: done
+worker: tasks-20261214024600 · deepseek/deepseek-flash
+
+## Done
+
+Task 4's remaining work was the delivery review's corrected item: the close of a loop worker's session after `filed: true`, and its retry on repeated filing and on recovery (items 4.5 and 4.6). Items 4.1, 4.2 and the planned tests 4.3/4.4 are already in the base and were left as they are.
+
+- `govkit/bin/lib/hand.mjs`, new exported `closeLoopWorker({launcher, file, h})`: the one idempotent close path. It reads the hand's own record, writes nothing when `closed: true`, leaves a `pid:` process reference alone and names it as a process rather than a session, closes a real session through `closeSession` and marks the record `closed: true`, reports a host that cannot close or a refused close in a line instead of skipping it, and never throws or fails a filing. A retry therefore finishes the close while the evidence already filed is untouched.
+- `govkit/bin/lib/hand.mjs`, `fileLoopEvidence`: a hand that is not yet filed appends its one entry and then takes that same close path; a hand already `filed: true` returns "already filed" without appending anything and only retries the close. No evidence is written twice, and the filing receipt gains `closed`.
+- `govkit/bin/lib/loop.mjs`, `recover`: the filed-pass branch (a passed task, `h.filed === true` or `h.state === 'filed'`) now runs the same `closeLoopWorker` when it adopts the pass, so a close its filing never made is finished there; the evidence is not filed again. The report gains a `closed` list of the lines.
+- `govkit/bin/lib/loop.mjs`, `executionPolicy` and `readLoopHands`: the policy keeps the launcher so recovery can reach the host, and each recovered hand names its own `hand.json` so recovery can mark `closed: true` on the record the filing wrote. Neither starts anything by itself.
+
+Routine hand isolation (item 4.1) is untouched: `handCheck` and the status `## Workers` list still skip `isLoopHand(h)`.
+
+## Proof observed
+- Command: node --test --test-name-pattern="filing a loop-owned result closes|close refused after the filing|host that cannot close a session|recovered filed pass|loop-owned hands" tests/govkit/hand-return.test.mjs tests/govkit/loop-hand.test.mjs
+- Expected: runs the named cases and passes. The full project check remains the cross-task proof.
+
+Observed: 5 tests, 5 pass, 0 fail (6.6 s), run before the change (2 pass, 3 fail: the refused close, the host without close and the recovered filed pass) and again after it, since the unit changed the behaviour those cases cover. The two files were not run whole and no other test file or suite was run.
+
+## Differs from the task
+
+No change of meaning. Two things a reviewer needs to judge the diff by:
+
+- Items 4.3 and 4.4 ask for new tests, but the named cases were already pinned in the base under commit 43e7c8e30 ("test: pin execution loop delivery regressions before repair"): "loop-owned hands" in `tests/govkit/hand-return.test.mjs` and "filing a loop-owned result closes …", "a close refused after the filing …", "a filing on a host that cannot close a session …" and "a recovered filed pass …" in `tests/govkit/loop-hand.test.mjs`. They were failing on the old code and pass now, so no test file was edited for this unit.
+- `govkit/bin/lib/loop.mjs` already held uncommitted changes when this unit started (the stop-adoption and locked save/dispatch work from another task of this plan), and `tests/govkit/loop.test.mjs` holds its tests. They are left exactly as found; this unit's own change to that file is the `closeLoopWorker` import and call in `recover`, the launcher on `executionPolicy`, and the `file` on `readLoopHands`. Nothing was committed in the change worktree.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+- A loop worker's session is closed only through filing, a repeated filing, recovery or the end of the change; a filed pass in a run that is never recovered and whose change never ends stays open · why: the retry of an interrupted close has no timer of its own, which is enough today because `endHands` closes every remaining ref at the end of the change · seen: `govkit/bin/lib/hand.mjs` `closeLoopWorker` and `endHands` · for: mechanical-execution-loop
+
+## Findings
+
+- [note] `closeLoopWorker` reports a `pid:` reference as a process it does not close, but the hand record keeps no field saying so; a reader of the record cannot tell a process worker from an unclosed one without the line · evidence: `govkit/bin/lib/hand.mjs` `closeLoopWorker` returning `{pid: true}`
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: c607cbea1
+summary: Only a known unsent fetch failure may send the start down the plain path: a failure carrying an error code is read by its code alone, so a coded response-parser error stays uncertain and no second worker is started.
+task: 5
+outcome: done
+worker: tasks-20261214024811 · deepseek/deepseek-flash
+
+## Done
+`govkit/bin/lib/launch.mjs` (the launcher's start-with-notice path):
+- The pre-send test `notSent` is now split by whether the failure carries a code. A coded failure is decided by `NOT_SENT` alone, which now also lists `ERR_INVALID_URL` (a URL that never parsed is definitely unsent); an uncoded failure is decided by the text patterns in `PRE_SEND`. So a `bad port` with no code (Node reports `fetch failed` with no code and the cause `bad port`) still falls back to the plain start, while a coded response-parser error (`HPE_INVALID_HEADER_TOKEN`, `UND_ERR_INVALID_HEADER`, `ERR_INVALID_CHAR`) is never read by its text and stays `uncertain`, with no second start.
+- `invalid header` is removed from `PRE_SEND`: it names the answer's parser, not something refused before sending, so it no longer authorizes a fallback.
+- The comment above the two constants states the rule: codes alone decide when a code is present, text only for uncoded pre-send failures, and why a coded parser error means the POST arrived.
+The rest of the task was already in the tree at `c607cbea1` and is left as it stands: the `cause` message in the `CALL` child's output (5.1), `withoutErrorPrefix`/`messageReason` stripping the host's `Error: ` prefix once (5.2), `isWindowsPath`/`windowsFolder`/`sameFolder` comparing drive letter, separators and case on Windows and real paths on POSIX while rejecting relative and non-native paths (5.3), the doubled-`Error:` expectation and the `sameFolder` cases in `tests/govkit/launch.test.mjs` (5.4), and the uncoded bad-port fallback case in `tests/govkit/launch-contract.test.mjs` (5.5).
+
+## Proof observed
+- Command: node --test --test-name-pattern="fails before it is sent|coded failure that may have arrived|without doubling|sameFolder compares" tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs
+- Expected: runs the named cases and passes. The full project check remains the cross-task proof.
+
+Observed after the change: 4 tests, 4 pass, 0 fail — "a service call that fails before it is sent, with no error code of its own, falls back to the plain start instead of uncertain" (the bad-port case), "a coded failure that may have arrived after the call was sent stays uncertain, so nothing is started twice" (the three coded parser answers), "startWorker gives the Error: line of a several-line JSON message once, without doubling the host's prefix", and "sameFolder compares host-native folder paths: separators, drive letter and case on Windows, real paths on POSIX". Before the change the coded-failure case failed with `Missing expected exception: HPE_INVALID_HEADER_TOKEN: an answer that cannot be read is uncertain, not unsent` and the other three passed.
+
+## Differs from the task
+No change of meaning. Only 5.6 needed code: 5.1 to 5.5 were already committed in the tree at `c607cbea1`, and their pinned cases were observed passing here. Nothing was added to either test file. Nothing was committed in the change worktree.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: c607cbea1
+summary: `govkit hand reconcile` settles an uncertain planner hand from confirmed Paseo evidence: it attaches the session that did start (`--ref`, marked `handed-on`) or records that none did (`--not-started --why`, marked `failed`), the two refusals that see an uncertain planner name it, and its CLI test now runs in a disposable Git fixture of its own instead of needing a checkout around the source snapshot.
+task: 6
+outcome: done
+worker: tasks-20261214024854 · deepseek/deepseek-flash
+
+## Done
+`govkit/bin/lib/hand.mjs`: `handReconcile(ctx, {id, ref, notStarted, why})` is present and exported (line 1208). It refuses a hand that is not a planner hand, refuses unless exactly one form is given, requires `--why` with `--not-started`, refuses a caller that is not the session that made the hand, and under the hand's lock refuses a hand that is no longer `unknown`. It then either writes `ref`, `state: handed-on`, keeps the uncertain start as `uncertainWhy` and clears `why`, or writes `state: failed` with `why: confirmed not started: <reason>` and `ended`; both record `reconciledBy`/`reconciledAt`, drop the packet parts on failure and release the continuation. The uncertain-planner line in `handWait` (line 817) and the `planner-uncertain` refusal in `refuseUncertainPlanner` (line 1578) name both reconcile forms.
+`govkit/bin/govkit.mjs`: `reconcile` is a hand form with `--ref`/`--not-started`/`--why` as its only options, the one-form and reason checks run before anything is read, and it is dispatched to `handReconcile` (line 139); the usage comment, `USAGE` and the `hand` help note carry it.
+`tests/govkit/hand-return.test.mjs`: the case "an uncertain planner hand is settled by attaching the session that did start" (line 562) proves the `handed-on` form, the naming of the command in `handWait` and `refuseWhilePlanner`, and that a settled hand has nothing left to reconcile; the case "an uncertain planner hand is settled by recording that no session started" (line 583) proves the `failed` form, the change no longer refused, and a fresh planner hand accepted. The two-form/reason refusals, a non-planner hand, and the command line's two forms and hand-id check have cases of their own.
+Task 6.4: the reconcile CLI case (line 615) runs inside the disposable Git fixture `inRepo` (a scratch `git init` repository removed after the case) with `cwd: repo`, so its hand-id assertion no longer depends on a checkout around the source snapshot. That fixture correction is already checkpointed in commit `43e7c8e30`, together with the two cases above and the code they prove, so this pass changed no file; the assertion, both CLI form checks and the command are as pinned.
+
+## Proof observed
+- Command: node --test --test-name-pattern="hand reconcile|reconciles an unknown planner" tests/govkit/hand-return.test.mjs
+- Expected: runs the named cases and passes. The full project check remains the cross-task proof.
+
+Observed after the last change: 3 tests, 3 pass, 0 fail, 0 skipped (1.9 s): "hand reconcile takes one of its two forms, a reason with --not-started, and only a planner hand", "hand reconcile refuses a hand that is not a planner hand, which the wait settles instead", and "hand reconcile is a form of hand on the command line, and its two forms are checked first" — including its last assertion `/is not a hand id/` from the disposable checkout. No file was edited, so the run was not repeated.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The pinned test-name pattern's second alternative, "reconciles an unknown planner", matches no case name (the cases read "an uncertain planner hand is settled by …"); only the first alternative, "hand reconcile", selects them, and it does select all three · evidence: tests/govkit/hand-return.test.mjs:562–622 against the task 6 pinned command

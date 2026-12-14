@@ -1036,7 +1036,11 @@ function takeIn(ctx, {repo, folder, file, id, s, came}) {
 export function fileLoopEvidence(ctx, {id}) {
   const {repo, folder, file, h} = locateHand(ctx, id);
   if (!isLoopHand(h)) throw refuse('not-loop-hand', 'retry-safe', `the hand ${id} is not the loop's; its branch files it through its own take-in.`, NOTHING_WRITTEN);
-  if (h.filed === true) return {output: `${id}: already filed\n`, filed: true};
+  // A filed pass is not filed again: a repeated filing only finishes the close its earlier filing did not make.
+  if (h.filed === true) {
+    const closed = closeLoopWorker({launcher: ctx.launcher, file, h});
+    return {output: [`${id}: already filed`, ...(closed.line ? [closed.line] : [])].join('\n') + '\n', filed: true, closed: closed.closed};
+  }
   if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false};
   let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }
   if (text === null) throw refuse('no-result', 'retry-safe', `the hand ${id} has no result file to file.`, NOTHING_WRITTEN);
@@ -1051,14 +1055,31 @@ export function fileLoopEvidence(ctx, {id}) {
   const {awaitingFiling, why: wasWhy, awaitingResult: wasAwaiting, ...base} = h;
   writeJson(file, {...base, filed: true});
   const out = [`${id}: filed`, `taken into: ${shownPath(ctx, draftPath)}`, ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`]) : [])];
-  // The loop's worker has finished its task, so its session is closed here as an ordinary filed result closes its own worker's session. A process
-  // reference (`pid:`, the plain `cli` launcher) is not a session to close, and a host that cannot close one is reported without failing the filing.
-  if (h.ref && !String(h.ref).startsWith('pid:')) {
-    const c = closeSession(ctx.launcher, h.ref);
-    if (c.ok) { const cur = readJson(file); if (cur) writeJson(file, {...cur, closed: true}); out.push(`session ${h.ref} closed; its log can still be opened`); }
-    else if (!c.cannot) out.push(`session ${h.ref} was not closed: ${c.why}`);
+  // The loop's worker has finished its task, so its session is closed here as an ordinary filed result closes its own worker's session, through the one
+  // close path the later filing and recovery of this filed pass use too.
+  const closed = closeLoopWorker({launcher: ctx.launcher, file, h});
+  if (closed.line) out.push(closed.line);
+  return {output: out.join('\n') + '\n', filed: true, closed: closed.closed};
+}
+
+// The one idempotent close of a loop-owned hand's worker session, used by the filing, by a repeated filing of the same pass and by recovery that adopts
+// a filed pass. A record already closed writes nothing; a session is closed through the host and the record marked `closed: true`; a process reference
+// (`pid:`, the plain `cli` launcher) is left alone and named as a process; a host that cannot close is reported rather than skipped; and a close that was
+// interrupted or refused is retried by the next call while the evidence already filed is left exactly as it is. It never throws and never fails a
+// filing: {closed, did, pid, line}.
+export function closeLoopWorker({launcher = null, file = null, h = null} = {}) {
+  const rec = (file && readJson(file)) ?? h;
+  if (!rec || rec.closed === true) return {closed: rec?.closed === true, did: false, line: null};
+  const id = rec.id ?? 'the hand', ref = rec.ref ? String(rec.ref) : null;
+  if (!ref) return {closed: false, did: false, line: null};
+  if (ref.startsWith('pid:')) return {closed: false, did: false, pid: true, line: `the worker of ${id} is the process ${ref}, not a session: nothing is closed`};
+  if (!launcher) return {closed: false, did: false, line: `session ${ref} was not closed: this call has no launcher`};
+  const c = closeSession(launcher, ref);
+  if (c.ok === true) {
+    if (file) { try { writeJson(file, {...rec, closed: true}); } catch { /* the folder is gone */ } }
+    return {closed: true, did: c.did === true, line: c.did === false ? `session ${ref} was already closed` : `session ${ref} closed; its log can still be opened`};
   }
-  return {output: out.join('\n') + '\n', filed: true};
+  return {closed: false, did: false, line: `session ${ref} was not closed: ${c.why ?? 'the host did not say why'}`};
 }
 
 // ---- what routes and the end of a change need to know of the hand-overs
