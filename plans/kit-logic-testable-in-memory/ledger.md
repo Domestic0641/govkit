@@ -229,3 +229,264 @@ none
 ## Findings
 - [corrected] Task 2's Proof (`node --test --test-name-pattern="close" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs`) silently runs 0 tests in `tests/govkit/loop.test.mjs` because none of its 39 test names match `close` (its `recover` cases are named with `restart` / `recovered`) and `loop.test.mjs` is not in Task 2's `Write:` list, leaving the `govkit/bin/lib/loop.mjs` edit unproven by Task 2's Proof; broaden the pattern to `close|restart|recover` or run `tests/govkit/loop.test.mjs` (1.6 s) unfiltered · evidence: `plans/kit-logic-testable-in-memory/plan.md:109-116`, `tests/govkit/loop.test.mjs:234,616` (0 of 39 test names match `/close/i`) · touches: tasks · why: Broadened Task 2 Proof pattern to close|restart|recover so loop.test.mjs recover tests run.
 - [note] Entry 2's settlement for finding 4 states `#293` was changed to `#294` across `Parts affected`, `Risks and assumptions`, and `Research relied on`, but only `Research relied on` (`plan.md:80`) was updated; `Parts affected` (`plan.md:22`) and `Risks and assumptions` (`plan.md:66`) still cite `#293`. Because `#294` is now in `Research relied on` and included in the packet, the approved meaning is unchanged.
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: a40a7371b
+summary: Mechanical hotspot audit run over the 5 targeted govkit/bin/lib modules and 11 targeted tests/govkit files; ranked candidate tables recorded as the four-step methodology baseline, no files changed.
+task: 1
+outcome: done
+worker: tasks-20261214225216 · deepseek/deepseek-flash
+
+## Done
+Ran read-only hotspot queries and produced the ranked baseline below. No repository files were changed; only this result file was written.
+
+### Module hotspot ranking (last 100 commits)
+
+| Rank | Module | LOC | Commits (last 100) | Diff churn (lines) | I/O calls |
+|---|---|---|---|---|---|
+| 1 | govkit/bin/lib/action.mjs | 2549 | 100 | 3637 (+2679/-958) | 49 |
+| 2 | govkit/bin/lib/hand.mjs | 1668 | 79 | 2715 (+2191/-524) | 21 |
+| 3 | govkit/bin/lib/deliver.mjs | 1282 | 44 | 2427 (+1854/-573) | 12 |
+| 4 | govkit/bin/lib/complete.mjs | 740 | 39 | 1261 (+1000/-261) | 17 |
+| 5 | govkit/bin/lib/loop.mjs | 835 | 9 | 1056 (+945/-111) | 12 |
+
+Ranking weighs LOC, commit frequency, churn and mixed I/O counts: action.mjs and hand.mjs lead on all signals; deliver.mjs follows on size/churn; complete.mjs has more churn and I/O mixing than loop.mjs despite fewer LOC, while loop.mjs is stable (9 commits) and lowest priority.
+
+### Test-helper and duration ranking (from plans/code-design-and-test-separation-standard/test-times.json, total 419.7 s)
+
+| Rank | Test file | Seconds | Tests | LOC | inRepo | openAndPlan | toCompletion | fake* |
+|---|---|---|---|---|---|---|---|---|
+| 1 | tests/govkit/action-corrections.test.mjs | 113.9 | 50 | 1150 | 56 | 20 | 0 | 0 |
+| 2 | tests/govkit/complete-merge.test.mjs | 110.5 | 37 | 606 | 44 | 6 | 3 | 2 |
+| 3 | tests/govkit/delivery-gates.test.mjs | 100.7 | 29 | 688 | 28 | 7 | 0 | 4 |
+| 4 | tests/govkit/action-intent.test.mjs | 98.7 | 81 | 1486 | 80 | 21 | 0 | 13 |
+| 5 | tests/govkit/hand-packets.test.mjs | 86.1 | 63 | 1088 | 64 | 0 | 0 | 78 |
+| 6 | tests/govkit/complete-clones-and-checks.test.mjs | 85.4 | 22 | 365 | 20 | 3 | 5 | 0 |
+| 7 | tests/govkit/deliver.test.mjs | 74.4 | 36 | 607 | 35 | 7 | 0 | 0 |
+| 8 | tests/govkit/hand-rereview.test.mjs | 73.5 | 37 | 739 | 39 | 2 | 0 | 25 |
+| 9 | tests/govkit/hand-return.test.mjs | 51.2 | 59 | 870 | 47 | 0 | 0 | 23 |
+| 10 | tests/govkit/check-route.test.mjs | 42.6 | 32 | 565 | 30 | 2 | 4 | 4 |
+| 11 | tests/govkit/open.test.mjs | 41.7 | 33 | 693 | 36 | 0 | 0 | 0 |
+
+Ranking is by duration (highest cost first); the helper columns show the scratch-repo/in-memory seam targets for Tasks 4–6.
+
+## Proof observed
+- Command: node -e "const fs=require('fs'),cp=require('child_process');const lib=['action','hand','deliver','complete','loop'].map(n=>{const p='govkit/bin/lib/'+n+'.mjs',s=fs.readFileSync(p,'utf8');const commits=cp.execSync('git log -n 100 --oneline -- '+p,{encoding:'utf8'}).trim().split('\n').filter(Boolean).length;const io=(s.match(/\b(execFileSync|spawnSync|readFileSync|writeFileSync)\b/g)||[]).length;return {p,loc:s.split('\n').length,commits,io};});console.log(JSON.stringify(lib));if(lib.some(x=>!x.loc||!x.commits))process.exit(1)"
+- Expected: exits 0 and prints non-zero LOC, commit frequency, and I/O counts for all 5 modules alongside the test-helper table in the execution report.
+
+Observed output (exit 0):
+[{"p":"govkit/bin/lib/action.mjs","loc":2549,"commits":100,"io":49},{"p":"govkit/bin/lib/hand.mjs","loc":1668,"commits":79,"io":21},{"p":"govkit/bin/lib/deliver.mjs","loc":1282,"commits":44,"io":12},{"p":"govkit/bin/lib/complete.mjs","loc":740,"commits":39,"io":17},{"p":"govkit/bin/lib/loop.mjs","loc":835,"commits":9,"io":12}]
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Consider dedicated zero-I/O `*-core.mjs` modules for extracted pure decisions so a mechanical no-I/O import guard can enforce code-design.md rule 5 (noted by plan review; follow-up).
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: a40a7371b
+summary: Unified the close-after-filing decision into one pure closeDecision helper and one thin closeWorker adapter used by afterTakeIn, rehand, endHands, fileLoopEvidence and loop recover, preserving existing wording and pid/already-closed/cannot branches, with in-memory close tests.
+task: 2
+outcome: done
+worker: tasks-20261214225249 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand.mjs`: added exported pure `closeDecision` (styles `worker`, `filed`, `rehand`, `end`) and thin `closeWorker` adapter; replaced the close blocks in `afterTakeIn`, rehand, `endHands`, and `fileLoopEvidence`.
+- `govkit/bin/lib/loop.mjs`: `recover` now calls `closeWorker` directly with unchanged behaviour.
+- `tests/govkit/hand-return.test.mjs`: added two in-memory `close` tests covering already-closed, no-ref, `pid:` ref, missing-launcher, ok/did true, ok/did false, cannot, refusal and fallback wording across all four wording styles.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="close|restart|recover" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs`
+- Result: 12 tests, 12 pass, 0 fail (including both new close tests) · passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: a40a7371b
+summary: Extracted the single pure check-reuse sentence formatter `reuseSentence` in `govkit/bin/lib/deliver.mjs`, called it from `deliverCheck` and `initiateCheck`, added in-memory `reuse` unit tests covering both forms in `tests/govkit/deliver.test.mjs`, and trimmed redundant prose-only reuse-wording assertions from repository tests while keeping adoption and non-rerun checks.
+task: 3
+outcome: done
+worker: tasks-20261214225424 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: added pure exported `reuseSentence({since, notRun, already, runId})`, owning both the `deliverCheck` form (9-character time slice and `not run again: … (--fresh runs everything again)`) and the `initiateCheck` form (adopted `passed`/`failed`/`timed out` result with optional run id). `deliverCheck` now builds its reuse line through it for both the mechanical-check block and standalone line; `initiateCheck` builds its adopted-result reuse line through it.
+- `tests/govkit/deliver.test.mjs`: added two in-memory tests named with `reuse` covering the `deliverCheck` and `initiateCheck` forms over plain inputs; removed redundant prose-only reuse-wording assertions from the existing repository tests while retaining their adoption, non-rerun, fresh-rerun and changed-code-rerun checks.
+
+## Proof observed
+`node --test --test-name-pattern="reuse" tests/govkit/deliver.test.mjs` — 6 tests, 6 pass, 0 fail · passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: a40a7371b
+summary: Extracted pure packet builders and timer/cost helpers in `govkit/bin/lib/hand.mjs` while keeping git/file reads in the thin wrapper functions, and added in-memory `pure` tests over plain data in `hand-packets.test.mjs`, `hand-rereview.test.mjs`, and `hand-return.test.mjs`; the pure proof passes 10 tests with 0 failures.
+task: 4
+outcome: done
+worker: tasks-20261214225550 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand.mjs`: extracted and exported pure `researchPacket`, `tasksPacket`, `loopInputsOf`, `packetDiffSection`, `settledFindings`, `meaningReReview`, `costLine`, `expectedFrom`, `expectedWords`, `wakeTimesOf`, `firstCheckOf`, `kindOfWork`, `timerName`, `timerRecord`, and `clockOf`; the filesystem/git reads stay in `researchInputs`, `tasksInputs`, `loopInputs`, and `reviewInputs` (and `expectedMinutes`/`costText` remain thin wrappers). Packet output composition is unchanged.
+- `tests/govkit/hand-packets.test.mjs`: added in-memory `pure` tests for research, tasks, loop, and packet split/size packet builders over plain plan/ledger/query data, alongside the retained end-to-end shell and fake-launcher/real-git tests.
+- `tests/govkit/hand-rereview.test.mjs`: added in-memory `pure` tests for packet diff sections, settled findings, cost text, and re-review meaning wording.
+- `tests/govkit/hand-return.test.mjs`: added in-memory `pure` tests for expected-time math and timer math over plain inputs.
+
+## Proof observed
+`node --test --test-name-pattern="pure" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs` passed: 10 tests, 10 pass, 0 fail.
+
+## Differs from the task
+No; pure cases were added as in-memory tests while all existing end-to-end shell, real-git, and fake-launcher tests were retained.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The extracted pure functions still live in the mixed `hand.mjs` module, as permitted by the approved plan; a dedicated zero-I/O module remains the follow-up already noted in the plan review.
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: a40a7371b
+summary: Extracted pure mechanical-check report and verdict-flag helpers in deliver.mjs, a pure fresh-review decision helper in deliver.mjs, and pure preflight blocker and completion-report helpers in complete.mjs; converted the pure check, report, preflight, record-fill, reuse, correction and verdict cases to in-memory tests named pure across the four test files while retaining real merge, clone, bare-origin, fetch and shell-wiring tests.
+task: 5
+outcome: done
+worker: tasks-20261214225732 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: added pure `mechanicalCheck`, `mechanicalCheckDocument`, `verdictFlag`, and `freshDecision` helpers, exported and used them from `deliverCheck`, `flagFor`, and `needsFresh`; kept git and subprocess execution in the existing thin shells.
+- `govkit/bin/lib/complete.mjs`: exported pure `simpleReport`, extracted pure `preflightBlockers` from `preflight` and pure report composition helpers (`appliedText`, `deliveredLines`, `changeLines`, `deliveredText`, `confirmLines`), keeping `acceptedRun` and all repository/git reads real in shells.
+- `tests/govkit/deliver.test.mjs`: renamed reuse sentence cases to `pure` and added pure in-memory cases for `whoReviews`, `freshDecision`, `verdictFlag`, `mechanicalCheck`, and `mechanicalCheckDocument`; removed the duplicate repository-backed pure decision cases, keeping shell wiring tests.
+- `tests/govkit/complete-merge.test.mjs`: replaced repository-backed simple-report summaries/actions cases with pure `simpleReport` tests and added a pure `preflightBlockers` decision test covering ready, moved base, combined blockers and invalid plan/approval cases; retained real merge, branch, worktree and bare-origin tests.
+- `tests/govkit/complete-clones-and-checks.test.mjs`: added pure `fillDelivery`, `completionEntry`, `projectCoverage` and `passOfEntries` reuse/record-fill tests; retained real clone, bare-origin and fetch tests.
+- `tests/govkit/delivery-gates.test.mjs`: added pure tests for correction declarations, `deliveryCorrections`, `stateOfVerdicts` and `currentResult`; renamed the existing in-memory correction-count cases to `pure`; retained real repository settlement lifecycle tests.
+
+## Proof observed
+`node --test --test-name-pattern="pure" tests/govkit/deliver.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` passed: 14 tests, 14 pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: execute
+route: delivered
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: a40a7371b
+summary: Extracted pure routing, next-step, correction, draft, item, check and plan-written decision cores in `govkit/bin/lib/action.mjs` behind the existing thin repository shells, and added in-memory `pure` tests over plain stage, plan, draft, ledger and item facts in the four named test files; the pure proof passes 21 tests with 0 failures.
+task: 6
+outcome: done
+worker: tasks-20261214230002 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: extracted and exported pure decision cores `nextDecision`, `reviewedPlanRefusal`, `draftHolds`, `planWrittenBasics`, `planWrittenVerdict`, `routesOfAction`, `routeNamed`, `routeWorkerOutRefusal`, `dispositionsOf`, `correctedTo`, `changedDraftKeys`, `routeCheckGate`, `startAdmission`, `draftPlanRefusal`, `readyItemChecks`, `openPlanDraft`, `openCheckGate`, and exported `itemsOf`; `nextOf`, `checkReviewedPlan`, `holdsOfDraft`, `checkPlanWritten`, `routeRun`, `startRun`, `draftPlanRun`, `readyToPlan` and `openRun` remain thin shells that gather the same git, filesystem, draft and worktree facts and keep the same route transitions and refusal messages.
+- `tests/govkit/action-corrections.test.mjs`: renamed the existing in-memory `roundsSince` tests with the `pure` prefix and added `pure` tests for next-step routing, held and in-place states, reviewed-plan refusals, route lists and unknown routes, worker-out refusals, delivery dispositions and correction destinations; retained the real-git correction and routing tests.
+- `tests/govkit/action-intent.test.mjs`: added `pure` tests for start admission, intent next decisions, item selection, draft-plan refusals and fresh-plan approval decisions; retained the real-git records-commit and worktree cases.
+- `tests/govkit/check-route.test.mjs`: added `pure` tests for plan-written basics and verdicts, `--check` fingerprint gates and draft hold conditions over plain plan, draft and ledger facts.
+- `tests/govkit/open.test.mjs`: added `pure` tests for ready item checks, plan-draft validation and open check gates; retained the real branch/worktree creation tests.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="pure" tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs`
+- Result: 21 tests, 21 pass, 0 fail · passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] Most scratch-repository tests in these four files were retained as shell/wiring coverage; any further move of pure cases into `pure` tests can proceed without new production seams.

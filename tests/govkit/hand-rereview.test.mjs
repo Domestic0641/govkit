@@ -12,7 +12,7 @@ import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {hold, level} from '../../govkit/bin/lib/level.mjs';
-import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, status, sizeOf, splitPacket, packetDiffSection, settledFindings, meaningReReview, costLine} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
@@ -737,3 +737,55 @@ test('raised simple plan-review packet: the item yes is not a plan approval, and
   fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
   assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /first review is by a fresh reviewer/.test(e.message));
 }));
+
+
+// ---- pure re-review packet diff, finding and cost text over plain data.
+test('pure packet diff section: heading names both ends, diff is fenced, no changes is said', () => {
+  const d = packetDiffSection({from: 'aaaaaaa', to: 'bbbbbbb', diff: '--- a/x\n+++ b/x\n+new'});
+  assert.equal(d.heading, 'Diff since the earlier review (aaaaaaa..bbbbbbb)');
+  assert.match(d.body, /^`{4}diff\n--- a\/x\n\+\+\+ b\/x\n\+new\n`{4}$/);
+  assert.deepEqual(packetDiffSection({from: 'a', to: 'b', diff: ''}), {heading: 'Diff since the earlier review (a..b)', body: 'no changes'});
+});
+
+test('pure finding section: newest entry gives finding lines, earlier entries are named, empty says none', () => {
+  const entry = (number, route, body) => ({number, body, header: [{key: 'kind', value: 'plan-review'}, {key: 'route', value: route}]});
+  const last = entry(5, 'findings', 'kind: plan-review\n- [open] FIVE · evidence: x\n- [note] NOTE · evidence: y\n');
+  const earlier = [entry(2, 'findings', ''), entry(3, 'passed', ''), last];
+  assert.deepEqual(settledFindings(earlier, last), [
+    'Entry 5 (findings):',
+    '- [open] FIVE · evidence: x',
+    '- [note] NOTE · evidence: y',
+    '',
+    'The findings of the earlier entries 2, 3 were settled before entry 5.',
+  ]);
+  assert.deepEqual(settledFindings([last], last), ['Entry 5 (findings):', '- [open] FIVE · evidence: x', '- [note] NOTE · evidence: y']);
+  const empty = entry(4, 'passed', 'kind: plan-review\n');
+  assert.deepEqual(settledFindings([empty], empty), ['Entry 4 (passed):', 'no finding lines']);
+});
+
+test('pure cost text: launcher cost wins, zero reports none, session log prices or says unpriced, no log reports none', () => {
+  assert.equal(costLine('$0.25', {tokens: {}}), 'cost: $0.25');
+  assert.equal(costLine(null, null), 'cost: not reported by the launcher');
+  assert.equal(costLine(null, {cost: 0.5, model: 'm', tokens: {input: 11, cacheWrite: 2, cacheRead: 3, output: 7}}),
+    'cost: $0.50 (from the session log: 11 in, 2 cache-write, 3 cache-read, 7 out)');
+  assert.equal(costLine(null, {cost: null, model: 'none-priced', tokens: {input: 1, cacheWrite: 0, cacheRead: 0, output: 2}}),
+    'cost: unpriced, no price for none-priced (from the session log: 1 in, 0 cache-write, 0 cache-read, 2 out)');
+  assert.equal(costLine(null, {cost: null, model: '', tokens: {input: 0, cacheWrite: 0, cacheRead: 0, output: 0}}),
+    'cost: unpriced, no price for the model (from the session log: 0 in, 0 cache-write, 0 cache-read, 0 out)');
+});
+
+test('pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line', () => {
+  const approved = {text: 'old', reasons: ['the reason']};
+  let M = meaningReReview({meaningMoved: true, sinceMeaning: {text: '--- a\n+++ b\n-old\n+new'}, approved, meaningNow: 'new', meaningAtFrom: 'old', unapproved: false});
+  assert.match(M.join('\n'), /The Meaning changed since the earlier review/);
+  assert.match(M.join('\n'), /`{4}diff\n--- a\n\+\+\+ b\n-old\n\+new\n`{4}/);
+  M = meaningReReview({meaningMoved: false, sinceMeaning: null, approved, meaningNow: 'new', meaningAtFrom: 'old', unapproved: false});
+  const t = M.join('\n');
+  assert.match(t, /Changed in wording only, as the planner says: the reason\. Judge that reason\./);
+  assert.match(t, /Against the Meaning the owner last approved:/);
+  assert.ok(!t.includes('Unchanged since its approval'));
+  M = meaningReReview({meaningMoved: false, sinceMeaning: null, approved: {text: 'same', reasons: []}, meaningNow: 'same', meaningAtFrom: 'same', unapproved: false});
+  assert.equal(M.join('\n'), 'Unchanged since its approval: yes.');
+  M = meaningReReview({meaningMoved: false, sinceMeaning: null, approved: {text: 'same', reasons: []}, meaningNow: 'same', meaningAtFrom: 'same', unapproved: true});
+  assert.equal(M.join('\n'), 'Unchanged since the earlier review; the owner has not approved it yet.');
+});

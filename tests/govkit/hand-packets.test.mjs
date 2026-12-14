@@ -7,9 +7,10 @@ import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync,
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, start, holdsOfDraft, targetOf} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, holdsOfDraft, targetOf, sha1} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
-import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath, researchPacket, tasksPacket, loopPacket, loopInputsOf, splitPacket, sizeOf} from '../../govkit/bin/lib/hand.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP, parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
@@ -1086,3 +1087,74 @@ test('atomic unresolved launch: a wait with no result leaves the launch unresolv
   {state: 'unknown', visible: true, refused: true, launched: false},
   `a missing result leaves the first launch unresolved and visible, and a second hand refuses without launching: ${w.output}`);
 }));
+
+
+// ---- pure packet composition: plain inputs, no repository or launcher.
+test('pure research packet: selected questions are fenced, and missing, unfilled, unparsable or out-of-range questions are refused', () => {
+  const dir = '/plain/drafts', text = question(1, 'Q-ONE').replace(/\n$/, '') + SEP + question(2, 'Q-TWO');
+  const r = researchPacket({dir, text, drafts: {}, questions: [2]});
+  assert.deepEqual(r.numbers, [2]);
+  assert.equal(r.inputs.length, 1);
+  assert.equal(r.inputs[0].heading, 'Question 2');
+  assert.match(r.inputs[0].body, /Q-TWO/);
+  assert.ok(!r.inputs[0].body.includes('Q-ONE'));
+  const all = researchPacket({dir, text, drafts: {}, questions: undefined});
+  assert.deepEqual(all.numbers, [1, 2]);
+  assert.throws(() => researchPacket({dir, text: null, drafts: {}, questions: undefined}), e => e.message.startsWith('no-questions (') && /no draft/.test(e.message));
+  assert.throws(() => researchPacket({dir, text, drafts: {'research.question.md': {sha1: sha1(text)}}, questions: undefined}), e => /not filled in/.test(e.message));
+  assert.throws(() => researchPacket({dir, text: 'not a ledger', drafts: {}, questions: undefined}), e => e.message.startsWith('no-questions ('));
+  assert.throws(() => researchPacket({dir, text, drafts: {}, questions: [3]}), e => /no question 3/.test(e.message));
+  assert.throws(() => researchPacket({dir, text, drafts: {}, questions: null}), e => /--questions takes positions/.test(e.message));
+});
+
+test('pure tasks packet: task scope, pinned eligible terms, related meaning and plan-review notes over plain plan and ledger data', () => {
+  const text = ATOMIC_PLAN(), plan = parsePlan(text);
+  const note = `entry: 2\nkind: plan-review\nrecord: plan-ledger\nplan: p1\naction: plan-review\nroute: findings\ndate: 2026-12-14\nsession: s\nbase: a\nsummary: s\n\n- [note] NOTE-MARK · evidence: x\n`;
+  const r = tasksPacket({text, plan, tasks: [1], commit: 'abc123', planFormat: '', itemCaps: ['notes'], kt: null, ledgerText: note, pinned: null});
+  assert.deepEqual(r.numbers, [1]);
+  assert.deepEqual(r.taskProfile, plan.tasks[0].profile);
+  assert.equal(r.assignment.commit, 'abc123');
+  assert.equal(r.assignment.proof.command, 'test -f search.txt');
+  assert.equal(r.assignment.taskSha1.length, 40);
+  const heads = r.inputs.map(x => x.heading);
+  assert.ok(heads.includes('Task 1'));
+  assert.ok(heads.includes('The pinned terms of task 1'));
+  assert.ok(heads.includes('Meaning: Executive summary'));
+  assert.ok(heads.includes('Notes from the plan review'));
+  assert.ok(r.intro.includes('Actions:" line are approved'));
+  assert.match(r.inputs.find(x => x.heading === 'Task 1').body, /search\.txt/);
+  assert.throws(() => tasksPacket({text, plan, tasks: [9], commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
+  assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
+  const noBlock = text.replace(/### 1\. [^\n]*/, '### One');
+  assert.throws(() => tasksPacket({text: noBlock, plan, tasks: [1], commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
+});
+
+test('pure loop packet and inputs: minimal eligible packet, bounded previous attempt, and delivery correction lines over plain data', () => {
+  const text = ATOMIC_PLAN(), plan = parsePlan(text);
+  const packet = loopPacket({task: 1, title: 'Add search', proof: {command: 'test -f search.txt', expected: 'shows it'}, write: ['search.txt'], read: ['README.md'], actions: ['A']},
+    {steps: 'do it', attempt: 2, failure: 'x'.repeat(4100), diff: '+line', corrections: ['- [corrected] fix it']});
+  assert.match(packet, /^Nothing else of the change is given to you/);
+  assert.match(packet, /## Task 1\. Add search/);
+  assert.match(packet, /The delivery review's lines to fix for task 1/);
+  assert.match(packet, new RegExp(`## The previous attempt \\(attempt 2\\)`));
+  assert.ok(packet.includes('… (cut after 4000 characters)'));
+  assert.ok(!packet.includes('x'.repeat(4001)));
+  assert.throws(() => loopPacket(null), /needs the task it dispatches/);
+  const r = loopInputsOf({text, plan, loop: {task: 1, attempt: 2, failure: 'boom', diff: '+x'}, commit: 'c1', ledgerText: '', pinned: null});
+  assert.deepEqual(r.numbers, [1]);
+  assert.equal(r.assignment.commit, 'c1');
+  assert.equal(r.inputs[0].heading, 'Task 1');
+  assert.match(r.inputs[0].body, /## Task 1/);
+  assert.match(r.inputs[0].body, /## The previous attempt \(attempt 2\)/);
+  assert.throws(() => loopInputsOf({text, plan, loop: {task: 2, attempt: 1}, commit: 'c1'}), e => e.message.startsWith('not-eligible ('));
+  assert.throws(() => loopInputsOf({text: text.replace('Where: a worker', 'Where: here', 1), plan: parsePlan(text.replace('Where: a worker', 'Where: here', 1)), loop: {task: 1, attempt: 1}, commit: 'c1'}), e => e.message.startsWith('planner-only ('));
+});
+
+test('pure packet split and size: short and long packets cut consistently and report their size', () => {
+  const body = Array.from({length: 20}, (_, k) => `## Part ${k}\n\n${'w '.repeat(80)}\n`).join('\n'), tail = '## Result to fill\n\nTAIL\n';
+  assert.deepEqual(splitPacket('short\n', 'tail\n'), ['short\ntail\n']);
+  const parts = splitPacket(body, tail, 2000);
+  assert.ok(parts.length > 1 && parts.join('') === body + tail && parts.every(x => x.length <= 2000));
+  assert.equal(sizeOf('a\n'.repeat(12)), 'It is 12 lines.');
+  assert.equal(sizeOf('x', ['/a/p1.md', '/a/p2.md']), 'It is in 2 parts: read /a/p1.md, /a/p2.md in order, each whole.');
+});

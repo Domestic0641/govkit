@@ -19,7 +19,7 @@ import {parseLedger} from './records.mjs';
 import {hv, firstLine} from './target.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf, pathIn} from './plan.mjs';
-import {hand, handWait, fileLoopEvidence, closeLoopWorker, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
+import {hand, handWait, fileLoopEvidence, closeWorker, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
 import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence, draftOutcomes} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
 import {startTerminal, terminalState, stopTerminal, waitWorker, workerState, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
@@ -511,7 +511,7 @@ export function recover(loop, hands = []) {
       // A filed pass whose worker was left open — an interrupted or refused close at filing, or a host without close — is finished here through the same
       // close path the filing uses; the evidence that earned the pass is never filed again.
       if (h.filed === true || h.state === 'filed') {
-        const closed = closeLoopWorker({launcher: loop.policy?.launcher ?? null, file: h.file ?? null, h});
+        const closed = closeWorker({style: 'worker', launcher: loop.policy?.launcher ?? null, file: h.file ?? null, h});
         if (closed.line) (report.closed ??= []).push(closed.line);
       }
       continue;

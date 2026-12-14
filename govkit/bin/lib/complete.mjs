@@ -100,14 +100,9 @@ export function requirementChanges(items, ids, textOf, plan) {
   return [...ops].map(([capability, list]) => ({capability, ...applyRequirements(textOf(capability), list, {capability, plan})}));
 }
 // ---- read-only readiness: what the delivery gate and completion both check, evaluated without writing anything
-// The same planned requirement application, item state, approval, verified evidence and proposed merge, gathered into one verdict.
-// Every independent blocker is reported together, so a refusal is seen before the delivery passes, not as each one blocks the next.
-export function preflight(ctx, {name, check = null}) {
-  const {repo} = ctx, blockers = [];
-  const def = defaultName(repo), defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
-  const tip = sha(repo, `refs/heads/${CHANGE_PREFIX}${name}`) ?? commitOf(repo, 'HEAD');
-  const plan = parsePlan(tip ? readAt(repo, tip, planFile(name)) ?? '' : '');
-  let es = []; try { es = parseLedger(tip ? readAt(repo, tip, planLedger(name)) ?? '' : '').entries; } catch { /* none */ }
+// The pure readiness decision: every blocker from plain plan, ledger, evidence, item, requirement-change and merge facts.
+export function preflightBlockers({name, plan, es = [], expected = null, check = null, now = null, short: shorten = c => String(c).slice(0, 7), got = {items: {}, notWanted: [], stale: []}, changes = [], preview = {ok: true}, def = 'main', tip = null}) {
+  const blockers = [];
   // The verified evidence: the check this request holds, or the check a passed delivery review recorded. Prose or a bare commit
   // label is history only; a pending, failed or stale result is never a pass.
   // A passed delivery review's own record is the evidence, including a project that declares no check (its state is
@@ -121,8 +116,6 @@ export function preflight(ctx, {name, check = null}) {
   }
   // The candidate and effective trusted settings now: a recorded pass counts only when its typed input identity is this
   // exact candidate, review base and settings, never on matching labels or prose.
-  const reviewed = reviewedPlan(repo, {name, label: `plan ${name}`});
-  const expected = tip ? projectInputs(repo, {name, base: reviewed?.commit ?? null, snapshot: codeId(repo, name, tip)}) : null;
   const recordedCovered = recorded && expected && projectCoverage(recorded, expected, {allowNone: true}) ? recorded : null;
   // The check this request holds counts only when its project check passed (or the project declares none), its inputs are the
   // current candidate's, and every task's result is a pass or a stated observation; a failed or timed-out result is never readiness.
@@ -133,24 +126,21 @@ export function preflight(ctx, {name, check = null}) {
     && !!expected && !!projectCoverage(checkPass, expected, {allowNone: true});
   const current = checkReady ? {code: check.code, onto: check.onto, at: 'the mechanical check'} : recordedCovered;
   if (!current) blockers.push({code: 'evidence', detail: `no current delivery check is recorded as passed with its inputs and verdicts; run govkit deliver-check ${name}`});
-  const now = sha(repo, `refs/heads/${def}`);
   // A recorded pass read against an earlier default is stale readiness. A check made for this very request is not: the default may
   // move while it runs, and completion revalidates the actual merge inputs against the base then.
   if (!checkReady && recorded?.onto && now && recorded.onto !== now)
-    blockers.push({code: 'base', detail: `the default branch moved from ${short(repo, recorded.onto)} to ${short(repo, now)} since the evidence was read against it; check the delivery again`});
+    blockers.push({code: 'base', detail: `the default branch moved from ${shorten(recorded.onto)} to ${shorten(now)} since the evidence was read against it; check the delivery again`});
   // The item state and the approval, as completion reads them.
-  if (!plan.items.length) blockers.push({code: 'plan-invalid', detail: `the plan at ${short(repo, tip)} names no item`});
-  const got = planItems(repo, plan.items, defRef);
+  if (!plan.items.length) blockers.push({code: 'plan-invalid', detail: `the plan at ${shorten(tip)} names no item`});
   for (const x of got.notWanted) blockers.push({code: 'item-not-wanted', detail: x});
   for (const x of got.stale) blockers.push({code: 'item-stale', detail: x});
   if (!es.some(e => hv(e, 'kind') === 'approval')) blockers.push({code: 'approval', detail: `the plan ledger holds no approval of ${name}`});
   // The planned requirement application, against the default branch as it stands: an item whose edit cannot be applied, or a
   // duplicate requirement the default already holds, is named here, before any merge is built.
   if (plan.items.length)
-    for (const r of requirementChanges(got.items, plan.items, c => { try { return readAt(repo, defRef, requirementsFile(c)); } catch { return null; } }, name))
+    for (const r of changes)
       for (const p of r.problems) blockers.push({code: /twice|already exists/.test(p) ? 'duplicate' : 'requirement', detail: `${r.capability}: ${p}`});
   // The pinned candidate merge, evaluated in isolated storage: a conflict or a missing ref names itself and hides nothing else.
-  const preview = previewMerge({repo, plan: name});
   if (!preview.ok) {
     const detail = Array.isArray(preview.detail) ? `the merge of ${CHANGE_PREFIX}${name} into ${def} conflicts in ${preview.detail.join(', ') || '(unknown paths)'}` : String(preview.detail ?? '');
     blockers.push({code: preview.code, detail});
@@ -158,10 +148,30 @@ export function preflight(ctx, {name, check = null}) {
   const shown = current ?? recorded;
   return {ok: blockers.length === 0, blockers, evidence: shown ? {at: shown.at, code: shown.code, onto: shown.onto, recorded: recorded ?? null} : null, base: now ?? null, tip};
 }
-const changeLines = r => [...r.added.map(a => `added R${a.n} · ${a.name}`), ...r.changed.map(c => `changed R${c.n} · ${c.name}`), ...r.removed.map(x => `removed R${x.n} · ${x.name}`)];
-const deliveredText = changes => changes.flatMap(r => changeLines(r).map(l => `${r.capability}: ${l}`));
+// ---- read-only readiness: what the delivery gate and completion both check, evaluated without writing anything
+// The same planned requirement application, item state, approval, verified evidence and proposed merge, gathered into one verdict.
+// Every independent blocker is reported together, so a refusal is seen before the delivery passes, not as each one blocks the next.
+export function preflight(ctx, {name, check = null}) {
+  const {repo} = ctx;
+  const def = defaultName(repo), defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
+  const tip = sha(repo, `refs/heads/${CHANGE_PREFIX}${name}`) ?? commitOf(repo, 'HEAD');
+  const plan = parsePlan(tip ? readAt(repo, tip, planFile(name)) ?? '' : '');
+  let es = []; try { es = parseLedger(tip ? readAt(repo, tip, planLedger(name)) ?? '' : '').entries; } catch { /* none */ }
+  const reviewed = reviewedPlan(repo, {name, label: `plan ${name}`});
+  const expected = tip ? projectInputs(repo, {name, base: reviewed?.commit ?? null, snapshot: codeId(repo, name, tip)}) : null;
+  const now = sha(repo, `refs/heads/${def}`);
+  const got = planItems(repo, plan.items, defRef);
+  const changes = plan.items.length
+    ? requirementChanges(got.items, plan.items, c => { try { return readAt(repo, defRef, requirementsFile(c)); } catch { return null; } }, name)
+    : [];
+  const preview = previewMerge({repo, plan: name});
+  return preflightBlockers({name, plan, es, expected, check, now, short: c => short(repo, c), got, changes, preview, def, tip});
+}
+
+export const changeLines = r => [...r.added.map(a => `added R${a.n} · ${a.name}`), ...r.changed.map(c => `changed R${c.n} · ${c.name}`), ...r.removed.map(x => `removed R${x.n} · ${x.name}`)];
+export const deliveredText = changes => changes.flatMap(r => changeLines(r).map(l => `${r.capability}: ${l}`));
 // The output lines of a merge's requirement changes and items.
-const deliveredLines = d => [...(deliveredText(d?.changes ?? []).map(l => `requirement: ${l}`)), ...(d?.changes?.some(r => changeLines(r).length) ? [] : ['requirements: no change']), `items delivered: ${(d?.items ?? []).join(', ') || 'none'}`];
+export const deliveredLines = d => [...(deliveredText(d?.changes ?? []).map(l => `requirement: ${l}`)), ...(d?.changes?.some(r => changeLines(r).length) ? [] : ['requirements: no change']), `items delivered: ${(d?.items ?? []).join(', ') || 'none'}`];
 // A branch that edits a requirements file directly: requirements change only through the items' blocks.
 const REQ_FILE = /^capabilities\/[^/]+\.md$/;
 const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQ_FILE.test(p));
@@ -173,7 +183,7 @@ const confirmRows = (items, plan) => scenariosOf(Object.fromEntries(Object.entri
   return {key: `${s.item} · ${s.requirement} · ${s.name}`, also: `${s.item} · ${s.requirement} · ${s.scenario} (${s.name})`, by: row?.confirmedBy ?? '', text: row?.text ?? 'no row in the plan'};
 });
 // The check's lines: the rows by who confirms them, and how the completion entry's Scenarios should read.
-const confirmLines = rows => {
+export const confirmLines = rows => {
   const by = who => rows.filter(r => r.by === who), list = rs => rs.map(r => `- ${r.key}: ${r.text}`), L = [];
   if (by('owner').length) L.push('Rows the owner confirms (the Scenarios line holds "observed: <what the owner said they saw, in their words>" or "observed: not observed: <their words accepting without looking>"):', ...list(by('owner')));
   if (by('proof').length) L.push('Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):', ...list(by('proof')));
@@ -223,7 +233,7 @@ function simpleEntry(ctx, t, {yes, where, rows, raised}) {
   return raw;
 }
 // What the owner is told when simple work is merged: what was done, what the check found, the ratings and any raise (the cost and the requirement text are added after the merge).
-function simpleReport(repo, t, ledger, {ratings, check, offered, yes}) {
+export function simpleReport(ledger, {ratings, check, offered, yes}) {
   const where = yesWhere(ledger);
   const done = ledger.filter(e => hv(e, 'kind') === 'evidence').map(e => `- task ${hv(e, 'task') || '?'}: ${hv(e, 'summary').replace(new RegExp(`^task ${hv(e, 'task') || '$^'}:\\s*`), '')}${hv(e, 'worker') ? ` (worker ${hv(e, 'worker')})` : ''}`);
   const actions = ledger.filter(e => hv(e, 'kind') === 'evidence').flatMap(e => {
@@ -241,7 +251,7 @@ function simpleReport(repo, t, ledger, {ratings, check, offered, yes}) {
   };
 }
 // The text of each requirement a merge added or changed, as it reads in the capability.
-const appliedText = changes => changes.flatMap(r => [...r.added, ...r.changed].map(x => {
+export const appliedText = changes => changes.flatMap(r => [...r.added, ...r.changed].map(x => {
   const m = new RegExp(`^### Requirement: .*\\(R${x.n}\\)\\n[\\s\\S]*?(?=\\n### Requirement: |\\n## |(?![\\s\\S]))`, 'm').exec(r.text);
   return `- ${r.capability} R${x.n} · ${x.name}${m ? `\n${m[0].replace(/\n+$/, '').split('\n').map(l => `    ${l}`).join('\n')}` : ''}`;
 }));
@@ -430,7 +440,7 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
     return report([`merge: clean`, `project check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan)), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
-  const said = simple ? simpleReport(repo, t, simpleLedger, {ratings: ratingLines(repo, t, tip), check: m.check, offered, yes: yesOf(simpleLedger)}) : null;
+  const said = simple ? simpleReport(simpleLedger, {ratings: ratingLines(repo, t, tip), check: m.check, offered, yes: yesOf(simpleLedger)}) : null;
   if (said) said.tests = (() => { try { return testsLines(repo, t, tip); } catch { return []; } })();
   if (said) said.limits = limits && limitsChanged(limits) ? limitLines(limits, collapseWords(owner)).map(l => `- ${l}`) : [];
   if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again: the merge is built anew on the new tip.`, 'Nothing was changed.');

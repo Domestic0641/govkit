@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, existsSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
+import {start, open, draftPlan, planWrittenBasics, planWrittenVerdict, routeCheckGate, changedDraftKeys, draftHolds} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -563,3 +563,57 @@ test('partly check when openness is raised on a review-first plan to ask-first: 
   assert.match(out, /Put this to the owner:/);
   assert.match(out, /with --owner/);
 }));
+
+
+// ---- pure --check plan, draft and ledger decisions over plain data.
+const T6 = {name: 'p1', label: 'plan p1'};
+
+test('pure: planWrittenBasics checks the plan text, title, item list and printable tasks from plain data', () => {
+  assert.throws(() => planWrittenBasics({t: T6, text: '', plan: null, expected: ['alpha']}), e => /^no-plan-file \(retry-safe\): plans\/p1\/plan\.md is not in the worktree; write the plan there\./.test(e.message));
+  const base = {name: 'p1', items: ['alpha'], tasks: [{n: null, title: 'Write the tasks'}, {n: 1, title: 'Add search'}]};
+  assert.throws(() => planWrittenBasics({t: T6, text: 'x', plan: {...base, name: 'other'}, expected: ['alpha']}), e => /^plan-invalid \(retry-safe\): the plan's title names "other", not p1\./.test(e.message));
+  assert.throws(() => planWrittenBasics({t: T6, text: 'x', plan: {...base, items: ['beta']}, expected: ['alpha']}), e => /^plan-invalid \(retry-safe\): the plan's items are beta; the change was opened for alpha\. A plan keeps the items it was opened for\./.test(e.message));
+  assert.doesNotThrow(() => planWrittenBasics({t: T6, text: 'x', plan: {...base, items: ['alpha', 'beta']}, expected: ['beta', 'alpha']}));
+  const partly = planWrittenBasics({t: T6, text: 'x', plan: base, placeholders: ['Write the tasks'], partly: true, expected: ['alpha']});
+  assert.deepEqual(partly.plan.tasks.map(x => x.n), [1]);
+  assert.deepEqual(planWrittenBasics({t: T6, text: 'x', plan: base, placeholders: ['Write the tasks'], partly: false, expected: ['alpha']}).plan.tasks.map(x => x.n), [null, 1]);
+});
+
+test('pure: planWrittenVerdict lists mechanical problems, accepts a partly Meaning with only tasks missing, and refuses taken and stale items', () => {
+  assert.throws(() => planWrittenVerdict({t: T6, bad: ['A: one', 'B: two'], mechanical: ['C: three']}), e => e.message === 'plan-invalid (retry-safe): A: one\n  B: two\n  C: three. Nothing was committed.');
+  assert.deepEqual(planWrittenVerdict({t: T6, bad: ['Tests: missing'], partly: true, notes: ['note one']}), {pending: ['Tests: missing'], notes: ['note one']});
+  assert.throws(() => planWrittenVerdict({t: T6, bad: ['Tests: missing', 'Other: wrong'], partly: true}), e => /^plan-invalid \(retry-safe\): Tests: missing; Other: wrong\./.test(e.message));
+  assert.throws(() => planWrittenVerdict({t: T6, bad: ['Tests: missing'], partly: false}), e => /^plan-invalid \(retry-safe\): Tests: missing\./.test(e.message));
+  const many = Array.from({length: 10}, (_, i) => `Problem ${i + 1}: x`);
+  assert.throws(() => planWrittenVerdict({t: T6, bad: many}), e => /Problem 8: x \(\+2 more\)/.test(e.message));
+  assert.throws(() => planWrittenVerdict({t: T6, taken: [{id: 'alpha', plan: 'p2'}, {id: 'beta', plan: 'p3'}]}), e => /^item-taken \(stop\): the item alpha is already planned by the open plan p2; the item beta is already planned by the open plan p3; one item has one plan\./.test(e.message));
+  assert.throws(() => planWrittenVerdict({t: T6, stale: [{id: 'alpha', why: ['it moved'], stage: 'intent'}]}), e => /^item-stale \(owner-action\): the item alpha is stale: it moved; draft it again \(govkit draft p1 item alpha\), submit it \(govkit record submit p1 item --id alpha\), and have the owner approve it against the requirements as they are now\./.test(e.message));
+  assert.throws(() => planWrittenVerdict({t: T6, stale: [{id: 'alpha', why: ['it moved'], stage: 'open'}]}), e => /it is approved with the plan rather than through a separate intent-approval route/.test(e.message));
+});
+
+test('pure: routeCheckGate compares plain fingerprints with the stored check and skips owner-free and unchecked routes', () => {
+  const drafts = {'plan.md': 'a', 'plan-ledger.approval.md': 'b'};
+  assert.doesNotThrow(() => routeCheckGate({action: 'planning', name: 'plan written', t: T6, stopped: true, byItem: false, drafts, was: {group: 'plan written', drafts: {...drafts}}}));
+  assert.throws(() => routeCheckGate({action: 'planning', name: 'plan written', t: T6, stopped: true, byItem: false, drafts, was: null}), e => /^no-check \(stop\): no check was run for plan written; run govkit route planning p1 "plan written" --check, show the owner what it checked, and ask again\./.test(e.message));
+  assert.throws(() => routeCheckGate({action: 'planning', name: 'plan written', t: T6, stopped: true, byItem: false, drafts, was: {group: 'intent approved', drafts}}), e => /^no-check \(stop\)/.test(e.message));
+  assert.throws(() => routeCheckGate({action: 'planning', name: 'plan written', t: T6, stopped: true, byItem: false, drafts: {'plan.md': 'changed', 'plan-ledger.approval.md': 'b'}, was: {group: 'plan written', drafts}}), e => /^changed-since-check \(stop\): plan\.md changed since the check \(an owner is asked only about what was checked\); check again: govkit route planning p1 "plan written" --check, and show the owner the changed text\./.test(e.message));
+  assert.doesNotThrow(() => routeCheckGate({action: 'planning', name: 'plan written', t: T6, stopped: true, byItem: true, drafts: {}, was: null}));
+  assert.doesNotThrow(() => routeCheckGate({action: 'planning', name: 'corrected', t: T6, stopped: true, byItem: false, drafts: {}, was: null}));
+  assert.doesNotThrow(() => routeCheckGate({action: 'planning', name: 'plan written', t: T6, stopped: false, byItem: false, drafts: {}, was: null}));
+  assert.deepEqual(changedDraftKeys({drafts: {a: '1', b: '2'}, was: {drafts: {a: '1', b: '3', c: '4'}}}), ['b', 'c']);
+  assert.deepEqual(changedDraftKeys({drafts: {a: '1'}, was: null}), ['a']);
+});
+
+test('pure: draftHolds returns the current conditions, a kept draft\'s conditions, or upgrades a kept simple draft that left the simple path', () => {
+  const now = {simple: false, holds: ['beyond']}, simpleNow = {simple: true, holds: ['simple']};
+  assert.equal(draftHolds({open: true, started: null, file: 'x.md', making: false, now}), now);
+  assert.equal(draftHolds({open: false, started: null, file: 'x.md', making: false, now}), null);
+  assert.equal(draftHolds({open: false, started: {drafts: {'x.md': {sha1: 's'}}}, file: 'x.md', making: false, now}), null);
+  const keptSimple = {drafts: {'x.md': {sha1: 's', holds: {simple: true, holds: ['simple']}}}};
+  assert.equal(draftHolds({open: false, started: keptSimple, file: 'x.md', making: false, now}), now);
+  assert.equal(draftHolds({open: false, started: keptSimple, file: 'x.md', making: false, now: simpleNow}), keptSimple.drafts['x.md'].holds);
+  const keptOther = {simple: true, holds: ['kept']};
+  assert.equal(draftHolds({open: false, started: {drafts: {'x.md': {sha1: 's', holds: keptOther}}}, file: 'x.md', making: false, now: simpleNow}), keptOther);
+  assert.equal(draftHolds({open: false, started: keptSimple, file: 'x.md', making: true, now: simpleNow}), simpleNow);
+  assert.equal(draftHolds({open: false, started: {drafts: {'x.md': {sha1: 's'}}}, file: 'x.md', making: false, now}), null);
+});

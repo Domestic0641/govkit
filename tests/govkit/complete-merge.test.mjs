@@ -7,7 +7,8 @@ import {writeFileSync, existsSync, readdirSync, cpSync, mkdirSync} from 'node:fs
 import {join} from 'node:path';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
-import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
+import {accepted as acceptedRoute, simpleReport, preflightBlockers} from '../../govkit/bin/lib/complete.mjs';
+import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -353,29 +354,56 @@ test('simple work by the yes to its item: the merge reads that yes and says so i
   });
 }));
 
-for (const [label, summary] of [['the summary starts with it', 'task 1: Add search'], ['the summary does not', 'Add search']]) {
-  test(`simple work: the route merges and the report's line for a task holds the task's number once (${label})`, () => inRepo(repo => {
-    seed(repo); approveIntent(repo, {items: {alpha: {}}});
-    const wt = openAndPlan(repo, {plan: SIMPLE()});
-    start(ctx(wt), {action: 'execute', name: 'p1'});
-    writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
-    const file = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
-    fill(file, {extra: {summary, outcome: 'done', task: '1', worker: 'w1 · test'}});
-    route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'});
-    passDeliveryReview(wt);
-    const done = reportOf(merge(wt).output).split('What was done:\n')[1].split('\n\n')[0];
-    assert.equal((done.match(/\btask 1\b/g) ?? []).length, 1, done);
-  }));
-}
+const hdr = o => Object.entries(o).map(([key, value]) => ({key, value}));
+const reportLedger = ({summary = 'task 1: Add search', actions = '- delete the old index file · where: notes/index.db', worker = 'w1 · test'} = {}) => [
+  {header: hdr({kind: 'approval', approved: 'what is wanted', authority: 'yes, plan it now'})},
+  {header: hdr({kind: 'evidence', task: '1', summary, worker}), body: `## Actions that needed a yes\n${actions}\n`},
+  {header: hdr({kind: 'delivery-review', route: 'passed', summary: 'DELIVERY-REVIEW-MARK'}), body: '## Findings\n- [note] a note\n'},
+];
+test('pure: simple report holds the task number once, the actions taken and the check findings from plain ledger entries', () => {
+  for (const [label, summary] of [['the summary starts with it', 'task 1: Add search'], ['the summary does not', 'Add search']]) {
+    const report = simpleReport(reportLedger({summary}), {ratings: ['Risk: low: R', 'Openness: low: O'], check: 'no check named', offered: [{id: 'f1', for: 'notes', summary: 'Index notes'}], yes: 'yes, plan it now'});
+    assert.deepEqual(report.done, ['- task 1: Add search (worker w1 · test)'], label);
+    assert.deepEqual(report.actions, ['- task 1: delete the old index file · where: notes/index.db']);
+    assert.deepEqual(report.found, ['- delivery review: passed · DELIVERY-REVIEW-MARK', '  [note] a note', '- project check: no check named']);
+    assert.deepEqual(report.ratings, ['- Risk: low: R', '- Openness: low: O']);
+    assert.deepEqual(report.offered, ['- f1 · for notes · Index notes (offered; put to the owner at the next ask about what is wanted)']);
+    assert.equal(report.where, 'to what is wanted');
+  }
+  const none = simpleReport(reportLedger({actions: 'none'}), {ratings: [], check: 'none', offered: [], yes: 'given at the plan'});
+  assert.deepEqual(none.actions, ['- none was taken']);
+  assert.deepEqual(none.ratings, ['- none']);
+  assert.deepEqual(none.offered, ['- none']);
+  assert.equal(none.where, 'to what is wanted');
+  const given = simpleReport([{header: hdr({kind: 'approval', approved: 'the plan', authority: 'given at the plan'})}], {ratings: [], check: 'none', offered: [], yes: 'given at the plan'});
+  assert.equal(given.where, 'given at the plan');
+  assert.deepEqual(simpleReport([], {ratings: [], check: 'x', offered: [], yes: 'y'}).done, ['- no evidence entry']);
+});
 
-test('simple work: the report lists the actions the evidence says were taken, or says none was', () => inRepo(repo => {
-  const wt = simpleToCompletion(repo, {actions: '- delete the old index file · where: notes/index.db'});
-  assert.match(reportOf(merge(wt).output), /Actions that needed a yes, taken:\n- task 1: delete the old index file · where: notes\/index\.db\n/);
-}));
-test('simple work: with no action taken the report says so', () => inRepo(repo => {
-  const wt = simpleToCompletion(repo, {actions: 'none'});
-  assert.match(reportOf(merge(wt).output), /Actions that needed a yes, taken:\n- none was taken\n/);
-}));
+test('pure: preflight decision lists every blocker from plain facts and is ready with a matching pass', () => {
+  const id = 'a'.repeat(64), code = 'c'.repeat(40), onto = 'd'.repeat(40), now = 'e'.repeat(40);
+  const approval = {header: hdr({kind: 'approval'})};
+  const expected = {version: INPUT_VERSION, id, code, onto};
+  const check = {code, onto, state: 'passed', inputs: {version: INPUT_VERSION, project: id, proofs: {}}, proofResults: [{verdict: 'passed'}]};
+  const base = {name: 'p1', plan: {items: ['alpha']}, es: [approval], expected, check, now: onto, got: {items: {}, notWanted: [], stale: []}, changes: [], preview: {ok: true}, def: 'main', tip: 'f'.repeat(40)};
+  const ready = preflightBlockers(base);
+  assert.equal(ready.ok, true); assert.deepEqual(ready.blockers, []); assert.equal(ready.evidence.at, 'the mechanical check');
+  // A recorded pass read against an earlier default is stale readiness.
+  const body = ['## Proofs run', '', '## Mechanical check', `- Project check: \`true\` passed`, `- Inputs: version ${INPUT_VERSION} · project ${id}`, '- Verdicts: project passed; task 1 passed', `- Checked on: code ${code} · default branch ${onto} · project check passed`, 'flags: none'].join('\n');
+  const review = {header: hdr({kind: 'delivery-review', base: 'b'.repeat(40)}), body};
+  const moved = preflightBlockers({...base, check: null, es: [approval, review], now});
+  assert.equal(moved.ok, false);
+  assert.ok(moved.blockers.some(b => b.code === 'base' && /default branch moved from ddddddd to eeeeeee/.test(b.detail)));
+  assert.ok(moved.evidence, 'the earlier delivery evidence stays readable');
+  // Independent blockers are all listed together.
+  const both = preflightBlockers({...base, check: null, es: [approval], changes: [{capability: 'notes', problems: ['add "X": a requirement of that name already exists in notes']}],
+    preview: {ok: false, code: 'merge-conflict', detail: ['search.txt']}, got: {items: {}, notWanted: ['the item beta is not on the records branch'], stale: ['the item gamma is stale: notes R1 changed']}});
+  assert.deepEqual(both.blockers.map(b => b.code), ['evidence', 'item-not-wanted', 'item-stale', 'duplicate', 'merge-conflict']);
+  assert.match(both.blockers[0].detail, /no current delivery check is recorded as passed/);
+  assert.match(both.blockers[4].detail, /conflicts in search\.txt/);
+  const invalid = preflightBlockers({...base, check: null, plan: {items: []}, es: [], got: {items: {}, notWanted: [], stale: []}, changes: []});
+  assert.deepEqual(invalid.blockers.map(b => b.code), ['evidence', 'plan-invalid', 'approval']);
+});
 
 test('simple work: the report names the cost although the kit that is running lived in the worktree the merge removes', () => inRepo(repo => {
   const wt = simpleToCompletion(repo), live = join(wt, '.govkit', 'kit-in-worktree');

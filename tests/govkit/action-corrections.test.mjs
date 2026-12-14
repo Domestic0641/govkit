@@ -17,7 +17,7 @@ import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, r
 import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryReview, execute, draftsIn, add} from './flow.mjs';
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {level, hold} from '../../govkit/bin/lib/level.mjs';
-import {reviewedPlan, writtenPlan, checkReviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {reviewedPlan, writtenPlan, checkReviewedPlan, nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo} from '../../govkit/bin/lib/action.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {nextOf} from '../../govkit/bin/lib/action.mjs';
 import {PLAN} from './fixtures.mjs';
@@ -292,7 +292,7 @@ test('a route out of planning that starts planning itself at the open stage make
 const entryText = (n, kind, route, authority = 'none needed') => `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\nplan: p1\naction: x\nroute: ${route}\ndate: 2026-12-05\nsession: s\nauthority: ${authority}\nbase: abc\nsummary: s\n\n## Findings\nnone\n`;
 const ledgerOf = (...es) => ['# Plan ledger: p1', ...es.map((e, i) => entryText(i + 1, ...e).replace(/\n$/, ''))].join('\n\n---\n\n') + '\n';
 
-test('roundsSince: counted from the ledger text alone', () => {
+test('pure: roundsSince counted from the ledger text alone', () => {
   const same = (es, count, entries) => assert.deepEqual(roundsSince(ledgerOf(...es)), {count, entries});
   same([], 0, []);
   // plan and delivery reviews with findings count together, after the approval
@@ -314,7 +314,7 @@ test('roundsSince: counted from the ledger text alone', () => {
   assert.throws(() => roundsSince('# title\n\n---\n\nentry: 1\nnot a header line\n'), /cannot be counted/);
 });
 
-test('roundsSince: contiguous evidence of one route is one round, across tasks or bases; a review, a separate return or another route counts again', () => {
+test('pure: roundsSince contiguous evidence of one route is one round; a review, a separate return or another route counts again', () => {
   const ev = (n, route, {task = '1', summary = 's', base = 'abc'} = {}) => entryText(n, 'evidence', route)
     .replace(/^base: abc$/m, `base: ${base}`)
     .replace(/^summary: s$/m, `summary: ${summary}`)
@@ -1148,3 +1148,96 @@ test('itemCovered: mechanical item coverage refuses a simple plan outside its it
   assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output, /^check passed: planning for plan p1: plan written can be taken\.$/m);
   assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: execute for plan p1$/m);
 }));
+
+
+// ---- pure routing, next-step, correction and disposition decisions over plain facts.
+const T6 = {name: 'p1', label: 'plan p1'};
+const DOC = {actions: [{id: 'planning'}, {id: 'plan-review'}, {id: 'execute'}, {id: 'delivery-review'}, {id: 'completion'}, {id: 'worker'}]};
+const R = (action, route, to) => ({action, route, to});
+
+test('pure: nextDecision sends findings and blocked to planning, keeps a held build at the hold, and ends an unoffered target', () => {
+  assert.equal(nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'findings', 'planning')}).action, 'planning');
+  assert.equal(nextDecision({doc: DOC, t: T6, stage: 'open', last: R('execute', 'blocked', 'execute')}).action, 'planning');
+  const held = nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'passed', 'execute'), reviewed: true, held: {state: 'held', words: 'until they say go', since: 'abc'}});
+  assert.equal(held.action, null); assert.equal(held.held.state, 'held');
+  assert.match(held.why, /is held by the owner/);
+  const ended = nextDecision({doc: DOC, t: T6, stage: 'open', last: R('planning', 'withdrawn', 'integrated')});
+  assert.deepEqual([ended.action, ended.ended], [null, 'withdrawn']);
+  assert.equal(nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'passed', 'execute'), reviewed: true}).action, 'execute');
+});
+
+test('pure: nextDecision asks for plan review when a rating raise left no review, on a re-check, and puts an unapproved reviewed plan to the owner', () => {
+  const last = R('plan-review', 'passed', 'execute');
+  assert.match(nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: false}).why, /A rating was raised after the plan was written/);
+  assert.match(nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: true, again: 'the openness was raised (abc) after a plan review passed'}).why, /re-check|checked again|openness was raised/);
+  const plain = nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: true, unapproved: true, itemYes: false});
+  assert.equal(plain.action, 'planning'); assert.match(plain.why, /reviewed before the owner was asked/);
+  const item = nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: true, unapproved: true, itemYes: true});
+  assert.match(item.why, /left the simple path/);
+  const passedToPlanning = nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'passed', 'planning'), reviewed: true, unapproved: true});
+  assert.equal(passedToPlanning.action, 'planning');
+});
+
+test('pure: nextDecision says meaning, in place and the held in-place mark from plain stage and record facts', () => {
+  const meaning = nextDecision({doc: DOC, t: T6, stage: 'meaning', inPlace: true, folder: '/repo/.govkit/worktrees/p1'});
+  assert.equal(meaning.action, 'planning'); assert.match(meaning.why, /at meaning, not approved/); assert.match(meaning.why, /done in place/); assert.match(meaning.why, /\.govkit\/worktrees\/p1/);
+  const none = nextDecision({doc: DOC, t: T6, stage: 'intent', last: null, rec: null});
+  assert.equal(none.stage, 'intent'); assert.match(none.why, /no route has been committed/);
+  const rec = {action: 'planning', route: 'intent approved'};
+  assert.match(nextDecision({doc: DOC, t: T6, stage: 'intent', rec}).why, /on the records branch/);
+  const held = nextDecision({doc: DOC, t: T6, stage: 'intent', rec, heldMark: {words: 'yes', items: ['alpha']}});
+  assert.match(held.why, /marked as done in place/); assert.match(held.why, /govkit open p1 --items alpha/);
+  const openNone = nextDecision({doc: DOC, t: T6, stage: 'open', last: null});
+  assert.equal(openNone.why, 'no route has been committed for the plan yet.');
+});
+
+test('pure: reviewedPlanRefusal gives every reviewed-plan refusal in plain wording and order', () => {
+  const tail = 'Nothing was committed.';
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: null, wasSimple: false}), e => /^plan-moved \(stop\): no review of this plan has passed/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: null, wasSimple: true}), e => /^plan-raised \(stop\): a rating was raised/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, again: 'the openness was raised'}), e => /^recheck-due \(stop\): the openness was raised; run: govkit start plan-review p1\./.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, unapproved: true, itemYes: true}), e => /^plan-not-approved \(owner-action\)/.test(e.message) && /left the simple path/.test(e.message) && /govkit route planning p1 "plan approved"/.test(e.message));
+  assert.doesNotThrow(() => reviewedPlanRefusal({t: T6, tail, forAsk: true, reviewed: {commit: 'abc'}, unapproved: true}));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, written: {commit: 'def'}, writtenAfterReview: true, writtenShort: 'def123', reviewedShort: 'abc123'}), e => /written again \(def123\) after its review passed \(abc123\)/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, dropped: ['the item alpha was dropped']}), e => /^item-not-wanted \(stop\): the item alpha was dropped/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, moved: 'the item alpha changed'}), e => /^plan-moved \(stop\): the item alpha changed/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, planChanged: true, inPlanning: true, standsShort: 'abc123'}), e => /the plan changed after its review passed \(abc123\)/.test(e.message) && /take the route corrected/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, planChanged: true, inPlanning: false, standsShort: 'abc123'}), e => /take the route findings/.test(e.message));
+});
+
+test('pure: routesOfAction adds findings, blocked and the planning-only owner routes; routeNamed refuses an unknown route with the names', () => {
+  const a = {routes: [{name: 'passed', to: 'execute', kind: 'next', decided: []}]};
+  assert.deepEqual(routesOfAction({a, action: 'plan-review'}).map(r => r.name), ['passed', 'blocked', 'findings']);
+  assert.deepEqual(routesOfAction({a, action: 'planning'}).map(r => r.name), ['passed', 'blocked', 'findings', 'plan approved', 'done in place']);
+  assert.equal(routeNamed({a, action: 'plan-review', name: 'passed'}).r.to, 'execute');
+  assert.throws(() => routeNamed({a, action: 'plan-review', name: 'pased'}), e => /^no-such-route \(retry-safe\): "pased" is not a route of plan-review; the routes are: passed, blocked, findings/.test(e.message) && /did you mean passed\?/.test(e.message));
+});
+
+test('pure: routeWorkerOutRefusal refuses a normal route while a worker is out, and lets the giving-up routes stop it', () => {
+  const outNow = [{id: 'w1', unit: 'tasks'}];
+  assert.throws(() => routeWorkerOutRefusal({action: 'execute', name: 'delivered', t: T6, outNow}), e => /^worker-out \(stop\): delivered is refused: the worker w1 \(tasks\) handed for execute is still out/.test(e.message) && /govkit hand stop w1 --why "<reason>"/.test(e.message));
+  for (const name of ['blocked', 'findings', 'withdrawn']) assert.doesNotThrow(() => routeWorkerOutRefusal({action: 'execute', name, t: T6, outNow}));
+  assert.doesNotThrow(() => routeWorkerOutRefusal({action: 'execute', name: 'delivered', t: T6, outNow: []}));
+});
+
+const LINES = [{entry: 2, n: 1, status: 'corrected'}, {entry: 2, n: 2, status: 'accepted'}, {entry: 2, n: 3, status: 'corrected'}];
+const TASKS = [{n: 1}, {n: 2}, {n: 3}];
+test('pure: dispositionsOf maps plain delivery lines and refuses missing, stale, duplicate and impossible declarations', () => {
+  const d = dispositionsOf({declared: ['2.3=2,1', '2.1=review', '2.2=review'], lines: LINES, tasks: TASKS, reviewEntry: 2});
+  assert.deepEqual(d.lines, ['2.1=review', '2.2=review', '2.3=1,2']);
+  assert.deepEqual([...d.tasks].sort(), [1, 2]); assert.equal(d.reviewEntry, 2);
+  assert.throws(() => dispositionsOf({declared: [], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /^no-disposition \(retry-safe\): each corrected or accepted delivery line/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1', '2.1=review'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /finding 2\.1 is given more than once/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1', '2.2=review', '2.3=2', '9.1=1'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /the disposition 9\.1 does not answer/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /^no-disposition/.test(e.message) && /still say what the delivery needs/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1'], lines: [{entry: 2, n: 1, status: 'accepted'}], tasks: TASKS, reviewEntry: 2}), e => /finding 2\.1 is accepted, not corrected: it reopens no task/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=9'], lines: [{entry: 2, n: 1, status: 'corrected'}], tasks: TASKS, reviewEntry: 2}), e => /task 9 is not an approved task/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['bad'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /--disposition takes FINDING=review/.test(e.message));
+});
+
+test('pure: correctedTo chooses execute or the delivery review from tasks, done tasks and reopened repairs', () => {
+  assert.deepEqual(correctedTo({tasks: TASKS, delivered: [1, 2, 3]}), {to: 'delivery-review', todo: []});
+  assert.deepEqual(correctedTo({tasks: TASKS, delivered: [1]}), {to: 'execute', todo: [TASKS[1], TASKS[2]]});
+  assert.equal(correctedTo({tasks: TASKS, delivered: [1, 2, 3], reopened: 1}).to, 'execute');
+  assert.equal(correctedTo({tasks: [], delivered: []}).to, 'execute');
+});

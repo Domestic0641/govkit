@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {Refusal, next, start, open, draftPlan, checkReviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan, checkReviewedPlan, readyItemChecks, openPlanDraft, openCheckGate} from '../../govkit/bin/lib/action.mjs';
 import {sha1} from '../../govkit/bin/lib/target.mjs';
 import {draft, items, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {status} from '../../govkit/bin/lib/hand.mjs';
@@ -691,3 +691,30 @@ test('a later change of the same name is made in the emptied folder of an ended 
   const again = wtOf(repo);
   assert.equal(again, wt); assert.match(git(repo, 'branch', '--list', 'change/p1'), /change\/p1/); assert.ok(readdirSync(wt).length > 0, 'the change is made in the same folder');
 }));
+
+
+// ---- pure item and draft validation over plain facts.
+const T6 = {name: 'p1', label: 'plan p1'};
+
+test('pure: readyItemChecks refuses a drafted item not submitted, an unknown item, a not-ready item and a stale item with its stage wording', () => {
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: [], hasDraft: {alpha: true}, states: {}, overlay: {}, stale: {}}), e => /^item-not-submitted \(retry-safe\): the item alpha is drafted \(\/d\/item\.alpha\.md\) and not yet submitted; submit it first: govkit record submit p1 item --id alpha\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['beta'], known: ['alpha'], hasDraft: {beta: false}, states: {}, overlay: {}, stale: {}}), e => /^no-such-item \(retry-safe\): "beta" is neither a drafted item nor a wanted item on records; the items are alpha\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'waiting'}, overlay: {}, stale: {}}), e => /^item-not-ready \(stop\): the item alpha is not ready: waiting\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {}, stale: {alpha: ['notes.md moved']}}), e => /^item-stale \(owner-action\): the item alpha is stale: notes\.md moved; draft it again .*have the owner approve it against the requirements as they are now\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'open', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {}, stale: {alpha: ['notes.md moved']}}), e => /it is approved with the plan rather than through a separate intent-approval route/.test(e.message));
+  assert.doesNotThrow(() => readyItemChecks({t: T6, stage: 'open', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {alpha: {}}, stale: {alpha: ['notes.md moved']}}));
+  assert.doesNotThrow(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {}, stale: {alpha: []}}));
+});
+
+test('pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check', () => {
+  assert.throws(() => openPlanDraft({t: T6, plan: '', wanted: ['alpha', 'beta'], planExists: false}), e => /^no-plan-draft \(retry-safe\): the plan is not drafted: govkit draft p1 plan --items alpha,beta; the owner is asked about it, and then the change is opened\./.test(e.message));
+  const text = '# Plan: p1\n\nItems: alpha, beta\n';
+  assert.throws(() => openPlanDraft({t: T6, plan: text, wanted: ['alpha'], planExists: true}), e => /^bad-items \(retry-safe\): the plan draft is for the items alpha, beta, not alpha\./.test(e.message));
+  assert.deepEqual(openPlanDraft({t: T6, plan: text, wanted: ['beta', 'alpha'], planExists: true}).items, ['alpha', 'beta']);
+  assert.throws(() => openCheckGate({t: T6, startedCheck: null}), e => /^no-check \(stop\): no check was run on the plan draft; run govkit route planning p1 "plan written" --check, show the owner what it checked, and ask again\./.test(e.message));
+  assert.throws(() => openCheckGate({t: T6, startedCheck: {group: 'intent approved'}}), e => /^no-check \(stop\)/.test(e.message));
+  assert.throws(() => openCheckGate({t: T6, startedCheck: {group: 'plan written'}, changed: ['plan.md', 'item.alpha.md']}), e => /^changed-since-check \(stop\): plan\.md, item\.alpha\.md changed since the check \(an owner is asked only about what was checked\); check again: govkit route planning p1 "plan written" --check, and show the owner the changed text\./.test(e.message));
+  assert.doesNotThrow(() => openCheckGate({t: T6, startedCheck: {group: 'plan written'}, changed: []}));
+  assert.doesNotThrow(() => openCheckGate({t: T6, itemYes: {words: 'yes'}, startedCheck: null, changed: ['plan.md']}));
+  assert.doesNotThrow(() => openCheckGate({t: T6, reviewFirst: true, startedCheck: null, changed: ['plan.md']}));
+});

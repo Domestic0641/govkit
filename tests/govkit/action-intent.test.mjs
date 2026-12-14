@@ -7,7 +7,7 @@ import {writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} 
 import {dirname, join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan, loopTasks} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan, loopTasks, startAdmission, nextDecision, itemsOf, draftPlanRefusal, freshPlanDecision} from '../../govkit/bin/lib/action.mjs';
 import {deliverCheck, repairTasks} from '../../govkit/bin/lib/deliver.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
@@ -1484,3 +1484,58 @@ test('correction routing guard: a mixed correction changes an approved task term
   writeFileSync(p, read(p).replace('Proof: `test -f search.txt && test -s search.txt` shows the file is not empty', 'Proof: `test -f search.txt && test -s search.txt` shows a non-empty file'));
   assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${second[0]}=review`]}).output, /^next: execute for plan p1$/m, 'a genuine mixed repair still reopens work');
 }));
+
+
+// ---- pure start, draft, item and approval decisions over plain facts.
+const T6 = {name: 'p1', label: 'plan p1'};
+const DOC6 = {actions: [{id: 'planning'}, {id: 'plan-review'}, {id: 'execute'}, {id: 'completion'}, {id: 'worker'}]};
+const entry6 = (pairs, number = 1) => ({number, header: Object.entries(pairs).map(([key, value]) => ({key, value}))});
+
+test('pure: startAdmission refuses a held build, a wrong next action and a plan of the name on the default branch', () => {
+  const held = {held: true, action: null, why: 'held: plan p1 is held by the owner'};
+  assert.throws(() => startAdmission({t: T6, stage: 'open', action: 'execute', n: held}), e => /^held \(stop\): execute is refused: held: plan p1 is held by the owner/.test(e.message) && /Nothing was written\./.test(e.message));
+  for (const action of ['planning', 'plan-review', 'delivery-review']) assert.doesNotThrow(() => startAdmission({t: T6, stage: 'open', action, n: held}));
+  assert.throws(() => startAdmission({t: T6, stage: 'open', action: 'execute', n: {action: 'planning'}}), e => /^not-next \(stop\): the next action for plan p1 is planning, not execute\. Run: govkit start planning p1\./.test(e.message));
+  assert.throws(() => startAdmission({t: T6, stage: 'open', action: 'execute', n: {action: null}}), e => /is nothing \(it ended\), not execute\./.test(e.message));
+  assert.throws(() => startAdmission({t: T6, stage: 'intent', action: 'planning', n: {}, planOnDefault: true}), e => /^plan-exists \(stop\): plans\/p1\/ is on the default branch: a plan of that name was opened before; choose another name\./.test(e.message));
+  assert.doesNotThrow(() => startAdmission({t: T6, stage: 'open', action: 'execute', n: {action: 'execute'}, planOnDefault: true}));
+});
+
+test('pure: nextDecision states planning next for intent with no route, a records route, and a held in-place yes', () => {
+  const none = nextDecision({doc: DOC6, t: T6, stage: 'intent', last: null, rec: null});
+  assert.deepEqual([none.action, none.last, none.stage], ['planning', null, 'intent']);
+  assert.match(none.why, /no route has been committed for plan p1, and no change is open for it\./);
+  const rec = {action: 'planning', route: 'intent approved'};
+  const withRec = nextDecision({doc: DOC6, t: T6, stage: 'intent', rec});
+  assert.equal(withRec.last, rec); assert.match(withRec.why, /the last route was planning: intent approved, on the records branch\./);
+  const held = nextDecision({doc: DOC6, t: T6, stage: 'intent', rec, heldMark: {words: 'the README reads right', items: ['alpha', 'beta']}});
+  assert.match(held.why, /marked as done in place and the owner's yes to what is wanted is recorded \("the README reads right"\)/);
+  assert.match(held.why, /govkit open p1 --items alpha,beta/);
+});
+
+test('pure: itemsOf trims a valid selection and refuses missing, malformed and repeated item ids', () => {
+  assert.deepEqual(itemsOf({items: 'alpha, beta ,gamma'}), ['alpha', 'beta', 'gamma']);
+  assert.throws(() => itemsOf({items: ''}), e => /^bad-items \(retry-safe\): name the items the change is for: --items <id>\[,<id>\]\./.test(e.message));
+  assert.throws(() => itemsOf({items: 'alpha,Bad'}), e => /^bad-name \(retry-safe\): "Bad" is not a valid item id/.test(e.message));
+  assert.throws(() => itemsOf({items: 'alpha,alpha'}), e => /^bad-items \(retry-safe\): an item is named twice in --items alpha,alpha\./.test(e.message));
+});
+
+test('pure: draftPlanRefusal refuses an existing draft and an unrated intent, and passes a rated meaning draft', () => {
+  assert.throws(() => draftPlanRefusal({t: T6, path: '/d/plan.md', exists: true, stage: 'meaning', rated: true}), e => /^draft-exists \(retry-safe\): the draft \/d\/plan\.md already exists; edit it, or delete it to draft it again\./.test(e.message));
+  assert.throws(() => draftPlanRefusal({t: T6, path: '/d/plan.md', exists: false, stage: 'intent', rated: false}), e => /^no-phase-one-ratings \(retry-safe\): Rate the starting items before drafting the plan\./.test(e.message));
+  assert.doesNotThrow(() => draftPlanRefusal({t: T6, path: '/d/plan.md', exists: false, stage: 'intent', rated: true}));
+  assert.doesNotThrow(() => draftPlanRefusal({t: T6, path: '/d/plan.md', exists: false, stage: 'meaning', rated: false}));
+});
+
+test('pure: freshPlanDecision chooses a fresh or in-context plan review from plain ledger entries and re-check facts', () => {
+  assert.deepEqual([freshPlanDecision({es: [entry6({kind: 'evidence'})], yes: true}).why, freshPlanDecision({es: [entry6({kind: 'evidence'})], yes: true}).fresh], ['first', true]);
+  assert.deepEqual(freshPlanDecision({es: [entry6({kind: 'plan-review', reviewer: 'independent · model'})], replaced: false, first: false, revised: false}), {fresh: false, why: null, reason: '', replaced: false, first: false, revised: false, rc: '', freshLine: false, inContext: false, prior: 0});
+  const replaced = freshPlanDecision({es: [entry6({kind: 'plan-review'})], replaced: true, first: false, revised: false});
+  assert.equal(replaced.fresh, true); assert.equal(replaced.why, 'replaced'); assert.equal(replaced.reason, 'over half of the protected Meaning was replaced since the last plan review');
+  const beyond = freshPlanDecision({es: [], replaced: false, first: false, revised: true, rc: 'fresh reviewer: a new approach'});
+  assert.deepEqual([beyond.fresh, beyond.why, beyond.reason], [true, 'beyond', 'a new approach']);
+  const missing = freshPlanDecision({es: [], replaced: false, first: false, revised: true, rc: ''});
+  assert.deepEqual([missing.fresh, missing.why, missing.reason], [true, 'missing', 'the revised Meaning has no in-context re-check line']);
+  const inContext = freshPlanDecision({es: [entry6({kind: 'plan-review'}), entry6({kind: 'approval', approved: 'revised meaning', 're-check': 'in context: one word'}, 2)], replaced: false, first: false});
+  assert.deepEqual([inContext.fresh, inContext.why, inContext.revised, inContext.inContext, inContext.rc], [false, null, true, true, 'in context: one word']);
+});

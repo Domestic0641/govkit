@@ -13,6 +13,9 @@ import {appendEntry, parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
+import {deliveryCorrections, parseDeclaration, dispositionLine, stateOfVerdicts, currentResult} from '../../govkit/bin/lib/deliver.mjs';
+import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
+import {keyOf as inputKey, resultDigest} from '../../govkit/bin/lib/verification-run.mjs';
 import {git, inRepo, ctx, seed, approveIntent, PLAN, read, fill, route, built} from './fixtures.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {openAndPlan, passPlanReview, execute, passDeliveryReview, draftsIn} from './flow.mjs';
@@ -134,6 +137,40 @@ function correctDelivery(wt, {incomplete = false, disposition = 'review'} = {}) 
   return {shown: actual.output, saved: next(c, {name: 'p1'})};
 }
 
+test('pure: correction declarations and delivery lines are decided from plain ledger text', () => {
+  assert.deepEqual(parseDeclaration('1.2=review'), {id: '1.2', review: true, tasks: []});
+  assert.deepEqual(parseDeclaration('1.2=2,1,2'), {id: '1.2', review: false, tasks: [1, 2]});
+  assert.equal(parseDeclaration('1.2=0'), null);
+  assert.equal(parseDeclaration('x=1'), null);
+  assert.equal(parseDeclaration('1.2=review=more'), null);
+  assert.equal(dispositionLine({id: '1.2', review: true, tasks: []}), '1.2=review');
+  assert.equal(dispositionLine({id: '1.2', review: false, tasks: [1, 2]}), '1.2=1,2');
+  const ledger = ledgerOf([entry(1, ['## Findings', '- [corrected] deliver me · evidence: x · touches: delivery', '- [accepted] keep me · evidence: x · touches: delivery', '- [corrected] not delivery · evidence: x · touches: tasks', '- [note] a note · evidence: x · touches: delivery'].join('\n'))]);
+  const parsed = parseLedger(ledger).entries[0];
+  assert.deepEqual(deliveryCorrections(parsed).map(f => f.text), ['deliver me · evidence: x · touches: delivery', 'keep me · evidence: x · touches: delivery']);
+  assert.deepEqual(deliveryCorrections(null), []);
+});
+
+test('pure: verdict state and current result are decided from plain verdicts, inputs and output text', () => {
+  assert.equal(stateOfVerdicts({project: 'passed', tasks: {1: 'passed', 2: 'observation'}}, true), 'passed');
+  assert.equal(stateOfVerdicts({project: 'none declared', tasks: {}}, true), 'passed');
+  assert.equal(stateOfVerdicts({project: 'not run', tasks: {1: 'passed'}}, false), 'passed');
+  assert.equal(stateOfVerdicts({project: 'not run', tasks: {1: 'passed'}}, true), 'failed');
+  assert.equal(stateOfVerdicts({project: 'passed', tasks: {1: 'failed'}}, true), 'failed');
+  assert.equal(stateOfVerdicts({project: 'timed out', tasks: {1: 'passed'}}, true), 'timed out');
+  assert.equal(stateOfVerdicts({project: 'failed', tasks: {1: 'timed out'}}, true), 'timed out');
+  const id = 'a'.repeat(64), proof = 'b'.repeat(64), inputs = {version: INPUT_VERSION, project: id, proofs: {1: proof}};
+  const text = '# Mechanical delivery check: plan p1\n\nTasks: all.\n\n## Proofs run\n\n- task 1 · ok\n\n## Mechanical check\n\n- Project check: `true` passed\n- Verdicts: project passed; task 1 passed\n- Checked on: code ' + 'c'.repeat(40) + ' · default branch ' + 'd'.repeat(40) + ' · project check passed\nflags: none\n';
+  const request = {project: true, tasks: null, limit: 120};
+  const rec = {state: 'passed', inputs: inputKey(inputs), request, output: text, digest: resultDigest(text)};
+  const current = currentResult(rec, {inputs, request});
+  assert.deepEqual([current.state, current.verdicts], ['passed', {project: 'passed', tasks: {1: 'passed'}}]);
+  assert.equal(currentResult({...rec, digest: 'forged'}, {inputs, request}), null);
+  assert.equal(currentResult({...rec, state: 'running'}, {inputs, request}), null);
+  assert.equal(currentResult({...rec, request: {...request, limit: 60}}, {inputs, request}), null);
+  assert.equal(currentResult(rec, {inputs: {...inputs, proofs: {1: 'e'.repeat(64)}}, request}), null);
+});
+
 test('correction: an evidence-only settlement returns to the delivery review without a do-nothing execute', () => inRepo(repo => {
   const {shown, saved} = correctDelivery(delivered(repo));
   assert.equal(saved.action, 'delivery-review', 'only evidence was missing, so no execute is saved as next');
@@ -207,7 +244,7 @@ test('correction compatibility: consecutive execute attempts each count once, an
   assert.equal(finding.roundsSince(read(ledger)).count, 2, 'two execute routes, three reports and no intervening review');
 }));
 
-test('correction: only a recorded answer at the stop resets the attempt count', () => {
+test('pure: correction count only a recorded answer at the stop resets the attempt count', () => {
   const answered = ledgerOf([
     entry(1, '## Findings\n\n- [open] bad', {kind: 'plan-review', route: 'findings'}),
     entry(2, '', {kind: 'evidence', route: 'delivered'}),
@@ -224,7 +261,7 @@ test('correction: only a recorded answer at the stop resets the attempt count', 
   assert.equal(finding.roundsSince(notAnAnswer).count, 2, 'words recorded for another reason do not reset');
 });
 
-test('correction: the count reaches the stop from the recorded entries, and the history survives an answer', () => {
+test('pure: correction count reaches the stop from the recorded entries, and the history survives an answer', () => {
   assert.equal(STOP_AT, 3);
   const rounds = ledgerOf([
     entry(1, '## Findings\n\n- [open] bad one', {kind: 'plan-review', route: 'findings'}),
