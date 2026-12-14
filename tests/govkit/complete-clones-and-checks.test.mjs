@@ -10,7 +10,8 @@ import {execFileSync} from 'node:child_process';
 import {recordSubmit, recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
-import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
+import {accepted as acceptedRoute, removeChange} from '../../govkit/bin/lib/complete.mjs';
+import {begin as beginRun, finish as finishRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -263,4 +264,67 @@ test('project check: no recorded pass, the check runs once at the merge', () => 
   readyCompletion(wt);
   assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
   assert.equal(n.runs(), 1);
+}));
+
+// ---- merge coverage (plan delivery-check-coordination, task 6): the recorded pass covers the candidate and inputs it was
+// made for, and nothing else.
+test('coordination: merge coverage — the matching candidate reuses the delivery review\'s pass, so the check runs once', () => inRepo(repo => {
+  const n = counted(), wt = reviewed(repo, {config: n.config});
+  assert.equal(n.runs(), 1, 'the delivery review ran it');
+  readyCompletion(wt);
+  assert.match(checkOut(wt), /\nproject check: passed at the delivery review on this code; not run again\n/);
+  assert.equal(n.runs(), 1, 'the merge runs no second check for the same candidate');
+}));
+test('coordination: merge coverage — a pass recorded for other inputs is not coverage, so the merge runs the full check', () => inRepo(repo => {
+  const n = counted(), wt = reviewed(repo, {config: n.config});
+  const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
+  const m = /^- Inputs: version (\d+) · project ([0-9a-f]{64})/m.exec(text);
+  assert.ok(m, 'the delivery review recorded its input identity');
+  // The same candidate and base, with the check's own input identity changed: a result of other inputs cannot stand for this merge.
+  const other = m[2] === 'f'.repeat(64) ? 'e'.repeat(64) : 'f'.repeat(64);
+  writeFileSync(ledger, text.replace(m[0], `- Inputs: version ${m[1]} · project ${other}`));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-qa', '--amend', '--no-edit');
+  readyCompletion(wt);
+  const out = checkOut(wt);
+  assert.match(out, /\nproject check: passed\n/, `the check ran for the merge: ${out}`);
+  assert.equal(n.runs(), 2, 'the merge ran the project check itself');
+}));
+
+// ---- deferred cleanup (plan delivery-check-coordination, task 7): a run that may still be going keeps its storage, a later
+// named retry removes the generation the ended change retained once its stop is proved, and never a live or replacement one.
+const retained = (repo, wt, name = 'p1') => join(git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'govkit', 'verification', name);
+test('coordination: deferred cleanup — the retained ended generation is removed by the later named retry once its stop is proved', () => inRepo(repo => {
+  const wt = reviewed(repo), t = {name: 'p1', label: 'plan p1', n: 1}, runDir = retained(repo, wt);
+  // A run that may still be going: a controlled child the host calls live and cannot prove stopped.
+  const live = {clock: () => 0, launch: () => 'child-1', state: () => 'live', stopTree: () => false};
+  const began = beginRun(wt, {name: 'p1', inputs: 'coordination-inputs', host: live});
+  assert.equal(began.state, 'running');
+  const first = removeChange(ctx(wt), t, {force: true});
+  assert.ok(first.kept.some(k => /verification run of p1/.test(k)), `the live run is kept with its reason: ${JSON.stringify(first.kept)}`);
+  assert.ok(existsSync(runDir), 'its storage is kept');
+  assert.equal(readRun(repo, 'p1').id, began.id, 'its record is kept as it was');
+  // The retry before the stop is proved removes nothing, and says why.
+  next(ctx(repo), {name: 'p1'});
+  assert.ok(existsSync(runDir), 'a retry of a run that may still be live still removes nothing');
+  assert.equal(readRun(repo, 'p1').id, began.id);
+  // Its stop is proved; the later named retry is the one that removes the generation the ended change retained.
+  assert.ok(finishRun(repo, {name: 'p1', id: began.id, state: 'failed'}).ok, 'its stop is proved');
+  next(ctx(repo), {name: 'p1'});
+  assert.equal(readRun(repo, 'p1'), null, 'the later named retry removed the retained record');
+  assert.equal(existsSync(runDir), false, 'the later named retry removed the retained storage');
+}));
+test('coordination: deferred cleanup — a live or replacement generation is kept by the later named retry', () => inRepo(repo => {
+  const wt = reviewed(repo), t = {name: 'p1', label: 'plan p1', n: 1}, runDir = retained(repo, wt);
+  const live = {clock: () => 0, launch: () => 'child-1', state: () => 'live', stopTree: () => false};
+  const began = beginRun(wt, {name: 'p1', inputs: 'coordination-inputs', host: live});
+  removeChange(ctx(wt), t, {force: true});
+  assert.ok(existsSync(runDir), 'the live generation is kept');
+  // A replacement generation of the same plan is claimed and ends; the retained generation cannot take its storage.
+  assert.ok(finishRun(repo, {name: 'p1', id: began.id, state: 'failed'}).ok, 'its stop is proved');
+  const replacement = beginRun(repo, {name: 'p1', inputs: 'replacement', host: {clock: () => 0, launch: () => 'child-2', state: () => 'live', stopTree: () => false}});
+  assert.notEqual(replacement.id, began.id);
+  assert.ok(finishRun(repo, {name: 'p1', id: replacement.id, state: 'passed'}).ok, 'the replacement ends');
+  next(ctx(repo), {name: 'p1'});
+  assert.ok(existsSync(runDir), 'the replacement generation keeps its storage');
+  assert.equal(readRun(repo, 'p1').id, replacement.id, 'the replacement generation is not deleted');
 }));

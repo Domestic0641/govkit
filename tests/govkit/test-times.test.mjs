@@ -100,3 +100,19 @@ test('the totals line says how many tests the change added or removed, or that t
   assert.equal(totalsLine({tests: 40, delta: 0}), '40 tests, none added or removed'); assert.match(totalsLine({tests: 40, delta: null}), /no baseline/);
   assert.equal(sumTests({a: {tests: 2}, b: {tests: 3}, c: {}}), 5); assert.equal(sumTests(undefined), 0);
 });
+
+// ---- timing recovery (plan delivery-check-coordination, task 10): one pure reading of the reporter's rows, where an
+// invalid, ambiguous or unrelated row leaves a time unknown rather than making one up.
+test('coordination: timing recovery — valid rows are read, bad and conflicting rows stay unknown, and an unrelated path manufactures no time', () => {
+  const valid = JSON.stringify({files: {'/work/p1/tests/a.test.mjs': {seconds: 70.04, tests: 3}, 'tests/b.test.mjs': {seconds: 5}}});
+  assert.deepEqual(readTimes(valid, TOP), {total: null, files: {'tests/a.test.mjs': {seconds: 70, tests: 3}, 'tests/b.test.mjs': {seconds: 5, tests: 0}}});
+  // Bad rows are left out: a negative time, a time that is not a number, a row without one, and a row that is not an object.
+  const bad = JSON.stringify({files: {'tests/neg.test.mjs': {seconds: -3}, 'tests/str.test.mjs': {seconds: '9'}, 'tests/none.test.mjs': {tests: 2}, 'tests/row.test.mjs': 7}});
+  assert.deepEqual(readTimes(bad, TOP), {total: null, files: {}});
+  // The same file by two keys: a time that conflicts with it is not a time, whichever row would have won.
+  const conflict = JSON.stringify({files: {'/work/p1/tests/a.test.mjs': {seconds: 5, tests: 2}, 'tests/a.test.mjs': {seconds: 9, tests: 2}}});
+  assert.deepEqual(readTimes(conflict, TOP), {total: null, files: {}}, 'a conflicting row leaves the file unknown');
+  // A path that belongs to no place this run wrote cannot give a time to a file of this project.
+  const unrelated = JSON.stringify({files: {'/elsewhere/tests/a.test.mjs': {seconds: 11, tests: 1}}});
+  assert.deepEqual(readTimes(unrelated, TOP), {total: null, files: {}});
+});

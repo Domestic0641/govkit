@@ -3,7 +3,7 @@
 // Decisions on fake processes and time, with a minimum real Git snapshot and the actual start/next boundaries.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, rmSync, readFileSync, existsSync, appendFileSync} from 'node:fs';
+import {writeFileSync, rmSync, readFileSync, existsSync, appendFileSync, readdirSync} from 'node:fs';
 import {spawnSync, spawn} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
@@ -11,7 +11,7 @@ import {deliverCheck, deliverCheckCommand, passOfEntries} from '../../govkit/bin
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {removeChange} from '../../govkit/bin/lib/complete.mjs';
-import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot} from './fixtures.mjs';
+import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot, ctx, fill, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
 
 async function plannedModule(name) {
@@ -39,6 +39,29 @@ Mechanical: ineligible: fixture runs in this session
 Proof: \`echo two >> "\${GOVKIT_FIXTURE_TRACE:-/dev/null}"; test -s README.md\` exits 0
 Where: here
 `;
+const traceFile = wt => join(git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'test.trace');
+// A check whose first proof waits for a file the test makes, so a launched child stays live until the test decides; the gate
+// path reaches the child through its environment, and the test owns the child it made.
+const GATE = 'GOVKIT_COORDINATION_GATE';
+const GATED_PROOF = '`while [ ! -f "$GOVKIT_COORDINATION_GATE" ]; do sleep 0.05; done; cat search.txt` exits 0 and prints `DELIVERED-FILE`';
+const commonOf = wt => git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim();
+// Waits for a file to satisfy a small node test, without sleeping in this process: the watcher is its own short-lived child.
+const WAITER = `
+const fs = require('fs'), path = require('path'), f = process.argv[1], want = process.argv[2], end = Date.now() + Number(process.argv[3]);
+const ok = () => { try { const r = JSON.parse(fs.readFileSync(f, 'utf8')); return want.split(',').includes(r.state); } catch { return false; } };
+if (ok()) process.exit(0);
+const w = fs.watch(path.dirname(f), () => { if (ok()) { w.close(); process.exit(0); } });
+setTimeout(() => { w.close(); process.exit(ok() ? 0 : 1); }, Math.max(0, end - Date.now()));
+`;
+const waitRunTerminal = (file, ms = 20000) => spawnSync(process.execPath, ['-e', WAITER, file, 'passed,failed,timed out', String(ms)], {timeout: ms + 5000});
+// Sends SIGKILL to a detached child's whole process group, which is the child the fixture launched: no production stop is assumed.
+const killOwned = ref => {
+  const pid = Number(/(\d+)\s*$/.exec(String(ref ?? ''))?.[1]);
+  if (!Number.isInteger(pid) || pid <= 1) return false;
+  try { process.kill(-pid, 'SIGKILL'); return true; } catch { try { process.kill(pid, 'SIGKILL'); return true; } catch { return false; } }
+};
+
+
 function buildDelivered(repo, {proof = PROOF} = {}) {
   seed(repo);
   writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo project >> ${GOVKIT_FIXTURE_TRACE:-/dev/null}; grep -qx DELIVERED-FILE search.txt"]\n  timeout: 20\n');
@@ -50,6 +73,22 @@ function buildDelivered(repo, {proof = PROOF} = {}) {
   return wt;
 }
 const delivered = (repo, o = {}) => built(repo, buildDelivered, o);
+// The delivered route is still to be taken: the evidence is filed, and the governed route is what starts the review and the check.
+function buildAwaitingDelivered(repo) {
+  seed(repo);
+  writeFileSync(join(repo, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo project >> ${GOVKIT_FIXTURE_TRACE:-/dev/null}; grep -qx DELIVERED-FILE search.txt"]\n  timeout: 20\n');
+  commit(repo, 'trusted default check');
+  approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Proof: .*/m, `Proof: ${GATED_PROOF}`) + second});
+  passPlanReview(wt);
+  start(ctx(wt), {action: 'execute', name: 'p1'});
+  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
+  const file = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
+  fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  return wt;
+}
+const awaitingDelivered = repo => built(repo, buildAwaitingDelivered);
 const check = (wt, o = {}) => deliverCheck(wt, {name: 'p1', base: reviewedPlan(wt, T).commit, ...o});
 const commit = (wt, m) => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
 // The shell commands themselves record execution outside the candidate.
@@ -334,27 +373,62 @@ const waitTerminal = (wt, ms = 10000) => {
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
   return R.readRun(wt, 'p1');
 };
-test('notification: the normal delivery start launches one background check, and packet or record reads launch none', () => inRepo(repo => {
-  // The first task's proof is slow enough that the run is still going while the packet and the record are made.
-  const wt = delivered(repo, {proof: '`sleep 3; cat search.txt` exits 0 and prints `DELIVERED-FILE`'}), host = fake(),
-    env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
-  start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'});
-  const first = R.readRun(wt, 'p1');
-  assert.ok(first, 'the normal delivery start claimed a check generation');
-  assert.equal(first.generation, 1);
-  assert.match(String(first.state), /starting|running/);
-  assert.ok(host.calls().some(a => a[0] === 'heartbeat' && a[1] === 'create'), 'the host that can recover is given the timed wake');
-  assert.ok(!host.calls().some(a => a[0] === 'run'), 'no agent is launched to supervise the check');
-  // Reading for a reviewer packet, and creating the delivery-review record, consume the stated state and start nothing.
-  const id = hand(hostCtx(wt, {launcher: fake().l}), {name: 'p1', unit: 'delivery-review'}).id;
-  assert.equal(R.readRun(wt, 'p1').generation, 1, 'packet assembly launched no second check');
-  assert.match(packetOf(wt, id), /no mechanical check is recorded|check is (starting|running)/i, 'the packet states that the check has no result yet');
-  recordNew(hostCtx(wt, {env}), {name: 'p1', kind: 'delivery-review'});
-  assert.equal(R.readRun(wt, 'p1').generation, 1, 'record creation launched no check');
-  // The one generation ends as its own record: nothing has to be restarted to read it.
-  const done = waitTerminal(wt);
-  assert.ok(done && ['passed', 'failed', 'timed out'].includes(done.state), `the run did not reach a terminal state: ${JSON.stringify(done)}`);
-  assert.equal(done.generation, 1, 'no second generation was ever claimed');
+test('coordination: review admission — the governed delivery route and terminal recovery admit one reviewer, from its own completed check', () => inRepo(repo => {
+  const wt = awaitingDelivered(repo), host = fake(), gate = join(commonOf(wt), 'gate'), trace = traceFile(wt);
+  const env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  const c = hostCtx(wt, {env, launcher: host.l});
+  const hands = () => { try { return readdirSync(join(wt, '.govkit', 'hand')).filter(n => n.startsWith('delivery-review-')); } catch { return []; } };
+  let child = null;
+  withLauncherEnv(host, () => {
+    process.env[GATE] = gate; process.env.GOVKIT_FIXTURE_TRACE = trace;
+    try {
+      writeFileSync(trace, '');
+      // The governed delivery route starts the delivery review and its one check, and no reviewer is chosen or handed while that
+      // check has no result.
+      const routed = route(c, {action: 'execute', name: 'p1', route: 'delivered'});
+      const rec = R.readRun(wt, 'p1');
+      child = rec?.child;
+      assert.ok(rec, `the governed route claimed one check generation: ${routed.output}`);
+      assert.equal(rec.state, 'running', 'the claimed generation is still running');
+      assert.deepEqual(hands(), [], 'no reviewer is handed while the check is pending');
+      const generation = rec.generation;
+      // Record-only reads: the reviewer draft and a second start read the run and start nothing, and hand nobody.
+      recordNew(c, {name: 'p1', kind: 'delivery-review'});
+      start(c, {action: 'delivery-review', name: 'p1'});
+      assert.equal(R.readRun(wt, 'p1').generation, generation, 'the reads claimed no second generation');
+      assert.deepEqual(hands(), [], 'no reviewer is handed by a record read');
+      // A direct hand while the check is pending waits or is refused; it never chooses a reviewer from an unfinished result.
+      let refusedHand = null;
+      try { refusedHand = hand(c, {name: 'p1', unit: 'delivery-review'}); } catch (e) { refusedHand = e; }
+      assert.deepEqual(hands(), [], `no reviewer is handed from a pending check: ${JSON.stringify(refusedHand?.output ?? refusedHand?.message ?? refusedHand)}`);
+      assert.ok(refusedHand instanceof Error || /wait|not ready|no result|until/i.test(refusedHand?.output ?? ''), 'the refusal or wait names the unfinished check');
+      // The check's own terminal result: the gated proof is released, and the one generation publishes what it ran.
+      writeFileSync(gate, 'go');
+      const waited = waitRunTerminal(join(commonOf(wt), 'govkit', 'verification', 'p1', 'run.json'));
+      assert.equal(waited.status, 0, 'the check reached its terminal result');
+      const done = R.readRun(wt, 'p1');
+      assert.equal(done.state, 'passed', 'the check passed');
+      assert.equal(done.id, rec.id, 'the terminal result belongs to the same claimed generation');
+      assert.equal(done.generation, generation, 'no second generation was claimed');
+      assert.deepEqual(readFileSync(trace, 'utf8').split('\n').filter(Boolean).sort(), ['one', 'project', 'two'], 'one actual check ran, once per command');
+      // Terminal recovery is what admits the reviewer, and it admits exactly one, with this generation's completed result and doubts.
+      const recovered = cli(wt, env, 'next', 'p1', '--timed');
+      const made = hands();
+      assert.equal(made.length, 1, `exactly one reviewer is due after the check ended: ${JSON.stringify(made)} ${recovered}`);
+      assert.equal(R.readRun(wt, 'p1').generation, generation, 'the recovery started no new generation');
+      assert.equal(R.readRun(wt, 'p1').state, 'passed', 'the recovery used the completed result');
+      const packet = packetOf(wt, made[0]);
+      assert.match(packet, /## Mechanical check/, 'the packet holds the completed current result');
+      assert.match(packet, /- Checked on: code [0-9a-f]{40}/, 'the packet names the checked code');
+      assert.match(packet, /- Inputs: version \d+ · project [0-9a-f]{64}/, 'the packet holds the result\u2019s run identity');
+      assert.match(packet, /flags: none/, 'the packet holds the result\u2019s doubts');
+      assert.doesNotMatch(packet, /no result may be recorded|check is (starting|running)/, 'no pending notice stands in for the result');
+    } finally {
+      try { writeFileSync(gate, 'go'); } catch { /* the repo may be gone */ }
+      killOwned(child);
+      delete process.env[GATE]; delete process.env.GOVKIT_FIXTURE_TRACE;
+    }
+  });
 }));
 // The check's timed wake-up is kept with the claimed run it was set for, and removed with it: the record loses its ids and the host
 // loses the timer, so a check that has ended and a change that has ended leave none behind.
@@ -365,13 +439,13 @@ const unless = (fn, ms = 20000) => {
 };
 const SLOW_PROOF = '`sleep 3; cat search.txt` exits 0 and prints `DELIVERED-FILE`';
 // The detached child reads its launcher from this process's environment, as it does in a real run; the parent's fake is given here.
-const withLauncherEnv = (host, fn) => {
+function withLauncherEnv(host, fn) {
   const was = {GOVKIT_PASEO_CLI: process.env.GOVKIT_PASEO_CLI, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID};
   process.env.GOVKIT_PASEO_CLI = host.l.cli; process.env.PASEO_AGENT_ID = 'responsible-session';
   try { return fn(); } finally {
     for (const [k, v] of Object.entries(was)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
   }
-};
+}
 test('wakeup: the check wake-up is stored on its run record and removed when the background check ends', () => inRepo(repo => {
   const wt = delivered(repo, {proof: SLOW_PROOF}), host = fake(),
     env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
@@ -484,4 +558,163 @@ test('reuse: a stored failed result is returned as it stands and starts no secon
   assert.equal(newer.generation, 2, '--fresh started a new run');
   assert.match(String(newer.state), /starting|running/);
   waitTerminal(wt);
+}));
+
+// ---- one process reference, and one current result (plan delivery-check-coordination, tasks 2 and 3)
+const D = await import('../../govkit/bin/lib/deliver.mjs');
+// The check as the one initiator runs it, with the shell commands recording their own execution outside the candidate.
+function countedCommand(wt, options = {}) {
+  const file = traceFile(wt), old = process.env.GOVKIT_FIXTURE_TRACE;
+  writeFileSync(file, ''); process.env.GOVKIT_FIXTURE_TRACE = file;
+  try {
+    const out = deliverCheckCommand(hostCtx(wt), {name: 'p1', ...options});
+    return {out, trace: readFileSync(file, 'utf8').split('\n').filter(Boolean)};
+  } finally { if (old === undefined) delete process.env.GOVKIT_FIXTURE_TRACE; else process.env.GOVKIT_FIXTURE_TRACE = old; }
+}
+
+test('coordination: process reference — a launched check is live at the production recovery boundary, not an unknown state', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: GATED_PROOF}), gate = join(commonOf(wt), 'gate'), host = fake();
+  const env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  let child = null;
+  withLauncherEnv(host, () => {
+    process.env[GATE] = gate;
+    try {
+      // The production check start: the normal delivery-review start, on a host that can notify and wake a session, leaves one
+      // generation to a detached child and returns while it is still running.
+      assert.match(start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'}).output, /check is running|running \(run/, 'the check was started in the background');
+      const rec = R.readRun(wt, 'p1');
+      child = rec?.child;
+      assert.equal(rec?.state, 'running', 'the claimed generation is running');
+      // The production recovery boundary reads the very process the launcher made: a live child is `running`.
+      const seen = R.recover(wt, {name: 'p1'});
+      assert.equal(seen.id, rec.id, 'the recovery reads the same generation');
+      assert.equal(seen.state, 'running', `a live launched child is read as running, not ${seen.state}`);
+    } finally {
+      // Independent cleanup on any failure: release the proof, then kill the process group this test made. Never the stop under test.
+      try { writeFileSync(gate, 'go'); } catch { /* the repo may be gone */ }
+      killOwned(child);
+      delete process.env[GATE];
+    }
+  });
+}));
+
+// The lifecycle classes over supplied host facts and an injected clock: live, a proved stop, a lost owner, an unknown probe and a
+// reference the host never issued are told apart, and a stop is never inferred from what the host cannot establish.
+test('coordination: process reference — a proved stop, a lost owner and an unknown or unowned reference stay separate', () => inRepo(repo => {
+  seed(repo);
+  let now = 0, stops = 0;
+  const states = new Map();
+  const host = (state, stopTree = id => states.set(id, 'stopped')) => ({clock: () => now, launch: id => { states.set('owned', 'live'); return 'owned'; },
+    state: typeof state === 'function' ? state : () => states.get('owned') ?? 'unknown', stopTree});
+  // Live, before its ceiling: the run is running and nothing is stopped.
+  const began = R.begin(repo, {name: 'p1', inputs: 'coordination', ceiling: 60, host: host(() => states.get('owned') ?? 'unknown')});
+  assert.equal(began.state, 'running');
+  assert.equal(R.recover(repo, {name: 'p1', inputs: 'coordination', host: host(() => states.get('owned') ?? 'unknown')}).state, 'running');
+  assert.equal(stops, 0, 'a live run is not stopped');
+  // Past its ceiling, the host proves the stop: the run is timed out, once.
+  now = 61000;
+  const proved = R.recover(repo, {name: 'p1', inputs: 'coordination', host: host(() => states.get('owned') ?? 'unknown', id => { stops += 1; states.set(id, 'stopped'); })});
+  assert.equal(proved.state, 'timed out', 'a proved stop past the ceiling is a timeout');
+  assert.equal(stops, 1, 'the stop is asked once');
+  // A live run whose owner the facts say has stopped is lost, never a pass and never a new launch.
+  const second = R.begin(repo, {name: 'p2', inputs: 'coordination', ceiling: 60, host: host(() => 'live')});
+  assert.equal(second.state, 'running');
+  assert.equal(R.recover(repo, {name: 'p2', inputs: 'coordination', host: host(() => 'stopped')}).state, 'lost', 'a run whose child stopped is lost');
+  // A denied probe is unknown: not running, not stopped, no stop of a process the host cannot establish.
+  const denied = {clock: () => now, launch: () => 'denied', state: () => { const e = new Error('permission denied'); e.code = 'EPERM'; throw e; }, stopTree: () => { stops += 1; }};
+  assert.equal(R.begin(repo, {name: 'p3', inputs: 'coordination', ceiling: 60, host: denied}).state, 'running');
+  now = 122000;
+  assert.equal(R.recover(repo, {name: 'p3', inputs: 'coordination', host: denied}).state, 'uncertain', 'an unreadable state is uncertain');
+  // A reference the host never issued cannot be stopped or read as a proved stop.
+  let killed = 0;
+  const unowned = {clock: () => now, launch: () => 'unowned', state: () => 'unknown', stopTree: () => { killed += 1; return 'unknown'; }};
+  assert.equal(R.begin(repo, {name: 'p4', inputs: 'coordination', ceiling: 60, host: unowned}).state, 'running');
+  now += 61000;
+  assert.equal(R.recover(repo, {name: 'p4', inputs: 'coordination', host: unowned}).state, 'uncertain', 'an unknown reference is uncertain');
+  assert.equal(killed, 1, 'the stop of an unknown reference proved nothing, so the run is uncertain, never stopped');
+}));
+
+test('coordination: current result — the published terminal result of the same inputs is adopted, and a forged, incomplete or changed one is not', () => inRepo(repo => {
+  const wt = delivered(repo);
+  assert.ok(R, 'the verification-run module is not built');
+  const first = counted(wt);
+  assert.equal(first.dc.state, 'passed');
+  assert.equal(first.runs, 3, 'the first check ran both proofs and the project check');
+  const before = R.readRun(wt, 'p1');
+  assert.ok(before && ['passed', 'failed', 'timed out'].includes(before.state), 'the check published its terminal result');
+  // The same inputs asked again: the current generation's result is the result, so nothing runs and the whole check is returned.
+  const adopted = countedCommand(wt);
+  assert.deepEqual(adopted.trace, [], `the adopted result ran nothing: ${JSON.stringify(adopted.trace)}`);
+  assert.match(adopted.out.output, /^# Mechanical delivery check: plan p1$/m, 'the adopted result is the whole check');
+  assert.equal(R.readRun(wt, 'p1').id, before.id, 'no second generation is claimed for the same inputs');
+  // A result whose recorded inputs are not the current ones is not current: the check runs again.
+  const runFile = join(git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'govkit', 'verification', 'p1', 'run.json');
+  const sound = readFileSync(runFile, 'utf8');
+  const rec = JSON.parse(sound);
+  writeFileSync(runFile, JSON.stringify({...rec, inputs: 'f'.repeat(64)}, null, 2));
+  const forged = countedCommand(wt);
+  assert.equal(forged.trace.length, 3, 'a result recorded against other inputs is not adopted');
+  // A result without its typed verdicts is incomplete, and incomplete never stands for a pass.
+  writeFileSync(runFile, JSON.stringify({...JSON.parse(readFileSync(runFile, 'utf8')), output: String(rec.output).replace(/^- Verdicts: .*$/m, '')}, null, 2));
+  const incomplete = countedCommand(wt,);
+  assert.equal(incomplete.trace.length >= 3, true, 'an incomplete result is not adopted');
+  // A changed candidate is a different result: its proofs run again.
+  writeFileSync(join(wt, 'search.txt'), 'wrong\n'); commit(wt, 'a broken candidate');
+  const changed = countedCommand(wt);
+  assert.equal(changed.trace.length, 3, 'changed inputs are never served from the earlier result');
+  // A child of an older generation cannot publish over the current one.
+  const older = R.readRun(wt, 'p1').id;
+  assert.notEqual(older, before.id, 'a new generation was claimed');
+  assert.equal(R.finish(wt, {name: 'p1', id: before.id, state: 'passed', output: 'late'}).refused, 'stale', 'a late child is refused');
+}));
+
+// The first check wake follows the check's own observed duration, inside the run's own configured bounds, is set once for the live
+// generation, is not set again on ordinary progress, and is removed with the generation it was set for.
+const WAIT_CLEAR = `
+const fs = require('fs'), path = require('path'), f = process.argv[1], end = Date.now() + Number(process.argv[2]);
+const ok = () => { try { return !('wakeupIds' in JSON.parse(fs.readFileSync(f, 'utf8'))); } catch { return false; } };
+if (ok()) process.exit(0);
+const w = fs.watch(path.dirname(f), () => { if (ok()) { w.close(); process.exit(0); } });
+setTimeout(() => { w.close(); process.exit(ok() ? 0 : 1); }, Math.max(0, end - Date.now()));
+`;
+test('coordination: check wake — the first wake follows the check\u2019s observed duration within its bounds, and ends with it', t => inRepo(repo => {
+  const wt = delivered(repo), host = fake(), runFile = join(commonOf(wt), 'govkit', 'verification', 'p1', 'run.json');
+  const env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  const creates = () => host.calls().filter(a => a[0] === 'heartbeat' && a[1] === 'create');
+  const deletes = () => host.calls().filter(a => a[0] === 'schedule' && a[1] === 'delete').map(a => a[2]);
+  // A fake clock: the check runs in this process first, and its two clock readings per command make it take 600 s.
+  const base = Date.now(); let now = base;
+  t.mock.method(Date, 'now', () => now);
+  const first = check(wt, {clock: () => (now += 100000)});
+  assert.equal(first.state, 'passed');
+  const took = R.readRun(wt, 'p1');
+  const duration = took.endedAt - took.startedAt;
+  assert.equal(duration, 600000, 'the check\u2019s own recorded duration is known');
+  withLauncherEnv(host, () => {
+    // The live generation: one timer, its first wake no earlier than the check's observed duration and inside the run's bound.
+    const started = deliverCheckCommand(hostCtx(wt, {env}), {name: 'p1', limit: 120});
+    const out = started.output;
+    assert.equal(started.running, true, 'the check is running in the background');
+    const running = R.readRun(wt, 'p1');
+    assert.ok(['starting', 'running'].includes(running.state), `the background check is live: ${running.state}`);
+    const scheduled = /the next check is at (\d{4}-\d\d-\d\dT[\d:.]+Z)/.exec(out);
+    assert.ok(scheduled, `the live check set its wake-up: ${out}`);
+    const lead = Date.parse(scheduled[1]) - now;
+    assert.ok(lead >= duration, `no wake before the check\u2019s own observed duration: ${lead / 1000} s, against ${duration / 1000} s; now-base ${(now - base) / 1000} s, iso ${scheduled[1]}, ceiling ${running.ceiling}`);
+    assert.equal(running.ceiling, 1040, 'the run\u2019s own bound is the configured one');
+    assert.ok(lead <= running.ceiling * 1000, `the first wake is inside the run\u2019s own bound: ${lead / 1000} s, against ${running.ceiling} s`);
+    assert.equal(creates().length, 1, 'one timer is set for the live generation');
+    assert.deepEqual(running.wakeupIds, ['hb1'], 'the timer is kept with the generation it was set for');
+    // Ordinary progress: another start on the same live generation sets no second timer and moves none.
+    assert.match(deliverCheckCommand(hostCtx(wt, {env}), {name: 'p1', limit: 120}).output, /is running \(run [^)]+\)/);
+    assert.equal(creates().length, 1, 'no second wake-up on ordinary progress');
+    assert.deepEqual(R.readRun(wt, 'p1').wakeupIds, ['hb1'], 'the one timer is unchanged');
+    // Terminal: the generation ends and its own timer goes with it.
+    const waited = waitRunTerminal(runFile);
+    assert.equal(waited.status, 0, 'the check reached its terminal result');
+    assert.equal(R.readRun(wt, 'p1').state, 'passed');
+    assert.equal(spawnSync(process.execPath, ['-e', WAIT_CLEAR, runFile, '15000'], {timeout: 20000}).status, 0, 'the ended check left no timer on its record');
+    assert.deepEqual(deletes(), ['hb1'], 'the ended check removed its own timer');
+    assert.equal(creates().length, 1, 'no timer was set for the ended generation');
+  });
 }));

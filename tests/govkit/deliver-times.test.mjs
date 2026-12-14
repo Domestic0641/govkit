@@ -2,11 +2,11 @@
 // On the copied starting state; the project check is a command that writes a fixed times file.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, mkdirSync} from 'node:fs';
+import {writeFileSync, mkdirSync, rmSync, existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {unsettled} from '../../govkit/bin/lib/test-times.mjs';
-import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {deliverCheck, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, fill, submitDraft, read, seed, PLAN, approveIntent, built, route} from './fixtures.mjs';
@@ -140,4 +140,58 @@ test('on simple work the route passed is refused while a new file is over, even 
   review(wt);
   withFinding(wt, `- [accepted] ${slow} · why: the owner allows it`);
   assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner}), /Simple work has no acceptance/);
+}));
+
+// ---- the times through the delivery route and a reused check (plan delivery-check-coordination, task 10): the reporter names
+// the file where it actually ran, the ordinary route files that row, and verified reuse keeps it without a second invocation.
+const startOf = wt => JSON.parse(readFileSync(join(draftsIn(wt), '.start.json'), 'utf8')).deliverCheck;
+test('coordination: timing recovery — a row the snapshot reporter emitted is filed by the delivery route and kept through reuse', () => inRepo(repo => {
+  const wt = delivered(repo);
+  const common = git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), counter = join(common, 'coordination-runs');
+  const top = common.replace(/\/\.git\/?$/, '');
+  // The reporter is the project check itself, and it names the file where it ran: inside the check's snapshot, not the source worktree.
+  writeFileSync(join(wt, 'report-times.mjs'), [
+    "import {writeFileSync, appendFileSync} from 'node:fs';",
+    "import {join} from 'node:path';",
+    "if (process.env.GOVKIT_COORDINATION_COUNTER) appendFileSync(process.env.GOVKIT_COORDINATION_COUNTER, 'run\\n');",
+    "writeFileSync(process.env.GOVKIT_TEST_TIMES, JSON.stringify({files: {[join(process.cwd(), 'search.txt')]: {seconds: 30, tests: 4}}}));",
+  ].join('\n') + '\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a reporter that names the file it ran on');
+  writeFileSync(join(top, 'govkit.yaml'), 'check:\n  command: ["node", "report-times.mjs"]\n  timeout: 20\n  file_limit: 60\n  level: growing\n');
+  git(top, 'add', '-A'); git(top, 'commit', '-q', '--allow-empty', '-m', 'a check that reports its times');
+  const runs = () => existsSync(counter) ? readFileSync(counter, 'utf8').split('\n').filter(Boolean).length : 0;
+  const old = process.env.GOVKIT_COORDINATION_COUNTER;
+  process.env.GOVKIT_COORDINATION_COUNTER = counter;
+  try {
+    const c = ctx(wt);
+    // The ordinary delivery route: its start runs the one check, and that run measured the file it ran on.
+    review(wt);
+    const first = startOf(wt);
+    assert.equal(first.state, 'passed', 'the check ran and passed');
+    assert.equal(first.times.files['search.txt']?.seconds, 30, `the snapshot's own path is attributed to the project file: ${JSON.stringify(first.times.files)}`);
+    assert.equal(runs(), 1, 'the check ran once');
+    // Verified reuse: a check of the same code keeps the rows it measured, and does not invoke the check again.
+    const again = deliverCheckCommand(c, {name: 'p1'}).dc;
+    assert.equal(again.state, 'passed', `the terminal result is reused: ${again.state}`);
+    assert.equal(runs(), 1, 'the check was not run again for the same inputs');
+    assert.deepEqual(again.times, first.times, 'the rows it measured are kept as they were measured');
+    // The route passed files the row it measured, beside the ledger.
+    route(c, {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'});
+    const times = JSON.parse(git(wt, 'show', 'HEAD:plans/p1/test-times.json'));
+    assert.equal(times.files['search.txt']?.seconds, 30, 'the route filed the measured row');
+    assert.equal(typeof times.total, 'number');
+  } finally {
+    if (old === undefined) delete process.env.GOVKIT_COORDINATION_COUNTER; else process.env.GOVKIT_COORDINATION_COUNTER = old;
+  }
+  // Missing or unrelated same-run evidence stays unknown: no time is made up for a file the run did not report.
+  inRepo(repo2 => {
+    const bare = delivered(repo2);
+    writeFileSync(join(bare, 'report-times.mjs'), ["import {writeFileSync} from 'node:fs';", "writeFileSync(process.env.GOVKIT_TEST_TIMES, JSON.stringify({files: {['/elsewhere/search.txt']: {seconds: 30, tests: 4}}}));"].join('\n') + '\n');
+    git(bare, 'add', '-A'); git(bare, 'commit', '-q', '-m', 'a reporter from nowhere');
+    const top2 = git(bare, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim().replace(/\/\.git\/?$/, '');
+    writeFileSync(join(top2, 'govkit.yaml'), 'check:\n  command: ["node", "report-times.mjs"]\n  timeout: 20\n  file_limit: 60\n  level: growing\n');
+    git(top2, 'add', '-A'); git(top2, 'commit', '-q', '--allow-empty', '-m', 'a check that reports elsewhere');
+    const none = deliverCheck(bare, {name: 'p1', base: reviewedPlan(bare, T).commit});
+    assert.deepEqual(none.times.files, {}, 'a row of no place this run wrote is not a time for this project');
+  });
 }));

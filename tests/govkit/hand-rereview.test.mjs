@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {Refusal, start, leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, leadingWorkerTasks, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {needsFresh, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
 import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
@@ -661,4 +662,32 @@ test('correction evidence guard: an ordinary and a loop repair hand carry only t
   // Task 2 is the planner's own work: neither hand may take it.
   assert.throws(() => hand(x, {...P, unit: 'tasks', loop: {run: 'loop-repair', task: 2, attempt: 1, profile: 'cheap-executor'}}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the loop hand cannot take a planner-only task');
   assert.throws(() => hand(x, {...P, unit: 'tasks', tasks: '2'}), e => e instanceof Refusal && /^(planner-only|not-eligible|hand-not-allowed) \(/.test(e.message), 'the ordinary hand cannot take a planner-only task');
+}));
+
+// ---- hold and release (plan delivery-check-coordination, task 5): the completed check and the passing review stand while
+// nothing they judged has changed, and a substantive change still takes them away.
+test('coordination: hold continuity — a hold and its release keep the completed check and the passing review, and a substantive change still invalidates them', () => inRepo(repo => {
+  // One task, whose proof the delivered file satisfies: the check has a passed proof and no flag.
+  const plan = HPLAN().replace('`test -f search.txt` shows the file', '`test -f alpha.txt` shows the file').replace(/### 2\. Do more[\s\S]*$/, '');
+  const wt = planned(repo, undefined, false, plan);
+  passReview(wt); delivered(wt);
+  const c = ctx(wt);
+  start(c, {action: 'delivery-review', ...P});
+  fill(join(drafts(wt), 'plan-ledger.delivery-review.md'));
+  route(c, {action: 'delivery-review', ...P, route: 'passed', owner: 'test: the planner reviews it'});
+  const held = deliverCheckCommand(c, {name: 'p1'}).dc;
+  assert.ok(['passed', 'none declared'].includes(held.state), `the delivery check of this code completed: ${held.state}`);
+  const base = reviewedPlan(wt, {name: 'p1', label: 'plan p1'}).commit, esOf = () => parseLedger(readFileSync(join(wt, 'plans/p1/ledger.md'), 'utf8')).entries;
+  const before = needsFresh(wt, {name: 'p1', es: esOf(), dc: held, base});
+  assert.ok(!before.missing, `the completed check is current before the hold: ${JSON.stringify(before)}`);
+  // The owner holds the work and lets it go again: two commits, the same tree, so nothing reviewed has changed.
+  hold(c, {name: 'p1', owner: 'stop for a day'});
+  hold(c, {name: 'p1', go: true, owner: 'go ahead now'});
+  const after = needsFresh(wt, {name: 'p1', es: esOf(), dc: held, base});
+  assert.ok(!after.missing, `the completed check is not lost by a hold and release: ${JSON.stringify(after)}`);
+  assert.deepEqual(after, before, 'a hold and its release alone change nothing the review is judged by');
+  // A substantive change to reviewed inputs still invalidates the check.
+  writeFileSync(join(wt, 'alpha.txt'), 'CHANGED-AFTER-THE-REVIEW\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a substantive change');
+  assert.equal(needsFresh(wt, {name: 'p1', es: esOf(), dc: held, base}).missing, true, 'a changed input needs a check of its own');
 }));

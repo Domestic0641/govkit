@@ -12,7 +12,7 @@ import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX, pinnedProblem, retryProb
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
+import {parsePlan, assignmentOf, checkPlan} from '../../govkit/bin/lib/plan.mjs';
 import {snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from './hand-shared.mjs';
 
@@ -389,7 +389,7 @@ worker: hand-1
 
 none
 `;
-test('a folder Write target is accepted by both the return check and the retry check, and a path outside it is refused by both', () => inRepo(repo => {
+test('coordination: write scope — an explicit folder passes planning and hand pinning, a child is allowed and a sibling refused by both the return and the retry check', () => inRepo(repo => {
   mkdirSync(join(repo, 'plans', 'p1'), {recursive: true});
   writeFileSync(join(repo, 'plans', 'p1', 'plan.md'), FOLDER_PLAN);
   const folder = join(repo, '.govkit', 'hand', 'tasks-20260101000000');
@@ -406,12 +406,17 @@ test('a folder Write target is accepted by both the return check and the retry c
   writeFileSync(join(folder, 'hand.json'), JSON.stringify(previous));
   mkdirSync(join(repo, 'notes'));
   writeFileSync(join(repo, 'notes', 'a.txt'), 'the notes file\n');
+  // Planning accepts the same grant: the folder entry is a named subtree, so the step's child is inside it and is not refused as a tree.
+  const planning = checkPlan(parsePlan(FOLDER_PLAN), {items: {}, format: 'atomic-1'}).filter(m => /^task 1: (Write|Read|step)/.test(m));
+  assert.deepEqual(planning, [], 'the explicit folder grant passes planning');
+  assert.deepEqual(assignment.write, ['notes/'], 'the grant is pinned literally, not widened into its files');
   // The return check: the edit under the folder is inside the task's Write list.
   assert.equal(pinnedProblem(repo, {plan: 'p1', head, assignment}, pinnedReturn()), null, 'a file under the folder is inside the Write list');
   // The retry check: the same edit is compared the same way with the state the earlier attempt pinned.
   assert.equal(retryProblem(repo, {label: 'p1'}, assignment, snapshotOf(repo)), null, 'the retry reads the folder the same way');
-  // A path outside the folder is still outside, on both checks.
+  // A path outside the folder is still outside, on both checks, including a name that only looks like it.
   writeFileSync(join(repo, 'loose.txt'), 'outside the task\n');
+  mkdirSync(join(repo, 'notes2')); writeFileSync(join(repo, 'notes2', 'a.txt'), 'a sibling folder\n');
   assert.match(pinnedProblem(repo, {plan: 'p1', head, assignment}, pinnedReturn()).why, /outside the task's Write list/);
   assert.match(retryProblem(repo, {label: 'p1'}, assignment, snapshotOf(repo)), /outside task 1's Write list/);
 }));
