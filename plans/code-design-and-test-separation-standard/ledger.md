@@ -178,11 +178,95 @@ Yes — agree with all three ratings and the resulting path (`beyond`, `ask-firs
 - Update `AGENTS.md:120-121` (which lists only testing, documentation, and live checks under `standards/`) and `govkit/docs/placement.md:38` (which says standards load only when a plan's section for them is not `"none"`) to reflect `code-design.md` and its `standardsFor()` trigger (target: `kit-text`).
 
 ## Findings
-- [open] Missing promised live-check task: `Risks and assumptions` states execution will include a live-check verification per `govkit/docs/placement.md`, and `govkit/standards/live-check.md` item 7 requires the live check to be a task inside the plan with its real case, pass criterion, run count, and cost cap, but Tasks 1–3 include no live-check task · evidence: plan `## Risks and assumptions` bullet 5 and `## Tasks` (Tasks 1–3); `govkit/standards/live-check.md:14-15`; `govkit/docs/placement.md:104-105` · touches: tasks
-- [open] Kit text proof violates `kit-text` R1 ("Text said in two places") by duplicating `govkit/standards/testing.md:9` in `code-design.md` rule 2 without removing or cross-referencing the existing copy, and by repeating nearly verbatim `code-design.md` rules 7 and 9 (including the 5-item delivery-review finding list) inside `govkit/records/plan-ledger.md` · evidence: `govkit/standards/testing.md:9`, plan `## Kit text proof` rows for `code-design.md` rules 2, 7, 9 and `plan-ledger.md`; `capabilities/kit-text.md` R1 · touches: meaning
-- [open] Unproved kit text and heading ambiguity in Task 1 against `kit-text` R3: Task 1.2 adds `**Isolation, fakes and test files.**` to `govkit/standards/testing.md` without a row in `## Kit text proof`, and Task 1.1 tells the worker to match `govkit/standards/documentation.md`'s shape (which has `##` section headings) while using only the exact sentences in `## Kit text proof` (which has no `##` headings) · evidence: plan Task 1.1–1.2, `## Kit text proof`, `govkit/standards/documentation.md:5,20,27`, `capabilities/kit-text.md` R3 · touches: tasks
-- [open] Task 1 Proof (`node govkit/bin/govkit.mjs standard code-design`) checks only Step 1.1 and does not verify Step 1.2 (`testing.md`) or Step 1.3 (`plan-ledger.md` template parsing/validation via `tests/govkit/records.test.mjs`, ~0.7 s) · evidence: plan Task 1 steps 1.1–1.3 and Proof line; `tests/govkit/records.test.mjs` · touches: tasks
-- [open] Task 3 Proof is a multi-file suite running five whole test files including `action-intent.test.mjs` (61.9 s) and `hand-rereview.test.mjs` (54.9 s), totaling ~117 s across >100 tests, violating `plan.md:122` and `plan-ledger.md:40-42` (split Task 3 or narrow slow files with `--test-name-pattern`) · evidence: plan Task 3 Proof; latest `plans/*/test-times.json`; `govkit/records/plan.md:122`; `govkit/records/plan-ledger.md:40-42` · touches: tasks
-- [open] Task 2.1 `standardsFor()` path-detection rule has false-positive and false-negative edge cases: `parseParts()` (`govkit/bin/lib/plan.mjs:639`) admits single-word backticked identifiers (like `` `standards` ``, `` `plan-review` ``, `` `STANDARDS` ``) with `folder: false`, so Task 2.1 must pin `PATH.test(...)` (`plan.mjs:537`), handle `t.steps[].file` fallback for pre-`atomic-1` plans (`inputs.mjs:318`), clarify code-folder entries (`Write: \`src/foo/\``), and add pure `.md`-with-identifiers and extensionless-script (`bin/govkit`) tests to Task 2.3 · evidence: `govkit/bin/lib/plan.mjs:537,630-643`; `govkit/bin/lib/inputs.mjs:318`; plan Tasks 2.1 and 2.3 · touches: tasks
+- [corrected] Missing promised live-check task: `Risks and assumptions` states execution will include a live-check verification per `govkit/docs/placement.md`, and `govkit/standards/live-check.md` item 7 requires the live check to be a task inside the plan with its real case, pass criterion, run count, and cost cap, but Tasks 1–3 include no live-check task · evidence: plan `## Risks and assumptions` bullet 5 and `## Tasks` (Tasks 1–3); `govkit/standards/live-check.md:14-15`; `govkit/docs/placement.md:104-105` · touches: meaning (the reviewer said tasks) · why: Added Task 5 live check (1 setup + 3 counted runs, $1.00 cap) and documented its decision and pass criterion in the Meaning
+- [corrected] Kit text proof violates `kit-text` R1 ("Text said in two places") by duplicating `govkit/standards/testing.md:9` in `code-design.md` rule 2 without removing or cross-referencing the existing copy, and by repeating nearly verbatim `code-design.md` rules 7 and 9 (including the 5-item delivery-review finding list) inside `govkit/records/plan-ledger.md` · evidence: `govkit/standards/testing.md:9`, plan `## Kit text proof` rows for `code-design.md` rules 2, 7, 9 and `plan-ledger.md`; `capabilities/kit-text.md` R1 · touches: meaning · why: Removed duplicated pure-decision sentence from testing.md:9 (moved to code-design.md rule 2) and trimmed plan-ledger.md triggers to point to standards without repeating criteria
+- [corrected] Unproved kit text and heading ambiguity in Task 1 against `kit-text` R3: Task 1.2 adds `**Isolation, fakes and test files.**` to `govkit/standards/testing.md` without a row in `## Kit text proof`, and Task 1.1 tells the worker to match `govkit/standards/documentation.md`'s shape (which has `##` section headings) while using only the exact sentences in `## Kit text proof` (which has no `##` headings) · evidence: plan Task 1.1–1.2, `## Kit text proof`, `govkit/standards/documentation.md:5,20,27`, `capabilities/kit-text.md` R3 · touches: meaning (the reviewer said tasks) · why: Added Kit text proof rows for ## Core rules, ## Who does what, and **Isolation, fakes and test files.** so 100% of Task 1 kit text is proved
+- [corrected] Task 1 Proof (`node govkit/bin/govkit.mjs standard code-design`) checks only Step 1.1 and does not verify Step 1.2 (`testing.md`) or Step 1.3 (`plan-ledger.md` template parsing/validation via `tests/govkit/records.test.mjs`, ~0.7 s) · evidence: plan Task 1 steps 1.1–1.3 and Proof line; `tests/govkit/records.test.mjs` · touches: tasks · why: Expanded Task 1 Proof to verify standard code-design, standard testing, and tests/govkit/records.test.mjs
+- [corrected] Task 3 Proof is a multi-file suite running five whole test files including `action-intent.test.mjs` (61.9 s) and `hand-rereview.test.mjs` (54.9 s), totaling ~117 s across >100 tests, violating `plan.md:122` and `plan-ledger.md:40-42` (split Task 3 or narrow slow files with `--test-name-pattern`) · evidence: plan Task 3 Proof; latest `plans/*/test-times.json`; `govkit/records/plan.md:122`; `govkit/records/plan-ledger.md:40-42` · touches: tasks · why: Split Task 3 into fast Task 3 (text-limits, render, start-inputs) and narrowed Task 4 (action-intent and hand-rereview with --test-name-pattern)
+- [corrected] Task 2.1 `standardsFor()` path-detection rule has false-positive and false-negative edge cases: `parseParts()` (`govkit/bin/lib/plan.mjs:639`) admits single-word backticked identifiers (like `` `standards` ``, `` `plan-review` ``, `` `STANDARDS` ``) with `folder: false`, so Task 2.1 must pin `PATH.test(...)` (`plan.mjs:537`), handle `t.steps[].file` fallback for pre-`atomic-1` plans (`inputs.mjs:318`), clarify code-folder entries (`Write: \`src/foo/\``), and add pure `.md`-with-identifiers and extensionless-script (`bin/govkit`) tests to Task 2.3 · evidence: `govkit/bin/lib/plan.mjs:537,630-643`; `govkit/bin/lib/inputs.mjs:318`; plan Tasks 2.1 and 2.3 · touches: tasks · why: Pinned PATH.test, pre-atomic-1 t.steps[].file fallback, non-doc folder rule, extensionless scripts, and doc-with-identifiers tests in Tasks 2.1 and 2.3
 - [note] `govkit/bin/lib/text-size.mjs:219` (`changesBetween`) diffs only `govkit/text-limits.txt` and ignores `govkit/start-limits.txt`, so `complete.mjs:284,397` will not auto-print or gate the six raised `start-limits.txt` entries; at completion, present the `start-limits.txt` old/new sizes to the owner explicitly alongside `text-limits.txt` to satisfy `kit-text` R2 · evidence: `govkit/bin/lib/text-size.mjs:219`; `govkit/bin/lib/complete.mjs:284,397`
 - [note] Minor wording cleanups: `Parts affected` bullet 9 omits `new:` before `tests/govkit/inputs.test.mjs` (Task 2.3 marks it `new:`); in `testing.md`'s 5th added sentence, clarify that full failure visibility without tail truncation binds project-owned test runners/harnesses so it does not restate `review` R4's built govkit check formatter; and Task 3.7 (`hand-rereview.test.mjs`) should verify both `# Code design standard` in full packets and its absence / `` `govkit standard code-design` `` listing in bounded re-review packets · evidence: plan `Parts affected` bullet 9, `Kit text proof` row 16, Task 3.7; `tests/govkit/hand-rereview.test.mjs:134,214,704`
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: approve.
+base: d0ac5de03
+summary: Ship a concise, language-agnostic code-design standard (`govkit/standards/code-design.md`) alongside `testing.md` so govkit and every hosted project enforce sin
+approved: revised meaning
+re-check: in context: 2.1, 2.2, 2.3
+checked: 2026-12-14T21:24:02.071Z
+recorded: 2026-12-14T21:26:55.063Z
+
+
+## Approved
+The Meaning part of plans/code-design-and-test-separation-standard/plan.md as checked (fingerprint f93be8b2e3c4).
+## Shown to the owner
+#### Executive summary
+
+- Ship a concise, language-agnostic code-design standard (`govkit/standards/code-design.md`) alongside `testing.md` so govkit and every hosted project enforce single-owner boundaries, pure decisions with thin I/O shells, deep narrow interfaces, conditional seam extraction before growing mixed modules, and project-native structural tests.
+- Tighten `govkit/standards/testing.md` to forbid cross-module prose/layout pinning, internal/private-symbol mocking, test-only production hooks, cross-test-module imports, monolithic test files, and truncated project test-runner output, while moving the pure-decision/I/O-edge sentence to `code-design.md` so it lives in one place (`kit-text` R1).
+- Deliver `code-design.md` just in time via `standardsFor()` to planning, plan review, task workers, and delivery review whenever a plan changes code or tests (zero always-on context bloat), add concise review triggers in `govkit/records/plan-ledger.md` backed by a new `review` capability requirement, and verify the review trigger with a live check (1 setup run + 3 counted runs, $1.00 cost cap).
+- Leaves out refactoring govkit's existing modules/slow tests (`kit-logic-testable-in-memory`) and built-in mechanical enforcement tooling (recorded as open follow-up `language-agnostic-mechanical-enforcement-20261214` to plan separately while keeping govkit language-agnostic).
+
+#### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Shipped standard | `new: govkit/standards/code-design.md` | New ~2 KB standard with 5 core rules and 4 "Who does what" duties |
+| Testing standard | `govkit/standards/testing.md` | Removes duplicated pure-decision sentence (moved to `code-design.md`); adds 1 paragraph heading + 5 sentences covering cross-module prose/layout pins, AST tests, boundary-only fakes, cross-test imports, test-file cohesion, and project runner failure visibility |
+| Review triggers | `govkit/records/plan-ledger.md` | 1 concise trigger sentence added to `plan-review` template; 1 concise trigger sentence added to `delivery-review` template |
+| Capability spec | `capabilities/review.md` | Add R11 *Code and tests follow the code-design and test-separation standard* and its 2 scenarios (integrated at completion) |
+| Just-in-time delivery | `govkit/bin/lib/inputs.mjs`, `start-inputs.mjs` | `standardsFor()` selects `code-design` for code/test plans; planning `## Standards` names `govkit standard code-design` |
+| Size tracking | `govkit/bin/lib/text-size.mjs`, `govkit/text-limits.txt`, `govkit/start-limits.txt` | Include `'code-design'` in `STANDARDS` and record exact new/raised byte limits |
+| Tests & live check | `tests/govkit/*.test.mjs` and live check task | Update pinned standard-name/packet assertions; add pure unit tests for `standardsFor()`; run 1 setup + 3 counted live-check runs ($1.00 cap) |
+
+#### Actions that need a yes
+
+- none: all edits stay on `change/code-design-and-test-separation-standard` in this repository, with no deletions outside the branch, no external-project writes, no pushes outside the kit's merge flow, no software installs, and no production/Windows actions. (New/raised lines in both `govkit/text-limits.txt` and `govkit/start-limits.txt` will be presented for the owner's explicit yes at completion per `kit-text` R2.)
+
+#### Risks and assumptions
+
+- Assumes: `govkit/install-manifest.txt` line 7 (`standards`) and `render.mjs` `standardNames()` automatically ship and expose any new `govkit/standards/*.md` file without manifest or command changes (checked: research `#288` inspected `install-manifest.txt:7`, `install.mjs:87-100`, `release.mjs:48-50`, `render.mjs:43-44`).
+- Assumes: `hand.mjs:625` and `action.mjs:787` already pass `standardsFor(planText)` into `plan-review`, `execute`, task workers, and `delivery-review` (checked: read `hand.mjs:625-653` and research `#288`).
+- Risk: Raising `text-limits.txt` and `start-limits.txt` lines could conflict with concurrent changes (such as `research-completeness`) at merge, and `changesBetween()` currently reports only `text-limits.txt` → `govkit/docs/placement.md` gives the merge resolution procedure, and at completion both `text-limits.txt` and `start-limits.txt` old/new sizes will be presented for the owner's explicit yes under `kit-text` R2.
+- Risk: Adding `'code-design'` to `standardsFor()` could include `code-design.md` in a non-code change that only edits a `.json` or `.yaml` config file → acceptable minor overhead (~2 KB) compared to the risk of missing a code file in an unfamiliar language extension; pure `.md`/`.txt` doc/kit-text plans remain excluded.
+- Risk: Adding a standard without a live check could leave agent compliance unverified → Task 5 runs a bounded live check (1 setup + 3 counted runs, $1.00 cap) per `standards/live-check.md` to verify the fresh delivery reviewer catches both scenarios.
+
+#### How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see | Confirmed by |
+|---|---|---|---|---|
+| code-design-and-test-separation-standard | Code and tests follow the code-design and test-separation standard | Duplicated boundary or mixed concerns | Planning, task workers, and plan/delivery reviews receive the shipped code-design standard on code/test changes, and a plan or delivery that duplicates a boundary owner or mixes new decision logic into I/O without a stated reason is raised as a review finding before merge (verified in the Task 5 live check). | owner |
+| code-design-and-test-separation-standard | Code and tests follow the code-design and test-separation standard | Integration test pins another module's prose or layout | The testing standard explicitly forbids integration tests from pinning another module's prose, blank lines, or incidental layout, and plan/delivery reviews raise such assertions as a finding so they are narrowed to the test's own contract (verified in the Task 5 live check). | owner |
+
+### What this does to the size of kit text
+
+- All kit text: 12280 words now, 12717 words planned (+437 words, +3.6%)
+- govkit/standards/code-design.md: 0 words now, 311 words planned (+311 words, new)
+- govkit/standards/testing.md: 1161 words now, 1257 words planned (+96 words, +8.3%)
+- govkit/records/plan-ledger.md: 1300 words now, 1330 words planned (+30 words, +2.3%)
+
+Removed to pay for it:
+- govkit/standards/testing.md: "A decision (what to route, refuse or write) is a plain function of its inputs, with file, git and clock work kept at the edge, so its test needs no repository." (31 words)
+
+Unchanged protected sections: Items, Simpler alternatives considered, Not included.
+## What changed
+Revised Meaning to settle plan-review findings 2.1–2.3: (1) deduplicated kit text under `kit-text` R1 by moving the pure-decision sentence from `testing.md:9` into `code-design.md` rule 2 and trimming `plan-ledger.md` review triggers to point to the standards without repeating criteria; (2) added `Kit text proof` rows for all section headings and paragraph lead-ins (`## Core rules`, `## Who does what`, `**Isolation, fakes and test files.**`); (3) added the Task 5 live-check decision, run count (1 setup + 3 counted runs), pass criterion, and $1.00 cost cap per `standards/live-check.md`; (4) refined the `standardsFor()` path-detection decision for `PATH.test`, pre-`atomic-1` `t.steps[].file`, and non-doc folders.
+
+## Follow-ups read
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- project-check-ran-493-9-s-against-the-36-20261214 · Project check ran 493.9 s against the 360 s expected time (open when the Meaning was checked)
+- language-agnostic-mechanical-enforcement-20261214 · Language-agnostic mechanical enforcement for code-design and test-separation standards (open when the Meaning was checked)
+- allow-govkit-to-recover-or-clear-a-deliv-20261214 · Allow govkit to recover or clear a delivery check orphaned by a server restart (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
