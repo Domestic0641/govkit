@@ -8314,3 +8314,103 @@ Plan and build `reuse-passing-project-check` immediately (depends on nothing); t
 ## Follow-ups read
 - `the-background-capable-path-treats-a-ter-20261214`: left open (foreground-to-background adoption is separate from stale active-run cancellation).
 - `allow-govkit-to-recover-or-clear-a-deliv-20261214`: left offered (orphaned uncertain run recovery stays separate; uncertain/unowned runs remain blocked).
+
+---
+
+entry: 75
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-14
+session: b8fd8e3c-fe1d-455c-954a-7029a7d8de2a
+authority: yes
+base: f79edbb25
+summary: Refresh unchanged wanted item research-completeness against current main (f79edbb25) after mechanical-execution-loop updated sessions R2.
+concerns: research-completeness (research, sessions, review)
+checked: 2026-12-14T19:46:53.793Z
+recorded: 2026-12-14T19:47:00.839Z
+
+## Approved
+- item research-completeness
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: A bug in research completeness checks could allow incomplete or budget-stopped research to silently back intent or plan decisions.
+- Openness: middle: The item fixes completeness gates and resumable research on the shared loop engine, while leaving design choices in checkpointing, evidence appraisal, and recovery.
+- Reach: high: Connects research records, loop.mjs, hand-over/sessions, planning gates, and review.
+
+### Item 1 of 1: Research must be complete before decisions rely on it
+
+- Capability: research (existing), sessions (existing), review (existing)
+- Depends on: mechanical-execution-loop
+
+**Contributes to**
+
+- research: Decisions rest on complete, checked evidence and unfinished investigations resume at the gaps.
+- sessions: Time estimates monitor progress without ending research.
+- review: Reviewers receive the right research for the work they judge.
+- Objective: Outcome and cost improve when omissions cannot silently shape decisions and completed checks are not repeated.
+
+**Why**
+
+A worker can skip checks or stop at a time limit and still submit an apparently complete answer. Reviewers can miss the evidence, and a replacement worker can repeat finished work.
+
+**What changes**
+
+- For each decision the planner sets out the questions, sources, evidence needed and what counts as done, splitting large investigations into separately checkable pieces.
+- The kit rejects detectable omissions and mismatches. The planner must judge whether the evidence supports the decision before recommending it, even on short paths.
+- Research has no arbitrary deadline. Estimates guide monitoring only; a real obstacle needs evidence of what failed and what would unblock it.
+- Progress survives interruption or restart. Only gaps and invalidated evidence go back for work, not checks already verified.
+- Plan and delivery reviewers get all relevant research, including corrections and task evidence, linked to the decision it supports. The same code that coordinates execution assigns research checks, validates returns and recovers gaps without waking the planner for routine work.
+
+**You will see**
+
+- A plausible answer that skips a required check stops approval and names the gap.
+- A worker making progress continues past the estimate; after interruption the next worker receives the evidence and only outstanding checks.
+- A reviewer can trace every relevant conclusion, even when citations span several bullets.
+
+**Not included**
+
+- Changing model selection, general worker policy, test time limits or who reviews.
+- Requiring fresh research where existing evidence settles the decision, or widening outside research beyond what the risk and choices warrant.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- Unchanged from the previously approved research-completeness item; no new follow-ups were taken up or dropped in this refresh.
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Research must be complete before decisions rely on it (research-completeness).
+
+Recommended next step: Continue Phase 2 planning for `research-completeness` in its existing workspace (`research-completeness`) once the owner approves this unchanged item refresh. Its dependency `mechanical-execution-loop` is already delivered (`f79edbb25`).
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to start planning `research-completeness` and said Yes to preparing the unchanged item refresh for approval after `mechanical-execution-loop` (`f79edbb25`) updated `sessions` R2 and marked `research-completeness` stale against base `47cfcb765`. No scope, requirements, or scenarios of `research-completeness` were changed.
+
+## Research relied on
+- `#218`: Confirmed `research-completeness` is blocked as `item-stale` only because `mechanical-execution-loop` (`f79edbb25`) updated `sessions` R2, which already matches the item's proposed R2 except for the item's research timing scenario.
+
+## Capabilities and overlaps
+- Existing capabilities only (`research`, `sessions`, `review`), unchanged from the previously approved `research-completeness` item.
+- Overlap with `mechanical-execution-loop`: already merged at `f79edbb25`; `research-completeness` builds on its shared loop engine without altering execution policy.
+
+## Why these items
+One existing wanted item (`research-completeness`), refreshed unchanged against current `main` (`f79edbb25`) so its active planner (`planning · research-completeness`) can proceed with Phase 2 plan drafting.
+
+## What comes next
+Continue Phase 2 planning for `research-completeness` in its existing workspace (`research-completeness`) once the owner approves this unchanged item refresh. Its dependency `mechanical-execution-loop` is already delivered (`f79edbb25`).
+
+## Follow-ups read
+Unchanged from the previously approved `research-completeness` item; no new follow-ups were taken up or dropped in this refresh.

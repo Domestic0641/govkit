@@ -195,10 +195,10 @@ Plan and delivery reviewers receive every relevant research result for their rev
 - record: items
 - action: planning
 - route: intent approved
-- date: 2026-12-12
-- session: 01a26843-ee89-778f-b6cd-45a6df36b5eb
-- authority: Approve
-- base: 47cfcb7650098f27c77d6f22efb70058689e7102
+- date: 2026-12-14
+- session: 01a26db4-c077-777f-a8a4-7309577cf2f8
+- authority: yes
+- base: ab9e7643bb845f6911fe303266311eaed6c0d0a8
 - summary: Research must be complete before decisions rely on it
 - status: wanted
 - note:
