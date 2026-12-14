@@ -30,7 +30,7 @@ import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './t
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, changeFolder, ownCommitsOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
-import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText, effectiveItems} from './record-cmd.mjs';
+import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText, validateLedgerEntry, effectiveItems} from './record-cmd.mjs';
 import {holdOf, heldLine} from './level.mjs';
 import {DRAFT_FILE, purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
@@ -815,6 +815,7 @@ function startRun(ctx, opts) {
       let text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})}, {holds: due});
       if (d.entry === 'delivery-review' && need?.recheck) text = recheckText(ctx, text);
       else { if (d.entry === 'delivery-review' && dc) text = fillDelivery(text, dc); text = prefill(ctx, t, d.entry, text); }
+      if (d.entry === 'delivery-review' && need?.recheck && dc) text = fillDelivery(text, dc);
       // Evidence already filed in this draft (by an earlier execution cycle or the loop) is kept as it was, before the fresh skeleton: a new
       // start makes the next cycle's draft, never discarding the entries a cycle settled. An unreadable file or one with no answered entry
       // keeps the old behaviour.
@@ -1690,7 +1691,7 @@ function routeRun(ctx, opts) {
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
     if (d.entry === 'plan-review') raw = setHeader(raw, 'level', planLevel(planText(repo, t.name) ?? ''));
     raw = withoutInstructions(raw);
-    const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed, holdsOfDraft(repo, t, d.file));
+    const fixed = parseLedger(raw).entries[0], bad = validateLedgerEntry(kitRoot, fixed, holdsOfDraft(repo, t, d.file));
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${bad[0]}.`);
     entries.push({d, raw, body: fixed.body});
   }

@@ -113,3 +113,119 @@ first approval
 - a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: reuse-passing-project-check
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: e52a09afe
+summary: Preserved Proofs run and Mechanical check in delivery-review short re-check entries and made completion reuse the recorded passing project check.
+task: 1
+outcome: done
+worker: tasks-20261214183036 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/record-cmd.mjs`: kept `## Proofs run` and `## Mechanical check` in delivery-review short re-check entries via `recheckText`, split short-review detection into plan-review and delivery-review forms, and added `validateLedgerEntry` to validate delivery-review short re-checks alongside the existing plan-review short validation.
+- `govkit/bin/lib/action.mjs`: applied `fillDelivery(text, dc)` to delivery-review short re-check drafts, and used `validateLedgerEntry` when validating routed entries.
+- `tests/govkit/deliver.test.mjs`: updated the delivery re-check test to assert the preserved sections in both the draft and committed ledger entry.
+- `tests/govkit/complete-clones-and-checks.test.mjs`: added a regression test showing completion and the merge reuse the passing project check recorded by the newest in-context delivery re-check without running it again.
+
+## Proof observed
+- Command: node --test --test-name-pattern="re-check|reuses.*project check" tests/govkit/deliver.test.mjs tests/govkit/complete-clones-and-checks.test.mjs
+- Expected: passes (0 failed).
+- Result: passed (3 tests, 0 failed).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: reuse-passing-project-check
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: e52a09afe
+summary: Kept the simple-path review base at the earliest plan written commit with the current plan.md blob so ledger-only plan written commits reuse the passing project check, while plan.md changes move the base and invalidate it.
+task: 2
+outcome: done
+worker: tasks-20261214183315 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: updated `reviewBase` so on the simple path, when the reviewed base is the newest `plan written` commit, it resolves to the oldest `plan written` commit for the target whose `plans/<name>/plan.md` blob matches the reviewed plan's blob; a changed plan.md has a new blob and therefore moves the base to the commit that wrote it.
+- `tests/govkit/deliver.test.mjs`: imported `reviewBase` and added a simple-path regression test proving a ledger-only `plan written` commit keeps the same project input fingerprint and reuses the passing project check, while a plan.md content change moves `reviewBase` and runs the project check again.
+
+## Proof observed
+- Command: node --test --test-name-pattern="check is not run again|ledger-only" tests/govkit/deliver.test.mjs
+- Expected: passes (0 failed).
+- Result: passed (2 tests, 0 failed).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: reuse-passing-project-check
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: e52a09afe
+summary: Added lock-protected run invalidation for stale inputs or --fresh, wired it into delivery check initiation, and added regression tests.
+task: 3
+outcome: done
+worker: tasks-20261214183520 · deepseek/deepseek-flash
+
+## Done
+- govkit/bin/lib/verification-run.mjs: added `invalidate(repo, {name, inputs, fresh, host})` under the claim lock. It stops only a host-live owned tree through `host.stopTree(rec.child)`, marks the record `state: 'invalidated'` with `endedAt` only after `liveness(host, rec.child) === 'stopped'`, and returns blocked `uncertain` without replacing starting, uncertain, unowned or unproved runs.
+- govkit/bin/lib/deliver.mjs: imported the invalidation path; `initiateCheck` now invalidates a running generation when its inputs differ or `fresh` is true. On a proved stop it clears the old wakeup timer and proceeds to claim and start the next generation; otherwise it returns the blocked uncertain pending response.
+- tests/govkit/delivery-run.test.mjs: added regression tests for new inputs invalidating a stale owned running check, `--fresh` invalidating a running check, both proved-stop generations advancing, and unowned/unproved/uncertain runs staying blocked and never replaced.
+
+## Proof observed
+- Command: node --test --test-name-pattern="stale|fresh|invalidated|uncertain" tests/govkit/delivery-run.test.mjs
+- Expected: passes (0 failed).
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

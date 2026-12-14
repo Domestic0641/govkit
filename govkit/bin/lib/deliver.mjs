@@ -12,7 +12,7 @@ import {tmpdir} from 'node:os';
 import {join, isAbsolute, resolve} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
-import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, defaultHost as runHost, keyOf as inputKey, resultDigest, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
+import {begin as beginRun, finish as finishRun, recover as recoverRun, invalidate as invalidateRun, readRun, defaultHost as runHost, keyOf as inputKey, resultDigest, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
 import {planFile, planLedger, CHANGE_PREFIX} from './paths.mjs';
@@ -24,9 +24,22 @@ import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
-import {reviewedPlan, checkReviewedPlan} from './action.mjs';
+import {reviewedPlan, checkReviewedPlan, simpleOnBranch, writtenPlan, trailersWhere} from './action.mjs';
 // The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
-export const reviewBase = (repo, t) => reviewedPlan(repo, t).commit;
+// On the simple path a later `plan written` commit that leaves `plans/<name>/plan.md` unchanged (a ledger-only commit) keeps the earliest such commit;
+// a changed plan.md moves the base to the new commit that wrote its current content.
+export const reviewBase = (repo, t) => {
+  const reviewed = reviewedPlan(repo, t), commit = reviewed.commit;
+  if (!simpleOnBranch(repo, t)) return commit;
+  const written = writtenPlan(repo, t);
+  if (!written || written.commit !== commit) return commit;
+  const rel = planFile(t.name), blobAt = c => git(repo, ['rev-parse', `${c}:${rel}`], {soft: true})?.trim() ?? null;
+  const blob = blobAt(commit);
+  if (!blob) return commit;
+  const first = trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$',
+    c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label && blobAt(c.commit) === blob, true);
+  return first?.commit ?? commit;
+};
 import {withCheckLock} from './check-lock.mjs';
 import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup, removeWakeup, processRef, pidOfRef, refOwner} from './launch.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
@@ -1144,8 +1157,22 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
   // and what a detached child is told to run are the same record.
   const base = reviewBase(repo, t), planNow = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null && (!tasks || tasks.includes(x.n)));
   const inputs = checkInputs(repo, {name, base, tasks, context: ctx?.verification ?? {}}), scope = scopeOf(project, tasks, chosen, limit);
-  // One active generation: nothing starts while one may be running or its stop is unproved, whatever flag was given. A fresh
-  // request waits here too: only a run known terminal can be replaced.
+  const l = paseoFor(env), session = l && l.kind === 'paseo' ? ownSession(l, env)?.id ?? null : null;
+  // A running generation whose inputs changed, or that a fresh request supersedes, is invalidated first: its owned tree is stopped
+  // and only a proved stop lets the new generation start. An unproved or unowned stop stays the blocked pending response.
+  const initial = readRun(repo, name);
+  if (initial?.state === 'running' && (initial.inputs !== inputKey(inputs) || fresh)) {
+    const inv = invalidateRun(repo, {name, inputs, fresh, host: hostForRecord(repo, initial)});
+    if (inv.invalidated) {
+      try { clearCheckWakeup(repo, {name, id: inv.id, launcher: l, env}); } catch { /* the record still names it */ }
+    } else if (inv.blocked || inv.state === 'uncertain') {
+      const state = 'uncertain', id = inv.id ?? initial.id;
+      return {dc: pendingCheck(repo, name, readRun(repo, name) ?? {id, state}, state), running: true, state, id,
+        output: `the delivery check of ${name} is ${state} (run ${id}); its stop is not proved, so nothing was started or replaced.\n`};
+    }
+  }
+  // One active generation: nothing starts while one may be starting, running or uncertain, and only a run known terminal or
+  // invalidated on a proved stop can be replaced.
   const cur = recoverRun(repo, {name, host: hostForRecord(repo, readRun(repo, name))});
   const rec = readRun(repo, name);
   if (['starting', 'running', 'uncertain'].includes(cur.state))
@@ -1153,7 +1180,6 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
       output: `the delivery check of ${name} is ${cur.state} (run ${cur.id}); nothing was started or replaced. ${cur.state === 'running' ? `Read it again when it ends: govkit next ${name} --timed.` : `Its stop is not proved, so a retry waits: govkit next ${name} --timed.`}\n`};
   // The current generation's published terminal result, for exactly this request, is the check: nothing is loaded, spawned or run.
   // `--fresh` skips it, and a record that is not this request's evidence is no result at all.
-  const l = paseoFor(env), session = l && l.kind === 'paseo' ? ownSession(l, env)?.id ?? null : null;
   // On a host that can carry the check in the background, only a background generation's published result is adopted here; a
   // foreground record stays the foreground path's result, so the live generation can be claimed and timed for this host. In the
   // foreground its own terminal result is this request's result and is reused without claiming or running anything.

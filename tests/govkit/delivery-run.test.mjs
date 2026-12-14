@@ -776,3 +776,157 @@ test('coordination: check wake — the first wake follows the check\u2019s obser
     assert.match(reused.dc.onto ?? '', /^[0-9a-f]+$/, 'reused check populates onto');
   });
 }));
+
+// ---- stopping and invalidating a stale or superseded running check (task 3)
+test('invalidation: new inputs or --fresh stop an owned running check and invalidate it only on proof', () => inRepo(repo => {
+  seed(repo);
+  let now = 100, launches = 0, stops = 0;
+  const children = new Map();
+  const host = {
+    clock: () => now,
+    launch() { const id = `owned-${++launches}`; children.set(id, 'live'); return id; },
+    state: id => children.get(id) ?? 'unknown',
+    stopTree(id) { stops += 1; children.set(id, 'stopped'); return 'stopped'; }
+  };
+  const a = R.begin(repo, {name: 'p1', inputs: 'old', host, ceiling: 60});
+  assert.equal(a.state, 'running');
+  now = 200;
+  const stale = R.invalidate(repo, {name: 'p1', inputs: 'new', host});
+  assert.deepEqual([stale.state, stale.invalidated], ['invalidated', true]);
+  assert.equal(stops, 1, 'the owned live tree was stopped once');
+  const rec = R.readRun(repo, 'p1');
+  assert.equal(rec.state, 'invalidated');
+  assert.equal(rec.endedAt, 200, 'endedAt is set on the proved stop');
+  const b = R.begin(repo, {name: 'p1', inputs: 'new', host, ceiling: 60});
+  assert.equal(b.started, true);
+  assert.equal(b.generation, 2, 'the invalidated generation was replaced by the next one');
+  now = 300;
+  const fresh = R.invalidate(repo, {name: 'p1', inputs: 'new', fresh: true, host});
+  assert.deepEqual([fresh.state, fresh.invalidated], ['invalidated', true]);
+  assert.equal(R.readRun(repo, 'p1').endedAt, 300);
+  // Without fresh and with the same inputs, a running check is left alone.
+  const c = R.begin(repo, {name: 'p1', inputs: 'new', host, ceiling: 60});
+  assert.equal(c.started, true);
+  const untouched = R.invalidate(repo, {name: 'p1', inputs: 'new', host});
+  assert.equal(untouched.invalidated, false);
+  assert.equal(R.readRun(repo, 'p1').state, 'running');
+  assert.equal(R.readRun(repo, 'p1').endedAt, undefined);
+}));
+
+test('invalidation: an unowned or unproved or uncertain running check stays blocked and uncertain, never replaced', () => inRepo(repo => {
+  seed(repo);
+  let now = 0, launches = 0, stops = 0;
+  // An unowned reference: the host cannot prove it or stop it.
+  const unowned = {
+    clock: () => now,
+    launch() { launches += 1; return 'unowned'; },
+    state: () => 'unknown',
+    stopTree() { stops += 1; return 'unknown'; }
+  };
+  const a = R.begin(repo, {name: 'p1', inputs: 'old', host: unowned, ceiling: 60});
+  assert.equal(a.state, 'running');
+  const inv = R.invalidate(repo, {name: 'p1', inputs: 'new', host: unowned});
+  assert.deepEqual([inv.state, inv.invalidated], ['uncertain', false]);
+  assert.equal(stops, 0, 'an unowned reference is never signalled');
+  const rec = R.readRun(repo, 'p1');
+  assert.equal(rec.state, 'running');
+  assert.equal(rec.id, a.id);
+  assert.equal(rec.endedAt, undefined);
+  const again = R.begin(repo, {name: 'p1', inputs: 'new', host: unowned, ceiling: 60});
+  assert.equal(again.started, false, 'no new generation replaces an unproved run');
+  assert.equal(again.id, a.id);
+  assert.equal(launches, 1);
+  // An owned live tree whose stop is not proved is the same blocked uncertain outcome, never marked invalidated.
+  const stuck = {
+    clock: () => now,
+    launch() { launches += 1; return 'stuck'; },
+    state: () => 'live',
+    stopTree() { stops += 1; return 'unknown'; }
+  };
+  const b = R.begin(repo, {name: 'p2', inputs: 'old', host: stuck, ceiling: 60});
+  assert.equal(b.state, 'running');
+  const unproved = R.invalidate(repo, {name: 'p2', inputs: 'new', host: stuck});
+  assert.deepEqual([unproved.state, unproved.invalidated], ['uncertain', false]);
+  assert.equal(R.readRun(repo, 'p2').state, 'running');
+  assert.equal(R.readRun(repo, 'p2').endedAt, undefined);
+  // A record already uncertain stays blocked under a fresh request and is not replaced.
+  const failing = {
+    clock: () => now,
+    launch() { launches += 1; throw new Error('lost acknowledgement'); },
+    state: () => 'unknown',
+    stopTree() { stops += 1; return 'unknown'; }
+  };
+  assert.throws(() => R.begin(repo, {name: 'p3', inputs: 'old', host: failing, ceiling: 60}), /lost acknowledgement/);
+  assert.equal(R.readRun(repo, 'p3').state, 'uncertain');
+  const uncertain = R.invalidate(repo, {name: 'p3', inputs: 'new', fresh: true, host: failing});
+  assert.deepEqual([uncertain.state, uncertain.invalidated], ['uncertain', false]);
+  const blocked = R.begin(repo, {name: 'p3', inputs: 'new', host: failing, ceiling: 60});
+  assert.equal(blocked.started, false);
+  assert.equal(blocked.state, 'uncertain');
+  assert.equal(R.readRun(repo, 'p3').state, 'uncertain');
+}));
+
+test('invalidation: new inputs stop and invalidate an owned stale background check and start a new generation', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: GATED_PROOF}), host = fake(), gate = join(commonOf(wt), 'gate');
+  const env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  let child = null;
+  withLauncherEnv(host, () => {
+    process.env[GATE] = gate;
+    try {
+      assert.match(start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'}).output, /running/);
+      const old = R.readRun(wt, 'p1'); child = old.child;
+      assert.equal(old.state, 'running');
+      assert.equal(old.generation, 1);
+      // New inputs while the owned check is still running: a committed harmless change moves the checked code id.
+      writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nchanged\n');
+      commit(wt, 'new inputs while the check runs');
+      const started = start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'});
+      assert.match(started.output, /running|started|next check/i);
+      const newer = R.readRun(wt, 'p1');
+      assert.notEqual(newer.id, old.id, 'a new generation was claimed after the proved stop');
+      assert.equal(newer.generation, 2);
+      child = newer.child;
+      assert.ok(host.calls().some(a => a[0] === 'schedule' && a[1] === 'delete' && a[2] === 'hb1'), 'the invalidated check\'s wake-up timer was cleared');
+      assert.equal(unless(() => D.backgroundHost({repo: wt}).state(old.child) === 'stopped'), true, 'the stale owned tree was stopped');
+      writeFileSync(gate, 'go');
+      const done = waitTerminal(wt);
+      assert.equal(done.state, 'passed');
+      assert.equal(done.id, newer.id);
+    } finally {
+      try { writeFileSync(gate, 'go'); } catch { /* the repo may be gone */ }
+      killOwned(child);
+      delete process.env[GATE];
+    }
+  });
+}));
+
+test('invalidation: --fresh stops and invalidates an owned running check and starts a new generation', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: GATED_PROOF}), host = fake(), gate = join(commonOf(wt), 'gate');
+  const env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  let child = null;
+  withLauncherEnv(host, () => {
+    process.env[GATE] = gate;
+    try {
+      assert.match(start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'}).output, /running/);
+      const old = R.readRun(wt, 'p1'); child = old.child;
+      assert.equal(old.state, 'running');
+      assert.equal(old.generation, 1);
+      const fresh = deliverCheckCommand(hostCtx(wt, {env}), {name: 'p1', fresh: true});
+      assert.equal(fresh.running, true, '--fresh started a new background generation');
+      assert.notEqual(fresh.id, old.id);
+      const newer = R.readRun(wt, 'p1');
+      assert.equal(newer.generation, 2, '--fresh replaced the running generation after a proved stop');
+      child = newer.child;
+      assert.ok(host.calls().some(a => a[0] === 'schedule' && a[1] === 'delete' && a[2] === 'hb1'), 'the invalidated check\'s wake-up timer was cleared');
+      assert.equal(unless(() => D.backgroundHost({repo: wt}).state(old.child) === 'stopped'), true, 'the superseded owned tree was stopped');
+      writeFileSync(gate, 'go');
+      const done = waitTerminal(wt);
+      assert.equal(done.state, 'passed');
+      assert.equal(done.id, newer.id);
+    } finally {
+      try { writeFileSync(gate, 'go'); } catch { /* the repo may be gone */ }
+      killOwned(child);
+      delete process.env[GATE];
+    }
+  });
+}));
