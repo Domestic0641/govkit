@@ -3,15 +3,16 @@
 // packet and the identity, and one scratch-repository hand with a fake `paseo` for the loop-owned take-in; no session is started.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, existsSync, writeFileSync} from 'node:fs';
+import {readFileSync, existsSync, writeFileSync, mkdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
-import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, route} from '../../govkit/bin/lib/action.mjs';
 import {engine, memoryStore, runLoop, taskRec, executionPolicy} from '../../govkit/bin/lib/loop.mjs';
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
+import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -282,4 +283,43 @@ test('real filing receipt: a real negative receipt blocks without filing or adva
   assert.equal(receipt.ok, false);
   assert.match(receipt.why, /nothing is filed/);
   assert.equal(calls.notify.length, 1);
+}));
+
+// A failed attempt is compared with the retry only while both pin the plan's terms at the same commit: a task revised and committed since is a
+// fresh chain, and a hand pinned at this very commit whose terms drifted is still refused.
+test('a task revised on a new commit after a failed attempt is handed again rather than refused by retry-boundary', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), x = ctx(wt, {launcher: l});
+  const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const result = doneResult(wt, first.id, 'FIRST-ATTEMPT').replace(/^outcome: done$/m, 'outcome: partly done');
+  writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), result);
+  assert.equal(handWait(x, {id: first.id}).state, 'returned');
+  assert.equal(handJson(wt, first.id).passed, false, 'the attempt did not pass');
+  // The planner revises the task and commits it: the retry pins different terms at a new commit.
+  const planPath = join(wt, 'plans', 'p1', 'plan.md');
+  writeFileSync(planPath, readFileSync(planPath, 'utf8').replace('TASK-ONE-MARK', 'TASK-ONE-MARK-REVISED'));
+  execFileSync('git', ['-C', wt, 'commit', '-q', '-am', 'planning: task 1 revised'], {stdio: 'ignore'});
+  start(ctx(wt), {action: 'plan-review', ...P, fresh: true});
+  const review = join(drafts(wt), 'plan-ledger.plan-review.md');
+  writeFileSync(review, fillText(readFileSync(review, 'utf8')));
+  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
+  start(ctx(wt), {action: 'execute', ...P});
+  const again = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'cheap-executor'}});
+  assert.ok(again.id, 'the retry starts a fresh attempt chain');
+}));
+
+test('a failed attempt pinned at the same commit still refuses a retry whose pinned terms drifted', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), x = ctx(wt, {launcher: l});
+  const first = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  writeFileSync(join(wt, '.govkit', 'hand', first.id, 'result.md'), doneResult(wt, first.id, 'FIRST-ATTEMPT').replace(/^outcome: done$/m, 'outcome: partly done'));
+  assert.equal(handWait(x, {id: first.id}).state, 'returned');
+  // The same hand-over read as pinned at the current commit while its pinned terms are the ones the plan no longer holds.
+  const head = handJson(wt, first.id), id = 'tasks-20260101000000', dir = join(wt, '.govkit', 'hand', id);
+  mkdirSync(dir, {recursive: true});
+  writeFileSync(join(dir, 'hand.json'), JSON.stringify({...head, id, started: '2027-01-01T00:00:00.000Z', state: 'returned', taken: true, passed: false,
+    assignment: {...head.assignment, taskSha1: 'the terms the plan no longer holds'}}, null, 2));
+  refused('retry-boundary', () => hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'cheap-executor'}}), /taskSha1/);
 }));

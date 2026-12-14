@@ -2,14 +2,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {writeFileSync, readFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
+import {existsSync, writeFileSync, readFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {newEntry, validateEntry, parseLedger, dueSections, dueOf} from '../../govkit/bin/lib/records.mjs';
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordShow, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN} from './fixtures.mjs';
-import {openAndPlan, draftsIn} from './flow.mjs';
+import {openAndPlan, draftsIn, seededIntent} from './flow.mjs';
 import {add, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 
@@ -364,6 +364,30 @@ test('plan submission checks the revised item scenarios in meaning and open stag
     assert.equal(result.complete, true, `${stage}: ${result.output}`);
   });
 });
+
+test('a plan record on an open change branch without a plan file drafts the Meaning instead of reporting it approved', () => inRepo(repo => {
+  seededIntent(repo);
+  const primary = ctx(repo);
+  start(primary, {action: 'planning', name: 'p1'});
+  const wt = openChange(primary, {name: 'p1', items: 'alpha', plan: PLAN('p1')}).worktree, c = ctx(wt), plan = join(wt, 'plans', 'p1', 'plan.md');
+  assert.equal(existsSync(plan), true, 'the opened change has its plan file');
+  rmSync(plan);
+  // the branch reads as open and no plan file is there: the call drafts the plan's Meaning, and never says it is approved
+  const r = recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+  assert.doesNotMatch(r.output, /The Meaning is approved/);
+  assert.equal(r.path, join(draftsIn(wt), 'plan.md'));
+  assert.equal(existsSync(join(draftsIn(wt), 'plan.md')), true, 'the Meaning is drafted in the worktree');
+  assert.match(r.output, /The plan's Meaning is written here/);
+}));
+
+test('a plan record on an open change branch with its plan file says the Meaning is approved and gives the plan file path', () => inRepo(repo => {
+  seededIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), plan = join(wt, 'plans', 'p1', 'plan.md');
+  const r = recordNew(c, {name: 'p1', kind: 'plan'});
+  assert.equal(r.path, plan);
+  assert.match(r.output, /The Meaning is approved; write the tasks in this file/);
+  assert.ok(r.output.includes(`plan file: ${plan}`), r.output);
+}));
 
 test('a plan with ratings that put it beyond the simple path is drafted and asked with every section', () => inRepo(repo => {
   seed(repo);

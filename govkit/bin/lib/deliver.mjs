@@ -570,7 +570,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   const toRun = chosen.reduce((n, t) => n + (proofPrior(t) ? 0 : commandsFor(t.proof).length), 0);
   const runCheck = !projectPrior && project && c;
   if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check"].filter(Boolean).join(' and ')}: ${toRun * limit + (runCheck ? c.timeout : 0)} s expected, stopped at ${toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0)} s at most`);
-  let snap = null, runRec = null, runState = 'failed';
+  let snap = null, runRec = null, runState = 'failed', fullText = null;
   if (toRun || runCheck) {
     snap = snapshotAt(repo, 'HEAD');
     // One claimed generation on the pinned snapshot; a live, unresolved or differently pinned generation is never replaced.
@@ -683,7 +683,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       `- Verdicts: project ${state}${Object.entries(verdicts.tasks).map(([n, v]) => `; task ${n} ${v}`).join('')}`,
       `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
       `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
-    const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
+    const text = fullText = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
     // A project with no declared check, or a check not asked for, is not a failure of the run: the proofs decide, and a malformed
     // settings file or an explicit failure still cannot pass.
     const projectOk = ['passed', 'none declared'].includes(state) || (state === 'not run' && (!project || bad === null) && !project);
@@ -692,7 +692,9 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     return {head, base, tasks, code, onto, state, ran, times, over, openLines, fileLimit, level, figure, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, proofResults, inputs, verdicts, diagnostics, project: `- Project check: ${proj}`, mech, text};
   } finally {
     if (snap) { try { rmSync(snap, {recursive: true, force: true}); } catch { /* a leftover snapshot is outside the project */ } }
-    if (runRec) { try { finishRun(repo, {name, id: runRec.id, state: runState, output: `${runState}: ${name}`}); } catch { /* the terminal result could not be published; it stays running and is not a pass */ } }
+    // The run's record carries the whole check, so that a session that reads it late sees the result, not just its name. A check that
+    // could not be built keeps the stating line.
+    if (runRec) { try { finishRun(repo, {name, id: runRec.id, state: runState, output: fullText ?? `${runState}: ${name}`}); } catch { /* the terminal result could not be published; it stays running and is not a pass */ } }
   }
 }
 
@@ -857,7 +859,7 @@ export function backgroundCheck(request) {
   // A check that reused every recorded result ran nothing, so it publishes this generation's terminal state here; one that ran
   // has already published it, and the same call is refused `stale`.
   if (dc && runId && ['passed', 'failed', 'timed out'].includes(dc.state))
-    try { finishRun(repo, {name, id: runId, state: dc.state, output: `${dc.state}: ${name}`}); } catch { /* already published, or not this generation's */ }
+    try { finishRun(repo, {name, id: runId, state: dc.state, output: dc.text ?? `${dc.state}: ${name}`}); } catch { /* already published, or not this generation's */ }
   if (dc && stored) { try { updateStart(draftDir(repo, targetOf(name, NOTHING_WRITTEN), 'open'), cur => ({...cur, deliverCheck: dc})); } catch { /* the result is still in its own record */ } }
   if (!dc) {
     const rec = readRun(repo, name);
@@ -903,14 +905,16 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
     return {dc, running: false, state: dc.state, output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n')};
   }
   const base = reviewBase(repo, t), planNow = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null && (!tasks || tasks.includes(x.n)));
-  // A passed run for exactly these inputs, with the check this start already holds for them, is the result: it is reused as it
-  // stands, no new generation is claimed, and any timer its run left is removed.
-  if (!fresh && held?.state === 'passed') {
+  // A terminal run (passed, failed or timed out) for exactly these inputs, with the check this start already holds for them, is the
+  // result: it is reused as it stands, no new generation is claimed, and any timer its run left is removed. A failed check is not
+  // run again by itself; `--fresh` is how another attempt is asked for.
+  if (!fresh && held?.text && ['passed', 'failed', 'timed out'].includes(held.state)) {
     const inputs = checkInputs(repo, {name, base, tasks}), done = recoverRun(repo, {name, inputs});
-    if (done.state === 'passed' && sameCheckInputs(held.inputs, inputs)) {
+    if (sameCheckInputs(held.inputs, inputs)) {
       try { clearCheckWakeup(repo, {name, id: done.id, launcher: l, env}); } catch { /* the record still names it */ }
-      const reuse = `Reused: the check of this code already passed (run ${done.id}); no new check was started.`;
-      return {dc: held, reuse, running: false, state: 'passed', id: done.id, output: `${held.text}${reuse}\n`};
+      const reusedRun = done.id ?? held.runId ?? null, how = held.state === 'passed' ? 'passed' : held.state === 'failed' ? 'failed' : 'timed out';
+      const reuse = `Reused: the check of this code already ${how}${reusedRun ? ` (run ${reusedRun})` : ''}; no new check was started.`;
+      return {dc: held, reuse, running: false, state: held.state, id: reusedRun, output: `${held.text}${reuse}\n`};
     }
   }
   let expected = 60; try { const c = readConfig(repo, trustRef(repo)).check; expected = chosen.length * limit + (project && c ? c.timeout : 0) || 60; } catch { /* the check's own default */ }

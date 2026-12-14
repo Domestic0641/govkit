@@ -7,7 +7,7 @@ import {writeFileSync, rmSync, readFileSync, existsSync, appendFileSync} from 'n
 import {spawnSync, spawn} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
-import {deliverCheck, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
+import {deliverCheck, deliverCheckCommand, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {removeChange} from '../../govkit/bin/lib/complete.mjs';
@@ -450,4 +450,38 @@ test('reuse: a second delivery start after a passed background check reuses the 
   assert.deepEqual(storedCheck(wt), passed, 'the start printed the reuse line without changing the stored check');
   assert.match(out, /- Checked on: code [0-9a-f]{40} · default branch [0-9a-f]{40} · project check passed/);
   assert.match(out, /flags: none/);
+}));
+
+// A failed check is a result, not a gap: the next start returns the stored failure as it stands instead of quietly running the same
+// check again, and only `--fresh` asks for another attempt.
+test('reuse: a stored failed result is returned as it stands and starts no second run; --fresh starts one', () => inRepo(repo => {
+  const wt = delivered(repo), host = fake(),
+    env = {GOVKIT_SESSION: 's1', GOVKIT_LAUNCHER: '', GOVKIT_PASEO_CLI: host.l.cli, PASEO_AGENT_ID: 'responsible-session'};
+  // A failing candidate, so the run's terminal result is a failure that a restart must report rather than hide behind a new run.
+  writeFileSync(join(wt, 'search.txt'), 'wrong\n'); commit(wt, 'broken candidate');
+  assert.match(start(hostCtx(wt, {env}), {action: 'delivery-review', name: 'p1'}).output, /the check is running \(run [^)]+\)/);
+  const done = waitTerminal(wt);
+  assert.equal(done.state, 'failed');
+  assert.equal(unless(() => storedCheck(wt)?.state === 'failed'), true, `the failed check was not stored with the start: ${JSON.stringify(storedCheck(wt))}`);
+  const failed = storedCheck(wt), wakes = () => host.calls().filter(a => a[0] === 'heartbeat' && a[1] === 'create').length, before = wakes();
+  // The explicit check command, on a host that could start a background run, returns the stored failure instead.
+  const out = deliverCheckCommand(hostCtx(wt, {env}), {name: 'p1'}).output;
+  const again = R.readRun(wt, 'p1');
+  assert.equal(again.generation, 1, 'the stored failed result is reused: no second generation is claimed');
+  assert.equal(again.id, done.id);
+  assert.equal(again.state, 'failed');
+  assert.equal(wakes(), before, 'no wake-up is set for a check that is not started');
+  // The whole stored check is printed, with its reuse line in front of it, and the stored result itself is unchanged.
+  assert.match(out, /Reused: the check of this code already failed \(run [^)]+\); no new check was started\./);
+  assert.match(out, /^# Mechanical delivery check: plan p1$/m, 'the reused result is the whole stored check, not a state line');
+  assert.match(out, /^## Proofs run$/m);
+  assert.deepEqual(storedCheck(wt), failed, 'the failed result is reused as it stands');
+  // --fresh is how another attempt is asked for: it claims a new generation instead of returning the stored failure.
+  const fresh = deliverCheckCommand(hostCtx(wt, {env}), {name: 'p1', fresh: true});
+  assert.equal(fresh.running, true);
+  assert.notEqual(fresh.id, done.id);
+  const newer = R.readRun(wt, 'p1');
+  assert.equal(newer.generation, 2, '--fresh started a new run');
+  assert.match(String(newer.state), /starting|running/);
+  waitTerminal(wt);
 }));
