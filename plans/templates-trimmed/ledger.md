@@ -463,3 +463,160 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: templates-trimmed
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 11e1c37e5
+summary: Open finding: task 1 proof and project check fail on 3 exact-prose assertions in tests/govkit/record.test.mjs broken by tasks 2 and 3; all other tasks, limits, docs, and the 3/3 live trial pass.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/record.test.mjs` · exit 1 · 34.6 s
+    not ok 2 - record new prints the path, the fields and the section names with instructions once for each kind, and not the draft's text
+      ---
+      duration_ms: 638.012532
+      type: 'test'
+    not ok 5 - record submit: a receipt per section, instructions stripped, answered by section on standard input, then complete
+      ---
+      duration_ms: 667.00177
+      type: 'test'
+    not ok 10 - a review is one record with a section per question of its level; a short re-check is its own kind
+      ---
+      duration_ms: 3166.771806
+      type: 'test'
+    …
+    # Subtest: shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+    ok 26 - shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+      ---
+      duration_ms: 729.103988
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 23
+    # fail 3
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 34397.413382
+- task 2 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/plan.test.mjs tests/govkit/records.test.mjs` · exit 0 · 5.8 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 214 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 86.834755
+      type: 'test'
+      ...
+    1..214
+    # tests 214
+    # suites 0
+    # pass 214
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5074.837276
+- task 3 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs` · exit 0 · 2.8 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 53 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 99.815546
+      type: 'test'
+      ...
+    1..53
+    # tests 53
+    # suites 0
+    # pass 53
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2244.072152
+- task 4 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.7 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 12 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 7.003599
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 547.691115
+- task 5 · observation: not run by the command · Proof: `govkit/audit/templates-trimmed-trial.md` exists and records 3/3 passing runs within the $12 cap with verified cleanup.
+
+## Mechanical check
+- Size: 17 files changed, +548 -849 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 4): - Executed in this planning session after two consecutive upstream 429 rate-limit errors on the `executor` worker (`openrouter/meta/muse-ember-1.1:free`). Followed plan-review notes to centralize the shared text in `records.mjs` and place shared lines after `# <title>` on foot records., task 2 (entry 5): Kept the exact prefix `> Level review. Test each risk` on `## Are the stated risks true, and what was left out?` in `govkit/records/plan-ledger.md` because `tests/govkit/records.test.mjs:211` asserts that exact regex (`plan-ledger.md` still lands at 7,572 B, well below the ~8.6–9.0 KB target)., task 4 (entry 7): No. The reference doc also includes a Testing guide template section because `govkit/records/testing-guide.md` was one of the ten trimmed templates named in Read., task 5 (entry 8): No. One setup fault was caught before counting: the first clones for runs 2 and 3 had the post-setup merged `main`; those starts were stopped at their first clarifying question, not counted, removed, and the clone baseline fixed to the install commit; one setup fix, still 3 counted runs from the identical correct baseline. The setup lifecycle is reported separately and not counted.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 438.4 s (expected 360 s)
+          at inRepo (file:///tmp/govkit-snapshot-pgk9D2/tests/govkit/fixtures.mjs:34:32)
+          at TestContext.<anonymous> (file:///tmp/govkit-snapshot-pgk9D2/tests/govkit/record.test.mjs:164:113)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+          at Test.postRun (node:internal/test_runner/test:1173:19)
+          at Test.run (node:internal/test_runner/test:1101:12)
+          at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: 'This output is 289 lines. Read it whole.\nNext command: govkit record submit p1 (after you answer the drafts)\n\n# Inputs\n\n- Target: plan p1\n- Stage: open (change/p1)\n- Date: 2026-12-14\n- Session: s1\n- Next for the target: plan-review (the last route was planning: plan written, which goes to plan-review.)\n\n\nThe inputs you were given and that have not changed are named in one line each, not printed again. To print all: govkit start plan-review p1 --full\n\n## Open findings\n\nnone\n\n## The plan as it stands\n\nPath: /tmp/kit-test-I0YPvX/.govkit/worktrees/p1/plans/p1/plan.md\n\nThe whole plan as it stands.\n\n````markdown\n# Plan: p1\n\nItems: alpha\nReview: check\nWhy: a fixture plan, reviewed in the test\'s own context\n\n## Executive summary\n\n- A sample.\n\n## Simpler alternatives considered\n\n- Reading the file by hand: slower, and no better.\n\n## Decisions\n\n### Search\n- **Choice:** plain grep.\n- **Why:** it is enough.\n- **Rejected:** an index, as too big.\n\n## Risks and assumptions\n\n- Assumes: the notes file stays small (checked: read the sample)\n- Risk: a long file is slow to search → the search stops at the first match\n\n## How each scenario is shown\n\n| Item | Requirement | Scenario | What the owner will see | Confirmed by |\n|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |\n\n## Not included\n\n- sync.\n\n## Research relied on\n\n- none needed, because nothing is unknown.\n\n## Tasks\n\n### Tests\n\n- Search · a missing file · cheapest at unit level · task 1\n\n### Documentation\n\n- none, because no user-facing text changes.\n\n### 1. Add search\n\nRealizes: Notes can be searched\nWrite: `README.md` `new: search.txt`\nRead: `capabilities/notes.md`\nMechanical: ineligible: the find command needs judgment about its wording\n- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made\nProof: `test -f search.txt` shows the file\nWhere: here\n````\n\n## Items of this plan\n\n### alpha\n\n````markdown\n# It works\n\n## Why\nNotes are lost. The owner wants them kept.\n\n## Contributes to\n- notes: it works.\n- Objective: owner experience.\n\n## What changes\n- It works.\n\n## Why this is the least\nA smaller change would leave the wanted outcome undone.\n\n## You will see\n- It works.\n\n## Not included\nSync.\n\n## Depends on\nnone\n\n## Capability: notes\n\n### Added requirements\n\n#### Requirement: Notes can be searched\nSearching finds notes by a word.\n\n##### Scenario: A word finds a note\n- WHEN a note holds "milk" and `find milk` runs\n- THEN the note is printed\n\n## Follow-ups taken up\nnone\n\n## Record\n- entry: 1\n- kind: item\n- record: items\n- action: planning\n- route: intent approved\n- date: 2026-12-14\n- session: s1\n- authority: yes, as shown\n- base: 6d2f88e314df9bd394a12f0d0037c1b70f973ea7\n- summary: outcome of alpha\n- status: wanted\n- note:\n````\n\n### Scenarios to show\n\nA row of How each scenario is shown names a scenario by its name.\n\n- alpha · Notes can be searched · 1 (A word finds a note)\n\n## Requirements now\n\n### notes\n\n````markdown\n# notes\n\n## Requirements\n\n### Requirement: Notes survive a restart (R1)\nNotes are kept in a file.\n\n#### Scenario: A note is kept after the terminal closes\n- WHEN a note is added and the terminal is closed\n- THEN `list` shows it\n\n(plan `seed`)\n````\n\n## Research the plan relies on\n\nnone\n\nThis is the plan review, at the level check.\n\n\n# Action: plan-review · Review the plan\n\n## Purpose\n\nCheck the whole plan before anything is built: the capabilities the change\ntouches and their requirements, the purposes, the wanted items, the research,\nthe meaning and the tasks, read together. The review is the same whether the\nowner has approved the plan or is asked after it.\n\nRuns in: same · role: planner · isolation: by independent-review\n\n# Procedure\n\nLevel check: steps 1-3, 8 of 8. The others belong to a deeper level.\n\n1. observe `read-plan` · Read the inputs the command printed.\n   - Ref: rules `findings`, `workers`\n   - Produces: `plan-ledger` › plan-review\n   - Blocked if: an input is missing, or the Meaning of an approved plan has changed since its approval, unless the packet gives the reason it was written with `--unchanged`; then judge that reason\n2. review `check-tasks` · Check the tasks against the meaning, and that Parts affected lists every part the work touches.\n   - Ask: do the tasks carry the whole meaning and nothing more\n   - Produces: `plan-ledger` › plan-review\n   - Of: `read-plan`\n   - Against: `plan` › meaning; `plan` › tasks\n3. review `check-documents` · Check the Tests and Documentation sections.\n   - Ask: are the Tests and Documentation sections sound\n   - Produces: `plan-ledger` › plan-review\n   - Of: `read-plan`\n   - Against: `plan` › meaning; `plan` › tasks\n8. review `level-right` · Confirm the three ratings (risk, openness, reach), each with its reason, and with them the route. A rating that is too low is a finding.\n   - Ref: rules `ratings`\n   - Ask: is the plan\'s level right\n   - Produces: `plan-ledger` › plan-review\n   - Of: `read-plan`\n   - Against: `plan` › meaning\n\n# Records\n\n- `plan-ledger` › plan-review — `read-plan`, `check-tasks`, `check-documents`, `level-right` · draft: plan-ledger.plan-review.md, printed under Drafts below (record kind `plan-review`)\n\nEach draft is printed with its fields and sections under Drafts below; its fields are the judgments to make.\n\n# Routes\n\n- **passed** → execute\n  - Kind: next\n  - Decided by:\n    - `level-right`\n- **findings** → planning\n  - Kind: next\n  - Decided by:\n    - `level-right`\n- **blocked** → planning\n  - Kind: blocked\n  - See: `blocked-route`\n\n# Rules\n\n- `findings` · A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. · `govkit rule findings`\n- `workers` · After a hand-over, name the worker and printed expected time and end the turn without waiting unless `waiting:` is printed; judge timed checks and hold open owner questions. · `govkit rule workers`\n- `ratings` · Every piece of work that changes the project is rated low, middle or high for risk, openness and reach. · `govkit rule ratings`\n\n# Standards\n\n- `testing` · **Who runs what, and when.** Reviewers judge proof size by reading; the mechanical check is the proof of record. · `govkit standard testing`\n\nThe drafts are in .govkit/drafts/plan-p1.\n\n# Drafts\n\nrecord: plan-review for p1\ndraft: /tmp/kit-test-I0YPvX/.govkit/worktrees/p1/.govkit/drafts/plan-p1/plan-ledger.plan-review.md\nfilled by the command (leave them): authority, meaning-unchanged\nfields to fill:\n- summary: the result, in one line; this is what a list of entries shows\nshared:\n- Any section may be answered "not applicable: <why>".\n- Findings: one line each, or "none": `- [open] <finding> · evidence: <what> · touches: <meaning|tasks|delivery>` (or `- [note] <note>`).\n- What could be improved: one bullet per follow-up worth offering (what, why, where), or "none".\nsections:\n\n## Read\ninstruction: Commit and sources read (capabilities, purposes, items, research, Meaning,\n  Tasks); add what you read beyond the printed inputs. Read nothing unapproved\n  as approved.\n\n## Do the tasks carry the whole meaning and nothing more?\ninstruction: Each scenario of the items has a task that delivers it. Each proof shows\n  what it claims and is one named test or short check (a suite or long job is\n  a finding). Each `Where: here` is a small, bounded, low-risk edit. State\n  what you checked and what it showed, or point to a finding.\n\n## Are the Tests and Documentation sections sound?\ninstruction: Tests and Documentation are sound; each document names its file, reader and\n  point. State what you checked and what it showed.\n\n## Is the plan\'s level right?\ninstruction: Rate risk, openness and reach yourself by rule `ratings`; state what you\n  weighed and whether you agree (or judge the `Review` line and `Why`). A\n  rating or level that is too low is a finding touching the meaning.\n\n## What could be improved\ninstruction: Follow-ups worth offering, or "none".\n\n## Findings\ninstruction: Open findings, notes, or "none" (notes alone allow `passed`; a meaning\n  change is a finding touching the meaning).\n\nMade when you choose (each prints its sections and instructions):\n- another level of the plan review: govkit record new p1 plan-review --level <check|review|challenge|recheck>\n\nAnswer them, then submit them all: govkit record submit p1   Nothing is committed until the route.\n',
+        expected: /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: Level check\./,
+        operator: 'match',
+        diff: 'simple'
+      }
+- Proof lines: task 1 f2ebe7235274; task 2 e83f9f8c996e; task 3 83c2a127b7d3; task 4 fe8f12a9eea9; task 5 1d93b1b4b222
+- Inputs: version 1 · project bdc78dda3d9c6547eb1a4fca002a7183ab4a54999cf8c943cbdbc5695c8c6e28 · proof 1 20fe6ffa3dd1b41aa949990a5ec51378cc4807a9076bf7684a4e89231f152619 · proof 2 b7e0bce652c4a0d01373673c24dec5f859c00ae635cd22467a951dd62fc6ded3 · proof 3 fa0853d6b3bd28eef88a8c5c9ff78054ac4533f7da8255e3ce4457f6ef585d89 · proof 4 3eb75984af2e7b6571ce68db29e5e7880fb28fb7272e2cf4ed7cc063481f2055 · proof 5 3513063ac32702205e9425337ad7cc088cf5427cf688d0e9114058c74937a1f8
+- Verdicts: project failed; task 1 failed; task 2 passed; task 3 passed; task 4 passed; task 5 observation
+- Checked on: code dd018fd5ab7868686a74e38c11932f512e52e8c1 · default branch 48af87a7590dfaf5ff973978bc49d52853f6a3a2 · project check failed
+flags: proof failed, task 1; proof is an observation only, task 5; differs from the task, task 1; differs from the task, task 2; differs from the task, task 4; differs from the task, task 5; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check at `11e1c37e5` (range `9a16e74fe..11e1c37e5`), the plan (`templates-trimmed`), evidence entries 4–8, the list of 17 changed files, the diff for `govkit/bin/lib/`, `tests/govkit/record.test.mjs`, and `govkit/text-limits.txt`, `govkit/records/research.md`, `govkit/docs/what-every-record-asks.md`, and `govkit/audit/templates-trimmed-trial.md`. No tests were run.
+
+The mechanical check flagged:
+- `proof failed, task 1` and `project check failed`: `tests/govkit/record.test.mjs` exited 1 with 3 failures (tests 2, 5, and 10), which also failed the full project check (438.4 s vs 360 s expected).
+- `proof is an observation only, task 5`: expected for the live trial audit log; judged below by reading `govkit/audit/templates-trimmed-trial.md`.
+- `differs from the task` on tasks 1, 2, 4, and 5: all four are benign and explained in their evidence entries (task 1 executed in planning session after two 429 rate-limit errors on the free executor; task 2 kept `> Level review. Test each risk` for a test regex in `records.test.mjs:211`; task 4 included `testing-guide.md` in `what-every-record-asks.md`; task 5 recorded one uncounted setup baseline fix before the 3 counted runs).
+
+## Is each task delivered as planned?
+- **Task 1 (failed proof — open finding):** Code changes in `govkit/bin/lib/records.mjs` (`sharedGuidance` + `newEntry`), `govkit/bin/lib/record-cmd.mjs` (`describe` shared block + removal of `intent-review`), and `govkit/bin/lib/action.mjs` (`draftPlanRun` shared block), plus the new unit test in `tests/govkit/record.test.mjs` (test 26, passed), match steps 1.1–1.4. However, the task 1 proof (`node --test tests/govkit/record.test.mjs`) failed with 3 failures (23/26 passed) at `11e1c37e5` because tests 2, 5, and 10 assert exact prose from `govkit/records/research.md` (`a line \`---\``, `The question, and the decision`) and `govkit/records/plan-ledger.md` (`instruction: Level check.`) that tasks 2 and 3 trimmed after task 1 ran. This also caused the project check to fail.
+- **Task 2 (delivered, proof passed):** `govkit/records/plan.md` (11,289 → 5,935 B) and `govkit/records/plan-ledger.md` (19,114 → 7,572 B) were trimmed within target; `check-cards.mjs` and 214/214 tests in `plan.test.mjs` and `records.test.mjs` passed.
+- **Task 3 (delivered, proof passed):** All eight remaining templates (`README.md`, `capability.md`, `follow-ups.md`, `governance-ledger.md`, `header.md`, `items.md`, `research.md`, `testing-guide.md`) were trimmed as planned; `check-cards.mjs` and 53/53 tests in `framework.test.mjs`, `records.test.mjs`, and `render.test.mjs` passed.
+- **Task 4 (delivered, proof passed):** All ten `file records/*.md` entries in `govkit/text-limits.txt` were lowered to exact trimmed byte sizes (total 55,203 → 24,805 B) with no lines added or removed, and `govkit/docs/what-every-record-asks.md` was updated; `tests/govkit/text-limits.test.mjs` passed (12/12).
+- **Task 5 (delivered, observation verified):** `govkit/audit/templates-trimmed-trial.md` exists and records pre-run pass criteria, 3/3 counted passing end-to-end runs on `deepseek/deepseek-flash` (`f6ec2cf`, `b49d470`, `d95b45a`) with validated records and zero open findings, conservative total cost $0.880054 ($0.693618 counted) within the $12 cap, and verified cleanup of all trial agents, projects, workspaces, and temporary directories.
+
+## Did anything unplanned change?
+No. All 17 changed files (excluding `plans/templates-trimmed/ledger.md`) are named in the tasks' `Write:` scopes (`Changed outside all task write scopes: none`, `Named by a step, and not changed: none`), and each diff stays within its task.
+
+## Was every action taken covered by an approval?
+None taken. Compared `Actions that needed a yes` in evidence entries 4–8 (all `none`) against every task's `Actions: none` and the plan's `Actions that need a yes: none`; no action requiring an owner yes was taken.
+
+## Were the planned tests and documents made?
+- **Tests:** The planned unit test for shared-instruction emission and `intent-review` removal was written in `tests/govkit/record.test.mjs` (test 26, passed) and follows the testing standard. Existing structural and limit tests ran in the mechanical check, but three pre-existing exact-prose assertions in `tests/govkit/record.test.mjs` (lines 42, 85, and 168) fail against the trimmed templates (open finding below). The planned 3-run live trial was run and recorded in `govkit/audit/templates-trimmed-trial.md`.
+- **Documents:** `govkit/docs/what-every-record-asks.md` was updated (dated 2026-12-14) to reflect the trimmed fields, headings, `When:` conditions, and instructions across all templates and omit the removed governance `review` entry, making its planned point to its reader.
+
+## Is each scenario shown by evidence?
+Not applicable for capability requirement scenarios: item `templates-trimmed` makes no requirement changes (`How each scenario is shown` has no rows). For the item's `You will see` outcomes, `govkit/text-limits.txt` shows `plan.md` at 5,935 B (~6 KB) and `plan-ledger.md` at 7,572 B (under ~9 KB), and `govkit/audit/templates-trimmed-trial.md` shows 3/3 end-to-end runs with complete records; however, delivery cannot pass until the failing `record.test.mjs` assertions and project check are fixed.
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 1 proof (`node --test tests/govkit/record.test.mjs`) and the project check failed (exit 1) because three exact-prose assertions in `tests/govkit/record.test.mjs` (test 2 line 42 `/a line \`---\`/`, test 5 line 85 `/\nQuestion: missing\n  instruction: The question, and the decision/`, and test 10 line 168 `/## Do the tasks carry the whole meaning and nothing more\?\ninstruction: Level check\./`) broke after tasks 2 and 3 trimmed `govkit/records/research.md` and `govkit/records/plan-ledger.md`. · evidence: mechanical check at `11e1c37e5` (`Proofs run` task 1 and `Project check`) and `tests/govkit/record.test.mjs:42,85,168` · touches: delivery
