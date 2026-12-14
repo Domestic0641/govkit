@@ -1,8 +1,9 @@
 # The owner's model choices for the change delivery-check-coordination (govkit models set). Each role's entry is replaced whole.
 plan-reviewer:
-  model: "openai-codex/gpt-6.3-astra"
+  provider: "antigravity"
+  model: "gemini-4-neon"
   thinking: "medium"
-  owner: "Use Astra6.3 medium as the reviewer."
+  owner: "Yes and please switch to antigravity model selections . Opennai wuota is reached"
 worker:
   model: "deepseek/deepseek-flash"
   owner: "Ok continue w the deepseek executors"
