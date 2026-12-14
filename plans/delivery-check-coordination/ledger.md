@@ -152,3 +152,55 @@ first approval
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: delivery-check-coordination
+action: plan-review
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 1e792d914
+summary: Correct the conflicting regressions, baseline proof scope, task trace and reachable check selection before building.
+reviewer: independent · openai-codex/gpt-6.3-astra
+level: challenge
+meaning-unchanged: yes
+
+## Read
+At 1e792d914 I read the approval in the ledger, the wanted delivery-check-coordination item, purposes and requirements for review, execution, owner-approvals, planning, sessions and completion, research 208, 212, 222, 226, 249–251, 254, 257–258, Meaning and Tasks.
+I checked the ratings rule, packet standards, tests/TESTING.md, govkit.yaml, check configuration, plan, loop, hand, delivery, verification, action and next paths, relevant tests and command guide. No tests run.
+
+## Do the tasks carry the whole meaning and nothing more?
+All listed task paths exist and the writes fit Parts affected. The checkpoint alone belongs here: inspecting and committing the named test diff locally is bounded, reversible and specifically authorized. Test-first separation explains pairing; explicit grants, frozen terms and eligibility have corresponding work or existing guards. The focused runtime filters and guide inspection are short, but the two baseline assignments do not each give one short proof. The shared Realizes line obscures the actual obligations. Two existing tests require behavior the change must remove.
+
+## Are the Tests and Documentation sections sound?
+The guide edit names the command user, file and decisions needed to use snapshot checks, wait and grant scope. In-memory policies, fake time, one real process for host agreement and small repositories for actual hand, ledger and merge boundaries are justified. Keep the single checkpoint after all baseline returns. Replace contradictory assertions there rather than adding parallel claims. A passing pure selector table cannot show that a real check can be narrowed. The Growing guide requires actual changed-path evidence before relying on selection.
+
+## Are the stated risks true, and what was left out?
+The landed loop matcher is shared by hand and loop, but planning still requires exact step membership. A hand estimate is not a check estimate: the detached host and verification record have their own wake and liveness paths. The pid: versus pid- mismatch is real; ownership must be observed separately. Matching current inputs and authenticated results plus retaining the candidate guard limit false passes. Unknown readers require full fallback. Component matching alone cannot stop symlink escape; the planned repository checks and denial cases matter. The omitted risk is that old tests positively require pending packets and implicit folder authority, so the new focused filters could pass while everyday verification fails.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The approved opt-in grant changes only the intended planning scenario. Waiting before launch is compatible with optional overlapping reading; retain automatic dispatch on terminal recovery, not a requirement for the owner to hand again. Hold continuity must still validate the returned independent draft and approval. Outcome filtering, timing provenance, bounded recovery and guarded cleanup support the other purposes without changing acceptance or re-review policy. The selection promise is not demonstrated end to end, and the planned proof and task boundaries need correction below.
+
+## Is the research enough to judge the approach?
+Enough for the architecture, not the positive selection path. The historical adoption reports and landed delta distinguish reattachment from a different merge candidate. Input-keyed caching and process error semantics support conservative reuse, not identity by PID alone. The inventory missed the old pending-packet assertion and did not establish a source of trusted reader coverage. The repository declares a command and bounds, not a reader map. Resolve the coverage question below before assuming the savings.
+
+## Is there a better way the plan did not list?
+Exact-only grants miss the item; verdict-only waiting still wastes review; HEAD-only reuse repeats work while assuming identical merge trees risks a false pass. Keep one decision per boundary and the current run store. The cheaper alternative is to convert the existing pending-packet test into the controlled admission proof, retaining its generation and record assertions, rather than keep a sleeping fixture alongside another routed proof. The loop policy can likewise be pinned in its existing table. No additional real agent, scheduler or suite run is needed.
+
+## Is the plan's level right?
+High risk: silent false passes or widened writes can affect other projects despite reversible code. Middle openness: a fixed outcome leaves a few credible grant and result-transfer choices. High reach: many dependent planning, execution, review and completion paths consume the decisions. I agree with all three and the beyond-simple choice route, approval before independent challenge review and owner acceptance after delivery.
+
+## What could be improved
+none
+
+## Findings
+- [open] Replace the pending-packet expectation in the test checkpoint and consolidate the admission proof: use controlled pending then terminal state, retaining one generation, record-only reads and exactly one due hand after completion. Include the changed case in the focused green proof. · evidence: tests/govkit/delivery-run.test.mjs:337–358 sleeps and demands a hand id and unfinished packet; steps 1.2 and 7.3 instead refuse that hand and the admission proof selects only hand-rereview.test.mjs · touches: tasks
+- [open] Add the existing loop boundary table to the test writer’s Write list, checkpoint and scope proof. Distinguish an exact bare path from an explicitly approved folder for both dirty ownership and return, retaining the lookalike refusals. · evidence: tests/govkit/loop.test.mjs:203–216 grants descendants for bare src and src/ without type evidence; steps 2.2 and 4.3 change this contract but no task may edit that file · touches: tasks
+- [open] What existing trusted input proves a real nonempty narrowed selection and an empty one? Name its production path and prove both through the check runner with counted invocations and a changed indirect reader forcing full fallback. If no such source exists, resolve the scope gap rather than passing synthetic coverage into an otherwise unreachable branch. · evidence: steps 2.3 and 11.2; govkit/bin/lib/config.mjs:125 provides command and bounds, tests/TESTING.md:68–69 disclaims selection, and deliver.mjs:590–656 runs proofs before the project command; research 257 identifies no positive contract · touches: tasks
+- [open] Give each baseline assignment one bounded named check with an explicit filter and files, splitting by behavior as needed while keeping one planner checkpoint. Require selected cases and intended assertion failures, not zero matches or setup failures. · evidence: tasks 1 and 2 each request one run per affected proof group across unrelated behaviors without a named baseline command; planning R11 and R16 require a small proof and one small behavior per task · touches: tasks
+- [open] Trace each task to the requirement it actually delivers, retaining the explicit boundary scenario for scope work. · evidence: every Realizes line repeats planning R16, including terminal admission (review R4), wake and recovery (sessions R12), hold continuity (owner-approvals R10) and timing (review R9); planning R11 requires the requirement the task makes true · touches: tasks
