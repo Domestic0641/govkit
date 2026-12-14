@@ -720,3 +720,139 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: 8f050b5f3
+summary: Ten corrective cases are pinned in a test-only checkpoint: nine red on the delivered runtime and the reconcile fixture green in a checkout of its own.
+task: 9
+outcome: done
+worker: tasks-20261214023023 · deepseek/deepseek-flash
+
+## Done
+`tests/govkit/loop.test.mjs`: four new cases.
+- "a stop written while a worker is still out survives the loop's own save, so the next attempt is never dispatched": a stop is written to the record from inside the fake host's `result` while task 1's attempt is being settled; the run must end `blocked` on the `stopped` blocker and task 2 must never be launched.
+- "a stop written after the last read before a dispatch still keeps that worker from being launched": the stop is written from inside the fake host's `snapshot`, the last read before `dispatch`, so it lands after the pre-dispatch read; no launch may follow.
+- "a timed-out or unreadable worker stops on its own answer, before any comparison with the worktree": for `timeout` and `unknown` the blocker must be `timeout`/`launch-unknown` and the host's `changed` must not be called at all.
+- "a finished worker that reports an error is settled by the result its hand holds, instead of being retried as a failure": a minimal loop-owned hand in `running` state with its `result.md` already written is read through the real `executionHost.result` with a fake `paseo` whose `wait` answers `error`; the result must come back `returned` with the hand `awaitingFiling`, and the engine must then settle the attempt by its proof (`accepted`) rather than retry it.
+`tests/govkit/loop-hand.test.mjs`: three new cases.
+- "a close refused after the filing is retried by the next filing, and the evidence is not appended again": `fileLoopEvidence` with a `paseo` whose `archive` is refused must say the session was not closed; a later filing on a working host must finish the same close and leave the draft byte-identical.
+- "a filing on a host that cannot close a session says the worker was left open, and still files the entry once": a launcher whose adapter has no `close` must be reported by name for the open session, with the filing still made once.
+- "a recovered filed pass retries the close its filing never finished, without filing the entry again": a saved run record plus a filed, unclosed hand; `recover` must keep the pass, write no second entry, and close the session.
+`tests/govkit/launch-contract.test.mjs`: one new case, "a coded failure that may have arrived after the call was sent stays uncertain, so nothing is started twice". The service call is modeled at its transport boundary (`l.callService` returns the child's `{error, code, cause}`), with three coded response-parser failures carrying the "Invalid header value char" wording; each must be uncertain and leave the plain start unrun. The true pre-send refusal regression (`bad port`, no code) is unchanged and still green.
+`tests/govkit/hand-return.test.mjs`: "hand reconcile is a form of hand on the command line, and its two forms are checked first" now runs in a disposable Git checkout (`inRepo`, `cwd: repo`) instead of the caller's folder, keeping its three form checks and the "is not a hand id" assertion.
+The planner added the distinct stop-during-proof case and committed only the four test files as checkpoint `43e7c8e3`; no runtime file changed.
+
+## Proof observed
+Focused run of the new runtime regressions on the delivered code (`8f050b5f3`), one command:
+`node --test --test-name-pattern='a stop written while a worker|a stop written after the last read|a timed-out or unreadable worker|a finished worker that reports an error|a close refused after the filing|a filing on a host that cannot close|a recovered filed pass|a coded failure that may have arrived|hand reconcile is a form of hand on the command line' tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/launch-contract.test.mjs tests/govkit/hand-return.test.mjs`
+Result: 9 tests, 1 pass, 8 fail (exit 1). Each red case fails on its intended assertion, with the delivered behaviour as the actual value:
+- "a stop written while a worker is still out survives the loop's own save…": expected `blocked`, actual `finished`.
+- "a stop written after the last read before a dispatch…": expected no launch, actual `[{task: 1, attempt: 1, profile: 'cheap-executor', …}]`.
+- "a timed-out or unreadable worker stops on its own answer…": for `timeout`, expected `timeout`, actual `out-of-scope`.
+- "a finished worker that reports an error is settled by the result its hand holds…": expected `returned`, actual `failed`.
+- "a close refused after the filing is retried by the next filing…": the second filing returns "already filed" with no close line.
+- "a filing on a host that cannot close a session…": the output is only "filed / taken into / receipt: complete", with no session line.
+- "a recovered filed pass retries the close its filing never finished…": the hand stays `closed: undefined` after recovery.
+- "a coded failure that may have arrived after the call was sent stays uncertain…": missing expected uncertain refusal; the plain start ran instead.
+Green: "hand reconcile is a form of hand on the command line, and its two forms are checked first" passes with the corrected disposable fixture. The failure already recorded for it (in the delivery snapshot it saw `not-a-checkout` instead of `/is not a hand id/`) is preserved in the delivery review and was not re-recorded.
+The planner ran only the added test: `node --test --test-name-pattern="a stop written during a proof" tests/govkit/loop.test.mjs`. It failed on the intended assertion (expected `blocked`, actual `waiting`). No worker cases or suite rerun. The test-only checkpoint is a child of `8f050b5f3` and changes only the four test files. passed
+
+## Differs from the task
+No change of meaning. Detail: the task's step 9.1 asks for the settled-take-in case in `tests/govkit/loop.test.mjs`, and it is there: it builds the smallest faithful loop-owned hand in a scratch repository (a `.start.json` for `execute` and a `running` hand holding its `result.md`) rather than going through a governed hand-over, because the gap is in `executionHost.result` and the take-in is what that read must reach. Step 9.3's "keep the true pre-send refusal regression" is kept as it stood, not rewritten. Step 9.2's close-report case is split into a refused close, a host without close, and the recovered pass, because those are the three ways the gap shows.
+
+## Actions that needed a yes
+- One local test-only checkpoint commit before corrective runtime edits · where: `change/execution-loop-fixes`, commit `43e7c8e3`, by the planner. Owner: “Yes”, recorded in the planning correction and settlement. No rewrite or push.
+
+## What could be improved
+- A loop record is only as safe as every place that writes it: `reloadStop` reads the record before a step, but each save after a wait, a proof or a launch rewrites the whole record from memory, so any caller that stops the run between two saves is silently undone (`govkit/bin/lib/loop.mjs` `save`, `collect`, `accept`, `dispatch`). The new cases pin two of those windows; a single save that re-reads an ended record under the lock would remove the class. · why: this is the shape of the defect the review found, not only its two examples · seen: `plans/execution-loop-fixes/ledger.md` entry 11, findings 3 and 4 · for: execution-loop-runtime
+- The close after a filing exists in three places (`afterTakeIn`, `fileLoopEvidence`, and now recovery), each with its own `pid:` and `cannot` handling; the review already noted the duplication, and the new tests only pin the loop side. · why: one helper would keep the retry, the skip and the report in one place · seen: `govkit/bin/lib/hand.mjs` `afterTakeIn`, `fileLoopEvidence` · for: execution-loop-runtime
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: 43e7c8e3
+summary: Real-checkout observation confirmed both records closures without repeating either drop.
+task: 8
+outcome: done
+worker: none
+
+## Done
+No new records mutation. Inspected the existing drops on `records` and checked the ready list in the live change checkout.
+
+## Proof observed
+`bin/govkit items --ready` ran in the actual checkout and listed neither item. The drop commits (`912c37528`, `7396913a4`) show the respective landing hashes (`a75aba7c2`, `db8c4190c`) and the approved words “Approve follow up and plan”; both landing commits are ancestors of `main`. This is the planned live observation, not a pass claimed for the earlier failed snapshot check. passed
+
+## Differs from the task
+No. The corrected proof is observation in the real checkout; both drops were already done and not repeated.
+
+## Actions that needed a yes
+none for this correction; the original approved drops are in evidence entry 10.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: 43e7c8e30
+summary: Task 2 remains incomplete: the focused proof fails on stop races and existing regressions.
+task: 2
+outcome: partly done
+worker: tasks-20261214023545 · openai-codex/gpt-6-luna
+
+## Done
+
+The named files already contain first-save locking, locked loop start/stop, locked loop-record stopping in `endHands`, blocked-finding display, and tests for recovery baseline behavior and finding visibility. No code was changed in this execution.
+
+## Proof observed
+- Command: node --test tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs
+- Expected: passes with all new cases green.
+- Observed: failed (48 passed, 5 failed). Failures: loop.test.mjs tests at lines 678, 697, 710, 731 and 746. The stop during wait and proof overwrites the stop; the stop before dispatch still launches; timeout ordering and returned worker-result handling also fail.
+
+## Differs from the task
+
+The requested remaining runtime changes were not implemented because the focused proof exposed multiple unresolved stop interleavings and additional failing worker-result behavior. The existing changes and tests were present at the supplied base; no commit was made.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+none
+
+## Findings
+- [open] A stop during worker wait or proof can be overwritten, and a stop immediately before launch does not prevent dispatch · evidence: failing tests in `tests/govkit/loop.test.mjs` at lines 678, 697, 710 · touches: delivery
+- [open] Timeout/unreadable worker handling checks changed paths too early, and a finished worker's returned result can be lost · evidence: failing tests in `tests/govkit/loop.test.mjs` at lines 731 and 746 · touches: delivery
