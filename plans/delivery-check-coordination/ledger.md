@@ -2397,3 +2397,39 @@ summary: the owner answered 3 rounds of findings
 - entry 50
 - entry 52
 - entry 54
+
+---
+
+entry: 56
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 06bfd42fc
+summary: The default-moved test now places its mutating check in the trusted settings only after the delivery review, so main moves only during the merge check and the delivery-review pass remains valid.
+task: 19
+outcome: done
+worker: tasks-20261214132535 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/complete-merge.test.mjs`: updated `default-moved: the default branch moved while the merge was built` (finding 54.1). The change is now reviewed without the mutating check command; `commitOnMain` adds that `govkit.yaml` check after `readyCompletion`, so delivery-review records a valid pass and only the merge check's trusted settings move `main`.
+- 19.1 (`govkit/bin/lib/deliver.mjs`), 19.2 (`govkit/bin/lib/complete.mjs`) and 19.3 (`govkit/bin/lib/integrate.mjs`) were already implemented and present at this baseline: `projectCoverage` validates typed, scoped project-check coverage, completion readiness and acceptance use it, and `buildMerge` computes the actual candidate and trusted-settings inputs at the merge boundary with full-check fallback.
+
+## Proof observed
+Ran once after the edit: `node --test --test-name-pattern="coordination: merge coverage|default-moved: the default branch moved while the merge was built" tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/complete-merge.test.mjs`. Exit 0 in 7.7 s; 3 cases selected, 3 passed, 0 failed: both `coordination: merge coverage` cases in `complete-clones-and-checks.test.mjs` and `default-moved: the default branch moved while the merge was built` in `complete-merge.test.mjs`. `passed`
+
+## Differs from the task
+- None: 19.1-19.3 were already in place from the earlier task 19 entry; the only code/edit needed was 19.4 in the named test file.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
