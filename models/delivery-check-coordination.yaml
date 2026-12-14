@@ -1,0 +1,5 @@
+# The owner's model choices for the change delivery-check-coordination (govkit models set). Each role's entry is replaced whole.
+plan-reviewer:
+  model: "openai-codex/gpt-6.3-astra"
+  thinking: "medium"
+  owner: "Use Astra6.3 medium as the reviewer."
