@@ -4,6 +4,3 @@ plan-reviewer:
   model: "gemini-4-neon"
   thinking: "medium"
   owner: "Yes and please switch to antigravity model selections . Opennai wuota is reached"
-worker:
-  model: "deepseek/deepseek-flash"
-  owner: "Ok continue w the deepseek executors"
