@@ -10,7 +10,7 @@ import {inLevel, LEVELS, CONDITIONS, conditionOk, isDue, follows, dueHeadings} f
 
 export const SEP = '\n\n---\n\n';
 const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
-const HEADING = /^## /, BLOCK = /^### /;
+const HEADING = /^## /, BLOCK = /^### /, MERGED_HEADING = /^## Merged from [a-z0-9][a-z0-9-]*$/;
 // An instruction line of a template section starts with "> ". A section the command fills starts with the line "> (written by the command)".
 export const COMMAND_MARK = '(written by the command)';
 export const isInstruction = l => l === '>' || l.startsWith('> ');
@@ -112,9 +112,9 @@ export function entryDef(kitRoot, record, kind) {
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
 const OWN_KIT = join(import.meta.dirname, '..', '..');
 export const HEADER_KEYS = headerKeys(OWN_KIT);
-// Keys a template names that an entry may leave empty: a note, the project a follow-up came from, the re-check line of a first approval, and the level of a review written before reviews had one.
+// Keys a template names that an entry may leave empty: a note, the project a follow-up came from, the re-check line of a first approval, the level of a review written before reviews had one, and raised-by on legacy follow-ups.
 // An entry written before the three levels may still hold `depth:` (any review entry).
-export const OPTIONAL = ['note', 're-check', 'level', 'project'];
+export const OPTIONAL = ['note', 're-check', 'level', 'project', 'raised-by'];
 const LEGACY = ['depth'];
 // The short entry of a re-check made in the planner's context (plan-review, delivery-review): the full template is for an independent review.
 export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];
@@ -243,8 +243,11 @@ export function validateEntry(kitRoot, entry, holds) {
   }
   const short = ['plan-review', 'delivery-review'].includes(def.kind) && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
   const want = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, value('level'), holds);
-  if (JSON.stringify(heads) !== JSON.stringify(want)) {
-    const extra = heads.filter(h => !want.includes(h)), missing = want.filter(h => !heads.includes(h));
+  const tail = def.record === 'follow-ups' && heads.length > want.length ? heads.slice(want.length) : [];
+  const merged = tail.length && new Set(tail).size === tail.length && tail.every(h => MERGED_HEADING.test(h)) ? tail : [];
+  const expected = [...want, ...merged];
+  if (JSON.stringify(heads) !== JSON.stringify(expected)) {
+    const extra = heads.filter(h => !expected.includes(h)), missing = want.filter(h => !heads.includes(h));
     const why = extra.length ? `"${extra[0]}" is not one of the template's headings${extra.length > 1 ? ` (nor ${extra.length - 1} more)` : ''}` : missing.length ? `the template's heading "${missing[0]}" is missing` : 'the headings repeat or are out of the template\'s order';
     out.push(`${L}: ${why}. The template's headings, each once and in this order: ${want.join(' | ')}${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
   }

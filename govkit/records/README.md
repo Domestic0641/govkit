@@ -9,7 +9,8 @@ Two kinds of record, kept apart.
   completion and follow-ups. They are append-only: an entry is added and
   never edited. A later entry corrects an earlier one. The exceptions are a
   status in square brackets (a finding's), the status line of a follow-up,
-  an item or a question.
+  an item or a question. Follow-ups may also move to merged and append
+  merged detail.
 
 | Record | Kind | Lives on | Entry kinds | Template |
 |---|---|---|---|---|

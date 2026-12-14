@@ -2,7 +2,8 @@
 
 One file per follow-up, on the records branch. The command writes the
 header and lists follow-ups by printing each one's `summary` line. Only the
-`status` line and the `note` line change after the file is written.
+`status` line, the `note` line, and appended merge blocks change after the
+file is written.
 
 The file starts with its title, the summary line. Its header is at the
 foot, under `## Record`.
@@ -39,6 +40,7 @@ foot, under `## Record`.
 - for: <the capability that is the target, or "new" when no capability covers it>
 - seen-in: <plan, or "direct work">
 - project: <the project it came from, when it was filed from another project; else "none">
-- status: <offered | open | dropped | taken | done>
+- raised-by: <owner | agent>
+- status: <offered | open | dropped | taken | merged | done>
 - note: <dropped: the owner said no; their words. done: how it was done or overtaken. taken: the wanted item that took it.>
 ```

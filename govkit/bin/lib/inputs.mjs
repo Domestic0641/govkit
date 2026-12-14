@@ -418,7 +418,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     L.push('## Open follow-ups', '');
     const all = followUpsOf(repo), open = all.filter(f => f.status === 'open');
     L.push(`Follow-ups: ${countsLine(all)}`, '');
-    for (const f of open) L.push(`- ${f.id} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
+    for (const f of open) L.push(`- ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
     if (!open.length) L.push('none');
     L.push('');
     // Offered follow-ups no open plan will ask about: seen in direct work, or in a plan that is not open (this plan counts as open).

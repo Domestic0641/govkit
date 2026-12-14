@@ -40,7 +40,26 @@ export function footChanges(oldText, newText) {
   const a = footEntry(oldText), b = footEntry(newText);
   if (!a || !b) return [`${a ? 'the new text' : 'the old text'} has no "${FOOT}" foot`];
   const out = [], fixed = e => e.header.filter(h => h.key !== 'status' && h.key !== 'note').map(h => `${h.key}: ${h.value}`);
-  if (a.body !== b.body) out.push('its text above the foot was changed');
+  if (a.body !== b.body && !mergeBlocksAdded(a.body, b.body)) out.push('its text above the foot was changed');
   if (JSON.stringify(fixed(a)) !== JSON.stringify(fixed(b))) out.push('its header was changed (only "status" and "note" lines may change)');
   return out;
+}
+
+// The heading of a block a merge appends to a follow-up's body: `## Merged from <id>`. A block runs to the next `## ` heading.
+export const MERGED_HEADING = /^## Merged from [a-z0-9][a-z0-9-]*$/;
+// Whether the new body is the old one with only `## Merged from <id>` blocks appended (blank lines about them are part of the block).
+export function mergeBlocksAdded(oldBody, newBody) {
+  const a = String(oldBody ?? '').replace(/\n+$/, ''), b = String(newBody ?? '').replace(/\n+$/, '');
+  if (a === b) return true;
+  if (!b.startsWith(a) || (a !== '' && b[a.length] !== '\n')) return false;
+  const heads = b.slice(a.length).split('\n').filter(l => /^## /.test(l));
+  return heads.length > 0 && heads.every(h => MERGED_HEADING.test(h));
+}
+// The text with a `## Merged from <id>` block of these lines added to the body, before the foot.
+export function appendMergedBlock(raw, id, lines) {
+  const split = String(raw).replace(/\r\n/g, '\n').split('\n'), at = split.lastIndexOf(FOOT);
+  if (at < 0) return raw;
+  const body = split.slice(0, at);
+  while (body.length && !body.at(-1).trim()) body.pop();
+  return [...body, '', `## Merged from ${id}`, ...lines, '', ...split.slice(at)].join('\n');
 }

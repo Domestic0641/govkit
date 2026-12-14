@@ -65,11 +65,24 @@ const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n#
 const specItem = (id, p) => ({id, title: p.title, capabilities: p.capabilities.map(c => c.name), dependsOn: p.dependsOn, contributesText: p.contributesText, why: p.why, whatChanges: p.whatChanges, see: p.see, notIncluded: p.notIncluded, least: p.least,
   capabilityOps: p.capabilities.map(c => ({name: c.name, ops: c.ops ?? []}))});
 // `more`: {inPlace, actions}: the mark of work done in place and the actions needing a yes that are known, for the ask of simple work.
+// `followUps`: what the one Phase 1 ask settles on every path, {offered: <the offered follow-ups of these capabilities>, proposals: <the
+// keep, merge or drop lines of the approval's "## Follow-ups read">}.
 function intentSpec(repo, intent, raw, firstLook, planner = '', more = {}) {
   const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed]));
   return {items: orderOf(parsed).map(id => specItem(id, parsed[id])),
-    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', ...(firstLook ? {phaseOneRatings: firstLook} : {}), ...(planner ? {planner} : {}), ...more};
+    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', followUps: followUpsSpec(repo, intent, raw), ...(firstLook ? {phaseOneRatings: firstLook} : {}), ...(planner ? {planner} : {}), ...more};
 }
+// The capabilities the intent's items and purposes draft.
+const intentCaps = intent => new Set([...intent.purposes.map(p => p.capability), ...intent.items.flatMap(x => x.item.parsed.capabilities.map(c => c.name))]);
+// The follow-ups the Phase 1 ask settles: the open and offered ones for the capabilities drafted here, which the planner reads and answers, and
+// the proposals it makes in "## Follow-ups read" to keep, merge or drop offered, duplicate or obsolete ones. The proposals are the answered
+// lines of that section, without its instructions and without the "none open" the command writes.
+const followUpsSpec = (repo, intent, raw) => {
+  const caps = intentCaps(intent);
+  return {offered: followUpsOf(repo).filter(f => f.status === 'offered' && caps.has(f.for)),
+    proposals: (/^## Follow-ups read\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(raw ?? '')?.[1] ?? '').split('\n')
+      .map(l => collapse(l.replace(/^[-*]\s*/, ''))).filter(l => l && !/^none open$/i.test(l))};
+};
 // The spec of the items a plan names, for the ask of simple work: the drafts of this intent, else the items already recorded.
 function planSpec(repo, intent, plan) {
   if (intent.items.length) return intentSpec(repo, intent, '', null);
@@ -1641,7 +1654,7 @@ function routeRun(ctx, opts) {
       const listed = [...intent.purposes.map(p => `- purpose ${p.capability}`), ...intent.items.map(x => `- item ${x.id}`)].join('\n');
       raw = raw.replace(/(^## Approved\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${listed}\n`);   // written by the command, whatever the draft held
     }
-    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) raw = fillIntentApproval(raw, intent, openFor(repo, new Set([...intent.purposes.map(p => p.capability), ...intent.items.flatMap(x => x.item.parsed.capabilities.map(c => c.name))])));
+    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) raw = fillIntentApproval(raw, intent, followUpsOf(repo).filter(f => (f.status === 'open' || f.status === 'offered') && intentCaps(intent).has(f.for)));
     if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw, look, plannerLine(ctx, t, look, Boolean(started.inPlace)), {start: phaseOneApproval ? selected : undefined, inPlace: Boolean(started.inPlace), actions: knownActions(raw)})); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
@@ -2099,12 +2112,13 @@ function changedParts(was, plan) {
   if ([...then.items].sort().join() !== [...plan.items].sort().join()) keys.unshift('Items');
   return keys.length ? `revised meaning; changed since the last approval: ${keys.join(', ')}` : 'revised meaning; only the Review and Why lines differ';
 }
-// An intent approval's `concerns` is the drafted items and purposes with their capabilities; "Follow-ups read" is "none open" when it was left empty and none is open for them.
-function fillIntentApproval(raw, intent, open) {
+// An intent approval's `concerns` is the drafted items and purposes with their capabilities; "Follow-ups read" is "none open" when it was left
+// empty and none is open or offered for them, on any Phase 1 path.
+function fillIntentApproval(raw, intent, due) {
   const caps = x => x.item.parsed.capabilities.map(c => c.name).join(', ');
   raw = setHeader(raw, 'concerns', [...intent.items.map(x => `${x.id} (${caps(x)})`), ...intent.purposes.map(p => `purpose ${p.capability}`)].join('; '));
   raw = raw.replace(/(^## Actions that need a yes\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none known\n` : all);   // left empty: none is known
-  return open.length ? raw : raw.replace(/(^## Follow-ups read\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none open\n` : all);
+  return due.length ? raw : raw.replace(/(^## Follow-ups read\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none open\n` : all);
 }
 // The actions an approval of what is wanted lists under "Actions that need a yes": one for each bullet; "none known" (or no section) is none.
 const knownOf = raw => { const m = /^## Actions that need a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(raw ?? ''), out = [];

@@ -1,7 +1,7 @@
 // The foot of an item, purpose or follow-up (foot.mjs) and the item parser's reading of the new layout (plan.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {footEntry, footText, setFoot, footChanges, titleOf} from '../../govkit/bin/lib/foot.mjs';
+import {footEntry, footText, setFoot, footChanges, appendMergedBlock, titleOf} from '../../govkit/bin/lib/foot.mjs';
 import {parseItem, checkItem} from '../../govkit/bin/lib/plan.mjs';
 
 const BODY = '# A title\n\n## Why\nBecause.\n';
@@ -38,6 +38,22 @@ test('footChanges: only the status and note lines may change', () => {
   assert.match(footChanges(text, setFoot(text, 'summary', 'other'))[0], /header was changed/);
   assert.match(footChanges(text, text.replace('Because.', 'Since.'))[0], /above the foot/);
   assert.match(footChanges(text, BODY)[0], /no "## Record" foot/);
+});
+
+test('footChanges: a "## Merged from <id>" block may be appended; any other body edit or deletion is refused', () => {
+  const text = footText(BODY, PAIRS);
+  const merged = appendMergedBlock(text, 'other-one-20260101', ['Other one', '### Why it matters', 'It adds a reason.']);
+  assert.equal(merged, `${BODY}\n## Merged from other-one-20260101\nOther one\n### Why it matters\nIt adds a reason.\n\n## Record\n- entry: 1\n- kind: item\n- record: items\n- summary: one line: with a colon\n- status: wanted\n- note:\n`);
+  assert.deepEqual(footChanges(text, merged), []);
+  assert.deepEqual(footChanges(text, appendMergedBlock(merged, 'third-one-20260102', ['Third one'])), [], 'a second block appended');
+  assert.deepEqual(footChanges(text, setFoot(appendMergedBlock(text, 'other-one-20260101', ['x']), 'note', 'merged: y')), [], 'a merge and a note change together');
+  assert.match(footChanges(merged, text)[0], /above the foot/, 'a deletion is still refused');
+  assert.match(footChanges(merged, merged.replace('It adds a reason.', 'It adds another reason.'))[0], /above the foot/, 'an edit inside a merged block is refused');
+  assert.match(footChanges(text, text.replace('\n## Record', '\nOne more line.\n\n## Record'))[0], /above the foot/, 'a plain line before the foot is refused');
+  assert.match(footChanges(text, text.replace('\n## Record', '\n## Another heading\nx\n\n## Record'))[0], /above the foot/, 'a heading that is not a merge is refused');
+  assert.match(footChanges(text, text.replace('\n## Record', '\n## Merged from Not An Id\nx\n\n## Record'))[0], /above the foot/, 'a merge heading without a good id is refused');
+  assert.match(footChanges(merged, setFoot(merged, 'summary', 'other'))[0], /header was changed/, 'the fixed header keys are still fixed');
+  assert.equal(appendMergedBlock(BODY, 'other-one-20260101', ['x']), BODY, 'a text with no foot is left as it was');
 });
 
 const ITEM = `# T

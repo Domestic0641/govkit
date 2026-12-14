@@ -55,7 +55,7 @@ test('start planning at the intent stage: the three drafts in the primary checko
   assert.match(o, /## The owner's request\n\nI want search\n/);
   assert.match(o, /## Capabilities\n\n- notes: keeps notes\.\n  - R1 · Notes survive a restart\n/);
   assert.match(o, /## Wanted items\n\n- alpha: outcome of alpha — ready · touches notes · depends on nothing\n/);
-  assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped, 0 done\n\nnone\n/);
+  assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped, 0 done, 0 merged\n\nnone\n/);
   assert.match(o, /## Research entries\n\nnone\nThe next research entry will be number 1\./);
   assert.match(o, /## Open plans\n\nnone\n/);
   assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\n/);
@@ -426,7 +426,30 @@ test('a Follow-ups read left empty is incomplete while a follow-up is open for t
   draftItem(repo, 'alpha');
   fill(join(dir, 'governance-ledger.approval.md'));
   writeFileSync(join(dir, 'governance-ledger.approval.md'), read(join(dir, 'governance-ledger.approval.md')).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n'));
-  assert.match(submitDraft(join(dir, 'governance-ledger.approval.md')).output, /Follow-ups read: missing: 1 open follow-up to answer: /);
+  assert.match(submitDraft(join(dir, 'governance-ledger.approval.md')).output, /Follow-ups read: missing: 1 open or offered follow-up to answer: /);
+}));
+
+test('Follow-ups read is checked on the simple path for an offered follow-up, and passes once answered', () => inRepo(repo => {
+  seed(repo); plan(repo); firstLook(ctx(repo));
+  const dir = intentDir(repo), file = join(dir, 'governance-ledger.approval.md');
+  const offered = addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id;
+  draftItem(repo, 'alpha');
+  fill(file);
+  writeFileSync(file, read(file).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n'));
+  assert.match(submitDraft(file).output, new RegExp(`Follow-ups read: missing: 1 open or offered follow-up to answer: ${offered}`), 'an offered follow-up is settled in this same ask, on the simple path too');
+  writeFileSync(file, read(file).replace('## Follow-ups read\n', `## Follow-ups read\n- keep ${offered}: still wanted\n`));
+  assert.equal(submitDraft(file).complete, true, 'answered, the simple path passes');
+}));
+
+test('start planning labels an owner-raised open follow-up [owner] and keeps the newest first', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  const ownerId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Keep the note format', why: 'W', seen: 'S', owner: 'yes, keep it'}).id;
+  const agentId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Zoom the note display', why: 'W', seen: 'S'}).id;
+  setFollowUp(ctx(repo), {id: agentId, status: 'open', owner: 'yes, show it'});
+  const o = start(ctx(repo), {action: 'planning', name: 'p1'}).output;
+  assert.match(o, new RegExp(`- ${ownerId} \\[owner\\] · for notes · Keep the note format`));
+  assert.match(o, new RegExp(`- ${agentId} · for notes · Zoom the note display`));
+  assert.ok(o.indexOf(`- ${agentId} ·`) < o.indexOf(`- ${ownerId} [owner]`), 'the newest first, whatever raised it');
 }));
 
 // ---- a record changed by another session between the checks and the commit (r5 finding 2)

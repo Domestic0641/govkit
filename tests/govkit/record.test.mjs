@@ -308,12 +308,12 @@ test('the plan check and record submit ask a plan with ratings for exactly the M
 test('the approval draft follows the Phase 1 ratings and keeps the common sections', () => inRepo(repo => {
   seed(repo);
   const c = ctx(repo), file = join(intentDir(repo), 'governance-ledger.approval.md'), heads = () => [...read(file).matchAll(/^## (.+)$/gm)].map(m => m[1]);
-  const BEYOND = ['How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items', 'Follow-ups read'];
+  const BEYOND = ['How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items'];
   start(c, {action: 'planning', name: 'p1'});
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND.slice(0, 4), 'What comes next', ...BEYOND.slice(4)], 'before ratings the draft includes all conditional sections');
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', ...BEYOND, 'What comes next', 'Follow-ups read'], 'before ratings the draft includes all conditional sections');
   firstLook(c);
   const again = start(c, {action: 'planning', name: 'p1'}).output;
-  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', 'What it serves', 'What comes next'], 'the untouched draft is made again for simple work');
+  assert.deepEqual(heads(), ['Approved', 'Shown to the owner', 'Actions that need a yes', 'What it serves', 'What comes next', 'Follow-ups read'], 'the untouched draft is made again for simple work, and Follow-ups read is due on every Phase 1 path');
   assert.ok(!read(file).includes('When:'), 'the condition line is not left in the draft');
   assert.ok(/^\d+\. \w+ `approve-intent`/m.test(again) && !/^\d+\. \w+ `approve-(meaning|reviewed-plan)`/m.test(again) && !/^(Intent|Open) stage:/m.test(again), 'the card of simple work holds the ask about what is wanted, and no ask on a plan');
   assert.match(again, /check the drafts\. [^\n]* govkit route planning p1 "intent approved" --check\n/, 'the check before its one ask is the check of the ask about what is wanted');
@@ -322,6 +322,7 @@ test('the approval draft follows the Phase 1 ratings and keeps the common sectio
   assert.match(asked, /\nWhat it serves: missing\n/);
   assert.match(asked, /\nActions that need a yes: ok\n/, 'left empty, it asks nothing: none is known');
   for (const h of BEYOND) assert.ok(!asked.includes(`${h}: `), `${h} is not asked`);
+  assert.match(asked, /\nFollow-ups read: ok\n/, 'answered by the command as "none open", the simple path asks it too and passes');
   answer(file, {'What it serves': 'notes; none open', 'What comes next': 'Start alpha; no dependencies.'}, {summary: 'a summary'});
   assert.equal(recordSubmit(c, {name: 'p1', kind: 'intent-approval'}).complete, true);
   // a first look given again that leaves the simple path: the short draft is asked for what the ratings now call for, and an untouched one is made again

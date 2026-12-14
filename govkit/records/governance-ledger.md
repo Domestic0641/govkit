@@ -48,9 +48,7 @@ recorded: <time the route recorded the entry> (written by the command)
 
 ## What it serves
 > When: simple
-> The capability the item serves, in one line. Then each open follow-up for
-> that capability, read: taken up by the item, left or not applicable; or
-> "none open".
+> The capability the item serves, in one line.
 
 ## How it was worked out
 > When: beyond
@@ -85,10 +83,11 @@ recorded: <time the route recorded the entry> (written by the command)
 > most.
 
 ## Follow-ups read
-> When: beyond
 > Each open follow-up for these capabilities, read: taken up (by which item),
 > left or not applicable. The command writes "none open" when none is open;
 > answer it when some is.
+> Include any offered, duplicate, or obsolete follow-ups to keep, merge, or
+> drop in this Phase 1 ask.
 ```
 
 ## Entry kind: review

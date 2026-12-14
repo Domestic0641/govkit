@@ -11,7 +11,7 @@ import {parsePlan, planShown, planHow, NO_ACTIONS, NO_ACTIONS_KNOWN, ACTIONS_ONL
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
-import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
+import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {fake, cleanup} from './hand-shared.mjs';
@@ -35,6 +35,8 @@ const pathless = out => out.replace(/the text to show: .*\n/, 'the text to show:
 const startOf = dir => JSON.parse(read(join(dir, '.start.json')));
 const snap = (repo, ...dirs) => ({refs: git(repo, 'for-each-ref'), status: git(repo, 'status', '--porcelain'), wts: git(repo, 'worktree', 'list'), files: dirs.map(d => walk(join(d, '.govkit', 'drafts')))});
 const both = (c, args) => { let a, b; try { route(c, {...args, owner: 'yes'}); } catch (e) { a = e.message; } try { route(c, {...args, check: true}); } catch (e) { b = e.message; } return [a, b]; };
+// The answer the command writes when no follow-up is open or offered for the capabilities: a fixture's "Filled in." there would read as a proposal.
+const noneOpen = file => writeFileSync(file, read(file).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\nnone open'));
 
 const CHOICE_BEYOND = "### Your choice\n\n1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.\n2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.\n3. Revise: nothing is recorded; tell me what to change.\n4. Withdraw: the change is dropped and nothing is recorded.\n\nSay yes to approve and begin.";
 // The text the command composes for one item `It works` (itemBody) of capability `cap`, up to its "Not included".
@@ -52,6 +54,7 @@ test('intent approved --check: refuses as the route would, passes without --owne
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'nowhere'}));
   fill(join(dir, 'governance-ledger.approval.md'));
+  noneOpen(join(dir, 'governance-ledger.approval.md'));
   const [a, b] = both(ctx(repo), args);
   assert.ok(a && a === b && a.startsWith('record-incomplete (retry-safe)'), `${a} / ${b}`);
   writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'tags', add: 'Notes have tags'}));
@@ -65,6 +68,43 @@ test('intent approved --check: refuses as the route would, passes without --owne
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: [0-9a-f]+ on records: /);
   assert.match(readRecord(repo, 'items/alpha.md'), /^- authority: yes$/m);
   assert.ok(parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1).body.includes(`## Shown to the owner\n${NEW_TAGS}\n`), 'the route records the text the check printed');
+}));
+
+test('the Phase 1 ask settles offered follow-ups and keep, merge or drop proposals in the same text', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  const dir = intentDir(repo), approval = join(dir, 'governance-ledger.approval.md'), args = {action: 'planning', name: 'p1', route: 'intent approved'};
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  const offered = addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S', seenIn: 'p1'}).id;
+  const kept = addFollowUp(ctx(repo), {for: 'notes', summary: 'Keep the note format', why: 'W', seen: 'S', seenIn: 'p1'}).id;
+  const duplicate = addFollowUp(ctx(repo), {for: 'notes', summary: 'Keep the note format as it is', why: 'W', seen: 'S', seenIn: 'p1'}).id;
+  for (const id of [kept, duplicate]) setFollowUp(ctx(repo), {id, status: 'open', owner: 'yes, settle it'});
+  fill(approval);
+  writeFileSync(approval, read(approval).replace('## Follow-ups read\nFilled in.', `## Follow-ups read\n- keep ${kept}: it still matters\n- merge ${duplicate} into ${kept}\n- drop a temporary note`));
+  const out = route(ctx(repo), {...args, check: true}).output, ask = out.slice(out.indexOf('Put this to the owner:'));
+  assert.match(ask, /### Follow-ups\n\nThese follow-ups are settled in this same ask: say keep, merge or drop/, 'the block reaches the owner on the simple path');
+  assert.match(ask, new RegExp(`Offered, waiting for your word:\n\n1\\. ${offered} · for notes · Check the alpha path`));
+  assert.match(ask, new RegExp(`What I propose for the others:\n\n- keep ${kept}: it still matters\n- merge ${duplicate} into ${kept}\n- drop a temporary note`));
+  assert.ok(ask.indexOf('### Follow-ups') < ask.indexOf('### Actions that need your yes'), 'it sits in the one ask, before the actions');
+  assert.equal(ask.split('### If you say yes').length, 2, 'still one ask, one yes');
+}));
+
+test('the Phase 1 ask holds the proposals alone when none is offered, and no block when there is nothing to settle', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  const dir = intentDir(repo), approval = join(dir, 'governance-ledger.approval.md'), args = {action: 'planning', name: 'p1', route: 'intent approved'};
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  const open = addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id;
+  setFollowUp(ctx(repo), {id: open, status: 'open', owner: 'yes, note it'});
+  fill(approval);
+  noneOpen(approval);
+  // nothing offered and nothing proposed: the ask holds no follow-ups block
+  assert.doesNotMatch(route(ctx(repo), {...args, check: true}).output, /### Follow-ups/);
+  // the planner's proposal to drop an obsolete open one reaches the owner in the same ask
+  writeFileSync(approval, read(approval).replace('## Follow-ups read\nnone open', `## Follow-ups read\n- ${open}: obsolete, propose dropping it`));
+  const ask = route(ctx(repo), {...args, check: true}).output;
+  assert.match(ask, new RegExp(`### Follow-ups\n\nThese follow-ups are settled[^]*What I propose for the others:\n\n- ${open}: obsolete, propose dropping it\n`));
+  assert.doesNotMatch(ask, /Offered, waiting for your word/, 'nothing is offered');
 }));
 
 test('plan written and a review route pass --check without changes, then succeed', () => inRepo(repo => {
@@ -141,6 +181,7 @@ test('an approval changed after the check is refused and the check prints its su
   // an approval entry not written is refused under --check, as the real route would
   refused('record-missing', () => route(ctx(repo), {...args, check: true}), 'retry-safe');
   fill(approval);
+  noneOpen(approval);
   const shown = 'Alpha adds search; nothing else.\n\n- search by title\n- search by tag';
   writeFileSync(approval, read(approval).replace(/## Shown to the owner\nFilled in\./, `## Shown to the owner\n${shown}`));
   const out = route(ctx(repo), {...args, check: true}).output;

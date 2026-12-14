@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
-import {add, set, list, show, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+import {add, set, merge, list, show, followUpsOf, countsLine} from '../../govkit/bin/lib/follow-up.mjs';
 import {validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -40,7 +40,7 @@ function inRepo(fn, {seeded = true} = {}) {
   return fn(repo);
 }
 const SECTIONS = ['## Why it matters', '## What was seen', "## Owner's words", '## Possible approach', '## Not checked'];
-const HEADER = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'for', 'seen-in', 'project', 'status', 'note'];
+const HEADER = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'for', 'seen-in', 'project', 'raised-by', 'status', 'note'];
 // The file's entry; it passes validateEntry.
 const checkEntry = (repo, id) => {
   const e = footEntry(readRecord(repo, PATH(id)));
@@ -70,6 +70,7 @@ test('add writes one entry with every header line and section; offered without a
   assert.equal(val(e, 'summary'), 'Check the alpha path');
   assert.equal(val(e, 'for'), 'notes');
   assert.equal(val(e, 'seen-in'), 'direct work');
+  assert.equal(val(e, 'raised-by'), 'agent');
   assert.equal(val(e, 'status'), 'offered');
   assert.equal(val(e, 'note'), '');
   assert.deepEqual(e.body.split('\n').filter(l => /^## /.test(l)), SECTIONS);
@@ -136,6 +137,41 @@ function offered(repo, summary = 'Look at alpha', extra = {}) {
   return add(ctx(repo), {for: 'notes', summary, why: 'W', seen: 'S', ...extra}).id;
 }
 
+// ---- similar follow-ups
+test('add warns, naming each similar open or offered follow-up with the same target first, and files it anyway', () => inRepo(repo => {
+  const notesOne = offered(repo, 'Check the alpha parser');
+  const otherOne = add(ctx(repo), {for: 'other', summary: 'Check the alpha parser twice', why: 'W', seen: 'S'}).id;
+  offered(repo, 'The unrelated beta sweep');
+  const r = add(ctx(repo), {for: 'notes', summary: 'Check the alpha parser', why: 'W', seen: 'S'});
+  assert.match(r.output, /^warning: 2 follow-ups are already open or offered and may be the same:\n/);
+  assert.match(r.output, new RegExp(`- ${notesOne} · offered · for notes · Check the alpha parser`));
+  assert.match(r.output, new RegExp(`- ${otherOne} · offered · for other · Check the alpha parser twice`));
+  assert.ok(r.output.indexOf(notesOne) < r.output.indexOf(otherOne), 'the follow-up for the same capability comes first');
+  assert.ok(r.output.indexOf('warning:') < r.output.indexOf(`follow-up: ${r.id}`), 'the warning comes before the commit line');
+  assert.equal(val(checkEntry(repo, r.id), 'status'), 'offered', 'it is still filed');
+  // Containment is enough, and one that is no longer open or offered is not named.
+  assert.match(add(ctx(repo), {for: 'notes', summary: 'Alpha parser', why: 'W', seen: 'S'}).output, new RegExp(`- ${notesOne} · offered · for notes`));
+  set(ctx(repo), {id: notesOne, status: 'dropped', owner: 'no, not this one'});
+  set(ctx(repo), {id: otherOne, status: 'done', owner: 'done by direct work'});
+  assert.doesNotMatch(add(ctx(repo), {for: 'notes', summary: 'Rewrite the gamma sweep', why: 'W', seen: 'S'}).output, /warning:/, 'only open and offered follow-ups are compared');
+  const later = add(ctx(repo), {for: 'notes', summary: 'Check the alpha parser', why: 'W', seen: 'S'}).output;
+  assert.match(later, /^warning:/);
+  assert.doesNotMatch(later, new RegExp(`- (${notesOne}|${otherOne}) · `), 'a dropped or done one is not named');
+}));
+
+// ---- raised-by
+test('raised-by is written at filing: owner for the owner\'s words, agent otherwise, and kept through every status change', () => inRepo(repo => {
+  const ownerId = add(ctx(repo), {for: 'notes', summary: 'The owner asked for this', why: 'W', seen: 'S', owner: 'yes, do this'}).id;
+  const agentId = offered(repo, 'The agent noticed this');
+  assert.deepEqual([val(checkEntry(repo, ownerId), 'raised-by'), val(checkEntry(repo, agentId), 'raised-by')], ['owner', 'agent']);
+  set(ctx(repo), {id: ownerId, status: 'taken', item: 'alpha'});
+  set(ctx(repo), {id: agentId, status: 'open', owner: 'yes, take it up'});
+  assert.deepEqual([val(checkEntry(repo, ownerId), 'raised-by'), val(checkEntry(repo, agentId), 'raised-by')], ['owner', 'agent'], "the owner's words at set do not make an agent-raised one owner-raised");
+  set(ctx(repo), {id: agentId, status: 'dropped', owner: 'no, not now'});
+  assert.equal(val(checkEntry(repo, agentId), 'raised-by'), 'agent');
+  assert.equal(followUpsOf(repo).find(f => f.id === ownerId).raisedBy, 'owner');
+}));
+
 test('set: offered to open with an owner, and open to taken with a wanted item', () => inRepo(repo => {
   const id = offered(repo);
   const r = set(ctx(repo), {id, status: 'open', owner: 'yes, take it'});
@@ -153,7 +189,7 @@ test('set: offered to dropped with an owner; dropped can only be re-marked done'
   const id = offered(repo, 'Drop this one');
   set(ctx(repo), {id, status: 'dropped', owner: 'no, not now'});
   assert.equal(val(checkEntry(repo, id), 'note'), 'dropped: no, not now');
-  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'changed my mind'}), /is dropped; it can move to done, not to open/);
+  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'changed my mind'}), /is dropped; it can move to done or merged, not to open/);
   set(ctx(repo), {id, status: 'done', owner: 'yes, it was done by direct work'});
   assert.equal(val(checkEntry(repo, id), 'note'), 'done: yes, it was done by direct work');
   refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'again'}), /is done; it can move to nothing, not to open/);
@@ -170,10 +206,10 @@ test('set: done from offered and from open takes the owner\'s words as the how, 
 
 test('set refuses each move that is not allowed, and says the status it has', () => inRepo(repo => {
   const id = offered(repo, 'Refuse moves');
-  refused('bad-move', () => set(ctx(repo), {id, status: 'taken', item: 'alpha'}), /is offered; it can move to open, dropped or done, not to taken/);
+  refused('bad-move', () => set(ctx(repo), {id, status: 'taken', item: 'alpha'}), /is offered; it can move to open, dropped, done or merged, not to taken/);
   refused('bad-move', () => set(ctx(repo), {id, status: 'offered', owner: 'x'}), /not to offered/);
   set(ctx(repo), {id, status: 'open', owner: 'yes'});
-  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'yes again'}), /is open; it can move to taken, dropped or done, not to open/);
+  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'yes again'}), /is open; it can move to taken, dropped, done or merged, not to open/);
   set(ctx(repo), {id, status: 'taken', item: 'beta'});
   refused('bad-move', () => set(ctx(repo), {id, status: 'dropped', owner: 'late'}), /is taken; it can move to nothing/);
 }));
@@ -221,15 +257,70 @@ test('set changes only the status and note lines', () => inRepo(repo => {
   assert.deepEqual(differ.map(([, b]) => b), ['- status: open', '- note: open: yes, go']);
 }));
 
+// ---- merge
+test('merge marks each duplicate merged with its redirect, and carries what it added into the kept follow-up', () => inRepo(repo => {
+  const kept = add(ctx(repo), {for: 'notes', summary: 'Keep this one', why: 'It bears on notes.', seen: 'The first run.'}).id;
+  const dup = add(ctx(repo), {for: 'notes', summary: 'Duplicate one', why: 'It adds the beta path.', seen: 'The beta run failed at abc1234.', approach: 'Read the beta parser.'}).id;
+  const other = add(ctx(repo), {for: 'notes', summary: 'Merge that too', why: 'It adds gamma.', seen: 'The gamma run.'}).id;
+  const commits = Number(git(repo, 'rev-list', '--count', 'records').trim());
+  const r = merge(ctx(repo), {ids: [dup, other], into: kept, owner: 'yes, keep the first one'});
+  assert.deepEqual(r.ids, [dup, other]);
+  assert.match(r.output, new RegExp(`^follow-up: ${dup} · merged · into ${kept}\\n`));
+  assert.equal(Number(git(repo, 'rev-list', '--count', 'records').trim()), commits + 1, 'one commit');
+  const gone = checkEntry(repo, dup);
+  assert.equal(val(gone, 'status'), 'merged');
+  assert.equal(val(gone, 'note'), `merged: ${kept} (the owner said: yes, keep the first one)`);
+  assert.deepEqual(footEntry(readRecord(repo, PATH(dup))).body.split('\n').filter(l => /^## /.test(l)), SECTIONS, 'its own sections are untouched');
+  assert.equal(val(checkEntry(repo, kept), 'status'), 'offered');
+  const text = readRecord(repo, PATH(kept));
+  assert.match(text, new RegExp(`\\n## Merged from ${dup}\\n`));
+  assert.match(text, new RegExp(`\\n## Merged from ${other}\\n`));
+  assert.match(text, new RegExp(`## Merged from ${dup}\\nDuplicate one\\n### Why it matters\\nIt adds the beta path\\.\\n`));
+  assert.match(text, /### What was seen\nThe beta run failed at abc1234\.\n/);
+  assert.match(text, /### Possible approach\nRead the beta parser\.\n/);
+  assert.ok(text.indexOf(`## Merged from ${dup}`) < text.indexOf(`## Merged from ${other}`), 'in the order given');
+  assert.match(text, /\n## Record\n- entry: 1\n/, 'the foot stays at the foot');
+  assert.equal(git(repo, 'log', '-1', '--format=%s', 'records').trim(), `follow-up: ${dup}, ${other} merged into ${kept}`);
+  assert.equal(list(ctx(repo), {}).items.length, 1, 'a merged follow-up is not listed by default');
+}));
+
+test('merge refuses a self-merge, a target that is not open or offered, a source that cannot move, and no owner', () => inRepo(repo => {
+  const kept = offered(repo, 'Keep this'), dup = offered(repo, 'Merge this'), third = offered(repo, 'Third one'), last = offered(repo, 'Last one');
+  const before = git(repo, 'rev-parse', 'records').trim();
+  refused('needs-owner', () => merge(ctx(repo), {ids: [dup], into: kept}), /ask them, then pass their words/);
+  refused('missing', () => merge(ctx(repo), {ids: [dup], owner: 'yes'}), /--into <kept-id> is required/);
+  refused('no-such-follow-up', () => merge(ctx(repo), {ids: [dup, 'nope'], into: kept, owner: 'yes'}), /there is no follow-up "nope"/);
+  refused('bad-target', () => merge(ctx(repo), {ids: [kept], into: kept, owner: 'yes'}), /cannot be merged into itself/);
+  set(ctx(repo), {id: kept, status: 'open', owner: 'yes'});
+  set(ctx(repo), {id: kept, status: 'taken', item: 'alpha'});
+  refused('bad-target', () => merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes'}), new RegExp(`follow-up ${kept} is taken; the one kept is open or offered`));
+  assert.equal(git(repo, 'rev-parse', 'records').trim().length > 0, true);
+  merge(ctx(repo), {ids: [last], into: third, owner: 'yes, keep the third'});
+  refused('bad-move', () => merge(ctx(repo), {ids: [last], into: third, owner: 'again'}), /is merged; it can move to nothing, not to merged/);
+  assert.equal(val(checkEntry(repo, third), 'status'), 'offered');
+  assert.equal(val(checkEntry(repo, dup), 'status'), 'offered', 'nothing moved on a refusal');
+  assert.notEqual(git(repo, 'rev-parse', 'records').trim(), before);
+}));
+
+test('countsLine counts merged, list hides them unless asked for, and show names the follow-up kept', () => inRepo(repo => {
+  const kept = offered(repo, 'Keep me'), dup = offered(repo, 'Merge me');
+  merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes'});
+  assert.equal(countsLine(followUpsOf(repo)), '1 offered, 0 open, 0 taken, 0 dropped, 0 done, 1 merged');
+  assert.deepEqual(list(ctx(repo), {}).items.map(i => i.id), [kept]);
+  assert.deepEqual(list(ctx(repo), {status: 'merged'}).items.map(i => i.id), [dup]);
+  assert.match(show(ctx(repo), {id: dup}).output, new RegExp(`merged: ${kept} \\(see follow-ups/${kept}\\.md\\)\\n$`));
+  assert.equal(show(ctx(repo), {id: kept}).output, readRecord(repo, PATH(kept)), 'an unmerged follow-up prints as it is');
+}));
+
 // ---- list and show
 test('list: one line each, newest first, with the filters; none when empty; show prints the file', () => inRepo(repo => {
   const a = add(ctx(repo), {for: 'notes', summary: 'Alpha one', why: 'W', seen: 'S', seenIn: 'p1', owner: 'yes'}).id;
   const b = add(ctx(repo), {for: 'notes', summary: 'Beta two', why: 'W', seen: 'S'}).id;
   const c = add(ctx(repo), {for: 'new', summary: 'Gamma three', why: 'W', seen: 'S', seenIn: 'p1'}).id;
   const all = list(ctx(repo), {});
-  const lineOf = (id, status, forT, seen, summary) => `- ${id} · ${status} · for ${forT} · seen in ${seen} · ${summary}`;
+  const lineOf = (id, status, forT, seen, summary, owner) => `- ${id}${owner ? ' [owner]' : ''} · ${status} · for ${forT} · seen in ${seen} · ${summary}`;
   // Same date, so the id decides: the larger id first.
-  const expected = [[b, 'offered', 'notes', 'direct work', 'Beta two'], [c, 'offered', 'new capability', 'p1', 'Gamma three'], [a, 'open', 'notes', 'p1', 'Alpha one']]
+  const expected = [[b, 'offered', 'notes', 'direct work', 'Beta two'], [c, 'offered', 'new capability', 'p1', 'Gamma three'], [a, 'open', 'notes', 'p1', 'Alpha one', true]]
     .sort((x, y) => (x[0] < y[0] ? 1 : -1)).map(x => lineOf(...x));
   assert.equal(all.output, expected.join('\n') + '\n');
   assert.deepEqual(all.items.map(i => i.id), [...expected.map((_, i) => null)].length ? all.items.map(i => i.id) : []);
@@ -246,6 +337,14 @@ test('list: one line each, newest first, with the filters; none when empty; show
   refused('no-such-follow-up', () => show(ctx(repo), {id: 'missing-one'}));
 }));
 
+test('list labels an owner-raised follow-up [owner] without moving it ahead', () => inRepo(repo => {
+  const ownerId = offered(repo, 'Keep the note format', {owner: 'yes, keep it'}), agentId = offered(repo, 'Zoom the note display');
+  const lines = list(ctx(repo), {}).output.trimEnd().split('\n');
+  assert.equal(lines.find(l => l.startsWith(`- ${ownerId}`)), `- ${ownerId} [owner] · open · for notes · seen in direct work · Keep the note format`);
+  assert.equal(lines.find(l => l.startsWith(`- ${agentId}`)), `- ${agentId} · offered · for notes · seen in direct work · Zoom the note display`);
+  assert.deepEqual(lines.map(l => l.slice(2).split(' ')[0]), [agentId, ownerId], 'the newest first, whatever raised it');
+}));
+
 test('list on a repository with no follow-ups says none', () => inRepo(repo => {
   assert.equal(list(ctx(repo), {}).output, 'none\n');
 }));
@@ -257,11 +356,11 @@ test('start planning lists every open follow-up, whatever its target, and not th
   const other = add(ctx(repo), {for: 'other', summary: 'Open for other', why: 'W', seen: 'S', owner: 'yes'}).id;
   const forNew = add(ctx(repo), {for: 'new', summary: 'Make a capability', why: 'W', seen: 'S', owner: 'yes'}).id;
   const out = start(ctx(repo), {action: 'planning', name: 'p1'}).output, block = openBlock(out);
-  assert.match(block, new RegExp(`- ${mine} · for notes · Open for notes\\n  note: none`));
-  assert.match(block, new RegExp(`- ${other} · for other · Open for other`));
-  assert.match(block, new RegExp(`- ${forNew} · for new capability · Make a capability`));
+  assert.match(block, new RegExp(`- ${mine} \\[owner\\] · for notes · Open for notes\\n  note: none`));
+  assert.match(block, new RegExp(`- ${other} \\[owner\\] · for other · Open for other`));
+  assert.match(block, new RegExp(`- ${forNew} \\[owner\\] · for new capability · Make a capability`));
   assert.doesNotMatch(block, new RegExp(offeredMine));
-  assert.match(block, /\nFollow-ups: 1 offered, 3 open, 0 taken, 0 dropped, 0 done\n/);
+  assert.match(block, /\nFollow-ups: 1 offered, 3 open, 0 taken, 0 dropped, 0 done, 0 merged\n/);
 }));
 
 // ---- completion: the follow-ups a change raised
@@ -279,7 +378,7 @@ test('start completion lists the follow-ups this plan raised, not another plan\'
   const block = out.slice(out.indexOf('## Follow-ups this change raised'), out.indexOf('## What a yes sets going'));
   assert.match(block, new RegExp(`- ${mine} · offered · for notes · Raised by p1`));
   assert.doesNotMatch(block, new RegExp(other));
-  assert.match(block, /\nFollow-ups this change raised: 1 offered, 0 open, 0 taken, 0 dropped, 0 done\n/);
+  assert.match(block, /\nFollow-ups this change raised: 1 offered, 0 open, 0 taken, 0 dropped, 0 done, 0 merged\n/);
 }));
 
 test('accepted refuses while a follow-up this change raised is offered, and nothing moves', () => inRepo(repo => {

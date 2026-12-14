@@ -363,3 +363,184 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: phase-one-follow-up-hygiene
+action: execute
+route: delivered
+date: 2026-12-14
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: c2fc9c0f4
+summary: Updated follow-up and governance-ledger templates, planning card, follow-ups rule, records README, records validation, text limits, and tests for Task 1.
+task: 1
+outcome: done
+worker: tasks-20261213232228 · gemini-4-neon
+
+## Done
+- `govkit/records/follow-ups.md`: added `- raised-by: <owner | agent>`, added `merged` to the `status` enum, and updated the immutability sentence to allow appended merge blocks.
+- `govkit/records/governance-ledger.md`: removed `> When: beyond` from `## Follow-ups read`, added the keep/merge/drop prompt line from `## Kit text proof`, and removed the duplicate follow-up sentence from `## What it serves`.
+- `govkit/records/README.md` (document; reader: agents and kit maintainers; point: documents `merged` status and append-only merge detail as part of the follow-up immutability exception in the Ledgers paragraph).
+- `govkit/cards/planning.md`: added the Phase 1-only follow-up hygiene sentence from `## Kit text proof` to Phase 1 step 6 (`shape-items`), leaving Phase 2 projections (`simple`, `meaning`, `open`) unchanged.
+- `govkit/rules/follow-ups.md`: added `Merge duplicates into the kept follow-up with the owner's yes.` without duplicating Phase 1 cleanup.
+- `govkit/bin/lib/records.mjs`: added `'raised-by'` to `OPTIONAL` so legacy follow-ups without it remain valid, and updated `validateEntry` to allow unique trailing `## Merged from <id>` headings (with valid follow-up ids and non-empty bodies) on `follow-ups` records.
+- `govkit/text-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower` (lowering `file records/governance-ledger.md` 5507 -> 5478) and updated exact byte limits for the 7 raised entries (`card planning intent` 6851 -> 6979, `card worker research` 4266 -> 4329, `card worker review` 12598 -> 12661, `file cards/planning.md` 12545 -> 12673, `file records/README.md` 3209 -> 3272, `file records/follow-ups.md` 1569 -> 1631, `file rules/follow-ups.md` 1032 -> 1095) for owner acceptance at completion.
+- `tests/govkit/records.test.mjs`: added validation tests for `status: merged`, optional `raised-by` (omitted, empty, `owner`, `agent`, and invalid rejection), and trailing `## Merged from <id>` headings (valid, empty, duplicate, invalid id, and non-follow-up rejection).
+
+## Proof observed
+`node --test tests/govkit/records.test.mjs tests/govkit/text-limits.test.mjs` exited 0 (33 tests, 33 pass, 0 fail): passed
+
+## Differs from the task
+no (`tests/govkit/text-limits.test.mjs` required no code edits because its existing tests already verify exact byte limits and all four planning projections).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: phase-one-follow-up-hygiene
+action: execute
+route: delivered
+date: 2026-12-14
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: c2fc9c0f4
+summary: Follow-up merges work end to end: footChanges accepts only appended Merged-from blocks, follow-up merge folds duplicates into a kept follow-up, merged ones are marked and hidden from the default list, and the CLI wires --into.
+task: 2
+outcome: done
+worker: tasks-20261213232446 · deepseek/deepseek-flash
+
+## Done
+Changed, all in the change worktree and uncommitted:
+
+- `govkit/bin/lib/foot.mjs`: exported `MERGED_HEADING`, `mergeBlocksAdded(oldBody, newBody)` (true only when the new body is the old one with `## Merged from <id>` blocks appended) and `appendMergedBlock(raw, id, lines)` (adds such a block to the body, before `## Record`, keeping the foot at the foot). `footChanges` now reports "its text above the foot was changed" only when the body changed and the change is not merge-only, so edits inside an appended block, deletions, plain appended lines and non-merge headings are still refused, as are changes to fixed header keys.
+- `govkit/bin/lib/follow-up.mjs`: `STATUSES` gains `merged` (`offered, open, taken, dropped, done, merged`); `MOVES` lets `offered`, `open` and `dropped` move to `merged`; the moves wording is one helper (`movesText`) used by `set` and `merge`. New `merge(ctx, {ids, into, owner})` requires the owner's words and `--into`, checks every id and the target before writing (an id equal to `into` and a target that is not `open` or `offered` are refused as `bad-target`, an id that cannot move to `merged` as `bad-move`), sets each merged follow-up to `status: merged` with `note: merged: <into> (the owner said: <owner>)`, appends to the kept one a `## Merged from <id>` block carrying that follow-up's title and its sections demoted to `###`, and commits all files in one commit on the records branch. `list` hides `merged` follow-ups unless `--status merged` is given; `show` adds the redirect line `merged: <into> (see follow-ups/<into>.md)`.
+- `govkit/bin/govkit.mjs`: `follow-up merge` added to the header comment, `USAGE`, `FOLLOW` (`opts: ['into', 'owner']`), `FOLLOW_USAGE`, `--into` to the value flags, the subcommand list in the refusal, the arity check (`[2, Infinity]`), the import and the dispatch.
+- `tests/govkit/foot.test.mjs`: one test for merge-only acceptance (one and two appended blocks, a merge with a note change, deletion, an edit inside a block, a plain line, a non-merge heading, a bad merge id, a fixed header key, and a text with no foot).
+- `tests/govkit/follow-up.test.mjs`: three tests — a two-way merge (statuses, note, one commit, block order, sections carried, the kept file still passing `validateEntry`, list hiding merged), refusals (no owner, no `--into`, unknown id, self-merge, a taken target, re-merging a merged one), and `countsLine`/`list --status merged`/`show` redirect.
+- `tests/govkit/convenience.test.mjs`: a test for the `follow-up merge` help line, bare-merge, `--into` without a value and unknown-option usage errors, and a real CLI merge followed by `list --status merged`.
+- `tests/govkit/action-intent.test.mjs`: the pinned `countsLine` assertion now ends `0 done, 0 merged`.
+
+## Proof observed
+- Command: node --test tests/govkit/foot.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/convenience.test.mjs tests/govkit/action-intent.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Observed: 118 tests, 118 pass, 0 fail (about 90 s), so the run exited 0.
+
+## Differs from the task
+- The two pinned `countsLine` lines in `tests/govkit/follow-up.test.mjs` ("Follow-ups: …" in the start planning test and "Follow-ups this change raised: …" in the start completion test) had to gain `, 0 merged` too, because `countsLine` reads `STATUSES`. The task named only the `action-intent.test.mjs:58` line; these two are the same forced change.
+- The existing `bad-move` assertions in `tests/govkit/follow-up.test.mjs` now read "done or merged" and "open, dropped, done or merged" (the moves `set` lists), which the added `merged` move changes. No behaviour of `set` changed apart from the wording it prints.
+- `tests/govkit/follow-up.test.mjs` pins each new follow-up's header keys (`HEADER`); that list now holds `raised-by` (and the value is asserted empty), because the follow-up template gained the optional `raised-by` key in Task 1. Filing it is Task 3's work; this task only keeps the test true to the template.
+- `merged` is placed last in `STATUSES` and in each `MOVES` list, so the counts line reads `… 0 done, 0 merged` and the moves read "… done or merged".
+- The merged block carries the merged follow-up's title as its first line and its sections demoted to `###`, so the block adds only one `## ` heading and `validateEntry` accepts the kept file. The task did not name the block's inner layout.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `govkit follow-up set <id> merged --owner "…"` is now allowed by `MOVES` but writes no `## Merged from` block, giving a merged follow-up with no kept target · why: the only route to `merged` should be `merge`, which needs an `--into` target · seen: govkit/bin/lib/follow-up.mjs (MOVES and set) · for: govkit
+- `govkit/bin/lib/records.mjs` and `govkit/bin/lib/foot.mjs` each keep their own `## Merged from <id>` heading pattern · why: two copies of one rule can drift · seen: records.mjs (MERGED_HEADING) and foot.mjs (MERGED_HEADING) · for: govkit
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: phase-one-follow-up-hygiene
+action: execute
+route: delivered
+date: 2026-12-14
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: c2fc9c0f4
+summary: Added a duplicate-similarity warning and permanent raised-by marks to follow-ups, with [owner] labels in follow-up list and start planning.
+task: 3
+outcome: done
+worker: tasks-20261213233238 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/follow-up.mjs`: `commitFollowUp` writes `raised-by: owner | agent` at filing; before committing it compares the new summary with the existing open and offered follow-ups by normalised non-stopword words (substring containment, or at least half of the shorter summary's words in common, same `for` named first) and prints a warning naming each matching id, status, target and summary, then files the follow-up anyway and names `govkit follow-up merge` as the remedy. `followUpsOf` exposes `raisedBy` (defaulting to `agent` for legacy files). `follow-up list` prints `[owner]` after the id for an owner-raised follow-up, and does not reorder.
+- `govkit/bin/lib/inputs.mjs`: `start planning`'s `## Open follow-ups` lines carry the `[owner]` label the same way, in the existing newest-first order.
+- `govkit/bin/lib/record-cmd.mjs`: a new follow-up draft gets `raised-by: agent` on its foot.
+- `tests/govkit/follow-up.test.mjs`: new tests for the duplicate warning (name and order of similar open/offered follow-ups, same target first, dropped/done ones left out, still filed), for `raised-by` at filing and across taken/open/dropped moves, and for the `[owner]` label in `list` without reordering; updated the pinned `raised-by` and open-block lines they replace.
+- `tests/govkit/action-intent.test.mjs`: new test for the `[owner]` label in `start planning` open follow-ups, newest first.
+
+## Proof observed
+- Command: node --test tests/govkit/follow-up.test.mjs tests/govkit/action-intent.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Ran: 109 tests, 109 pass, 0 fail, exit 0.
+
+## Differs from the task
+No.
+
+## Actions that needed a yes
+None.
+
+## What could be improved
+None.
+
+## Findings
+None.
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: phase-one-follow-up-hygiene
+action: execute
+route: delivered
+date: 2026-12-14
+session: f3050983-197d-4ad5-baab-a041f4936936
+authority: none needed
+base: c2fc9c0f4
+summary: Every Phase 1 path now answers open and offered follow-ups, the ask shows a Follow-ups block with the offered ones and the keep/merge/drop proposals, and the section is due on simple as well as beyond paths.
+task: 4
+outcome: done
+worker: tasks-20261213235520 · deepseek/deepseek-flash
+
+## Done
+All changes are in the change worktree and uncommitted.
+
+- `govkit/bin/lib/record-cmd.mjs` (4.1): `followUpsStatus` now counts the follow-ups that are `open` or `offered` for the capabilities the drafts touch (`intentCapabilities`), instead of only `open`, so `## Follow-ups read` stays unchecked until answered on the simple path as well as beyond it; it reads `followUpsOf` and names each id to answer.
+- `govkit/bin/lib/action.mjs` (4.2): `intentSpec` passes `followUps: {offered, proposals}` from the new `followUpsSpec`, which takes the offered follow-ups of the intent's capabilities and the non-empty, non-instruction lines of the draft's `## Follow-ups read` with `none open` left out; `fillIntentApproval` writes `none open` only when neither an open nor an offered follow-up is due, on any Phase 1 path; `intentCaps` is shared by both.
+- `govkit/bin/lib/plan.mjs` (4.3): new `followUpsShown` renders a `### Follow-ups` block (the offered ones, `[owner]` marked, then the keep/merge/drop proposals) when either list is non-empty, and `intentParts` pushes it after the item blocks; `intentShown` and the simple/in-place ask both compose through `intentParts`, so one block reaches both.
+- `tests/govkit/action-intent.test.mjs` (4.4): a test that an offered follow-up leaves `## Follow-ups read` incomplete on the simple path and passes once answered, plus the pinned counts-line assertion with `merged`.
+- `tests/govkit/check-route.test.mjs` (4.5): two tests — the ask holds `### Follow-ups` with the offered follow-up and the keep/merge/drop proposals in one ask and one yes; and it holds the proposals alone, or no block at all, when nothing is offered; two earlier fixtures answer `none open` so their drafts do not read as proposals.
+- `tests/govkit/record.test.mjs` (4.6): the path-heading test now expects `Follow-ups read` in the simple draft's headings and `Follow-ups read: ok` in the simple ask, and no longer lists it among the beyond-only sections.
+
+## Proof observed
+- Command: node --test tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/record.test.mjs
+- Expected: exits 0 with all tests passing.
+
+Observed: 133 tests, 133 pass, 0 fail (about 111 s), so the run exited 0.
+
+## Differs from the task
+- The first full run of the pinned command failed one of 4.5's own new tests: it expected one offered follow-up in the block, but the fixture filed three and filing leaves each `offered`. The block was right (the task asks for the offered list); the fixture was not. The test now marks its kept and duplicate follow-ups `open` after filing, so only the offered one is listed, and the pinned command passed again after that change.
+- 4.1's message changed from "N open follow-up to answer" to "N open or offered follow-up(s) to answer", because an offered one is settled in the same ask; the existing action-intent assertion that pins it was updated to match.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The check-route test's message says the follow-ups block "reaches the owner on the simple path", while its fixture's ratings make the beyond ask · evidence: tests/govkit/check-route.test.mjs:89
