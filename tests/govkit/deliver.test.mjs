@@ -46,7 +46,7 @@ test('deliver-check: a passing proof, a failing one and a hung one are recorded 
   const wt = delivered(repo, {proof: "`echo hello world` shows it; `sh -c 'echo bad; exit 3'` must fail; `sleep 5` is slow"});
   const dc = check(wt, {limit: 0.3, project: false});
   assert.match(dc.proofs, /- task 1 · `echo hello world` · exit 0 · [\d.]+ s\n {4}hello world\n/);
-  assert.match(dc.proofs, /· exit 3 · [\d.]+ s\n {4}bad\n/);
+  assert.match(dc.proofs, /· exit 3 · [\d.]+ s\n {4}Exit: 3\n {4}Unrecognised output: [^\n]*\n {4}Tail:\n {6}bad\n/);
   assert.match(dc.proofs, /`sleep 5` · hang: stopped at 1\.2 s/);
   assert.equal(dc.flags.join('; '), 'proof failed, task 1; proof timed out, task 1');
   assert.match(dc.text, /\nflags: proof failed, task 1; proof timed out, task 1\n$/);
@@ -80,17 +80,23 @@ test('deliver-check: a file a merge of the default branch brought in is not coun
   assert.equal(changedLines(wt, 'p1', reviewedPlan(wt, T).commit).files, 1);
 }));
 
-test('deliver-check: a failing project check keeps every "not ok" line with its first lines, not only the tail', () => inRepo(repo => {
+test('deliver-check: a failing project check keeps every failing test name and diagnostic, and flags an incomplete inventory', () => inRepo(repo => {
   const wt = delivered(repo);
-  const lines = ['not ok 3 - the broken one', '  ---', '  error: boom', ...Array.from({length: 40}, (_, i) => `ok ${i + 4} - fine`)];
+  const lines = ['TAP version 13',
+    'not ok 3 - the broken one', '  ---', '  error: boom', '  ...',
+    ...Array.from({length: 40}, (_, i) => `ok ${i + 4} - fine`),
+    'not ok 47 - the late broken one', '  ---', '  error: late boom', '  ...'];
   writeFileSync(join(wt, 'out.txt'), `${lines.join('\n')}\n`);
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "cat out.txt; exit 1"]\n  timeout: 20\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
   // The check a change is held to is the trusted default branch's, not the candidate's copy of the settings.
   writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
   const dc = check(wt);
-  assert.match(dc.project, /failed \(exit 1\)[^\n]*\n {4}not ok 3 - the broken one\n {4} {2}---\n {4} {2}error: boom\n {4}…\n {4}ok 29 - fine\n/);
-  assert.doesNotMatch(dc.project, /output cut/);
+  assert.match(dc.project, /failed \(exit 1\)/);
+  assert.match(dc.project, /Incomplete failure inventory \(tap\)/);
+  assert.match(dc.project, /- the broken one\n {6}error: boom/);
+  assert.match(dc.project, /- the late broken one\n {6}error: late boom/);
+  assert.doesNotMatch(dc.project, /ok 29 - fine/);
 }));
 
 test('deliver-check: the project check runs in the worktree and is reported; a failure is a flag', () => inRepo(repo => {
@@ -99,7 +105,7 @@ test('deliver-check: the project check runs in the worktree and is reported; a f
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
   writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
   const dc = check(wt);
-  assert.match(dc.mech, /- Project check: `sh -c echo checked; exit 1` failed \(exit 1\) · [\d.]+ s\n {4}checked\n/);
+  assert.match(dc.mech, /- Project check: `sh -c echo checked; exit 1` failed \(exit 1\) · [\d.]+ s\n {4}Exit: 1\n {4}Unrecognised output: [^\n]*\n {4}Tail:\n {6}checked\n/);
   assert.ok(dc.flags.includes('project check failed'));
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["true"]\n');
   git(wt, 'commit', '-q', '-am', 'a passing one');
@@ -347,7 +353,7 @@ test('deliver-check: a proof or the check that runs past the expected time passe
   writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted hanging check');
   const hung = check(wt, {limit: 0.25, prior: []});
   assert.match(hung.mech, /failed \(hang: stopped at 2 s\)/); assert.equal(hung.state, 'timed out'); assert.ok(hung.flags.includes('project check timed out'));
-  assert.match(hung.project, /\n {4}\(output cut where the run was stopped\)$/);
+  assert.match(hung.project, /\n {4}Incomplete failure inventory \(tap\)[^\n]*\n {4}Truncated output: only its first part was kept\n {4}- slow$/);
 }));
 
 test('a delivery check that ran long offers one follow-up for the plan and the thing; a second check offers no more', () => inRepo(repo => {

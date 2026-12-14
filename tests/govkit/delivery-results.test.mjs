@@ -277,6 +277,59 @@ for (const [format, sample] of [['tap', TAP10], ['spec', SPEC10]]) {
   });
 }
 
+const formatFailure = (...args) => {
+  assert.ok(parser?.formatFailureInventory, 'proof-results formatFailureInventory is missing');
+  return parser.formatFailureInventory(...args);
+};
+
+test('result: extracted failure paths are relative to the run root', () => {
+  const tap = parser.inventoryFailures(TAP10, {exit: 1, root: '/candidate'});
+  assert.deepEqual(tap.items.map(i => i.file), [0,0,0,1,1,1,2,2,3,3].map(f => FOUR[f]));
+  const absoluteSpec = SPEC10.replace(/test at tests\//g, 'test at /candidate/tests/');
+  const spec = parser.inventoryFailures(absoluteSpec, {exit: 1, root: '/candidate'});
+  assert.deepEqual(spec.items.map(i => i.file), [0,0,0,1,1,1,2,2,3,3].map(f => FOUR[f]));
+  for (const result of [tap, spec]) assert.ok(!JSON.stringify(result).includes('/candidate'), 'the root path was not stripped');
+});
+
+test('result: failure formatting lists every failing test name, file and diagnostic for TAP and spec', () => {
+  for (const sample of [TAP10, SPEC10]) {
+    const text = formatFailure(sample, {exit: 1, root: '/candidate'});
+    assert.match(text, /Complete failure inventory/);
+    assert.match(text, /Exit: 1/);
+    assert.doesNotMatch(text, /\/candidate/);
+    for (let i = 1; i <= 10; i++) assert.match(text, new RegExp(`case ${i}\\b`));
+    for (const file of FOUR) assert.match(text, new RegExp(file.replace('.', '\\.')));
+    assert.match(text, /boom/);
+  }
+});
+
+test('result: failure formatting bounds long diagnostic lines to 200 characters', () => {
+  const long = `LONG-${'x'.repeat(400)}`;
+  const tap = formatFailure(TAP10.replace("error: 'boom'", `error: '${long}'`), {exit: 1, root: '/candidate'});
+  const spec = formatFailure(SPEC10.replace('AssertionError [ERR_ASSERTION]: boom', `AssertionError [ERR_ASSERTION]: ${long}`), {exit: 1, root: '/candidate'});
+  for (const text of [tap, spec]) {
+    const line = text.split('\n').find(l => l.includes('LONG-'));
+    assert.ok(line, 'the long diagnostic line is present');
+    assert.ok(line.trim().length <= 200, `diagnostic line is too long: ${line.trim().length}`);
+    assert.ok(line.includes('…'), 'a bounded diagnostic line ends with an ellipsis');
+    assert.ok(!text.includes('x'.repeat(201)), 'the rest of the long diagnostic line is clipped');
+  }
+});
+
+test('result: failure formatting flags incomplete, truncated and unrecognised output', () => {
+  const incomplete = formatFailure(partialTAP, {exit: 1, root: '/candidate'});
+  assert.match(incomplete, /Incomplete failure inventory/);
+  assert.match(incomplete, /case 1/);
+  const truncated = formatFailure('TAP version 13\n# Subtest: ok\nok 1 - ok\n', {exit: 0, truncated: true});
+  assert.match(truncated, /Truncated output/);
+  assert.match(truncated, /Incomplete failure inventory/);
+  assert.match(truncated, /No failing test names were extracted/);
+  assert.match(truncated, /ok 1 - ok/, 'a short fallback tail should show the output when no names were extracted');
+  const unknown = formatFailure('something went wrong\n', {exit: 1});
+  assert.match(unknown, /Unrecognised output/);
+  assert.match(unknown, /something went wrong/, 'a short fallback tail should show unrecognised output');
+});
+
 test('result: a capped display does not lose early failures from private, retrievable diagnostics', () => inRepo(repo => {
   const wt = delivered(repo);
   const output = TAP10.replace("error: 'boom'", `error: 'EARLIEST-${'x'.repeat(32000)}'`);

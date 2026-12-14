@@ -4,14 +4,13 @@ import {spawnSync} from 'node:child_process';
 import {git} from './git-store.mjs';
 import {Refusal, refuse} from './refusal.mjs';
 import {projectCheck} from './integrate.mjs';
-import {runProjectCheck} from './check-lock.mjs';
+import {runProjectCheck, formatProjectCheckFailure} from './check-lock.mjs';
 import {MANIFEST, TAG_RE, sortTags, parseManifest, releaseBranch} from './install.mjs';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 
 const KINDS = ['patch', 'minor', 'major'];
 const stop = (code, text) => refuse(code, 'stop', text, 'No release was made.');
-const tail = (s, n = 20) => String(s ?? '').replace(/\s+$/, '').split('\n').slice(-n).join('\n');
 
 // The next tag after the highest govkit-v tag; the first is govkit-v0.1.0 whatever the kind.
 export function nextTag(tags, kind) {
@@ -40,8 +39,8 @@ export function release({repo, kind, say = () => {}}) {
     say(`running the project's check before the release: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
     const r = runProjectCheck(repo, c, repo, say);
     if (!r.ok) {
-      const out = tail(r.out);
-      throw stop('check-failed', `the project's check failed (${c.command.join(' ')}: ${r.why}), so no release is cut. Fix it and run the release again.${out ? `\n${out}\n` : ''}`);
+      const detail = formatProjectCheckFailure(r, repo);
+      throw stop('check-failed', `the project's check failed (${c.command.join(' ')}: ${r.why}), so no release is cut. Fix it and run the release again.${detail ? `\n${detail}\n` : ''}`);
     }
   } else say('the project has no check in govkit.yaml; none was run');
 

@@ -5,6 +5,7 @@ import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {git, readsChanged, commonDir} from './git-store.mjs';
+import {formatFailureInventory} from './proof-results.mjs';
 
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 const sleep = ms => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); readsChanged(); };
@@ -48,7 +49,7 @@ export function stopOwnedTree(pid) {
 }
 
 // The project's check `c` (command, timeout = expected seconds, ceiling, exclusive) run in `cwd` for the merge check and the release: waits its turn, stops it
-// at the ceiling. Returns {ok, why, out, seconds}; a pass past the expected time is said, and is a pass.
+// at the ceiling. Returns {ok, why, out, seconds, exit, truncated}; a pass past the expected time is said, and is a pass.
 export function runProjectCheck(repo, c, cwd, say) {
   const [cmd, ...args] = c.command;
   const {r, seconds} = withCheckLock(repo, c.exclusive, say, () => {
@@ -60,5 +61,11 @@ export function runProjectCheck(repo, c, cwd, say) {
   const ok = !r.error && r.status === 0;
   if (ok && seconds > c.timeout) say?.(`the project's check passed · ${seconds} s (expected ${c.timeout} s)`);
   const why = ok ? null : r.error?.code === 'ETIMEDOUT' ? `hang: stopped at ${c.ceiling} s` : r.error ? r.error.message : r.signal ? `killed by ${r.signal}` : `exit ${r.status}`;
-  return {ok, why, out: `${r.stdout ?? ''}${r.stderr ?? ''}`, seconds};
+  const exit = typeof r.status === 'number' ? r.status : null;
+  return {ok, why, out: `${r.stdout ?? ''}${r.stderr ?? ''}`, seconds, exit, truncated: r.error?.code === 'ENOBUFS'};
+}
+
+// The full failure report for a failed project check: every failing test the output names, or why the output could not be read in full.
+export function formatProjectCheckFailure(result, root = null) {
+  return formatFailureInventory(result?.out, {exit: result?.exit ?? null, root, truncated: result?.truncated === true});
 }
