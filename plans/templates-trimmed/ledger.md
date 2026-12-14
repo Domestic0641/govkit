@@ -62,3 +62,72 @@ none
 - [corrected] Task 5 (live end-to-end trial) specifies the run count (3 runs) but omits the cost cap required by `govkit/standards/live-check.md` rule 7 ("approved once with its run count and cost cap") · evidence: `plans/templates-trimmed/plan.md` `## Tests` and Task 5; `govkit/standards/live-check.md:14-15` · touches: meaning · why: Added 2 cost cap to the 3-run live trial in Executive summary, Decisions, Tests, and Task 5
 - [corrected] Task 2.1 removes command-owned field explanations from `govkit/records/plan.md` without preserving the `^> Realizes: .*$` line that `draftPlanRun` (`govkit/bin/lib/action.mjs:2332`) replaces to inject realizable requirement names into new plan drafts · evidence: `govkit/bin/lib/action.mjs:2332` and `govkit/records/plan.md:179` · touches: tasks · why: Preserved the Realizes instruction line replaced by draftPlanRun in Executive summary, What changes where, Risks, and Task 2.1
 - [corrected] `Openness` is rated `low` but should be `middle`: the item explicitly leaves no-evidence keep-or-cut choices to the owner (reflected in the plan's `- **Ask:**`), and delivering shared cross-template instructions across `record-cmd.mjs`, `hand.mjs`, and `action.mjs` admits multiple workable designs; rating it `low` improperly routes away from `ask-first` and `challenge` review · evidence: `plans/templates-trimmed/plan.md` ratings and `## Decisions`; `govkit/rules/ratings.md:25-28` · touches: meaning · why: Raised Openness to middle in plan.md to reflect owner keep-or-cut and shared-instruction design choices
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: templates-trimmed
+action: plan-review
+route: passed
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 0ec528727
+summary: All six findings from entry 1 are corrected and the challenge-level checks pass with two implementation notes for Task 1.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit `0ec528727` (diff `7fb46d7e3..0ec528727`): `plans/templates-trimmed/plan.md`, `plans/templates-trimmed/ledger.md` (entry 1), item `templates-trimmed` and capability `kit-text` purpose on `records`, `capabilities/kit-text.md` (R1–R4), and research `#109`, `#110`, `#266`, `#267`, `#268`. Also read `govkit/rules/ratings.md`, `govkit/standards/live-check.md`, `govkit/bin/check-cards.mjs`, `govkit/bin/lib/records.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/items.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md`, `tests/govkit/record.test.mjs`, and `tests/govkit/records.test.mjs`. No tests were run.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked all corrections touching Meaning, Parts affected, and Tasks 1–5:
+- **Parts affected and Task 1 (finding 2):** `Parts affected` and Task 1 now include `govkit/bin/lib/records.mjs` (`newEntry()`, feeding `hand.mjs` worker skeletons and drafts), `govkit/bin/lib/record-cmd.mjs` (`describe()` and `intent-review` removal), and `govkit/bin/lib/action.mjs` (`draftPlanRun` for `plan.md`), with `govkit/bin/lib/hand.mjs` on Task 1's `Read:` list and direct unit tests in `tests/govkit/record.test.mjs`. Implementation note for Task 1's executor: on foot records (`items`, `capability`, `follow-ups`), shared `> ` lines must not be placed before `# <title>` (which would trip `record-cmd.mjs:473` for `purpose`), and `describe()` (`record-cmd.mjs:155-156`) already prints `> ` lines from non-ledger drafts, so avoid double-printing them (see note 1).
+- **Research citations in Task 2 (finding 1):** Task 2.1 and 2.2 now cite `research #267 §5` (matching `records:research.md` entry 267), and all other citations in the plan are updated from `#259`/`#260`/`#261` to `#266`/`#267`/`#268`.
+- **`> Realizes:` hook in Task 2.1 (finding 5):** Task 2 now lists `govkit/bin/lib/action.mjs` in `Read:`, and Task 2.1 explicitly preserves `^> Realizes: .*$` replaced by `draftPlanRun` (`action.mjs:2332`).
+- **Task 5 cost cap (finding 4):** Task 5.1, 5.2, and Proof now specify the `$12` cost cap alongside the 3 counted runs and verified cleanup.
+- Everything else in Tasks 3–4 and `Kit text proof` is unchanged since entry 1.
+
+## Are the Tests and Documentation sections sound?
+- **Tests:** Updated to cover shared-instruction emission across `describe()`, `newEntry()` (handed worker skeletons), and `draftPlanRun` (`plan.md`) in `tests/govkit/record.test.mjs` (finding 2), and the Task 5 live end-to-end trial now states both its run count (3 counted runs) and `$12` cost cap per `govkit/standards/live-check.md` rule 7 (finding 4), with distinct value and retirement condition intact.
+- **Documentation:** unchanged since entry 1.
+
+## Are the stated risks true, and what was left out?
+- **Risk 1 (structural breakage):** Updated to name `^> Realizes: .*$` and `action.mjs` alongside headings, `When:` conditions, `(written by the command)` markers, and `<placeholder>`s (finding 5); verified against `action.mjs:2332` and `check-cards.mjs:11-16`.
+- **Risk 2 (prose trimming causes omitted record detail):** Now accurate because shared guidance reaches all three entry points (`newEntry()`, `describe()`, `draftPlanRun`) and the 3-run live trial includes its `$12` cost cap (findings 2 and 4).
+- **Assumptions and research citations:** Citations updated to `#268` (finding 1); both assumptions remain verified against `check-cards.mjs:12-17` and `framework.mjs:454-458`.
+- **Left out:** One low-severity implementation hazard in Task 1—putting shared `> ` lines ahead of `# <title>` in `newEntry()` on foot records would fail `record-cmd.mjs:473` (`purpose` must start with `# <id>\n`), and printing shared lines in both `newEntry()` and non-ledger `describe()` would duplicate them—captured as note 1 rather than an open finding because Task 1's tests catch both immediately.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes:
+- **Item `templates-trimmed` no-evidence keep-or-cut list (finding 3):** `## Decisions` now lists all 13 no-evidence kept sentences in `plan.md` (8) and `plan-ledger.md` (5) individually and summarizes the remaining templates' section prompts directly under `- **Ask:**`, which `plan.mjs:88-98` (`bullets`) collects whole into the owner ask.
+- **Shared cross-template instructions (finding 2):** Emitting once across `records.mjs` (`newEntry()`), `record-cmd.mjs` (`describe()`), and `action.mjs` (`draftPlanRun`) delivers shared guidance to planners, reviewers, and handed workers alike.
+- **Capability `kit-text` (R1–R4):** Unchanged requirements stay true; R1 placement, R2 lowered limits, and R3 kit-text proof are satisfied.
+
+## Is the research enough to judge the approach?
+Yes. Every decision and claim in the Meaning rests on `#109`, `#110`, `#266`, `#267`, and `#268` (all checked against `main` `48af87a75` and current `govkit/bin/lib/` code):
+- Per-unit verdicts, homes, no-evidence keep lists, and projected sizes (~6.1–6.7 KB for `plan.md`, ~8.6–9.0 KB for `plan-ledger.md`, and the eight remaining templates) rest on `#109`, `#110`, `#266`, and `#267`.
+- Structural parser/validator invariants (`templateOf`, `entryDef`, `check-cards.mjs`, `README.md` catalogue table, `text-limits.mjs --lower`), test pins, `what-every-record-asks.md`, and live-trial verification precedents (`cards-trimmed`, `rules-trimmed`) rest on `#268`.
+- The one unchecked item noted in `#110`/`#266` (whether trimming `capability.md`'s `requirements` fence affects `templatePlaceholders`) does not affect this plan because Task 3.5 preserves the requirements shape. No blocking question was left unasked.
+
+## Is there a better way the plan did not list?
+Tested both rejected alternatives in `Simpler alternatives considered`—template-only trim (correctly rejected: drops shared guidance because `header.md` prose is never rendered) and migrating `header.md`/foot key lists into code (correctly rejected: out of scope for ~2 KB at higher risk)—and checked two further alternatives against `govkit/bin/lib/records.mjs`, `record-cmd.mjs`, and `action.mjs`:
+1. **Single shared-guidance helper in `records.mjs` (refinement of Task 1):** Defining one helper in `records.mjs` (used by `newEntry()`, `draftPlanRun`, and ledger-only branches of `describe()`) avoids duplicating the shared-instruction string across three modules and avoids double-printing on non-ledger `describe()`. Captured as note 2 (fits within Task 1 without changing the Meaning).
+2. **Putting shared "not applicable" / Findings guidance in `govkit/rules/always.md`:** Worse than code emission because `always.md` is loaded in every session even when no record is filled (breaks `kit-text` R1 P3/P5 and raises `always.md`'s size limit).
+What could make the chosen approach fail: dropping the last `> ` line from any `## ` section (`check-cards.mjs:13`), placing a `> ` line before `# <title>` on a `purpose` draft (`record-cmd.mjs:473`), or over-trimming a writer-judgment prompt so real agents omit required detail in the Task 5 live trial.
+
+## Is the plan's level right?
+Rated independently by `govkit/rules/ratings.md`:
+- **Risk: middle — agree.** Reversible via git revert and bounded by structural tests plus the `$12`-capped live trial, but trimming all ten record templates and adding shared-instruction emission across `records.mjs`, `record-cmd.mjs`, and `action.mjs` risks dropping governance prompts or parser hooks across every stage.
+- **Openness: middle — agree (corrected from `low`).** The item explicitly leaves no-evidence keep-or-cut choices to the owner (`- **Ask:**` in `Decisions`), and delivering shared cross-template instructions across `newEntry()`, `describe()`, and `draftPlanRun` admits a few workable designs.
+- **Reach: high — agree.** All ten record templates and `records.mjs`/`record-cmd.mjs`/`action.mjs` are used by every governed stage and action across the kit.
+
+## What could be improved
+none
+
+## Findings
+- [note] In Task 1, placing shared `> ` lines before `# <title>` in `newEntry()` on foot records would trip `record-cmd.mjs:473` (`purpose` must start with `# <id>\n`), and `describe()` (`record-cmd.mjs:155-156`) already prints `> ` lines from non-ledger drafts, so the executor should place shared lines after `# <title>` on foot records and avoid duplicating them in `describe()` · evidence: `govkit/bin/lib/records.mjs:216-217`, `govkit/bin/lib/record-cmd.mjs:155-156,473`
+- [note] Alternative considered (refinement, no meaning change): centralize the shared-instruction text in one helper in `govkit/bin/lib/records.mjs` consumed by `newEntry()`, `draftPlanRun`, and ledger branches of `describe()` rather than duplicating string literals across the three files; putting the text in `govkit/rules/always.md` was rejected as worse under `kit-text` R1/R2 · evidence: `govkit/bin/lib/records.mjs:201-218`, `govkit/bin/lib/record-cmd.mjs:134-161`, `govkit/bin/lib/action.mjs:2322-2339`
