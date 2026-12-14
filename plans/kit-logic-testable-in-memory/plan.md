@@ -77,43 +77,43 @@ not applicable: `kit-logic-testable-in-memory` makes no requirement or behaviour
 - Folding in open follow-up `the-legacy-and-new-format-reuse-terms-ar-20261212` or changing kit requirements, standards, or test budgets.
 
 ## Research relied on
-- `#293` (drafted in this session): profiled `plans/code-design-and-test-separation-standard/test-times.json` (419.7 s wall, 1,240.2 file-seconds), located the exact duplicated seams for both taken-up follow-ups in `hand.mjs`, `loop.mjs`, and `deliver.mjs`, mapped the mixed pure/I/O seams in `hand.mjs`, `deliver.mjs`, `complete.mjs`, and `action.mjs`, and estimated wall-time savings for three candidate slice options.
+- `#294` (drafted in this session): profiled `plans/code-design-and-test-separation-standard/test-times.json` (419.7 s wall, 1,240.2 file-seconds), located the exact duplicated seams for both taken-up follow-ups in `hand.mjs`, `loop.mjs`, and `deliver.mjs`, mapped the mixed pure/I/O seams in `hand.mjs`, `deliver.mjs`, `complete.mjs`, and `action.mjs`, and estimated wall-time savings for three candidate slice options.
 - `#88` and `#251`: prior analysis of pure-vs-real-git test shares and seam-first refactoring order.
 
 ## Tasks
 
 ### Tests
-- Close-after-filing pure decision and wording across all close states (`already-closed`, no ref, `pid:` ref, missing launcher, `ok`, `did`, `cannot`) · regression in close status lines or double-close handling across `hand.mjs` and `loop.mjs` · in-memory unit tests over plain data in `tests/govkit/hand-return.test.mjs`, no repo or launcher process needed · Task 2.
+- Close-after-filing pure decision and wording across all close states (`already-closed`, no ref, `pid:` ref, missing launcher, `ok`, `did`, `cannot`) · regression in close status lines or double-close handling across `hand.mjs` and `loop.mjs` · in-memory unit tests over plain data in `tests/govkit/hand-return.test.mjs` (plus `loop.test.mjs` recover coverage), no repo or launcher process needed · Task 2.
 - Check-reuse sentence formatting for both `deliverCheck` and `initiateCheck` forms · divergence or drift between the two reuse sentence sites · in-memory unit tests over plain inputs in `tests/govkit/deliver.test.mjs`, no repo or subprocess needed · Task 3.
 - Pure packet composition (review, tasks, loop, research packets, packet diffs, findings, and cost summaries) · broken packet sections or lost findings/diff details after separating git reads · in-memory unit tests over plain plan/item/ledger data in `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, and `tests/govkit/hand-return.test.mjs`, replacing scratch-repo/fake-paseo cases · Task 4.
 - Pure mechanical-check, completion-report, and preflight decisions (`whoReviews`, `needsFresh`, reuse/flag, report blocks, record-fill) · broken report sections or review-gating decisions after separating git/subprocess shells · in-memory unit tests over plain inputs in `tests/govkit/deliver.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, and `tests/govkit/delivery-gates.test.mjs`, replacing scratch-repo cases · Task 5.
 - Pure routing, next-step, correction, fresh-plan, and `--check` decisions · wrong next action, missed finding gate, or broken refusal message after separating git commits/worktrees · in-memory unit tests over plain stage/plan/ledger/draft facts in `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/check-route.test.mjs`, and `tests/govkit/open.test.mjs`, replacing scratch-repo cases · Task 6.
-- Real-git lifecycle tests retained in `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`, `delivery-gates.test.mjs`, `action-corrections.test.mjs`, `action-intent.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-return.test.mjs`, `deliver.test.mjs`, `check-route.test.mjs`, and `open.test.mjs` · distinct value: proves real merges, branches, worktrees, clones, remotes, and repository commits still work end to end; runs in the project check lane; narrows further whenever another pure seam is extracted · Tasks 4, 5, and 6.
+- Real-git lifecycle tests retained in `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`, `delivery-gates.test.mjs`, `action-corrections.test.mjs`, `action-intent.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-return.test.mjs`, `deliver.test.mjs`, `check-route.test.mjs`, and `open.test.mjs` · distinct value: proves real merges, branches, worktrees, clones, remotes, repository commits, and at least one end-to-end shell wiring path per extracted I/O wrapper still work; runs in the project check lane; narrows further whenever another pure seam is extracted · Tasks 4, 5, and 6.
 
 ### Documentation
-- none: this change restructures code and tests without changing kit text, requirements, or user-facing documentation; the four-step methodology's hotspot baseline and before/after measurements are recorded in the execution reports of Tasks 1 and 7 to inform the hosted-project follow-up.
+- none: this change restructures code and tests without changing kit text, requirements, or user-facing documentation; the four-step methodology's hotspot baseline is recorded in Task 1's execution report and after-measurements come from the delivery check's `test-times.json` to inform the hosted-project follow-up.
 
 ### 1. Run mechanical hotspot audit and record candidate ranking
 Realizes: kit-logic-testable-in-memory
 Write: none
-Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/complete.mjs`, `plans/code-design-and-test-separation-standard/test-times.json`, `govkit/standards/code-design.md`, `govkit/standards/testing.md`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/open.test.mjs`, `plans/code-design-and-test-separation-standard/test-times.json`, `govkit/standards/code-design.md`, `govkit/standards/testing.md`
 Mechanical: eligible
 Actions: none
-- 1.1 (no file): runs mechanical hotspot queries (file LOC, git commit frequency and diff churn over recent history, I/O-call presence in `govkit/bin/lib/*.mjs`, and `test-times.json` duration plus fixture-helper counts in `tests/govkit/*.test.mjs`) and reports the ranked candidate table as the four-step methodology baseline.
-Proof: `node -e "const t = JSON.parse(require('fs').readFileSync('plans/code-design-and-test-separation-standard/test-times.json','utf8')); console.log('files:', Object.keys(t.files || t).length)"` exits 0 alongside the recorded LOC/churn/helper table.
+- 1.1 (no file): runs mechanical hotspot queries over the 5 targeted `govkit/bin/lib/` modules (file LOC, git commit frequency and diff churn over the last 100 commits, and I/O-call counts) and the 11 targeted `tests/govkit/` files (`test-times.json` duration plus `inRepo`/`openAndPlan`/`toCompletion`/`fake` helper counts) and reports the ranked candidate table as the four-step methodology baseline.
+Proof: `node -e "const fs=require('fs'),cp=require('child_process');const lib=['action','hand','deliver','complete','loop'].map(n=>{const p='govkit/bin/lib/'+n+'.mjs',s=fs.readFileSync(p,'utf8');const commits=cp.execSync('git log -n 100 --oneline -- '+p,{encoding:'utf8'}).trim().split('\n').filter(Boolean).length;const io=(s.match(/\b(execFileSync|spawnSync|readFileSync|writeFileSync)\b/g)||[]).length;return {p,loc:s.split('\n').length,commits,io};});console.log(JSON.stringify(lib));if(lib.some(x=>!x.loc||!x.commits))process.exit(1)"` exits 0 and prints non-zero LOC, commit frequency, and I/O counts for all 5 modules alongside the test-helper table in the execution report.
 Where: a worker
 Profile: cheap-executor: read-only mechanical inventory with a short command proof
 
 ### 2. Unify close-after-filing into one pure decision and thin adapter
 Realizes: kit-logic-testable-in-memory
 Write: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/hand-return.test.mjs`
-Read: `govkit/bin/lib/launch.mjs`, `govkit/standards/code-design.md`, `govkit/standards/testing.md`
+Read: `govkit/bin/lib/launch.mjs`, `tests/govkit/loop.test.mjs`, `govkit/standards/code-design.md`, `govkit/standards/testing.md`
 Mechanical: ineligible: preserves exact close wording and pid/already-closed/cannot branches across five call sites
 Actions: none
-- 2.1 `tests/govkit/hand-return.test.mjs`: adds in-memory unit tests covering all close decision states (`already-closed`, no ref, `pid:` ref, missing launcher, `ok`, `did`, `cannot`) and exact existing status lines.
+- 2.1 `tests/govkit/hand-return.test.mjs`: adds in-memory unit tests (named with `close`) covering all close decision states (`already-closed`, no ref, `pid:` ref, missing launcher, `ok`, `did`, `cannot`) and exact existing status lines.
 - 2.2 `govkit/bin/lib/hand.mjs`: extracts one pure close decision/formatting helper and one thin close adapter, replacing the duplicated close blocks in `afterTakeIn`, rehand, `endHands`, and `closeLoopWorker`/`fileLoopEvidence`.
 - 2.3 `govkit/bin/lib/loop.mjs`: updates `recover` to call the single-owner close adapter with unchanged behaviour.
-Proof: `node --test tests/govkit/hand-return.test.mjs tests/govkit/hand-end.test.mjs` passes with 0 failures.
+Proof: `node --test --test-name-pattern="close" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 3. Unify check-reuse sentence formatting into one pure owner
@@ -122,9 +122,9 @@ Write: `govkit/bin/lib/deliver.mjs`, `tests/govkit/deliver.test.mjs`
 Read: `tests/govkit/delivery-run.test.mjs`, `govkit/standards/code-design.md`, `govkit/standards/testing.md`
 Mechanical: ineligible: consolidates two reuse-sentence forms without breaking pinned contract strings
 Actions: none
-- 3.1 `tests/govkit/deliver.test.mjs`: adds in-memory unit tests for the single check-reuse sentence formatter covering both `deliverCheck` and `initiateCheck` forms, and trims redundant prose-only reuse-wording setup while keeping repository tests for adoption and non-rerun behaviour.
+- 3.1 `tests/govkit/deliver.test.mjs`: adds in-memory unit tests (named with `reuse`) for the single check-reuse sentence formatter covering both `deliverCheck` and `initiateCheck` forms, and trims redundant prose-only reuse-wording setup while keeping repository tests for adoption and non-rerun behaviour.
 - 3.2 `govkit/bin/lib/deliver.mjs`: extracts one pure check-reuse sentence formatter and calls it from both `deliverCheck` (mechanical-check block and standalone line) and `initiateCheck`.
-Proof: `node --test tests/govkit/deliver.test.mjs tests/govkit/delivery-run.test.mjs` passes with 0 failures.
+Proof: `node --test --test-name-pattern="reuse" tests/govkit/deliver.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 4. Extract pure packet builders in hand.mjs and move packet tests in memory
@@ -134,10 +134,10 @@ Read: `tests/govkit/hand-shared.mjs`, `govkit/standards/code-design.md`, `govkit
 Mechanical: ineligible: separates pure packet composition from git/file reads across four input builders while preserving byte-identical packet output
 Actions: none
 - 4.1 `govkit/bin/lib/hand.mjs`: extracts pure packet-composition functions accepting plain plan/item/ledger/query inputs, leaving git and filesystem reads in thin `reviewInputs`, `tasksInputs`, `loopInputs`, and `researchInputs` wrappers.
-- 4.2 `tests/govkit/hand-packets.test.mjs`: converts pure packet-content cases to in-memory tests over plain data, retaining real-git/fake-launcher tests only for hand lifecycle and workspaces.
-- 4.3 `tests/govkit/hand-rereview.test.mjs`: converts pure packet-diff, finding, and cost-text cases to in-memory tests over plain data.
-- 4.4 `tests/govkit/hand-return.test.mjs`: converts pure expected-time and timer-math cases to in-memory tests over plain data.
-Proof: `node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs` passes with 0 failures.
+- 4.2 `tests/govkit/hand-packets.test.mjs`: converts pure packet-content cases to in-memory tests (named with `pure`) over plain data, retaining at least one end-to-end shell test per wrapper and real-git/fake-launcher tests for hand lifecycle and workspaces.
+- 4.3 `tests/govkit/hand-rereview.test.mjs`: converts pure packet-diff, finding, and cost-text cases to in-memory tests (named with `pure`) over plain data.
+- 4.4 `tests/govkit/hand-return.test.mjs`: converts pure expected-time and timer-math cases to in-memory tests (named with `pure`) over plain data.
+Proof: `node --test --test-name-pattern="pure" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 5. Extract pure check and completion report builders and move report/decision tests in memory
@@ -148,11 +148,11 @@ Mechanical: ineligible: separates pure report/preflight/gating decisions from gi
 Actions: none
 - 5.1 `govkit/bin/lib/deliver.mjs`: extracts pure mechanical-check report composition helpers, keeping git and subprocess execution in thin shells.
 - 5.2 `govkit/bin/lib/complete.mjs`: extracts pure completion-report and preflight decision helpers from direct repository/git reads, keeping `acceptedRun` real.
-- 5.3 `tests/govkit/deliver.test.mjs`: converts pure `whoReviews`, `needsFresh`, reuse/flag, and mechanical-check text cases to in-memory tests over plain data.
-- 5.4 `tests/govkit/complete-merge.test.mjs`: converts pure report and preflight decision cases to in-memory tests, retaining real merge/branch/worktree/bare-origin tests.
-- 5.5 `tests/govkit/complete-clones-and-checks.test.mjs`: converts pure record-fill and reuse cases to in-memory tests, retaining real clone/bare-origin/fetch tests.
-- 5.6 `tests/govkit/delivery-gates.test.mjs`: converts pure correction and verdict decision cases to in-memory tests, retaining real repository settlement lifecycle tests.
-Proof: `node --test tests/govkit/deliver.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` passes with 0 failures.
+- 5.3 `tests/govkit/deliver.test.mjs`: converts pure `whoReviews`, `needsFresh`, reuse/flag, and mechanical-check text cases to in-memory tests (named with `pure`) over plain data, retaining shell wiring tests.
+- 5.4 `tests/govkit/complete-merge.test.mjs`: converts pure report and preflight decision cases to in-memory tests (named with `pure`), retaining real merge/branch/worktree/bare-origin tests.
+- 5.5 `tests/govkit/complete-clones-and-checks.test.mjs`: converts pure record-fill and reuse cases to in-memory tests (named with `pure`), retaining real clone/bare-origin/fetch tests.
+- 5.6 `tests/govkit/delivery-gates.test.mjs`: converts pure correction and verdict decision cases to in-memory tests (named with `pure`), retaining real repository settlement lifecycle tests.
+Proof: `node --test --test-name-pattern="pure" tests/govkit/deliver.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 6. Extract pure routing, next-step, and correction decisions in action.mjs and move routing tests in memory
@@ -162,20 +162,9 @@ Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/finding.mjs`, `govkit/standards
 Mechanical: ineligible: extracts pure routing/next/correction decision cores from `action.mjs` without altering any route transition or refusal contract
 Actions: none
 - 6.1 `govkit/bin/lib/action.mjs`: extracts pure decision cores from `nextOf`, `checkReviewedPlan`, `holdsOfDraft`, `checkPlanWritten`, and `routeRun`, keeping git commits, worktrees, and draft writes in thin shell wrappers.
-- 6.2 `tests/govkit/action-corrections.test.mjs`: converts pure correction, fresh-plan, and routing decision cases to in-memory tests over plain data.
-- 6.3 `tests/govkit/action-intent.test.mjs`: converts pure start/draft/item/approval decision cases to in-memory tests, retaining real-git records-commit and worktree cases.
-- 6.4 `tests/govkit/check-route.test.mjs`: converts pure `--check` route decision cases to in-memory tests over plain plan/draft/ledger text.
-- 6.5 `tests/govkit/open.test.mjs`: converts pure item and draft validation cases to in-memory tests, retaining real branch/worktree creation tests.
-Proof: `node --test tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs` passes with 0 failures.
+- 6.2 `tests/govkit/action-corrections.test.mjs`: converts pure correction, fresh-plan, and routing decision cases to in-memory tests (named with `pure`) over plain data, retaining shell wiring tests.
+- 6.3 `tests/govkit/action-intent.test.mjs`: converts pure start/draft/item/approval decision cases to in-memory tests (named with `pure`), retaining real-git records-commit and worktree cases.
+- 6.4 `tests/govkit/check-route.test.mjs`: converts pure `--check` route decision cases to in-memory tests (named with `pure`) over plain plan/draft/ledger text.
+- 6.5 `tests/govkit/open.test.mjs`: converts pure item and draft validation cases to in-memory tests (named with `pure`), retaining real branch/worktree creation tests.
+Proof: `node --test --test-name-pattern="pure" tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs` passes with 0 failures.
 Where: a worker
-
-### 7. Record methodology findings and verify targeted suite timing
-Realizes: kit-logic-testable-in-memory
-Write: none
-Read: `govkit.yaml`, `plans/code-design-and-test-separation-standard/test-times.json`
-Mechanical: eligible
-Actions: none
-- 7.1 (no file): compares measured test durations across the 11 refactored test files against the `ffdfe2dac` baseline in `plans/code-design-and-test-separation-standard/test-times.json` and summarizes what worked in the four-step methodology to inform the hosted-project follow-up.
-Proof: `node --test tests/govkit/hand-return.test.mjs tests/govkit/deliver.test.mjs` passes with 0 failures and the execution report records the before/after comparison.
-Where: a worker
-Profile: cheap-executor: mechanical timing comparison and summary with a short command proof
