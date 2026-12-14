@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: accurate-reviewed-approval
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
