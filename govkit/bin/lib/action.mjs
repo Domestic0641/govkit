@@ -20,7 +20,7 @@ import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHold
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands, loopLines, loopActive} from './hand.mjs';
-import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, authorizedPaths, LOOP_MARKER} from './loop.mjs';
+import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, authorizedPaths, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList, draftEvidence} from './deliver.mjs';
@@ -349,25 +349,9 @@ function nextRun(ctx, {name} = {}) {
 // `start` writes the record and starts the host, `run` is the loop process itself and adopts that record, `status` reads it, `stop` ends the host and
 // records the stop. The planner's own lib/loop.mjs decisions are tested there; these verbs carry the record and its guards.
 const newLoopRun = () => `loop-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`;
-// The tasks of a plan that still need work: every task not delivered by evidence that still holds and says done.
-export const pendingTasks = (repo, name) => pendingTaskList(repo, name, readLedger(repo, name), {extra: draftEvidence(repo, name)});
-// The tasks the loop takes: the eligible prefix of the pending work, never the full plan's prefix. A delivered ineligible task before the reopened one is
-// no obstacle; an outstanding ineligible task still stops the queue there, so the loop never runs past work the planner does itself.
-export const loopTasks = (repo, name) => {
-  const out = [];
-  for (const t of pendingTasks(repo, name)) {
-    if (!t.mechanical?.eligible) break;
-    const a = assignmentOf(t, {actions: t.actions});
-    out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null});
-  }
-  return out;
-};
-// What a start or `next` recommends the loop: only work whose every remaining task is eligible. A later task the planner does itself is gathered by the
-// direct hand, not by the mechanical loop, so a mixed plan keeps its approved shape.
-export const loopQueue = (repo, name) => {
-  const pending = pendingTasks(repo, name);
-  return pending.length && pending.every(t => t.mechanical?.eligible) ? loopTasks(repo, name) : [];
-};
+// The pending tasks, the loop's queue and what a start recommends all come from loop.mjs, which reads the one ledger and draft evidence pair: a
+// separate copy here is what let `loop start` and `loop run` see different queues.
+export {pendingQueue as pendingTasks, loopTasks, loopQueue};
 const loopWorkspace = (ctx, t) => { try { return ensureWorkspace(ctx.launcher, {repo: primaryTop(ctx.repo), path: ctx.repo, title: t.name}).id ?? null; } catch { return null; } };
 
 export function loopCommand(ctx, {sub, name, host = null, policy = null, startHost = startLoopHost, stopHost = stopLoopHost}) {
@@ -384,33 +368,39 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
     if (held?.state === 'held') throw refuse('held', 'stop', `the loop is not ${sub === 'run' ? 'run' : 'started'}: ${heldLine(t, held)}`, NOTHING_WRITTEN);
   }
   if (sub === 'start') {
-    if (loopActive(saved))
-      throw refuse('loop-active', 'stop', `the loop of ${t.label} is already ${saved.state} (run ${saved.run}); watch it with govkit loop status ${t.name}, or stop it: govkit loop stop ${t.name}.`, NOTHING_WRITTEN);
-    const tasks = loopTasks(repo, t.name);
-    if (!tasks.length)
-      throw refuse('no-loop-tasks', 'retry-safe', `the loop runs a plan's remaining tasks when every one of them is eligible for a mechanical executor, and ${t.label} has ${pendingTasks(repo, t.name).length ? 'work that is not all eligible' : 'none left'}; hand its work one task at a time: govkit hand ${t.name} --unit tasks`, NOTHING_WRITTEN);
-    const base = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
-    // The edits the worktree already holds from a task the draft evidence says is done are the plan's own work, so they are seeded as authorized and
-    // the first looped task is not stopped by them. A dirty path no completed task names stays unauthorized and still blocks the run (dirty-workspace).
-    const completed = (() => { try { return parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').tasks; } catch { return []; } })();
-    const seeded = (() => { try { return authorizedPaths({dirty: h.dirty?.() ?? [], entries: draftEvidence(repo, t.name), tasks: completed}); } catch { return []; } })();
-    // The engine is seeded with the queue this admission computed, not with a full-plan prefix: the pending work, its eligible prefix and each
-    // task's pinned plan and terms. The record is saved by the engine and adopted by `run` as it stands.
-    const p = {...base, tasks: () => tasks.map(x => ({...x})), authorized: () => seeded};
-    // The record says `launching` before anything is made, and a run from an earlier, ended record is replaced by one of its own name.
-    const loop = engine({plan: t.name, run: loopActive(saved) ? null : newLoopRun(), policy: p, host: h, repo});
-    let made;
-    try { made = startHost({repo, plan: t.name, workspace: loopWorkspace(ctx, t), launcher: ctx.launcher,
-      command: [process.execPath, join(ctx.kitRoot, 'bin', 'govkit.mjs'), 'loop', 'run', t.name], env}); }
-    catch (e) { made = {kind: 'unknown', why: firstLine(e)}; }
-    loop.state.host = {kind: made.kind ?? 'unknown', id: made.id ?? null, pid: made.pid ?? null, at: new Date().toISOString(), why: made.why ?? null};
-    loop.save();
-    const where = made.kind === 'terminal' ? `a terminal (${made.id})` : made.kind === 'detached' ? `a detached process (pid ${made.pid})` : null;
-    return {output: [`loop ${loop.run} of ${t.label}: ${where ? `started in ${where}` : `not started (${made.why ?? 'the host did not say'})`}`,
-      `tasks: ${tasks.map(x => x.n).join(', ')}, each handed to its own worker one at a time`,
-      ...(where ? [`watch: govkit loop status ${t.name}`, `stop it: govkit loop stop ${t.name}`,
-        'The planner is woken once, when every task has passed or the loop stops on a blocker: end this turn now and leave the loop to it.'] : [`look for it before starting another: govkit loop status ${t.name}`])].join('\n') + '\n', state: made.kind === 'unknown' ? 'unknown' : 'running', run: loop.run};
+    // The record is read again, judged and written inside the store's lock with the host's start, so two starts at once cannot both read no active
+    // run and both launch one: the second finds the first's record and is refused.
+    return store.exclusive(() => {
+      const current = store.load();
+      if (loopActive(current))
+        throw refuse('loop-active', 'stop', `the loop of ${t.label} is already ${current.state} (run ${current.run}); watch it with govkit loop status ${t.name}, or stop it: govkit loop stop ${t.name}.`, NOTHING_WRITTEN);
+      const tasks = loopTasks(repo, t.name);
+      if (!tasks.length)
+        throw refuse('no-loop-tasks', 'retry-safe', `the loop runs a plan's remaining tasks when every one of them is eligible for a mechanical executor, and ${t.label} has ${pendingQueue(repo, t.name).length ? 'work that is not all eligible' : 'none left'}; hand its work one task at a time: govkit hand ${t.name} --unit tasks`, NOTHING_WRITTEN);
+      const base = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
+      // The edits the worktree already holds from a task the draft evidence says is done are the plan's own work, so they are seeded as authorized and
+      // the first looped task is not stopped by them. A dirty path no completed task names stays unauthorized and still blocks the run (dirty-workspace).
+      const completed = (() => { try { return parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').tasks; } catch { return []; } })();
+      const seeded = (() => { try { return authorizedPaths({dirty: h.dirty?.() ?? [], entries: draftEvidence(repo, t.name), tasks: completed}); } catch { return []; } })();
+      // The engine is seeded with the queue this admission computed, not with a full-plan prefix: the pending work, its eligible prefix and each
+      // task's pinned plan and terms. The record is saved by the engine and adopted by `run` as it stands.
+      const p = {...base, tasks: () => tasks.map(x => ({...x})), authorized: () => seeded};
+      // The record says `launching` before anything is made, and a run from an earlier, ended record is replaced by one of its own name.
+      const loop = engine({plan: t.name, run: loopActive(current) ? null : newLoopRun(), policy: p, host: h, repo});
+      let made;
+      try { made = startHost({repo, plan: t.name, workspace: loopWorkspace(ctx, t), launcher: ctx.launcher,
+        command: [process.execPath, join(ctx.kitRoot, 'bin', 'govkit.mjs'), 'loop', 'run', t.name], env}); }
+      catch (e) { made = {kind: 'unknown', why: firstLine(e)}; }
+      loop.state.host = {kind: made.kind ?? 'unknown', id: made.id ?? null, pid: made.pid ?? null, at: new Date().toISOString(), why: made.why ?? null};
+      loop.save();
+      const where = made.kind === 'terminal' ? `a terminal (${made.id})` : made.kind === 'detached' ? `a detached process (pid ${made.pid})` : null;
+      return {output: [`loop ${loop.run} of ${t.label}: ${where ? `started in ${where}` : `not started (${made.why ?? 'the host did not say'})`}`,
+        `tasks: ${tasks.map(x => x.n).join(', ')}, each handed to its own worker one at a time`,
+        ...(where ? [`watch: govkit loop status ${t.name}`, `stop it: govkit loop stop ${t.name}`,
+          'The planner is woken once, when every task has passed or the loop stops on a blocker: end this turn now and leave the loop to it.'] : [`look for it before starting another: govkit loop status ${t.name}`])].join('\n') + '\n', state: made.kind === 'unknown' ? 'unknown' : 'running', run: loop.run};
+    });
   }
+
   if (sub === 'run') {
     if (saved?.state === 'finished') return {output: `the loop of ${t.label} has finished (run ${saved.run}); nothing is run.\n`, state: 'finished'};
     const p = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
@@ -424,15 +414,20 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
     return {output: [marker ?? LOOP_MARKER, ...r.lines].join('\n') + '\n', state: r.state, recovered: rec?.action ?? null};
   }
   if (sub === 'stop') {
-    if (!saved) return {output: `no loop is recorded for ${t.label}; nothing was stopped.\n`};
-    if (!loopActive(saved)) return {output: `the loop of ${t.label} is ${saved.state} already (run ${saved.run}); nothing was stopped.\n`};
-    const stopped = stopHost({launcher: ctx.launcher, host: saved.host, env});
-    const at = new Date().toISOString();
-    store.exclusive(() => store.save({...saved, state: 'blocked', notified: true, updatedAt: at,
-      blocker: {...(saved.blocker ?? {}), kind: saved.blocker?.kind ?? 'stopped', why: 'stopped by a govkit command', at}}));
-    return {output: [`loop ${saved.run} of ${t.label}: ${stopped.ok === true ? (stopped.did === false ? 'its host was already gone' : 'stopped') : `its host could not be stopped (${stopped.why})`}`,
-      `recorded: ${saved.state} → blocked, so nothing goes on from it`, `look at what it left, then settle it: govkit next ${t.name}`].join('\n') + '\n', state: 'blocked'};
+    // The record is read, ended and written inside the lock, so a stop beside a start or another stop decides on the record as it stands.
+    return store.exclusive(() => {
+      const current = store.load();
+      if (!current) return {output: `no loop is recorded for ${t.label}; nothing was stopped.\n`};
+      if (!loopActive(current)) return {output: `the loop of ${t.label} is ${current.state} already (run ${current.run}); nothing was stopped.\n`};
+      const stopped = stopHost({launcher: ctx.launcher, host: current.host, env});
+      const at = new Date().toISOString();
+      store.save({...current, state: 'blocked', notified: true, updatedAt: at,
+        blocker: {...(current.blocker ?? {}), kind: current.blocker?.kind ?? 'stopped', why: 'stopped by a govkit command', at}});
+      return {output: [`loop ${current.run} of ${t.label}: ${stopped.ok === true ? (stopped.did === false ? 'its host was already gone' : 'stopped') : `its host could not be stopped (${stopped.why})`}`,
+        `recorded: ${current.state} → blocked, so nothing goes on from it`, `look at what it left, then settle it: govkit next ${t.name}`].join('\n') + '\n', state: 'blocked'};
+    });
   }
+
   throw refuse('no-such-loop-command', 'retry-safe', `the loop takes start, run, status or stop, not "${sub}".`, NOTHING_WRITTEN);
 }
 

@@ -166,6 +166,18 @@ test('a service that cannot be reached falls back; a call that may have made a s
   }
 });
 
+test('a service call that fails before it is sent, with no error code of its own, falls back to the plain start instead of uncertain', () => {
+  // A refused port (`bad port`) is refused by fetch itself, before anything reaches the service, and it carries no error code: nothing can
+  // have been made, so the start is not uncertain and the plain start runs once.
+  const home = tmp();
+  writeFileSync(join(home, 'config.json'), JSON.stringify({daemon: {listen: '127.0.0.1:1'}}));
+  const a = fakePaseo(), r = startWorker(a.l, {...OPTS, notify: 'planner', env: {PASEO_HOME: home}});
+  assert.equal(r.notice, false, 'the notice is not given');
+  assert.match(r.noticeWhy, /cannot be reached \((bad port|Invalid URL)\)/, 'the reason is said plainly');
+  assert.equal(r.ref, 'plain1', 'the plain start made the session');
+  assert.equal(a.calls().filter(c => c[0] === 'run').length, 1, 'the plain start ran once');
+});
+
 test('a session the service made in another folder is archived and refused, as the plain start does', async () => {
   const svc = await service(okAnswer({text: JSON.stringify({...OK, result: {structuredContent: {agentId: 'wrong1', cwd: '/elsewhere'}}})})), {l, calls} = fakePaseo();
   assert.throws(() => startWorker(l, {...OPTS, notify: 'planner', env: svc.env}), /not in \/r\/wt; it was stopped and archived/);

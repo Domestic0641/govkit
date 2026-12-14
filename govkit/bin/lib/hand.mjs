@@ -23,7 +23,7 @@ import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
-import {fileStore, loopHostState, stopLoopHost} from './loop.mjs';
+import {fileStore, loopHostState, stopLoopHost, pathIn} from './loop.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf, holdsOfDraft} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -332,7 +332,7 @@ function previousAttempt(repo, t, n, commit) {
 // Why an eligible retry cannot be launched over what an earlier attempt left, or null. The retry's fixed terms must be the ones the earlier hand
 // pinned, and the state before this hand must differ from the state before that attempt only inside its Write list; a state that cannot be read or
 // attributed refuses the launch and never becomes authorization. Nothing is reset: the earlier work stays where it is.
-function retryProblem(repo, t, assignment, now) {
+export function retryProblem(repo, t, assignment, now) {
   const prev = previousAttempt(repo, t, assignment.task, assignment.commit), p = prev?.assignment;
   if (!p) return null;
   // A taken result whose disposition was never recorded cannot be read: it is not assumed to have been a pass, and the history it would hide
@@ -345,7 +345,7 @@ function retryProblem(repo, t, assignment, now) {
   let changed;
   try { changed = [...new Set([...changedPaths(p.snapshot, now, 'index'), ...changedPaths(p.snapshot, now, 'worktree')])]; }
   catch (e) { return `the edits the hand-over ${prev.id} left cannot be compared with the state now: ${firstLine(e)}`; }
-  const outside = changed.filter(f => !p.write.includes(f));
+  const outside = changed.filter(f => !pathIn(f, p.write));
   if (outside.length) return `the hand-over ${prev.id} did not pass and left ${outside.length === 1 ? 'an edit' : 'edits'} outside task ${p.task}'s Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}; this retry does not adopt them, and they are not reset`;
   return null;
 }
@@ -812,9 +812,9 @@ export function handWait(ctx, {id, timeout = 540}) {
   // keeps the pin, so a worker that did begin can still be taken in, and one that did not is failed as an uncertain start.
   let h = found.h;
   if (h.state === 'launching') { h = {...h, state: 'unknown', why: 'the start was interrupted after its launcher was invoked'}; writeJson(file, h); }
-  // Independent planners do not return result.md; its absence cannot settle their launch.
+  // Independent planners do not return result.md; its absence cannot settle their launch, and only a person who looked in Paseo can.
   if (h.unit === 'planning' && h.state === 'unknown')
-    return {output: `${id}: launch still uncertain; look in Paseo for govkit-hand=${id}. If found, use that planner; do not start another while the launch is unverified.\n`, state: 'unknown'};
+    return {output: `${id}: launch still uncertain; look in Paseo for govkit-hand=${id}. If a session is there, attach it: govkit hand reconcile ${id} --ref <session>. If none started, record that: govkit hand reconcile ${id} --not-started --why "<reason>". Do not start another planner while the launch is unverified.\n`, state: 'unknown'};
   if (h.state === 'unknown' && !existsSync(join(folder, 'result.md'))) {
     // An eligible task's hand keeps a pin: a result file that is not there yet does not settle its launch, because the worker may still be
     // writing it. It stays unresolved, with its pinned assignment and the state before it started, so a late return can still be checked and
@@ -883,7 +883,7 @@ function pinMissing(repo, h) {
 // Why a returned result cannot count as a pass for its pinned task, or null. The pinned terms are checked against the committed task, the branch
 // against the commit the hand pinned, and the index and the worktree against the state taken before the worker started; both returned proof fields
 // must be the pinned ones, once each. A state that cannot be checked is a reason to refuse, never a pass.
-function pinnedProblem(repo, h, text) {
+export function pinnedProblem(repo, h, text) {
   const a = h.assignment, no = why => ({why});
   const head = git(repo, ['rev-parse', 'HEAD']).trim();
   if (h.head !== head) return no(`the branch moved since the hand: HEAD is ${head.slice(0, 9)}, and the hand pinned ${String(h.head).slice(0, 9)}`);
@@ -897,7 +897,7 @@ function pinnedProblem(repo, h, text) {
   let now;
   try { now = snapshotOf(repo); } catch (e) { return no(`the index and the worktree cannot be checked against the pin: ${firstLine(e)}`); }
   const changed = [...new Set([...changedPaths(a.snapshot, now, 'index'), ...changedPaths(a.snapshot, now, 'worktree')])];
-  const outside = changed.filter(f => !a.write.includes(f));
+  const outside = changed.filter(f => !pathIn(f, a.write));
   if (outside.length) return no(`the return changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`);
   const pinned = [['Command', a.proof.command], ['Expected', a.proof.expected]];
   for (const [name, want] of pinned) {
@@ -1050,7 +1050,15 @@ export function fileLoopEvidence(ctx, {id}) {
   noteHand();
   const {awaitingFiling, why: wasWhy, awaitingResult: wasAwaiting, ...base} = h;
   writeJson(file, {...base, filed: true});
-  return {output: [`${id}: filed`, `taken into: ${shownPath(ctx, draftPath)}`, ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`]) : [])].join('\n') + '\n', filed: true};
+  const out = [`${id}: filed`, `taken into: ${shownPath(ctx, draftPath)}`, ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`]) : [])];
+  // The loop's worker has finished its task, so its session is closed here as an ordinary filed result closes its own worker's session. A process
+  // reference (`pid:`, the plain `cli` launcher) is not a session to close, and a host that cannot close one is reported without failing the filing.
+  if (h.ref && !String(h.ref).startsWith('pid:')) {
+    const c = closeSession(ctx.launcher, h.ref);
+    if (c.ok) { const cur = readJson(file); if (cur) writeJson(file, {...cur, closed: true}); out.push(`session ${h.ref} closed; its log can still be opened`); }
+    else if (!c.cannot) out.push(`session ${h.ref} was not closed: ${c.why}`);
+  }
+  return {output: out.join('\n') + '\n', filed: true};
 }
 
 // ---- what routes and the end of a change need to know of the hand-overs
@@ -1118,8 +1126,13 @@ export function endHands(ctx, {name}) {
         const stopped = stopLoopHost({launcher: l, host: s.host, env: ctx.env});
         if (stopped.ok !== true) failed.push(`the loop ${s.run} of ${name} was not stopped: ${stopped.why}`);
         else loopsStopped.push(`stopped the loop ${s.run} of ${name}${stopped.did === false ? ' (its host was already gone)' : ''}`);
-        fileStore(at, s.plan).save({...s, state: 'blocked', notified: true, updatedAt: new Date().toISOString(),
-          blocker: {...(s.blocker ?? {}), kind: s.blocker?.kind ?? 'stopped', why: 'the change ended', at: new Date().toISOString()}});
+        // Under the record's lock, so a stop beside a live step decides on the record as it stands rather than on the copy read above.
+        const store = fileStore(at, s.plan);
+        store.exclusive(() => {
+          const now = store.load() ?? s;
+          store.save({...now, state: 'blocked', notified: true, updatedAt: new Date().toISOString(),
+            blocker: {...(now.blocker ?? {}), kind: now.blocker?.kind ?? 'stopped', why: 'the change ended', at: new Date().toISOString()}});
+        });
       } catch (e) { failed.push(`the loop ${s.run} of ${name} was not ended: ${firstLine(e)}`); }
     }
   } catch (e) { failed.push(`the workers of ${name} were not ended: ${firstLine(e)}`); }
@@ -1178,6 +1191,42 @@ export function handAgain(ctx, {id, minutes}) {
     return {output: `${id}: next check at ${clockOf(set.times[0], set.timeZone)} ${set.timeZone} (in ${minutes} minutes), then every 10 minutes; the one timer: ${timerName(h)} (${set.ids[0]})\n`, state: h.state};
   });
 }
+// `govkit hand reconcile <id> [--ref <session> | --not-started --why "<reason>"]`: settles a planner hand whose start was uncertain, from what the
+// person who looked in Paseo saw there. A session that did start is attached and the hand is handed on again; none that started is recorded, with
+// the reason, and the hand is failed so that the change may be planned or handed on afresh. Nothing else is reconciled here: an ordinary worker's
+// launch is settled by `hand wait`, and a hand that is not uncertain has nothing to settle.
+export function handReconcile(ctx, {id, ref, notStarted = false, why}) {
+  const {repo, folder, file, h: found} = locateHand(ctx, id);
+  if (found.unit !== 'planning')
+    throw refuse('not-a-planner-hand', 'retry-safe', `the hand ${id} is ${found.unit}, not a planner hand; only an uncertain planner hand is reconciled here${found.unit === 'tasks' ? `, and a task hand is settled by: govkit hand wait ${id}` : ''}.`, NOTHING_WRITTEN);
+  const session = ref === undefined || ref === null ? '' : String(ref).trim(), reason = String(why ?? '').trim();
+  if (!!session === notStarted)
+    throw refuse('bad-reconcile', 'retry-safe', `hand reconcile settles ${id} one way: --ref <session> when a session did start, or --not-started --why "<reason>" when none did.`, NOTHING_WRITTEN);
+  if (!session && !reason)
+    throw refuse('no-why', 'retry-safe', `--not-started needs --why "<reason>": what was looked at, and why the launch is known not to have started.`, NOTHING_WRITTEN);
+  const env = ctx.env ?? {}, me = ownSession(ctx.launcher, env)?.id ?? sessionOf(env);
+  if (me && me !== 'unknown' && found.handedBy && me !== found.handedBy)
+    throw refuse('not-owner', 'retry-safe', `the hand-over ${id} was made by session ${found.handedBy}; this is session ${me}. Reconcile it there.`, NOTHING_WRITTEN);
+  return withHandLock(folder, () => {
+    const h = readJson(file);
+    if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
+    if (h.unit !== 'planning') throw refuse('not-a-planner-hand', 'retry-safe', `the hand ${id} is ${h.unit}, not a planner hand.`, NOTHING_WRITTEN);
+    if (h.state !== 'unknown')
+      throw refuse('not-uncertain', 'retry-safe', `the hand ${id} is ${h.state}${h.ref ? ` (session ${h.ref})` : ''}, not uncertain; there is nothing to reconcile.`, NOTHING_WRITTEN);
+    const settled = {reconciledBy: me && me !== 'unknown' ? me : null, reconciledAt: new Date().toISOString()};
+    const {why: uncertainWhy, ...rest} = h;
+    if (session) {
+      writeJson(file, {...rest, ref: session, state: 'handed-on', uncertainWhy, ...settled});
+      releaseContinuation(ctx, h.plan);
+      return {output: `${id}: reconciled: session ${session} is the planner, and the hand is handed on again; do not start another planner for ${h.plan}.\n`, state: 'handed-on', ref: session};
+    }
+    writeJson(file, {...rest, state: 'failed', why: `confirmed not started: ${reason}`, uncertainWhy, ...settled, ended: new Date().toISOString()});
+    dropParts(folder);
+    releaseContinuation(ctx, h.plan);
+    return {output: `${id}: reconciled: no session started (${reason}), so the hand is failed; the change is planned or handed on afresh: govkit hand ${h.plan} --unit planning --brief <file>, or carry on with govkit start planning ${h.plan}.\n`, state: 'failed'};
+  });
+}
+
 // Moves the one timer of a hand-over for `session` to `at` and every ten minutes after it (in place; or removed and set again, never two). Records it
 // (and the first check of the hand-over, which stays the first). {ok, ids, times, timeZone} or {ok: false, why}.
 function rewake(ctx, {file, h, session, at, within, was = h.session}) {
@@ -1213,6 +1262,8 @@ export function handCheck(ctx, {name, verb = null, timed = false}) {
   try {
     for (const repo of checkouts(ctx.repo)) for (const d of handDirs(repo)) {
       const h = readJson(join(d, 'hand.json'));
+      // A loop-owned hand belongs to the loop: the loop checks it and files it, so a routine check never takes it in or moves its work.
+      if (isLoopHand(h)) continue;
       if (!isOut(h) || (name !== undefined && name !== null && h.plan !== name)) continue;
       try { lines.push(...checkOne(ctx, {repo, folder: d, id: h.id, verb, timed})); }
       catch (e) { lines.push(`${h.id}: not checked: ${e instanceof Refusal ? e.message : firstLine(e)}`); }
@@ -1311,8 +1362,18 @@ export function activeLoopFor(repo, {target, action} = {}) {
   const plan = planOfTarget(target);
   return loopRecords(repo).find(x => x.state.plan === plan && ['launching', 'running', 'unknown'].includes(x.state.state)) ?? null;
 }
+// The worker's own words when a blocked loop carries them (a `worker-blocked` stop keeps its returned result), bounded so one long result never floods
+// `status`: the planner reads them here to settle the stop instead of hunting the hand folder.
+export const LOOP_FINDINGS_MAX = 2000;
+function findingsLines(s) {
+  const text = String(s?.blocker?.findings ?? '').replace(/\s+$/, '');
+  if (!text.trim()) return [];
+  const cut = text.length > LOOP_FINDINGS_MAX ? `${text.slice(0, LOOP_FINDINGS_MAX)} … (cut after ${LOOP_FINDINGS_MAX} characters)` : text;
+  return cut.split('\n').map((l, i) => (i === 0 ? `  findings: ${l}` : `  ${l}`));
+}
 // The lines `status`, `next` and `govkit loop status` print for a plan's loop: its state, run, current task and attempt, how many tasks passed, its host
-// and any blocker. One line for each plan, and nothing invented: a record that cannot be read is not read as an empty one.
+// and any blocker, with the blocked worker's findings under it. One line for each plan, and nothing invented: a record that cannot be read is not read
+// as an empty one.
 export function loopLines(ctx, {name = null} = {}) {
   const out = [];
   for (const {state: s} of loopRecords(ctx.repo)) {
@@ -1323,6 +1384,7 @@ export function loopLines(ctx, {name = null} = {}) {
     const host = loopHostState({launcher: ctx.launcher, host: s.host, state: s, env: ctx.env});
     const tail = s.state === 'blocked' ? ` · stopped: ${s.blocker?.why ?? 'a blocker stands'} · settle it: govkit next ${s.plan}` : ['finished', 'unknown'].includes(s.state) ? ` · settle it: govkit next ${s.plan}` : '';
     out.push(`- ${s.plan}: ${s.state} (run ${s.run}) · ${passed} of ${tasks.length} tasks passed · ${cur} · host ${host.state}${tail}`);
+    out.push(...findingsLines(s));
   }
   return out;
 }
@@ -1355,7 +1417,8 @@ export function status(ctx) {
   const seen = [];
   for (const wt of worktrees(repo).length ? worktrees(repo) : [repo]) for (const d of handDirs(wt)) {
     const h = readJson(join(d, 'hand.json'));
-    if (!h) continue;
+    // The loop's own hands are shown with their loop under `## Loop`, never as this change's workers.
+    if (!h || isLoopHand(h)) continue;
     let state = h.state;
     const out = `out for ${Math.round((Date.now() - Date.parse(h.started)) / 60_000)} minutes`;
     if (state === 'launching') state = `unresolved (interrupted after its launcher was invoked, and it has not answered); look in Paseo for govkit-hand=${h.id}, then settle it: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
@@ -1491,7 +1554,7 @@ function refuseUncertainPlanner(ctx, name, {callerOnly = false} = {}) {
   for (const wt of new Set([changeFolderOf(ctx.repo, {name}), primaryTop(ctx.repo)])) for (const dir of handDirs(wt)) {
     const h = readJson(join(dir, 'hand.json'));
     if (h?.unit === 'planning' && h.plan === name && h.state === 'unknown' && (!callerOnly || h.handedBy === me))
-      throw refuse('planner-uncertain', 'stop', `the planner ${h.id} of ${name} may have started; look in Paseo for govkit-hand=${h.id} and settle the launch before going on.`, NOTHING_WRITTEN);
+      throw refuse('planner-uncertain', 'stop', `the planner ${h.id} of ${name} may have started; look in Paseo for govkit-hand=${h.id}, then settle the launch: govkit hand reconcile ${h.id} --ref <session> if a session is there, or govkit hand reconcile ${h.id} --not-started --why "<reason>" if none started.`, NOTHING_WRITTEN);
   }
 }
 // A confirmed planning hand in a registered change worktree survives action draft renewal.

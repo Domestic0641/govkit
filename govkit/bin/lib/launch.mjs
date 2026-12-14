@@ -76,12 +76,15 @@ export function paseoProjectFolders(env = process.env) {
   return {ok: true, folders: r.json.map(p => p?.path).filter(c => typeof c === 'string' && c && c !== '/').map(c => expand(c, env))};
 }
 
+// A reason without the 'Error: ' the host puts on it, so the message the caller throws does not carry two of them.
+const withoutErrorPrefix = x => String(x).replace(/^Error:\s*/, '');
 // The reason in a JSON message of several lines: its last line starting 'Error:', else its first line that is not a 'Warning:'; a
-// one-line message is given as it is.
+// one-line message is given as it is. The prefix the host adds is stripped, since the caller adds its own.
 function messageReason(msg) {
   const lines = msg.split('\n').map(x => x.trim()).filter(Boolean);
-  if (lines.length <= 1) return firstLine(msg);
-  return [...lines].reverse().find(x => x.startsWith('Error:')) ?? lines.find(x => !x.startsWith('Warning:')) ?? lines[0];
+  if (lines.length <= 1) return withoutErrorPrefix(firstLine(msg));
+  const picked = [...lines].reverse().find(x => x.startsWith('Error:')) ?? lines.find(x => !x.startsWith('Warning:')) ?? lines[0];
+  return withoutErrorPrefix(picked) || picked;
 }
 
 // Paseo's own reason for a refused command: the JSON error.message in its stdout or stderr (the JSON may follow its warnings), else the
@@ -145,7 +148,17 @@ const PRIMARY_WORKSPACE = 'govkit · primary';
 const canonicalFolder = path => {
   try { return realpathSync(path); } catch { return resolve(path); }
 };
-const sameFolder = (reported, expected) => typeof reported === 'string' && reported.startsWith('/') && canonicalFolder(reported) === canonicalFolder(expected);
+// A Windows path names its folder by drive letter and separators, case-insensitively; a POSIX one by its path under `/`. A reported
+// path of the other kind than the expected one is not the folder asked for, nor is a relative one.
+const isWindowsPath = p => typeof p === 'string' && (/^[A-Za-z]:[\\/]/.test(p) || p.startsWith('\\\\'));
+const windowsFolder = p => String(p).replace(/\//g, '\\').replace(/\\{2,}/g, '\\').replace(/\\+$/, '').toLowerCase();
+export const sameFolder = (reported, expected) => {
+  if (typeof reported !== 'string' || typeof expected !== 'string' || !reported || !expected) return false;
+  const winReported = isWindowsPath(reported), winExpected = isWindowsPath(expected);
+  if (winReported || winExpected) return winReported && winExpected && windowsFolder(reported) === windowsFolder(expected);
+  if (!reported.startsWith('/')) return false;
+  return canonicalFolder(reported) === canonicalFolder(expected);
+};
 
 function primaryWorkspace(l, cwd) {
   const find = (id = null) => {
@@ -630,8 +643,12 @@ export function serviceAddress(env = process.env) {
 const CALL = `const [url, body] = process.argv.slice(1);
 fetch(url, {method: 'POST', headers: {'content-type': 'application/json', accept: 'application/json, text/event-stream'}, body, signal: AbortSignal.timeout(45000)})
   .then(async r => process.stdout.write(JSON.stringify({status: r.status, text: await r.text()})))
-  .catch(e => process.stdout.write(JSON.stringify({error: String(e?.message ?? e), code: e?.cause?.code ?? e?.code ?? null})));`;
+  .catch(e => process.stdout.write(JSON.stringify({error: String(e?.message ?? e), code: e?.cause?.code ?? e?.code ?? null, cause: String(e?.cause?.message ?? '')})));`;
 const NOT_SENT = ['ECONNREFUSED', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'EADDRNOTAVAIL'];
+// A fetch that refuses before it sends anything, because of the URL or the port it was given, and carries an error code of its own only
+// sometimes (`ERR_INVALID_URL`): nothing was made, so the caller falls back to the plain start instead of calling the start uncertain.
+const PRE_SEND = /bad port|invalid url|failed to parse url|unknown scheme|unsupported (protocol|scheme)|invalid header/i;
+const notSent = got => NOT_SENT.includes(got.code) || PRE_SEND.test(`${got.cause ?? ''} ${got.error ?? ''}`);
 // The request body the service takes (pinned by tests/govkit/launch-contract.test.mjs): MCP `tools/call` of `create_agent`.
 export function createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, notify = true}) {
   return {jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'create_agent', arguments: {
@@ -648,7 +665,7 @@ function createWithNotice(l, {env, caller, workspace, title, provider, model, th
   readsChanged();
   if (r.error) return r.error.code === 'ETIMEDOUT' ? {uncertain: true, why: 'the service did not answer in time'} : {why: `the service call could not be made (${firstLine(r.error.message)})`};
   let got; try { got = JSON.parse(r.stdout); } catch { return {why: `the service call gave no answer (${firstLine(r.stderr) || 'exit ' + r.status})`}; }
-  if (got.error) return NOT_SENT.includes(got.code) ? {why: `the service cannot be reached (${got.code})`} : {uncertain: true, why: `the service call broke off (${firstLine(got.error)})`};
+  if (got.error) return notSent(got) ? {why: `the service cannot be reached (${NOT_SENT.includes(got.code) ? got.code : firstLine(got.cause || got.error)})`} : {uncertain: true, why: `the service call broke off (${firstLine(got.cause || got.error)})`};
   if (got.status >= 500) return {uncertain: true, why: `the service failed (HTTP ${got.status})`};
   if (got.status < 200 || got.status >= 300) return {why: `the service refused the call (HTTP ${got.status}: ${firstLine(got.text)})`};
   let msg = null;
