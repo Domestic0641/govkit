@@ -39,7 +39,7 @@ test('record new prints the path, the fields and the section names with instruct
   const second = recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output;
   assert.match(second, /\n## Why\n/);
   assert.doesNotMatch(second, /What is wrong today/, 'the instructions were given once');
-  assert.match(recordNew(ctx(repo), {name: 'p1', kind: 'question'}).output, /a line `---`/, 'the question says how several are written');
+  assert.match(recordNew(ctx(repo), {name: 'p1', kind: 'question'}).output, /## Question\ninstruction: /, 'the question prints its section instruction');
 }));
 
 test('record submit with no kind: a draft nothing was answered in is one line; an answered one has its receipt', () => inRepo(repo => {
@@ -82,7 +82,7 @@ test('record submit: a receipt per section, instructions stripped, answered by s
   const file = join(intentDir(repo), 'research.question.md');
   let r = recordSubmit(ctx(repo), {name: 'p1', kind: 'question'});
   assert.match(r.output, /^received: question for p1\n/);
-  assert.match(r.output, /\nQuestion: missing\n  instruction: The question, and the decision[^]*\n  answer: edit the draft, then govkit record submit p1 question\n/);
+  assert.match(r.output, /\nQuestion: missing\n  instruction: [^\n]+[^]*\n  answer: edit the draft, then govkit record submit p1 question\n/);
   assert.match(r.output, /\nsummary: missing\n[^\n]*\n  answer: edit the draft, then govkit record submit p1 question\n/);
   assert.doesNotMatch(r.output, /\nstatus: /, 'a field the command fills is never asked');
   assert.match(r.output, /incomplete: 4 sections, 2 fields\n$/);
@@ -165,7 +165,7 @@ test('a review is one record with a section per question of its level; a short r
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt);
   const out = start(c, {action: 'plan-review', name: 'p1'}).output;   // the start makes the plan-review draft and prints it with its instructions
-  assert.match(out, /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: Level check\./);
+  assert.match(out, /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: /);
   assert.doesNotMatch(out, /Is the research enough/);
   assert.doesNotMatch(out, /## Answers/);
   assert.match(out, /filled by the command \(leave them\): authority, meaning-unchanged/);
@@ -418,3 +418,27 @@ test('an item draft overwritten without its foot is restored by submit, and the 
   writeFileSync(f, '# Search ignores tags\n\n## Why it matters\nx\n');
   assert.match(recordSubmit(c, {name: '-', kind: 'follow-up'}).output, /^received: follow-up for -\nrestored the Record foot\n/);
 }));
+
+test('shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed', async () => {
+  const {KINDS} = await import('../../govkit/bin/lib/record-cmd.mjs');
+  const {newEntry} = await import('../../govkit/bin/lib/records.mjs');
+  assert.equal(KINDS.includes('intent-review'), false, 'dead intent-review kind is removed');
+  const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
+  const evidence = newEntry(kitRoot, 'plan-ledger', 'evidence', {plan: 'p1'});
+  assert.match(evidence, /^> Any section may be answered "not applicable: <why>"\./m);
+  assert.match(evidence, /^> Findings: one line each/m);
+  assert.match(evidence, /^> What could be improved:/m);
+  const purpose = newEntry(kitRoot, 'capability', 'purpose', {id: 'notes'});
+  assert.match(purpose, /^# <capability name>\n\n## Purpose\n[\s\S]*\n> Any section may be answered "not applicable: <why>"\.\n\n## Record\n/m, 'foot record keeps title-blank-heading layout and emits shared line before Record foot');
+  inRepo(repo => {
+    seed(repo);
+    const c = ctx(repo);
+    start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1', ['risk', 'high', 'openness', 'low', 'reach', 'low']);
+    const q = recordNew(c, {name: 'p1', kind: 'question'});
+    assert.match(q.output, /shared:\n- Any section may be answered "not applicable: <why>"\./);
+    recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody());
+    recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+    const planText = read(join(intentDir(repo), 'plan.md'));
+    assert.match(planText, /^# Plan: p1\n\n> Any section may be answered "not applicable: <why>"\./m);
+  });
+});

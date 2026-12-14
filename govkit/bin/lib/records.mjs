@@ -196,6 +196,14 @@ export function templateConditionProblems(kitRoot) {
 
 const line = (key, value) => value === '' || value == null ? `${key}:` : `${key}: ${value}`;
 
+// Shared instructions emitted once per draft or description rather than repeated in every template section.
+export function sharedGuidance(headings = []) {
+  const out = ['Any section may be answered "not applicable: <why>".'];
+  if (headings.includes('## Findings')) out.push('Findings: one line each, or "none": `- [open] <finding> · evidence: <what> · touches: <meaning|tasks|delivery>` (or `- [note] <note>`).');
+  if (headings.includes('## What could be improved')) out.push('What could be improved: one bullet per follow-up worth offering (what, why, where), or "none".');
+  return out;
+}
+
 // The text of a draft entry: the header, a blank line, and the template's sections.
 // `options.holds`: for a plan with ratings, the sections that are not due are left out of the draft.
 export function newEntry(kitRoot, record, kind, header = {}, options = {}) {
@@ -208,13 +216,20 @@ export function newEntry(kitRoot, record, kind, header = {}, options = {}) {
   }
   for (const k of def.keys) if (!lines.some(l => l.startsWith(`${k}:`))) lines.push(line(k, given[k] ?? def.fixed[k] ?? def.words[k] ?? ''));
   const t = templateOf(kitRoot, record, kind).split('\n'), foot = t.indexOf(FOOT), first = t.findIndex(l => HEADING.test(l));
+  let heads = def.sections;
   if (foot < 0 && first >= 0) {   // a review entry holds the question sections of its level
-    const keep = new Set(sectionsFor(kitRoot, def, given.level, options.holds)), out = []; let on = true;
+    heads = sectionsFor(kitRoot, def, given.level, options.holds);
+    const keep = new Set(heads), out = []; let on = true;
     for (const l of t.slice(first)) { if (HEADING.test(l)) on = keep.has(l); if (on && !isWhen(l)) out.push(l); }
     t.splice(first, t.length - first, ...out);
   }
-  if (foot >= 0) return `${t.slice(0, foot).join('\n').replace(/\n+$/, '')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
-  return lines.join('\n') + '\n\n' + (first < 0 ? '' : t.slice(first).join('\n')) + '\n';
+  const shared = sharedGuidance(heads).map(l => `> ${l}`);
+  if (foot >= 0) {
+    const body = t.slice(0, foot).join('\n').replace(/\n+$/, '');
+    return `${body}\n\n${shared.join('\n')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
+  }
+  const body = first < 0 ? '' : `${shared.join('\n')}\n\n${t.slice(first).join('\n')}`;
+  return lines.join('\n') + '\n\n' + body + '\n';
 }
 
 // Why an entry is not complete: an array of plain messages, empty when it is. The body of an item or a purpose is not checked here.
