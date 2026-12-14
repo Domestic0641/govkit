@@ -2255,3 +2255,39 @@ none
 
 ## Findings
 - [corrected] Mechanical check run 0001-bcd9f6c8 is still running, so no proofs or project-check results are available to judge the delivery or give a verdict (the host's current `main` kit launched this fresh delivery reviewer before the background check finished). Wait for run 0001-bcd9f6c8 to reach a terminal state (via finish notice or `govkit next delivery-check-coordination --timed`) and supply the completed mechanical check to delivery review. · evidence: packet `## Proofs run` and `## Mechanical check` ("the check is running (run 0001-bcd9f6c8): no result may be recorded until it ends") and `.git/govkit/verification/delivery-check-coordination/run.json` (`state: "running"`) · touches: delivery · why: run 0001-bcd9f6c8 finished with one reuse regression in delivery-run.test.mjs:521; updated task 17 to preserve the authenticated stored check as it stands
+
+---
+
+entry: 51
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 2844743b3
+summary: task 17: An authenticated stored check for the published result is returned as it stands on reuse, preserving its fields.
+task: 17
+outcome: done
+worker: tasks-20261214125323 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: in `initiateCheck`, when the current generation's published terminal result is authenticated and the start's stored check matches it by state, output digest and inputs, the stored check is returned as it stands instead of rebuilding it through `adoptedCheck`; this keeps the full stored check (including timings, code, base and scope fields) unchanged on a background reuse and in the start record. No other change.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="coordination: current result|reuse: a second delivery start" tests/govkit/delivery-run.test.mjs`
+- Observed: exit 0; 2 selected, 2 passed, 0 failed, 0 skipped, ~4.2 s wall. Selected cases: "reuse: a second delivery start after a passed background check reuses the passed result and starts no second generation" and "coordination: current result — the published terminal result of the same inputs is adopted, and a forged, incomplete or changed one is not". One command invocation after the change; no failing case was rerun unchanged. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

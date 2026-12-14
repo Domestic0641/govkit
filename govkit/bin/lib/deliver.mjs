@@ -1114,7 +1114,8 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
   const current = fresh ? null : ((background ? rec?.owner === 'detached' : !!rec) ? currentResult(rec, {inputs, request: scope}) : null);
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
   const heldOk = !fresh && !!(held?.text && current && held.state === current.state && resultDigest(held.text) === rec.digest && sameInputs(held.inputs, inputs));
-  const adopted = current ? adoptedCheck(rec, current, {head, inputs, held: heldOk ? held : null}) : null;
+  // An authenticated stored check for the published result is returned as it stands, its fields never rebuilt or overwritten.
+  const adopted = current ? (heldOk ? held : adoptedCheck(rec, current, {head, inputs})) : null;
   if (!background) {
     ctx?.say?.(`checking in the foreground: ${!l ? 'this host has no launcher to notify or wake a session' : !session ? 'this command is not run inside a session' : 'this host cannot both tell a session a check ended and wake it to collect the result'}`);
     const dc = checkFor(repo, t, {held: null, prior: [heldOk ? held : null, adopted].filter(Boolean), fresh, tasks, limit, project, again: true, ctx: ctx ?? undefined});
