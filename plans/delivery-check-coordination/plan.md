@@ -332,8 +332,8 @@ Mechanical: ineligible: terminal result provenance and its failure modes require
 Actions: none
 - 17.1 govkit/bin/lib/deliver.mjs: Make the existing initiator the only decision/entry point for foreground, detached and explicit checks. Reuse one input projection and reject wrong run identity, mutable or missing evidence, different project mode or selection, or stale input even if a headline says passed. Respect an explicit fresh request only after the previous run is known terminal. Serves review R4 (Trustworthy cumulative checks and The project’s check runs once).
 - 17.2 govkit/bin/lib/verification-run.mjs: Use the current generation’s published result as the authority; use the existing claim and terminal storage rather than a second store. Tie publication and adoption to the same identity; late or incomplete results cannot be promoted. Leave missing/unproved-stop states blocked.
-- 17.3 govkit/bin/lib/deliver.mjs: Keep pure reuse decisions separate from Git, snapshots and runner calls. Pass the pinned request including task/scope and trusted inputs through the detached boundary, and do no checkout, spawn or full check on an authenticated cache hit.
-Proof: `node --test --test-name-pattern="coordination: current result" tests/govkit/delivery-run.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
+- 17.3 govkit/bin/lib/deliver.mjs: Keep pure reuse decisions separate from Git, snapshots and runner calls. Pass the pinned request including task/scope and trusted inputs through the detached boundary, and do no checkout, spawn or full check on an authenticated cache hit. When an authenticated stored check already exists for the published result, return it as it stands without overwriting its fields.
+Proof: `node --test --test-name-pattern="coordination: current result|reuse: a second delivery start" tests/govkit/delivery-run.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: executor: implement the pinned behavior and run its named proof; return any design or authority decision to the planner
 
