@@ -361,3 +361,49 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: delivery-review
+record: plan-ledger
+plan: draft-plan-open
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: feb95f83b
+summary: Delivery check failed in open.test.mjs (readyToPlan wrong-checkout) and deliver-check loops on failed runs.
+reviewer: same context · model unknown · the owner said: Yes
+
+## Proofs run
+- task 1 · `node --test tests/govkit/record.test.mjs tests/govkit/loop-hand.test.mjs` · exit 0 · 23.1 s · expected exit 0 (36/36 passed)
+
+## Mechanical check
+- Project check failed (exit 1) · 441.8 s: `tests/govkit/open.test.mjs` threw `wrong-checkout` instead of `plan-exists` in `readyToPlan` (`govkit/bin/lib/action.mjs:2237`) when called from `main` for an already-open branch whose plan file lives on `change/p1`.
+
+## What was read and what the check flagged?
+Read the mechanical check result stored in `.start.json` (`feb95f83b`), the plan, entry 6 evidence, and the changed files. The check flagged `project check failed` (`tests/govkit/open.test.mjs` `wrong-checkout` in `readyToPlan`) and `differs from the task, task 1`.
+
+## Is each task delivered as planned?
+Task 1 passed its focused proof (36/36), but the project check failed in `tests/govkit/open.test.mjs` because `readyToPlan` checked `existsSync(join(repo, planFile(t.name)))` against the caller's checkout (`main`) rather than the change branch `change/<name>`.
+
+## Did anything unplanned change?
+No.
+
+## Was every action taken covered by an approval?
+none taken
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+The changes stayed within the listed parts, but `readyToPlan` in `govkit/bin/lib/action.mjs` broke an existing test in `tests/govkit/open.test.mjs`.
+
+## Were the planned tests and documents made?
+Yes; the focused tests in `tests/govkit/record.test.mjs` and `tests/govkit/loop-hand.test.mjs` were written and passed.
+
+## What could be improved
+none
+
+## Findings
+- [open] `readyToPlan` in `govkit/bin/lib/action.mjs` checks `existsSync(join(repo, planFile(t.name)))` on the caller's checkout instead of checking whether the plan file exists on the change branch (or its worktree), causing `tests/govkit/open.test.mjs` to throw `wrong-checkout` instead of `plan-exists` when called from `main` · evidence: project check failure in `tests/govkit/open.test.mjs:35` (`readyToPlan` line 2237) · touches: delivery
+- [open] `deliver-check` in `govkit/bin/lib/deliver.mjs` loops on a failed background check (spawning a new run instead of printing the stored terminal result) and `finishRun` writes `"failed: <name>"` instead of the check output · evidence: `run 0002-6841b125` and `run 0003-46fe7b9a` in `deliver.mjs` lines 670 and 835 · touches: meaning
