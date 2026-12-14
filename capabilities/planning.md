@@ -254,7 +254,7 @@ Each task in a plan is scoped to one small behavior with its direct test paired 
 
 #### Scenario: Allowed edit files separated from read files
 - WHEN a task is written in a plan
-- THEN it lists the exact files the worker may edit separately from the files it only reads, so a check can verify the worker stayed inside its write boundary
+- THEN it lists the allowed edit paths (exact files or explicit folders) the worker may edit separately from the files it only reads, so one shared boundary check can verify the worker stayed inside its write boundary
 
 #### Scenario: Eligibility for cheap mechanical execution stated
 - WHEN a task covers one small behavior with a short command proof and requires no judgment or final wording
@@ -265,4 +265,4 @@ Each task in a plan is scoped to one small behavior with its direct test paired 
 - WHEN an eligible assignment is prepared or returned
 - THEN its identity, scope, read and write boundaries and proof are fixed against the committed task after the checks and approvals its path requires; altered criteria cannot count as a pass or expand owner authority
 
-(plan `atomic-task-slicing`)
+(plan `delivery-check-coordination`)

@@ -233,7 +233,10 @@ test('default-moved: the publication policy at the merge base differs from the o
 }));
 
 test('default-moved: the default branch moved while the merge was built', () => inRepo(repo => {
-  const wt = reviewed(repo, {config: `check:\n  command: ["git", "-C", ${JSON.stringify(repo)}, "commit", "-q", "--allow-empty", "-m", "moved"]\n`}); readyCompletion(wt);
+  const wt = reviewed(repo); readyCompletion(wt);
+  // The check that moves main is placed in the trusted settings the merge reads, so it runs only
+  // during the merge check and never during the delivery review that made the pass.
+  commitOnMain(repo, {'govkit.yaml': `check:\n  command: ["git", "-C", ${JSON.stringify(repo)}, "commit", "-q", "--allow-empty", "-m", "moved"]\n`}, 'check moves main');
   const change = tipOf(repo, 'change/p1'), records = tipOf(repo, 'records');
   refused('default-moved', () => accept(wt), 'retry-safe');
   assert.equal(git(repo, 'log', '-1', '--format=%s', 'main').trim(), 'moved');

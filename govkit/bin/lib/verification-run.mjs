@@ -7,9 +7,10 @@
 // folder. Only files this run writes are removed or replaced.
 import {readFileSync, writeFileSync, mkdirSync, renameSync, rmSync, statSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {randomBytes} from 'node:crypto';
+import {randomBytes, createHash} from 'node:crypto';
 import {commonDir, git, readsChanged} from './git-store.mjs';
 import {fingerprint} from './verification-inputs.mjs';
+import {processRef, pidOfRef, refOwner} from './launch.mjs';
 
 const VERSION = 1;
 const TERMINAL = new Set(['passed', 'failed', 'timed out']);
@@ -24,7 +25,10 @@ const root = repo => {
 const dirOf = (repo, name) => join(root(repo), name);
 const fileOf = (repo, name) => join(dirOf(repo, name), 'run.json');
 const lockOf = (repo, name) => join(root(repo), `${name}.claim`);
-const keyOf = inputs => typeof inputs === 'string' ? inputs : fingerprint(inputs);
+export const keyOf = inputs => typeof inputs === 'string' ? inputs : fingerprint(inputs);
+// The digest a published result's own text carries, so that adoption reads back the very text the run published: a record whose
+// output was edited afterwards is not that result, whatever its headline state says.
+export const resultDigest = text => createHash('sha256').update(String(text ?? '')).digest('hex');
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 const sleep = ms => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); readsChanged(); };
 
@@ -55,12 +59,17 @@ function under(repo, name, fn, opts) {
 }
 
 // The host a foreground run runs on: its liveness is the owning process's. A caller may pass its own {clock, launch, state, stopTree}.
+// It issues and reads the one process reference form (launch.mjs), so a record it wrote is read back here and at recovery.
 export function defaultHost() {
   return {
+    name: 'foreground',
     clock: () => Date.now(),
-    launch: () => `pid-${process.pid}`,
-    state: id => { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m && alive(Number(m[1])) ? 'live' : 'unknown'; },
-    stopTree: () => false
+    launch: () => processRef(process.pid),
+    // A dead or unreadable process is not proof that the run stopped: it stays unknown, and nothing is stopped on its word. Only the
+    // very process the reference was issued for is live; a pid another process now holds is unknown, never that run.
+    state: id => { const pid = pidOfRef(id); return pid !== null && refOwner(id) === 'owned' && alive(pid) ? 'live' : 'unknown'; },
+    // A foreground run is this process's own work, not a child tree: it stops nothing it did not start.
+    stopTree: () => 'unknown'
   };
 }
 const hostOf = options => options.host ?? defaultHost();
@@ -125,7 +134,8 @@ export function begin(repo, options = {}) {
     const generation = (rec?.generation ?? 0) + 1;
     const id = `${String(generation).padStart(4, '0')}-${randomBytes(4).toString('hex')}`;
     const ceiling = options.ceiling ?? rec?.ceiling ?? 600;
-    const claim = {version: VERSION, id, generation, name, inputs: keyOf(inputs), ceiling, state: 'starting', startedAt: now, child: null, ownerPid: process.pid, noticeFor: options.noticeFor ?? null};
+    // The record names the host that launched it, so a later recovery reads and stops it through the same adapter, never the foreground one.
+    const claim = {version: VERSION, id, generation, name, inputs: keyOf(inputs), request: options.request ?? null, ceiling, owner: host.name ?? null, state: 'starting', startedAt: now, child: null, ownerPid: process.pid, noticeFor: options.noticeFor ?? null};
     writeRun(repo, name, claim);
     try {
       const child = host.launch(claim);
@@ -180,7 +190,8 @@ export function finish(repo, options = {}) {
       writeFileSync(tmp, String(output), {mode: 0o600});
       renameSync(tmp, outputPath);
     }
-    writeRun(repo, name, {...rec, state, endedAt: clockOf(host), output: output === null ? null : String(output), outputPath});
+    const text = output === null ? null : String(output);
+    writeRun(repo, name, {...rec, state, endedAt: clockOf(host), output: text, digest: text === null ? null : resultDigest(text), outputPath});
     return {ok: true, id, state, outputPath};
   });
   return out ?? {refused: 'busy'};
@@ -260,15 +271,59 @@ export function discard(repo, options = {}) {
   }) ?? {removed: false};
 }
 
+// The generation whose cleanup was retained when a change ended with a possibly live check. Kept beside the run storage,
+// so a replacement generation cannot erase the generation guard, and read only for the plan it names.
+const retainedOf = (repo, name) => join(root(repo), `${name}.retained`);
+function readRetained(repo, name) {
+  try { const r = JSON.parse(readFileSync(retainedOf(repo, name), 'utf8')); return r && typeof r.id === 'string' ? r : null; }
+  catch { return null; }
+}
+function writeRetained(repo, name, id) {
+  mkdirSync(root(repo), {recursive: true, mode: 0o700});
+  writeFileSync(retainedOf(repo, name), JSON.stringify({id}), {mode: 0o600});
+}
+function clearRetained(repo, name) { try { rmSync(retainedOf(repo, name), {force: true}); } catch { /* already gone */ } }
+export function retained(repo, {name} = {}) {
+  return name ? readRetained(repo, name) : null;
+}
 // A plan's run storage is removed when the change ends. A run that may still be starting, running or uncertain holds it: nothing is
-// removed while its stop is not proved, and the caller keeps it with the reason. Storage that is already gone is not reported.
+// removed while its stop is not proved, the generation that held it is recorded for a later retry, and the caller keeps it with the
+// reason. Storage that is already gone is not reported. A later retry removes only the recorded generation, never a live or newer one.
 export function forget(repo, {name} = {}) {
   if (!name) return {removed: false};
   return under(repo, name, () => {
+    const rec = readRun(repo, name), dir = dirOf(repo, name), mark = readRetained(repo, name);
+    if (rec && BLOCKING.has(rec.state)) {
+      if (!mark) writeRetained(repo, name, rec.id);
+      else if (mark.id !== rec.id) return {removed: false, why: `its check is ${rec.state} (run ${rec.id}), not the retained generation (run ${mark.id}), so nothing of it was removed`};
+      return {removed: false, why: `its check is ${rec.state} (run ${rec.id}), so nothing of it was removed`, retained: mark?.id ?? rec.id};
+    }
+    if (mark && rec && rec.id !== mark.id) {
+      clearRetained(repo, name);
+      return {removed: false, why: `the retained check (run ${mark.id}) is no longer the current generation (run ${rec.id}), so nothing of it was removed`};
+    }
+    if (!statSync(dir, {throwIfNoEntry: false})) { if (mark) clearRetained(repo, name); return {removed: false}; }
+    rmSync(dir, {recursive: true, force: true});
+    if (mark) clearRetained(repo, name);
+    return {removed: true};
+  }) ?? {removed: false, why: 'its storage is claimed by another process'};
+}
+// The deferred cleanup a named next or terminal recovery retries: it acts only on a retained generation, and once its own stop
+// is proved removes that generation's storage idempotently. It never scans other plans and never deletes a live or replacement one.
+export function retryForget(repo, {name} = {}) {
+  if (!name) return {removed: false};
+  return under(repo, name, () => {
+    const mark = readRetained(repo, name);
+    if (!mark) return {removed: false};
     const rec = readRun(repo, name), dir = dirOf(repo, name);
     if (rec && BLOCKING.has(rec.state)) return {removed: false, why: `its check is ${rec.state} (run ${rec.id}), so nothing of it was removed`};
-    if (!statSync(dir, {throwIfNoEntry: false})) return {removed: false};
+    if (rec && rec.id !== mark.id) {
+      clearRetained(repo, name);
+      return {removed: false, why: `the retained check (run ${mark.id}) is no longer the current generation (run ${rec.id}), so nothing of it was removed`};
+    }
+    if (!statSync(dir, {throwIfNoEntry: false})) { clearRetained(repo, name); return {removed: false}; }
     rmSync(dir, {recursive: true, force: true});
+    clearRetained(repo, name);
     return {removed: true};
   }) ?? {removed: false, why: 'its storage is claimed by another process'};
 }

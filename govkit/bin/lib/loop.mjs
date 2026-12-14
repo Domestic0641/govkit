@@ -18,7 +18,7 @@ import {HAND, planFile, planLedger} from './paths.mjs';
 import {parseLedger} from './records.mjs';
 import {hv, firstLine} from './target.mjs';
 import {git, readAt} from './git-store.mjs';
-import {parsePlan, assignmentOf} from './plan.mjs';
+import {parsePlan, assignmentOf, pathIn} from './plan.mjs';
 import {hand, handWait, fileLoopEvidence, closeLoopWorker, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
 import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence, draftOutcomes} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
@@ -169,13 +169,7 @@ export function markStarted(loop) {
 // ---- the decisions that need no outside world (they are tested directly)
 // The paths a run's own work has left dirty are not external edits: earlier passing tasks wrote them and no commit stands between them. Anything
 // else that changed is nobody's work in this run, and the loop stops rather than write over it.
-// One path-matching rule for the Write list, the authorization list and the task's own files: a trailing slash on either side never makes a folder
-// entry miss its own contents, so `src/` and `src` both cover `src/a.mjs` while an unrelated path still misses.
-const noSlash = p => String(p ?? '').replace(/\/+$/, '');
-const under = (p, f) => { const a = noSlash(p), b = noSlash(f); return a !== '' && b !== '' && (a === b || a.startsWith(`${b}/`)); };
-// The one folder-tolerant matcher every write check uses: a path is inside a list when it is an entry of it or lies under one, whether either side
-// carries a trailing slash. The loop and the hand-over checks share it, so a folder Write target is read the same way on both sides.
-export const pathIn = (path, list) => (list ?? []).some(f => under(path, f));
+export {pathIn};
 export function dirtyBlocker({paths = [], authorized = []} = {}) {
   const allowed = [...new Set(authorized)];
   const external = [...new Set(paths)].filter(p => !pathIn(p, allowed));
@@ -191,8 +185,8 @@ export function authorizedPaths({dirty = [], entries = [], tasks = []} = {}) {
   return [...new Set((dirty ?? []).filter(p => pathIn(p, write)))];
 }
 // The worktree's dirty paths, read as files rather than folders and with both sides of a rename: the one reading the authorization and the run share.
-export const worktreeDirty = repo => (git(repo, ['status', '--porcelain', '-uall', '--no-renames'], {soft: true}) ?? '').split('\n').filter(Boolean)
-  .filter(x => !/^\?\? "?\.govkit\//.test(x)).map(x => x.slice(3).replace(/^"|"$/g, ''));
+export const worktreeDirty = repo => (git(repo, ['status', '--porcelain', '-z', '-uall', '--no-renames'], {soft: true}) ?? '').split('\0').filter(Boolean)
+  .filter(x => !/^\?\? \.govkit\//.test(x)).map(x => x.slice(3));
 // What an attempt edited must sit inside the task's pinned Write list; a path it did not name is out of scope, whichever task changed it.
 export function writeBoundary({changed = [], write = []} = {}) {
   const outside = [...new Set(changed)].filter(p => !pathIn(p, write));

@@ -1344,9 +1344,10 @@ test('atomic reuse regression: a changed later proof command on a new ineligible
   assert.match(out, /govkit hand p1 --unit tasks --tasks 1/);
 }));
 
-// ---- atomic Read reporting (plan atomic-task-slicing, task 2.6): a path a new-format task names only on its Read line is still
-// attributed to that task by the changed-files report and the delivery check's own file comparison, though it is never written by it.
-test('atomic Read reporting: a path named only on Read by a new-format task is attributed as before', () => inRepo(repo => {
+// ---- atomic Read reporting (plan atomic-task-slicing, task 2.6; plan delivery-check-coordination, task 12): naming a file for
+// reading is not granting a write. The changed-files report credits the file the task's Write list owns, and the delivery check's
+// own comparison calls an edit to a read-only path unplanned: the two reports agree.
+test('atomic Read reporting: a file the task writes is credited and an edit to a read-only path is not, by both reports', () => inRepo(repo => {
   seededIntent(repo);
   const wt = openAndPlan(repo, {plan: NEWPLAN()}), planFile = join(wt, 'plans', 'p1', 'plan.md'), text = read(planFile);
   passPlanReview(wt);
@@ -1356,10 +1357,10 @@ test('atomic Read reporting: a path named only on Read by a new-format task is a
   writeFileSync(join(wt, 'README.md'), read(join(wt, 'README.md')) + '\nmore notes\n');
   git(wt, 'add', 'search.txt', 'README.md'); git(wt, 'commit', '-q', '-m', 'the task reads the notes it changed');
   const dc = deliverCheck(wt, {name: 'p1', base, tasks: [1], project: false});
-  // Both reports read the Read field as text: the changed-files report names the task, and the delivery check does not call the path unplanned.
-  assert.deepEqual({report: changedFilesLines(wt, 'p1', text).filter(l => /README\.md/.test(l)),
-    unplanned: /- Changed, and no step or Read line names it: (.*)$/m.exec(dc.mech)?.[1], flag: dc.flags.includes('unplanned file (1)')},
-  {report: ['- README.md · task 1'], unplanned: 'none', flag: false}, 'a Read-only path is attributed to its task by both reports');
+  // Both reports use the approved Write scope: the file the task wrote is credited, and the read-only edit is nobody's write.
+  assert.deepEqual({report: changedFilesLines(wt, 'p1', text),
+    unplanned: /- Changed outside all task write scopes: (.*)$/m.exec(dc.mech)?.[1], flag: dc.flags.includes('unplanned file (1)')},
+  {report: ['- README.md · no task', '- search.txt · task 1'], unplanned: 'README.md', flag: true}, 'a written file is credited and an edit to a read-only path is not, by both reports');
 }));
 
 // ---- delivery disposition: neither route may leave a corrected delivery finding without saying what it needs.

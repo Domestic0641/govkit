@@ -1271,11 +1271,14 @@ test('atomic task format: exact Read and Write lists, new files and "none" are t
 test('atomic task format: an ambiguous or widening path is refused, never quietly normalized', () => {
   for (const [name, o, re] of [
     ['a duplicate', {write: '`govkit/bin/lib/plan.mjs` `govkit/bin/lib/plan.mjs`'}, /duplicate|twice/],
-    ['a directory', {write: '`govkit/bin/lib/`'}, /directory|folder|file/],
     ['a glob', {write: '`govkit/bin/lib/*.mjs`'}, /glob|\*|exact/],
     ['a traversal', {write: '`../outside.mjs`'}, /outside|travers|\.\./],
     ['a path over the Read list', {write: '`README.md`'}, /both|overlap|Write and Read/],
   ]) assert.ok(mentions(formatProblems(o), re).length, `${name}: ${formatProblems(o).join('|')}`);
+  // A folder written with its trailing slash is the one subtree grant: it is a valid Write entry, and its children fit it.
+  assert.deepEqual(mentions(formatProblems({write: '`govkit/bin/lib/`'}), /Write|Read|Mechanical/), [], 'an explicitly written folder grant is valid');
+  // On Read a folder still grants nothing: it names no exact file to read.
+  assert.ok(mentions(formatProblems({read: '`govkit/bin/lib/`'}), /Read|folder/).length, 'a folder on Read is still refused');
 });
 
 test('atomic task format: a step edits only a file on the Write list, and every label is there', () => {
@@ -1386,4 +1389,48 @@ test('atomic Read compatibility: the public Read field is the text it was writte
   const none = taskOne({read: 'none', write: 'none', step: '(no file)'});
   assert.equal(none.read, 'none', 'the word "none" is kept as the text too');
   assert.deepEqual(assignmentOf(none).read, [], 'and the assignment reads it as the empty list');
+});
+
+// ---- the write boundary (plan delivery-check-coordination, task 1): one rule for an exact file and an expressly written folder
+// A plan of one task whose Write and Read lists are given, and the step it names; `format` makes the atomic list rules apply.
+const SCOPE_PLAN = (write, read, step) => `# Plan: scope
+
+Items: item-a
+
+## Tasks
+
+### 1. Tidy
+
+Realizes: Decisions
+Write: ${write}
+Read: ${read}
+Mechanical: ineligible: the path rule needs a judgment call
+- 1.1 ${step}: the file is edited
+Proof: the tests pass
+Where: a worker
+`;
+// The task problems a plan of those lists gives: the whole plan is not this test's claim, so only the task's own lines are read.
+const scopeProblems = (write, read, step = 'src/child.mjs') => checkPlan(parsePlan(SCOPE_PLAN(write, read, step)), {...planCtx(), format: 'atomic-1'}).filter(m => /^task 1:/.test(m));
+test('coordination: write scope — an explicit folder grants its children, an exact file stays exact, and unsafe or read-only paths never widen it', () => {
+  // A folder written with its trailing slash is a named subtree: a child inside it, and a file the task makes there, are allowed.
+  assert.deepEqual(scopeProblems('`src/`', '`README.md`'), []);
+  assert.deepEqual(scopeProblems('`src/`', '`README.md`', 'new: src/fresh.mjs'), []);
+  // A name that only starts like the folder is another path, and so is a sibling of an exact file.
+  assert.ok(scopeProblems('`src/`', '`README.md`', 'src2/child.mjs').some(m => /not on its Write list/.test(m)), 'src2 is not under src/');
+  assert.deepEqual(scopeProblems('`src/x.mjs`', '`README.md`', 'src/x.mjs'), [], 'an exact file is inside its own entry');
+  assert.ok(scopeProblems('`src/x.mjs`', '`README.md`', 'src/y.mjs').some(m => /not on its Write list/.test(m)), 'an exact file is not its folder');
+  assert.deepEqual(scopeProblems('`README.md`', '`src/x.mjs`', 'README.md'), [], 'an exact bare path is one file');
+  // Traversal and an absolute target point outside the repository: they are refused, never read as a grant.
+  for (const bad of ['`../src/`', '`src/../../etc/`', '`/etc/`'])
+    assert.ok(scopeProblems(bad, '`README.md`').some(m => /Write lists/.test(m)), bad);
+  // A read-only path inside the write grant conflicts with it rather than being swallowed by it.
+  const conflict = scopeProblems('`src/`', '`src/keep.md`');
+  assert.ok(conflict.some(m => /Read/.test(m)), `the read-only overlap is refused: ${conflict.join(' | ')}`);
+  assert.ok(!conflict.some(m => /is a folder/.test(m)), 'the folder grant itself is accepted');
+});
+test('coordination: write scope — a folder entry is read from the repository as a folder, not refused where a file is expected', () => {
+  const plan = parsePlan(SCOPE_PLAN('`src/`', '`README.md`', 'new: src/fresh.mjs'));
+  // The repository says `src/` exists and is a folder; the folder grant is the path type it is, not a file that is missing.
+  const has = p => ['src/', 'README.md'].includes(p), isFile = p => p === 'README.md';
+  assert.deepEqual(checkPlanRefs(plan, {items: {'item-a': itemA()}, has, isFile, entries: []}).filter(m => /^task 1:/.test(m)), []);
 });

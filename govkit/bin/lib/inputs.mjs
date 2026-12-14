@@ -11,7 +11,7 @@ import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
+import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 import {keepsSizeList, isKitText, isKitTextFolder} from './text-size.mjs';
 
@@ -369,14 +369,14 @@ function planBlock(repo, name, text, action, L, path = join(repo, planFile(name)
 }
 
 // The lines of `## Changed files`: each file that differs between the change branch's merge base with the default branch and HEAD,
-// leaving out plans/<name>/, with the numbers of the tasks whose text in the plan names it (its full path or its base name).
+// leaving out plans/<name>/, with the numbers of the tasks whose approved Write scope holds it, by the same matcher the mechanical
+// check uses. A Read line or a matching basename grants nothing; before Write existed, the exact step files stand in.
 export function changedFilesLines(repo, name, text) {
   const base = git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true})?.trim();
   if (!base) return ['unknown (HEAD has no merge base with the default branch)'];
   const files = (git(repo, ['diff', '--name-only', codeTree(repo, base), codeTree(repo, 'HEAD')], {soft: true}) ?? '').split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
-  const tasks = parsePlan(text ?? '').tasks.filter(t => t.n !== null).map(t => ({n: t.n, text: [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n')}));
-  const names = (path, t) => [path, path.split('/').at(-1)].some(x => new RegExp(`(?<![\\w./-])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(t));
-  return files.map(f => { const n = tasks.filter(t => names(f, t.text)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
+  const tasks = parsePlan(text ?? '').tasks.filter(t => t.n !== null).map(t => ({n: t.n, write: t.fresh ? assignmentOf(t).write : t.steps.map(s => s.file).filter(Boolean)}));
+  return files.map(f => { const n = tasks.filter(t => pathIn(f, t.write)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
 }
 
 // The inputs as {head, sections: [{title, text}]}: the lines before the first `## ` heading, then each `## ` section (a heading inside a fenced block is text).

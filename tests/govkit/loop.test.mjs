@@ -200,18 +200,23 @@ test('a pre-existing edit blocks a run, while an earlier passing task\'s uncommi
   assert.deepEqual(host.calls.launch.map(x => x.task), [1, 2]);
 });
 
-test('a folder entry matches with or without a trailing slash, and a path outside it is still blocked', () => {
-  for (const dir of ['src', 'src/']) {
-    assert.deepEqual(writeBoundary({changed: ['src/a.mjs'], write: [dir]}), {ok: true, outside: []}, `${dir}: a folder covers its contents`);
-    assert.deepEqual(writeBoundary({changed: [dir], write: [dir]}), {ok: true, outside: []}, `${dir}: the folder entry itself is inside`);
-    assert.equal(writeBoundary({changed: ['lib/a.mjs'], write: [dir]}).ok, false, `${dir}: an unrelated path is still outside`);
-    assert.deepEqual(dirtyBlocker({paths: ['src/a.mjs'], authorized: [dir]}), {blocked: false, external: []}, `${dir}: an authorized folder covers its contents`);
-    const b = dirtyBlocker({paths: ['src/a.mjs', 'outside.txt'], authorized: [dir]});
-    assert.equal(b.blocked, true, `${dir}: an unrelated change still blocks`); assert.deepEqual(b.external, ['outside.txt']);
+test('coordination: write scope — a bare folder path is one exact path and a trailing slash is the subtree grant, and both the dirty and the return checks read it the same way', () => {
+  // `src` without a slash names one path: it covers itself, never a file inside it.
+  assert.deepEqual(writeBoundary({changed: ['src'], write: ['src']}), {ok: true, outside: []});
+  assert.equal(writeBoundary({changed: ['src/a.mjs'], write: ['src']}).ok, false, 'a bare path is not a folder grant');
+  assert.deepEqual(dirtyBlocker({paths: ['src/a.mjs'], authorized: ['src']}).external, ['src/a.mjs'], 'and the dirty check agrees');
+  // An expressly written subtree, ending in its slash, covers its children and itself.
+  assert.deepEqual(writeBoundary({changed: ['src/a.mjs'], write: ['src/']}), {ok: true, outside: []});
+  assert.deepEqual(writeBoundary({changed: ['src/'], write: ['src/']}), {ok: true, outside: []});
+  assert.deepEqual(dirtyBlocker({paths: ['src/a.mjs'], authorized: ['src/']}), {blocked: false, external: []});
+  // A name that merely starts with the folder's word is a different path, on both checks.
+  for (const look of ['src2/a.mjs', 'src-extra/a.mjs', 'notsrc/a.mjs']) {
+    assert.equal(writeBoundary({changed: [look], write: ['src/']}).ok, false, `the return check refuses ${look}`);
+    assert.deepEqual(dirtyBlocker({paths: [look], authorized: ['src/']}).external, [look], `the dirty check refuses ${look}`);
   }
-  // Only a path segment boundary counts: a name that merely starts with the folder's word is another path.
-  assert.equal(writeBoundary({changed: ['src-extra/a.mjs'], write: ['src/']}).ok, false);
-  assert.equal(dirtyBlocker({paths: ['src-extra/a.mjs'], authorized: ['src/']}).blocked, true);
+  assert.deepEqual(dirtyBlocker({paths: ['src/a.mjs', 'outside.txt'], authorized: ['src/']}).external, ['outside.txt']);
+  // And a file outside the grant is still outside it.
+  assert.equal(writeBoundary({changed: ['lib/a.mjs'], write: ['src/']}).ok, false);
 });
 
 test('the loop host expands an untracked folder file by file, so one authorized new file never covers its unauthorized sibling', () => {
@@ -222,7 +227,7 @@ test('the loop host expands an untracked folder file by file, so one authorized 
     const dirty = executionHost({repo, ctx: null}).dirty({});
     assert.deepEqual([...dirty].sort(), ['new/mine.txt', 'new/theirs.txt'], 'the new folder is read as its files, not as one entry');
     assert.deepEqual(dirtyBlocker({paths: dirty, authorized: ['new/mine.txt']}).external, ['new/theirs.txt'], 'the unauthorized sibling still blocks');
-    assert.equal(dirtyBlocker({paths: dirty, authorized: ['new']}).blocked, false, 'an authorized folder covers both of its files');
+    assert.equal(dirtyBlocker({paths: dirty, authorized: ['new/']}).blocked, false, 'an expressly granted folder covers both of its files');
   });
 });
 

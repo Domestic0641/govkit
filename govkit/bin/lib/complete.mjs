@@ -7,7 +7,7 @@
 import {execFileSync, spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
 import {join, sep} from 'node:path';
-import {git, inCommand, readsChanged, readAt, branchTip, commitOf} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, branchTip, commitOf, codeId} from './git-store.mjs';
 import {parseLedger, appendEntry, newEntry, validateEntry, withoutInstructions} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
 import {parsePlan, scenariosOf, shownFor, applyRequirements, follows, FACTORS, RATINGS, phaseOneRatingsOf} from './plan.mjs';
@@ -16,12 +16,13 @@ import {policyOf, noCheckLine, buildMerge, previewMerge, advance, publish, clean
 import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
 import {endHands} from './hand.mjs';
-import {forget} from './verification-run.mjs';
+import {forget, retryForget, retained, readRun, wakeupIds} from './verification-run.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval, checkIntakeCaller} from './action.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
-import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory, clearCheckWakeup} from './deliver.mjs';
+import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory, clearCheckWakeup, projectCoverage} from './deliver.mjs';
+import {projectInputs} from './verification-inputs.mjs';
 import {readTimes, timesPath, sumTests, totalsLine, pickBaseline, costAgainst, costLines, levelOf, figureOf, recommendMove, moveLine, perFileApplies, permissionOf, named as namesFile} from './test-times.mjs';
 import {findingsOf, readLedger} from './finding.mjs';
 import {Refusal} from './refusal.mjs';
@@ -116,19 +117,27 @@ export function preflight(ctx, {name, check = null}) {
     const rev = [...es].reverse().find(e => hv(e, 'kind') === 'delivery-review');
     const r = rev ? recordedCheck(rev) : null;
     if (r && r.inputs && r.verdicts && r.state === r.verdicts.project && ['passed', 'none declared'].includes(r.verdicts.project))
-      recorded = {code: r.code, onto: r.onto, at: 'the delivery review', inputs: r.inputs};
+      recorded = {code: r.code, onto: r.onto, at: 'the delivery review', inputs: r.inputs, verdicts: r.verdicts, state: r.state};
   }
-  // The check this request holds counts only when its project check passed (or the project declares none) and every task's
-  // result is a pass or a stated observation; a failed or timed-out result is never readiness.
-  const checkReady = !!check && !!check.code && !!check.onto && ['passed', 'none declared'].includes(check.state)
-    && (!check.proofResults || check.proofResults.every(r => ['passed', 'observation'].includes(r.verdict)));
-  const current = checkReady ? {code: check.code, onto: check.onto, at: 'the mechanical check'} : recorded;
+  // The candidate and effective trusted settings now: a recorded pass counts only when its typed input identity is this
+  // exact candidate, review base and settings, never on matching labels or prose.
+  const reviewed = reviewedPlan(repo, {name, label: `plan ${name}`});
+  const expected = tip ? projectInputs(repo, {name, base: reviewed?.commit ?? null, snapshot: codeId(repo, name, tip)}) : null;
+  const recordedCovered = recorded && expected && projectCoverage(recorded, expected, {allowNone: true}) ? recorded : null;
+  // The check this request holds counts only when its project check passed (or the project declares none), its inputs are the
+  // current candidate's, and every task's result is a pass or a stated observation; a failed or timed-out result is never readiness.
+  const checkPass = check && check.inputs && check.code && check.onto
+    ? {code: check.code, onto: check.onto, inputs: check.inputs, verdicts: {project: check.state}, state: check.state} : null;
+  const checkReady = !!checkPass && ['passed', 'none declared'].includes(check.state)
+    && (!check.proofResults || check.proofResults.every(r => ['passed', 'observation'].includes(r.verdict)))
+    && !!expected && !!projectCoverage(checkPass, expected, {allowNone: true});
+  const current = checkReady ? {code: check.code, onto: check.onto, at: 'the mechanical check'} : recordedCovered;
   if (!current) blockers.push({code: 'evidence', detail: `no current delivery check is recorded as passed with its inputs and verdicts; run govkit deliver-check ${name}`});
   const now = sha(repo, `refs/heads/${def}`);
   // A recorded pass read against an earlier default is stale readiness. A check made for this very request is not: the default may
   // move while it runs, and completion revalidates the actual merge inputs against the base then.
-  if (!checkReady && current?.onto && now && current.onto !== now)
-    blockers.push({code: 'base', detail: `the default branch moved from ${short(repo, current.onto)} to ${short(repo, now)} since the evidence was read against it; check the delivery again`});
+  if (!checkReady && recorded?.onto && now && recorded.onto !== now)
+    blockers.push({code: 'base', detail: `the default branch moved from ${short(repo, recorded.onto)} to ${short(repo, now)} since the evidence was read against it; check the delivery again`});
   // The item state and the approval, as completion reads them.
   if (!plan.items.length) blockers.push({code: 'plan-invalid', detail: `the plan at ${short(repo, tip)} names no item`});
   const got = planItems(repo, plan.items, defRef);
@@ -146,7 +155,8 @@ export function preflight(ctx, {name, check = null}) {
     const detail = Array.isArray(preview.detail) ? `the merge of ${CHANGE_PREFIX}${name} into ${def} conflicts in ${preview.detail.join(', ') || '(unknown paths)'}` : String(preview.detail ?? '');
     blockers.push({code: preview.code, detail});
   }
-  return {ok: blockers.length === 0, blockers, evidence: current ? {at: current.at, code: current.code, onto: current.onto, recorded: recorded ?? null} : null, base: now ?? null, tip};
+  const shown = current ?? recorded;
+  return {ok: blockers.length === 0, blockers, evidence: shown ? {at: shown.at, code: shown.code, onto: shown.onto, recorded: recorded ?? null} : null, base: now ?? null, tip};
 }
 const changeLines = r => [...r.added.map(a => `added R${a.n} · ${a.name}`), ...r.changed.map(c => `changed R${c.n} · ${c.name}`), ...r.removed.map(x => `removed R${x.n} · ${x.name}`)];
 const deliveredText = changes => changes.flatMap(r => changeLines(r).map(l => `${r.capability}: ${l}`));
@@ -403,8 +413,10 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   let ledger = []; try { ledger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const passes = [started?.projectPass, passOfEntries(ledger)].filter(Boolean);
   let hit = null;
-  const m = buildMerge({repo, plan: t.name, message, change, runCheck: true, say: ctx.say, covered: (code, base) => (hit = passes.find(p => p.code === code && p.onto === base) ?? null)});
-  if (m.ok && m.check === 'passed' && dir) updateStart(dir, cur => ({...cur, projectPass: {code: m.code, onto: m.base, at: "an earlier check of this route"}}));
+  const m = buildMerge({repo, plan: t.name, message, change, runCheck: true, say: ctx.say, reviewBase: reviewedPlan(repo, t)?.commit ?? null,
+    covered: expected => (hit = passes.find(p => projectCoverage(p, expected)) ?? null)});
+  if (m.ok && m.check === 'passed' && dir && m.inputs)
+    updateStart(dir, cur => ({...cur, projectPass: {code: m.code, onto: m.base, at: "an earlier check of this route", state: 'passed', verdicts: {project: 'passed'}, inputs: {version: m.inputs.version, project: m.inputs.id}}}));
   if (m.ok && m.check === 'covered') m.check = `passed at ${hit.at} on this code; not run again`;
   if (!m.ok) {
     if (m.code === 'item-stale') throw refuse('item-stale', 'owner-action', `${m.detail}; take the route blocked: planning drafts the item again (govkit draft ${t.name} item <id>) for the owner to approve against the requirements as they are now.`, 'Nothing was changed.');
@@ -482,11 +494,14 @@ export function removeChange(ctx, t, {force = false} = {}) {
     // The workers the change's hand-overs started are closed, and their timed wake-ups removed, while their records are still in the worktree; a failure stops nothing.
     try { const e = endHands(ctx, {name: t.name}); removed.push(...e.ended); kept.push(...e.failed); } catch (e) { kept.push(`the workers of ${t.name} (${firstLine(e)})`); }
     // The check's timed wake-up goes with the change, so that no timer remains for a change that has ended; a failure stops nothing.
-    try { const w = clearCheckWakeup(repo, {name: t.name, launcher: ctx.launcher, env: ctx.env}); removed.push(...w.removed.map(x => `wake-up ${x} of the check of ${t.name}`)); kept.push(...w.failed.map(f => `wake-up ${f.id} of the check of ${t.name} (${f.why})`)); } catch (e) { kept.push(`the check's wake-up of ${t.name} (${firstLine(e)})`); }
+    // A check that may still be live keeps its timer and record as evidence for the deferred cleanup retry.
+    let liveCheck = false;
+    try { const r = readRun(primary, {name: t.name}); liveCheck = !!r && ['starting', 'running', 'uncertain'].includes(r.state); } catch { /* no readable check */ }
+    if (!liveCheck) try { const w = clearCheckWakeup(repo, {name: t.name, launcher: ctx.launcher, env: ctx.env}); removed.push(...w.removed.map(x => `wake-up ${x} of the check of ${t.name}`)); kept.push(...w.failed.map(f => `wake-up ${f.id} of the check of ${t.name} (${f.why})`)); } catch (e) { kept.push(`the check's wake-up of ${t.name} (${firstLine(e)})`); }
     const cl = cleanup({repo: primary, plan: t.name, force});
     removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
     // The change's verification run storage goes with it, from the primary checkout; a run still starting, running or uncertain
-    // is kept, and nothing of it is removed.
+    // is kept, recorded for the named retry, and nothing of it is removed.
     try {
       const fg = forget(primary, {name: t.name});
       if (fg.removed) removed.push(`the verification run of ${t.name}`);
@@ -502,6 +517,32 @@ export function removeChange(ctx, t, {force = false} = {}) {
     if (cl.removed.includes(wtPath) && !existsSync(wtPath)) { mkdirSync(wtPath, {recursive: true}); emptied = wtPath; }
   } catch (e) { kept.push(`${branch} (${firstLine(e)})`); }
   return {removed, kept, primary, emptied};
+}
+
+// The deferred cleanup a named next or terminal recovery retries for one ended change: only a retained generation is touched,
+// and only after its own stop is proved. It removes the retained timer when the record still carries it, then the run storage.
+export function retryCleanup(ctx, t) {
+  const {repo} = ctx, primary = primaryTop(repo), name = t.name, removed = [], kept = [];
+  try {
+    const mark = retained(primary, {name});
+    if (!mark) return {removed, kept};
+    const rec = readRun(primary, {name});
+    const blocked = !!rec && ['starting', 'running', 'uncertain'].includes(rec.state);
+    if (!blocked && rec && rec.id === mark.id) {
+      try {
+        const w = clearCheckWakeup(primary, {name, id: rec.id, launcher: ctx.launcher, env: ctx.env});
+        removed.push(...w.removed.map(x => `wake-up ${x} of the check of ${name}`));
+        kept.push(...w.failed.map(f => `wake-up ${f.id} of the check of ${name} (${f.why})`));
+        if (w.failed?.length) return {removed, kept};
+        const left = wakeupIds(primary, {name});
+        if (left.id === rec.id && left.ids.length) { kept.push(`the check's wake-up of ${name} (this call has no launcher)`); return {removed, kept}; }
+      } catch (e) { kept.push(`the check's wake-up of ${name} (${firstLine(e)})`); return {removed, kept}; }
+    }
+    const fg = retryForget(primary, {name});
+    if (fg.removed) removed.push(`the verification run of ${name}`);
+    else if (fg.why) kept.push(`the verification run of ${name} (${fg.why})`);
+  } catch (e) { kept.push(`the verification run of ${name} (${firstLine(e)})`); }
+  return {removed, kept};
 }
 
 // Whether session `id` is the planner of change `t`: the command runs in the change's folder, or a planning hand-over of the change records the session.

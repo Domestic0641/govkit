@@ -21,9 +21,9 @@ import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner, currentPlannerHands, loopLines, loopActive} from './hand.mjs';
 import {engine, runLoop, recover, readLoopHands, startLoopHost, stopLoopHost, executionPolicy, executionHost, fileStore, markStarted, authorizedPaths, LOOP_MARKER, pendingQueue, loopTasks, loopQueue} from './loop.mjs';
-import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, retryCleanup, endLines, within, doneInPlace, acceptedCompletionOf, hasAcceptedCompletion, preflight} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
-import {checkFor, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList, draftEvidence} from './deliver.mjs';
+import {checkFor, checkCurrent, fillDelivery, initiateCheck, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince, clearCheckWakeup, deliveryCorrections, currentDeliveryReview, activeDisposition, outstandingRepairs, repairFreshness, repairTasks, parseDeclaration, dispositionLine, pendingTaskList, draftEvidence} from './deliver.mjs';
 import {readRun} from './verification-run.mjs';
 import {heldBy, remember} from './session.mjs';
 import {unsettled, slowLine, named as namesFile, timesText, timesPath} from './test-times.mjs';
@@ -331,7 +331,10 @@ function nextRun(ctx, {name} = {}) {
     return {output: [...(lines.length ? lines : ['none']), 'next: planning (govkit start planning <a name> --request "<what the owner asks>")'].join('\n') + '\n', action: 'planning'};
   }
   const t = targetOf(name, NOTHING_COMMITTED), n = nextOf(ctx, doc, t);
-  const lines = [n.action ? `next: ${n.action} for ${t.label}` : n.held ? `held: ${t.label} is held by the owner` : `nothing: the plan ended with ${n.ended}`, n.why];
+  let cleanup = {removed: [], kept: []};
+  try { cleanup = retryCleanup(ctx, t); } catch { /* the next command still reports its own route */ }
+  const lines = [n.action ? `next: ${n.action} for ${t.label}` : n.held ? `held: ${t.label} is held by the owner` : `nothing: the plan ended with ${n.ended}`, n.why,
+    ...cleanup.removed.map(x => `removed: ${x}`), ...cleanup.kept.map(x => `kept: ${x}`)];
   // The loop's own state comes next: work it holds is not repeated here, and a stopped loop is settled before the next command.
   const loops = loopLines(ctx, {name: t.name});
   lines.push(...loops);
@@ -1191,7 +1194,19 @@ function passEvidenceGate(repo, t) {
       && !!added && git(repo, ['merge-base', '--is-ancestor', at, added], {soft: true}) !== null;
     const afterReview = genuine && git(repo, ['merge-base', '--is-ancestor', rb, at], {soft: true}) !== null;
     const settled = genuine && done.has(task.n) && codeId(repo, t.name, at) === codeId(repo, t.name, `${added}^`);
-    if (!afterReview && !settled)
+    // A genuine deliberate red baseline (test-only, failing before the implementation, with its original proof and provenance pinned
+    // to this task) is a historical observation: it stands after the later implementation or a plan-only re-review only when the
+    // task's terms are unchanged and the current passing check independently proves the final behaviour.
+    const termsAt = added ? (() => { try { return parsePlan(readAt(repo, added, planFile(t.name)) ?? '').tasks.find(x => x.n === task.n); } catch { return null; } })() : null;
+    const termsOfTask = x => x.fresh
+      ? JSON.stringify({...assignmentOf(x, {actions: x.actions}), proofText: x.proof, realizes: x.realizes, steps: x.stepsText, where: x.where, profile: x.profile})
+      : [x.title, x.realizes, x.stepsText, x.proof, x.read, x.where].join('\n');
+    const isTestPath = p => /(^|\/)(tests?|__tests__)\//.test(p) || /\.(test|spec)\.[cm]?[jt]sx?$/i.test(p);
+    const redProof = /\b(deliberate(?:ly)?\s+red|red\s+baseline|failed\s+as\s+expected|expected\s+to\s+fail)\b/i.test(proof);
+    const scope = genuine && at && added ? (git(repo, ['diff', '--name-only', '-z', '--no-renames', at, added], {soft: true}) ?? '').split('\0').filter(Boolean).filter(p => p !== `plans/${t.name}` && !p.startsWith(`plans/${t.name}/`)) : [];
+    const testOnly = scope.length > 0 && scope.every(isTestPath);
+    const historicalRed = genuine && redProof && testOnly && !!termsAt && termsOfTask(termsAt) === termsOfTask(task);
+    if (!afterReview && !settled && !historicalRed)
       throw refuse('evidence-stale', 'stop', `task ${task.n}'s evidence was read against ${base || 'no base'}, which is neither at or after the plan review (${String(rb).slice(0, 9)}) nor the code its entry (${added ? String(added).slice(0, 9) : 'none found'}) was added on; that evidence is stale: check the correction again.`);
     const who = hv(e, 'authority') || '';
     if (!/^(none needed|yes|the owner|waived)\b/i.test(who) && !/\bthe owner\b/i.test(who))
@@ -1258,6 +1273,22 @@ function startReviewer(ctx, doc, t, {action, name, to}) {
   } catch (e) {
     return [`${what} was not started: ${firstLine(e).replace(/^[a-z-]+ \([a-z-]+\): /, '')}; the route stands; run: ${by}`];
   }
+}
+// The timed check's recovery of the delivery review: when this plan's check has ended and the delivery review is next, the reviewer
+// that its completed current result makes due is started and, when a fresh one is due, handed — as the delivered route does. A check
+// with no result admits nobody, and this path never starts a check of its own.
+export function timedReviewRecovery(ctx, t) {
+  let cleanup = {removed: [], kept: []};
+  try { cleanup = retryCleanup(ctx, t); } catch { /* the timed check still reports its own state */ }
+  const cleanupLines = [...cleanup.removed.map(x => `removed: ${x}`), ...cleanup.kept.map(x => `kept: ${x}`)];
+  // Only a session the host can name takes a check's end: a command run from outside any session only shows the state.
+  if (!ownSession(ctx.launcher, ctx.env)) return cleanupLines.length ? cleanupLines : null;
+  const doc = load(ctx.kitRoot);
+  let next; try { next = nextOf(ctx, doc, t); } catch { return cleanupLines.length ? cleanupLines : null; }
+  if (next.action !== 'delivery-review') return cleanupLines.length ? cleanupLines : null;
+  if (!readRun(ctx.repo, t.name)) return cleanupLines.length ? cleanupLines : null;
+  const review = startReviewer(ctx, doc, t, {action: 'execute', name: 'delivered', to: 'delivery-review'});
+  return review ? [...cleanupLines, ...review] : (cleanupLines.length ? cleanupLines : null);
 }
 export const route = (...a) => inCommand(() => routeRun(...a));
 function routeRun(ctx, opts) {
@@ -1681,7 +1712,7 @@ function routeRun(ctx, opts) {
   }
   // A new or changed test file over its limit (the stored check lists it) is settled before the delivery review passes: `accepted`, by the owner's yes, on a line naming it. Simple work has no acceptance, so it passes with none over.
   // A review whose entry dropped the line still has a route: `findings` writes the line into the entry.
-  if (action === 'delivery-review' && stage === 'open' && ['passed', 'findings'].includes(name) && started.deliverCheck?.head === commitOf(repo, 'HEAD') && started.deliverCheck.over?.length) {
+  if (action === 'delivery-review' && stage === 'open' && ['passed', 'findings'].includes(name) && checkCurrent(repo, {name: t.name, base: reviewBase(repo, t), dc: started.deliverCheck}) && started.deliverCheck.over?.length) {
     const dc = started.deliverCheck, mineEntries = entries.filter(x => x.d.id === 'plan-ledger' && x.d.entry === 'delivery-review');
     const lines = [...findingsOf(readLedger(repo, t.name)), ...mineEntries.flatMap(x => findingsOf(x.raw, x.d.file))], slow = dc.over.filter(o => o.mark !== 'old');
     if (name === 'passed') {
@@ -1873,7 +1904,14 @@ function routeRun(ctx, opts) {
       writeFileSync(abs, text);
     }
     // The delivery review's route writes the check's times beside the ledger (plans/<name>/test-times.json), for the baseline of later changes.
-    const stored = action === 'delivery-review' && mine.length && started.deliverCheck?.head === commitOf(repo, 'HEAD') ? started.deliverCheck.times : null, timesRel = stored ? timesPath(t.name) : null;
+    // The check's times go with its verdict, under the same current-result test: a hold or a plan-only commit keeps them, and a reused
+    // current result is filed like a new one. Only a passing result with a complete measured shape is filed; an incomplete or unavailable
+    // result leaves the record as it was rather than marking unknown time as measured.
+    const dc = started.deliverCheck, tm = dc?.times;
+    const measured = dc?.state === 'passed' && tm && typeof tm.total === 'number' && Number.isFinite(tm.total) && tm.total >= 0
+      && tm.files && typeof tm.files === 'object' && !Array.isArray(tm.files)
+      && Object.values(tm.files).every(v => v && typeof v.seconds === 'number' && Number.isFinite(v.seconds) && v.seconds >= 0);
+    const stored = action === 'delivery-review' && mine.length && measured && checkCurrent(repo, {name: t.name, base: reviewBase(repo, t), dc}) ? tm : null, timesRel = stored ? timesPath(t.name) : null;
     let timesWas; if (timesRel) { try { timesWas = readFileSync(join(repo, timesRel), 'utf8'); } catch { timesWas = null; } writeFileSync(join(repo, timesRel), timesText(stored.total, stored.files)); }
     const review = isReview(a), spec = review && mine.length ? ['--', rel, ...(timesRel ? [timesRel] : [])] : [];
     const saved = git(repo, ['write-tree'], {soft: true})?.trim() || null;   // the index as the user left it

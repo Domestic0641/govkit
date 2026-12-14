@@ -2,7 +2,7 @@
 // On scratch repositories; no test starts a session.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, rmSync, mkdirSync, existsSync} from 'node:fs';
+import {writeFileSync, readFileSync, rmSync, mkdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync, spawn, spawnSync} from 'node:child_process';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
@@ -64,7 +64,7 @@ test('deliver-check: an unplanned file, a step file that did not change and a di
   const wt = delivered(repo, {files: {'search.txt': 'a\n', 'extra.txt': 'b\n'}, differs: 'it also made extra.txt'});
   const dc = check(wt, {project: false});
   assert.match(dc.mech, /- Size: 2 files changed, \+2 -0 lines\n/);
-  assert.match(dc.mech, /- Changed, and no step or Read line names it: extra\.txt\n/);
+  assert.match(dc.mech, /- Changed outside all task write scopes: extra\.txt\n/);
   assert.match(dc.mech, /- Named by a step, and not changed: README\.md\n/);
   assert.match(dc.mech, /- Evidence that differs from the task: task 1 \(entry \d+\): it also made extra\.txt\n/);
   assert.deepEqual(dc.flags, ['unplanned file (1)', 'differs from the task, task 1']);
@@ -76,7 +76,7 @@ test('deliver-check: a file a merge of the default branch brought in is not coun
   git(wt, 'merge', '-q', '--no-edit', git(repo, 'rev-parse', 'HEAD').trim());
   const dc = check(wt, {project: false});
   assert.match(dc.mech, /- Size: 1 file changed, \+1 -0 lines\n/);
-  assert.match(dc.mech, /- Changed, and no step or Read line names it: none\n/);
+  assert.match(dc.mech, /- Changed outside all task write scopes: none\n/);
   assert.equal(changedLines(wt, 'p1', reviewedPlan(wt, T).commit).files, 1);
 }));
 
@@ -473,3 +473,78 @@ test('backgroundCheck: the prior check is forwarded, so a background run reuses 
     assert.equal(dc.inputs.project, first.inputs.project);
   } finally { if (was === undefined) delete process.env.GOVKIT_FIXTURE_TRACE; else process.env.GOVKIT_FIXTURE_TRACE = was; }
 }));
+
+// ---- exact file attribution (plan delivery-check-coordination, task 1): a named file stays one file, and a file of the same
+// name elsewhere belongs to the task that grants its folder. Read through `deliveredTasks`, the one attribution decision.
+const SECOND = (write, step) => `
+### 2. Document it
+
+Realizes: Notes can be searched
+Write: ${write}
+Read: \`README.md\`
+Mechanical: ineligible: the wording is a judgment
+- 2.1 ${step}: the documentation is written
+Proof: the docs read well
+Where: a worker
+`;
+test('coordination: exact attribution — a later task\'s folder grant covers its own file, and an identically named file elsewhere is not the first task\'s', () => inRepo(repo => {
+  const wt = delivered(repo), planPath = join(wt, 'plans/p1/plan.md'), search = join(wt, 'search.txt');
+  const commit = m => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'the first task is delivered');
+  // A second task that may edit its own folder, under which a file has the very name the first task writes.
+  writeFileSync(planPath, read(planPath).replace(/\n*$/, '\n') + SECOND('`docs/`', 'new: docs/search.txt'));
+  commit('the second task');
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'a plan change outside the first task leaves it delivered');
+  mkdirSync(join(wt, 'docs'), {recursive: true});
+  writeFileSync(join(wt, 'docs/search.txt'), 'the docs\n'); commit('the second task\'s own file');
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'the file of the same name elsewhere belongs to the second task, not the first');
+  writeFileSync(search, 'CHANGED\n'); commit('a change to the first task\'s own file');
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [], 'a change to the exact file the first task names breaks its evidence');
+}));
+
+// ---- complete outcomes only (plan delivery-check-coordination, task 8): the latest incomplete result is not a delivery.
+test('coordination: task outcome — the latest incomplete task outcome cannot be taken as delivered', () => inRepo(repo => {
+  const wt = delivered(repo), ledger = join(wt, 'plans/p1/ledger.md'), commit = m => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'the complete evidence delivers the task');
+  // A later entry of the same task records the same work as only partly done, and the terms and code it read still hold.
+  const text = read(ledger), last = parseLedger(text).entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence'));
+  const partial = last.raw.replace(/^outcome: .*$/m, 'outcome: partly done');
+  assert.notEqual(partial, last.raw, 'the incomplete outcome is recorded');
+  writeFileSync(ledger, appendEntry(text, partial));
+  commit('a later partly done outcome');
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [], 'an incomplete latest outcome is not delivered, whatever the earlier pass said');
+}));
+
+// ---- one proof where there is genuine equivalence (plan delivery-check-coordination, task 9): a task's Proof that is the
+// project's check itself needs no second run, and a different command, selection or expectation still runs its own.
+const CHECK_CMD = 'echo run >> "$GOVKIT_FIXTURE_TRACE"; grep -qx DELIVERED-FILE search.txt';
+function buildEquivalent(repo, {proof} = {}) {
+  seed(repo);
+  writeFileSync(join(repo, 'govkit.yaml'), `check:\n  command: ["sh", "-c", ${JSON.stringify(CHECK_CMD)}]\n  timeout: 20\n`);
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'a project check');
+  approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Proof: .*/m, `Proof: ${proof ?? `\`${CHECK_CMD}\` exits 0`}`)});
+  passPlanReview(wt); execute(wt, 'p1');
+  return wt;
+}
+// The shell commands record each execution outside the candidate, so the runs are counted, not inferred.
+function countRuns(wt) {
+  const file = join(git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'coordination.trace'), old = process.env.GOVKIT_FIXTURE_TRACE;
+  writeFileSync(file, ''); process.env.GOVKIT_FIXTURE_TRACE = file;
+  try { const dc = check(wt); return {dc, runs: readFileSync(file, 'utf8').split('\n').filter(Boolean).length}; }
+  finally { if (old === undefined) delete process.env.GOVKIT_FIXTURE_TRACE; else process.env.GOVKIT_FIXTURE_TRACE = old; }
+}
+test('coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own', () => {
+  // Controls first: a different command, and the same command with a stated output the check does not state, are not equivalent.
+  for (const [why, proof] of [
+    ['another command', '`echo run >> "$GOVKIT_FIXTURE_TRACE"; grep -q DELIVERED-FILE search.txt` exits 0'],
+    ['the same command with a stated output the check does not state', `\`${CHECK_CMD}\` exits 0 and prints \`DELIVERED-FILE\``],
+  ]) {
+    const r = inRepo(repo => countRuns(buildEquivalent(repo, {proof})));
+    assert.equal(r.dc.state, 'passed', `${why}: the check still passes`);
+    assert.equal(r.runs, 2, `${why} is not equivalent, so it runs its own: ${r.runs}`);
+  }
+  const once = inRepo(repo => countRuns(buildEquivalent(repo)));
+  assert.equal(once.dc.state, 'passed');
+  assert.equal(once.runs, 1, `the equivalent proof and project check ran once: ${once.runs}`);
+});

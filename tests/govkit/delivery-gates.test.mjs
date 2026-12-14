@@ -647,3 +647,42 @@ test('correction evidence guard: an earlier valid-looking entry replaced by an i
   stopsWith(() => route(ctx(wt), {action: 'delivery-review', ...P, route: 'passed', owner: 'test: the planner reviews it'}), /repair|outstanding|incomplete|evidence/i);
   assert.equal(parseLedger(read(ledger)).entries.filter(e => e.header.some(h => h.key === 'kind' && h.value === 'delivery-review') && e.header.some(h => h.key === 'route' && h.value === 'passed')).length, 0, 'no passing verdict is recorded');
 }));
+
+// ---- the deliberately red baseline (plan delivery-check-coordination, task 8): a test-only red observation, kept with its
+// original terms and provenance, stands after later implementation and a plan-only re-review while a current check proves the
+// final behaviour; forged, changed or non-test evidence is still refused.
+function buildRedBaseline(repo, {breakHow = null} = {}) {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: RATED()}), c = ctx(wt), plan = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  independentReview(wt); passPlanReview(wt);
+  // The test alone comes first, and it fails as expected: that deliberate red observation is what the evidence records.
+  writeFileSync(join(wt, 'red.test.mjs'), '// the test of the behaviour the task adds\n');
+  start(c, {action: 'execute', ...P});
+  const file = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(file, {extra: {summary: 'RED-BASELINE-MARK', outcome: 'done', task: '1'}});
+  writeFileSync(file, readFileSync(file, 'utf8').replace(/(## Proof observed\n)[^\n]*/,
+    '$1- the test `red.test.mjs` failed as expected before the implementation: exit 1 · a deliberate red baseline, test only'));
+  route(c, {action: 'execute', ...P, route: 'delivered'});
+  // The implementation follows, outside the baseline's own commit.
+  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n'); commit(wt, 'the implementation');
+  // A plan-only revision after it: a raised rating and its review, then a correction that commits the plan alone.
+  level(c, {name: 'p1', words: ['reach', 'high'], why: 'a later fact'});
+  passPlanReview(wt);
+  start(c, {action: 'planning', ...P});
+  writeFileSync(plan, readFileSync(plan, 'utf8').replace('none, because no user-facing text changes.', 'none, because nothing user-facing changes.'));
+  route(c, {action: 'planning', ...P, route: 'corrected'});
+  if (breakHow === 'invalid') {
+    const text = read(ledger), ev = parseLedger(text).entries.findLast(e => e.header.some(h => h.key === 'kind' && h.value === 'evidence'));
+    writeFileSync(ledger, text.replace(ev.raw, ev.raw.replace(/^authority: .*$/m, 'authority: the worker says it passed')));
+    commit(wt, 'evidence asserted without provenance');
+  }
+  return wt;
+}
+test('coordination: red baseline — a genuine deliberate red, test-only baseline survives a narrow re-review, with the current check proving the final behaviour', () => inRepo(repo => {
+  const wt = buildRedBaseline(repo);
+  assert.doesNotThrow(() => passDeliveryReview(wt), 'the red baseline stands, and the current evidence proves the final behaviour');
+}));
+test('coordination: red baseline — forged evidence is still refused after the narrow re-review', () => inRepo(repo => {
+  const wt = buildRedBaseline(repo, {breakHow: 'invalid'});
+  stopsWith(() => passDeliveryReview(wt), /evidence-authority|evidence-stale|evidence-unverified/);
+}));

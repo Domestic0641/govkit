@@ -9,7 +9,7 @@ import {newEntry, parseLedger, serializeLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf, commonDir} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf, assignmentOf, PLAN_FORMAT} from './plan.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS, phaseOneRatingsOf, assignmentOf, pathIn, PLAN_FORMAT} from './plan.mjs';
 import {draftedItem, levelText, itemsHoldText, kitTextOf, kitTextBlock, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
@@ -18,13 +18,13 @@ import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf, idOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
-import {recordedCheck, fillDelivery, snapshotOf, changedPaths, usableSnapshot, activeDisposition, currentDeliveryReview, deliveryCorrections} from './deliver.mjs';
+import {fillDelivery, snapshotOf, changedPaths, usableSnapshot, activeDisposition, currentDeliveryReview, deliveryCorrections, reviewReadiness, checkCurrent, reviewBase} from './deliver.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
-import {fileStore, loopHostState, stopLoopHost, pathIn} from './loop.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf, holdsOfDraft} from './action.mjs';
+import {fileStore, loopHostState, stopLoopHost} from './loop.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf, holdsOfDraft, timedReviewRecovery} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -285,7 +285,7 @@ export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = n
     `- Write: ${(a.write ?? []).join(', ') || 'none'}`,
     `- Read: ${(a.read ?? []).join(', ') || 'none'}`,
     `- Actions: ${(a.actions ?? []).join('; ') || 'none'}`, '',
-    'Edit only the Write files, and run the Command above. Commit nothing in the change worktree.', ''];
+    'Edit only the Write files or children of Write folders ending in /, and run the Command above. Commit nothing in the change worktree.', ''];
   const f = boundedText(failure), d = boundedText(diff);
   if (f || d) {
     out.push(`## The previous attempt (attempt ${attempt})`, '');
@@ -329,10 +329,27 @@ function previousAttempt(repo, t, n, commit) {
   }
   return last;
 }
+// Git records links as blobs and nested repositories as gitlinks. Neither is a writable file or a safe way into a subtree.
+function unsafeScope({write, read}, snapshot) {
+  const invalid = write.find(p => !pathIn(p, [p]));
+  if (invalid !== undefined) return `the Write list includes an unsafe target: ${invalid}`;
+  const overlap = read.find(p => pathIn(p, write));
+  if (overlap) return `the Write list includes the read-only path ${overlap}`;
+  for (const side of ['index', 'worktree']) {
+    for (const [path, entry] of Object.entries(snapshot[side])) {
+      if (/^(120000|160000) /.test(entry) && (pathIn(path, write) || write.some(g => g.startsWith(`${path}/`))))
+        return `the Write list crosses a symbolic link or nested repository at ${path} in the ${side}`;
+    }
+  }
+  return null;
+}
 // Why an eligible retry cannot be launched over what an earlier attempt left, or null. The retry's fixed terms must be the ones the earlier hand
 // pinned, and the state before this hand must differ from the state before that attempt only inside its Write list; a state that cannot be read or
 // attributed refuses the launch and never becomes authorization. Nothing is reset: the earlier work stays where it is.
 export function retryProblem(repo, t, assignment, now) {
+  if (!usableSnapshot(now)) return 'the current state cannot be checked against the Write list';
+  const unsafe = unsafeScope(assignment, now);
+  if (unsafe) return unsafe;
   const prev = previousAttempt(repo, t, assignment.task, assignment.commit), p = prev?.assignment;
   if (!p) return null;
   // A taken result whose disposition was never recorded cannot be read: it is not assumed to have been a pass, and the history it would hide
@@ -432,14 +449,12 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   // replaces a check. A recorded check of another commit is read as history; with none, the packet says the check is made outside.
   let dc = null;
   if (unit === 'delivery-review') {
-    const head = commitOf(repo, 'HEAD'), held = started?.deliverCheck;
-    if (held && held.head === head) dc = held;
-    else {
-      const e = [...ledger].reverse().find(x => hv(x, 'kind') === 'delivery-review'), r = e ? recordedCheck(e) : null;
-      if (r) dc = {head, state: r.state, proofs: r.proofs, mech: r.mech, openLines: [], text: `# Mechanical delivery check: plan ${t.name}\n\n## Proofs run\n\n${r.proofs}\n\n## Mechanical check\n\n${r.mech}\n`};
-    }
+    // This packet holds the current completed check and nothing else: not a pending notice, and not a check of another commit taken
+    // from the ledger. Packet assembly never starts, waits for or replaces a check.
+    const held = started?.deliverCheck;
+    if (held && checkCurrent(repo, {name: t.name, base: reviewBase(repo, t), dc: held})) dc = held;
     inputs.push({heading: 'Mechanical check', body: dc ? fence(dc.text.replace(/^# .*\n\n/, ''), 'text').join('\n')
-      : `No mechanical check is recorded for this commit. This packet never runs one: it is made outside, by \`govkit deliver-check ${t.name}\`, and a passing verdict waits for its result.`});
+      : `No mechanical check is current for this code. This packet never runs one: it is made outside, by \`govkit deliver-check ${t.name}\`, and a passing verdict waits for its result.`});
   }
   if (unit === 'delivery-review') {
     const from2 = reviewedPlan(repo, t)?.commit, range = from2 ? `${short(from2)}..${short('HEAD')}` : null;
@@ -569,6 +584,13 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     stale.push({d, h, s});
   }
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
+  // A delivery reviewer is chosen only from the current completed check: while the check has no result, or its result is not this
+  // code's, the hand waits or is refused here, before a packet is made or a worker is launched. Nothing starts a check from here.
+  if (unit === 'delivery-review') {
+    const admitted = reviewReadiness(repo, t, {base: reviewBase(repo, t), held: started?.deliverCheck ?? null});
+    if (!admitted.ready) throw refuse('check-not-ready', 'stop', `no delivery reviewer can be handed yet: ${admitted.why}. This hand never starts a check; it is handed once the check has a completed result: ${admitted.state === 'none' ? `govkit deliver-check ${t.name}` : `govkit next ${t.name} --timed`}.`, NOTHING_WRITTEN);
+    started = {...started, deliverCheck: admitted.dc};
+  }
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
     : unit === 'tasks' ? (looped ? loopInputs(repo, t, looped) : tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks))) : reviewInputs(repo, t, unit, doc, started, ctx);
   // The state of the index and the worktree before the worker starts, pinned with an eligible task's assignment: a snapshot that cannot be taken
@@ -897,6 +919,8 @@ export function pinnedProblem(repo, h, text) {
   let now;
   try { now = snapshotOf(repo); } catch (e) { return no(`the index and the worktree cannot be checked against the pin: ${firstLine(e)}`); }
   const changed = [...new Set([...changedPaths(a.snapshot, now, 'index'), ...changedPaths(a.snapshot, now, 'worktree')])];
+  const unsafe = unsafeScope(a, now);
+  if (unsafe) return no(unsafe);
   const outside = changed.filter(f => !pathIn(f, a.write));
   if (outside.length) return no(`the return changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`);
   const pinned = [['Command', a.proof.command], ['Expected', a.proof.expected]];
@@ -1290,6 +1314,13 @@ export function handCheck(ctx, {name, verb = null, timed = false}) {
       catch (e) { lines.push(`${h.id}: not checked: ${e instanceof Refusal ? e.message : firstLine(e)}`); }
     }
   } catch (e) { lines.push(`worker check failed: ${firstLine(e)}`); }
+  // The timed wake-up takes the check that ended with it too: once the delivery check has a completed current result and the review is
+  // next, the reviewer it makes due is admitted and, when a fresh one is due, handed. A check with no result admits nobody, and neither
+  // path starts a check.
+  if (timed && name) {
+    try { const review = timedReviewRecovery(ctx, targetOf(name, NOTHING_WRITTEN)); if (review) lines.push(...review); }
+    catch (e) { lines.push(`the delivery review's check: not taken: ${e instanceof Refusal ? e.message : firstLine(e)}`); }
+  }
   return {output: lines.length ? lines.join('\n') + '\n' : ''};
 }
 function checkOne(ctx, {repo, folder, id, timed}) {
