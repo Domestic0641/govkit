@@ -54,5 +54,5 @@ No requirement changes: clarifies the simple-path correction route in existing p
 - authority: Yes
 - base: e21c105313b7a2f500f06d6686b98c3aab277931
 - summary: Unblock end-to-end execution loop and simple-path convergence
-- status: wanted
-- note:
+- status: dropped
+- note: dropped: Approve follow up and plan (code already landed at db8c4190c)
