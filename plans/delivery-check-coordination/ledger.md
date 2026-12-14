@@ -365,3 +365,34 @@ revised meaning; changed since the last approval: What changes where, Decisions,
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: delivery-check-coordination
+action: plan-review
+route: passed
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: c1d6325a5
+summary: Revised scope and focused regression plan answer all five independent findings; no second independent review needed
+reviewer: same context · gpt-6.2-sol
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- Early reviewer admission (2.1): replaced the sleeping pending-packet expectation with one controlled pending-to-terminal admission case in `tests/govkit/delivery-run.test.mjs`; the green command selects it and the hold continuity cases. It counts the check, denies the early hand, and checks the completed packet and automatic terminal admission.
+- Write-boundary table (2.2): the existing `tests/govkit/loop.test.mjs` is in the test assignment, checkpoint and final scope proof; bare exact paths, explicit children, lookalikes and governed hand returns are distinguished.
+- Reachable check selection (2.3): the owner approved leaving path-based selection out. The revised item, Meaning and tasks keep the configured full check when inputs change or prior evidence cannot be trusted. Do not build a selector or count the old path-selection follow-up as delivered.
+- Baseline proofs (2.4): each of the ten test-writing assignments has an explicit filtered command, a time bound, selected-case requirements and the intended pre-fix observation; one planner checkpoint precedes every runtime task. Final check commands are separate from baseline observations.
+- Requirement trace (2.5): the task steps and baseline proofs give their specific existing requirements and the scope task names the changed planning scenarios. The kit's `Realizes` field only accepts changed item requirements; the explicit trace does not change specs or pretend otherwise.
+
+## Checked against
+Read the revised plan and the checked approval at 0a9057df8, the revised wanted item on records at eea87fe46, the original independent review in entry 2 against 1e792d914, the settled findings, and the affected plan and test surfaces. The kit's protected Meaning comparison is 8 changed lines out of 81; the scope removal and implementation-list changes answer that review and do not warrant a new fresh context. The unchanged design judgments and ratings stand. The focused judgments use in-memory inputs and fake time; the named existing fixtures are kept for live process or persisted Git/hand boundaries only. The biggest savings are one authenticated current check and avoiding independently proved overlaps, with no suite or budget changes. Checked affected paths, proof filters, the test-only checkpoint boundary, and the existing parser's requirement-name constraint. No implementation or tests run.
+
+## Findings
+none
