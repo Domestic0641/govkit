@@ -830,3 +830,186 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 15
+kind: delivery-review
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: 185632b6f
+summary: Re-review found Task 1's snapshot-safe proof and Task 7's action.mjs routeRun fix resolved the 84 earlier failures, but Task 7 broke tests/govkit/open.test.mjs:118 (exit 1) and the full project check ran 400.1 s against the 360 s Growing target.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `wc -l govkit/bin/lib/action.mjs govkit/bin/lib/hand.mjs govkit/bin/lib/deliver.mjs govkit/bin/lib/complete.mjs govkit/bin/lib/loop.mjs` · exit 0 · 0 s · expected exit 0
+      2643 govkit/bin/lib/action.mjs
+      1739 govkit/bin/lib/hand.mjs
+      1312 govkit/bin/lib/deliver.mjs
+       749 govkit/bin/lib/complete.mjs
+       834 govkit/bin/lib/loop.mjs
+      7277 total
+- task 2 · `node --test --test-name-pattern="close|restart|recover" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs` · exit 0 · 5.7 s
+    # Subtest: a recovered pass with no baseline authorizes only the paths the worktree shows it wrote, never the whole Write list
+    ok 12 - a recovered pass with no baseline authorizes only the paths the worktree shows it wrote, never the whole Write list
+      ---
+      duration_ms: 1.598769
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5689.105691
+- task 3 · `node --test --test-name-pattern="reuse" tests/govkit/deliver.test.mjs` · exit 0 · 13.4 s
+    # Subtest: coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own
+    ok 6 - coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own
+      ---
+      duration_ms: 6405.491826
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 13344.781924
+- task 4 · `node --test --test-name-pattern="pure" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs` · exit 0 · 0.3 s
+    # Subtest: pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+    ok 10 - pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+      ---
+      duration_ms: 1.203806
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 231.622846
+- task 5 · `node --test --test-name-pattern="pure" tests/govkit/deliver.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` · exit 0 · 0.4 s
+    # Subtest: pure: correction count reaches the stop from the recorded entries, and the history survives an answer
+    ok 14 - pure: correction count reaches the stop from the recorded entries, and the history survives an answer
+      ---
+      duration_ms: 0.913925
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 336.477971
+- task 6 · `node --test --test-name-pattern="pure" tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs` · exit 0 · 0.4 s
+    # Subtest: pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+    ok 21 - pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+      ---
+      duration_ms: 5.57859
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 334.258479
+- task 7 · `node --test --test-name-pattern="pure|open-findings|Write|Mechanical" tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs` · exit 0 · 5.6 s
+    # Subtest: pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+    ok 25 - pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+      ---
+      duration_ms: 5.667151
+      type: 'test'
+      ...
+    1..25
+    # tests 25
+    # suites 0
+    # pass 25
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5504.501739
+- task 8 · `node --test --test-name-pattern="pure" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` · exit 0 · 0.4 s
+    # Subtest: pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+    ok 17 - pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+      ---
+      duration_ms: 1.241527
+      type: 'test'
+      ...
+    1..17
+    # tests 17
+    # suites 0
+    # pass 17
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 341.768399
+
+## Mechanical check
+- Size: 16 files changed, +1175 -573 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 4 (entry 7): No; pure cases were added as in-memory tests while all existing end-to-end shell, real-git, and fake-launcher tests were retained., task 7 (entry 13): No; action-corrections had no whole scratch-repo test devoted only to a pure decision still uncovered elsewhere, so its duplicated pure assertions were removed while real-git lifecycle coverage stayed., task 8 (entry 14): Minor: moved the task-packet content assertions from the removed scratch packet test into the existing pure tasksPacket test, and kept the record-new and project-check-once/in-context-recheck shell tests because they are not duplicated by the in-memory pure tests.
+- Open or note findings in the evidence: 7.1 [note] The extracted pure functions still live in the mixed `hand.mjs` module, as permitted by the approved plan; a dedicated zero-I/O module remains the follow-up already noted in the plan review., 9.1 [note] Most scratch-repository tests in these four files were retained as shell/wiring coverage; any further move of pure cases into `pure` tests can proceed without new production seams.
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 400.1 s (expected 360 s)
+    Exit: 1
+    Complete failure inventory (spec): 1 failing test
+    - open refuses its shell preconditions, each before any write: no planning, a name taken, a wrong checkout · tests/govkit/open.test.mjs:118
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+      'change/x' !== ''
+      at untouched (file:///tmp/govkit-snapshot-YqLpMP/tests/govkit/open.test.mjs:37:10)
+- Proof lines: task 1 ac017ba118e4; task 2 f35d74424cfe; task 3 05ccf154f4a4; task 4 b2e12cac6416; task 5 c6c9733ff64e; task 6 603c52d5ac75; task 7 16238d0dabd8; task 8 0cf732070cfd
+- Inputs: version 1 · project 9da6b1973390ab44468711e6719dc75a70d72498b4669eca9a3c6694b2bf39de · proof 1 e3399c9e9589fa00501c428dc8313cea4e97270f1c2bd5d9dc8ca80b02ffd192 · proof 2 3e94f6c7226260b76af1c130cf7f97251c80268a8fddaa52a17666d5a3779673 · proof 3 e516756dc284d8618a7bb7215a0fdbbeefda6c6bbdcc81db53d87489781ba8cf · proof 4 78c1705ad53caff358a2effd34aad04d46a4fc8db954ca8b883986d92b804cc3 · proof 5 5789eab82ef3a5ab5430b325d0a199aab7537d4e5449d8d9f3613860c10fea2b · proof 6 0a8ee645d0f03d3738b70087f74fb03fd5c5cec1d375df5603705a23ff5e8cc2 · proof 7 1d61895c28ca1c71a6820bab37228904c8262c12c5357ba940206e2f4f7e7b18 · proof 8 8fea4b087958da755fa0cabc268b2caa47dba777647c1a03772fa7dad7fd3694
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed
+- Checked on: code c34fde87bc1045504dc4e5f1f5988510066b7566 · default branch ffdfe2dac22296369ae3961e03ff6b9381bd652d · project check failed
+flags: differs from the task, task 4; differs from the task, task 7; differs from the task, task 8; project check failed
+
+## What was read and what the check flagged?
+Read the re-review packet (mechanical check at `185632b6f`, diff `727306c53..185632b6f`, evidence entries 12, 13, 14, earlier findings from entry 10, research `#294`, `#88`, `#251`), `plans/kit-logic-testable-in-memory/plan.md` at HEAD, and `tests/govkit/open.test.mjs` around the failing test. The mechanical check flagged `differs from the task, task 4; differs from the task, task 7; differs from the task, task 8; project check failed` (1 failing test in `tests/govkit/open.test.mjs:118`, exit 1; 400.1 s against the 360 s Growing target). The Meaning wording change (`#293` to `#294` in `Research relied on`) is a citation-only fix; approved meaning is unchanged.
+
+## Is each task delivered as planned?
+- Task 1 (entry 12): Delivered. The snapshot-safe `wc -l` proof passed (exit 0, 0 s), resolving entry 10's Task 1 finding.
+- Tasks 2–6: unchanged since entry 10, except for the corrections in Tasks 7 and 8.
+- Task 7 (entry 13): Partially delivered. Changing `const {r, routes}` to `let {r, routes}` in `govkit/bin/lib/action.mjs:1439` resolved all 84 earlier failures, and Task 7's focused proof passed (25/25, exit 0). However, Task 7's edit at `tests/govkit/open.test.mjs:132` replaced `assert.equal(read(join(dir, '.start.json')), before)` with `untouched(repo, dir, before)` after creating branch `change/x` at line 129 without deleting `change/x`; `untouched` asserts no `change/*` branches exist (`open.test.mjs:37`), causing the project check to fail with `'change/x' !== ''`.
+- Task 8 (entry 14): Delivered. Removed duplicated scratch-repo pure-decision tests across the five hand, complete, and delivery-gates test files while moving task-packet content assertions into the pure `tasksPacket` test and retaining shell/lifecycle coverage; its focused proof passed (17/17, exit 0).
+
+## Did anything unplanned change?
+No. The mechanical check reports `Changed outside all task write scopes: none` and `Named by a step, and not changed: none`. Every file modified since `727306c53` is within Tasks 7 and 8's write scopes.
+
+## Was every action taken covered by an approval?
+None taken. Evidence entries 12, 13, and 14 report `Actions that needed a yes: none`, matching `Actions: none` on Tasks 1, 7, and 8 and `Actions that need a yes: none` in the plan.
+
+## Were the planned tests and documents made?
+All eight task proofs passed in the mechanical check, and Tasks 7 and 8 removed duplicated scratch-repo pure-decision tests across the nine test files flagged in entry 10. However, Task 7 broke `tests/govkit/open.test.mjs:118` (1 failing test in the project check), and the full project check ran 400.1 s—still over the 360 s Growing target. Documentation: unchanged since entry 10 (`none` planned).
+
+## Is each scenario shown by evidence?
+No. `How each scenario is shown` requires "in-memory decision tests, retained real-git lifecycle tests, and the full project check meeting the 360 s Growing target". The full project check failed (exit 1, 1 failing test in `tests/govkit/open.test.mjs:118`) and ran 400.1 s against the 360 s target.
+
+## What could be improved
+unchanged since entry 10
+
+## Findings
+- [open] Task 7's edit to `tests/govkit/open.test.mjs:132` breaks the project check (1 failing test): it calls `untouched(repo, dir, before)` after creating branch `change/x` at line 129 without deleting `change/x`, so `untouched`'s `change/*` branch assertion fails (`'change/x' !== ''`) · evidence: mechanical check project-check failure inventory (exit 1, `tests/govkit/open.test.mjs:118` -> `:37`) and diff at `tests/govkit/open.test.mjs:129-132` · touches: delivery
+- [open] Full project check ran 400.1 s, still over the 360 s Growing target required by the plan's Meaning (`How each scenario is shown`) and its fallback-seam mitigation · evidence: mechanical check project-check duration 400.1 s (expected 360 s) · touches: delivery
