@@ -450,7 +450,7 @@ test('record submit names Risk, Openness, Reach and Path gap rows with their tem
   const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
   assert.equal(r.complete, false);
   for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\n${L}: wrong: `), `${L} has its own row: ${r.output}`);
-  for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\\n${L}: wrong: [^\\n]*\\n  instruction: the three ratings of the work`), `${L} carries its template instruction`);
+  for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\\n${L}: wrong: [^\\n]*\\n  instruction: rule \`ratings\``), `${L} carries its template instruction`);
   assert.match(r.output, /\nPath: wrong: [^\n]*is not "simple"/);
 }));
 
