@@ -270,3 +270,35 @@ Revised Meaning to settle plan-review findings 2.1–2.3: (1) deduplicated kit t
 - avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: plan-review
+route: passed
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 887268826
+summary: Recheck confirmed all six plan-review findings (2.1–2.6) and both notes are cleanly resolved in commit 887268826
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## What was corrected
+- Finding 2.1: Added Task 5 live check (1 setup + 3 counted runs, $1.00 cost cap, realistic delivery-review fixture diff, 3-of-3 pass criterion) and documented the live-check decision in the Meaning, approved by the owner.
+- Finding 2.2: Removed the duplicated pure-decision sentence from `govkit/standards/testing.md:9` (moved into `code-design.md` rule 2) and trimmed `govkit/records/plan-ledger.md` triggers to point to the standards without repeating criteria (`kit-text` R1).
+- Finding 2.3: Added `Kit text proof` rows for `## Core rules`, `## Who does what`, and `**Isolation, fakes and test files.**` so 100% of Task 1 kit text is proved under `kit-text` R3.
+- Finding 2.4: Expanded Task 1 Proof to run `node govkit/bin/govkit.mjs standard code-design`, `standard testing`, and `tests/govkit/records.test.mjs`.
+- Finding 2.5: Split Task 3 into fast Task 3 (`text-limits.mjs`, `render.test.mjs`, `start-inputs.test.mjs`, `text-limits.test.mjs`) and narrowed Task 4 (`action-intent.test.mjs` and `hand-rereview.test.mjs` with `--test-name-pattern`).
+- Finding 2.6: Pinned `PATH.test`, pre-`atomic-1` `t.steps[].file` fallback, non-doc folder rule, extensionless scripts, and pure `.md`-with-identifiers tests in Tasks 2.1 and 2.3.
+- Notes 2.7–2.8: Noted `start-limits.txt` explicit owner presentation at completion, added `new:` before `tests/govkit/inputs.test.mjs` in `Parts affected`, clarified project test-runner scope in `testing.md`, and covered both full and bounded packets in Task 4.2.
+
+## Checked against
+Findings 2.1–2.6 and notes 2.7–2.8 in `plans/code-design-and-test-separation-standard/ledger.md` against commit `887268826` (`plans/code-design-and-test-separation-standard/plan.md`: Executive summary, Parts affected, What changes where, Kit text proof, Decisions, Risks and assumptions, How each scenario is shown, Tests, Documentation, Tasks 1–5).
+
+## Findings
+none
