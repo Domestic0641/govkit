@@ -2330,7 +2330,7 @@ function draftPlanRun(ctx, opts) {
   // The tasks part holds the blocks its template makes due, by the conditions the template carries.
   const simpleWork = lookFollows(asked)?.path === 'simple', tasksTemplate = ((x) => simpleWork ? x.replace(/^Where: <.*>$/m, 'Where: a worker') : x)(dueText(templateOf(kitRoot, 'plan', 'tasks'), entryDef(kitRoot, 'plan', 'tasks'), holds));
   const shared = sharedGuidance([]).map(l => `> ${l}`).join('\n');
-  const text = `# Plan: ${t.name}\n\n${shared}\n\n${withRatings(meaningDraft(meaningTemplate, wanted, scenariosOf(parsed, wanted)))}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
+  const text = `# Plan: ${t.name}\n\n${shared}\n${withRatings(meaningDraft(meaningTemplate, wanted, scenariosOf(parsed, wanted)))}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
   const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, ref)});
   writeFileSync(path, text);
   writeFileSync(approvalPath, approval);

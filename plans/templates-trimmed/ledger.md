@@ -806,3 +806,38 @@ summary: the owner's words on the route delivery corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 76ffa549c
+summary: Removed extra blank line after sharedGuidance in draftPlanRun (govkit/bin/lib/action.mjs)
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- `govkit/bin/lib/action.mjs:2333`: changed `${shared}\n\n` to `${shared}\n` in `draftPlanRun` so the shared instruction line sits contiguously with `> Items:` as expected by `tests/govkit/open.test.mjs:78`, settling delivery-review finding 11.1.
+
+## Proof observed
+- `node --test tests/govkit/open.test.mjs tests/govkit/record.test.mjs`: 59/59 passed (49.8 s): passed.
+
+## Differs from the task
+- Delivery correction for finding 11.1 (approved by owner "Yes"): re-run Task 1 proof (`node --test tests/govkit/record.test.mjs`) and project check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
