@@ -22569,3 +22569,787 @@ none needed.
 ## Supersedes
 
 none.
+
+---
+
+entry: 283
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Map repository surfaces, follow-ups, kit-text limits, and release/standard plumbing for the code-design and test-separation standard
+concerns: code-design-and-test-separation-standard
+status: open
+
+## Question
+Which repository surfaces, existing standards, review/planning/worker cards, rules, commands, release manifest entries, text-limit budgets, and follow-ups relate to adding a shipped code-design standard, updating `testing.md`, and adding plan/delivery review triggers under `review`? What does `kit-text` (R1–R5) require for kit-text additions/edits and size limits, and are there overlaps with `kit-logic-testable-in-memory`, `research-completeness`, or any other open items/follow-ups?
+
+Decision changed: Determines the exact files to create/edit, whether `govkit standard` and release/install packaging need code changes to ship a new standard, how tight `govkit/text-limits.txt` budgets are, and what requirements/content the 3 taken-up follow-ups bring in.
+
+## Where to look
+- `govkit/standards/` (all files, especially `testing.md`)
+- `govkit/cards/` (`planning.md`, `plan-review.md`, `delivery-review.md`, `worker.md`, `execute.md`, etc.)
+- `govkit/rules/` and `govkit/docs/placement.md`
+- `govkit/text-limits.txt` and `govkit/bin/text-limits.mjs`
+- `capabilities/review.md` and `capabilities/kit-text.md`
+- `govkit/bin/` (the `standard` command, release manifest / install / update scripts, and any tests covering standards)
+- Item files for `code-design-and-test-separation-standard` and `kit-logic-testable-in-memory`, plus open plan `research-completeness`
+- Follow-ups `a-code-design-standard-ownership-of-stat-20261207`, `record-refactoring-and-code-design-princ-20261214`, `code-test-separation-principles-and-temp-20261214`, and any other open follow-ups mentioning code design, refactoring, modularity, or test separation.
+
+## Budget and stop
+15 minutes. Stop once every affected file, current byte limit vs actual size, release/standard plumbing, capability requirement, and follow-up text is mapped with exact paths and line references.
+
+## Handed to
+Research worker (parallel worker 1) — repository fact-finding exceeds the planner's 3-file pre-research read limit.
+
+---
+
+entry: 284
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Survey coding/architecture/TDD best practices and lightweight agentic alignment frameworks for preventing design and test-coupling failures
+concerns: code-design-and-test-separation-standard
+status: open
+
+## Question
+What are the highest-leverage, minimum-viable coding/architectural/design and TDD/test-separation principles, and how do modern agentic engineering frameworks and workflows keep coding agents aligned with those standards across planning, implementation, and review without heavy static tooling or bloating agent context?
+
+Decision changed: Shapes the structure, rules, and concrete checks of the new code-design standard, the edits to `testing.md`, and the exact lightweight trigger points in govkit's planning, execution, and review cards so the solution is minimum-viable, low-token, and prevents agent drift rather than becoming ignored boilerplate.
+
+## Where to look
+Outside primary sources and engineering literature:
+1. Software design and modularity: Parnas (information hiding), Ousterhout (*A Philosophy of Software Design*: deep modules, information leakage, pass-throughs), Gary Bernhardt (Functional Core, Imperative Shell), Cockburn (Hexagonal / Ports & Adapters), Martin / Fowler (single ownership of state/boundaries, avoiding God modules and shotgun surgery).
+2. TDD and test separation: Beck, Fowler, Khorikov (*Unit Testing Principles, Practices, and Patterns*: behavioral vs structural coupling, refactoring resistance, isolating pure logic from I/O, avoiding cross-module prose/layout pinning in integration tests).
+3. Agentic engineering and alignment frameworks: Anthropic ("Building effective agents", Claude Code / CLAUDE.md / progressive disclosure / subagent review patterns), OpenAI / Codex / SWE-agent / Aider / Cursor rules / spec-driven and harness-driven workflows — specifically how they keep rules short and loaded just-in-time, separate authoring from review, enforce architectural invariants at plan time vs diff review time, and avoid rule fatigue / context bloat.
+
+## Budget and stop
+15 minutes. Stop once we have an evidence-backed synthesis of (a) the core design and test-separation invariants worth enforcing in a short standard, and (b) the lightweight agentic alignment mechanisms (when to load standards, what to check at plan time vs task/delivery review time, and anti-patterns in agent instructions) with cited primary sources.
+
+## Handed to
+Research worker (parallel worker 2) — openness is high and the owner explicitly requested comprehensive outside research into coding/architecture/TDD best practices and agentic alignment frameworks.
+
+---
+
+entry: 285
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Investigate dagster-etl's code-design and test-separation failures, their root causes, and how govkit could prevent them
+concerns: code-design-and-test-separation-standard
+status: open
+
+## Question
+In `/home/ubuntu/Dev/dagster-etl`, what are the concrete code-design and test-separation problems, what architectural/process/agentic factors contributed to them, and what specific lightweight standards and review triggers in govkit would have prevented or caught them early in future hosted projects?
+
+Decision changed: Grounds the new code-design standard, `testing.md` updates, and plan/delivery review triggers in real failure modes from an actual hosted project rather than abstract theory, ensuring govkit's minimum-viable solution directly prevents this class of failure in future projects.
+
+## Where to look
+Read-only inspection of `/home/ubuntu/Dev/dagster-etl` (do not write or modify anything there):
+- Directory layout, module sizes, dependency/import patterns, and largest or most-coupled files
+- Test suite structure, fixture/mocking patterns, slow vs fast tests, and signs of brittle/coupled tests or duplicated boundaries
+- Git history, `AGENTS.md` / `CLAUDE.md` / `.openspec-kit/` / governance or planning/review docs (and `/home/ubuntu/Dev/dagster-etl-roadmaps` if relevant) to understand what process/agentic factors allowed the problems to accumulate.
+
+## Budget and stop
+15 minutes. Stop once the top 4–6 structural and test-separation failure patterns are documented with concrete file paths and metrics, their root causes (code, test, and workflow/governance) are identified, and each failure mode is mapped to a candidate lightweight preventive check in govkit.
+
+## Handed to
+Research worker (parallel worker 3) — owner explicitly requested investigation of the `dagster-etl` project; read-only inspection of an external repo belongs in a research worker.
+
+---
+
+entry: 286
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Deepen outside research on coding-agent design/test failure modes, harness/context engineering, Tidy First, GOOS, and minimal enforcement patterns
+concerns: code-design-and-test-separation-standard
+status: open
+
+## Question
+What specific code-design and test-separation failure modes are documented in real-world coding-agent workflows (monolith appending, mock/structural test coupling, instruction-following degradation / rule fatigue), and how do additional established practices and agentic frameworks — specifically Kent Beck's *Tidy First?*, Freeman & Pryce's *GOOS* ("don't mock types you don't own", "listen to the tests"), Cockburn's Hexagonal / Ports & Adapters, Fowler/Böckeler on Context Engineering & Harness Engineering for coding agents, Aider (architect/editor), OpenHands/SWE-agent (critic/verifier), and Kiro/Spec-driven design gates — prevent these failures with minimal token and tooling overhead?
+
+Decision changed: Determines whether the minimum-viable `code-design.md` standard and plan/delivery review triggers should include explicit rules for (a) structural tidying/extraction before adding to an overgrown/mixed module (*Tidy First?*), (b) faking/stubbing only at owned external boundaries (*GOOS* / Ports & Adapters), and (c) exact context-budget / progressive-disclosure design so agent rule-following does not degrade.
+
+## Where to look
+Outside primary sources and practitioner literature (do not repeat what Research 2 already covered; build on it):
+- Kent Beck, *Tidy First?* (separating structural tidying from behavioral changes, coupling/cohesion, when to tidy before vs after)
+- Freeman & Pryce, *Growing Object-Oriented Software, Guided by Tests* ("don't mock types you don't own", "listen to the tests", walking skeleton)
+- Alistair Cockburn, Hexagonal Architecture / Ports & Adapters (keeping domain isolated from drivers and driven adapters)
+- Martin Fowler / Birgitta Böckeler (martinfowler.com) on Context Engineering, Harness Engineering, and architectural guardrails / fitness functions for coding agents
+- Aider (architect/editor separation, repo-map), Kiro (spec-driven design gate), OpenHands / SWE-agent (critic/verifier loops), and empirical findings on LLM instruction-following degradation / rule fatigue as prompt length grows.
+
+## Budget and stop
+15 minutes. Stop once each source area is checked with concrete citations and we have clear yes/no design implications for: (1) tidy/extract-before-growing rule, (2) boundary-only mocking/faking rule, and (3) optimal context size and trigger points for agent compliance.
+
+## Handed to
+Research worker (parallel worker 4) — fills the outside-research gaps left by Research 2 so the research is complete and comprehensive as requested by the owner.
+
+---
+
+entry: 287
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Verify dagster-etl causal evidence in plans, reviews, roadmaps, and guided-release contrast to confirm what prevented vs allowed monolith and test-coupling growth
+concerns: code-design-and-test-separation-standard
+status: open
+
+## Question
+In `/home/ubuntu/Dev/dagster-etl` (and `/home/ubuntu/Dev/dagster-etl-roadmaps`), what concrete evidence in archived plans, review records, roadmaps, and git history explains why `managed_runtime.py` (4,457 lines), `release_test_evidence.py` (5,696 lines), and `test_managed_runtime_core.py` (14,760 lines) grew unchecked, AND did the explicit module-size and layer rule in `.agents/rules/architecture.md` section 9 for `src/dagster_etl/release/guided/` actually keep `guided/` clean and well-separated in comparison?
+
+Decision changed: Converts our `dagster-etl` root-cause attribution from inference to observed evidence, and tests a natural experiment inside the same repo (`guided/` with explicit design/layer rules vs `lib/` and `release/` without them) to see what minimum-viable rule + review trigger actually works in practice.
+
+## Where to look
+Read-only inspection of `/home/ubuntu/Dev/dagster-etl` and `/home/ubuntu/Dev/dagster-etl-roadmaps` (do not write or modify anything there):
+- `src/dagster_etl/release/guided/` and its tests (`tests/release/test_guided*`): file sizes, function sizes, coupling, mock/private-import counts, and layer-enforcement tests compared against `managed_runtime.py` and `release_test_evidence.py`
+- Sample of archived change plans, reviews, and roadmaps (e.g. `history/openspec/changes/archive/`, `plans/`, `history/roadmaps/`, `/home/ubuntu/Dev/dagster-etl-roadmaps`) that touched `managed_runtime.py`, `release_test_evidence.py`, or `test_managed_runtime_core.py`, to see what planners and reviewers checked and what slipped past.
+
+## Budget and stop
+15 minutes. Stop once we have (a) the concrete `guided/` vs `lib/`/`release/` comparison metrics and (b) 3–5 concrete plan/review/commit examples showing how monolith growth and test coupling passed review without a design/separation trigger.
+
+## Handed to
+Research worker (parallel worker 5) — deepens Research 3's causal evidence from archived plans/reviews and the `guided/` natural experiment so the `dagster-etl` investigation is complete and comprehensive.
+
+---
+
+entry: 288
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Map of standards, cards, rules, limits, standard/release plumbing and follow-ups for the code-design and test-separation standard, plus kit-text R1-R5 and overlaps
+concerns: code-design-and-test-separation-standard
+answers: 1
+outcome: answered
+
+## Answer
+
+### 1. Existing standards and what the new standard would sit beside
+
+Observed at base `cc76b9247`:
+
+- `govkit/standards/` holds `testing.md`, `documentation.md`, `live-check.md` (`exists`).
+- `govkit/standards/testing.md` is the only standard that currently mentions code shape: line 9 says a decision is a plain function of its inputs with file/git/clock work at the edge; line 17 says exact-text assertions are only for stable machine-consumed contracts; line 27 says every paragraph above binds at every level and a planned/new/changed test breaking one is a finding of the review that reads it.
+- `govkit/standards/documentation.md` (27 lines) and `govkit/standards/live-check.md` (11 lines) are small, unrelated standards. `govkit/standards/live-check.md` has no opening paragraph sentence after its title (it starts with a numbered list), so `standardLine` in `render.mjs:49` uses its first numbered line.
+- `govkit/records/testing-guide.md:1` points projects at `govkit/standards/testing.md`. No code-design guide template exists (`missing`).
+- `capabilities/review.md` has R10 "The testing standard binds at review" at lines 273-291, with scenarios for a test breaking the standard, project level, move-up recommendation and simple work. There is no requirement yet for a code-design standard; the item `code-design-and-test-separation-standard` adds one under `review` at `items/code-design-and-test-separation-standard.md:31-44` (requirement lines 35-44, two scenarios lines 38-44).
+
+### 2. Cards, rules and review/planning triggers
+
+Observed:
+
+- `govkit/cards/planning.md`: `develop-meaning` lines 106-116 writes the Meaning and ratings; `write-tasks` lines 165-171 (ask-first) and `write-tasks-for-review` lines 172-179 (review-first) write Tests/Documentation and tasks. No plan step currently asks for code-design checks beyond the template's Tests/Documentation sections.
+- `govkit/cards/plan-review.md`: `check-tasks` lines 23-27, `check-documents` lines 28-32, `review-meaning` lines 39-44; there is no dedicated code-design review step. Any new trigger needs either an existing step's Ask/criteria (e.g. `check-tasks` or `check-documents`) or a new step plus its template section and record line in `govkit/records/plan-ledger.md`.
+- `govkit/cards/delivery-review.md`: `read-delivery` lines 16-20, `tests-and-documents` lines 42-46, `criteria-shown` lines 47-52; no dedicated code-design step. Its review template is `govkit/records/plan-ledger.md:130-185`.
+- `govkit/cards/worker.md`: `do-unit` lines 16-20; a worker receives the standards selected for the plan in its packet (`hand.mjs:625-653`).
+- `govkit/cards/execute.md`: lines 12-35; no code-design check at execution beyond worker task proof.
+- `govkit/rules/` relevant rules: `findings.md` (a finding is settled once by the planner; lines 6-13), `follow-ups.md` (lines 6-12; planning records taken-up/left/not applicable), `research.md` (lines 6-12; proportions and evidence), `ratings.md` (Reach lines 30-33 overlaps the follow-up's change-size/parts-affects point), `workers.md` (lines 8-23), `always.md` (lines 6-54). No existing code-design rule.
+- `govkit/docs/placement.md` controls where added text belongs: the row test lines 31-41 (standard at row 5, line 38, for criteria for one kind of work like tests/documents/agent text; rule at row 6, line 39, for criteria two or more actions share); table lines 53-60; size limits lines 64-84; kit-change procedure lines 86-105 (proof rows, kit-text requirements given to all sessions, both reviews check rows, read whole file first, write final wording, live check when agent behaviour changes).
+
+### 3. `kit-text` R1-R5 requirements (exact constraints)
+
+Observed in `capabilities/kit-text.md`:
+
+- **R1** lines 5-20: every sentence placed by seven principles; a command does/checks before text states it; judgments/proofs belong in record templates; cards show minimum; shared text lives once in a rule; fetched when needed; kept only with evidence; additions need a reason. Scenarios include command-does-it and duplicate-text findings, and a sentence with no evidence is a finding.
+- **R2** lines 22-41: every kit-text file and every action stage text has a size limit enforced by the project check, falls when text shrinks, rises only on owner yes. New file (card, rule, template or standard) needs a limit given with owner yes (lines 37-41). Over limit fails naming file/stage, size and limit (25-28); smaller must be lowered in same change (29-32); raise asked by name with old/new sizes (33-36).
+- **R3** lines 43-63: a plan changing kit text must add a Kit text proof row per added/removed/changed sentence, with its place by the principles and why no command/record holds it; kit fills before/after sizes and total; plan check refuses missing proof/file row; ask shows total growth, files/sizes and what was removed to pay; plan review and delivery review check each row.
+- **R4** lines 65-76: whenever a plan changes kit text, the kit gives the kit-text requirements to planner, task workers, plan reviewer and delivery reviewer, whatever capability the item belongs to; plans naming no kit text and not under kit-text get none.
+- **R5** lines 78-93: starts show only inputs the stage reads, plus follow-ups/research of touched capabilities; others counted with fetch command; inputs not read are one line.
+
+Consequences for this change: `govkit/cards/planning.md`, `plan-review.md`, `delivery-review.md`, and `govkit/records/plan-ledger.md`, plus `testing.md` and any rule edited, are kit text and each sentence added/changed needs a proof row and either a same-file cut or an owner-approved raise. A new `govkit/standards/<code-design>.md` needs its own `file standards/<name>.md <bytes>` line, which by R2 is an owner yes. All existing 48 entries (41 in `text-limits.txt` + 7 in `start-limits.txt`) are exactly at their limits: zero headroom everywhere (verified with `node govkit/bin/text-limits.mjs`; key entries: `file standards/testing.md` 6770/6770, `file cards/planning.md` 12673/12673, `file cards/plan-review.md` 3196/3196, `file cards/delivery-review.md` 3355/3355, `file records/plan-ledger.md` 7572/7572, `card planning intent/meaning/open/simple` 6979/6462/5382/6351, `card plan-review check/review/challenge` 2975/4209/4745, `card delivery-review whole` 4336/4336, `card worker review` 12661/12661, `start planning intent/meaning/open` 8877/8628/7289).
+
+### 4. Standard command, sizing and release/install plumbing
+
+Observed:
+
+- **`govkit standard <name>` needs no code change to print a new standard.** `govkit/bin/govkit.mjs:86` lists `standard`; dispatch at line 154 uses `session.mjs:42`, which calls `render.mjs:43` `standardNames` (reads all `*.md` in `standards/` sorted) and `render.mjs:44` `standardText` (reads `standards/<id>.md` whole). Unknown names are refused with the sorted names list.
+- **Packaging needs no code or manifest change.** `govkit/install-manifest.txt:7` names the folder `standards` (not individual files). `install.mjs:87-100` walks each manifest path recursively; `release.mjs:48-50` checks manifest paths exist. Adding `govkit/standards/code-design.md` ships automatically in the next release/install/update.
+- **Automatic delivery to cards/reviews/workers DOES need code changes.** `govkit/bin/lib/inputs.mjs:281-288` `standardsFor(text)` only adds `testing` when Tests is not none and `documentation` when Documentation is not none. There is no code-design trigger yet. `start-inputs.mjs:173` hard-codes only the testing and documentation lines in the planning `## Standards` block. `hand.mjs:625-653` and `action.mjs:787` use `standardsFor` to give standards to plan-review/delivery-review/execute/worker packets; the planning card uses `standardsFor` via `level.mjs:158`. `render.mjs:160` prints one line per standard in a card; `render.mjs:199` prints whole standards in a worker/whole packet.
+- **Text measurement needs code changes to cover a new standard's card/start entries.** `text-size.mjs:34` hard-codes `const STANDARDS = ['testing', 'documentation']`; card sizes use it at lines 42-47, start sizes at lines 127-129; `FOLDERS` line 14 includes `standards`, so the new file's own `file standards/<name>.md` entry is measured automatically. Adding the new standard to `STANDARDS` changes several card/start sizes (because the new standard line/whole text is included), requiring `text-limits.txt`/`start-limits.txt` updates and owner yes for any raised/new lines.
+- **Tests that pin current standard names/sets need updating.** `tests/govkit/render.test.mjs:132` asserts exact `standardNames(kit)` equals `['documentation', 'live-check', 'testing']`; lines 119-130 test standard card/whole lines. `tests/govkit/action-intent.test.mjs:109-120` asserts the refusal names `documentation, live-check, testing` (lines 119-120). `tests/govkit/start-inputs.test.mjs:88,118` assert the Standards section mentions testing. `tests/govkit/hand-rereview.test.mjs:68,134,214,704,716,733` assert whether `# Testing standard` text appears in packets. `tests/govkit/text-limits.test.mjs:15-19` enforces exact limits, and `tests/govkit/complete-merge.test.mjs:563-594` checks limit-raise reporting.
+- **Kit-text proof plumbing.** `govkit/records/plan.md:41-50` is the `## Kit text proof` template; `text-size.mjs` (proofSizes, changesBetween, etc. around lines 240-290) computes before/after sizes and limit changes. `govkit/docs/placement.md:64-105` and `capabilities/kit-text.md` R2-R4 govern this.
+
+### 5. Follow-ups taken up and other overlaps
+
+Observed from records branch (`records` at `a293b2f21`):
+
+- **`a-code-design-standard-ownership-of-stat-20261207`** (`follow-ups/a-code-design-standard-ownership-of-stat-20261207.md`): title line 1 asks for "A code design standard: ownership of state, replaceable interfaces, size and complexity as review triggers, a change-size convention"; why lines 3-5 (old kit plan item 3 never started; no code standard; 13% of old review findings were code size/opacity); seen lines 6-8 (`govkit/audit/old-roadmaps-review-20261207.md` B3/C; old idea lines 304-312); owner "Yes to all."; possible approach line 12-13 (standard beside testing.md, applied in planning and review; partially overlaps Reach rating and plan's Parts affected/levels); not checked lines 15-16 (which complexity measure; how change-size convention sits with Reach rating); status taken line 32.
+- **`record-refactoring-and-code-design-princ-20261214`** (`follow-ups/record-refactoring-and-code-design-princ-20261214.md`): title line 1; why lines 3-4 says owner asked to capture functional-core/imperative-shell, single-owner boundaries, atomic state ownership, incremental seam extraction, and replaceable test edges as govkit rules for all hosted projects; seen line 6 (planning discussion on execution-loop-fixes); owner "Approve follow up and plan"; status taken line 33.
+- **`code-test-separation-principles-and-temp-20261214`** (`follow-ups/code-test-separation-principles-and-temp-20261214.md`): title line 1; why lines 3-4 records templates-trimmed evidence: inserting one shared `>` line in `newEntry/draftPlanRun` broke unrelated integration tests (`record.test.mjs`, `open.test.mjs`, `action-intent.test.mjs`) pinned to full rendered draft prose/layout, and `draftPlanRun` bypassed `newEntry`; lists principles (1) one owner per concern, (2) functional core / imperative shell, (3) narrow explicit contracts, (4) tests assert only their own contract never another module's prose/layout, (5) full failure visibility without tail truncation; for `review` line 29; status taken line 33.
+- **`a-refactoring-path-measure-existing-test-20261207`** (`records:follow-ups/a-refactoring-path-measure-existing-test-20261207.md`) is still `open` (line 32): a refactoring path to measure existing tests/code/documents against a standard, set capped targets, fix safely and re-check; overlaps this item's theme and `kit-logic-testable-in-memory` but is not taken up; the brief's "Not included" names refactoring govkit's own modules/slow tests and leaves the general refactoring path open.
+- **`kit-logic-testable-in-memory`** (`records:items/kit-logic-testable-in-memory.md`) is `wanted`; depends on `small-tests-by-default` and this item (lines 27-29); no requirement changes (line 31-32); out of scope for this change except it sets the review bar and then refactors existing seams. No content conflict, only sequencing.
+- **`research-completeness`** (`records:items/research-completeness.md`) is `wanted` (line 203), depends on `mechanical-execution-loop` (lines 31-32); changes `research`, `sessions` and adds a `review` requirement "Reviewers receive complete and attributable research" (lines 156-176). Its planning is in progress in `/home/ubuntu/Dev/osgk-minimal/.govkit/worktrees/research-completeness/.govkit/drafts/plan-research-completeness/` (item, question/report, approvals, hand-brief); a refresh draft exists in `/home/ubuntu/Dev/osgk-minimal/.govkit/drafts/plan-research-completeness-refresh/`; no `plans/research-completeness/plan.md` is committed on main, records or the change branches. Its only overlap with this change is shared kit text (`capabilities/review.md`, possibly `govkit/text-limits.txt` limit lines and review cards/rules); it does not define the code-design standard.
+- Other open follow-ups matching design/refactoring/test-separation keywords: only `a-refactoring-path...` (above) materially overlaps; `a-capability-for-self-improvement...` matched only generic wording and is unrelated.
+
+Inference/confidence: high on paths, line references, counts and plumbing; medium on which existing card steps the planner will extend versus add, because that is a design choice for the Meaning. Limits: read-only unit; no tests run and no files changed.
+
+## Repository surfaces
+
+- `capabilities/kit-text.md` — R1-R5 constraints at lines 5-93; governs placement, limits, proof, distribution and start inputs. `exists`
+- `capabilities/review.md` — R10 testing-standard binding at lines 273-291; target capability for the added requirement. `exists`
+- `capabilities/research.md` — R1-R4 research requirements; `research-completeness` overlap only. `exists`
+- `govkit/standards/testing.md` — existing testing standard, 6770 bytes; line 9 plain-function/decision rule, line 17 text assertions, line 27 binding-at-review; likely edit target. `exists`
+- `govkit/standards/documentation.md` — existing standard, unrelated; model for opening paragraph. `exists`
+- `govkit/standards/live-check.md` — existing standard, unrelated. `exists`
+- `govkit/standards/code-design.md` — proposed new standard file, `missing`
+- `govkit/cards/planning.md` — steps 14, 19, 20 (lines 106-116, 165-179); standard delivery to planning card at `level.mjs:158`. `exists`
+- `govkit/cards/plan-review.md` — check-tasks/check-documents/review-meaning (lines 23-32, 39-44), no code-design step. `exists`
+- `govkit/cards/delivery-review.md` — read-delivery/tests-and-documents/criteria-shown (lines 16-20, 42-52), no code-design step. `exists`
+- `govkit/cards/worker.md` — do-unit lines 16-20; standards delivered by hand packet. `exists`
+- `govkit/cards/execute.md` — lines 12-35; no code-design check. `exists`
+- `govkit/rules/findings.md`, `follow-ups.md`, `research.md`, `ratings.md`, `workers.md`, `always.md` — shared rules; `ratings.md` Reach lines 30-33 overlap follow-up's change-size point. `exists`
+- `govkit/docs/placement.md` — placement test lines 31-41, table 53-60, limits 64-84, kit-change proof lines 86-105. `exists`
+- `govkit/text-limits.txt` — 41 file/card limits, all exact; new standard needs a new line. `exists`
+- `govkit/start-limits.txt` — 7 start-section limits, all exact. `exists`
+- `govkit/bin/text-limits.mjs` and `govkit/bin/lib/text-size.mjs` — measure/compare/lower; `STANDARDS=['testing','documentation']` line 34; `FOLDERS` line 14; `proofSizes` and limits functions later. `exists`
+- `govkit/records/plan.md` — Kit text proof template lines 41-50. `exists`
+- `govkit/records/plan-ledger.md` — plan-review template 26-95 and delivery-review template 130-185; place for review-trigger sections. `exists`
+- `govkit/records/testing-guide.md` — line 1 points to testing standard. `exists`
+- `govkit/bin/lib/inputs.mjs` — `standardsFor` lines 281-288 only testing/documentation. `exists`
+- `govkit/bin/lib/start-inputs.mjs` — Standards block line 173 hard-codes testing/documentation. `exists`
+- `govkit/bin/lib/render.mjs` — `standardNames` line 43, `standardText` line 44, `standardLine` line 49, card standard lines 160, whole standards line 199. `exists`
+- `govkit/bin/lib/session.mjs` — `standard` command line 42. `exists`
+- `govkit/bin/govkit.mjs` — `standard` verb lines 86, 109, 112, 154. `exists`
+- `govkit/bin/lib/action.mjs` — uses `standardsFor` at line 787 for plan-review/execute/delivery-review cards. `exists`
+- `govkit/bin/lib/hand.mjs` — `standardsFor` in worker packets lines 625-653. `exists`
+- `govkit/bin/lib/level.mjs` — planning card with `standardsFor` at line 158. `exists`
+- `govkit/install-manifest.txt` — `standards` folder line 7. `exists`
+- `govkit/bin/lib/install.mjs` — manifest parsing line 50, recursive release read lines 87-100, release manifest check lines 119+. `exists`
+- `govkit/bin/lib/release.mjs` — manifest existence check lines 48-50. `exists`
+- `govkit/docs/install-and-update.md` — release/install/update doc; manifest described around lines 32-51. `exists`
+- `tests/govkit/render.test.mjs` — standards tests lines 119-132; exact `standardNames` assertion line 132. `exists`
+- `tests/govkit/action-intent.test.mjs` — standard command tests lines 109-120; exact refusal names lines 119-120. `exists`
+- `tests/govkit/start-inputs.test.mjs` — Standards block assertions lines 83-118. `exists`
+- `tests/govkit/text-limits.test.mjs` — exact limit test lines 15-19 and lowering/proof tests. `exists`
+- `tests/govkit/hand-rereview.test.mjs` — packet standard text assertions lines 68, 134, 214, 704, 716, 733. `exists`
+- `tests/govkit/complete-merge.test.mjs` — limit-raise/owner-words tests lines 563-594. `exists`
+- `records:items/code-design-and-test-separation-standard.md` — current item at lines 1-62; requirement lines 35-44; taken-up follow-ups lines 46-50. `exists`
+- `records:items/kit-logic-testable-in-memory.md` — dependent wanted item, lines 1-49. `exists`
+- `records:items/research-completeness.md` — overlapping wanted item, lines 1-203. `exists`
+- `records:follow-ups/a-code-design-standard-ownership-of-stat-20261207.md` — taken follow-up, lines 1-32. `exists`
+- `records:follow-ups/record-refactoring-and-code-design-princ-20261214.md` — taken follow-up, lines 1-33. `exists`
+- `records:follow-ups/code-test-separation-principles-and-temp-20261214.md` — taken follow-up, lines 1-33. `exists`
+- `records:follow-ups/a-refactoring-path-measure-existing-test-20261207.md` — open related follow-up, lines 1-32. `exists`
+- `.govkit/drafts/plan-research-completeness/` in `../research-completeness` worktree and `.govkit/drafts/plan-research-completeness-refresh/` — in-progress research-completeness drafts, not a committed plan. `exists`
+- Any existing code-design rule, standard, review step or code-design template — none found; searched `govkit/standards/`, `govkit/rules/`, `govkit/cards/`, `govkit/records/`, `capabilities/`, `tests/govkit/` and `plans/`. `missing`
+
+## External sources
+
+None needed. This unit maps repository surfaces only; outside best-practice and dagster-etl research belong to the other research workers.
+
+## What this changes
+
+- **Rules in:** add `govkit/standards/<code-design>.md` (file line in `text-limits.txt` needs owner yes); update `testing.md` by cutting in-file text or obtaining an owner-approved raise; add code-design triggers in plan-review and delivery-review (and likely planning task/meaning wording) via existing steps or new steps plus matching `records/plan-ledger.md` sections, with a Kit text proof row for every changed/added sentence; update `standardsFor`/`start-inputs`/`text-size.mjs STANDARDS` if the new standard should be given automatically to planning/review/worker packets; update the pinned standard-name and packet tests; keep release/install manifest untouched (folder already ships) and `govkit standard` untouched (dynamic discovery).
+- **Rules out:** assuming any kit-text headroom (all 48 limits exact); adding a new standard file without a limit line/owner yes; relying on manifest edits or a new command to print/ship the standard; touching `kit-logic-testable-in-memory`'s refactoring scope or the open refactoring-path follow-up; treating `research-completeness` as a dependency or conflict beyond shared `review`/kit-text surfaces.
+
+## Not checked
+
+- No tests or project check were run; this is a read-only mapping unit and nothing in the change worktree was changed.
+- Outside literature, agentic-framework survey and `/home/ubuntu/Dev/dagster-etl` were not inspected (other research workers).
+- Did not read every line of `action.mjs`, `hand.mjs`, `install.mjs` or all plan/ledger files; focused on the surfaces named in the question.
+- Did not inspect `change/phase-one-follow-up-hygiene` or other open plans beyond `research-completeness`; a keyword search found no other open plan touching the code-design standard, but concurrent limit-list edits could clash at merge as `placement.md:82-84` notes.
+
+## Supersedes
+
+none
+
+---
+
+entry: 289
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Highest-leverage design invariants (single ownership of state/decisions, pure decisions with I/O at the edge, deep module interfaces, behaviour-not-structure tests) and lightweight agentic alignment (short just-in-time standards, fresh reviewers, plan-time design check and diff-time review trigger, deterministic checks for hard rules)
+concerns: code-design-and-test-separation-standard
+answers: 2
+outcome: answered
+
+## Answer
+
+### 1. Core design and test-separation invariants worth enforcing in a short standard
+
+**Observation (from sources, high confidence):**
+
+1. **One owner per design decision and per piece of mutable state.** Parnas's information-hiding criterion puts each design decision likely to change inside one module and keeps it out of the interfaces between modules (`decisions likely to change`, `only assumptions considered unlikely to change appear in interfaces`). Ousterhout names the failure **information leakage**: the same design decision is spread across several modules, often from temporal decomposition (split by steps in a sequence rather than by knowledge); he also flags **shallow modules** and **pass-through methods** whose interfaces add complexity without hiding anything.
+2. **Keep decisions pure; keep effects at the edge.** Functional Core / Imperative Shell (Bernhardt, RubyConf 2012) keeps business rules in pure functions that take plain data and return values/decisions, while the shell does database, network, filesystem, clock and side effects. This matches the existing govkit testing standard sentence ("A decision ... is a plain function of its inputs, with file, git and clock work kept at the edge, so its test needs no repository").
+3. **Tests bind observable behaviour through the outside interface, not internal structure.** Khorikov distinguishes *behavioural* coupling (assert returned values, visible state, meaningful external effects; survives a behaviour-preserving refactor) from *structural* coupling (assert internal call order, private collaborators, implementation shape; fails after refactor, causing false alarms). His practical rule: test what the system does, not how; mock only at a real external boundary or a meaningful side effect, not to mirror every internal collaboration. Fowler's test pyramid gives the same economics: many focused low-level tests, fewer broad ones, because broad/UI tests are slow and brittle; the intermediate "subcutaneous" layer tests through a service/API interface.
+4. **Do not pin another module's prose, layout or private representation in an integration or cross-module test.** A cross-module test belongs at the module's interface/contract: it should assert the behaviour and stable machine-consumed contract, not copy the other module's report prose, formatting, HTML/layout, private keys or internal text. govkit's testing standard already says exact-text assertions are tests only for stable machine-consumed contracts and prose presence is never proof of writing quality. The new standard should extend that principle explicitly to *another module's* prose/layout in integration tests.
+5. **Refactoring resistance is the health check on a test.** If a behaviour-preserving reorganisation of the implementation breaks a large share of tests, the tests are coupled to structure. Beck's TDD cycle and Fowler's summary make refactoring an explicit step (test → code → refactor), and Khorikov's refactoring-resistance measure makes that observable. This is a review heuristic, not a mandate for strict test-first everywhere (govkit's testing standard already lists "no test-first method" under "Left out").
+
+**Inference (medium confidence, within this codebase's direction):**
+
+A minimum-viable standard needs only four short paragraphs: (a) one owner for each boundary, decision and piece of state (name the duplicated boundary/state as the failure); (b) pure decision functions with effects in a thin shell; (c) deep modules/interfaces that hide decisions, no pass-throughs or leaked representation; (d) tests assert behaviour at the outside interface and do not pin internal structure or another module's prose/layout. Everything else (naming, coverage, size metrics, linters) can be left out or referred to existing testing/documentation standards. The current `govkit/standards/testing.md` already carries most of (b)/(d); the gap is a named design standard and explicit cross-module coupling language, not a new testing methodology.
+
+### 2. Lightweight agentic alignment mechanisms
+
+**Observation (from sources, high confidence):**
+
+- **Keep always-on context short and load standards just in time.** Anthropic's Claude Code docs say `CLAUDE.md` is loaded into every session, so every line costs attention on every task, and it should hold only what Claude cannot infer from the repo (commands, misleading patterns, non-repo decisions, corrections seen twice). Cursor's project rules support per-file glob attachment and description-triggered rules (secondary summaries of `.mdc` frontmatter: `alwaysApply`, `globs`, `description`), and AGENTS.md supports nested directory files that override broader guidance. This is "progressive disclosure": a short pointer in always-on context, full standard loaded only when the work touches it.
+- **Use deterministic harness checks for guarantees, instructions for judgment.** Anthropic separates *non-deterministic* instructions (prompt, `CLAUDE.md`, skills — the model decides) from *deterministic* enforcement (hooks, deny rules, tests, typechecks, managed settings). If something must always happen or never happen, a written line is not a guarantee. For govkit this maps to: mechanical checks stay code (proofs, changed-file check, text limits); design and test-separation are judgment criteria in a standard/review; anything mechanically checkable later belongs in a check, not stronger prose.
+- **Separate authoring from review.** Anthropic lists "getting a reviewer that hasn't seen how the code was written" as a prime subagent use, and its evaluator-optimizer workflow pairs a producer with a grader against clear criteria. OpenAI's Codex review rules put concise, scoped, repository-specific review guidance in `AGENTS.md`, flag consequential mistakes with a safe path/exception, and explicitly reserve formatting/lint for CI. govkit already has fresh review (`review` R2/R5 and `by-independent-review`) and plan/delivery separation.
+- **Put architectural checks at plan time, diff judgement at delivery time.** Spec Kit shows the phase-gate pattern: a project constitution is checked in plan before tasks/implementation. OpenAI's custom review-rules post says some issues are hard to spot from the diff alone and puts reviewer context close to code; Anthropic's plan/spec workflow advises writing a spec first, then starting a fresh session to build from it.
+- **Make instructions specific and tied to observed mistakes.** Anthropic says a rule earns its place when a real mistake showed it would prevent one, and generic advice ("test thoroughly") is weaker than a concrete command or example. OpenAI says keep rules concise, explain the behaviour and safe path, and avoid contradictions or stale guidance.
+
+**Inference for govkit's trigger points (medium-high confidence):**
+
+- **Plan time:** When a plan adds or moves a boundary/module, owns state, or crosses modules, require one short line in the plan (Parts affected / Decisions / Tests) naming the boundary and its owner. `plan-review`'s `check-documents` (or `review-meaning`) checks the design and the planned tests against the code-design standard; it does not demand a design document for small edits. This catches duplicated boundaries before code exists and needs no static tooling.
+- **Task time / worker:** Keep the task packet minimal; include the standard reference only when the task changes code structure or tests (`units/standard loaded when the task is not wiring/data`). Workers do not run extra static tools.
+- **Delivery time:** `delivery-review`'s `tests-and-documents` or a single new review question checks the diff for duplicated boundary/state, mixed pure/I/O concerns, pass-through/shallow extraction, and integration tests that pin another module's prose/layout. A hit is a finding under the new requirement, settled normally. The mechanical check keeps doing proofs and changed-file checks; semantic design stays in review.
+- **Anti-patterns to avoid:** long always-loaded code-design prose; generic "write clean code / test thoroughly" rules; duplicating the testing standard instead of cross-referencing; relying on a prompt/rule for a guarantee a check could enforce; adding a design checklist to every simple plan; requiring universal TDD, coverage targets or complexity metrics; rules never exercised by a real mistake or trigger example.
+
+## Repository surfaces
+
+- `govkit/standards/testing.md` — exists. Already binds behavioural tests through the outside interface, decisions as plain functions with file/git/clock at the edge, exact-text assertions only for stable contracts, and lists what is left out (no coverage target, no test-first method, no ratios). It is the closest existing standard and the place to cross-reference or minimally edit.
+- `govkit/standards/documentation.md` — exists. Shows the short-standard shape (numbered criteria, "Who does what" by planning/plan review/task/delivery review) to copy for a code-design standard.
+- `govkit/standards/code-design.md` — missing. Proposed new shipped standard.
+- `govkit/records/plan.md` — exists. Has `## Tests` and `## Documentation`, no code-design/architecture section; the plan-time trigger can live in the existing Meaning/Parts/Tests wording or a small new criterion without adding a large section.
+- `govkit/cards/planning.md` — exists. Steps 19/20 (`write-tasks`, `write-tasks-for-review`) write Tests and Documentation; the plan-time design trigger would attach there only if it cannot live in the plan template/standard.
+- `govkit/cards/plan-review.md` — exists. `check-documents` checks Tests and Documentation; `review-meaning` checks tasks against meaning. Natural plan-review trigger for design boundaries and test separation.
+- `govkit/cards/delivery-review.md` — exists. `tests-and-documents` checks planned tests/documents were made; currently has no explicit diff check for duplicated boundaries/mixed concerns or tests pinning another module's prose/layout. Natural delivery trigger.
+- `govkit/cards/worker.md` — exists. Worker does one bounded task; currently no code-design reference. Keep it out unless the standard is loaded just-in-time for structural tasks.
+- `govkit/capabilities/review.md` — exists. Requirement R10 "The testing standard binds at review" models how a standard gets a review finding; the new requirement "Code and tests follow the code-design and test-separation standard" belongs here (matching the approved item's two scenarios). R2/R5 and fresh-review wording already give author/reviewer separation.
+- `govkit/capabilities/execution.md` — exists. R6 says workers return evidence and commit nothing; aligns with review/finding flow after design findings.
+- `govkit/docs/placement.md` — exists. Row 5 puts criteria for one kind of work in a standard when the plan's section for it is not "none"; row 6 puts shared criteria in a rule; the test also warns against adding text the command can hold. Size-limit rules: a raise or new file line needs the owner's yes; prefer funding added text by cutting other text.
+- `govkit/text-limits.txt` — exists. Current exact limits include `file standards/testing.md 6770`, `card planning.md 12673`, `card delivery-review whole 4336`, `card plan-review check 2975`, `card plan-review review 4209`. A new `standards/code-design.md` line and any card growth need owner words or cuts.
+- `govkit/standards/live-check.md` — exists. A live check applies when kit text changes what an agent does.
+- `govkit/records/testing-guide.md` — exists. Project-level testing template; no design-guide counterpart, and none seems needed for the minimum-viable standard.
+- `plans/code-design-and-test-separation-standard/` — missing. No plan directory exists yet; planning is at the meaning draft stage (`.govkit/drafts/plan-code-design-and-test-separation-standard/brief.md` holds the brief and item scope).
+
+## External sources
+
+- **Parnas, D. L. (1972), "On the criteria to be used in decomposing systems into modules", Communications of the ACM**, https://dl.acm.org/doi/10.1145/361598.361623 — modules should be divided by information hiding, each hiding a design decision likely to change; interfaces expose only assumptions unlikely to change. Primary source for single ownership / hidden decisions.
+- **Ousterhout, J., *A Philosophy of Software Design*, 2nd ed., chapters 4–5 (public chapter summary)**, https://yingang.github.io/aposd2e-zh/en/summary.html and ch05 — deep modules hide a lot behind a small interface; information leakage is the same design decision spread across modules; shallow modules and pass-throughs add complexity without hiding it.
+- **Bernhardt, G. (2012), "Boundaries", RubyConf 2012**, https://confpad.io/conferences/rubyconf-2012/boundaries — Functional Core / Imperative Shell: pure core takes data and returns values/decisions; imperative shell handles database/IO and passes values at the boundary.
+- **Khorikov, V., *Unit Testing Principles, Practices, and Patterns* (infographic and "Mocks aren't your friend")**, https://khorikov.org/files/infographic.pdf and https://khorikov.org/5-unit-testing-mistakes/3-mocks-arent-your-friend/ — behavioural vs structural coupling, refactoring resistance, and mocking only meaningful boundaries/external dependencies rather than internal collaborations.
+- **Fowler, M., "Test Pyramid" (bliki, revisions 2012–2017)**, https://martinfowler.com/bliki/TestPyramid.html — many fast low-level tests, fewer broad tests; broad/UI tests are slow and brittle; intermediate subcutaneous layer; explicitly not a fixed ratio.
+- **Fowler, M., "Test Driven Development" (bliki, 2023)** and **Beck, K., "Canon TDD" (2023)**, https://martinfowler.com/bliki/TestDrivenDevelopment.html and https://newsletter.kentbeck.com/p/canon-tdd — write a failing test, make it pass, refactor; tests drive design and refactoring is an explicit step. Use as support for refactoring-resistance, not as a mandate to override govkit's "no test-first method".
+- **Anthropic (2024-12-19), "Building effective agents"**, https://www.anthropic.com/research/building-effective-agents — start with simple, composable patterns; workflows for predictability; ground truth from environment at each step; evaluator-optimizer workflow when evaluation criteria are clear.
+- **Anthropic, "Best practices for Claude Code" (current docs, fetched 2026-12-14)**, https://code.claude.com/docs/en/best-practices — `CLAUDE.md` loads every session and should stay short, holding only what cannot be inferred from the repo; deterministic hooks/CI/tests vs non-deterministic prompt/`CLAUDE.md` instructions; subagents keep large output out of main context and give "a reviewer that hasn't seen how the code was written".
+- **OpenAI, "Custom Code Review rules for Codex"**, https://developers.openai.com/blog/custom-code-review-rules-for-codex — concise, scoped review rules in `AGENTS.md` close to the code, flag consequential cross-boundary mistakes and give a safe path/exception; leave formatting/lint to CI; test rules against triggering and non-triggering cases.
+- **OpenAI, "Custom instructions with AGENTS.md"**, https://learn.chatgpt.com/docs/agent-configuration/agents-md — nested `AGENTS.md`/`AGENTS.override.md` files, later/nearer files override broader ones, 32 KiB combined cap by default; keep rules concise and reserve formatting/lint for CI.
+- **AGENTS.md open format**, https://agents.md/ — plain Markdown, predictable "README for agents" location, no schema, nested files supported.
+- **GitHub Spec Kit docs (quickstart/cheat-sheet)**, https://github.github.io/spec-kit/quickstart.html and https://github.github.io/spec-kit/cheat-sheet.html — project constitution plus specify → plan → tasks → implement → converge, with the plan phase checking the constitution before implementation. Example of a phase-gated design/constraint check.
+- **Cursor project rules summaries (secondary; `.mdc` frontmatter)**, https://portableagentcontext.com/docs/cursor-rules/ — three loading modes: `alwaysApply: true` (every session), `globs` (auto-attached for matching files), `description` only (agent decides relevance). Lower confidence because these are third-party summaries; the pattern (scoped/just-in-time rules) is corroborated by AGENTS.md nesting and Anthropic skills/docs.
+
+## What this changes
+
+- **Rules in:** a short shipped code-design standard whose four core paragraphs are (1) single owner for each design decision/state, no duplicated boundary or derived state; (2) pure decision logic with file/git/clock/network at a thin shell; (3) deep module interfaces hiding decisions, no pass-throughs/shallow wrappers/leaked representation; (4) tests coupled to behaviour through the outside interface, not internal structure or another module's prose/layout; business logic tested without a repository; broad/integration tests only where smaller tests cannot prove the claim.
+- **Rules in (process):** plan-time check that a change creating/moving a boundary or state names its owner and planned tests in the plan; plan-review checks that before code; delivery-review checks the diff for duplicated boundary/mixed pure-I/O concerns and tests pinning another module's prose/layout, as a finding under the new `review` requirement.
+- **Rules in (limited testing.md edit):** cross-reference the code-design standard and state that tests do not pin another module's prose or layout; keep existing "Left out" list (no coverage target, no test-first method, no ratios, no mutation testing).
+- **Rules out:** static dependency-graph/complexity linter tooling (explicitly out of the item's scope); a mandatory universal TDD method or coverage numbers; always-loading a long design standard into every session; a large new plan section or design document required for every small change; refactoring govkit's own modules (separate item `kit-logic-testable-in-memory`).
+- **Implication for size budget:** adding a standard file's first `text-limits.txt` line plus any card/record text needs the owner's words, so the standard must be very short and any card growth paid for by cuts or by placing shared criteria in the standard/review wording instead of duplicating across cards.
+
+## Not checked
+
+- Did not investigate `dagster-etl` (separate research question 3).
+- Did not read every plan ledger or run any repository tests; no code or kit text changed, so no proof was run.
+- Did not fetch Cursor's official documentation page directly; Cursor loading modes rest on secondary summaries and are marked lower confidence.
+- Did not measure actual token/attention cost of a new standard or verify how `govkit standard`/install packaging ships a new standard file (question 1's surface mapping).
+- Did not search for empirical studies on agent rule fatigue beyond vendor guidance; the synthesis relies on primary engineering/vendor docs and established design/testing literature.
+
+## Supersedes
+
+none
+
+---
+
+entry: 290
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Investigate dagster-etl's code-design and test-separation failures, their root causes, and how govkit could prevent them
+concerns: code-design-and-test-separation-standard
+answers: 3
+outcome: answered
+
+## Answer
+
+Observation: I inspected `/home/ubuntu/Dev/dagster-etl` read-only (source, tests, rules, docs, plans, history, git log) on 2026-12-14. Metrics below are from line counts, AST import scans, grep counts and git history; no tests were run and no file in dagster-etl was changed. Confidence is high for the counts and paths, medium for causal attribution to workflow factors, because that is inferred from rules and commit structure rather than from individual session transcripts.
+
+### Question 3: concrete code-design and test-separation problems, contributing factors, and lightweight govkit checks
+
+#### Pattern 1 — Feature modules grew into mixed-responsibility monoliths
+
+Observations:
+- `src/dagster_etl/release/release_test_evidence.py` is 5,696 lines; `src/dagster_etl/lib/managed_runtime.py` 4,457; `src/dagster_etl/lib/runtime_acquisition.py` 3,401; `src/dagster_etl/lib/pbi_model.py` 3,225; `src/dagster_etl/lib/backends/sharepoint.py` 2,218. 52 Python modules under `src/dagster_etl` are at or above 500 lines.
+- `managed_runtime.py` mixes CLI parser construction, environment qualification, workspace/process orchestration, publication and cleanup. Functions include `_run_command` (578 lines), `_execute_managed_run` (545), `run_managed_workspace` (337), `build_parser` (326).
+- `release_test_evidence.py` alone mixes AST catalog reading, git tree/dirty checks, coverage record I/O, selection, pytest session recording, timing and evidence reporting (dozens of unrelated top-level functions from line 124 onward).
+- Git history shows feature-by-feature accumulation in place: 159 commits touching `managed_runtime.py` and 27 touching `release_test_evidence.py`; 9,345 commits overall.
+
+Inference: each plan added its slice to the existing module because that was the cheapest place to put it, and no rule asked for decomposition once a module or function crossed a coherence threshold. The project's architecture rule (``.agents/rules/architecture.md` section 9) sets a roughly 500-line module target only for the guided-release package (`src/dagster_etl/release/guided/` and two `guided_release*` files); it does not apply generally. `.agents/rules/code.md` has style and ETL rules but no module-size, function-size, or separation guidance.
+
+Candidate lightweight govkit preventive checks:
+- Add a code-design standard: a module has one responsibility, a size target (for example ~500 lines, with an owner-approved reason to exceed), and a separation rule that policy/decision code is pure and I/O sits at edges. Keep it advisory, not a hard limit.
+- Add a planning/delivery review trigger: when a change grows an existing module by more than a small amount or touches a module already above the size target, the plan states whether the change is an extraction/decomposition and the reviewer asks for one. Do not require a new tool for this.
+- Optional cheap report (not a gate): list files over the threshold and functions over ~75 lines in the project, so a planner sees the candidates before choosing where to add code.
+
+#### Pattern 2 — Production code carries test-only surfaces, and tests bind to private internals
+
+Observations:
+- `src/dagster_etl/lib/managed_runtime.py` defines `_qualify_test_local_paths` (line 765) and `_qualify_test_execution_boundary` (line 862), called from production code paths (lines 401, 2223, 4214) to enforce test-runtime boundary checks.
+- `tests/runtime/test_managed_runtime_core.py` imports both private functions (lines 36-37) and tests them directly, and also imports seven private helpers from `tests/support` (`_component_test_artifacts`, `_sealed_test_component_index`, `_write_release_index`, `_write_zip`, `_sha256`, `_fixture_eligible_index_payload`, `_select_install_temp_root`).
+- Across tests there are 928 private-name references (`._` or `import _...`) in grep, including `_download_cache_root`, `_valid_powerbi_component_artifacts`, `_write_shortcut_manifest`, `_perform_separate_sync`, `_managed_sync_refresh_bootstrap`. 1,598 `monkeypatch.setattr(` calls appear across the suite; 174 of 296 test files use monkeypatch/mock. `test_managed_runtime_core.py` contains 503 such references, including an `autouse` fixture that patches publication lock functions and `SharePointCanonicalRemote.upload_file`.
+- Tests reach into production module objects (`managed_runtime_module`, `finalization_module`, `acquisition`, `lifecycle`, `workspace_module`) and patch their attributes.
+
+Inference: because the test rules push for cheap, isolated tests and there is no explicit rule about what a test may depend on, the easiest way to isolate side effects was to patch private functions and export test-only helpers from production modules. The production module and its tests then evolve together, so tests break on refactoring even when behavior is unchanged, and test concerns leak into shipped code.
+
+Candidate lightweight govkit preventive checks:
+- `testing.md`/code-design standard: a test normally exercises a module's public behavior through a small, named interface; importing another module's `_private` name or a test-only hook in product code is a review trigger. Patching at the I/O boundary (remote, subprocess, clock, filesystem) is preferred over patching internal helpers.
+- Plan/delivery review trigger: "adds a private or test-only function to product code for tests to call" and "test imports private symbol from another package" require a stated reason or a move to a public/test-support boundary.
+- Optional AST check (advisory) for test files importing names beginning with `_` from `src` packages, and for test-oriented helper names in product modules.
+
+#### Pattern 3 — Tests assert on source text and implementation structure
+
+Observations:
+- 96 test files read source text or parse Python AST (`read_text()`, `ast.parse`, `inspect.getsource`).
+- Concrete structural test: `tests/publication/test_canonical_publication.py:3005-3016` (`test_canonical_writer_reachability_is_closed`) reads source with `inspect.getsource(...)` for five production functions and asserts substring presence/absence, e.g. `"publish_canonical_reporting_model(" not in separate`. It also shows a duplicated `@pytest.mark.unit` line at 3005-3006, suggesting a mechanical later edit.
+- Similar source/AST checks exist in `tests/install/test_runtime_package_boundary.py`, `tests/release/test_guided_screens.py`, `tests/runtime/test_private_state.py`, `tests/windows_hosts/test_dev_prune.py`, `tests/definitions/test_selected_work_manifest.py`.
+- Some AST checks are intentional contract checks (e.g. checkout-only import boundaries, absent `from __future__ import annotations`), so not all are defects.
+
+Inference: tests written as "reachability is closed" or "function does not call helper" encode current textual layout rather than observable behavior. They pass while code is shaped a particular way and fail on harmless renames/moves, and they signal a design where boundaries are not enforced by module structure or runtime evidence.
+
+Candidate lightweight govkit preventive checks:
+- `testing.md` guidance: prefer a behavioral or runtime boundary assertion; source-text/AST assertions are reserved for explicit structural contracts (package boundaries, banned imports, layer directions) and carry a one-line stated contract. Adding an `inspect.getsource`/AST-structure assertion without such a note is a review trigger.
+- Review trigger asks: "what behavior breaks if the internal call is reordered within the same boundary?" If the answer is none, the test is structural.
+
+#### Pattern 4 — Tests are wired to one another and to the test-support implementation
+
+Observations:
+- `docs/testing.md` already says test modules import helpers from `tests/support/`, never from another test module. In practice 57 imports in 39 test files import non-support test modules, e.g. `tests/change/test_retire.py:11` imports `make_root` from `tests/change/test_verify.py`; `tests/change/test_launch.py:8` imports `tests.change.test_verify as base`; `tests/change/test_toolkit_acceptance.py:11-12` imports from `tests.change.test_sessions` and `tests.change.test_verify`; `tests/change/methods/test_calculated_columns.py` imports `tests.change.methods.loaded`.
+- Test support is a parallel implementation: `tests/support/` is 4,513 lines across 25 files, led by `pytest_hermetic.py` (1,112 lines) and `managed_runtime.py` (683). `test_managed_runtime_core.py` alone has an `autouse` fixture that rewrites environment variables and patches six production behaviors, and local fixtures duplicate production budget logic (comment: "Dependency preparation now enforces the same Windows budget as production").
+- Total test code is 126,692 lines across 296 files versus 97,757 lines of source across 213 files.
+
+Inference: the existing rule is undocumented as an enforced mechanism and review does not check it. Tests importing other test modules couple pass/fail and refactoring across files; shared support fixtures become a second codebase with production-like logic.
+
+Candidate lightweight govkit preventive checks:
+- Turn the existing `testing.md` sentence into a mechanical catalog/review trigger: an import from `tests/...` outside `tests.support`/`tests.fixtures`/`conftest` is refused or flagged (the project already has a fast pure-AST catalog check to host it).
+- Review trigger: test support files holding business/policy logic or duplicating production calculations; prefer a public production function or a small fake at the external boundary.
+
+#### Pattern 5 — Test files are monolithic, so separate claims and levels live in one place
+
+Observations:
+- 27 test files exceed 1,000 lines; `tests/runtime/test_managed_runtime_core.py` is 14,760 lines. Others: `test_pbi_bootstrap.py` 3,777; `test_canonical_publication.py` 3,583; `test_reporting_model_release.py` 3,532; `test_pbi_model_checks.py` 3,067. `test_managed_runtime_core.py` has 40 commits and 503 mock/patch references.
+- Test rules and catalog (`capabilities/test-rules.md` R1-R20) regulate size class, time class, isolation, forbidden patterns (pytest inside test, venv creation, git clone), selection and cost, but not test-file cohesion or separation of protected claims.
+
+Inference: adding a test to the already-large file is the path of least resistance, and no rule asks for a new file when the claim is distinct or when the file crosses a size/complexity threshold. Large files become shared-state fixtures and high-conflict files.
+
+Candidate lightweight govkit preventive checks:
+- `testing.md` guidance: one test file protects one clear area of behavior; split by claim/boundary when a file crosses a size threshold (for example ~1,000 lines or several unrelated fixtures); explicit exemption with reason.
+- Review trigger: a change adding more tests to an already-large test file asks whether a new file is cheaper. Optional advisory report for oversized test files.
+
+#### Pattern 6 — Test design is shaped by the rule set's blind spot: cost and isolation are enforced, separation is not
+
+Observations:
+- `.agents/rules/code.md` covers banned annotations, lazy evaluation, component pattern, types, config, performance, shared-logic placement, error handling, code quality and transform legibility, but not module boundaries, dependency direction (outside the one guided-release layer test and checkout-only package rule), interfaces, or test separation.
+- `.agents/rules/architecture.md` sets explicit layer/module-size rules only for the guided-release package and checkout-only boundaries; general `lib/` and `release/` modules have no stated ownership/separation rule.
+- `.agents/rules/testing.md` and `capabilities/test-rules.md` strongly enforce cost, isolation and catalog mechanics. The roadmap `history/roadmaps/test-suite-standards/roadmap.md` records Kit improvement proposals K1-K11; these cover plans' project obligations, tests by category, hermetic tests, budgets, cost review, flaky tests, setup, grace periods, review baselines and size/time separation, but none proposes a general code-design or test-separation standard.
+- Plans (for example `plans/remove-nvdr-test-tab/plan.md`, `plans/requirements-without-a-kit/plan.md`, `plans/rules-without-a-kit/plan.md`) are behavior/feature scoped and list tests and proofs per category; they do not ask about module health, interface boundaries, or test coupling.
+- Processes push small mechanical tasks ("cheap executor" profile) into existing files, which is efficient for cost but preserves and grows the structure it edits.
+
+Inference: the root cause is not one bad decision; it is a governance gap. The kit enforces test cost and isolation well, but has no design standard or review trigger for cohesion, boundaries, test independence from internals, or test-file cohesion. Without a trigger, neither planners nor reviewers see growing modules, private test hooks, cross-test imports, or source-text tests as defects.
+
+Candidate lightweight govkit preventive checks (summary):
+1. Code-design standard with general module/function size targets, one-responsibility and pure-core/I/O-edge guidance, and public-interface preference.
+2. Plan/delivery review trigger for module growth above threshold, new private/test-only production helpers, and test imports of private symbols or other test modules.
+3. `testing.md` additions: test behavior not source layout (AST checks only for named structural contracts); one claim area per test file; patch at external boundaries; support helpers do not duplicate production logic.
+4. Mechanical advisory checks that reuse existing pure-AST catalog infrastructure: module/function/test-file size report; private-symbol imports from tests; cross-test imports; count of `monkeypatch.setattr`/`inspect.getsource`/`ast.parse` per file. Start advisory, gate only if the owner accepts.
+5. Planning trigger asking for a decomposition task when a change would push a module past the size target, so a feature plan either extracts first or records why not.
+
+## Repository surfaces
+
+- `src/dagster_etl/release/release_test_evidence.py` — 5,696-line mixed catalog/selection/evidence module · exists
+- `src/dagster_etl/lib/managed_runtime.py` — 4,457 lines, functions up to 578 lines, test-boundary qualification functions at lines 765/862 · exists
+- `src/dagster_etl/lib/runtime_acquisition.py` — 3,401 lines · exists
+- `src/dagster_etl/lib/pbi_model.py` — 3,225 lines · exists
+- `src/dagster_etl/lib/backends/sharepoint.py` — 2,218 lines · exists
+- `tests/runtime/test_managed_runtime_core.py` — 14,760 lines, private imports at lines 36-37, 503 mock/patch references, heavy autouse fixture · exists
+- `tests/publication/test_canonical_publication.py` — 3,583 lines; `inspect.getsource` structural test at lines 3005-3016; duplicate `@pytest.mark.unit` lines 3005-3006 · exists
+- `tests/change/*.py` — cross-test-module imports from `test_verify`, `test_sessions`, `conftest` (e.g. `test_retire.py:11`, `test_launch.py:8`, `test_toolkit_acceptance.py:11-12`) · exists
+- `tests/support/` — 4,513 lines across 25 helper files; `pytest_hermetic.py` 1,112 lines, `managed_runtime.py` 683 lines · exists
+- `docs/testing.md` — states "test modules import helpers from there — never from another test module" (line ~89); catalog/cost rules; no general design/separation trigger · exists but not enforced
+- `.agents/rules/code.md` — style/ETL rules; no general module boundary, size or test-separation rule · exists but not used for design review
+- `.agents/rules/architecture.md` — section 9 gives module size and layer rules only for guided release; sections 4-8 for broader architecture · exists
+- `.agents/rules/testing.md` — detailed test cost/isolation/catalog/selection rules; no test-separation or private-interface rule · exists
+- `capabilities/test-rules.md` — requirements R1-R20 for isolation, size/time, catalog and selection · exists
+- `history/roadmaps/test-suite-standards/roadmap.md` — records test audit and Kit improvement proposals K1-K11 (none for code design/separation) · exists
+- `history/roadmaps/test-suite-standards/review.md` and `review-history/2026-11-29-after-item-18.md` — test-suite roadmap process context · exists
+- `plans/requirements-without-a-kit/plan.md`, `plans/rules-without-a-kit/plan.md`, `plans/remove-nvdr-test-tab/plan.md` — representative plan structure; behavior/tests/proofs only, no design-health trigger · exists
+- `plans/` — 11 plan folders; no code-design or test-separation plan · exists
+- `.agents/rules/governance.md` — routing and table-change rules · exists
+
+Searched: repo root layout, `src/`, `tests/`, `docs/`, `capabilities/`, `.agents/rules/`, `plans/`, `history/`, recent git log and per-file commit counts. Not searched in depth: `release-records/`, `.govkit/worktrees/`, `packages/etl-query` and `packages/etl-catalog` internals, generated data/catalog projections, and individual archive folders under `history/openspec/changes/archive/`.
+
+## External sources
+
+none needed: the question concerns an existing local repository and the project's own records and rules; no external standard or benchmark was needed to identify the failure patterns or candidate checks.
+
+## What this changes
+
+Rules in:
+- A general code-design standard is justified by observable monoliths, large functions and mixed responsibilities in `dagster-etl`.
+- Test-separation guidance and review triggers are justified by private-interface imports, test-only production hooks, source-text structural tests, cross-test-module imports and monolithic test files.
+- Lightweight checks can reuse the project's existing pure-AST catalog/check mechanism; a full static-analysis gate is not required for a first version.
+
+Rules out:
+- Treating the existing test-cost, test-isolation and test-catalog rules as sufficient to prevent code-design or test-separation failures; they did not cover these dimensions.
+- Assuming dagster-etl's rule text alone fixed the cross-test-import problem; `docs/testing.md` states the rule and 57 violations remain, so a stated rule without a review trigger or cheap check does not hold.
+
+Does not decide:
+- Exact numeric thresholds (module lines, function lines, test-file lines) and whether any check should block or only advise; those are for planning and the owner.
+- Whether the standard belongs in `govkit/standards/`, the plan/delivery review templates, `testing.md`, or a combination; that is a design choice for the plan.
+- Whether to propose retrofitting dagster-etl itself; this is research about future hosted projects and cites dagster-etl as evidence, not as a target to edit.
+
+## Not checked
+
+- Did not run any test, linter or AST check in dagster-etl; metrics are static line/import/grep scans.
+- Did not inspect all 296 test files or all 52 modules over 500 lines; counts are complete file-level scans, but examples and causal detail come from the largest files and representative samples.
+- Did not read session transcripts or archived change ledgers deeply enough to attribute individual design decisions to specific agents or plans; workflow causes are inferred from rules, plan structure, commit counts and roadmap history.
+- Did not evaluate the two package suites (`packages/etl-query`, `packages/etl-catalog`) for the same patterns beyond noting their presence in the repo layout.
+- Did not check whether any existing govkit check (outside dagster-etl) already implements a similar size or import check; this was out of the handed scope and belongs in planning.
+
+## Supersedes
+
+none
+
+---
+
+entry: 291
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Outside research confirms documented agent failure modes and gives yes to conditional tidy-before-growing, boundary-only owned fakes/mocks, and a short just-in-time standard with plan/delivery triggers
+concerns: code-design-and-test-separation-standard
+answers: 4
+outcome: answered
+
+## Answer
+
+Observation: I checked the named practitioner and framework sources outside the repository on 2026-12-14. Confidence is high on the documented principles and the direct source claims; medium on numeric thresholds and on how strongly each framework's public evidence transfers to govkit; low on any claim that one exact token count is "optimal" for agent compliance.
+
+### What failure modes are documented
+
+1. **In-place appending until a module becomes a mixed-responsibility monolith (observation, high confidence).** Beck's central distinction is between behaviour changes and structure changes: they are reversible differently, need different scrutiny, and should be kept separate (`Structure & Behavior`, Kent Beck newsletter; InfoQ 2022 talk). Tidy First? Chapter 21 says a messy change should only be tidied first when the tidy has an immediate payoff in comprehension or makes the behaviour change cheaper; a large batch of tidying belongs on a later list, not bundled with the feature. This is the documented failure mode behind the dagster-etl monoliths in Research 3: every feature appends to the existing module because no structural change was funded first, and the structural cost compounds.
+2. **Mock or structural test coupling (observation, high confidence).** GOOS Chapter 20 treats test pain as design feedback: hard-to-replace dependencies, bloated constructors, confused objects, too many dependencies and too many expectations all point at a design problem, not at more test machinery. GOOS's "only mock types you own" rule says do not mock third-party APIs directly because you do not know their contract well enough and cannot act on their design feedback; wrap them in a thin owned adapter, mock that adapter, and integration-test the adapter against the real library. Cockburn's Ports and Adapters makes the same structural point: the application communicates over inside/outside ports, and an in-memory mock database or test harness is just another adapter at an external port. This explains dagster-etl's 1,598 monkeypatch calls, private-symbol imports and `inspect.getsource` structure tests from Research 3: patching internals and asserting source layout is the cheap substitute for an owned boundary.
+3. **Instruction-following degradation / rule fatigue as prompts grow (observation, high confidence; exact numbers benchmark-specific).** IFScale (arXiv 2507.11538v1, 2025-07-15) tests 20 models from 10 to 500 simultaneous keyword constraints. Even frontier models reach only 68% at 500; reasoning models hold near-perfect performance through roughly 100-250 instructions before threshold decay, and primacy bias peaks around 150-200 instructions, with later instructions more likely to be dropped. AgentIF (arXiv 2505.16944v1, 2025-05-22) builds instructions from 50 real agentic applications averaging 1,723 words and 11.9 constraints, and reports current models perform poorly, especially with complex constraint structures and tool specifications. The failure is not just token overflow: too many simultaneous rules and buried later rules lose adherence.
+
+### (1) Tidy/extract-before-growing rule: yes, conditional, not blanket
+
+Observation: Beck explicitly rejects both "always tidy first" and "always tidy after". Tidy first when tidying makes the coming behaviour change easier or comprehension better and you know what to tidy; otherwise tidy after, put it on a to-do list, or never (`Tidy First?`, ch. 21; Beck newsletter; InfoQ talk). The catlogue tidies are intentionally tiny, and structure changes are reversible, so they should be cheaper to review than behaviour changes.
+
+Inference and design implication: add a **conditional** rule to the code-design standard, for example: when a change adds behaviour to a module that already mixes responsibilities or is overgrown, first extract the seam that makes the change local, as a separate behaviour-preserving change with existing tests green; if there is no immediate comprehension or change-cost payoff, record why the growth is accepted. Pair it with a plan/delivery review trigger for "grows an existing mixed/overlarge module" rather than a mandatory refactor of every touch. Do **not** make universal Tidy First a hard gate or require a numeric line count in the standard; threshold values belong in a project rule or review judgement. Confidence: high on the principle, medium on where to draw "overgrown" thresholds.
+
+### (2) Boundary-only faking/mocking rule: yes
+
+Observation: GOOS says mock only types you own, wrap third-party APIs in adapters, test the adapter against the real library, and listen to tests: awkward mocks and complex setup are design feedback. Cockburn's Ports and Adapters puts drivers, driven adapters, and test doubles at the external port boundary, keeping business logic inside without knowing the outside technology. govkit's existing testing standard already requires tests through the outside interface and puts file/git/clock work at the edge; it does not yet say where faking is allowed.
+
+Inference and design implication: add an explicit short rule: **fake or stub only at an owned boundary port or external effect (clock, network, filesystem, git, service); do not mock internal collaborators or a third-party API directly; if a test is hard to write or needs heavy patching, change the design or add an owned adapter.** Review trigger: new test patches a private/internal symbol or needs many mocks; production code exports a test-only hook. Confidence: high; directly supported by GOOS, Cockburn and govkit's existing direction.
+
+### (3) Optimal context size and trigger points: no exact universal number; yes to short just-in-time standard and defined triggers
+
+Observation: Böckeler's *Context Engineering for Coding Agents* says the goal is to balance context "not too little, not too much" and that an agent's effectiveness goes down with too much context; rules can be scoped to paths and loaded only when relevant, skills lazy-load on demand, and context files should be built gradually rather than loaded wholesale. Böckeler's *Harness engineering for coding agent users* frames feedforward guides (rules, standards, skills) plus feedback sensors (computational: tests, linters, structural tests; inferential: AI review), and says to keep quality left in the change lifecycle. Aider keeps a repo map within a token budget (default `--map-tokens 1024`) and separates architect planning from editor file edits. Kiro's Feature Specs put approval gates between requirements, design and tasks, but offer Quick Spec without approval gates for well-understood features and say Feature Specs are not ideal for bug fixes. OpenHands uses a small critic/verifier to score trajectories, select best-of-N or stop early; SWE-agent's ACI shows concise feedback, guardrails and context compaction beat dumping the full file or full history, with a 100-line viewer and last-5-observations compaction outperforming full file/history.
+
+Inference and design implication: there is no research-backed single "optimal token count", but there is clear evidence for (a) a short always-loaded core, (b) just-in-time detail, and (c) deterministic sensors for hard structural rules. For govkit: keep the new code-design standard at the size of the existing documentation standard (1,547 bytes) rather than a long checklist; load it only when relevant (plan when a change creates/moves a boundary or state or grows an overgrown module; worker only for structural/test tasks; delivery review when the diff touches those); keep always-on instructions in the tens rather than approaching the 150-rule degradation zone; use plan/delivery review as the inferential sensor and keep deterministic checks (text limits, proofs, future AST/import checks) for mechanical rules. Confidence: high on progressive disclosure and review triggers; medium on the exact 150-200 rule zone because IFScale measures keyword constraints, not repository instructions.
+
+## Repository surfaces
+
+- `govkit/standards/testing.md` — exists. Already binds behavioural tests through the outside interface, decisions as pure functions with file/git/clock at the edge, exact-text assertions only for stable machine-consumed contracts, and lists what is left out. It does not explicitly cover tidy-before-growing, owned-boundary mocking, or cross-module prose/layout coupling; the closest edit target.
+- `govkit/standards/documentation.md` — exists. 1,547-byte short-standard shape (numbered criteria, "Who does what" by planning/plan review/task/delivery review); the size and shape model for `code-design.md`.
+- `govkit/standards/code-design.md` — missing. Proposed new standard file.
+- `govkit/text-limits.txt` — exists. All current file/card limits exact; `file standards/testing.md 6770`, `file standards/documentation.md 1547`; a new standard file needs a new limit line and owner words, and card growth needs cuts or approval.
+- `govkit/cards/plan-review.md` — exists. `check-documents` (step 3) and `review-meaning` (step 5) are the natural plan-time design triggers; no code-design step now.
+- `govkit/cards/delivery-review.md` — exists. `tests-and-documents` (step 6) and `criteria-shown` (step 7) are the natural diff-time design triggers; no code-design step now.
+- `govkit/cards/worker.md` — exists. Worker does one bounded task; no code-design standard reference now.
+- `capabilities/review.md` — exists. R10 "The testing standard binds at review" (lines 273-291) is the model for a new review requirement saying the code-design standard binds at review.
+- `govkit/docs/placement.md` — exists. Row 5 says criteria for one kind of work belong in a standard loaded when the plan's section for it is not "none"; size limits need owner words.
+- `govkit/records/plan.md` — exists. Has `## Tests` and `## Documentation` sections (lines around 105 and 113) but no code-design section; a plan-time trigger can attach to existing meaning/tests wording or a small criterion.
+- `govkit/records/plan-ledger.md` — exists. Holds plan-review and delivery-review record templates where any new review question would be added.
+- `govkit/standards/live-check.md` — exists. A live check applies when kit text changes what an agent does.
+- `.govkit/drafts/plan-code-design-and-test-separation-standard/brief.md` — exists. Holds the change brief and taken-up follow-ups; the item itself lives in the governance records outside this worktree.
+- Any existing code-design rule, standard or review step — none found; searched `govkit/standards/`, `govkit/cards/`, `govkit/rules/`, `capabilities/`.
+
+## External sources
+
+- **Kent Beck, *Tidy First?: A Personal Exercise in Empirical Software Design* (O'Reilly, 2023)** — Chapters 16 "Separate Tidying", 20 "Getting Untangled", 21 "First, After, Later, Never" (https://www.oreilly.com/library/view/tidy-first/9781098151232/ch21.html; paywalled/403 for direct fetch, chapter summaries read via https://rob-richardson.gitbook.io/software-engineering/tidy-first/part-2-managing/21-first-after-later-never and https://newsletter.kentbeck.com/p/first-after-later-never). What it showed: separate structure changes from behaviour changes; tidy first only when it pays off immediately in comprehension or cheaper change; tidy after/later/never otherwise; tiny catalogued tidies. Options found: conditional first/after/later/never, not a blanket rule.
+- **Kent Beck, "Tidy First? Kent Beck on Refactoring", InfoQ 2022 presentation transcript** — https://www.infoq.com/presentations/refactoring-cleaning-code/ (fetched). What it showed: the hard split between behaviour and structure changes, reversible structure changes, separate commits for each, and the waiter/changer incentive conflict over funding structure.
+- **Kent Beck, "Structure & Behavior", newsletter** — https://newsletter.kentbeck.com/p/structure-and-behavior (fetched). What it showed: reversibility is what distinguishes structure changes from behaviour changes; treat them with different scrutiny.
+- **Steve Freeman & Nat Pryce, *Growing Object-Oriented Software, Guided by Tests* (Addison-Wesley, 2009)** — table of contents fetched at https://growing-object-oriented-software.com/toc.html; Chapter 7 "Achieving Object-Oriented Design" ("Only Mock Types That You Own"), Chapter 20 "Listening to the Tests" and p. 229 quote via https://alvarogarcia7.github.io/blog/2015/01/06/listening-to-the-tests/ and book summary https://gist.github.com/tadas-subonis/60f6f5de71f8b3d142e85e2488ec2c91 (secondary for chapter details; O'Reilly chapter page returned 403). What it showed: mock only owned types via thin adapters, integration-test the real library, listen to tests as design feedback, walking skeleton and outside-in behavior tests. Options found: owned adapter + integration test for third parties; mock adapter in unit tests; fix design when tests are hard.
+- **Alistair Cockburn, "Hexagonal Architecture (Ports and Adapters)", HaT Technical Report 2005.02, dated 2005-09-04** — https://alistair.cockburn.us/hexagonal-architecture/ (fetched). What it showed: inside/outside asymmetry; application driven by users, programs, tests or batch scripts through ports; adapters isolate technologies; a mock/in-memory database is an adapter at an external port; business logic must not leak out.
+- **Birgitta Böckeler, "Context Engineering for Coding Agents", martinfowler.com, January 2026** — https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html (fetched). What it showed: context engineering is curating what the model sees; too much context lowers effectiveness and costs; keep always-loaded files small; scope rules to paths; lazy-load skills; build rules gradually; distinguish who decides to load context (LLM, human, agent software).
+- **Birgitta Böckeler, "Harness engineering for coding agent users", martinfowler.com (2026)** — https://martinfowler.com/articles/harness-engineering.html (fetched; precursor memo dated 17 Feb 2026 at https://www.martinfowler.com/articles/exploring-gen-ai/harness-engineering-memo.html). What it showed: harness = feedforward guides + feedback sensors; computational (tests, linters, type checks, structural tests) vs inferential (AI review, LLM judge); keep quality left; structural tests such as ArchUnit hooks check module boundaries; iterate the harness when an issue recurs.
+- **Aider documentation, "Chat modes" and "Repository map"** (fetched; docs show aider v0.79 snapshot) — https://aider.chat/docs/usage/modes.html and https://aider.chat/docs/repomap.html. What it showed: architect mode separates an architect model proposing changes from an editor model producing edits; repo map is a compact ranked map of symbols sent with requests, default budget 1k tokens (`--map-tokens`), expanding only when needed.
+- **Kiro documentation, "Feature Specs", page updated 2026-11-15** — https://kiro.dev/docs/specs/feature-specs/ (fetched). What it showed: Requirements → Design → Tasks or Design → Requirements → Tasks, with approval gates between artifacts; Analyze Requirements for inconsistencies/gaps; Quick Spec skips approval gates for well-understood features; Feature Specs not ideal for bug fixes or exploratory coding.
+- **OpenHands, "Learning to Verify AI-Generated Code", 2026-03-05** — https://www.openhands.dev/blog/20260305-learning-to-verify-ai-generated-code (fetched). What it showed: trajectory-level critic scores agent conversation/tool calls; best-of-N selection 73.8% vs random 57.9% on mixed-outcome SWE-bench Verified; early stopping averaging 1.35 attempts; critics trained only on benchmark data were near-random on production outcomes. Also **"SOTA on SWE-Bench Verified with Inference-Time Scaling and Critic Model", 2025-04-17** — https://www.openhands.dev/blog/sota-on-swe-bench-verified-with-inference-time-scaling-and-critic-model (fetched): trained critic selects among multiple trajectories, 60.6% → 66.4% with five attempts.
+- **SWE-agent, arXiv:2405.15793v3 (NeurIPS 2024)** — https://arxiv.org/html/2405.15793v3 (fetched). What it showed: agent-computer interface with simple actions, concise/informative feedback, lint guardrail on edits, context management collapsing older observations; 100-line file view and last-5-observation compaction beat full file/history in ablations; agents are sensitive to too little or too much context.
+- **IFScale, "How Many Instructions Can LLMs Follow at Once?", arXiv:2507.11538v1, 2025-07-15** — https://arxiv.org/html/2507.11538v1 (fetched). What it showed: 20 models, 10–500 simultaneous constraints; best frontier models 68% at 500; threshold decay for reasoning models near 150+ instructions; primacy bias peaks around 150-200 instructions; omission errors dominate at high density.
+- **AgentIF, "Benchmarking Instruction Following of Large Language Models in Agentic Scenarios", arXiv:2505.16944v1, 2025-05-22** — https://arxiv.org/html/2505.16944v1 (fetched). What it showed: 707 instructions from 50 real agentic applications, averaging 1,723 words and 11.9 constraints; current models perform poorly, especially on complex constraint structures and tool specifications.
+
+## What this changes
+
+- **Rules in (yes):** a short conditional "extract/tidy before growing an overgrown or mixed module, as a separate behaviour-preserving change, when it makes the coming change cheaper or clearer; otherwise record why not" rule. Do not make it an unconditional gate or hard size limit.
+- **Rules in (yes):** an explicit "fake/stub only at owned boundary ports or external effects; do not mock internal collaborators or third-party APIs directly; heavy mocking or hard-to-test code is design feedback" rule, cross-referenced with `testing.md`.
+- **Rules in (yes):** a short code-design standard (target ~1.5 KB, comparable to `documentation.md`) loaded just in time, with explicit triggers: plan/plan-review when a change creates/moves a boundary or state or grows an overgrown module; delivery-review for the diff's boundaries, test doubles and cross-module coupling; worker only when relevant. Keep hard mechanical rules in deterministic checks, not prose.
+- **Rules out:** a long always-loaded design checklist; relying on agent memory of structural rules; requiring universal Tidy First or universal TDD/coverage; adding a static-analysis gate in this first change (optional advisory checks can come later); using a single magical token number as a compliance guarantee.
+- **Planning implication:** the new standard and any card/record text must fit tight exact text limits; fund additions by cuts or owner-approved limit lines, and keep card growth minimal by putting shared criteria in the standard and referencing it.
+
+## Not checked
+
+- Did not directly fetch the paywalled O'Reilly chapters of *Tidy First?* or *Growing Object-Oriented Software*; chapter claims rely on search excerpts, Beck's newsletter and secondary chapter notes, clearly noted above.
+- Did not measure token or compliance effects inside govkit itself; token/rule-count conclusions are inferred from IFScale, AgentIF, Aider, SWE-agent and practitioner guidance, not from a govkit experiment.
+- Did not inspect Kiro's internal benchmark evidence for its approval-gate benefits; only its public documentation was read.
+- Did not run any tests or change any repository file; this unit wrote only the handed result file. No kit change was made.
+- Did not evaluate Kiro/Aider/OpenHands token costs or compare them head-to-head; "minimal overhead" is a design inference from their published patterns.
+
+## Supersedes
+
+none
+
+---
+
+entry: 292
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc76b9247
+summary: Verified dagster-etl causal evidence for monolith and test-coupling growth; the guided/ modules under explicit size and layer rules stayed small and one-way, while managed_runtime.py, release_test_evidence.py and test_managed_runtime_core.py grew through planned changes with no size or separation trigger.
+concerns: code-design-and-test-separation-standard
+answers: 5
+outcome: answered
+
+## Answer
+
+Observation: current tree (read-only inspection of `/home/ubuntu/Dev/dagster-etl`, 2026-12-14; no files written there).
+
+### A. The `guided/` natural-experiment comparison
+
+`architecture.md` section 9 (added by `guided-release-usability`, archived 2026-11-28) names one-way layers, allowed imports per module, about 500 lines per `guided/` module and about 1,000 lines for `guided_release.py` / `guided_release_cli.py`, and requires a test to enforce the layers. That test is `tests/release/test_guided_screens.py::test_layers_import_one_way_and_screens_does_no_io` (lines 89-127): it reads the AST, checks each `guided/` module's imports against an allowed map, and rejects `subprocess`/`os` in `screens`, `model`, `progress` and `pathlib` in `screens`.
+
+Current measured metrics (AST/line counts run with the repo's `.venv/bin/python` 3.14):
+
+| Metric | `release/guided/` (10 files) | `lib/managed_runtime.py` | `release/release_test_evidence.py` |
+| --- | --- | --- | --- |
+| Lines | 3,512 total; per file 1-712 | 4,457 | 5,696 |
+| Modules over aim | 3 owner-accepted over 500: `screens.py` 712, `session.py` 659 (657 at acceptance), and none over 1,000 (`stage.py` 456 is under) | single module, no aim | single module, no aim |
+| Functions | 165 total; max 148 lines (`stage._steps`); only 2 functions over 100 (`choose.entry_state` 105, `stage._steps` 148) | 70 functions; max 579 (`_run_command`, also `_execute_managed_run` 546); 9 over 100, 4 over 200, 2 over 500 | 211 functions; max 426 (`run_groups`); 6 over 100, 3 over 200 |
+| Internal imports | 1-7 per module, all following the section-9 table edges (`model` -> `progress`/`stage`/`choose` -> `actions` -> `reports` -> `screens` -> `loop`; `session` above) plus `dagster_etl.lib.rehearsal_guard` in `reports.py`; `stage` also imports `release_evidence_matrix` | 24 `dagster_etl` modules imported | 9 `dagster_etl` modules imported |
+| Guard test | one layer/I/O AST test, small, always in the change lane | none for module size or layers | none for module size or layers |
+
+Test-side coupling comparison (same script, counting `patch|mock|Mock|MagicMock|monkeypatch`, `._x` private attribute use, and private-name imports):
+
+| Test surface | Lines | Test functions | Mock/patch mentions | Private attr uses | Private imports |
+| --- | --- | --- | --- | --- | --- |
+| Pure `test_guided*` (15 files, excluding `test_guided_release*` CLI/write files) | 2,427 | 123 | 28 | 9 | 0 |
+| All `test_guided*.py` (21 files, including guided_release CLI/writes) | 6,646 | 285 | 258 | 29 | 12 |
+| `tests/runtime/test_managed_runtime_core.py` | 14,760 | 203 module-level / ~223 total | 505 | 119 | 3 |
+
+Observation on growth after the rule was introduced: at acceptance the final-tree table in `2026-11-28-guided-release-usability/evidence.md` ("Module sizes on the final tree", lines 1230-1252) recorded `guided/` at 1-712 lines, with `guided_release_cli.py` 1,299 (owner-accepted), `session.py` 657 and `screens.py` 712; since commit `2d6744ecd` (2026-11-28) to HEAD, the only diff in `src/dagster_etl/release/guided/` is `session.py` +4/-2 lines. `git diff 2d6744ecd..HEAD -- src/dagster_etl/release/guided` shows nothing else changed.
+
+Observation on the non-guided files' history (line counts at commits; `git show <rev>:path | wc -l`):
+- `managed_runtime.py`: 2,881 (2026-10-01) -> 3,575 (2026-11-01) -> 3,605 (2026-11-15) -> 3,733 (2026-11-25) -> 4,438 (2026-11-28) -> 4,457 (HEAD 2026-12-10).
+- `release_test_evidence.py`: created at 268 lines on 2026-10-29 (`5169454cd`); 4,015 on 2026-11-28 (`78a804394`); 5,222 after `coverage-selection` (`7b36538dd`); 5,696 at HEAD.
+- `test_managed_runtime_core.py`: created at 13,024 lines on 2026-11-21 (`bcc82eee9`); 13,027 (2026-11-25); 14,405 (2026-11-28 `0d6fec316`); 14,760 at HEAD.
+
+Confidence: high for file/function/import/test counts (direct AST and `git show` measurements). Medium for attributing the entire difference to the rules alone: `guided/` is only about two weeks old at HEAD and had almost no post-acceptance edits, so the contrast is a real natural experiment but a short one; other factors (new code, owner review attention, tests-only size rules) also differ.
+
+### B. Concrete plan/review/commit examples where growth passed without a design/separation trigger
+
+1. **`slow-lane` (archived 2026-11-21), task 4.1 / D5 split.** `tasks.md` line 106 and `design.md` "D5. Runtime split" (lines 248-260) split the 13k-line `test_managed_runtime.py` by test cost, moving every non-packaged test into the new `test_managed_runtime_core.py` (13,024 lines at `bcc82eee9`). The design reason is the 60 s file budget and the large-test lane, not separation of concerns; `evidence.md` section 4.1 records the split by line counts and slow reasons, and reviewers approved it as a `medium` test file. This is how the 13k-line core test file was created and blessed.
+
+2. **`local-retention-policy` (archived 2026-11-25), net additions measured across its delivery range `0f84d2f0c^..ab5b787a1`.** `git diff --numstat` shows +813/-133 in `src/dagster_etl/lib/managed_runtime.py` and +1,168/-42 in `tests/runtime/test_managed_runtime_core.py`. The plan, tasks, plan-review (37 rounds) and findings (e.g. tasks 3.1, 9.28, 9.38, 9.54; plan-review lines 1054, 1152, 1192, 1331, 1415) discuss behaviour, Windows effects, evidence and round corrections; none of the searched plan/review/findings lines raises module size, splitting `managed_runtime.py`, or test-file coupling as a review trigger. The change added a large block of retention logic and over a thousand test lines to the existing monoliths and passed review.
+
+3. **`coverage-selection` (archived 2026-11-29), plan explicitly sized the monolith and still added to it.** `design.md` lines 8-22 states that `release_test_evidence.py` is "4,015 lines" and holds selection code plus shared inputs/table impact; tasks 4.1-4.2 add coverage selection and delete import-closure code. Across its delivery range `1e76275a0^..b85744122`, `git diff --numstat` shows +1,727/-297 in `release_test_evidence.py`, taking it from 4,015 to 5,445 lines. Plan-review and evidence discuss selection semantics, coverage, and cost (e.g. plan-review lines 26-32, 216; evidence lines 419-534), and the roadmap later defers a split as a separate item ("Release modules under about 1,000 lines", `streamline-release-process/roadmap.md` lines 739-745, to happen after `test-suite-standards` Item 18) rather than making splitting part of this change.
+
+4. **`evidence-index-and-query` (archived 2026-11-30).** This change created a new `evidence_index` module and moved report readers out of `release_test_evidence.py` (tasks 3.1-3.6, commit `230bb7605`), yet `git diff --numstat 2ca6b9834^..dbf9532ab` still shows net +336/-49 in `release_test_evidence.py` (it grew from 5,445 to 5,696 through the Nov 30 sequence). The change's design and task records focus on index correctness, cost and before-evidence checks; the split/extraction happened where the new feature needed it, not because a size or coupling gate fired.
+
+5. **`release-test-outcome-governance` (archived 2026-10-30) and later release-evidence additions.** Commit `145446813` added +668/-6 lines to `release_test_evidence.py` in one delivery (268 -> ~936 lines); later `test-cost-criteria` (`a58f9635d`, 2026-11-19) added +318/-3 and `package-suites-and-catalogue-checks` (`580e0d5cc`, 2026-11-24) added +598/-6. These are archived plans whose records review the evidence, cost and catalog rules; none of the section-9 style module-size or layer rules existed for `release/` until the guided-release default in late November, and `architecture.md` still has no size/layer rule covering `lib/managed_runtime.py`, `release/release_test_evidence.py` or `tests/runtime/test_managed_runtime_core.py`.
+
+Observation: `architecture.md` section 9 scopes its module-size and layer rules explicitly to the guided release (`src/dagster_etl/release/` / `guided/*` and the `guided_*.py` helpers). Repository-wide searches for "500 lines", "1,000 lines", "module size", "large module" find only section 9 and the operational-log cap; `tests/runtime/test_managed_runtime_core.py` is declared `size: medium` in its `RELEASE_TEST` and has no line cap, and test-size rules in `.agents/rules/testing.md` govern what a test touches and its time class, not source-module size or coupling.
+
+Observation: the roadmap records the consequence rather than a prevention: `history/roadmaps/streamline-release-process/roadmap.md` lines 739-745 adds an unscheduled "Release modules under about 1,000 lines" bullet naming `release_change_summary.py`, `release_cleanup.py`, `guided_release_cli.py` (~1,300 lines), `runtime_release_records.py` and leftover `release_test_evidence.py`, sized from `test-selection-audit` figures. Its history (`streamline-release-process/history.md` lines 830-840) records that Item 9 was split from Item 21 because planning found about 4,500 lines of flow code and about 21,800 lines of release tests too big for one change, not because of a design gate.
+
+Inference (medium-high confidence): the observed difference is consistent with the section-9 mechanism working where it exists. A written size aim plus an explicit one-way import rule plus a small automated AST guard kept `guided/` from becoming a monolith or a cross-layer tangle, and the owner saw and accepted the three overages explicitly rather than discovering them later. Where no such rule existed, architecturally significant additions routinely landed inside the existing 3,500-5,700 line modules and 13k-14.7k line test file, and reviews/plans treated that as normal because they checked behaviour, cost, evidence and host effects, not module or test separation. Limit: this is causal evidence from the repository's own records and the short natural experiment; the guided modules had little post-acceptance churn, and no controlled comparison against another change process exists.
+
+## Repository surfaces
+
+- `src/dagster_etl/release/guided/` (10 files, 3,512 lines) and `tests/release/test_guided*.py` (21 files, 6,646 lines) — exists; the rule-governed natural-experiment code and tests. `test_layers_import_one_way_and_screens_does_no_io` in `tests/release/test_guided_screens.py` is the live layer guard (exists).
+- `src/dagster_etl/lib/managed_runtime.py` — exists; 4,457 lines, 70 functions, 24 internal imports, two >500-line functions; no module-size/layer rule covers it.
+- `src/dagster_etl/release/release_test_evidence.py` — exists; 5,696 lines, 211 functions; grew from 268 lines since 2026-10-29; no module-size/layer rule covers it.
+- `tests/runtime/test_managed_runtime_core.py` — exists; 14,760 lines, 505 mock/patch mentions, 119 private attribute uses; created by `slow-lane` split at 13,024 lines; `RELEASE_TEST` declares `size: medium` with no line cap.
+- `.agents/rules/architecture.md` — exists; section 9 (lines 110-169) holds the explicit guided-release layer/size rules and table; no equivalent section for `lib/` or `release/release_test_evidence.py`.
+- `.agents/rules/testing.md` — exists; size/time rules (lines 222-375) govern test behaviour/time/size, not source-module size or test-file line count.
+- `history/openspec/changes/archive/2026-11-21-slow-lane/` — exists; D5/task 4.1 created `test_managed_runtime_core.py` for cost/lane reasons.
+- `history/openspec/changes/archive/2026-11-25-local-retention-policy/` — exists; +813 lines in managed_runtime.py, +1,168 in test_managed_runtime_core.py, no design/size trigger in searched records.
+- `history/openspec/changes/archive/2026-11-29-coverage-selection/` — exists; design.md line 8 names `release_test_evidence.py` at 4,015 lines and delivery adds net +1,430 lines.
+- `history/openspec/changes/archive/2026-11-30-evidence-index-and-query/` — exists; net +287 lines in `release_test_evidence.py` while adding a new evidence-index module.
+- `history/openspec/changes/archive/2026-11-28-guided-release-usability/` — exists; evidence.md "Module sizes on the final tree" records the accepted guided sizes and owner-accepted overages; plan-review.md line 247 records the CLI overage acceptance.
+- `history/roadmaps/streamline-release-process/roadmap.md`, `history.md`, `review.md` — exist; roadmap lines 739-745 defer bringing large release modules under ~1,000 lines; history lines 830-840 record the Item 9/21 split due to delivery size (~4,500 flow lines, ~21,800 release test lines).
+- `history/roadmaps/test-suite-standards/roadmap.md`, `review-history/2026-11-29-after-item-18.md` — exist; test-size/selection context, not a source-module separation gate.
+- `/home/ubuntu/Dev/dagster-etl-roadmaps` — exists but is empty (only `.`/`..`), so it supplied no roadmap evidence.
+
+## External sources
+
+none needed. All evidence came from the two named local repositories; no web or external source was needed or used.
+
+## What this changes
+
+Rules out the inference that growth happened without a traceable cause: the plans, reviews and commits show growth was normal, reviewed on behaviour/cost/evidence grounds, and in `coverage-selection` even planned knowing `release_test_evidence.py` was 4,015 lines; `slow-lane` explicitly created the 13k-line core test file for lane cost; `local-retention-policy` added +813 source and +1,168 test lines through 37 review rounds with no size/separation trigger.
+
+Supports, with the short-observation caveat, the causal contrast that `guided/` stayed small and layered because section 9 stated a module-size aim, one-way layer edges and a named AST test, and because the owner explicitly accepted the three overages instead of letting them pass silently. This argues for a minimum-viable rule of: a stated module-size/ownership aim, explicit allowed import edges, an automated guard test, and an explicit review/acceptance trigger when a module exceeds the aim. It also suggests the trigger must cover `lib/` and `release/` modules and large test files, since the roadmap only deferred cleanup of the existing large modules as unscheduled follow-on work.
+
+## Not checked
+
+- I did not read every one of the 262 archived change folders or every line of their plan-review/findings/evidence; I sampled and searched the named/nearby changes (`slow-lane`, `local-retention-policy`, `coverage-selection`, `evidence-index-and-query`, `guided-release-usability`, `release-test-outcome-governance`, `test-cost-criteria`, `package-suites-and-catalogue-checks`) and the current roadmaps for size/separation terms.
+- I did not run any test in `/home/ubuntu/Dev/dagster-etl`, including `test_layers_import_one_way_and_screens_does_no_io`; I read its source and static counts only, so I did not observe a live pass of the guard in this worker. I did not run or import the app.
+- I did not inspect commit diffs for every intermediate commit of all plans, only net ranges and line-count snapshots listed above.
+- `/home/ubuntu/Dev/dagster-etl-roadmaps` was empty, so no evidence was obtained there beyond confirming it is empty.
+
+## Supersedes
+
+none.
