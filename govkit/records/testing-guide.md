@@ -1,4 +1,4 @@
-<!-- Copy this template to make a project testing guide; terms and level rules are in `govkit/standards/testing.md`. Replace each placeholder with this project's measured values, keep only the project's level and below, and name any runner or check that enforces an item. -->
+<!-- Copy this template to make a project testing guide; terms and level rules are in `govkit/standards/test-operations.md` and `govkit/standards/testing.md`. Replace each placeholder with this project's measured values, keep only the project's level and below, and name any runner or check that enforces an item. -->
 
 # Testing guide
 
