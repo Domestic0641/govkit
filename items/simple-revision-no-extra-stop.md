@@ -4,16 +4,18 @@
 Implementation file lists and kit-text proof tables sit inside the approved meaning slice, so adding a single test fixture or fix-up file during execution forces an owner re-approval—even on simple plans whose plan was never shown to the owner. Counting every task in one execution-findings cycle as a separate round also triggers spurious owner stops.
 
 ## Contributes to
-- planning: Draws a clear boundary between observable protected meaning and implementation listings, catches tasks that hand-edit requirements, and fixes plan-revision path parsing and ask-first switching.
+- planning: Draws a clear boundary between observable protected meaning and implementation listings, catches tasks that hand-edit requirements, fixes plan-revision path parsing and ask-first switching, and names Risk/Openness/Reach in record-check rows.
 - owner-approvals: Keeps simple-plan in-scope revisions to one owner stop, preserves recorded approvals across restarts, shows only what changed on a revised ask, and aligns check text with actual review routing.
-- review: Counts one execution-findings cycle as a single round instead of one per task and lets the kit decide revised-plan re-checks consistently.
-- Objective: Owner's time and Outcome — stops routine implementation escalations from interrupting the owner while keeping real meaning and scope boundaries strictly protected.
+- review: Counts one execution-findings routed return as a single round instead of one per task evidence entry and enforces one consistent fresh-plan re-review decision across approval, hand-over, and verdict.
+- records: Prevents minting a duplicate second governance-ledger approval entry on simple work when the item approval is already committed.
+- Objective: Owner's time and Outcome — stops routine implementation escalations and faulty stops from interrupting the owner while keeping real meaning, record truth, and scope boundaries strictly protected.
 
 ## What changes
 - Affected file lists and kit-text proof tables are treated as implementation listings outside owner-approved meaning, so amending them without changing observable behavior, items, scenarios, exclusions, owner decisions, or restricted actions requires no owner stop.
-- In-scope revisions to a simple plan's affected parts or tasks proceed without a second owner approval, while revisions that raise ratings, add a restricted action, hand-edit requirements, or step outside the approved item still stop and ask the owner.
-- One execution-findings cycle counts as one round toward the two-round owner stop regardless of how many tasks it returned, while distinct unsupervised retries still count together.
-- Revised-meaning asks show only what changed and match the actual re-check decision, unapproved review-first plans can switch to ask-first when openness rises, restarting an action preserves the recorded yes, and plan-revision checks handle backticked commands, already-deleted paths, and raised simple plans cleanly.
+- In-scope revisions to a simple plan's affected parts or tasks proceed without a second owner approval and do not mint a duplicate governance-ledger approval entry when the item approval is already committed, while revisions that raise ratings, add a restricted action, hand-edit requirements, or step outside the approved item still stop and ask the owner.
+- One execution-findings routed return counts as one round toward the two-round owner stop regardless of how many task evidence entries it filed, while distinct unsupervised retries still count together.
+- One enforced fresh-plan re-review decision governs approval, hand-over, and verdict (defaulting to in-context below the over-half replacement threshold when answering findings, and requiring a reason naming what goes beyond findings or owner direction for a fresh review).
+- Revised-meaning asks show only what changed and match the enforced re-check decision, unapproved review-first plans can switch to ask-first when openness rises, restarting an action preserves the recorded yes, and plan-revision and record checks handle backticked commands, already-deleted paths, raised simple plans, and Risk/Openness/Reach rows cleanly.
 
 ## Why this is the least
 Simple-plan stops, protected-meaning boundaries, and execution-findings round inflation all stem from the same blurred line between owner-approved meaning and implementation details; settling them together removes the spurious stops in one coherent change.
@@ -24,7 +26,10 @@ Simple-plan stops, protected-meaning boundaries, and execution-findings round in
 
 ## Not included
 - Automatically selecting done-in-place work or scoped owner waivers (covered by `automatic-in-place`).
-- Changing fresh delivery-reviewer rules for task differences or re-reviews (covered by `verification-integrity`).
+- Changing fresh delivery-reviewer rules for task differences or re-reviews, or showing all failing test names across delivery/merge/release checks (covered by or sequenced with `verification-integrity`; `show-all-failing-test-names-in-the-mecha-20261214` stays open apart).
+- Counting how often a plan review sends an approved plan back for a second yes (retrospective measurement; `count-how-often-a-plan-review-sends-an-a-20261207` stays open apart).
+- Redesigning or suppressing cheaper-planner model offers in asks (`model-selection` / `automatic-in-place` overlap; merged open follow-up `the-offer-of-a-cheaper-planner-is-put-as-20261208` stays open apart).
+- Changing executor retry tier escalation policy above `executor` (`model-selection` policy decision; `on-retry-move-up-a-profile-tier-instead-20261214` stays open apart).
 
 ## Depends on
 none
@@ -86,17 +91,24 @@ A change is not sent back for another try a third time without the owner, and th
 - THEN show what changed, what recurred and why the earlier correction fell short, retaining that history across answers and restarts
 - THEN before a third correction or any stalled repeat require a recorded cause assessment and a changed recovery approach or stop for direction; an answer resets only the applicable owner counter
 
+## Capability: records
+No requirement changes: skips minting a duplicate second governance-ledger approval entry on simple work when the item approval is already committed, aligning with existing R1 and R2.
+
 ## Follow-ups taken up
 - allow-a-plan-revision-to-cite-paths-alre-20261212
 - parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210
 - count-one-execute-findings-route-as-one-20261213
+- count-one-findings-round-per-routed-retu-20261214
 - the-kit-should-decide-the-re-check-of-a-20261208
+- use-one-enforced-decision-for-fresh-plan-20261214
 - the-owner-text-for-a-revised-meaning-say-20261209
 - a-revised-meaning-s-ask-shows-only-what-20261208
 - an-unapproved-review-first-plan-cannot-s-20261213
 - catch-plan-tasks-that-hand-edit-requirem-20261212
 - restarting-an-action-on-an-open-change-d-20261207
+- a-planner-of-simple-work-that-fills-the-20261209
 - the-plan-check-in-record-submit-record-c-20261207
+- make-the-record-check-s-rows-plangap-ana-20261207
 - a-plan-in-govkit-whose-simple-path-was-r-20261207
 - have-plan-written-check-refuse-to-call-t-20261209
 
@@ -107,9 +119,9 @@ A change is not sent back for another try a third time without the owner, and th
 - action: planning
 - route: intent approved and planning
 - date: 2026-12-14
-- session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
+- session: 84504b7a-89e4-4922-b2d6-adc92e0ba065
 - authority: Yes
-- base: 6c2158e58ac98393d39a149a8b1ddc3f7af5bce0
+- base: 48af87a7590dfaf5ff973978bc49d52853f6a3a2
 - summary: Separate implementation details from meaning and avoid extra stops
 - status: wanted
 - note:

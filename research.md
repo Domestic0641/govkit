@@ -20005,3 +20005,530 @@ The landed delta, `capabilities/planning.md`, `capabilities/review.md`, `plans/e
 
 ## Answer
 Bazel reuses reproducible outputs against declared inputs, commands and environment, not a headline pass; Linux distinguishes permission failure from process absence. Neither makes a parsed PID a proof of process identity or a narrower suite equivalent by itself. The landed ledger independently confirms the early packet and later terminal runs; a merge preflight checks a separate candidate and is not evidence of three identical runs. Planning currently binds exact files; an explicit folder would include descendants and therefore needs the owner's approval for that meaning, with no widening of any exact-file task.
+
+---
+
+entry: 259
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 84504b7a-89e4-4922-b2d6-adc92e0ba065
+authority: none needed
+base: 48af87a75
+summary: Map surfaces, overlaps, and fit of the 8 candidate follow-up groups and existing 12 taken-up follow-ups for simple-revision-no-extra-stop
+concerns: simple-revision-no-extra-stop
+status: open
+
+## Question
+Which repository surfaces relate to `simple-revision-no-extra-stop` (including its 12 already-taken follow-ups) and the 8 candidate follow-up groups the owner asked to review, and for each of the 8 groups: does the defect/behaviour still exist on `main`, does it duplicate an already-taken follow-up or overlap another ready/open item (`automatic-in-place`, `verification-integrity`, `research-completeness`, `wanted-items-compatible`, `templates-trimmed`), what code seams and capability requirements would it touch, and should it be taken up into `simple-revision-no-extra-stop`, merged as a duplicate, dropped as obsolete, or left open apart?
+
+The 8 candidate groups to evaluate:
+1. `count-one-findings-round-per-routed-retu-20261214` (compare with taken `count-one-execute-findings-route-as-one-20261213`)
+2. `use-one-enforced-decision-for-fresh-plan-20261214` (compare with taken `the-kit-should-decide-the-re-check-of-a-20261208`)
+3. `count-how-often-a-plan-review-sends-an-a-20261207`
+4. `the-meaning-stage-steps-print-only-after-20261204`
+5. `a-planner-of-simple-work-that-fills-the-20261209`
+6. `sessions-put-an-offer-of-a-cheaper-or-st-20261209`, `the-ask-about-what-is-wanted-still-adds-20261209`, `keep-the-offer-of-a-cheaper-model-out-of-20261209`, and `the-offer-of-a-cheaper-planner-is-put-as-20261208`
+7. `show-all-failing-test-names-in-the-mecha-20261214` (also check `release-when-the-kit-s-check-fails-name-20261208`)
+8. `on-retry-move-up-a-profile-tier-instead-20261214`
+
+Decision served: deciding the exact scope, capability set, requirement changes, and follow-up dispositions for the revised `simple-revision-no-extra-stop` wanted item in Phase 1.
+
+## Where to look
+Repository code under `govkit/bin/lib/` (especially `action.mjs`, `plan.mjs`, `record-cmd.mjs`, `hand.mjs`, `deliver.mjs`, `check-lock.mjs`, `loop.mjs`, `models.mjs`, `render.mjs`), `capabilities/` (`planning`, `owner-approvals`, `review`, `records`, `model-selection`), `govkit/cards/`, `govkit/rules/`, `govkit/records/`, and the kit's own records (`bin/govkit item show`, `bin/govkit follow-up show`, `git log` on `main`). No outside reading needed.
+
+## Budget and stop
+Focused repository and record inspection (one research worker pass). Stop once every one of the 12 taken-up follow-ups and 8 candidate groups is traced to its exact current `main` code seam, status (still present / already fixed / duplicate), capability/requirement impact, overlap with other items, and fit recommendation.
+
+## Handed to
+Handed to a research worker (`govkit hand simple-revision-no-extra-stop --unit research --questions 259`) to keep repository file reads out of the planning session.
+
+---
+
+entry: 260
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 84504b7a-89e4-4922-b2d6-adc92e0ba065
+authority: none needed
+base: 48af87a75
+summary: Classify open follow-ups for touched capabilities and map kit-text limits and mechanical-loop slicing boundaries
+concerns: simple-revision-no-extra-stop
+status: open
+
+## Question
+1. Across all remaining open follow-ups for `planning`, `owner-approvals`, `review`, `records`, and `model-selection` (beyond the 8 candidate groups in question 259), which are duplicates of each other or of taken-up follow-ups, which are obsolete/already fixed on `main`, which closely fit `simple-revision-no-extra-stop`, and which should stay open apart?
+2. Which kit-text files (`govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/text-limits.txt`) would `simple-revision-no-extra-stop` (with the fitting candidate follow-ups) touch, what are their current byte sizes vs limits, and how cleanly do the candidate changes separate into disjoint file-write slices eligible for the mechanical execution loop?
+
+Decision served: completing Phase 1 `Follow-ups read` (keep/merge/drop proposals), anticipating kit-text size constraints, and confirming that bundling fitting follow-ups keeps tasks sliceable for the mechanical execution loop.
+
+## Where to look
+Open follow-ups via `bin/govkit follow-up list` and `bin/govkit follow-up show`, `govkit/text-limits.txt`, `govkit/cards/`, `govkit/rules/`, `govkit/records/`, and `govkit/bin/lib/` module boundaries (`plan.mjs`, `action.mjs`, `record-cmd.mjs`, `hand.mjs`, `deliver.mjs`, `loop.mjs`, `models.mjs`, `check-lock.mjs`). No outside reading needed.
+
+## Budget and stop
+Focused inventory (one research worker pass). Stop once every open follow-up in the five capabilities is classified, kit-text files and current headroom in `govkit/text-limits.txt` are recorded, and the candidate work is grouped by file-write boundary for mechanical-loop eligibility.
+
+## Handed to
+Handed to a research worker (`govkit hand simple-revision-no-extra-stop --unit research --questions 260`) in parallel with question 259 to keep repository file reads out of the planning session.
+
+---
+
+entry: 261
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 84504b7a-89e4-4922-b2d6-adc92e0ba065
+authority: none needed
+base: 48af87a75
+summary: Map of surfaces, overlaps and fit for the 12 taken-up follow-ups and 8 candidate groups for simple-revision-no-extra-stop, each traced to its current main seam with a take / merge / drop / leave recommendation
+concerns: simple-revision-no-extra-stop
+answers: 1
+outcome: answered
+
+## Answer
+Observed on `main` at 48af87a75 (the item and follow-up records read with `bin/govkit item show` / `follow-up show`; code read in place; no tests run, no scratch reproduction). Inferred recommendations are marked "recommendation".
+
+The wanted item `simple-revision-no-extra-stop` already changes `planning` R9 (implementation listings), `review` R8 (round counting, two new scenarios) and claims no requirement change for `owner-approvals`. That boundary is the fit test used below: a candidate fits if it fixes a spurious stop or a wrong recorded decision inside those seams; it does not fit if it needs a new capability requirement, a new measurement, or a policy decision the item does not state.
+
+### The 12 already-taken follow-ups: seam and status on main
+1. `allow-a-plan-revision-to-cite-paths-alre-20261212` — still present. `govkit/bin/lib/plan.mjs` `checkPlanRefs` receives only a HEAD predicate (`has` in `govkit/bin/lib/action.mjs` `checkPlanWritten` is `cat-file -e HEAD:<path>`); a path deleted or moved by a completed task is reported missing. No completed-deletion/move recognition exists.
+2. `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210` — still present. `parseParts` in `govkit/bin/lib/plan.mjs` splits every backticked phrase in a Parts bullet on whitespace and keeps words matching the path regex, so "govkit rule ratings" yields the part `govkit`, and `inParts` then matches every file under `govkit/`.
+3. `count-one-execute-findings-route-as-one-20261213` — still present, and the code contradicts its own comment. `roundsSince` in `govkit/bin/lib/finding.mjs` states "the evidence entries of one execute route, next to each other, are one round", but dedupes only consecutive entries that are the *same attempt* (same action, task, summary, worker, base and body). Distinct task entries from one routed return each count. The existing tests pass because their synthetic entries are identical.
+4. `the-kit-should-decide-the-re-check-of-a-20261208` — still present in part. The over-half replacement test exists in `govkit/bin/lib/hand.mjs` (`reviewInputs`, `replaced`) and in `planNeedsFresh` in `govkit/bin/lib/action.mjs`, but `fillApproval` accepts `fresh reviewer: <any reason>` by regex alone with no share computation, and `recheckSaid` in `govkit/bin/lib/action.mjs` presents a recorded fresh review as "recommended" unchecked. See candidate group 2.
+5. `the-owner-text-for-a-revised-meaning-say-20261209` — still possible. `recheckSaid` renders only the draft's `re-check:` line, while `planNeedsFresh` / `handedWork` in `govkit/bin/lib/action.mjs` can still hand a fresh review (first review after a raise, or replaced meaning) under an "in context" text. No single enforced decision feeds both text and routing.
+6. `a-revised-meaning-s-ask-shows-only-what-20261208` — partly present. `changedParts` in `govkit/bin/lib/action.mjs` names the changed parts in the approval entry's "What changed", but `putToOwner0`/`shownBlock` still show the owner the full composed plan text on a revision. No delta-only ask exists.
+7. `an-unapproved-review-first-plan-cannot-s-20261213` — still present. The way is derived from ratings alone in `follows` (`govkit/bin/lib/plan.mjs`); the `partly` meaning-only check in `checkPlanWritten` excludes `reviewFirst` (`govkit/bin/lib/action.mjs`), and no governed review-first to ask-first transition was found in `action.mjs`/`level.mjs`.
+8. `catch-plan-tasks-that-hand-edit-requirem-20261212` — still present. Requirement application happens at completion in `govkit/bin/lib/complete.mjs`; no plan-time check in `checkPlan`/`checkPlanRefs` (`govkit/bin/lib/plan.mjs`) refuses a task whose Write list edits a capability file directly.
+9. `restarting-an-action-on-an-open-change-d-20261207` — partly mitigated, residue open. A same-action restart at the open stage now carries `approved`, `yesFor`, `yesItem`, `reviewFirst`, `check` (`govkit/bin/lib/action.mjs` start), and `itemYes` is carried at the meaning stage. The follow-up's broader cases (other actions, a fresh start, `--fresh`) have no such carry, which is why it was taken up rather than closed.
+10. `the-plan-check-in-record-submit-record-c-20261207` — still present. `analysePlan` in `govkit/bin/lib/record-cmd.mjs` computes `dueOf` from the plan as it stands, without the raised-simple `asShort` relaxation that `checkPlanWritten` applies in `govkit/bin/lib/action.mjs`; a raised short plan can still be asked for the new path's sections on submit.
+11. `a-plan-in-govkit-whose-simple-path-was-r-20261207` — behaviour present, pin missing. The raised-simple relaxation exists (`checkPlanWritten` `asShort`, `tests/govkit/plan.test.mjs` raised case), but no test pins the plan-review packet (`govkit/bin/lib/hand.mjs` `reviewInputs`) for a plan reviewed after a raise.
+12. `have-plan-written-check-refuse-to-call-t-20261209` — still present by design. The simple `itemCovered` check in `govkit/bin/lib/action.mjs` prints "This check does not compare them: you do, at the card's step compare-with-item" and passes; no mechanical comparison of plan parts against the item exists in `govkit/bin/lib/plan.mjs`.
+
+### The 8 candidate groups
+
+**Group 1 — `count-one-findings-round-per-routed-retu-20261214`: merge as duplicate of taken 3, widening it.** Still exists for the same reason as taken 3, and the candidate adds the precise fix shape: key the round to the routed event/commit, not to adjacent identical rows. Its two sightings (ten entries from one return; eight rounds instead of two routed returns with a recovery hand interleaved) show adjacency/same-attempt grouping is the wrong key. Loop evidence is already filed `route: pending` and counts nothing (`govkit/bin/lib/loop.mjs`, pinned in `tests/govkit/loop-cli.test.mjs`), so the residue is non-loop execute evidence. Capability: `review` R8, already in the item. Recommendation: merge into taken 3 (owner's yes to merge a duplicate, per the follow-ups rule); do not take it as separate scope. The item's "Consecutive execution retries" scenario already covers it if the plan's tests use distinct multi-task entries in one commit plus a separate return.
+
+**Group 2 — `use-one-enforced-decision-for-fresh-plan-20261214`: merge as duplicate of taken 4 (and 5), widening them.** Still exists. One decision is computed in `govkit/bin/lib/hand.mjs` (over half replaced = first review) and a second, text-only decision in `govkit/bin/lib/action.mjs` (`fillApproval` regex, `recheckSaid` "recommended", `planNeedsFresh` trusting the `in context:` line). The candidate's 8-of-81-lines sighting is the taken follow-up's defect observed again, extended to approval + hand-over + verdict consistency. Capability: `review` R2 ("A revised meaning" / "The ask for a revised meaning" scenarios already state the rule; the fix enforces it, likely no requirement text change). Overlap: `verification-integrity` expressly does not change fresh *delivery* reviewer rules; this is plan re-review, so no conflict, but `needsFresh` in `govkit/bin/lib/deliver.mjs` is a separate decision and must not be conflated. Recommendation: merge into taken 4; its "same decision in the approval check, hand-over and verdict" becomes an explicit test obligation (both sides of the threshold, both exceptions).
+
+**Group 3 — `count-how-often-a-plan-review-sends-an-a-20261207`: leave open apart.** No defect and no counter: nothing in `govkit/bin/lib/measure.mjs` (cost/share) or `govkit/bin/lib/finding.mjs` (rounds) counts plan reviews that send an approved plan back for a second yes. The data is derivable retrospectively from ledgers (revised-meaning approvals after a plan review), so this is a measurement to run when the owner wants it, not code the revision fix needs. Taking it would add a counting/reporting surface in `records`/`review` and a policy question (when to re-adopt "approve once, after review") that the item does not state. It duplicates no taken follow-up: taken 4/5/6 reduce wrongful second asks, they do not count rightful ones. Recommendation: leave open; the planner may note counting revised-meaning approvals in merged plans as the baseline measurement after this item lands.
+
+**Group 4 — `the-meaning-stage-steps-print-only-after-20261204`: drop as obsolete.** The 2026-12-04 defect no longer describes main. `govkit/bin/lib/render.mjs` splits the planning card into intent/meaning/open stages (`splitOf`, `meaningWay`); the meaning stage prints its steps before the change is open, and for review-first and simple ways all steps print there. `checkPlanWritten` with `partly` (check + stopped + ask-first) fingerprints a correct Meaning while Tasks are placeholders (`tasksPartProblem` in `govkit/bin/lib/plan.mjs`, `pending` in `govkit/bin/lib/action.mjs`), and `analysePlan` in `govkit/bin/lib/record-cmd.mjs` likewise filters task-part problems before the open stage. Residual narrowness (`partly` excludes review-first, where the Meaning is not approved before tasks by design) is the intended two-path behaviour, not the filed defect. Inferred, from code only — not reproduced in a scratch repo; confidence medium-high. Recommendation: drop as obsolete; taking it would re-open delivered `simple-work-approved-by-its-item` stage rendering.
+
+**Group 5 — `a-planner-of-simple-work-that-fills-the-20261209`: leave open apart.** The minting path still exists: at `plan written`, `govkit/bin/lib/action.mjs` requires a governance approval entry whenever an item is drafted and none was *collected* (`wants && !deferredItems`), stamps `checked:` from `started.check?.at ?? 'not checked'`, and stamps authority from the owner's words. No guard skips the governance entry when the yes to what is wanted is already committed on the records branch (the `byItem` plan-ledger entry itself is correctly truthful, `fillApproval`). I did not reproduce the duplicate entry, so observed = seam present, inferred = still reachable when the draft is recollected. Fit: it is records hygiene, not a spurious stop; the item's owner-approvals claim is "no requirement changes", while this touches `records` and the governance-ledger template. Recommendation: leave open apart, seam recorded above; if the planner prefers, it is a small guard beside taken 9, but it should be named as its own scope, not absorbed silently into "preserves the recorded yes".
+
+**Group 6 — cheaper-planner offers (`sessions-put-...-20261209`, `the-ask-about-what-is-wanted-still-adds-20261209`, `keep-the-offer-...-20261209`, `the-offer-of-a-cheaper-planner-is-put-as-20261208`): merge the four into one, leave that one open apart.** Still exists, in two distinguishable defects. (a) The offer is appended whenever the session is stronger than the planner profile and not covered (`putToOwner` in `govkit/bin/lib/action.mjs`, `cheaperPlannerPrompt`), regardless of way — including in-place and simple work with no planner to change (three of the four records are this one defect). (b) When a planner legitimately exists the offer is a separate block after "Your choice", needing its own yes and a `govkit models set` (the 2026-12-08 record, in the owner's words). Capabilities: `model-selection` R2 ("A session on a stronger profile", "The planner at the item ask") plus `owner-approvals` R1 (one ask, one choice). Overlaps: `automatic-in-place` owns in-place selection, so defect (a)'s in-place branch depends on that item's way being final — coordinate, do not duplicate; `wanted-items-compatible` must be checked if both items ever change the same requirement. Recommendation: merge four into one kept follow-up (owner's yes), leave open apart. Taking it into this item would add a `model-selection` capability operation and redesign the ask's choice block — a second design decision beyond revision routing, against the item's stated "no requirement changes" for owner-approvals. If the owner wants it in, the item's Why/What-changes and capability list must say so explicitly.
+
+**Group 7 — `show-all-failing-test-names-in-the-mecha-20261214` with `release-when-the-kit-s-check-fails-name-20261208`: merge into one, leave open apart.** Partly fixed on the delivery path, still defective elsewhere — the two records are one defect family. `govkit/bin/lib/deliver.mjs` `kept()` already extracts every `not ok`/`✖` line plus following lines (capped at 40 lines / 4000 chars), but `run()` reads only the last 64 KB when output exceeds 1 MB, so earlier failures are lost before `kept()` sees them — consistent with seeing one failing test per 7-minute round. The sibling paths never got `kept()`: `govkit/bin/lib/release.mjs` prints a 20-line `tail`, and `govkit/bin/lib/integrate.mjs` (merge check) likewise tails via `runProjectCheck` in `govkit/bin/lib/check-lock.mjs`, which returns full output that callers then tail. Capabilities: `review` R4 (mechanical check) and `distribution` (release). Overlap warning: `verification-integrity` already changes `review` R4, so under `wanted-items-compatible` this group cannot also be taken into this item while that item is wanted; and that item is the natural neighbour for the deliver/integrate seams. Recommendation: merge the two records into one kept follow-up (reuse `kept()` in release, integrate and the truncated-run case), leave open apart from `simple-revision-no-extra-stop`, sequenced with `verification-integrity`.
+
+**Group 8 — `on-retry-move-up-a-profile-tier-instead-20261214`: leave open apart.** Not a kit-code defect as filed. The loop already retries once on the same profile, then escalates one tier (`decideAttempt` in `govkit/bin/lib/loop.mjs`; `escalateProfile` in `govkit/bin/lib/models.mjs`, cheap-executor to executor only, deliberately null above executor), with tests pinning exactly that (`tests/govkit/loop.test.mjs`). No code bumps reasoning within a tier on retry; the seen bump (executor low to medium, mapped to High by the host) came through a caller-chosen thinking override in a hand retry (`govkit/bin/lib/hand.mjs` choice), outside the loop policy. The real question is policy: should an executor retry escalate to normal-planner immediately instead of same-profile retry-then-stop? Capability: `model-selection` R2 ("A task"). Recommendation: leave open apart for an owner policy decision; taking it would change loop policy and the executor ceiling that `mechanical-execution-loop` set, which this item does not state.
+
+### Overlaps with the five named ready/open items
+- `automatic-in-place` (changes `proportion` R3): overlaps group 6(a) (no offer where there is no planner) and taken 7 only at the ratings/way boundary. No same-requirement conflict with this item's `planning` R9 / `review` R8. Sequence group 6 after it.
+- `verification-integrity` (changes `review` R4, R1-adjacent delivery rules; expressly not fresh delivery-reviewer rules, not research completeness): overlaps group 7 (`deliver.mjs`/`integrate.mjs` check output) and touches group 2's neighbour decision (`needsFresh` in `deliver.mjs`) without changing plan re-review. Same-requirement conflict (`review` R4) bars group 7 from this item while that item is wanted.
+- `research-completeness` (changes `research`): no overlap with any candidate group; group 3's counting is not research completeness. Its "not who reviews / not model selection" exclusions keep groups 2 and 8 apart.
+- `wanted-items-compatible` (changes `planning`, compatibility requirement): procedural, not a code overlap — it is the gate that makes the group 7 warning and any group 6 `model-selection` addition a planning refusal unless capability operations are declared disjoint. This item's declared ops (planning R9, review R8, owner-approvals none) must stay as claimed if groups 6/7/8 are left out.
+- `templates-trimmed` (no requirement change, `kit-text`): touches `govkit/records/` templates that groups 4/5/6 print from (governance approval template, choice blocks). Sequencing only: if it lands first, the seams above move house but do not change; it claims no behaviour change, so no requirement conflict.
+
+Confidence and limits: high for seam locations and duplicate judgements (read from current code and records); medium for group 4 (obsolescence inferred from the stage/check code, not reproduced) and group 5 (seam present, duplicate entry not reproduced); group 3's retrospective derivability is inferred from ledger entry kinds, not counted.
+
+## Repository surfaces
+- `govkit/bin/lib/finding.mjs` — `roundsSince` round counting; taken 3 and group 1 live here. `exists`
+- `govkit/bin/lib/action.mjs` — `checkPlanWritten`, `fillApproval`, `recheckSaid`, `planNeedsFresh`, `checkIndependent`, `putToOwner`, `cheaperPlannerPrompt`, start/restart carry, governance-approval minting; taken 4, 5, 6, 7, 9, 10, 12 and groups 2, 4, 5, 6 live here. `exists`
+- `govkit/bin/lib/plan.mjs` — `parseParts`/`inParts`, `checkPlanRefs`, `follows` ways, `tasksPartProblem`, `changedParts` neighbour; taken 1, 2, 8, 12 live here. `exists`
+- `govkit/bin/lib/hand.mjs` — `reviewInputs` over-half replacement and bounded re-review packet; taken 4, 11 and group 2 live here. `exists`
+- `govkit/bin/lib/record-cmd.mjs` — `analysePlan`/`dueOf` check on submit; taken 10 and group 4 live here. `exists`
+- `govkit/bin/lib/loop.mjs` — `decideAttempt` retry/escalate policy, loop evidence filed pending; groups 1 and 8 live here. `exists`
+- `govkit/bin/lib/models.mjs` — `escalateProfile`, `standingAt` stronger/weaker, `models set`; groups 6 and 8 live here. `exists`
+- `govkit/bin/lib/profiles.mjs` — the six profiles and `EFFORTS` order; group 8's tier question is defined here. `exists`
+- `govkit/bin/lib/deliver.mjs` — `kept()` failure extraction, `run()` truncation, `needsFresh`; group 7 and the group 2 boundary live here. `exists`
+- `govkit/bin/lib/release.mjs` — 20-line tail on check failure; group 7's second record lives here. `exists`
+- `govkit/bin/lib/integrate.mjs` and `govkit/bin/lib/check-lock.mjs` — merge-check tail and `runProjectCheck` full output; group 7's third seam. `exists`
+- `govkit/bin/lib/render.mjs` — intent/meaning/open stage split, `meaningWay`; group 4's alleged defect is absent here. `exists`
+- `govkit/bin/lib/complete.mjs` — requirement application at completion; taken 8's seam. `exists`
+- `govkit/bin/lib/measure.mjs` — cost/share reporting, no plan-review second-yes count; group 3's missing surface. `exists but not used` (for this question)
+- `capabilities/planning.md` — R9 meaning measured by observation, this item's changed requirement. `exists`
+- `capabilities/review.md` — R8 rounds (this item changes it), R2 revised-meaning re-check (group 2), R4 mechanical check (group 7, also `verification-integrity`). `exists`
+- `capabilities/owner-approvals.md` — R1 one plain ask/one choice (groups 2, 5, 6), R8 stops (this item, no requirement change claimed). `exists`
+- `capabilities/model-selection.md` — R2 profiles, stronger-session offer, task profiles; groups 6 and 8 would touch it, this item does not. `exists`
+- `capabilities/records.md` — committed-record truth; group 5's duplicate-entry concern. `exists`
+- `capabilities/research.md` — `research-completeness` item's surface; no candidate group touches it. `exists but not used` (for this question)
+- `capabilities/proportion.md` — `automatic-in-place` item's R3; group 6(a) boundary. `exists`
+- `capabilities/distribution.md` — release behaviour; group 7's release record. `exists`
+- `govkit/cards/planning.md` — `compare-with-item` step (taken 12), meaning/write-tasks steps (group 4). `exists`
+- `govkit/rules/ratings.md` — fresh-reviewer and re-check rules in prose; taken 4/5 wording surface. `exists`
+- `govkit/records/plan-ledger.md`, `govkit/records/governance-ledger.md` — approval entry templates; taken 6, groups 2, 5, 6 and `templates-trimmed` surface. `exists`
+- `tests/govkit/action-corrections.test.mjs` — rounds tests with identical synthetic entries (taken 3 blind spot). `exists`
+- `tests/govkit/delivery-gates.test.mjs` — rounds/answer-reset tests; taken 3 neighbour. `exists`
+- `tests/govkit/loop-cli.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs` — loop pending evidence and retry/escalate policy pins; groups 1 and 8. `exists`
+- `tests/govkit/plan.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/deliver-times.test.mjs` — raised-plan, meaning-stage, ask-text and check-output pins; taken 6, 10, 11 and groups 4, 6, 7. `exists`
+- Records (read via `bin/govkit item show` / `follow-up show`, counted as surfaces): the item `simple-revision-no-extra-stop` with its 12 taken follow-ups; the 8 candidate records; items `automatic-in-place`, `verification-integrity`, `research-completeness`, `wanted-items-compatible`, `templates-trimmed`. `exists`
+- A counter for plan-review second-yes frequency (group 3), a delta-only revised-ask renderer (taken 6), a mechanical item-coverage check (taken 12), and a plan-time direct-requirement-edit guard (taken 8): searched `govkit/bin/lib/` — none exists. `missing`
+
+## External sources
+none needed — the repository answers the question.
+
+## What this changes
+Rules in: the item's present scope (taken 1-3, 7-12 as implementation seams, plus taken 4/5/6 already named in its Whence) with groups 1 and 2 merged into taken 3 and taken 4/5 as duplicates, widening their test obligations — grouping by routed event/commit rather than identical rows, and one re-check decision enforced identically at approval, hand-over and verdict. Rules out: taking groups 3, 5, 6, 7 or 8 into this item without new capability operations and new stated scope (`model-selection` for 6/8, `review` R4/`distribution` for 7 — the last barred while `verification-integrity` is wanted — `records` for 5, a measurement surface for 3); and re-opening group 4, whose stage rendering and meaning-only check already exist on main. No capability requirement text needs to change for the merged groups: `review` R8 (already changed by the item) and R2 (already states the rule) cover them. The planner still owes, at Phase 1, the `wanted-items-compatible` declaration check and the owner's yes to each duplicate merge (groups 1, 2, 6-internal, 7-internal).
+
+## Not checked
+No code was run: no scratch reproduction of group 4's obsolescence or group 5's duplicate governance entry, no test suite, and no count of revised-meaning approvals was made for group 3. `govkit/bin/lib/level.mjs` was searched for a review-first/ask-first transition but not read whole; `govkit/design.md` and `govkit/docs/` were not read. Follow-up records were read in full for the 8 groups and the first sections plus seams for the 12 taken; older plan ledgers under `plans/` were used only as sighting evidence inside the records themselves.
+
+## Supersedes
+none
+
+---
+
+entry: 262
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 84504b7a-89e4-4922-b2d6-adc92e0ba065
+authority: none needed
+base: 48af87a75
+summary: Open follow-ups in planning, owner-approvals, review, records and model-selection classified beyond the question 259 candidates, with kit-text headroom (none) and mechanical-loop slicing by file boundary
+concerns: simple-revision-no-extra-stop
+answers: 2
+outcome: answered
+
+## Answer
+
+### Question 1 — classification of the remaining open follow-ups
+
+Observed scope: `bin/govkit follow-up list --for <capability> --status open` on
+`main` at 48af87a75 gives planning 20, owner-approvals 7, review 8, records 16,
+model-selection 17 (68 total). Eleven of those are the question 259 candidate
+group (its group 6 holds four ids), leaving 57 classified here. The item
+`simple-revision-no-extra-stop` already has 12 taken follow-ups (shown by
+`bin/govkit item show simple-revision-no-extra-stop`): allow-a-plan-revision-to-cite-paths-alre-20261212,
+parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210,
+count-one-execute-findings-route-as-one-20261213,
+the-kit-should-decide-the-re-check-of-a-20261208,
+the-owner-text-for-a-revised-meaning-say-20261209,
+a-revised-meaning-s-ask-shows-only-what-20261208,
+an-unapproved-review-first-plan-cannot-s-20261213,
+catch-plan-tasks-that-hand-edit-requirem-20261212,
+restarting-an-action-on-an-open-change-d-20261207,
+the-plan-check-in-record-submit-record-c-20261207,
+a-plan-in-govkit-whose-simple-path-was-r-20261207,
+have-plan-written-check-refuse-to-call-t-20261209.
+Everything below is the remaining 57, in four dispositions. Proposals to drop
+or merge still need the owner's yes at the Phase 1 stop; nothing here files,
+merges or drops anything.
+
+#### A. Closely fit this item — recommend take up (owner's yes at Phase 1)
+
+Strong fit, same seams the item already touches (plan.mjs / action.mjs /
+record-cmd.mjs plan checks and owner-ask composition):
+
+- `make-the-record-check-s-rows-plangap-ana-20261207` (planning) — `planGap` /
+  `analysePlan` in `govkit/bin/lib/record-cmd.mjs` not naming Risk/Openness/
+  Reach; same file and same raised-plan check as the taken
+  the-plan-check-in-record-submit follow-up.
+- `when-an-item-changes-a-requirement-the-t-20261208` (owner-approvals) —
+  show only new/changed scenarios to the owner; extends the item's taken
+  delta-only revised ask from revisions to the intent ask. Owner's words on
+  record asking for it as a follow-up.
+- `a-one-word-yes-is-recorded-with-a-long-a-20261207` (owner-approvals) —
+  approval recorded beyond the owner's words; its own text says take it with
+  the dropped-yes defect, which is already taken up here. Same approval-record
+  seam in `govkit/bin/lib/action.mjs`.
+- `the-one-ask-for-simple-work-is-long-for-20261207` (owner-approvals) —
+  duplicated closing text in the simple ask; the item reworks the simple ask,
+  and the owner filed it with approval words. Card/composition text slice.
+- `allow-govkit-follow-up-merge-to-merge-a-20261214` (planning, owner's words:
+  do not lose the evidence) — `follow-up merge` refuses taken targets, so the
+  duplicate merges this plan's Phase 1 hygiene needs cannot be filed into the
+  12 taken follow-ups. Tool slice in `govkit/bin/lib/follow-up.mjs`; taking it
+  up is what makes the merge proposals in section B below executable.
+- `stale-texts-after-levels-the-where-here-20261207` (planning) — PARTIAL fit
+  only: the `Where:` line of `govkit/records/plan.md` (still present, lines
+  189/207) and the reviewer-model line of `govkit/rules/ratings.md` sit in
+  files this item touches and their correction doubles as the cut that funds
+  added text (question 2). The capability-count subclaim looks obsolete (no
+  "ten capabilities" phrase found in `AGENTS.md` / `govkit/design.md` by grep)
+  and the review R2 part was not verified line by line; take the two named
+  text slices, not the bundle whole.
+
+Close but conditional — same question, decision interacts with the item:
+
+- `what-the-agent-says-to-the-owner-at-the-20261207` (owner-approvals) — the
+  simple ask as spoken is not compared with the composed shown text. Fits the
+  approval-integrity seam; the fix is a comparison mechanism, so bundle only
+  if the planner wants that mechanism in this change.
+- `a-plan-s-scenario-table-needs-a-row-for-20261207` (planning) — unchanged
+  scenario rows in the plan table. Same template/code as the delta-only ask,
+  but in the opposite direction (completeness of the plan vs brevity of the
+  ask); settling it here decides that tension, so it is a genuine scope
+  question for the owner, not a silent add.
+- `two-plan-written-commits-for-change-tags-20261208` (records) — two
+  `plan written` commits both carrying `Govkit-Worker-Result` lines could
+  double-count results; verify first, since it bears on the round/result
+  counting this item changes (`govkit/bin/lib/finding.mjs`). Small check, not
+  a presumed defect.
+- `for-simple-work-of-a-few-lines-with-a-co-20261207` (review) — planner may
+  review its own small simple delivery. Fits "no extra stop" in spirit but
+  changes who reviews, touching `govkit/rules/ratings.md` / review R-scenarios;
+  take only as an explicit owner decision, not as a rider.
+
+#### B. Duplicates — merge into the kept follow-up (owner's yes)
+
+- Records "what every record asks" cluster (5 ids, one defect): keep
+  `regenerate-govkit-docs-what-every-record-20261209`; merge
+  `the-hand-copied-guide-to-the-records-has-20261208`,
+  `govkit-docs-what-every-record-asks-md-sa-20261208`,
+  `govkit-docs-what-every-record-asks-md-is-20261208` and
+  `the-guide-what-every-record-asks-has-no-20261207` into it. Observed: the
+  guide header still claims "Generated from the templates … on 2026-12-07" and
+  no generator was found under `govkit/bin/` or `tests/` by grep, so the
+  merged follow-up is still true; the one-off regenerate ids are its evidence.
+- Planning proof-pinning pair: keep
+  `the-planner-is-shown-for-each-file-a-tas-20261207`; merge
+  `each-task-s-proof-covers-only-its-own-fi-20261208` into it. Both say a
+  task/change breaks test pins no task names (`complete-merge.test.mjs` etc.)
+  and the surfacing fix is the same.
+- Model-choice owner-words pair: keep
+  `setting-a-model-for-one-task-takes-the-p-20261207`; merge
+  `a-model-named-for-one-hand-over-is-recor-20261206` into it. Both are "the
+  recorded reason/owner words for a model choice are not only the owner's";
+  different surfaces (task vs hand-over), one kept follow-up.
+- `the-capability-table-in-govkit-design-md-20261207` keeps the capability
+  table/count claim; the matching subclaim inside
+  stale-texts-after-levels (section A) should be dropped from that bundle so
+  the two do not both carry it. Observed still true in part:
+  `govkit/design.md` line 109 still lists `project-processes` and has no
+  `model-selection` row (grep), while its count problem was not reproduced.
+
+#### C. Obsolete or already fixed on main — propose drop (owner's yes)
+
+- `a-change-to-the-constitution-that-the-re-20261205` (owner-approvals) —
+  obsolete as worded: grep finds no "constitution" in `capabilities/`,
+  `govkit/cards/`, `govkit/rules/` or `govkit/records/` (it was folded into
+  capabilities), and the underlying unnamed-change guard is the taken
+  have-plan-written-check-refuse-to-call-t-20261209.
+- `govkit-docs-example-agent-run-md-still-s-20261207` (records) — the two
+  `profile: planner` lines (1383, 1533) are still there, in a captured run
+  the follow-up itself says was left as captured; historical record, not a
+  live defect. Drop as wontfix.
+- `the-planning-card-does-not-say-which-id-20261207` (model-selection) —
+  fixed in the text the owner/agent actually gets: `govkit/bin/lib/models.mjs`
+  line 293 now says Paseo's agent tool takes the Paseo agent ID, not the
+  printed session ID (grep). The card file itself does not carry the phrase,
+  so drop only after the planner confirms the rendered card path; classified
+  here as already-fixed, not stay-open.
+- `the-delivery-review-packet-s-result-to-f-20261208` (records) — the refused
+  heading still exists in the template `govkit/records/plan-ledger.md` line
+  272 where it belongs, but grep finds it no longer in
+  `govkit/bin/lib/hand.mjs`, i.e. the packet defect appears fixed (several
+  taken follow-ups filed the same heading defect against other packets).
+  Propose drop after one rendered-packet check; do not take up.
+- `govkit-models-and-the-session-reading-de-20261207` (model-selection) —
+  duplicate of the done `paseo-inspect-json-keys-model-thinking-a-20261207`
+  ("only to be filed once"); a `workerState reads paseo inspect` test does
+  exist in `tests/govkit/launch.test.mjs` line 351. Propose merge/drop into
+  that done record unless the owner still wants a full contract test.
+
+#### D. Stay open apart — leave (not applicable to this item)
+
+Planning: `main-session-did-not-use-govkit-planning-20261214` (owner-raised
+behaviour audit, no code slice yet),
+`grep-downstream-test-fixtures-before-wri-20261213` (planner practice in
+correction passes; distinct from the proof-pinning pair in B),
+`git-apply-of-a-patch-kept-under-govkit-i-20261213` (mechanical-loop working
+practice), `this-repository-s-agent-rules-list-the-k-20261209` (stages list in
+this repo's rules; in-place text candidate in its own right),
+`the-messages-of-the-mark-show-the-look-i-20261208` (mark quoting in printed
+messages), `a-test-for-the-two-10-2-items-that-have-20261208` (missing test
+pins for done-in-place/next wording),
+`a-change-that-adds-a-setting-cannot-use-20261208` (settings reader refuses
+unknown keys; distribution seam), `a-way-for-a-scratch-project-to-be-given-20261207`
+(fresh-install purpose approval — intake design),
+`a-wanted-item-is-the-first-section-of-it-20261207` (records model redesign),
+`a-planning-hand-over-can-open-with-a-ver-20261207` (hand-over brief size;
+sessions seam), `a-plan-has-no-command-to-add-or-revise-o-20261207` (new plan
+editing command — same module, much bigger feature),
+`work-whose-result-a-person-reads-or-uses-20261206` (user-facing proof
+practice), `a-follow-up-filed-from-a-project-the-lis-20261206` (list line does
+not name the project; `follow-up.mjs` display, small but separate),
+`show-the-wanted-items-as-one-dependency-20261205` (dependency graph display).
+
+Review: `start-independent-delivery-review-only-w-20261214` (terminal proof
+attached before fresh review — overlaps the verification-integrity work the
+item explicitly excludes), `the-correction-evidence-guard-red-for-du-20261213`
+(fixture fragility in `tests/govkit/delivery-gates.test.mjs`),
+`avoid-crediting-unrelated-test-count-cha-20261212` (test-count crediting for
+settings edits), `a-change-that-the-plan-says-must-merge-a-20261208` (merge to
+default before delivery check; `deliver.mjs` seam).
+
+Records: `the-reader-drops-with-nothing-said-a-lin-20261208` (card reader
+silently drops unknown lines — verified still plausible: no unknown-field
+refusal found by grep in `govkit/bin/lib/render.mjs`),
+`the-planning-only-test-every-field-line-20261208` (the test still exists at
+`tests/govkit/render.test.mjs` line 164; its first half may now prove nothing —
+test hygiene, separate), `the-follow-up-template-s-seen-in-line-na-20261208`
+(template still says plan/direct work only, observed in
+`govkit/records/follow-ups.md` — still true, small separate slice),
+`the-cost-measure-gives-a-change-s-own-sh-20261207` (cost-share measurement),
+`a-session-s-use-is-recorded-under-one-mo-20261207` (session use recorded under one model/agent for a whole action; measurement seam, stay apart),
+`small-faults-in-what-the-commands-print-20261207` (four bundled print faults;
+split before taking any of them), `govkit-trace-md-and-govkit-needs-md-are-20261207`
+(hand-kept trace/needs checks).
+
+Model-selection: `revisit-when-task-work-actually-needs-th-20261214` and
+`revisit-task-model-assignment-and-use-of-20261214` (both owner-raised broad
+revisits; review them together with the conditional review item above, but
+they are profile-policy work, not this item),
+`reserve-strong-architect-plan-review-for-20261213` and
+`when-risk-is-rated-high-the-plan-s-revie-20261207` (who reviews at high risk;
+ratings/models policy), `require-owner-approval-before-handing-wo-20261212`
+(owner approval before stronger-model hand-over — directly interacts with the
+question 259 cheaper-model group, so the planner must settle it with that
+group, not silently bundle it here), `test-the-profile-rules-by-replaying-fini-20261207`
+(replay research), `the-live-check-has-no-fixed-default-mode-20261206`,
+`a-relative-xdg-config-home-is-silently-i-20261206` (still true as read:
+code at `govkit/bin/lib/models.mjs` line 42 requires absolute
+XDG and line 322 does not say which file was sought — small messages slice,
+separate change).
+
+Accounted: A takes 6 + 4 conditional, B merges 6 ids into 3 kept follow-ups
+(plus 1 subclaim), C proposes 5 drops, D leaves the rest open. Every one of
+the 57 non-candidate ids appears above exactly once as a primary disposition
+(the stale-texts and capability-table ids appear in both A/B only as
+cross-references to a subclaim; their primary disposition is A and D-side
+kept respectively — the planner should record one disposition per follow-up).
+
+### Question 2 — kit-text files, headroom, and mechanical-loop slicing
+
+Observed: `node govkit/bin/text-limits.mjs` on main prints every entry at
+exactly its limit. All 37 entries in `govkit/text-limits.txt` (1208 bytes)
+have zero headroom — e.g. file `cards/planning.md` 12673/12673, `records/plan.md`
+11289/11289, `rules/ratings.md` 2862/2862, `rules/always.md` 4389/4389, `records/plan-ledger.md`
+19114/19114, and every rendered stage (`card planning simple` 6351/6351,
+`card planning meaning` 6462/6462, `card plan-review review` 4209/4209,
+`card always block` 4858/4858). Consequently any net addition to a touched
+file or rendered stage needs an equal cut in the same file/stage, or the
+owner's yes to raise that line at acceptance: `--lower` only lowers, never
+raises (`govkit/bin/text-limits.mjs` header). `govkit/text-limits.txt` itself
+changes only on such a raise/removal, decided at acceptance — not a task slice.
+
+Files this item (12 taken follow-ups) would touch:
+
+- Requirements: `capabilities/planning.md` (R9 new scenario "Implementation
+  listings stay outside meaning"), `capabilities/review.md` (R8 scenarios 6-7
+  in the item text); `capabilities/owner-approvals.md` is stated in the item
+  to need no requirement change.
+- Code: `govkit/bin/lib/plan.mjs` (106929 bytes; `parseParts` paths,
+  `protectedChanges`, `checkPlanRefs`, `planShown`/`askShown` composition),
+  `govkit/bin/lib/action.mjs` (256489 bytes; plan-written route, start-record
+  restart, fresh re-check decision, shown-text/approval record),
+  `govkit/bin/lib/record-cmd.mjs` (54969 bytes; `dueOf`/`planGap` raised-plan
+  check — also section A's ratings-rows follow-up sits here),
+  `govkit/bin/lib/finding.mjs` (10831 bytes; `roundsSince` grouping — the
+  counting core the item and question 259 group 1 share),
+  `govkit/bin/lib/hand.mjs` (152251 bytes; revised-ask and re-review packets).
+  `deliver.mjs`, `loop.mjs`, `models.mjs`, `check-lock.mjs` are not touched by
+  the 12 taken follow-ups as read from their summaries; they enter only if
+  conditional items are taken (e.g. models output for the cheaper-model group).
+- Kit text: `govkit/cards/planning.md` (simple/meaning wording: in-scope
+  revision without a second stop, delta-only revised ask, ask-first switch),
+  `govkit/cards/plan-review.md` (check text matching the enforced re-check
+  routing), `govkit/rules/findings.md` (1213/1213; one-round-per-cycle
+  wording), `govkit/rules/ratings.md` (2862/2862; only via section A's
+  stale-text slice or a conditional review item), `govkit/records/plan.md`
+  (only via section A's Where-line slice), `govkit/records/governance-ledger.md`
+  (5478/5478; only if section A's one-word-yes item changes approval fields).
+  Rendered-stage limits mean a cut in `cards/planning.md` that only helps the
+  intent stage does not fund growth in the simple stage — cuts must land in
+  the same stage's text.
+
+Slicing for the mechanical execution loop (inferred from module/file
+boundaries; assignment is by disjoint write sets, and two tasks writing the
+same file cannot run in parallel whatever their order):
+
+1. `plan.mjs` slice — parse/protected-change/path handling. Disjoint from 2-4.
+2. `action.mjs` slice — restart preservation, re-check decision, simple
+   revision routing, shown-text composition. Largest seam; anything else
+   writing `action.mjs` (section A approval-record items) must sequence into
+   this slice or a follow-on slice on the same file.
+3. `record-cmd.mjs` slice — raised-plan check and ratings rows. Disjoint.
+4. `finding.mjs` slice — rounds grouping. Disjoint (small).
+5. `hand.mjs` slice — packet wording only. Disjoint unless slice 2 changes
+   the packet contract it renders.
+6. Kit-text slices, one file each, all mutually disjoint:
+   `govkit/cards/planning.md`, `govkit/cards/plan-review.md`,
+   `govkit/rules/findings.md`, and (only if taken) `govkit/rules/ratings.md`,
+   `govkit/records/plan.md`, `govkit/records/governance-ledger.md`. Each must
+   be net-zero or negative against its own file and rendered-stage limits, or
+   carry an explicit limit raise for the owner's acceptance yes. These are
+   the natural strong-profile text tasks; they do not block code slices
+   except where code changes the wording they must match.
+7. Conditional additions stay sliceable: `follow-up.mjs` (merge-into-taken,
+   section A) is a seventh disjoint code slice; `models.mjs` enters only with
+   the question 259 group, as its own slice.
+
+Conclusion on bundling: the 12 taken follow-ups plus section A's strong fits
+separate cleanly into at most one slice per module above, with `action.mjs`
+the only contended file. Bundling the conditional items (A-right) or the
+section D items would add `deliver.mjs`/`models.mjs`/`render.mjs` slices and
+new requirement decisions, which is where sliceability and scope start to
+cost. Confidence: high on sizes/limits and follow-up status (command output
+on main); medium on slice seams (inferred from module exports and follow-up
+summaries, not from a per-test-file pin map — which is itself the follow-up
+in section B).
+
+## Repository surfaces
+
+- `bin/govkit follow-up list/show` (command output on main) — exists; source of the 68 open ids and 12 taken ids.
+- `govkit/text-limits.txt` — exists; 37 entries, every one exactly at limit (verified by `node govkit/bin/text-limits.mjs`).
+- `govkit/cards/planning.md` — exists; 12673/12673, simple/meaning stages at limit; touched by item wording.
+- `govkit/cards/plan-review.md` — exists; 3196/3196 rendered 4209/4745/2975 at limit; check-text alignment.
+- `govkit/rules/findings.md` — exists; 1213/1213; two-rounds wording.
+- `govkit/rules/ratings.md` — exists; 2862/2862; stale reviewer line (section A slice only).
+- `govkit/records/plan.md` — exists; 11289/11289; `Where:` lines 189/207 still present.
+- `govkit/records/governance-ledger.md` — exists; 5478/5478; only if one-word-yes taken.
+- `govkit/records/follow-ups.md` — exists; seen-in line still plan/direct-work only.
+- `govkit/records/plan-ledger.md` — exists; line 272 heading is template text, not packet output.
+- `govkit/bin/lib/plan.mjs` — exists; parseParts/protectedChanges/checkPlanRefs/planShown seams.
+- `govkit/bin/lib/action.mjs` — exists; route, restart, re-check, approval/shown-text seams.
+- `govkit/bin/lib/record-cmd.mjs` — exists; dueOf/planGap seam for the taken plan-check follow-up.
+- `govkit/bin/lib/finding.mjs` — exists; roundsSince at line 28, counting core.
+- `govkit/bin/lib/hand.mjs` — exists; packets; refused heading not found by grep.
+- `govkit/bin/lib/models.mjs` — exists; line 293 Paseo agent-id wording; line 42 absolute-XDG rule.
+- `govkit/bin/lib/follow-up.mjs` — exists but not audited line-by-line; merge-into-taken slice site.
+- `govkit/bin/lib/render.mjs` — exists but not used for this item's core; silent-drop follow-up stays apart.
+- `govkit/design.md` — exists; line 109 still `project-processes`, no `model-selection` row.
+- `govkit/docs/what-every-record-asks.md` — exists; header claims generated 2026-12-07, no generator found.
+- `govkit/docs/example-agent-run.md` — exists but not used; captured run, lines 1383/1533 by design.
+- `tests/govkit/render.test.mjs` — exists; line 164 planning-only field test still present.
+- `tests/govkit/launch.test.mjs` — exists; line 351 `workerState reads paseo inspect`.
+- `capabilities/planning.md` — exists; R9 gains the implementation-listings scenario.
+- `capabilities/review.md` — exists; R8 gains consecutive-retry/progress scenarios.
+- `capabilities/owner-approvals.md` — exists; item states no requirement change.
+- `.govkit/drafts/plan-simple-revision-no-extra-stop/` — exists; item text and both research questions.
+- Other open plans named in question 259 (`automatic-in-place`, `verification-integrity`, `research-completeness`, `wanted-items-compatible`, `templates-trimmed`) — not re-audited here; they are question 259's scope. Marked exists but not used for this inventory beyond the item's own "Not included" lines.
+
+## External sources
+none needed — the repository answers both questions (follow-up records, item text, `govkit/text-limits.txt`, module sources on main).
+
+## What this changes
+Rules in: taking section A's six strong fits with the 12 taken follow-ups keeps the change to the plan/action/record-cmd/finding/hand module seams plus one-file-at-a-time kit-text slices, each fundable only by same-stage cuts or an acceptance-time limit raise. Rules out: treating the section B clusters, section D items, or the question 259 groups as free riders — each adds either a duplicate merge, a new module slice (`models.mjs`, `deliver.mjs`, `render.mjs`), or a fresh requirement decision. The Phase 1 `Follow-ups read` entry can now record taken/left/not-applicable per id above, with merge/drop proposals (B and C) put to the owner once.
+
+## Not checked
+Question 259's 8 candidate groups and their code seams (parallel worker);
+the other named open plans (`automatic-in-place` etc.) beyond the item's
+"Not included" lines; full text of every follow-up (classification rests on
+list summaries plus `show` for the shortlisted ids, and grep spot-checks on
+main for the obsolete/fixed cluster); per-test-file pin mapping for the
+slices (the planner-shown follow-up in section B); rendered-card output for
+the planning-card id fix (code text in `models.mjs` checked, rendered card
+not); review R2's exact current wording for section A's partial slice.
+
+## Supersedes
+none

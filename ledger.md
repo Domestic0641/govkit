@@ -7730,3 +7730,165 @@ Approve the revised delivery-check coordination plan and check the corrections a
 - `start-independent-delivery-review-only-w-20261214`: evidence under the existing wait-for-completed-check follow-up and its one proof; no status change now.
 - `a-governed-plan-cannot-carry-a-folder-wr-20261214`: evidence for plan validation versus hand-over and loop boundaries; no status change now.
 - Other relevant follow-ups retain the dispositions in the original approved item and governing record.
+
+---
+
+entry: 71
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 84504b7a-89e4-4922-b2d6-adc92e0ba065
+authority: Yes
+base: 48af87a75
+summary: Bundle fitting stop and meaning-boundary follow-ups into simple-revision-no-extra-stop and settle Phase 1 follow-up hygiene
+concerns: simple-revision-no-extra-stop (planning, owner-approvals, review, records)
+checked: 2026-12-14T14:19:33.671Z
+recorded: 2026-12-14T14:22:37.136Z
+
+## Approved
+- item simple-revision-no-extra-stop
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Narrows owner-stop and meaning-change guards across planning, routing, and review; reversible in git, with regressions caught by tests and next governed runs.
+- Openness: middle: Allows a few clear design choices on splitting implementation listings from protected meaning, keying execution-findings rounds to routed returns, unifying the fresh re-review decision, and rendering delta-only revised asks.
+- Reach: high: Touches core planning, routing, and review modules (plan.mjs, action.mjs, record-cmd.mjs, finding.mjs, hand.mjs) and kit text used by every governed change.
+
+### Item 1 of 1: Separate implementation details from meaning and avoid extra stops
+
+- Capability: planning (existing), owner-approvals (existing), review (existing), records (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: Draws a clear boundary between observable protected meaning and implementation listings, catches tasks that hand-edit requirements, fixes plan-revision path parsing and ask-first switching, and names Risk/Openness/Reach in record-check rows.
+- owner-approvals: Keeps simple-plan in-scope revisions to one owner stop, preserves recorded approvals across restarts, shows only what changed on a revised ask, and aligns check text with actual review routing.
+- review: Counts one execution-findings routed return as a single round instead of one per task evidence entry and enforces one consistent fresh-plan re-review decision across approval, hand-over, and verdict.
+- records: Prevents minting a duplicate second governance-ledger approval entry on simple work when the item approval is already committed.
+- Objective: Owner's time and Outcome — stops routine implementation escalations and faulty stops from interrupting the owner while keeping real meaning, record truth, and scope boundaries strictly protected.
+
+**Why**
+
+Implementation file lists and kit-text proof tables sit inside the approved meaning slice, so adding a single test fixture or fix-up file during execution forces an owner re-approval—even on simple plans whose plan was never shown to the owner. Counting every task in one execution-findings cycle as a separate round also triggers spurious owner stops.
+
+**What changes**
+
+- Affected file lists and kit-text proof tables are treated as implementation listings outside owner-approved meaning, so amending them without changing observable behavior, items, scenarios, exclusions, owner decisions, or restricted actions requires no owner stop.
+- In-scope revisions to a simple plan's affected parts or tasks proceed without a second owner approval and do not mint a duplicate governance-ledger approval entry when the item approval is already committed, while revisions that raise ratings, add a restricted action, hand-edit requirements, or step outside the approved item still stop and ask the owner.
+- One execution-findings routed return counts as one round toward the two-round owner stop regardless of how many task evidence entries it filed, while distinct unsupervised retries still count together.
+- One enforced fresh-plan re-review decision governs approval, hand-over, and verdict (defaulting to in-context below the over-half replacement threshold when answering findings, and requiring a reason naming what goes beyond findings or owner direction for a fresh review).
+- Revised-meaning asks show only what changed and match the enforced re-check decision, unapproved review-first plans can switch to ask-first when openness rises, restarting an action preserves the recorded yes, and plan-revision and record checks handle backticked commands, already-deleted paths, raised simple plans, and Risk/Openness/Reach rows cleanly.
+
+**You will see**
+
+- Adding a fix-up task or test fixture file to affected parts during execution commits and continues without asking the owner again on both simple and beyond-simple plans, while changing observable behavior, ratings, or restricted actions still stops.
+- Returning several tasks in one execution-findings route counts as one round, revised asks show only the delta, and focused planning, approval, and round-count tests pass.
+
+**Not included**
+
+- Automatically selecting done-in-place work or scoped owner waivers (covered by `automatic-in-place`).
+- Changing fresh delivery-reviewer rules for task differences or re-reviews, or showing all failing test names across delivery/merge/release checks (covered by or sequenced with `verification-integrity`; `show-all-failing-test-names-in-the-mecha-20261214` stays open apart).
+- Counting how often a plan review sends an approved plan back for a second yes (retrospective measurement; `count-how-often-a-plan-review-sends-an-a-20261207` stays open apart).
+- Redesigning or suppressing cheaper-planner model offers in asks (`model-selection` / `automatic-in-place` overlap; merged open follow-up `the-offer-of-a-cheaper-planner-is-put-as-20261208` stays open apart).
+- Changing executor retry tier escalation policy above `executor` (`model-selection` policy decision; `on-retry-move-up-a-profile-tier-instead-20261214` stays open apart).
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- Taken up by simple-revision-no-extra-stop (16 total — 12 existing + 4 newly bundled):
+- Existing 12: allow-a-plan-revision-to-cite-paths-alre-20261212, parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210, count-one-execute-findings-route-as-one-20261213, the-kit-should-decide-the-re-check-of-a-20261208, the-owner-text-for-a-revised-meaning-say-20261209, a-revised-meaning-s-ask-shows-only-what-20261208, an-unapproved-review-first-plan-cannot-s-20261213, catch-plan-tasks-that-hand-edit-requirem-20261212, restarting-an-action-on-an-open-change-d-20261207, the-plan-check-in-record-submit-record-c-20261207, a-plan-in-govkit-whose-simple-path-was-r-20261207, have-plan-written-check-refuse-to-call-t-20261209.
+- Newly bundled 4: count-one-findings-round-per-routed-retu-20261214, use-one-enforced-decision-for-fresh-plan-20261214, a-planner-of-simple-work-that-fills-the-20261209, make-the-record-check-s-rows-plangap-ana-20261207.
+- Proposed drops (obsolete or already fixed on main) — included in this Phase 1 ask:
+- Drop the-meaning-stage-steps-print-only-after-20261204 (already solved by render.mjs stage split and partly meaning-only check).
+- Drop a-change-to-the-constitution-that-the-re-20261205 (obsolete wording; unnamed-change guard is in have-plan-written-check-refuse-to-call-t-20261209).
+- Drop govkit-docs-example-agent-run-md-still-s-20261207 (historical captured run, intentionally left as captured).
+- Drop the-planning-card-does-not-say-which-id-20261207 (already fixed in govkit/bin/lib/models.mjs:293).
+- Drop the-delivery-review-packet-s-result-to-f-20261208 (already fixed; refused heading is no longer emitted by hand.mjs).
+- Proposed duplicate merges (open into kept open) — included in this Phase 1 ask:
+- Keep the-offer-of-a-cheaper-planner-is-put-as-20261208; merge sessions-put-an-offer-of-a-cheaper-or-st-20261209, the-ask-about-what-is-wanted-still-adds-20261209, and keep-the-offer-of-a-cheaper-model-out-of-20261209 into it (left open apart).
+- Keep show-all-failing-test-names-in-the-mecha-20261214; merge release-when-the-kit-s-check-fails-name-20261208 into it (left open apart).
+- Keep regenerate-govkit-docs-what-every-record-20261209; merge the-hand-copied-guide-to-the-records-has-20261208, govkit-docs-what-every-record-asks-md-sa-20261208, govkit-docs-what-every-record-asks-md-is-20261208, and the-guide-what-every-record-asks-has-no-20261207 into it (left open apart).
+- Keep the-planner-is-shown-for-each-file-a-tas-20261207; merge each-task-s-proof-covers-only-its-own-fi-20261208 into it (left open apart).
+- Keep setting-a-model-for-one-task-takes-the-p-20261207; merge a-model-named-for-one-hand-over-is-recor-20261206 into it (left open apart).
+- Left open apart (all other open follow-ups in planning, owner-approvals, review, records, and evaluated model-selection candidates):
+- planning: allow-govkit-follow-up-merge-to-merge-a-20261214, main-session-did-not-use-govkit-planning-20261214, grep-downstream-test-fixtures-before-wri-20261213, git-apply-of-a-patch-kept-under-govkit-i-20261213, this-repository-s-agent-rules-list-the-k-20261209, the-messages-of-the-mark-show-the-look-i-20261208, a-test-for-the-two-10-2-items-that-have-20261208, a-change-that-adds-a-setting-cannot-use-20261208, a-way-for-a-scratch-project-to-be-given-20261207, a-wanted-item-is-the-first-section-of-it-20261207, a-planning-hand-over-can-open-with-a-ver-20261207, a-plan-has-no-command-to-add-or-revise-o-20261207, a-plan-s-scenario-table-needs-a-row-for-20261207, stale-texts-after-levels-the-where-here-20261207, work-whose-result-a-person-reads-or-uses-20261206, a-follow-up-filed-from-a-project-the-lis-20261206, show-the-wanted-items-as-one-dependency-20261205.
+- owner-approvals: when-an-item-changes-a-requirement-the-t-20261208, count-how-often-a-plan-review-sends-an-a-20261207, a-one-word-yes-is-recorded-with-a-long-a-20261207, the-one-ask-for-simple-work-is-long-for-20261207, what-the-agent-says-to-the-owner-at-the-20261207.
+- review: start-independent-delivery-review-only-w-20261214, the-correction-evidence-guard-red-for-du-20261213, avoid-crediting-unrelated-test-count-cha-20261212, a-change-that-the-plan-says-must-merge-a-20261208, for-simple-work-of-a-few-lines-with-a-co-20261207.
+- records: two-plan-written-commits-for-change-tags-20261208, the-reader-drops-with-nothing-said-a-lin-20261208, the-planning-only-test-every-field-line-20261208, the-follow-up-template-s-seen-in-line-na-20261208, the-cost-measure-gives-a-change-s-own-sh-20261207, a-session-s-use-is-recorded-under-one-mo-20261207, small-faults-in-what-the-commands-print-20261207, govkit-trace-md-and-govkit-needs-md-are-20261207.
+- model-selection (evaluated candidate): on-retry-move-up-a-profile-tier-instead-20261214 (and remaining model-selection follow-ups not applicable to this item).
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Separate implementation details from meaning and avoid extra stops (simple-revision-no-extra-stop).
+
+Recommended next step: Start Phase 2 planning for `simple-revision-no-extra-stop` next, slicing tasks by disjoint module boundaries (`plan.mjs`, `action.mjs`, `record-cmd.mjs`, `finding.mjs`, `hand.mjs`, and individual kit-text files) so the maximum share of work runs through the mechanical execution loop. Depends on nothing. The owner prioritized removing inappropriate/faulty stops and Meaning-boundary friction while keeping tasks mechanical-loop eligible.
+
+How it goes: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to start planning for `simple-revision-no-extra-stop` and bundle as many of the related open follow-ups on inappropriate/faulty stops and Meaning boundaries as fit cleanly into this change, specifically reviewing eight candidate groups (`count-one-findings-round-per-routed-retu-20261214`, `use-one-enforced-decision-for-fresh-plan-20261214`, `count-how-often-a-plan-review-sends-an-a-20261207`, `the-meaning-stage-steps-print-only-after-20261204`, `a-planner-of-simple-work-that-fills-the-20261209`, `sessions-put-an-offer-of-a-cheaper-or-st-20261209` & `the-ask-about-what-is-wanted-still-adds-20261209`, `show-all-failing-test-names-in-the-mecha-20261214`, and `on-retry-move-up-a-profile-tier-instead-20261214`), while slicing tasks so as much work as possible is eligible for the mechanical execution loop.
+
+Research verified every candidate against `main` at `48af87a75`. Proposed update to `simple-revision-no-extra-stop`:
+- Take up four additional follow-ups that sit directly on the item's existing seams (`finding.mjs`, `action.mjs`, `hand.mjs`, `record-cmd.mjs`) with no new requirement changes: `count-one-findings-round-per-routed-retu-20261214` (routed-return round counting), `use-one-enforced-decision-for-fresh-plan-20261214` (one enforced fresh-plan re-review decision), `a-planner-of-simple-work-that-fills-the-20261209` (no duplicate governance-ledger approval on simple work), and `make-the-record-check-s-rows-plangap-ana-20261207` (Risk/Openness/Reach rows in `analysePlan`/`planGap`).
+- Propose dropping `the-meaning-stage-steps-print-only-after-20261204` (already solved on `main`) and four other obsolete/fixed follow-ups.
+- Leave apart `count-how-often-a-plan-review-sends-an-a-20261207` (retrospective measurement), the cheaper-planner offer cluster (merged into `the-offer-of-a-cheaper-planner-is-put-as-20261208`, overlaps `automatic-in-place` and requires `model-selection` R2 / `owner-approvals` R1 design changes), the failing-test-names cluster (merged into `show-all-failing-test-names-in-the-mecha-20261214`, touches `deliver.mjs`/`release.mjs`/`integrate.mjs` and conflicts with `verification-integrity` on `review` R4), and `on-retry-move-up-a-profile-tier-instead-20261214` (not a code defect; `model-selection` R2 policy decision).
+
+## Research relied on
+- 261 (report): Mapped all 12 already-taken follow-ups and all 8 owner-named candidate groups to exact `main` code seams, proving that groups 1 and 2 duplicate/widen taken follow-ups, group 4 is obsolete on `main`, group 5 is a small guard in `action.mjs`, group 6 overlaps `automatic-in-place` and `model-selection`, group 7 conflicts with `verification-integrity` on `review` R4, and group 8 is a `model-selection` policy question rather than a loop code defect.
+- 262 (report): Classified all remaining open follow-ups across `planning`, `owner-approvals`, `review`, `records`, and `model-selection`, confirmed `govkit/text-limits.txt` has zero headroom on all 37 entries (requiring same-stage cuts or acceptance-time raises for any kit-text edit), and confirmed the combined item slices cleanly by disjoint module write boundaries (`plan.mjs`, `action.mjs`, `record-cmd.mjs`, `finding.mjs`, `hand.mjs`, and one-file kit-text slices) for the mechanical execution loop.
+
+## Capabilities and overlaps
+All touched capabilities are existing; no new capability is needed.
+- `planning` (existing): covers what belongs in Meaning vs implementation listings (`R9`) and plan/record checks; leaves out review routing and model selection.
+- `owner-approvals` (existing): covers when the owner is stopped and what asks show (no requirement changes; aligns simple-path revision routing, approval preservation, revised-ask deltas, and check wording with `R6`/`R8`).
+- `review` (existing): covers round counting (`R8`, changed by this item) and revised-plan re-review enforcement (`R2`, unchanged); leaves out delivery-review mechanical checks (`R4`).
+- `records` (existing): covers truthful committed records (no requirement changes; defect fix preventing duplicate governance-ledger approval entries on simple work).
+
+Overlaps with other wanted items and open plans:
+- `automatic-in-place` (ready): kept apart; owns in-place selection (`proportion` R3). Cheaper-planner offer suppression for in-place work is left open apart and sequenced after it.
+- `verification-integrity` (ready): kept apart; owns `review` R4 delivery-check integrity and fresh delivery-reviewer rules. Plan re-review (`review` R2) is disjoint, and `show-all-failing-test-names-in-the-mecha-20261214` is kept apart so `review` R4 has no conflict.
+- `research-completeness` (open plan): no overlap; covers `research` completeness, not plan revisions or stops.
+- `templates-trimmed` (ready): kept apart; no requirement conflict, only sequencing if both edit `govkit/records/` templates.
+- `wanted-items-compatible` (ready): satisfied; this item's requirement changes (`planning` R9, `review` R8) are disjoint from every other wanted item.
+
+## Why these items
+One wanted item (`simple-revision-no-extra-stop`) delivers the coherent outcome of separating implementation listings from protected Meaning and removing faulty/extra stops across simple revisions, plan re-reviews, and execution-findings round counting. Splitting the four newly bundled defect fixes into separate items would touch the exact same functions (`roundsSince`, `planNeedsFresh`/`reviewInputs`, `action.mjs` simple approval, `record-cmd.mjs` `analysePlan`) twice; keeping the excluded groups (3, 6, 7, 8) apart avoids pulling in unrelated capabilities (`model-selection`, `distribution`), measurement surfaces, or conflicts with `verification-integrity` and `automatic-in-place`.
+
+## What comes next
+Start Phase 2 planning for `simple-revision-no-extra-stop` next, slicing tasks by disjoint module boundaries (`plan.mjs`, `action.mjs`, `record-cmd.mjs`, `finding.mjs`, `hand.mjs`, and individual kit-text files) so the maximum share of work runs through the mechanical execution loop. Depends on nothing. The owner prioritized removing inappropriate/faulty stops and Meaning-boundary friction while keeping tasks mechanical-loop eligible.
+
+## Follow-ups read
+Taken up by `simple-revision-no-extra-stop` (16 total — 12 existing + 4 newly bundled):
+- Existing 12: `allow-a-plan-revision-to-cite-paths-alre-20261212`, `parseparts-in-govkit-bin-lib-plan-mjs-tr-20261210`, `count-one-execute-findings-route-as-one-20261213`, `the-kit-should-decide-the-re-check-of-a-20261208`, `the-owner-text-for-a-revised-meaning-say-20261209`, `a-revised-meaning-s-ask-shows-only-what-20261208`, `an-unapproved-review-first-plan-cannot-s-20261213`, `catch-plan-tasks-that-hand-edit-requirem-20261212`, `restarting-an-action-on-an-open-change-d-20261207`, `the-plan-check-in-record-submit-record-c-20261207`, `a-plan-in-govkit-whose-simple-path-was-r-20261207`, `have-plan-written-check-refuse-to-call-t-20261209`.
+- Newly bundled 4: `count-one-findings-round-per-routed-retu-20261214`, `use-one-enforced-decision-for-fresh-plan-20261214`, `a-planner-of-simple-work-that-fills-the-20261209`, `make-the-record-check-s-rows-plangap-ana-20261207`.
+
+Proposed drops (obsolete or already fixed on `main`) — included in this Phase 1 ask:
+- Drop `the-meaning-stage-steps-print-only-after-20261204` (already solved by `render.mjs` stage split and `partly` meaning-only check).
+- Drop `a-change-to-the-constitution-that-the-re-20261205` (obsolete wording; unnamed-change guard is in `have-plan-written-check-refuse-to-call-t-20261209`).
+- Drop `govkit-docs-example-agent-run-md-still-s-20261207` (historical captured run, intentionally left as captured).
+- Drop `the-planning-card-does-not-say-which-id-20261207` (already fixed in `govkit/bin/lib/models.mjs:293`).
+- Drop `the-delivery-review-packet-s-result-to-f-20261208` (already fixed; refused heading is no longer emitted by `hand.mjs`).
+
+Proposed duplicate merges (open into kept open) — included in this Phase 1 ask:
+- Keep `the-offer-of-a-cheaper-planner-is-put-as-20261208`; merge `sessions-put-an-offer-of-a-cheaper-or-st-20261209`, `the-ask-about-what-is-wanted-still-adds-20261209`, and `keep-the-offer-of-a-cheaper-model-out-of-20261209` into it (left open apart).
+- Keep `show-all-failing-test-names-in-the-mecha-20261214`; merge `release-when-the-kit-s-check-fails-name-20261208` into it (left open apart).
+- Keep `regenerate-govkit-docs-what-every-record-20261209`; merge `the-hand-copied-guide-to-the-records-has-20261208`, `govkit-docs-what-every-record-asks-md-sa-20261208`, `govkit-docs-what-every-record-asks-md-is-20261208`, and `the-guide-what-every-record-asks-has-no-20261207` into it (left open apart).
+- Keep `the-planner-is-shown-for-each-file-a-tas-20261207`; merge `each-task-s-proof-covers-only-its-own-fi-20261208` into it (left open apart).
+- Keep `setting-a-model-for-one-task-takes-the-p-20261207`; merge `a-model-named-for-one-hand-over-is-recor-20261206` into it (left open apart).
+
+Left open apart (all other open follow-ups in `planning`, `owner-approvals`, `review`, `records`, and evaluated `model-selection` candidates):
+- `planning`: `allow-govkit-follow-up-merge-to-merge-a-20261214`, `main-session-did-not-use-govkit-planning-20261214`, `grep-downstream-test-fixtures-before-wri-20261213`, `git-apply-of-a-patch-kept-under-govkit-i-20261213`, `this-repository-s-agent-rules-list-the-k-20261209`, `the-messages-of-the-mark-show-the-look-i-20261208`, `a-test-for-the-two-10-2-items-that-have-20261208`, `a-change-that-adds-a-setting-cannot-use-20261208`, `a-way-for-a-scratch-project-to-be-given-20261207`, `a-wanted-item-is-the-first-section-of-it-20261207`, `a-planning-hand-over-can-open-with-a-ver-20261207`, `a-plan-has-no-command-to-add-or-revise-o-20261207`, `a-plan-s-scenario-table-needs-a-row-for-20261207`, `stale-texts-after-levels-the-where-here-20261207`, `work-whose-result-a-person-reads-or-uses-20261206`, `a-follow-up-filed-from-a-project-the-lis-20261206`, `show-the-wanted-items-as-one-dependency-20261205`.
+- `owner-approvals`: `when-an-item-changes-a-requirement-the-t-20261208`, `count-how-often-a-plan-review-sends-an-a-20261207`, `a-one-word-yes-is-recorded-with-a-long-a-20261207`, `the-one-ask-for-simple-work-is-long-for-20261207`, `what-the-agent-says-to-the-owner-at-the-20261207`.
+- `review`: `start-independent-delivery-review-only-w-20261214`, `the-correction-evidence-guard-red-for-du-20261213`, `avoid-crediting-unrelated-test-count-cha-20261212`, `a-change-that-the-plan-says-must-merge-a-20261208`, `for-simple-work-of-a-few-lines-with-a-co-20261207`.
+- `records`: `two-plan-written-commits-for-change-tags-20261208`, `the-reader-drops-with-nothing-said-a-lin-20261208`, `the-planning-only-test-every-field-line-20261208`, `the-follow-up-template-s-seen-in-line-na-20261208`, `the-cost-measure-gives-a-change-s-own-sh-20261207`, `a-session-s-use-is-recorded-under-one-mo-20261207`, `small-faults-in-what-the-commands-print-20261207`, `govkit-trace-md-and-govkit-needs-md-are-20261207`.
+- `model-selection` (evaluated candidate): `on-retry-move-up-a-profile-tier-instead-20261214` (and remaining `model-selection` follow-ups not applicable to this item).
