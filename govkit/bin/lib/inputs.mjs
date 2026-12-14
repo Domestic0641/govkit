@@ -279,34 +279,34 @@ const FLAG = ' [sources changed]';
 export const researchEntries = repo => { try { return parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { return null; } };
 
 // The standards that go with a plan: code-design when it changes code or tests, testing when its Tests section is not none,
-// documentation likewise.
+// test-operations when it touches test lanes, budgets, broad runs or levels, documentation likewise.
 const DOC_FOLDERS = ['docs', 'capabilities', 'govkit/standards', 'govkit/cards', 'govkit/rules', 'govkit/records'];
+const FOLDER_PATH = /^[\w.@-]+(?:\/[\w.@-]+)*$/;
 function isCodePath(raw) {
   let p = String(raw ?? '').trim().replace(/^new:\s*/i, '').replace(/^\.\//, '');
   if (!p) return false;
   const folder = p.endsWith('/'), core = folder ? p.replace(/\/+$/, '') : p;
-  if (!PATH.test(core)) return false;
-  if (folder) return !DOC_FOLDERS.some(d => core === d || core.startsWith(`${d}/`));
-  return !/\.(md|txt)$/i.test(core);
+  if (folder) return FOLDER_PATH.test(core) && !DOC_FOLDERS.some(d => core === d || core.startsWith(`${d}/`));
+  return PATH.test(core) && !/\.(md|txt)$/i.test(core);
 }
-function planChangesCode(p) {
-  if ((p.affected?.parts ?? []).some(x => isCodePath(x.folder ? `${x.path}/` : x.path))) return true;
-  for (const t of p.tasks ?? []) {
-    const write = t.write ?? t.steps?.map(s => s.file).filter(Boolean) ?? [];
-    if (write.some(w => isCodePath(typeof w === 'object' ? w.path : w))) return true;
-  }
-  return false;
-}
-const TEST_OPS_PATH = /(?:^|\/)(?:govkit\.yaml|testing-guide\.md|TESTING\.md)$/;
-const TEST_OPS_TERMS = /\b(large tests?|slow lane|broad runs?|quarantined?|check\.level|testing guide)\b/i;
-const TEST_OPS_LEVEL = /\b(Growing|Large)\b/;
-function planTouchesTestOps(p) {
+function planPaths(p) {
   const paths = (p.affected?.parts ?? []).map(x => x.folder ? `${x.path}/` : x.path);
   for (const t of p.tasks ?? []) {
     const write = t.write ?? t.steps?.map(s => s.file).filter(Boolean) ?? [];
     for (const w of write) paths.push(typeof w === 'object' ? w.path : w);
   }
+  return paths;
+}
+function planChangesCode(p) {
+  return planPaths(p).some(isCodePath);
+}
+const TEST_OPS_PATH = /(?:^|\/)(?:govkit\.yaml|testing-guide\.md|TESTING\.md)$/;
+const TEST_OPS_TERMS = /\b(large tests?|slow lane|broad runs?|quarantined?|check\.level|testing guide)\b/i;
+const TEST_OPS_LEVEL = /\b(Growing|Large)\b/;
+function planTouchesTestOps(p) {
+  const paths = planPaths(p);
   if (paths.some(path => TEST_OPS_PATH.test(String(path ?? '').trim().replace(/^new:\s*/i, '').replace(/^\.\//, '')))) return true;
+  if (p.tests?.none) return false;
   const tests = String(p.tests?.text ?? '');
   return TEST_OPS_TERMS.test(tests) || TEST_OPS_LEVEL.test(tests);
 }

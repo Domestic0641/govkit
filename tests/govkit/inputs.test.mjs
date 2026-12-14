@@ -77,9 +77,11 @@ test('standardsFor falls back to pre-atomic-1 task steps for code files with Tes
   assert.ok(!standardsFor(plan({tasks: legacyTask('`docs/guide.md`')})).includes('code-design'));
 });
 
-test('standardsFor treats a code folder as code and doc folders as documentation', () => {
-  assert.ok(standardsFor(plan({parts: ['`src/foo/`']})).includes('code-design'));
-  assert.ok(standardsFor(plan({tasks: freshTask('`src/foo/`')})).includes('code-design'));
+test('standardsFor treats code folders as code and doc folders as documentation', () => {
+  for (const folder of ['`src/foo/`', '`src/`', '`lib/`', '`bin/`', '`tests/`']) {
+    assert.ok(standardsFor(plan({parts: [folder]})).includes('code-design'), `Parts affected ${folder}`);
+    assert.ok(standardsFor(plan({tasks: freshTask(folder)})).includes('code-design'), `Write ${folder}`);
+  }
   const docParts = ['`docs/`', '`capabilities/`', '`govkit/standards/`', '`govkit/cards/`', '`govkit/rules/`', '`govkit/records/`'];
   assert.deepEqual(standardsFor(plan({parts: docParts})), []);
 });
@@ -100,6 +102,15 @@ test('standardsFor omits code-design for pure .md/.txt plans with backticked sin
     parts: ['`govkit/cards/planning.md`', '`standards`', '`plan-review`', '`STANDARDS`'],
   });
   assert.deepEqual(standardsFor(docOnly), []);
+});
+
+test('standardsFor skips the test-operations text scan when Tests is none', () => {
+  const text = plan({
+    parts: ['`src/a.mjs`'],
+    tests: '- none: a large test in the Growing level is not changed',
+    tasks: freshTask('`src/a.mjs`'),
+  });
+  assert.deepEqual(standardsFor(text), ['code-design']);
 });
 
 test('standardsFor omits test-operations on an ordinary unit-test plan', () => {
