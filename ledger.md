@@ -8113,3 +8113,90 @@ The owner prioritized fixing failing-test visibility ASAP, cutting usage without
 - `new capability` (adjacent follow-ups checked):
   - Taken up by `all-failing-tests-visible`: `relax-the-exact-prose-regex-pin-in-tests-20261214`.
   - Taken up by `kit-logic-testable-in-memory`: `the-close-after-a-filing-exists-in-three-20261214`, `the-sentence-that-says-a-check-is-reused-20261214`.
+
+---
+
+entry: 73
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: yes
+base: c278574b0
+summary: Approved including populate-code-onto-and-inputs-on-reused-20261214 in all-failing-tests-visible
+concerns: all-failing-tests-visible (review, distribution, sessions)
+checked: 2026-12-14T18:00:19.365Z
+recorded: 2026-12-14T18:00:26.202Z
+
+## Approved
+- item all-failing-tests-visible
+
+## Shown to the owner
+### Item 1 of 1: Show every failing test across delivery, merge, and release checks
+
+- Capability: review (existing), distribution (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: makes every failing test visible in one mechanical check run instead of hiding earlier failures behind tail truncation.
+- distribution: gives release checks the same full failing-test visibility as delivery and merge checks.
+- sessions: shows when a background delivery check will next be read at the normal delivery-review entry point.
+- Objective: Cost and Owner's time: stops multi-round convergence loops caused by hidden test failures and stale prose test pins.
+
+**Why**
+
+When a project or release check fails, the kit prints only the tail of the log, hiding earlier failures and forcing multiple seven-minute full-suite rounds to discover them one by one. Normal delivery-review starts also omit when the background check will next be read.
+
+**What changes**
+
+- Delivery, merge, and release checks report every failing test name with its file and first diagnostic lines across both supported test output formats, rather than truncating to the tail of the log.
+- Incomplete, truncated, or unrecognised check output is explicitly flagged instead of presented as a complete failure list.
+- Starting a delivery review prints when the background check will next be read, matching the explicit check-status command.
+- The stale exact-prose regex test pin left from trimming record templates is relaxed to check structure instead of wording.
+- Reusing a passed background delivery check populates `code`, `onto`, and `inputs` from the published check so `route delivery-review passed` does not refuse.
+
+**You will see**
+
+- A failing delivery, merge, or release check with multiple failures across several files listing every failing test name and diagnostic in one run.
+- Starting a delivery review while a background check is running showing when the next check read is scheduled.
+- The project test suite passing with the relaxed template-record structure test.
+- Reusing a passed background delivery check populating `code`, `onto`, and `inputs` without refusing delivery-review pass.
+
+**Not included**
+
+- The remaining verification-integrity blind spots (proof-expectation parsing, cumulative correction reuse, review overlap, and real-topology live trials), which stay in `verification-integrity`.
+- Execution-findings round counting, which is already being fixed in `simple-revision-no-extra-stop`.
+- Refactoring test suites to run in memory, which stays in `kit-logic-testable-in-memory`.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+Offered, waiting for your word:
+
+1. project-check-ran-493-9-s-against-the-36-20261214 · for review · Project check ran 493.9 s against the 360 s expected time
+2. populate-code-onto-and-inputs-on-reused-20261214 · for review · Populate code, onto, and inputs on reused background delivery checks in deliver.mjs
+
+What I propose for the others:
+
+- populate-code-onto-and-inputs-on-reused-20261214: taken up by all-failing-tests-visible on the owner's yes.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Show every failing test across delivery, merge, and release checks (all-failing-tests-visible).
+
+Recommended next step: Complete all-failing-tests-visible (already built and verified on passing run 0003-f2e165d2).
+## Actions that need a yes
+none known
+
+## What it serves
+review, distribution, sessions: show all failing tests, print normal-start wake time, relax one prose pin, and populate code/onto on reused passed background checks.
+
+## What comes next
+Complete all-failing-tests-visible (already built and verified on passing run 0003-f2e165d2).
+
+## Follow-ups read
+- populate-code-onto-and-inputs-on-reused-20261214: taken up by all-failing-tests-visible on the owner's yes.

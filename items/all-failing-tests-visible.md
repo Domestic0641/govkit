@@ -14,6 +14,7 @@ When a project or release check fails, the kit prints only the tail of the log, 
 - Incomplete, truncated, or unrecognised check output is explicitly flagged instead of presented as a complete failure list.
 - Starting a delivery review prints when the background check will next be read, matching the explicit check-status command.
 - The stale exact-prose regex test pin left from trimming record templates is relaxed to check structure instead of wording.
+- Reusing a passed background delivery check populates `code`, `onto`, and `inputs` from the published check so `route delivery-review passed` does not refuse.
 
 ## Why this is the least
 Fixing failing-test visibility across delivery, merge, and release checks together with the adjacent wake-time notice and stale prose pin immediately ends one-by-one convergence loops without waiting for the larger verification-integrity overhaul.
@@ -22,6 +23,7 @@ Fixing failing-test visibility across delivery, merge, and release checks togeth
 - A failing delivery, merge, or release check with multiple failures across several files listing every failing test name and diagnostic in one run.
 - Starting a delivery review while a background check is running showing when the next check read is scheduled.
 - The project test suite passing with the relaxed template-record structure test.
+- Reusing a passed background delivery check populating `code`, `onto`, and `inputs` without refusing delivery-review pass.
 
 ## Not included
 - The remaining verification-integrity blind spots (proof-expectation parsing, cumulative correction reuse, review overlap, and real-topology live trials), which stay in `verification-integrity`.
@@ -44,16 +46,17 @@ No requirement changes: aligns the normal delivery-review start notice with the 
 - show-all-failing-test-names-in-the-mecha-20261214
 - the-normal-delivery-review-start-should-20261214
 - relax-the-exact-prose-regex-pin-in-tests-20261214
+- populate-code-onto-and-inputs-on-reused-20261214
 
 ## Record
 - entry: 1
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-14
-- session: 0193c8bd-78d7-42b1-bc3d-464fc9467cd6
-- authority: for the second item, as part of the planning will want comprehesnvie resarch not only into coding/architectural/design best practices and test driven development best practices but also agentic frameworks and how they ensure that agents align, review plans and implmentation with these standards. need to find a lightweight, minimum viable solution to ensure that all future projects hosted osgk are developed in a manner that doesnt result in this type of failures. also need research into the dagster etl project which has a much worse probelm in this regard and invetigate what contributed to that, what the probelms are and how govkit could prvent something like that happening in the future. YES
+- session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+- authority: yes
 - base: f19a118115f975788d2858e39984081072148350
 - summary: Show every failing test across delivery, merge, and release checks and print delivery-check wake time on normal start
 - status: wanted
