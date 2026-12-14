@@ -7892,3 +7892,224 @@ Left open apart (all other open follow-ups in `planning`, `owner-approvals`, `re
 - `review`: `start-independent-delivery-review-only-w-20261214`, `the-correction-evidence-guard-red-for-du-20261213`, `avoid-crediting-unrelated-test-count-cha-20261212`, `a-change-that-the-plan-says-must-merge-a-20261208`, `for-simple-work-of-a-few-lines-with-a-co-20261207`.
 - `records`: `two-plan-written-commits-for-change-tags-20261208`, `the-reader-drops-with-nothing-said-a-lin-20261208`, `the-planning-only-test-every-field-line-20261208`, `the-follow-up-template-s-seen-in-line-na-20261208`, `the-cost-measure-gives-a-change-s-own-sh-20261207`, `a-session-s-use-is-recorded-under-one-mo-20261207`, `small-faults-in-what-the-commands-print-20261207`, `govkit-trace-md-and-govkit-needs-md-are-20261207`.
 - `model-selection` (evaluated candidate): `on-retry-move-up-a-profile-tier-instead-20261214` (and remaining `model-selection` follow-ups not applicable to this item).
+
+---
+
+entry: 72
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 0193c8bd-78d7-42b1-bc3d-464fc9467cd6
+authority: for the second item, as part of the planning will want comprehesnvie resarch not only into coding/architectural/design best practices and test driven development best practices but also agentic frameworks and how they ensure that agents align, review plans and implmentation with these standards. need to find a lightweight, minimum viable solution to ensure that all future projects hosted osgk are developed in a manner that doesnt result in this type of failures. also need research into the dagster etl project which has a much worse probelm in this regard and invetigate what contributed to that, what the probelms are and how govkit could prvent something like that happening in the future. YES
+base: f19a11811
+summary: Scope and sequence failing-test visibility, code-design standard, and updated in-memory testability item; start all-failing-tests-visible first
+concerns: all-failing-tests-visible (review, distribution, sessions); code-design-and-test-separation-standard (review); kit-logic-testable-in-memory (review)
+checked: 2026-12-14T17:05:53.531Z
+recorded: 2026-12-14T17:05:58.636Z
+
+## Approved
+- item all-failing-tests-visible
+- item code-design-and-test-separation-standard
+- item kit-logic-testable-in-memory
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Reversible on its branch, strengthens rather than weakens check diagnostics, and any mistake is caught immediately by tests.
+- Openness: low: Bounded defect fixes with clear expected outputs: report all failing test names across delivery/merge/release checks, print wake time on normal delivery-review start, and relax one prose pin.
+- Reach: middle: Touches a few shared check, release, and delivery-review surfaces that every change and release uses.
+
+### Item 1 of 3: Show every failing test across delivery, merge, and release checks
+
+- Capability: review (existing), distribution (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: makes every failing test visible in one mechanical check run instead of hiding earlier failures behind tail truncation.
+- distribution: gives release checks the same full failing-test visibility as delivery and merge checks.
+- sessions: shows when a background delivery check will next be read at the normal delivery-review entry point.
+- Objective: Cost and Owner's time: stops multi-round convergence loops caused by hidden test failures and stale prose test pins.
+
+**Why**
+
+When a project or release check fails, the kit prints only the tail of the log, hiding earlier failures and forcing multiple seven-minute full-suite rounds to discover them one by one. Normal delivery-review starts also omit when the background check will next be read.
+
+**What changes**
+
+- Delivery, merge, and release checks report every failing test name with its file and first diagnostic lines across both supported test output formats, rather than truncating to the tail of the log.
+- Incomplete, truncated, or unrecognised check output is explicitly flagged instead of presented as a complete failure list.
+- Starting a delivery review prints when the background check will next be read, matching the explicit check-status command.
+- The stale exact-prose regex test pin left from trimming record templates is relaxed to check structure instead of wording.
+
+**Why this is the least that does it**
+
+Fixing failing-test visibility across delivery, merge, and release checks together with the adjacent wake-time notice and stale prose pin immediately ends one-by-one convergence loops without waiting for the larger verification-integrity overhaul.
+
+**You will see**
+
+- A failing delivery, merge, or release check with multiple failures across several files listing every failing test name and diagnostic in one run.
+- Starting a delivery review while a background check is running showing when the next check read is scheduled.
+- The project test suite passing with the relaxed template-record structure test.
+
+**Not included**
+
+- The remaining verification-integrity blind spots (proof-expectation parsing, cumulative correction reuse, review overlap, and real-topology live trials), which stay in `verification-integrity`.
+- Execution-findings round counting, which is already being fixed in `simple-revision-no-extra-stop`.
+- Refactoring test suites to run in memory, which stays in `kit-logic-testable-in-memory`.
+
+### Item 2 of 3: Codify code-design and test-separation standards for all hosted projects
+
+- Capability: review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: gives plan and delivery reviews enforceable code-design and test-separation rules so coupling and duplication are caught before merge.
+- Objective: Self-improvement and Cost: keeps govkit and every hosted project modular, cheap to change, and free of brittle cross-file test cascades.
+
+**Why**
+
+Govkit has no code-design standard beyond one sentence on plain functions in the testing standard. Recent rework and historical reviews show repeated defects from duplicated state or format owners and integration tests that pin unrelated prose or layout.
+
+**What changes**
+
+- Add a shipped code-design standard alongside the testing standard for govkit and all hosted projects, covering single-owner boundaries, functional core with imperative shell, narrow explicit contracts, and incremental seam extraction.
+- Tighten the testing standard so unit tests own a module's exact output or layout while integration tests assert only their own workflow contract and never another module's incidental prose or blank lines.
+- Define clear review triggers for duplicated boundaries, oversized mixed-concern functions, and brittle cross-module test pins so plan review and delivery review settle them as findings.
+- Base the lightweight minimum-viable standard on comprehensive research across coding/architectural/design and TDD best practices, how agentic frameworks keep agents aligned during planning and implementation review, and a concrete investigation of `dagster-etl` to understand what contributed to its worse structural/test problems and how govkit can prevent them in future hosted projects.
+
+**You will see**
+
+- A shipped code-design standard readable via the kit's standard command and included in hosted project releases.
+- Updated testing standard text enforcing contract-only integration tests without growing kit text beyond approved limits.
+- Plan and delivery reviews checking new and changed code and tests against the standard.
+
+**Not included**
+
+- Refactoring govkit's own existing modules and slow tests, which stays in `kit-logic-testable-in-memory`.
+- Static dependency-graph or complexity-linter tooling beyond existing checks.
+
+### Item 3 of 3: The kit's decisions are tested in memory; real git only where needed
+
+- Capability: review (existing)
+- Depends on: small-tests-by-default, item 2
+
+**Contributes to**
+
+- review: the check stays short as the kit grows, because most tests run in memory and each decision or format boundary has one owner.
+- Objective: Cost and Self-improvement: a clean, modular kit that is cheaper to change, faster to check, and less prone to cross-file regressions.
+
+**Why**
+
+Most of the kit's logic is mixed with file and git work in large functions and duplicated across module boundaries, so even a test of one decision has to build a scratch repository. Over half the cases in the six slowest files test pure decisions a plain function could answer in milliseconds.
+
+**What changes**
+
+- The kit's pure decisions and formatters (routing, draft rendering, hand-over packets, completion reports, and check/review decisions) are plain functions with file and git work at the edges.
+- Duplicated boundaries found in recent audits (such as separate draft builders, three close-after-filing paths, and repeated check-reuse notices) are collapsed to one owner per concern.
+- Pure-decision tests in the slowest suites run in memory; tests with a real repository remain only for merges, branches, worktrees, and clones.
+- The work proceeds seam by seam, starting with the highest-payoff packet, draft, report, and routing seams, while the kit behaves exactly as before.
+
+**You will see**
+
+- The project check time falling significantly in the delivery report, with far fewer tests creating scratch git repositories.
+- Single-owner modules for draft rendering, hand-over packets, completion reports, and check/filing boundaries, with no change in what the kit does or prints.
+
+**Not included**
+
+- A big-bang rewrite of the whole kit in one change.
+- Hosted projects' own codebases (covered by their own items once the standard and pattern are proven here).
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+Offered, waiting for your word:
+
+1. project-check-ran-493-9-s-against-the-36-20261214 · for review · Project check ran 493.9 s against the 360 s expected time
+
+What I propose for the others:
+
+- review:
+- - Taken up by all-failing-tests-visible: show-all-failing-test-names-in-the-mecha-20261214 (includes merged release-when-the-kit-s-check-fails-name-20261208).
+- - Taken up by code-design-and-test-separation-standard: code-test-separation-principles-and-temp-20261214 (alongside new capability follow-ups a-code-design-standard-ownership-of-stat-20261207 and record-refactoring-and-code-design-princ-20261214).
+- - Left open (different scope): start-independent-delivery-review-only-w-20261214 (belongs with verification-integrity), the-correction-evidence-guard-red-for-du-20261213, avoid-crediting-unrelated-test-count-cha-20261212, a-change-that-the-plan-says-must-merge-a-20261208, for-simple-work-of-a-few-lines-with-a-co-20261207.
+- - Offered follow-up project-check-ran-493-9-s-against-the-36-20261214 belongs to in-progress simple-revision-no-extra-stop; left for that change's acceptance.
+- distribution:
+- - release-when-the-kit-s-check-fails-name-20261208 is already merged into show-all-failing-test-names-in-the-mecha-20261214 (taken up by all-failing-tests-visible).
+- - All other 16 open distribution follow-ups (move-helper, govkit.yaml keys, Windows approval, audit paths, update-all) are unrelated to check failure visibility and left open.
+- sessions:
+- - Taken up by all-failing-tests-visible: the-normal-delivery-review-start-should-20261214.
+- - All other 12 open sessions follow-ups (check-lock Atomics.wait, independent intake, Paseo workspace/heartbeat/launcher issues) are unrelated and left open.
+- new capability (adjacent follow-ups checked):
+- - Taken up by all-failing-tests-visible: relax-the-exact-prose-regex-pin-in-tests-20261214.
+- - Taken up by kit-logic-testable-in-memory: the-close-after-a-filing-exists-in-three-20261214, the-sentence-that-says-a-check-is-reused-20261214.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Show every failing test across delivery, merge, and release checks (all-failing-tests-visible); item 2, Codify code-design and test-separation standards for all hosted projects (code-design-and-test-separation-standard); item 3, The kit's decisions are tested in memory; real git only where needed (kit-logic-testable-in-memory).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: 1. Start `all-failing-tests-visible` immediately (zero dependencies, fixes multi-round check convergence).
+2. Next: `starts-show-only-what-is-needed` (already ready; biggest immediate token-usage cut).
+3. Then: `code-design-and-test-separation-standard` (sets enforceable code/test separation rules).
+4. Then: `kit-logic-testable-in-memory` (depends on `code-design-and-test-separation-standard`; refactors duplicated seams and cuts test suite runtime).
+5. Later: `verification-integrity` and a model-selection cost-tuning item.
+The owner prioritized fixing failing-test visibility ASAP, cutting usage without degrading governance, and establishing clean code/test separation before refactoring.
+
+How item 1 goes, the one to begin on: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+After accepting `templates-trimmed`, the owner asked how to keep optimizing token usage without degrading governance quality while addressing slow checks, multi-round convergence loops, and code/test separation. The owner asked to review open follow-ups and relevant research, recommend the right sequence, and propose updated items, then chose option 1: start planning `all-failing-tests-visible` first while saving `code-design-and-test-separation-standard` and the updated `kit-logic-testable-in-memory` item with the latest context and recommendations. At approval, the owner directed that planning for `code-design-and-test-separation-standard` include comprehensive research into coding/architectural/design and TDD best practices, how agentic frameworks enforce alignment at plan and implementation review, and an investigation of `dagster-etl` (what contributed to its worse structural/test problems and how govkit can prevent them in future hosted projects) to design a lightweight minimum-viable solution.
+
+## Research relied on
+- `#87` and `#88` (2026-12-09): measured the slow test suite and found ~105 of 188 cases in the six slowest files test pure decisions that could run in memory, with only ~37% needing a real repository.
+- `#102` (2026-12-09): established that after trimming cards, rules, and templates, `starts-show-only-what-is-needed` is the largest remaining token-cost reduction (~80+ KB of follow-ups and research printed on every planning start).
+- `#251` (2026-12-14): audited all 46 `govkit/bin/lib/` modules and showed defects sit at duplicated module boundaries (draft rendering, close-after-filing, check-reuse notices, process-id conventions, split review-start) rather than pure cores, recommending seam-by-seam extraction rather than a big-bang rewrite.
+- `#271` (2026-12-14): confirmed `count-one-findings-round-per-routed-retu-20261214` is already being fixed in the in-progress plan `simple-revision-no-extra-stop`.
+
+## Capabilities and overlaps
+- `all-failing-tests-visible` touches `review`, `distribution`, and `sessions` with no requirement changes (enforces existing `review` R4 "All failures remain visible" across delivery/merge/release checks, aligns normal delivery-review start wake-time output, and relaxes one stale test pin). Overlap with `verification-integrity` (which also includes `review` R4 alongside 5 other blind-spot scenarios and 21 follow-ups): kept apart intentionally so failing-test visibility lands immediately without waiting for the larger `verification-integrity` change; `verification-integrity` remains compatible and untouched. Overlap with `simple-revision-no-extra-stop`: `count-one-findings-round-per-routed-retu-20261214` stays in `simple-revision-no-extra-stop` and is excluded here.
+- `code-design-and-test-separation-standard` adds one requirement to `review` ("Code and tests follow the code-design and test-separation standard") because its THEN governs what plan and delivery reviews check (rule `capabilities` test 3), matching where `small-tests-by-default` placed test-cost checks.
+- `kit-logic-testable-in-memory` remains under `review` with no requirement changes and now depends on `code-design-and-test-separation-standard` so seam extraction follows the new standard.
+
+## Why these items
+- `all-failing-tests-visible` is a small, zero-refactoring convergence fix that can be accepted alone immediately and benefits every change after it.
+- `code-design-and-test-separation-standard` is a small, standalone standard-and-review-rule change that applies to govkit and all hosted projects and sets the bar before refactoring starts.
+- `kit-logic-testable-in-memory` is the substantive seam-by-seam refactoring and test-speedup item; keeping it separate from the standard and the quick visibility fix lets each be delivered and accepted cleanly.
+- `starts-show-only-what-is-needed` is already `wanted` and `ready` and needs no edit.
+
+## What comes next
+1. Start `all-failing-tests-visible` immediately (zero dependencies, fixes multi-round check convergence).
+2. Next: `starts-show-only-what-is-needed` (already ready; biggest immediate token-usage cut).
+3. Then: `code-design-and-test-separation-standard` (sets enforceable code/test separation rules).
+4. Then: `kit-logic-testable-in-memory` (depends on `code-design-and-test-separation-standard`; refactors duplicated seams and cuts test suite runtime).
+5. Later: `verification-integrity` and a model-selection cost-tuning item.
+The owner prioritized fixing failing-test visibility ASAP, cutting usage without degrading governance, and establishing clean code/test separation before refactoring.
+
+## Follow-ups read
+- `review`:
+  - Taken up by `all-failing-tests-visible`: `show-all-failing-test-names-in-the-mecha-20261214` (includes merged `release-when-the-kit-s-check-fails-name-20261208`).
+  - Taken up by `code-design-and-test-separation-standard`: `code-test-separation-principles-and-temp-20261214` (alongside `new capability` follow-ups `a-code-design-standard-ownership-of-stat-20261207` and `record-refactoring-and-code-design-princ-20261214`).
+  - Left open (different scope): `start-independent-delivery-review-only-w-20261214` (belongs with `verification-integrity`), `the-correction-evidence-guard-red-for-du-20261213`, `avoid-crediting-unrelated-test-count-cha-20261212`, `a-change-that-the-plan-says-must-merge-a-20261208`, `for-simple-work-of-a-few-lines-with-a-co-20261207`.
+  - Offered follow-up `project-check-ran-493-9-s-against-the-36-20261214` belongs to in-progress `simple-revision-no-extra-stop`; left for that change's acceptance.
+- `distribution`:
+  - `release-when-the-kit-s-check-fails-name-20261208` is already merged into `show-all-failing-test-names-in-the-mecha-20261214` (taken up by `all-failing-tests-visible`).
+  - All other 16 open `distribution` follow-ups (move-helper, govkit.yaml keys, Windows approval, audit paths, update-all) are unrelated to check failure visibility and left open.
+- `sessions`:
+  - Taken up by `all-failing-tests-visible`: `the-normal-delivery-review-start-should-20261214`.
+  - All other 12 open `sessions` follow-ups (check-lock `Atomics.wait`, independent intake, Paseo workspace/heartbeat/launcher issues) are unrelated and left open.
+- `new capability` (adjacent follow-ups checked):
+  - Taken up by `all-failing-tests-visible`: `relax-the-exact-prose-regex-pin-in-tests-20261214`.
+  - Taken up by `kit-logic-testable-in-memory`: `the-close-after-a-filing-exists-in-three-20261214`, `the-sentence-that-says-a-check-is-reused-20261214`.
