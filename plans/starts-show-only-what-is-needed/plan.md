@@ -9,32 +9,34 @@ Reach: high: Affects every governed action start across all capabilities and hos
 - Every `govkit start` command will show only the inputs its action and stage actually read, collapsing unneeded sections to a single line each.
 - Planning starts will show only open follow-ups and research entries matching the capabilities the work touches, with a one-line count and fetch command for the rest.
 - A new `govkit research list` / `govkit research show` command pair will let any session fetch omitted research entries in one call, matching the existing `govkit follow-up list` / `show` commands.
-- Deterministic per-stage `start <action> <stage>` byte limits will be added to `govkit/text-limits.txt` (measured on a fixed representative multi-capability fixture) so the project's check prevents future `start` bloat.
+- Deterministic per-stage `start <action> <stage>` byte limits will be stored in `govkit/start-limits.txt` (measured on a fixed representative multi-capability fixture and enforced by `tests/govkit/text-limits.test.mjs`) so the project's check prevents future `start` bloat while keeping `govkit/text-limits.txt` compatible with `bin/govkit` on `main`.
 - Output of commands outside `govkit start` (such as `govkit status`, `govkit next`, or worker hand packets) is left unchanged.
 
 ## Parts affected
-- `govkit/bin/lib/inputs.mjs`: filter `inputsBlock` by action and planning stage, collapse unread sections to one line each, scope open follow-ups and research entries to touched capabilities with a count and fetch command for the rest · used by: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/text-size.mjs`
-- `govkit/bin/lib/action.mjs`: pass planning phase/stage and touched capabilities (from items, `--capability`, or `--request` capability names) into `inputsBlock`, and accept `--capability` on `govkit start planning` · used by: `govkit/bin/govkit.mjs`
+- `new: govkit/bin/lib/start-inputs.mjs`: pure, zero-git `renderInputs(data)` implementing the per-stage input matrix, capability-scoped follow-up/research rendering, and `capabilitiesFromRequest` · used by: `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/text-size.mjs`
+- `govkit/bin/lib/inputs.mjs`: gather live repository inputs and delegate to `renderInputs(data)` · used by: `govkit/bin/lib/action.mjs`
+- `govkit/bin/lib/action.mjs`: compute effective planning stage (`intent` / `meaning` / `open`, treating `planningView.phase === 2` or drafted `o.plan` as `meaning`) and touched capabilities (from items, `--capability`, or `--request` capability names) and pass them into `inputsBlock`, and accept `--capability` on `govkit start planning` · used by: `govkit/bin/govkit.mjs`
 - `govkit/bin/govkit.mjs`: register `govkit research list` / `govkit research show` and `--capability` on `govkit start` in CLI dispatch and help · used by: all users and agents running `govkit`
-- `new: govkit/bin/lib/research.mjs`: read, filter by capability token, list, and show committed research entries from `records:research.md` · used by: `govkit/bin/govkit.mjs`, `govkit/bin/lib/inputs.mjs`
-- `govkit/bin/lib/text-size.mjs`: measure deterministic `start <action> <stage>` byte sizes on a fixed multi-capability fixture alongside existing `file` and `card` entries · used by: `govkit/bin/text-limits.mjs`, `tests/govkit/text-limits.test.mjs`
-- `govkit/text-limits.txt`: record exact `start <action> <stage>` byte limits for every governed stage · used by: `tests/govkit/text-limits.test.mjs`, `govkit/bin/text-limits.mjs`
+- `new: govkit/bin/lib/research.mjs`: read, filter by capability token, list, and show committed research entries from `records:research.md` · used by: `govkit/bin/govkit.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/start-inputs.mjs`
+- `govkit/bin/lib/text-size.mjs`: measure deterministic `start <action> <stage>` byte sizes on a fixed multi-capability fixture via `start-inputs.mjs` and read/compare/lower `govkit/start-limits.txt` alongside `govkit/text-limits.txt` · used by: `govkit/bin/text-limits.mjs`, `tests/govkit/text-limits.test.mjs`
+- `new: govkit/start-limits.txt`: record exact `start <action> <stage>` byte limits for every governed stage without breaking `main`'s `parseList` on `govkit/text-limits.txt` · used by: `tests/govkit/text-limits.test.mjs`, `govkit/bin/text-limits.mjs`
 - `tests/govkit/`: add unit and integration tests for stage-filtered `start` inputs, capability-scoped follow-ups/research, `govkit research list`/`show`, and `start` size limits, and update any existing tests that assert removed unread sections · used by: project check
 - Evidence read: live `records` branch counts (276 research entries totalling 74 KB printed, 145 open follow-ups totalling 36 KB printed, 116 `new capability` follow-ups), read-only `inputsBlock` measurements on plan `reuse-passing-project-check` (planning 120–124 KB, plan-review 47 KB, execute 45 KB, delivery-review 47 KB, completion 42 KB base), and `govkit/text-limits.txt` (37 entries covering files and rendered cards only, no `start` input measurements).
 
 ## Actions that need a yes
-- none: this change edits only repository files on its own branch; adding new `start <action> <stage>` lines to `govkit/text-limits.txt` will be shown for the owner's yes at acceptance under `kit-text` R2.
+- none: this change edits only repository files on its own branch; `govkit/text-limits.txt` stays compatible with `bin/govkit` on `main`, and the new `govkit/start-limits.txt` limits will be shown at acceptance.
 
 ## What changes where
 
 | Part | Where | What changes |
 |---|---|---|
-| `govkit/bin/lib/inputs.mjs` | `inputsBlock` | Accept `{ stage, capabilities }`; collapse unread sections per stage to one-line summaries; filter open follow-ups and research entries to `capabilities` and emit count + fetch command for the rest |
-| `govkit/bin/lib/action.mjs` | `startRun` | Compute touched capabilities from plan/draft items, `--capability`, or live capability names in `--request`; pass stage and capabilities to `inputsBlock` |
+| `govkit/bin/lib/start-inputs.mjs` | `renderInputs`, `capabilitiesFromRequest` | Pure stage-filtered input renderer (no git/disk/clock); collapse unread sections to one-line summaries with `## <title>` headings; filter open follow-ups and research entries to `capabilities` with count + fetch command |
+| `govkit/bin/lib/inputs.mjs` | `inputsBlock` | Gather live repository inputs and delegate to `renderInputs` |
+| `govkit/bin/lib/action.mjs` | `startRun` | Compute effective planning stage (`planningView.phase === 2` / drafted `o.plan` → `meaning`) and touched capabilities from plan/draft items, `--capability`, or live capability names in `--request`; pass them to `inputsBlock` |
 | `govkit/bin/lib/research.mjs` | `list`, `show`, `matchCapabilities` | Parse committed `records:research.md`, match capability tokens in `concerns`, implement `govkit research list [--for <cap>]` and `govkit research show <n> [...]` |
 | `govkit/bin/govkit.mjs` | `VERBS`, dispatch, usage | Add `research` verb (`list`, `show`) and `--capability` option on `start` |
-| `govkit/bin/lib/text-size.mjs` | `measure` | Add deterministic `start <action> <stage>` measurements on a fixed representative multi-capability fixture |
-| `govkit/text-limits.txt` | `start` lines | Record exact byte limits for each `start <action> <stage>` entry |
+| `govkit/bin/lib/text-size.mjs` | `measure`, `readList`, `writeList`, `parseList` | Measure deterministic `start <action> <stage>` sizes via `start-inputs.mjs` on a fixed multi-capability fixture; read/write/lower `govkit/start-limits.txt` alongside `govkit/text-limits.txt` |
+| `govkit/start-limits.txt` | `start` lines | Record exact byte limits for each `start <action> <stage>` entry |
 
 ## Kit text proof
 not applicable: this change modifies kit code, tests, and `govkit/text-limits.txt` only; no card, rule, record template, standard, or preamble file under `govkit/` is edited.
@@ -45,11 +47,11 @@ not applicable: this change modifies kit code, tests, and `govkit/text-limits.tx
 
 ## Decisions
 
-### 1. Per-stage `start` size limits in `govkit/text-limits.txt`
-- **Ask:** Should `govkit/text-limits.txt` add deterministic `start <action> <stage>` limits (measured on a fixed multi-capability fixture) so the project's check enforces what `start` prints, or keep limits on files and rendered cards only?
-- **Choice:** Add deterministic `start <action> <stage>` lines to `govkit/text-limits.txt` measured in `text-size.mjs` against a fixed multi-capability fixture (containing multiple capabilities, open follow-ups, research entries, items, requirements, and a plan), keeping existing `file` and `card` lines intact.
-- **Why:** `kit-text` R2 requires a size limit on "the text each action shows at each stage", and the item states "The limit on what each stage shows falls to the new size." Measuring `inputsBlock` + card on a fixed fixture makes the limit deterministic, independent of live repo history, and catches any future regression that re-dumps unfiltered lists or unread sections into `start`.
-- **Rejected:** Leaving `text-limits.txt` to rendered cards only, which would leave `start` inputs completely unguarded by the project's check.
+### 1. Per-stage `start` size limits in `govkit/start-limits.txt`
+- **Ask:** Should per-stage `start <action> <stage>` limits (measured on a fixed multi-capability fixture) be stored in a new `govkit/start-limits.txt` enforced by `tests/govkit/text-limits.test.mjs`, or keep limits on files and rendered cards only?
+- **Choice:** Store deterministic `start <action> <stage>` limits in `new: govkit/start-limits.txt` measured in `text-size.mjs` against a fixed multi-capability fixture (containing multiple capabilities, open follow-ups, research entries, items, requirements, and a plan), keeping existing `file` and `card` lines in `govkit/text-limits.txt` untouched so `bin/govkit` on `main` can complete and merge this change without failing on unknown prefixes.
+- **Why:** `kit-text` R2 requires a size limit on "the text each action shows at each stage", and the item states "The limit on what each stage shows falls to the new size." Putting `start` lines in `govkit/start-limits.txt` enforces them immediately in `tests/govkit/text-limits.test.mjs` and `text-limits.mjs --lower` while keeping `govkit/text-limits.txt` backward-compatible with `bin/govkit` on `main`.
+- **Rejected:** Adding `start` lines directly to `govkit/text-limits.txt` in the same change (blocks `bin/govkit start completion` on `main`, whose `parseList` only accepts `file` and `card`), or leaving `start` inputs uncapped.
 
 ### 2. Matching research entries to capabilities without migrating history
 - **Choice:** Match a committed research entry to touched capabilities when any touched capability name appears as a whole token (delimited by whitespace or punctuation) in its `concerns:` field, or when `concerns:` names the current plan or one of its items. Count all other entries in one line with `govkit research list` and `govkit research show <n>`.
@@ -71,12 +73,12 @@ not applicable: this change modifies kit code, tests, and `govkit/text-limits.tx
   - `delivery-review`: collapse `Requirements now` to one line; keep `Open findings`, whole plan, `Items of this plan`, `Changed files`, mechanical check, project rules.
   - `completion`: collapse `Items of this plan` and `Requirements now` to one line each (`completionBlocks` already prints `Scenarios` and `Requirement changes`); keep `Open findings`, plan `Meaning`, `completionBlocks`, project rules.
   - `--full` keeps its existing contract (forces full card and un-reused inputs).
-- **Why:** Matches what each action's card actually reads (verified in research #280), cutting planning starts from ~120 KB to a few KB and execute/delivery-review/completion starts by 35–40 KB each.
+- **Why:** Matches what each action's card actually reads (verified in research #281), cutting planning starts from ~120 KB to a few KB and execute/delivery-review/completion starts by 35–40 KB each.
 - **Rejected:** Collapsing `Requirements now` in `plan-review` (plan-review checks requirements directly) or omitting one-line placeholders completely (Scenario 3 requires unread inputs to be named in one line).
 
 ## Risks and assumptions
-- Assumes: existing `concerns:` headers in `records:research.md` contain capability names as tokens often enough that token matching surfaces relevant prior research (checked: sampled live `records:research.md` in research #280; unmatched entries are still counted with `govkit research list`).
-- Assumes: `execute`, `delivery-review`, and `completion` cards do not rely on full `Requirements now` in `# Inputs` (checked: card procedures audited in research #280; `delivery-review` uses `Items of this plan` scenarios and `completion` uses `completionBlocks`).
+- Assumes: existing `concerns:` headers in `records:research.md` contain capability names as tokens often enough that token matching surfaces relevant prior research (checked: sampled live `records:research.md` in research #281; unmatched entries are still counted with `govkit research list`).
+- Assumes: `execute`, `delivery-review`, and `completion` cards do not rely on full `Requirements now` in `# Inputs` (checked: card procedures audited in research #281; `delivery-review` uses `Items of this plan` scenarios and `completion` uses `completionBlocks`).
 - Risk: existing tests in `tests/govkit/` may assert sections that are now collapsed to one line at a given stage → update only tests that assert the old unfiltered format, while keeping `--full` tests intact.
 - Risk: a planner in Phase 1 with a request that names no capability gets 0 inline follow-ups/research and must notice the count line → the count line explicitly states the count and exact `govkit follow-up list` / `govkit research list` command so fetching takes one call.
 
@@ -94,8 +96,9 @@ not applicable: this change modifies kit code, tests, and `govkit/text-limits.tx
 - Fixing unrelated open `kit-text` follow-ups (`text-limits.mjs` exit code, plan-check printed-card diffing, worker kit-text requirement delivery).
 
 ## Research relied on
-- `#279` settled that `govkit/text-limits.txt` currently measures only raw kit text files and rendered cards (not `start` inputs), mapped all 7 open `kit-text` follow-ups and pinning tests, and confirmed progressive-disclosure practice (explicit count + exact fetch command, no silent dropping of untagged history).
-- `#280` mapped `inputsBlock` and `startRun` across every action and stage with measured byte sizes (planning ~120 KB, execute/delivery/completion 42–47 KB), verified which sections each card reads, confirmed follow-ups use exact `for` capability names while research `concerns:` is free text, and confirmed no committed-research read command exists today.
+- `#280` settled that `govkit/text-limits.txt` currently measures only raw kit text files and rendered cards (not `start` inputs), mapped all 7 open `kit-text` follow-ups and pinning tests, and confirmed progressive-disclosure practice (explicit count + exact fetch command, no silent dropping of untagged history).
+- `#281` mapped `inputsBlock` and `startRun` across every action and stage with measured byte sizes (planning ~120 KB, execute/delivery/completion 42–47 KB), verified which sections each card reads, confirmed follow-ups use exact `for` capability names while research `concerns:` is free text, and confirmed no committed-research read command exists today.
+- `#282` mapped exact function signatures, line numbers, CLI wiring points, deterministic fixture constraints, and pinning test lines for the tasks.
 
 ## Tasks
 
@@ -132,26 +135,27 @@ Proof: `node --test tests/govkit/research.test.mjs` exits 0 with all cases passi
 Where: a worker
 Profile: cheap-executor: small new module and unit tests with a direct command-run proof.
 
-### 3. Extract pure `renderInputs` with stage filtering and capability scoping in `govkit/bin/lib/inputs.mjs`
+### 3. Extract pure `renderInputs` with stage filtering and capability scoping in `govkit/bin/lib/start-inputs.mjs` and `govkit/bin/lib/inputs.mjs`
 Realizes: An action is shown only what its stage needs
-Write: `govkit/bin/lib/inputs.mjs`, `new: tests/govkit/start-inputs.test.mjs`
+Write: `new: govkit/bin/lib/start-inputs.mjs`, `govkit/bin/lib/inputs.mjs`, `new: tests/govkit/start-inputs.test.mjs`
 Read: `govkit/bin/lib/research.mjs`, `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/records.mjs`
 Mechanical: eligible
 Actions: none
-- 3.1 `govkit/bin/lib/inputs.mjs`: extract pure `renderInputs(data)` (no git/disk/clock calls) and have `inputsBlock` populate `data` and delegate to it. Implement the per-stage input matrix: at `planning` `intent`, keep Capabilities, Wanted items, Offered follow-ups, Open plans, Standards, Drafting, and scope Open follow-ups and Research entries to touched capabilities with count + fetch command (`govkit follow-up list --status open`, `govkit research list` / `govkit research show <n>`); at `planning` `meaning`, collapse Capabilities, Wanted items, Offered follow-ups, and Drafting to one-line sections (preserving `## <title>` headings for `splitInputs`/`changedInputs`/`NAMED_INPUTS`); at `planning` `open`, also collapse Open follow-ups to one line with its fetch command; at `execute`, collapse Items of this plan, Requirements now, and empty Open findings to one line each unless `full` is true; at `delivery-review`, collapse Requirements now to one line unless `full` is true; at `completion`, collapse Items of this plan and Requirements now to one line each unless `full` is true; keep `plan-review` uncollapsed. Export `capsOfItems`, `capabilityNames`, `capabilitiesFromRequest(request, liveCaps)`, and `renderInputs`.
-- 3.2 `new: tests/govkit/start-inputs.test.mjs`: add fast in-memory unit tests calling `renderInputs` directly for every action and stage (`planning` intent/meaning/open, `plan-review`, `execute`, `delivery-review`, `completion`, and `full: true`), asserting capability-scoped follow-ups/research with counts and fetch commands, one-line collapsed unread sections with preserved `## <title>` headings, and `capabilitiesFromRequest`.
+- 3.1 `new: govkit/bin/lib/start-inputs.mjs`: implement pure `renderInputs(data)` (no git/disk/clock calls, no import from `text-size.mjs`) and `capabilitiesFromRequest(request, liveCaps)`. Implement the per-stage input matrix: at `planning` `intent`, keep Capabilities, Wanted items, Offered follow-ups, Open plans, Standards, Drafting, and scope Open follow-ups and Research entries to touched capabilities with count + fetch command (`govkit follow-up list --status open`, `govkit research list` / `govkit research show <n>`); at `planning` `meaning`, collapse Capabilities, Wanted items, Offered follow-ups, and Drafting to one-line sections (preserving `## <title>` headings for `splitInputs`/`changedInputs`/`NAMED_INPUTS`); at `planning` `open`, also collapse Open follow-ups to one line with its fetch command; at `execute`, collapse Items of this plan, Requirements now, and empty Open findings to one line each unless `full` is true; at `delivery-review`, collapse Requirements now to one line unless `full` is true; at `completion`, collapse Items of this plan and Requirements now to one line each unless `full` is true; keep `plan-review` uncollapsed.
+- 3.2 `govkit/bin/lib/inputs.mjs`: have `inputsBlock` populate `data` from live repository readers and delegate to `renderInputs(data)`; export `capsOfItems` and `capabilityNames`.
+- 3.3 `new: tests/govkit/start-inputs.test.mjs`: add fast in-memory unit tests calling `renderInputs` directly for every action and stage (`planning` intent/meaning/open, `plan-review`, `execute`, `delivery-review`, `completion`, and `full: true`), asserting capability-scoped follow-ups/research with counts and fetch commands, one-line collapsed unread sections with preserved `## <title>` headings, and `capabilitiesFromRequest`.
 Proof: `node --test tests/govkit/start-inputs.test.mjs` exits 0 with all cases passing.
 Where: a worker
 Profile: cheap-executor: bounded pure extraction and unit tests with a direct command-run proof.
 
-### 4. Thread touched capabilities and `full` into `inputsBlock` in `govkit/bin/lib/action.mjs`
+### 4. Thread effective planning stage, touched capabilities, and `full` into `inputsBlock` in `govkit/bin/lib/action.mjs`
 Realizes: An action is shown only what its stage needs
 Write: `govkit/bin/lib/action.mjs`, `tests/govkit/start-inputs.test.mjs`
-Read: `govkit/bin/lib/inputs.mjs`
+Read: `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/start-inputs.mjs`
 Mechanical: eligible
 Actions: none
-- 4.1 `govkit/bin/lib/action.mjs`: in `startRun`, derive touched capabilities in order: (1) `capsOfItems(repo, t.name, items)` when items are present; (2) comma-separated `opts.capability` when passed; (3) `capabilitiesFromRequest(request, capabilityNames(repo))` when `--request` is given. Pass `capabilities` and `full: !!opts.full` to `inputsBlock`.
-- 4.2 `tests/govkit/start-inputs.test.mjs`: add a small integration test verifying `startRun` threads `--capability` and `--request` capability tokens into `start planning` output.
+- 4.1 `govkit/bin/lib/action.mjs`: in `startRun`, compute the effective planning stage (`'open'` when `stage === 'open'`, `'meaning'` when `stage === 'meaning' || planningView.phase === 2 || Boolean(o.plan)`, else `'intent'`) and derive touched capabilities in order: (1) `capsOfItems(repo, t.name, items)` when items are present; (2) comma-separated `opts.capability` when passed; (3) `capabilitiesFromRequest(request, capabilityNames(repo))` when `--request` is given. Pass `stage: effectiveStage`, `capabilities`, and `full: !!opts.full` to `inputsBlock`.
+- 4.2 `tests/govkit/start-inputs.test.mjs`: add a small integration test verifying `startRun` threads `--capability`, `--request` capability tokens, and Phase 2 drafted-meaning stage into `start planning` output.
 Proof: `node --test tests/govkit/start-inputs.test.mjs` exits 0 with all cases passing.
 Where: a worker
 Profile: cheap-executor: bounded pure extraction and unit tests with a direct command-run proof.
@@ -171,15 +175,15 @@ Proof: `node --test tests/govkit/action-intent.test.mjs tests/govkit/follow-up.t
 Where: a worker
 Profile: cheap-executor: mechanical test assertion updates with a direct command-run proof.
 
-### 6. Add deterministic `start <action> <stage>` limits to `govkit/bin/lib/text-size.mjs` and `govkit/text-limits.txt`
+### 6. Add deterministic `start <action> <stage>` limits to `govkit/bin/lib/text-size.mjs` and `govkit/start-limits.txt`
 Realizes: An action is shown only what its stage needs
-Write: `govkit/bin/lib/text-size.mjs`, `govkit/text-limits.txt`, `tests/govkit/text-limits.test.mjs`
-Read: `govkit/bin/lib/inputs.mjs`, `govkit/bin/text-limits.mjs`
+Write: `govkit/bin/lib/text-size.mjs`, `new: govkit/start-limits.txt`, `tests/govkit/text-limits.test.mjs`
+Read: `govkit/bin/lib/start-inputs.mjs`, `govkit/bin/text-limits.mjs`, `govkit/text-limits.txt`
 Mechanical: eligible
 Actions: none
-- 6.1 `govkit/bin/lib/text-size.mjs`: extend `parseList` regex to accept `start <action> <stage> <bytes>` lines alongside `file` and `card`; build a deterministic in-memory multi-capability fixture (pinned date/session, 3 capabilities, open follow-ups, research entries, items, requirements, plan) and measure `renderInputs(...) + renderCard(...)` in `measure(kitRoot, doc)` for `start planning intent`, `start planning meaning`, `start planning open`, `start plan-review whole`, `start execute whole`, `start delivery-review whole`, and `start completion whole`.
-- 6.2 `govkit/text-limits.txt`: record the exact measured `start <action> <stage>` byte limits (and lower any changed existing limits).
-- 6.3 `tests/govkit/text-limits.test.mjs`: add tests asserting `parseList` accepts `start` lines, `measure` produces all 7 `start` stage entries deterministically in memory, and `compare(measure(kit), readList(kit))` is clean.
+- 6.1 `govkit/bin/lib/text-size.mjs`: extend `parseList` regex to accept `start <action> <stage> <bytes>` lines alongside `file` and `card`; import `renderInputs` from `./start-inputs.mjs` (no circular import with `inputs.mjs`), build a deterministic in-memory multi-capability fixture (pinned date/session, 3 capabilities, open follow-ups, research entries, items, requirements, plan), and measure `renderInputs(...) + renderCard(...)` in `measure(kitRoot, doc)` for `start planning intent`, `start planning meaning`, `start planning open`, `start plan-review whole`, `start execute whole`, `start delivery-review whole`, and `start completion whole`. Read `govkit/start-limits.txt` (if present) alongside `govkit/text-limits.txt` in `readList` and split `start ` lines back into `govkit/start-limits.txt` in `writeList` so `govkit/text-limits.txt` stays compatible with `bin/govkit` on `main`.
+- 6.2 `new: govkit/start-limits.txt`: record the exact measured `start <action> <stage>` byte limits.
+- 6.3 `tests/govkit/text-limits.test.mjs`: update line 74 (`r.over.every(x => x.name.startsWith('card ') || x.name.startsWith('start '))`), and add tests asserting `parseList` accepts `start` lines, `measure` produces all 7 `start` stage entries deterministically in memory, and `compare(measure(kit), readList(kit))` is clean.
 Proof: `node --test tests/govkit/text-limits.test.mjs` exits 0 with all cases passing.
 Where: a worker
 Profile: cheap-executor: bounded text-size fixture, limit list update, and unit tests with a direct command-run proof.

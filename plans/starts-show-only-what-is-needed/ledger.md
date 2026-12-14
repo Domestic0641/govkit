@@ -166,7 +166,88 @@ meaning-unchanged: yes
 - Update `govkit/docs/placement.md` ("The size limits") to document the new `start <action> <stage> <bytes>` lines in `govkit/text-limits.txt` once landed, so the placement guide matches the enforced limit format (`govkit/docs/placement.md`).
 
 ## Findings
-- [open] Adding `start <action> <stage>` lines to `govkit/text-limits.txt` in the same change that extends `parseList` will fail `bin/govkit start completion` and block `bin/govkit route completion ... accepted` because `bin/govkit` governs from committed `main` (`ab9e7643b`), where `parseList` rejects any prefix other than `file` and `card` · evidence: `AGENTS.md`, `govkit/bin/lib/text-size.mjs:66`, `govkit/bin/lib/complete.mjs:284,397` · touches: meaning
-- [open] Tasks 3.1 and 4.1 key off raw `stage` (`intent`/`meaning`/`open`) and miss Phase 2 drafted-meaning starts where `stage === 'intent'` while `planningView.phase === 2` (or `o.plan` is drafted before `govkit open`), leaving those starts with uncollapsed Phase 1 inputs · evidence: `govkit/bin/lib/action.mjs:723,788-792`, `govkit/bin/lib/inputs.mjs:410`, plan Tasks 3.1 and 4.1 · touches: tasks
-- [open] Task 6.3 misses updating the existing assertion `r.over.every(x => x.name.startsWith('card '))` at `tests/govkit/text-limits.test.mjs:74` (which will fail once `measure(kit, doc)` also reports `start execute whole` over its limit), and Task 6.1 introduces a circular ESM import between `govkit/bin/lib/text-size.mjs` and `govkit/bin/lib/inputs.mjs` · evidence: `tests/govkit/text-limits.test.mjs:69-75`, `govkit/bin/lib/inputs.mjs:16`, plan Task 6.1 and 6.3 · touches: tasks
-- [open] `## Research relied on` (and Decisions #4 / Risks) misnumbers the research reports by one (`#279` is an open question, `#280` is the text-limits report, `#281` is the `inputsBlock`/card-audit report, and `#282` is the omitted task-writing seams report), causing the plan-review packet to omit `#281` · evidence: `plans/starts-show-only-what-is-needed/plan.md` (`## Research relied on`, Decision #4, Risks), `records:research.md` entries `#279`–`#282` · touches: meaning
+- [corrected] Adding `start <action> <stage>` lines to `govkit/text-limits.txt` in the same change that extends `parseList` will fail `bin/govkit start completion` and block `bin/govkit route completion ... accepted` because `bin/govkit` governs from committed `main` (`ab9e7643b`), where `parseList` rejects any prefix other than `file` and `card` · evidence: `AGENTS.md`, `govkit/bin/lib/text-size.mjs:66`, `govkit/bin/lib/complete.mjs:284,397` · touches: meaning · why: Stored per-stage start limits in new govkit/start-limits.txt so govkit/text-limits.txt stays compatible with bin/govkit on main during completion.
+- [corrected] Tasks 3.1 and 4.1 key off raw `stage` (`intent`/`meaning`/`open`) and miss Phase 2 drafted-meaning starts where `stage === 'intent'` while `planningView.phase === 2` (or `o.plan` is drafted before `govkit open`), leaving those starts with uncollapsed Phase 1 inputs · evidence: `govkit/bin/lib/action.mjs:723,788-792`, `govkit/bin/lib/inputs.mjs:410`, plan Tasks 3.1 and 4.1 · touches: tasks · why: Tasks 3.1 and 4.1 now compute effectiveStage (treating planningView.phase === 2 or drafted o.plan as meaning) instead of raw stage.
+- [corrected] Task 6.3 misses updating the existing assertion `r.over.every(x => x.name.startsWith('card '))` at `tests/govkit/text-limits.test.mjs:74` (which will fail once `measure(kit, doc)` also reports `start execute whole` over its limit), and Task 6.1 introduces a circular ESM import between `govkit/bin/lib/text-size.mjs` and `govkit/bin/lib/inputs.mjs` · evidence: `tests/govkit/text-limits.test.mjs:69-75`, `govkit/bin/lib/inputs.mjs:16`, plan Task 6.1 and 6.3 · touches: tasks · why: Extracted pure renderInputs to new govkit/bin/lib/start-inputs.mjs to avoid circular ESM import, and updated Task 6.3 to adjust tests/govkit/text-limits.test.mjs:74.
+- [corrected] `## Research relied on` (and Decisions #4 / Risks) misnumbers the research reports by one (`#279` is an open question, `#280` is the text-limits report, `#281` is the `inputsBlock`/card-audit report, and `#282` is the omitted task-writing seams report), causing the plan-review packet to omit `#281` · evidence: `plans/starts-show-only-what-is-needed/plan.md` (`## Research relied on`, Decision #4, Risks), `records:research.md` entries `#279`–`#282` · touches: meaning · why: Corrected research report numbers to #280, #281, and #282 in Research relied on, Decision #4, and Risks.
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: planning
+route: plan written
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: yes
+base: ab9701752
+summary: Every `govkit start` command will show only the inputs its action and stage actually read, collapsing unneeded sections to a single line each.
+approved: revised meaning
+re-check: in context: answers findings 2.1, 2.2, 2.3, and 2.4
+checked: 2026-12-14T20:08:31.575Z
+recorded: 2026-12-14T20:11:07.321Z
+
+
+## Approved
+The Meaning part of plans/starts-show-only-what-is-needed/plan.md as checked (fingerprint 5f5a49a51a3d).
+## Shown to the owner
+#### Executive summary
+
+- Every `govkit start` command will show only the inputs its action and stage actually read, collapsing unneeded sections to a single line each.
+- Planning starts will show only open follow-ups and research entries matching the capabilities the work touches, with a one-line count and fetch command for the rest.
+- A new `govkit research list` / `govkit research show` command pair will let any session fetch omitted research entries in one call, matching the existing `govkit follow-up list` / `show` commands.
+- Deterministic per-stage `start <action> <stage>` byte limits will be stored in `govkit/start-limits.txt` (measured on a fixed representative multi-capability fixture and enforced by `tests/govkit/text-limits.test.mjs`) so the project's check prevents future `start` bloat while keeping `govkit/text-limits.txt` compatible with `bin/govkit` on `main`.
+- Output of commands outside `govkit start` (such as `govkit status`, `govkit next`, or worker hand packets) is left unchanged.
+
+#### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| `govkit/bin/lib/start-inputs.mjs` | `renderInputs`, `capabilitiesFromRequest` | Pure stage-filtered input renderer (no git/disk/clock); collapse unread sections to one-line summaries with `## <title>` headings; filter open follow-ups and research entries to `capabilities` with count + fetch command |
+| `govkit/bin/lib/inputs.mjs` | `inputsBlock` | Gather live repository inputs and delegate to `renderInputs` |
+| `govkit/bin/lib/action.mjs` | `startRun` | Compute effective planning stage (`planningView.phase === 2` / drafted `o.plan` → `meaning`) and touched capabilities from plan/draft items, `--capability`, or live capability names in `--request`; pass them to `inputsBlock` |
+| `govkit/bin/lib/research.mjs` | `list`, `show`, `matchCapabilities` | Parse committed `records:research.md`, match capability tokens in `concerns`, implement `govkit research list [--for <cap>]` and `govkit research show <n> [...]` |
+| `govkit/bin/govkit.mjs` | `VERBS`, dispatch, usage | Add `research` verb (`list`, `show`) and `--capability` option on `start` |
+| `govkit/bin/lib/text-size.mjs` | `measure`, `readList`, `writeList`, `parseList` | Measure deterministic `start <action> <stage>` sizes via `start-inputs.mjs` on a fixed multi-capability fixture; read/write/lower `govkit/start-limits.txt` alongside `govkit/text-limits.txt` |
+| `govkit/start-limits.txt` | `start` lines | Record exact byte limits for each `start <action> <stage>` entry |
+
+#### Actions that need a yes
+
+- none: this change edits only repository files on its own branch; `govkit/text-limits.txt` stays compatible with `bin/govkit` on `main`, and the new `govkit/start-limits.txt` limits will be shown at acceptance.
+
+#### Risks and assumptions
+
+- Assumes: existing `concerns:` headers in `records:research.md` contain capability names as tokens often enough that token matching surfaces relevant prior research (checked: sampled live `records:research.md` in research #281; unmatched entries are still counted with `govkit research list`).
+- Assumes: `execute`, `delivery-review`, and `completion` cards do not rely on full `Requirements now` in `# Inputs` (checked: card procedures audited in research #281; `delivery-review` uses `Items of this plan` scenarios and `completion` uses `completionBlocks`).
+- Risk: existing tests in `tests/govkit/` may assert sections that are now collapsed to one line at a given stage → update only tests that assert the old unfiltered format, while keeping `--full` tests intact.
+- Risk: a planner in Phase 1 with a request that names no capability gets 0 inline follow-ups/research and must notice the count line → the count line explicitly states the count and exact `govkit follow-up list` / `govkit research list` command so fetching takes one call.
+
+### Decisions for you
+
+A yes to the plan takes the recommended choice of each; say which you want otherwise.
+
+**1. Should per-stage start <action> <stage> limits (measured on a fixed multi-capability fixture) be stored in a new govkit/start-limits.txt enforced by tests/govkit/text-limits.test.mjs, or keep limits on files and rendered cards only?**
+
+- Recommended: Store deterministic start <action> <stage> limits in new: govkit/start-limits.txt measured in text-size.mjs against a fixed multi-capability fixture (containing multiple capabilities, open follow-ups, research entries, items, requirements, and a plan), keeping existing file and card lines in govkit/text-limits.txt untouched so bin/govkit on main can complete and merge this change without failing on unknown prefixes.
+- Other options, not recommended: Adding start lines directly to govkit/text-limits.txt in the same change (blocks bin/govkit start completion on main, whose parseList only accepts file and card), or leaving start inputs uncapped.
+- Why: kit-text R2 requires a size limit on "the text each action shows at each stage", and the item states "The limit on what each stage shows falls to the new size." Putting start lines in govkit/start-limits.txt enforces them immediately in tests/govkit/text-limits.test.mjs and text-limits.mjs --lower while keeping govkit/text-limits.txt backward-compatible with bin/govkit on main.
+
+### Decisions for you
+
+- Removed: 1. Per-stage `start` size limits in `govkit/text-limits.txt`
+
+Unchanged protected sections: Items, Simpler alternatives considered, How each scenario is shown, Not included.
+## What changed
+- Decision #1, Executive summary, Parts affected, What changes where, Actions that need a yes: store deterministic `start <action> <stage>` limits in `new: govkit/start-limits.txt` (enforced by `text-size.mjs` and `tests/govkit/text-limits.test.mjs`) instead of adding `start` lines to `govkit/text-limits.txt`, so `bin/govkit` on `main` does not fail completion on unknown prefixes; also extract pure `renderInputs` to `new: govkit/bin/lib/start-inputs.mjs` to avoid a circular ESM import.
+- Research relied on, Decision #4, Risks and assumptions: corrected research report numbers to `#280`, `#281`, and `#282`.
+
+## Follow-ups read
+- give-task-workers-the-kit-text-requireme-20261212 · Give task workers the kit-text requirements even when the item itself names kit-text (open when the Meaning was checked)
+- govkit-bin-text-limits-mjs-exits-0-even-20261210 · govkit/bin/text-limits.mjs exits 0 even when kit-text entries are over, under, missing, or stale (open when the Meaning was checked)
+- the-plan-check-could-list-every-size-lim-20261209 · The plan check could list every size-limit line a planned edit of kit text will raise, the printed-card lines included, since a plan's proof counts the files and misses the cards as printed (open when the Meaning was checked)
+- the-kit-text-requirements-reach-the-plan-20261209 · The kit-text requirements reach the planner only once the plan names kit text, after the proof rows are first written (open when the Meaning was checked)
+- the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
+- govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
+- count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
