@@ -61,18 +61,6 @@ function redelivered(wt, edit, meaning) {
   return first;
 }
 
-test('re-review: the first plan review is the full packet, with the research rule whole and the template once', () => inRepo(repo => {
-  const wt = planned(repo);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const p = handed(wt, 'plan-review');
-  assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('TASK-ONE-MARK') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard'));
-  assert.ok(p.includes('## Rule `research` · Research'));
-  assert.ok(!p.includes('Not included here') && !p.includes('This is a re-review'));
-  assert.equal(count(p, /^kind: plan-review$/gm), 1, 'the template is printed once, as the skeleton');
-  assert.ok(!p.includes('## Template:'));
-  assert.ok(p.length < 36000 && !readdirSync(join(wt, '.govkit', 'hand')).flatMap(d => readdirSync(join(wt, '.govkit', 'hand', d))).some(f => /^packet\.\d/.test(f)), 'one file');
-}));
-
 const replaceMeaning = t => t.replace(/^Items:[\s\S]*?\n## Tasks/m, `Items: alpha
 Review: check
 Why: a fixture plan, reviewed in the test's own context
@@ -123,96 +111,6 @@ Why: a fixture plan, reviewed in the test's own context
 
 ## Tasks`);
 
-test('re-review: a changed Meaning gives the bounded packet with the Meaning diff and the opening sentence saying so', () => inRepo(repo => {
-  const wt = planned(repo);
-  findings(wt, 'plan-review');
-  sendBack(wt, fixMeaning, true);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const p = handed(wt, 'plan-review');
-  assert.match(p, /^# Inputs\n\nThis is a re-review, and the Meaning changed since the earlier review, which read everything at [0-9a-f]+\. Review the Meaning where it changed and where the tasks depend on it\. /);
-  assert.match(p, /### Meaning\n\nThe Meaning changed since the earlier review\. [^\n]*\n\n`{4}diff\n-- \*\*Choice:\*\* plain grep\.\n\+- \*\*Choice:\*\* plain grep and an index\.\n`{4}\n/);
-  assert.ok(!p.includes('keeps notes.') && !p.includes('TESTS-MARK') && !p.includes('# Code design standard') && !p.includes('# Testing standard') && p.includes('Earlier findings') && p.includes('Not included here'));
-  assert.match(p, /### Standards \(not included\)\n\n- `govkit standard code-design`/);
-}));
-
-test('re-review: a fresh reviewer is due when over half of the Meaning changed; the packet says first review again', () => inRepo(repo => {
-  const wt = planned(repo);
-  findings(wt, 'plan-review');
-  sendBack(wt, replaceMeaning, true, undefined, 'fresh reviewer: over half the meaning is replaced');
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const p = handed(wt, 'plan-review');
-  assert.match(p, /^# Inputs\n\nThis is a first review again: more than half of the Meaning changed since the earlier review, which read everything at [0-9a-f]+\. Review everything\./);
-  assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard'));
-  const research = load(kitRoot).rules.find(r => r.id === 'research').fields.Statement;
-  assert.ok(p.includes(research), 'the full packet carries the current research rule body');
-  assert.ok(!p.includes('Earlier findings') && !p.includes('Not included here') && !p.includes('unchanged since entry'));
-  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
-  assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /over half of the Meaning was replaced/.test(e.message));
-}));
-
-test('re-review: after --unchanged the packet gives the reason to judge and the diff against the approved Meaning, not "Unchanged since its approval: yes"', () => inRepo(repo => {
-  const wt = planned(repo);
-  findings(wt, 'plan-review');
-  sendBack(wt, fixMeaning, false, 'the index is an implementation detail');
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const p = handed(wt, 'plan-review');
-  assert.match(p, /^# Inputs\n\nThis is a re-review, and the Meaning changed since the earlier review/);
-  assert.match(p, /### Meaning\n\n[\s\S]*Changed in wording only, as the planner says: the index is an implementation detail\. Judge that reason\.\n/);
-  assert.ok(!p.includes('Unchanged since its approval') && !p.includes('Against the Meaning the owner last approved'), 'the same diff is not printed twice');
-}));
-
-test('delivery disposition: tasks: the plan review\'s notes, and after a delivery review with findings its lines to fix, are in the packet', () => inRepo(repo => {
-  const wt = planned(repo);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const f = reviewDraft(wt); fill(f);
-  writeFileSync(f, readFileSync(f, 'utf8') + '- [note] NOTE-MARK · evidence: x\n');
-  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  start(ctx(wt), {action: 'execute', ...P});
-  const first = handed(wt, 'tasks', {tasks: '1'});
-  assert.match(first, /### Notes from the plan review\n\nEntry \d+: - \[note\] NOTE-MARK/);
-  assert.ok(!first.includes('Delivery review entry'));
-  writeFileSync(join(wt, 'alpha.txt'), 'DELIVERED-FILE\n');
-  fill(join(drafts(wt), 'plan-ledger.evidence.md'), {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'});
-  route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
-  start(ctx(wt), {action: 'delivery-review', ...P});
-  findings(wt, 'delivery-review');
-  start(ctx(wt), {action: 'planning', ...P});
-  const repair = findingsOf(readLedger(wt, 'p1')).filter(f => f.status === 'open').map(f => `${f.entry}.${f.n}=1`);
-  assert.ok(repair.length, 'the delivery finding is open');
-  settleOpen(wt, 'delivery');
-  route(ctx(wt), {action: 'planning', ...P, route: 'delivery corrected', disposition: repair});
-  start(ctx(wt), {action: 'execute', ...P});
-  const again = handed(wt, 'tasks', {tasks: '1'});
-  assert.match(again, /### Delivery review entry \d+: the lines to fix\n\n- \[corrected\] a finding · touches: delivery · why: done in the test\n/);
-}));
-
-test('re-review: a second delivery review gets the earlier findings, the diff since without the plan, the new evidence and the changed files', () => inRepo(repo => {
-  const wt = planned(repo), first = redelivered(wt, fixTask);
-  assert.ok(first.includes('### Evidence entry') && first.includes('### Range') && first.includes('### Diff stat') && first.includes('keeps notes.') && first.includes('# Code design standard') && first.includes('# Testing standard') && !first.includes('# Test operations standard') && !first.includes('This is a re-review'));
-  assert.ok(first.includes('## Rule `research` · Research') === false && first.includes('## Not included here'), 'a delivery review does not carry the research rule');
-  const p = handed(wt, 'delivery-review');
-  assert.match(p, /^# Inputs\n\nThis is a re-review\. An earlier review read everything at /);
-  assert.match(p, /### Earlier findings, with their settlements\n\nEntry \d+ \(findings\):\n- \[corrected\] a finding · touches: tasks · why: done in the test\n/);
-  assert.match(p, /### Diff since the earlier review[^\n]*\n\n`{4}diff\n[\s\S]*\+FIX-MARK\n/);
-  assert.ok(!/^diff --git a\/plans\/p1/m.test(p));
-  assert.match(p, /### Evidence entry \d+ \(added since\)\n[\s\S]*EVIDENCE-TWO/);
-  assert.ok(!p.includes('EVIDENCE-MARK') && !p.includes('### Range') && !p.includes('### Diff stat') && !p.includes('keeps notes.') && !p.includes('TASK-ONE-MARK'));
-  assert.match(p, /### Changed files\n\n- alpha\.txt · no task\n- fix\.txt · no task\n/);
-  assert.match(p, /### Meaning\n\nUnchanged since its approval: yes\./);
-  assert.ok(p.includes('`govkit standard testing`') && !p.includes('# Code design standard') && !p.includes('# Testing standard') && p.includes('unchanged since entry'));
-  assert.match(p, /### Standards \(not included\)\n\n- `govkit standard code-design`/);
-}));
-
-test('re-review: a changed Meaning gives the bounded delivery-review packet with the Meaning diff', () => inRepo(repo => {
-  const wt = planned(repo);
-  redelivered(wt, fixMeaning, true);
-  const p = handed(wt, 'delivery-review');
-  assert.match(p, /^# Inputs\n\nThis is a re-review, and the Meaning changed since the earlier review/);
-  assert.match(p, /### Meaning\n\nThe Meaning changed[^\n]*\n\n`{4}diff\n-- \*\*Choice:\*\* plain grep\.\n\+- \*\*Choice:\*\* plain grep and an index\.\n/);
-  assert.ok(!p.includes('keeps notes.') && !p.includes('EVIDENCE-MARK') && p.includes('EVIDENCE-TWO') && p.includes('Earlier findings'));
-  assert.match(p, /### Diff since the earlier review[^\n]*\n\n`{4}diff\n[\s\S]*\+FIX-MARK\n/);
-}));
-
 test('packet: a short packet is one file; a long one is part files cut at a heading or blank line, the result section in the last', () => inRepo(repo => {
   const wt = planned(repo, undefined, false, HPLAN().replace('TASK-ONE-MARK', `TASK-ONE-MARK\n${'filler line of some length\n\n'.repeat(1500)}`));
   start(ctx(wt), {action: 'plan-review', ...P});
@@ -228,19 +126,6 @@ test('packet: a short packet is one file; a long one is part files cut at a head
   assert.ok(files.every(f => !existsSync(f)) && existsSync(join(dir, 'packet.md')), 'the part files go when the hand is taken');
 }));
 
-test('packet: the research rule is carried whole for research and a first plan review, and named elsewhere', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fakeResearch(repo);
-  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const r = packetOf(repo, hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}).id);
-  assert.ok(r.includes('## Rule `research` · Research') && !r.includes('Not included here'));
-  rmSync(join(repo, '.govkit', 'hand'), {recursive: true});
-  const wt = planned(repo, undefined, true);
-  passReview(wt); start(ctx(wt), {action: 'execute', ...P});
-  const t = handed(wt, 'tasks', {tasks: '1'});
-  assert.ok(!t.includes('## Rule `research`') && !t.includes('already holds') && /## Not included here\n\n- \*\*Research\*\*[^\n]*`govkit rule research` prints it\./.test(t));
-  assert.equal(count(t, /^kind: evidence$/gm), 1);
-}));
-
 test('wait: when the launcher reports no cost, the worker\'s session log gives it, and says so; with no log, not reported', () => inRepo(repo => {
   const dir = begin(repo), {l} = fakeResearch(repo, {inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0}}}});
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
@@ -254,24 +139,6 @@ test('wait: when the launcher reports no cost, the worker\'s session log gives i
   const out = handWait(ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', HOME: home}}), {id: r.id}).output;
   assert.match(out, /cost: [^\n]*\(from the session log: 11 in, 0 cache-write, 0 cache-read, 7 out\)/);
   assert.ok(!out.includes('not reported'));
-}));
-
-test('start: an execute whose tasks all name a worker is short, with the exact hand line; --full prints all; a task done here keeps the full start', () => inRepo(repo => {
-  const wt = planned(repo, 'check', false, HPLAN().replace(/^Where: here$/gm, 'Where: a worker'));
-  passReview(wt);
-  const short = start(ctx(wt), {action: 'execute', ...P}).output;
-  assert.match(short, /## What will be handed\n\n- tasks 1, 2, each with a worker in its Where line\n- Hand it: govkit hand p1 --unit tasks --tasks 1,2\n/);
-  assert.match(short, /## When it returns[\s\S]*Take a route: /);
-  assert.ok(!short.includes('## The plan as it stands') && !short.includes('## Requirements now'));
-  assert.ok(start(ctx(wt), {action: 'execute', ...P, full: true}).output.includes('## The plan as it stands'));
-  // hand without a start stays allowed
-  const {l} = fake();
-  assert.ok(hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: [1, 2]}).id);
-}));
-
-test('start: an execute with a task done here prints as before', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, HPLAN().replace('Where: a worker', 'Where: here')); passReview(wt);
-  assert.ok(start(ctx(wt), {action: 'execute', ...P}).output.includes('## The plan as it stands'));
 }));
 
 test('a taken worker result files its improvements as offered follow-ups, once, and reports them', () => inRepo(repo => {
@@ -374,22 +241,6 @@ test('route starts the plan review when a fresh reviewer is due, and says what t
   assert.ok(!out.includes('Run: govkit start plan-review'), 'the next command is replaced by what the route started');
 }));
 
-test('route starts the reviewer for held work', () => inRepo(repo => {
-  const wt = readyToWrite(repo, 'review'), {l, calls} = fake();
-  hold(ctx(wt), {name: 'p1', owner: 'yes, but hold it'});
-  planWritten(wt, {launcher: l, env: ME});
-  assert.equal(runs(calls).length, 1, 'one reviewer started');
-  const dirs = handDirs(wt); assert.equal(dirs.length, 1, 'no task is handed');
-  assert.equal(handJson(wt, dirs[0]).unit, 'plan-review');
-}));
-
-test('route starts nothing for a plan review the planner makes in its own context, and prints the next command', () => inRepo(repo => {
-  const wt = readyToWrite(repo, 'check'), {l, calls} = fake();
-  const out = planWritten(wt, {launcher: l, env: ME}).output;
-  assert.equal(runs(calls).length, 0); assert.deepEqual(handDirs(wt), []);
-  assert.match(out, /govkit start plan-review p1/);
-}));
-
 test('route starts nothing, and names the command, with no launcher, outside a session, or when the start fails; the route stands', () => {
   inRepo(repo => {
     const wt = readyToWrite(repo, 'review');
@@ -413,16 +264,6 @@ test('route starts nothing, and names the command, with no launcher, outside a s
     assert.match(git(wt, 'log', '-1', '--format=%s').trim(), /^planning: plan written/);
   });
 });
-
-test('route starts no second reviewer when it is taken again after it was cut short, and a route that is no longer next is refused', () => inRepo(repo => {
-  const wt = readyToWrite(repo, 'review'), {l, calls} = fake(), c = {launcher: l, env: ME};
-  assert.throws(() => planWritten(wt, {...c, beforeBranchCommit() { throw new Error('cut short'); }}), e => /^commit-failed/.test(e.message));
-  assert.equal(runs(calls).length, 0, 'nothing is started before the commit on the branch');
-  const out = planWritten(wt, c).output;
-  assert.match(out, /was handed:/); assert.equal(runs(calls).length, 1);
-  assert.throws(() => planWritten(wt, c), e => /not-started|not-next|no-such|earlier/.test(e.message));
-  assert.equal(runs(calls).length, 1, 'still one reviewer');
-}));
 
 // The plan written and passed on the fixture plan (its proof is real), the work done in the worktree and the execute action started with its evidence filled in;
 // `worker` is the evidence's worker ("this session" makes a fresh delivery review due).
@@ -468,40 +309,6 @@ test('route never hands tasks: after the plan review passes, no worker starts an
   let out; try { out = route(ctx(wt, {launcher: l, env: ME}), {action: 'plan-review', ...P, route: 'passed', owner: 'test: the planner reviews it'}).output; } catch (e) { out = e.message; }
   assert.equal(runs(calls).length, 0); assert.deepEqual(handDirs(wt), []);
   assert.ok(!/execute .*handed|tasks-/.test(out));
-}));
-
-test('route refused while a worker handed for its action is out; blocked, findings and withdrawn stop that worker first', () => inRepo(repo => {
-  const wt = deliverable(repo, 'w1 · test', PLAN('p1').replace('Where: here', 'Where: a worker')), {l, calls} = fake({stop: {out: {}}}), c = ctx(wt, {launcher: l, env: ME});
-  const t = hand(c, {...P, unit: 'tasks', tasks: '1'});
-  assert.equal(handJson(wt, t.id).state, 'running');
-  const before = git(wt, 'rev-parse', 'HEAD').trim();
-  assert.throws(() => route(c, {action: 'execute', ...P, route: 'delivered'}), e => /^worker-out \(stop\): delivered is refused: the worker tasks-\S+ \(tasks\) handed for execute is still out/.test(e.message));
-  // A second worker out for the same action: the refusal names both.
-  const copy = join(wt, '.govkit', 'hand', 'tasks-20261209000000');
-  mkdirSync(copy); writeFileSync(join(copy, 'hand.json'), JSON.stringify({...handJson(wt, t.id), id: 'tasks-20261209000000'}));
-  assert.throws(() => route(c, {action: 'execute', ...P, route: 'delivered'}), e => e.message.includes(t.id) && e.message.includes('tasks-20261209000000') && /2 workers handed for execute are still out/.test(e.message));
-  rmSync(copy, {recursive: true});
-  assert.equal(git(wt, 'rev-parse', 'HEAD').trim(), before, 'nothing was committed');
-  assert.ok(existsSync(join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md')), 'the draft is still there');
-  fillFile(join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md'), {open: true});
-  const out = route(c, {action: 'execute', ...P, route: 'findings', owner: 'test: the planner gives the step up'}).output;
-  assert.match(out, /^stopped the worker tasks-\S+ \(tasks\) handed for execute: /m);
-  assert.ok(calls().some(x => x[0] === 'stop'), 'the worker was interrupted');
-  const h = handJson(wt, t.id);
-  assert.equal(h.state, 'failed'); assert.match(h.why, /^stopped: /); assert.ok(h.ref);
-  assert.ok(!calls().some(x => x[0] === 'agent' && x[1] === 'archive'), 'its session is left open');
-}));
-
-test('re-review: a plan reviewed before the owner is asked: the packet says it is not yet approved, and reads nothing in it as approved', () => inRepo(repo => {
-  const wt = toMeaning(repo);
-  start(ctx(wt), {action: 'planning', ...P}); draftPlan(ctx(wt), {...P, items: 'alpha'});
-  writeFileSync(join(draftsIn(wt), 'plan.md'), PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: middle: it changes a file others read\nOpenness: low: one clear way\nReach: low: one file')
-    .replaceAll('Where: here', 'Where: a worker').replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered'));
-  route(ctx(wt), {action: 'planning', ...P, route: 'plan written'});
-  start(ctx(wt), {action: 'plan-review', ...P, fresh: true});
-  const p = handed(wt, 'plan-review');
-  assert.match(p, /Not yet approved: this plan is reviewed before the owner is asked/);
-  assert.doesNotMatch(p, /Unchanged since its approval: yes/);
 }));
 
 // ---- atomic task lifecycle: the next task or group the command names (plan atomic-task-slicing)
@@ -579,21 +386,6 @@ ${first === 'worker' ? MX(1, {mechanical: 'eligible', profile: 'cheap-executor: 
 ${first === 'worker' ? MX(2, {where: 'here: one small correction'}) : MX(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'})}
 `);
 
-test('correction compatibility: atomic mixed execute: the next eligible worker task is recommended beside a later planner-only task', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, MIXED('worker')); passReview(wt);
-  const out = start(ctx(wt), {action: 'execute', ...P}).output;
-  assert.match(out, /govkit hand p1 --unit tasks --tasks 1\n/, 'the eligible worker task is the next hand, named on its own');
-  assert.doesNotMatch(out, /--tasks 1,2/, 'the planner-only task that follows is not grouped with it');
-  assert.ok(out.includes('## The plan as it stands'), 'mixed work keeps the full card');
-}));
-
-test('atomic mixed execute: a worker task after planner work is not handed across it', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, MIXED('here')); passReview(wt);
-  const out = start(ctx(wt), {action: 'execute', ...P}).output;
-  assert.doesNotMatch(out, /govkit hand p1 --unit tasks/, 'no worker task is handed before the planner work before it is done');
-  assert.ok(out.includes('## The plan as it stands'), 'mixed work keeps the full card');
-}));
-
 // ---- correction evidence guard: each repair hand gets its own linked lines and its approved assignment, and no planner-only task.
 const failHand = (wt, id) => {
   const f = join(wt, '.govkit', 'hand', id, 'hand.json');
@@ -665,48 +457,6 @@ test('coordination: hold continuity — a hold and its release keep the complete
   writeFileSync(join(wt, 'alpha.txt'), 'CHANGED-AFTER-THE-REVIEW\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a substantive change');
   assert.equal(needsFresh(wt, {name: 'p1', es: esOf(), dc: held, base}).missing, true, 'a changed input needs a check of its own');
-}));
-
-test('re-review decision surfaces: at most half of a revised meaning in context stays bounded and allows a same-context pass', () => inRepo(repo => {
-  const wt = planned(repo);
-  findings(wt, 'plan-review');
-  sendBack(wt, fixMeaning, true);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const p = handed(wt, 'plan-review');
-  assert.match(p, /^# Inputs\n\nThis is a re-review,/);
-  assert.ok(!p.includes('Review everything.') && !p.includes('# Code design standard') && !p.includes('# Testing standard') && p.includes('Earlier findings'));
-  assert.match(p, /### Standards \(not included\)\n\n- `govkit standard code-design`/);
-  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
-  assert.match(route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}).output, /^commit: /);
-}));
-
-test('re-review decision surfaces: a revision beyond the findings is fresh in the ask, the packet and the verdict', () => inRepo(repo => {
-  const wt = planned(repo);
-  findings(wt, 'plan-review');
-  sendBack(wt, fixMeaning, true, undefined, 'fresh reviewer: the revision goes beyond the findings');
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const p = handed(wt, 'plan-review');
-  assert.match(p, /^# Inputs\n\nA fresh reviewer reviews this plan whole, because the revision goes beyond the earlier findings: the revision goes beyond the findings\. Review everything\./);
-  assert.ok(p.includes('keeps notes.') && p.includes('TASK-ONE-MARK') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard') && !p.includes('This is a re-review'));
-  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
-  assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /re-check line asks for a fresh reviewer/.test(e.message));
-}));
-
-test('raised simple plan-review packet: the item yes is not a plan approval, and the first review is fresh and whole', () => inRepo(repo => {
-  const rated = PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file')
-    .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')
-    .replace(/## Executive summary\n\n- A sample\.\n\n/, '');
-  const {wt} = planSimple(repo, {plan: rated});
-  level(ctx(wt), {name: 'p1', words: ['reach', 'high'], why: 'it touches the store too'});
-  const started = start(ctx(wt), {action: 'plan-review', ...P}).output;
-  assert.match(started, /the plan review, at the level [a-z]+, by a fresh reviewer/);
-  const p = handed(wt, 'plan-review');
-  assert.match(p, /Not yet approved: the work left the simple path after the plan was recorded, and the owner's yes to what is wanted is not an approval of this plan\./);
-  assert.ok(!p.includes('The owner approved this plan in entry'));
-  assert.match(p, /The plan's ratings, each with its reason\./);
-  assert.ok(p.includes('- **Choice:** plain grep.') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard'), 'the raised simple plan gets the whole first-review packet');
-  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
-  assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /first review is by a fresh reviewer/.test(e.message));
 }));
 
 

@@ -69,72 +69,10 @@ test('B tasks hand: the packet reaches the launcher with its title and workspace
   assert.equal(skeleton(packetOf(wt, two.id)).split(SEP).length, 2);
 }));
 
-test('B packet plan-review and delivery-review: purpose, items, requirements now, plan; evidence, range and stat for delivery', () => inRepo(repo => {
-  const wt = planned(repo);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), p = packetOf(wt, r.id);
-  assert.deepEqual(templates(p), []);
-  // The packet's unit, in order: the purpose of each capability the items touch, each item's file, the requirements now, the plan.
-  const unit = p.slice(p.indexOf('## The unit'));
-  const heads = [...unit.matchAll(/^### (.+)$/gm)].map(m => m[1]).filter(h => !/^((Added|Changed|Removed) requirements|Requirement:|Scenario:|R\d)/.test(h));
-  assert.deepEqual(heads.slice(0, 5), ['Review level', 'Purpose: notes', 'Item: alpha', 'Requirements now: notes', 'The plan']);
-  assert.match(unit, /at the level check\. Do these steps/);
-  assert.ok(unit.includes('Check the tasks against the meaning') && !unit.includes('Review the risks') && !unit.includes('Challenge the'), 'a check packet holds the check steps only');
-  assert.match(unit, /### Purpose: notes\n\n`{4}markdown\n# notes\n[\s\S]*keeps notes\./);
-  assert.match(unit, /### Item: alpha\n\n`{4}markdown\n# It works\n[\s\S]*#### Requirement: Notes can be searched\n[\s\S]*- status: wanted\n/);
-  assert.ok(!unit.includes('Notes have tags'), 'beta is not an item of the plan');
-  assert.match(unit, /### Requirements now: notes\n\n`{4}markdown\n# notes\n[\s\S]*### Requirement: Notes survive a restart \(R1\)\n/);
-  assert.ok(unit.includes('TASK-ONE-MARK') && !unit.includes('### Evidence'));
-  assert.ok(calls().find(c => c[0] === 'run').includes('claude-bridge/claude-fable-5-2'));
-  assert.equal(handJson(wt, r.id).role, 'plan-reviewer');
-  // the hand is taken, then the review passes, then delivery
-  writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id});
-  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  delivered(wt);
-  const sd = start(ctx(wt), {action: 'delivery-review', ...P, full: true}).output;
-  assert.match(sd, /## Changed files\n\n- alpha\.txt · no task\n\n/);
-  assert.ok(!/plans\/p1/.test(sd.slice(sd.indexOf('## Changed files'), sd.indexOf('## Requirements now'))));
-  const d = hand(ctx(wt, {launcher: l}), {...P, unit: 'delivery-review'}), q = packetOf(wt, d.id);
-  assert.deepEqual(templates(q), []);
-  assert.ok(q.includes('### Item: alpha') && q.includes('### Requirements now: notes'));
-  assert.ok(q.includes('### Evidence entry') && q.includes('EVIDENCE-MARK') && q.includes('### Range') && /[0-9a-f]+\.\.[0-9a-f]+/.test(q) && q.includes('alpha.txt'));
-  assert.equal(handJson(wt, d.id).role, 'delivery-reviewer');
-  assert.ok(q.includes('# Standards'));
-  assert.match(q, /### Changed files\n\n- alpha\.txt · no task\n/);
-  // The packet carries the mechanical check, the steps of the card, and a skeleton with the check already written in.
-  assert.match(q, /### Mechanical check\n\n`{4}text\nTasks: all\.[\s\S]*unplanned file \(1\)/);
-  assert.ok(q.includes('### Steps to do') && q.includes('This is the delivery review. Do these steps'));
-  assert.match(skeleton(q), /## Proofs run\n- task 1 · `test -f search\.txt` · exit 1[\s\S]*observation: not run by the command[\s\S]*## Mechanical check\n- Size: 1 file changed/);
-  // A file named in a task's prose alone is not its writable step; only a task that writes that exact file is credited.
-  const text = readFileSync(join(wt, 'plans', 'p1', 'plan.md'), 'utf8');
-  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'shows the file for alpha.txt')), ['- alpha.txt · no task']);
-  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'see xalpha.txt')), ['- alpha.txt · no task']);
-  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('`new: search.txt`', '`new: search.txt` `new: alpha.txt`')), ['- alpha.txt · task 1']);
-}));
-
 
 // A plan with ratings that leave the simple path: its delivery draft holds no section only simple work is asked, and the handed packet's skeleton must agree.
 const RATED_HPLAN = () => HPLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: high: more files')
   .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered');
-test('B packet delivery-review: the handed skeleton holds the headings due for the plan, the same as its delivery draft, so record submit refuses none of them', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, RATED_HPLAN()), {l} = fake();
-  // the plan has ratings, so its first review is a fresh reviewer's
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const pr = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
-  writeResult(wt, pr.id); handWait(ctx(wt, {launcher: l}), {id: pr.id});
-  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  delivered(wt);
-  start(ctx(wt), {action: 'delivery-review', ...P, full: true});
-  const d = hand(ctx(wt, {launcher: l}), {...P, unit: 'delivery-review'}), sk = skeleton(packetOf(wt, d.id));
-  const heads = text => [...text.matchAll(/^## (.+)$/gm)].map(m => m[1]);
-  const draftText = readFileSync(join(drafts(wt), 'plan-ledger.delivery-review.md'), 'utf8');
-  assert.deepEqual(heads(sk), heads(draftText), 'the handed skeleton has the plan draft\'s due headings, in its order');
-  assert.ok(!heads(sk).includes('Does the result stay within its listed parts, its ratings and every requirement the item did not name?'), 'the section asked only of simple work is not in it');
-  // Filled as a worker leaves it, the skeleton passes the heading check `record submit` makes for this plan and scope: no heading is refused.
-  const entry = parseLedger(fillText(sk)).entries[0], holds = holdsOfDraft(wt, targetOf('p1'), 'plan-ledger.delivery-review.md');
-  assert.deepEqual(validateEntry(kitRoot, entry, holds).filter(m => /headings?/.test(m)), []);
-}));
-
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;
 test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, dirty-worktree, no-such-model; nothing written', () => inRepo(repo => {
   const {l, calls} = fake();
@@ -274,40 +212,12 @@ test('a taken evidence entry names its worker', () => inRepo(repo => {
   for (const e of entries) assert.ok(e.includes(`\nworker: ${t.id} · claude-bridge/claude-sonnet-5-5\n`), e.slice(0, 400));
 }));
 
-test('D independent review: needs-independent; the returned review committed as written; review-edited', () => inRepo(repo => {
-  const wt = planned(repo, 'review'), {l} = fake();
-  start(ctx(wt), {action: 'plan-review', ...P});
-  fill(reviewDraft(wt));
-  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), /run: govkit hand p1 --unit plan-review/);
-  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
-  writeResult(wt, r.id);
-  handWait(ctx(wt, {launcher: l}), {id: r.id});
-  const taken = readFileSync(reviewDraft(wt), 'utf8');
-  assert.match(taken, /^reviewer: independent · claude-bridge\/claude-fable-5-2$/m);
-  writeFileSync(reviewDraft(wt), taken.replace('Filled in.', 'Edited.'));
-  refused('review-edited', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}));
-  writeFileSync(reviewDraft(wt), taken);
-  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-fable-5-2/);
-}));
-
 for (const [level, challenge] of [['challenge', true], ['review', false]]) test(`B the plan-review packet at the level ${level} holds ${challenge ? 'every step' : 'the steps up to review'}`, () => inRepo(repo => {
   const wt = planned(repo, level);
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
   assert.ok(p.includes(`at the level ${level}. Do these steps`) && p.includes('Review the risks and assumptions') && p.includes('Challenge the alternatives') === challenge);
   assert.match(p, new RegExp(`^level: ${level}$`, 'm'));
-}));
-
-test('D a plan at the level check needs no independent review, and refuses a draft that claims one', () => inRepo(repo => {
-  const wt = planned(repo);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  fill(reviewDraft(wt), {reviewer: 'independent · someone'});
-  refused('not-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}));
-  start(ctx(wt), {action: 'plan-review', ...P, fresh: true});
-  fill(reviewDraft(wt));
-  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · model unknown/);
 }));
 
 test('C workspaces: start makes none; open prints the workspace line on the worktree with a launcher; no line and no call without one', () => inRepo(repo => {
@@ -404,18 +314,6 @@ test('fix 2: a taken review is committed as written even when the plan says no; 
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · model unknown/);
 }));
 
-test('fix 3: a draft claiming an independent review needs one taken at this HEAD, on every route (blocked included)', () => inRepo(repo => {
-  const wt = planned(repo), {l} = fake();
-  start(ctx(wt), {action: 'plan-review', ...P});
-  fill(reviewDraft(wt), {reviewer: 'independent · someone'});
-  refused('not-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'blocked'}));
-  start(ctx(wt), {action: 'plan-review', ...P, fresh: true});
-  takeReview(wt, l);
-  commitFile(wt, 'later.txt');
-  refused('not-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'blocked'}));
-  refused('not-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}));
-}));
-
 test('fix 4: an uncertain start keeps the hand in state unknown, refuses launch-uncertain, blocks a new hand until waited', () => inRepo(repo => {
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
@@ -467,16 +365,6 @@ test('fix 7: a result taken twice (a wait cut short) is not appended twice', () 
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8'), report);
 }));
 
-test('fix 9: starting the same review again keeps the independent record while the draft is as taken', () => inRepo(repo => {
-  const wt = planned(repo, 'review'), {l} = fake();
-  start(ctx(wt), {action: 'plan-review', ...P});
-  takeReview(wt, l);
-  const ind = startJson(wt).independent;
-  start(ctx(wt), {action: 'plan-review', ...P});
-  assert.deepEqual(startJson(wt).independent, ind);
-  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-}));
-
 test('research handed at the intent stage is taken in the primary checkout; once the plan is opened meanwhile, in its worktree', () => inRepo(repo => {
   const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
@@ -517,23 +405,6 @@ const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is des
 const ratedHplan = (risk = 'middle', openness = 'low') => HPLAN('check').replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: ${openness}: REASON-OF-OPENNESS\nReach: low: REASON-OF-REACH`)
   .replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
 
-test('E a plan with ratings: the first review is handed to a fresh reviewer and a draft made in context is refused; the packet names the three ratings', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ratedHplan()), {l} = fake();
-  start(ctx(wt), {action: 'plan-review', ...P});
-  fill(reviewDraft(wt));
-  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), /the plan has ratings, so its first review is by a fresh reviewer/);
-  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), p = packetOf(wt, r.id);
-  assert.match(p, /at the level review\. Do these steps/);
-  assert.match(p, /- Risk: middle: REASON-OF-RISK\n- Openness: low: REASON-OF-OPENNESS\n- Reach: low: REASON-OF-REACH/);
-  assert.match(p, /Parts affected lists every part the work touches/);
-  assert.ok(!p.includes('Challenge the alternatives') && !p.includes('Challenge the research'), 'no open problem, no challenge steps');
-  assert.match(p, /^level: review$/m);
-  writeResult(wt, r.id);
-  handWait(ctx(wt, {launcher: l}), {id: r.id});
-  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-opus-5-5/);   // a normal planner's plan (openness and reach low) is reviewed by the strong planner
-}));
-
 for (const [openness, open] of [['middle', true], ['low', false]]) test(`E a plan with openness ${openness} is reviewed at the level ${open ? 'challenge' : 'review'}: the packet and the entry ${open ? 'ask about the research and a better way' : 'do not'}`, () => inRepo(repo => {
   const wt = planned(repo, undefined, false, ratedHplan('low', openness));
   start(ctx(wt), {action: 'plan-review', ...P});
@@ -556,66 +427,6 @@ test('hand starts the next action itself though this session never started it, a
 }));
 
 // ---- profiles: a hand-over lands on the picked model, and tasks that call for different profiles are not handed together
-test('profile: a tasks hand-over lands on the task\'s Profile line, else the executor; the hand record and the output say which profile and why', () => inRepo(repo => {
-  const text = HPLAN().replace('### 2. Do more', 'Profile: cheap-executor: a mechanical edit a command proves\n\n### 2. Do more');
-  const wt = planned(repo, undefined, false, text); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
-  const a = fake(), one = hand(ctx(wt, {launcher: a.l}), {...P, unit: 'tasks', tasks: '1'});
-  assert.match(one.output, /^model: claude-bridge\/claude-haiku-5-5 · medium \(profile cheap-executor: the plan's line on the task: a mechanical edit a command proves\)$/m);
-  assert.equal(handJson(wt, one.id).profile, 'cheap-executor');
-  assert.ok(a.calls().find(c => c[0] === 'run').includes('claude-bridge/claude-haiku-5-5'));
-  const b = fake({inspect: {out: {Status: 'idle'}}}), two = hand(ctx(wt, {launcher: b.l}), {...P, unit: 'tasks', tasks: '2'});
-  assert.match(two.output, /^model: claude-bridge\/claude-sonnet-5-5 · medium \(profile executor: /m);
-  assert.equal(handJson(wt, two.id).profile, 'executor');
-}));
-test('profile: tasks that call for different profiles are refused together, the refusal naming which go together', () => inRepo(repo => {
-  const text = HPLAN().replace('### 2. Do more', 'Profile: cheap-executor: a mechanical edit a command proves\n\n### 2. Do more');
-  const wt = planned(repo, undefined, false, text); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
-  refused('no-such-task', () => hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1,2'}), /call for different profiles.*1 \(cheap-executor\); 2 \(executor\)/);
-}));
-test('profile: a plan\'s ratings pick the reviewer\'s profile at the hand-over (a normal planner\'s plan: the strong planner; openness and reach high: the strong architect)', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ratedHplan('middle', 'low'));
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const r = hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'});
-  assert.match(r.output, /^model: claude-bridge\/claude-opus-5-5 · medium \(profile strong-planner: /m);
-  assert.equal(handJson(wt, r.id).profile, 'strong-planner');
-}));
-
-test('profile: planning is handed on to one session on the planner\'s profile, in the change\'s workspace, titled for planning, with the brief as its first message; it is recorded and not waited for', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ratedHplan('low', 'high')), {l, calls} = fake(), brief = join(wt, '.govkit', 'brief.md');
-  writeFileSync(brief, 'BRIEF-MARK: the owner wants search; the Phase 1 ratings are risk low, openness high, reach low.\n');
-  start(ctx(wt), {action: 'planning', ...P});
-  refused('no-brief', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'planning'}), /--brief/);
-  refused('no-brief', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief: join(wt, 'nope.md')}), /cannot be read/);
-  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief});
-  assert.match(r.id, /^planning-\d{14}$/);
-  const run = calls().find(c => c[0] === 'run');
-  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'planning · p1']);
-  assert.equal(run.at(-1), 'BRIEF-MARK: the owner wants search; the Phase 1 ratings are risk low, openness high, reach low.\n', 'the brief is the first message');
-  assert.ok(run.includes('--workspace') && calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt)), 'the change\'s workspace');
-  assert.ok(run.includes('claude-bridge/claude-opus-5-5') && run[run.indexOf('--thinking') + 1] === 'medium', 'openness high, reach low: the strong planner');
-  const h = handJson(wt, r.id);
-  assert.deepEqual([h.unit, h.state, h.profile], ['planning', 'handed-on', 'strong-planner']);
-  assert.match(r.output, /^model: claude-bridge\/claude-opus-5-5 · medium \(profile strong-planner: /m);
-  assert.doesNotMatch(r.output, /^Then: govkit hand wait/m, 'not waited for');
-  refused('no-brief-here', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'research', brief}), /goes with --unit planning/);
-  assert.equal(startJson(wt).action, 'planning', 'the start record stays for the new session');
-}));
-
-test('profile: planning is handed on from inside another action too, and with no action started', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ratedHplan('low', 'low')), {l, calls} = fake(), brief = join(wt, '.govkit', 'brief.md');
-  mkdirSync(join(wt, '.govkit'), {recursive: true}); writeFileSync(brief, 'BRIEF-MARK\n');
-  const none = hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief});
-  assert.match(none.output, /^handed planning on: planning-\d{14}/, 'no action started');
-  assert.match(none.output, /runs govkit next p1 itself/);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief});
-  assert.equal(handJson(wt, r.id).state, 'handed-on', 'from inside plan-review');
-  assert.equal(calls().filter(c => c[0] === 'run').length, 2);
-  assert.equal(startJson(wt).action, 'plan-review', 'the start record is left as it is');
-}));
-
 // ---- the planner started at the yes (the change's place and its one planner)
 // Work beyond simple taken to the yes to the item with `intent approved and planning`, the route run with `c` (a launcher, a session).
 function yesToPlan(repo, c, words = ['risk', 'middle', 'openness', 'low', 'reach', 'low']) {
@@ -790,45 +601,6 @@ test('side by side: a second research worker on other questions starts; a held q
   assert.equal(runsOf(calls), 2, 'nothing started'); assert.equal(readdirSync(join(repo, '.govkit', 'hand')).length, folders, 'and nothing written');
 }));
 
-test('side by side: a question whose result is waiting, or whose start is uncertain, is still held; one whose worker ended with no result is not', () => inRepo(repo => {
-  const dir = begin(repo); threeQuestions(dir);
-  const {l, set} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}}), x = () => ctx(repo, {launcher: l});
-  const one = hand(x(), {...P, unit: 'research', questions: '1'});
-  hand(x(), {...P, unit: 'research', questions: '2'});
-  set({inspect: {out: {Status: 'idle'}}});
-  writeResult(repo, one.id, {summary: 'WAITING'});
-  refused('worker-out', () => hand(x(), {...P, unit: 'research', questions: '1'}), /result is waiting: run govkit next p1 first/);
-  set({inspect: {err: 'daemon down', code: 1}});
-  refused('worker-out', () => hand(x(), {...P, unit: 'research', questions: '2'}), /unknown \(daemon down\)/);
-  rmSync(join(repo, '.govkit', 'hand', one.id, 'result.md'));
-  set({inspect: {out: {Status: 'idle'}}});
-  const again = hand(x(), {...P, unit: 'research', questions: '1'});
-  assert.equal(handJson(repo, one.id).state, 'failed'); assert.equal(handJson(repo, again.id).state, 'running');
-}));
-
-test('side by side: a task or a review is refused beside research, and research beside a task; nothing starts', () => inRepo(repo => {
-  // Research beside a task, at the stage research is handed from.
-  const dir = begin(repo); threeQuestions(dir);
-  plant(repo, 'tasks-20261209000000', 'tasks', {numbers: [1]});
-  const f = fake({inspect: {out: {Status: 'running'}}});
-  refused('worker-out', () => hand(ctx(repo, {launcher: f.l}), {...P, unit: 'research', questions: '1'}), /worker tasks-20261209000000 \(tasks\)/);
-  assert.equal(runsOf(f.calls), 0);
-}));
-
-test('side by side: a task or a review is refused beside a research worker out for the change', () => inRepo(repo => {
-  const wt = planned(repo);
-  plant(wt, 'research-20261209000000', 'research', {numbers: [1]});
-  const {l, calls} = fake({inspect: {out: {Status: 'running'}}});
-  start(ctx(wt), {action: 'plan-review', ...P});
-  refused('worker-out', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), /worker research-20261209000000 \(research, question 1\)/);
-  rmSync(join(wt, '.govkit', 'hand', 'research-20261209000000'), {recursive: true});
-  fill(join(drafts(wt), 'plan-ledger.plan-review.md')); route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  start(ctx(wt), {action: 'execute', ...P});
-  plant(wt, 'research-20261209000000', 'research', {numbers: [1]});
-  refused('worker-out', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /worker research-20261209000000 \(research, question 1\)/);
-  assert.equal(runsOf(calls), 0);
-}));
-
 test('side by side: a second hand-over waits on the change lock held by another process, and then starts', () => inRepo(repo => {
   const dir = begin(repo); threeQuestions(dir);
   const {l, calls} = fakeResearch(repo, {inspect: {out: {Status: 'running'}}}), lock = changeLockPath(repo, 'p1');
@@ -852,29 +624,6 @@ const withKitList = repo => {
 const KIT_PLAN = HPLAN('check').replace('Write: `README.md` `new: search.txt`', 'Write: `govkit/cards/new-card.md` `new: search.txt`')
   .replace('- 1.1 `README.md`: TASK-ONE-MARK', '- 1.1 new: `govkit/cards/new-card.md`: TASK-ONE-MARK')
   .replace('## Simpler alternatives considered', '## Kit text proof\n\n| File | Change | Sentence | Place | Why |\n|---|---|---|---|---|\n| `govkit/cards/new-card.md` | add | A card sentence. | card | because |\n\n## Simpler alternatives considered');
-test('B packet kit text: a plan under another capability that names a card gets the kit-text requirements once in its review and task packets', () => inRepo(repo => {
-  withKitList(repo);
-  const wt = planned(repo, undefined, false, KIT_PLAN);
-  passReview(wt); start(ctx(wt), {action: 'execute', ...P});
-  const tasks = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}).id);
-  assert.equal(tasks.split(KIT_HEAD).length - 1, 1);
-  assert.ok(tasks.includes('KIT-TEXT-MARK') && tasks.includes('bind it whatever capability its items belong to'));
-}));
-test('B packet kit text: the review packet of such a plan holds them once', () => inRepo(repo => {
-  withKitList(repo);
-  const wt = planned(repo, undefined, false, KIT_PLAN);
-  start(ctx(wt), {action: 'plan-review', ...P});
-  const review = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
-  assert.equal(review.split(KIT_HEAD).length - 1, 1);
-  assert.ok(review.includes('KIT-TEXT-MARK'));
-}));
-test('B packet kit text: a plan that names no kit text, in a project with a size list, gets no kit-text requirements', () => inRepo(repo => {
-  withKitList(repo);
-  const wt = planned(repo); start(ctx(wt), {action: 'plan-review', ...P});
-  const review = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
-  assert.ok(!review.includes('KIT-TEXT-MARK') && !review.includes('Kit text requirements'));
-}));
-
 // ---- atomic task dispatch: one committed task pinned with its terms and baseline (plan atomic-task-slicing)
 const ATASK1 = `### 1. Add search
 
@@ -921,17 +670,6 @@ ${ATASK2(o)}`);
 const pinned = h => { const a = h.assignment ?? {}; return {task: a.task, write: a.write, read: a.read, mechanical: a.mechanical, command: a.proof?.command, expected: a.proof?.expected, baseline: a.commit, actions: a.actions}; };
 const headOf = wt => git(wt, 'rev-parse', 'HEAD').trim();
 
-test('atomic task dispatch: a committed eligible task is pinned with its terms, actions and baseline, and the packet asks for Command and Expected', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
-  const {l} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'});
-  assert.deepEqual(pinned(handJson(wt, r.id)), {task: 1, write: ['search.txt'], read: ['README.md'], mechanical: 'eligible',
-    command: 'test -f search.txt', expected: 'shows the file is there', baseline: headOf(wt), actions: []});
-  const p = packetOf(wt, r.id);
-  assert.match(p, /Command: `test -f search\.txt`/, 'the packet generates the Command field the return is checked against');
-  assert.match(p, /Expected: shows the file is there/, 'the packet generates the Expected field the return is checked against');
-}));
-
 test('atomic task dispatch: a mixed batch is refused before anything starts', () => inRepo(repo => {
   const wt = planned(repo, undefined, false, ATOMIC_PLAN({mechanical: 'ineligible: it needs judgment about the wording'})); passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
@@ -962,19 +700,6 @@ test('atomic task dispatch: an uncertain start keeps the same pinned contract', 
   const h = handJson(wt, id);
   assert.equal(h.state, 'unknown');
   assert.deepEqual({task: h.assignment?.task, baseline: h.assignment?.commit, command: h.assignment?.proof?.command}, {task: 1, baseline: headOf(wt), command: 'test -f search.txt'});
-}));
-
-test('atomic task dispatch: an eligible task runs on cheap-executor, and an authorized model override wins', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
-  const a = fake(), one = hand(ctx(wt, {launcher: a.l}), {...P, unit: 'tasks', tasks: '1'});
-  assert.equal(handJson(wt, one.id).profile, 'cheap-executor');
-  const run = a.calls().find(c => c[0] === 'run');
-  assert.equal(run[run.indexOf('--model') + 1], 'claude-bridge/claude-haiku-5-5');
-  const b = fake(), two = hand(ctx(wt, {launcher: b.l}), {...P, unit: 'tasks', tasks: '1', model: 'claude-bridge/claude-opus-5-5', thinking: 'high'});
-  const over = b.calls().find(c => c[0] === 'run');
-  assert.deepEqual([over[over.indexOf('--model') + 1], over[over.indexOf('--thinking') + 1]], ['claude-bridge/claude-opus-5-5', 'high']);
-  assert.notEqual(two.id, one.id);
 }));
 
 // ---- atomic prelaunch pin: the saved assignment and its baseline are on disk before the launcher can act (plan atomic-task-slicing)

@@ -129,6 +129,7 @@ test('open refuses its shell preconditions, each before any write: no planning, 
   git(repo, 'checkout', '-q', '-b', 'change/x');
   refused('wrong-checkout', () => doOpen(repo), 'stop');
   git(repo, 'checkout', '-q', 'main');
+  git(repo, 'branch', '-D', 'change/x');
   untouched(repo, dir, before);
 }));
 
