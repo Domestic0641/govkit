@@ -30,5 +30,5 @@ none
 - seen-in: templates-trimmed
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: accept.
