@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: accurate-reviewed-approval
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: delivery-check-coordination (the owner said: Yes)
