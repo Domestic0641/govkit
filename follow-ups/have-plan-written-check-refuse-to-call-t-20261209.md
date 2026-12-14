@@ -29,5 +29,5 @@ none
 - for: owner-approvals
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note: open: Accept
+- status: taken
+- note: taken: simple-revision-no-extra-stop (the owner said: Yes)
