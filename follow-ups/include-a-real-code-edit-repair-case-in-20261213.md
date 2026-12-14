@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: loop-filing-and-timeout
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: verification-integrity (the owner said: Yes)
