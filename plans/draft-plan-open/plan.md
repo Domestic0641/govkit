@@ -9,9 +9,12 @@ Reach: low: Touches only record-cmd.mjs plan-draft branch and its focused test i
 - `govkit/bin/lib/record-cmd.mjs`: in `recordNewRun` (`kind === 'plan'`), require `existsSync(p)` alongside `stage === 'open'` before returning the "Meaning is approved" message, so open change branches without a plan file fall through to `draftPlan` · used by: `govkit record new <name> plan` and `tests/govkit/record.test.mjs`
 - `govkit/bin/lib/action.mjs`: in `readyToPlan`, allow `stage === 'open'` when the branch's plan file (`join(repo, planFile(t.name))`) does not exist yet so `draftPlan` can draft Meaning on a pre-open change branch · used by: `draftPlan` and `tests/govkit/record.test.mjs`
 - `govkit/bin/lib/hand.mjs`: in `previousAttempt` / `retryProblem`, ignore prior failed hand-overs whose `assignment.commit` differs from the current `assignment.commit`, so a task revised in a new commit after `execute: findings` starts a fresh attempt chain instead of failing with `retry-boundary` · used by: `govkit hand --unit tasks` and `tests/govkit/loop-hand.test.mjs`
+- `govkit/bin/lib/deliver.mjs`: in `initiateCheck`, return a stored terminal result (`passed`, `failed`, or `timed out`) for matching inputs when `!fresh` instead of spawning a new background run, and pass full check text to `finishRun` · used by: `govkit deliver-check` and `tests/govkit/delivery-run.test.mjs`
 - `tests/govkit/record.test.mjs`: add focused tests for `recordNew` (`kind: 'plan'`) on an open change branch both without and with an existing plan file · used by: `node --test tests/govkit/record.test.mjs`
 - `tests/govkit/loop-hand.test.mjs`: add focused test verifying that retrying a revised eligible task after a new commit succeeds instead of refusing with `retry-boundary`, while same-commit term drift still refuses · used by: `node --test tests/govkit/loop-hand.test.mjs`
-- Evidence read: none bears on this work — `record-cmd.mjs`, `action.mjs`, and `hand.mjs` were verified directly in the source.
+- `tests/govkit/open.test.mjs`: verify `readyToPlan` still refuses `plan-exists` when called from `main` for an already-open change with a plan · used by: `node --test tests/govkit/open.test.mjs`
+- `tests/govkit/delivery-run.test.mjs`: add focused test verifying `deliver-check` returns a stored failed terminal result for the same inputs instead of starting a new background run · used by: `node --test tests/govkit/delivery-run.test.mjs`
+- Evidence read: delivery check output in `.start.json` (`feb95f83b`) showing `tests/govkit/open.test.mjs` `wrong-checkout` and `deliver.mjs` lines 670, 835, 883.
 
 ## Actions that need a yes
 - none: all edits stay on the change's own branch and require no listed owner-only action.
@@ -35,5 +38,18 @@ Actions: none
 - 1.4 govkit/bin/lib/hand.mjs: in `previousAttempt` (called by `retryProblem`), ignore prior failed hand-overs whose `h.assignment.commit` differs from the current `assignment.commit` (when both are present), so a revised task committed after `execute: findings` starts a fresh attempt chain instead of refusing with `retry-boundary`.
 - 1.5 tests/govkit/loop-hand.test.mjs: add a focused test showing that an eligible task revised on a new commit after a failed attempt is not refused by `retry-boundary`, while same-commit pinned-term drift is still refused.
 Proof: `node --test tests/govkit/record.test.mjs tests/govkit/loop-hand.test.mjs` exits 0 with the new tests passing.
+Where: a worker
+Profile: cheap-executor: small mechanical guards and focused tests verified by a command.
+
+### 2. Fix readyToPlan branch check from main and stop deliver-check from looping on failed runs
+Realizes: draft-plan-open
+Write: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/delivery-run.test.mjs`
+Read: `tests/govkit/open.test.mjs`
+Mechanical: ineligible: spans action.mjs and deliver.mjs fixes
+Actions: none
+- 2.1 govkit/bin/lib/action.mjs: in `readyToPlan`, refuse `plan-exists` when `stage === 'open'` and the plan file exists either in `repo` (`existsSync(join(repo, planFile(t.name)))`) or on the change branch (`listAt(repo, branch, \`plans/${t.name}\`).length > 0`), so calling `draftPlan` from `main` for an already-open change with a plan still throws `plan-exists` while an open branch with no plan file falls through to draft Meaning.
+- 2.2 govkit/bin/lib/deliver.mjs: in `initiateCheck`, reuse a stored terminal `held` result (`passed`, `failed`, or `timed out`) for matching `inputs` when `!fresh` (returning `held.text` and clearing any lingering wakeup) instead of spawning a new background run; and in `finishRun` calls, write the full check text (`text` / `dc.text`) instead of `${state}: ${name}`.
+- 2.3 tests/govkit/delivery-run.test.mjs: add a focused test verifying that `initiateCheck` / `deliverCheckCommand` with a stored failed terminal result for the same inputs returns that result without spawning a new run (while `--fresh` still starts a new run).
+Proof: `node --test tests/govkit/open.test.mjs tests/govkit/record.test.mjs tests/govkit/delivery-run.test.mjs` exits 0 with all tests passing.
 Where: a worker
 Profile: cheap-executor: small mechanical guards and focused tests verified by a command.
