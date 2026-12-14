@@ -7623,3 +7623,110 @@ Bundled Phase 1 follow-up hygiene (for owner yes):
 - Drop 7 already-fixed or obsolete follow-ups: `reuse-stored-failed-timed-out-delivery-c-20261214`, `remove-stale-parked-list-in-the-plan-ref-20261211`, `a-delivered-task-is-handed-again-wheneve-20261207`, `investigate-why-run-1-blocked-on-dirty-w-20261213`, `the-project-s-check-ran-long-in-plan-sta-20261211`, `the-project-s-check-ran-long-in-plan-res-20261211`, `the-project-s-check-ran-long-in-plan-acc-20261211`.
 - Keep open (4 remaining offered follow-ups outside these items): `the-correction-evidence-guard-red-for-du-20261213`, `git-apply-of-a-patch-kept-under-govkit-i-20261213`, `the-audit-inventories-still-cite-the-old-20261212`, `avoid-crediting-unrelated-test-count-cha-20261212`.
 - Left open (unrelated to these four items): `main-session-did-not-use-govkit-planning-20261214` (owner-raised today; stays open unless owner wants it closed) and the 69 residual open follow-ups listed in report 250.
+
+---
+
+entry: 70
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: Mark it as a follow up and please continue w rhe plan
+base: f0a2ac125
+summary: Keep changed-path selection separate; retain the full check on changed inputs and reuse trustworthy proof on unchanged inputs
+concerns: delivery-check-coordination (review, execution, owner-approvals, planning, sessions, completion)
+checked: 2026-12-14T03:59:03.062Z
+recorded: 2026-12-14T03:59:09.922Z
+
+## Approved
+- item delivery-check-coordination
+
+## Shown to the owner
+### Item 1 of 1: Fix mechanical check timing, reuse, and delivery-review coordination
+
+- Capability: review (existing), execution (existing), owner-approvals (existing), planning (existing), sessions (existing), completion (existing)
+- Depends on: execution-loop-runtime
+
+**Contributes to**
+
+- review: Tracks background delivery checks reliably, waits for completed check results before choosing or launching a fresh reviewer, reuses verified proofs and avoids duplicate checks without guessing which tests read a file, and recovers per-file timing evidence.
+- execution: Filters incomplete task outcomes out of reused delivery evidence and shares one unified write-boundary rule across execution and checking.
+- owner-approvals: Preserves a passing fresh delivery review across hold and release commits.
+- planning: Clarifies allowed write boundaries so folder targets and exact files follow one shared rule across planning, hand-overs, loop execution, and delivery checks.
+- sessions: Reassesses heartbeat check timing and expected duration estimates so checks do not fire prematurely on normal runs.
+- completion: Retries cleanup of verification storage kept for an active check once its stop is known.
+- Objective: Cost and Owner's time — eliminates wasted fresh delivery reviews and repeated six-to-eight-minute check runs.
+
+**Why**
+
+Background mechanical checks cannot be tracked or stopped because of a process-identifier mismatch, fresh delivery reviewers are launched before checks finish, task proofs run three times across stages, and hold/release commits invalidate passing fresh reviews.
+
+**What changes**
+
+- Background delivery checks use one consistent process-identifier format so recovery and timeout stops work reliably, and storage kept for an active check is cleaned up once it stops.
+- Delivery review never decides who reviews or launches a fresh reviewer against an unfinished pending check; the fresh reviewer starts only once current check results and doubts are complete.
+- Verified task proofs and unchanged checks are reused cleanly instead of running every task proof three times, the configured project check runs in full when its relevant inputs change, per-file timing evidence is preserved, same-name files are credited only by exact path, incomplete task outcomes are not reused as delivered, and red-baseline test tasks are not falsely flagged stale.
+- Hold and release commits preserve an already-passing fresh delivery review, and documentation accurately describes snapshot-based delivery checks.
+- Write-boundary matching, check initiation, and process-identifier handling are each collapsed to a single owner across the kit.
+
+**You will see**
+
+- Delivering a change that needs a fresh reviewer waits for the background check to complete before starting the reviewer, never handing an unfinished check notice.
+- Background checks report accurate running/stopped state, hold and release commits do not force a second fresh review, and focused delivery-check and review tests pass.
+
+**Not included**
+
+- Fixing execution-loop worker dispatch, isolation, or retries (covered by `execution-loop-runtime`).
+- Moving implementation listings out of protected meaning or changing simple-path revision stops (covered by `simple-revision-no-extra-stop`).
+- Selecting or skipping project tests by changed path; keep the existing follow-up for separate work after trustworthy coverage can be demonstrated.
+- Changing independent re-review requirements or testing/live-check standards, or reducing general suite runtime (covered by `verification-integrity`).
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- the-delivery-check-skips-or-narrows-the-20261207: left for separate work, no status change now.
+- start-independent-delivery-review-only-w-20261214: evidence under the existing wait-for-completed-check follow-up and its one proof; no status change now.
+- a-governed-plan-cannot-carry-a-folder-wr-20261214: evidence for plan validation versus hand-over and loop boundaries; no status change now.
+- Other relevant follow-ups retain the dispositions in the original approved item and governing record.
+
+### Actions that need your yes
+
+1. Preserve the already approved single local test-only checkpoint; this revision adds no action or write grant.
+2. One local test-only checkpoint after plan review and before runtime changes on change/delivery-check-coordination, committed by the planner from the reviewed worker-written tests only, so independent review can see the original regression tests predate the fix. No worker commits, history rewriting or push.
+
+You are asked about these again with the plan, and none is taken before that yes.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Fix mechanical check timing, reuse, and delivery-review coordination (delivery-check-coordination).
+
+Recommended next step: Approve the revised delivery-check coordination plan and check the corrections against Astra’s findings in context before any implementation. The execution-loop-runtime dependency remains delivered at c1d6325a5.
+## Actions that need a yes
+- Preserve the already approved single local test-only checkpoint; this revision adds no action or write grant.
+
+## How it was worked out
+The owner asked for the simplest solution, in-memory decision tests, clear separation from effects, and the fastest verification that still proves the work. Astra found no trusted production input that could prove a safe reduced or empty selection by path. The owner answered “Yes” to “Say yes to leave file-based test selection out of this change and revise the plan on that basis.” Retain full checks when inputs change and reuse on unchanged inputs; remove only the changed-path selection outcome.
+
+## Research relied on
+- 208 and 212: match current inputs and independently verified results to avoid repeat work without accepting stale success.
+- 257: no trusted reader-coverage source was found on the landed code; the review confirmed that gap and `tests/TESTING.md` says the kit cannot yet rely on path selection.
+
+## Capabilities and overlaps
+- Review, execution, planning, sessions, owner-approvals and completion are existing capabilities; their original check, authority and lifecycle boundaries stay the same. Only the planned optimization narrows, not any current requirement. Leave test selection separate from this item, and leave suite runtime and independent re-review policy with verification-integrity.
+
+## Why these items
+The existing item still delivers one outcome: one current trustworthy check before fresh review. Path-based test selection would need a coverage source and proof that it catches indirect readers, so it is neither needed for that outcome nor safe to claim here.
+
+## What comes next
+Approve the revised delivery-check coordination plan and check the corrections against Astra’s findings in context before any implementation. The execution-loop-runtime dependency remains delivered at c1d6325a5.
+
+## Follow-ups read
+- `the-delivery-check-skips-or-narrows-the-20261207`: left for separate work, no status change now.
+- `start-independent-delivery-review-only-w-20261214`: evidence under the existing wait-for-completed-check follow-up and its one proof; no status change now.
+- `a-governed-plan-cannot-carry-a-folder-wr-20261214`: evidence for plan validation versus hand-over and loop boundaries; no status change now.
+- Other relevant follow-ups retain the dispositions in the original approved item and governing record.

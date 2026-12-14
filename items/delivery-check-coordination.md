@@ -4,7 +4,7 @@
 Background mechanical checks cannot be tracked or stopped because of a process-identifier mismatch, fresh delivery reviewers are launched before checks finish, task proofs run three times across stages, and hold/release commits invalidate passing fresh reviews.
 
 ## Contributes to
-- review: Tracks background delivery checks reliably, waits for completed check results before choosing or launching a fresh reviewer, reuses verified proofs and narrows checks safely, and recovers per-file timing evidence.
+- review: Tracks background delivery checks reliably, waits for completed check results before choosing or launching a fresh reviewer, reuses verified proofs and avoids duplicate checks without guessing which tests read a file, and recovers per-file timing evidence.
 - execution: Filters incomplete task outcomes out of reused delivery evidence and shares one unified write-boundary rule across execution and checking.
 - owner-approvals: Preserves a passing fresh delivery review across hold and release commits.
 - planning: Clarifies allowed write boundaries so folder targets and exact files follow one shared rule across planning, hand-overs, loop execution, and delivery checks.
@@ -15,7 +15,7 @@ Background mechanical checks cannot be tracked or stopped because of a process-i
 ## What changes
 - Background delivery checks use one consistent process-identifier format so recovery and timeout stops work reliably, and storage kept for an active check is cleaned up once it stops.
 - Delivery review never decides who reviews or launches a fresh reviewer against an unfinished pending check; the fresh reviewer starts only once current check results and doubts are complete.
-- Verified task proofs and unchanged checks are reused cleanly instead of running every task proof three times, checks narrow or skip when no test reads the changed files, per-file timing evidence is preserved, same-name files are credited only by exact path, incomplete task outcomes are not reused as delivered, and red-baseline test tasks are not falsely flagged stale.
+- Verified task proofs and unchanged checks are reused cleanly instead of running every task proof three times, the configured project check runs in full when its relevant inputs change, per-file timing evidence is preserved, same-name files are credited only by exact path, incomplete task outcomes are not reused as delivered, and red-baseline test tasks are not falsely flagged stale.
 - Hold and release commits preserve an already-passing fresh delivery review, and documentation accurately describes snapshot-based delivery checks.
 - Write-boundary matching, check initiation, and process-identifier handling are each collapsed to a single owner across the kit.
 
@@ -29,13 +29,14 @@ All of these defects live on the same mechanical-check and delivery-review hando
 ## Not included
 - Fixing execution-loop worker dispatch, isolation, or retries (covered by `execution-loop-runtime`).
 - Moving implementation listings out of protected meaning or changing simple-path revision stops (covered by `simple-revision-no-extra-stop`).
-- Changing independent re-review requirements or testing/live-check standards (covered by `verification-integrity`).
+- Selecting or skipping project tests by changed path; keep the existing follow-up for separate work after trustworthy coverage can be demonstrated.
+- Changing independent re-review requirements or testing/live-check standards, or reducing general suite runtime (covered by `verification-integrity`).
 
 ## Depends on
 - `execution-loop-runtime`: shares the unified write-boundary matcher and loop-to-delivery proof handoff.
 
 ## Capability: review
-No requirement changes: fixes background-check tracking, reviewer-launch timing, proof reuse, check narrowing, same-name file crediting, per-file timing recovery, and red-baseline staleness under existing R4 and R9.
+No requirement changes: fixes background-check tracking, reviewer-launch timing, proof reuse, full-check fallback for changed inputs, same-name file crediting, per-file timing recovery, and red-baseline staleness under existing R4 and R9.
 
 ## Capability: execution
 No requirement changes: filters incomplete task outcomes before reusing evidence and aligns execution's write-boundary matcher under existing R7.
@@ -80,7 +81,6 @@ No requirement changes: retries cleanup of verification-run storage once an acti
 - the-delivery-check-credits-a-changed-fil-20261212
 - do-not-flag-pre-implementation-red-basel-20261213
 - at-delivery-a-task-s-proof-is-not-run-on-20261209
-- the-delivery-check-skips-or-narrows-the-20261207
 - reassess-heartbeat-check-timing-and-expe-20261213
 - retry-cleanup-of-verification-storage-ke-20261213
 - update-govkit-docs-action-command-md-del-20261213
@@ -90,11 +90,11 @@ No requirement changes: retries cleanup of verification-run storage once an acti
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-14
-- session: e8803a24-6f6b-4a7c-9e8e-d322ff9e781b
-- authority: Yes
-- base: 6c2158e58ac98393d39a149a8b1ddc3f7af5bce0
+- session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+- authority: Mark it as a follow up and please continue w rhe plan
+- base: c1d6325a52cf879bc1f05cb6b254b6c359dd7863
 - summary: Fix mechanical check timing, reuse, and delivery-review coordination
 - status: wanted
 - note:
