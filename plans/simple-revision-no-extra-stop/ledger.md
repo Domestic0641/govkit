@@ -876,4 +876,4 @@ reviewer: same context · model unknown
 - `run 0010-8e0a6305` at `1391e737c` (passed all 7 task proofs and full project check).
 
 ## Findings
-- [open] Merging main (f3a7f7148, 1391e737c) changed the code tree after execute: delivered (478fee732), so repairFreshness requires fresh evidence entries for tasks 3, 5, 7 on the merged tree · evidence: route delivery-review passed refused with repair-outstanding · touches: delivery
+- [corrected] Merging main (f3a7f7148, 1391e737c) changed the code tree after execute: delivered (478fee732), so repairFreshness requires fresh evidence entries for tasks 3, 5, 7 on the merged tree · evidence: route delivery-review passed refused with repair-outstanding · touches: delivery · why: Re-record evidence for tasks 3, 5, 7 on the merged tree (1391e737c) where delivery check 0010-8e0a6305 already passed all 7 task proofs and the full suite.
