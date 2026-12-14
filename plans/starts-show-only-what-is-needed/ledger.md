@@ -529,3 +529,169 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: 73592b924
+summary: Project check failed on action-corrections.test.mjs due to roundsText(repo, t.name) bug in inputs.mjs, and planningStageText in start-inputs.mjs misreports drafted-meaning stage as an open change branch (reconciled in open.test.mjs).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/research.test.mjs` · exit 0 · 1.1 s · expected exit 0
+    # Subtest: CLI research list and show dispatch to the research commands
+    ok 5 - CLI research list and show dispatch to the research commands
+      ---
+      duration_ms: 691.258824
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1009.802272
+- task 2 · `node --test tests/govkit/research.test.mjs` · exit 0 · 1 s · expected exit 0
+    # Subtest: CLI research list and show dispatch to the research commands
+    ok 5 - CLI research list and show dispatch to the research commands
+      ---
+      duration_ms: 665.310526
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 946.337856
+- task 3 · `node --test tests/govkit/start-inputs.test.mjs` · exit 0 · 1.3 s · expected exit 0
+    # Subtest: startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+    ok 11 - startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+      ---
+      duration_ms: 1080.710289
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1279.970865
+- task 4 · `node --test tests/govkit/start-inputs.test.mjs` · exit 0 · 1.3 s · expected exit 0
+    # Subtest: startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+    ok 11 - startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+      ---
+      duration_ms: 1095.572408
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1298.420043
+- task 5 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs tests/govkit/batch3b.test.mjs` · exit 0 · 90.9 s · expected exit 0
+    # Subtest: a later change of the same name is made in the emptied folder of an ended change
+    ok 182 - a later change of the same name is made in the emptied folder of an ended change
+      ---
+      duration_ms: 1241.913749
+      type: 'test'
+      ...
+    1..182
+    # tests 182
+    # suites 0
+    # pass 182
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 90880.451116
+- task 6 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.4 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 14 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.471803
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 353.335115
+
+## Mechanical check
+- Size: 15 files changed, +845 -157 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 5 (entry 9): Also reconciled open.test.mjs line 234 to the stage line start now prints for a drafted plan ("meaning, not approved (change/p1; ...)").
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 422.4 s (expected 360 s)
+    Exit: 1
+    Complete failure inventory (spec): 1 failing test
+    - delivery disposition: rounds since the owner: a third round's correction needs the owner, whose answer is recorded · tests/govkit/action-corrections.test.mjs:353
+      AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Rounds since the owner's last answer: 2 \(entries 2, 3\)\.\n/. Input:
+      'This output is 288 lines. Read it whole.\n' +
+      'Next command: govkit record submit p1 (after you answer the drafts); then govkit route planning p1 "corrected"; it goes to execute, or to the delivery review when every task is delivered.\n' +
+- Proof lines: task 1 c0f52eaacb7d; task 2 c0f52eaacb7d; task 3 e12dc689ed42; task 4 e12dc689ed42; task 5 2707dce714f4; task 6 7700232434ac
+- Inputs: version 1 · project 3a9edbe0d74fb2a7a38a10e28c6c7c2b26d1005c4436add92edd2f345b2723db · proof 1 385d3589348a33c922fa47d582c3bb78aafd9af93b7dc6b1ab7c752697b310e2 · proof 2 385d3589348a33c922fa47d582c3bb78aafd9af93b7dc6b1ab7c752697b310e2 · proof 3 c53e0fdc09c062df426f079e5fac5da5567f35752cc795ee44eae6915f25816c · proof 4 c53e0fdc09c062df426f079e5fac5da5567f35752cc795ee44eae6915f25816c · proof 5 9d19b482985d57db417c0d0a6d47db14a3873f694c2f2805f5f3d1eb9bafeab5 · proof 6 350a9feed6546484ca2cd72ef5c3573d4942276569a0863a9b630e90d1b752c5
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed
+- Checked on: code 32569af9a0d46af18001025dcfc531ce7691c9fd · default branch ab9e7643bb845f6911fe303266311eaed6c0d0a8 · project check failed
+flags: differs from the task, task 5; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check, the plan (`starts-show-only-what-is-needed`), all six evidence entries (entries 5–10), the changed-file list, and the git diff (`30388b264..73592b924`) across `govkit/bin/govkit.mjs`, `govkit/bin/lib/{research,start-inputs,inputs,action,text-size}.mjs`, `govkit/start-limits.txt`, and the test files. The mechanical check flagged: (1) project check failed (1 failing test in `tests/govkit/action-corrections.test.mjs:353`), and (2) task 5 differed from the task by also changing `tests/govkit/open.test.mjs:234`.
+
+## Is each task delivered as planned?
+- Task 1 (`govkit/bin/lib/research.mjs`, `tests/govkit/research.test.mjs`): delivered as planned; proof passed (5/5).
+- Task 2 (`govkit/bin/govkit.mjs`, `tests/govkit/research.test.mjs`): delivered as planned; proof passed (5/5).
+- Task 3 (`govkit/bin/lib/start-inputs.mjs`, `govkit/bin/lib/inputs.mjs`, `tests/govkit/start-inputs.test.mjs`): task proof passed (11/11), but two defects were introduced in delivery:
+  1. `govkit/bin/lib/inputs.mjs:420` calls `roundsText(repo, t.name)` instead of `roundsText(repo, t)`, while `roundsText(repo, t)` reads `t.name`, causing `readLedger(repo, undefined)` to throw and printing `cannot be counted`. This broke `tests/govkit/action-corrections.test.mjs:353` in the project check.
+  2. `govkit/bin/lib/start-inputs.mjs:88-89` checks `if (stage === 'meaning')` before `if (data.drafted)`, making `if (data.drafted)` unreachable when a plan is drafted with no open change (`effectiveStage === 'meaning'`), so `Stage:` wrongly reports `meaning, not approved (change/<name>; ...)` instead of `meaning, drafted and not approved (no change is open yet; only the drafts folder exists)`.
+- Task 4 (`govkit/bin/lib/action.mjs`, `tests/govkit/start-inputs.test.mjs`): delivered as planned; proof passed (11/11).
+- Task 5 (5 pinning test files): task proof passed (182/182), but `tests/govkit/open.test.mjs:234` was changed to assert the buggy `Stage:` line from defect 2 above instead of keeping the drafted-not-approved assertion.
+- Task 6 (`govkit/bin/lib/text-size.mjs`, `govkit/start-limits.txt`, `tests/govkit/text-limits.test.mjs`): delivered as planned; proof passed (14/14).
+
+## Did anything unplanned change?
+No files outside task write scopes changed. Within task 5's write scope, `tests/govkit/open.test.mjs:234` was changed beyond the task's planned lines (380–382) to accommodate the `planningStageText` bug from task 3.
+
+## Was every action taken covered by an approval?
+Compared evidence "Actions that needed a yes" (all six entries say `none`) against tasks' `Actions:` (all `none`) and plan "Actions that need a yes" (`none`). No action needing a yes was taken.
+
+## Were the planned tests and documents made?
+All planned test files (`tests/govkit/research.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `tests/govkit/text-limits.test.mjs`, and the 5 updated pinning test files) were written and their task proofs passed, though the project check failed on `tests/govkit/action-corrections.test.mjs:353`. Documentation was planned as `none`.
+
+## Is each scenario shown by evidence?
+- `Follow-ups of other capabilities` (owner): shown by `tests/govkit/start-inputs.test.mjs` and `tests/govkit/follow-up.test.mjs` passing. To check: run `bin/govkit start planning starts-show-only-what-is-needed --capability kit-text` and confirm `## Open follow-ups` shows only `kit-text` follow-ups plus `Other open follow-ups: <N> — list them: govkit follow-up list --status open`.
+- `Research of other work` (owner): shown by `tests/govkit/start-inputs.test.mjs` and `tests/govkit/research.test.mjs` passing. To check: run `bin/govkit start planning starts-show-only-what-is-needed --capability kit-text` and confirm `## Research entries` shows only matching entries plus `Other research entries: <N> — list them: govkit research list; show one: govkit research show <n>`, then run `bin/govkit research show 280` to fetch one entry.
+- `An input the stage does not read` (proof): shown by `tests/govkit/start-inputs.test.mjs`, `tests/govkit/open.test.mjs`, and `tests/govkit/batch3b.test.mjs` passing, and pinned by `govkit/start-limits.txt` in `tests/govkit/text-limits.test.mjs`.
+
+## What could be improved
+none
+
+## Findings
+- [open] Project check failed in `tests/govkit/action-corrections.test.mjs:353` because `govkit/bin/lib/inputs.mjs:420` calls `roundsText(repo, t.name)` instead of `roundsText(repo, t)`, causing `t.name` inside `roundsText` to be `undefined` · evidence: Mechanical check project check failure and `govkit/bin/lib/inputs.mjs:358-362,420` · touches: delivery
+- [open] `planningStageText` in `govkit/bin/lib/start-inputs.mjs:88-89` checks `stage === 'meaning'` before `data.drafted`, making the `drafted` branch unreachable and reporting an open change branch when only a drafts folder exists; `tests/govkit/open.test.mjs:234` was altered to match the buggy output · evidence: `govkit/bin/lib/start-inputs.mjs:88-89`, `govkit/bin/lib/action.mjs:790`, and `tests/govkit/open.test.mjs:234` · touches: delivery
