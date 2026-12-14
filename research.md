@@ -21793,3 +21793,164 @@ Rules in a mechanical task split along the seams above: Q1 is mostly already spl
 
 ## Supersedes
 none
+
+---
+
+entry: 273
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: none needed
+base: f19a11811
+summary: Map exact code seams, output formats, edge cases, and tests for all-failing-tests-visible
+concerns: all-failing-tests-visible
+status: open
+
+## Question
+Which repository surfaces, exact functions, line numbers, edge cases, and tests govern the three changes in item `all-failing-tests-visible`:
+1. Reporting every failing test name with its file and first diagnostic lines across delivery, merge, and release checks for both supported test output formats, and explicitly flagging incomplete, truncated, or unrecognised check output instead of presenting it as a complete failure list.
+2. Printing when the background check will next be read on normal delivery-review start, matching the explicit check-status command.
+3. Relaxing the stale exact-prose regex test pin left from trimming record templates to check structure instead of wording.
+4. Checking whether any file we need to touch overlaps the open plan `simple-revision-no-extra-stop`.
+
+This decides the exact Parts affected, Meaning, and atomic Tasks (with exact file write/read lists and direct proofs) for the simple plan.
+
+## Where to look
+- The three taken-up follow-ups on the `records` branch (`git show records:follow-ups/show-all-failing-test-names-in-the-mecha-20261214.md`, `the-normal-delivery-review-start-should-20261214.md`, `relax-the-exact-prose-regex-pin-in-tests-20261214.md`).
+- Delivery, merge, and release check code (e.g. `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/check-lock.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/release.mjs`, and any shared test-output parser or reporter).
+- Normal delivery-review start and explicit check-status code (e.g. `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/check-lock.mjs`).
+- Tests for delivery/merge/release checks, delivery-review start, and record-template tests (e.g. `tests/govkit/deliver.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/release.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/render.test.mjs`).
+
+## Budget and stop
+Single research worker pass; stop once every surface, function signature, line range, test output format, edge case, and pinning test for all three changes is verified from current code.
+
+## Handed to
+Handed to a research worker via `bin/govkit hand all-failing-tests-visible --unit research` so the planning session stays within its file-read limit.
+
+---
+
+entry: 274
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: none needed
+base: f19a11811
+summary: Mapped exact code seams, formats, edge cases, tests, and simple-revision-no-extra-stop overlap for all-failing-tests-visible
+concerns: all-failing-tests-visible
+answers: 1
+outcome: answered
+
+## Answer
+
+Observation (verified from current code at base f19a11811):
+
+### 1. Failing-test reporting across delivery, merge, and release checks
+
+**Shared parser already exists: `govkit/bin/lib/proof-results.mjs`**
+- `inventoryFailures(output, {exit = null, root = null, truncated = false})` at lines 128-134 returns `{exit, format, complete, why, items}`. It detects two formats only: TAP (`/^TAP version \d+$/m` or `/^not ok \d+ - /m`) and Node spec (`/^ℹ tests \d+$/m` or `/^✖ failing tests:/m`). Anything else returns `format: null, complete: false, items: []` with either the non-empty "neither supported reporter format" why or the empty-output why.
+- TAP parser `tapInventory` lines 75-99: reads `not ok N - name` (ignores `# SKIP` / `# TODO`), following `  --- ...  ...` YAML fields: `location` gives file and line; `error`, `code`, `name`, `operator` form `diagnostic`. Completeness requires `1..N`, `# tests`, `# fail`; checks fail-count == items, tests == items+pass+cancelled+skipped+todo, planned == tests; `truncated` adds "the output kept only its first part".
+- Spec parser `specInventory` lines 102-124: reads `✖ failing tests:` then each `test at file:line:col` block, the `✖ name (time)` line, and indented non-✖ lines as `diagnostic`. Completeness requires the failing-tests heading and `ℹ tests`/`ℹ fail`; checks fail-count == items and tests == items+pass+cancelled+skipped+todo; `truncated` adds the same first-part warning.
+- Item shape is `{id, text, file, line, diagnostic}`. `relativeTo` is lines 55-64. Observation: `withLine` lines 66-70 calls `relativeTo` **without** passing `root`, so `root` passed by callers is currently ignored; an absolute location such as `/tmp/govkit-snapshot-xxx/tests/a.test.mjs:3:1` loses only its first segment (`tmp`), leaving `govkit-snapshot-xxx/tests/a.test.mjs`. The synthetic samples use `/candidate/tests/...` and therefore hide this. Relevant to the "file" part of the requirement.
+- There is no shared formatter for an inventory; only `deliver.mjs` `worktreeProof` formats items (line 118). A shared formatter/report helper in `proof-results.mjs` (or one owner) would prevent three more copies; current merge/release/delivery project displays each roll their own tail.
+
+**Delivery check: `govkit/bin/lib/deliver.mjs`**
+- `run` lines 73-87 captures command output to a temp file, keeps first `ARTIFACT_MAX = 1<<20` bytes in `text`, sets `truncated`, `bytes`, and computes `tail`; failed `tail` uses `kept(shown, timedOut)` lines 40-50 (plus `tail` line 37). `kept` only scans the last 15-line tail or `/^\s*(not ok|✖)\b/` lines and the next 3 indented lines, caps at `FAILS = {lines: 40, chars: 4000}`, silently omits beyond the cap, cannot include TAP `location` when it is deeper than 3 lines, and cannot include spec `test at ...` file/diagnostic blocks. When `truncated` is true, `shown = readEnd(out)` (last 64 KiB) in line 82, which loses early failures.
+- Delivery **project check display** at line 733 uses `r.tail`, not `inventoryFailures`; so it does not list every failure with file/diagnostic for spec/TAP and does not surface `incomplete`/`truncated`/`unrecognised`. `saveDiagnostics` lines 543-557 independently calls `inventoryFailures(r.text, {exit: r.code, root: repo, truncated: r.truncated})` for the retrievable artifact (tested in `delivery-results.test.mjs:280-318`), but `root: repo` does not match the snapshot directory from which the check ran. The displayed project check also does not point at the retrieval path or say the display is incomplete.
+- Delivery **task proof failure display**: `runProofSpec` lines 663-676 uses `r.tail` (same `kept` heuristic) and no inventory. `worktreeProof` lines 102-123 does call `inventoryFailures` at line 117 and formats items at line 118, but discards `inv.complete`/`inv.why` (so incomplete/truncated/unrecognised output is not explicitly flagged), then also appends `r.tail`.
+- Edge cases to cover: both TAP and spec samples; fail count mismatch / missing summary / cut output / pass-shaped truncated TAP / empty output / unrunnable format (`recognized format` unknown plain text); output over `ARTIFACT_MAX` (truncated first part with summary at end); output over `runProjectCheck` maxBuffer (ENOBUFS); timeout/kill (no summary); SKIP/TODO lines in TAP; multiple files; early failures; paths relative to repo.
+
+**Merge check: `govkit/bin/lib/integrate.mjs` and `govkit/bin/lib/complete.mjs`**
+- `integrate.mjs` `buildMerge` lines 74-127 runs the project check via `runProjectCheck(repo, c, dir, say)` at line 110 and on failure formats with local `tail(r.out)` (20 lines; `tail` line 64) into `fail('check-failed', ...)` at line 111. No inventory, no truncation/incomplete/unrecognised flag, no full-log path.
+- `complete.mjs` passes that detail through: accepted route call line 416 and refusal lines 423-424; done-in-place call line 730 and refusal lines 732-734. (Done-in-place also runs its recorded look command at lines 682-690 with a separate 15-line tail, not the project check.)
+
+**Release check: `govkit/bin/lib/release.mjs`**
+- `release` lines 24-45 calls `runProjectCheck(repo, c, repo, say)` at line 41; on failure line 43 uses local `tail(r.out)` (line 14, 20 lines) in the `check-failed` message line 44. No inventory, flags, or saved full-log path. The merged follow-up's alternative ("or save the full log and name its path") is not implemented here; the item's chosen scope is full failure reporting plus explicit flags.
+
+**Shared project-check runner: `govkit/bin/lib/check-lock.mjs`**
+- `runProjectCheck` lines 52-64 is used by both merge and release. It uses `spawnSync` with `maxBuffer: 1<<26` (64 MiB), concatenates stdout+stderr, and returns `{ok, why, out, seconds}` with no `truncated` or capture-error flag. If maxBuffer overflows, `r.error` is ENOBUFS and output is not a complete transcript; a shared failure report must treat that as incomplete/truncated. `why` distinguishes timeout (`hang: stopped at <ceiling> s`), signal, exit status, or spawn error. This is the natural single place to add capture/truncation facts or to format the check failure for both merge and release, passing `cwd` as root for relative file paths.
+
+### 2. Normal delivery-review start wake time
+
+- `deliver.mjs` `initiateCheck` lines 1138-1205 is the single initiator used by both the explicit `deliver-check` command and normal start (`action.mjs` lines 788-793). On a **new background launch**, lines 1193-1204 set the wake-up (`setWakeup`, `launch.mjs:519-531`) and return `output` at line 1204 containing `the next check is at <ISO>`. On **already running/starting/uncertain**, lines 1147-1149 return an output line without wake time. On **claimed-not-started** lines 1187-1189 also no wake time. On foreground lines 1163-1167 and terminal reuse lines 1172-1176 output is the check text (plus reuse).
+- `action.mjs` normal delivery-review start lines 784-796 calls `initiateCheck` at line 790 but only uses `started.dc` and `started.reuse`; it never reads or prints `started.output`. Line 793 writes only `started.reuse` and `dc.text` into `inputs` under `## Mechanical check`. `pendingCheck` text at `deliver.mjs:1118-1121` says only `the check is running (run id): no result may be recorded until it ends`; it carries no wake time.
+- Normal start output assembly: short-handed start path lines 928-933 (does not print inputs at all), normal card path lines 934-946 (injects `inputs` at line 945), final output lines 947-952. Inference: appending only to `inputs` would be hidden on a short start; appending to the returned output (or carrying the line in `dc.text`/pending text) is needed to guarantee it is printed at the normal entry point.
+- Persistence limit: `verification-run.mjs` stores only `wakeupIds` (lines 202-225), not scheduled times; `setWakeup` returns `times`, but only ids are saved at `deliver.mjs:1198`. So a later normal start reattaching to an already-running background check cannot currently print the original next wake time without also persisting it in the run record or querying/recomputing it. Whether reattach must print a wake time or only the launch that sets it is a scope decision; the item's "You will see" wording says "Starting a delivery review while a background check is running showing when the next check read is scheduled", so note this explicitly.
+- Existing tests: `tests/govkit/delivery-run.test.mjs:717-757` tests the explicit command and the `the next check is at <ISO>` output at line 737, fake clock and one timer. Normal start wake behavior is not asserted; existing normal-start tests at lines 504-528, 532-560, 585 only match `the check is running (run ...)`. `deliver.test.mjs:111-126` tests normal start prints the check but not wake time.
+
+### 3. Exact-prose regex pin
+
+- Actual pin is `tests/govkit/records.test.mjs:211` (plural `records.test.mjs`; the open plan's `tests/govkit/record.test.mjs` is a different file):
+  `assert.match(made, /## Are the stated risks true, and what was left out\?\n> Level review\. Test each risk/);`
+  in test lines 209-215 ("each question section carries its criteria as an instruction, and an unanswered one is named"). The prose it pins lives in `govkit/records/plan-ledger.md:49-53` (`> Level review. Test each risk...`), not in code. The testing standard (`govkit/standards/testing.md:17`) forbids exact prose assertions unless a stable machine-consumed contract.
+- Structure available: `records.mjs` line 14 defines an instruction line as `>` or `> `; `entryDef` lines 84-116 extracts `sections`, `guidance` per heading, `commandFilled`, and `whens`; `sectionsFor` lines 129-136 filters by level/due/holds. A structure assertion can check the section heading exists and carries a non-empty instruction line (e.g. heading followed by `^> \S`) or check `def.guidance[heading]` is non-empty, without pinning words. Keep lines 212-214 (deeper heading absent, unanswered section named).
+
+### 4. Overlap with open plan `simple-revision-no-extra-stop`
+
+- Branch `change/simple-revision-no-extra-stop` exists at `0a2645e4b`, worktree present, based on main `f19a11811`; not merged. Its actual diff touches: `govkit/bin/lib/{action,plan,finding,hand,level,record-cmd}.mjs`, `plans/simple-revision-no-extra-stop/*`, and tests `{action-corrections,action-intent,check-route,hand-rereview,plan,record}.test.mjs`.
+- Intersection with files this work likely needs:
+  - `govkit/bin/lib/action.mjs`: **yes, if change 2 edits action.mjs**. Open-plan diff hunks in action.mjs are around old lines 15, 56-62, 640, 857, 1078-1110, 1107-1140, 1424-1428, 1554, 1619, 1759-1762, 1778, 2145-2156, 2174-2185, 2234-2238; our seam is lines 784-796 and output assembly 902-952. Hunks are disjoint, but same file means a merge/rebase conflict risk if both land on main. Alternative implementation: put the wake line into `pendingCheck` text in `deliver.mjs` so existing `dc.text` injection at action.mjs:793 prints it without editing action.mjs, avoiding this overlap (but check draft/storage consequences).
+  - `govkit/bin/lib/deliver.mjs`: open plan's plan.md mentions deliver.mjs in Parts affected/used-by text, but its actual branch diff does **not** modify deliver.mjs. No actual diff overlap.
+  - `govkit/bin/lib/check-lock.mjs`, `integrate.mjs`, `release.mjs`, `proof-results.mjs`, `complete.mjs`: untouched by open plan.
+  - `tests/govkit/records.test.mjs`: untouched by open plan (it touches singular `record.test.mjs`) — no overlap.
+  - Proposed check/start tests (`deliver.test.mjs`, `delivery-results.test.mjs`, `delivery-run.test.mjs`, `integrate.test.mjs`, `complete-merge.test.mjs`, `release.test.mjs`): untouched by open plan.
+  - Plan folder `plans/all-failing-tests-visible/` is distinct from `plans/simple-revision-no-extra-stop/`; no record overlap.
+- Open plan explicitly lists "showing all failing test names across delivery/merge/release checks" in its Not included; scopes are disjoint.
+
+## Repository surfaces
+
+- `govkit/bin/lib/proof-results.mjs`: shared TAP/spec parser `inventoryFailures`, `commandsFor`, `commandsOf`; lines 55-70 path handling, 75-124 parsers, 128-134 entry point; `exists` (current owner of failure inventory; no shared display formatter yet).
+- `govkit/bin/lib/deliver.mjs`: `kept` 37-50, `run` 73-87, `worktreeProof` 102-123, `saveDiagnostics` 543-557, `runProofSpec` 663-676, project display 733, `pendingCheck` 1118-1121, `initiateCheck` 1138-1205, `deliverCheckCommandRun` 1209-1219; `exists` (delivery check display/parser use and check wake initiator).
+- `govkit/bin/lib/check-lock.mjs`: `runProjectCheck` 52-64; `exists` (merge and release project check runner; no truncation flag).
+- `govkit/bin/lib/integrate.mjs`: `buildMerge` 74-127, check failure lines 110-111; `exists` (merge check formatting).
+- `govkit/bin/lib/release.mjs`: `tail` 14, release check lines 37-45; `exists` (release check formatting).
+- `govkit/bin/lib/complete.mjs`: accepted route 416-424, done-in-place project check refusal 730-734, look command 682-690; `exists` (propagates merge check-failed detail; look path is adjacent not project check).
+- `govkit/bin/lib/action.mjs`: delivery-review start 784-796, output assembly 900-952; `exists` (drops `initiateCheck().output`; overlap with open plan only here).
+- `govkit/bin/lib/verification-run.mjs`: run record, `wakeupIds`/`setWakeupIds` 202-225; `exists` (stores timer ids, not times).
+- `govkit/bin/lib/launch.mjs`: `setWakeup` 519-531; `exists` (returns `times[0]`).
+- `govkit/records/plan-ledger.md`: question headings/instructions lines 49-53; `exists` (source of pinned prose; no edit needed for pin relaxation).
+- `govkit/bin/lib/records.mjs`: instruction defs 14-21, `entryDef` 84-116, `sectionsFor` 129-136; `exists` (structure API for relaxed test).
+- `govkit/standards/testing.md`: text-assertion rule line 17; `exists`.
+- `capabilities/review.md`: R4 "All failures remain visible" scenario lines 117-119; `exists` (existing requirement; item declares no requirement change).
+- `capabilities/distribution.md`: R1 release check scenario lines 4-15; `exists` (release side; no requirement change declared).
+- `capabilities/sessions.md`: background check/wake requirements R12 lines 278-286 and wake timer scenarios; `exists` (normal-start wake notice aligns with existing background check output; no requirement change declared).
+- `tests/govkit/delivery-results.test.mjs`: parser samples TAP10/SPEC10 70-266, ten-failure tests 269-278, diagnostics test 280-318, incomplete/truncated/unknown tests 337-347; `exists` (will need additions/updates if formatter path fixed/shared).
+- `tests/govkit/deliver.test.mjs`: proof failure 45-54, old `kept` project-check expectation 83-94, project check 96-109, normal start 111-126, CLI/deliver-check 295-306; `exists` (line 83-94 pins old kept-tail display and will need update).
+- `tests/govkit/integrate.test.mjs`: `buildMerge` check-failure assertions 120-136; `exists` (merge display test seam).
+- `tests/govkit/complete-merge.test.mjs`: check-failed route 105-120, simple failing 414-422, done-in-place failure 525-540; `exists` (route-level refusals only; optional extension).
+- `tests/govkit/release.test.mjs`: failing check 68-75 and helpers 18-31; `exists` (release check display seam).
+- `tests/govkit/delivery-run.test.mjs`: normal start 504-528, 532-560, 585; explicit check wake 717-757; `exists` (add normal-start wake assertion).
+- `tests/govkit/records.test.mjs`: question section test 209-215 with exact pin at line 211; `exists` (must be relaxed).
+- `plans/simple-revision-no-extra-stop/plan.md` and branch `change/simple-revision-no-extra-stop`: `exists` on its own branch/worktree, not in this checkout; overlap analysis above from `git diff HEAD change/simple-revision-no-extra-stop`.
+- `plans/all-failing-tests-visible/`: `missing` in this worktree (plan not written yet).
+- `govkit/bin/lib/complete.mjs` look command tail: `exists` at 682-690; adjacent check not named in the item's delivery/merge/release scope.
+- Searched: `govkit/bin/lib`, `govkit/bin/govkit.mjs`, `tests/govkit`, `capabilities`, `govkit/cards`, `govkit/records`, `govkit/rules`, `govkit/standards`, `govkit/docs`, `plans/`, `records` branch follow-ups/items.
+
+## External sources
+
+none needed: repository-only defect mapping and overlap check; no external research was in the question.
+
+## What this changes
+
+- Rules in: the three changes are local code/test fixes with no requirement text change; `capabilities/review.md` R4 already holds "All failures remain visible", distribution R1 covers release check failure, sessions R12 covers background check status.
+- Rules in: one shared failure inventory/formatter over `proof-results.mjs` is the single-owner seam for delivery project/proof displays, merge (`integrate.mjs`), and release (`release.mjs`); `check-lock.mjs`/`deliver.mjs` `run` need truncation/capture-error facts; path root bug in `withFile`/`relativeTo` must be considered so file names are repo-relative.
+- Rules in: change 2 can be done at `action.mjs:784-796`/output assembly, or at `deliver.mjs` `pendingCheck`/`initiateCheck` text to avoid `action.mjs` overlap with simple-revision-no-extra-stop; reattach wake-time printing needs persisted wake time if required.
+- Rules out: touching `simple-revision-no-extra-stop` modules (`plan.mjs`, `finding.mjs`, `hand.mjs`, `level.mjs`, `record-cmd.mjs`) or its test files; only `action.mjs` is a shared file if change 2 is implemented there. No plan-text or requirement edits needed; only test pin relaxation in `tests/govkit/records.test.mjs`.
+- Rules in: existing deliver.test line 83-94 expectation must change because it pins the old `kept` display (tail `ok 29` plus `not ok`/`---`/`error`); a new display should list all failing names/files/diagnostics and flag incomplete output instead.
+
+## Not checked
+
+- Did not modify code or run tests (research only; worktree unchanged except this result file).
+- Did not inspect open plans other than `simple-revision-no-extra-stop`.
+- Did not exercise live Node test reporter output beyond the inline TAP/spec samples in `delivery-results.test.mjs`.
+- Did not inspect external sources or the dagster-etl research (belongs to item 2).
+- Did not verify whether the planner intends reattach wake-time persistence; noted as a scope edge in Answer 2.
+
+## Supersedes
+
+none.
