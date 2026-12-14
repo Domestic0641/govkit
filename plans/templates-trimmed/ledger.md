@@ -655,3 +655,137 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: templates-trimmed
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 3b4b56bbc
+summary: Re-review after finding 9.1 fix: Task 1 proof now passes (26/26), but the project check still fails on tests/govkit/open.test.mjs:78 due to a blank line after the shared instruction in draftPlanRun
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/record.test.mjs` · exit 0 · 16.3 s
+    # Subtest: shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+    ok 26 - shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+      ---
+      duration_ms: 375.234282
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 16270.497616
+- task 2 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/plan.test.mjs tests/govkit/records.test.mjs` · exit 0 · 2.9 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 214 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 32.236336
+      type: 'test'
+      ...
+    1..214
+    # tests 214
+    # suites 0
+    # pass 214
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2586.964597
+- task 3 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs` · exit 0 · 1.4 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 53 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 64.44795
+      type: 'test'
+      ...
+    1..53
+    # tests 53
+    # suites 0
+    # pass 53
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1082.47213
+- task 4 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.3 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 12 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.798164
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 271.98828
+- task 5 · observation: not run by the command · Proof: `govkit/audit/templates-trimmed-trial.md` exists and records 3/3 passing runs within the $12 cap with verified cleanup.
+
+## Mechanical check
+- Size: 17 files changed, +551 -852 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 10): - Delivery correction for finding 9.1: re-run Task 1 proof (`node --test tests/govkit/record.test.mjs`) and project check., task 2 (entry 5): Kept the exact prefix `> Level review. Test each risk` on `## Are the stated risks true, and what was left out?` in `govkit/records/plan-ledger.md` because `tests/govkit/records.test.mjs:211` asserts that exact regex (`plan-ledger.md` still lands at 7,572 B, well below the ~8.6–9.0 KB target)., task 4 (entry 7): No. The reference doc also includes a Testing guide template section because `govkit/records/testing-guide.md` was one of the ten trimmed templates named in Read., task 5 (entry 8): No. One setup fault was caught before counting: the first clones for runs 2 and 3 had the post-setup merged `main`; those starts were stopped at their first clarifying question, not counted, removed, and the clone baseline fixed to the install commit; one setup fix, still 3 counted runs from the identical correct baseline. The setup lifecycle is reported separately and not counted.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 436.7 s (expected 360 s)
+      
+          at file:///tmp/govkit-snapshot-FNcY3C/tests/govkit/open.test.mjs:78:10
+          at inRepo (file:///tmp/govkit-snapshot-FNcY3C/tests/govkit/fixtures.mjs:34:32)
+          at TestContext.<anonymous> (file:///tmp/govkit-snapshot-FNcY3C/tests/govkit/open.test.mjs:66:130)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Test.start (node:internal/test_runner/test:944:17)
+          at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: '# Plan: p1\n\n> Any section may be answered "not applicable: <why>".\n\n> Items: one item by default; several only when the owner says so or they cannot be delivered apart.\n> Risk, Openness, Reach: rule `ratings`; Phase 1 ratings stay `(first guess)` until made firm from Parts affected.\nItems: alpha\nRisk: middle (first guess): risk assessed for this fixture\nOpenness: low (first guess): openness assessed for this fixture\nReach: low (first guess): reach assessed for this fixture\n\n## Executive summary\n> Short bullets, one plain sentence each: what will be built, what each item\n> adds, what it does in practice, what is left out.\n- <what the owner reviews and approves, one plain sentence>\n\n## Parts affected\n> One bullet per affected part: path in backticks (folder ends in `/`;\n> `new: dir/file.ext` for a new part), what changes there, and what uses it.\n> Last bullet: project evidence read (logs, measurements, checks, records),\n> or why none bears on the work.\n- `<path>`: <what changes there> · used by: <what uses it>\n- Evidence read: <the project\'s own evidence that was read, or "none bears on this work", with the reason>\n\n## Actions that need a yes\n> One bullet per needed action on the always-ask list (rule `always` plus the\n> project\'s agent rules): what it is, where it happens, and why it is needed;\n> or `- none`, with the reason.\n- <the action: what it is, where it happens, why the work needs it>\n\n## What changes where\n> Optional. Table, outline, interface, or schema of what changes where.\n\n| Part | Where | What changes |\n|---|---|---|\n| <part> | <place> | <what changes> |\n\n## Simpler alternatives considered\n> One to three bullets: each simpler way weighed and why not chosen; or one\n> bullet saying this is the simplest way, and why.\n- <a simpler way, and why it was not chosen; or "this is the simplest way", and why>\n\n## Decisions\n> Each decision shaping how it is built. For an owner decision, put first:\n> `- **Ask:** <the question, in the owner\'s words>`.\n\n### <decision>\n- **Choice:** <what was chosen>\n- **Why:** <why>\n- **Rejected:** <the alternative, and why not>\n\n## Risks and assumptions\n> One bullet per assumption and risk (as below), or "none" with the reason.\n- Assumes: <what is taken as true> (checked: <how> | not checked)\n- Risk: <what could go wrong> → <what limits the damage>\n\n## How each scenario is shown\n> Fill the last two cells of each row: "What the owner will see" in the owner\'s\n> terms (no test, file or command), and "Confirmed by": `owner` (the owner\n> would notice it in practice) or `proof` (a test or check shows it).\n\n| Item | Requirement | Scenario | What the owner will see | Confirmed by |\n|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |\n\n## Not included\n- <what this change will not do>\n\n## Research relied on\n> Research entries the Meaning rests on (`#n` and what it settled), or "none\n> needed" with the reason.\n- <`#n` and the one thing it settled; or "none needed", with the reason>\n\n## Tasks\n> Add no decision about the meaning and omit none. Each step names one file\n> and says what becomes true there (or `(no file)`).\n\n### Tests\n> "none" with the reason, or one bullet per added or changed test as below.\n> A materially expensive group also states its distinct value, when it runs,\n> and its narrowing or retirement condition (`govkit standard testing`).\n\n- <"none", with the reason: what proves the change instead>\n- or, for each test added or changed: <the behaviour it protects> · <the risk that could break it> · <why this is the cheapest test that shows it> · <the task that writes it>\n\n### Documentation\n> "none" with the reason, or one bullet per added or changed document\n> (`govkit standard documentation`).\n\n- <"none", with the reason>\n- or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>\n\n### <n>. <task>\n> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): Notes can be searched.\n> Mechanical: `eligible` only for a small task with one short proof command and no judgment or final wording.\n> Actions: approved actions from "Actions that need a yes" or a later owner yes with its ledger line, separated by semicolons, or `none`.\n> Proof: one named test or short check (under two minutes, never a suite or long job) and its expected result.\n> Where: `a worker` by default; `here` only for a small, bounded, low-risk edit cheaper in planning, with the reason.\n> Profile: optional `<profile>: <reason>` (default `executor`; `normal-planner` for judgment, or another profile with why).\nRealizes: <the names of the requirements it realizes, separated by semicolons>\nWrite: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>\nRead: <read-only files in backticks, or none>\nMechanical: <eligible, or ineligible: reason>\nActions: <the approved actions the task takes, separated by semicolons, or none>\n- <n>.1 <file>: <what becomes true there>\n- <n>.2 (no file): <what becomes true>\nProof: <one named test or one short check, and its expected result>\nWhere: <a worker, or here: why it is small enough to do in the planning session>\nProfile: <optional: a profile, and why this task is on it>\n',
+        expected: /^# Plan: p1\n\n(?:> [^\n]*\n)*Items: alpha\nRisk: middle \(first guess\): [^\n]*\nOpenness: low \(first guess\): [^\n]*\nReach: low \(first guess\): [^\n]*\n\n## Executive summary\n/,
+        operator: 'match',
+        diff: 'simple'
+      }
+- Proof lines: task 1 f2ebe7235274; task 2 e83f9f8c996e; task 3 83c2a127b7d3; task 4 fe8f12a9eea9; task 5 1d93b1b4b222
+- Inputs: version 1 · project 9389ca1cc40612636098367998cdfb54cbbb7701371efdc06cc00df051a7cb66 · proof 1 ee04f75f87b4eda4c5eb6250c0d617fee9e3fcc83117b0d02757011b1abfe1ec · proof 2 f85e36ab144b29fb20a021a4b41119bd80abf89befdb309f72b8aa1bafdae64f · proof 3 e1fcbb61b9103d2dc8ba4d8e2467229181c20765d02e97e1eb9ea3d0db789b4f · proof 4 b3d917070073d336bc25c89cc148e92bd7d6b49168809d33a723b53c89d2580c · proof 5 f3dc6c8a2e5a3bab8f43f7489d6b09d71030764b50cc3389a4ef3d5309be0da0
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 observation
+- Checked on: code 30a1a72a8aae51de813f271182e413657511ea48 · default branch 48af87a7590dfaf5ff973978bc49d52853f6a3a2 · project check failed
+flags: proof is an observation only, task 5; differs from the task, task 1; differs from the task, task 2; differs from the task, task 4; differs from the task, task 5; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check at `3b4b56bbc`, the diff `11e1c37e5..3b4b56bbc` (`tests/govkit/record.test.mjs`), evidence entry 10, `plans/templates-trimmed/plan.md`, and `tests/govkit/open.test.mjs:60-95`. The check flags: `proof is an observation only, task 5`; `differs from the task, task 1 / 2 / 4 / 5`; and `project check failed` (`tests/govkit/open.test.mjs:78:10`, exit 1, 436.7 s vs 360 s expected). All four command task proofs now pass (exit 0).
+
+## Is each task delivered as planned?
+Task 1 correction (`11e1c37e5..3b4b56bbc`) updated the three stale exact-prose assertions in `tests/govkit/record.test.mjs` (lines 42, 85, 168), and Task 1's proof (`node --test tests/govkit/record.test.mjs`) now passes 26/26 (exit 0, 16.3 s), settling finding 9.1. However, the project check still fails (exit 1) at `tests/govkit/open.test.mjs:78:10` because `draftPlanRun` in `govkit/bin/lib/action.mjs` (Task 1) emits a blank line (`\n\n`) between the shared instruction `> Any section may be answered "not applicable: <why>".` and the following `> Items:` instruction line, whereas `open.test.mjs:78` expects contiguous `> ` lines (`(?:> [^\n]*\n)*`) before `Items: alpha`. Tasks 2–5 are unchanged since entry 9.
+
+## Did anything unplanned change?
+No. The only file changed since entry 9 is `tests/govkit/record.test.mjs`, which is inside Task 1's Write scope.
+
+## Was every action taken covered by an approval?
+unchanged since entry 9
+
+## Were the planned tests and documents made?
+Task 1's updated assertions in `tests/govkit/record.test.mjs` keep the testing standard and pass (26/26), but the full project check fails on `tests/govkit/open.test.mjs:78`. Documents and other tests are unchanged since entry 9.
+
+## Is each scenario shown by evidence?
+unchanged since entry 9
+
+## What could be improved
+none
+
+## Findings
+- [open] The project check fails (exit 1) at `tests/govkit/open.test.mjs:78:10` because `draftPlanRun` in `govkit/bin/lib/action.mjs` inserts a blank line between the shared `> Any section may be answered "not applicable: <why>".` line and the `> Items:` instruction line, breaking `open.test.mjs:78`'s contiguous-`> ` regex (`/^# Plan: p1\n\n(?:> [^\n]*\n)*Items: alpha\n.../`). · evidence: mechanical check at `3b4b56bbc` (`Project check`) and `tests/govkit/open.test.mjs:78` · touches: delivery
