@@ -994,3 +994,39 @@ summary: the owner answered 3 rounds of findings
 - entry 9
 - entry 11
 - entry 14
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 32d81bd61
+summary: Placed shared guidance before Record foot on foot records in records.mjs so action-intent.test.mjs passes
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- `govkit/bin/lib/records.mjs`: placed the shared `> ` guidance line right before `## Record` on foot records (`item`, `purpose`, `follow-up`) so drafts keep `# <title>\n\n## ` at the top as expected by `tests/govkit/action-intent.test.mjs:172,174`, settling delivery-review finding 14.1.
+- `tests/govkit/record.test.mjs`: updated the foot-record assertion in the shared-guidance unit test to match.
+
+## Proof observed
+- `node --test tests/govkit/action-intent.test.mjs tests/govkit/record.test.mjs`: 106/106 passed (92.2 s): passed.
+
+## Differs from the task
+- Delivery correction for finding 14.1: re-run Task 1 proof (`node --test tests/govkit/record.test.mjs`) and project check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

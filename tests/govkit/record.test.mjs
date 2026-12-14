@@ -429,7 +429,7 @@ test('shared template instructions are emitted once across describe, newEntry, a
   assert.match(evidence, /^> Findings: one line each/m);
   assert.match(evidence, /^> What could be improved:/m);
   const purpose = newEntry(kitRoot, 'capability', 'purpose', {id: 'notes'});
-  assert.match(purpose, /^# <capability name>\n> Any section may be answered "not applicable: <why>"\./m, 'foot record keeps title on line 1');
+  assert.match(purpose, /^# <capability name>\n\n## Purpose\n[\s\S]*\n> Any section may be answered "not applicable: <why>"\.\n\n## Record\n/m, 'foot record keeps title-blank-heading layout and emits shared line before Record foot');
   inRepo(repo => {
     seed(repo);
     const c = ctx(repo);

@@ -225,11 +225,8 @@ export function newEntry(kitRoot, record, kind, header = {}, options = {}) {
   }
   const shared = sharedGuidance(heads).map(l => `> ${l}`);
   if (foot >= 0) {
-    const body = t.slice(0, foot);
-    const titleAt = body.findIndex(l => /^# /.test(l));
-    if (titleAt >= 0) body.splice(titleAt + 1, 0, ...shared);
-    else body.unshift(...shared);
-    return `${body.join('\n').replace(/\n+$/, '')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
+    const body = t.slice(0, foot).join('\n').replace(/\n+$/, '');
+    return `${body}\n\n${shared.join('\n')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
   }
   const body = first < 0 ? '' : `${shared.join('\n')}\n\n${t.slice(first).join('\n')}`;
   return lines.join('\n') + '\n\n' + body + '\n';
