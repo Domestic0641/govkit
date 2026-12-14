@@ -710,4 +710,92 @@ No documents were planned. Task 1's new 200-character diagnostic-bound test was 
 none
 
 ## Findings
-- [open] Task 3 and the delivery include work outside the approved simple-path item `all-failing-tests-visible`: `adoptedCheck` in `govkit/bin/lib/deliver.mjs` populates `code` and `onto` from `CHECKED.exec(mech)` with matching assertions in `tests/govkit/delivery-run.test.mjs`, added to Task 3.2/3.4 as "owner-directed follow-up `populate-code-onto-and-inputs-on-reused-20261214`", but neither `records:items/all-failing-tests-visible.md` nor `plans/all-failing-tests-visible/ledger.md` approves it and `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` records `raised-by: agent`, `status: offered`, `Owner's words: none yet` · evidence: `plans/all-failing-tests-visible/plan.md` Task 3.2 & 3.4, `records:items/all-failing-tests-visible.md` (`What changes` and `Follow-ups taken up`), `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` · touches: tasks
+- [corrected] Task 3 and the delivery include work outside the approved simple-path item `all-failing-tests-visible`: `adoptedCheck` in `govkit/bin/lib/deliver.mjs` populates `code` and `onto` from `CHECKED.exec(mech)` with matching assertions in `tests/govkit/delivery-run.test.mjs`, added to Task 3.2/3.4 as "owner-directed follow-up `populate-code-onto-and-inputs-on-reused-20261214`", but neither `records:items/all-failing-tests-visible.md` nor `plans/all-failing-tests-visible/ledger.md` approves it and `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` records `raised-by: agent`, `status: offered`, `Owner's words: none yet` · evidence: `plans/all-failing-tests-visible/plan.md` Task 3.2 & 3.4, `records:items/all-failing-tests-visible.md` (`What changes` and `Follow-ups taken up`), `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` · touches: delivery (the reviewer said tasks) · why: Owner approved including populate-code-onto-and-inputs-on-reused-20261214 in all-failing-tests-visible; updated item record
+
+---
+
+entry: 10
+kind: approval
+record: plan-ledger
+plan: all-failing-tests-visible
+action: planning
+route: plan written
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: yes
+base: c278574b0
+summary: Show every failing test across delivery, merge, and release checks
+approved: revised meaning
+re-check: in context: finding 9.1 (owner-approved inclusion of populate-code-onto-and-inputs-on-reused-20261214)
+checked: 2026-12-14T18:00:19.365Z
+recorded: 2026-12-14T18:00:29.397Z
+
+## Approved
+The Meaning part of plans/all-failing-tests-visible/plan.md as checked (fingerprint ba2c8627c481).
+## Shown to the owner
+### How it will be built
+
+
+
+### The ratings
+
+- Risk: low: Reversible on its branch, strengthens check diagnostics via one shared formatter, and any regression is caught by focused unit and integration tests.
+- Openness: low: Bounded defect fixes with clear expected outputs: report all failing test names across delivery/merge/release checks, print wake time on normal delivery-review start, and relax one prose pin.
+- Reach: middle: Touches six shared check, release, and delivery-review library files and six test files used across changes and releases.
+
+After your yes: a planner writes the tasks and has them built by a worker; the result is checked, merged and published as the project's policy says, and you get a report. You are not asked again unless the plan needs something you did not approve.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built by a worker you can see, checked, merged and published as the project's policy says; no further ask is made.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): a worker builds it now, it is checked, merged and published as the project's policy says, and you get a report.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+Item `all-failing-tests-visible` updated to include owner-approved follow-up `populate-code-onto-and-inputs-on-reused-20261214` (already built and verified in Task 3).
+
+## Follow-ups read
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- check-lock-mjs-s-treestate-and-stopowned-20261214 · `check-lock.mjs`'s `treeState` and `stopOwnedTree` report a killed group as live while the caller blocks in `Atomics.wait` and cannot reap its own child (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- the-audit-inventories-still-cite-the-old-20261212 · The audit inventories still cite the old kit's paths, which no longer exist (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- automatically-start-independent-intake-f-20261212 · Automatically start independent intake from any session or workspace without the owner switching (open when the Meaning was checked)
+- correct-the-separate-branch-created-noti-20261211 · Correct the separate branch-created notices that still say no commit precedes plan approval (open when the Meaning was checked)
+- tests-govkit-move-from-old-kit-test-mjs-20261209 · tests/govkit/move-from-old-kit.test.mjs fails under GOVKIT_LAUNCHER=none (open when the Meaning was checked)
+- no-released-text-describes-the-keys-of-c-20261209 · No released text describes the keys of `check` in `govkit.yaml`: the default settings file points to `govkit/design.md`, which does not name them, and `govkit/docs/` is not released (open when the Meaning was checked)
+- a-project-s-govkit-yaml-accepts-rules-fo-20261209 · A project's govkit.yaml accepts rules for an action that does not exist, so a typo in an action's name is never reported (open when the Meaning was checked)
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- the-skill-md-error-table-row-for-check-r-20261208 · The SKILL.md error-table row for `check-refused` does not list the "neither finished nor parked" and "called finished" refusals, and the `unreadable-spec` row omits headings, repeated titles and scenarios outside a requirement (open when the Meaning was checked)
+- the-kit-omits-the-background-mark-so-a-w-20261208 · The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+- a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- windows-change-approval-does-not-recogni-20261207 · Windows change approval does not recognise govkit changes (open when the Meaning was checked)
+- project-check-runs-without-installed-dep-20261207 · Project check runs without installed dependencies; say so (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+- follow-ups-filed-by-the-move-are-labelle-20261207 · Follow-ups filed by the move are labelled 'seen in direct work' (open when the Meaning was checked)
+- a-project-updated-to-a-release-that-know-20261207 · A project updated to a release that knows `intake` and `profiles` cannot be read by an older kit; the same holds for any new key in `govkit.yaml`, because the reader refuses unknown keys (open when the Meaning was checked)
+- a-change-to-the-move-helper-landed-while-20261207 · A change to the move helper landed while another project's move was in flight and changed what that move needs; improvements the owner approved were left out while the report said all were done (open when the Meaning was checked)
+- when-the-fifth-project-has-moved-from-th-20261206 · When the fifth project has moved from the old kit, remove the move skill's folder, its tests and the requirement that describes the move (open when the Meaning was checked)
+- the-project-settings-reader-has-no-test-20261206 · The project settings reader has no test of its own (open when the Meaning was checked)
+- the-move-s-survey-could-list-every-place-20261206 · The move's survey could list every place that names a path under `openspec/`, `roadmaps/` or `improvements/`, and names of the old kit in capitals (open when the Meaning was checked)
+- the-move-from-the-old-kit-carries-a-proj-20261206 · The move from the old kit carries a project's old model choices into its govkit settings (open when the Meaning was checked)
+- git-store-mjs-and-install-mjs-now-import-20261206 · git-store.mjs and install.mjs now import each other (open when the Meaning was checked)
+- finish-gives-no-account-of-what-it-alrea-20261206 · `finish` gives no account of what it already did when a later step fails (after the branch commit, the records or some renames), unlike `apply` (open when the Meaning was checked)
+- an-update-skips-a-project-whose-main-che-20261206 · An update skips a project whose main checkout has a running agent, not only a change with one (open when the Meaning was checked)
