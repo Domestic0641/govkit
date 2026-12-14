@@ -579,3 +579,29 @@ Per owner direction (finding 9.1), split `govkit/standards/testing.md` into two 
 - avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 11
+kind: plan-review
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: plan-review
+route: passed
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 7437556ed
+summary: Recheck confirmed finding 9.1 (testing.md split into testing.md and test-operations.md) is cleanly proved and tasked in commit 7437556ed
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## What was corrected
+- Finding 9.1: Split `govkit/standards/testing.md` into `testing.md` (test design & separation, −40.4%) and `new: govkit/standards/test-operations.md` (9 suite-operations/tiering paragraphs moved verbatim), updated `govkit/records/testing-guide.md` line 1 to reference both, extended `standardsFor()` to load `test-operations` only when touching test lanes/levels/budgets, added exact `Kit text proof` remove/add rows for every moved/added sentence, and added Tasks 6 and 7 ahead of the Task 5 live check.
+
+## Checked against
+Finding 9.1 in `plans/code-design-and-test-separation-standard/ledger.md` against commit `7437556ed` (`plans/code-design-and-test-separation-standard/plan.md`: Executive summary, Parts affected, What changes where, Kit text proof, Decisions, Tests, Documentation, Tasks 5–7).
+
+## Findings
+none
