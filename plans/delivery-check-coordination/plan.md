@@ -143,7 +143,7 @@ Write: `tests/govkit/delivery-run.test.mjs`
 Read: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`
 Mechanical: ineligible: observes an intentional pre-fix regression
 Actions: none
-- 2.1 tests/govkit/delivery-run.test.mjs: Use a fake clock for liveness and timeout decisions and only one controlled child to show launcher/status/stop agree. Cover invalid, permission-denied, lost and unowned refs without treating them as proved stops.
+- 2.1 tests/govkit/delivery-run.test.mjs: Repair the existing baseline through the production check start and recovery boundary, with one controlled child, an injected clock where a duration is judged, and no assertion that depends on a new export. Observe the actual wrong state for the launched child before the fix; independently clean it up on any failure. Pin live, proved stopped, and unknown or unowned separately, including denied probes and lost ownership via supplied state. Do not stop a process unless the fixture owns it.
 Proof: Observe one run of node --test --test-name-pattern="coordination: (process reference)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves sessions R12 (Long verification returns without the owner chasing it) and review R4 (A proof or a check that runs long).
 Where: a worker
 Profile: executor: focused named pre-fix proof under the reviewed contract
@@ -165,7 +165,7 @@ Write: `tests/govkit/delivery-run.test.mjs`
 Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/verification-run.mjs`
 Mechanical: ineligible: observes an intentional pre-fix regression
 Actions: none
-- 4.1 tests/govkit/delivery-run.test.mjs: Replace the existing notification case that sleeps and expects an unfinished reviewer packet. Drive pending then terminal through the host boundary with a controlled result and no sleep. Show one actual check/generation, record-only packet reads, no reviewer selection or hand while pending, one due hand after terminal recovery, and complete current result and doubts in every new independent packet. This is also the proof for the duplicate early-packet follow-up.
+- 4.1 tests/govkit/delivery-run.test.mjs: Repair the existing case so the governed delivery route plus terminal recovery, not a subsequent manual hand, admits the reviewer. Count one actual check on the same claimed generation; do not first run a check and copy its text to a second generation. Use controlled host facts and no sleeps. Verify record-only reads and direct premature refusal, none selected or handed while pending, then exactly one automatically due hand with its own completed result, run identity and doubts. Stop the baseline at the actual early-launch defect; final coverage must reach the recovery branch.
 Proof: Observe one run of node --test --test-name-pattern="coordination: (review admission)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Who reviews the delivery and The mechanical check), review R5 (fresh reviewer packet), and owner-approvals R10 (Approved work can be held).
 Where: a worker
 Profile: executor: focused named pre-fix proof under the reviewed contract
@@ -198,8 +198,8 @@ Write: `tests/govkit/delivery-run.test.mjs`, `tests/govkit/complete-clones-and-c
 Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/action.mjs`
 Mechanical: ineligible: observes an intentional pre-fix regression
 Actions: none
-- 7.1 tests/govkit/delivery-run.test.mjs: Use a fake clock to pin a single appropriately timed wake and no extra timer after terminal state.
-- 7.2 tests/govkit/complete-clones-and-checks.test.mjs: Use the existing completion fixture to hold a possibly live run, then safely retry after proved stop; an unrelated or newer run must remain.
+- 7.1 tests/govkit/delivery-run.test.mjs: Replace the wake case’s poll and adoption-only failure with a fake-clock test of the first wake against a known check duration and the configured bounds. Verify one timer for the live generation, no premature wake on ordinary progress, and cancellation once terminal. Reuse the existing host boundary, not a second repeat-check regression.
+- 7.2 tests/govkit/complete-clones-and-checks.test.mjs: Extend the existing completion fixture to show both positive cleanup of the retained generation on the later named retry after proved stop and retention of a live or newer generation. Exercise the planned retry entry point, not a repeated forced removal standing in for it.
 Proof: Observe one run of node --test --test-name-pattern="coordination: (check wake|deferred cleanup)" tests/govkit/delivery-run.test.mjs tests/govkit/complete-clones-and-checks.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves sessions R12 (Long verification returns without the owner chasing it) and completion R6 (Predictable completion refusals are visible before delivery passes).
 Where: a worker
 Profile: executor: focused named pre-fix proof under the reviewed contract
@@ -234,7 +234,7 @@ Read: `govkit/bin/lib/test-times.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin
 Mechanical: ineligible: observes an intentional pre-fix regression
 Actions: none
 - 10.1 tests/govkit/test-times.test.mjs: Use plain data for valid, bad and conflicting rows; independent data cannot manufacture a time.
-- 10.2 tests/govkit/deliver-times.test.mjs: Extend the existing copied delivery fixture for snapshot report to ledger through terminal reuse, with absent or wrong-run timing remaining unknown.
+- 10.2 tests/govkit/deliver-times.test.mjs: Extend the existing copied delivery fixture so the reporter emits an absolute path from the actual snapshot, not the source worktree. Assert the ordinary delivery route files the measured row and verified reuse retains it without a second invocation. Missing or unrelated same-run evidence stays unknown.
 Proof: Observe one run of node --test --test-name-pattern="coordination: (timing recovery)" tests/govkit/test-times.test.mjs tests/govkit/deliver-times.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R9 (The delivery check shows what the tests cost).
 Where: a worker
 Profile: executor: focused named pre-fix proof under the reviewed contract

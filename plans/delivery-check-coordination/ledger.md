@@ -483,7 +483,7 @@ none
 
 ## Findings
 - [note] `govkit/bin/lib/deliver.mjs` `backgroundHost` writes `pid:<pid>` but parses `pid-<pid>`, so `state` and `stopTree` return `unknown` for its own child; this is the defect the test pins, and task 13 owns it.
-- [open] The process-reference baseline stops at a missing export, not at an incorrect liveness or stop decision. No controlled child is reached in the baseline. The test also asks only for “not unknown” rather than proving running and stopped. · evidence: tests/govkit/delivery-run.test.mjs:518–533; the observed first assertion is typeof backgroundHost · touches: tasks
+- [corrected] The process-reference baseline stops at a missing export, not at an incorrect liveness or stop decision. No controlled child is reached in the baseline. The test also asks only for “not unknown” rather than proving running and stopped. · evidence: tests/govkit/delivery-run.test.mjs:518–533; the observed first assertion is typeof backgroundHost · touches: tasks · why: The repaired test assignments now require an observable production-boundary process failure, one counted automatic terminal admission, actual fake-clock timing and both positive and negative cleanup, and snapshot-emitted timing through ordinary filing, all before the still-unspent single checkpoint
 
 ---
 
@@ -558,7 +558,7 @@ none
 none
 
 ## Findings
-- [open] The admission test performs a complete check before claiming its simulated run, then manually hands the reviewer after completion. It does not show one performed check through normal automatic terminal recovery, and it can accept old proof text copied into a second generation. · evidence: tests/govkit/delivery-run.test.mjs:337–373; prior check, manual finish with its text and manual hand · touches: tasks
+- [corrected] The admission test performs a complete check before claiming its simulated run, then manually hands the reviewer after completion. It does not show one performed check through normal automatic terminal recovery, and it can accept old proof text copied into a second generation. · evidence: tests/govkit/delivery-run.test.mjs:337–373; prior check, manual finish with its text and manual hand · touches: tasks · why: The repaired test assignments now require an observable production-boundary process failure, one counted automatic terminal admission, actual fake-clock timing and both positive and negative cleanup, and snapshot-emitted timing through ordinary filing, all before the still-unspent single checkpoint
 
 ---
 
@@ -675,7 +675,7 @@ none
 none
 
 ## Findings
-- [open] The wake test polls the real clock and fails on a repeated terminal check, already covered by the adoption regression, instead of proving timing. The cleanup fixture proves replacement retention but never checks that the original ended generation is removed on retry. · evidence: tests/govkit/delivery-run.test.mjs:569–588; tests/govkit/complete-clones-and-checks.test.mjs:295–313 · touches: tasks
+- [corrected] The wake test polls the real clock and fails on a repeated terminal check, already covered by the adoption regression, instead of proving timing. The cleanup fixture proves replacement retention but never checks that the original ended generation is removed on retry. · evidence: tests/govkit/delivery-run.test.mjs:569–588; tests/govkit/complete-clones-and-checks.test.mjs:295–313 · touches: tasks · why: The repaired test assignments now require an observable production-boundary process failure, one counted automatic terminal admission, actual fake-clock timing and both positive and negative cleanup, and snapshot-emitted timing through ordinary filing, all before the still-unspent single checkpoint
 
 ---
 
@@ -798,4 +798,30 @@ none
 none
 
 ## Findings
-- [open] The timing integration test uses a prewritten path from the change worktree and verifies an in-memory return only. It does not exercise attribution of absolute paths emitted from the actual snapshot or check the filed timing record. · evidence: tests/govkit/deliver-times.test.mjs:147–176; static times path and no delivery route · touches: tasks
+- [corrected] The timing integration test uses a prewritten path from the change worktree and verifies an in-memory return only. It does not exercise attribution of absolute paths emitted from the actual snapshot or check the filed timing record. · evidence: tests/govkit/deliver-times.test.mjs:147–176; static times path and no delivery route · touches: tasks · why: The repaired test assignments now require an observable production-boundary process failure, one counted automatic terminal admission, actual fake-clock timing and both positive and negative cleanup, and snapshot-emitted timing through ordinary filing, all before the still-unspent single checkpoint
+
+---
+
+entry: 15
+kind: owner-answer
+record: plan-ledger
+plan: delivery-check-coordination
+action: planning
+route: corrected
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: Yes
+base: 18d9ec42f
+summary: the owner answered 10 rounds of findings
+
+## Rounds answered
+- entry 5
+- entry 6
+- entry 7
+- entry 8
+- entry 9
+- entry 10
+- entry 11
+- entry 12
+- entry 13
+- entry 14
