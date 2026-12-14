@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: convergence-hardening
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: delivery-check-coordination (the owner said: Yes)
