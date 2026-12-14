@@ -29,5 +29,5 @@ none
 - for: records
 - seen-in: levels
 - project: none
-- status: open
-- note: open: ok i approve. [to: Accept: merge and push, mark the five fixed follow-ups done, keep the 19 open]
+- status: merged
+- note: merged: regenerate-govkit-docs-what-every-record-20261209 (the owner said: Yes)

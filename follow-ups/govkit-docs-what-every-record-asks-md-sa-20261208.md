@@ -29,5 +29,5 @@ none
 - for: records
 - seen-in: simple-work-approved-by-its-item
 - project: none
-- status: open
-- note: open: Accept
+- status: merged
+- note: merged: regenerate-govkit-docs-what-every-record-20261209 (the owner said: Yes)
