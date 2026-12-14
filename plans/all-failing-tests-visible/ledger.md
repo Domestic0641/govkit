@@ -361,3 +361,148 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: delivery-review
+record: plan-ledger
+plan: all-failing-tests-visible
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: none needed
+base: 7b463d4dc
+summary: Delivery fails review: task 1 proof and project check fail on unbounded diagnostic line length in formatFailureInventory, and task 3 includes an unplanned adoptedCheck change outside the item.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/delivery-results.test.mjs` · exit 1 · 27.1 s
+    not ok 6 - result: a capped display does not lose early failures from private, retrievable diagnostics
+      ---
+      duration_ms: 2185.546747
+      type: 'test'
+    …
+    # Subtest: timing: two distinct runs of the same slow check give one warning with both measurements
+    ok 33 - timing: two distinct runs of the same slow check give one warning with both measurements
+      ---
+      duration_ms: 589.915661
+      type: 'test'
+      ...
+    1..33
+    # tests 33
+    # suites 0
+    # pass 32
+    # fail 1
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 27055.55015
+- task 2 · `node --test tests/govkit/integrate.test.mjs tests/govkit/release.test.mjs` · exit 0 · 8.3 s
+        1..9
+    ok 21 - release
+      ---
+      duration_ms: 6167.954123
+      type: 'suite'
+      ...
+    1..21
+    # tests 29
+    # suites 1
+    # pass 29
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8234.579808
+- task 3 · `node --test tests/govkit/deliver.test.mjs tests/govkit/delivery-run.test.mjs` · exit 0 · 68.7 s
+    # Subtest: coordination: check wake — the first wake follows the check’s observed duration within its bounds, and ends with it
+    ok 69 - coordination: check wake — the first wake follows the check’s observed duration within its bounds, and ends with it
+      ---
+      duration_ms: 896.924303
+      type: 'test'
+      ...
+    1..69
+    # tests 69
+    # suites 0
+    # pass 69
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 68615.50585
+- task 4 · `node --test tests/govkit/records.test.mjs` · exit 0 · 0.6 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 21 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 28.371751
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 584.137837
+
+## Mechanical check
+- Size: 12 files changed, +262 -51 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 422.8 s (expected 360 s)
+          at inRepo (file:///tmp/govkit-snapshot-yEYkIO/tests/govkit/fixtures.mjs:34:32)
+          at TestContext.<anonymous> (file:///tmp/govkit-snapshot-yEYkIO/tests/govkit/delivery-results.test.mjs:320:107)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+          at Test.postRun (node:internal/test_runner/test:1173:19)
+          at Test.run (node:internal/test_runner/test:1101:12)
+          at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: false,
+        expected: true,
+        operator: '==',
+        diff: 'simple'
+      }
+- Proof lines: task 1 ea9c923b89d7; task 2 f91d8d943139; task 3 c74df8dd15d3; task 4 207c33bb7751
+- Inputs: version 1 · project 03ce85170654ad14c05cd545af04ff22e1f32e88f1839d465b23959b4fbef87d · proof 1 10f935b796a02c899dd05f1146e2740ab280d2977f3bf8396963fc2b3d16bd8e · proof 2 45f338f402cda65924d28387dcf19d0c31a18dfe58fa3988d88500dd3fe76745 · proof 3 6921014fba0a68d069b700f1b958e8a692f89e9796de2ec975c10e19c8f45ea2 · proof 4 4240b0445ef07c31a33b9a3234c99cbede4691605717893c259843bcad0ffb29
+- Verdicts: project failed; task 1 failed; task 2 passed; task 3 passed; task 4 passed
+- Checked on: code 1259a900305228fcb754917d2c7c6ff22dfd34d0 · default branch f19a118115f975788d2858e39984081072148350 · project check failed
+flags: proof failed, task 1; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check output, the approved item `all-failing-tests-visible`, the capabilities (`review`, `distribution`, `sessions`), the plan, evidence entries 2–5, the full git diff `4db370eca..7b463d4dc` across all 12 changed code/test files, and `tests/govkit/delivery-results.test.mjs` around line 320.
+The mechanical check flagged: `proof failed, task 1; project check failed`. Both failed in `tests/govkit/delivery-results.test.mjs:320` (`result: a capped display does not lose early failures from private, retrievable diagnostics`).
+
+## Is each task delivered as planned?
+- **Task 1** (`govkit/bin/lib/proof-results.mjs`, `tests/govkit/delivery-results.test.mjs`): **failed**. `withLine` passes `root` to `relativeTo` and `formatFailureInventory` is implemented with unit tests, but `formatFailureInventory` emits up to 3 diagnostic lines per failure with no per-line character cap. Once Task 3 wired `formatFailureInventory` into `deliver.mjs`, a 32,000-character single-line error caused `dc.project.length < output.length / 2` to fail in `tests/govkit/delivery-results.test.mjs:326`. Both Task 1's proof (`exit 1`) and the project check (`exit 1`) failed.
+- **Task 2** (`govkit/bin/lib/check-lock.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/release.mjs`, `tests/govkit/integrate.test.mjs`, `tests/govkit/release.test.mjs`): **passed**. `runProjectCheck` returns `exit` and `truncated`, `formatProjectCheckFailure` delegates to `formatFailureInventory`, merge and release checks use it, and Task 2's proof passed (`exit 0`, 29/29).
+- **Task 3** (`govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-run.test.mjs`): **mostly delivered, with one unplanned edit and an interaction with Task 1**. `wakeupAt` persistence, `pendingCheck` wake-time output, `saveDiagnostics` root forwarding, and `formatFailureInventory` wiring are in place and Task 3's proof passed (`exit 0`, 69/69), but `deliver.mjs` also modifies `adoptedCheck` to parse `code` and `onto` from `CHECKED.exec(mech)` and `delivery-run.test.mjs` adds assertions for it, which is outside Task 3 and the item.
+- **Task 4** (`tests/govkit/records.test.mjs`): **passed**. Replaced the exact-prose regex with `/## Are the stated risks true, and what was left out\?\n> \S/` and Task 4's proof passed (`exit 0`, 21/21).
+
+## Did anything unplanned change?
+No files outside the task write scopes changed, but inside Task 3's write scope there is an unplanned behavioural change: `govkit/bin/lib/deliver.mjs` (`adoptedCheck`, lines 1007–1008) was modified to populate `code` and `onto` from `CHECKED.exec(mech)` and `tests/govkit/delivery-run.test.mjs` (lines 771–776) added assertions for reused check `code`/`onto`/`inputs`. Neither Task 3 nor Evidence entry 4 nor the approved item mentions this change.
+
+## Was every action taken covered by an approval?
+none taken: Evidence entries 2–5 all report `Actions that needed a yes: none`, matching every task's `Actions: none` and the plan's `Actions that need a yes: none`.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. **Result vs item:** Mostly within the item (`all-failing-tests-visible`), except for the unplanned `adoptedCheck` `code`/`onto` change in `deliver.mjs` and its assertions in `delivery-run.test.mjs`, which goes outside what the item says changes.
+2. **Tasks and Parts affected vs item:** All four tasks and all 12 listed Parts affected stay within the item and clear of its Not included list.
+3. **Files, ratings, and unnamed requirements:** Every changed file is listed in Parts affected. The low risk, low openness, and middle reach ratings still hold. No unnamed requirement is made untrue, though `review` R4 ("All failures remain visible" with a capped display) is currently broken by the unbounded diagnostic line length in `formatFailureInventory`.
+
+## Were the planned tests and documents made?
+No documents were planned. All planned tests were written in `delivery-results.test.mjs`, `integrate.test.mjs`, `release.test.mjs`, `deliver.test.mjs`, `delivery-run.test.mjs`, and `records.test.mjs`. Tasks 2, 3, and 4 proofs passed in the mechanical check, while Task 1's proof and the project check failed in `tests/govkit/delivery-results.test.mjs:320`.
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 1 proof and project check fail in `tests/govkit/delivery-results.test.mjs:320` (`result: a capped display does not lose early failures from private, retrievable diagnostics`) because `formatFailureInventory` in `govkit/bin/lib/proof-results.mjs` does not bound individual diagnostic line length, causing a 32,000-character diagnostic line to break `dc.project.length < output.length / 2` · evidence: mechanical check `proof failed, task 1; project check failed`, `delivery-results.test.mjs:320-326`, `proof-results.mjs` line 266 · touches: delivery
+- [open] Unplanned change outside Task 3 and the approved item: `adoptedCheck` in `govkit/bin/lib/deliver.mjs` was modified to populate `code` and `onto` from `CHECKED.exec(mech)` with matching assertions in `tests/govkit/delivery-run.test.mjs` · evidence: diff `4db370eca..7b463d4dc` in `deliver.mjs` lines 1007–1008 and `delivery-run.test.mjs` lines 771–776 vs item `What changes` and Task 3 · touches: delivery
