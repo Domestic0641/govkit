@@ -1,0 +1,6 @@
+# The owner's model choices for the change execution-loop-fixes (govkit models set). Each role's entry is replaced whole.
+worker:
+  provider: "pi"
+  model: "deepseek/deepseek-flash"
+  thinking: "low"
+  owner: "Yes use sol for planning and deepseek for execution . You must follow gov kit rules"
