@@ -196,3 +196,19 @@ Actions: none
 - 8.5 `tests/govkit/delivery-gates.test.mjs`: removes duplicated scratch-repo correction/verdict pure-decision tests already proven in memory, retaining real repository settlement lifecycle tests.
 Proof: `node --test --test-name-pattern="pure" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` passes with 0 failures.
 Where: a worker
+
+### 9. Fix open.test.mjs precondition assertion and convert remaining slow pure-decision tests to bring check under 360 s
+Realizes: kit-logic-testable-in-memory
+Write: `tests/govkit/open.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/delivery-gates.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/standards/testing.md`
+Mechanical: ineligible: fixes `open.test.mjs:132` and converts/removes remaining slow `inRepo` pure-decision tests across the top 6 slowest pure-heavy files (saving at least 180 file-seconds / ~60 s wall) while keeping end-to-end shell wiring and real-git lifecycle coverage
+Actions: none
+- 9.1 `tests/govkit/open.test.mjs`: fixes line 132 so `change/x` is deleted (or checked without contradicting `untouched`) before `untouched(repo, dir, before)` runs.
+- 9.2 `tests/govkit/action-corrections.test.mjs`: converts and removes remaining slow `inRepo` pure-decision tests (routing/correction/finding/fresh-plan decisions) into fast in-memory `pure` tests, keeping only real-git lifecycle and shell wiring tests.
+- 9.3 `tests/govkit/action-intent.test.mjs`: converts and removes remaining slow `inRepo` pure-decision tests (draft/item/approval/start validation) into fast in-memory `pure` tests, keeping real-git records-commit and worktree tests.
+- 9.4 `tests/govkit/check-route.test.mjs`: converts and removes remaining slow `inRepo` `--check` decision tests into fast in-memory `pure` tests, keeping shell wiring tests.
+- 9.5 `tests/govkit/hand-packets.test.mjs`: converts and removes remaining slow `inRepo`/fake-paseo packet-content tests into fast in-memory `pure` tests, keeping shell wiring and real-git/fake-launcher lifecycle tests.
+- 9.6 `tests/govkit/hand-rereview.test.mjs`: converts and removes remaining slow `inRepo`/fake-paseo packet-diff/finding/cost tests into fast in-memory `pure` tests, keeping shell wiring tests.
+- 9.7 `tests/govkit/delivery-gates.test.mjs`: converts and removes remaining slow `inRepo` correction/verdict decision tests into fast in-memory `pure` tests, keeping real repository settlement lifecycle tests.
+Proof: `node --test --test-name-pattern="pure|shell preconditions" tests/govkit/open.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/delivery-gates.test.mjs` passes with 0 failures.
+Where: a worker
