@@ -4,5 +4,5 @@ plan-reviewer:
   thinking: "medium"
   owner: "Use Astra6.3 medium as the reviewer."
 worker:
-  model: "openrouter/meta/muse-ember-1.1:free"
-  owner: "can we switch the executor model selections for this change to muse ember 1.1 free on openrouter .."
+  model: "deepseek/deepseek-flash"
+  owner: "Ok continue w the deepseek executors"
