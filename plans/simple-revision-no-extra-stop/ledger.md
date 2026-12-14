@@ -744,3 +744,112 @@ summary: the owner answered 3 rounds of findings
 - entry 2
 - entry 10
 - entry 12
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 7fb99bf0c
+summary: roundsSince keeps duplicate reports of one attempt in a round and starts a new round for a repeated task with a different attempt
+task: 3
+outcome: done
+worker: tasks-20261214160329 · deepseek/deepseek-flash
+
+## Done
+Updated `govkit/bin/lib/finding.mjs` so `roundsSince` treats contiguous evidence entries of one `findings`/`blocked` route as one round across distinct tasks, keeps duplicate reports of the same task attempt (same task, base and summary) in that round, and starts a new round when a repeated task has a different attempt. Any non-evidence entry still breaks the run, and distinct routes still count separately. Added unit tests in `tests/govkit/action-corrections.test.mjs` covering duplicate same-attempt reports, repeated tasks with a new base or summary, multi-task single returns with differing bases, interleaved `plan-review` between blocked rounds, and separate routed returns.
+
+## Proof observed
+- Command: node --test --test-name-pattern="roundsSince" tests/govkit/action-corrections.test.mjs
+- Expected: exits 0 with all matching cases passing.
+- Result: exits 0, 2 subtests pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 7fb99bf0c
+summary: Task 5's review-first clearing in finish(), ask-first switch notice in setRatings, and focused tests are already present and pass their proof.
+task: 5
+outcome: done
+worker: tasks-20261214160418 · deepseek/deepseek-flash
+
+## Done
+Verified that the task 5 changes are already present in the base revision (delivered in the earlier execute commit): `govkit/bin/lib/level.mjs` `finish()` deletes `reviewFirst` from the start record when the way changes away from `review-first`, alongside `check`; `setRatings` prints the ask-first notice when an open, unapproved `review-first` plan switches to `ask-first`; and `tests/govkit/action-intent.test.mjs` contains the focused test `raising openness on an unapproved review-first plan clears reviewFirst and says the plan is now ask-first`. No new edits were needed; nothing was committed.
+
+## Proof observed
+- Command: node --test --test-name-pattern="review-first|ask-first|level" tests/govkit/action-intent.test.mjs
+- Expected: exits 0 with all matching cases passing.
+- Result: exits 0, 9 matching cases pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 7fb99bf0c
+summary: Updated check-route.test.mjs:238 assertion to match wants===0 skipping governance-ledger.approval.md
+task: 7
+outcome: done
+worker: same context · antigravity · gemini-4-neon · low
+
+## Done
+- `tests/govkit/check-route.test.mjs`: Updated line 238 in `an owner route records unchanged drafts; tasks and withdraw are not compared` to expect `['plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']` now that `wants === 0` intentionally skips collecting `governance-ledger.approval.md`.
+
+## Proof observed
+- `node --test --test-name-pattern="an owner route records unchanged drafts" tests/govkit/check-route.test.mjs` exited 0 (pass 1, fail 0).
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

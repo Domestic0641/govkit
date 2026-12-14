@@ -235,7 +235,7 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   // the early check prints the summary the owner is asked about, as the full check does
   assert.ok(early.includes('\n\nPut this to the owner:\n\n') && early.includes('### How it will be built') && early.indexOf('Put this to the owner') < early.indexOf('`write-tasks`'));
   refused('plan-invalid', () => route(ctx(wt), {...args, owner: 'yes'}), 'retry-safe');   // without --check the tasks are still required
-  assert.deepEqual(Object.keys(startOf(d).check.drafts), ['governance-ledger.approval.md', 'plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
+  assert.deepEqual(Object.keys(startOf(d).check.drafts), ['plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
   // the real route needs the tasks, which come after the check
   writeFileSync(plan, PLAN());
   assert.match(route(ctx(wt), {...args, owner: 'the meaning, yes'}).output, /^commit: /);

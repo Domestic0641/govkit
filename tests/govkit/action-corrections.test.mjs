@@ -337,6 +337,17 @@ test('roundsSince: contiguous evidence of one route is one round, across tasks o
   assert.deepEqual(
     roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings'), ev(3, 'blocked'), ev(4, 'blocked'))),
     {count: 2, entries: [2, 3]});
+  // the same task reported again for the same attempt stays one round
+  assert.deepEqual(
+    roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings', {task: '1', summary: 'a', base: '111'}), ev(3, 'findings', {task: '1', summary: 'a', base: '111'}))),
+    {count: 1, entries: [2]});
+  // the same task with a different attempt (a new base or summary) starts a new round even when contiguous
+  assert.deepEqual(
+    roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings', {task: '1', summary: 'a', base: '111'}), ev(3, 'findings', {task: '1', summary: 'b', base: '222'}))),
+    {count: 2, entries: [2, 3]});
+  assert.deepEqual(
+    roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings', {task: '1', summary: 'a', base: '111'}), ev(3, 'findings', {task: '1', summary: 'a', base: '222'}))),
+    {count: 2, entries: [2, 3]});
 });
 
 test('delivery disposition: rounds since the owner: a third round\'s correction needs the owner, whose answer is recorded', () => inRepo(repo => {
