@@ -19491,3 +19491,360 @@ None needed: the question is about this repository's own structure, and entry 88
 ## Supersedes
 
 none
+
+---
+
+entry: 252
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 4c15e56d-4cb6-4f0c-bd4d-23cb8b48135f
+authority: none needed
+base: 6c2158e58
+summary: Map exact code seams, edge cases, and tests for loop runtime, write boundaries, locking, retries/stops, single-owner queue/check, and landed-item reconciliation
+concerns: execution-loop-runtime
+status: open
+
+## Question
+Which exact functions, lines, state schemas, and test files in the repository govern the execution-loop runtime defects in `execution-loop-runtime`? Specifically:
+1. Waiting for a worker to finish before checking its write boundary, and accepting folder write targets consistently with the hand-over return check.
+2. Locking loop state saves against concurrent startup races.
+3. Collapsing the duplicated loop task-queue (`loop.mjs` vs `action.mjs`) and worker-check (`handCheck` vs `loop.mjs`) boundaries to single owners.
+4. Handling retries across attempts, plain command-line launchers, and stopping an active loop on findings or blockers without spawning duplicate workers or corrupting recovery baselines.
+5. Reconciling and closing the two already-landed loop items (`loop-wait-timeout` and `loop-filing-receipt`) cleanly on the records branch.
+6. What existing loop/action/hand tests pin these seams, and what an un-stubbed cross-module loop integration test needs.
+
+Decision served: determines the exact Parts affected, single-owner module boundaries, atomic task slices, and test plan for `execution-loop-fixes`.
+
+## Where to look
+Repository only (lower of risk middle and openness low is low): `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/records.mjs` (or wherever items/records are updated), `tests/govkit/loop*.test.mjs`, `tests/govkit/hand*.test.mjs`, and the records branch entries for `loop-wait-timeout` and `loop-filing-receipt` (plus research reports 245, 249, 251 if helpful).
+
+## Budget and stop
+Short, focused code inspection (5-10 minutes). Stop once every defect listed above has its exact file, function, line range, edge cases, and pinning tests recorded.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand execution-loop-fixes --unit research --questions 252`) to keep planning reads within limit and gather exact line-level facts.
+
+---
+
+entry: 253
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 4c15e56d-4cb6-4f0c-bd4d-23cb8b48135f
+authority: none needed
+base: 6c2158e58
+summary: Map exact code seams, edge cases, and tests for loop-worker session isolation, closing, refused/uncertain launches, permission waits, reconciliation, and Windows-path placement
+concerns: execution-loop-runtime
+status: open
+
+## Question
+Which exact functions, lines, and test files in the repository govern the session-isolation and hand-over integrity defects in `execution-loop-runtime`? Specifically:
+1. Isolating loop-owned worker hands from routine `status` and `next` session checks so they never hijack active loop hands or schedule planner timers.
+2. Closing finished loop worker sessions cleanly once filed.
+3. Handling refused or uncertain launches and permission waits truthfully, including the four taken-up follow-ups:
+   - `teach-samefolder-the-host-s-own-path-for-20261213`
+   - `a-service-call-that-fails-with-no-error-20261208`
+   - `the-thrown-error-for-a-refused-start-rea-20261209`
+   - `add-a-way-to-reconcile-an-uncertain-plan-20261211`
+4. Existing tests and fake-launcher helpers that pin `hand.mjs`, `launch.mjs`, `status`, and `next`.
+
+Decision served: determines the exact Parts affected, CLI/reconciliation contract, atomic task slices, and test plan for the session-isolation and launch/reconciliation half of `execution-loop-fixes`.
+
+## Where to look
+Repository only (lower of risk middle and openness low is low): `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/status.mjs` (or `next` / `action.mjs`), `govkit/bin/govkit.mjs`, the four taken-up follow-up records via `bin/govkit follow-up show <id>`, and `tests/govkit/hand*.test.mjs`, `tests/govkit/launch*.test.mjs`, `tests/govkit/status*.test.mjs`.
+
+## Budget and stop
+Short, focused code inspection (5-10 minutes). Stop once every defect and follow-up listed above has its exact file, function, line range, edge cases, and pinning tests recorded.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand execution-loop-fixes --unit research --questions 253`) in parallel with question 252.
+
+---
+
+entry: 254
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 4c15e56d-4cb6-4f0c-bd4d-23cb8b48135f
+authority: none needed
+base: 6c2158e58
+summary: Exact seams, edge cases and pinning tests for the loop runtime, write boundaries, save locking, duplicated queue and worker-check owners, retry/stop behaviour, and the two unclosed landed items
+concerns: execution-loop-runtime
+answers: 1
+outcome: answered
+
+## Answer
+
+All line numbers are at `6c2158e58` (this worktree). Observed = read in the file or run; inferred = my reading of the code paths.
+
+### 1a. The write boundary is checked before the worker has finished
+
+Observed. `govkit/bin/lib/loop.mjs` `collect` (300-347) does the boundary comparison first, at 302-310, and only afterwards reads the result: `let got = at.result` at 311, the host's own result read at 316-320. `progress` (224-239) reaches `collect` for any task whose last attempt is `waiting` and unsettled (`const out = st.tasks.find(t => t.state === 'waiting' && !(t.attempts.at(-1)?.settled))`, line 231), and `runLoop` (466-486) calls `progress` again every second (`loop.host?.sleep?.(1000)`, line 471). So the diff against `at.baseline` is taken on the first step after `dispatch`, while the worker is starting, and every step after a `host.result` that came back `waiting`.
+
+Consequences, observed in code:
+- The stop is decided from a mid-flight worktree. A worker that writes a scratch/backup/formatting file inside its own turn, or that runs a command which touches another path, is stopped as `out-of-scope` (block at 306) before its result is read; the attempt is marked `failed`+`settled` and `blockLoop` runs (195-204), so the worker is never collected, never filed, and its hand is left `running`/`returned` on disk.
+- The reverse ordering also exists: when `at.baseline` is absent or not comparable (`canCompare`, 221), the check is skipped entirely and the same edit surfaces later as `dirty-workspace` at the next `startTask` (249-257). One behaviour, two blocker kinds.
+- The proof runs after the result (325-338), so the boundary currently gates a proof that may never run — the opposite of the test name at `tests/govkit/loop.test.mjs:149` ("stops the loop at once, before any proof runs").
+
+The fix seam is one function: move the boundary block (302-310) after the result is read and validated as `returned` (after 316-320, before the proof at 325).
+
+### 1b. Folder Write targets are matched two different ways
+
+Observed. Three copies of one rule:
+
+- `govkit/bin/lib/loop.mjs` `noSlash`/`under` (118-119), used by `writeBoundary` (138-142), `dirtyBlocker` (120-127), `authorizedPaths` (129-133) and `withinWrite`/`ownedPaths` (348-356): folder-tolerant — `src/` and `src` both cover `src/a.mjs`, a trailing slash on either side is ignored.
+- `govkit/bin/lib/hand.mjs` `pinnedProblem` line 900: `const outside = changed.filter(f => !a.write.includes(f))` — exact string equality.
+- `govkit/bin/lib/hand.mjs` `retryProblem` line 348: `const outside = changed.filter(f => !p.write.includes(f))` — exact string equality.
+
+So the loop's own admission and post-attempt checks accept a folder entry that the hand-over's return check and retry-boundary check would refuse, and vice versa for a trailing slash in the plan text.
+
+Edge cases (observed/inferred): a loop-dispatched eligible task whose `Write` names `src/` passes `writeBoundary` and then fails take-in in `pinnedProblem` (900) → the hand is written `state: failed, awaitingResult: true` (983-993 region) → the loop's `executionHost.result` (614-624) reads `handWait(id, timeout: 0)` → `state: failed` → `failAttempt` → retry → `hand()` calls `retryProblem`, which refuses the same paths (`retry-boundary`) → `dispatch` turns that throw into a failed attempt (282-296) → the second identical failure signature stops the run as `same-failure` (144-163). A folder entry thus costs two workers and a planner stop.
+
+Practical reach: inferred narrow. `pathProblem` (`govkit/bin/lib/plan.mjs` 770-779) refuses a trailing-slash path with "is a folder; list the exact files inside it", and `checkPlanRefs` (1196-1205) refuses a `Write` entry that is a tree, so a checked new-format plan cannot carry a folder `Write`. The divergence is reachable only through a plan committed before that check, or a hand/retry pinned by an older plan, and it is a latent trap rather than a live bug — but it is exactly the "single owner for the boundary rule" that this item wants.
+
+The one-owner seam is a single exported matcher (say `pathIn(path, list)` with the `under` rule) used by `writeBoundary`, `dirtyBlocker`, `authorizedPaths`, `pinnedProblem` and `retryProblem`.
+
+### 2. Loop-state saves are not locked against each other
+
+Observed. `withLock` (47-60) and `fileStore.exclusive` (63) exist and are correct, but `store.exclusive` has exactly one caller in the whole kit: `govkit/bin/lib/action.mjs:431`, the `loop stop` write. Every other write is a bare read-modify-write of an in-memory object:
+
+- `engine` (93-103) loads the record (`st.load()`, 95) and saves it (`loop.save()`, 101) with no lock, then keeps `state` in memory for the whole process.
+- `loop.save` (95) is `st.save(state)` — an atomic rename, but not a compare-and-swap: the last writer wins.
+- `action.mjs` `loopCommand` loads `saved = store.load()` once at 373, decides on it (`loopActive(saved)`, 387), and only then calls `engine(...)` (401/417) — a read-then-act gap.
+- `govkit/bin/lib/hand.mjs` `endHands` writes the stopped loop record with `fileStore(at, s.plan).save(...)` (1121) and no lock.
+
+Races that follow (inferred; none is tested):
+- Two `govkit loop start` in the same second both read "no active loop", both pass the `loop-active` refusal (387-388) and both `startHost` a terminal/detached process: two loop processes over one plan, two dispatches of task 1, two workers.
+- A `loop stop` (writer A) landing between the loop process's read and write is overwritten by the loop's next `loop.save()` — the record says `running` again.
+- `engine`'s adoption rule (`same`, 96-97) plus a new run name from `newLoopRun()` in `start` means a blocked/finished record is silently replaced by a fresh one (dirty, empty `authorized`, `baseline: null`) rather than reconciled: `recover` (408-464) then has no baseline for the tasks it re-reads.
+
+### 3. Two owners for the task queue and two for the worker check
+
+Observed.
+
+Task queue:
+- `govkit/bin/lib/action.mjs`: `pendingTasks` (353) = `pendingTaskList(repo, name, readLedger(repo, name), {extra: draftEvidence(repo, name)})`; `loopTasks` (356-364) = that list's eligible prefix; `loopQueue` (367-370) = "every pending task is eligible, then all of them".
+- `govkit/bin/lib/loop.mjs` `executionPolicy.tasks` (551-559) = `pendingTaskList(repo, name, null, {extra: draftEvidence(repo, name)})` then `eligibleTasks` (536-547), which breaks at the first ineligible task.
+- The two inputs differ: `readLedger` (`govkit/bin/lib/finding.mjs:76`) reads the worktree's `plans/<p>/ledger.md`, while `pendingTaskList`'s `text = null` (`govkit/bin/lib/deliver.mjs:295-297`) reads it at `HEAD`. An uncommitted ledger (or one edited in the worktree by a route) therefore gives two different queues. Neither passes `plan`, `tree` or the repair inputs the same way, so `repairTasks`/`repairFreshness` (306-314) can disagree too.
+- `loop start` (action.mjs 391-401) computes the queue with `loopTasks` and *overrides* the policy (`const p = {...base, tasks: () => tasks.map(...)}`), while `loop run` (417) uses `executionPolicy`'s own `tasks`. A record adopted by `run` hides the difference; one created by `run` (no record) does not.
+
+Worker check:
+- Hand path: `handWait` (`hand.mjs` 808-850) polls `workerState` (launch.mjs 266-291), takes in under `withHandLock` (943), supports `pid:` refs, has the timeout/quarantine rules of `hand-over.md`, and `checkOne` (1223-1293) adds the timed wake-up and takeover logic.
+- Loop path: `executionHost.result` (`loop.mjs` 614-624) uses `waitWorker` (`launch.mjs` 580-602) plus `handWait(ctx, {id, timeout: 0})`. `waitWorker` is Paseo-only: `has(l,'wait')` is true only for `kind: 'paseo'` (`operationsOf`, launch.mjs 376-386), and it refuses a `pid:` ref outright (`'a wait takes a session, not a process'`, 583). `handWait` and `workerState` both handle `pid:` (launch.mjs 267-270).
+- So on the plain command-line launcher (`launcherFor` → `{kind:'cli', cli:'pi'}`, launch.mjs 45-51; `startWorker` returns `ref: 'pid:<n>'`, launch.mjs 250-258) the loop cannot read any worker: `result` returns `{state:'unknown'}` → `blockLoop({kind:'launch-unknown'})` on task 1, while the same worker is readable through `hand wait`/`hand check`. That is the single clearest place where the duplicated check costs a whole class of runs.
+
+### 4. Retries, plain launchers, and stopping a live loop
+
+Observed:
+- Retry state lives in two places: the loop's `rec.retry` (`failAttempt` 373-391, consumed in `startTask` 258-264) and the hand layer's own attempt chain (`previousAttempt` 319-333, `retryProblem` 335-354). `retryProblem` refuses a retry over any edit outside the *earlier* hand's Write list and any drift in the pinned terms at the same commit; a refusal leaves `hand()` throwing `retry-boundary`, which `dispatch` records as a failed attempt (282-296), so the loop spends its escalation step on a refusal the hand layer already decided. `recover`'s `resumeFailure` (393-406) replays `decideAttempt` over `rec.attempts` (151-163) and can stop the run on a recovered failure, but the hand layer's refusal is not part of that history — a restart can therefore retry what a live run refused.
+- A launch that certainly failed is settled like a return (`dispatch` 286-296), so the record never claims a worker is out. A launch that *may* have started is `launch-unknown` (284) and stops the run. Correct, but `recover` re-reads that attempt only through the hands on disk (`readLoopHands`, 657-671); with no hand it blocks on the orphan rule (454-455).
+- `plain command line`: besides the `waitWorker` gap above, `executionPolicy.notify` (585-590) needs `operationsOf(l).notify` (paseo only), and `executionPolicy.plannerSession` is `ownSession(...)` (576-577), null outside a Paseo session. So a loop started from a plain shell can never wake anyone and cannot read its workers; `startLoopHost` (498-512) still starts a detached process whose stdout is `stdio: 'ignore'`, so every line of `runLoop` (`say`, 467-485) is discarded. Nothing in `tests/govkit/` drives a loop with a `{kind:'cli'}` launcher.
+- Stopping: `loopCommand stop` (428-434) stops the host and writes `state: blocked, notified: true` under `store.exclusive`. It does not tell the loop process anything, and the loop process never re-reads the record (`progress`/`collect`/`dispatch`/`accept`/`blockLoop` all act on the in-memory `loop.state`). If `stopHost` fails (`ok: false`, 433 still writes) or the host is a terminal whose stop does not land, the loop keeps dispatching and overwrites the stopped record on its next save. `endHands` (1114-1125) has the same shape.
+- Blocking on a finding loses the finding: for a loop-owned hand, `takeIn` (943-1034) returns the result to the loop and, at 981, deliberately writes no open finding line into the drafts. `validate` (165-190) returns `{verdict:'blocked', text}` for an `outcome: blocked` worker or an open finding touching purpose/items/meaning/spec/authority, and `collect` blocks with `{kind:'worker-blocked', why, findings: v.text}` (321). `loopLines` (`hand.mjs` 1316-1329) prints only `why`, and nothing files `blocker.findings` anywhere the planner reads, so `govkit next` shows "the worker reports a blocker" with the worker's finding unreachable.
+- Recovery baselines: `recover` creates attempt records with `baseline: null` (438-440) and the "no usable baseline" fallback in `ownedPaths` (349-356) then treats *every* Write path of the task as authorized. Combined with 1a's skip, a recovered attempt's out-of-scope edits are never attributed and instead stop the next task as `dirty-workspace`.
+
+### 5. The two landed items are unclosed, and how they can be closed
+
+Observed:
+- `git show records:items/loop-wait-timeout.md` and `…/loop-filing-receipt.md` both stand at `status: wanted`.
+- The code for both is on `main`: `a75aba7c2` ("execute: delivered (plan loop-wait-timeout)") is an ancestor of `main`, and `plans/loop-wait-timeout/{plan.md,ledger.md,test-times.json}` and `plans/loop-filing-and-timeout/…` are in `main`'s tree; the `waitWorker` slice loop (launch.mjs 580-602) and the `receipt.filed` adapter (loop.mjs 578-584) are both present.
+- Neither plan has a completion entry: `plans/loop-wait-timeout/ledger.md` holds 0 `kind: completion` entries and its last entry is `evidence / route: delivered`; `plans/loop-filing-and-timeout/ledger.md` likewise, with `delivery-review / route: findings` entries earlier. Their change branches (`change/loop-wait-timeout`, `change/loop-filing-and-timeout`) no longer exist locally or on origin.
+- Item state is derived, never written: `deliveredIds` (`govkit/bin/lib/inputs.mjs` 134-145) collects a plan's items only from a `kind: completion, outcome: accepted` entry in `plans/<p>/ledger.md` on the default branch (or the local/remote pair). `projectItems` (210-228) then filters items with `status: wanted` and not delivered. `govkit/docs/action-command.md:664-668` states the same rule.
+- The only records-branch verb that changes an item file is `itemDrop` (`govkit/bin/lib/items.mjs` 183-201): `status: dropped` + `note: dropped: <words>`, requiring the owner's words and refusing a delivered item. There is no "mark delivered" verb.
+- Both items are therefore `ready` today: wanted, no open plan names them (`plans/loop-filing-and-timeout` and `plans/loop-wait-timeout` are the only plans in the tree without a completion entry; `plans/live-convergence/plan.md:82` mentions them only in its "Not included"), and no wanted item depends on them.
+
+So closing them cleanly means one of two things, and the plan has to choose and ask for it:
+1. Give each plan a real end on the records branch: a delivery review and an accepted completion for `plans/loop-wait-timeout` and `plans/loop-filing-and-timeout`, which needs a change branch for each (they are gone) or an equivalent records-only settlement the owner names — this is drift-free but cannot use `execute` again without re-running work that already landed.
+2. `govkit item drop` each with the owner's words, with the note recording that the code landed at `a75aba7c2` / `db8c4190c` and only the record is being closed. This is the only supported records-branch closure, but it writes "dropped", which reads as "not done".
+Neither the item "Not included" lines nor the existing follow-ups name a third route. Note also that a new plan naming both items would be accepted as ready and would become the only way to deliver them — at the cost of re-implementing work already on `main`, which both item files explicitly exclude.
+
+### 6. What pins these seams today, and what an un-stubbed test needs
+
+Observed tests:
+- `tests/govkit/loop.test.mjs` (547 lines): the engine on a fake host and fake clock. Boundary tests: 149-161 (out-of-scope, `proofs === 0`), 162-180 (pre-existing edit vs a passed task's own edit), 181-194 (`src` vs `src/`, `src-extra`), 195-206 (`executionHost.dirty` on an untracked folder, real repo), 207-222, 223-254. Retry/stop: 255-274 (same failure, worker timeout, proof timeout), 275-300, 301-313 (`decideAttempt` alone). Recovery: 314-344, 345-363. Wake-once: 364-383, 461-505. Record file + lock: 418-430 (saves and one `store.exclusive` call, no concurrency). Wait slices: 506-536 (fake `paseo` CLI, `timeout,timeout,idle`). Filing: 537-547. The `executionPolicy().tasks()` vs ineligible prefix test is at 448-460.
+- `tests/govkit/loop-cli.test.mjs` (382 lines): `loop start|run|status|stop` and the routes around them, with a fake policy/host (`engineOf`, 78-100) — queue seeding (203-217), authorized seeding (218-231), dirty-workspace (232-247), run/finish (248-269), stop (270-283), `next`/`status`/`outFor`/`endHands` (284-359), one evidence entry per attempt and no round counted (360-381). The `.govkit/hand/loop-p1.json` record is written by hand at `store` (53-55) with `loop-wait-timeout`'s flat record.
+- `tests/govkit/loop-hand.test.mjs` (325 lines): the loop-owned hand, packet, identity, `fileLoopEvidence` and the real filing receipt (246-289) over a scratch repo with a fake launcher (`fake()`, `realHost` 217-239). `realHost` sets `snapshot: () => null` and `changed: () => []` — so **no existing test exercises the loop's real write boundary through `executionHost`**.
+- `tests/govkit/loop-prerequisites.test.mjs` (90): result quoting, ledger blanks, repaired result, delivered-task recomputation.
+- `tests/govkit/hand-return.test.mjs` (768): `handCheck`/`handWait` via a fake `paseo` (see 174-370 for the check, take-over and notice lines), i.e. the duplicated worker-check path on its own.
+- `tests/govkit/launch.test.mjs`: `launcherFor` cli fallback (135-137), the `pid:` ref for a cli worker (369-381), `workerState` for a pid.
+- Nothing tests: a folder `Write` through `handWait`'s take-in; `pinnedProblem`'s folder behaviour at all; two concurrent `loop start`/`loop save`; a `cli`-launcher loop; the boundary ordering in `collect`; a blocked finding reaching the drafts.
+
+A cross-module loop test that is not stubbed needs (inferred, from what the existing helpers fake):
+- an `inRepo` scratch repository with a committed new-format plan (`planned`, `passReview`, `start(execute)` from `tests/govkit/hand-shared.mjs`) so `pendingTaskList` and `loopTasks` read a real ledger;
+- a fake `paseo` CLI on disk (the `WAIT_PASEO` / `fake()` pattern) that answers `inspect`, `wait`, `send`, `schedule`, `archive` and writes a `result.md` into the hand folder, so `hand()`, `handWait`, `workerState` and `notifySession` all run for real;
+- the real `executionPolicy` **and** the real `executionHost` (including real `snapshot`/`changed`, not `() => null`), with only the proof command and the launcher stub being trivial;
+- a real `fileStore` on disk (not `memoryStore`) so the record, the lock file and a second process's write can be exercised;
+- a second session/process for the concurrency and stop cases (`loop start` twice, `loop stop` while a step is out), which today has no helper — the nearest thing is the `child_process` spawn used by `startWorker`'s tests.
+
+## Repository surfaces
+
+- `govkit/bin/lib/loop.mjs` — the loop engine. Boundary order (`collect` 300-347), `under`/`writeBoundary`/`dirtyBlocker`/`authorizedPaths` (118-142), `decideAttempt`/`failureSignature` (144-163), `validate` (165-190), `blockLoop`/`notify` (195-217), `progress`/`startTask`/`dispatch` (224-298), `ownedPaths`/`accept`/`failAttempt`/`resumeFailure` (348-406), `recover` (408-464), `runLoop` (466-486), lock and store (42-75), `engine` (93-103), `executionPolicy`/`executionHost` (549-638), `readLoopHands` (657-671). `exists`.
+- `govkit/bin/lib/action.mjs` — the `loop` verbs and the second queue: `pendingTasks`/`loopTasks`/`loopQueue` (353-370), `loopCommand` (373-435) including `start` seeding and `run`'s policy, `stop`'s locked write (431), `next`'s loop line (335-343), `execute` naming the loop (890-916). `exists`.
+- `govkit/bin/lib/hand.mjs` — hand-over record, take-in, and the second boundary and worker check: `LOOP_OWNER`/`isLoopHand`/`loopIdentity`/`loopPacket` (249-295), `loopInputs` (299-317), `previousAttempt`/`retryProblem` (319-354), `handWait` (808-850), `pinProofFields`/`proofFieldOf` (864-874), `pinnedProblem` (886-911, exact-match at 900), `takeIn` (943-1034), `fileLoopEvidence` (1036-1056), `outFor` (1058-1069), `endHands` (1081-1129), `handCheck`/`checkOne` (1211-1293), loop records/`loopActive`/`activeLoopFor`/`loopLines` (1293-1329). `exists`.
+- `govkit/bin/lib/launch.mjs` — `launcherFor` (45-51), `operationsOf` (376-386), `startWorker`'s cli branch and `pid:` ref (250-258), `workerState` (266-291), `waitWorker` (580-602), `ownSession`, `notifySession`, `startTerminal`/`stopTerminal` (525-578). `exists`.
+- `govkit/bin/lib/deliver.mjs` — `pendingTaskList` (295-…), `draftEvidence` (278-283), `draftOutcomes` (285-292), `snapshotOf`/`changedPaths`/`usableSnapshot`/`worktreeProof`. The shared queue selection, read differently by the two callers. `exists`.
+- `govkit/bin/lib/plan.mjs` — `assignmentOf` (561-573), `pathEntries` (539-542), `pathProblem` (770-779, folders refused), `parseTask` (582-602), `checkPlanRefs` (1186-1212). `exists`.
+- `govkit/bin/lib/inputs.mjs` — `deliveredIds` (134-145), `projectItems` (210-228), `itemLines` (237-252). How an item becomes delivered. `exists`.
+- `govkit/bin/lib/items.mjs` — `itemDrop` (183-201), the only records-branch item mutation. `exists`.
+- `govkit/bin/lib/finding.mjs` — `readLedger` (76), the worktree-vs-HEAD difference from `pendingTaskList`'s default. `exists`.
+- `govkit/docs/action-command.md:664-668` — "an item is delivered when a plan that names it has an accepted completion entry on the default branch". `exists`.
+- `govkit/docs/hand-over.md` — the hand-over contract the loop reuses (the `Write` boundary, the check, the wait). `exists`.
+- `plans/loop-wait-timeout/{plan.md,ledger.md}` and `plans/loop-filing-and-timeout/{plan.md,ledger.md}` — both in `main`'s tree, both ledgers ending in `evidence / route: delivered`, no completion entry. Code landed at `a75aba7c2` and `db8c4190c`. `exists but not used` (as a closure path: their change branches are gone, so they cannot be completed).
+- `records` branch `items/loop-wait-timeout.md`, `items/loop-filing-receipt.md` — both `status: wanted`. `exists`.
+- `records` branch `follow-ups/reconcile-what-the-execution-loop-accept-20261213.md`, `…/a-delivery-corrected-settlement-that-nam-20261213.md` — both `status: taken`, note "taken: loop-filing-receipt", and their code is on `main`; nothing closes them here. `exists but not used` (as markers of the landed-but-unclosed work).
+- `tests/govkit/loop.test.mjs`, `loop-cli.test.mjs`, `loop-hand.test.mjs`, `loop-prerequisites.test.mjs`, `hand-return.test.mjs`, `launch.test.mjs`, `launch-contract.test.mjs` — cited per seam above. `exists`.
+- `tests/govkit/hand-shared.mjs` — `inRepo`, `planned`, `passReview`, `ctx`, `P`, `drafts`, `fake`, `HPLAN`, the helpers an integration test would build on. `exists`.
+- A test or helper for two concurrent loop processes, a `cli`-launcher loop, or a real `changed` through the engine — `missing`.
+- `govkit/bin/lib/complete.mjs` / `deliver.mjs` — no loop-specific seam found for closing items; items are closed only by `deliveredIds` or `itemDrop`. `exists but not used`.
+
+## External sources
+
+none needed: the question is about this repository's own code, records and tests.
+
+## What this changes
+
+- Part: one boundary rule with one owner, used by `writeBoundary`, `dirtyBlocker`, `authorizedPaths`, `pinnedProblem` and `retryProblem`, and evaluated after the worker's result is read. Rules out fixing 1a and 1b in two places.
+- Part: one queue selection with one owner (`deliver.mjs`'s `pendingTaskList` fed by one input path), used by `loopTasks`, `loopQueue` and `executionPolicy.tasks`. Rules out keeping `action.mjs`'s and `loop.mjs`'s copies.
+- Part: one worker check with one owner (the `handWait`/`workerState` path, which already handles `pid:` refs), which `executionHost.result` calls. Rules in a working loop on the `cli` launcher and rules out `waitWorker`-only reading.
+- Part: the record's writes go through one locked read-modify-write (`fileStore.exclusive` around every save that changes state on the strength of what was read), and `start` and `stop` take that lock across their decision. This is what makes "no second start, no second worker" testable.
+- Part: a stop is written so the loop process honours it (re-read before a dispatch, or a stop marker the loop checks), and a blocked finding is filed where the planner reads it (drafts, as an open line, or printed by `loopLines`).
+- Decision the plan must take and the owner must answer: how the two landed items close — a real completion for each plan (needs their change branches or an equivalent settlement) or `govkit item drop` with a landing note. Both are records-branch work; neither re-implements the code.
+- Test plan: extend `loop.test.mjs` for boundary ordering and folder matching; add a real-`executionHost`-with-real-`changed` test (today `realHost` passes `snapshot: () => null`); add a `{kind:'cli'}` launcher test for the loop; add a two-start and a stop-while-out test over `fileStore`.
+
+## Not checked
+
+- Did not run any test; every "passes"/"fails" statement above is read from the test source, not observed as a run (the packet's budget was short inspection).
+- Did not read research reports 245, 249 and 251 (named as optional).
+- Did not read `govkit/bin/lib/deliver.mjs` (983 lines) or `complete.mjs` (698) whole; only the functions the seams touch.
+- Did not check whether a records-branch-only completion settlement exists anywhere in the kit beyond `itemDrop` and `deliveredIds` — I searched `items.mjs`, `inputs.mjs`, `complete.mjs` (item references only), `follow-up.mjs` and `docs/action-command.md`, not every document.
+- Did not verify the `main` history of `plans/loop-filing-and-timeout` beyond `git log`/`git ls-tree` and the ledger's last entries; `db8c4190c` is read as its last `execute delivered`.
+- Did not attempt any concurrency experiment; the race statements are from the absence of a lock around the read-modify-write, not from a reproduction.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 255
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 4c15e56d-4cb6-4f0c-bd4d-23cb8b48135f
+authority: none needed
+base: 6c2158e58
+summary: Loop hands have no guard in the routine check (hand.mjs:1211, checkOne 1223) and are never closed (no closeSession on the loop path); "bad port" (launch.mjs:634,651), the doubled "Error:" (launch.mjs:81) and permission waits (loop.mjs:614) are misread as uncertain, failed or refused; no reconcile verb exists
+concerns: execution-loop-runtime
+answers: 2
+outcome: answered
+
+## Answer
+
+Observed in the repository at `6c2158e58`; inference is marked as such.
+
+### 1. Isolating loop-owned hands from routine `status` and `next` checks
+
+Observed:
+- The routine check is `handCheck` (`govkit/bin/lib/hand.mjs:1211-1221`). It selects every hand in every checkout whose `isOut(h)` holds and whose plan matches, then runs `checkOne` (`hand.mjs:1223-1290`) on it. There is no `isLoopHand(h)` test anywhere in that loop.
+- `isOut` (`hand.mjs:122-124`) is `h.unit !== 'planning' && ['launching','running','unknown'].includes(h.state)`, so a loop-dispatched hand (`unit: 'tasks'`, `owner: 'loop'`, `state: 'launching'` then `'running'`) is "out" and is checked.
+- `checkOne` therefore does loop work for a loop hand: ownership (1240-1254: `mayAct = !canName` on a host that cannot name sessions, takeover when `h.session` is empty or its owner is closed/gone), take-in/filing (1256-1260, `takeIn`), re-waking (`1272-1288`, `rewake`/`setWakeup`). A loop process is not a session (a terminal or detached `govkit loop run`), so its hand often carries `session: null` (`hand.mjs:632` is the planner-only path; the loop record writes `session: me?.id ?? null` at 661), which is exactly the "no session" branch that lets a routine command take the hand over.
+- The loop deliberately does none of this when it hands a task: `handRun` guards the notice with `!looped` (`hand.mjs:632`) and the timer with `!looped` (`hand.mjs:663`), and `loop-hand.test.mjs:111-144` pins "no planner notice or timer".
+- `handCheck` is reached from `govkit.mjs:139` (`doCheck`) for `status` and for any named verb including `next` and `start`. It is skipped only for `loop`.
+- `status` (`hand.mjs:1331-1379`) additionally lists loop hands in `## Workers` (1354-1368) and the loop itself in `## Loop` (1376), so a loop worker appears twice.
+- `outFor` (`hand.mjs:1058-1066`) already carries a loop line for the loop-between-workers case; it does not filter worker hands either.
+- Concurrency: `withHandLock` (`hand.mjs:143-148`) serialises per hand folder, so nothing is corrupted; the harm is wrong state (`returned`/`tookOver`/`session` rewritten) and planner timers being set for the loop's worker.
+
+Inferred: the intended seam is one guard, `if (isLoopHand(h)) continue;`, in `handCheck`'s filter (and, if the duplicate listing matters, in `status`'s `## Workers`), leaving loop hands to `loop.mjs` and `loopLines` (`hand.mjs:1316-1326`).
+
+Edge cases to cover: a loop hand in `launching`, `running` and `unknown`; a host that cannot name sessions (`ownSession` unavailable, `mayAct = true`); a loop run from a terminal with a session and one detached without; a loop hand whose `session` is the planner's own session (must never be "taken over"); two loop attempts for the same task (older `failed`, newer `running`); a loop hand beside an ordinary hand of the same plan.
+
+### 2. Closing finished loop worker sessions
+
+Observed:
+- Closing happens in two places only: `afterTakeIn` (`hand.mjs:852-862`) closes the ref when the take-in `filed` something, and `endHands` (`hand.mjs:1081-1120`) closes at the end of a change. `handRun` also closes a *failed* hand's session when the same work is handed again (690-696).
+- Loop hands never reach `afterTakeIn` with `filed: true`: the loop branch of `takeIn` (`hand.mjs:1003-1009`) returns `{filed: false}` before it, and `fileLoopEvidence` (`hand.mjs:1036-1055`) writes `filed: true` on the record but calls no `closeSession`.
+- The loop's own take-in path is `executionHost.result` (`loop.mjs:614-625`) → `handWait(ctx, {id, timeout: 0})`; `handWait` appends `afterTakeIn` for `returned`/`failed` (`hand.mjs:848-849`), so for a loop hand it only drops wake-ups, then the loop's `file` step files.
+- `endHands` does close loop hands at the end of the change (1086-1105), so the leak is bounded by the change, not by the task.
+
+Inferred: one close after `fileLoopEvidence` succeeds (or in the loop's `file` callback, `action.mjs` `executionPolicy.file`) per attempt, recording `closed: true`; a failed loop attempt's session is deliberately left open today only by the ordinary-hand rule at `hand.mjs:690`, which should be a decision, not an omission.
+
+Edge cases: a host whose `close` cannot be done (`operationsOf(l).close.cannot`) — say so, do not stop the loop; a ref that is `pid:` (cli host) — `closeSession` returns cannot; a session already gone (`ok: true, did: false`); two attempts for one task; closing the planner's session by mistake if the hand carries it.
+
+### 3. Refused and uncertain launches, and permission waits
+
+Observed, four separate seams:
+
+a. Uncertain or refused start of a worker or planner. `handRun` writes the launch intent as `launching` (`hand.mjs:648-651`) before `startWorker`, then in the catch (652-661) records `unknown` with refusal `launch-uncertain`, or removes the folder and refuses `launch-failed`. `handPlanningOn` does the same for the planner (708-728) and `startPlanner` records `unknown` (1428-1431). Blocking afterwards is `refuseUncertainPlanner` (`hand.mjs:1488-1492`, "planner-uncertain") and `handWait`'s early return for an unknown planner (814-816); an eligible task's unknown hand stays unresolved at 818-825.
+
+b. Reconcile an uncertain planner hand (follow-up `add-a-way-to-reconcile-an-uncertain-plan-20261211`). Missing: no verb takes a found session ref or records a confirmed non-start. The refusal text at 1490 and 816 tells the owner to "settle the launch" with no command. Where it belongs: a `hand` sub-verb dispatched in `govkit.mjs:150-190` (usage line 55) calling a new export in `hand.mjs` beside `handWait`/`handStop`, editing `hand.json` `state`/`ref`/`session`/`why` and the `plannerHolds`/`currentPlannerHands` reads at 1497-1535 so the settled hand is usable.
+
+c. A service call that fails with no error code (follow-up `a-service-call-that-fails-with-no-error-20261208`). The child that makes the call prints `code: e?.cause?.code ?? e?.code ?? null` (`launch.mjs:630-632`). Node's blocked-port failure is `TypeError: fetch failed` with cause message `bad port` and **no code** (reproduced here: `{"msg":"fetch failed","code":null,"cause":"bad port"}`). `NOT_SENT` (`launch.mjs:634`) has no null member, so `got.error` at 651 classifies it `uncertain` although nothing was made, and the safe plain-start fallback (227-241) is skipped. `launch-contract.test.mjs:168-180` pins the current split (unreachable falls back, unreadable/5xx is uncertain).
+
+d. The thrown error for a refused start (follow-up `the-thrown-error-for-a-refused-start-rea-20261209`). `messageReason` (`launch.mjs:81-85`) returns Paseo's own line unchanged, which already begins `Error:`. `startWorker` throws `new Error(r.why)` (238) and the record/refusal prints `the worker could not be started: ${firstLine(e)}` (`hand.mjs:660`), so the message reads `Error: Error: Model "x" not found`. `tests/govkit/launch.test.mjs:313-322` pins the doubled form (`/^Error: Error: Model "x" not found/`) and must change with the fix; 298-304 pins the single-line and JSON cases.
+
+e. Permission waits. `waitWorker` (`launch.mjs:580-601`) answers `state: 'permission'` for a session held at a permission prompt, pinned by `launch-contract.test.mjs:238-239`. The loop's consumer `executionHost.result` (`loop.mjs:614-625`) special-cases only `'timeout'` and otherwise proceeds to `handWait(takeIn)`; a permission-held worker is alive with no result, so `takeIn` fails it (`the worker wrote no result file`, `hand.mjs:954-960`) and the engine counts a failed attempt, retries, escalates and can block the run (`decideAttempt`, `loop.mjs:151-223`; `progress` 224-260 and `runLoop` 468-490). The direct-hand check reads `workerState` (`launch.mjs:263-284`), which never reports `permission`, so a permission wait through a hand is read as `running` (shown as running minutes) — truthful-ish but indistinguishable from working.
+
+Inferred: `executionHost.result` should map `'permission'` to a waiting/paused answer with its own blocker kind (no attempt spent, or one explicit blocker the planner settles), and `handCheck` should say when the worker is held at a permission prompt if the host's own state says so. The exact Paseo `Status` for a permission-held agent was not observed here (not checked).
+
+### 4. Windows-path placement (follow-up `teach-samefolder-the-host-s-own-path-for-20261213`)
+
+Observed: `sameFolder` (`launch.mjs:145-148`) requires the reported folder to start with `/` and compares `realpathSync`/`resolve` results for exact equality. It is used by `primaryWorkspace` (156) and `checkWhere` (216-221), which archives the made session and refuses (`started the session in ... not in ...`) or, for primary research, refuses as uncertain. A reported `C:\...` therefore fails the `startsWith('/')` test and every start on such a host is archived and refused. No test exercises `sameFolder` or a non-POSIX path (grep over `tests/govkit/` finds no reference).
+
+Inferred: normalise both sides once (drive letter, separators, case-insensitive compare on a Windows host) and keep the "cannot verify" path only for a genuinely unreadable folder. Edge cases: a reported UNC path; a drive-relative path; `C:\` root; a POSIX host receiving a Windows path (must still refuse); case differences only.
+
+## Repository surfaces
+
+- `govkit/bin/lib/hand.mjs` — the hand-over record, take-in, check, `outFor`, `endHands`, `status`. Defects 1, 2, 3a-b meet here (`isOut` 122-124, `handRun` 510-698, `handWait` 808-851, `afterTakeIn` 852-862, `takeIn` 943-1033, `fileLoopEvidence` 1036-1055, `outFor` 1058-1066, `endHands` 1081-1120, `handCheck`/`checkOne` 1211-1290, `status` 1331-1379, `refuseUncertainPlanner` 1488-1492). `exists`.
+- `govkit/bin/lib/loop.mjs` — the loop engine, host and policy. `executionHost` 601-641 (`launch` 606-613, `result` 614-625), `recover` 408-455, `readLoopHands` 657-672, `startLoopHost`/`stopLoopHost`/`loopHostState` 504-548, `decideAttempt` 151-223. Defects 2 and 3e meet here. `exists`.
+- `govkit/bin/lib/launch.mjs` — launcher adapters. `messageReason` 81-85, `ensureWorkspace` 118-141, `canonicalFolder`/`sameFolder` 145-148, `primaryWorkspace` 151-165, `startWorker` 191-250 (`checkWhere` 201-221), `workerState` 263-284, `sessionOpen`/`sessionThere`/`closeSession` 395-435, `waitWorker` 580-601, `serviceAddress` 623-628, `CALL` 630-632, `NOT_SENT` 634, `createWithNotice` 643-661. Defects 3c, 3d, 3e, 4 meet here. `exists`.
+- `govkit/bin/lib/action.mjs` — `loopCommand` 373-449 (`status` 375-378, `start` 384-410, `run` 411-426, `stop` 427-441); `outFor` use at 1286; `loopQueue`/`loopTasks`/`pendingTasks` 358-372. `exists`.
+- `govkit/bin/govkit.mjs` — dispatch and usage (line 55); `doCheck` at 139 is what makes `status`/`next`/`start` run `handCheck`. `exists`.
+- `govkit/bin/lib/refusal.mjs` — `refuse` and `NOTHING_WRITTEN`; the one-line refusal shape. `exists`.
+- `govkit/bin/lib/session.mjs` — session *procedure memory* only (`.govkit/sessions/<id>.json`), not worker sessions; not a seam here. `exists but not used`.
+- A `status` module — none; `status` lives in `hand.mjs:1331`. `missing` (naming only).
+- A reconcile command (`hand resolve` / `hand confirm`) and its usage line — `missing`; grep over `govkit/bin/` and `govkit/rules/` finds only the refusal texts at `hand.mjs:816` and `1490`.
+- `govkit/rules/workers.md`, `govkit/docs/hand-over.md` — the behaviour the code implements (the check, the timer, the planner). Both `exists`; any fix must keep their wording true.
+- `govkit/docs/completion.md` — the Govkit-Worker-Usage trailer and cost reading. `exists`.
+- `tests/govkit/hand-return.test.mjs` — pins `handCheck` ownership/takeover/outside-session behaviour (290-400), the timer move (189-231), the one-time take-in and close (233-247), stop (160-188). `exists`.
+- `tests/govkit/hand-end.test.mjs` — pins `endHands` closing every worker session and removing wake-ups (37-57), and the end of a change (106-145). `exists`.
+- `tests/govkit/hand-packets.test.mjs` — pins the `## Workers` line of `status` (364-368). `exists`.
+- `tests/govkit/loop-hand.test.mjs` — pins the loop hand's identity, no notice/timer, the unfiled return and `fileLoopEvidence` (52-160, 246-325). No test covers `handCheck` over a loop hand. `exists but not used` for defect 1.
+- `tests/govkit/loop-cli.test.mjs` — pins `loop status`/`next`/`execute` sections, `outFor` and end-of-change loop stop (109-382). `exists`.
+- `tests/govkit/loop.test.mjs`, `tests/govkit/loop-prerequisites.test.mjs` — the engine and its admission. `exists`.
+- `tests/govkit/launch.test.mjs` — pins `startWorker` refusal and uncertainty (298-327), `workerState` (330-340), `waitWorker`/sessions elsewhere. `exists`.
+- `tests/govkit/launch-contract.test.mjs` — pins the operation contract (65-117), the service request (120-137), notice fallback (139-166), folder refusal (168-180), uncertain service answers (182-190), terminal and `waitWorker` states (216-243). `exists`.
+- `tests/govkit/hand-shared.mjs` — the fake Paseo (`FAKE` script, `BASE` answers, `fake()`, `fakeResearch()`) and scratch-repo helpers; the only fake-launcher helper. `exists`.
+- `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs` — `inRepo`, `ctx`, plan/start/review fixtures used by every hand and loop test. `exists`.
+
+## External sources
+
+None needed: the question is answered from the repository. One local check outside it: Node's `fetch` against a blocked port (`BAD_PORT`) gives `TypeError: fetch failed`, cause message `bad port`, no `code` — reproduced on this host with the same shape as the child in `launch.mjs:630-632`.
+
+## What this changes
+
+- Rules in a single guard on the check (`handCheck`) as the fix for the isolation defect, instead of teaching `checkOne` about the loop; the loop's own hand handling and `loopLines` stay the one owner. The planner timer and notice guards already exist for the loop (`hand.mjs:632,663`), so the check is the only missing one.
+- Rules in a close after a successful loop filing, in the loop's `file` step or `fileLoopEvidence`, with "cannot close" reported and not fatal.
+- Rules the four follow-ups in as separate slices with their own tests: `sameFolder`/`checkWhere` (launch.mjs:145-148, 201-221); the service-call classification (`CALL` 630-632, `NOT_SENT` 634, 651); the doubled `Error:` (`messageReason` 81-85, and `launch.test.mjs:313-322`); a reconcile verb (new `hand` sub-verb + usage + the two refusal texts). The last one is the only one that adds a command and so needs its own approved wording.
+- Rules a permission wait out of the failed-attempt path (`loop.mjs:614-625`) with a test on a `wait: {out: {status: 'permission'}}` fake, and leaves `waitWorker`'s own `permission` answer (pinned) unchanged.
+- Leaves `outFor`'s loop line as it is; the loop-between-workers case is already correct and tested (`loop-cli.test.mjs:324-339`).
+
+## Not checked
+
+- The exact Paseo `Status` a permission-held agent reports to `inspect` (only `paseo wait`'s `permission` was seen); `workerState` therefore may or may not be able to show it in `handCheck`.
+- Whether a loop hand's `session` is non-null in every host (terminal vs detached loop was read from the code, not run on a host).
+- The other three taken-up follow-ups' full history beyond `follow-up show` (their records' "What was seen" fields); no attempt was made to reproduce them.
+- No test was run: this unit is code inspection only, and the packet's proof asks for a report. Any change slice must run only the test files it touches (the six above plus `hand-return`, `hand-end`, `loop-cli`, `loop-hand`, `launch`, `launch-contract`).
+- Windows host behaviour (a real `C:\` reported cwd) was not exercised; the reading of `sameFolder` is from the code.
+
+## Supersedes
+
+None.
