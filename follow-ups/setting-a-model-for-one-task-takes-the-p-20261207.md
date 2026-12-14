@@ -15,6 +15,23 @@ none
 ## Not checked
 none
 
+## Merged from a-model-named-for-one-hand-over-is-recor-20261206
+A model named for one hand-over is recorded without the owner's words
+### Why it matters
+only the owner chooses a model, and `--model` on a hand-over can be passed by an agent on its own with nothing but the level "hand-over" to show for it; the change's choice already requires the words
+
+### What was seen
+plan model-selection, "One hand-over" and task 2.1; `govkit/needs.md` A11
+
+### Owner's words
+none yet
+
+### Possible approach
+none
+
+### Not checked
+none
+
 ## Record
 - entry: 1
 - kind: follow-up

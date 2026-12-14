@@ -28,5 +28,5 @@ none
 - summary: A model named for one hand-over is recorded without the owner's words
 - for: model-selection
 - seen-in: model-selection
-- status: open
-- note: open: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up
+- status: merged
+- note: merged: setting-a-model-for-one-task-takes-the-p-20261207 (the owner said: Yes)
