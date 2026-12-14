@@ -30,5 +30,5 @@ none
 - seen-in: templates-trimmed
 - project: none
 - raised-by: agent
-- status: open
-- note: open: accept.
+- status: taken
+- note: taken: code-design-and-test-separation-standard (the owner said: for the second item, as part of the planning will want comprehesnvie resarch not only into coding/architectural/design best practices and test driven development best practices but also agentic frameworks and how they ensure that agents align, review plans and implmentation with these standards. need to find a lightweight, minimum viable solution to ensure that all future projects hosted osgk are developed in a manner that doesnt result in this type of failures. also need research into the dagster etl project which has a much worse probelm in this regard and invetigate what contributed to that, what the probelms are and how govkit could prvent something like that happening in the future. YES)
