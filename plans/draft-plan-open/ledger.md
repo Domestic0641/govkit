@@ -622,3 +622,38 @@ Yes. Task 2.3's focused test in `tests/govkit/delivery-run.test.mjs` was written
 
 ## Findings
 - [dropped: Owner explicitly approved including deliver.mjs and delivery-run.test.mjs in this change (entry 8 approval); no code change needed] The plan's updated Meaning (Parts affected) and Task 2 steps 2.2–2.3 add an unrelated `deliver-check` fix in `govkit/bin/lib/deliver.mjs` and `tests/govkit/delivery-run.test.mjs` that is outside the approved simple item `draft-plan-open` (which covers only drafting a plan's Meaning on an open change branch without a plan file yet) · evidence: `records:items/draft-plan-open.md` ("What changes"), `plans/draft-plan-open/plan.md` (Parts affected and Task 2 steps 2.2–2.3), and diff `feb95f83b..74fdcf580` (`govkit/bin/lib/deliver.mjs`, `tests/govkit/delivery-run.test.mjs`) · touches: meaning
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: draft-plan-open
+action: execute
+route: delivered
+date: 2026-12-14
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: d15dc5fd1
+summary: task 1: no code change needed after entry 10 scope finding was dropped (owner approved)
+task: 1
+outcome: done
+worker: this session
+
+## Done
+No code changes needed: Task 1 was delivered in entry 6 (`feb95f83b`) and Task 2 in entry 9 (`74fdcf580`), and entry 10's scope finding was settled as dropped because the owner explicitly approved including `deliver.mjs` in this change.
+
+## Proof observed
+Code unchanged since passing delivery check `run 0004-8eb55a8f` (task 1: 36/36, task 2: 86/86, project check: passed): passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
