@@ -229,3 +229,114 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: reuse-passing-project-check
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: 1e041549-bd11-48e2-bbcd-4bb2f29456c2
+authority: none needed
+base: 15a85fce2
+summary: All 3 tasks delivered as planned; mechanical check and 1197 project tests passed with no findings.
+reviewer: same context · model unknown
+
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern="re-check|reuses.*project check" tests/govkit/deliver.test.mjs tests/govkit/complete-clones-and-checks.test.mjs` · exit 0 · 10 s
+    # Subtest: backgroundCheck: the prior check is forwarded, so a background run reuses unchanged proofs and the project check
+    ok 3 - backgroundCheck: the prior check is forwarded, so a background run reuses unchanged proofs and the project check
+      ---
+      duration_ms: 3322.087804
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9920.463203
+- task 2 · `node --test --test-name-pattern="check is not run again|ledger-only" tests/govkit/deliver.test.mjs` · exit 0 · 7.6 s
+    # Subtest: ledger-only plan written commit on the simple path keeps the passing project check and its input fingerprint; a plan.md change invalidates it
+    ok 2 - ledger-only plan written commit on the simple path keeps the passing project check and its input fingerprint; a plan.md change invalidates it
+      ---
+      duration_ms: 3485.968248
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7557.362526
+- task 3 · `node --test --test-name-pattern="stale|fresh|invalidated|uncertain" tests/govkit/delivery-run.test.mjs` · exit 0 · 9.8 s
+    # Subtest: invalidation: --fresh stops and invalidates an owned running check and starts a new generation
+    ok 6 - invalidation: --fresh stops and invalidates an owned running check and starts a new generation
+      ---
+      duration_ms: 2092.861389
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9783.244595
+
+## Mechanical check
+- Reused: the code is unchanged since the check at 15a85fce2; not run again: the proofs of tasks 1, 2, 3 (--fresh runs everything again).
+- Size: 7 files changed, +343 -26 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 404.9 s (expected 360 s)
+    Time: 404.9 s in the run, against 360 s at growing; 1197 tests
+    Test files over 150 s: none
+- Ran long: the project's check took 404.9 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 0408718a53e4; task 2 7921eea62d41; task 3 f438017f5fc6
+- Inputs: version 1 · project 6381c4d993943af243f8d3c18d3c5d5462de8985029e4ebc0947aca57c926a55 · proof 1 31db52e62351aa2920c4c5a77f7d2889388aae999355d178a1f520417a109965 · proof 2 890b93de298ab506900ef5174b5bf7f256b9f602bd828dc8d9b1d59380b17805 · proof 3 424954c262259d11a111f60a92498d417c3b328afe4ded40184151130b0c1357
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed
+- Checked on: code e353601c11631c0f2e0f283226c08c3df8cd387c · default branch 882701bcebf57dd4cac1e8edfb697e2608437772 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the mechanical check (run 0002-6f792841), the plan (`plans/reuse-passing-project-check/plan.md`), the 3 evidence entries in `plans/reuse-passing-project-check/ledger.md`, and the git diff (`e52a09afe..15a85fce2`) across all 7 changed files. The mechanical check passed all 3 task proofs and the full project check (1197 tests, 404.9 s), with `flags: none` (a ran-long follow-up was offered for 404.9 s vs 360 s expected).
+
+## Is each task delivered as planned?
+- Task 1: delivered as planned. `record-cmd.mjs` preserves `## Proofs run` and `## Mechanical check` on delivery-review short re-checks and validates them via `validateLedgerEntry`; `action.mjs` calls `fillDelivery(text, dc)` on delivery-review re-check drafts; `deliver.test.mjs` and `complete-clones-and-checks.test.mjs` prove re-check preservation and completion/merge reuse (proof exit 0, 3 passed).
+- Task 2: delivered as planned. `deliver.mjs` stabilizes `reviewBase` on the simple path across ledger-only `plan written` commits with unchanged `plan.md` blob while moving the base when `plan.md` changes; `deliver.test.mjs` proves both cases (proof exit 0, 2 passed).
+- Task 3: delivered as planned. `verification-run.mjs` adds lock-protected `invalidate` that stops only owned live trees, marks `invalidated` only after `liveness === 'stopped'`, and keeps `starting`/`uncertain`/unowned runs blocked; `deliver.mjs` invokes it in `initiateCheck` on stale inputs or `--fresh` and clears the old wakeup timer before starting a new generation; `delivery-run.test.mjs` proves stale, `--fresh`, and unowned/uncertain cases (proof exit 0, 6 passed).
+
+## Did anything unplanned change?
+No. All 7 changed files (`action.mjs`, `deliver.mjs`, `record-cmd.mjs`, `verification-run.mjs`, `complete-clones-and-checks.test.mjs`, `deliver.test.mjs`, `delivery-run.test.mjs`) are named by the tasks and `Parts affected`, and every edit stays inside its task's scope.
+
+## Was every action taken covered by an approval?
+none taken: compared evidence "Actions that needed a yes" (none across all 3 entries) against tasks' `Actions: none` and plan "Actions that need a yes" (`none`).
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. Result matches only the item `reuse-passing-project-check` (re-check mechanical-check preservation, ledger-only simple-path base stability, and safe stale/`--fresh` owned run invalidation) and stays clear of everything in "Not included".
+2. Tasks and `Parts affected` stayed inside the item.
+3. Every changed file is in `Parts affected`, the ratings (`risk low, openness low, reach middle`) still hold, and no unnamed requirement is made untrue.
+
+## Were the planned tests and documents made?
+Yes. All planned regression tests in `deliver.test.mjs`, `complete-clones-and-checks.test.mjs`, and `delivery-run.test.mjs` were written and passed in the mechanical check. No documents were planned.
+
+## What could be improved
+none
+
+## Findings
+none
