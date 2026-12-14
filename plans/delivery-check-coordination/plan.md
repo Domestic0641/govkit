@@ -353,14 +353,15 @@ Profile: executor: implement the pinned behavior and run its named proof; return
 
 ### 19. Reuse full check coverage only on the matching merge candidate
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Write: `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/deliver.mjs`
+Write: `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/complete-merge.test.mjs`
 Read: `tests/govkit/complete-clones-and-checks.test.mjs`
 Mechanical: ineligible: merge coverage and trusted settings require judgment
 Actions: none
 - 19.1 govkit/bin/lib/deliver.mjs: Expose the same typed, scoped validation for a reusable project-check component; a partial run or mutable text is not coverage for a full candidate. Serves review R4 (The project’s check runs once) and completion R6 (Predictable completion refusals are visible before delivery passes).
 - 19.2 govkit/bin/lib/complete.mjs: Use the validated coverage for existing completion readiness and final acceptance instead of trusting matching labels alone.
 - 19.3 govkit/bin/lib/integrate.mjs: Compare the actual candidate and effective trusted settings at the existing merge boundary. Keep the full fallback for changed or unknown inputs; do not redesign completion preflight.
-Proof: `node --test --test-name-pattern="coordination: merge coverage" tests/govkit/complete-clones-and-checks.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
+- 19.4 tests/govkit/complete-merge.test.mjs: Update `default-moved: the default branch moved while the merge was built` (finding 54.1) so its `check.command` moves `main` only during the merge check (not during `delivery-review`).
+Proof: `node --test --test-name-pattern="coordination: merge coverage|default-moved: the default branch moved while the merge was built" tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/complete-merge.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: executor: implement the pinned behavior and run its named proof; return any design or authority decision to the planner
 
