@@ -2291,3 +2291,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 52
+kind: delivery-review
+record: plan-ledger
+plan: delivery-check-coordination
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: f617425a6
+summary: Mechanical check run 0002-b1f5ac9b failed on deliver-times.test.mjs:59 (old file over limit follow-up not filed through reuse)
+reviewer: same context · model unknown
+
+
+## What was corrected
+Task 17 preserved the authenticated stored check in `initiateCheck`, fixing `delivery-run.test.mjs:521`. Mechanical check run `0002-b1f5ac9b` then ran the full project suite and passed all task proofs and `delivery-run.test.mjs`, but failed one test in `deliver-times.test.mjs:59`.
+
+## Checked against
+`.git/govkit/verification/delivery-check-coordination/run.json` (`0002-b1f5ac9b`) and `tests/govkit/deliver-times.test.mjs:59-68`.
+
+## Findings
+- [open] Mechanical check run 0002-b1f5ac9b failed `tests/govkit/deliver-times.test.mjs:59` (`an old file over the limit gives one offered follow-up, and a second run none`, `actual: 0, expected: 1`) because reusing a foreground check's published result did not preserve `over` (or recompute over-limit files from the reused timing) when `start` runs delivery-review. · evidence: `.git/govkit/verification/delivery-check-coordination/run.json` (`0002-b1f5ac9b`) and `tests/govkit/deliver-times.test.mjs:59-68` · touches: delivery
