@@ -36,7 +36,7 @@ Reach: high: The parts list spans plan validation, hand-over, the execution boun
 | One current check | Manual check, delivery start, route and direct reviewer hand | Attach to a current in-flight check or take its authenticated terminal result; do not select or start a fresh reviewer from pending or uncertain evidence. Prove one actual check across repeated unchanged requests and inspect the completed result, run identity and doubts in the launched packet. A current terminal failure may be reviewed as a failure, never as success. The same proof covers the later early-packet follow-up. |
 | Current evidence | Delivery, hold and release, and completion coverage | Match the effective snapshot, trusted default base and settings, checker identity, proof terms and covered scope; validate the recorded result itself. Changed inputs invalidate affected evidence; unknown inputs, unclear status or untrustworthy results cannot admit a packet as current or clear a verdict. Hold and release alone do not invalidate a passing review; show that a substantive change does. Check the actual candidate at merge when it differs; a narrowed result is not a full pass for a different scope. |
 | Background lifecycle | Status, timeout, notices and cleanup | Check launch, state and stop share one process reference. Prove running, completed and stopped states with a controlled child; exercise invalid, permission-denied, lost and uncertain references without calling them stopped or killing a process not proved to belong to the run. Check-specific wake-ups follow observed durations and the configured limits; terminal cleanup removes the wake-up and retries any deferred run cleanup without removing possibly live storage. |
-| Scope and cost | Snapshot proofs and project check | Reuse independent proof of the same command and inputs, or exact equivalent project-check evidence with the same selection and expected result. Credit full paths only, exclude incomplete outcomes, and retain deliberate pre-implementation red evidence only with its original terms, provenance and independently proven final behavior. Preserve same-run per-file timings through reuse; absent or untrusted timings remain unknown. Narrow the project check only on trustworthy coverage demonstrated against real affected paths; skip test execution only when that evidence establishes none can be affected. Otherwise run the configured check in full. |
+| Scope and cost | Snapshot proofs and project check | Reuse independent proof of the same command and inputs, or exact equivalent project-check evidence with the same selection and expected result. Credit full paths only, exclude incomplete outcomes, and retain deliberate pre-implementation red evidence only with its original terms, provenance and independently proven final behavior. Preserve same-run per-file timings through reuse; absent or untrusted timings remain unknown. Run the full configured project check when its relevant inputs change or prior coverage cannot be trusted. Do not select or skip project tests by changed path. |
 | Worker write scope | Plan validation, frozen hand, loop, and delivery attribution | A file entry stays one file. An explicit folder entry is a named subtree grant, including new files, and is pinned without widening it at hand-over or return. One rule matches path components across stages; demonstrate a valid child, a sibling or lookalike refused, and an exact file that does not turn into a folder grant. Unsafe or ambiguous targets and read/write overlap cannot expand authority. |
 
 ## Kit text proof
@@ -48,6 +48,12 @@ not applicable: no kit text changes
 - Key everything on the latest commit or always run the full check again: easy to explain but repeats work on hold, release and records-only commits and does not distinguish a changed merge candidate from the same check.
 
 ## Decisions
+### Keep path-based test selection separate
+- **Ask:** Keep the full configured project check when relevant inputs change, rather than adding a way to skip tests based on changed files now?
+- **Choice:** Keep file-based selection out of this change. Still reuse a trustworthy result for unchanged inputs, and do not run a separate task proof when independent evidence already proves it.
+- **Why:** The kit has no trusted source for which tests read a file, directly or indirectly. The owner said “Yes” to leaving that work out and revising the plan.
+- **Rejected:** Add a new way for projects to declare and prove affected test coverage now; that is a larger change and its safety is not yet shown.
+
 ### Explicit folders change what a worker may edit
 - **Ask:** May a task grant writes to a whole named folder and its descendants, including new files there, only when that folder is expressly named in the approved task?
 - **Choice:** Yes: exact files remain the default. Enable this wider grant only for explicit folder entries, with the same boundary validated in planning, pinned and displayed at hand-over, and checked by the loop and delivery. Existing exact-file tasks grant nothing more.
@@ -69,7 +75,7 @@ not applicable: no kit text changes
 - Assumes: the execution loop dependency and its hand/loop matcher landed (checked: `c1d6325a5` and the execution-loop-fixes review ledger).
 - Assumes: the existing expected-time scheme for task hands is not proof that mechanical-check wake-ups are correctly timed (checked: the follow-up reports premature wakes, and check and hand paths differ).
 - Risk: a stale or forged pass could clear a delivery or merge in every hosted project → require authenticated current evidence, prove the mismatch and uncertainty paths, and retain the merge guard for different candidate inputs.
-- Risk: test selection can miss indirect readers → use full checks when coverage is not established for the exact candidate, including uncertain changes to tests, check settings or dependencies; do not turn the general suite optimization into this work.
+- Risk: looking at changed paths can miss indirect readers → keep the full configured check for changed or unknown inputs and leave path-based selection out.
 - Risk: folder scope can permit unwanted writes or be bypassed with similarly named paths, traversal, symlinks or ambiguity → keep exact paths default, validate/pin the explicit subtree, enforce the same boundary at each stage and prove denial at its edges.
 
 ## How each scenario is shown
@@ -81,7 +87,7 @@ not applicable: no kit text changes
 | delivery-check-coordination | Tasks are sliced for cheap execution with clear edit boundaries | A worker weakens a check | The worker cannot pass by changing its proof, claiming a wider scope or substituting a different assignment. | proof |
 
 ## Not included
-- Keep suite runtime reduction, testing and live-check standards, independent re-review policy, and review treatment of benign differences with `verification-integrity`.
+- Leave project test selection or skipping by changed path for separate work under its existing follow-up; do not claim or close it as delivered here. Keep general suite runtime reduction, testing and live-check standards, independent re-review policy, and review treatment of benign differences with `verification-integrity`.
 - Leave execution worker overlap, permission waits, session closure, launch-edge classification, Windows placement and general refactoring standards separate. Check process recovery is not worker launch recovery.
 - No redesign of completion preflight or merge policy. Only the reuse guard for matching evidence is shared; a different candidate is a separate check. Keep implementation listings versus protected meaning and simple-path stops with `simple-revision-no-extra-stop`.
 - No new follow-up state writes in planning. Fold `start-independent-delivery-review-only-w-20261214` into `wait-for-mechanical-delivery-check-to-fi-20261213` for scope and proof, not as a second claim. `a-governed-plan-cannot-carry-a-folder-wr-20261214` is evidence of the validation gap; its status is not changed here.
@@ -97,188 +103,277 @@ not applicable: no kit text changes
 
 ### Tests
 
-- One test claim per behavior, with plain in-memory inputs for decisions and explicit adapters for effects. Use fake clocks and supplied observations, not real waits. Use one bounded real child only to prove process-reference and stop wiring; use existing `built` states for the handful of Git/packet/merge seams that cannot be trusted to a mock. Keep setups and cleanup small. Do not add tests that only search prose, invent a second suite lane, or run unaffected cases for reassurance.
-- The check-lifecycle and reviewer tests and the scope/evidence tests are paired with their runtime tasks by the proof commands below. They are written and observed first and separated into the one test-only checkpoint to make their pre-fix history inspectable (tasks 1–3). Their names use the `coordination:` prefixes in the proof commands. An intended red names the broken behavior; an import or fixture error is not evidence. Leave the pinned assertions unchanged after that commit except by governed correction.
-- Exact path, folder authority and two similar path cases · a return or delivery could widen one file into a subtree · pure path cases plus one governed hand in an existing copied repo · tests authored in task 2, runtime task 4.
-- Process status, ownership and stop · a false terminal report could reuse stale success or stop the wrong process · pure classification plus one local controlled child confirmed by the real adapter, with cleanup on failure · tests authored in task 1, runtime task 5.
-- Current result adoption · a mutated result or late child can bypass the intended input and scope gate · small identity table plus existing check-generation fixture with adapter counters, no real suite · tests authored in task 1, runtime task 6.
-- One launched check and terminal review packet including doubts, with hold/release and substantive-change controls · separate starts can choose a reviewer early or unnecessarily repeat work · one routed-flow fixture with fake host and counted check, plus direct no-hand refusal; the packet and check count are the same proof for both wait follow-ups · tests authored in task 1, runtime task 7.
-- Merge candidate coverage · a preflight might repeat unchanged work or pass a different candidate with stale success · real scratch merge of the minimal fixture, using a counted cheap check, not the project suite · tests authored in task 1, runtime task 8.
-- Wake-up timing and deferred cleanup · ordinary progress can wake the planner early, or a kept active run can be forgotten or deleted incorrectly · fake clock and host at the decision edge plus the existing completion fixture for retry · tests authored in task 1, runtime task 9.
-- Latest complete outcome and a genuine red baseline · incomplete or forged evidence could clear a task or make an authentic historical red stale · focused existing evidence and verdict fixtures, no long project check · tests authored in task 2, runtime task 10.
-- Proof and project-check selection · equivalent work can repeat, or a false match can hide a needed test · in-memory matrix of commands, scope, provenance and fallback, with existing fake-run counts only where needed · tests authored in task 2, runtime task 11.
-- Per-file timing recovery · timing can disappear at the snapshot or filing boundary, or accidentally come from another run · pure parser cases plus an existing copied delivery fixture for terminal adoption and ledger filing · tests authored in task 2, runtime task 12.
-- The delivery check is the one everyday project verification; do not run the suite separately from workers, the planner, or reviewers. On unchanged inputs, use the same completed verification; record command counts in the boundary fixture and time already reported by ordinary delivery. No suite-wide performance work, budget changes, production launch trial, or Windows action.
-- Ask the fresh plan reviewer to check for the simplest solution before anything is built: one policy decision per boundary, no I/O inside decisions that can be modeled in memory, no duplicate regression claim, and a clear reason for each real process or Git fixture and each remaining check invocation. Ask it to identify machinery or tests that can be dropped without weakening the proof, and whether the task order preserves the single test-only checkpoint.
+- Keep decisions in memory: plain inputs and outputs for policy, with Git, clocks, process state and writes at the edge. The named checks below use fake clocks and counted adapters by default. Use one controlled child only to prove process-reference/stop wiring, and copy existing `built` states only where real plan, hand, ledger or merge behavior is the claim. No sleeps, text pins, duplicate claims or additional broad runs.
+- The named baseline tasks below each own one pre-fix observation and their exact test writes. Commit all reviewed tests once, before runtime work. The paired runtime task carries the green proof; baseline observations are not standalone commands to rerun at delivery. Record selected and failed case names, cause and check invocation counts, not only an exit code. Do not rerun a failing case unchanged.
+- Task-to-requirement trace is in the baseline proof or first runtime step alongside the behavior. The kit's Realizes field only accepts the requirement changed by the item; it cannot name the other capabilities' unchanged requirements. Keep the changed planning scenario on the folder-boundary task and use the adjacent explicit trace for what each task actually serves.
+- Pin exact-file and explicit-folder boundaries · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 1, runtime in task 12.
+- Pin controlled process status and ownership · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 2, runtime in task 13.
+- Pin current terminal-result adoption · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 3, runtime in task 14.
+- Replace the pending-packet assertion with one admission proof · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 4, runtime in task 15.
+- Pin hold and release continuity · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 5, runtime in task 15.
+- Pin check coverage at the actual merge boundary · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 6, runtime in task 16.
+- Pin one measured wake and deferred cleanup · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 7, runtime in task 17.
+- Pin complete outcomes and authentic historical red proof · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 8, runtime in task 18.
+- Pin reuse of equivalent proof and the full-check fallback · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 9, runtime in task 19.
+- Pin timing provenance and preservation · the baseline assignment and paired final proof cover one bounded interface without another project run · tests in task 10, runtime in task 20.
+- The only everyday project verification is the delivery check. For changed or uncertain relevant inputs it runs the configured check in full; for authenticated unchanged inputs it uses the current result. No selector, suite budget or independent re-review policy changes.
+- Ask Astra to check whether any mechanism, real fixture or invocation can be removed without weakening proof, and to verify the single pending-to-terminal admission case and the one local test checkpoint in task 11.
 
 ### Documentation
 
-- `govkit/docs/action-command.md` · command users · user documentation · where a candidate snapshot is checked, when a fresh reviewer can start, and what an explicit folder grant means · task 13.
+- `govkit/docs/action-command.md` · command users · user documentation · where the candidate snapshot is checked, when a fresh reviewer can start, and what an explicit folder grant means · task 21.
 
-### 1. Pin check lifecycle and reviewer regressions
+### 1. Pin exact-file and explicit-folder boundaries
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Write: `tests/govkit/delivery-run.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`
-Read: `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/launch.mjs`
-Mechanical: ineligible: regression authoring observes a deliberate red baseline
+Write: `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/deliver.test.mjs`
+Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
 Actions: none
-- 1.1 tests/govkit/delivery-run.test.mjs: Pin the current-run evidence matrix and the process-reference/status/timeout and wake-up decisions; use table-driven data and fake time for branches and one controlled child only for adapter agreement and actual stop. Exercise the stale child and forged start record through the existing check boundary.
-- 1.2 tests/govkit/hand-rereview.test.mjs: Extend the routed-review fixture once: start and hand attempts while pending must not admit or select a reviewer; repeated unchanged requests must execute one check; each new independent packet contains the completed current result, identity and doubts. Add the hold/release continuity and a substantive invalidation case using the existing review state; do not add a second terminal-proof test for the duplicate follow-up.
-- 1.3 tests/govkit/complete-clones-and-checks.test.mjs: Pin one real candidate merge fixture with a counted cheap check: current full coverage avoids another run; a change to base, trusted settings, candidate code or scope does not reuse stale success. Cover deferred cleanup with a fake host and a controlled terminal transition using the existing completion fixture.
-Proof: Observe one name-filtered baseline run per affected proof group on the unchanged runtime; record each intended red, the actual check invocation count and any unexpected fault. Do not mark setup errors as red proof. These reviewed tests are pinned before runtime; final proofs are attached to their runtime tasks.
+- 1.1 tests/govkit/plan.test.mjs: Use pure path rows for explicit child, sibling/lookalike, exact bare path, traversal and read-only conflict; use a repository only for the validated path type.
+- 1.2 tests/govkit/loop.test.mjs: Replace the existing implicit-folder table: bare src is exact, src/ is a grant, and both dirty ownership and return checks still refuse lookalikes.
+- 1.3 tests/govkit/loop-hand.test.mjs: Extend the existing governed hand fixture for a folder entry passing planning and hand pinning, with a child allowed and sibling refused.
+- 1.4 tests/govkit/deliver.test.mjs: Pin exact-path delivery attribution for a named file and an identically named file elsewhere.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (write scope|exact attribution)" tests/govkit/plan.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/deliver.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves planning R16 (Allowed edit files separated from read files and A worker weakens a check), execution R7 (serial loop write boundary), and review R4 (The mechanical check).
 Where: a worker
-Profile: strong-architect: cross-entry-point proof judgment and smallest faithful fixtures
+Profile: executor: focused named pre-fix proof under the reviewed contract
 
-### 2. Pin scope, task evidence and timing regressions
+### 2. Pin controlled process status and ownership
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Write: `tests/govkit/plan.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/test-times.test.mjs`, `tests/govkit/deliver-times.test.mjs`
-Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/test-times.mjs`
-Mechanical: ineligible: regression authoring observes a deliberate red baseline
+Write: `tests/govkit/delivery-run.test.mjs`
+Read: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
 Actions: none
-- 2.1 tests/govkit/plan.test.mjs: Pin exact-file versus explicit-folder validation, valid descendants, read/write conflict and unsafe path cases as pure inputs; only repository-type validation needs an existing Git fixture.
-- 2.2 tests/govkit/loop-hand.test.mjs: Exercise the governed folder Write through the validated assignment and the pinned hand plus actual return gate; prove the sibling or exact-file grant stays outside, without another loop fixture if the existing one shows it.
-- 2.3 tests/govkit/deliver.test.mjs: Pin exact path attribution and incomplete latest outcome, and table-test proof overlap and coverage selection: unsupported command, filter/expected result mismatch, failed/missing run, changed dependencies and incomplete coverage keep the necessary proof/check. Include equivalent coverage and an independently established empty selection.
-- 2.4 tests/govkit/delivery-gates.test.mjs: Pin intentional red-baseline reuse after a narrow plan re-review, alongside a forged/moved base or non-test change that still fails.
-- 2.5 tests/govkit/test-times.test.mjs: Pin timing recovery and normalization over plain data; bad or conflicting rows and unknown sources must not make a time or pass.
-- 2.6 tests/govkit/deliver-times.test.mjs: Extend one existing delivery route fixture for reporter-to-ledger timing through current terminal reuse, and invalid or absent same-run timing evidence.
-Proof: Observe one name-filtered baseline run per affected proof group on the unchanged runtime; record the intended failing assertions, not fixture failures. The runtime tasks carry the green commands. Use one case per distinct regression and keep the same tests for the checkpoint.
+- 2.1 tests/govkit/delivery-run.test.mjs: Use a fake clock for liveness and timeout decisions and only one controlled child to show launcher/status/stop agree. Cover invalid, permission-denied, lost and unowned refs without treating them as proved stops.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (process reference)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves sessions R12 (Long verification returns without the owner chasing it) and review R4 (A proof or a check that runs long).
 Where: a worker
-Profile: strong-architect: test coverage and fixture judgments across shared boundaries
+Profile: executor: focused named pre-fix proof under the reviewed contract
 
-### 3. Checkpoint the reviewed tests before runtime changes
+### 3. Pin current terminal-result adoption
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/delivery-run.test.mjs`
+Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/verification-run.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 3.1 tests/govkit/delivery-run.test.mjs: Use the existing check boundary for genuine reuse, changed inputs or scope, forged or incomplete result, and late child. Test value-only identity cases in memory, with counters at the adapter for actual reuse.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (current result)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Trustworthy cumulative checks and The project’s check runs once).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 4. Replace the pending-packet assertion with one admission proof
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/delivery-run.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/verification-run.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 4.1 tests/govkit/delivery-run.test.mjs: Replace the existing notification case that sleeps and expects an unfinished reviewer packet. Drive pending then terminal through the host boundary with a controlled result and no sleep. Show one actual check/generation, record-only packet reads, no reviewer selection or hand while pending, one due hand after terminal recovery, and complete current result and doubts in every new independent packet. This is also the proof for the duplicate early-packet follow-up.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (review admission)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Who reviews the delivery and The mechanical check), review R5 (fresh reviewer packet), and owner-approvals R10 (Approved work can be held).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 5. Pin hold and release continuity
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/hand-rereview.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 5.1 tests/govkit/hand-rereview.test.mjs: Extend the current review state: hold and release alone retain the completed check and passing independent review; a substantive input change still invalidates it. Do not duplicate the admission fixture.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (hold continuity)" tests/govkit/hand-rereview.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Who reviews the delivery and The mechanical check), review R5 (fresh reviewer packet), and owner-approvals R10 (Approved work can be held).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 6. Pin check coverage at the actual merge boundary
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/complete-clones-and-checks.test.mjs`
+Read: `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/deliver.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 6.1 tests/govkit/complete-clones-and-checks.test.mjs: In the existing candidate-merge fixture count one cheap check. Match full coverage only for the current candidate; changes to code, base, trusted settings or scope must not reuse a stale pass.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (merge coverage)" tests/govkit/complete-clones-and-checks.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (The project’s check runs once) and completion R6 (Predictable completion refusals are visible before delivery passes).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 7. Pin one measured wake and deferred cleanup
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/delivery-run.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`
+Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/action.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 7.1 tests/govkit/delivery-run.test.mjs: Use a fake clock to pin a single appropriately timed wake and no extra timer after terminal state.
+- 7.2 tests/govkit/complete-clones-and-checks.test.mjs: Use the existing completion fixture to hold a possibly live run, then safely retry after proved stop; an unrelated or newer run must remain.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (check wake|deferred cleanup)" tests/govkit/delivery-run.test.mjs tests/govkit/complete-clones-and-checks.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves sessions R12 (Long verification returns without the owner chasing it) and completion R6 (Predictable completion refusals are visible before delivery passes).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 8. Pin complete outcomes and authentic historical red proof
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-gates.test.mjs`
+Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 8.1 tests/govkit/deliver.test.mjs: Check that the latest incomplete task outcome cannot be taken as delivered.
+- 8.2 tests/govkit/delivery-gates.test.mjs: Use the existing verdict fixture for a genuine deliberately red test-only baseline surviving a narrow re-review; forged, changed or non-test evidence remains refused.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (task outcome|red baseline)" tests/govkit/deliver.test.mjs tests/govkit/delivery-gates.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Trustworthy cumulative checks and A proof states an expected result) and execution R7 (settled task evidence).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 9. Pin reuse of equivalent proof and the full-check fallback
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/deliver.test.mjs`
+Read: `govkit/bin/lib/deliver.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 9.1 tests/govkit/deliver.test.mjs: Test the decision over plain input data and count invocations at the existing check edge. A verified equivalent result may avoid a separate proof; a scope, selection, command, expectation or provenance mismatch cannot. Changed or uncertain project inputs use the full configured check; there is no changed-path selector.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (proof reuse)" tests/govkit/deliver.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (The mechanical check and Trustworthy cumulative checks).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 10. Pin timing provenance and preservation
+Realizes: Tasks are sliced for cheap execution with clear edit boundaries
+Write: `tests/govkit/test-times.test.mjs`, `tests/govkit/deliver-times.test.mjs`
+Read: `govkit/bin/lib/test-times.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`
+Mechanical: ineligible: observes an intentional pre-fix regression
+Actions: none
+- 10.1 tests/govkit/test-times.test.mjs: Use plain data for valid, bad and conflicting rows; independent data cannot manufacture a time.
+- 10.2 tests/govkit/deliver-times.test.mjs: Extend the existing copied delivery fixture for snapshot report to ledger through terminal reuse, with absent or wrong-run timing remaining unknown.
+Proof: Observe one run of node --test --test-name-pattern="coordination: (timing recovery)" tests/govkit/test-times.test.mjs tests/govkit/deliver-times.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R9 (The delivery check shows what the tests cost).
+Where: a worker
+Profile: executor: focused named pre-fix proof under the reviewed contract
+
+### 11. Checkpoint the reviewed tests before runtime changes
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: none
-Read: `tests/govkit/delivery-run.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/plan.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/test-times.test.mjs`, `tests/govkit/deliver-times.test.mjs`
+Read: `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-run.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/test-times.test.mjs`, `tests/govkit/deliver-times.test.mjs`
 Mechanical: ineligible: the planner alone may make this authorized local commit
 Actions: One local test-only checkpoint after plan review and before runtime changes on `change/delivery-check-coordination`, committed by the planner from the reviewed worker-written tests only, so independent review can see the original regression tests predate the fix. No worker commits, history rewriting or push.
-- 3.1 (no file): After the two test-writing tasks have returned, inspect the complete diff and make the single authorized local commit of reviewed regression tests only. Record the commit and baseline observations before handing any runtime task. Do not alter reviewed assertions later except through a governed plan correction.
+- 11.1 (no file): After the two test-writing tasks have returned, inspect the complete diff and make the single authorized local commit of reviewed regression tests only. Record the commit and baseline observations before handing any runtime task. Do not alter reviewed assertions later except through a governed plan correction.
 Proof: Observe the named local commit in the actual change checkout: its parent has unchanged runtime, its diff contains only the reviewed regression tests, its ancestry precedes every runtime edit, and the relevant baseline observations are filed. Delivery review verifies the observation; no Git command in the snapshot can substitute.
 Where: here: one local test-only checkpoint in the change branch, with exact files supplied by reviewed worker returns
 Profile: strong-planner: verify test-only contents and record the checkpoint
 
-### 4. Use the same explicit write scope across plan, hand, loop and delivery
+### 12. Use the same explicit write scope across plan, hand, loop and delivery
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/deliver.mjs`
-Read: `tests/govkit/plan.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/deliver.test.mjs`
+Read: `tests/govkit/plan.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/deliver.test.mjs`
 Mechanical: ineligible: shared authority semantics across approval, hand and check
 Actions: none
-- 4.1 govkit/bin/lib/plan.mjs: Keep ordinary paths exact and enable only expressly written subtree paths. Use one in-memory path matcher for validation and step coverage; keep repository path type and safety observations at the edge. Treat protected, ambiguous, escaping or read-only overlaps as invalid rather than deriving broader authority.
-- 4.2 govkit/bin/lib/hand.mjs: Pin and display the literal approved file or subtree grant; apply the shared matcher on return and retry without widening an exact path or dropping the approved boundary.
-- 4.3 govkit/bin/lib/loop.mjs: Use the shared matcher for pinned writes and compare explicit dirty-file ownership without silently converting a file path to a subtree. Do not change worker lifecycle.
-- 4.4 govkit/bin/lib/deliver.mjs: Use that same write scope for changed-file attribution and later-task ownership; read-only paths and same basenames grant nothing. Preserve compatibility only where it cannot widen a pinned assignment.
-Proof: `node --test --test-name-pattern="coordination: (write scope|exact attribution)" tests/govkit/plan.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/deliver.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
+- 12.1 govkit/bin/lib/plan.mjs: Keep ordinary paths exact and enable only expressly written subtree paths. Use one in-memory path matcher for validation and step coverage; keep repository path type and safety observations at the edge. Treat protected, ambiguous, escaping or read-only overlaps as invalid rather than deriving broader authority. Serves planning R16 (Allowed edit files separated from read files and A worker weakens a check), execution R7 (serial loop write boundary), and review R4 (The mechanical check).
+- 12.2 govkit/bin/lib/hand.mjs: Pin and display the literal approved file or subtree grant; apply the shared matcher on return and retry without widening an exact path or dropping the approved boundary.
+- 12.3 govkit/bin/lib/loop.mjs: Use the shared matcher for pinned writes and compare explicit dirty-file ownership without silently converting a file path to a subtree. Do not change worker lifecycle.
+- 12.4 govkit/bin/lib/deliver.mjs: Use that same write scope for changed-file attribution and later-task ownership; read-only paths and same basenames grant nothing. Preserve compatibility only where it cannot widen a pinned assignment.
+Proof: `node --test --test-name-pattern="coordination: (write scope|exact attribution)" tests/govkit/plan.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/deliver.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: preserve scope and review trace across all consumers
 
-### 5. Give each verification child one safe process reference
+### 13. Give each verification child one safe process reference
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`
 Read: `tests/govkit/delivery-run.test.mjs`, `govkit/bin/lib/check-lock.mjs`
 Mechanical: ineligible: process ownership and timeout stop require judgment
 Actions: none
-- 5.1 govkit/bin/lib/launch.mjs: Use one representation and validation for process references needed by the check host; leave worker service-launch policy alone. A pid or parse success is not proof of run ownership.
-- 5.2 govkit/bin/lib/verification-run.mjs: Keep lifecycle classification pure over observed host facts and use the same host adapter/ref at claim, status, recovery and timeout. Distinguish live, proved stopped/timeout, lost and unknown; an older or unowned ref cannot be killed or treated as success.
-- 5.3 govkit/bin/lib/deliver.mjs: Use that adapter for the detached child and foreground check identity, keeping effects at the edge and no duplicate timer or generation.
+- 13.1 govkit/bin/lib/launch.mjs: Use one representation and validation for process references needed by the check host; leave worker service-launch policy alone. A pid or parse success is not proof of run ownership. Serves sessions R12 (Long verification returns without the owner chasing it) and review R4 (A proof or a check that runs long).
+- 13.2 govkit/bin/lib/verification-run.mjs: Keep lifecycle classification pure over observed host facts and use the same host adapter/ref at claim, status, recovery and timeout. Distinguish live, proved stopped/timeout, lost and unknown; an older or unowned ref cannot be killed or treated as success.
+- 13.3 govkit/bin/lib/deliver.mjs: Use that adapter for the detached child and foreground check identity, keeping effects at the edge and no duplicate timer or generation.
 Proof: `node --test --test-name-pattern="coordination: process reference" tests/govkit/delivery-run.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: review the liveness and safe stop boundary
 
-### 6. Adopt one authenticated terminal check for current inputs
+### 14. Adopt one authenticated terminal check for current inputs
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/verification-run.mjs`
 Read: `tests/govkit/delivery-run.test.mjs`
 Mechanical: ineligible: terminal result provenance and its failure modes require judgment
 Actions: none
-- 6.1 govkit/bin/lib/deliver.mjs: Make the existing initiator the only decision/entry point for foreground, detached and explicit checks. Reuse one input projection and reject wrong run identity, mutable or missing evidence, different project mode or selection, or stale input even if a headline says passed. Respect an explicit fresh request only after the previous run is known terminal.
-- 6.2 govkit/bin/lib/verification-run.mjs: Use the current generation’s published result as the authority; use the existing claim and terminal storage rather than a second store. Tie publication and adoption to the same identity; late or incomplete results cannot be promoted. Leave missing/unproved-stop states blocked.
-- 6.3 govkit/bin/lib/deliver.mjs: Keep pure reuse decisions separate from Git, snapshots and runner calls. Pass the pinned request including task/scope and trusted inputs through the detached boundary, and do no checkout, spawn or full check on an authenticated cache hit.
+- 14.1 govkit/bin/lib/deliver.mjs: Make the existing initiator the only decision/entry point for foreground, detached and explicit checks. Reuse one input projection and reject wrong run identity, mutable or missing evidence, different project mode or selection, or stale input even if a headline says passed. Respect an explicit fresh request only after the previous run is known terminal. Serves review R4 (Trustworthy cumulative checks and The project’s check runs once).
+- 14.2 govkit/bin/lib/verification-run.mjs: Use the current generation’s published result as the authority; use the existing claim and terminal storage rather than a second store. Tie publication and adoption to the same identity; late or incomplete results cannot be promoted. Leave missing/unproved-stop states blocked.
+- 14.3 govkit/bin/lib/deliver.mjs: Keep pure reuse decisions separate from Git, snapshots and runner calls. Pass the pinned request including task/scope and trusted inputs through the detached boundary, and do no checkout, spawn or full check on an authenticated cache hit.
 Proof: `node --test --test-name-pattern="coordination: current result" tests/govkit/delivery-run.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: shared evidence identity and concurrency boundary
 
-### 7. Require the completed check before choosing or handing a reviewer
+### 15. Require the completed check before choosing or handing a reviewer
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`
-Read: `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-packets.test.mjs`
+Read: `tests/govkit/delivery-run.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-packets.test.mjs`
 Mechanical: ineligible: review and approval hand-off needs judgment
 Actions: none
-- 7.1 govkit/bin/lib/deliver.mjs: Decide reviewer readiness from the current terminal result before applying the existing reviewer-selection policy; return a wait or refusal without picking a reviewer if it is not ready. The current failing result remains a failure with its doubts.
-- 7.2 govkit/bin/lib/action.mjs: Use the readiness outcome at review start, automatic route/wake and verdict/timing filing; retain a passing fresh review over hold and release only while the reviewed inputs and approval still hold.
-- 7.3 govkit/bin/lib/hand.mjs: Apply the same readiness gate to a direct hand and reuse at the last boundary before launching; assemble the packet from this current result only, with no pending or unrelated ledger fallback. Never start a new check from packet assembly.
-Proof: `node --test --test-name-pattern="coordination: (review admission|hold continuity)" tests/govkit/hand-rereview.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
+- 15.1 govkit/bin/lib/deliver.mjs: Decide reviewer readiness from the current terminal result before applying the existing reviewer-selection policy; return a wait or refusal without picking a reviewer if it is not ready. The current failing result remains a failure with its doubts. Serves review R4 (Who reviews the delivery and The mechanical check), review R5 (fresh reviewer packet), and owner-approvals R10 (Approved work can be held).
+- 15.2 govkit/bin/lib/action.mjs: Use the readiness outcome at review start, automatic route and terminal recovery, and verdict/timing filing; retain a passing fresh review over hold and release only while the reviewed inputs and approval still hold.
+- 15.3 govkit/bin/lib/hand.mjs: Apply the same readiness gate to a direct hand and reuse at the last boundary before launching; assemble the packet from this current result only, with no pending or unrelated ledger fallback. Never start a new check from packet assembly.
+Proof: `node --test --test-name-pattern="coordination: (review admission|hold continuity)" tests/govkit/delivery-run.test.mjs tests/govkit/hand-rereview.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: one admission decision without changing re-review policy
 
-### 8. Reuse full check coverage only on the matching merge candidate
+### 16. Reuse full check coverage only on the matching merge candidate
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/integrate.mjs`, `govkit/bin/lib/deliver.mjs`
 Read: `tests/govkit/complete-clones-and-checks.test.mjs`
 Mechanical: ineligible: merge coverage and trusted settings require judgment
 Actions: none
-- 8.1 govkit/bin/lib/deliver.mjs: Expose the same typed, scoped validation for a reusable project-check component; a partial run or mutable text is not coverage for a full candidate.
-- 8.2 govkit/bin/lib/complete.mjs: Use the validated coverage for existing completion readiness and final acceptance instead of trusting matching labels alone.
-- 8.3 govkit/bin/lib/integrate.mjs: Compare the actual candidate and effective trusted settings at the existing merge boundary. Keep the full fallback for changed or unknown inputs; do not redesign completion preflight.
+- 16.1 govkit/bin/lib/deliver.mjs: Expose the same typed, scoped validation for a reusable project-check component; a partial run or mutable text is not coverage for a full candidate. Serves review R4 (The project’s check runs once) and completion R6 (Predictable completion refusals are visible before delivery passes).
+- 16.2 govkit/bin/lib/complete.mjs: Use the validated coverage for existing completion readiness and final acceptance instead of trusting matching labels alone.
+- 16.3 govkit/bin/lib/integrate.mjs: Compare the actual candidate and effective trusted settings at the existing merge boundary. Keep the full fallback for changed or unknown inputs; do not redesign completion preflight.
 Proof: `node --test --test-name-pattern="coordination: merge coverage" tests/govkit/complete-clones-and-checks.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: check that changed candidates still receive their real guard
 
-### 9. Use one appropriately timed wake and retry deferred cleanup
+### 17. Use one appropriately timed wake and retry deferred cleanup
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/action.mjs`
 Read: `tests/govkit/delivery-run.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `govkit/bin/lib/launch.mjs`
 Mechanical: ineligible: balances notification cost, cleanup safety and generation ordering
 Actions: none
-- 9.1 govkit/bin/lib/deliver.mjs: Derive one check recovery wake from matching recent run durations and configured time bounds; separate pure delay choice from schedule effects and do not reschedule an ended generation.
-- 9.2 govkit/bin/lib/verification-run.mjs: Keep run and timer evidence for a possibly live check, then make deferred cleanup idempotent as soon as its own stop is proved.
-- 9.3 govkit/bin/lib/complete.mjs: Record cleanup retained for that ended change and use the same generation guard on a later retry; never delete a live or replacement generation.
-- 9.4 govkit/bin/lib/action.mjs: Let a named next/terminal recovery invoke the same cleanup path; avoid extra polling or a scan of unrelated runs.
+- 17.1 govkit/bin/lib/deliver.mjs: Derive one check recovery wake from matching recent run durations and configured time bounds; separate pure delay choice from schedule effects and do not reschedule an ended generation. Serves sessions R12 (Long verification returns without the owner chasing it) and completion R6 (Predictable completion refusals are visible before delivery passes).
+- 17.2 govkit/bin/lib/verification-run.mjs: Keep run and timer evidence for a possibly live check, then make deferred cleanup idempotent as soon as its own stop is proved.
+- 17.3 govkit/bin/lib/complete.mjs: Record cleanup retained for that ended change and use the same generation guard on a later retry; never delete a live or replacement generation.
+- 17.4 govkit/bin/lib/action.mjs: Let a named next/terminal recovery invoke the same cleanup path; avoid extra polling or a scan of unrelated runs.
 Proof: `node --test --test-name-pattern="coordination: (check wake|deferred cleanup)" tests/govkit/delivery-run.test.mjs tests/govkit/complete-clones-and-checks.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: distinguish run bounds from schedule policy
 
-### 10. Reuse only completed task evidence and genuine red baselines
+### 18. Reuse only completed task evidence and genuine red baselines
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`
 Read: `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-gates.test.mjs`
 Mechanical: ineligible: evidence provenance and deliberate red expectation require judgment
 Actions: none
-- 10.1 govkit/bin/lib/deliver.mjs: Expose only the latest complete task outcome for reuse; incomplete or newly reopened evidence cannot skip a hand or settle a task.
-- 10.2 govkit/bin/lib/action.mjs: Keep the original red expectation, eligible test-only scope and provenance pinned to its task. Accept that historical observation after later implementation or plan-only re-review only with independently checked current proof of the final behavior; keep the existing refusals for forgery, outdated terms and non-test changes.
+- 18.1 govkit/bin/lib/deliver.mjs: Expose only the latest complete task outcome for reuse; incomplete or newly reopened evidence cannot skip a hand or settle a task. Serves review R4 (Trustworthy cumulative checks and A proof states an expected result) and execution R7 (settled task evidence).
+- 18.2 govkit/bin/lib/action.mjs: Keep the original red expectation, eligible test-only scope and provenance pinned to its task. Accept that historical observation after later implementation or plan-only re-review only with independently checked current proof of the final behavior; keep the existing refusals for forgery, outdated terms and non-test changes.
 Proof: `node --test --test-name-pattern="coordination: (task outcome|red baseline)" tests/govkit/deliver.test.mjs tests/govkit/delivery-gates.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: no bypass of current verification
 
-### 11. Avoid overlapping proof runs and choose the smallest proven check
+### 19. Avoid overlapping proof runs without adding test selection
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/deliver.mjs`
 Read: `tests/govkit/deliver.test.mjs`, `govkit/bin/lib/test-times.mjs`, `govkit/bin/lib/config.mjs`
-Mechanical: ineligible: coverage proof and safe execution ordering require judgment
+Mechanical: ineligible: proof equivalence and safe execution ordering require judgment
 Actions: none
-- 11.1 govkit/bin/lib/deliver.mjs: Separate the pure choice of run/reuse/narrow/skip and scope identity from execution. Prefer independently recorded proof, then attributable equivalent successful project coverage, otherwise run the pinned command. Same filenames alone never establish equivalence; filters, expected status/output, settings or missing results cannot be ignored.
-- 11.2 govkit/bin/lib/deliver.mjs: Use an existing trusted runner declaration or independently established coverage only if it proves every affected input is covered, including indirect readers. An established empty selection may save the suite invocation, not required independent proofs. With no trustworthy coverage contract—including the kit’s current unproven changed-path selection—keep the full configured check. Do not add a generic selector, heuristics over docs or a public config knob for an unproven project.
-Proof: `node --test --test-name-pattern="coordination: proof and check selection" tests/govkit/deliver.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
+- 19.1 govkit/bin/lib/deliver.mjs: Separate the pure choice of run or reuse and the evidence’s scope from execution. Prefer independently recorded proof, then attributable equivalent successful project coverage, otherwise run the pinned command. Same filenames alone never establish equivalence; filters, expected status/output, settings or missing results cannot be ignored. Serves review R4 (The mechanical check and Trustworthy cumulative checks).
+- 19.2 govkit/bin/lib/deliver.mjs: Use the configured full project check for changed, uncertain or untrustworthy inputs. Do not add path-based selection, a new coverage contract, file-type heuristics, or a public config knob.
+Proof: `node --test --test-name-pattern="coordination: proof reuse" tests/govkit/deliver.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
-Profile: strong-architect: smallest supported selection, not a generic scheduler
+Profile: strong-architect: one proof where there is genuine equivalence, with an unchanged full-check fallback
 
-### 12. Keep trustworthy per-file timing evidence through reuse
+### 20. Keep trustworthy per-file timing evidence through reuse
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/bin/lib/test-times.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`
 Read: `tests/govkit/test-times.test.mjs`, `tests/govkit/deliver-times.test.mjs`
 Mechanical: ineligible: timing trust, scope and provenance need judgment
 Actions: none
-- 12.1 govkit/bin/lib/test-times.mjs: Use one pure parser and normalization decision for supported reporter records; invalid, ambiguous, incomplete or unrelated times stay unknown, never fabricated.
-- 12.2 govkit/bin/lib/deliver.mjs: Read the reporter from the actual snapshot root and recover missing times only from authoritative, same-run diagnostics. Preserve captured rows and run identity during verified reuse without rereading or rerunning a suite unnecessarily.
-- 12.3 govkit/bin/lib/action.mjs: File the valid current result into the existing timing record even when reused; do not mark incomplete or unavailable data as measured.
+- 20.1 govkit/bin/lib/test-times.mjs: Use one pure parser and normalization decision for supported reporter records; invalid, ambiguous, incomplete or unrelated times stay unknown, never fabricated. Serves review R9 (The delivery check shows what the tests cost).
+- 20.2 govkit/bin/lib/deliver.mjs: Read the reporter from the actual snapshot root and recover missing times only from authoritative, same-run diagnostics. Preserve captured rows and run identity during verified reuse without rereading or rerunning a suite unnecessarily.
+- 20.3 govkit/bin/lib/action.mjs: File the valid current result into the existing timing record even when reused; do not mark incomplete or unavailable data as measured.
 Proof: `node --test --test-name-pattern="coordination: timing recovery" tests/govkit/test-times.test.mjs tests/govkit/deliver-times.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: strong-architect: concise error handling and one source of timing data
 
-### 13. Correct the delivery-check user guide
+### 21. Correct the delivery-check user guide
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
 Write: `govkit/docs/action-command.md`
 Read: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/hand.mjs`
 Mechanical: ineligible: final wording
 Actions: none
-- 13.1 govkit/docs/action-command.md: Correct the user-facing account of candidate snapshot checks and waiting for completion; explain exact-file default and an expressly approved subtree without duplicating the governing policy.
+- 21.1 govkit/docs/action-command.md: Correct the user-facing account of candidate snapshot checks and waiting for completion; explain exact-file default and an expressly approved subtree without duplicating the governing policy. Serves review R4 (The mechanical check) and planning R16 (Allowed edit files separated from read files).
 Proof: Inspect the changed passage against the checked command and the folder/hand proof; it tells users where the check runs, what to wait for and what they must expressly authorize.
 Where: a worker
 Profile: strong-architect: plain wording and one maintained account
