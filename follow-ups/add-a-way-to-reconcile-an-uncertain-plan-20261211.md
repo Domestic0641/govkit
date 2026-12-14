@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: completed-session-starts-planning
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: execution-loop-runtime (the owner said: Yes)
