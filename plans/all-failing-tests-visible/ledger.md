@@ -584,3 +584,130 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: all-failing-tests-visible
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: none needed
+base: 9e134c509
+summary: Re-review finds Task 1's 200-character diagnostic bound fixes the test and project check failures, but Task 3 and the delivery still include the unapproved adoptedCheck change outside the approved item.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/delivery-results.test.mjs` · exit 0 · 25.3 s
+    # Subtest: timing: two distinct runs of the same slow check give one warning with both measurements
+    ok 34 - timing: two distinct runs of the same slow check give one warning with both measurements
+      ---
+      duration_ms: 532.937199
+      type: 'test'
+      ...
+    1..34
+    # tests 34
+    # suites 0
+    # pass 34
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 25262.148228
+- task 2 · `node --test tests/govkit/integrate.test.mjs tests/govkit/release.test.mjs` · exit 0 · 8.1 s
+        1..9
+    ok 21 - release
+      ---
+      duration_ms: 5970.821047
+      type: 'suite'
+      ...
+    1..21
+    # tests 29
+    # suites 1
+    # pass 29
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8038.354892
+- task 3 · `node --test tests/govkit/deliver.test.mjs tests/govkit/delivery-run.test.mjs` · exit 0 · 70.3 s
+    # Subtest: coordination: check wake — the first wake follows the check’s observed duration within its bounds, and ends with it
+    ok 69 - coordination: check wake — the first wake follows the check’s observed duration within its bounds, and ends with it
+      ---
+      duration_ms: 878.227983
+      type: 'test'
+      ...
+    1..69
+    # tests 69
+    # suites 0
+    # pass 69
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 70230.702523
+- task 4 · `node --test tests/govkit/records.test.mjs` · exit 0 · 0.6 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 21 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 28.929676
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 583.480711
+
+## Mechanical check
+- Size: 2 files changed, +16 -1 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: govkit/bin/lib/check-lock.mjs, govkit/bin/lib/integrate.mjs, govkit/bin/lib/release.mjs, tests/govkit/integrate.test.mjs, tests/govkit/release.test.mjs, govkit/bin/lib/verification-run.mjs, govkit/bin/lib/deliver.mjs, tests/govkit/deliver.test.mjs, tests/govkit/delivery-run.test.mjs, tests/govkit/records.test.mjs
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 392.4 s (expected 360 s)
+    Time: 392.4 s in the run, against 360 s at growing; 1191 tests
+    Test files over 150 s: none
+- Ran long: the project's check took 392.4 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 ea9c923b89d7; task 2 f91d8d943139; task 3 c74df8dd15d3; task 4 207c33bb7751
+- Inputs: version 1 · project d7fccbf17ef08778de85ea953801cdcc9b1e1522651026e6c1f4dfaaea973c24 · proof 1 bffcf7ceb5b8a26803f6da055c4d82b1f94c28ea116e092c0a0a6bf1c7144cae · proof 2 a3439f3e38e5341a711c1e2e76bb951734e61d76e76d441560660537e3e9d50f · proof 3 87df022c3a24524f90ca15fdc47d4c4e57596d56ff8a8efb8e480b7425f3b01d · proof 4 0444606aa55978a4f2d47e3eafb5d2cf1a2705f1cd177b49c073425572f5e56a
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed
+- Checked on: code 8eeb168b2cbe94999f167a34fa0a47fe81a7f99e · default branch f19a118115f975788d2858e39984081072148350 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the mechanical check at `9e134c509`, the diff since entry 6 (`7b463d4dc..9e134c509`), evidence entries 7 and 8, the updated plan `plans/all-failing-tests-visible/plan.md`, the plan ledger `plans/all-failing-tests-visible/ledger.md`, the approved item `records:items/all-failing-tests-visible.md`, and the cited follow-up `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md`.
+The mechanical check flagged `none` (all four task proofs and the project check passed; the project check ran 392.4 s against 360 s expected and a follow-up is offered).
+
+## Is each task delivered as planned?
+- **Task 1** (`govkit/bin/lib/proof-results.mjs`, `tests/govkit/delivery-results.test.mjs`): **passed**. `formatFailureInventory` now bounds each printed diagnostic line to at most 200 characters ending with `…`, a unit test covers both TAP and spec formats, and Task 1's proof (`exit 0`, 34/34) and the project check (`exit 0`, 1191 tests) both pass.
+- **Task 2**: unchanged since entry 6 (`exit 0`, 29/29).
+- **Task 3** (`govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-run.test.mjs`): **matches the amended task and passes proof (`exit 0`, 69/69)**, with no new code edits since entry 6. However, the amended Task 3.2/3.4 requirement to populate `code` and `onto` in `adoptedCheck` (citing `populate-code-onto-and-inputs-on-reused-20261214`) goes outside the approved item (see below).
+- **Task 4**: unchanged since entry 6 (`exit 0`, 21/21).
+
+## Did anything unplanned change?
+No files outside task write scopes changed. Relative to the amended plan, the `adoptedCheck` change in `govkit/bin/lib/deliver.mjs` and its assertions in `tests/govkit/delivery-run.test.mjs` are now named in Task 3.2 and 3.4, though they remain outside the approved item `all-failing-tests-visible`.
+
+## Was every action taken covered by an approval?
+none taken: Evidence entries 7 and 8 both report `Actions that needed a yes: none`, matching every task's `Actions: none` and the plan's `Actions that need a yes: none`.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. **Result vs item:** **fails**. The `adoptedCheck` change in `govkit/bin/lib/deliver.mjs` (populating `code` and `onto` from `CHECKED.exec(mech)` on reused passed background runs) and its assertions in `tests/govkit/delivery-run.test.mjs` go outside `items/all-failing-tests-visible.md` (`What changes` and `Follow-ups taken up`). Even though Task 3 was amended to ask for it as "owner-directed follow-up `populate-code-onto-and-inputs-on-reused-20261214`", `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` has `raised-by: agent`, `status: offered`, and `Owner's words: none yet`, and no owner approval for it exists in `items/all-failing-tests-visible.md` or `plans/all-failing-tests-visible/ledger.md`.
+2. **Tasks and Parts affected vs item:** **fails**. Task 3.2 and 3.4 go outside the approved item by adding `populate-code-onto-and-inputs-on-reused-20261214` without owner approval.
+3. **Files, ratings, and unnamed requirements:** Every changed file is listed in Parts affected, ratings still hold, and Task 1's 200-character diagnostic line bound resolves the `review` R4 capped-display regression from entry 6 so no unnamed requirement is made untrue.
+
+## Were the planned tests and documents made?
+No documents were planned. Task 1's new 200-character diagnostic-bound test was added to `tests/govkit/delivery-results.test.mjs`, and all four task proofs and the project check passed in the mechanical check.
+
+## What could be improved
+none
+
+## Findings
+- [open] Task 3 and the delivery include work outside the approved simple-path item `all-failing-tests-visible`: `adoptedCheck` in `govkit/bin/lib/deliver.mjs` populates `code` and `onto` from `CHECKED.exec(mech)` with matching assertions in `tests/govkit/delivery-run.test.mjs`, added to Task 3.2/3.4 as "owner-directed follow-up `populate-code-onto-and-inputs-on-reused-20261214`", but neither `records:items/all-failing-tests-visible.md` nor `plans/all-failing-tests-visible/ledger.md` approves it and `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` records `raised-by: agent`, `status: offered`, `Owner's words: none yet` · evidence: `plans/all-failing-tests-visible/plan.md` Task 3.2 & 3.4, `records:items/all-failing-tests-visible.md` (`What changes` and `Follow-ups taken up`), `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` · touches: tasks
