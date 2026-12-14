@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: loop-filing-and-timeout
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: simple-revision-no-extra-stop (the owner said: Yes)
