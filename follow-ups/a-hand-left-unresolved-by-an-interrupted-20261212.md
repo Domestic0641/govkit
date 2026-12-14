@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: atomic-task-slicing
 - project: none
-- status: open
-- note: open: Accept merge
+- status: dropped
+- note: dropped: 1 - as long as we don't lose the evidence from these that could be rleevent to planning

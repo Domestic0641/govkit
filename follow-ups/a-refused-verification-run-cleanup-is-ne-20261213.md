@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: convergence-hardening
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: 1 - as long as we don't lose the evidence from these that could be rleevent to planning

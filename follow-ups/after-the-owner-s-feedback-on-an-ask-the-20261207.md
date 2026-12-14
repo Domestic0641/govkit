@@ -29,5 +29,5 @@ none
 - for: owner-approvals
 - seen-in: profiles
 - project: none
-- status: open
-- note:
+- status: dropped
+- note: dropped: 1 - as long as we don't lose the evidence from these that could be rleevent to planning

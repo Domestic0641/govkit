@@ -29,5 +29,5 @@ none
 - for: research
 - seen-in: loop-filing-and-timeout
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: 1 - as long as we don't lose the evidence from these that could be rleevent to planning

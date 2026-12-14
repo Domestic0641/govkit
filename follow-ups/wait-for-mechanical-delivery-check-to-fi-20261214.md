@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: phase-one-follow-up-hygiene
 - project: none
-- status: open
-- note:
+- status: dropped
+- note: dropped: 1 - as long as we don't lose the evidence from these that could be rleevent to planning
