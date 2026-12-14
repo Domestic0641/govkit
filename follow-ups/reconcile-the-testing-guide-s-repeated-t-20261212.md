@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: atomic-task-slicing
 - project: none
-- status: open
-- note: open: Accept merge
+- status: taken
+- note: taken: verification-integrity (the owner said: Yes)
