@@ -20532,3 +20532,996 @@ not); review R2's exact current wording for section A's partial slice.
 
 ## Supersedes
 none
+
+---
+
+entry: 263
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 48af87a75
+summary: Plan and plan-ledger template audit delta against main, repeated lines, no-evidence keeps, and target sizes
+concerns: templates-trimmed
+status: open
+
+## Question
+Which repository surfaces and exact sentences in `govkit/records/plan.md` and `govkit/records/plan-ledger.md` must be kept, trimmed, moved to a shared line, or moved to design notes / cut to carry out the `templates-trimmed` item at current `main` (48af87a75)?
+Specifically:
+1. What changed in `govkit/records/plan.md` and `govkit/records/plan-ledger.md` since research report 109 (2026-12-09), including from `two-phase-path-driven-planning`, `mechanical-execution-loop`, and `delivery-check-coordination`?
+2. What are their exact current byte sizes and `govkit/text-limits.txt` entries?
+3. For every sentence/unit in both files, what is its placement verdict under `capabilities/kit-text.md` and `govkit/docs/placement.md` (keep, command-owned/remove, duplicate, move to shared line, outside-fence prose to design notes or cut), verifying against current `govkit/bin/` code so no required field, heading, `when:` condition, or command-unchecked guidance is lost?
+4. Where do repeated lines ("not applicable", reviewer instructions, etc.) appear in these two files, and how can they be stated once for all templates?
+5. Which kept sentences have no evidence found (so the plan can list them for the owner to keep or cut)?
+6. What are the projected byte sizes after trimming (compared to the item's ~6 KB for `plan.md` and ~9 KB for `plan-ledger.md`)?
+
+Decision served: determines the exact edits, shared-line design, no-evidence keep list, and byte targets for `plan.md` and `plan-ledger.md` in the plan.
+
+## Where to look
+Repository and project records only (openness is low, so no outside reading):
+- `govkit/records/plan.md` and `govkit/records/plan-ledger.md`
+- `records` branch: research report 109 (2026-12-09)
+- `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`
+- Relevant `govkit/bin/` parsers/checkers/renderers (`records.mjs`, `record-cmd.mjs`, `plan.mjs`, `action.mjs`, `render.mjs`) to verify what commands actually write or check.
+
+## Budget and stop
+Complete coverage of both files at 48af87a75; stop once every unit has a verified verdict, no-evidence keeps are listed, and projected sizes are calculated.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand templates-trimmed --unit research --questions 1`) to keep repository reading out of the planner's context.
+
+---
+
+entry: 264
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 48af87a75
+summary: Remaining record templates audit delta against main, outside-fence prose, no-evidence keeps, and target sizes
+concerns: templates-trimmed
+status: open
+
+## Question
+Which repository surfaces and exact sentences in all remaining files under `govkit/records/` (other than `plan.md` and `plan-ledger.md`: e.g. `README.md`, `capability.md`, `follow-ups.md`, `governance-ledger.md`, `header.md`, `items.md`, `research.md`, and any other files present) must be kept, trimmed, moved to a shared line, or moved to design notes / cut to carry out `templates-trimmed` at current `main` (48af87a75)?
+Specifically:
+1. List every file currently in `govkit/records/` with its exact current byte size and `govkit/text-limits.txt` entry.
+2. What changed in these files since research report 110 (2026-12-09), including `phase-one-follow-up-hygiene`, `two-phase-path-driven-planning`, and `rules-trimmed` (e.g. `testing-guide.md`)?
+3. For every sentence/unit in each template file, what is its placement verdict under `capabilities/kit-text.md` and `govkit/docs/placement.md` (keep, command-owned/remove, duplicate, move to shared line, outside-fence prose to design notes or cut), verifying against current `govkit/bin/` code?
+4. Which text is never shown to any agent (e.g. `README.md` or prose outside template fences) and should go to `govkit/design.md` / `govkit/docs/` or be cut?
+5. Which kept sentences have no evidence found (to list in the plan for the owner to keep or cut)?
+6. What are the projected byte sizes after trimming (compared to the item's ~9 KB total for the other templates)?
+
+Decision served: determines the exact edits, removals, design-note moves, no-evidence keep list, and byte targets for all remaining files in `govkit/records/`.
+
+## Where to look
+Repository and project records only (openness is low, so no outside reading):
+- All files in `govkit/records/` other than `plan.md` and `plan-ledger.md`
+- `records` branch: research report 110 (2026-12-09)
+- `capabilities/kit-text.md`, `govkit/docs/placement.md`, `govkit/text-limits.txt`
+- Relevant `govkit/bin/` parsers/checkers/renderers to verify what commands write or check.
+
+## Budget and stop
+Complete coverage of all remaining `govkit/records/` files at 48af87a75; stop once every unit has a verified verdict, outside-fence dispositions are clear, no-evidence keeps are listed, and projected sizes are calculated.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand templates-trimmed --unit research --questions 2`) to run in parallel with question 1 and keep repository reading out of the planner's context.
+
+---
+
+entry: 265
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 48af87a75
+summary: Code, tests, docs, kit-text proof checks, and end-to-end verification seams for trimming record templates
+concerns: templates-trimmed
+status: open
+
+## Question
+Which code surfaces, tests, docs, kit-text checks, and verification seams are affected by trimming `govkit/records/*` at current `main` (48af87a75)?
+Specifically:
+1. How do `govkit/bin/lib/records.mjs`, `render.mjs`, `record-cmd.mjs`, `action.mjs`, `plan.mjs`, and `text-limits.mjs` parse, render, and validate `govkit/records/*`? What structural invariants (fences, headings, field lines, `instruction:`, `when:` conditions, shared-line placement) must remain intact, and does saying repeated lines "once for all templates" require any code change (or can it live in `header.md` / `records.mjs` / existing rendered output)?
+2. Which tests in `tests/govkit/` pin specific template wording, headings, fields, or byte sizes, and which tests would fail if template prose or `README.md` is trimmed/removed?
+3. How do `govkit/bin/text-limits.mjs --lower`, the kit-text sentence-place proof (`kit-text` R3), and `govkit/manifest` (if `README.md` or any file is removed) work for template edits?
+4. How are `govkit/docs/what-every-record-asks.md`, `govkit/design.md`, and any other docs affected?
+5. How did `cards-trimmed` and `rules-trimmed` satisfy their "A change run end to end on the trimmed ..." verification criterion, and what is the smallest complete verification (scratch tests vs live trial) needed for `templates-trimmed`?
+
+Decision served: determines whether any code or manifest changes are needed for shared lines / file removal, which tests and docs must be updated, how kit-text proofs are checked, and how end-to-end verification is planned.
+
+## Where to look
+Repository and project records only (openness is low, so no outside reading):
+- `govkit/bin/lib/records.mjs`, `render.mjs`, `record-cmd.mjs`, `action.mjs`, `plan.mjs`, `govkit/bin/text-limits.mjs`, `govkit/manifest` (or release manifest)
+- `tests/govkit/*.test.mjs`
+- `govkit/docs/what-every-record-asks.md`, `govkit/design.md`, `govkit/docs/placement.md`
+- `records` branch: plans/ledgers for `cards-trimmed` and `rules-trimmed` (especially their end-to-end verification approach).
+
+## Budget and stop
+Complete coverage of code, tests, manifest, docs, and prior trim plans at 48af87a75; stop once all affected seams, test pins, and verification options are mapped.
+
+## Handed to
+Handed to a fresh research worker (`govkit hand templates-trimmed --unit research --questions 3`) to run in parallel with questions 1 and 2.
+
+---
+
+entry: 266
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 48af87a75
+summary: Remaining record templates (excl. plan/plan-ledger) are 24,800 B gross; report 110 verdicts still hold except the phase-one-follow-up-hygiene and two-phase deltas plus new testing-guide.md; carrying out keep-only leaves ~8,749 B of units for the seven 110 files (~9 KB item) plus ~2,850 B testing-guide, and ~6.5 KB never reaches an agent
+concerns: templates-trimmed
+answers: 2
+outcome: answered
+
+## Answer
+Observed at main 48af87a75 unless marked inferred. This delta-audits research report 110 (2026-12-09, base 029ea74bf, on records branch) against current files and current `govkit/bin/`; it does not redo 110's 335-unit tables where text and code are unchanged, and re-verifies every unit whose text, home or code changed.
+
+### 1. Files, exact sizes, text-limits (all `exists`, limits equal size)
+`govkit/records/README.md` 3272 (`file records/README.md 3272`); `govkit/records/capability.md` 2278; `govkit/records/follow-ups.md` 1631; `govkit/records/governance-ledger.md` 5478; `govkit/records/header.md` 777; `govkit/records/items.md` 4204; `govkit/records/research.md` 4310; `govkit/records/testing-guide.md` 2850. Total remaining-scope 24,800 B (excl. `plan.md` 11289 and `plan-ledger.md` 19114, question 1). Every limit in `govkit/text-limits.txt` equals current size, so any trim must be followed by `node govkit/bin/text-limits.mjs --lower` and any raise/new line needs owner's yes (placement.md "The size limits").
+
+### 2. Changed since report 110 (029ea74bf -> 48af87a75)
+Only three commits touch remaining-scope files: `8af32cc90` planning-redesign/two-phase (2026-12-10), `d7c728b3a` rules-trimmed (2026-12-12), `e594f22e5` phase-one-follow-up-hygiene (2026-12-14). `capability.md`, `header.md`, `items.md`, `research.md` are byte-identical to 110's base. Deltas:
+- `README.md` +63 B: appends "Follow-ups may also move to merged and append merged detail" to the ledger-exceptions sentence (lines 10-13). Verdict unchanged: duplicate/command, never shown to an agent (see 4); the merged behaviour is built (`follow-up.mjs` STATUSES/MOVES/merge, commits `## Merged from` blocks), so sentence is command-owned, not evidence for keeping prose.
+- `follow-ups.md` +62 B gross: outside-fence line now "status, note, and appended merge blocks change" (command/`follow-up.mjs` appendMergedBlock+setFoot, never shown); inside fence adds `- raised-by: <owner | agent>` and `merged` in status enum. Both are command-written data (`commitFollowUp` writes raised-by; `records.mjs` OPTIONAL includes raised-by for legacy): verdict command-data, keep the key/enum in template only until/unless code holds them (see 3 caveat), evidence is the building plan itself, not an independent problem.
+- `governance-ledger.md` -108 B gross, three edits: (a) planning-redesign rewrote "Shown to the owner" instruction (now "...from the items, purposes, "What comes next" and the Phase 1 ratings for what starts now (each with its reason)..."): still command verdict — `action.mjs` fillIntentApproval/intentShown composes and replaces it; rewording does not cure P1. (b) phase-one removed the open-follow-ups sentence from "What it serves" (When: simple) and removed `> When: beyond` from "What comes next" and "Follow-ups read" (now always due), and added to "Follow-ups read": "Include any offered, duplicate, or obsolete follow-ups to keep, merge, or drop in this Phase 1 ask." Removing the two When lines is correct data change (`records.mjs` dueText/sectionsFor, `plan.mjs` CONDITIONS); the new sentence is a keep-verdict instruction for the approval writer but has no evidence beyond its own plan (phase-one-follow-up-hygiene) — list in 5.
+- `testing-guide.md` is new in this scope: rules-trimmed renamed `govkit/standards/testing-guide.md` -> `govkit/records/testing-guide.md` (86% similarity, only the HTML comment reworded to "Copy this template..."), and `govkit/standards/testing.md:19` now says "To create a guide, copy `govkit/records/testing-guide.md`". Install tests (`tests/govkit/install.test.mjs:43-50,93,198`) assert old standards path absent/new records path installed. Report 110 did not audit it (it was a standard then).
+- No change since 110 to: the dead governance `review` entry, the two untrue research sentences, the repeated "Any section may be answered..." line, or any command behaviour relied on below (re-checked in current code, 3).
+
+### 3. Placement verdicts per file (kit-text R1/R3 test in placement.md rows 0-8; P1=command does it row1, P2=template row2, P3=card minimum, P4=shared-once row6, P6=never-shown/no-evidence rows, P7=evidence)
+110's per-unit verdicts stand verbatim for unchanged text. Current-code re-verification: `render.mjs:15-29 templateOf` returns only first fence after `## Entry kind:`; `framework.mjs:454-458 recordSections` reads only README first table (id/kind/entry-kinds, cols 1/2/4); `records.mjs:88-98 entryDef` reads When/Optional/(written by the command)/foot keys/enums from inside fences, `headerKeys()` reads key lines of `header.md`, `REQUIRED` already lists header keys; `check-cards.mjs:12-17` requires a `> ` instruction in every template section (try/catch skips missing); `plan.mjs checkItem/itemNotes` still refuses scenario/requirement shapes and notes >12-word titles/>60-word Why; `record-cmd.mjs:32` still maps `intent-review`->governance-ledger/review and no card in `govkit/cards/` produces it (records `ledger.md` now 68 approvals + 2 withdrawn, still 0 review); no command updates a research question's status (records follow-up a-research-report-does-not-close-the-que-20261206 is now `taken` by research-completeness, but `research.md:6-7` text is still untrue today — no code found); `action.mjs` still writes checked/recorded, "none known" (Actions that need a yes) and "none open".
+
+Per file, exact non-keep sentences/units to trim/move/cut (keep set = headings, placeholders, section instructions judged in 110; line=text lines at 48af87a75):
+- `README.md` (3272): KEEP only title (l.1) and first-table rows (14-24, data for recordSections; note `review` in l.20 row must drop together with governance review entry). CUT/MOVE-TO-DESIGN: l.3 "Two kinds of record, kept apart", ll.5-13 artifacts/ledgers definitions incl. exceptions+merged sentence (duplicate `govkit/design.md:72-74`, command-owned exceptions in finding/follow-up/item code), ll.26-37 "Where each thing lives" table (command-owned paths), ll.39-47 three-branches bullets (command-owned `git-store.mjs`), ll.49-51 evidence/ support-files paragraph (remove: nothing uses `evidence/` beside ledger — re-searched bin/plans, still false), ll.53-54 state-derived (command), l.56 credentials (duplicate always rule), ll.58-60 header/list sentences (command/duplicate). Whole file never printed to an agent.
+- `header.md` (777): KEEP l.11 `summary:` only as writer-filled field. CUT-AS-PROSE/COMMAND-DATA ll.1-10 key placeholders (command writes all but summary; `REQUIRED`/`headerKeys` hold keys) — CAVEAT: ll.1-11 are read as data today (`records.mjs headerKeys`, `record-cmd.mjs:82 fieldTexts`), so deleting key lines requires first moving keys into code or record-cmd breaks; same caveat for every "command" key/marker line below. CUT l.13 foot sentence (duplicate of `## Record` fences, never read).
+- `follow-ups.md` (1631): KEEP fence shape/headings/instructions ll.13-36 except below. COMMAND: ll.3-9 outside fence (one-file-per, command writes header/lists, only status/note/merge-blocks change, title/foot location — never shown, fence shows shape); l.17-18 "`--why` is one line, without `<` or `>`" (move to `follow-up add` usage; short form never shows template); ll.26-29 Owner's-words prose beyond marker; foot ll.38-45 header/for?/seen-in/project/raised-by/status/note lines are command-written data except `for:` (keep as judgment field, also rules/follow-ups). DUPLICATE/SHARED: l.20 "Any section may be answered..." (see shared line).
+- `capability.md` (2278): KEEP purpose bullets ll.27-31 and headings. OUTSIDE-FENCE CUT: ll.3-10 lead (duplicate design.md/always rule 1, command-owned file locations, fence shows title/foot — never shown). DUPLICATE inside fence: ll.20-24 Why/Who/Scope/Success instruction lines repeat placeholders ll.27-31 (keep one). SHARED: l.25 not-applicable line. COMMAND: ll.34-35 foot header/summary/authority prose; requirements entry ll.40-42 outside fence ("Changed only by completion... No one edits...by hand" — command-owned `complete.mjs`, never shown) and whole requirements fence ll.45-62 shape (`# name`, `## Requirements`, written-by-completion prose, scenario placeholders, `(plan <name>)`) is command-written, no agent drafts it — trim fence to heading/marker data only if code migration done, else keep as data spec for complete.mjs parser (`plan.mjs:121-140`); outside ll.65-67 number-removed/scenario-unique sentences: duplicate/command (`complete.mjs` writes (removed), `plan.mjs` refuses repeats), never shown.
+- `governance-ledger.md` (5478): KEEP approval sections/instructions ll.22-90 as judged in 110 (headings, When: lines ll.50,54,59,64,74 as data, judgement prose), minus: OUTSIDE ll.3-11 (duplicate README/design, command header/append, When mechanism explained — never shown; `dueText` is code); COMMAND ll.16-20 header keys+checked/recorded prose, ll.23-26 Approved prose (marker only), ll.29-40 Shown-to-owner prose (marker only, `intentShown` replaces), l.45-46 "Leave it empty...command then writes "none known"" (keep "Optional" data word l.43), l.46-47 ask-prints sentence (duplicate always rule 1), ll.87-88 "command writes "none open"..." (keep instruction to answer, cut command clause); DUPLICATE ll.70-71 "Judge it by the rule capabilities" (planning card Ref); REMOVE whole review entry ll.93-116 (dead kind, 824 B at 110; also remove `review` from README table l.20 and `intent-review` mapping `record-cmd.mjs:32` or entryDef/templateOf will fail for that kind); COMMAND withdrawn entry ll.120-131 prose (marker/heading data only, `action.mjs withdrawnEntry` writes whole entry). SHARED: l.102,128 not-applicable lines (in dead/withdrawn entries — fall with them).
+- `items.md` (4204): KEEP fence ll.19-95 headings/placeholders/judgement instructions as 110. OUTSIDE CUT ll.3-14 (command file/state-derived, duplicate fence shape — never shown) and ll.104-107 after fence (command scenario-by-name `plan.mjs:452`, legacy-items sentence remove — reader code holds it, never shown). COMMAND: ll.31-32 "objectives are in AGENTS.md" (not built: planning inputs could print them), ll.41-42 owner-sees-it (ask prints it), ll.61-66 scenario-format/requirement-sentence/offers-scenarios block (plan.mjs refuses format with fix; "Offer concrete scenarios..." is a planning-card step P2/P3 not a field; "changed requirement written whole" duplicates l.83 placeholder), ll.70-71 added-requirement-number prose (`plan.mjs:262` refuses with fix), foot ll.98-101 header/status/note command data. DUPLICATE: l.24 not-applicable (shared), ll.60-61 owner-accepts-against-scenarios (completion card). KEEP-with-no-evidence: see 5.
+- `research.md` (4310): KEEP fence headings/fields as 110. OUTSIDE CUT ll.3-7 (command/duplicate header/append; l.6-7 status-updated sentence is UNTRUE — cut or correct, never shown). REMOVE ll.18 "Written after owner has said..." (contradicts always rule 6 research-before-yes, no evidence). DUPLICATE (home `govkit/rules/research.md`): ll.19-21 first-question/already-answered, ll.28-34 Where-to-look repository-first/ratings/primary-sources block, ll.39-42 small-task/real-choices/short-still-covers (keep only the field instruction "how much effort...when to stop" ll.37-39 trimmed). COMMAND: l.14 status:open marker prose, l.53 answers: line (command writes for handed report; evidence dropped follow-up a-research-worker's-report-took-answers). SHARED: ll.25,59,96 not-applicable lines. OUTSIDE note-entry prose ll.86-88 duplicate rules/research (never shown).
+- `testing-guide.md` (2850, NEW): Not a record entry — no `## Entry kind:`, no fence, not in README table, `templateOf`/`entryDef`/`check-cards` never read it; it reaches an agent only when a person/agent copies the file per `standards/testing.md:19`. Verdicts: KEEP HTML comment l.1 (copy instruction, the moved file's purpose; rules-trimmed evidence) and headings ll.3,5,9,19,29 plus each bullet label `<...>` placeholder as the copied guide's shape (P2 for the copy, not for a kit record). TRIM/DUPLICATE: definitions embedded in placeholders restate `standards/testing.md` (sizes small/medium/large l.11, timeout "about twice its budget or floor" l.13, levels Start/Growing/Large ll.5-33 headings) — replace embedded definitions with "as standards/testing.md" reference, keep only project-fillable parts (own numbers/machine/runner/how enforced); l.7 "Set in check.level. Above Start: owner's decision..." is command/setting data (`govkit.yaml check.level`) — keep field name, cut explanation to standard. No sentence is command-enforced inside this file (no code parses a copied guide found in bin/ — inferred from grep), so placeholders cannot be marked command-owned by row 1 today.
+
+Shared line (all files): "Any section may be answered "not applicable: <why>"."." appears in remaining scope at capability:25, follow-ups:20, governance:102,128, items:24, research:25,59,96 (8x here; 11x incl plan/plan-ledger Q1 scope). Verdict: duplicate -> move to ONE shared line printed by `record new`/describe for every draft. Not built today (no such string in `govkit/bin/lib/*.mjs` except unrelated uses; no `govkit/docs/needs.md` exists) — per placement.md a not-built command does not count, so until built it stays in templates and is listed as needs; planner must either build the shared print or keep copies knowingly. Do not silently delete all copies.
+
+### 4. Never shown to any agent
+By `templateOf` (fence-only) + `recordSections` (README table-only): all of `README.md` prose (3272 B; only table cols id/kind/entries are read as data), `header.md:13`, and all outside-fence prose in capability (~902 B outside incl blanks), follow-ups (~376), governance (~651), items (~920), research (~655) — 110 counted 3,176 B outside fences across the six templates; current is materially the same (~3.2 KB) plus README. `testing-guide.md` is the exception in kind: never shown *by a command*, but shown by copying — its text is the artefact. Disposition: move README/branch/definition prose that maintainers still need to `govkit/design.md` (already holds artifact/ledger definitions ll.72-74, so most is cut not move) or `govkit/docs/`; cut the rest. Nothing outside fences should be kept in records/ expecting an agent to read it.
+
+### 5. Kept sentences with no evidence (owner keep-or-cut list; evidence searched = 110's follow-ups/commits/plans, re-checked for delta sentences)
+From 110 tables (verdict keep + "none found"), still no evidence found at 48af87a75, grouped exactly:
+- governance: "The capability the item serves, in one line" (l.51); "The request in the owner's words, and the points the conversation settled..." (ll.55-56); research-relied-on instruction + ""none needed: <why>"" (ll.61-62); "Why each requirement belongs..." (l.67), overlap sentence (ll.68-70), ""none found"" (l.72); complete "What comes next" instruction (ll.80-83, deps/owner-priority part has open follow-up only); NEW "Include any offered, duplicate, or obsolete follow-ups..." (ll.89-90).
+- items: "An item says what is wanted, never how it will be built" (l.36-37, also said outside fence); "A requirement is one plain sentence: what will be true; it holds no design choice" (ll.63-64).
+- research: whole Answer instructions (ll.57-58 observed/inferred/confidence), External-sources instructions (ll.69-71), What-this-changes (74-75), Not-checked (78), Supersedes (81); Budget ll.37-39 first sentence; note-entry ll.95,99-103.
+- follow-ups: Why-it-matters (ll.17-18 minus --why sentence), What-was-seen (ll.23-24), Possible-approach (ll.32-33), Not-checked (ll.36).
+- capability: purpose-field orientation l.18 ("One bullet for each field...") beyond placeholder duplication.
+- testing-guide: every bullet's embedded definition (ll.11-17,21-27,31-33) has no evidence in-branch beyond origin plan testing-standard (2026-12-03, per audit) — treat whole file as no-evidence keep list.
+These break kit-text R1 P6/P7 if kept without owner's yes at acceptance; planner should list them by file/line in the plan's kit-text proof.
+
+### 6. Projected sizes
+110 keep-units (excl blanks/fence lines): README 938, header 73, follow-ups 627, capability 469, governance 1918, items 2336, research 2439 = 8,800 B. Delta-adjusted at 48af87a75: governance 1918 -119 (serves follow-up sentence removed) -30 (two When lines) +98 (new Follow-ups-read sentence) = 1,867; others unchanged keep. Total = 8,749 B units ≈ item's ~9 KB. Gross file sizes after trim (units + retained blanks/separators, ~47/1/19/33/48/33/44 B overhead at 110, inferred): README ~985, header ~74* (*only if key lines move to code; text-only retention keeps ~640 gross of key lines), follow-ups ~646, capability ~502, governance ~1,915, items ~2,369, research ~2,483; sum ~8.97 KB gross for seven files — matches ~9 KB item. Text-only trim (keeping data key/marker/When lines in files, cutting only prose/duplicates/dead review) leaves materially more: ~2,000 B of command-data lines per 110 §C remain in place, projecting ~11 KB gross; the 9 KB figure requires the code migration for keys/markers.
+Testing-guide: 2,850 B gross today; trimmed (definitions referencing standard) ~2,450-2,550 B inferred. All-eight total: ~11.6 KB gross keep-only-with-code-migration (8,749 units + ~2,500), or ~14 KB text-only. State which basis the plan's limits use; do not claim 9 KB for all eight files.
+
+Confidence: high on sizes/delta/code verification (directly read at 48af87a75); medium on projected gross (blank-line overhead inferred from 110); verdicts on shared-line and key-line migration depend on planner building code first.
+
+## Repository surfaces
+- `govkit/records/README.md` (3272), `capability.md` (2278), `follow-ups.md` (1631), `governance-ledger.md` (5478), `header.md` (777), `items.md` (4204), `research.md` (4310), `testing-guide.md` (2850): audited files and limits (`exists`).
+- `govkit/records/plan.md`, `govkit/records/plan-ledger.md`: excluded by question (Q1) (`exists`).
+- records branch `research.md` entry 110 (2026-12-09, base 029ea74bf): prior 335-unit audit superseded in part below (`exists`).
+- `capabilities/kit-text.md` R1-R4, `govkit/docs/placement.md` test rows 0-8, `govkit/text-limits.txt`: binding principles and limits (`exists`).
+- `govkit/bin/lib/render.mjs:15-29 templateOf`, `framework.mjs:454-458`, `records.mjs:88-117 entryDef/headerKeys/REQUIRED/OPTIONAL`, `record-cmd.mjs:29-34,82,132`, `check-cards.mjs`, `plan.mjs checkItem/itemNotes`, `follow-up.mjs` STATUSES/merge, `action.mjs` intentShown/withdrawnEntry: code homes re-verified (`exists`); `record-cmd.mjs:32 intent-review` mapping `exists but not used`.
+- `govkit/design.md:72-74`, `govkit/rules/research.md`, `govkit/rules/always.md`, `govkit/standards/testing.md:19`, `tests/govkit/install.test.mjs:43-50`: duplicate homes and testing-guide move proof (`exists`).
+- records branch `ledger.md` (68 approval, 2 withdrawn, 0 review), follow-up `a-research-report-does-not-close-the-que-20261206` (taken, code still absent): evidence for dead-kind/untrue-sentence (`exists`).
+- `govkit/docs/needs.md`: shared-line home named by placement guide (`missing`).
+- `govkit/docs/what-every-record-asks.md`: hand copy of templates noted in 110, not re-audited (`exists`).
+
+## External sources
+none needed
+
+## What this changes
+Rules in: cut governance review entry + README `review` + `intent-review` mapping together; cut/move all outside-fence and README prose (to design.md only where not already there, else cut); strip command-fill sections to markers; deduplicate research-rule copies in research.md and purpose-field lines in capability.md; trim testing-guide definitions to a standard reference. Rules out: deleting data lines (header keys, foot keys, When:/Optional/markers) before code holds them; claiming ~9 KB for all eight files (it is the seven-file 110 scope); treating testing-guide like a record template. Meaning: plan must sequence any code migration (keys, shared not-applicable line) before the template cuts that depend on it, and put the §5 no-evidence keeps to owner at acceptance.
+
+## Not checked
+Session logs and follow-up bodies beyond those cited; `what-every-record-asks.md` body (known hand copy from 110); whether complete.mjs/items.mjs placeholder detection changes if requirements fence trims (110 flagged, still untested); blame attribution per unit (relied on 110, only delta commits re-read); plan/plan-ledger templates (Q1).
+
+## Supersedes
+Research report 110 (2026-12-09) in part: its seven-file scope excludes testing-guide.md (then a standard, now records/), its governance keep total (1918 B) is superseded by 1,867 B after planning-redesign/phase-one edits, and its follow-ups/README totals do not include the merged/raised-by additions. All other 110 verdicts for unchanged text stand.
+
+---
+
+entry: 267
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 48af87a75
+summary: Plan and plan-ledger audit delta since report 109: outside-fence ways prose already removed, Kit text proof and atomic Write/Read/Mechanical fields added and code-checked, unchanged units keep report 109 verdicts; keep-only projects to about 6.7 KB for plan.md (above the ~6 KB target unless no-evidence keeps are cut) and about 9.0 KB for plan-ledger.md
+concerns: templates-trimmed
+answers: 1
+outcome: answered
+
+## Answer
+Observed at main 48af87a75 (the worktree HEAD), compared with report 109 at
+f6d63824d (2026-12-09) on the records branch. Inferred verdicts are mine,
+applied with the placement test in `govkit/docs/placement.md` row 0-8 and
+`capabilities/kit-text.md` R1-R3, checked against current code (below).
+Confidence high on text, sizes and code behaviour read; medium on the two
+new judgment sentences flagged P6-new, whose originating plans I did not
+re-read in full.
+
+### 1. What changed since report 109 (observed: `git diff f6d63824d 48af87a75`)
+
+`govkit/records/plan.md`: 12,204 B at f6d63824d -> 11,289 B now.
+`govkit/records/plan-ledger.md`: 19,033 B -> 19,114 B now.
+`govkit/text-limits.txt` now exists with exact entries
+`file records/plan.md 11289`, `file records/plan-ledger.md 19114`
+(no such path at f6d63824d); `node govkit/bin/text-limits.mjs --lower`
+lowers them after trimming and never raises.
+
+Plan, by its named predecessors in the question:
+
+- `two-phase-path-driven-planning` (delivered as plan `planning-redesign`,
+  whose Items line names it): the outside-fence prose block at old lines
+  7-25 ("Which sections are due follows the way the work goes" plus the
+  four-ways bullets and the Meaning/approval-timing paragraphs) was
+  removed in full. Those were report 109 units 4-12 of plan.md:
+  verdicts command (4,5,6,7) and duplicate (8-12, homes `records.mjs`
+  `dueSections`/`dueText`, `complete.mjs` done-in-place, rule `ratings`,
+  always rule 4). Removal matches those verdicts; nothing parsed was
+  lost, because `templateOf` (`govkit/bin/lib/render.mjs`:15-30) reads
+  only the first fenced block after `## Entry kind: <name>`, so
+  outside-fence prose never reached an agent. Ratings instruction
+  reworded: "`(first guess)` stays after a rating until it is made firm"
+  -> "Phase 1 ratings stay `(first guess)` until made firm from the parts
+  affected, before recording or asking" (report 109 units 16-20).
+- `kit-text-changes-show-proof` (not named in the question but in the
+  diff): new fenced section `## Kit text proof` (`When: kit-text`, 569 B
+  on disk with its table) between "What changes where" and "Simpler
+  alternatives considered".
+- `mechanical-execution-loop` plus `atomic-task-slicing` (the commits
+  touching plan.md in range are 072292ce5 atomic-task-slicing,
+  8af32cc90 planning-redesign, aa0994ab0 kit-text-changes-show-proof):
+  task header "A task states outcomes." -> "A task states one small
+  outcome and includes its direct test, or records why they must stay
+  separate." The old `Read:` instruction (report 109 plan units 128-130:
+  duplicate/command) was deleted; a `Mechanical:` instruction plus
+  `Write:`/`Read:`/`Mechanical:` field lines were added (`Write:` replaces
+  the old read-only `Read:` field line; `Read:` now means read-only
+  files); the Steps instruction lost its path-form clause; the Where
+  instruction lost "The test is what it costs in money..." (report 109
+  unit 139, duplicate of rule `ratings`).
+
+Plan-ledger, small hunks only:
+
+- "the first-look ratings" -> "the Phase 1 ratings with reasons" in
+  Shown to the owner (command-written section; report 109 A2 units 37-44
+  area, verdict command for the prose, mark kept).
+- Plan-review "Are the Tests and Documentation sections sound?": added
+  "Each planned test keeps the testing standard."
+- Delivery-review "Were the planned tests and documents made?": its
+  `> When: beyond` line was removed, and "Each new or changed test keeps
+  the testing standard" added. Verified correct, not a loss: the card
+  step `tests-and-documents` (`govkit/cards/delivery-review.md`:42-43)
+  carries no `When:`, so the section is due at its level for simple work
+  too; `sectionsFor` (`records.mjs`) filters review questions by level
+  first, then by `When:` via `dueHeadings`. The old `When: beyond`
+  contradicted the card.
+- Completion Integrated: "what the look named at the first look" ->
+  "what the recorded look" (command-written; verdict command unchanged).
+
+Bin changes in range that flip or confirm verdicts for unchanged template
+sentences (observed in code, not just template diffs): `plan.mjs`
+`checkPlan` (834-955), `atomicTaskProblems` (787-833), `parseKitProof`
+(476-491), `kitProofProblems` (956-973), `CONDITIONS`/`isDue`/`follows`
+(665-704); `records.mjs` `entryDef` (keys, enums, `commandFilled`,
+`whens`), `dueSections`/`dueText`/`sectionsFor`, `validateEntry`;
+`record-cmd.mjs` `templateNotes` (88-102), `describe` (139-165),
+`prefill` (423), `shortInstructions` (174-183, reads the second fenced
+block of plan-review for the re-check); `action.mjs` `fillApproval`
+(2170), `ownerAnswerEntry` (1219); `deliver.mjs` `fillDelivery`
+(848-852) writing Proofs run / Mechanical check. `delivery-check-
+coordination` changed no template lines of its own in the diff above;
+its template effect is that the delivery-review Proofs run and
+Mechanical check instructions are now purely command-owned prose under a
+kept `(written by the command)` mark (report 109 already so verdicted).
+
+### 2. Exact current sizes and limits (observed)
+
+- `govkit/records/plan.md`: 11,289 B; limit line `file records/plan.md 11289`.
+- `govkit/records/plan-ledger.md`: 19,114 B; limit line
+  `file records/plan-ledger.md 19114`.
+Both equal their limits at 48af87a75, as `kit-text` R2 requires.
+
+### 3. Per-unit placement verdicts (inferred, code-checked)
+
+Method and completeness: report 109 split the two files at f6d63824d into
+393 units (plan 152 units / 11,760 unit bytes; ledger 241 / 18,229) with a
+verdict per unit in its tables A1/A2 (records branch, research entry 109):
+keep 215 (13,543 B; 130 structural headings/fields/marks/placeholders),
+command 83 (7,364 B), duplicate 86 (8,171 B), standard 2 (367 B, plan
+Tests units 114-115), shared rule 2 (133 B), remove 5 (411 B).
+`git diff` above shows every line that differs at 48af87a75; every unit
+not in a diff hunk is byte-identical to f6d63824d, so its report 109
+verdict stands unchanged and I re-verified the load-bearing ones against
+current code:
+
+- Headings, field lines, `When:` lines, `(written by the command)` marks
+  and placeholders are structural keep: `entryDef` parses keys/enums/
+  fixed/command-filled/whens from them; `validateEntry` refuses missing
+  sections, empty answers, unknown keys and out-of-enum values;
+  `parsePlan`/`parseTask`/`parseParts`/`parseRisks`/`parseDecisions`/
+  `parseShown`/`parseKitProof` read the Meaning sections, task labels
+  (Realizes, Write, Read, Actions, Proof, Mechanical, Where, Profile),
+  steps and tables by name/form. No `When:` value may change silently:
+  only `CONDITIONS` = simple, beyond, open, requirement-text, kit-text,
+  in-place, ask-first, review-first, findings (`plan.mjs`:665), combined
+  with `or`; `templateConditionProblems` reports any other value.
+  Current `When:` lines use only those (plan: beyond x10, kit-text x1;
+  ledger: open x2 in plan-review, beyond or requirement-text x1 and
+  simple x1 in delivery-review) - all keep.
+- Command-owned (remove the sentence, keep the mark/field): everything
+  `fillApproval` writes (summary, approved, checked, recorded, Approved,
+  Shown to the owner, What changed first-approval text, Follow-ups read),
+  `fillDelivery`/`deliver-check` output (Proofs run, Mechanical check),
+  `ownerAnswerEntry` (the whole owner-answer entry), completion
+  summary/outcome/Integrated and the Scenarios rows the command writes,
+  `prefill` header values, the reviewer line, level of the short
+  re-check, and every refusal `checkPlan`/`atomicTaskProblems`/
+  `kitProofProblems` now prints with its repair (missing rating reason,
+  first-guess at ask, unknown Realizes name with the exact list, step
+  file outside the Write list, Write/Read path form/duplicates/overlap,
+  Mechanical missing or eligible-without-cheap-executor/Where/proof-
+  command, Kit proof row count, file-not-kit-text, remove row not found
+  on the default branch, profile name/reason, simple-work `Where: here`,
+  Tests/Documentation not filled or none-without-reason, scenario row
+  mismatch, research citation required by `follows`). Report 109's
+  command verdicts (25 plan units, 58 ledger units) all still hold; the
+  atomic-task refusals add command coverage for the deleted Read/Steps
+  path-form instructions, confirming their removal.
+- Duplicate (remove; home already holds it): report 109's 36 plan and 50
+  ledger units - homes are rule `ratings`, rules `always`/`research`/
+  `findings`/`follow-ups`/`documentation` via `govkit standard`, the
+  planning/plan-review/delivery-review/completion cards, `standards/
+  testing.md` and `standards/documentation.md`, `records/README.md`, and
+  within-file repeats named in section 4 below. All still hold at
+  48af87a75; the two new "keeps the testing standard" sentences (section
+  1) are new duplicates of `standards/testing.md` - verdict duplicate,
+  home the testing standard, which the command already gives when a
+  plan's Tests section is not "none" (`render.mjs` standards handling);
+  the reviewer judgment that a test keeps it is the section's own
+  question (template row 2), so at most the bare clause is redundant,
+  not the section.
+- Outside-fence prose (move to design notes or cut): plan.md lines 1-5
+  and plan-ledger.md lines 3-11 reach no agent (`templateOf`). Report
+  109 units 2-3 (plan) and 2-7 (ledger) verdicts duplicate/command:
+  cut from these files; anything a maintainer needs belongs in
+  `govkit/docs/` design notes or `records/README.md`, which already
+  holds the ledger/append-only facts. The four-ways outside-fence block
+  in plan.md is already gone (section 1) - the model for the rest.
+- New/changed units since f6d63824d, verdicts:
+  - Kit text proof heading, `When: kit-text`, table header/separator/
+    placeholder: keep, structural (parsed by `parseKitProof`, five
+    cells, `\|` escaping is the parse rule stated). Instruction lines:
+    "One row for each sentence... a changed sentence is a remove row and
+    an add row" keep (judgment, R3); "Sentence: its exact text, with
+    `\|` for a pipe; a long removal may be its first words ... its last
+    words" keep (form the parser and `proofSizes` read); "Place: where
+    the principles of `capabilities/kit-text.md` put it. Why: why no
+    command or record can hold it, or why it goes" keep (the R3 judgment
+    itself, template row 2); the `Or "not applicable: ..."` line is
+    shared-line material (section 4).
+  - "Phase 1 ratings stay `(first guess)` until made firm from the parts
+    affected, before recording or asking": keep only as merged into the
+    ratings field instruction; the refusal half ("before recording or
+    asking") is command-owned (`forAsk` first-guess refusal) and the
+    definitions half duplicates rule `ratings`. Net: trim, do not keep
+    both halves.
+  - Task header "one small outcome and includes its direct test, or
+    records why they must stay separate": keep, judgment in the template
+    (row 2); no command checks it (`checkPlan` checks steps/proof/size
+    only by form). Marked P6-new below.
+  - `Mechanical:` instruction ("use `eligible` for a small task with one
+    short proof command, no judgment or final wording, and the
+    `cheap-executor` profile"): keep the eligibility judgment (template
+    row 2, parsed only as eligible/ineligible+reason); its consequences
+    (cheap-executor, Where: a worker, one proof command) are
+    command-owned by `atomicTaskProblems`. The Profile instruction's
+    `cheap-executor` sentence duplicates this - one of the two goes.
+  - `Write:`/`Read:`/`Mechanical:` field lines: keep, structural
+    (parsed by `TASK_LABEL`, `pathEntries`, `parseMechanical`; a fresh
+    task is defined by Write or Mechanical being present, `PLAN_FORMAT`
+    = atomic-1).
+  - Delivery-review removal of `When: beyond` on "Were the planned tests
+    and documents made?": keep the removal (aligns template with card
+    step 6, section 1); the added testing-standard clause: duplicate
+    (above).
+  - Phase 1 / recorded-look rewordings inside command-filled sections:
+    command verdicts unchanged.
+
+### 4. Repeated lines and a once-only design (observed counts at 48af87a75)
+
+Within these two files (grep counts of the exact strings):
+
+- "Any section may be answered \"not applicable: <why>\"" and variants:
+  plan.md x3 (Executive summary, What changes where) plus Kit proof's
+  `Or "not applicable: no kit text changes"`; plan-ledger.md x8
+  occurrences of "not applicable", x7 of the full line (approval What
+  changed, plan-review Read, evidence Done, delivery-review What was
+  read, completion Scenarios, re-check What was corrected, and the
+  owner-answer copy report 109 verdicted remove). Report 109: 8 copies
+  in these files, 38 across `govkit/records/*.md`.
+- Findings format block ("One line each, or \"none\": `- [open] ...` -->
+  `- [note] ...`"): x4 in plan-ledger.md (plan-review, short re-check,
+  evidence, delivery-review), x1 more in governance-ledger.
+- "What could be improved" block (follow-up offer, worker-draft bullet):
+  verbatim x3 (plan-review, evidence, delivery-review).
+- "Say what you checked and what it showed" tail: x3 in plan-ledger.md
+  review questions (report 109 counted 6 copies of the fuller
+  "or point to a finding" line across ledger questions).
+- "`(written by the command)`": x18 in plan-ledger.md - this one is
+  structural data (`entryDef` reads the mark to fill commandFilled and
+  `record-cmd` treats the section as ok), not prose repeat: keep every
+  mark, remove only the prose under it.
+- "The owner sees it / may change it" and ratings-decide sentences:
+  duplicates of rule `ratings` (report 109 plan units 18,20,31,61,76).
+
+Once-only design, and its precondition (observed): the words reach a
+writer through `entryDef.guidance` per section and through `describe`/
+`instructionOf` in `record-cmd.mjs`, which print each section's own
+instruction when a draft is described. There is today no global
+instruction channel: `header.md` prose is not printed (`fieldTexts`
+reads only key lines before the first `##`). So the shared lines can be
+stated once only with a small code change - print one global line (not-
+applicable, findings format, follow-up offer) once per draft in
+`describe()` for plan-ledger kinds (and once per kind, keyed like
+`firstTime`), then delete the copies from the template fences. Without
+that code change, deleting a copy from a section leaves that section
+with no instruction when `record show` prints it. The plan must either
+task that code change or keep one copy per section; a template-only cut
+of these lines would silently drop guidance. This is the one place
+where trimming these two files needs a `govkit/bin/` companion task.
+
+### 5. Kept sentences with no evidence found (for the owner to keep or cut)
+
+Report 109 marked 13 keep units P6 (973 B) with "none found" evidence -
+the plan's no-evidence keep list, still present verbatim at 48af87a75
+(grep-verified lines):
+
+Plan (`govkit/records/plan.md`), 8 units, about 615 B at f6d63824d:
+"What changes where" instruction ("The concrete thing the owner is most
+likely to correct later..." and "Not a description of it..."), Decisions
+"Leave the line out of a decision that is the planner's...", Not
+included instruction, Tasks header "Read the code each task changes, at
+the current commit, before writing it", "Do not prescribe wording: the
+task writes it", "A task of more than about eight steps is two tasks",
+and unit 106 now reworded as the atomic outcome sentence (section 3).
+
+Plan-ledger (`govkit/records/plan-ledger.md`), 5 units, about 406 B:
+approval "For a revised meaning add the finding that caused it...",
+plan-review check "A cheap executor can do each task as written from
+the repository alone", "Name one [risk] the plan leaves out, or say why
+there is none", challenge "If it is not [enough research], the finding
+is the question that must be answered first...", and "Write each
+alternative under Findings too: as a note, or as an open line...".
+
+P6-new since f6d63824d (my verdicts, evidence not found in the diff or
+code): the atomic outcome/direct-test sentence (plan Tasks header) and
+the second testing-standard clause in plan-ledger (already verdicted
+duplicate on placement grounds, so it should not reach the keep/cut
+list). The first testing-standard clause (plan-review) is likewise
+duplicate. Everything else new (Kit text proof, Write/Read/Mechanical)
+is structural or R3-required, not P6.
+
+### 6. Projected sizes after trimming (inferred from unit bytes)
+
+Report 109 counting rules (unit bytes exclude line breaks; add measured
+on-disk overhead): plan keep 5,565 B + shared line 52 B + 444 B overhead
+= about 6.1 KB at f6d63824d; ledger keep 7,978 B + 81 B + 804 B = about
+8.9 KB. Adjusting for the section 1 delta at 48af87a75:
+
+- Plan: Kit text proof section adds 569 B on disk (about 550 B keep
+  after its shared not-applicable line); Write/Read/Mechanical field
+  lines net +19 B over the removed Read field line; Mechanical
+  instruction about +140 B if kept as one judgment line; atomic outcome
+  rewording about +65 B. Projected keep-only size: about 6.7-6.9 KB on
+  disk - above the item's ~6 KB target. Cutting the plan P6 keeps
+  (about 0.6 KB) brings it to about 6.1-6.3 KB; reaching ~6.0 KB also
+  needs the Kit proof instruction tightened. The ~6 KB figure is
+  therefore not reachable on keep-verdicts alone at current main; the
+  plan should state the target as ~6.7 KB on keeps, ~6.1 KB with P6
+  cuts, and let the owner choose.
+- Plan-ledger: testing-standard clauses add about 120 B, removed
+  `When:` line -12 B, against the 8.9 KB base: about 9.0 KB on disk,
+  meeting the item's ~9 KB target on keeps alone. Cutting its 5 P6
+  keeps (about 0.4 KB) gives about 8.6 KB.
+- Combined keep-only projection: about 15.7-15.9 KB on disk of today's
+  30,403 B (11,289 + 19,114), about 52%; about 14.7 KB with all P6 keeps
+  cut. Both figures assume the section 4 shared lines are printed once
+  by a code change; template-only trimming without it keeps the
+  per-section copies and lands higher by those copies' bytes.
+
+## Repository surfaces
+- `govkit/records/plan.md` · 11,289 B at 48af87a75; limit 11289 in `govkit/text-limits.txt`; fenced meaning+tasks templates parsed by `parsePlan`/`parseTask` · exists
+- `govkit/records/plan-ledger.md` · 19,114 B; limit 19114; approval/plan-review/evidence/delivery-review/owner-answer/completion templates; second fenced block read by `shortInstructions` · exists
+- `records` branch `research.md` entry 109 (base f6d63824d, 2026-12-09) · per-unit audit of both files (393 units, verdicts and homes) carried forward here; delta computed against it · exists
+- `records` branch `items/templates-trimmed.md` · the item: plan ~12 KB -> ~6 KB, ledger ~19 KB -> ~9 KB, repeated lines once, outside-fence text to design notes or cut, no-evidence keeps listed · exists
+- `govkit/text-limits.txt` · `file records/plan.md 11289`, `file records/plan-ledger.md 19114`; lowering via `text-limits.mjs --lower` · exists
+- `capabilities/kit-text.md` · R1 placement principles, R2 size limits fall/rise only on owner's yes, R3 Kit text proof per sentence, R4 requirements given · exists
+- `govkit/docs/placement.md` · row 0-8 placement test, what each place holds, size-limit and proof procedure · exists
+- `govkit/bin/lib/render.mjs` · `templateOf` (only fenced block reaches an agent), `projectPlanning`, `sectionsFor` inputs, standards given when due · exists
+- `govkit/bin/lib/records.mjs` · `entryDef`, `dueSections`/`dueText`/`dueBlocks`, `validateEntry`, `SHORT_SECTIONS`, `OPTIONAL`, `appendOnly` · exists
+- `govkit/bin/lib/plan.mjs` · `CONDITIONS`, `isDue`, `follows`, `parsePlan`, `parseKitProof`, `parseTask`, `checkPlan`, `atomicTaskProblems`, `kitProofProblems`, `meaningDraft` · exists
+- `govkit/bin/lib/record-cmd.mjs` · `templateNotes`, `describe`, `instructionOf`, `prefill`, `shortInstructions`, gate on command-filled sections · exists
+- `govkit/bin/lib/action.mjs` · `fillApproval`, `ownerAnswerEntry`, ask composition (`planShown`/`planHow` inputs) · exists
+- `govkit/bin/lib/deliver.mjs` · `fillDelivery` writes Proofs run / Mechanical check from `govkit deliver-check` · exists
+- `govkit/bin/lib/complete.mjs` · writes done-in-place plan text and completion Integrated content · exists
+- `govkit/cards/delivery-review.md` · step 6 `tests-and-documents` has no `When:`, confirming the ledger section's `When: beyond` removal · exists
+- `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/completion.md` · homes for duplicate template sentences (steps, asks, routes) · exists but not used as template homes
+- `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md` · homes for duplicate units (ratings definitions, ways, approval timing, findings settlement) · exists
+- `govkit/standards/testing.md`, `govkit/standards/documentation.md` · homes for the Tests/Documentation criteria duplicated in plan.md units 114-115, 121-122 and the new ledger clauses · exists
+- `govkit/records/README.md` · home for outside-fence ledger/plan facts (append-only, entry kinds) · exists
+- `govkit/records/header.md` · parsed for header keys only; no global instruction channel exists for shared lines (see Answer 4) · exists but not used for instructions
+- `govkit/design.md`, `govkit/needs.md` · candidate homes for outside-fence prose moved to design notes; not searched line-by-line for these sentences · exists but not used this pass
+- `plans/planning-redesign/plan.md` at 48af87a75 · Items line names `two-phase-path-driven-planning`; source of the outside-fence removal and Phase 1 wording · exists
+- Other record templates (`govkit/records/research.md`, `items.md`, `capability.md`, `follow-ups.md`, `governance-ledger.md`, `testing-guide.md`) · carry the same repeated lines (not-applicable x38 across records/); out of this question's two-file scope except as shared-line evidence · exists
+
+## External sources
+none needed - repository answers the question (openness low; no outside reading taken).
+
+## What this changes
+Rules in: carrying out report 109's verdicts at 48af87a75 trims plan.md
+to about 6.7 KB and plan-ledger.md to about 9.0 KB on keep-verdicts
+alone; the ledger meets its ~9 KB target, the plan misses its ~6 KB
+target by about 0.7 KB unless the owner cuts the listed no-evidence
+keeps (about 0.6 KB in plan.md) and the Kit proof instruction is
+tightened. The delta since report 109 removed no parsed field, heading
+or `When:` condition: the four-ways outside-fence block was never shown
+to agents, and the delivery-review `When: beyond` removal aligns the
+template with its card step. Atomic Write/Read/Mechanical tasks and the
+Kit text proof section are new structural keeps the trim must preserve
+verbatim in shape. Rules out: a template-only trim that deletes the
+repeated not-applicable / findings / follow-up-offer lines - without a
+`record-cmd.mjs` change to print each shared line once per draft,
+sections lose their printed instruction; that code change (or keeping
+one copy per section) must be in the plan. Also ruled out: treating the
+two new "keeps the testing standard" clauses as template judgment -
+placement puts them in `standards/testing.md`.
+
+## Not checked
+- Report 109's per-unit homes and evidence citations were carried
+  forward for byte-identical units, not re-derived unit by unit; only
+  load-bearing verdicts (structural parsing, command-filled sections,
+  refusals) were re-verified in current code.
+- The originating plans for the atomic outcome sentence
+  (`atomic-task-slicing`) and the two testing-standard clauses
+  (`small-tests-by-default` era commits) were not read in full, so
+  P6-new above rests on the diff, commit subjects and code only.
+- `govkit/design.md` and `govkit/needs.md` were not searched for homes
+  for each outside-fence sentence; whether each sentence moves there or
+  is cut is the plan's call per sentence.
+- No tests were run and no trimmed file was drafted; projected sizes
+  are arithmetic from report 109 unit bytes plus measured delta bytes,
+  not a measured edit. `text-limits.mjs --lower` was not run.
+- Other record templates' repeated lines (research, items, capability,
+  follow-ups, governance-ledger) were counted only as shared-line
+  evidence, not audited unit by unit.
+
+## Supersedes
+none - this updates research report 109 (2026-12-09) for the delta to
+48af87a75 and agrees with its verdicts on unchanged units; it overturns
+only its size projection for plan.md (6.1 KB at f6d63824d becomes about
+6.7 KB at current main, because the Kit text proof section and atomic
+task fields were added since).
+
+---
+
+entry: 268
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 48af87a75
+summary: Template trims are prose-safe inside fences; fences, field/enum/When lines, headings and the README table are code; shared lines need code to reach agents, and end-to-end proof needs a live installed-kit run
+concerns: templates-trimmed
+answers: 3
+outcome: answered
+
+## Answer
+
+### 1. How the code parses, renders and validates `govkit/records/*`
+
+Observed, by file:
+
+- `govkit/bin/lib/render.mjs` `templateOf(kitRoot, record, entry)` reads
+  `records/<record>.md`, finds `## Entry kind: <entry>`, then returns the
+  first fenced block after it (fence of 3+ backticks or tildes, closed by a
+  matching fence line); failing that, the section `## <entry>`. Everything
+  before that fence — including each file's opening prose — is never
+  returned. `renderCard` in whole form fences `templateOf` output per
+  record; in the ordinary form it prints only one line per record
+  (`framework.mjs` `recordLine`: id, entry, producing steps, `when:`) and
+  the draft file itself carries the template text.
+- `govkit/bin/lib/records.mjs` `entryDef` turns one template into the
+  definition everything else uses: field keys from the lines before the
+  first `## ` heading (or from `- key: value` lines after `## Record` at
+  the foot, per `foot.mjs` `FOOT`), enums from a value that is exactly
+  `<a | b | …>`, command-fixed values from `<…> (written by the command)`,
+  the writer's shown choice (`words`) from an enum field without that mark,
+  section headings (`## `), per-section guidance from `> ` instruction
+  lines, command-filled sections whose first instruction is
+  `> (written by the command)`, and `When:` conditions from
+  `> When: <condition>` instruction lines on a `## ` section or a `### `
+  block. `headerKeys` separately reads every `key: value` line of
+  `records/header.md`; `REQUIRED`, `OPTIONAL` and `SHORT_SECTIONS` are
+  hard-coded in this file, not in any template.
+- `newEntry` builds a draft from `header.md` keys plus the template's own
+  keys, then the template text from its first heading (foot records get
+  the header at the foot instead); for review entries it keeps only the
+  sections due at the entry's level (`sectionsFor`, via `questionsOf`,
+  which derives expected headings from the review cards' `Ask:` lines) and
+  drops `When:` lines and not-due sections (`dueText`, conditions from
+  `plan.mjs` `CONDITIONS`: simple, beyond, open, requirement-text,
+  kit-text, in-place, ask-first, review-first, findings — joined by `or`).
+- `validateEntry` enforces: every `REQUIRED` key non-empty; no key outside
+  header keys + `depth` + the template's keys; every non-optional template
+  key filled; enum values in the template's list; no `<placeholder>` left
+  in a value; body headings exactly the template's due headings, each once
+  and in order (with `## Merged from <id>` tails allowed only for
+  follow-ups, and the three `SHORT_SECTIONS` for a same-context review);
+  every section holding a non-instruction answer. Item and capability
+  bodies are exempt from the heading check (`checkItem` in `plan.mjs`
+  checks them instead).
+- `govkit/bin/lib/record-cmd.mjs` is the third reader: `fieldTexts` takes
+  `key: <…>` lines from `header.md` and the template before the first
+  `## `; `describe` prints each section's guidance (or "(the command fills
+  it)"); `commandKeys` finds fields by the literal suffix
+  `(written by the command)`; `shortBlock`/`shortInstructions` extract the
+  *second* fenced block of the `plan-review` entry in
+  `records/plan-ledger.md` for the short re-check form. So that second
+  fence is load-bearing too.
+- `govkit/bin/lib/action.mjs` reads templates at three points: it sets
+  `checked:`/`recorded:`/`meaning-unchanged:` on a draft only if the
+  template carries a `^key:.*\(written by the command\)` line; it renders
+  `plan` meaning/tasks through `dueText(templateOf(…))`; and its approval
+  summary comes from the first bullet of the plan's `Executive summary`
+  section (code, not template).
+- `govkit/bin/lib/plan.mjs` pins Meaning/Tasks heading literals in code
+  (`MEANING_LABELS`, `REALIZABLE`, `PROTECTED`, the scenario-table and
+  Kit-text-proof table parsers, `Items:`/`Risk:`/`Openness:`/`Reach:`
+  lines), and `dueOf`/`dueBlocksOf` read due sections/blocks from the
+  templates. `inputs.mjs` `templatePlaceholders(kitRoot, name)` collects
+  `<…>` placeholders from the *whole* `records/<name>.md` file, preamble
+  included, and a plan holding one is refused — so a placeholder trimmed
+  from preamble prose also leaves that refusal set.
+- `govkit/bin/check-cards.mjs` adds two invariants no test file states:
+  every `## ` section of every template (before any `## Record` foot) must
+  carry at least one `> ` instruction line, and every review card `Ask:`
+  question must have a section with exactly the derived heading
+  (`## <Question>?`, first letter capitalised).
+
+Structural invariants a trim must keep, inferred from the above: the
+`## Entry kind: <name>` line and its opening/closing fence (and the second
+fence in `plan-review`); field lines before the first heading (or in the
+foot) with their `<a | b>` enums, `<…>` placeholders and
+`(written by the command)` suffixes where code keys on them; every
+heading text and order that `plan.mjs`, `action.mjs`, `hand.mjs`,
+`deliver.mjs` or `follow-up.mjs` matches literally (e.g. `## Proof
+observed`, `## Findings`, `## What could be improved`,
+`## Executive summary`, `## Kit text proof`); each section's `> When:`
+conditions verbatim from `CONDITIONS`; at least one `> ` instruction line
+per section; `## Record` as the last heading of foot templates with
+`- key: value` lines under it; and no new `<…>` placeholder outside a
+field line unless the refusal set may grow.
+
+Shared lines "once for all templates" — observed answer, three tiers:
+
+1. In a template file's preamble (before `## Entry kind:`, or between it
+   and the fence): safe and free. It is counted by text-limits but never
+   rendered, drafted or validated, so repeated prose can be said once
+   there per file — but an agent working from a draft or packet never
+   sees it. This only helps a human reading the template file.
+2. In `records/header.md` as prose: no effect today. `headerKeys` keeps
+   only `key:` lines, `newEntry` writes only those keys, and `fieldTexts`
+   keeps only `key: <…>` lines; the prose line already in `header.md`
+   ("In an item, a capability purpose and a follow-up the header is at
+   the foot…") reaches no draft. Making `header.md` carry shared
+   instructions to agents needs a code change (parse a prose block in
+   `records.mjs`/`record-cmd.mjs` and emit it in drafts or `describe`).
+3. Inside the fences, per template: this is the only place an agent
+   filling that record actually receives the line (draft text and
+   `describe` guidance both come from here). Deleting a repeated line
+   from every fence and stating it once elsewhere therefore *removes* it
+   from the agent's view unless code injects it. The repeated line
+   `> Any section may be answered "not applicable: <why>".` (20
+   occurrences across the templates) is the obvious case: it can leave
+   the fences only with a code change that adds it at draft/describe
+   time, or not at all if the trim must stay text-only. What already
+   lives once, in code: the header key list (from `header.md`),
+   `REQUIRED`/`OPTIONAL`/`SHORT_SECTIONS`, and command-filled marking.
+
+### 2. Tests that pin template wording, headings, fields or sizes
+
+Observed by searching `tests/govkit/` for template literals and reading
+the hits:
+
+- Byte sizes: `tests/govkit/text-limits.test.mjs` ("the kit's text matches
+  its list of limits") compares measured sizes of every kit-text file —
+  all ten `govkit/records/*.md` — against `govkit/text-limits.txt`
+  exactly. Any trim that changes a records file fails this until
+  `--lower` runs (see §3). Inferred: rendered-card entries do not change,
+  because ordinary cards print only `recordLine`s and the measured whole
+  worker cards pass `only: []`; only `file records/…` lines move.
+- Headings and due-section lists: `tests/govkit/record.test.mjs` asserts
+  exact `dueSections` lists for the plan Meaning (simple and beyond) and
+  the exact governance-approval heading order, and that drafts exclude
+  not-due headings; `tests/govkit/records.test.mjs` asserts exact
+  `entryDef` section arrays for evidence, plan-review and
+  delivery-review, the short re-check sections, the follow-up definition,
+  and the `outcome:` enum placeholder `<done | partly done | blocked>`;
+  `tests/govkit/render.test.mjs` pins `## Proof observed` (twice) and
+  `### Tests` in the whole-card template text. Renaming, dropping or
+  reordering any of those headings fails these tests; trimming instruction
+  prose under a kept heading does not.
+- Whole-file reads: `tests/govkit/plan.test.mjs` reads the real
+  `records/plan.md` and `records/items.md` directly — placeholder sets
+  from the whole file, slices anchored on the literal `Items: <item id>`
+  and `### <n>. <task>`, and `seedDuePlanSections` run against the real
+  templates. Prose trims are safe; moving those anchors or a `<…>`
+  placeholder breaks it in ways unrelated to the trim's intent.
+- `README.md`: `tests/govkit/framework.test.mjs` asserts the catalogue
+  `plan-ledger` entries read from the README table. More broadly (see
+  §1 and §3) `framework.mjs` `assemble()` builds the record catalogue
+  *only* from `records/README.md`'s table, so removing the file empties
+  `doc.information` and breaks `entryDef` and nearly every test that
+  loads the kit — not just one assertion. Trimming README prose outside
+  the table rows is invisible to code and tests except for its byte line.
+- Dynamic tests that would *pass* a prose-only trim unchanged: most of
+  the suite fills real drafts through `tests/govkit/fixtures.mjs`
+  `fillText` (which derives sections from the draft itself) and submits
+  them, so instruction wording is not pinned there. They fail only on
+  structural changes (headings above, `## Record` feet in
+  `follow-up.test.mjs`/`foot.test.mjs`, short-section forms in
+  `deliver.test.mjs` and `action-corrections.test.mjs`).
+
+### 3. Text limits, the kit-text proof, and the manifest
+
+- `govkit/bin/text-limits.mjs --lower` (via `lib/text-size.mjs`):
+  `measure` walks `cards`, `rules`, `records`, `standards`, `preamble`
+  recursively for `.md` files, so each records file has a
+  `file records/<name>.md <bytes>` line in `govkit/text-limits.txt`.
+  `--lower` sets each under-limit line to the measured size and removes
+  lines whose file is gone; it never raises a limit or adds a line —
+  an over-limit entry or a new file is left for the owner's yes, printed
+  in the list's own form. So a pure trim needs only `--lower` in the same
+  change; deleting `README.md` would also drop its line by `--lower`, but
+  needs the owner's yes as a *removed line* at acceptance (placement
+  guide, "The size limits").
+- Kit-text proof (`capabilities/kit-text.md` R3; `plan.mjs`
+  `checkKitProof`): because the plan names kit text, its `Kit text proof`
+  section needs one row per sentence added or removed, with file,
+  change, sentence, place and why; `proofSizes` in `text-size.mjs`
+  verifies each `remove` sentence is found verbatim (whitespace- and
+  `> `-insensitive) in the file on the default branch and reports sizes
+  before/after. Two consequences for this trim: every removed sentence
+  must be quoted exactly as it stands at `48af87a75`, and a removed
+  *file* has no sentence to quote — its rows would be per-sentence
+  removals of its whole text, which the planner should confirm is
+  acceptable to the checker rather than assume.
+- Manifest: the file is `govkit/install-manifest.txt` (there is no
+  `govkit/manifest`). It lists folders — `records` among them — and
+  `release.mjs`/`install.mjs` walk listed paths whole. Removing or
+  trimming any single file inside `govkit/records/` needs no manifest
+  change; the manifest would only break if `records/` itself vanished or
+  a listed path were named individually (none is). Observed
+  `release.test.mjs` pins exactly that folder behaviour.
+
+### 4. Docs affected
+
+- `govkit/docs/what-every-record-asks.md` (669 lines): a hand-made mirror
+  of every template's fields, headings and instructions, dated
+  2026-12-07, with no generator in `govkit/bin` or tests (the repository
+  audit records this as an open follow-up). No test reads it. Any
+  template trim makes it stale sentence by sentence; it must be updated
+  by hand in the same change or explicitly retired — silence leaves a
+  wrong guide that claims to be generated from the templates.
+- `govkit/design.md`: only general statements (a template names the
+  judgments a record must make; records as a capability). Nothing in it
+  quotes template prose or headings, so a prose trim does not falsify it;
+  it would need a touch only if a structural decision changed (e.g. the
+  shared-lines mechanism moving into code).
+- `govkit/docs/placement.md`: the standing rules for this change — the
+  placement test, `--lower` behaviour, and the proof duties. It needs no
+  edit for a trim, but it is the authority the plan's proof rows are
+  judged against.
+- Other docs that quote template headings/prose and would go stale
+  without breaking: `govkit/docs/action-command.md`,
+  `govkit/docs/example-agent-run.md` (an illustrative transcript; not
+  executed by `examples.test.mjs`, which tests the test-times reporter),
+  `govkit/docs/hand-over.md`, plus the pointer-only mentions in
+  `govkit/trace.md` and `govkit/needs.md`. `govkit/standards/*` do not
+  quote the templates.
+
+### 5. How the earlier trims verified end-to-end, and the smallest complete proof here
+
+Observed in the merged plans and ledgers on `main`:
+
+- `cards-trimmed` replaced its "an action run end to end on the trimmed
+  cards" scenario with four targeted live checks (planning; execute with
+  the `workers` rule; a fresh review; completion), each with pre-run pass
+  criteria, in disposable checkouts with the changed kit installed.
+  Its Tests section states why: fixture tests "inject canned records and
+  cannot prove real agents follow trimmed prose". Ledger evidence entry
+  16 reports 12 of 12 counted runs passed, $1.35 of the $12 cap, cleanup
+  confirmed.
+- `rules-trimmed` kept the stronger wording — "a complete, recorded change
+  run using the changed kit in a disposable Linux project" — and ran
+  three counted full-lifecycle DeepSeek V4.1 Flash trials in a disposable
+  project with the changed kit installed (planning, hand-offs, reviews,
+  acceptance, local merge), recorded in `govkit/audit/rules-trimmed-trial.md`.
+  Its Decisions explicitly reject "a synthetic fixture or check of the
+  text alone" as proof, and three finer proof details were waived by the
+  owner rather than claimed.
+
+Inferred smallest complete verification for `templates-trimmed`, following
+that precedent: (a) the structural fixture layer — `check-cards.mjs`, the
+records/record/render/framework/plan/text-limits test files named in §2,
+plus `--lower` — proves parse/render/validate survive the trim, but by
+both precedents it does *not* satisfy "a change run end to end on the
+trimmed templates"; (b) one disposable Linux project with the changed kit
+installed, running one real small change through the full lifecycle
+(planning drafting item/plan/research records, reviews, execute with a
+handed worker's evidence, delivery review, completion and local merge) —
+three counted runs per `govkit/standards/live-check.md`, captured in an
+audit log like `rules-trimmed`'s, with cleanup verified. That lifecycle
+exercises most template families live; the ones it cannot reach naturally
+(purpose foot, follow-up foot, capability requirements) are covered
+structurally by the dynamic fixture tests in §2, and the plan should say
+so rather than claim live coverage it did not get. A scratch/fixture-only
+run is the rejected option in both precedents.
+
+## Repository surfaces
+- `govkit/records/header.md` — the shared header key list and per-field
+  instructions; the only shared file agents' drafts actually inherit.
+  Prose in it is not rendered. `exists`
+- `govkit/records/README.md` — prose guide *and*, by its first table, the
+  machine-read record catalogue (`framework.mjs` `recordSections`).
+  Removing it empties the catalogue. `exists`
+- `govkit/records/capability.md` — foot template (`## Purpose`, `## Record`);
+  requirements entry is command-filled. `exists`
+- `govkit/records/items.md` — foot template read whole by `plan.test.mjs`. `exists`
+- `govkit/records/governance-ledger.md` — approval/review/withdrawn fences
+  with `When:` sections. `exists`
+- `govkit/records/plan-ledger.md` — six entry fences; its second
+  `plan-review` fence feeds the short re-check in `record-cmd.mjs`. `exists`
+- `govkit/records/plan.md` — meaning/tasks fences; headings and due
+  sections pinned by `plan.mjs`, `plan.test.mjs`, `record.test.mjs`. `exists`
+- `govkit/records/research.md` — question/report/note fences; the report
+  template is this packet's own shape. `exists`
+- `govkit/records/follow-ups.md` — foot template; merged-block tails are
+  validated from its shape. `exists`
+- `govkit/records/testing-guide.md` — copyable project template, not parsed
+  as an entry; trim is text-only. `exists`
+- `govkit/bin/lib/records.mjs` — `templateOf` consumer: `entryDef`,
+  `newEntry`, `validateEntry`, `dueText`, `seedDuePlanSections`,
+  `SHORT_SECTIONS`, `OPTIONAL`, `REQUIRED`. `exists`
+- `govkit/bin/lib/render.mjs` — `templateOf` fence extraction and
+  whole-card rendering. `exists`
+- `govkit/bin/lib/record-cmd.mjs` — draft describe/submit: `fieldTexts`,
+  `templateNotes`, `commandKeys`, `shortBlock`. `exists`
+- `govkit/bin/lib/action.mjs` — command-filled field detection on
+  templates; `dueText` plan drafting; Exec-summary summary rule. `exists`
+- `govkit/bin/lib/plan.mjs` — `CONDITIONS`, heading literals, scenario and
+  kit-proof parsers, `checkItem`, protected sections. `exists`
+- `govkit/bin/lib/framework.mjs` — `assemble`/`recordSections` catalogue
+  from `records/README.md`; `load` used by all entry points. `exists`
+- `govkit/bin/lib/foot.mjs` — `## Record` foot shape for item/purpose/
+  follow-up. `exists`
+- `govkit/bin/lib/text-size.mjs` + `govkit/bin/text-limits.mjs` + `govkit/text-limits.txt`
+  — per-file byte entries for all records files; `--lower` semantics;
+  `proofSizes` for R3. `exists`
+- `govkit/bin/check-cards.mjs` — every-section instruction, `When:`
+  vocabulary, and review-question heading invariants. `exists`
+- `govkit/bin/lib/install.mjs` + `govkit/bin/lib/release.mjs` +
+  `govkit/install-manifest.txt` — folder-level release contents; no
+  per-file records entry. `exists`
+- `govkit/manifest` — no such file; the manifest is
+  `govkit/install-manifest.txt`. `missing`
+- `tests/govkit/records.test.mjs` — exact section arrays, short forms,
+  follow-up definition, outcome enum. `exists`
+- `tests/govkit/record.test.mjs` — exact due-section lists and draft
+  heading inclusion/exclusion. `exists`
+- `tests/govkit/render.test.mjs` — `## Proof observed` and whole-template
+  inclusions. `exists`
+- `tests/govkit/framework.test.mjs` — README-derived catalogue entries;
+  template `When:` mutation case. `exists`
+- `tests/govkit/plan.test.mjs` — reads real `records/plan.md`/`items.md`;
+  anchors and placeholder sets. `exists`
+- `tests/govkit/text-limits.test.mjs` — exact byte equality with the list. `exists`
+- `tests/govkit/fixtures.mjs` — `fillText` derives sections from drafts;
+  most prose trims pass unedited. `exists`
+- `tests/govkit/{follow-up,foot,deliver,action-corrections,hand-packets,usage,batch3b}.test.mjs`
+  — dynamic draft fills; structural pins only (`## Record` feet, short
+  sections). `exists`
+- `tests/govkit/install.test.mjs` + `tests/govkit/release.test.mjs` —
+  manifest folder behaviour; unaffected by single-file trims. `exists`
+- `govkit/docs/what-every-record-asks.md` — hand-kept mirror of all
+  templates; no generator, no test. `exists`
+- `govkit/design.md` — general record/template statements only. `exists`
+- `govkit/docs/placement.md` — placement test and size-limit/proof rules
+  governing the trim. `exists`
+- `govkit/docs/action-command.md`, `govkit/docs/example-agent-run.md`,
+  `govkit/docs/hand-over.md` — quote template headings in prose; go stale
+  silently. `exists`
+- `govkit/trace.md`, `govkit/needs.md` — pointer mentions of
+  `records/README.md` and template lines. `exists`
+- `capabilities/kit-text.md` (R3) + `capabilities/records.md` — the proof
+  requirement and the records requirements the trim must serve. `exists`
+- `plans/cards-trimmed/{plan.md,ledger.md}` — four targeted live checks
+  precedent; fixture-only proof explicitly rejected there. `exists`
+- `plans/rules-trimmed/{plan.md,ledger.md}` — full-lifecycle disposable
+  trial precedent and its audit log `govkit/audit/rules-trimmed-trial.md`. `exists`
+- A generator for `what-every-record-asks.md` — searched `govkit/bin` and
+  `tests/`; none exists (open follow-up in `govkit/audit/`). `missing`
+
+## External sources
+none needed — openness is low and the repository (code, tests, merged
+prior-trim plans) answers every part of the question.
+
+## What this changes
+Rules in: a text-only trim of fence-internal instruction prose, keeping
+every heading, field/enum/`(written by the command)` line, `When:`
+condition and at-least-one instruction per section — with `--lower`, R3
+proof rows quoting each removed sentence, the §2 test files re-run, and
+`what-every-record-asks.md` updated by hand. It also rules in stating
+shared prose once in each file's preamble, for human readers only.
+Rules out: deleting `govkit/records/README.md` without a code change to
+`framework.mjs` (the catalogue would be empty); moving repeated fence
+instructions into `header.md` or a preamble while expecting agents to
+still receive them (needs a `records.mjs`/`record-cmd.mjs` change, which
+then becomes part of the change's scope and tests); renaming any
+code-matched heading without editing `plan.mjs`/`action.mjs`/`hand.mjs`/
+`deliver.mjs`/`follow-up.mjs` and the §2 tests together; and satisfying
+the end-to-end criterion with fixture tests alone. The decision served:
+the planner can scope `templates-trimmed` as text-only (plus limits,
+proof rows, tests, docs) or explicitly add the small shared-guidance code
+change — the evidence says there is no third option where shared lines
+reach agents for free.
+
+## Not checked
+- No test was run: this is a read-only research unit at `48af87a75`, so
+  every "would fail/pass" above is inferred from source, not observed
+  output. The dynamic-fill safety claim (§2) rests on reading
+  `fixtures.mjs` `fillText` and the named test files' assertions, not on
+  executing them against a trimmed tree (none exists yet).
+- Not every test file was read whole: `tests/govkit/` was searched for
+  template literals (`records/`, `header.md`, heading names, enum lines)
+  and the hits read; a pin phrased without those literals could be missed.
+- Review-card `Ask:` lines were not individually re-derived for both
+  review cards; the check-cards invariant and `records.test.mjs` section
+  arrays were read instead.
+- The `records` branch research entries (#103–#167) were not read whole;
+  the merged `plans/cards-trimmed` and `plans/rules-trimmed` plans and
+  ledgers on `main` were used for the verification precedent.
+- `govkit/docs/example-agent-run.md` and `govkit/audit/*` were sampled by
+  search, not read whole; they are stale-prone prose, not load-bearing.
+
+## Supersedes
+none
