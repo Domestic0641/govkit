@@ -29,5 +29,5 @@ none
 - for: distribution
 - seen-in: remove-legacy-folder
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes

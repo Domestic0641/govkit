@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: temporary-test-budgets
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
