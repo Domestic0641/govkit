@@ -2353,3 +2353,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 54
+kind: delivery-review
+record: plan-ledger
+plan: delivery-check-coordination
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 0a54853ec
+summary: Mechanical check run 0003-6a84f238 failed on complete-merge.test.mjs:235 because its check command mutates main during delivery-review
+reviewer: same context · model unknown
+
+
+## What was corrected
+Task 23 preserved same-run timing diagnostics through reuse, fixing `deliver-times.test.mjs:59`. Mechanical check run `0003-6a84f238` then passed all task proofs, `delivery-run.test.mjs`, and `deliver-times.test.mjs`, and failed one test: `tests/govkit/complete-merge.test.mjs:235`.
+
+## Checked against
+`.git/govkit/verification/delivery-check-coordination/run.json` (`0003-6a84f238`) and `tests/govkit/complete-merge.test.mjs:235-242`.
+
+## Findings
+- [open] Mechanical check run 0003-6a84f238 failed `tests/govkit/complete-merge.test.mjs:235` (`default-moved: the default branch moved while the merge was built`) during `passDeliveryReview` because its `check.command` commits to `main` during `delivery-review`, which rightly invalidates the delivery check's `main` input identity before `route(delivery-review, passed)`. The test fixture should move `main` only during the merge check (not during `delivery-review`). · evidence: `.git/govkit/verification/delivery-check-coordination/run.json` (`0003-6a84f238`) and `tests/govkit/complete-merge.test.mjs:235-242` · touches: tasks
