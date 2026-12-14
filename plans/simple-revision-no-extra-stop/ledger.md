@@ -853,3 +853,27 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 17
+kind: delivery-review
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: d53af222-c558-4ae0-8a6b-896032d6d81c
+authority: none needed
+base: 1391e737c
+summary: Merge with main (f3a7f7148, 1391e737c) invalidated pre-merge evidence for tasks 3, 5, 7; re-recording evidence on the merged tree.
+reviewer: same context · model unknown
+
+## What was corrected
+- Merged `main` into `change/simple-revision-no-extra-stop` (`f3a7f7148`) to resolve a merge conflict in `tests/govkit/record.test.mjs`, and updated one assertion for the trimmed ratings template instruction (`1391e737c`).
+
+## Checked against
+- `run 0010-8e0a6305` at `1391e737c` (passed all 7 task proofs and full project check).
+
+## Findings
+- [open] Merging main (f3a7f7148, 1391e737c) changed the code tree after execute: delivered (478fee732), so repairFreshness requires fresh evidence entries for tasks 3, 5, 7 on the merged tree · evidence: route delivery-review passed refused with repair-outstanding · touches: delivery
