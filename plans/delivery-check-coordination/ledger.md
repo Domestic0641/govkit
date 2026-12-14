@@ -1511,3 +1511,261 @@ none
 
 ## Findings
 - [corrected] The changed-files report's own test still pins the old basename attribution: `tests/govkit/hand-packets.test.mjs:115` expects `- alpha.txt · task 1` for a file only named in a task's prose, and the shared Write scope now gives `no task`; the file is outside this task's Write list, so planning must add it to the task and its proof. · evidence: reviewed `govkit/bin/lib/inputs.mjs` and `tests/govkit/hand-packets.test.mjs:115` after the change, inspected not run · touches: tasks · why: Add a separate cheap-executor task on the existing packet regression with the exact packet case as proof. The approved write scope and already completed runtime task stay unchanged; the incomplete-outcome predicate and pure timing parser are likewise split into bounded loop tasks without changing the Meaning
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 1b4948f92
+summary: Write-scope checkpoint and later green proof still stand
+task: 1
+outcome: done
+worker: this session
+
+## Done
+The runtime repair changed only legacy expectation rows in overlapping scope files. The checkpointed named write-scope and attribution cases and their fixtures remain.
+
+## Proof observed
+The initial red and checkpoint observation are in evidence entry 20. The later receipt in evidence entry 30 names the selected scope cases and records 9 of 9 green after the intentional compatibility changes (7.2 s). Reviewed the file diff and receipt; no rerun. passed
+
+## Differs from the task
+This is a continuity observation after later work in the same test file, not another baseline execution.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 32
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 1b4948f92
+summary: Completed-outcome and historical-red baseline observations still stand
+task: 8
+outcome: done
+worker: this session
+
+## Done
+The only later changes to the overlapping deliver test file update the two old changed-file report labels; neither outcome case nor its fixture moved or changed. The red-baseline test file is unchanged.
+
+## Proof observed
+Evidence entry 24 preserves the original two intended failures and the passing forged-evidence control. Compared the pinned cases and fixture inputs to the current files. No rerun or claim that the runtime change has passed yet. passed
+
+## Differs from the task
+This is a continuity observation after later work in the same test file, not another baseline execution.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 1b4948f92
+summary: Equivalent proof baseline observation still stands
+task: 9
+outcome: done
+worker: this session
+
+## Done
+The later changes to the overlapping deliver test file affect only two unrelated changed-file report labels. The equivalent-command test and controls are unchanged.
+
+## Proof observed
+Evidence entry 25 preserves the observed duplicate invocation and mismatch controls. Inspected the checkpoint diff; no rerun or claim that runtime proof reuse passed. passed
+
+## Differs from the task
+This is a continuity observation after later work in the same test file, not another baseline execution.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 34
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a272fe-bc0b-779e-a94c-bdb478a63493
+authority: none needed
+base: 1b4948f92
+summary: The changed-files packet test now expects a file named only in a task's prose to stay unassigned, and credits it only when a task's writable step names that exact file.
+task: 13
+outcome: done
+worker: tasks-20261214052023 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/hand-packets.test.mjs`: the changed-files assertion in the packet case (review R4, the mechanical check; review R5, fresh reviewer evidence) now asserts the approved write rule. Naming `alpha.txt` only in a task's Proof prose yields `- alpha.txt · no task`; the `xalpha.txt` lookalike still yields `- alpha.txt · no task`; adding `new: \`alpha.txt\`` to the task's Write line yields `- alpha.txt · task 1`. The rest of the packet case is unchanged, and no other file was touched.
+
+## Proof observed
+- Command: node --test --test-name-pattern="B packet plan-review and delivery-review" tests/govkit/hand-packets.test.mjs
+- Expected: exits 0; the existing packet case passes and at least one case is selected.
+Observed once after the edit: exit 0, 1 selected, 1 passed, no failures or skips. No project check run.
+
+## Differs from the task
+The credited case is shown through the task's Write line, because a task in the current format takes its writable files from Write rather than from its step bullets; naming the exact file in a step alone grants nothing and would not credit it.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 35
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 1b4948f92
+summary: Delivered-task reuse now reads only a task's latest evidence entry and takes it only when its outcome is done, so an incomplete latest outcome delivers nothing instead of falling back to an older pass; terms, code identity and red-baseline handling are unchanged.
+task: 14
+outcome: done
+worker: tasks-20261214052103 · deepseek/deepseek-flash
+
+## Done
+`govkit/bin/lib/deliver.mjs`: `deliveredTasks` keeps the latest evidence entry per task as before and now skips any task whose latest entry's `outcome` is not `done` (`if (hv(e, 'outcome') !== 'done') continue;`), so an older result is never taken instead. The function's comment states that rule. Terms comparison, code identity (`codeId`, `sameOwnCode`, `laterTaskFiles`) and the rest of the file are untouched.
+
+## Proof observed
+- Command: node --test --test-name-pattern="coordination: task outcome" tests/govkit/deliver.test.mjs
+- Expected: exits 0; the named latest-outcome case passes and at least one case is selected.
+- Before the change: 1 test selected, 0 pass, 1 fail (the same task was still reported delivered after a later `partly done` entry).
+- After the change: exits 0, 1 test selected, 1 pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The latest-outcome test's own comment attributes the behaviour to task 8, while this change hands it over as task 14 · evidence: tests/govkit/deliver.test.mjs:504
+
+---
+
+entry: 36
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 1b4948f92
+summary: Read one reporter row per file with the pure parser; two rows that normalize to the same path with different values now leave that file unknown instead of one silently winning, while valid rows and single readings are unchanged.
+task: 15
+outcome: done
+worker: tasks-20261214052129 · deepseek/deepseek-flash
+
+## Done
+- govkit/bin/lib/test-times.mjs: `readTimes` now compares each normalized row against a row already read for the same relative path. When their values differ, the path goes into a `conflicting` set and is deleted from the result, so the file has no time rather than a picked one. Malformed rows (no numeric non-negative `seconds`, not an object) and paths that normalize to null are still skipped, and unrelated valid rows are unaffected. The file's header comment states the conflict rule.
+- Documentation: not applicable: the comment change records the parser's own policy, and the module's shape comment already carries what callers need.
+
+## Proof observed
+- Command: node --test --test-name-pattern="coordination: timing recovery" tests/govkit/test-times.test.mjs
+- Expected: exits 0; the named parser case passes and at least one case is selected.
+- Observed: exit 0; `# tests 1`, `# pass 1`, `# fail 0`; the selected case was "coordination: timing recovery — valid rows are read, bad and conflicting rows stay unknown, and an unrelated path manufactures no time".
+
+## Differs from the task
+No. The unit's Write file was the only file edited; the other uncommitted changes in the worktree (govkit/bin/lib/deliver.mjs, tests/govkit/hand-packets.test.mjs) were already there before this unit and were not touched.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 37
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 1b4948f92
+summary: One process-reference form and validation in launch.mjs; verification-run's default host and deliver's background check host now issue and read it, so a live launched check reads as running at recovery instead of uncertain.
+task: 16
+outcome: partly done
+worker: tasks-20261214052221 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/launch.mjs`: added the check host's one process reference — `processRef(pid)` gives `pid:<n>` only for a positive integer pid, and `pidOfRef(ref)` accepts only that exact form and returns the number or null. The comment states that reading a number back says only what the host was asked to start, never that the run is still owned or alive. `workerState` and the worker service-launch policy are untouched.
+- `govkit/bin/lib/verification-run.mjs`: `defaultHost` now issues `processRef(process.pid)` and reads state through `pidOfRef`, so the ref written at claim is the ref read at recovery; a dead or unreadable pid stays `unknown` (never `stopped`), and `stopTree` returns `unknown` without killing anything, because a foreground run is this process's own work rather than a child tree it started. Lifecycle classification (`inspect`) and the single host adapter used by begin/recover/finish are otherwise unchanged and still distinguish live, proved stopped/timeout, lost and unknown; the claim, recovery and timeout paths all read the same stored `child` ref.
+- `govkit/bin/lib/deliver.mjs`: `backgroundHost` returns `processRef(child.pid)` from its launch, and its `state`/`stopTree` read the ref with `pidOfRef`, stopping only a group the kit started; a ref the host never issued is `unknown` and is never killed. The foreground identity still comes from `defaultHost` (imported as `runHost`), so the detached child and the foreground check share the same adapter and reference. Timer and generation handling is unchanged: one claim, one wake-up set and cleared on the same generation.
+- Documentation: not applicable: user-facing wording for the check is task 24's document (`govkit/docs/action-command.md`); this unit changes no policy the code cannot show.
+
+## Proof observed
+`node --test --test-name-pattern="coordination: process reference" tests/govkit/delivery-run.test.mjs` — 2 cases selected, 2 passed, 0 failed, ~2.7 s wall (within two minutes). Selected cases: "a launched check is live at the production recovery boundary, not an unknown state" (failed before the fix: `a live launched child is read as running, not uncertain`) and "a proved stop, a lost owner and an unknown or unowned reference stay separate" (passed before and after). Both named files' behaviours are exercised: the launched-child case runs the production `start` → background `begin`/`recover` path through `deliver.mjs` and `verification-run.mjs`, and the reference form itself through `launch.mjs`. No other test file was run. passed
+
+Planner judgment: the named tests passed and the live-path fix is demonstrated. The timeout ownership contract is not verified; see the open finding.
+
+## Differs from the task
+No. One note: `govkit/bin/lib/deliver.mjs` also carries an earlier unit's uncommitted edit in this worktree (`deliveredTasks` reading the latest outcome); this unit's change is separate from it and does not touch that function.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+- [open] A validated PID string is still enough for the background adapter to call the group-stop helper. It does not prove that the process belongs to this run; a different group reusing the PID must never be stopped. Routine recovery instead uses the foreground adapter, which never stops a detached process, so a recoverable timeout is not demonstrated. The passing launch case proves liveness and the stop controls use an injected host, not the production stop path. · evidence: `govkit/bin/lib/deliver.mjs` backgroundHost and initiateCheck, `govkit/bin/lib/verification-run.mjs` defaultHost and inspect, and `tests/govkit/delivery-run.test.mjs` coordination process-reference cases · touches: tasks

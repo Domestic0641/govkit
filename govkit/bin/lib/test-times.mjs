@@ -21,15 +21,20 @@ export function relativeTo(path, top) {
   return m ? m[1] : null;
 }
 // A times text (either shape) read into {total: <seconds or null>, files: {<relative path>: {seconds, tests}}}; null for an empty or bad text.
+// Two rows that normalize to one path with different values conflict, and that file is left unknown: a time is never picked between them.
 export function readTimes(text, top) {
   let doc; try { doc = JSON.parse(String(text ?? '')); } catch { return null; }
   if (!isMap(doc) || !isMap(doc.files)) return null;
-  const files = {};
+  const files = {}, conflicting = new Set();
   for (const [path, v] of Object.entries(doc.files)) {
     const rel = relativeTo(path, top);
     if (rel === null || !isMap(v) || !num(v.seconds)) continue;
-    files[rel] = {seconds: round(v.seconds), tests: num(v.tests) ? Math.round(v.tests) : 0};
+    const row = {seconds: round(v.seconds), tests: num(v.tests) ? Math.round(v.tests) : 0};
+    const seen = files[rel];
+    if (seen && (seen.seconds !== row.seconds || seen.tests !== row.tests)) conflicting.add(rel);
+    files[rel] = row;
   }
+  for (const rel of conflicting) delete files[rel];
   return {total: num(doc.total) ? round(doc.total) : null, files};
 }
 // The committed shape, as the delivery review's route writes it.

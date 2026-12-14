@@ -10,6 +10,7 @@ import {join} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {commonDir, git, readsChanged} from './git-store.mjs';
 import {fingerprint} from './verification-inputs.mjs';
+import {processRef, pidOfRef} from './launch.mjs';
 
 const VERSION = 1;
 const TERMINAL = new Set(['passed', 'failed', 'timed out']);
@@ -55,12 +56,15 @@ function under(repo, name, fn, opts) {
 }
 
 // The host a foreground run runs on: its liveness is the owning process's. A caller may pass its own {clock, launch, state, stopTree}.
+// It issues and reads the one process reference form (launch.mjs), so a record it wrote is read back here and at recovery.
 export function defaultHost() {
   return {
     clock: () => Date.now(),
-    launch: () => `pid-${process.pid}`,
-    state: id => { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m && alive(Number(m[1])) ? 'live' : 'unknown'; },
-    stopTree: () => false
+    launch: () => processRef(process.pid),
+    // A dead or unreadable process is not proof that the run stopped: it stays unknown, and nothing is stopped on its word.
+    state: id => { const pid = pidOfRef(id); return pid !== null && alive(pid) ? 'live' : 'unknown'; },
+    // A foreground run is this process's own work, not a child tree: it stops nothing it did not start.
+    stopTree: () => 'unknown'
   };
 }
 const hostOf = options => options.host ?? defaultHost();

@@ -276,6 +276,12 @@ function alive(pid) {
   try { return !/^\S+ \(.*\) Z/.test(readFileSync(`/proc/${pid}/stat`, 'utf8')); } catch { return true; }
 }
 
+// ---- The process reference a check host hands out and reads back. One form and one validation, so a launch, a status read, a
+// recovery and a timeout all name the same process: `pid:<number>`. Reading the number back says only what the host was asked to
+// start; it is never proof that the run is still owned, still alive, or safe to stop.
+export const processRef = pid => Number.isInteger(Number(pid)) && Number(pid) > 0 ? `pid:${Number(pid)}` : null;
+export const pidOfRef = ref => { const m = /^pid:([1-9]\d*)$/.exec(String(ref ?? '')); return m ? Number(m[1]) : null; };
+
 export function workerState(l, ref) {
   if (String(ref).startsWith('pid:')) {
     const pid = Number(String(ref).slice(4));

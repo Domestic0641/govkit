@@ -28,7 +28,7 @@ import {reviewedPlan, checkReviewedPlan} from './action.mjs';
 // The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
 export const reviewBase = (repo, t) => reviewedPlan(repo, t).commit;
 import {withCheckLock} from './check-lock.mjs';
-import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup, removeWakeup} from './launch.mjs';
+import {paseoFor, ownSession, canRecoverChecks, notifySession, setWakeup, removeWakeup, processRef, pidOfRef} from './launch.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 import {readTimes, timesPath, sumTests, figureOf, perFileApplies, filesOver, checkLines, unsettled, slowLine, recommendMove, moveLine, moveSummary, moveOffered, fileOffered, oldSummary, levelOf, groupWarnings, warningLine} from './test-times.mjs';
 
@@ -375,8 +375,9 @@ export function repairFreshness(repo, name, {text = null, extra = [], plan = nul
 }
 // The repaired tasks still outstanding this round, as the delivered route and the passing verdict both read them.
 export const outstandingRepairs = (repo, name, opts = {}) => repairFreshness(repo, name, opts).outstanding;
-// The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's
-// assignment terms in the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
+// The tasks already delivered, as Map(task number → evidence entry number): the task's latest evidence entry in the committed ledger says its outcome is
+// done (an incomplete latest outcome settles nothing, and an older result is never taken instead), and neither the task's assignment terms in the plan
+// nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
 // `now`: {plan, tree} to read the plan text and the code from (a tree id, e.g. of the worktree) instead of HEAD, for a correction not yet committed.
 export function deliveredTasks(repo, name, now = {}) {
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { return new Map(); }
@@ -385,6 +386,7 @@ export function deliveredTasks(repo, name, now = {}) {
   const tasksAt = ref => parsePlan(readAt(repo, ref, planFile(name)) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
   const commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
   for (const [n, e] of latest) {
+    if (hv(e, 'outcome') !== 'done') continue;
     const at = commits.find(h => { try { return parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries.some(x => x.number === e.number); } catch { return false; } });
     if (!at) continue;
     const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n), was = codeId(repo, name, at);
@@ -827,11 +829,13 @@ function backgroundHost(request) {
       const script = 'import(process.argv[1]).then(m => m.backgroundCheck(JSON.parse(process.argv[2]))).catch(e => { console.error(String(e && e.stack || e)); process.exit(1); })';
       const child = spawn(process.execPath, ['--input-type=module', '-e', script, url, JSON.stringify({...request, runId: claim.id})], {cwd: request.repo, detached: true, stdio: 'ignore', env: process.env});
       child.on('error', () => {}); child.unref();
-      if (!child.pid) throw new Error('could not start the background check');
-      return `pid:${child.pid}`;
+      const ref = processRef(child.pid);
+      if (!ref) throw new Error('could not start the background check');
+      return ref;
     },
-    state(id) { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m ? treeState(Number(m[1])) : 'unknown'; },
-    stopTree(id) { const m = /^pid-(\d+)$/.exec(String(id ?? '')); return m ? stopOwnedTree(Number(m[1])) : 'unknown'; }
+    // The same reference form the record holds is the one read and stopped here: a ref the host never issued is unknown, never killed.
+    state(id) { const pid = pidOfRef(id); return pid === null ? 'unknown' : treeState(pid); },
+    stopTree(id) { const pid = pidOfRef(id); return pid === null ? 'unknown' : stopOwnedTree(pid); }
   };
 }
 // The check's timed wake-ups belong to its claimed run: removed from the host and cleared from the record, so a check that has ended
