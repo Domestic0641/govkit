@@ -1276,3 +1276,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 27
+kind: delivery-review
+record: plan-ledger
+plan: execution-loop-fixes
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: ebd4ef89a
+summary: The terminal-stop correction preserves the operator stop and wake state; all delivery proofs passed or have recorded observations.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The stop-overwrite finding in ledger entry 23 is corrected by `ebd4ef89a`. The locked save compares against the same run's persisted end even if the local proposal is blocked or finished; the existing stop's blocker and wake state are retained and callers no longer report final acceptance or retry over it. The process can still record the single notice for an end it wrote itself. Two additive executor cases exercise a throwing snapshot read and a stop between final proof and the finished save, each asserting that the operator stop survives without another notice. Wait and proof remain outside the lock.
+
+## Checked against
+Reviewed the diff from `c2deb410e` to `ebd4ef89a`, the corrected stop task, evidence entries 25–26, and the passed mechanical run `0003-14f83b9f`. The stop proof passed all ten cases, the integration and other executable proofs passed, and the two observation-only tasks are supported by the actual records checkout and the test-only checkpoint. The project check passed in 417.2 s against 360 s expected; the timing follow-up is not a functional failure. The original independent review (entry 11) and the previous re-check (entry 23) cover all other conclusions; this diff does not invalidate them. Only the approved loop runtime and its tests changed, the owner authorized the bounded correction, and the planned tests at `43e7c8e3` are unchanged. No reviewer test rerun or new owner-run scenario.
+
+## Findings
+none
