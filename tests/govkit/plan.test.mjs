@@ -1271,11 +1271,14 @@ test('atomic task format: exact Read and Write lists, new files and "none" are t
 test('atomic task format: an ambiguous or widening path is refused, never quietly normalized', () => {
   for (const [name, o, re] of [
     ['a duplicate', {write: '`govkit/bin/lib/plan.mjs` `govkit/bin/lib/plan.mjs`'}, /duplicate|twice/],
-    ['a directory', {write: '`govkit/bin/lib/`'}, /directory|folder|file/],
     ['a glob', {write: '`govkit/bin/lib/*.mjs`'}, /glob|\*|exact/],
     ['a traversal', {write: '`../outside.mjs`'}, /outside|travers|\.\./],
     ['a path over the Read list', {write: '`README.md`'}, /both|overlap|Write and Read/],
   ]) assert.ok(mentions(formatProblems(o), re).length, `${name}: ${formatProblems(o).join('|')}`);
+  // A folder written with its trailing slash is the one subtree grant: it is a valid Write entry, and its children fit it.
+  assert.deepEqual(mentions(formatProblems({write: '`govkit/bin/lib/`'}), /Write|Read|Mechanical/), [], 'an explicitly written folder grant is valid');
+  // On Read a folder still grants nothing: it names no exact file to read.
+  assert.ok(mentions(formatProblems({read: '`govkit/bin/lib/`'}), /Read|folder/).length, 'a folder on Read is still refused');
 });
 
 test('atomic task format: a step edits only a file on the Write list, and every label is there', () => {

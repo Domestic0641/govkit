@@ -64,7 +64,7 @@ test('deliver-check: an unplanned file, a step file that did not change and a di
   const wt = delivered(repo, {files: {'search.txt': 'a\n', 'extra.txt': 'b\n'}, differs: 'it also made extra.txt'});
   const dc = check(wt, {project: false});
   assert.match(dc.mech, /- Size: 2 files changed, \+2 -0 lines\n/);
-  assert.match(dc.mech, /- Changed, and no step or Read line names it: extra\.txt\n/);
+  assert.match(dc.mech, /- Changed outside all task write scopes: extra\.txt\n/);
   assert.match(dc.mech, /- Named by a step, and not changed: README\.md\n/);
   assert.match(dc.mech, /- Evidence that differs from the task: task 1 \(entry \d+\): it also made extra\.txt\n/);
   assert.deepEqual(dc.flags, ['unplanned file (1)', 'differs from the task, task 1']);
@@ -76,7 +76,7 @@ test('deliver-check: a file a merge of the default branch brought in is not coun
   git(wt, 'merge', '-q', '--no-edit', git(repo, 'rev-parse', 'HEAD').trim());
   const dc = check(wt, {project: false});
   assert.match(dc.mech, /- Size: 1 file changed, \+1 -0 lines\n/);
-  assert.match(dc.mech, /- Changed, and no step or Read line names it: none\n/);
+  assert.match(dc.mech, /- Changed outside all task write scopes: none\n/);
   assert.equal(changedLines(wt, 'p1', reviewedPlan(wt, T).commit).files, 1);
 }));
 

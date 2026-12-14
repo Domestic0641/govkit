@@ -1462,3 +1462,52 @@ Compared revised Meaning and task against the findings at 6063daf50, the prior i
 
 ## Findings
 none
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: c57899419
+summary: Plan, hand, loop and delivery share one explicit write scope; the changed-files report now credits only approved writes, and old folder and report expectations match the approved rule.
+task: 12
+outcome: done
+worker: tasks-20261214051514 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/deliver.mjs`: the shared literal matcher, exact-file pinning with explicit subtree grants, validation of protected, ambiguous and read-only overlaps, and legacy exact-step fallback are already on this branch from the earlier round at 6063daf50; re-read and confirmed, so no further edit.
+- `govkit/bin/lib/inputs.mjs`: `changedFilesLines` now projects each task's approved Write list through the same `assignmentOf` and `pathIn` as the mechanical check. A changed file is credited only to a task whose Write scope holds it; a Read line or a matching basename grants nothing. Tasks from before the Write line keep the exact step files as their projection. The line format is unchanged.
+- `tests/govkit/plan.test.mjs`: the negative table no longer refuses a folder outright. An explicitly written trailing-slash Write grant is accepted and its children fit it, while a folder on Read is still refused; duplicate, glob, traversal and Read-overlap entries are still refused.
+- `tests/govkit/action-intent.test.mjs`: the Read attribution case now asserts what both reports say under the shared rule — `search.txt`, the file the task writes, is credited to task 1, and `README.md`, which it only reads, is `no task` in the changed-files report and unplanned in the delivery check. Naming a file for reading is still distinct from granting a write.
+- `tests/govkit/deliver.test.mjs`: the two affected report labels now read `- Changed outside all task write scopes:`; the unplanned-file and default-branch-merge claims are unchanged.
+
+## Proof observed
+Ran the task's Proof once, after the last edit: `node --test --test-name-pattern="coordination: (write scope|exact attribution)|atomic task format: an ambiguous|atomic Read reporting|deliver-check: (an unplanned file|a file a merge)" tests/govkit/plan.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/deliver.test.mjs tests/govkit/action-intent.test.mjs`. Exit 0 in 7.2 s; 9 selected, 9 passed, no failures or skips. At least one case was selected in each named file: plan.test.mjs (the ambiguous-path case and two write-scope cases), loop.test.mjs (a bare folder path is one exact path and a trailing slash is the subtree grant), loop-hand.test.mjs (an explicit folder passes planning and hand pinning), deliver.test.mjs (the unplanned-file and default-branch-merge cases), action-intent.test.mjs (the Read attribution case). Selected cases:
+- atomic Read reporting: a file the task writes is credited and an edit to a read-only path is not, by both reports
+- deliver-check: an unplanned file, a step file that did not change and a differs entry; the plan folder is left out
+- deliver-check: a file a merge of the default branch brought in is not counted as the change's own
+- coordination: exact attribution — a later task's folder grant covers its own file, and an identically named file elsewhere is not the first task's
+- coordination: write scope — an explicit folder passes planning and hand pinning, a child is allowed and a sibling refused by both the return and the retry check
+- coordination: write scope — a bare folder path is one exact path and a trailing slash is the subtree grant, and both the dirty and the return checks read it the same way
+- atomic task format: an ambiguous or widening path is refused, never quietly normalized
+- coordination: write scope — an explicit folder grants its children, an exact file stays exact, and unsafe or read-only paths never widen it
+- coordination: write scope — a folder entry is read from the repository as a folder, not refused where a file is expected
+passed
+
+## Differs from the task
+No change to what the task asks. The shared rule also invalidates one expectation outside this task's Write list: `tests/govkit/hand-packets.test.mjs:115` still expects a file named only in prose to be credited by its basename (`- alpha.txt · task 1`), although no task's Write list owns it. It is recorded as an open finding; I did not edit that file, as it is outside the approved Write scope.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The changed-files report's own test still pins the old basename attribution: `tests/govkit/hand-packets.test.mjs:115` expects `- alpha.txt · task 1` for a file only named in a task's prose, and the shared Write scope now gives `no task`; the file is outside this task's Write list, so planning must add it to the task and its proof. · evidence: reviewed `govkit/bin/lib/inputs.mjs` and `tests/govkit/hand-packets.test.mjs:115` after the change, inspected not run · touches: tasks
