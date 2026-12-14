@@ -527,3 +527,98 @@ none
 ## Findings
 
 - [note] the base commit already left `tests/govkit/open.test.mjs` failing at the branch-taken refusal (the loosened guard from commit feb95f83b); task 2.1 closes it · evidence: `node --test` on this worktree before the edit, and the git history of `readyToPlan`
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: draft-plan-open
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: 74fdcf580
+summary: Task 2.1 fixes the readyToPlan regression within the item, but Task 2.2-2.3 (deliver.mjs and delivery-run.test.mjs) add an unrelated deliver-check fix outside the approved simple item draft-plan-open.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/record.test.mjs tests/govkit/loop-hand.test.mjs` · exit 0 · 13.3 s · expected exit 0
+    # Subtest: an item draft overwritten without its foot is restored by submit, and the follow-up too
+    ok 36 - an item draft overwritten without its foot is restored by submit, and the follow-up too
+      ---
+      duration_ms: 295.919317
+      type: 'test'
+      ...
+    1..36
+    # tests 36
+    # suites 0
+    # pass 36
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 13209.288317
+- task 2 · `node --test tests/govkit/open.test.mjs tests/govkit/record.test.mjs tests/govkit/delivery-run.test.mjs` · exit 0 · 36.8 s · expected exit 0
+    # Subtest: an item draft overwritten without its foot is restored by submit, and the follow-up too
+    ok 86 - an item draft overwritten without its foot is restored by submit, and the follow-up too
+      ---
+      duration_ms: 314.936461
+      type: 'test'
+      ...
+    1..86
+    # tests 86
+    # suites 0
+    # pass 86
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 36703.95961
+
+## Mechanical check
+- Size: 3 files changed, +53 -12 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: govkit/bin/lib/record-cmd.mjs, tests/govkit/record.test.mjs, govkit/bin/lib/hand.mjs, tests/govkit/loop-hand.test.mjs
+- Evidence that differs from the task: task 1 (entry 6): - Step 1.1 was already in the tree at the base commit (committed with the earlier `execute: findings`), so no edit was made for it. - The same-commit half of step 1.5 is shown with a hand record read as pinned at the current commit while carrying the terms the plan no longer holds. A real hand always pins the terms of the commit it is made at, so the drifted same-commit state cannot be produced by handing alone; the record is a copy of a real failed attempt with its `taskSha1` changed. Nothing outside the named test files was touched, and nothing was committed., task 2 (entry 9): Yes. Task 2.1's condition alone did not make the proof pass: with only the plan-file/branch-plan guard, `open` called from `main` for an existing open branch with no plan (`tests/govkit/open.test.mjs`, "open refuses, each before any write…") reached `checkout` and refused `wrong-checkout` instead of `plan-exists`, and that test was already failing at base 58f4357b9. Added the second guard (`branchOf(repo) !== branch`), which keeps the drafting path in the change's own worktree with no plan (the `record.test.mjs` case the previous delivery added) while refusing from any other checkout. The `held?.text` condition on the reuse branch is an extra safety so a stored check without text is never reused silently.
+- Open or note findings in the evidence: 9.1 [note] the base commit already left `tests/govkit/open.test.mjs` failing at the branch-taken refusal (the loosened guard from commit feb95f83b); task 2.1 closes it · evidence: `node --test` on this worktree before the edit, and the git history of `readyToPlan`
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 366.1 s (expected 360 s)
+    Time: 366.1 s in the run, against 360 s at growing
+- Ran long: the project's check took 366.1 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 6e815c243ed7; task 2 694387c6a268
+- Inputs: version 1 · project 74b3b821ab48cc3ec9deeed87c20fc38dbc8c56e2a716b56dae92e53f4b4cf38 · proof 1 962f28ecb8e83d8c92bee77776d98e905878374dd6a59d619c6b200a06d5f2b9 · proof 2 5b072a439c0d6a6663d9ee38111e7192ba12fc3233706a8986eafeb2153b1aa0
+- Verdicts: project passed; task 1 passed; task 2 passed
+- Checked on: code 89e4a4a2c96747790d115bc93bbfb0d523ee8714 · default branch 61ccded38217485b9bc79a5c0dadbb22cdf8a2ad · project check passed
+flags: differs from the task, task 1; differs from the task, task 2
+
+## What was read and what the check flagged?
+Read the mechanical check, the updated plan (`plans/draft-plan-open/plan.md`), the approved item (`records:items/draft-plan-open.md`), the Meaning diff and code diff since entry 7 (`feb95f83b..74fdcf580`), evidence entry 9, and the changed files list (`govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/delivery-run.test.mjs`). The mechanical check flagged `differs from the task` for task 1 (unchanged since entry 7) and task 2 (worker added the `branchOf(repo) !== branch` guard in `readyToPlan` and `held?.text` guard in `initiateCheck`), noted evidence finding 9.1, and noted the project check ran long (366.1 s vs 360 s) while passing all proofs and the project check.
+
+## Is each task delivered as planned?
+Task 1: unchanged since entry 7.
+Task 2: delivered as planned, with the two justified refinements noted in evidence entry 9:
+- Step 2.1 (`govkit/bin/lib/action.mjs`): checks both `existsSync(join(repo, planFile(t.name)))` and `listAt(repo, branch, \`plans/${t.name}\`).length`, plus `branchOf(repo) !== branch` so calling `open` from `main` for an open branch without a plan still refuses `plan-exists` instead of `wrong-checkout`, while drafting in the change's own worktree without a plan still works.
+- Step 2.2 (`govkit/bin/lib/deliver.mjs`): `initiateCheck` reuses stored terminal results (`passed`, `failed`, `timed out`) when `!fresh && held?.text` and `sameCheckInputs(held.inputs, inputs)`, clearing any lingering wakeup; `deliverCheck` and `backgroundCheck` pass full check text (`fullText` / `dc.text`) to `finishRun`.
+- Step 2.3 (`tests/govkit/delivery-run.test.mjs`): adds a focused test verifying stored failed result reuse and `--fresh` starting a new generation.
+Proof for task 2 (`node --test tests/govkit/open.test.mjs tests/govkit/record.test.mjs tests/govkit/delivery-run.test.mjs`) passed (86/86, exit 0), and the project check passed.
+
+## Did anything unplanned change?
+No. All three files changed since entry 7 (`govkit/bin/lib/action.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/delivery-run.test.mjs`) are named in Task 2's Write list and the updated Parts affected.
+
+## Was every action taken covered by an approval?
+none taken — evidence entry 9 reports `none` under "Actions that needed a yes", Task 2 lists `Actions: none`, and the plan's "Actions that need a yes" is `none`.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+1. Against the approved item (`records:items/draft-plan-open.md`): No. The item approves only fixing new-plan drafting on an open change branch without a plan file yet (`record-cmd.mjs` and the `readyToPlan` guard in `action.mjs` needed to keep `open.test.mjs` passing). The changes to `govkit/bin/lib/deliver.mjs` and `tests/govkit/delivery-run.test.mjs` (reusing failed delivery checks and writing full check text to `finishRun`) are an unrelated kit defect fix outside the approved item.
+2. Against the planner's tasks and Parts affected: No. Since entry 7, the planner added `govkit/bin/lib/deliver.mjs` and `tests/govkit/delivery-run.test.mjs` to Parts affected and added Task 2 steps 2.2–2.3; the item does not call for them, which is a finding against the plan's Meaning under simple work.
+3. Every changed file is in the updated Parts affected, and the `readyToPlan` fix stays within the item and ratings. However, adding `deliver.mjs` expands the change beyond the item's scope and the plan's stated Reach (`Touches only record-cmd.mjs plan-draft branch and its focused test in tests/govkit/record.test.mjs`).
+
+## Were the planned tests and documents made?
+Yes. Task 2.3's focused test in `tests/govkit/delivery-run.test.mjs` was written and passed in task 2's proof (86/86), and `tests/govkit/open.test.mjs` passed. No documents were planned.
+
+## What could be improved
+- Reuse stored failed/timed-out delivery checks in `initiateCheck` and write full check text in `finishRun` · why: prevents `deliver-check` from looping on a failed background check and preserves failure details in the run record, but belongs in its own change rather than inside `draft-plan-open` · seen: `govkit/bin/lib/deliver.mjs` lines 670, 835, 883 · for: review
+
+## Findings
+- [open] The plan's updated Meaning (Parts affected) and Task 2 steps 2.2–2.3 add an unrelated `deliver-check` fix in `govkit/bin/lib/deliver.mjs` and `tests/govkit/delivery-run.test.mjs` that is outside the approved simple item `draft-plan-open` (which covers only drafting a plan's Meaning on an open change branch without a plan file yet) · evidence: `records:items/draft-plan-open.md` ("What changes"), `plans/draft-plan-open/plan.md` (Parts affected and Task 2 steps 2.2–2.3), and diff `feb95f83b..74fdcf580` (`govkit/bin/lib/deliver.mjs`, `tests/govkit/delivery-run.test.mjs`) · touches: meaning
