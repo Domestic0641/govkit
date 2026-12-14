@@ -29,5 +29,5 @@ Which test failed; whether other commands that run the project's check have the 
 - for: distribution
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: merged
+- note: merged: show-all-failing-test-names-in-the-mecha-20261214 (the owner said: Yes)
