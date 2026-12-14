@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: session-orchestration
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: verification-integrity (the owner said: Yes)
