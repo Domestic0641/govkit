@@ -170,7 +170,7 @@ export function renderInputs(data = {}) {
     L.push('');
 
     L.push(...rulesLines(data.projectRules));
-    L.push('## Standards', '', 'Before changing code or tests, read `govkit standard code-design`. Before writing a Tests section that is not "none", read `govkit standard testing`. Before a Documentation section that is not "none", read `govkit standard documentation`.', '');
+    L.push('## Standards', '', 'Before changing code or tests, read `govkit standard code-design`. Before writing a Tests section that is not "none", read `govkit standard testing`. Before changing test lanes, budgets, broad runs, or testing level, read `govkit standard test-operations`. Before a Documentation section that is not "none", read `govkit standard documentation`.', '');
     L.push('## Drafting', '');
     if (collapsed) L.push(collapseLine(action, name, 'drafting commands'));
     else L.push('A purpose or an item is drafted on request, from the record as it stands or from the template:', '', `- govkit draft ${name} item <id>`, `- govkit draft ${name} purpose <capability>`);

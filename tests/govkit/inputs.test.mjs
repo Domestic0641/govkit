@@ -101,3 +101,34 @@ test('standardsFor omits code-design for pure .md/.txt plans with backticked sin
   });
   assert.deepEqual(standardsFor(docOnly), []);
 });
+
+test('standardsFor omits test-operations on an ordinary unit-test plan', () => {
+  const text = plan({
+    parts: ['`src/a.mjs`'],
+    tests: '- `tests/a.test.mjs`: the ordinary unit behaviour',
+    tasks: freshTask('`src/a.mjs`'),
+  });
+  assert.deepEqual(standardsFor(text), ['code-design', 'testing']);
+});
+
+test('standardsFor includes test-operations when the plan touches govkit.yaml, testing-guide.md or TESTING.md', () => {
+  for (const part of ['`govkit.yaml`', '`govkit/records/testing-guide.md`', '`tests/TESTING.md`']) {
+    assert.ok(standardsFor(plan({parts: [part]})).includes('test-operations'), `Parts affected ${part}`);
+    assert.ok(standardsFor(plan({tasks: freshTask(part)})).includes('test-operations'), `Write ${part}`);
+  }
+});
+
+test('standardsFor includes test-operations when Tests names suite, lane, budget or level terms', () => {
+  for (const tests of [
+    '- `tests/a.test.mjs`: a large test',
+    '- `tests/a.test.mjs`: runs only in the slow lane',
+    '- `tests/a.test.mjs`: a broad run over the component',
+    '- `tests/a.test.mjs`: the quarantined test is left out',
+    '- `tests/a.test.mjs`: follows check.level',
+    '- `tests/a.test.mjs`: read the testing guide first',
+    '- `tests/a.test.mjs`: at the Growing level',
+    '- `tests/a.test.mjs`: at the Large level',
+  ]) {
+    assert.deepEqual(standardsFor(plan({tests})), ['code-design', 'testing', 'test-operations'], tests);
+  }
+});
