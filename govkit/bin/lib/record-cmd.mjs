@@ -5,7 +5,7 @@ import {existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkS
 import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf, projectPlanning} from './render.mjs';
-import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
+import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, sharedGuidance, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {planFile, itemFile, planLedger} from './paths.mjs';
 import {readRecord} from './store.mjs';
@@ -29,7 +29,7 @@ const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for wha
 const LEDGER = {
   approval: ['plan-ledger', 'approval'], 'plan-review': ['plan-ledger', 'plan-review'], recheck: ['plan-ledger', 'plan-review'], evidence: ['plan-ledger', 'evidence'],
   'delivery-review': ['plan-ledger', 'delivery-review'], completion: ['plan-ledger', 'completion'], 'intent-approval': ['governance-ledger', 'approval'],
-  'intent-review': ['governance-ledger', 'review'], question: ['research', 'question'], report: ['research', 'report'], note: ['research', 'note'],
+  question: ['research', 'question'], report: ['research', 'report'], note: ['research', 'note'],
 };
 export const KINDS = [...Object.keys(LEDGER), 'item', 'purpose', 'plan', 'follow-up'];
 const fileOf = (kind, id) => kind === 'item' || kind === 'purpose' ? `${kind}.${id}.md` : kind === 'plan' ? 'plan.md' : `${LEDGER[kind][0]}.${LEDGER[kind][1]}.md`;
@@ -143,6 +143,7 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
     if (cmd.length) out.push(`filled by the command (leave them): ${cmd.join(', ')}`);
     if (empty.length && instr) out.push('fields to fill:', ...empty.map(k => `- ${k}: ${ins[k] ?? ''}`));
     else if (empty.length) out.push(`fields to fill: ${empty.join(', ')}`);
+    if (instr) out.push('shared:', ...sharedGuidance(heads).map(l => `- ${l}`));
     out.push('sections:');
     for (const h of heads) {
       const s = secs.find(x => x.heading === h), answered = s && answerOf(s.lines) !== '', say = short ? shortInstructions(kitRoot)[h] : def.guidance[h];

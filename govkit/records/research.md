@@ -1,104 +1,73 @@
 # Research
 
-One ledger for the project, on the records branch (`research.md`). Questions, reports
-and notes are entries of the same ledger, in the order they were written. Every entry begins with the header in `header.md`, which the command writes.
-An entry is added and never edited.
-The one exception is a question's `status` line, which is updated when a
-report answers it.
-
 ## Entry kind: question
 
 ```
 <header, as `header.md`; `summary` is the question in one line>
-concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>
+concerns: <capability, item, or plan name>
 status: open (written by the command)
 
 ## Question
-> The question, and the decision it serves: what will be decided differently
-> depending on the answer. Written after the owner has said what is wanted.
-> The first question is always: which repository surfaces relate to this work?
-> A question a report already answers for the present commit is cited, not
-> asked again.
-> One question is one entry. Several questions are several entries in the
-> draft file: a blank line, a line `---`, a blank line, then the next
-> question with its own header.
-> Any section may be answered "not applicable: <why>".
+> The question and what decision changes on its answer. First question:
+> which repository surfaces relate to this work? One question per entry
+> (separate multiple entries with `---` and blank lines).
 
 ## Where to look
-> The repository and the project's own evidence (logs, measurements, check
-> results, records) are always covered. A question whose answer they give
-> needs only a short note of what was looked at and found. How far the answer
-> goes beyond them follows the lower of the work's ratings for openness and
-> risk (rule `research`): at middle a short look for the established practice,
-> at high the alternatives compared from outside sources, or new evidence.
-> Prefer current primary sources, and record each with its locator and date.
+> Repository surfaces, project evidence, and any outside sources needed for
+> this question (rule `research`). Prefer current primary sources.
 
 ## Budget and stop
-> How much effort the answer is worth, and when to stop: when the answer is
-> firm enough for the decision, when the budget is spent, or when more looking
-> is unlikely to change the decision. A small task needs little; a task with
-> real choices (see "Where to look") needs enough outside reading to name the
-> options. Research that is short still covers every part of the repository
-> the recommendation touches.
+> Effort cap and stop condition (decision settled, budget spent, or more
+> looking will not change the decision).
 
 ## Handed to
-> Answered here, or handed to a worker: which, and why.
+> Answered here or handed to a worker, and why.
 ```
 
 ## Entry kind: report
 
 ```
 <header, as `header.md`; `summary` is the answer in one line>
-concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>
+concerns: <capability, item, or plan name>
 answers: <question entry numbers> (written by the command for a handed report)
 outcome: <answered | stopped at the budget | blocked>
 
 ## Answer
-> The answer to each question. What was observed and what was inferred, kept
-> apart. Confidence and limits.
-> Any section may be answered "not applicable: <why>".
+> Answer to each question, separating observation from inference, with
+> confidence and limits.
 
 ## Repository surfaces
-> Every related surface found: code, tests, configuration, documents,
-> records, other capabilities, open plans. For each: the path from the
-> repository's top folder in backticks, what it
-> shows, how it relates to the question, and one mark: `exists`, `exists but
-> not used`, or `missing`. "None found" is an answer, with where was searched.
+> Related surfaces found (code, tests, config, docs, records, capabilities,
+> open plans): path from repo root in backticks, what it shows, how it
+> relates, and `exists`, `exists but not used`, or `missing`. Or "none found"
+> with where was searched.
 
 ## External sources
-> Each source with its locator, its date or version, and what it showed. For
-> a task with real choices, also the options found. Or "none needed", when the
-> repository answers the question.
+> Each source with locator, date or version, what it showed, and options
+> found (for real choices); or "none needed".
 
 ## What this changes
-> What the answer rules in or out for the purpose, the wanted items or the
-> meaning.
+> What this rules in or out for the purpose, wanted items, or meaning.
 
 ## Not checked
 > What was left unread or untested, and why.
 
 ## Supersedes
-> An earlier report this one overturns, and the finding overturned. Or "none".
+> Earlier report overturned and what changed, or "none".
 ```
 
 ## Entry kind: note
 
-For a question the planner answers itself, having read the code: a fact about
-the repository. One entry, with no question entry and no report. A question
-that needs a worker is a question and a report.
-
 ```
 <header, as `header.md`; `summary` is the answer in one line>
-concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>
+concerns: <capability, item, or plan name>
 
 ## Question
-> The question, and the decision it serves. One or two lines.
-> Any section may be answered "not applicable: <why>".
+> The question and the decision it serves (one or two lines).
 
 ## What was read
-> The code, tests and records read: each path from the repository's top folder
-> in backticks. One or two lines.
+> Code, tests, and records read (paths from repo root in backticks).
 
 ## Answer
-> What the repository shows, and how sure that is. One or two lines.
+> What the repository shows, and confidence (one or two lines).
 ```
