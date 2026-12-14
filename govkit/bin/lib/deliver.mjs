@@ -7,7 +7,7 @@
 // and the size whether the delivery review is made by a fresh reviewer (govkit/rules/ratings.md).
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtempSync, openSync, closeSync, readFileSync, readSync, readdirSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync, existsSync, copyFileSync} from 'node:fs';
+import {mkdtempSync, openSync, closeSync, readFileSync, readSync, readdirSync, rmSync, mkdirSync, chmodSync, writeFileSync, renameSync, statSync, existsSync, copyFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, isAbsolute, resolve} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
@@ -556,6 +556,47 @@ function saveDiagnostics(r, repo, runId) {
   return {...inv, path, available: !!path, why, truncated: r.truncated};
 }
 
+// The same run's timing diagnostics: its captured per-file rows and derived limit data, kept with the private run folder and
+// authenticated by the run id and the digest of the result text it belongs to. A missing, damaged or other run's file is no timing.
+function saveTimingDiagnostic(repo, runId, digest, data) {
+  if (!runId || !digest || !data?.times) return null;
+  let path = null;
+  try {
+    const base = commonDir(repo) ?? git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+    const root = join(base, 'govkit', 'runs', String(runId));
+    mkdirSync(root, {recursive: true, mode: 0o700});
+    path = join(root, 'times.json');
+    const tmp = `${path}.tmp-${process.pid}`;
+    writeFileSync(tmp, JSON.stringify({version: 1, runId: String(runId), digest, times: data.times, over: data.over ?? [], openLines: data.openLines ?? [], fileLimit: data.fileLimit ?? null, level: data.level ?? null, figure: data.figure ?? null}), {mode: 0o600});
+    renameSync(tmp, path);
+    try { chmodSync(path, 0o600); } catch { /* the mode already protects it */ }
+  } catch { path = null; }
+  return path;
+}
+function readTimingDiagnostic(repo, rec) {
+  if (!rec?.id || !rec?.digest) return null;
+  try {
+    const base = commonDir(repo) ?? git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+    const d = JSON.parse(readFileSync(join(base, 'govkit', 'runs', String(rec.id), 'times.json'), 'utf8'));
+    if (!d || d.version !== 1 || d.runId !== String(rec.id) || d.digest !== rec.digest) return null;
+    const t = d.times;
+    if (!t || typeof t.total !== 'number' || !Number.isFinite(t.total) || t.total < 0 || !t.files || typeof t.files !== 'object' || Array.isArray(t.files)) return null;
+    const files = {};
+    for (const [file, row] of Object.entries(t.files)) {
+      if (!file || !row || typeof row !== 'object' || typeof row.seconds !== 'number' || !Number.isFinite(row.seconds) || row.seconds < 0) return null;
+      if (row.tests !== undefined && (typeof row.tests !== 'number' || !Number.isFinite(row.tests) || row.tests < 0)) return null;
+      files[file] = {seconds: row.seconds, tests: typeof row.tests === 'number' ? row.tests : 0};
+    }
+    if (!Array.isArray(d.over) || !d.over.every(o => o && typeof o.file === 'string' && typeof o.seconds === 'number' && Number.isFinite(o.seconds) && ['new', 'changed', 'old'].includes(o.mark))) return null;
+    if (!Array.isArray(d.openLines) || !d.openLines.every(x => typeof x === 'string')) return null;
+    const over = d.over.map(o => ({file: o.file, seconds: o.seconds, tests: typeof o.tests === 'number' && Number.isFinite(o.tests) ? o.tests : 0, mark: o.mark}));
+    const fileLimit = typeof d.fileLimit === 'number' && Number.isFinite(d.fileLimit) ? d.fileLimit : null;
+    const level = typeof d.level === 'string' ? d.level : null;
+    const figure = typeof d.figure === 'number' && Number.isFinite(d.figure) ? d.figure : null;
+    return {times: {total: t.total, files}, over, openLines: [...d.openLines], fileLimit, level, figure};
+  } catch { return null; }
+}
+
 // The committed candidate, materialized once in a private folder. Both the proofs and the project's check read exactly the
 // bytes this check records: staged, dirty or untracked worktree bytes are never read, and the worktree and its index stay
 // as they were. The folder is removed afterwards.
@@ -672,7 +713,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     const found = latest.flatMap(e => findingsOf(e.raw, e.number)).filter(f => f.status === 'open' || f.status === 'note').map(f => `${idOf(f)} ${f.line.replace(/^- /, '')}`);
     const size = changedLines(repo, name, base, head);
     // The project's declared check.
-    let proj = 'not run (--no-project-check)', state = 'not run', times = null, diagnostics = null;
+    let proj = 'not run (--no-project-check)', state = 'not run', times = null, diagnostics = null, projectRan = false;
     if (bad) { proj = `not run: ${bad}`; flags.push('project check not run: govkit.yaml is malformed'); }
     else if (projectPrior) { proj = String(projectPrior.project ?? '').replace(/^- Project check: /, '').split('\n').filter(l => !TIME_LINE.test(l)).join('\n'); state = projectPrior.verdicts.project; times = projectPrior.times ?? null; diagnostics = projectPrior.diagnostics ?? null; flagFor('project', state, flags); }
     else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
@@ -688,6 +729,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       ok = !r.timedOut && r.code === 0;
       diagnostics = saveDiagnostics(r, repo, runRec?.id ?? `check-${process.pid}-${Date.now()}`);
       times = {total: r.seconds, files: got?.files ?? {}};
+      projectRan = true;
       proj = `\`${c.command.join(' ')}\` ${ok ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${ok ? '' : `\n${indent(r.tail)}`}`;
       if (ok && r.long) ran.push({what: "the project's check", seconds: r.seconds, expected: c.timeout});
       state = ok ? 'passed' : r.timedOut ? 'timed out' : 'failed';
@@ -732,6 +774,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
       `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
     const text = fullText = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
+    if (projectRan && runRec?.id && times) saveTimingDiagnostic(repo, runRec.id, resultDigest(text), {times, over, openLines, fileLimit, level, figure});
     // A project with no declared check, or a check not asked for, is not a failure of the run: the proofs decide, and a malformed
     // settings file or an explicit failure still cannot pass.
     const projectOk = ['passed', 'none declared'].includes(state) || (state === 'not run' && (!project || bad === null) && !project);
@@ -853,7 +896,7 @@ export function reviewReadiness(repo, t, {base = null, held = null, limit = 120,
   const planNow = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), chosen = planNow.tasks.filter(x => x.n !== null);
   const inputs = checkInputs(repo, {name, base: at, tasks: null, context: {}}), current = currentResult(rec, {inputs, request: scopeOf(project, null, chosen, limit)});
   if (!current) return {ready: false, state: rec.state, runId: rec.id, why: `the last delivery check of ${name} (run ${rec.id}) is not the completed result for this code (govkit deliver-check ${name})`};
-  return {ready: true, state: rec.state, runId: rec.id, dc: adoptedCheck(rec, current, {head, inputs})};
+  return {ready: true, state: rec.state, runId: rec.id, dc: adoptedCheck(repo, rec, current, {head, inputs})};
 }
 
 // The tasks whose evidence was written after the newest delivery review (a correction), or null when there is none: all tasks.
@@ -953,15 +996,16 @@ export function currentResult(rec, {inputs, request = null} = {}) {
 // The check an adopted result stands in for, rebuilt from its own text so that the review reads the whole check and its flags.
 // When the same start record still holds the captured check (authenticated by the published text's digest), its per-file rows and
 // timing settings are kept: they are the same run's diagnostics, never a later reading. The run identity stays with the result.
-function adoptedCheck(rec, current, {head, inputs, held = null}) {
+function adoptedCheck(repo, rec, current, {head, inputs, held = null}) {
   const {text, mech, proofs} = current;
   const said = (/^flags: (.*)$/m.exec(mech)?.[1] ?? '').trim();
   const flags = !said || said === 'none' ? [] : said.split('; ').map(x => x.trim()).filter(Boolean);
   const project = mech.split('\n').find(l => l.startsWith('- Project check: ')) ?? '- Project check: not run';
   const keep = held && held.state === current.state && resultDigest(held.text) === rec.digest && sameInputs(held.inputs, inputs);
+  const saved = keep ? held : readTimingDiagnostic(repo, rec);
   return {head, base: null, tasks: null, code: null, onto: null, state: current.state, ran: [],
-    times: keep && held.times ? held.times : null, over: keep ? held.over ?? [] : [], openLines: keep ? held.openLines ?? [] : [],
-    fileLimit: keep ? held.fileLimit ?? null : null, level: keep ? held.level ?? null : null, figure: keep ? held.figure ?? null : null,
+    times: saved?.times ?? null, over: saved?.over ?? [], openLines: saved?.openLines ?? [],
+    fileLimit: saved?.fileLimit ?? null, level: saved?.level ?? null, figure: saved?.figure ?? null,
     reused: true, ranAt: rec.endedAt ?? head, runId: rec.id, flags, proofs, proofResults: [],
     inputs, verdicts: current.verdicts, diagnostics: rec.outputPath ?? null, project, mech, text};
 }
@@ -1115,7 +1159,7 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
   const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
   const heldOk = !fresh && !!(held?.text && current && held.state === current.state && resultDigest(held.text) === rec.digest && sameInputs(held.inputs, inputs));
   // An authenticated stored check for the published result is returned as it stands, its fields never rebuilt or overwritten.
-  const adopted = current ? (heldOk ? held : adoptedCheck(rec, current, {head, inputs})) : null;
+  const adopted = current ? (heldOk ? held : adoptedCheck(repo, rec, current, {head, inputs})) : null;
   if (!background) {
     ctx?.say?.(`checking in the foreground: ${!l ? 'this host has no launcher to notify or wake a session' : !session ? 'this command is not run inside a session' : 'this host cannot both tell a session a check ended and wake it to collect the result'}`);
     const dc = checkFor(repo, t, {held: null, prior: [heldOk ? held : null, adopted].filter(Boolean), fresh, tasks, limit, project, again: true, ctx: ctx ?? undefined});

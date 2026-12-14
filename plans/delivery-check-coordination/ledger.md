@@ -2316,3 +2316,40 @@ Task 17 preserved the authenticated stored check in `initiateCheck`, fixing `del
 
 ## Findings
 - [corrected] Mechanical check run 0002-b1f5ac9b failed `tests/govkit/deliver-times.test.mjs:59` (`an old file over the limit gives one offered follow-up, and a second run none`, `actual: 0, expected: 1`) because reusing a foreground check's published result did not preserve `over` (or recompute over-limit files from the reused timing) when `start` runs delivery-review. · evidence: `.git/govkit/verification/delivery-check-coordination/run.json` (`0002-b1f5ac9b`) and `tests/govkit/deliver-times.test.mjs:59-68` · touches: delivery · why: updated task 23 to preserve over-limit entries (over) through verified reuse and added the failing deliver-times test to its proof
+
+---
+
+entry: 53
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 74b2ac305
+summary: Reused checks now recover captured per-file timing rows, over-limit entries, settings and run identity from the same run's authenticated diagnostics, so old-file follow-ups and timing filing survive verified reuse without rerunning the check.
+task: 23
+outcome: done
+worker: tasks-20261214130529 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: keeps the reporter read against the actual snapshot root. After a project check runs, it saves the captured timing rows (`times`), derived `over` entries, `openLines` and timing settings in the run's private diagnostics folder keyed by run id and authenticated by the published result text digest. `adoptedCheck` now reads and validates those same-run diagnostics by run id and digest, and preserves captured rows, over-limit entries, settings and `runId` during verified reuse; a missing, damaged or other run's diagnostic leaves timing unknown.
+- `govkit/bin/lib/action.mjs`: 23.2 was already satisfied by the existing timing filing logic (valid passed current results file into `plans/<name>/test-times.json` even when reused; incomplete or unavailable timing leaves the record untouched), so no further change was needed there.
+
+## Proof observed
+Ran once on the final files: `node --test --test-name-pattern="coordination: timing recovery|an old file over the limit gives one offered follow-up" tests/govkit/deliver-times.test.mjs`. Exit 0 in about 5.1 s; 2 tests selected, 2 passed, 0 failed: `an old file over the limit gives one offered follow-up, and a second run none` and `coordination: timing recovery — a row the snapshot reporter emitted is filed by the delivery route and kept through reuse`. `passed`
+
+## Differs from the task
+- No change in `govkit/bin/lib/action.mjs`: the existing timing filing already implemented 23.2.
+- Timing recovery uses the same run's private diagnostics under `.git/govkit/runs/<runId>/times.json`, authenticated by run id and result digest; nothing in the worktree source changes.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
