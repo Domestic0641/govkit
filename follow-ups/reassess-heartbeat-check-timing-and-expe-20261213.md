@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: phase-one-follow-up-hygiene
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: delivery-check-coordination (the owner said: Yes)
