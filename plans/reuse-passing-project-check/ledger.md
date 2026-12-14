@@ -1,0 +1,115 @@
+# Plan ledger: reuse-passing-project-check
+
+---
+
+entry: 1
+kind: approval
+record: plan-ledger
+plan: reuse-passing-project-check
+action: planning
+route: plan written
+date: 2026-12-14
+session: 1e041549-bd11-48e2-bbcd-4bb2f29456c2
+authority: yes
+base: b78335112
+summary: Reuse passing project checks across re-checks, record updates, and merges
+approved: what is wanted
+checked: 2026-12-14T18:29:54.074Z
+recorded: 2026-12-14T18:30:15.656Z
+
+
+## Approved
+What is wanted: the item reuse-passing-project-check, as shown below, on the simple path. The owner was not shown this plan; their yes is not an approval of its Meaning or its tasks, which the planner recorded under it with no second ask.
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Reversible on its branch, preserves all check-authenticity and ownership guards, and any regression is caught immediately by tests.
+- Openness: low: Three bounded defect fixes with clear expected behavior under existing review R4 and sessions R12.
+- Reach: middle: Touches shared delivery-review, completion, and verification-run modules used by every change.
+
+### Item 1 of 1: Reuse passing project checks across re-checks, record updates, and merges
+
+- Capability: review (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: enforces that the project check runs once for unchanged code across in-context re-checks, ledger-only planning updates, and merge.
+- sessions: lets a stale owned background check be safely stopped and invalidated when newer inputs or a fresh check are requested.
+- Objective: Cost and Owner's time: cuts repeated seven-minute full-suite waits by 50–75% on every change immediately.
+
+**Why**
+
+A small change currently runs the seven-minute full test suite multiple times unnecessarily: a short re-check omits the mechanical check so merge re-runs the whole suite, a ledger-only planning commit invalidates the project check key, and a stale active background run cannot be cancelled when new commits land.
+
+**What changes**
+
+- An in-context delivery re-check preserves the passing mechanical check in the ledger so completion and merge reuse it instead of re-running the full project check on unchanged code.
+- A ledger-only planning commit that does not change the code, plan content, settings, or default branch reuses the existing passing project check instead of invalidating it.
+- When a background delivery check is running on stale inputs (or a fresh check is explicitly requested), an owned live run is safely stopped, marked invalidated, and replaced by the new run; unowned or uncertain runs stay blocked.
+
+**Why this is the least that does it**
+
+Fixing all three reuse breaks together eliminates the 2–5× redundant full-suite runs on every change without waiting for the larger verification-integrity overhaul or rewriting the test suite.
+
+**You will see**
+
+- Completing a change after an in-context delivery re-check merges immediately without re-running the seven-minute project check.
+- Updating only a plan's ledger or item records reuses the passing project check on the next delivery review.
+- Requesting a delivery check after a new commit (or with `--fresh`) stops a stale owned background run and starts the new check immediately.
+
+**Not included**
+
+- Refactoring the test suite to run in memory (stays in `kit-logic-testable-in-memory` after `code-design-and-test-separation-standard`).
+- Independent re-review policy, seam-test standards, and live trials (stay in `verification-integrity`).
+- Automatic in-place execution and scoped owner waivers (stay in `automatic-in-place`).
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+Offered, waiting for your word:
+
+1. project-check-ran-493-9-s-against-the-36-20261214 · for review · Project check ran 493.9 s against the 360 s expected time
+2. populate-code-onto-and-inputs-on-reused-20261214 · for review · Populate code, onto, and inputs on reused background delivery checks in deliver.mjs
+3. allow-govkit-to-recover-or-clear-a-deliv-20261214 · for review · Allow govkit to recover or clear a delivery check orphaned by a server restart
+
+What I propose for the others:
+
+- the-background-capable-path-treats-a-ter-20261214: left open (foreground-to-background adoption is separate from stale active-run cancellation).
+- allow-govkit-to-recover-or-clear-a-deliv-20261214: left offered (orphaned uncertain run recovery stays separate; uncertain/unowned runs remain blocked).
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Reuse passing project checks across re-checks, record updates, and merges (reuse-passing-project-check).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Plan and build `reuse-passing-project-check` immediately (depends on nothing); then proceed to `code-design-and-test-separation-standard` -> `kit-logic-testable-in-memory`.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## What changed
+first approval
+## Follow-ups read
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- check-lock-mjs-s-treestate-and-stopowned-20261214 · `check-lock.mjs`'s `treeState` and `stopOwnedTree` report a killed group as live while the caller blocks in `Atomics.wait` and cannot reap its own child (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- automatically-start-independent-intake-f-20261212 · Automatically start independent intake from any session or workspace without the owner switching (open when the Meaning was checked)
+- correct-the-separate-branch-created-noti-20261211 · Correct the separate branch-created notices that still say no commit precedes plan approval (open when the Meaning was checked)
+- tests-govkit-move-from-old-kit-test-mjs-20261209 · tests/govkit/move-from-old-kit.test.mjs fails under GOVKIT_LAUNCHER=none (open when the Meaning was checked)
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- the-kit-omits-the-background-mark-so-a-w-20261208 · The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+- a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
