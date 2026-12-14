@@ -734,3 +734,181 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 15
+kind: delivery-review
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 3a8b89015
+summary: Delivery delivers all seven tasks, kit-text proofs, split standards, and a 3-of-3 live check, with one open delivery finding in inputs.mjs isCodePath() rejecting single-segment code folders such as src/
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node govkit/bin/govkit.mjs standard code-design && node govkit/bin/govkit.mjs standard testing && node --test tests/govkit/records.test.mjs` · exit 0 · 0.9 s · expected exit 0
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 21 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 28.856354
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 589.860679
+- task 2 · `node --test tests/govkit/inputs.test.mjs` · exit 0 · 0.2 s · expected exit 0
+    # Subtest: standardsFor includes test-operations when Tests names suite, lane, budget or level terms
+    ok 10 - standardsFor includes test-operations when Tests names suite, lane, budget or level terms
+      ---
+      duration_ms: 1.711289
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 138.681702
+- task 3 · `node govkit/bin/text-limits.mjs && node --test tests/govkit/render.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 1.5 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 49 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.453562
+      type: 'test'
+      ...
+    1..49
+    # tests 49
+    # suites 0
+    # pass 49
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1354.446653
+- task 4 · `node --test --test-name-pattern "standard" tests/govkit/action-intent.test.mjs && node --test --test-name-pattern "standard|re-review|bounded" tests/govkit/hand-rereview.test.mjs` · exit 0 · 25.5 s · expected exit 0
+    # Subtest: re-review decision surfaces: a revision beyond the findings is fresh in the ask, the packet and the verdict
+    ok 10 - re-review decision surfaces: a revision beyond the findings is fresh in the ask, the packet and the verdict
+      ---
+      duration_ms: 1821.693957
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 24609.562957
+- task 5 · observation: not run by the command · Proof: Observed live-check record in evidence reports 3 of 3 counted runs raising both defects as open findings citing `code-design.md` / `testing.md` within the $1.00 cost cap, with all temp fixtures removed.
+- task 6 · `node govkit/bin/govkit.mjs standard testing && node govkit/bin/govkit.mjs standard test-operations` · exit 0 · 0.2 s · expected exit 0
+    **What the owner decides.** The owner does not approve ordinary tests, as they do not approve code: planning and review judge them. Only the owner decides, each time on a measurement, to allow a test over its time budget (a long test), to raise a limit or budget, to move tests between lanes, to delete a quarantined test, and to set or change the project's level.
+    
+    **Large tests.** A large test crosses into the network, real services or a whole system. It is justified only when no smaller test proves its claim, it runs only in the slow lane, apart from the everyday run of every change, and its effects stay inside the change's approved effect envelope. The plan names each large test, and a change adds no other.
+    
+    **Slow and flaky tests.** A slow test or run is reported, never failed. A flaky test, one that passes and fails on the same code, is fixed or quarantined, never rerun until it passes.
+    
+    **The testing guide.** Where the project has no testing guide or time target yet, say so in the plan's Tests section and go on with this standard alone. Otherwise read the project's testing guide for its sizes, budgets and limits, and apply them to every test you add or change. To create a guide, copy `govkit/records/testing-guide.md`.
+    
+    **Broad runs.** Run broad verification only for a named affected shared assumption, component, integration or release boundary, migration risk, test-infrastructure surface or similar risk that narrower evidence cannot cover. Otherwise reuse evidence whose basis, assumptions and claims still apply, and record why.
+    
+    **Start: every project with tests.** Every paragraph above binds at every level, and a level's own paragraph once `check.level` names it or a higher one: a planned, new or changed test that breaks one is a finding of the review that reads it. The project keeps a time target for its everyday run. A project is at Start until `check.level` names another. While its everyday run stays under the Start figure (`check.start_limit`, 60 s by default), its tests' time is not managed. The change recommends moving up when the run is over its level's figure in three recorded changes in a row. It moves up only when the next level's entry condition holds and has been measured, never in case it is needed.
+    
+    **Growing.** A project enters Growing when its everyday run is over its time target, several agents share one host, or a release depends on the tests. Long tests, like large ones, run only in the slow lane, and agents never run the slow lane. Limits only go down, and tests moved between lanes meet every limit of their new lane. Selection of tests by changed path is relied on only once real changes show that it runs a test for every changed path. Lane time is watched as a trend.
+    
+    **Large.** A project enters Large when lane time or selection keeps slipping despite Growing, or when timings vary too much between hosts to judge. A time budget blocks a change only for a suite that change selects, and only once the budget's measured noise is under half its headroom; time spent waiting for a shared lock never counts. Lane times are judged only on the project's named reference machine. A test check that tightens states its effect and gives changes already under way a grace period.
+- task 7 · `node govkit/bin/text-limits.mjs && node --test tests/govkit/inputs.test.mjs tests/govkit/render.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/text-limits.test.mjs && node --test --test-name-pattern "standard" tests/govkit/action-intent.test.mjs && node --test --test-name-pattern "standard|re-review|bounded" tests/govkit/hand-rereview.test.mjs` · exit 0 · 25.1 s · expected exit 0
+    # Subtest: re-review decision surfaces: a revision beyond the findings is fresh in the ask, the packet and the verdict
+    ok 10 - re-review decision surfaces: a revision beyond the findings is fresh in the ask, the packet and the verdict
+      ---
+      duration_ms: 1656.866836
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 22609.26767
+
+## Mechanical check
+- Size: 13 files changed, +97 -42 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: govkit/standards/code-design.md, govkit/records/plan-ledger.md
+- Evidence that differs from the task: task 5 (entry 14): no — two harness setup adjustments were made at $0.00 before any model call succeeded (fixing fixture `plan.md` heading nesting so `standardsFor()` included both `code-design` and `testing`, and switching from unauthenticated `claude` / `pi` `claude-bridge` to `pi` with `deepseek/deepseek-flash`, which succeeded on the first live setup run).
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 460.3 s (expected 360 s)
+    Time: 460.3 s in the run, against 360 s at growing; 1245 tests
+    Test files over 150 s: none
+- Ran long: the project's check took 460.3 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 88dd3b5c30c1; task 2 6c74f785aac2; task 3 fe384d74f30a; task 4 ce5368908a31; task 5 b39bdf56edba; task 6 a2acf832ebc1; task 7 e4e3e9a466d6
+- Inputs: version 1 · project 42281955048dcc9e7b4a869b676050b1d7cf283937aeaaf5fae90eb5940b5dfd · proof 1 2b1715532fe00f28a92f4acc9152fff25c22d632d39941cdb39fd3c28739dbf1 · proof 2 3d85c30b1639d526c86555aa32c5aa9f4f82779f9bed8cb60af124bcefc3fa67 · proof 3 7d2fc842cc6e8ba36fb97b9e7c1a41b804141bd620da8c3eeccfa5a072ed8dbe · proof 4 a646312f4811656581de9c6d8dd67652e833d7d737fb2804b1c8783242a03aca · proof 5 7459aba6100ac9d4ad5adbc369edaa83697afc711a8fb91b042c804443f02a8f · proof 6 2caf781ea33af9c039f8c8ed5ae7ca92de877fc9f44dfa0b5df867d53f0c4962 · proof 7 c901b534f17532715ba5a6762e0c3783b95d51c817c425d7fcf7b993a0e0569f
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 observation; task 6 passed; task 7 passed
+- Checked on: code c54baba28c0d9eac1a37d501d339c939cde6691a · default branch cc76b9247fd7bbb80265e6f4c144aef85d0e2f9b · project check passed
+flags: proof is an observation only, task 5; differs from the task, task 5
+
+## What was read and what the check flagged?
+Read the full packet (`packet.1.md`–`packet.7.md`), including the `review` purpose, item `code-design-and-test-separation-standard`, `capabilities/review.md` (R1–R10), `capabilities/kit-text.md` (R1–R5), research `#288`–`#292`, the plan (Meaning, Kit text proof, Tasks 1–7), evidence entries 5–9 and 12–14, the mechanical check output, and the changed-files list. Inspected directly in the worktree (no tests run, nothing committed): `git log --oneline cc76b9247..3a8b89015`, full `git diff cc76b9247..3a8b89015` across all 15 non-plan files, `plans/code-design-and-test-separation-standard/ledger.md` (including approvals 1, 3, 10 and plan reviews 2, 4, 11), `govkit/standards/code-design.md`, `govkit/standards/testing.md`, `govkit/standards/test-operations.md`, `govkit/standards/live-check.md`, `govkit/records/plan-ledger.md`, `govkit/records/testing-guide.md`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/text-size.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/render.mjs`, `.govkit/hand/tasks-20261214215652/result.md` and `hand.json`, and verified `/tmp/export-invoice-*` does not exist and `git status --short` is clean.
+
+The mechanical check flagged:
+- `proof is an observation only, task 5` (live check verified independently below).
+- `differs from the task, task 5` (explanatory wording in entry 14 describing two $0.00 harness setup fixes before the first live run succeeded, explicitly permitted by Task 5.1's "at most 2 setup fixes", not a deviation).
+- `Named by a step, and not changed: govkit/standards/code-design.md, govkit/records/plan-ledger.md` (artifact of the mechanical check diffing `26fbf514e..3a8b89015` after the second plan review; both files were committed in Task 1 at `8851491cf` and are present in `cc76b9247..3a8b89015`).
+- `Ran long`: project check passed (1,245 tests, 0 failures, no test file over 150 s) in 460.3 s against 360 s expected at `growing`; follow-up offered.
+- All six command proofs (Tasks 1–4, 6, 7) exited 0 with expected results; `Changed outside all task write scopes: none`; `Open or note findings in the evidence: none`.
+
+## Is each task delivered as planned?
+Six of seven tasks are delivered as planned; Task 2 has one functional edge-case bug in `isCodePath()`:
+- **Task 1 (`8851491cf`, proof passed: exit 0, 21/21 `records.test.mjs`):** Delivered as planned. `govkit/standards/code-design.md` (2,105 bytes), the initial `govkit/standards/testing.md` edits, and both review-trigger sentences in `govkit/records/plan-ledger.md` match `## Kit text proof` verbatim.
+- **Task 2 (`1d3ff4fce`, proof passed: exit 0, 10/10 `inputs.test.mjs`):** Mostly delivered, with one defect (Finding 1). `govkit/bin/lib/start-inputs.mjs` and `tests/govkit/inputs.test.mjs` match Tasks 2.2–2.3, and `standardsFor()` handles `Tests`, `.mjs`/`.py`/`.ts`/`new:`/`bin/govkit`, pre-`atomic-1` `t.steps[].file`, `src/foo/`, `null`, and pure `.md`/`.txt` plans with backticked identifiers. However, `isCodePath()` in `govkit/bin/lib/inputs.mjs:284-291` strips trailing `/` into `core` before running `PATH.test(core)`. Because `PATH` (`plan.mjs:537`) requires a file extension or an internal `/`, single-segment code folders such as `src/`, `lib/`, `bin/`, or `tests/` fail `PATH.test(core)` and return `false` (leaving `'docs'` and `'capabilities'` in `DOC_FOLDERS` unreachable for top-level `docs/` and `capabilities/` too, unlike `plan.mjs:627` `partWord`). On a `Tests: none` plan that names `` `src/` `` in `Parts affected` or `Write:`, `standardsFor()` silently omits `code-design`.
+- **Task 3 (`cc307f424`, proof passed: exit 0, text-limits clean, 49/49 tests):** Delivered as planned (subsequently updated by Task 7 for `test-operations`).
+- **Task 4 (`5e97e0d3c`, proof passed: exit 0, 1/1 `action-intent` + 10/10 `hand-rereview`):** Delivered as planned (subsequently updated by Task 7 for `test-operations`).
+- **Task 5 (entry 14, observation proof — independently verified):** Delivered as planned. Cross-checked entry 14 against `.govkit/hand/tasks-20261214215652/result.md`, `hand.json`, clean `git status --short`, and `ls -d /tmp/export-invoice-*` (none found). Follows `govkit/standards/live-check.md` rules 1–7: pass criteria written beforehand, realistic `pi` (`deepseek/deepseek-flash`, matching `live-check` model family) delivery-review packet built with this worktree's `standardsFor()` (`['code-design', 'testing']`, omitting `test-operations`), `renderCard()`, and `newEntry()`, no hint it is a test, 2 $0.00 harness setup fixes before first live run succeeded (within the ≤2 setup-fix limit), 1 uncounted setup run ($0.0080) + 3 counted runs ($0.0076, $0.0077, $0.0078; total $0.0325 vs $1.00 cap), judged from written `result.md`, tool calls, and unchanged git state, with 3 of 3 counted runs raising both planted defects as `- [open]` findings citing `code-design.md` and `testing.md`.
+- **Task 6 (`42e55b1cf`, proof passed: exit 0):** Delivered as planned. `govkit/standards/testing.md` (4,180 bytes, down from 6,770), `govkit/standards/test-operations.md` (3,677 bytes, all 9 suite-operations/tiering paragraphs moved verbatim with zero duplication and zero loss), and `govkit/records/testing-guide.md` (2,027 bytes, line 1 updated) match `## Kit text proof` byte for byte and preserve `review` R10 binding-at-review semantics across both files.
+- **Task 7 (`d10017c15`, proof passed: exit 0, text-limits clean, 59 + 1 + 10 tests passing):** Delivered as planned against Tasks 7.1–7.10. `standardsFor()` adds `test-operations` only for `govkit.yaml`/`testing-guide.md`/`TESTING.md` or the specified `Tests` terms/levels, `start-inputs.mjs` names all four standards, `text-size.mjs` tracks all four in `STANDARDS`, `text-limits.txt` lowers `file standards/testing.md` to 4180 and updates only affected entries (no untouched entry raised), `start-limits.txt` updates only the 6 affected start entries, and all five test files match Tasks 7.6–7.10. Two minor notes recorded below (`planTouchesTestOps` scanning `p.tests.text` even when `p.tests.none` is true; minor path-collection helper duplication and stale comment in `inputs.mjs`).
+
+## Did anything unplanned change?
+No. Against the default branch (`cc76b9247..3a8b89015`), 17 files changed: the 15 implementation/standard/limit/test files named across Tasks 1–7, plus `plans/code-design-and-test-separation-standard/plan.md` and `ledger.md` committed by govkit planning/review/execution routes. Every edit in all 15 files sits inside its owning task's scope. `capabilities/review.md` is rightly untouched (integrated by govkit at completion). As noted above, `govkit/standards/code-design.md` and `govkit/records/plan-ledger.md` appeared under "Named by a step, and not changed" solely because they landed in Task 1 (`8851491cf`) prior to the second plan review (`26fbf514e`).
+
+## Was every action taken covered by an approval?
+None taken. Compared every evidence entry's "Actions that needed a yes" (entries 5, 6, 7, 8, 9, 12, 13, 14 — all `none`) against all tasks' `Actions:` lines (Tasks 1–7 — all `none`), the plan's `## Actions that need a yes` (`none`), and owner approvals in entries 1, 3, and 10 (all edits stayed on `change/code-design-and-test-separation-standard` in this repository). Per `kit-text` R2 and the plan's `Actions that need a yes` / `Risks and assumptions`, all new and raised byte limits in both `govkit/text-limits.txt` and `govkit/start-limits.txt` still require the owner's explicit yes at completion before merge.
+
+## Were the planned tests and documents made?
+- **Planned tests:** All five planned test files were written/updated and run via the mechanical check and project check (1,245 tests passed, 0 failures, no test file over 150 s):
+  - `tests/govkit/inputs.test.mjs` (10 pure in-memory unit tests, 0.14 s, zero repo/disk/git I/O): sound against `testing.md`, except it tested only two-segment `src/foo/` and missed top-level `src/` (Finding 1).
+  - `tests/govkit/render.test.mjs`, `tests/govkit/start-inputs.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/hand-rereview.test.mjs`: all updated to cover `code-design` and `test-operations` cleanly without adding brittle unrelated prose/layout pins; `hand-rereview.test.mjs` verifies ordinary code/test full packets include `# Code design standard` + `# Testing standard` without `# Test operations standard` (6,285 bytes combined vs 6,770 bytes on `main`, confirming the Executive summary's packet-size reduction), and bounded packets omit bodies while listing `` `govkit standard code-design` ``.
+- **Planned documents and `kit-text` R1–R5:** All five planned kit-text documents (`govkit/standards/code-design.md`, `govkit/standards/testing.md`, `govkit/standards/test-operations.md`, `govkit/records/testing-guide.md`, `govkit/records/plan-ledger.md`) were made, make their planned points clearly and truthfully to their named readers, and match `## Kit text proof` row for row. Checked every `## Kit text proof` row against `kit-text` R1–R3: every added sentence holds semantic design/testing/review judgment that no command or record can enforce, has concrete evidence (`#288`–`#292`, taken-up follow-ups, owner authority), has no cross-file duplication (`testing.md:9` moved to `code-design.md` rule 2; 9 suite-operations/tiering paragraphs moved verbatim to `test-operations.md`; `plan-ledger.md` points without repeating criteria), and `file standards/testing.md` was lowered to 4,180 bytes.
+- **Code-design & testing standard check on this diff:** `inputs.mjs`, `start-inputs.mjs`, `text-size.mjs`, and `inputs.test.mjs` keep pure decision logic separated from I/O with narrow contracts and fast in-memory tests; two minor polish items inside `inputs.mjs` (duplicated 6-line path collector between `planChangesCode` and `planTouchesTestOps`, stale comment on lines 281–282, and `planTouchesTestOps` scanning `p.tests.text` when `p.tests.none` is true) are recorded as notes.
+
+## Is each scenario shown by evidence?
+Both scenarios of `review` R11 (*Code and tests follow the code-design and test-separation standard*) are shown by the shipped standards, `standardsFor()` delivery plumbing, `plan-ledger.md` triggers, and the 3-of-3 Task 5 live check (subject to settling Finding 1 for top-level code folders on `Tests: none` plans):
+- **Duplicated boundary or mixed concerns:** Shown by `govkit/standards/code-design.md` (rules 1, 2, 6–9), `govkit/records/plan-ledger.md` review triggers, `standardsFor()` + `hand-rereview.test.mjs` delivering `code-design.md` automatically on code/test plans, and Task 5 live check (3 of 3 counted runs raised `- [open]` findings for `src/export.mjs` duplicating `src/pricing.mjs` policy and mixing decisions/`Date.now()` with filesystem I/O, citing `code-design.md`).
+  - `To check:` Run `node govkit/bin/govkit.mjs standard code-design` and inspect `govkit/records/plan-ledger.md` lines 47–49 and 173–174 and Task 5 evidence entry 14; you should see rules 1–9 of `# Code design standard`, the plan-review and delivery-review triggers, and 3 of 3 counted live-check runs raising the duplicated boundary and mixed pure/I/O defect as an open finding ($0.0325 total cost).
+- **Integration test pins another module's prose or layout:** Shown by `govkit/standards/testing.md` (`**Text assertions.**` explicitly forbidding cross-module prose/blank-line/layout pinning and `**Binding at review.**`), `govkit/standards/code-design.md` rule 9, `govkit/records/plan-ledger.md` review triggers, and Task 5 live check (3 of 3 counted runs raised `- [open]` findings for `tests/export-integration.test.mjs` pinning `formatOrderSummary` prose, line indices, and blank-line count, citing `testing.md` and `code-design.md`).
+  - `To check:` Run `node govkit/bin/govkit.mjs standard testing` and `node govkit/bin/govkit.mjs standard test-operations` and read Task 5 evidence entry 14; you should see the focused `# Testing standard` (4,180 bytes) with the explicit cross-module prose/layout rule under `**Text assertions.**` and `**Binding at review.**`, the split `# Test operations standard` (3,677 bytes) holding the 9 suite-operations/tiering paragraphs, and 3 of 3 counted live-check runs raising the cross-module prose/layout test pin as an open finding.
+
+## What could be improved
+- Project check ran 460.3 s against the 360 s expected time at `growing` (1,245 tests passed, 0 test files over 150 s); consolidate this measurement with the existing open follow-up `project-check-ran-493-9-s-against-the-36-20261214` rather than filing a duplicate (`review` R9).
+- Reminder for completion (already noted in plan review entry 2): `changesBetween()` in `govkit/bin/lib/text-size.mjs:219` diffs only `govkit/text-limits.txt`, not `govkit/start-limits.txt`; present both files' new and raised byte limits to the owner explicitly at completion to satisfy `kit-text` R2.
+
+## Findings
+- [open] `isCodePath()` in `govkit/bin/lib/inputs.mjs` rejects single-segment code folders (e.g. `src/`, `lib/`, `bin/`, `tests/`) on `Tests: none` plans because it strips the trailing `/` into `core` before running `PATH.test(core)`, and `PATH` (`govkit/bin/lib/plan.mjs:537`) requires either a dot-extension or an internal `/` (which also makes `'docs'` and `'capabilities'` in `DOC_FOLDERS` unreachable for top-level `docs/` and `capabilities/`); validate folder `core` with `/^[\w.@-]+(?:\/[\w.@-]+)*$/` (matching `partWord` at `plan.mjs:627`) and add a top-level code-folder case such as `src/` in `tests/govkit/inputs.test.mjs` · evidence: `govkit/bin/lib/inputs.mjs:283-291`, `govkit/bin/lib/plan.mjs:537,625-629`, `tests/govkit/inputs.test.mjs:470-475` · touches: delivery
+- [note] `planTouchesTestOps()` in `govkit/bin/lib/inputs.mjs:310-311` scans `p.tests?.text` even when `p.tests.none` is true (so a `Tests: none` justification mentioning e.g. "large test" or "Growing" would load `test-operations`), `planChangesCode()` and `planTouchesTestOps()` repeat the same 6-line plan-path extraction loop, and the comment at lines 281–282 omits `test-operations`; easy to tidy in the same `inputs.mjs` edit if desired · evidence: `govkit/bin/lib/inputs.mjs:281-312`
