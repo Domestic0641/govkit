@@ -29,5 +29,5 @@ none
 - for: sessions
 - seen-in: session-orchestration
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: execution-loop-runtime (the owner said: Yes)
