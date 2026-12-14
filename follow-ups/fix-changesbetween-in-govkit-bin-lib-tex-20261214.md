@@ -30,5 +30,5 @@ none
 - seen-in: code-design-and-test-separation-standard
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: accept
