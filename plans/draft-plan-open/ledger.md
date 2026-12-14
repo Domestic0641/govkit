@@ -657,3 +657,27 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 12
+kind: delivery-review
+record: plan-ledger
+plan: draft-plan-open
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: 408c430b-0dd2-44a3-80d1-97a74eb677c2
+authority: none needed
+base: f9e7d6689
+summary: Scope finding settled as dropped (owner approved); code unchanged since passing delivery check 0004-8eb55a8f.
+reviewer: same context · model unknown
+
+## What was corrected
+Settled entry 10's scope finding as dropped because the owner explicitly approved including `govkit/bin/lib/deliver.mjs` and `tests/govkit/delivery-run.test.mjs` in this change (entry 8 approval). No code changed since `74fdcf580`.
+
+## Checked against
+Entry 8 owner approval, entry 10 finding and its settlement on `plans/draft-plan-open/ledger.md`, and passing delivery check `run 0004-8eb55a8f` (task 1: 36/36, task 2: 86/86, project check: passed).
+
+## Findings
+none
