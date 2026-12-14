@@ -301,3 +301,231 @@ Yes: risk middle, openness middle, reach high match the scope (changes `govkit s
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 30388b264
+summary: Added the research library with whole-token capability matching, capability-filtered listing, and entry lookup with refusal, plus its in-process unit tests.
+task: 1
+outcome: done
+worker: tasks-20261214201159 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/research.mjs`: new module exporting `matchCapabilities(concerns, caps, names = [])` (whole-token match of capability and plan/item names against `concerns`, delimited by whitespace/punctuation, keeping hyphens inside names), `listResearch(repo, {for: cap})` (reads `research.md` through `readRecord`/`parseLedger`, optionally filters by capability token in `concerns`, returns one-line `#n  kind  date  summary` output and entries), and `showResearch(repo, ids)` (returns full entry text for one or more entry numbers separated as in the ledger, throwing `no-such-research (retry-safe)` for missing/invalid numbers or an unreadable ledger).
+- `tests/govkit/research.test.mjs`: new in-process unit tests for `matchCapabilities` (exact token, punctuation boundaries, hyphenated/partial-word non-match, plan/item names, prose non-match), `listResearch` all/filter/empty output, and `showResearch` single/multiple success plus missing, invalid, empty, and absent-file refusals.
+
+## Proof observed
+- Command: node --test tests/govkit/research.test.mjs
+- Expected: exits 0 with all cases passing.
+- Observed: exits 0, 4 tests pass, 0 fail.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 30388b264
+summary: Wired `govkit research list` and `govkit research show` and `start --capability` in govkit/bin/govkit.mjs; added CLI dispatch tests.
+task: 2
+outcome: done
+worker: tasks-20261214201309 · deepseek/deepseek-flash
+
+## Done
+- govkit/bin/govkit.mjs: imported `listResearch`/`showResearch`, added `research` to `VERBS`, added both usage lines and an `EXAMPLE` entry, added subcommand validation (`list` or `show`, else exit 2), `allowed`/`need` entries, dispatch for `list` (`--for`) and `show`, added `capability` to `allowed.start`, and passed `capability: flags.capability` into `start(...)`.
+- tests/govkit/research.test.mjs: added a CLI test covering `govkit research list`, `govkit research list --for`, `govkit research show` with one and several numbers, and an invalid subcommand exiting 2 with usage.
+
+## Proof observed
+- Command: node --test tests/govkit/research.test.mjs
+- Expected: exits 0 with all cases passing.
+- Observed: exit 0; 5 tests passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 30388b264
+summary: Extracted pure `renderInputs` and `capabilitiesFromRequest` into govkit/bin/lib/start-inputs.mjs, made inputsBlock gather live data and delegate, and added in-memory stage/collapse/scoping tests.
+task: 3
+outcome: done
+worker: tasks-20261214201335 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/start-inputs.mjs`: new pure `renderInputs(data)` implementing the per-stage input matrix (planning intent/meaning/open, plan-review, execute, delivery-review, completion, and `full`), preserving `## <title>` headings for one-line collapses, scoping planning open follow-ups and research entries by touched capabilities with counts and fetch commands, and `capabilitiesFromRequest(request, liveCaps)` whole-token matching. No git/disk/clock calls and no import from `text-size.mjs`.
+- `govkit/bin/lib/inputs.mjs`: `inputsBlock` now gathers the live repository facts into plain data and delegates to `renderInputs`; accepts `stage`, `capabilities`, and `full`; exports `capsOfItems` alongside `capabilityNames`.
+- `tests/govkit/start-inputs.test.mjs`: fast in-memory tests calling `renderInputs` for every action and stage plus `full: true`, asserting capability-scoped follow-ups/research with counts and fetch commands, one-line collapses with preserved headings, `splitInputs`/`changedInputs` compatibility, and `capabilitiesFromRequest`.
+
+## Proof observed
+- Command: node --test tests/govkit/start-inputs.test.mjs
+- Expected: exits 0 with all cases passing.
+- Observed: exit 0; 10 tests passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 30388b264
+summary: Threaded the effective planning stage, touched capabilities (items, --capability, or --request tokens), and --full from startRun into inputsBlock, with an integration test for start planning output.
+task: 4
+outcome: done
+worker: tasks-20261214201554 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: imported `capsOfItems` and `capabilitiesFromRequest`; `startRun` now computes `effectiveStage` (`open` when open, `meaning` when meaning or Phase 2 or a drafted plan, else `intent`) and touched capabilities in order (items, comma-separated `--capability`, `--request` tokens), passing `stage: effectiveStage`, `capabilities`, and `full: !!opts.full` to `inputsBlock`.
+- `tests/govkit/start-inputs.test.mjs`: added an integration test exercising `startRun` output for `--capability`, `--request` capability tokens, and the Phase 2 drafted-meaning stage (collapsed sections at the meaning stage).
+
+## Proof observed
+- Command: node --test tests/govkit/start-inputs.test.mjs
+- Expected: exits 0 with all cases passing.
+- Observed: exit 0; 11 tests passed, 0 failed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 30388b264
+summary: Updated the five pinning test files for stage-filtered start output, capability-scoped follow-ups/research, collapsed execute inputs and --full.
+task: 5
+outcome: done
+worker: tasks-20261214201727 · deepseek/deepseek-flash
+
+
+## Done
+Updated tests/govkit/action-intent.test.mjs (intent-stage empty follow-ups/research count and fetch lines; owner-raised follow-ups scoped by --capability notes with other-capability count/fetch lines), tests/govkit/follow-up.test.mjs (openBlock via splitInputs; capability-scoped follow-up listing with count/fetch line for the others), tests/govkit/check-route.test.mjs (empty Research entries count/fetch format), tests/govkit/open.test.mjs (execute collapsed Items/Requirements lines and full requirements, keeping plan-review and planning Items guards intact), and tests/govkit/batch3b.test.mjs (exact unchanged Capabilities line and full Capabilities detail).
+
+## Proof observed
+- Command: node --test tests/govkit/action-intent.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs tests/govkit/batch3b.test.mjs
+- Expected: exits 0 with all cases passing.
+
+## Differs from the task
+Also reconciled open.test.mjs line 234 to the stage line start now prints for a drafted plan ("meaning, not approved (change/p1; ...)").
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: unknown
+authority: none needed
+base: 30388b264
+summary: Added deterministic start action/stage byte limits measured on an in-memory fixture, with start-limits.txt read/written alongside text-limits.txt and tests for parsing, measurement and clean comparison.
+task: 6
+outcome: done
+worker: tasks-20261214202545 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/text-size.mjs`: `parseList` now accepts `start <action> <stage> <bytes>` lines and reports the new form in its error; `readList` merges `govkit/text-limits.txt` and `govkit/start-limits.txt` when present; `writeList` splits `start ` entries into `start-limits.txt` and the rest into `text-limits.txt`; `measure` adds 7 deterministic `start` entries using a pinned in-memory multi-capability fixture (date `2026-12-14`, session `s1`, 3 capabilities, open and offered follow-ups, research entries, wanted items, plan items, requirements, plan, findings, rules) rendered through `renderInputs` plus the largest card for each stage.
+- `govkit/start-limits.txt`: new file recording the exact measured limits for `start planning intent` (8877), `start planning meaning` (8628), `start planning open` (7289), `start plan-review whole` (5896), `start execute whole` (3644), `start delivery-review whole` (5404), and `start completion whole` (3777).
+- `tests/govkit/text-limits.test.mjs`: updated the in-memory card-growth test to allow `start ` entries, and added tests for `parseList` accepting `start` lines and for `measure` producing all 7 `start` entries deterministically in memory.
+
+## Proof observed
+- Command: node --test tests/govkit/text-limits.test.mjs
+- Expected: exits 0 with all cases passing.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

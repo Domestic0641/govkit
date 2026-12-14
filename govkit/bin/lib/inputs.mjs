@@ -14,6 +14,7 @@ import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile
 import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 import {keepsSizeList, isKitText, isKitTextFolder} from './text-size.mjs';
+import {renderInputs} from './start-inputs.mjs';
 
 // The lines that tell a plan review its level, and with `steps` the steps of that level (those of the plan-review card up to it), as a worker is given them.
 // A delivery review has no level: a worker is given all the steps of its card. '' for any other action.
@@ -40,7 +41,7 @@ export function kitTextBlock(repo, plan, caps) {
   return {heading: 'Kit text requirements (this plan changes kit text)', body: ['This plan names kit text in its parts or steps, so these requirements, from the default branch, bind it whatever capability its items belong to:', '', ...fence(req)].join('\n')};
 }
 // The capabilities the named items touch, drafted or recorded.
-const capsOfItems = (repo, name, ids) => [...new Set(ids.flatMap(id => touches(readItem(NAME.test(id) ? draftedItem(repo, name, id) ?? readRecord(repo, itemFile(id)) : null))))];
+export const capsOfItems = (repo, name, ids) => [...new Set(ids.flatMap(id => touches(readItem(NAME.test(id) ? draftedItem(repo, name, id) ?? readRecord(repo, itemFile(id)) : null))))];
 // The conditions that hold for the named plan, with its items' requirement text read; null for a plan with no ratings, so that every step and section is due.
 export function holdsFor(repo, name) {
   const p = parsePlan(planText(repo, name) ?? '');
@@ -287,26 +288,6 @@ export function standardsFor(text) {
 }
 
 // ---- the blocks of the inputs
-function capabilitiesBlock(repo, ref, L) {
-  L.push('## Capabilities', '');
-  const names = capabilityNames(repo);
-  for (const c of names) {
-    const s = whatItIs(readRecord(repo, purposeFile(c)) ?? '');
-    L.push(s ? `- ${c}: ${s}` : `- ${c}`);
-    for (const r of requirementsAt(repo, ref, c).filter(x => !x.removed)) L.push(`  - R${r.n} · ${r.name}`);
-  }
-  if (!names.length) L.push('none');
-  L.push('');
-}
-function researchBlock(repo, ref, L, cache) {
-  L.push('## Research entries', '');
-  const entries = researchEntries(repo);
-  if (entries === null) L.push('(the research file could not be read)');
-  else for (const e of entries) L.push(`- ${e.number}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}${hv(e, 'status') ? ` [${hv(e, 'status')}]` : ''}${['report', 'note'].includes(hv(e, 'kind')) && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}`);
-  if (entries !== null && !entries.length) L.push('none');
-  if (entries !== null) L.push(`The next research entry will be number ${entries.length + 1}. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes.`);
-  L.push('');
-}
 // `## Project rules for this action`: the action's rules from govkit.yaml, then the paths to read (each must exist at the ref).
 export function rulesBlock(repo, ref, config, action) {
   const a = config?.actions?.[action];
@@ -327,47 +308,6 @@ export function draftedItem(repo, name, id) {
     return typeof made !== 'string' || createHash('sha1').update(text).digest('hex') === made ? null : text;
   } catch { return null; }
 }
-function itemsOfPlanBlock(repo, name, ids, L) {
-  L.push('## Items of this plan', '');
-  const texts = Object.fromEntries(ids.map(id => [id, NAME.test(id) ? draftedItem(repo, name, id) : null]));
-  for (const id of ids) {
-    const text = texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null);
-    L.push(`### ${id}`, '', ...(text === null ? ['not on the records branch'] : [...(texts[id] ? ['drafted, not yet approved (the draft in the drafts folder):', ''] : []), ...fence(text)]), '');
-  }
-  if (!ids.length) L.push('none', '');
-  const parsed = Object.fromEntries(ids.map(id => [id, readItem(texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null))?.parsed]).filter(([, p]) => p));
-  L.push('### Scenarios to show', '', 'A row of How each scenario is shown names a scenario by its name.', '', ...(scenarioLines(parsed, ids).length ? scenarioLines(parsed, ids) : ['none']), '');
-}
-function findingsBlock(repo, t, L) {
-  L.push('## Open findings', '');
-  const found = [];
-  try {
-    for (const e of parseLedger(readFileSync(join(repo, planLedger(t.name)), 'utf8')).entries)
-      for (const l of e.body.split('\n')) if (OPEN.test(l)) found.push(`- entry ${e.number}: ${l}`);
-  } catch { /* no ledger yet */ }
-  L.push(...(found.length ? found : ['none']), '');
-}
-
-// One line under the open findings: the rounds of findings or blocks since the owner's last answer (the stop is in `route`).
-function roundsLine(repo, t, L) {
-  let rs;
-  try { rs = roundsSince(readLedger(repo, t.name)); } catch (e) { L.pop(); L.push(`Rounds since the owner's last answer: cannot be counted (${e.message}).`, ''); return; }
-  L.pop();
-  L.push(`Rounds since the owner's last answer: ${rs.count}${rs.count ? ` (entries ${rs.entries.join(', ')})` : ''}.${rs.count >= 3 ? " The corrections need the owner's answer first: show them what keeps failing and why, then pass their words with --owner." : ''}`, '');
-}
-
-// The plan is read from its file in the worktree: the inputs give its path, and the part an action starts from (planning: the path only).
-// The two reviews judge the whole plan, so they are given it whole.
-const PLAN_PART = {completion: 'Meaning', execute: 'Tasks'}, PLAN_WHOLE = ['plan-review', 'delivery-review'];
-function planBlock(repo, name, text, action, L, path = join(repo, planFile(name))) {
-  L.push('## The plan as it stands', '');
-  if (text === null) { L.push('not written yet', ''); return; }
-  L.push(`Path: ${path}`, '');
-  if (PLAN_WHOLE.includes(action)) { L.push('The whole plan as it stands.', '', ...fence(text.replace(/\n+$/, '')), ''); return; }
-  const part = PLAN_PART[action];
-  if (part) { const body = part === 'Meaning' ? meaningOf(text) : planPart(text, part); L.push(`The ${part} part as it stands; read the rest of the plan in that file.`, '', ...(body === null ? [`(the plan has no ${part === 'Meaning' ? 'Items line' : `"## ${part}" part`})`] : fence(body)), ''); }
-}
-
 // The lines of `## Changed files`: each file that differs between the change branch's merge base with the default branch and HEAD,
 // leaving out plans/<name>/, with the numbers of the tasks whose approved Write scope holds it, by the same matcher the mechanical
 // check uses. A Read line or a matching basename grants nothing; before Write existed, the exact step files stand in.
@@ -405,75 +345,95 @@ export function changedInputs(parts, known, hash, {action, name}) {
   return out.join('\n').replace(/\n+$/, '') + '\n';
 }
 
-// The inputs of `start`. `o`: {stage: 'intent' | 'meaning' | 'open', items: the plan's items, config}.
+// The open finding lines of a plan's ledger: one line for each `- [open]` line in an entry body.
+function openFindings(repo, plan) {
+  const found = [];
+  try {
+    for (const e of parseLedger(readFileSync(join(repo, planLedger(plan)), 'utf8')).entries)
+      for (const l of e.body.split('\n')) if (OPEN.test(l)) found.push(`- entry ${e.number}: ${l}`);
+  } catch { /* no ledger yet */ }
+  return found;
+}
+// The rounds line under the open findings: the rounds since the owner's last answer.
+function roundsText(repo, t) {
+  let rs;
+  try { rs = roundsSince(readLedger(repo, t.name)); }
+  catch (e) { return `Rounds since the owner's last answer: cannot be counted (${e.message}).`; }
+  return `Rounds since the owner's last answer: ${rs.count}${rs.count ? ` (entries ${rs.entries.join(', ')})` : ''}.${rs.count >= 3 ? " The corrections need the owner's answer first: show them what keeps failing and why, then pass their words with --owner." : ''}`;
+}
+// The item texts, whether drafted, and scenarios a plan's items block shows.
+function planItemsData(repo, name, ids) {
+  const texts = Object.fromEntries(ids.map(id => [id, NAME.test(id) ? draftedItem(repo, name, id) : null]));
+  const items = ids.map(id => {
+    const drafted = texts[id] !== null;
+    const text = texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null);
+    return {id, text, drafted};
+  });
+  const parsed = Object.fromEntries(ids.map(id => [id, readItem(texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null))?.parsed]).filter(([, p]) => p));
+  return {ids, items, scenarios: scenarioLines(parsed, ids)};
+}
+// The action's project rules as plain data: the rule names and the paths to read, with missing ones flagged.
+function projectRulesOf(repo, ref, config, action) {
+  const a = config?.actions?.[action];
+  if (!a || (!a.rules.length && !a.read.length)) return null;
+  return {rules: a.rules, read: a.read.map(p => ({path: p, missing: readAt(repo, ref, p.replace(/^\.\//, '')) === null && !listAt(repo, ref, p.replace(/^\.\/|\/$/g, '')).length}))};
+}
+// The inputs of `start`: gather the live facts from the repository, then hand them to the pure `renderInputs`.
+// `o`: {stage: 'intent' | 'meaning' | 'open', items: the plan's items, config, capabilities, full}.
 export function inputsBlock(ctx, t, action, n, request, o = {}) {
-  const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'meaning' ? `meaning, not approved (${CHANGE_PREFIX}${t.name}; nothing is committed on it until the owner's yes to the plan)` : o.plan ? 'meaning, drafted and not approved (no change is open yet; only the drafts folder exists)' : o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
-    `- Date: ${today()}`, `- Session: ${sessionOf(ctx.env)}`, `- Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, ''];
-  if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
-  const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
+  const {repo} = ctx, ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
+  const stage = action === 'planning' ? (o.stage ?? 'open') : 'open';
+  const touched = o.capabilities ?? (ids.length ? capsOfItems(repo, t.name, ids) : []);
+  const data = {
+    action, name: t.name, stage, drafted: Boolean(o.plan), full: Boolean(o.full),
+    target: t.label, date: today(), session: sessionOf(ctx.env), next: n, request: request ?? null, touched,
+  };
   if (action === 'planning') {
-    capabilitiesBlock(repo, ref, L);
-    const view = projectItems(repo, ref, {except: t.name}), lines = itemLines(view);
-    L.push('## Wanted items', '', ...(lines.length ? lines : ['none']), '');
-    L.push('## Open follow-ups', '');
-    const all = followUpsOf(repo), open = all.filter(f => f.status === 'open');
-    L.push(`Follow-ups: ${countsLine(all)}`, '');
-    for (const f of open) L.push(`- ${f.id}${f.raisedBy === 'owner' ? ' [owner]' : ''} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
-    if (!open.length) L.push('none');
-    L.push('');
-    // Offered follow-ups no open plan will ask about: seen in direct work, or in a plan that is not open (this plan counts as open).
+    data.capabilities = capabilityNames(repo).map(c => ({
+      name: c,
+      whatItIs: whatItIs(readRecord(repo, purposeFile(c)) ?? ''),
+      requirements: requirementsAt(repo, ref, c).filter(x => !x.removed).map(r => ({n: r.n, name: r.name})),
+    }));
+    const view = projectItems(repo, ref, {except: t.name});
+    data.wantedItems = itemLines(view);
+    const all = followUpsOf(repo);
+    data.followUps = all;
     const openPlans = new Set([t.name, ...view.plans.filter(p => !p.ended).map(p => p.plan)]);
-    const unasked = all.filter(f => f.status === 'offered' && !openPlans.has(f.seenIn));
-    L.push('## Offered follow-ups to put to the owner', '');
-    for (const f of unasked) L.push(`- ${f.id} · for ${f.for} · seen in ${f.seenIn}${f.project !== 'none' ? ` · from project ${f.project}` : ''} · ${f.summary}`);
-    if (!unasked.length) L.push('none');
-    L.push('');
-    researchBlock(repo, ref, L, cache);
-    L.push('## Open plans', '');
-    const shown = view.plans.filter(p => p.plan !== t.name && !p.ended);
-    for (const p of shown) {
-      const files = (git(repo, ['diff', '--name-only', `${ref}...${CHANGE_PREFIX}${p.plan}`], {soft: true}) ?? '').split('\n').filter(Boolean);
-      L.push(`- ${p.plan}: items ${p.items.join(', ') || 'none yet'}`,
-        `  - Files: ${files.length ? files.slice(0, 20).join(', ') + (files.length > 20 ? ` (+${files.length - 20} more)` : '') : 'none'}`);
+    data.offeredFollowUps = all.filter(f => f.status === 'offered' && !openPlans.has(f.seenIn));
+    const entries = researchEntries(repo);
+    data.research = entries === null ? {readable: false, entries: [], total: 0, names: []} : {
+      readable: true, total: entries.length, names: [t.name, ...ids],
+      entries: entries.map(e => ({number: e.number, kind: hv(e, 'kind'), date: hv(e, 'date'), summary: hv(e, 'summary'), status: hv(e, 'status'),
+        outcome: hv(e, 'outcome'), concerns: hv(e, 'concerns'), flag: ['report', 'note'].includes(hv(e, 'kind')) && sourcesChanged(repo, ref, e, cache)})),
+    };
+    data.openPlans = view.plans.filter(p => p.plan !== t.name && !p.ended).map(p => ({
+      plan: p.plan, items: p.items,
+      files: (git(repo, ['diff', '--name-only', `${ref}...${CHANGE_PREFIX}${p.plan}`], {soft: true}) ?? '').split('\n').filter(Boolean),
+    }));
+    data.projectRules = projectRulesOf(repo, ref, o.config, action);
+    const text = o.plan ? o.plan.text : planText(repo, t.name);
+    if (stage === 'open' || o.plan) {
+      data.plan = {path: o.plan?.path ?? join(repo, planFile(t.name)), text};
+      data.planItems = planItemsData(repo, t.name, ids);
+      data.kitText = kitTextBlock(repo, parsePlan(text ?? ''), capsOfItems(repo, t.name, ids));
+      data.findings = openFindings(repo, t.name);
+      if (stage === 'open') data.rounds = roundsText(repo, t.name);
     }
-    if (!shown.length) L.push('none');
-    L.push('');
-    L.push(...rulesBlock(repo, ref, o.config, action));
-    L.push('## Standards', '', 'Before writing a Tests section that is not "none", read `govkit standard testing`. Before a Documentation section that is not "none", read `govkit standard documentation`.', '');
-    L.push('## Drafting', '', 'A purpose or an item is drafted on request, from the record as it stands or from the template:', '',
-      `- govkit draft ${t.name} item <id>`, `- govkit draft ${t.name} purpose <capability>`, '');
-    if (o.stage === 'open' || o.plan) {
-      planBlock(repo, t.name, o.plan ? o.plan.text : planText(repo, t.name), action, L, o.plan?.path);
-      itemsOfPlanBlock(repo, t.name, ids, L);
-      const kt = kitTextBlock(repo, parsePlan((o.plan ? o.plan.text : planText(repo, t.name)) ?? ''), capsOfItems(repo, t.name, ids)); if (kt) L.push(`## ${kt.heading}`, '', kt.body, '');
-      findingsBlock(repo, t, L);
-      if (o.stage === 'open') roundsLine(repo, t, L);
+  } else {
+    data.findings = openFindings(repo, t.name);
+    const text = planText(repo, t.name);
+    data.plan = {path: join(repo, planFile(t.name)), text};
+    data.planItems = planItemsData(repo, t.name, ids);
+    if (action === 'delivery-review') data.changedFiles = changedFilesLines(repo, t.name, text);
+    const caps = [...new Set(ids.flatMap(id => touches(NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null)))];
+    data.requirements = caps.map(c => ({cap: c, text: readAt(repo, ref, requirementsFile(c))}));
+    data.kitText = kitTextBlock(repo, parsePlan(text ?? ''), caps);
+    if (action === 'plan-review') {
+      data.cited = text === null ? [] : parsePlan(text).research.cited;
+      data.research = {readable: true, entries: (researchEntries(repo) ?? []).map(e => ({number: e.number, kind: hv(e, 'kind'), date: hv(e, 'date'), summary: hv(e, 'summary'), status: hv(e, 'status'),
+        outcome: hv(e, 'outcome'), concerns: hv(e, 'concerns'), flag: ['report', 'note'].includes(hv(e, 'kind')) && sourcesChanged(repo, ref, e, cache)}))};
     }
-    return L.join('\n');
+    data.projectRules = projectRulesOf(repo, ref, o.config, action);
   }
-  findingsBlock(repo, t, L);
-  const text = planText(repo, t.name);
-  planBlock(repo, t.name, text, action, L);
-  itemsOfPlanBlock(repo, t.name, ids, L);
-  if (action === 'delivery-review') { const l = changedFilesLines(repo, t.name, text); L.push('## Changed files', '', ...(l.length ? l : ['none']), ''); }
-  L.push('## Requirements now', '');
-  const caps = [...new Set(ids.flatMap(id => touches(NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null)))];
-  for (const c of caps) {
-    const req = readAt(repo, ref, requirementsFile(c));
-    L.push(`### ${c}`, '', ...(req === null ? [`none yet (${requirementsFile(c)} is not on the default branch)`] : fence(req)), '');
-  }
-  if (!caps.length) L.push('none', '');
-  const kt = kitTextBlock(repo, parsePlan(text ?? ''), caps); if (kt) L.push(`## ${kt.heading}`, '', kt.body, '');
-  if (action === 'plan-review') {
-    L.push('## Research the plan relies on', '');
-    const cited = text === null ? [] : parsePlan(text).research.cited, entries = researchEntries(repo) ?? [], start = L.length;
-    for (const c of cited) {
-      const e = entries.find(x => x.number === c);
-      L.push(e ? `- #${c} ${hv(e, 'kind')} · outcome: ${hv(e, 'outcome') || '—'} · ${hv(e, 'summary')}${['report', 'note'].includes(hv(e, 'kind')) && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}` : `- #${c} missing`);
-    }
-    if (L.length === start) L.push('none');
-    L.push('');
-  }
-  L.push(...rulesBlock(repo, ref, o.config, action));
-  return L.join('\n');
+  return renderInputs(data);
 }

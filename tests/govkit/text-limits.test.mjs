@@ -66,12 +66,25 @@ test('limit: the list is written sorted by the entry\'s name and read back', () 
   assert.throws(() => parseList('file a.md\n'), /not a line of the list/);
 });
 
+test('limit: parseList accepts start action and stage lines alongside file and card lines', () => {
+  const text = 'file a.md 5\ncard p q 9\nstart planning intent 123\nstart plan-review whole 456\n';
+  assert.deepEqual([...parseList(text)], [['file a.md', 5], ['card p q', 9], ['start planning intent', 123], ['start plan-review whole', 456]]);
+  assert.equal(formatList(parseList(text)), 'card p q 9\nfile a.md 5\nstart plan-review whole 456\nstart planning intent 123\n');
+});
+
+test('limit: measure produces all seven start stage entries deterministically in memory', () => {
+  const doc = load(kit), a = measure(kit, doc), b = measure(kit, load(kit));
+  const names = [...a.keys()].filter(k => k.startsWith('start '));
+  assert.deepEqual(names, ['start completion whole', 'start delivery-review whole', 'start execute whole', 'start plan-review whole', 'start planning intent', 'start planning meaning', 'start planning open']);
+  for (const name of names) assert.equal(a.get(name), b.get(name), name);
+});
+
 test('limit: a card with one sentence added in memory is over its limit, naming the card\'s file and its card entries', () => {
   const doc = load(kit), execute = doc.actions.find(a => a.id === 'execute');
   execute.fields.Purpose += ' One more sentence that nobody asked for.';
   const r = compare(measure(kit, doc), readList(kit));
   assert.ok(r.over.some(x => x.name === 'card execute whole' && x.size > x.limit), describe(r));
-  assert.ok(r.over.every(x => x.name.startsWith('card ')), 'the files on disk are unchanged');
+  assert.ok(r.over.every(x => x.name.startsWith('card ') || x.name.startsWith('start ')), 'the files on disk are unchanged');
 });
 
 test('limit: a raise, an added line and a removed line are found between two lists; a lowered or unchanged line is not one', () => {

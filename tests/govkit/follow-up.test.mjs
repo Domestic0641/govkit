@@ -11,7 +11,7 @@ import {add, set, merge, list, show, followUpsOf, countsLine} from '../../govkit
 import {validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
-import {today} from '../../govkit/bin/lib/inputs.mjs';
+import {today, splitInputs} from '../../govkit/bin/lib/inputs.mjs';
 import {seed, PURPOSE, approveIntent, read, route} from './fixtures.mjs';
 import {draftsIn, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
 
@@ -23,8 +23,8 @@ const tmp = prefix => { const d = realpathSync(mkdtempSync(join(tmpdir(), prefix
 const refused = (code, fn, re) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (`) && (!re || re.test(e.message)), `expected ${code}`);
 const ctx = (repo, env = {GOVKIT_SESSION: 's1'}) => ({repo, cwd: repo, env, kitRoot});
 const PATH = id => `follow-ups/${id}.md`;
-// The `## Open follow-ups` part of the inputs: from its heading to the next heading of the inputs.
-const openBlock = out => { const i = out.indexOf('## Open follow-ups'), rest = out.slice(i + 1), j = rest.search(/\n\n#{1,2} /); return out.slice(i, j < 0 ? undefined : i + 1 + j); };
+// The `## Open follow-ups` part of the inputs: its heading and body, without the next section.
+const openBlock = out => splitInputs(out).sections.find(s => s.title === 'Open follow-ups')?.text ?? '';
 
 // A scratch repository on main; unless `seeded` is false: capabilities notes (requirements on main) and other (a purpose only),
 // and the items alpha and beta on the records branch.
@@ -350,17 +350,18 @@ test('list on a repository with no follow-ups says none', () => inRepo(repo => {
 }));
 
 // ---- what start planning reads
-test('start planning lists every open follow-up, whatever its target, and not the offered ones', () => inRepo(repo => {
+test('start planning lists open follow-ups for the touched capabilities, and the count and fetch command for the others, not the offered ones', () => inRepo(repo => {
   const mine = add(ctx(repo), {for: 'notes', summary: 'Open for notes', why: 'W', seen: 'S', owner: 'yes'}).id;
   const offeredMine = add(ctx(repo), {for: 'notes', summary: 'Still offered', why: 'W', seen: 'S'}).id;
   const other = add(ctx(repo), {for: 'other', summary: 'Open for other', why: 'W', seen: 'S', owner: 'yes'}).id;
   const forNew = add(ctx(repo), {for: 'new', summary: 'Make a capability', why: 'W', seen: 'S', owner: 'yes'}).id;
-  const out = start(ctx(repo), {action: 'planning', name: 'p1'}).output, block = openBlock(out);
+  const out = start(ctx(repo), {action: 'planning', name: 'p1', capability: 'notes'}).output, block = openBlock(out);
   assert.match(block, new RegExp(`- ${mine} \\[owner\\] · for notes · Open for notes\\n  note: none`));
-  assert.match(block, new RegExp(`- ${other} \\[owner\\] · for other · Open for other`));
-  assert.match(block, new RegExp(`- ${forNew} \\[owner\\] · for new capability · Make a capability`));
+  assert.doesNotMatch(block, new RegExp(`- ${other} \\[owner\\]`));
+  assert.doesNotMatch(block, new RegExp(`- ${forNew} \\[owner\\]`));
   assert.doesNotMatch(block, new RegExp(offeredMine));
   assert.match(block, /\nFollow-ups: 1 offered, 3 open, 0 taken, 0 dropped, 0 done, 0 merged\n/);
+  assert.match(block, /\nOther open follow-ups: 2 — list them: govkit follow-up list --status open/);
 }));
 
 // ---- completion: the follow-ups a change raised

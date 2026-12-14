@@ -55,8 +55,8 @@ test('start planning at the intent stage: the three drafts in the primary checko
   assert.match(o, /## The owner's request\n\nI want search\n/);
   assert.match(o, /## Capabilities\n\n- notes: keeps notes\.\n  - R1 · Notes survive a restart\n/);
   assert.match(o, /## Wanted items\n\n- alpha: outcome of alpha — ready · touches notes · depends on nothing\n/);
-  assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped, 0 done, 0 merged\n\nnone\n/);
-  assert.match(o, /## Research entries\n\nnone\nThe next research entry will be number 1\./);
+  assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped, 0 done, 0 merged\n\nnone\nOther open follow-ups: 0 — list them: govkit follow-up list --status open\n/);
+  assert.match(o, /## Research entries\n\nnone\nOther research entries: 0 — list them: govkit research list; show one: govkit research show <n>\nThe next research entry will be number 1\./);
   assert.match(o, /## Open plans\n\nnone\n/);
   assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\n/);
   assert.ok(!o.includes('The drafts folder:') && o.includes('The drafts are in .govkit/drafts/plan-p1.\n\n# Drafts\n\nrecord: intent-approval for p1\n') && !/^\d+\. /m.test(o.slice(o.indexOf('# Drafts'))), 'the drafts folder is printed once, short, then each draft with its sections');
@@ -446,10 +446,12 @@ test('start planning labels an owner-raised open follow-up [owner] and keeps the
   const ownerId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Keep the note format', why: 'W', seen: 'S', owner: 'yes, keep it'}).id;
   const agentId = addFollowUp(ctx(repo), {for: 'notes', summary: 'Zoom the note display', why: 'W', seen: 'S'}).id;
   setFollowUp(ctx(repo), {id: agentId, status: 'open', owner: 'yes, show it'});
-  const o = start(ctx(repo), {action: 'planning', name: 'p1'}).output;
+  const o = start(ctx(repo), {action: 'planning', name: 'p1', capability: 'notes'}).output;
   assert.match(o, new RegExp(`- ${ownerId} \\[owner\\] · for notes · Keep the note format`));
   assert.match(o, new RegExp(`- ${agentId} · for notes · Zoom the note display`));
   assert.ok(o.indexOf(`- ${agentId} ·`) < o.indexOf(`- ${ownerId} [owner]`), 'the newest first, whatever raised it');
+  assert.match(o, /Other open follow-ups: 0 — list them: govkit follow-up list --status open/);
+  assert.match(o, /Other research entries: 0 — list them: govkit research list; show one: govkit research show <n>/);
 }));
 
 // ---- a record changed by another session between the checks and the commit (r5 finding 2)
