@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: live-convergence
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: execution-loop-runtime (the owner said: Yes)
