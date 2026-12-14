@@ -48,5 +48,5 @@ none
 - authority: Yes
 - base: 55b2ad1b951830497cee0d2370b429bf4f8ab7f8
 - summary: Keep the execution loop waiting past one minute
-- status: wanted
-- note:
+- status: dropped
+- note: dropped: Approve follow up and plan (code already landed at a75aba7c2)
