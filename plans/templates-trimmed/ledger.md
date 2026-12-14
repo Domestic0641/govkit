@@ -974,4 +974,23 @@ unchanged since entry 11
 none
 
 ## Findings
-- [open] The project check fails (exit 1) at `tests/govkit/action-intent.test.mjs:172` (and `:174` has the same `^# <title>\n\n## ` regex) because `newEntry` in `govkit/bin/lib/records.mjs` inserts `> Any section may be answered "not applicable: <why>".` immediately after the `# ` title line of foot records (`items` and `capability` purpose), breaking `action-intent.test.mjs`'s expected draft header regex · evidence: mechanical check at `dff4b7684` (`Project check`) and `tests/govkit/action-intent.test.mjs:172,174` · touches: delivery
+- [corrected] The project check fails (exit 1) at `tests/govkit/action-intent.test.mjs:172` (and `:174` has the same `^# <title>\n\n## ` regex) because `newEntry` in `govkit/bin/lib/records.mjs` inserts `> Any section may be answered "not applicable: <why>".` immediately after the `# ` title line of foot records (`items` and `capability` purpose), breaking `action-intent.test.mjs`'s expected draft header regex · evidence: mechanical check at `dff4b7684` (`Project check`) and `tests/govkit/action-intent.test.mjs:172,174` · touches: delivery · why: Place shared guidance before the Record foot on foot records in records.mjs so item and purpose drafts keep title-blank-heading layout
+
+---
+
+entry: 15
+kind: owner-answer
+record: plan-ledger
+plan: templates-trimmed
+action: planning
+route: delivery corrected
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: Make sure that this additional information and example is captured in the follow-up, and then please continue.
+base: 1c44993d7
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 9
+- entry 11
+- entry 14
