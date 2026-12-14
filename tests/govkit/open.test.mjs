@@ -231,7 +231,7 @@ test('a no before the yes deletes the drafts and nothing else; start planning fi
   const dir = begin(repo), tip = git(repo, 'rev-parse', 'records');
   draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
   const again = start(ctx(repo, {GOVKIT_SESSION: 's2'}), {action: 'planning', name: 'p1'}).output;
-  assert.match(again, /- Stage: meaning, not approved \(change\/p1; nothing is committed on it until the owner's yes to the plan\)/);
+  assert.match(again, /- Stage: meaning, drafted and not approved \(no change is open yet; only the drafts folder exists\)/);
   assert.match(again, /`develop-meaning`/);
   assert.match(again, /## The plan as it stands\n\nPath: .*plan-p1\/plan\.md/);
   assert.ok(again.includes('record: intent-approval for p1') && again.includes('record: approval for p1'), 'the drafts of the action are printed');

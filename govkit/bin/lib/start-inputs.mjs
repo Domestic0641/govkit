@@ -85,8 +85,8 @@ function requirementsSection(L, data, action, collapsed) {
 
 function planningStageText(data, action, stage) {
   if (action !== 'planning') return `open (${CHANGE_PREFIX}${data.name})`;
-  if (stage === 'meaning') return `meaning, not approved (${CHANGE_PREFIX}${data.name}; nothing is committed on it until the owner's yes to the plan)`;
   if (data.drafted) return 'meaning, drafted and not approved (no change is open yet; only the drafts folder exists)';
+  if (stage === 'meaning') return `meaning, not approved (${CHANGE_PREFIX}${data.name}; nothing is committed on it until the owner's yes to the plan)`;
   if (stage === 'intent') return 'intent (no change is open yet)';
   return `open (${CHANGE_PREFIX}${data.name})`;
 }

@@ -695,3 +695,75 @@ none
 ## Findings
 - [corrected] Project check failed in `tests/govkit/action-corrections.test.mjs:353` because `govkit/bin/lib/inputs.mjs:420` calls `roundsText(repo, t.name)` instead of `roundsText(repo, t)`, causing `t.name` inside `roundsText` to be `undefined` · evidence: Mechanical check project check failure and `govkit/bin/lib/inputs.mjs:358-362,420` · touches: delivery · why: Fix roundsText(repo, t.name) to roundsText(repo, t) in govkit/bin/lib/inputs.mjs:420.
 - [corrected] `planningStageText` in `govkit/bin/lib/start-inputs.mjs:88-89` checks `stage === 'meaning'` before `data.drafted`, making the `drafted` branch unreachable and reporting an open change branch when only a drafts folder exists; `tests/govkit/open.test.mjs:234` was altered to match the buggy output · evidence: `govkit/bin/lib/start-inputs.mjs:88-89`, `govkit/bin/lib/action.mjs:790`, and `tests/govkit/open.test.mjs:234` · touches: delivery · why: Check data.drafted before stage === meaning in planningStageText (govkit/bin/lib/start-inputs.mjs) and restore tests/govkit/open.test.mjs:234.
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: 5153dd23a
+summary: Fixed roundsText(repo, t) in inputs.mjs and data.drafted ordering in planningStageText (start-inputs.mjs).
+task: 3
+outcome: done
+worker: loop worker + planner verified
+
+## Done
+- `govkit/bin/lib/inputs.mjs:420`: changed `roundsText(repo, t.name)` to `roundsText(repo, t)` (resolves finding 11.1).
+- `govkit/bin/lib/start-inputs.mjs:88-89`: checked `if (data.drafted)` before `if (stage === 'meaning')` in `planningStageText` (resolves finding 11.2).
+- `tests/govkit/start-inputs.test.mjs:106`: added assertion verifying `drafted: true` prints `meaning, drafted and not approved (no change is open yet; only the drafts folder exists)`.
+
+## Proof observed
+- `node --test tests/govkit/start-inputs.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/open.test.mjs tests/govkit/text-limits.test.mjs` exited 0 (108/108 passed).
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: execute
+route: delivered
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: 5153dd23a
+summary: Restored tests/govkit/open.test.mjs:234 to assert drafted-meaning stage text.
+task: 5
+outcome: done
+worker: loop worker + planner verified
+
+## Done
+- `tests/govkit/open.test.mjs:234`: restored assertion to expect `- Stage: meaning, drafted and not approved (no change is open yet; only the drafts folder exists)` (resolves finding 11.2).
+
+## Proof observed
+- `node --test tests/govkit/start-inputs.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/open.test.mjs tests/govkit/text-limits.test.mjs` exited 0 (108/108 passed).
+
+## Differs from the task
+none
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

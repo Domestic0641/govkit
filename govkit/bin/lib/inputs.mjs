@@ -417,7 +417,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
       data.planItems = planItemsData(repo, t.name, ids);
       data.kitText = kitTextBlock(repo, parsePlan(text ?? ''), capsOfItems(repo, t.name, ids));
       data.findings = openFindings(repo, t.name);
-      if (stage === 'open') data.rounds = roundsText(repo, t.name);
+      if (stage === 'open') data.rounds = roundsText(repo, t);
     }
   } else {
     data.findings = openFindings(repo, t.name);

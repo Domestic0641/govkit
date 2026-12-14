@@ -103,6 +103,7 @@ test('planning intent keeps its sections and scopes follow-ups and research to t
 
 test('planning meaning collapses unread sections to one line while keeping headings and scopes follow-ups and research', () => {
   const out = renderInputs(fixture({stage: 'meaning', drafted: true}));
+  assert.match(out, /- Stage: meaning, drafted and not approved \(no change is open yet; only the drafts folder exists\)/);
   for (const title of ['Capabilities', 'Wanted items', 'Offered follow-ups to put to the owner', 'Drafting']) {
     const lines = bodyLines(out, title);
     assert.equal(lines.length, 1, `${title} should be one line`);
