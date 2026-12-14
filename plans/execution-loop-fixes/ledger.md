@@ -1181,4 +1181,21 @@ The initial independent review is ledger entry 11 (`657133ae9`, delivery `a14e80
 Read the correction diff and evidence entries 13–14 and 17–22 against the original review and the amended tasks. The approved Meaning remains unchanged. The recorded scope is limited to the named implementation/test paths and governance records. The fixed snapshot checks, changed task proofs, real-store integration test, and full project suite passed for `c2deb410e` (mechanical run `0002-80ad6d4e`; project time 385.6 s against 360 s, not a failure). The records and test-first observations are supported by the commits and filed evidence, not by commands in the snapshot. No extra checks were run. The failed-result boundary note does not imply that a real retry can adopt an out-of-scope edit: the pinned hand's `retryProblem` checks the earlier baseline before admitting the launch. The worker-return note from the stop task is superseded by the later take-in correction. The remaining stop issue crosses the compare-and-save seam rather than the three pinned stop windows.
 
 ## Findings
-- [open] A persisted operator stop can still be overwritten by a locally terminal save. If `loop stop` records the run during a snapshot read that then throws, `startTask` calls `blockLoop`, which first marks the in-memory record `blocked`; the locked save then skips adoption because the local record already looks terminal, writes a different blocker, and can issue a second notice. The same early return lets final acceptance replace a stop written after the post-proof read but before the final `finished` save. This loses the authoritative stop even when the host could not stop the process · evidence: `govkit/bin/lib/loop.mjs` `engine` save, `adoptPersistedEnd`, `startTask`, `blockLoop`, `accept`; `govkit/bin/lib/action.mjs` `loopCommand stop` · touches: delivery
+- [corrected] A persisted operator stop can still be overwritten by a locally terminal save. If `loop stop` records the run during a snapshot read that then throws, `startTask` calls `blockLoop`, which first marks the in-memory record `blocked`; the locked save then skips adoption because the local record already looks terminal, writes a different blocker, and can issue a second notice. The same early return lets final acceptance replace a stop written after the post-proof read but before the final `finished` save. This loses the authoritative stop even when the host could not stop the process · evidence: `govkit/bin/lib/loop.mjs` `engine` save, `adoptPersistedEnd`, `startTask`, `blockLoop`, `accept`; `govkit/bin/lib/action.mjs` `loopCommand stop` · touches: delivery · why: Correct the lock-protected terminal save in task 2: a same-run stop already in the store wins even when a local blocker or final pass is proposed; preserve the persisted reason and one-wake state. The owner said Yes to the narrow Sol/DeepSeek follow-up.
+
+---
+
+entry: 24
+kind: owner-answer
+record: plan-ledger
+plan: execution-loop-fixes
+action: planning
+route: corrected
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: Yes
+base: 629f689f8
+summary: the owner's words on the route corrected, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
