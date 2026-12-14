@@ -9,14 +9,14 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdtempSync, openSync, closeSync, readFileSync, readSync, rmSync, mkdirSync, chmodSync, writeFileSync, statSync, existsSync, copyFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {basename, join, isAbsolute, resolve} from 'node:path';
+import {join, isAbsolute, resolve} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf, commonDir} from './git-store.mjs';
 import {INPUT_VERSION, CHECKER, projectInputs, proofInputs, trustRef} from './verification-inputs.mjs';
 import {begin as beginRun, finish as finishRun, recover as recoverRun, readRun, defaultHost as runHost, wakeupIds, setWakeupIds, clearWakeupIds} from './verification-run.mjs';
 import {treeState, stopOwnedTree} from './check-lock.mjs';
 import {spawn} from 'node:child_process';
 import {planFile, planLedger, CHANGE_PREFIX} from './paths.mjs';
-import {parsePlan, pathsIn, PATH, follows, assignmentOf} from './plan.mjs';
+import {parsePlan, pathsIn, PATH, follows, assignmentOf, pathIn} from './plan.mjs';
 import {commandsOf, commandsFor, inventoryFailures} from './proof-results.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf, touchesOf} from './finding.mjs';
@@ -89,7 +89,6 @@ const how = (r, ceiling) => r.timedOut ? `hang: stopped at ${ceiling} s` : r.sig
 
 // What a Proof line runs (`commandsFor`) and what it merely quotes (`commandsOf`): govkit/bin/lib/proof-results.mjs.
 export {commandsOf};
-const pathsOf = (s, slash) => String(s ?? '').split('\n').flatMap(l => pathsIn(l, slash));
 const section = (e, title) => new RegExp(`^## ${title}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(e.body)?.[1].trim() ?? '';
 const list = a => a.length ? a.join(', ') : 'none';
 
@@ -455,7 +454,7 @@ export function worktreeTree(repo) {
 function ownFiles(repo, head = 'HEAD') {
   const mb = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim();
   if (!mb || mb === git(repo, ['rev-parse', head], {soft: true})?.trim()) return null;
-  return new Set(git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, mb), codeTree(repo, head)], {soft: true})?.split('\n').filter(Boolean));
+  return new Set(git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, mb), codeTree(repo, head)], {soft: true})?.split('\0').filter(Boolean));
 }
 // The change's own files are as they were at `at`: the same content in every file it edited then or now, whatever a merge of the default branch brought in since.
 function sameOwnCode(repo, at) {
@@ -470,10 +469,10 @@ function sameOwnCode(repo, at) {
 // file the task names, to a file it proves, or to a file no other task names, does not.
 function laterTaskFiles(repo, then, now, task, tasks) {
   if (!task?.fresh) return false;
-  const under = (p, f) => p === f || p.startsWith(`${f}/`), written = t => [...new Set((t.write ?? []).map(x => x.path))];
-  const changed = (git(repo, ['diff', '--name-only', '--no-renames', then, now], {soft: true}) ?? '').split('\n').filter(Boolean),
-    mine = [...written(task), ...pathsIn(task.proof ?? '').map(x => x.path)], others = tasks.filter(t => t.n !== task.n).flatMap(written);
-  return changed.length > 0 && changed.every(p => !mine.some(f => under(p, f)) && others.some(f => under(p, f)));
+  const changed = (git(repo, ['diff', '--name-only', '-z', '--no-renames', then, now], {soft: true}) ?? '').split('\0').filter(Boolean);
+  const mine = [...assignmentOf(task).write, ...pathsIn(task.proof ?? '').map(x => x.path)];
+  const others = tasks.filter(t => t.n !== task.n).flatMap(t => assignmentOf(t).write);
+  return changed.length > 0 && changed.every(p => !pathIn(p, mine) && pathIn(p, others));
 }
 
 // How many changed lines (added and removed) the change has since the plan review, leaving out the plan's own folder and what a merge of the default branch brought in.
@@ -620,11 +619,10 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       }
     }
     if (projectPrior) from ??= projectPrior;
-    // Files: changed since the plan review passed (leaving out the plan's own folder) against the files the tasks' steps, Read and `new:` names give.
-    const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
-    const named = all.flatMap(t => [...t.steps.map(s => s.file).filter(Boolean), ...pathsOf(t.read, false).map(p => p.path), ...pathsOf(t.proof, true).filter(p => p.isNew).map(p => p.path)]);
-    const full = new Set(named), bare = new Set(named.filter(p => !p.includes('/')));
-    const unplanned = changed.filter(f => !full.has(f) && !bare.has(basename(f)));
+    // Only an explicit Write grants ownership. Before Write existed, use the exact step files, never Read or a basename.
+    const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '-z', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\0').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
+    const named = all.flatMap(t => t.fresh ? assignmentOf(t).write : t.steps.map(s => s.file).filter(Boolean));
+    const unplanned = changed.filter(f => !pathIn(f, named));
     const untouched = [...new Set(chosen.flatMap(t => t.steps.map(s => s.file).filter(f => f && !changed.includes(f))))];
     if (unplanned.length) flags.push(`unplanned file (${unplanned.length})`);
     // Evidence: the newest entry of each task checked.
@@ -675,7 +673,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     const reuse = from ? `Reused: the code is unchanged since the check at ${String(from.ranAt ?? from.head).slice(0, 9)}; not run again: ${did} (--fresh runs everything again).` : null;
     const mech = [...(reuse ? [`- ${reuse}`] : []),
       `- Size: ${changed.length} file${changed.length === 1 ? '' : 's'} changed, +${size.add} -${size.del} lines`,
-      `- Changed, and no step or Read line names it: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
+      `- Changed outside all task write scopes: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
       `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${proj}`,
       ...(ran.length ? [`- Ran long: ${groupWarnings(ran).map(warningLine).join('; ')}; it passed, and a follow-up is offered`] : []),
       ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),

@@ -825,3 +825,464 @@ summary: the owner answered 10 rounds of findings
 - entry 12
 - entry 13
 - entry 14
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 497e30b2c
+summary: one process reference read as live at the production recovery boundary, with proved stop, lost, unknown and unowned kept apart
+task: 2
+outcome: done
+worker: tasks-20261214041913 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-run.test.mjs`: replaced the process-reference baseline (the old case that stopped at `typeof D.backgroundHost`). Two cases now match `coordination: process reference`:
+  - `coordination: process reference — a launched check is live at the production recovery boundary, not an unknown state`: reaches the production start (`start` of the delivery review on a host that can notify and wake, so `initiateCheck` leaves one generation to a detached child) with one real child held live by a gated proof (`$GOVKIT_COORDINATION_GATE`, an env path the child inherits), then reads the same generation through the production recovery boundary (`recover(repo, {name})`, no export depended on) and requires `running`.
+  - `coordination: process reference — a proved stop, a lost owner and an unknown or unowned reference stay separate`: supplied host facts and an injected clock, over `begin`/`recover` only. A live run is `running` and is not stopped; past its ceiling a host that proves the stop gives `timed out` with exactly one stop call; a run whose child the facts call stopped is `lost`; a denied probe (`state` throws `EPERM`) is `uncertain`; a reference the host never issued is `uncertain` both before and past the ceiling, and its stop proves nothing.
+  - Independent cleanup: the test writes the gate and sends `SIGKILL` to the detached child's own process group (the process the fixture launched, parsed from the recorded reference), never through the stop under test.
+- Not applicable for a document: tests only.
+
+## Proof observed
+Ran once on the final file: `node --test --test-name-pattern="coordination: (process reference)" tests/govkit/delivery-run.test.mjs`. Two cases were selected in the named file and the run failed in 2.5 s with 1 failing and 1 passing, the intended pre-fix observation:
+- `coordination: process reference — a launched check is live …` failed at `a live launched child is read as running, not uncertain` (`'uncertain' !== 'running'`): the production launcher's `pid:<pid>` reference is not read by the production recovery boundary, so a live child is reported unknown.
+- `coordination: process reference — a proved stop, a lost owner …` passed: the lifecycle controls over supplied facts are unchanged today.
+No setup error; the command exited 1 as expected for a baseline observation. The green command belongs to runtime task 13. `passed`
+
+## Differs from the task
+- The baseline no longer calls or asserts on a host export: it goes through the production start (`start` → `initiateCheck`) and the production recovery boundary (`recover`) only, as the corrected assignment asks. The stop-of-a-real-child step is done by the test itself on the process group it launched, so no unexported stop is needed and no process the fixture did not own is stopped.
+- The lifecycle classes (proved stop, lost, denied, unowned) are exercised with the supplied host facts and injected clock the assignment names; that path is an unchanged control today, while the production-boundary live read is the regression.
+- To read the recorded failure message I invoked the same command a second time, unchanged; it gave the same result (`uncertain` vs `running`). No other rerun.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The normal delivery-review start should print when its background check will next be read, as the explicit command does, so a session need not run `govkit deliver-check` to learn it · why: the start prints the pending check but not its wake time, so the timing decision is invisible at the normal entry point · seen: tests/govkit/delivery-run.test.mjs (task 2/7 work), where only `deliverCheckCommand`'s output carries `the next check is at …` · for: sessions
+
+## Findings
+- [note] `start` calls `initiateCheck` without a `limit`, so the background check's expected duration falls back to 60 s (via the `|| 60` catch) while the explicit command uses the 120 s default; task 17.1 owns the wake derivation that consumes it. · evidence: govkit/bin/lib/action.mjs (start, the mechanical-check block) and govkit/bin/lib/deliver.mjs (`initiateCheck`'s `expected`)
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 497e30b2c
+summary: the governed delivery route and terminal recovery admit one reviewer, from its own completed check
+task: 4
+outcome: done
+worker: tasks-20261214041913 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-run.test.mjs`: replaced the review-admission case with one that goes through the governed route. A new fixture builder (`buildAwaitingDelivered`) stops one step before the delivered route; the test then takes `route execute p1 delivered` with a launcher and session, so the route starts the delivery review and its one check itself. The check runs once, on one claimed generation, with a gated proof.
+- The case `coordination: review admission — the governed delivery route and terminal recovery admit one reviewer, from its own completed check` requires, in order: the route claims one generation and it is still running; no reviewer is handed while it is pending; record-only reads (`recordNew` for the review, and a second start) claim no second generation and hand nobody; a direct `hand` for the delivery review is refused or waits while pending and makes no hand folder; the gated proof is released, the same generation publishes its own terminal result (not text copied from an earlier check), and the counted command trace is exactly one of each command; terminal recovery (`next p1 --timed` through the command line) admits exactly one reviewer, with no new generation, and its packet holds the completed result, the checked code, the input identity and the result's doubts, with no pending notice.
+- Not applicable for a document: tests only.
+
+## Proof observed
+Ran once on the final file: `node --test --test-name-pattern="coordination: (review admission)" tests/govkit/delivery-run.test.mjs`. One case was selected and the run failed in 3.1 s at `no reviewer is handed from a pending check: "handed: delivery-review-20261214042621 …"` (`actual` one hand folder, `expected` none): the direct hand handed a delivery reviewer and built a packet from a check with no result. That is the intended early-launch defect; the earlier steps (one claimed generation, no hand from the route, record reads claim none) held. The later terminal-recovery steps were not reached. No setup error; the command exited 1 as expected for a baseline observation. The green command belongs to runtime task 15. `passed`
+
+## Differs from the task
+- The pending window is deterministic because the single real child is held by a gated proof; the terminal result is that child's own published text, so no check is run first and copied into a second generation.
+- The check's terminal state is awaited with a short file-watching child (`fs.watch` on the run record) rather than a sleeping poll in the test process.
+- Terminal recovery is driven through `govkit next p1 --timed`, the form the check's own wake prompt and notice name, so the automatic hand is observed at the production entry point rather than by a manual hand after publishing.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 497e30b2c
+summary: one measured check wake and the named retry's deferred cleanup pinned
+task: 7
+outcome: done
+worker: tasks-20261214041913 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-run.test.mjs`: replaced `coordination: check wake` with `coordination: check wake — the first wake follows the check's observed duration within its bounds, and ends with it`. With `Date.now` mocked to an injected clock, one foreground check records its own 600 s duration in its run record; a background start then claims the next generation through `deliverCheckCommand` (the entry that states the chosen next check time) and the test requires: the first wake is no earlier than the recorded duration and inside the run's own configured bound (the record's ceiling, 1040 s); exactly one timer is set for the live generation and kept on its record; a second start on the live generation sets no second timer and moves none; and once the generation ends its timer is removed from the fake host and from the record, with no timer set for an ended generation. No poll-based repeat-check assertion remains.
+- `tests/govkit/complete-clones-and-checks.test.mjs`: replaced the deferred-cleanup case with two:
+  - `coordination: deferred cleanup — the retained ended generation is removed by the later named retry once its stop is proved`: a live run is kept at the end of the change with its reason; the named retry (`next p1`) before its stop is proved removes nothing; once `finish` proves the stop, the same named retry removes the retained record and storage.
+  - `coordination: deferred cleanup — a live or replacement generation is kept by the later named retry`: a live generation is kept; after its stop is proved a replacement generation is claimed and ends, and the named retry keeps the replacement's storage and record.
+  - The retry entry is the planned one (`next` for the plan), not a repeated forced `removeChange`.
+- Not applicable for a document: tests only.
+
+## Proof observed
+Ran once on the final files: `node --test --test-name-pattern="coordination: (check wake|deferred cleanup)" tests/govkit/delivery-run.test.mjs tests/govkit/complete-clones-and-checks.test.mjs`. Three cases were selected, at least one in each named file, and the run failed in 3.1 s with 1 passing and 2 failing, the intended pre-fix observations:
+- `coordination: deferred cleanup — the retained ended generation …` failed at `the later named retry removed the retained record` (the run record was still there): the named retry does not clean the retained generation.
+- `coordination: deferred cleanup — a live or replacement generation …` passed: retaining a live or replacement generation is unchanged today.
+- `coordination: check wake — the first wake follows the check's observed duration …` failed at `no wake before the check's own observed duration: 274.272 s, against 600 s; now-base 600 s, iso 2026-12-14T04:41:00.000Z, ceiling 1040`: the first wake comes from the fixed estimate, not the check's own observed duration.
+No setup error; the command exited 1 as expected for a baseline observation. The green command belongs to runtime task 17. `passed`
+
+## Differs from the task
+- The "known check duration" is the same check's own recorded run duration (a terminal run record written by the foreground check under the injected clock), and the "configured bounds" are the run's own recorded ceiling plus the observed duration, because task 17.1 separates the pure delay choice and no bound setting exists yet to name.
+- The first wake is read from the production start's printed `the next check is at …` line (`deliverCheckCommand`), because the normal `start` does not print it; both go through the same `initiateCheck`.
+- The terminal end of the wake case is awaited with a short file-watching child rather than a sleeping poll in the test process.
+- No split among workers: one worker carried all four tasks in this packet, since each owns one exact test write.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The named retry has nothing to retry today: `removeChange` keeps a possibly live run but records no retention, so a later retry cannot know what it kept; task 17.3 owns recording it. · evidence: govkit/bin/lib/complete.mjs (`removeChange`, the `forget` block) and `next` doing no cleanup
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: 497e30b2c
+summary: snapshot-reported timing filed by the delivery route and kept through reuse, plain conflicting rows stay unknown
+task: 10
+outcome: done
+worker: tasks-20261214041913 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/test-times.test.mjs`: kept `coordination: timing recovery — valid rows are read, bad and conflicting rows stay unknown, and an unrelated path manufactures no time` (plain data only: valid rows, negative/non-numeric/missing/non-object rows left out, the same file by two keys with different times left unknown, and a path from nowhere giving no time). No wording change was needed for 10.1.
+- `tests/govkit/deliver-times.test.mjs`: replaced the reused-times case with `coordination: timing recovery — a row the snapshot reporter emitted is filed by the delivery route and kept through reuse`. The project check is a committed reporter (`report-times.mjs`) that names the file where it actually ran (`process.cwd()` inside the check's snapshot) and counts its own runs outside the candidate. The test requires: the ordinary delivery route's start runs the check once and the snapshot path is attributed to `search.txt` with 30 s; a verified reuse of the same code keeps the same rows and does not invoke the check again; the `passed` route files the measured row in `plans/p1/test-times.json` beside the ledger; and a row from a path this run never wrote stays unknown (no time invented).
+- Not applicable for a document: tests only.
+
+## Proof observed
+Ran once on the final files: `node --test --test-name-pattern="coordination: (timing recovery)" tests/govkit/test-times.test.mjs tests/govkit/deliver-times.test.mjs`. Two cases were selected, one per named file, and the run failed in 2.4 s with both failing, the intended pre-fix observations:
+- `coordination: timing recovery — a row the snapshot reporter emitted …` failed at `the snapshot's own path is attributed to the project file: {}` (`undefined !== 30`): the reporter's path is read against the source worktree, not the snapshot it ran in, so the measured row is dropped.
+- `coordination: timing recovery — valid rows are read, bad and conflicting rows …` failed at `a conflicting row leaves the file unknown` (the later of two keys for the same file won with 9 s instead of leaving the file unknown).
+No setup error; the command exited 1 as expected for a baseline observation. The green command belongs to runtime task 20. `passed`
+
+## Differs from the task
+- The reporter is a small committed Node script rather than an inline `sh -c` one-liner, so the snapshot path needs no shell quoting and is exactly the path the check ran in; the run counter is an environment-named file outside the candidate, as the other counted checks do.
+- The route's filing is asserted from the committed `plans/p1/test-times.json` and the reuse from the same start record the ordinary route uses, so both are the production route rather than an in-memory return.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: Checkpoint retains the original pre-fix proof for task 1
+task: 1
+outcome: done
+worker: this session · checkpoint observation
+
+## Done
+The exact-file versus explicit-folder tests are in the checkpoint; the contradictory bare-folder assertion was consolidated into the named loop case, keeping its unrelated-file and dirty-path controls. Inspected the preserved worker diff against the checkpoint and the corresponding committed worker evidence; runtime is unchanged.
+
+## Proof observed
+Original worker observation in evidence entry 5, not a fresh run and not a green runtime claim. The prior grouped baseline selected five cases: four failed on the intended scope and attribution assertions, one control passed. After consolidating the incompatible old loop assertion, the only changed proof case ran once: one selected, one intended failure on bare src granting src/a.mjs (0.16 s). The other cases were not rerun. The test-first observation is preserved in e82bc6579. passed
+
+## Differs from the task
+Consolidated the old and new loop cases before pinning; the affected case alone was re-observed.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: Checkpoint retains the original pre-fix proof for task 3
+task: 3
+outcome: done
+worker: this session · checkpoint observation
+
+## Done
+The counted terminal-result test and its inputs/trace helper are preserved; the repair introduced separate fixtures and moved the trace helper without changing its body. Inspected the preserved worker diff against the checkpoint and the corresponding committed worker evidence; runtime is unchanged.
+
+## Proof observed
+Original worker observation in evidence entry 7, not a fresh run and not a green runtime claim. The prior run selected one case and failed on the second request executing both proofs and the project check again (2.5 s). No rerun. The test-first observation is preserved in e82bc6579. passed
+
+## Differs from the task
+Checkpoint receipt only; the worker’s original observation remains the proof of record.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: Checkpoint retains the original pre-fix proof for task 5
+task: 5
+outcome: done
+worker: this session · checkpoint observation
+
+## Done
+The hold/release test file is unchanged since the baseline return. Inspected the preserved worker diff against the checkpoint and the corresponding committed worker evidence; runtime is unchanged.
+
+## Proof observed
+Original worker observation in evidence entry 9, not a fresh run and not a green runtime claim. The prior run selected one case and failed when unchanged code on the hold/release commits was reported missing (3.3 s). No rerun. The test-first observation is preserved in e82bc6579. passed
+
+## Differs from the task
+Checkpoint receipt only; the worker’s original observation remains the proof of record.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: Checkpoint retains the original pre-fix proof for task 6
+task: 6
+outcome: done
+worker: this session · checkpoint observation
+
+## Done
+The merge-candidate checks and their fixture are unchanged; the later edit to the same file repairs separate deferred-cleanup cases. Inspected the preserved worker diff against the checkpoint and the corresponding committed worker evidence; runtime is unchanged.
+
+## Proof observed
+Original worker observation in evidence entry 10, not a fresh run and not a green runtime claim. The prior run selected two cases, one control passed and the other failed on reusing evidence with mismatched check inputs (6.8 s). No rerun. The test-first observation is preserved in e82bc6579. passed
+
+## Differs from the task
+Checkpoint receipt only; the worker’s original observation remains the proof of record.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: Checkpoint retains the original pre-fix proof for task 8
+task: 8
+outcome: done
+worker: this session · checkpoint observation
+
+## Done
+The latest-incomplete-outcome and genuine red-baseline tests and their fixtures are unchanged. Inspected the preserved worker diff against the checkpoint and the corresponding committed worker evidence; runtime is unchanged.
+
+## Proof observed
+Original worker observation in evidence entry 12, not a fresh run and not a green runtime claim. The prior run selected three cases: two intended failures and one passing forged-evidence control (8.1 s). No rerun. The test-first observation is preserved in e82bc6579. passed
+
+## Differs from the task
+Checkpoint receipt only; the worker’s original observation remains the proof of record.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: Checkpoint retains the original pre-fix proof for task 9
+task: 9
+outcome: done
+worker: this session · checkpoint observation
+
+## Done
+The command equivalence and its mismatch controls are unchanged. Inspected the preserved worker diff against the checkpoint and the corresponding committed worker evidence; runtime is unchanged.
+
+## Proof observed
+Original worker observation in evidence entry 13, not a fresh run and not a green runtime claim. The prior run selected one case: mismatch controls held, and the equivalent project check was counted twice (6.3 s). No rerun. The test-first observation is preserved in e82bc6579. passed
+
+## Differs from the task
+Checkpoint receipt only; the worker’s original observation remains the proof of record.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: One reviewed test-only checkpoint before runtime work
+task: 11
+outcome: done
+worker: this session · checkpoint observation
+
+## Done
+Made the authorized local checkpoint e82bc6579 after the four targeted repairs. Its parent 497e30b2c has unchanged runtime. The diff is exactly the ten named test files and contains no runtime edits. Inspected the returned proof entries and preserved original observations for other cases without rerunning them.
+
+## Proof observed
+Observed the checkpoint in the actual change checkout: only reviewed test paths changed, the last amended scope case failed at its intended assertion, and no runtime work precedes this commit. This is a Git and evidence observation, not a source-snapshot command. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+- One local test-only checkpoint after plan review and before runtime changes · where: change/delivery-check-coordination at e82bc6579. The planner alone committed it; no push or rewrite.
+
+## What could be improved
+none
+
+## Findings
+- [note] The admission fixture uses a real child gated by a file and a watcher for terminal publication. The child itself polls the gate briefly; the assertions do not rely on a fixed waiting period. Review whether the gate can be simplified without losing the production hand-over proof. · evidence: tests/govkit/delivery-run.test.mjs, GATED_PROOF and waitRunTerminal
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: findings
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: e82bc6579
+summary: Exact writes stay exact; only an explicit trailing slash grants descendants in planning, pinned hands, the loop and mechanical delivery.
+task: 12
+outcome: done
+worker: tasks-20261214042923 · openai-codex/gpt-6.3-astra
+
+## Done
+- `govkit/bin/lib/plan.mjs`: shared literal matcher, validation of protected and ambiguous paths, folder/read overlap, step coverage and repository file versus folder checks.
+- `govkit/bin/lib/hand.mjs`: kept the literal assignment and its comparison, clarified the worker instruction and checked snapshots for unsafe links, nested repositories and read conflicts on launch, retry and return.
+- `govkit/bin/lib/loop.mjs`: used the same matcher for pinned edits and dirty ownership, with NUL-delimited Git file names. No lifecycle change.
+- `govkit/bin/lib/deliver.mjs`: matched changed files and later-task writes by full path or explicit subtree, never Read or basename. Legacy tasks without Write use exact step files for the mechanical report.
+
+## Proof observed
+Ran `node --test --test-name-pattern="coordination: (write scope|exact attribution)" tests/govkit/plan.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/deliver.test.mjs` once. Exit 0 in 2.58 s, 5 selected, 5 passed, no failures or skips. No project check invoked. Selected cases:
+- coordination: write scope — an explicit folder grants its children, an exact file stays exact, and unsafe or read-only paths never widen it
+- coordination: write scope — a folder entry is read from the repository as a folder, not refused where a file is expected
+- coordination: write scope — a bare folder path is one exact path and a trailing slash is the subtree grant, and both the dirty and the return checks read it the same way
+- coordination: write scope — an explicit folder passes planning and hand pinning, a child is allowed and a sibling refused by both the return and the retry check
+- coordination: exact attribution — a later task's folder grant covers its own file, and an identically named file elsewhere is not the first task's
+passed
+
+## Differs from the task
+No. The named proof does not exercise the snapshot link or gitlink refusal, every malformed or protected name, or the mechanical report's read-only attribution. Test writes and further runs are outside this hand.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] An old plan assertion still requires refusing an explicit folder, contrary to the approved grant. Planning needs to correct the test scope; this hand cannot edit tests. · evidence: tests/govkit/plan.test.mjs:1274, the directory row, inspected not run · touches: tasks
+- [open] The independent changed-files report still attributes by basename and Read text. Planning needs to include that consumer and reconcile the old read-only expectation and report text assertions with the mechanical check. · evidence: govkit/bin/lib/inputs.mjs:373-379 is outside the write list; tests/govkit/action-intent.test.mjs:1348-1362 expects no flag for a read-only edit, and tests/govkit/deliver.test.mjs:67,79 require the old label, inspected not run · touches: tasks
