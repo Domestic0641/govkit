@@ -19848,3 +19848,160 @@ None needed: the question is answered from the repository. One local check outsi
 ## Supersedes
 
 None.
+
+---
+
+entry: 256
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: c1d6325a5
+summary: Verify the missing delivery coordination inventory at the landed loop commit
+concerns: delivery-check-coordination
+status: open
+
+## Question
+Which current surfaces and focused proofs still need work for the wanted delivery-check-coordination item at c1d6325a5? Return a delta, not a new audit: reuse the input-key and preflight research (208, 212), the stale-item-guidance repeat/heartbeat incident (222, historical), current-ish reuse and cleanup seams (226), and Phase 1 placement/triage and matcher facts (249–251, 254). Map remaining gaps to exact functions/files, existing tests and the smallest decisive new assertions. The decision served is what the owner must approve in Meaning, especially whether explicit folder entries can preserve fixed exact worker authority or need a new grant.
+
+## Where to look
+Read the wanted item and the landed execution-loop-fixes ledger; distinguish early reviewer packet, uncertain-running check and separate merge preflight (cite observed facts, separate inference and say what cannot be located). Verify reviewer-selection/launch paths, foreground/background/manual adoption and counterexamples to stale reuse (changed, uncertain and untrustworthy inputs), process ref/recovery, heartbeat and deferred cleanup, proof/timing/exact attribution and coverage-based narrowing (including fail-closed fallback and red baseline), hold/go behavior, snapshot documentation, and folder versus exact file validation, packet pinning, loop checks and delivery checks. Use the two new follow-ups named by the owner about terminal proof and governed folder Write as evidence. Confirm which R16 behaviors differ and whether there is already a safe exact-file projection; no implementation, no status changes, no launch experiments or tests. Repository delta only; the established-practice check is not delegated.
+
+## Budget and stop
+One bounded read-only pass; stop when every remaining item bullet has a current seam/test or an explicit gap, with up to ~12 minutes. Report any unchecked part separately; do not re-inventory excluded verification-integrity or execution-worker work.
+
+## Handed to
+Research worker: mechanical current-commit inventory; planner keeps authority and design judgment.
+
+---
+
+entry: 257
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: c1d6325a5
+summary: At c1d6325a5 the input-keyed check identity and proof/project reuse are landed, but nine of the delivery-check-coordination item's behaviours are still absent: the background PID mismatch, no terminal gate before a fresh delivery reviewer, hold/go commits invalidating a passed review, basename file credit, unfiltered evidence outcomes, red-baseline staleness, no check narrowing, no per-file timing recovery, no retried verification-storage cleanup, a third write matcher in deliver.mjs, and a plan check that still refuses the folder Write R16 now allows; no exact-file projection of a folder grant exists, so R16 either keeps exact files or needs a new, wider grant.
+concerns: delivery-check-coordination
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed = read in this worktree at `c1d6325a5`; inferred = my reading of those paths. No test, command or implementation was run, and no status was changed.
+
+### What is already landed (do not re-invent)
+
+- **Input-keyed reuse.** `deliverCheck` computes `checkInputs` (project + per-task proof ids) and reuses a prior result only when the recorded inputs match (`govkit/bin/lib/deliver.mjs`: `sameCheckInputs` ~815, `prior`/`projectPrior`/`proofPrior` ~574–581, `Reuse:` line ~690). Tests: `tests/govkit/delivery-run.test.mjs` "identity: equivalent inputs reuse both proofs and project; a proof edit only reruns that task"; "identity: mutating a failed result into a same-code pass does not authenticate it"; `tests/govkit/deliver.test.mjs` "the check is not run again on the same code…" and "a changed Proof line runs that task's proof again, alone".
+- **Terminal reuse across starts.** `initiateCheck` returns a stored passed/failed/timed-out check whose inputs match, claims no generation and removes a leftover timer (`deliver.mjs` ~908–918). Tests: `delivery-run.test.mjs` "reuse: a second delivery start after a passed background check…", "reuse: a stored failed result is returned as it stands…".
+- **One delivery-check initiator.** `checkFor` is now called only from `initiateCheck` (`deliver.mjs` 903); `action.mjs` still imports `checkFor` at line 26 but never uses it (dead import). The merge check (`integrate.mjs` `runProjectCheck`) is a different check, not a second delivery-check initiator.
+- **Verdict gate for a live run.** A passing delivery verdict is refused while a run is starting/running/uncertain and when the last run is not passed (`action.mjs` 1163–1168). Test: `delivery-gates.test.mjs` "verdict: a passing verdict is refused while a check generation is still running".
+- **Quiet hand timers and expected time.** The owner's heartbeat concern has landed: `expectedMinutes` measures the middle of five recorded results and starts from documented figures; the first check is at twice that, then every 10 minutes; docs and tests agree (`hand.mjs` 488–503, 661–665; `docs/hand-over.md` 378, 413–432; `hand-return.test.mjs` "a hand-over returns at once…twice the expected time…").
+- **Loop/hand write matcher.** `pathIn` (folder-tolerant, one rule) is exported from `loop.mjs` 178 and used by `writeBoundary`/`dirtyBlocker`/`authorizedPaths` and by `pinnedProblem`/`retryProblem` (`hand.mjs` 348, 900). Tests: `loop.test.mjs`/`loop-hand.test.mjs` folder cases.
+
+### The delta: remaining gaps, each with its current seam
+
+1. **Background PID format (item bullet 1).** Observed: `backgroundHost.launch` returns `pid:${child.pid}` (833) while its own `state`/`stopTree` parse `/^pid-(\d+)$/` (835–836); `verification-run.mjs` `defaultHost` writes/parses `pid-` (61–62). A background check is therefore always `unknown` to its own host: no live/stopped answer, no proved timeout stop. Inference: recovery falls through to "not proved stopped", so a timeout kill and a live run are indistinguishable. Cannot locate: any test that drives the real `backgroundHost` (delivery-run tests inject a fake host), and any observed live failure log for this at this commit. Tests: `tests/govkit/delivery-run.test.mjs` "notification: the normal delivery start launches one background check…" uses the fake host.
+2. **Fresh reviewer started against a running check (item bullet 2; follow-up `start-independent-delivery-review-only-w-20261214`).** Observed: `reviewInputs` attaches `started.deliverCheck` whenever its `head` equals HEAD, including the `pendingCheck` record (`hand.mjs` ~430–442); `needsFresh` does not inspect pending state, and `pendingCheck.head` is HEAD, so only the non-check reasons (high risk, "this session" task, size) decide—perhaps `fresh: true` (`deliver.mjs` 783, 779–796). `startReviewer` then calls `hand()` without any check-run gate (`action.mjs` 1244–1252). So a high-risk or self-done delivery hands a reviewer a packet whose Proofs run/Mechanical check say "the check is running… no result may be recorded". The verdict gate (item 1 above) is a different boundary and does not help. Test gap: `hand-rereview.test.mjs` "route starts the delivery review, after its mechanical check, when a fresh session is due" and `delivery-run.test.mjs` 429+ never run the reviewer with a live generation; `hand-packets.test.mjs` 123 pins skeleton headings only. Smallest decisive assertion: a plan that rates risk high with a background run started and still running → the start/route does not create a delivery-review hand folder and says to wait; the hand succeeds once the run is terminal.
+3. **Hold/go commits invalidate a passed fresh review (item bullet 4; follow-up `hold-and-release-commits-should-not-inva-20261213`).** Observed: `needsFresh` returns `{missing: true}` unless `dc.head === HEAD` (783), and the verdict/times paths require `started.deliverCheck?.head === HEAD` (`action.mjs` 1684, 1876). An empty hold/go commit moves HEAD but not the code (`codeId` is unchanged), so it loses the stored check and the fresh-review recheck path. No test covers an empty hold/go commit between review and pass. Smallest assertion: fresh review passed at X, empty hold and go commits, then `start`/route `passed` uses the same check id and rechecks rather than demanding a new check/review.
+4. **Same-name file credited by basename (item bullet 3; follow-up `the-delivery-check-credits-a-changed-fil-20261212`).** Observed: `unplanned` is computed as `!full.has(f) && !bare.has(basename(f))`, where `bare` holds only slash-free named paths (`deliver.mjs` 627). A change to `legacy/README.md` is credited to a task naming `README.md`. Test gap: `deliver.test.mjs` "deliver-check: an unplanned file…" covers no same-name case. Smallest assertion: task names `README.md`, change also edits `legacy/README.md` → one unplanned file flagged.
+5. **Incomplete task outcomes reused as delivered (item bullet 3; follow-up `check-the-outcome-of-evidence-before-reu-20261211`).** Observed: `deliveredTasks` filters only kind/task/terms/code, never the outcome (`deliver.mjs` 382–395). `pendingTaskList`/`draftOutcomes` do filter `done` (291, 302), and `passEvidenceGate` refuses a non-done latest entry (1178–1180), so the exposed path is the execute hand list (`action.mjs` 762) and `done.has()` settlements elsewhere (`action.mjs` 1338, 1547, 1993). Test gap: `deliver.test.mjs` 273/285 only uses done evidence. Smallest assertion: latest evidence outcome `partly done` → task is not delivered, is handed again, and cannot settle evidence at the pass.
+6. **Red-baseline task flagged stale after a narrow plan re-review (item bullet 3; follow-up `do-not-flag-pre-implementation-red-basel-20261213`).** Observed: `passEvidenceGate` refuses `evidence-stale` when the evidence's `base` is neither at/after the review base nor a genuine settled entry (`action.mjs` 1188–1196). A test-only red baseline added before implementation has code changes after it, so `settled` is false; a narrow plan re-review moves the review base past it, so `afterReview` is false. No exemption for a test-only red-baseline task. Test gap: `delivery-gates.test.mjs` "verdict: evidence read against an older base…" and the plan-only revision tests (375, 384) never use a red-baseline task. Smallest assertion: test-only task whose evidence records a failing red proof, then implementation, then a narrow plan re-review → pass is not refused stale; a non-test change after the evidence still is.
+7. **No check narrowing or skipping (item bullet 3; follow-ups `at-delivery-a-task-s-proof-is-not-run-on-20261209`, `the-delivery-check-skips-or-narrows-the-20261207`).** Observed: `deliverCheck` runs every unresumed task proof and, when `project` is true, always runs the project check (`deliver.mjs` 574–615, 646–660); nothing compares proof commands/test files with the project check's files, and nothing detects that no test reads the changed files. `correctedTasks` narrows which tasks are checked after a correction (765–770) but not proofs-vs-project or project skip. Test gap: none. Smallest assertions: (a) change touching only files no test reads → the project check is skipped/narrowed and the reason is printed; (b) a proof whose command runs a test file the project check also runs is not run separately, and its verdict comes from the project check.
+8. **Per-file timing evidence not recovered (item bullet 3; follow-up `recover-per-file-timing-evidence-for-the-20261213`).** Observed: `times = {total, files: got?.files ?? {}}` (`deliver.mjs` 652); when the reporter file is absent/empty the map is empty, and the route commits `test-times.json` with that empty map (`action.mjs` 1876). `diagnostics` keeps the full output (`saveDiagnostics` 517–531) but nothing parses it back into per-file times, and no later pass repairs a recorded empty map. Test gap: no test asserts non-empty `times.files` survives into `plans/<name>/test-times.json` or is recovered on reuse. Smallest assertion: a check whose reporter map is empty but whose diagnostics hold per-file lines records (or recovers) the rows; a reused ledgered check keeps its rows.
+9. **Verification-storage cleanup is not retried (item bullet 1; follow-up `retry-cleanup-of-verification-storage-ke-20261213`).** Observed: `forget` refuses (keeps storage) while the run is starting/running/uncertain (`verification-run.mjs` 265–274) and is called only from `removeChange` (`complete.mjs` 491–495). Once the change ends, no later command retries, so a run that was still active when the change ended leaves its storage forever. Test gap: `delivery-run.test.mjs` "forget: a run that may still be running keeps its storage…" tests removal after a manual `finish`, not a retry from a later command. Smallest assertion: completion keeps the active run, the run later reaches terminal, the next `next`/completion call removes it and reports it.
+10. **Write-boundary matching still has a second owner (item bullet 5).** Observed: a local `under` in `deliver.mjs` `laterTaskFiles` (473) duplicates `loop.mjs` `under`/`pathIn` (174–178); `plan.mjs` has its own exact-only rule (`pathProblem` 770–779; `checkPlanRefs` 1194–1204); the card/record producer (`framework.mjs`, plan `assignmentOf`) writes the same `Write:` line. Loop and hand are unified; delivery's later-task attribution and planning validation are not. Test gap: no test drives `laterTaskFiles` with a folder entry or a trailing slash. Smallest assertion: a later task changing only a file under another task's folder entry does not break the earlier task's delivery.
+11. **Plan validation still refuses explicit folders (R16).** Observed: `pathProblem` returns "is a folder; list the exact files inside it" for a trailing-slash entry, and `checkPlanRefs` refuses a tree. The item's new R16 scenario says "exact files or explicit folders", so the requirement is ahead of the code; the follow-up `a-governed-plan-cannot-carry-a-folder-wr-20261214` records exactly this. No test in `tests/govkit/plan.test.mjs` pins folder acceptance or refusal.
+12. **Snapshot documentation stale (item bullet 4; follow-up `update-govkit-docs-action-command-md-del-20261213`).** Observed: `govkit/docs/action-command.md:21` still says the check "runs each task's Proof command in the worktree"; `deliverCheck` materializes `snapshotAt(repo, 'HEAD')` (536–550) and runs proofs there. No test reads the doc.
+
+### The Meaning decision: folder entries and fixed exact worker authority
+
+Observed: a hand pins `assignmentOf(task)`, whose `write` is the literal path list from the plan (`plan.mjs` 561–573), and the return check accepts any changed path `pathIn(path, a.write)` (`hand.mjs` 886–906). If the plan lists a folder, the pin holds the folder string, so the worker may edit existing and newly created files anywhere under it. There is no safe exact-file projection at pin time: the set of files a worker may create inside a folder is unknown, and reducing the pin to the files that exist would both refuse legitimate new files and silently change the pinned authority the return is compared against.
+
+Inferred: an explicit folder entry cannot preserve today's "fixed exact worker authority"; it is a deliberately wider grant. So the choice in Meaning is (a) keep R16 as exact files only (revert the "explicit folders" wording) and leave the loop/hand folder tolerance as defensive consistency, or (b) approve folder entries as a new, wider worker grant, with the plan text saying so and the packet/pin stating the folder and the files it covers. Option (a) is cheaper and needs no new requirement language; option (b) keeps R16's wording and needs the plan check, packet pin, and delivery attribution aligned to one matcher.
+
+### Adjacent surfaces distinguished, not re-inventoried
+
+- **Early reviewer packet**: observed as gap 2 (packet carries the pending check text). This is the terminal-proof follow-up.
+- **Uncertain-running check**: observed in `initiateCheck` (~894–905) returning `pendingCheck` for starting/running/uncertain and in the verdict gate (1163–1168); it is not replaced. The remaining defect is only the reviewer launch, not the run lifecycle.
+- **Separate merge preflight**: observed that completion `--check` still calls `acceptedRun`/`buildMerge` and writes `projectPass` into the start record before the report branch (`complete.mjs` 404–418), so the "preflight" is neither read-only nor deduplicated with the final merge. This is outside this item's `What changes` (no preflight bullet) and should stay with `verification-integrity` or a completion item; it is recorded here only so the planner does not fold it in silently.
+- **Loop checks**: the loop's own wait/filing seams were re-inventoried and not reopened; only the shared matcher (gap 10) touches this item.
+
+## Repository surfaces
+- `govkit/bin/lib/deliver.mjs` · `backgroundHost` (824–838), `checkInputs` (817–822), `sameCheckInputs` (815), `deliverCheck` prior/reuse and proof loop (551–700), `times` (652), `pendingCheck` (882–890), `initiateCheck` (893–940), `needsFresh` (779–796), `reviewInputs` packet use is in hand.mjs, `laterTaskFiles` local `under` (468–477), basename credit (627), `deliveredTasks` (382–395), `saveDiagnostics` (517–531), `snapshotAt` (536–550) · shows the landed reuse, the PID mismatch, pending-check record, hold/go `head` test, basename credit, unfiltered outcomes, local matcher · `exists`
+- `govkit/bin/lib/verification-run.mjs` · `defaultHost` `pid-` (61–62), `inspect` (93–137), `forget` (265–274) · the hyphen convention and the no-retry refusal · `exists`
+- `govkit/bin/lib/complete.mjs` · `removeChange` (475–499, `forget` call 491–495), `acceptedRun` preflight `projectPass` write (404–418) · cleanup is called once; preflight still builds and writes · `exists`
+- `govkit/bin/lib/action.mjs` · `startReviewer` (1228–1260, delivery branch 1244–1252), delivery-review start and packet inputs (781–794), verdict gate (1163–1168), `started.deliverCheck?.head` uses (1684, 1876), `checkFor` dead import (26), `passEvidenceGate` stale rule (1176–1196), `deliveredTasks` uses (762, 1338, 1547, 1993) · the launch gap, hold/go coupling, stale rule, outcome exposure · `exists`
+- `govkit/bin/lib/hand.mjs` · `retryProblem`/`pinnedProblem` use `pathIn` (348, 900), `reviewInputs` mechanical-check block (~430–442), `expectedMinutes`/timer (488–503, 661–665) · packet carries pending text; matcher unified on the hand side; heartbeat landed · `exists`
+- `govkit/bin/lib/loop.mjs` · `under`/`pathIn`/`writeBoundary`/`dirtyBlocker`/`authorizedPaths` (174–198, 435) · the single loop matcher to reuse, not re-found · `exists`
+- `govkit/bin/lib/plan.mjs` · `assignmentOf` (561–573), `pathProblem` (770–779), `atomicTaskProblems` (781–800), `checkPlanRefs` (1190–1212) · literal folder pin; folder refused; exact-only validation · `exists`
+- `govkit/bin/lib/framework.mjs` · the card/record `Write:` producer (per report 251 §2) · a third place a write list is formatted · `exists`
+- `govkit/docs/action-command.md` · line 21 still says proofs run "in the worktree" · stale snapshot documentation · `exists`
+- `govkit/docs/hand-over.md` · expected time and timer rules (378, 413–432) · the heartbeat behaviour the item relies on · `exists`
+- `govkit/records/plan.md`, `capabilities/planning.md` R16 · the item's changed scenario "exact files or explicit folders" · the requirement the plan check does not yet carry · `exists`
+- `plans/execution-loop-fixes/plan.md` and `ledger.md` · the landed loop plan's "Not included" leaves this item, verification-integrity, and simple revision out · context for the delta · `exists`
+- `records:items/delivery-check-coordination.md` · the wanted item's `What changes` and the eleven follow-ups it takes up · the scope measured here · `exists`
+- `records:follow-ups/` · `start-independent-delivery-review-only-w-20261214`, `a-governed-plan-cannot-carry-a-folder-wr-20261214`, `the-close-after-a-filing-exists-in-three-20261214`, `wait-for-mechanical-delivery-check-to-fi-20261213`, `hold-and-release-commits-should-not-inva-20261213`, `check-the-outcome-of-evidence-before-reu-20261211`, `the-delivery-check-credits-a-changed-fil-20261212`, `do-not-flag-pre-implementation-red-basel-20261213`, `recover-per-file-timing-evidence-for-the-20261213`, `at-delivery-a-task-s-proof-is-not-run-on-20261209`, `the-delivery-check-skips-or-narrows-the-20261207`, `retry-cleanup-of-verification-storage-ke-20261213`, `update-govkit-docs-action-command-md-del-20261213`, `reassess-heartbeat-check-timing-and-expe-20261213` · evidence for each gap; the two owner-named new ones are the terminal proof and the governed folder Write · `exists`
+- `records:research.md` #208, #212, #222, #226, #249, #250, #251, #254 · the reused input-key/preflight, incident, reuse/cleanup seams, placement and matcher facts this report deltas from · `exists`
+- `tests/govkit/deliver.test.mjs` · reuse/who-reviews/needsFresh/`deliveredTasks`/unplanned-file tests · landed reuse covered; hold/go, same-name and outcome gaps · `exists`
+- `tests/govkit/delivery-run.test.mjs` · identity, lifecycle, notification, wakeup, `forget`, reuse tests · the background host is always faked; no PID/terminal-retry test · `exists`
+- `tests/govkit/delivery-gates.test.mjs` · verdict, stale, disposition tests · running-verdict covered; red baseline and hold/go not · `exists`
+- `tests/govkit/hand-rereview.test.mjs` · route-starts-reviewer tests (387, 401, 441, 463) · no live-check case · `exists`
+- `tests/govkit/hand-packets.test.mjs` · packet and heading tests (77, 123) · no pending-check packet assertion · `exists`
+- `tests/govkit/hand-return.test.mjs` · expected-time/timer tests (24–67) · heartbeat landed and pinned · `exists`
+- `tests/govkit/plan.test.mjs` · plan checks · no folder-Write acceptance or refusal test · `exists`
+- `tests/govkit/loop.test.mjs`, `loop-hand.test.mjs` · folder path tests · the loop/hand matcher is pinned · `exists`
+- `govkit/examples/test-times.mjs`, `govkit/bin/lib/test-times.mjs` · reporter and `readTimes`/`timesText` · the per-file map source · `exists`
+- a retry hook for `forget` outside `removeChange` · `missing`
+- a test or helper for the real `backgroundHost` liveness/stop · `missing`
+- a test for a folder `Write` accepted by `checkPlan`/`checkPlanRefs` · `missing`
+
+## External sources
+none needed: every question is answered by this repository's code, records and tests; the packet did not ask for a practice comparison.
+
+## What this changes
+- Rules out re-opening the input-keyed identity, the terminal-result reuse, the live-verdict gate, the hand timer/expected-time work, or the loop/hand `pathIn` matcher: they are landed and tested at `c1d6325a5`.
+- Rules in nine implementable gaps: background PID format, reviewer terminal gate, hold/go `codeId` identity, exact-path file credit, outcome filter in `deliveredTasks`, red-baseline exemption, proof/project narrowing, per-file timing recovery, retried `forget`) plus the remaining third matcher and the stale doc.
+- Rules in the R16 decision: because no safe exact-file projection of a folder exists, the owner must either keep R16 at exact files or approve explicit folders as a wider worker grant; the plan check, packet pin and delivery attribution then all move to the one folder rule.
+- Rules out folding the separate completion merge preflight into this item: it is observed, outside the item's `What changes`, and belongs to a completion/verification item.
+- Gives each remaining bullet a current seam and a smallest decisive assertion (gaps 1–12), so Meaning can be approved on behaviours, not on a re-inventory.
+
+## Not checked
+- No test or command was run (the packet forbids tests and launch experiments); every "present"/"absent" claim is a code read at this commit.
+- `deliver.mjs` (985 lines), `action.mjs` (2400+) and `hand.mjs` (1500+) were read at the cited functions, not whole; the proof-run bookkeeping between `checkInputs` and `deliverCheck` was read as code, not observed as a live three-run replay.
+- The live Paseo host and its stored schedules were not read; the number of lingering timers and the actual background state strings are inferred from the parsers, not observed.
+- The `records` branch follow-up bodies were read for the item's follow-ups and the two new ones; the full 463-file follow-up set was not re-read.
+- No Windows host, no live replay, no timing measurement. The established-practice check was not delegated, as the packet says.
+- The separate merge preflight was only spot-read at `complete.mjs` 404–418, not traced through `buildMerge`.
+
+## Supersedes
+none
+
+---
+
+entry: 258
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 01a2729a-8bec-731d-b76b-e8e75b750a80
+authority: none needed
+base: c1d6325a5
+summary: Prefer authenticated evidence for unchanged inputs, distinguish process uncertainty, and require an explicit folder grant
+concerns: delivery-check-coordination
+
+## Question
+Which constraints survive the already-landed reuse work, and what should the owner decide about folder authority?
+
+## What was read
+The landed delta, `capabilities/planning.md`, `capabilities/review.md`, `plans/execution-loop-fixes/ledger.md`, and the Phase 1 notes and follow-ups; established practice checked on 2026-12-14 in Bazel's [Remote Caching, Overview](https://bazel.build/remote/caching) and Linux [kill(2), ERRORS](https://man7.org/linux/man-pages/man2/kill.2.html).
+
+## Answer
+Bazel reuses reproducible outputs against declared inputs, commands and environment, not a headline pass; Linux distinguishes permission failure from process absence. Neither makes a parsed PID a proof of process identity or a narrower suite equivalent by itself. The landed ledger independently confirms the early packet and later terminal runs; a merge preflight checks a separate candidate and is not evidence of three identical runs. Planning currently binds exact files; an explicit folder would include descendants and therefore needs the owner's approval for that meaning, with no widening of any exact-file task.
