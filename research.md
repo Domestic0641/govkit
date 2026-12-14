@@ -21954,3 +21954,167 @@ none needed: repository-only defect mapping and overlap check; no external resea
 ## Supersedes
 
 none.
+
+---
+
+entry: 275
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: none needed
+base: b78335112
+summary: Map exact root causes, code seams, follow-ups, and tests for reuse-passing-project-check
+concerns: reuse-passing-project-check
+status: open
+
+## Question
+Which repository surfaces, exact functions, line numbers, edge cases, and tests explain why the full ~7-minute project check still re-runs unnecessarily in three cases, and which open follow-ups or existing requirements (`review` R4, `completion`, `sessions`) relate to them:
+1. Why `route completion <plan> accepted` (merge check in `complete.mjs` / `integrate.mjs`) re-ran the full project check (`426.5 s`) on `all-failing-tests-visible` immediately after a passing delivery check (`run 0004-a0b47643`) on the exact same code and `main` tip.
+2. Why a record-only update (updating `records:items/...` and `plans/<name>/ledger.md` with no code change) caused `run 0004-a0b47643` to re-run the full project check instead of reusing `run 0003-f2e165d2`.
+3. Why `deliver-check --fresh` or a new commit on the branch cannot cancel/supersede a stale active background run (`run 0002-4524dea4`), forcing a 7-minute wait before a check on the new commit can start.
+4. Confirm whether any requirement text needs to change (or if `review` R4 already covers all three) and check overlap with `verification-integrity` and `simple-revision-no-extra-stop`.
+
+This decides the Phase 1 item scope, ratings, and Phase 2 tasks for `reuse-passing-project-check`.
+
+## Where to look
+- `govkit/bin/lib/deliver.mjs` (`codeId`, `projectInputs`, `checkInputs`, `initiateCheck`, `deliverCheckCommandRun`, `passOfEntries`, `recordedCheck`, `reusablePass`).
+- `govkit/bin/lib/complete.mjs` and `govkit/bin/lib/integrate.mjs` (merge check reuse of `passOfEntries` / `buildMerge`).
+- `govkit/bin/lib/verification-run.mjs` (cancelling/superseding an active run when inputs changed or `--fresh` is requested).
+- `capabilities/review.md` R4, `capabilities/completion.md`, `capabilities/sessions.md`.
+- Relevant tests (`tests/govkit/delivery-run.test.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/deliver.test.mjs`).
+
+## Budget and stop
+Single research worker pass; stop once the exact root cause, function seams, requirement alignment, and test files for all three defects are verified from current `main` (`b78335112`).
+
+## Handed to
+Handed to a research worker via `bin/govkit hand reuse-passing-project-check --unit research` so this session stays within its file-read limit.
+
+---
+
+entry: 276
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: none needed
+base: b78335112
+summary: Root causes, seams, requirement alignment and test gaps for the three unnecessary re-runs in complete.mjs, integrate.mjs, deliver.mjs and verification-run.mjs
+concerns: reuse-passing-project-check
+answers: 1
+outcome: answered
+
+## Answer
+
+Observation and inference are separated below. Confidence is high on code paths and observed commit history; limits are named in "Not checked".
+
+### 1. Completion merge check re-ran 426.5 s after delivery check run 0004 passed
+
+Observation:
+- The delivery-review pass at `7a77f3438` (ledger entry 11) has no `## Proofs run` or `## Mechanical check` sections. It has only `## What was corrected`, `## Checked against` and `## Findings`.
+- `recordedCheck` (`govkit/bin/lib/deliver.mjs:183`) requires `## Mechanical check` matching `CHECKED`. `passOfEntries` (`deliver.mjs:193`) takes the newest `delivery-review` entry and returns null immediately when its `recordedCheck` is null.
+- `complete.mjs:414` builds the merge coverage list as `[started?.projectPass, passOfEntries(ledger)]`. A fresh `completion` start has no `projectPass`; `projectPass` is written only after an earlier merge check of this route passes (`complete.mjs:419`). So the passing run 0004 was invisible to `buildMerge`'s `covered` callback (`complete.mjs:417`, called by `integrate.mjs:104`), and the merge branch at `integrate.mjs:106-110` ran the full project check.
+- Why entry 11 lacked a check: at `start delivery-review`, `needsFresh` (`deliver.mjs` around `needsFresh`) treats the previous independent delivery-review entry 9 as the "fresh review" (`was = es.findLast(kind delivery-review && reviewer independent)` has no route filter). Since entry 9, changed lines outside the plan folder were zero, so `needsFresh` returned `{fresh: false, recheck: {since: '9e134c509', entry: 9}}`. `action.mjs:816` then chose `recheckText` instead of `fillDelivery`, and `recheckText` (`record-cmd.mjs:293-296`) emits only the short three-section text. `route delivery-review passed` still succeeded because preflight used `started.deliverCheck` from run 0004 stored in `.start.json`, not the text committed to the ledger.
+- The delivery check's inputs were otherwise compatible: code was `8eeb168b2cbe94999f167a34fa0a47fe81a7f99e` at `9e134c509`, `cd40aca3c`, `7a77f3438` and the merged tip; default branch was `f19a118115f975788d2858e39984081072148350`; simple-path review base at check and completion was the latest `plan written` commit `e33a0aad4`.
+
+Inference:
+- Primary defect: the short re-check path drops the mechanical-check record from the committed delivery-review entry, so completion's ledger-based `passOfEntries` cannot see run 0004. Secondary seam: completion does not consult the delivery-review start record/run record or carry `deliverCheck`/`projectPass` across the start of completion, so the information is lost even though it existed in run 0004 and in `.start.json`.
+- A fix must either keep the mechanical-check sections in a re-check entry or let completion validate the stored delivery check/run result against merge inputs, or both. Test `deliver.test.mjs:208` currently pins the short three-section recheck and will need updating.
+- Confidence: high for the observed entry and code path; the run record under `.git/govkit/verification/` is gone after completion cleanup, so the exact start-record JSON was not readable.
+
+### 2. Record-only update caused run 0004 to re-run instead of reusing run 0003
+
+Observation:
+- Run 0003 corresponds to entry 9's project check (`392.4 s`, inputs project `d7fccbf17ef08778de85ea953801cdcc9b1e1522651026e6c1f4dfaaea973c24`, code `8eeb168b...`).
+- Between run 0003 and run 0004: `c278574b0` (ledger/test-times only), `e33a0aad4` (`planning: plan written`, touching only `plans/all-failing-tests-visible/ledger.md`), records-branch commit `4fa256d90` (item + ledger on `records`, not in the change tree), and empty branch commit `cd40aca3c` (`execute: delivered`).
+- `codeId` (`git-store.mjs:94-102`) excludes only `plans/<name>` from `codeTree`; computed code id is `8eeb168b...` at both `9e134c509` and `cd40aca3c`, so code did not change.
+- `projectInputs` (`verification-inputs.mjs:37-47`) fingerprints `{version, code, base, onto, checker, env, settings}`. On the simple path `reviewBase(repo, t)` is `reviewedPlan(repo, t).commit` (`deliver.mjs:23`), and `reviewedPlan` falls back to `writtenPlan` (`action.mjs:140-142`, `action.mjs:151`), the newest commit with `Govkit-Action: planning` / `route: plan written`.
+- Before `e33a0aad4`, that newest commit was `9c45b9b68`; after it, the newest was `e33a0aad4` (the ledger-only planning commit). Therefore `inputs.project` changed even though code, plan.md content, settings and default tip did not.
+- `deliverCheck` (`deliver.mjs:631-633`) reuses a prior project result only when `p.inputs.project === inputs.project`. Entry 9's project fingerprint therefore did not match run 0004's inputs.
+- The `records:items/...` commit `4fa256d90` is on the separate records branch and did not alter the change tree, `codeId`, or `projectInputs`; it is not the cause of the fingerprint change. The ledger-only `plan written` commit `e33a0aad4` is.
+
+Inference:
+- Primary defect: tying `base` on the simple path to the newest `plan written` commit makes every record-only planning commit invalidate all project-check reuse. Either keep `base` at the commit where the plan content/meaning last changed (or the first reviewed/written plan commit), or exclude record-only commits/ledger-only changes from the plan base identity. Record-only `records:items` updates do not enter inputs today.
+- Confidence: high; verified from git history and code. Note this is related to the taken follow-up `revising-a-simple-multi-task-plan-deadlo-20261213` (baseline moves on `plan written`), though that one is about evidence staleness, not check input identity.
+
+### 3. `--fresh` or a new commit cannot cancel/supersede a stale active background run
+
+Observation:
+- `initiateCheck` (`deliver.mjs:1141`) calls `recoverRun(repo, {name, host})` with no `inputs` (`deliver.mjs:1149`). `recover` (`verification-run.mjs:156`) therefore compares the record with its own `rec.inputs`; a live running generation is reported `running` regardless of the caller's new inputs.
+- `deliver.mjs:1151-1153` returns a pending result whenever `cur.state` is `starting`, `running` or `uncertain`, before checking `fresh` or current inputs, with the comment that one active generation is never replaced whatever flag was given. `fresh` is only used later in `currentResult` selection (`deliver.mjs:1161`), after the active-run gate.
+- In `verification-run.mjs`, `inspect` line 105 returns `{blocked: 'stale'}` when a running record's inputs differ from requested inputs; `begin` (`verification-run.mjs:125`) then returns `started: false`. No path signals `host.stopTree` for a stale running generation: the only stop is the past-ceiling timeout path at `verification-run.mjs:108-111`. `deliverCheck`'s explicit `runId` path also refuses `check-stale` when `rec.inputs !== inputKey(inputs)` (`deliver.mjs` around the `runId` branch).
+- Observed artifacts: `.git/govkit/runs/0002-4524dea4`, `0003-f2e165d2`, `0004-a0b47643` exist; the run record directory `.git/govkit/verification/all-failing-tests-visible/` is absent after completion cleanup.
+
+Inference:
+- Primary defect: no cancellation/supersede policy or API for an active generation whose inputs are stale, or which is being explicitly replaced by `--fresh`. The only way out today is waiting for the old run to finish or reach its ceiling; even a stale running run blocks all newer work.
+- A safe fix should reuse the ownership-aware `host.stopTree` proof already used on timeout: for a stale/fresh request, stop and prove the old owned group, mark it invalidated or timed out/superseded (never a pass), then claim a new generation only when stop is proved; uncertain/unowned runs stay blocked. This needs careful interaction with the existing timeout/exclusive-access rules.
+- Confidence: high from code; medium on exact desired end-state naming (`invalidated` vs `timed out` vs new terminal state) because sessions R12 names an "invalidated" status but no implementation currently stores it as a terminal state.
+
+### 4. Requirement alignment and overlap
+
+Observation:
+- `capabilities/review.md` R4 has: "The mechanical check" (writes what it observed into the review's record), "A correction is checked again" (repeat the project check only when its inputs have changed or its result is invalid), "The project's check runs once" (not run again at acceptance or merge unless relevant inputs including code or default branch changed since), "One check at a time" (project-check lock waits its turn), and "Trustworthy cumulative checks" (same relevant code, base, checks, proofs and settings).
+- `capabilities/completion.md` R1 requires the project check to have passed on the code being merged; R6 requires revalidating final safeguards against actual merge inputs. It has no reuse-specific scenario.
+- `capabilities/sessions.md` R12 requires long proofs/project checks to remain visible and recoverable, showing "waiting, running, reused, invalidated or finished status and preserving exclusive access and timeout rules"; it says nothing explicit about cancelling or superseding an active run when inputs change or `--fresh` is requested.
+- `verification-integrity` (wanted/open item on records) modifies R4 text for independent re-review, seam tests, and keeps "Trustworthy cumulative checks" wording; it does not address record-only base churn or stale active-run cancellation.
+- `simple-revision-no-extra-stop` (branch/worktree item) allows implementation-listing/record-only revisions without owner stops, which makes ledger-only `plan written` commits more common; it explicitly leaves fresh delivery-reviewer rules to `verification-integrity`, and does not target check reuse or run cancellation.
+- Open/offered follow-ups on records related to these seams: `the-background-capable-path-treats-a-ter-20261214` (open; background path does not adopt terminal foreground result), `allow-govkit-to-recover-or-clear-a-deliv-20261214` (offered; uncertain orphaned run after restart), `populate-code-onto-and-inputs-on-reused-20261214` (offered; reused background adoption nulls code/onto/inputs). `hold-and-release-commits-should-not-inva-20261213` and `revising-a-simple-multi-task-plan-deadlo-20261213` are taken (by `delivery-check-coordination` and `delivery-evidence-convergence` respectively).
+
+Inference:
+- Q1 and Q2 are already covered by review R4 (mechanical check recorded; project check runs once unless relevant inputs changed). No requirement text change is strictly needed; these are implementation defects. For Q2 the phrase "same relevant ... base" should be read as the plan-relevant base, not every ledger-only planning commit; if the owner wants that explicit, a small R4 clarification could be added, but the fix can stay under existing text.
+- Q3 is only partially covered: R12 mentions an "invalidated" status and exclusive access/timeout rules, and R4's "One check at a time" covers the project-check mutex, but neither states the policy for superseding a stale active generation on a new commit or `--fresh`. If the chosen behaviour is to stop and replace a proved-owned stale run, add a scenario (under review R4 or sessions R12) saying so and keeping uncertain/unproved stops blocked. If the plan chooses only to wait until terminal, no requirement change is needed but the 7-minute wait remains. Recommend clarifying with a scenario when implementing Q3.
+
+## Repository surfaces
+
+Code (all `exists`):
+- `govkit/bin/lib/deliver.mjs` — `recordedCheck` (183), `passOfEntries` (193), `deliverCheck` prior matching (631-633), `checkFor` (803), `projectCoverage` (865), `checkInputs` (953), `initiateCheck` active gate (1149-1161), `reviewBase` (23). Explains Q1 lost ledger coverage, Q2 fingerprint mismatch, Q3 active-run block.
+- `govkit/bin/lib/git-store.mjs` — `codeTree` (69), `codeId` (94-102). Excludes only `plans/<name>`; confirms record-only ledger commit keeps same code id.
+- `govkit/bin/lib/verification-inputs.mjs` — `projectInputs` (37-47), `proofInputs` (48-55). `base` is part of the project input fingerprint (Q2).
+- `govkit/bin/lib/verification-run.mjs` — `inspect` (101-120, stale block 105, stop only past ceiling 108-111), `begin` (125), `recover` (156), `finish`, `foret`/`forget`/cleanup. Explains Q3 missing cancel/supersede path.
+- `govkit/bin/lib/complete.mjs` — preflight check coverage (115-136), merge `passes` list (414), `buildMerge` covered call (417), `projectPass` write (419). Explains Q1 merge re-run; `records/items` not read for check inputs.
+- `govkit/bin/lib/integrate.mjs` — `buildMerge` code id at line 91, covered callback at 104, full check fallback at 106-110. Merge reuse seam for Q1/Q2.
+- `govkit/bin/lib/action.mjs` — `simpleOnBranch`/`reviewedPlan`/`writtenPlan` (139-151), delivery-review start check and draft choice (784-818), recheck branch at 816, completion route call at 1861. Explains Q1 short recheck and Q2 simple-path base selection.
+- `govkit/bin/lib/record-cmd.mjs` — `recheckText` (293-296); short recheck omits Proofs run/Mechanical check.
+
+Capabilities/records (`exists`):
+- `capabilities/review.md` — R4 scenarios (lines 70-136), including mechanical check, correction reuse, project check runs once, one check at a time, trustworthy cumulative checks.
+- `capabilities/completion.md` — R1 and R6 (merge check and revalidation).
+- `capabilities/sessions.md` — R12 (lines 278-292), background check visibility/status/recovery; no explicit cancel/supersede scenario.
+- `records:items/delivery-check-reuse.md`, `records:items/delivery-check-coordination.md`, `records:items/verification-integrity.md`, `records:items/simple-revision-no-extra-stop.md`, `records:items/delivery-evidence-convergence.md` — related items on records branch; none targets these three exact defects fully.
+- `records:follow-ups/the-background-capable-path-treats-a-ter-20261214.md` (open), `records:follow-ups/allow-govkit-to-recover-or-clear-a-deliv-20261214.md` (offered), `records:follow-ups/populate-code-onto-and-inputs-on-reused-20261214.md` (offered), `records:follow-ups/hold-and-release-commits-should-not-inva-20261213.md` (taken), `records:follow-ups/revising-a-simple-multi-task-plan-deadlo-20261213.md` (taken).
+
+Tests:
+- `tests/govkit/deliver.test.mjs` — line 134 `record new delivery-review writes Proofs run and Mechanical check...` (exists, covers fillDelivery not recheck); line 208 `a re-check of a delivery after a fresh review...` (exists; currently asserts short sections and does not cover completion reuse); line 227 `the check is not run again on the same code...` (exists; tests empty commit only, not ledger-only `plan written` base change).
+- `tests/govkit/complete-clones-and-checks.test.mjs` — lines 230-282 project-check once/merge coverage tests (exists; cover normal delivery-review ledger pass, not short recheck entry or record-only base changes).
+- `tests/govkit/complete-merge.test.mjs` — completion/merge tests exist, but grep found no project-check coverage/reuse test there (`missing` coverage for Q1/Q2 at this seam).
+- `tests/govkit/delivery-run.test.mjs` — lines 298-312 stale terminal lookup, 463-480 wake time, 547-575 `--fresh` after terminal failure, 620-690 live/timeout/ownership stop (exists; no test for `--fresh`/new inputs superseding active running generation).
+- `tests/govkit/integrate.test.mjs` — merge check failure reporting (exists, not reuse coverage).
+
+Runtime artifacts:
+- `.git/govkit/runs/0002-4524dea4`, `0003-f2e165d2`, `0004-a0b47643` exist (output.log/times.json). `.git/govkit/verification/all-failing-tests-visible/run.json` is `missing` after completion cleanup.
+
+## External sources
+
+none needed.
+
+## What this changes
+
+- Q1 rules in: fix recheck entry/mechanical-check persistence and/or completion lookup of stored delivery check; update the recheck test and add a completion merge-reuse test for a short recheck entry.
+- Q2 rules in: decouple `projectInputs.base` on the simple path from ledger-only `plan written` commits (use plan-content/reviewed base or exclude record-only commits); add a regression test that a ledger-only planning commit reuses the project check pass.
+- Q3 rules in: add an explicit stale/fresh supersede path for active owned runs, with stop proof and terminal invalidation, or decide to keep waiting; add verification-run tests for stale inputs and `--fresh` while running, plus a requirement scenario if stopping/superseding is adopted.
+- Rules out `records:items` branch updates as a cause of code/input change; confirms `review` R4 already covers Q1/Q2; flags optional R4 clarification for record-only base and likely needed R12/R4 scenario for Q3.
+
+## Not checked
+
+- Did not run the full project test suite or any tests (research-only unit; no code changes).
+- Did not inspect deleted `.git/govkit/verification/all-failing-tests-visible/run.json` or the removed change worktree `.start.json` for run 0004; conclusions about entry 11 and inputs rest on committed ledger entries, code, git history and run artifact directories.
+- Did not read all 492 follow-ups; searched follow-up names/content for delivery check, reuse, stale, running, cancel, and base-related matches.
+- Did not open the other change worktrees for `verification-integrity` or `simple-revision-no-extra-stop` beyond their records items and current branches.
+
+## Supersedes
+
+none.

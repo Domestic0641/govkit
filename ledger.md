@@ -8200,3 +8200,117 @@ Complete all-failing-tests-visible (already built and verified on passing run 00
 
 ## Follow-ups read
 - populate-code-onto-and-inputs-on-reused-20261214: taken up by all-failing-tests-visible on the owner's yes.
+
+---
+
+entry: 74
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: yes
+base: b78335112
+summary: Approve standalone simple-path item reuse-passing-project-check
+concerns: reuse-passing-project-check (review, sessions)
+checked: 2026-12-14T18:26:10.096Z
+recorded: 2026-12-14T18:27:18.282Z
+
+## Approved
+- item reuse-passing-project-check
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: low: Reversible on its branch, preserves all check-authenticity and ownership guards, and any regression is caught immediately by tests.
+- Openness: low: Three bounded defect fixes with clear expected behavior under existing review R4 and sessions R12.
+- Reach: middle: Touches shared delivery-review, completion, and verification-run modules used by every change.
+
+### Item 1 of 1: Reuse passing project checks across re-checks, record updates, and merges
+
+- Capability: review (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: enforces that the project check runs once for unchanged code across in-context re-checks, ledger-only planning updates, and merge.
+- sessions: lets a stale owned background check be safely stopped and invalidated when newer inputs or a fresh check are requested.
+- Objective: Cost and Owner's time: cuts repeated seven-minute full-suite waits by 50–75% on every change immediately.
+
+**Why**
+
+A small change currently runs the seven-minute full test suite multiple times unnecessarily: a short re-check omits the mechanical check so merge re-runs the whole suite, a ledger-only planning commit invalidates the project check key, and a stale active background run cannot be cancelled when new commits land.
+
+**What changes**
+
+- An in-context delivery re-check preserves the passing mechanical check in the ledger so completion and merge reuse it instead of re-running the full project check on unchanged code.
+- A ledger-only planning commit that does not change the code, plan content, settings, or default branch reuses the existing passing project check instead of invalidating it.
+- When a background delivery check is running on stale inputs (or a fresh check is explicitly requested), an owned live run is safely stopped, marked invalidated, and replaced by the new run; unowned or uncertain runs stay blocked.
+
+**Why this is the least that does it**
+
+Fixing all three reuse breaks together eliminates the 2–5× redundant full-suite runs on every change without waiting for the larger verification-integrity overhaul or rewriting the test suite.
+
+**You will see**
+
+- Completing a change after an in-context delivery re-check merges immediately without re-running the seven-minute project check.
+- Updating only a plan's ledger or item records reuses the passing project check on the next delivery review.
+- Requesting a delivery check after a new commit (or with `--fresh`) stops a stale owned background run and starts the new check immediately.
+
+**Not included**
+
+- Refactoring the test suite to run in memory (stays in `kit-logic-testable-in-memory` after `code-design-and-test-separation-standard`).
+- Independent re-review policy, seam-test standards, and live trials (stay in `verification-integrity`).
+- Automatic in-place execution and scoped owner waivers (stay in `automatic-in-place`).
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+Offered, waiting for your word:
+
+1. project-check-ran-493-9-s-against-the-36-20261214 · for review · Project check ran 493.9 s against the 360 s expected time
+2. populate-code-onto-and-inputs-on-reused-20261214 · for review · Populate code, onto, and inputs on reused background delivery checks in deliver.mjs
+3. allow-govkit-to-recover-or-clear-a-deliv-20261214 · for review · Allow govkit to recover or clear a delivery check orphaned by a server restart
+
+What I propose for the others:
+
+- the-background-capable-path-treats-a-ter-20261214: left open (foreground-to-background adoption is separate from stale active-run cancellation).
+- allow-govkit-to-recover-or-clear-a-deliv-20261214: left offered (orphaned uncertain run recovery stays separate; uncertain/unowned runs remain blocked).
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### Actions that need your yes
+
+None is known to be needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Reuse passing project checks across re-checks, record updates, and merges (reuse-passing-project-check).
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+Recommended next step: Plan and build `reuse-passing-project-check` immediately (depends on nothing); then proceed to `code-design-and-test-separation-standard` -> `kit-logic-testable-in-memory`.
+
+How it goes: as simple work. It is planned, built, checked, merged and published as the project's policy says, with no further ask, and reported. You are next told when it is merged, in its report. You are asked before that only if its plan needs something this ask does not show.
+## Actions that need a yes
+none known
+
+## How it was worked out
+After `all-failing-tests-visible` ran five 7-minute full-suite checks, the owner asked for the highest-leverage mitigation and chose a standalone item for check reuse and stale-run cancellation rather than folding it into `verification-integrity`.
+
+## Research relied on
+Research report 1 (`research-20261214182247`): traced all three redundant re-runs in `all-failing-tests-visible` to `recheckText`/`passOfEntries` (short re-check omitting mechanical check), `writtenPlan` in `projectInputs.base` (ledger-only `plan written` commits moving the base), and `initiateCheck`/`verification-run.mjs` (no cancel/invalidate path for stale owned active runs).
+
+## Capabilities and overlaps
+Touches `review` and `sessions` with no requirement changes. Disjoint from `verification-integrity` (which covers independent re-review rules, seam-test standards, and slow test trimming) and `simple-revision-no-extra-stop`.
+
+## Why these items
+One small, bounded simple-path item delivers immediate 50–75% wait-time relief on every subsequent change, including `verification-integrity` and `code-design-and-test-separation-standard`.
+
+## What comes next
+Plan and build `reuse-passing-project-check` immediately (depends on nothing); then proceed to `code-design-and-test-separation-standard` -> `kit-logic-testable-in-memory`.
+
+## Follow-ups read
+- `the-background-capable-path-treats-a-ter-20261214`: left open (foreground-to-background adoption is separate from stale active-run cancellation).
+- `allow-govkit-to-recover-or-clear-a-deliv-20261214`: left offered (orphaned uncertain run recovery stays separate; uncertain/unowned runs remain blocked).
