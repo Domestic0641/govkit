@@ -178,6 +178,22 @@ test('a service call that fails before it is sent, with no error code of its own
   assert.equal(a.calls().filter(c => c[0] === 'run').length, 1, 'the plain start ran once');
 });
 
+test('a coded failure that may have arrived after the call was sent stays uncertain, so nothing is started twice', () => {
+  // A response-parser failure comes from the answer, so the service received the POST: Node reports "Invalid header value char" with an error
+  // code of its own. Nothing in it shows the call was never made, and a plain start after it would be a second worker for one task.
+  const home = tmp();
+  writeFileSync(join(home, 'config.json'), JSON.stringify({daemon: {listen: '127.0.0.1:1'}}));
+  for (const got of [
+    {error: 'fetch failed', code: 'HPE_INVALID_HEADER_TOKEN', cause: 'Invalid header value char'},
+    {error: 'Invalid header value char', code: 'UND_ERR_INVALID_HEADER', cause: ''},
+    {error: 'fetch failed', code: 'ERR_INVALID_CHAR', cause: 'Invalid character in header content ["x-notice"]'}]) {
+    const a = fakePaseo(), l = {...a.l, callService: () => ({stdout: JSON.stringify(got)})};
+    assert.throws(() => startWorker(l, {...OPTS, notify: 'planner', env: {PASEO_HOME: home}}),
+      e => e.uncertain === true, `${got.code}: an answer that cannot be read is uncertain, not unsent`);
+    assert.deepEqual(a.calls(), [], `${got.code}: no plain start follows a call the service may have received`);
+  }
+});
+
 test('a session the service made in another folder is archived and refused, as the plain start does', async () => {
   const svc = await service(okAnswer({text: JSON.stringify({...OK, result: {structuredContent: {agentId: 'wrong1', cwd: '/elsewhere'}}})})), {l, calls} = fakePaseo();
   assert.throws(() => startWorker(l, {...OPTS, notify: 'planner', env: svc.env}), /not in \/r\/wt; it was stopped and archived/);

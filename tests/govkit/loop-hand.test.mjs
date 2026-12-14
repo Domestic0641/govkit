@@ -7,7 +7,7 @@ import {readFileSync, existsSync, writeFileSync, mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {Refusal, start, route, sha1, ensureExcluded} from '../../govkit/bin/lib/action.mjs';
-import {engine, memoryStore, runLoop, taskRec, executionPolicy} from '../../govkit/bin/lib/loop.mjs';
+import {engine, memoryStore, emptyLoop, runLoop, taskRec, executionPolicy, recover, readLoopHands} from '../../govkit/bin/lib/loop.mjs';
 import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX, pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
@@ -414,4 +414,74 @@ test('a folder Write target is accepted by both the return check and the retry c
   writeFileSync(join(repo, 'loose.txt'), 'outside the task\n');
   assert.match(pinnedProblem(repo, {plan: 'p1', head, assignment}, pinnedReturn()).why, /outside the task's Write list/);
   assert.match(retryProblem(repo, {label: 'p1'}, assignment, snapshotOf(repo)), /outside task 1's Write list/);
+}));
+
+// ---- corrective regressions for the close after a filing (plan execution-loop-fixes, task 9): a close that an interrupted or refused filing
+// never made is retried, a host that cannot close is reported rather than skipped, and neither retry appends the evidence again.
+
+test('a close refused after the filing is retried by the next filing, and the evidence is not appended again', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'REFUSED-CLOSE-MARK'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  const first = fileLoopEvidence(x, {id: r.id});
+  assert.equal(first.filed, true);
+  assert.match(first.output, /was not closed: the daemon refused the archive/, 'the refused close is said, not swallowed');
+  assert.equal(handJson(wt, r.id).filed, true);
+  assert.equal(handJson(wt, r.id).closed, undefined, 'the session is still open');
+  const filedOnce = readFileSync(evidence, 'utf8');
+  // The host is there again: the same filing writes no second entry and finishes the close it did not make.
+  set({archive: {out: {}}});
+  const again = fileLoopEvidence(x, {id: r.id});
+  assert.equal(again.filed, true);
+  assert.match(again.output, new RegExp(`session ${ref} closed`), 'the interrupted close is retried by the later filing');
+  assert.equal(handJson(wt, r.id).closed, true);
+  assert.equal(readFileSync(evidence, 'utf8'), filedOnce, 'retrying the close files nothing again');
+  assert.deepEqual(calls().filter(c => c[0] === 'archive').map(c => c[1]), [ref, ref], 'one refused close, then the close that worked');
+}));
+
+test('a filing on a host that cannot close a session says the worker was left open, and still files the entry once', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const ref = handJson(wt, r.id).ref;
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'NO-CLOSE-MARK'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  // A launcher whose adapter has no close at all, as a plain `cli` host is: the filing stands, and the open worker is reported.
+  const filed = fileLoopEvidence(ctx(wt, {launcher: {kind: 'cli', cli: process.execPath}}), {id: r.id});
+  assert.equal(filed.filed, true);
+  assert.match(filed.output, new RegExp(`session ${ref}`));
+  assert.match(filed.output, /cannot close a session/, 'the host that cannot close is named, not skipped silently');
+  assert.match(readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8'), /NO-CLOSE-MARK/);
+  assert.equal(handJson(wt, r.id).filed, true);
+  assert.equal(handJson(wt, r.id).closed, undefined);
+}));
+
+test('a recovered filed pass retries the close its filing never finished, without filing the entry again', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'RECOVERED-CLOSE-MARK'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  assert.equal(fileLoopEvidence(x, {id: r.id}).filed, true);
+  assert.equal(handJson(wt, r.id).closed, undefined, 'the filing stands and its close did not happen');
+  const before = readFileSync(evidence, 'utf8');
+  // A loop restart reconciles the filed hand as a pass, and the close that was never made is finished there.
+  set({archive: {out: {}}});
+  const host = {snapshot: () => null, usable: () => false, changed: () => [], dirty: () => [], diff: () => '', notify: () => ({ok: true})};
+  // The record the interrupted run left: its first task is out, and the hand it was given is the one filed above.
+  const store = memoryStore(), saved = emptyLoop({plan: 'p1', run: 'r1', tasks: [{n: 1, write: ['search.txt']}], now: 1000});
+  saved.started = true; saved.state = 'running'; store.save(saved);
+  const loop = engine({plan: 'p1', run: 'r1', policy: realPolicy(wt, x), host, store, clock: () => 2000});
+  const rec = recover(loop, readLoopHands(wt, 'r1'));
+  assert.deepEqual(rec.passed, [1], 'the filed pass is never repeated');
+  assert.equal(readFileSync(evidence, 'utf8'), before, 'recovery files nothing again');
+  assert.equal(handJson(wt, r.id).closed, true, 'the close the filing never finished is retried on recovery');
+  assert.deepEqual(calls().filter(c => c[0] === 'archive').map(c => c[1]), [ref, ref]);
 }));

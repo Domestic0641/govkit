@@ -670,3 +670,103 @@ test('a returned result finds the hand of a `pid:` worker, so a plain `cli` laun
     assert.match(got.text, /all of it/);
   });
 });
+
+// ---- corrective regressions for the runtime gaps the delivery review found (plan execution-loop-fixes, task 9): a live stop is never
+// overwritten by the loop's own saves, a worker that is still out or unreadable is stopped on its own answer, and a finished worker's error does
+// not lose the result its hand already holds.
+
+test('a stop written while a worker is still out survives the loop\'s own save, so the next attempt is never dispatched', () => {
+  const store = memoryStore();
+  let written = false;
+  // Another process's `govkit loop stop` writes the record while the worker is out: the loop's own save after that must not put it back to running.
+  const stopNow = () => {
+    if (written) return;
+    written = true;
+    store.save({...store.load(), state: 'blocked', notified: true, blocker: {kind: 'stopped', why: 'stopped by a govkit command', at: '2026-12-14T00:00:00.000Z'}});
+  };
+  const {host, calls} = hostOf({result: (loop, req) => { stopNow(); return {...returned(req.task), hand: `hand-${req.task}-${req.attempt}`}; }});
+  const {p} = policyOf();
+  const loop = make({policy: p, host, store});
+  const r = runLoop(loop);
+  assert.equal(loop.state.state, 'blocked', 'the run is ended as the stop said, not as the save that followed it');
+  assert.equal(loop.state.blocker.kind, 'stopped');
+  assert.deepEqual(calls.launch.map(x => x.task), [1], 'task 1\'s pass does not open the way to task 2 after the stop');
+  assert.equal(r.state, 'blocked');
+});
+
+test('a stop written during a proof stays stopped when the proof returns', () => {
+  const store = memoryStore();
+  const {host, calls} = hostOf({result: results({'1:1': returned(1)})});
+  const {p} = policyOf({proof: () => {
+    store.save({...store.load(), state: 'blocked', notified: true, blocker: {kind: 'stopped', why: 'stopped during proof'}});
+    return {ok: true, verdict: 'passed', boundedOutput: ''};
+  }});
+  const loop = make({policy: p, host, store});
+  assert.equal(runLoop(loop).state, 'blocked');
+  assert.equal(store.load().blocker.kind, 'stopped');
+  assert.deepEqual(calls.launch.map(x => x.task), [1]);
+});
+
+test('a stop written after the last read before a dispatch still keeps that worker from being launched', () => {
+  const store = memoryStore();
+  let written = false;
+  // The window is after `progress` has read the record and before the dispatch writes `launching`: the snapshot read is the last step in it.
+  const snapshot = () => {
+    if (!written) {
+      written = true;
+      store.save({...store.load(), state: 'blocked', notified: true, blocker: {kind: 'stopped', why: 'stopped by a govkit command', at: '2026-12-14T00:00:00.000Z'}});
+    }
+    return EMPTY;
+  };
+  const {host, calls} = hostOf({snapshot});
+  const {p} = policyOf({tasks: [1]});
+  const loop = make({policy: p, host, store});
+  const r = runLoop(loop);
+  assert.deepEqual(calls.launch, [], 'a stop that landed before the launch is honoured, not written over');
+  assert.equal(loop.state.state, 'blocked');
+  assert.equal(loop.state.blocker.kind, 'stopped');
+  assert.equal(r.state, 'blocked');
+});
+
+test('a timed-out or unreadable worker stops on its own answer, before any comparison with the worktree', () => {
+  for (const [state, kind] of [['timeout', 'timeout'], ['unknown', 'launch-unknown']]) {
+    let compared = 0;
+    const {host, calls} = hostOf({changed: () => { compared += 1; return ['f1.txt', 'secret.txt']; }, result: () => ({state, why: 'the worker says so'})});
+    const {p, filed} = policyOf({tasks: [1]});
+    const loop = make({policy: p, host});
+    const r = runLoop(loop);
+    assert.equal(loop.state.blocker.kind, kind, `${state}: the worker's own answer decides the stop`);
+    assert.equal(compared, 0, `${state}: no write boundary is read for a worker that is still out or cannot be read`);
+    assert.equal(filed.length, 0);
+    assert.equal(r.state, 'blocked');
+    assert.equal(calls.launch.length, 1, `${state}: no second worker follows it`);
+  }
+});
+
+test('a finished worker that reports an error is settled by the result its hand holds, instead of being retried as a failure', () => {
+  inRepo(repo => {
+    // A loop-owned hand of an execute that is still started, with the worker's result already written: the session ends with an error.
+    const id = 'tasks-20261214010000';
+    mkdirSync(join(repo, '.govkit', 'drafts', 'plan-demo'), {recursive: true});
+    writeFileSync(join(repo, '.govkit', 'drafts', 'plan-demo', '.start.json'), JSON.stringify({action: 'execute', target: 'demo', plan: 'demo'}));
+    mkdirSync(join(repo, '.govkit', 'hand', id), {recursive: true});
+    writeFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), JSON.stringify({id, plan: 'demo', target: 'demo', action: 'execute', unit: 'tasks', numbers: [1],
+      state: 'running', owner: 'loop', ref: 'a1', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}}));
+    writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), result(1));
+    const waits = waitPaseo(['error']);
+    try {
+      const real = executionHost({repo, ctx: {repo, launcher: waits.l, env: {}}, wait: 60});
+      const got = real.result({run: 'r1'}, {task: 1, attempt: 1, hand: id, ref: 'a1'});
+      assert.equal(got.state, 'returned', 'the worker has finished, so the result it left is read, not its last session state');
+      assert.match(got.text, /all of it/);
+      const h = JSON.parse(readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'));
+      assert.equal(h.state, 'returned', 'the hand is taken in'); assert.equal(h.awaitingFiling, true, 'and settled before any retry is decided');
+      // The engine then settles the attempt by its proof, and spends no retry on it.
+      const host = {...hostOf().host, snapshot: () => null, launch: () => ({ok: true, hand: id, ref: 'a1'}), result: (loop, req) => real.result(loop, req)};
+      const loop = make({policy: policyOf({tasks: [1]}).p, host});
+      assert.equal(progress(loop).action, 'dispatched');
+      assert.equal(progress(loop).action, 'accepted', 'the attempt is settled by its proof, not retried into a second worker');
+      assert.equal(taskRec(loop.state, 1).attempts.length, 1);
+    } finally { rmSync(waits.dir, {recursive: true, force: true}); }
+  });
+});

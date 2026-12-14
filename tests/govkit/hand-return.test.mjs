@@ -612,13 +612,15 @@ test('hand reconcile refuses a hand that is not a planner hand, which the wait s
   });
 });
 
-test('hand reconcile is a form of hand on the command line, and its two forms are checked first', () => {
-  const run = a => spawnSync(process.execPath, [KIT, 'hand', ...a], {encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none'}});
+test('hand reconcile is a form of hand on the command line, and its two forms are checked first', () => inRepo(repo => {
+  // The command reads the folder it is run in, so the hand-id assertion is made in a disposable checkout of its own: no source checkout is
+  // needed around the kit, and the run leaves nothing behind.
+  const run = a => spawnSync(process.execPath, [KIT, 'hand', ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none'}});
   assert.match(run(['reconcile', 'planning-20260101000000']).stderr, /hand reconcile needs --ref <session>, or --not-started/);
   assert.match(run(['reconcile', 'planning-20260101000000', '--not-started']).stderr, /--not-started needs --why/);
   assert.match(run(['reconcile', 'planning-20260101000000', '--ref', 'n1', '--not-started', '--why', 'x']).stderr, /hand reconcile needs --ref <session>, or --not-started/);
   assert.match(run(['reconcile', 'planning-x', '--ref', 'n1']).stderr, /is not a hand id/);
-});
+}));
 
 // ---- atomic task return: the pinned terms and the edit boundary decide whether a pass counts (plan atomic-task-slicing)
 const RTASK = `### 1. Add search
