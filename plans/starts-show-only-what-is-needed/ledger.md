@@ -97,3 +97,76 @@ first approval
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: plan-review
+route: findings
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: 439bece0b
+summary: Challenge plan review found a completion/merge bootstrap blocker in adding `start` lines to `text-limits.txt` while committed `main`'s `parseList` rejects them, plus Phase 2 drafted-meaning stage handling, a missed `text-limits.test.mjs` assertion, and off-by-one research citations.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+- Commit `439bece0b` (`plans/starts-show-only-what-is-needed/plan.md`, `plans/starts-show-only-what-is-needed/ledger.md` approval entry 1 verified via `git show`, `git diff 439bece0b -- plans/starts-show-only-what-is-needed/plan.md` empty so Meaning is unchanged).
+- Packet inputs: purpose `kit-text`, item `starts-show-only-what-is-needed`, requirements now `kit-text` (R1–R4), research `#279` (question) and `#280` (report), full plan.
+- Beyond printed inputs: `records:research.md` (`#280`, `#281`, `#282`), `govkit/rules/ratings.md`, `tests/TESTING.md`, `govkit/docs/placement.md`, `govkit/install-manifest.txt`, `govkit/text-limits.txt`, `govkit/cards/{planning,execute,delivery-review,completion}.md`, `govkit/bin/govkit.mjs`, `govkit/bin/text-limits.mjs`, `govkit/bin/lib/{inputs,action,text-size,complete,follow-up}.mjs`, `tests/govkit/{text-limits,action-intent,follow-up,open,batch3b,check-route}.test.mjs`.
+
+## Do the tasks carry the whole meaning and nothing more?
+- All three scenarios of `An action is shown only what its stage needs` are mapped across Tasks 1–6; every task has `Where: a worker` (no `Where: here` edits) and a focused single-command `node --test` proof; `Parts affected` covers every file the tasks write; `govkit/install-manifest.txt` already releases `bin` whole so `govkit/bin/lib/research.mjs` is covered.
+- However, three concrete gaps break execution or completion:
+  1. Task 6 adds `start <action> <stage>` lines to `govkit/text-limits.txt` in the same change that extends `parseList`, which will fail at completion/merge under committed `main` (see Finding 1).
+  2. Tasks 3.1 and 4.1 key off raw `stage` (`intent`/`meaning`/`open`) and miss that `govkit/bin/lib/action.mjs:723,788-792` treats `stage === 'intent'` with `planningView.phase === 2` (or `o.plan` drafted before `govkit open`) as Phase 2 `meaning` (see Finding 2).
+  3. Task 6.3 misses updating the existing assertion `r.over.every(x => x.name.startsWith('card '))` at `tests/govkit/text-limits.test.mjs:74`, which will fail once `measure(kit, doc)` includes `start execute whole`, and Task 6.1 introduces a circular ESM import between `text-size.mjs` and `inputs.mjs` (see Finding 3).
+
+## Are the Tests and Documentation sections sound?
+- **Tests:** Sound against `govkit/standards/testing.md` and `tests/TESTING.md` (Growing level). Each test file names the accepted behaviour, credible regression risk, cheapest faithful method (pure in-memory `matchCapabilities` and `renderInputs` first, minimal CLI/integration wiring, in-place updates for pinned assertions), and owning tasks; no large or >20 s test is added. Only gap is the missed existing assertion at `tests/govkit/text-limits.test.mjs:74` (Finding 3).
+- **Documentation:** `none` is acceptable because behaviour is enforced in `govkit start`, `govkit research` (with CLI usage/help in `govkit/bin/govkit.mjs`), and `govkit/text-limits.txt`. Updating `govkit/docs/placement.md` ("The size limits", which describes only `file` and `card` lines) is offered as a follow-up.
+
+## Are the stated risks true, and what was left out?
+- Checked stated assumptions and risks:
+  - `concerns:` whole-token matching with explicit count + `govkit research list` fallback: true and damage-bounded (no silent dropping).
+  - `execute`, `delivery-review`, and `completion` not needing full `Requirements now` in `# Inputs`: verified directly against `govkit/cards/{execute,delivery-review,completion}.md` (`completion` uses `completionBlocks`, `delivery-review` uses plan + `Items of this plan`, `execute` uses plan `Tasks`).
+  - Existing test pins and cold Phase 1 zero-match behaviour: true and mitigated as stated.
+- **Left out (critical):** Because `bin/govkit` governs from committed `main` (`AGENTS.md`), `govkit/bin/lib/complete.mjs:284,397` runs `main`'s `parseList` (`govkit/bin/lib/text-size.mjs:66`, which accepts only `file` and `card` lines) against the change branch's and merged `govkit/text-limits.txt`. Adding `start <action> <stage>` lines in this same change will make `bin/govkit start completion` report `govkit/text-limits.txt cannot be read` and `bin/govkit route completion ... accepted` throw and block the merge (Finding 1).
+
+## Can the tasks deliver the meaning and serve the purposes?
+- The Meaning delivers all three scenarios of `starts-show-only-what-is-needed` and directly serves `kit-text`'s purpose (shrinking what every governed action prints and bounding it in `govkit/text-limits.txt`). Untouched requirements `kit-text` R1–R4 remain true (no kit text files are edited, `kitTextBlock` is preserved, and new limit lines go through owner acceptance at completion).
+- Once Findings 1–4 are resolved, the tasks can deliver the Meaning cleanly and pass completion/merge.
+
+## Is the research enough to judge the approach?
+- The actual reports on `records:research.md` (`#280`, `#281`, `#282`) are thorough on `text-size.mjs`, live `inputsBlock` byte sizes, card read audits, progressive-disclosure practice, and code/test seams.
+- Two gaps:
+  1. `## Research relied on` (and Decisions #4 / Risks) misnumbers the reports by one: it cites `#279` (an open question) as the text-limits report (actually `#280`), cites `#280` as the `inputsBlock`/card-audit report (actually `#281`), and omits `#282` (the task-writing seams report). That caused the review packet to include `#279` and omit `#281` (Finding 4).
+  2. Research did not check `complete.mjs`'s self-governance path against committed `main`'s `parseList` when adding a new line prefix to `govkit/text-limits.txt` (Finding 1).
+
+## Is there a better way the plan did not list?
+- Tested both listed rejected alternatives (`card`-only limits leaves `inputsBlock` unguarded; migrating 276 historical research entries is unnecessary churn) — both rejections hold.
+- Better/cleaner structural options the plan did not list:
+  1. To avoid the `parseList` self-governance deadlock (Finding 1) without polluting the `card` prefix in `govkit/text-limits.txt`, land the tiny `parseList` extension (`start \S+ \S+`) on `main` first as a small prerequisite change, or defer adding `start` lines to `govkit/text-limits.txt` until `main`'s `parseList` accepts them.
+  2. Put the pure `renderInputs` (or its fixture/renderer) in a small pure helper module (or pass `renderInputs` / avoid importing `inputs.mjs` from `text-size.mjs`) so `text-size.mjs` and `inputs.mjs` do not form a circular ESM dependency.
+- What would make the approach fail: merging `start <action> <stage>` lines in `govkit/text-limits.txt` before `main`'s `parseList` accepts them (Finding 1); leaving Phase 2 drafted-meaning (`stage === 'intent'` with `planningView.phase === 2`) uncollapsed (Finding 2).
+
+## Is the plan's level right?
+- Checked against `govkit/rules/ratings.md`:
+  - **Risk: middle** — undoable by revert, mostly caught by tests/first use, but carries material Cost/Outcome stakes across every action start and touches `kit-text` limit enforcement; no floor forces high (hosted projects only receive changes after an explicit release and update). Agree.
+  - **Openness: middle** — the request allowed several design choices (per-stage input matrix, research matching without history migration, deterministic `start` limit measurement). Agree.
+  - **Reach: high** — `inputs.mjs`, `action.mjs`, `govkit.mjs`, and `text-size.mjs` are shared by every governed action. Agree.
+- Ratings and `challenge` review level are right.
+
+## What could be improved
+- Update `govkit/docs/placement.md` ("The size limits") to document the new `start <action> <stage> <bytes>` lines in `govkit/text-limits.txt` once landed, so the placement guide matches the enforced limit format (`govkit/docs/placement.md`).
+
+## Findings
+- [open] Adding `start <action> <stage>` lines to `govkit/text-limits.txt` in the same change that extends `parseList` will fail `bin/govkit start completion` and block `bin/govkit route completion ... accepted` because `bin/govkit` governs from committed `main` (`ab9e7643b`), where `parseList` rejects any prefix other than `file` and `card` · evidence: `AGENTS.md`, `govkit/bin/lib/text-size.mjs:66`, `govkit/bin/lib/complete.mjs:284,397` · touches: meaning
+- [open] Tasks 3.1 and 4.1 key off raw `stage` (`intent`/`meaning`/`open`) and miss Phase 2 drafted-meaning starts where `stage === 'intent'` while `planningView.phase === 2` (or `o.plan` is drafted before `govkit open`), leaving those starts with uncollapsed Phase 1 inputs · evidence: `govkit/bin/lib/action.mjs:723,788-792`, `govkit/bin/lib/inputs.mjs:410`, plan Tasks 3.1 and 4.1 · touches: tasks
+- [open] Task 6.3 misses updating the existing assertion `r.over.every(x => x.name.startsWith('card '))` at `tests/govkit/text-limits.test.mjs:74` (which will fail once `measure(kit, doc)` also reports `start execute whole` over its limit), and Task 6.1 introduces a circular ESM import between `govkit/bin/lib/text-size.mjs` and `govkit/bin/lib/inputs.mjs` · evidence: `tests/govkit/text-limits.test.mjs:69-75`, `govkit/bin/lib/inputs.mjs:16`, plan Task 6.1 and 6.3 · touches: tasks
+- [open] `## Research relied on` (and Decisions #4 / Risks) misnumbers the research reports by one (`#279` is an open question, `#280` is the text-limits report, `#281` is the `inputsBlock`/card-audit report, and `#282` is the omitted task-writing seams report), causing the plan-review packet to omit `#281` · evidence: `plans/starts-show-only-what-is-needed/plan.md` (`## Research relied on`, Decision #4, Risks), `records:research.md` entries `#279`–`#282` · touches: meaning
