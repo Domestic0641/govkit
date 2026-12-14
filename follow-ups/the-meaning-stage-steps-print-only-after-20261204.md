@@ -28,5 +28,5 @@ none
 - summary: The meaning-stage steps print only after govkit open, yet the meaning is developed and approved before it, and plan written --check cannot check the meaning until the tasks exist.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: dropped
+- note: dropped: Yes

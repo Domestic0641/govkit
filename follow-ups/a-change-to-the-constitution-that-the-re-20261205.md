@@ -28,5 +28,5 @@ none
 - summary: A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes
