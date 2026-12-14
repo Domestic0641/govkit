@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: intake-setting
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: delivery-check-coordination (the owner said: Yes)
