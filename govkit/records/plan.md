@@ -1,24 +1,10 @@
 # Plan
 
-One file per change, on the change's branch: `plans/<plan>/plan.md`. Its
-approvals, reviews, evidence and completion are in the plan ledger beside
-it; earlier versions are in the history.
-
 ## Entry kind: meaning
 
 ```
-> Items: the ids of the items this plan delivers, written by the command. One
-> item is the default; several only when the owner says so or they cannot be
-> delivered apart.
-> Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each
-> `low`, `middle` or `high`, with one line of reason. Phase 1 ratings stay `(first guess)`
-> until made firm from the parts affected, before recording or asking. They decide the way the work goes, the plan
-> review, how far research goes and who checks the result. Due for simple
-> work and for work beyond it. The owner sees them and may change one with a word (`govkit level`).
-> Risk: can it be undone, would a mistake show at once, how much do the
-> objectives stand to gain or lose; the worst answer. Openness: how many
-> workable answers the problem allows, as the owner brought it. Reach: how many
-> parts in use, depending on each other, the work touches.
+> Items: one item by default; several only when the owner says so or they cannot be delivered apart.
+> Risk, Openness, Reach: rule `ratings`; Phase 1 ratings stay `(first guess)` until made firm from Parts affected.
 Items: <item id>[, <item id>]
 Risk: <low | middle | high> (first guess): <one line: why it is rated so>
 Openness: <low | middle | high> (first guess): <one line: why it is rated so>
@@ -27,39 +13,26 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 ## Executive summary
 > When: beyond
 > Short bullets, one plain sentence each: what will be built, what each item
-> adds, what it does in practice, what is left out. It is what the owner
-> reviews and approves, before the plan review or after it as the way the
-> work goes gives; the rest of the Meaning is what it rests on.
-> Any section may be answered "not applicable: <why>".
+> adds, what it does in practice, what is left out.
 - <what the owner reviews and approves, one plain sentence>
 
 ## Parts affected
-> Due for simple work and for work beyond it, and written before the tasks.
-> One bullet for each part of the repository the work
-> affects: its path in backticks (a folder ends in `/`; `new: dir/file.ext` for
-> a part the work creates), what changes there, and what uses it. The last
-> bullet names the project's own evidence that was read (logs, measurements,
-> check results, records), or says that none bears on the work. A task may touch
-> only a file inside a listed part. Reach is rated from this list.
+> One bullet per affected part: path in backticks (folder ends in `/`;
+> `new: dir/file.ext` for a new part), what changes there, and what uses it.
+> Last bullet: project evidence read (logs, measurements, checks, records),
+> or why none bears on the work.
 - `<path>`: <what changes there> · used by: <what uses it>
 - Evidence read: <the project's own evidence that was read, or "none bears on this work", with the reason>
 
 ## Actions that need a yes
-> Due for simple work and for work beyond it. One bullet for each action on the list that always needs
-> the owner's words (rule `always`, rule 1; `govkit rule always`, plus any the
-> project adds under "Actions that always need a yes" in its own agent rules)
-> that the work needs: what it is, where it happens and why the work needs it.
-> Or `- none`, with the reason. The merge and push under the project's
-> publishing setting are not listed. It is part of what the owner approves, so
-> a change to it needs their yes again; a task takes only the actions listed here.
+> One bullet per needed action on the always-ask list (rule `always` plus the
+> project's agent rules): what it is, where it happens, and why it is needed;
+> or `- none`, with the reason.
 - <the action: what it is, where it happens, why the work needs it>
 
 ## What changes where
 > When: beyond
-> Optional. The concrete thing the owner is most likely to correct later: a
-> table or an outline of what changes where, an interface, a schema. Not a
-> description of it, and it need not repeat the paths of Parts affected. With
-> none, answer "not applicable: <why>".
+> Optional. Table, outline, interface, or schema of what changes where.
 
 | Part | Where | What changes |
 |---|---|---|
@@ -67,10 +40,9 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ## Kit text proof
 > When: kit-text
-> One row for each sentence of kit text the tasks add or remove; a changed sentence is a remove row and an add row.
-> Sentence: its exact text, with `\|` for a pipe; a long removal may be its first words … its last words.
-> Place: where the principles of `capabilities/kit-text.md` put it. Why: why no command or record can hold it, or why it goes.
-> Or "not applicable: no kit text changes".
+> One row per sentence of kit text added or removed (a changed sentence is a remove row and an add row).
+> Sentence: exact text (`\|` for pipe; a long removal may be `first words … last words`).
+> Place: where `capabilities/kit-text.md` puts it. Why: why no command or record holds it, or why it goes.
 
 | File | Change | Sentence | Place | Why |
 |---|---|---|---|---|
@@ -78,19 +50,14 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ## Simpler alternatives considered
 > When: beyond
-> One to three bullets, each a simpler way that was weighed and why it was not
-> chosen; or one bullet saying this is the simplest way, and why. The owner
-> sees it.
+> One to three bullets: each simpler way weighed and why not chosen; or one
+> bullet saying this is the simplest way, and why.
 - <a simpler way, and why it was not chosen; or "this is the simplest way", and why>
 
 ## Decisions
 > When: beyond
-> Each decision that shapes how it is built, with its choice, its reason and
-> what was rejected. A decision that is the owner's to make carries one more
-> line, first: `- **Ask:** <the question, in the owner's words>`. The ask on
-> the plan opens with each decision that has it: the question, the choice
-> recommended, what was rejected and the reason. Leave the line out of a
-> decision that is the planner's; such a decision stays in the plan.
+> Each decision shaping how it is built. For an owner decision, put first:
+> `- **Ask:** <the question, in the owner's words>`.
 
 ### <decision>
 - **Choice:** <what was chosen>
@@ -99,20 +66,15 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ## Risks and assumptions
 > When: beyond
-> One bullet each: `Assumes: <what is taken as true>`, ending with
-> `(checked: <how>)` or `(not checked)`, and `Risk: <what could go wrong> → <what limits the damage>`; or
-> "none", with the reason. The owner sees it.
+> One bullet per assumption and risk (as below), or "none" with the reason.
 - Assumes: <what is taken as true> (checked: <how> | not checked)
 - Risk: <what could go wrong> → <what limits the damage>
 
 ## How each scenario is shown
 > When: beyond
-> One row for each scenario the items add or change. The command wrote the
-> first three cells (Item, Requirement, Scenario); leave them. Fill the other
-> two in every row: "What the owner will see" in the owner's terms, naming no
-> test, file or command, and "Confirmed by": `owner` (the owner looks at or
-> runs something) or `proof` (a test or check shows it). The scenarios the
-> owner would notice in practice are `owner`.
+> Fill the last two cells of each row: "What the owner will see" in the owner's
+> terms (no test, file or command), and "Confirmed by": `owner` (the owner
+> would notice it in practice) or `proof` (a test or check shows it).
 
 | Item | Requirement | Scenario | What the owner will see | Confirmed by |
 |---|---|---|---|---|
@@ -120,14 +82,12 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ## Not included
 > When: beyond
-> What this change will not do; each boundary with another item or an open
-> plan.
 - <what this change will not do>
 
 ## Research relied on
 > When: beyond
-> The research entries the Meaning rests on, as `#n` each with the one thing
-> it settled; or "none needed", with the reason.
+> Research entries the Meaning rests on (`#n` and what it settled), or "none
+> needed" with the reason.
 - <`#n` and the one thing it settled; or "none needed", with the reason>
 ```
 
@@ -135,67 +95,33 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ```
 ## Tasks
-> The tests, the documentation, then the tasks. When they are written
-> follows the way the work goes. For work with a design choice (openness
-> middle or high): after the owner's approval of the Meaning, before the plan
-> review. For work with no design choice (openness low): before the plan
-> review, which comes before the owner is asked. For simple work: after the
-> owner's yes to what is wanted, with no Tests or Documentation block (a test
-> or a document it needs is a step of a task), and nothing in them goes
-> outside the item.
-> Read the code each task changes, at the current commit, before writing it.
-> Hand a task whose feasibility is unclear to a research worker (`govkit hand
-> --unit research`). Add no decision about the meaning and omit none.
-> A task states one small outcome and includes its direct test, or records
-> why they must stay separate. Each step names one file and says what becomes true
-> there; a step with no file says `(no file)`. Do not prescribe wording: the
-> task writes it. A task of more than about eight steps is two tasks. Each task
-> traces to a requirement of the items.
+> Add no decision about the meaning and omit none. Each step names one file
+> and says what becomes true there (or `(no file)`).
 
 ### Tests
 > When: beyond
-> Always filled, so that the plan shows tests were considered: "none", with
-> the reason (what proves the change instead); or, for each test added or
-> changed, the behaviour it protects, the risk that could break it, why this is
-> the cheapest test that shows it, and the task that writes it. A test earns its cost: keep it only while it protects a named accepted
-> behaviour against a credible regression risk, by the cheapest faithful
-> method; prior cost, apparent rigor or test count never justify keeping one.
+> "none" with the reason, or one bullet per added or changed test as below.
 > A materially expensive group also states its distinct value, when it runs,
-> and the condition for narrowing or retiring it (`govkit standard testing`).
+> and its narrowing or retirement condition (`govkit standard testing`).
 
 - <"none", with the reason: what proves the change instead>
 - or, for each test added or changed: <the behaviour it protects> · <the risk that could break it> · <why this is the cheapest test that shows it> · <the task that writes it>
 
 ### Documentation
 > When: beyond
-> Always filled, so that the plan shows documentation was considered. Only two
-> things are documented: the policy or context that shaped or constrained the
-> code, and documentation for users. Nothing that can be read from the code.
+> "none" with the reason, or one bullet per added or changed document
+> (`govkit standard documentation`).
 
 - <"none", with the reason>
 - or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>
 
 ### <n>. <task>
-> Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements; some task names each of them.
-> Mechanical: use `eligible` for a small task with one short proof command,
-> no judgment or final wording, and the `cheap-executor` profile.
-> Actions: the approved actions the task takes, each from the Meaning's section
-> "Actions that need a yes" or a later yes of the owner with its ledger line,
-> separated by semicolons; or `none`. A task without the line takes none.
-> Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order.
-> Proof: one named test or one short check, and its expected result. A proof
-> is small: the delivery review can run it once within two minutes. A suite or
-> a long job is not a proof, and a plan that gives one has a finding.
-> Where: `a worker` is the default, and simple work is always done by a
-> worker. Say `here` only for other work, and only for a small, bounded,
-> low-risk edit that is cheaper to do in the planning session, and say why it
-> is small enough. A task done here means a fresh session reviews the delivery,
-> or the owner says the planner may. A task handed to a worker lets the planning session review it.
-> Profile: optional, one line `<profile>: <reason>`. A task runs on the executor
-> unless it has this line. Use `cheap-executor` for small mechanical work whose
-> proof a command runs, `normal-planner` for work that needs judgment, and any
-> other profile (`executor`, `strong-planner`, `normal-architect`,
-> `strong-architect`) with the reason it is needed.
+> Realizes: exact requirement names, separated by semicolons.
+> Mechanical: `eligible` only for a small task with one short proof command and no judgment or final wording.
+> Actions: approved actions from "Actions that need a yes" or a later owner yes with its ledger line, separated by semicolons, or `none`.
+> Proof: one named test or short check (under two minutes, never a suite or long job) and its expected result.
+> Where: `a worker` by default; `here` only for a small, bounded, low-risk edit cheaper in planning, with the reason.
+> Profile: optional `<profile>: <reason>` (default `executor`; `normal-planner` for judgment, or another profile with why).
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>
 Read: <read-only files in backticks, or none>

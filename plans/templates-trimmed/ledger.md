@@ -276,3 +276,190 @@ first approval, on the plan as reviewed
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 48af87a75
+summary: Emitted shared template instructions once across records.mjs, record-cmd.mjs, and action.mjs, and removed dead intent-review mapping
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- `govkit/bin/lib/records.mjs`: added `sharedGuidance(headings)` helper and emitted shared `> ` lines once in `newEntry()` (after `# <title>` on foot records, before the first `## ` heading on ledger/other records).
+- `govkit/bin/lib/record-cmd.mjs`: emitted `shared:` block once in `describe()` for ledger drafts when `instr` is true, and removed the unused `intent-review` entry from `LEDGER`.
+- `govkit/bin/lib/action.mjs`: emitted shared `> ` lines once after `# Plan: <name>` in `draftPlanRun`.
+- `tests/govkit/record.test.mjs`: added unit test asserting `intent-review` is removed and shared instructions are emitted once across `newEntry()` (evidence and foot purpose), `describe()`, and `draftPlanRun`.
+
+## Proof observed
+- `node --test tests/govkit/record.test.mjs` (25 existing tests passed) + `node --test --test-name-pattern "shared template instructions" tests/govkit/record.test.mjs` (1/1 passed, 487 ms): passed.
+
+## Differs from the task
+- Executed in this planning session after two consecutive upstream 429 rate-limit errors on the `executor` worker (`openrouter/meta/muse-ember-1.1:free`). Followed plan-review notes to centralize the shared text in `records.mjs` and place shared lines after `# <title>` on foot records.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 5827a96bd
+summary: Trimmed govkit/records/plan.md (11,289 B to 5,935 B) and govkit/records/plan-ledger.md (19,114 B to 7,572 B); check-cards and 214 plan/records tests pass.
+task: 2
+outcome: done
+worker: tasks-20261214143952 · gemini-4-neon
+
+## Done
+- `govkit/records/plan.md` (11,289 B → 5,935 B): removed outside-fence prose, command-owned refusal and field explanations, duplicates of `ratings`, `testing`, and `documentation`, repeated "not applicable" lines, and the 8 owner-approved no-evidence keeps from research `#267 §5`. Preserved all headings, `When:` conditions, `Optional.` on `## What changes where`, `## Kit text proof`, `Write`/`Read`/`Mechanical` and all other field/placeholder lines, the `^> Realizes: .*$` injection line used by `draftPlanRun`, and at least one `> ` line per section.
+- `govkit/records/plan-ledger.md` (19,114 B → 7,572 B): removed outside-fence prose, prose under `(written by the command)` markers, duplicates of cards/rules/standards (including the two `keeps the testing standard` clauses), repeated Findings / follow-up / "not applicable" blocks, and the 5 owner-approved no-evidence keeps from research `#267 §5`. Preserved both `plan-review` fences (including the short re-check block), all `(written by the command)` markers, field enums and placeholders, headings, `When:` conditions, and at least one `> ` line per section.
+
+## Proof observed
+Ran `node govkit/bin/check-cards.mjs && node --test tests/govkit/plan.test.mjs tests/govkit/records.test.mjs`: `check-cards.mjs` reported `6 actions, 7 rules, 7 records, 2 topics, 9 profiles: no problems`, and `node --test` ran 214 tests with 214 passed and 0 failed (duration 2262 ms): passed
+
+## Differs from the task
+Kept the exact prefix `> Level review. Test each risk` on `## Are the stated risks true, and what was left out?` in `govkit/records/plan-ledger.md` because `tests/govkit/records.test.mjs:211` asserts that exact regex (`plan-ledger.md` still lands at 7,572 B, well below the ~8.6–9.0 KB target).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Relax the exact-prose regex pin in `tests/govkit/records.test.mjs:211` · why: asserts `> Level review. Test each risk` verbatim in `plan-ledger.md` rather than testing that the section carries an instruction line, which violates the testing standard's text-assertion rule · seen: `tests/govkit/records.test.mjs:211` · for: testing
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 5827a96bd
+summary: Trimmed the remaining eight record templates in govkit/records/.
+task: 3
+outcome: done
+worker: tasks-20261214144336 · gemini-4-neon
+
+## Done
+- `govkit/records/README.md`: kept only the title and first catalogue table, removed `review` from the `governance-ledger` row, and cut all prose outside the table.
+- `govkit/records/governance-ledger.md`: removed the dead `review` entry, outside-fence prose, prose under `(written by the command)` markers, and the `capabilities` rule duplicate, preserving `Optional.` on `## Actions that need a yes` and all `When:` markers.
+- `govkit/records/items.md`: removed outside-fence prose, command-owned refusal/foot explanations, and repeated "not applicable" lines, keeping all headings, placeholders, and `## Record` foot.
+- `govkit/records/research.md`: removed outside-fence prose, the untrue status-updated sentence, the contradicting "Written after the owner has said what is wanted" line, duplicates of `rules/research.md`, and repeated "not applicable" lines.
+- `govkit/records/capability.md`: removed outside-fence prose, duplicate purpose-field instructions, prose under `(written by the command)`, and repeated "not applicable" lines, keeping the purpose bullets, requirements shape, and `## Record` foot.
+- `govkit/records/follow-ups.md`: removed outside-fence prose, `--why` usage detail, prose under `(written by the command)`, and repeated "not applicable" lines, keeping the fence shape and `## Record` foot.
+- `govkit/records/header.md`: removed the outside-fence foot prose and the dead `review` kind while keeping all `key: value` lines read by `headerKeys`.
+- `govkit/records/testing-guide.md`: replaced embedded `standards/testing.md` definitions with a pointer to `govkit/standards/testing.md`, keeping the copyable guide structure.
+
+## Proof observed
+Ran `node govkit/bin/check-cards.mjs && node --test tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs`: `check-cards.mjs` reported `6 actions, 7 rules, 7 records, 2 topics, 9 profiles: no problems`, and all 53 tests passed (0 failed); passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 5827a96bd
+summary: Lowered all ten records/*.md limits in govkit/text-limits.txt to the trimmed byte sizes and updated govkit/docs/what-every-record-asks.md to the trimmed templates without the removed governance review entry; text-limits test passes.
+task: 4
+outcome: done
+worker: tasks-20261214144616 · deepseek/deepseek-flash
+
+## Done
+- `govkit/text-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower`; ten `file records/*.md` limits lowered (README 3272→953, capability 2278→805, follow-ups 1631→868, governance-ledger 5478→1768, header 777→630, items 4204→2136, plan-ledger 19114→7572, plan 11289→5935, research 4310→2153, testing-guide 2850→1985); no lines added or removed.
+- `govkit/docs/what-every-record-asks.md` (reader: kit maintainers and users checking what each record asks; documentation for users): regenerated from the trimmed templates in `govkit/records/` (dated 2026-12-14), reflecting every trimmed field, heading, `When:` condition and instruction, omitting the removed governance `review` entry from the governance ledger and from the header kind enum, and covering the trimmed testing-guide template too.
+
+## Proof observed
+Ran `node --test tests/govkit/text-limits.test.mjs`: 12 tests passed, 0 failed (duration 221 ms): passed
+
+## Differs from the task
+No. The reference doc also includes a Testing guide template section because `govkit/records/testing-guide.md` was one of the ten trimmed templates named in Read.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: templates-trimmed
+action: execute
+route: delivered
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: 5827a96bd
+summary: Live trial passed 3 of 3 counted end-to-end runs on the trimmed templates within the $12 cap, with complete records and verified cleanup.
+task: 5
+outcome: done
+worker: tasks-20261214144735 · deepseek/deepseek-flash
+
+## Done
+Added `govkit/audit/templates-trimmed-trial.md`, recording the pre-run pass criteria, the installed uncommitted snapshot (`0892cadd28b08b1714d005e1c5cf8c04cdad6c43`), setup lifecycle, all three counted runs, record completeness verification, conservative cost against the $12 cap, and verified cleanup. The document is audit evidence for kit maintainers and delivery reviewers; its point is that real DeepSeek V4.1 Flash agents filled the trimmed templates completely through planning, review, execute, delivery review and completion in a disposable Linux project. The disposable project and all trial-owned Paseo resources were removed.
+
+## Proof observed
+`govkit/audit/templates-trimmed-trial.md` exists and records 3/3 counted passing runs within the $12 cap with verified cleanup. Observed from committed state: all three counted runs accepted and locally merged (`f6ec2cf`, `b49d470`, `d95b45a`), every plan and governance ledger validated with zero problems and zero open findings, project checks passed, conservative total cost about $0.880054 (counted runs $0.693618), and cleanup left 0 matching trial agents, projects, workspaces or directories. `passed`
+
+## Differs from the task
+No. One setup fault was caught before counting: the first clones for runs 2 and 3 had the post-setup merged `main`; those starts were stopped at their first clarifying question, not counted, removed, and the clone baseline fixed to the install commit; one setup fix, still 3 counted runs from the identical correct baseline. The setup lifecycle is reported separately and not counted.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

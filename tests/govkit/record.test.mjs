@@ -418,3 +418,27 @@ test('an item draft overwritten without its foot is restored by submit, and the 
   writeFileSync(f, '# Search ignores tags\n\n## Why it matters\nx\n');
   assert.match(recordSubmit(c, {name: '-', kind: 'follow-up'}).output, /^received: follow-up for -\nrestored the Record foot\n/);
 }));
+
+test('shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed', async () => {
+  const {KINDS} = await import('../../govkit/bin/lib/record-cmd.mjs');
+  const {newEntry} = await import('../../govkit/bin/lib/records.mjs');
+  assert.equal(KINDS.includes('intent-review'), false, 'dead intent-review kind is removed');
+  const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
+  const evidence = newEntry(kitRoot, 'plan-ledger', 'evidence', {plan: 'p1'});
+  assert.match(evidence, /^> Any section may be answered "not applicable: <why>"\./m);
+  assert.match(evidence, /^> Findings: one line each/m);
+  assert.match(evidence, /^> What could be improved:/m);
+  const purpose = newEntry(kitRoot, 'capability', 'purpose', {id: 'notes'});
+  assert.match(purpose, /^# <capability name>\n> Any section may be answered "not applicable: <why>"\./m, 'foot record keeps title on line 1');
+  inRepo(repo => {
+    seed(repo);
+    const c = ctx(repo);
+    start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1', ['risk', 'high', 'openness', 'low', 'reach', 'low']);
+    const q = recordNew(c, {name: 'p1', kind: 'question'});
+    assert.match(q.output, /shared:\n- Any section may be answered "not applicable: <why>"\./);
+    recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody());
+    recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+    const planText = read(join(intentDir(repo), 'plan.md'));
+    assert.match(planText, /^# Plan: p1\n\n> Any section may be answered "not applicable: <why>"\./m);
+  });
+});
