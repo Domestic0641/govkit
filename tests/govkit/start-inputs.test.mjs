@@ -85,7 +85,9 @@ test('planning intent keeps its sections and scopes follow-ups and research to t
   assert.match(section(out, 'Wanted items'), /- alpha: outcome of alpha/);
   assert.match(section(out, 'Offered follow-ups to put to the owner'), /- f-offer · for notes/);
   assert.match(section(out, 'Open plans'), /- p0: items beta\n  - Files: a\.txt/);
+  assert.match(section(out, 'Standards'), /govkit standard code-design/);
   assert.match(section(out, 'Standards'), /govkit standard testing/);
+  assert.match(section(out, 'Standards'), /govkit standard test-operations/);
   assert.match(section(out, 'Drafting'), /- govkit draft p1 item <id>/);
   // Open follow-ups: only notes shown, with the count and fetch command for the rest.
   const fu = section(out, 'Open follow-ups');
@@ -115,7 +117,9 @@ test('planning meaning collapses unread sections to one line while keeping headi
   assert.match(section(out, 'The plan as it stands'), /Path: \/repo\/plans\/p1\/plan\.md/);
   assert.match(section(out, 'Items of this plan'), /### alpha/);
   assert.match(section(out, 'Open plans'), /- p0: items beta/);
+  assert.match(section(out, 'Standards'), /govkit standard code-design/);
   assert.match(section(out, 'Standards'), /govkit standard testing/);
+  assert.match(section(out, 'Standards'), /govkit standard test-operations/);
   const fu = section(out, 'Open follow-ups');
   assert.match(fu, /- f-notes \[owner\] · for notes · Notes follow-up/);
   assert.match(fu, /Other open follow-ups: 1 — list them: govkit follow-up list --status open/);

@@ -290,3 +290,16 @@ The testing standard says which of its paragraphs bind, and a planned, new or ch
 - THEN its delivery review checks the test against the testing standard's binding paragraphs
 
 (plan `small-tests-by-default`)
+
+### Requirement: Code and tests follow the code-design and test-separation standard (R11)
+Plan and delivery reviews check that new and changed code keeps one owner per boundary with pure decisions separated from I/O, and that tests assert only the contract they own.
+
+#### Scenario: Duplicated boundary or mixed concerns
+- WHEN a plan or delivery introduces a second owner for an existing state, format, or decision boundary, or mixes new decision logic directly into I/O code without a stated reason
+- THEN the review raises it as a finding to settle before proceeding
+
+#### Scenario: Integration test pins another module's prose or layout
+- WHEN a new or changed integration test asserts exact prose or incidental formatting owned by another module rather than its own workflow contract
+- THEN the review raises it as a finding so the assertion is narrowed to the test's own contract
+
+(plan `code-design-and-test-separation-standard`)

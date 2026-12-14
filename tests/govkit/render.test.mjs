@@ -117,7 +117,7 @@ test('whole: every template and every rule in full, a left-out rule by its summa
 });
 
 test('standards are one line each in the card and whole in the whole form; an unknown one throws', () => {
-  const names = ['testing', 'documentation'];
+  const names = ['code-design', 'documentation', 'test-operations', 'testing'];
   const card = renderCard(doc, 'plan-review', kit, {standards: names});
   const whole = renderCard(doc, 'plan-review', kit, {whole: true, standards: names});
   for (const name of names) {
@@ -129,7 +129,7 @@ test('standards are one line each in the card and whole in the whole form; an un
   }
   assert.throws(() => renderCard(doc, 'planning', kit, {standards: ['nope']}), /nope/);
   assert.throws(() => renderCard(doc, 'nope', kit), /nope/);
-  assert.deepEqual(standardNames(kit), ['documentation', 'live-check', 'testing']);
+  assert.deepEqual(standardNames(kit), ['code-design', 'documentation', 'live-check', 'test-operations', 'testing']);
 });
 
 test('the static text holds the always rule and the blocked-route topic', () => {

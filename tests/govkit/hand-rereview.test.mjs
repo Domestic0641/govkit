@@ -65,7 +65,7 @@ test('re-review: the first plan review is the full packet, with the research rul
   const wt = planned(repo);
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
-  assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('TASK-ONE-MARK') && p.includes('# Testing standard'));
+  assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('TASK-ONE-MARK') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard'));
   assert.ok(p.includes('## Rule `research` · Research'));
   assert.ok(!p.includes('Not included here') && !p.includes('This is a re-review'));
   assert.equal(count(p, /^kind: plan-review$/gm), 1, 'the template is printed once, as the skeleton');
@@ -131,7 +131,8 @@ test('re-review: a changed Meaning gives the bounded packet with the Meaning dif
   const p = handed(wt, 'plan-review');
   assert.match(p, /^# Inputs\n\nThis is a re-review, and the Meaning changed since the earlier review, which read everything at [0-9a-f]+\. Review the Meaning where it changed and where the tasks depend on it\. /);
   assert.match(p, /### Meaning\n\nThe Meaning changed since the earlier review\. [^\n]*\n\n`{4}diff\n-- \*\*Choice:\*\* plain grep\.\n\+- \*\*Choice:\*\* plain grep and an index\.\n`{4}\n/);
-  assert.ok(!p.includes('keeps notes.') && !p.includes('TESTS-MARK') && !p.includes('# Testing standard') && p.includes('Earlier findings') && p.includes('Not included here'));
+  assert.ok(!p.includes('keeps notes.') && !p.includes('TESTS-MARK') && !p.includes('# Code design standard') && !p.includes('# Testing standard') && p.includes('Earlier findings') && p.includes('Not included here'));
+  assert.match(p, /### Standards \(not included\)\n\n- `govkit standard code-design`/);
 }));
 
 test('re-review: a fresh reviewer is due when over half of the Meaning changed; the packet says first review again', () => inRepo(repo => {
@@ -141,7 +142,7 @@ test('re-review: a fresh reviewer is due when over half of the Meaning changed; 
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
   assert.match(p, /^# Inputs\n\nThis is a first review again: more than half of the Meaning changed since the earlier review, which read everything at [0-9a-f]+\. Review everything\./);
-  assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('# Testing standard'));
+  assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard'));
   const research = load(kitRoot).rules.find(r => r.id === 'research').fields.Statement;
   assert.ok(p.includes(research), 'the full packet carries the current research rule body');
   assert.ok(!p.includes('Earlier findings') && !p.includes('Not included here') && !p.includes('unchanged since entry'));
@@ -200,7 +201,7 @@ test('delivery disposition: tasks: the plan review\'s notes, and after a deliver
 
 test('re-review: a second delivery review gets the earlier findings, the diff since without the plan, the new evidence and the changed files', () => inRepo(repo => {
   const wt = planned(repo), first = redelivered(wt, fixTask);
-  assert.ok(first.includes('### Evidence entry') && first.includes('### Range') && first.includes('### Diff stat') && first.includes('keeps notes.') && !first.includes('This is a re-review'));
+  assert.ok(first.includes('### Evidence entry') && first.includes('### Range') && first.includes('### Diff stat') && first.includes('keeps notes.') && first.includes('# Code design standard') && first.includes('# Testing standard') && !first.includes('# Test operations standard') && !first.includes('This is a re-review'));
   assert.ok(first.includes('## Rule `research` · Research') === false && first.includes('## Not included here'), 'a delivery review does not carry the research rule');
   const p = handed(wt, 'delivery-review');
   assert.match(p, /^# Inputs\n\nThis is a re-review\. An earlier review read everything at /);
@@ -211,7 +212,8 @@ test('re-review: a second delivery review gets the earlier findings, the diff si
   assert.ok(!p.includes('EVIDENCE-MARK') && !p.includes('### Range') && !p.includes('### Diff stat') && !p.includes('keeps notes.') && !p.includes('TASK-ONE-MARK'));
   assert.match(p, /### Changed files\n\n- alpha\.txt · no task\n- fix\.txt · no task\n/);
   assert.match(p, /### Meaning\n\nUnchanged since its approval: yes\./);
-  assert.ok(p.includes('`govkit standard testing`') && !p.includes('# Testing standard') && p.includes('unchanged since entry'));
+  assert.ok(p.includes('`govkit standard testing`') && !p.includes('# Code design standard') && !p.includes('# Testing standard') && p.includes('unchanged since entry'));
+  assert.match(p, /### Standards \(not included\)\n\n- `govkit standard code-design`/);
 }));
 
 test('re-review: a changed Meaning gives the bounded delivery-review packet with the Meaning diff', () => inRepo(repo => {
@@ -701,7 +703,8 @@ test('re-review decision surfaces: at most half of a revised meaning in context 
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
   assert.match(p, /^# Inputs\n\nThis is a re-review,/);
-  assert.ok(!p.includes('Review everything.') && !p.includes('# Testing standard') && p.includes('Earlier findings'));
+  assert.ok(!p.includes('Review everything.') && !p.includes('# Code design standard') && !p.includes('# Testing standard') && p.includes('Earlier findings'));
+  assert.match(p, /### Standards \(not included\)\n\n- `govkit standard code-design`/);
   fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
   assert.match(route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}).output, /^commit: /);
 }));
@@ -713,7 +716,7 @@ test('re-review decision surfaces: a revision beyond the findings is fresh in th
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
   assert.match(p, /^# Inputs\n\nA fresh reviewer reviews this plan whole, because the revision goes beyond the earlier findings: the revision goes beyond the findings\. Review everything\./);
-  assert.ok(p.includes('keeps notes.') && p.includes('TASK-ONE-MARK') && p.includes('# Testing standard') && !p.includes('This is a re-review'));
+  assert.ok(p.includes('keeps notes.') && p.includes('TASK-ONE-MARK') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard') && !p.includes('This is a re-review'));
   fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
   assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /re-check line asks for a fresh reviewer/.test(e.message));
 }));
@@ -730,7 +733,7 @@ test('raised simple plan-review packet: the item yes is not a plan approval, and
   assert.match(p, /Not yet approved: the work left the simple path after the plan was recorded, and the owner's yes to what is wanted is not an approval of this plan\./);
   assert.ok(!p.includes('The owner approved this plan in entry'));
   assert.match(p, /The plan's ratings, each with its reason\./);
-  assert.ok(p.includes('- **Choice:** plain grep.') && p.includes('# Testing standard'), 'the raised simple plan gets the whole first-review packet');
+  assert.ok(p.includes('- **Choice:** plain grep.') && p.includes('# Code design standard') && p.includes('# Testing standard') && !p.includes('# Test operations standard'), 'the raised simple plan gets the whole first-review packet');
   fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
   assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /first review is by a fresh reviewer/.test(e.message));
 }));

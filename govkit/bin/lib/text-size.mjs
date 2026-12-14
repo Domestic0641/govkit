@@ -31,7 +31,7 @@ const planningVariants = {
   meaning: phaseTwo('ask-first'),
   open: phaseTwo('review-first'),
 };
-const STANDARDS = ['testing', 'documentation'];
+const STANDARDS = ['code-design', 'documentation', 'test-operations', 'testing'];
 
 // The card entries: [name, the sizes of the card over each of its paths]. The largest of them is the entry's size.
 function cardSizes(doc, kitRoot) {

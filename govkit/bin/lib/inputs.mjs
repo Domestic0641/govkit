@@ -11,7 +11,7 @@ import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn} from './plan.mjs';
+import {parsePlan, follows, isDue, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines, assignmentOf, pathIn, PATH} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 import {keepsSizeList, isKitText, isKitTextFolder} from './text-size.mjs';
 import {renderInputs} from './start-inputs.mjs';
@@ -278,13 +278,47 @@ const FLAG = ' [sources changed]';
 // The project's research entries, or null when the file cannot be read.
 export const researchEntries = repo => { try { return parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { return null; } };
 
-// The standards that go with a plan: testing when its Tests section is not none, documentation likewise.
+// The standards that go with a plan: code-design when it changes code or tests, testing when its Tests section is not none,
+// test-operations when it touches test lanes, budgets, broad runs or levels, documentation likewise.
+const DOC_FOLDERS = ['docs', 'capabilities', 'govkit/standards', 'govkit/cards', 'govkit/rules', 'govkit/records'];
+const FOLDER_PATH = /^[\w.@-]+(?:\/[\w.@-]+)*$/;
+function isCodePath(raw) {
+  let p = String(raw ?? '').trim().replace(/^new:\s*/i, '').replace(/^\.\//, '');
+  if (!p) return false;
+  const folder = p.endsWith('/'), core = folder ? p.replace(/\/+$/, '') : p;
+  if (folder) return FOLDER_PATH.test(core) && !DOC_FOLDERS.some(d => core === d || core.startsWith(`${d}/`));
+  return PATH.test(core) && !/\.(md|txt)$/i.test(core);
+}
+function planPaths(p) {
+  const paths = (p.affected?.parts ?? []).map(x => x.folder ? `${x.path}/` : x.path);
+  for (const t of p.tasks ?? []) {
+    const write = t.write ?? t.steps?.map(s => s.file).filter(Boolean) ?? [];
+    for (const w of write) paths.push(typeof w === 'object' ? w.path : w);
+  }
+  return paths;
+}
+function planChangesCode(p) {
+  return planPaths(p).some(isCodePath);
+}
+const TEST_OPS_PATH = /(?:^|\/)(?:govkit\.yaml|testing-guide\.md|TESTING\.md)$/;
+const TEST_OPS_TERMS = /\b(large tests?|slow lane|broad runs?|quarantined?|check\.level|testing guide)\b/i;
+const TEST_OPS_LEVEL = /\b(Growing|Large)\b/;
+function planTouchesTestOps(p) {
+  const paths = planPaths(p);
+  if (paths.some(path => TEST_OPS_PATH.test(String(path ?? '').trim().replace(/^new:\s*/i, '').replace(/^\.\//, '')))) return true;
+  if (p.tests?.none) return false;
+  const tests = String(p.tests?.text ?? '');
+  return TEST_OPS_TERMS.test(tests) || TEST_OPS_LEVEL.test(tests);
+}
 export function standardsFor(text) {
   if (text === null) return [];
   const p = parsePlan(text), out = [];
-  if (p.tests.text.trim() && !p.tests.none) out.push('testing');
+  const tests = p.tests.text.trim() && !p.tests.none;
+  if (tests || planChangesCode(p)) out.push('code-design');
+  if (tests) out.push('testing');
+  if (planTouchesTestOps(p)) out.push('test-operations');
   if (p.documentation.text.trim() && !p.documentation.none) out.push('documentation');
-  return out;
+  return [...new Set(out)];
 }
 
 // ---- the blocks of the inputs
