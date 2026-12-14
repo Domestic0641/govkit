@@ -1768,4 +1768,28 @@ none
 - none
 
 ## Findings
-- [open] A validated PID string is still enough for the background adapter to call the group-stop helper. It does not prove that the process belongs to this run; a different group reusing the PID must never be stopped. Routine recovery instead uses the foreground adapter, which never stops a detached process, so a recoverable timeout is not demonstrated. The passing launch case proves liveness and the stop controls use an injected host, not the production stop path. · evidence: `govkit/bin/lib/deliver.mjs` backgroundHost and initiateCheck, `govkit/bin/lib/verification-run.mjs` defaultHost and inspect, and `tests/govkit/delivery-run.test.mjs` coordination process-reference cases · touches: tasks
+- [corrected] A validated PID string is still enough for the background adapter to call the group-stop helper. It does not prove that the process belongs to this run; a different group reusing the PID must never be stopped. Routine recovery instead uses the foreground adapter, which never stops a detached process, so a recoverable timeout is not demonstrated. The passing launch case proves liveness and the stop controls use an injected host, not the production stop path. · evidence: `govkit/bin/lib/deliver.mjs` backgroundHost and initiateCheck, `govkit/bin/lib/verification-run.mjs` defaultHost and inspect, and `tests/govkit/delivery-run.test.mjs` coordination process-reference cases · touches: tasks · why: Keep the demonstrated reference-format fix; require proof of generation ownership before signalling, route detached recovery through the ownership-aware adapter and pin both production timeout and denial with the same focused command. No broader scope or new checkpoint
+
+---
+
+entry: 38
+kind: owner-answer
+record: plan-ledger
+plan: delivery-check-coordination
+action: planning
+route: corrected
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: Yes and please switch to antigravity model selections .
+base: 913ad4e75
+summary: the owner answered 8 rounds of findings
+
+## Rounds answered
+- entry 30
+- entry 31
+- entry 32
+- entry 33
+- entry 34
+- entry 35
+- entry 36
+- entry 37

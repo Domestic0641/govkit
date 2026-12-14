@@ -312,13 +312,14 @@ Profile: cheap-executor: one pure parser with an in-memory proof
 
 ### 16. Give each verification child one safe process reference
 Realizes: Tasks are sliced for cheap execution with clear edit boundaries
-Write: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`
-Read: `tests/govkit/delivery-run.test.mjs`, `govkit/bin/lib/check-lock.mjs`
+Write: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/verification-run.mjs`, `govkit/bin/lib/deliver.mjs`, `tests/govkit/delivery-run.test.mjs`
+Read: `govkit/bin/lib/check-lock.mjs`
 Mechanical: ineligible: process ownership and timeout stop require judgment
 Actions: none
-- 16.1 govkit/bin/lib/launch.mjs: Use one representation and validation for process references needed by the check host; leave worker service-launch policy alone. A pid or parse success is not proof of run ownership. Serves sessions R12 (Long verification returns without the owner chasing it) and review R4 (A proof or a check that runs long).
+- 16.1 govkit/bin/lib/launch.mjs: Use one representation and validation for process references needed by the check host; leave worker service-launch policy alone. A PID or parse success is not proof of run ownership. A stop authority must be tied to this launched generation; a stale, reused, denied or unreadable reference is not that authority. Serves sessions R12 (Long verification returns without the owner chasing it) and review R4 (A proof or a check that runs long).
 - 16.2 govkit/bin/lib/verification-run.mjs: Keep lifecycle classification pure over observed host facts and use the same host adapter/ref at claim, status, recovery and timeout. Distinguish live, proved stopped/timeout, lost and unknown; an older or unowned ref cannot be killed or treated as success.
-- 16.3 govkit/bin/lib/deliver.mjs: Use that adapter for the detached child and foreground check identity, keeping effects at the edge and no duplicate timer or generation.
+- 16.3 govkit/bin/lib/deliver.mjs: Route routine detached recovery and timeout through the same ownership-aware adapter as launch, not the foreground host. Stop only a group still proved to belong to that generation and require a confirmed stop before retry; never send a signal on a PID alone. Keep effects at the edge, preserve the one generation and timer, and keep foreground ownership separate from a detached child.
+- 16.4 tests/govkit/delivery-run.test.mjs: Keep the checkpointed live-child regression. Extend the named process-reference proof to exercise the production adapter’s stop decision with a controlled owned child or injected effects at that boundary. Prove the actual owned timeout path and prove that reused, unowned or untrustworthy observations send no signal and do not report stopped or permit replacement. Use the existing fixture, fake time and no second checkpoint.
 Proof: `node --test --test-name-pattern="coordination: process reference" tests/govkit/delivery-run.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: executor: implement the pinned behavior and run its named proof; return any design or authority decision to the planner
