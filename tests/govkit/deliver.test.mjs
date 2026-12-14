@@ -13,7 +13,7 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks} from '../../govkit/bin/lib/deliver.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks, reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -218,10 +218,17 @@ test('a re-check of a delivery after a fresh review: the start prints the change
   assert.match(out, /## Changed since the fresh review \(\w+\)\n\n- search\.txt: \+1 -0\n/);
   assert.match(out, /Checked on: code /);
   const draft = read(draftOf(wt));
-  assert.deepEqual([...draft.matchAll(/^## (.*)$/gm)].map(m => m[1]), ['What was corrected', 'Checked against', 'Findings']);
+  assert.deepEqual([...draft.matchAll(/^## (.*)$/gm)].map(m => m[1]), ['Proofs run', 'Mechanical check', 'What was corrected', 'Checked against', 'Findings']);
+  assert.match(draft, /## Proofs run\n- task 1 · `test -f search\.txt` · exit 0/);
+  assert.match(draft, /## Mechanical check\n- Size: 1 file changed/);
   fill(draftOf(wt));
+  const file = draftOf(wt), part = h => new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm');
+  writeFileSync(file, ['Proofs run', 'Mechanical check'].reduce((t, h) => t.replace(part(h), (_, head) => `${head}${part(h).exec(draft)[2]}`), read(file)));
   assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'x'}).output, /^commit: /);
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context[^\n]*\n\n## What was corrected/);
+  const committed = git(wt, 'show', 'HEAD:plans/p1/ledger.md');
+  assert.match(committed, /reviewer: same context[^\n]*\n\n## Proofs run/);
+  assert.match(committed, /## Proofs run\n- task 1 · `test -f search\.txt` · exit 0/);
+  assert.match(committed, /## Mechanical check\n- Size: 1 file changed/);
 }));
 
 test('the check is not run again on the same code: reused from the start, from the ledger, and not with --fresh; changed code runs again', () => inRepo(repo => {
@@ -395,6 +402,50 @@ const independentFirst = wt => {
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an independent review');
 };
 const QUESTION = '## Does the result stay within its listed parts, its ratings and every requirement the item did not name?', TESTS = '## Were the planned tests and documents made?', SCENARIOS = '## Is each scenario shown by evidence?';
+
+test('ledger-only plan written commit on the simple path keeps the passing project check and its input fingerprint; a plan.md change invalidates it', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: SIMPLE()}), first = reviewedPlan(wt, T).commit;
+  const itemsTrailer = /^Govkit-Items: .*$/m.exec(git(wt, 'log', '-1', '--format=%B', first))[0];
+  const planWritten = what => `planning: plan written (plan p1)\n\nGovkit-Action: planning\nGovkit-Route: plan written\nGovkit-Target: plan p1\nGovkit-To: execute\nGovkit-Session: s1\n${itemsTrailer}\n${what}`;
+  execute(wt);
+  const trace = join(git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'project-check.trace');
+  writeFileSync(join(wt, 'govkit.yaml'), `check:\n  command: ["sh", "-c", "echo x >> ${trace}"]\n  timeout: 20\n`);
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
+  const said = [], c = {...ctx(wt), say: l => said.push(l)};
+  start(c, {action: 'delivery-review', name: 'p1'});
+  const before = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
+  assert.equal(before.state, 'passed');
+  assert.equal(read(trace).trim().split('\n').length, 1);
+  // a ledger-only plan written commit: the code and plan.md blob are unchanged
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  writeFileSync(ledger, read(ledger) + '\n<!-- ledger-only plan written -->\n');
+  git(wt, 'add', 'plans/p1/ledger.md');
+  git(wt, 'commit', '-q', '-m', planWritten(''));
+  assert.notEqual(git(wt, 'rev-parse', 'HEAD').trim(), first);
+  assert.equal(reviewBase(wt, T), first, 'the base stays at the commit where plan.md took its current content');
+  said.length = 0;
+  start(c, {action: 'delivery-review', name: 'p1'});
+  assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), [], 'nothing ran');
+  const after = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
+  assert.equal(after.inputs.project, before.inputs.project, 'the project input fingerprint is unchanged');
+  assert.match(after.mech, /Reused: the code is unchanged since the check at .*not run again: the proofs of task 1 and the project's check/);
+  assert.equal(read(trace).trim().split('\n').length, 1, 'the project check did not run again');
+  // a changed plan.md moves the base to the commit that wrote its current content and invalidates the check
+  const planPath = join(wt, 'plans/p1/plan.md');
+  writeFileSync(planPath, read(planPath).replace('- sync.', '- sync, later.'));
+  git(wt, 'add', 'plans/p1/plan.md');
+  git(wt, 'commit', '-q', '-m', planWritten(''));
+  const changed = git(wt, 'rev-parse', 'HEAD').trim();
+  assert.equal(reviewBase(wt, T), changed);
+  said.length = 0;
+  start(c, {action: 'delivery-review', name: 'p1'});
+  assert.ok(said.some(l => /project's check/.test(l)), 'the project check was asked to run');
+  const rerun = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
+  assert.notEqual(rerun.inputs.project, before.inputs.project);
+  assert.equal(read(trace).trim().split('\n').length, 2, 'the project check ran again');
+}));
 
 test('needsFresh: a plan that rates risk high asks for a fresh session, besides the other reasons; a lower risk, and a plan with a Review line, do not', () => inRepo(repo => {
   const start0 = git(repo, 'rev-parse', 'HEAD').trim(), plan = risk => { mkdirSync(join(repo, 'plans/p1'), {recursive: true}); writeFileSync(join(repo, 'plans/p1/plan.md'), risk ? RATED(risk) : PLAN()); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', `plan ${risk}`); };

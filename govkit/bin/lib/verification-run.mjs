@@ -151,6 +151,30 @@ export function begin(repo, options = {}) {
   return out;
 }
 
+// Stop and invalidate an owned running generation whose inputs no longer match, or when `fresh` asks for a new attempt.
+// A live owned tree is stopped through the host, and the record is marked `invalidated` with `endedAt` only after the host
+// proves the tree stopped. A starting, uncertain, unowned or unproved run stays blocked as `uncertain`, never replaced.
+export function invalidate(repo, options = {}) {
+  const {name, inputs, fresh = false} = options;
+  if (!name) throw new Error('a verification run needs a plan name');
+  const host = hostOf(options), want = fresh === true;
+  const out = under(repo, name, () => {
+    const rec = readRun(repo, name);
+    if (!rec) return {id: null, state: 'none', invalidated: false, blocked: false};
+    if (rec.state === 'starting' || rec.state === 'uncertain') return {id: rec.id, state: 'uncertain', invalidated: false, blocked: true};
+    if (rec.state !== 'running') return {id: rec.id, state: rec.state, invalidated: false, blocked: false};
+    if (!want && rec.inputs === keyOf(inputs)) return {id: rec.id, state: 'running', invalidated: false, blocked: true};
+    // Only a tree the host can see live is stopped; an unknown or unowned reference is never signalled and proves nothing.
+    if (liveness(host, rec.child) === 'live') {
+      try { host.stopTree(rec.child); } catch { /* the state below decides */ }
+    }
+    if (liveness(host, rec.child) !== 'stopped') return {id: rec.id, state: 'uncertain', invalidated: false, blocked: true};
+    writeRun(repo, name, {...rec, state: 'invalidated', endedAt: clockOf(host)});
+    return {id: rec.id, state: 'invalidated', invalidated: true, blocked: false};
+  });
+  return out ?? {id: readRun(repo, name)?.id ?? null, state: 'uncertain', invalidated: false, blocked: true};
+}
+
 // The result of the current generation without starting one: a live run is reattached, a finished one is recovered from
 // disk only when its input identity still matches, and anything uncertain or lost is named as such — never as a pass.
 export function recover(repo, options = {}) {

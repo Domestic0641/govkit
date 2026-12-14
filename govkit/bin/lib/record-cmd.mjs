@@ -32,6 +32,8 @@ const LEDGER = {
   question: ['research', 'question'], report: ['research', 'report'], note: ['research', 'note'],
 };
 export const KINDS = [...Object.keys(LEDGER), 'item', 'purpose', 'plan', 'follow-up'];
+// A delivery review's short re-check keeps the command's two mechanical sections before the short judgment sections.
+const DELIVERY_SHORT_SECTIONS = ['## Proofs run', '## Mechanical check', ...SHORT_SECTIONS];
 const fileOf = (kind, id) => kind === 'item' || kind === 'purpose' ? `${kind}.${id}.md` : kind === 'plan' ? 'plan.md' : `${LEDGER[kind][0]}.${LEDGER[kind][1]}.md`;
 // The kind (and id) a draft file is submitted as.
 export function kindOfFile(file) {
@@ -137,8 +139,8 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
   const {kitRoot} = ctx, text = readFileSync(path, 'utf8'), out = [`record: ${kind}${id ? ` ${id}` : ''} for ${name}`, `draft: ${path}`], show = only === 'show';
   if (kind in LEDGER) {
     const [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), e = parseLedger(text).entries[0];
-    const short = kind === 'recheck' || isShort(text), secs = sectionsOf(e?.body ?? ''), ins = fieldTexts(kitRoot, record, entry), cmd = commandKeys(kitRoot, record, entry);
-    const heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, e && hv(e, 'level'), holdsOfDraft(ctx.repo, targetOf(name), fileOf(kind)));
+    const short = kind === 'recheck' || (def.kind === 'delivery-review' ? isDeliveryShort(text) : isPlanShort(text)), secs = sectionsOf(e?.body ?? ''), ins = fieldTexts(kitRoot, record, entry), cmd = commandKeys(kitRoot, record, entry);
+    const heads = short ? (def.kind === 'delivery-review' ? DELIVERY_SHORT_SECTIONS : SHORT_SECTIONS) : sectionsFor(kitRoot, def, e && hv(e, 'level'), holdsOfDraft(ctx.repo, targetOf(name), fileOf(kind)));
     const empty = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k) && e && (hv(e, k) === '' || /<[^<>]+>/.test(hv(e, k))));
     if (cmd.length) out.push(`filled by the command (leave them): ${cmd.join(', ')}`);
     if (empty.length && instr) out.push('fields to fill:', ...empty.map(k => `- ${k}: ${ins[k] ?? ''}`));
@@ -268,7 +270,7 @@ const kindsOfStart = (ctx, name) => {
   return {t, stage, dir, started, files: draftFiles(started, dir, stage)};
 };
 // What each file of the draft folder is submitted as: a plan-review draft that holds the short sections of a re-check is a `recheck`.
-const kindOf = (dir, file) => { const k = kindOfFile(file); return k.kind === 'plan-review' && isShort(readFileSync(join(dir, file), 'utf8')) ? {...k, kind: 'recheck'} : k; };
+const kindOf = (dir, file) => { const k = kindOfFile(file); return k.kind === 'plan-review' && isPlanShort(readFileSync(join(dir, file), 'utf8')) ? {...k, kind: 'recheck'} : k; };
 function newAll(ctx, o) {
   const {name} = o, {dir, started, files} = kindsOfStart(ctx, name), ledger = files.filter(f => !DRAFT_FILE.test(f) && f !== 'plan.md');
   const out = [`records of ${started.action} for ${started.target}: ${ledger.map(f => kindOf(dir, f).kind).join(', ') || 'none'}`, ''];
@@ -291,14 +293,37 @@ function showAll(ctx, {name}) {
   return {output: out.join('\n') + '\n'};
 }
 
-// A short re-check entry: the plan review's header with reviewer "same context", and the short sections.
-export function recheckText(ctx, text) {
-  const head = text.slice(0, text.indexOf('\n## ')), block = shortBlock(ctx.kitRoot);
-  return `${setHeader(head, 'reviewer', reviewerLine(ctx))}\n\n${block.slice(block.indexOf('## '))}\n`;
+// A short re-check entry: the review's header with reviewer "same context", and the short sections.
+// A delivery-review re-check also keeps the command's Proofs run and Mechanical check sections.
+export function recheckText(ctx, text, {delivery = false} = {}) {
+  const head = text.slice(0, text.indexOf('\n## ')), block = shortBlock(ctx.kitRoot), shortBody = block.slice(block.indexOf('## ')).trimEnd();
+  let kind = ''; try { kind = hv(parseLedger(text).entries[0], 'kind'); } catch { /* absent */ }
+  if (!delivery && kind !== 'delivery-review') return `${setHeader(head, 'reviewer', reviewerLine(ctx))}\n\n${shortBody}\n`;
+  const secs = sectionsOf(text.slice(text.indexOf('\n## ') + 1));
+  const keep = ['## Proofs run', '## Mechanical check'].map(h => { const s = secs.find(x => x.heading === h); return s ? [s.heading, ...s.lines].join('\n').replace(/\n+$/, '') : h; });
+  return `${setHeader(head, 'reviewer', reviewerLine(ctx))}\n\n${[...keep, shortBody].join('\n\n')}\n`;
 }
 
-// A plan-review draft that holds the short sections of a re-check in the planner's context.
-const isShort = text => /^reviewer: same context/m.test(text) && JSON.stringify(sectionsOf(text.slice(text.indexOf('\n\n') + 1)).map(x => x.heading)) === JSON.stringify(SHORT_SECTIONS);
+// A review draft that holds the short sections of a re-check in the planner's context.
+const headsOfText = text => sectionsOf(text.slice(text.indexOf('\n\n') + 1)).map(x => x.heading);
+const sameReviewer = text => /^reviewer: same context/m.test(text);
+const isPlanShort = text => sameReviewer(text) && JSON.stringify(headsOfText(text)) === JSON.stringify(SHORT_SECTIONS);
+const isDeliveryShort = text => sameReviewer(text) && JSON.stringify(headsOfText(text)) === JSON.stringify(DELIVERY_SHORT_SECTIONS);
+const isShort = text => isPlanShort(text) || isDeliveryShort(text);
+
+// The ledger validation of an entry, allowing the delivery-review short re-check's Proofs run and Mechanical check sections.
+export function validateLedgerEntry(kitRoot, entry, holds) {
+  const kind = hv(entry, 'kind'), secs = sectionsOf(entry.body), heads = secs.map(x => x.heading);
+  const deliveryShort = kind === 'delivery-review' && /^same context\b/.test(hv(entry, 'reviewer')) && JSON.stringify(heads) === JSON.stringify(DELIVERY_SHORT_SECTIONS);
+  if (!deliveryShort) return validateEntry(kitRoot, entry, holds);
+  const body = secs.filter(x => !['## Proofs run', '## Mechanical check'].includes(x.heading)).map(x => [x.heading, ...x.lines].join('\n')).join('\n');
+  const out = validateEntry(kitRoot, {...entry, body}, holds);
+  for (const h of ['## Proofs run', '## Mechanical check']) {
+    const s = secs.find(x => x.heading === h);
+    if (!s || answerOf(s.lines) === '') out.push(`entry ${entry.number ?? '?'}: section "${h}" is empty`);
+  }
+  return out;
+}
 
 // ---- a follow-up: a draft in `.govkit/drafts/follow-up.<plan|direct>.md`, submitted into its own commit on the records branch
 const followPath = (ctx, name) => join(primaryTop(ctx.repo), '.govkit', 'drafts', `follow-up.${name === '-' ? 'direct' : name}.md`);
@@ -357,21 +382,22 @@ export function recordShow(ctx, {name, kind, id, instructions}) {
   if (kind === 'follow-up') { const path = followPath(ctx, name); if (!existsSync(path)) throw bad('no-draft', `there is no follow-up draft for ${name}; make it: govkit record new ${name} follow-up.`); return {output: describe(ctx, {name, kind, path, only: 'show', instr: instructions === true})}; }
   const {dir} = where(ctx, name), path = join(dir, fileOf(kind, id));
   if (!existsSync(path)) throw bad('no-draft', `there is no draft of ${kind}${id ? ` ${id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${id ? ` --id ${id}` : ''}${draftKinds(ctx, name)}.`);
-  return {output: describe(ctx, {name, kind: kind === 'plan-review' && isShort(readFileSync(path, 'utf8')) ? 'recheck' : kind, id, path, only: 'show', instr: instructions === true})};
+  return {output: describe(ctx, {name, kind: kind === 'plan-review' && isPlanShort(readFileSync(path, 'utf8')) ? 'recheck' : kind, id, path, only: 'show', instr: instructions === true})};
 }
 
 // ---- record submit
 // The scenarios of the plan the completion entry answers, as the lines of its Scenarios section read: `- <key>: <who> · <result>`.
 const WHO = {owner: 'confirmed by owner', proof: 'confirmed by proof'};
 const scenarioRowsSafe = (ctx, t) => { try { return scenarioRows(ctx, t); } catch { return []; } };
-function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'recheck'}) {
+function analyseLedger(ctx, {t, kind, text, stage, dir, short}) {
   const {repo, kitRoot} = ctx, [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), problems = [], rows = [];
+  const shortEntry = short ?? (entry === 'delivery-review' ? isDeliveryShort(text) : kind === 'recheck' || isPlanShort(text));
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { return {rows: [{name: '(the draft)', status: `wrong: ${String(e.message).split('\n')[0]}`, unnamed: true}]}; }
   if (ledger.title !== '' || !ledger.entries.length) return {rows: [{name: '(the draft)', status: 'wrong: it must hold entries and nothing else (each starting with an "entry:" line)', unnamed: true}]};
   const holds = holdsOfDraft(repo, t, fileOf(kind)), cmd = commandKeys(kitRoot, record, entry), fields = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k)), many = ledger.entries.length > 1;
   ledger.entries.forEach((e, n) => {
-    const pre = many ? `entry ${n + 1}: ` : '', heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, hv(e, 'level'), holds), secs = sectionsOf(e.body), at = {unnamed: many};
+    const pre = many ? `entry ${n + 1}: ` : '', heads = shortEntry ? (entry === 'delivery-review' ? DELIVERY_SHORT_SECTIONS : SHORT_SECTIONS) : sectionsFor(kitRoot, def, hv(e, 'level'), holds), secs = sectionsOf(e.body), at = {unnamed: many};
     for (const k of fields) {
       const v = hv(e, k);
       const status = v === '' ? 'missing' : /<[^<>]+>/.test(v) ? STILL : def.enums[k] && !def.enums[k].includes(v) ? `wrong: it must be one of ${def.enums[k].join(' | ')}` : 'ok';
@@ -389,7 +415,7 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'rechec
         problems.push({name: `${pre}Mechanical check`, what: 'the mechanical result is not terminal (running, pending or unavailable); it cannot be recorded as proof: run govkit deliver-check and record its terminal result', section: 'Mechanical check', ...at});
     }
     const known = new Set(fields), skip = new Set(['authority', 'entry', ...cmd]);
-    for (const m of validateEntry(kitRoot, e, holds)) {
+    for (const m of validateLedgerEntry(kitRoot, e, holds)) {
       const msg = m.replace(/^entry \S+: /, ''), key = /^(?:required key |the template's key )?"([a-z-]+)"(?: is "| still holds)?/.exec(msg)?.[1];
       if (/^section "/.test(msg) || (key && (known.has(key) || skip.has(key)) && /^(required key|the template's key|"[a-z-]+" (is|still holds))/.test(msg))) continue;
       problems.push({name: '(the draft)', what: `${pre}${msg}`, unnamed: true});
@@ -640,7 +666,7 @@ function recordSubmitRun(ctx, o) {
 export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   // The command writes the reviewer line of a review made in this context; only a worker's `independent · <model>` is left as it was returned.
   if (['plan-review', 'delivery-review'].includes(kind) && !/^reviewer: independent\b/m.test(text)) text = setHeader(text, 'reviewer', reviewerLine(ctx));
-  const short = ['plan-review', 'delivery-review'].includes(kind) && isShort(text), label = short && kind === 'plan-review' ? 'recheck' : kind, notes = [];
+  const short = (kind === 'plan-review' && isPlanShort(text)) || (kind === 'delivery-review' && isDeliveryShort(text)), label = short && kind === 'plan-review' ? 'recheck' : kind, notes = [];
   if (kind === 'plan') { const r = renumberSteps(text); text = r.text; notes.push(...r.notes.map(n => `renumbered, ${n}`)); }
   const a = kind in LEDGER ? analyseLedger(ctx, {t, kind: label, text, stage, dir, short}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id, text, dir});
   text = withoutInstructions(text);

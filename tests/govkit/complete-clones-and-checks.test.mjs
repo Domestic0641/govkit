@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {recordSubmit, recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
+import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
 import {accepted as acceptedRoute, removeChange} from '../../govkit/bin/lib/complete.mjs';
@@ -16,7 +17,7 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
 import {tmp, commitOnMain, ITEMS, reviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
@@ -264,6 +265,40 @@ test('project check: no recorded pass, the check runs once at the merge', () => 
   readyCompletion(wt);
   assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
   assert.equal(n.runs(), 1);
+}));
+
+test('project check: completion reuses the passing project check recorded by an in-context delivery re-check', () => inRepo(repo => {
+  const n = counted();
+  seed(repo);
+  commitOnMain(repo, {'govkit.yaml': n.config}, 'config');
+  approveIntent(repo, {name: 'p0', items: ITEMS});
+  const wt = openAndPlan(repo);
+  passPlanReview(wt);
+  execute(wt);
+  // A first fresh delivery review, so the next review of a correction is an in-context re-check.
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  const file = join(draftsIn(wt), 'plan-ledger.delivery-review.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  fill(file, {extra: {summary: 'first delivery review'}});
+  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a fresh review');
+  assert.equal(n.runs(), 1);
+  // A correction after it makes the next delivery review an in-context re-check.
+  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\nmore\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a correction');
+  const out = start(ctx(wt), {action: 'delivery-review', name: 'p1', fresh: true}).output;
+  assert.match(out, /Who reviews: you, the planning session, in a short re-check/);
+  const draft = read(file);
+  assert.deepEqual([...draft.matchAll(/^## (.*)$/gm)].map(m => m[1]), ['Proofs run', 'Mechanical check', 'What was corrected', 'Checked against', 'Findings']);
+  fill(file);
+  const part = h => new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm');
+  writeFileSync(file, ['Proofs run', 'Mechanical check'].reduce((t, h) => t.replace(part(h), (_, head) => `${head}${part(h).exec(draft)[2]}`), read(file)));
+  assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
+  const reviewed = n.runs();
+  assert.equal(reviewed, 2, 'the re-check ran the project check on the corrected code');
+  readyCompletion(wt);
+  assert.match(checkOut(wt), /\nproject check: passed at the delivery review on this code; not run again\n/);
+  assert.equal(n.runs(), reviewed, 'no project check ran for the completion check');
+  assert.match(accept(wt).output, /\nproject check: passed at the delivery review on this code; not run again\n/);
+  assert.equal(n.runs(), reviewed, 'no project check ran at the merge');
 }));
 
 // ---- merge coverage (plan delivery-check-coordination, task 6): the recorded pass covers the candidate and inputs it was
