@@ -1090,3 +1090,118 @@ Finding 15.1 and note 15.2 in `plans/code-design-and-test-separation-standard/le
 
 ## Findings
 - [corrected] Tasks 1, 3, and 4 hold pre-revision evidence entries (`def9c0124`, `1d3ff4fce`, `cc307f424`) committed before the second plan review (`26fbf514e`), which `route delivery-review passed` rejects as `evidence-stale` · evidence: `govkit route delivery-review code-design-and-test-separation-standard passed` (`action.mjs:1247`) · touches: delivery · why: Re-verify Tasks 1, 3, and 4 on current HEAD so their evidence bases are after the second plan review (26fbf514e)
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: delivered
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: f43d91255
+summary: Re-verified Task 1 standards and review triggers at HEAD f43d91255
+task: 1
+outcome: done
+worker: tasks-20261214223006 · gemini-4-neon
+
+## Done
+Re-verified all three Task 1 files on current HEAD (`f43d91255`, after second plan review `26fbf514e`) against `## Kit text proof` in `plans/code-design-and-test-separation-standard/plan.md`; no additional edits were needed:
+- `govkit/standards/code-design.md` · reader: planner, task worker, plan reviewer, and delivery reviewer across govkit and all hosted projects · point: defines the exact title, applicability line, `## Core rules` (rules 1–5) and `## Who does what` (rules 6–9) listed in `## Kit text proof` with no unproved text.
+- `govkit/standards/testing.md` · reader: planner, task worker, plan reviewer, and delivery reviewer across govkit and all hosted projects · point: removes the pure-decision sentence moved to `code-design.md`, adds the exact prose/layout non-pinning and source/AST sentences under `**Text assertions.**`, adds `**Isolation, fakes and test files.**` with its three test-separation sentences (including project test-runner failure visibility without tail truncation), and keeps `**Left out.**` intact (with Task 6's split to `test-operations.md` also present on HEAD).
+- `govkit/records/plan-ledger.md` · reader: plan reviewer and delivery reviewer · point: contains both exact review-trigger sentences from `## Kit text proof`, under `plan-review`'s `## Are the Tests and Documentation sections sound?` (lines 47–48) and `delivery-review`'s `## Were the planned tests and documents made?` (lines 173–174).
+
+## Proof observed
+Ran `node govkit/bin/govkit.mjs standard code-design && node govkit/bin/govkit.mjs standard testing && node --test tests/govkit/records.test.mjs`: exited 0, printed `# Code design standard` (rules 1–9) and the updated `# Testing standard`, and `tests/govkit/records.test.mjs` reported 21 tests, 21 pass, 0 fail (584.5ms) — passed.
+
+## Differs from the task
+Re-verification on current HEAD (`f43d91255`) for Delivery review entry 17 (`evidence-stale`): all Task 1 file edits were already committed on the branch (including Task 6's split of `testing.md`), so no files were modified and the Task 1 proof was re-run and verified on HEAD.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: delivered
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: f43d91255
+summary: Re-verified Task 3 text-size tracking, exact limits, and standard-rendering tests at HEAD f43d91255
+task: 3
+outcome: done
+worker: tasks-20261214223102 · deepseek/deepseek-flash
+
+## Done
+Re-verified all five Task 3 files on current HEAD (`f43d91255`, after second plan review `26fbf514e`); no additional edits were needed:
+- `govkit/bin/lib/text-size.mjs`: `STANDARDS` includes `'code-design'` alongside `'documentation'`, `'test-operations'`, and `'testing'`, so card, worker, and start byte limits measure the new standard.
+- `govkit/text-limits.txt`: includes `file standards/code-design.md 2105` and exact current limits for the raised file/card lines printed by `node govkit/bin/text-limits.mjs` (also tracking `standards/test-operations.md 3677` after Task 6's split).
+- `govkit/start-limits.txt`: matches all seven exact start limit lines printed by `node govkit/bin/text-limits.mjs`.
+- `tests/govkit/render.test.mjs`: pinned `standardNames(kit)` is `['code-design', 'documentation', 'live-check', 'test-operations', 'testing']`; card/whole standard rendering assertions cover `code-design`, `documentation`, `test-operations`, and `testing`.
+- `tests/govkit/start-inputs.test.mjs`: planning `## Standards` assertions include `govkit standard code-design`, `govkit standard testing`, and `govkit standard test-operations`.
+
+## Proof observed
+Ran `node govkit/bin/text-limits.mjs && node --test tests/govkit/render.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/text-limits.test.mjs`: text-limits exited 0 with every entry matching its limit (no over/under/missing/stale entries) and tests exited 0 with 49 passed, 0 failed — passed.
+
+## Differs from the task
+Re-verification on current HEAD (`f43d91255`) for Delivery review entry 17 (`evidence-stale`): the Task 3 edits were already committed on the branch (including Task 6's `test-operations` split), so no files were modified and the Task 3 proof was re-run and verified on HEAD.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: delivered
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: f43d91255
+summary: Re-verified Task 4 standard-refusal and full/bounded packet assertions at HEAD f43d91255
+task: 4
+outcome: done
+worker: tasks-20261214223102 · deepseek/deepseek-flash
+
+## Done
+Re-verified both Task 4 files on current HEAD (`f43d91255`, after second plan review `26fbf514e`); no additional edits were needed:
+- `tests/govkit/action-intent.test.mjs`: both `govkit standard <unknown>` refusal assertions expect the standards list `code-design, documentation, live-check, test-operations, testing`.
+- `tests/govkit/hand-rereview.test.mjs`: full-packet assertions expect `# Code design standard` (and `# Testing standard`, without `# Test operations standard`) when the plan changes code or tests; bounded re-review assertions verify its body is omitted while `### Standards (not included)` lists `` `govkit standard code-design` ``.
+
+## Proof observed
+Ran `node --test --test-name-pattern "standard" tests/govkit/action-intent.test.mjs && node --test --test-name-pattern "standard|re-review|bounded" tests/govkit/hand-rereview.test.mjs`: exited 0 with 1/1 action-intent test and 10/10 hand-rereview tests passing — passed.
+
+## Differs from the task
+Re-verification on current HEAD (`f43d91255`) for Delivery review entry 17 (`evidence-stale`): the Task 4 edits were already committed on the branch (including Task 6's `test-operations` addition to the refusal list), so no files were modified and the Task 4 proof was re-run and verified on HEAD.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
