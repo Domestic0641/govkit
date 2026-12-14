@@ -701,3 +701,27 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 12
+kind: delivery-review
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: bc2fa137d
+summary: Findings 10.1 and 10.2 are fixed and all 7 task proofs pass, but project check failed in delivery-gates.test.mjs:185 because roundsSince collapses consecutive distinct execute retries of the same task
+reviewer: same context · model unknown
+
+## What was corrected
+Commit `bc2fa137d` fixed both prior delivery-review findings (10.1: updated `tests/govkit/hand-rereview.test.mjs:617` fixture away from `capabilities/notes.md` to `new: notes.md`; 10.2: renamed shadowed `d` to `decision` in `fillApproval` in `govkit/bin/lib/action.mjs`).
+
+## Checked against
+Checked against delivery-review findings 10.1 and 10.2, commit `bc2fa137d`, mechanical check `run 0007-4617b2ed` (all 7 task proofs passed; project check failed at `tests/govkit/delivery-gates.test.mjs:185`), and `tests/govkit/delivery-gates.test.mjs:185-208`.
+
+## Findings
+- [open] Project check failed in `tests/govkit/delivery-gates.test.mjs:185` (`actual: 1, expected: 2`): `roundsSince` in `govkit/bin/lib/finding.mjs` collapses all contiguous `evidence` entries with the same `findings`/`blocked` route into one round even when a subsequent entry repeats a `task` already seen in that round with a different attempt (`!sameAttempt`, e.g. a second execute route after `planning: corrected`). A repeated `task` with a different attempt must start a new round while distinct tasks in one return and duplicate reports of the same attempt stay one round · evidence: `run 0007-4617b2ed` (`tests/govkit/delivery-gates.test.mjs:185`), `govkit/bin/lib/finding.mjs` · touches: delivery
