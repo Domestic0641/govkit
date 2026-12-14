@@ -1199,3 +1199,80 @@ summary: the owner's words on the route corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: 6c1bbae78
+summary: Corrected the loop's compare-and-save seam so a same-run stop already in the record wins even when the loop proposes its own blocked or finished end, keeping that stop's blocker and wake state and its one notice.
+task: 2
+outcome: done
+worker: tasks-20261214030031 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/loop.mjs`: the one save seam (`engine` `loop.save`) now re-reads the record under the store's lock and adopts a same-run persisted end before any write, whatever end the local record proposes. Adoption keeps the persisted state, blocker, `notified` and `notify`, and is answered as `{adopted: true}` so callers stop reporting their own outcome.
+- `govkit/bin/lib/loop.mjs` `adoptPersistedEnd`: no longer skips adoption just because the local record already looks terminal. It skips only a record this process itself last wrote (`writtenEnd`) or the in-memory store handing back the local record itself, so a local block's single notice is still recorded while a foreign stop is never overwritten.
+- `govkit/bin/lib/loop.mjs` callers: `blockLoop` reports the adopted stop's blocker, `progress`'s no-work branch, `accept` (final success) and `failAttempt` return the stopped step when the save was overruled, so no conflicting terminal outcome is announced and no retry follows a stop.
+- `tests/govkit/loop.test.mjs`: two deterministic in-memory cases, named within the existing proof pattern, for the local error path (snapshot read throws while a stop is recorded) and the final-success path (stop lands after the final proof read, before the finished save), each asserting the persisted stop stands and the planner is not woken twice.
+- The rest of task 2 was already on the branch: locked engine load/first save and save seam, live-stop re-reads before dispatch/after wait/after proof, locked `loopCommand start`/`stop`, `endHands` record lock and `loopLines` blocker findings, plus the three planned stop-window pins. `govkit/bin/lib/action.mjs` and `govkit/bin/lib/hand.mjs` needed no further change.
+
+## Proof observed
+- Command: node --test --test-name-pattern="a stop written|makes its first save|records the stop|blocked worker.*own findings|the end of a change stops" tests/govkit/loop.test.mjs tests/govkit/loop-cli.test.mjs
+- Expected: runs the named cases and passes. The full project check remains the cross-task proof.
+- Observed: the worker reports 56 of 56 passing in 15.5 s across the same two files, including both new cases and the original stop-window cases. No planner test rerun. passed
+
+## Differs from the task
+- Beyond the pinned names I also ran the two named files whole (`tests/govkit/loop.test.mjs`, `tests/govkit/loop-cli.test.mjs`: 56 tests, 15.5 s, all passing) because the save seam touches every step in them; no other file or the suite was run.
+- The new tests cannot pass on the old save seam: an old-code local block wrote its own `no-baseline` blocker over the recorded stop, and an old-code final pass wrote `finished` over it.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: execution-loop-fixes
+action: execute
+route: delivered
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: 6c1bbae78
+summary: The corrective test checkpoint and its original observations still stand after the two terminal-stop tests were added.
+task: 9
+outcome: done
+worker: none
+
+## Done
+No second checkpoint or change to the checkpointed tests. Verified that the diff from `43e7c8e3` across its four test files only adds worker cases to `tests/govkit/loop.test.mjs`; not a line of the pinned tests was removed or changed.
+
+## Proof observed
+Reused the original pre-repair red and fixture-green observations in evidence entry 13 against the exact same test-only commit `43e7c8e3`. Inspected `git show --stat 43e7c8e3` and the zero-context diff from that commit to the present worktree for the four test files. The checkpoint contains only the four planned test files, precedes both runtime deliveries, and the two later hunks are additions only. The historical red run was not repeated. passed
+
+## Differs from the task
+Refresh only: the task was carried out once and recorded in evidence entry 13. The later additive executor cases do not change its proof inputs or authority.
+
+## Actions that needed a yes
+none for this refresh; the sole checkpoint and its authorization are recorded in evidence entry 13.
+
+## What could be improved
+none
+
+## Findings
+none

@@ -728,6 +728,53 @@ test('a stop written after the last read before a dispatch still keeps that work
   assert.equal(r.state, 'blocked');
 });
 
+test('a stop written while the snapshot read throws is the run\'s end, not the loop\'s own blocker', () => {
+  const store = memoryStore();
+  let written = false, notices = 0;
+  // `govkit loop stop` records the run while the loop reads the worktree before an attempt, and the read then throws: the local block the loop
+  // proposes must not write its own reason over the recorded stop, nor announce a second end.
+  const snapshot = () => {
+    if (!written) {
+      written = true;
+      store.save({...store.load(), state: 'blocked', notified: true, updatedAt: '2026-12-14T00:00:00.000Z',
+        blocker: {kind: 'stopped', why: 'stopped by a govkit command', at: '2026-12-14T00:00:00.000Z'}});
+    }
+    throw new Error('the worktree cannot be read');
+  };
+  const {host, calls} = hostOf({snapshot, notify: () => { notices += 1; return {ok: true}; }});
+  const {p} = policyOf({tasks: [1]});
+  const loop = make({policy: p, host, store});
+  const r = runLoop(loop);
+  assert.deepEqual(calls.launch, [], 'no worker is launched over the recorded stop');
+  assert.equal(r.state, 'blocked');
+  assert.equal(loop.state.blocker.kind, 'stopped', 'the run reports the recorded stop, never its own no-baseline blocker');
+  assert.equal(store.load().state, 'blocked', 'the recorded stop stands in the store');
+  assert.equal(store.load().blocker.kind, 'stopped', 'the recorded stop is not overwritten by the local blocker');
+  assert.equal(notices, 0, 'a stop that already woke the planner is never announced twice');
+});
+
+test('a stop written after the final proof read survives the finished save', () => {
+  const store = memoryStore();
+  let written = false, notices = 0;
+  // The stop lands after the post-proof read and before the final `finished` save: the save must not replace it with the pass it proposed.
+  const stopNow = () => {
+    if (written) return;
+    written = true;
+    store.save({...store.load(), state: 'blocked', notified: true, updatedAt: '2026-12-14T00:00:00.000Z',
+      blocker: {kind: 'stopped', why: 'stopped by a govkit command', at: '2026-12-14T00:00:00.000Z'}});
+  };
+  const {host, calls} = hostOf({result: results({'1:1': returned(1)}), notify: () => { notices += 1; return {ok: true}; }});
+  const {p, filed} = policyOf({tasks: [1], file: () => { stopNow(); return {ok: true}; }});
+  const loop = make({policy: p, host, store});
+  const r = runLoop(loop);
+  assert.deepEqual(filed.map(x => x.task), [1], 'the attempt reached filing before the stop landed');
+  assert.equal(r.state, 'blocked', 'the run ends as the recorded stop said, not as finished');
+  assert.equal(store.load().state, 'blocked', 'the finished save never replaces the recorded stop');
+  assert.equal(store.load().blocker.kind, 'stopped');
+  assert.equal(notices, 0, 'the stop that already woke the planner is not announced again');
+  assert.deepEqual(calls.launch.map(x => x.task), [1]);
+});
+
 test('a timed-out or unreadable worker stops on its own answer, before any comparison with the worktree', () => {
   for (const [state, kind] of [['timeout', 'timeout'], ['unknown', 'launch-unknown']]) {
     let compared = 0;

@@ -112,11 +112,19 @@ export function engine({plan, run = null, mode = 'execution', policy, host, stor
     st.save(fresh);
     return fresh;
   });
-  const loop = {plan, mode: state.mode, policy, host, store: st, clock, state, run: state.run};
+  const loop = {plan, mode: state.mode, policy, host, store: st, clock, state, run: state.run, writtenEnd: null};
   // The one locked compare-and-save seam of a run: the record is read again inside the store's lock on every save, and an end another process wrote
   // while this one was out — a `govkit loop stop`, the end of a change — is adopted as the record's own end instead of being written over by the state
-  // this process last saw. Adoption keeps the run's identity and its one planner wake, so a stopped run is never renamed or woken twice.
-  loop.save = () => locked(st, () => { if (adoptPersistedEnd(loop)) return state.state; state.updatedAt = iso(clock()); st.save(state); return state.state; });
+  // this process last saw, even when that state is itself a proposed end. Adoption keeps the run's identity, its blocker and its one planner wake, so
+  // a stopped run is never renamed, given another reason or woken twice. The record this process itself last wrote is not a foreign end, so a local
+  // stop's own one notice is still recorded. The answer says whether the save was overruled by an adopted end.
+  loop.save = () => locked(st, () => {
+    if (adoptPersistedEnd(loop)) return {adopted: true, state: state.state};
+    state.updatedAt = iso(clock());
+    st.save(state);
+    loop.writtenEnd = endedRecord(state) ? JSON.stringify(state) : null;
+    return {adopted: false, state: state.state};
+  });
   return loop;
 }
 // The states that end a run, and the record another process may have ended while this one was out. `persistedEnd` reads it and adopts it in place;
@@ -126,15 +134,21 @@ const ENDED = ['finished', 'blocked'];
 const endedRecord = s => !!s && ENDED.includes(s.state);
 function adoptPersistedEnd(loop) {
   const st = loop.state;
-  if (!loop.store?.load || endedRecord(st)) return false;
+  if (!loop.store?.load) return false;
   let saved = null;
   try { saved = loop.store.load(); } catch { return false; }
   if (!saved || saved.plan !== st.plan || saved.run !== st.run || !endedRecord(saved)) return false;
+  // The end this process last wrote is its own, not one to adopt over itself: that distinction is what keeps a local stop's single notice recordable.
+  // An in-memory store hands back the record itself, so an end proposed locally is never read as another process's.
+  const record = JSON.stringify(saved);
+  if (saved === st) return false;
+  if (loop.writtenEnd !== null && loop.writtenEnd === record) return false;
   st.state = saved.state;
   st.current = null;
   if (saved.state === 'blocked') st.blocker = saved.blocker ?? {kind: 'stopped', why: 'the record was stopped by a govkit command', at: iso(loop.clock())};
-  st.notified = saved.notified === true; st.notify = saved.notify ?? st.notify;
+  st.notified = saved.notified === true; st.notify = saved.notify ?? st.notify ?? null;
   st.updatedAt = saved.updatedAt ?? iso(loop.clock());
+  loop.writtenEnd = record;
   return true;
 }
 // A stop written by another process (`govkit loop stop`) is read from the record before the next attempt is dispatched: one that has since been
@@ -242,6 +256,7 @@ export function blockLoop(loop, blocker) {
   st.state = 'blocked';
   st.blocker = {...blocker, at: iso(loop.clock())};
   if (rec) rec.state = 'blocked';
+  // A stop another process already recorded wins over this proposed blocker: the run reports that stop's own reason and keeps its wake state.
   loop.save();
   notify(loop);
   return {action: 'blocked', blocker: st.blocker};
@@ -280,7 +295,8 @@ export function progress(loop) {
   if (out) return collect(loop, out);
   const next = st.tasks.find(t => t.state === 'pending');
   if (!next) {
-    st.state = 'finished'; st.current = null; loop.save();
+    st.state = 'finished'; st.current = null;
+    if (loop.save().adopted) return stoppedStep(loop);
     notify(loop);
     return {action: 'finished'};
   }
@@ -444,7 +460,8 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
   st.authorized = [...new Set([...st.authorized, ...ownedPaths(loop, rec, at, changed)])];
   st.current = null;
   st.state = st.tasks.every(t => t.state === 'passed') ? 'finished' : 'running';
-  loop.save();
+  // A stop written after the post-proof read but before this final save is the run's end: it is never replaced by the pass this step proposed.
+  if (loop.save().adopted) return stoppedStep(loop);
   return {action: 'accepted', task: rec.n, attempt: at.attempt, profile: at.profile, proof};
 }
 
@@ -463,7 +480,7 @@ function failAttempt(loop, rec, at, {verdict = 'failed', output = null, hand = n
   rec.state = 'pending';
   rec.retry = {profile: d.profile ?? at.profile, attempt: at.attempt + 1, failure: boundedText(output, LOOP_TEXT_MAX), diff: boundedText(diff, LOOP_TEXT_MAX)};
   st.current = null; st.state = 'running';
-  loop.save();
+  if (loop.save().adopted) return stoppedStep(loop);
   return {action: d.action, task: rec.n, attempt: at.attempt, next: rec.retry};
 }
 
