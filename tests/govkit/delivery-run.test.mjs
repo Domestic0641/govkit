@@ -44,7 +44,7 @@ const traceFile = wt => join(git(wt, 'rev-parse', '--path-format=absolute', '--g
 // A check whose first proof waits for a file the test makes, so a launched child stays live until the test decides; the gate
 // path reaches the child through its environment, and the test owns the child it made.
 const GATE = 'GOVKIT_COORDINATION_GATE';
-const GATED_PROOF = '`while [ ! -f "$GOVKIT_COORDINATION_GATE" ]; do sleep 0.05; done; cat search.txt` exits 0 and prints `DELIVERED-FILE`';
+const GATED_PROOF = '`echo one >> "${GOVKIT_FIXTURE_TRACE:-/dev/null}"; while [ ! -f "$GOVKIT_COORDINATION_GATE" ]; do sleep 0.05; done; cat search.txt` exits 0 and prints `DELIVERED-FILE`';
 const commonOf = wt => git(wt, 'rev-parse', '--path-format=absolute', '--git-common-dir').trim();
 // Waits for a file to satisfy a small node test, without sleeping in this process: the watcher is its own short-lived child.
 const WAITER = `
@@ -85,7 +85,7 @@ function buildAwaitingDelivered(repo) {
   start(ctx(wt), {action: 'execute', name: 'p1'});
   writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
   const file = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
-  fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker: 'this session · test'}});
   writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
   return wt;
 }

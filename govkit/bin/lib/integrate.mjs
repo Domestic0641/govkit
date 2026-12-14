@@ -5,7 +5,8 @@ import {mkdtempSync, rmSync, realpathSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {git, GitError, defaultResolution, codeId, commitOf} from './git-store.mjs';
-import {readConfig, POLICIES} from './config.mjs';
+import {readConfig, parseConfig, CONFIG_FILE, POLICIES} from './config.mjs';
+import {projectInputs, trustedSettings} from './verification-inputs.mjs';
 import {CHANGE_PREFIX} from './paths.mjs';
 
 const firstLine = e => String(e?.stderr || e?.message || e || '').trim().split('\n')[0];
@@ -64,10 +65,13 @@ const tail = (s, n = 20) => String(s ?? '').replace(/\s+$/, '').split('\n').slic
 
 // ---- build the merge in a scratch worktree; the default branch does not move
 // `change({dir, plan, base, tip})` edits the merged tree before the check; what it returns as `delivered` comes back untouched.
-// `covered(code, base)`: the id of the code the merge produces (`codeId`, without the plan's folder, before `change`) and the default branch's commit it is built on -> the pass that covers both, or null.
-// A covered merge does not run the project's check again. `say(line)` is told before the check starts.
-// `check` is 'none' (not run), 'passed', 'covered', or the no-check line (`no check: <why>`, `no check named`); `code` and `base` name what the check passed on.
-export function buildMerge({repo, plan, message, change, runCheck = true, covered, say, tmp}) {
+// `covered(expected, {code, base, settings})`: the recorded pass that full-candidate coverage validates for the actual merged
+// code (`codeId`, without the plan's folder, before `change`) and the effective trusted settings at this merge boundary, or null.
+// A covered merge does not run the project's check again. `say(line)` is told before the check starts. `reviewBase` is the
+// plan-review commit the candidate inputs were recorded against.
+// `check` is 'none' (not run), 'passed', 'covered', or the no-check line (`no check: <why>`, `no check named`); `code` and
+// `base` name what the check passed on, and `inputs` is the project input record it covered.
+export function buildMerge({repo, plan, message, change, runCheck = true, covered, say, tmp, reviewBase = null}) {
   const def = defaultBranch(repo);
   if (def.error) return {ok: false, code: 'no-default', detail: def.error};
   const base = sha(repo, `refs/heads/${def.name}`);
@@ -90,24 +94,29 @@ export function buildMerge({repo, plan, message, change, runCheck = true, covere
     let delivered;
     try { delivered = change?.({dir, plan, base, tip})?.delivered ?? null; } catch (e) { return fail(e?.govkitCode ?? 'change-failed', e?.message ?? String(e)); }
     git(dir, ['add', '-A']);
-    let check = 'none';
+    let check = 'none', inputs = null;
     if (runCheck !== false) {
-      const tree = git(dir, ['write-tree']).trim();
+      // The project's check settings are the trusted default branch's, never the candidate's own copy.
+      const trusted = trustedSettings(repo);
       let c, cfg;
-      try { cfg = readConfig(repo, tree); c = cfg.check; } catch (e) { return fail('check-failed', e.message); }
+      try { cfg = parseConfig(trusted.text, `${CONFIG_FILE} (at ${trusted.ref})`); c = cfg.check; } catch (e) { return fail('check-failed', e.message); }
+      inputs = projectInputs(repo, {name: plan, base: reviewBase, snapshot: code, settings: trusted.text});
       if (!c) check = noCheckLine(cfg);
-      else if (covered?.(code, base)) check = 'covered';
       else {
-        say?.(`running the project's check: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
-        const r = runProjectCheck(repo, c, dir, say), out = tail(r.out);
-        if (!r.ok) return fail('check-failed', `${c.command.join(' ')}: ${r.why}${out ? `\n${out}` : ''}`);
-        check = 'passed';
+        const pass = covered?.(inputs, {code, base, settings: trusted.text});
+        if (pass) check = 'covered';
+        else {
+          say?.(`running the project's check: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
+          const r = runProjectCheck(repo, c, dir, say), out = tail(r.out);
+          if (!r.ok) return fail('check-failed', `${c.command.join(' ')}: ${r.why}${out ? `\n${out}` : ''}`);
+          check = 'passed';
+        }
       }
     }
     git(dir, ['commit', '--no-verify', '-F', '-'], {input: message});
     const merge = git(dir, ['rev-parse', 'HEAD']).trim(), tree = git(dir, ['rev-parse', 'HEAD^{tree}']).trim();
     const cleanup = removeWorktree(repo, dir, parent);
-    return {ok: true, merge, base, tip, tree, delivered, check, code, cleanup};
+    return {ok: true, merge, base, tip, tree, delivered, check, code, inputs, cleanup};
   } catch (e) {
     return fail('git-failed', firstLine(e));
   }

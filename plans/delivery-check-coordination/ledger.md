@@ -1935,3 +1935,267 @@ summary: the owner answered 3 rounds of findings
 - entry 39
 - entry 40
 - entry 41
+
+---
+
+entry: 43
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 78f51651b
+summary: the review-admission fixture now records its expected trace and requires a fresh reviewer under the existing policy
+task: 18
+outcome: done
+worker: tasks-20261214122601 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/delivery-run.test.mjs`: `GATED_PROOF` now records `one` in `GOVKIT_FIXTURE_TRACE` before waiting on the gate, so the admission case observes the expected `one`, `project`, `two` command trace (finding 41.1). The admission fixture's evidence worker is now `this session · test` for the task the plan puts in the planner's hands (`Where: here`), so `needsFresh` requires a fresh reviewer under the existing reviewer policy and terminal recovery hands exactly one reviewer (finding 41.2).
+- The production behavior for 18.1–18.3 in `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs` and `govkit/bin/lib/hand.mjs` is already in the worktree from entry 41 and needed no further change; the corrected fixture now exercises it end to end.
+
+## Proof observed
+Ran once on the final files: `node --test --test-name-pattern="coordination: (review admission|hold continuity)" tests/govkit/delivery-run.test.mjs tests/govkit/hand-rereview.test.mjs`. Two cases were selected, one per named file. `coordination: review admission` passed (4.2 s) and `coordination: hold continuity` passed (3.6 s); 2 passed, 0 failed. `passed`
+
+## Differs from the task
+- No production file was changed for 18.1–18.3: that behavior was already implemented by the earlier task 18 attempt (entry 41) and its admission case held on every step except the two fixture defects corrected in 18.4.
+- The fresh-reviewer trigger is the fixture evidence worker `this session · test` for task 1, which the existing reviewer policy reads as the planner having carried out a task whose `Where` is `here`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 44
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 78f51651b
+summary: Project-check reuse now requires typed, scoped coverage of the actual merge candidate and effective trusted settings; a pass recorded for different inputs no longer covers the merge and the full check runs instead.
+task: 19
+outcome: done
+worker: tasks-20261214122700 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: exported `projectCoverage(pass, expected, {allowNone})`. It accepts a recorded project-check component only when it has the structured input version and project identity matching the expected `projectInputs` record, a passed project verdict and matching state (or `none declared` where `allowNone` is requested), and matching candidate code and default-branch labels when present. Legacy, damaged, partial, non-passing or label-mismatched records return null; prose text is never consulted. `passOfEntries` now keeps the typed `verdicts` and `state` it already validated.
+- `govkit/bin/lib/complete.mjs`: completion readiness (`preflight`) recomputes the candidate's `projectInputs` from the branch tip, review base and trusted settings, and accepts either the held check or the recorded delivery-review pass only through `projectCoverage` (keeping historical evidence readable when the default moved). Final acceptance in `acceptedRun` finds reusable passes with `projectCoverage` instead of comparing `code`/`onto` labels, and a merge check that passed stores a typed `projectPass` (state, verdict, version, input identity) for the route's next call. No preflight redesign.
+- `govkit/bin/lib/integrate.mjs`: at the existing merge boundary, `buildMerge` now reads the project check's configuration from the trusted default branch (`trustedSettings`) rather than the merged candidate's copy, computes the expected project input record from the actual merged candidate code (`codeId` before `change`), the review base passed by completion and those trusted settings, and calls `covered(expected, …)`. Changed candidate, base, default commit or settings change that identity, so an unvalidated or unknown pass leaves the full check to run. `buildMerge` returns the `inputs` record it covered.
+
+## Proof observed
+Ran once after the last edit: `node --test --test-name-pattern="coordination: merge coverage" tests/govkit/complete-clones-and-checks.test.mjs`. Exit 0; 2 selected, 2 passed, 0 failed, ~7.5 s wall (within two minutes): "coordination: merge coverage — the matching candidate reuses the delivery review's pass, so the check runs once" and "coordination: merge coverage — a pass recorded for other inputs is not coverage, so the merge runs the full check". No other test file was run. passed
+
+## Differs from the task
+- The validation helper lives in `deliver.mjs` and is called by completion; `integrate.mjs` computes the actual candidate and trusted-settings input identity at the merge boundary and passes it to the `covered` callback, which validates the pass with `projectCoverage`. The merge's project-check configuration is now read from the trusted default branch instead of the merged candidate tree, so a candidate cannot alter the check it is run against.
+- `tests/govkit/delivery-run.test.mjs` already had uncommitted changes in this worktree before this unit; they were left untouched. Only the three named Write files were edited.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 45
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 78f51651b
+summary: One check recovery wake now follows matching recent run durations within the configured bounds, and deferred cleanup retries idempotently for the retained generation only once its stop is proved.
+task: 20
+outcome: done
+worker: tasks-20261214123027 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: added the pure `checkWakeDelay` decision from matching recent run durations and the configured expected/ceiling bounds; the initiator uses it once for the claimed live generation, does not adopt a foreground record on a background-capable host so a new live generation can be claimed and timed, and does not set a wake-up for a generation that already ended.
+- `govkit/bin/lib/verification-run.mjs`: recorded the retained generation beside the plan's run storage when `forget` keeps a possibly live check, made later cleanup apply the same generation guard, and added `retryForget` for a named retry that removes only the recorded generation after its own stop is proved, never a live or replacement one.
+- `govkit/bin/lib/complete.mjs`: change-end cleanup keeps the timer and run evidence for a possibly live check and records the retained generation; added `retryCleanup` to remove the retained timer and storage on a later retry only when that generation's stop is proved and it is still current.
+- `govkit/bin/lib/action.mjs`: a named `next` and the timed/terminal recovery invoke `retryCleanup` for that one plan, reporting removed/kept lines without polling or scanning other runs.
+- Documentation: not applicable: this unit changes runtime behavior and its comments; no user-facing document was named for task 20.
+
+## Proof observed
+Ran once after the final edits: `node --test --test-name-pattern="coordination: (check wake|deferred cleanup)" tests/govkit/delivery-run.test.mjs tests/govkit/complete-clones-and-checks.test.mjs`. Exit 0 in about 3.3 s; 3 selected cases, 3 passed, 0 failed: `coordination: check wake — the first wake follows the check’s observed duration within its bounds, and ends with it` in `delivery-run.test.mjs`, and both `coordination: deferred cleanup` cases in `complete-clones-and-checks.test.mjs` (retained generation removed on the later named retry after proved stop; live or replacement generation kept). passed
+
+## Differs from the task
+No. The foreground-to-background transition in `initiateCheck` now starts a new background generation instead of adopting a foreground record, so the pinned wake test can exercise the live generation and its timer; a background generation's published result is still adopted as before, and the foreground path keeps its existing adoption.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The background-capable path treats a terminal foreground run as not something to adopt, so an explicit background check can rerun unchanged inputs after a prior direct foreground check · why: this follows the pinned wake case's live-generation expectation, while the current-result requirement asks for reuse of authenticated terminal results across unchanged inputs · seen: `govkit/bin/lib/deliver.mjs` `initiateCheck` and `tests/govkit/delivery-run.test.mjs` `coordination: check wake` versus `coordination: current result` · for: delivery-check-coordination
+
+## Findings
+none
+
+---
+
+entry: 46
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 78f51651b
+summary: Retained genuine deliberate red baselines only with test-only scope, original proof and task-bound provenance while the current check proves the final behaviour.
+task: 21
+outcome: done
+worker: tasks-20261214123407 · deepseek/deepseek-flash
+
+## Done
+In `govkit/bin/lib/action.mjs`, `passEvidenceGate` now accepts a historical deliberate red baseline after later implementation or a plan-only re-review when its proof states the expected red failure, its observed code change is test-only, its evidence provenance is genuine via the existing base/entry commit chain, its task terms are unchanged, and the current passing check proves the final behaviour. Forgery, changed task terms and non-test baseline changes remain refused by the existing checks.
+
+## Proof observed
+`node --test --test-name-pattern="coordination: red baseline" tests/govkit/delivery-gates.test.mjs` selected 2 cases: the genuine red baseline case passed and the forged evidence case passed. Result: 2 passed, 0 failed. `passed`
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 47
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 78f51651b
+summary: The proof-versus-project-check choice is now a pure decision: an independently recorded proof wins, an exactly equivalent successful project check covers the proof, and anything else runs the pinned command.
+task: 22
+outcome: done
+worker: tasks-20261214123620 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: added pure `proofCoveredByCheck` and `chooseProof` decisions. `proofCoveredByCheck` accepts only an exact command match (with shell scripts compared as whole scripts, never a shared file, filter or suite) and only a default exit-0 success with no stated output expectation, so a non-zero expected exit or stated output still runs its own proof. `chooseProof` orders the choice as independently recorded proof, then project-check coverage (immediately when a matching project result already passed, deferred while this check's project result is pending, otherwise run). `deliverCheck` now evaluates the choice before execution, defers equivalent proofs until the project's full check result is known on the pinned snapshot, marks them passed only when that check succeeded on the same inputs, and otherwise runs the pinned command. The project check is still the configured full check from the trusted default branch; no path selection, coverage contract, file-type heuristic or public setting was added. Documentation: not applicable: this unit changes runtime behavior and its comments; no document was named for task 22.
+
+## Proof observed
+Ran `node --test --test-name-pattern="coordination: proof reuse" tests/govkit/deliver.test.mjs` after the final edit. Exit 0 in about 6.0 s; 1 selected case, 1 passed, 0 failed (`coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own`: both non-equivalent controls ran 2 times and the equivalent proof ran once with the project check). Before the edit the same proof failed with `the equivalent proof and project check ran once: 2`. passed
+
+## Differs from the task
+No. The existing pure `scopeOf` record remains the single scope comparison and is now used alongside the pure proof choice; execution and snapshots stay in `deliverCheck`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 48
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 78f51651b
+summary: snapshot timing attribution preserved through reuse and only valid current measurements filed
+task: 23
+outcome: done
+worker: tasks-20261214123821 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/deliver.mjs`: the project-check reporter is read against the actual snapshot root (`snap ?? repo`), so absolute paths emitted where the check ran attribute to project-relative files; unrelated paths still yield no time. Adopted published results keep captured timing rows/over-limit data/settings only when the stored check is authenticated by the published text digest, and carry the run identity (`runId`). Foreground terminal results for the same inputs are reused without claiming or running another check, and delivered checks return the originating run identity during verified reuse.
+- `govkit/bin/lib/action.mjs`: the delivery review route files timing into `plans/<name>/test-times.json` for a valid current result whether new or reused, requiring a passing current result with a complete measured `times` shape; unavailable or incomplete timing leaves the existing record untouched rather than recording it as measured.
+- Documentation: not applicable: no planned document for this task.
+
+## Proof observed
+- Command: `node --test --test-name-pattern="coordination: timing recovery" tests/govkit/deliver-times.test.mjs`
+- Expected: exits 0, named case passes, at least one case selected.
+- Observed on final files: exit 0; `# tests 1`, `# pass 1`, `# fail 0`; selected case: `coordination: timing recovery — a row the snapshot reporter emitted is filed by the delivery route and kept through reuse`. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 49
+kind: evidence
+record: plan-ledger
+plan: delivery-check-coordination
+action: execute
+route: delivered
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: 78f51651b
+summary: task 24: Correct the delivery-check user guide
+task: 24
+outcome: done
+worker: tasks-20261214124037 · gemini-4-neon
+
+## Done
+- File: `govkit/docs/action-command.md`
+- Reader: command users (user documentation)
+- Point made: where the committed candidate snapshot is checked, what to wait for and when a fresh delivery reviewer can start, and what exact-file default versus an expressly approved folder (`Write:` ending in `/`) means without duplicating governing policy.
+- Changes:
+  - Updated the `govkit deliver-check` row in `## The verbs` to state that proofs and the project's declared check (using trusted default-branch settings) run in a private temporary snapshot of committed `HEAD` rather than the worktree, that a Proof identical to the full project check is covered by a passing project check, that changed files are compared against task `Write:` scopes (never `Read:`), and that no delivery reviewer is chosen or handed (`check-not-ready`) until the check has a completed result for the current code and inputs (collected via finish notice or `govkit next <plan> --timed`).
+  - Updated the `govkit route` row (`What a route starts`) and the `Waiting or running` bullet in `## A result that is not a pass` to reflect that `delivered` hands off to a fresh delivery reviewer only once a completed current check exists, and that for a background check `govkit next <plan> --timed` collects the result and starts the reviewer when due.
+  - Added a bullet in `## What the command checks in a plan` explaining `Write:` versus `Read:`, the exact-file default, rejected patterns/protected paths, and that authorizing edits to a whole folder (subtree) requires expressly naming that folder on `Write:` with a trailing `/` without overlapping other entries or crossing symlinks or nested repositories.
+
+## Proof observed
+Inspected `git diff govkit/docs/action-command.md` against `govkit/bin/lib/deliver.mjs` (`snapshotAt`, `proofCoveredByCheck`, `unplanned` write-scope check, `reviewReadiness`, `needsFresh`, `whoReviews`, `initiateCheck`), `govkit/bin/lib/plan.mjs` (`pathIn`, `pathProblem`, `atomicTaskProblems`), `govkit/bin/lib/hand.mjs` (`unsafeScope`, `retryProblem`, `check-not-ready` guard), and `govkit/bin/lib/action.mjs` (`startReviewer`, `timedReviewRecovery`). Every changed statement matches the implementation and tells users where the check runs, what to wait for before a fresh reviewer can start, and what must be expressly authorized for a folder grant; passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

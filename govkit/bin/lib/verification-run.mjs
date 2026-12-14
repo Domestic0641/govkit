@@ -271,15 +271,59 @@ export function discard(repo, options = {}) {
   }) ?? {removed: false};
 }
 
+// The generation whose cleanup was retained when a change ended with a possibly live check. Kept beside the run storage,
+// so a replacement generation cannot erase the generation guard, and read only for the plan it names.
+const retainedOf = (repo, name) => join(root(repo), `${name}.retained`);
+function readRetained(repo, name) {
+  try { const r = JSON.parse(readFileSync(retainedOf(repo, name), 'utf8')); return r && typeof r.id === 'string' ? r : null; }
+  catch { return null; }
+}
+function writeRetained(repo, name, id) {
+  mkdirSync(root(repo), {recursive: true, mode: 0o700});
+  writeFileSync(retainedOf(repo, name), JSON.stringify({id}), {mode: 0o600});
+}
+function clearRetained(repo, name) { try { rmSync(retainedOf(repo, name), {force: true}); } catch { /* already gone */ } }
+export function retained(repo, {name} = {}) {
+  return name ? readRetained(repo, name) : null;
+}
 // A plan's run storage is removed when the change ends. A run that may still be starting, running or uncertain holds it: nothing is
-// removed while its stop is not proved, and the caller keeps it with the reason. Storage that is already gone is not reported.
+// removed while its stop is not proved, the generation that held it is recorded for a later retry, and the caller keeps it with the
+// reason. Storage that is already gone is not reported. A later retry removes only the recorded generation, never a live or newer one.
 export function forget(repo, {name} = {}) {
   if (!name) return {removed: false};
   return under(repo, name, () => {
+    const rec = readRun(repo, name), dir = dirOf(repo, name), mark = readRetained(repo, name);
+    if (rec && BLOCKING.has(rec.state)) {
+      if (!mark) writeRetained(repo, name, rec.id);
+      else if (mark.id !== rec.id) return {removed: false, why: `its check is ${rec.state} (run ${rec.id}), not the retained generation (run ${mark.id}), so nothing of it was removed`};
+      return {removed: false, why: `its check is ${rec.state} (run ${rec.id}), so nothing of it was removed`, retained: mark?.id ?? rec.id};
+    }
+    if (mark && rec && rec.id !== mark.id) {
+      clearRetained(repo, name);
+      return {removed: false, why: `the retained check (run ${mark.id}) is no longer the current generation (run ${rec.id}), so nothing of it was removed`};
+    }
+    if (!statSync(dir, {throwIfNoEntry: false})) { if (mark) clearRetained(repo, name); return {removed: false}; }
+    rmSync(dir, {recursive: true, force: true});
+    if (mark) clearRetained(repo, name);
+    return {removed: true};
+  }) ?? {removed: false, why: 'its storage is claimed by another process'};
+}
+// The deferred cleanup a named next or terminal recovery retries: it acts only on a retained generation, and once its own stop
+// is proved removes that generation's storage idempotently. It never scans other plans and never deletes a live or replacement one.
+export function retryForget(repo, {name} = {}) {
+  if (!name) return {removed: false};
+  return under(repo, name, () => {
+    const mark = readRetained(repo, name);
+    if (!mark) return {removed: false};
     const rec = readRun(repo, name), dir = dirOf(repo, name);
     if (rec && BLOCKING.has(rec.state)) return {removed: false, why: `its check is ${rec.state} (run ${rec.id}), so nothing of it was removed`};
-    if (!statSync(dir, {throwIfNoEntry: false})) return {removed: false};
+    if (rec && rec.id !== mark.id) {
+      clearRetained(repo, name);
+      return {removed: false, why: `the retained check (run ${mark.id}) is no longer the current generation (run ${rec.id}), so nothing of it was removed`};
+    }
+    if (!statSync(dir, {throwIfNoEntry: false})) { clearRetained(repo, name); return {removed: false}; }
     rmSync(dir, {recursive: true, force: true});
+    clearRetained(repo, name);
     return {removed: true};
   }) ?? {removed: false, why: 'its storage is claimed by another process'};
 }
