@@ -23353,3 +23353,155 @@ Supports, with the short-observation caveat, the causal contrast that `guided/` 
 ## Supersedes
 
 none.
+
+---
+
+entry: 293
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: ffdfe2dac
+summary: Profile slowest test files, locate duplicated seams and follow-ups, and identify the highest-payoff first slice for kit-logic-testable-in-memory
+concerns: kit-logic-testable-in-memory
+status: open
+
+
+## Question
+Which repository surfaces, slowest test files, and duplicated/mixed `govkit/lib/` seams relate to `kit-logic-testable-in-memory`, and what is the highest-payoff, well-bounded first slice (not a big-bang rewrite) that:
+1. Resolves both taken-up follow-ups (`the-close-after-a-filing-exists-in-three-20261214` and `the-sentence-that-says-a-check-is-reused-20261214`);
+2. Extracts pure-decision / single-owner seams under `govkit standard code-design` and converts the highest-payoff slow repository-backed tests to run in memory under `govkit standard testing` (keeping real git only for merges, branches, worktrees and clones);
+3. Brings the full project check comfortably under the 360 s Growing target (currently ~420 s) without changing kit behaviour.
+
+The decision that changes on this answer is the exact scope, boundary owners, test-conversion targets, and design choices in the Meaning of `plans/kit-logic-testable-in-memory/plan.md`.
+
+## Where to look
+- `items/` for `kit-logic-testable-in-memory` and `follow-ups/` for `the-close-after-a-filing-exists-in-three-20261214` and `the-sentence-that-says-a-check-is-reused-20261214` (and any other open follow-ups directly overlapping these seams).
+- Latest `plans/*/test-times.json` (e.g. `code-design-and-test-separation-standard` and recent plans) to rank the slowest test files, their durations, test counts, and why they are slow (temp git repos, CLI subprocesses, etc.).
+- `govkit/lib/` modules corresponding to those slow test files and the two taken-up follow-ups (close-after-filing, check-reuse sentence, draft builders, packet/report/routing seams, and pure-vs-I/O boundaries).
+- `govkit/standards/code-design.md`, `govkit/standards/testing.md`, `govkit/standards/test-operations.md`, `tests/TESTING.md`, and `govkit.yaml` for current test lanes, budgets, and structural-test conventions.
+
+## Budget and stop
+Single focused repository research pass (read-only). Stop once we have: (a) the ranked slowest test files and their root causes, (b) exact file/function locations for both taken-up follow-ups and the main mixed pure/I/O seams behind the slowest tests, and (c) a concrete recommendation for the bounded first slice (2–3 candidate options if there is a genuine scope/architecture choice) with estimated runtime savings.
+
+## Handed to
+Handed to a research worker (`govkit hand kit-logic-testable-in-memory --unit research`) so the planner stays within its 3-file read budget and gets a complete, sourced inventory.
+
+---
+
+entry: 294
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: ffdfe2dac
+summary: Both taken-up follow-ups have exact duplicated seams in hand.mjs and deliver.mjs; the slowest 8 test files account for 743.2 of the 1,240.2 summed file-seconds (419.7 s wall) and are slow mainly from per-test scratch git repos, records commits, worktrees, and fake paseo child processes. Highest-payoff bounded first slice: follow-ups plus pure packet/close, routing/correction, and check/completion report seams, leaving real git only for merge/branch/worktree/clone cases.
+concerns: kit-logic-testable-in-memory
+answers: 1
+outcome: answered
+
+## Answer
+
+### Observation: latest measured profile
+
+Source: `plans/code-design-and-test-separation-standard/test-times.json` (at `ffdfe2dac`; total 419.7 s wall, 1,246 tests). The per-file times sum to 1,240.2 s across 52 files, so effective parallelism on this 4-core host is about 2.95; wall savings are roughly file-seconds saved divided by 3, not the full sum. `govkit.yaml` sets Growing, `timeout: 360`, `file_limit: 150`.
+
+Ranked slowest files (seconds, tests, observed setup):
+
+| # | File | s | tests | Main cause observed |
+|---|---|---:|---:|---|
+| 1 | `tests/govkit/action-corrections.test.mjs` | 113.9 | 50 | 55 `inRepo` calls plus repeated full `route`/`openAndPlan` cycles, commits and ledger writes; `roundsSince`/`freshPlanDecision` pure cases are mixed into the same file. |
+| 2 | `tests/govkit/complete-merge.test.mjs` | 110.5 | 37 | Real merge/branch/worktree/bare-origin cases plus full `toCompletion` builds; report/preflight cases also pay the merge setup. |
+| 3 | `tests/govkit/delivery-gates.test.mjs` | 100.7 | 29 | Built `reviewed`/`delivered` states on scratch repos, fake paseo hands for packets, and repeated route/settlement cycles for correction/verdict decisions. |
+| 4 | `tests/govkit/action-intent.test.mjs` | 98.7 | 81 | 78/78 tests call `inRepo`; start/draft/items/approval routes do real records commits, worktrees, and CLI child processes (`spawnSync`). |
+| 5 | `tests/govkit/hand-packets.test.mjs` | 86.1 | 63 | Planned/delivered scratch repos plus a fake `paseo` Node script per hand call; packet text tests read git through `reviewInputs`/`tasksInputs`. |
+| 6 | `tests/govkit/complete-clones-and-checks.test.mjs` | 85.4 | 22 | Real clones, bare origins, diverged/fetching defaults, and project-check runs; some record-fill/reuse assertions are pure. |
+| 7 | `tests/govkit/deliver.test.mjs` | 74.4 | 36 | Delivered scratch state per test, spawned proof/project-check commands, git moves; many `whoReviews`/`needsFresh`/reuse/flag decisions are pure over inputs. |
+| 8 | `tests/govkit/hand-rereview.test.mjs` | 73.5 | 37 | Planned/delivered repos and fake paseo per hand; packet-diff/finding/cost text assertions sit behind full packet generation. |
+| 9 | `tests/govkit/hand-return.test.mjs` | 51.2 | 59 | Hand state machine, timers, wait/stop over real repos and fake launcher; some expected-time/timer math is pure. |
+| 10 | `tests/govkit/delivery-run.test.mjs` | 47.4 | 38 | Verification-run lifecycle, locks, child processes/background checks and run records; genuinely process/filesystem-heavy. |
+| 11 | `tests/govkit/check-route.test.mjs` | 42.6 | 32 | `--check` routes through scratch repositories for decisions that are computed from plan/draft/ledger text. |
+| 12 | `tests/govkit/open.test.mjs` | 41.7 | 33 | Real branch/worktree creation and open routes; item/draft validation is mixed in. |
+| 13 | `tests/govkit/hand-end.test.mjs` | 34.8 | 12 | Real workspaces/worktrees and close paths. |
+| 14 | `tests/govkit/install.test.mjs` | 31.2 | 20 | Installer file operations in temp directories. |
+| 15 | `tests/govkit/follow-up.test.mjs` | 31.0 | 30 | Records-branch commits for follow-up files; some search/text decisions are pure. |
+
+Top 6 files = 595.3 file-seconds (48% of the sum); top 8 = 743.2 (60%); top 10 = 841.8 (68%); top 15 = 1,023.1 (82%). Root causes in the shared helpers: `tests/govkit/fixtures.mjs:32` (`inRepo` runs `git init/config/add/commit` per case) and `:73` (`built` caches only plain arguments and an unchanged `pristine` state); `tests/govkit/flow.mjs:67` (`openAndPlan`) and `:107` (`toCompletion`) rebuild full open/review/execute flows; `tests/govkit/hand-shared.mjs:37` (`fake` writes and executes a Node `paseo` script per call); `tests/govkit/complete-shared.mjs:36` (`bareOrigin` creates a bare remote). Most of the cost is real git/child-process work, not sleeps. Observed: `tests/TESTING.md` still names 180 s/60 s figures while `govkit.yaml` now has 360 s/150 s; that mismatch is already-covered follow-up territory, not part of this slice.
+
+Entry 88 (`records:research.md`, at an earlier base) measured the same pattern: about half of the then six slowest files' cases tested decisions a plain function could answer, about 37% needed real git, and a snapshot helper cut one file 26%. Its exact percentages are older-base evidence; current case bodies and the counts above support the same conclusion at middle confidence, not exact per-case figures.
+
+### Observation: taken-up follow-ups — exact locations
+
+1. `the-close-after-a-filing-exists-in-three-20261214`
+   - `govkit/bin/lib/hand.mjs:884` `afterTakeIn` still owns its own close block (`closeSession(l, ref)` at `:887`, `closed: true` write and line selection at `:888-:889`), including its own `cannot` handling; it has no `pid:` branch and no already-closed wording.
+   - `govkit/bin/lib/hand.mjs:1070` `fileLoopEvidence` calls `closeLoopWorker` at `:1094`; `govkit/bin/lib/loop.mjs:497` `recover` calls `closeLoopWorker` at `:514`.
+   - `govkit/bin/lib/hand.mjs:1104` `closeLoopWorker` is already the shared loop close owner: it handles `closed === true`, no ref, `pid:` refs, missing launcher, `ok/did/cannot`, writes `closed: true`, and returns `{closed, did, pid, line}`.
+   - Further ordinary close duplicates remain at `hand.mjs:708` (closing failed prior hand-overs) and `hand.mjs:1168` in `endHands`, both with their own `closeSession`/`cannot`/`ok` handling.
+   - So the duplication is now partly collapsed (loop side) but not one owner: ordinary `afterTakeIn`/rehand/`endHands` and loop close use separate pid/cannot/wording rules. A pure close decision plus one thin close adapter is the single-owner fix; exact existing lines must remain unchanged, including the loop-only `pid:` line and already-closed line.
+
+2. `the-sentence-that-says-a-check-is-reused-20261214`
+   - `govkit/bin/lib/deliver.mjs:779` builds the delivered check's `reuse` sentence (`Reused: the code is unchanged since the check at ...; not run again: ... (--fresh runs everything again).`). It is used twice: at `:780` as `- ${reuse}` inside the mechanical-check block, and at `:790` as a standalone sentence above `## Proofs run`.
+   - `govkit/bin/lib/deliver.mjs:1204` builds the initiator's returned-result sentence (`Reused: the check of this code already ${how}${...}; no new check was started.`), emitted at `:1205` before the stored result text.
+   - Tests pinning them include `tests/govkit/deliver.test.mjs:253,278,433,527` and `tests/govkit/delivery-run.test.mjs:539,565`. One pure formatter owner for both forms (with parameters for `from`/`did` versus `state`/`runId`) resolves the three write sites / two forms; repository tests stay only for adoption and non-rerun behaviour.
+   - Directly overlapping open follow-up left open: `the-legacy-and-new-format-reuse-terms-ar-20261212` (two reuse-term projections in `deliver.mjs`, `termsOf` vs `assignmentOf`). It is not taken by this item; do not fold it in without owner words.
+
+### Observation: main mixed pure/I/O seams behind the slow tests
+
+- Packets and hand results (`govkit/bin/lib/hand.mjs`): `reviewInputs` at `:399` reads git/HEAD/ledger/items and composes review packet inputs; `tasksInputs` at `:185` reads plan/items/git and composes task inputs/assignment; `researchInputs` at `:172` reads a draft; `loopInputs` at `:299` reads repo/plan/git; `handRun` at `:535` writes packets and launches; `takeIn` at `:977` validates/parses returns and appends drafts. Already pure exports: `normalResult` `:42`, `splitPacket` `:62`, `sizeOf` `:79`, `loopPacket` `:274`; `resultProblem` `:775` is near-pure. The text composition can take plain data (plan/items/ledger/query objects) while git/file reads stay in thin wrappers.
+- Routing/corrections (`govkit/bin/lib/action.mjs`): `freshPlanDecision` `:62` already accepts preloaded `es`/`nowText`/`replaced` but defaults to git; `nextOf` `:316` reads stage/start/git; `holdsOfDraft` `:738` reads repo; `checkReviewedPlan` `:260` reads git; `startRun` `:751`, `routeRun` `:1331` (the largest mixed body), `checkPlanWritten` `:2279`, `draftPlanRun` `:2395`, and `openRun` `:2420` mix decisions with commits/worktrees/writes. `govkit/bin/lib/plan.mjs` is already pure (0 I/O: `parsePlan` `:728`, `checkPlan` `:857`, `follows` `:703`, `meaningDraft` `:1335`), and `govkit/bin/lib/finding.mjs` has pure `roundsSince`. The seam is a pure route/next decision from plain facts (stage, start record, plan, ledger entries, trailers, draft state) with git writes in the shell.
+- Check/report text (`govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/complete.mjs`): `deliverCheck` `deliver.mjs:630` mixes subprocess/git/snapshots with mechanical-check text assembly; `initiateCheck` `:1154` mixes run records/spawns with the reuse notice. Already pure helpers: `proofCoveredByCheck` `:531`, `chooseProof` `:544`, `whoReviews` `:953`, `needsFresh` `:931`, `checkWakeDelay` `:1142`, `checkSections` `:981`, `stateOfVerdicts` `:988`. In `complete.mjs`: `requirementChanges` `:97`, `scenarioRows` `:184`, `simpleReport` `:226`, and `completionEntry` `:314` are already data/ledger-shaped; `completionBlocks` `:250` and `preflight` `:105` read repo/git directly; `acceptedRun` `:337` is the real merge and must stay real.
+- Draft builders (next candidate after this slice, not needed to resolve the follow-ups): `govkit/bin/lib/items.mjs:22` `draft`, `:47` `draftText`, `:62` `restoreFoot`; `govkit/bin/lib/records.mjs:147` `dueText`, `:157` `seedDuePlanSections`, `:209` `newEntry`; `govkit/bin/lib/render.mjs:52` `projectPlanning`, `:119` `renderCard`; `govkit/bin/lib/plan.mjs:1335` `meaningDraft`; `govkit/bin/lib/action.mjs:2227` `fillApproval`, `:2395` `draftPlanRun`. These compose templates/records while reading kit files, repo HEAD or drafts; separate pure text composition from file/git reads and start-record updates.
+
+### Inference and recommendation
+
+A well-bounded first slice should include both follow-ups and the three highest-payoff behavior-preserving seam families above: (1) one close decision/adapter for hand/loop, (2) one reuse formatter owner in `deliver.mjs`, (3) pure packet builders in `hand.mjs`, pure route/next/correction decisions in `action.mjs`, and pure check/completion report builders in `deliver.mjs`/`complete.mjs`. Convert only decision/text cases in the slowest files to in-memory tests over plain data; keep real git tests for merges, branches, worktrees, clones, remotes, and repository-lifecycle transitions (`complete-merge`, `complete-clones-and-checks`, `delivery-run`, `hand-end` where they test real workspaces/worktrees).
+
+Candidate options:
+
+1. **Recommended — three seam families + both follow-ups (moderate, meets the target).** Scope: close adapter + reuse formatter; hand packet builders; action routing/correction pure core; deliver/complete report text. Targets by file-seconds: `action-corrections` 113.9, `action-intent` 98.7, `delivery-gates` 100.7, `hand-packets` 86.1, `hand-rereview` 73.5, `deliver` 74.4, plus decision/report portions of `complete-merge` 110.5, `complete-clones-and-checks` 85.4, `hand-return` 51.2, `check-route` 42.6, `open` 41.7 (sum ~878). Assuming 35–50% of those file-seconds move in memory (entry 88's bands, reduced for the current larger real-git setups), that removes roughly 300–440 file-seconds, or about 100–150 s wall at effective parallelism ~3: estimate ~270–320 s total, comfortably under 360. This is not a big-bang rewrite: `plan.mjs`, `loop.mjs` engine, `git-store.mjs`, `launch.mjs`, `verification-run.mjs` internals, and real-git lifecycle tests are untouched; each seam is a separate behavior-preserving task with its own pure tests.
+2. **Smaller — follow-ups + hand packets/close + deliver/complete report text only.** Targets `hand-packets` 86.1, `hand-rereview` 73.5, `hand-return` 51.2, `deliver` 74.4, and report/decision cases of `complete-merge` 110.5, `complete-clones-and-checks` 85.4, `delivery-gates` 100.7 (sum ~481). Roughly 40–55% pure share gives ~190–265 file-seconds saved, about 65–90 s wall: estimate ~330–355 s. It is the safest bounded slice but only marginally/uncertainly "comfortably" under 360; it should carry a measured gate and add the routing seam if the check is above ~330 s.
+3. **Routing-first — follow-ups + action routing/correction pure core only.** Targets `action-corrections` 113.9, `action-intent` 98.7, `check-route` 42.6, `open` 41.7 (sum ~297). Roughly 45–55% pure share gives ~135–165 file-seconds, about 45–55 s wall: ~365–375 s, not enough alone; it also has the highest change-risk because `routeRun` is the body every change touches. Keep it as a full task inside option 1 rather than the sole slice.
+
+Recommendation: take option 1, task-ordered close/reuse first (small, exact, resolves both follow-ups), then hand packet builders, then routing/correction decisions, then report text builders. Est. 100–150 s wall saved (point estimate 280–330 s), low-to-middle confidence until the delivery check measures; if it lands above ~330 s, convert one more pure seam (draft builders or the remaining pure cases in `action-intent`) before acceptance.
+
+## Repository surfaces
+
+- `govkit/bin/lib/` — exists; the packet's `govkit/lib/` does not exist at this base. Actual modules: `hand.mjs` (1,667 lines; close at 884/1070/1104, packets at 172/185/274/399), `deliver.mjs` (1,281; reuse at 779/790/1204; check at 630/1154), `action.mjs` (2,548; routing at 62/316/751/1331/2279/2395/2420), `complete.mjs` (739; reports/preflight at 97/105/184/226/250/314/337), `plan.mjs` (1,340; pure core), `loop.mjs` (834; recover at 497), `finding.mjs` (pure `roundsSince`), `items.mjs` (draft builders at 22/47/62), `records.mjs` (147/157/209), `render.mjs` (52/119), `launch.mjs` (closeSession at 464).
+- `plans/code-design-and-test-separation-standard/test-times.json` — exists; latest measured profile: 419.7 s total, 1,246 tests, top-file times listed above.
+- `plans/*/test-times.json` — exists for recent plans; earlier plans show the same slowest files at 400–494 s totals (e.g. `reuse-passing-project-check` 404.9 s, `complete-merge` 108.9 s, `action-corrections` 102.0 s).
+- `records:items/kit-logic-testable-in-memory.md` — exists on the `records` branch (not in the change checkout as `items/`); status wanted, dependencies delivered (`small-tests-by-default`, `code-design-and-test-separation-standard`), both follow-ups listed as taken up, no requirement change (`review`).
+- `records:follow-ups/the-close-after-a-filing-exists-in-three-20261214.md` and `records:follow-ups/the-sentence-that-says-a-check-is-reused-20261214.md` — exist on `records`; status taken by this item. `the-legacy-and-new-format-reuse-terms-ar-20261212` exists open and directly overlaps the deliver reuse seam but is not taken. `project-check-ran-493-9-s-against-the-36-20261214` exists open and tracks the same slow-check symptom. `a-refactoring-path-measure-existing-test-20261207` exists open (broader process idea, not the same seam). `tests-govkit-*` / `offer-a-follow-up-for-each-old-test-file-*` are old test-time follow-ups now taken/done or superseded by the current profile.
+- `govkit/standards/code-design.md`, `govkit/standards/testing.md`, `govkit/standards/test-operations.md` — exist; current rules for single-owner boundaries, pure decisions/thin I/O shells, in-memory tests, fixtures, and Growing budgets. `tests/TESTING.md` exists with Growing, in-memory-first and copy-built-state guidance, though some numeric figures are stale against `govkit.yaml`.
+- `govkit.yaml` — exists; `check.command` runs `tests/govkit/*.test.mjs` with the test-times reporter, `timeout: 360`, `file_limit: 150`, `level: growing`.
+- `tests/govkit/fixtures.mjs`, `flow.mjs`, `hand-shared.mjs`, `complete-shared.mjs` — exist; shared real-repo/state/fake-paseo helpers are the common cost multiplier.
+- `records:research.md` entries 88 and 251 — exist on `records`; entry 88 has the prior plain/real/mixed analysis and snapshot measurement, entry 251 has the seam-over-file-size analysis and recommends keeping this work seam-by-seam after the defect fixes.
+- `govkit/lib/` as named in the question — missing; `items/` and `follow-ups/` directories are also not checked out here; their files are on the `records` branch.
+
+## External sources
+
+None needed: the question is about this repository's own surfaces, code, tests and records; entry 88 already carries the external practice for functional core / imperative shell and test size lanes, and this pass did not need new outside evidence.
+
+## What this changes
+
+- Rules in for the plan Meaning: the first slice explicitly owns both taken-up follow-ups and the three seam families above, names one boundary owner for close, reuse, packet composition, routing decisions and report text, and states that pure decisions are tested in memory while real git remains for merge/branch/worktree/clone and repository lifecycle.
+- Rules in: tasks are behavior-preserving and ordered; existing output strings and route/refusal behaviour remain byte-identical; each converted test proves the same claim through a plain function with plain data.
+- Rules out: a whole-kit/big-bang rewrite of `plan.mjs`, `loop.mjs` engine, `git-store.mjs`, `launch.mjs` or `verification-run.mjs`; deleting real-repository tests for merge/branch/worktree/clone/remote/default-moved behaviour; folding the open `the-legacy-and-new-format-reuse-terms-ar-20261212` follow-up into this item without the owner's words; changing requirements, standards, test budgets or level.
+- Rules out: claiming the 360 s target is met from file-sum estimates alone; the delivery check must measure the result, and the plan should carry a bounded fallback seam if the check remains above ~330 s.
+
+## Not checked
+
+- No tests or full check were run (read-only research pass); durations are from `plans/code-design-and-test-separation-standard/test-times.json`, not re-measured on this run. No per-test timing data exists in that file, so plain/real/mixed shares are inferred from entry 88's older-base bands, current test bodies and helper usage counts, not measured per case.
+- I did not read every test case or every module line; I sampled the slowest files and key functions. Dynamic test loops mean `grep` test counts differ from `test-times.json` counts.
+- I did not read `capabilities/review.md` or re-read all open follow-ups; the overlap list is a keyword-filtered review, not an exhaustive triage of all open follow-ups.
+- I did not inspect the hosted projects' codebases or outside literature; entry 88's external evidence was cited, not re-gathered.
+- I did not verify that a pure extraction of `reviewInputs`/`tasksInputs` or `routeRun` yields exactly the same packet/refusal text in every branch; preserving every existing string and edge is a task-level design requirement to check while implementing.
+
+## Supersedes
+
+none. Updates the timing/profile numbers of `records:research.md` entry 88 to the `ffdfe2dac` base without overturning its conclusions.
