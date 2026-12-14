@@ -15,6 +15,8 @@ import {usableSnapshot, draftEvidence} from '../../govkit/bin/lib/deliver.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
+import {git} from './fixtures.mjs';
+import {executionPolicy} from '../../govkit/bin/lib/loop.mjs';
 
 after(cleanup);
 
@@ -379,4 +381,66 @@ test('two loop attempts leave one settled evidence entry each, their route pendi
   assert.equal((text.match(/^route: pending$/gm) ?? []).length, 2, 'the loop files each entry as pending');
   assert.ok(!/^route: findings$/m.test(text), 'the worker\'s own route is not the loop\'s');
   assert.equal(roundsSince(text).count, rounds, 'a loop attempt counts no round since the owner last answered');
+}));
+
+test('`status` prints a blocked worker\'s own findings under the loop line, so the planner can settle the stop from it', () => inRepo(repo => {
+  const wt = ready(repo), x = ctx(wt);
+  const finding = "- [open] task 2's Write list misses the file it had to edit · evidence: its result · touches: tasks";
+  const text = entry(2).replace('## Findings\n\nnone', `## Findings\n\n${finding}`);
+  store(wt, saved({state: 'blocked', current: null, notified: true,
+    blocker: {kind: 'worker-blocked', task: 2, why: 'the worker reports a blocker', findings: text}}));
+  const lines = loopLines(x, {name: 'p1'});
+  assert.ok(lines.some(l => l.startsWith('- p1: blocked')), 'the loop line itself is still one line');
+  const shown = lines.filter(l => l.includes('Write list misses the file'));
+  assert.equal(shown.length, 1, 'the blocked worker\'s finding is printed');
+  assert.match(shown[0], /^ {2}/, 'it is indented under the loop line, not printed as another loop');
+  assert.match(lines[0], /stopped: the worker reports a blocker/);
+  // A stop that carries no findings prints none.
+  store(wt, saved({state: 'blocked', current: null, blocker: {kind: 'timeout', task: 2, why: 'the worker did not come back'}}));
+  assert.equal(loopLines(x, {name: 'p1'}).length, 1, 'nothing is invented for a stop with no findings');
+}));
+
+test('`loop start` and `loop run` read one task queue: the committed ledger plus the draft evidence, never a second reading of the ledger', () => inRepo(repo => {
+  const wt = ready(repo), ledger = join(wt, 'plans', 'p1', 'ledger.md');
+  const committed = readFileSync(ledger, 'utf8');
+  const answer = (number, outcome) => `entry: ${number}
+kind: evidence
+record: plan-ledger
+plan: p1
+action: execute
+route: pending
+date: 2026-12-13
+session: s1
+base: abc1234
+summary: task 1 is ${outcome}
+task: 1
+outcome: ${outcome}
+worker: w1
+
+## Done
+
+edited 1
+
+## Proof observed
+
+passed
+
+## Findings
+
+none`;
+  // Task 1's lettered answer is committed on the change branch, so it is delivered work and leaves the queue.
+  writeFileSync(ledger, `${committed}\n\n---\n\n${answer(9, 'done')}`);
+  git(wt, 'add', 'plans/p1/ledger.md'); git(wt, 'commit', '-q', '-m', 'evidence: task 1');
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [2], 'the delivered task is not queued');
+  // An uncommitted edit of the ledger file is not an answer: both selectors still read the committed ledger, so they never disagree.
+  writeFileSync(ledger, `${readFileSync(ledger, 'utf8')}\n\n---\n\n${answer(10, 'partly done')}`);
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [2], 'the uncommitted ledger edit is not read as a reopened task');
+  assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => t.n), [2], '`loop run` reads the queue `loop start` was given');
+  loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy: executionPolicy({repo: wt, name: 'p1'}), host: engineOf().host, startHost: () => ({kind: 'detached', pid: 4242})});
+  assert.deepEqual(record(wt).tasks.map(t => t.n), [2], 'the record holds the queue the run process reads back');
+  // The answer the run does follow is the one drafted in this round: a drafted done entry takes its task out of both queues.
+  writeFileSync(ledger, committed);
+  draftEvidenceOf(wt, 1, 'done');
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [2], 'the drafted answer is read by the start\'s selector');
+  assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => t.n), [2], 'and by the run\'s');
 }));

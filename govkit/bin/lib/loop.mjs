@@ -14,15 +14,15 @@
 import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, writeSync, closeSync, readdirSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {join, dirname} from 'node:path';
-import {HAND, planFile} from './paths.mjs';
+import {HAND, planFile, planLedger} from './paths.mjs';
 import {parseLedger} from './records.mjs';
 import {hv, firstLine} from './target.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, assignmentOf} from './plan.mjs';
-import {hand, handWait, fileLoopEvidence, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
+import {hand, handWait, fileLoopEvidence, closeLoopWorker, isLoopHand, LOOP_OWNER, LOOP_PROFILES} from './hand.mjs';
 import {worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence, draftOutcomes} from './deliver.mjs';
 import {escalateProfile} from './models.mjs';
-import {startTerminal, terminalState, stopTerminal, waitWorker, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
+import {startTerminal, terminalState, stopTerminal, waitWorker, workerState, notifySession, shellInvocation, operationsOf, ownSession} from './launch.mjs';
 
 export const LOOP_VERSION = 1;
 export const LOOP_MARKER = 'govkit loop started';
@@ -45,6 +45,7 @@ export function memoryStore(initial = null) {
 }
 // A lock kept as one file made exclusively and holding its owner's pid: a holder whose process is gone loses it, and the wait is at most half a minute.
 function withLock(file, fn) {
+  mkdirSync(dirname(file), {recursive: true});
   const mine = `${process.pid} ${iso(Date.now())}\n`, until = Date.now() + 30_000;
   const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
   for (;;) {
@@ -58,6 +59,9 @@ function withLock(file, fn) {
   let done = false;
   return {release: () => { if (done) return; done = true; try { if (readFileSync(file, 'utf8') === mine) rmSync(file, {force: true}); } catch { /* gone */ } }, fn};
 }
+// The record paths this process already holds: a step that asks for the lock its own caller holds runs inside it, so a command that locks the record
+// and then makes the engine (which locks it again) is never blocked by itself.
+const HELD = new Set();
 export function fileStore(repo, plan) {
   const path = loopPath(repo, plan), lock = `${path}.lock`;
   return {
@@ -69,7 +73,11 @@ export function fileStore(repo, plan) {
       writeFileSync(tmp, JSON.stringify(state, null, 2) + '\n');
       renameSync(tmp, path);
     },
-    exclusive(fn) { const l = withLock(lock, fn); try { return l.fn(); } finally { l.release(); } },
+    exclusive(fn) {
+      if (HELD.has(path)) return fn();
+      HELD.add(path);
+      try { const l = withLock(lock, fn); try { return l.fn(); } finally { l.release(); } } finally { HELD.delete(path); }
+    },
   };
 }
 
@@ -90,16 +98,64 @@ export function emptyLoop({plan, run, mode = 'execution', tasks = [], plannerSes
 const taskRec = (state, n) => (state.tasks ?? []).find(t => t.n === Number(n)) ?? null;
 export {taskRec};
 // Starts the engine on its record: one already saved for this plan (and run, when one is named) is adopted; anything else is a new run.
+// The record is read and its first write made inside the store's lock, so two processes starting at once cannot both read no record and both make a
+// run of it; a store without a lock (the in-memory one) simply runs the step.
+const locked = (st, fn) => (typeof st?.exclusive === 'function' ? st.exclusive(fn) : fn());
 export function engine({plan, run = null, mode = 'execution', policy, host, store = null, repo = null, clock = () => Date.now()}) {
   const st = store ?? (repo ? fileStore(repo, plan) : memoryStore());
-  const saved = st.load ? st.load() : null;
-  const same = !!saved && saved.version === LOOP_VERSION && saved.plan === plan && (!run || saved.run === run);
-  const state = same ? saved : emptyLoop({plan, run: run ?? newRun(clock()), mode: policy?.mode ?? mode, tasks: policy?.tasks?.({plan, repo, mode}) ?? [],
-    plannerSession: policy?.plannerSession ?? null, authorized: policy?.authorized?.({plan, repo, mode}) ?? [], now: clock()});
-  const loop = {plan, mode: state.mode, policy, host, store: st, clock, state, run: state.run};
-  loop.save = () => { state.updatedAt = iso(clock()); st.save(state); };
-  if (!same) loop.save();
+  const state = locked(st, () => {
+    const saved = st.load ? st.load() : null;
+    if (saved && saved.version === LOOP_VERSION && saved.plan === plan && (!run || saved.run === run)) return saved;
+    const fresh = emptyLoop({plan, run: run ?? newRun(clock()), mode: policy?.mode ?? mode, tasks: policy?.tasks?.({plan, repo, mode}) ?? [],
+      plannerSession: policy?.plannerSession ?? null, authorized: policy?.authorized?.({plan, repo, mode}) ?? [], now: clock()});
+    fresh.updatedAt = iso(clock());
+    st.save(fresh);
+    return fresh;
+  });
+  const loop = {plan, mode: state.mode, policy, host, store: st, clock, state, run: state.run, writtenEnd: null};
+  // The one locked compare-and-save seam of a run: the record is read again inside the store's lock on every save, and an end another process wrote
+  // while this one was out — a `govkit loop stop`, the end of a change — is adopted as the record's own end instead of being written over by the state
+  // this process last saw, even when that state is itself a proposed end. Adoption keeps the run's identity, its blocker and its one planner wake, so
+  // a stopped run is never renamed, given another reason or woken twice. The record this process itself last wrote is not a foreign end, so a local
+  // stop's own one notice is still recorded. The answer says whether the save was overruled by an adopted end.
+  loop.save = () => locked(st, () => {
+    if (adoptPersistedEnd(loop)) return {adopted: true, state: state.state};
+    state.updatedAt = iso(clock());
+    st.save(state);
+    loop.writtenEnd = endedRecord(state) ? JSON.stringify(state) : null;
+    return {adopted: false, state: state.state};
+  });
   return loop;
+}
+// The states that end a run, and the record another process may have ended while this one was out. `persistedEnd` reads it and adopts it in place;
+// the tasks this process settled are the fresher reading and are kept, while the end state, its blocker and the wake that was already made are the
+// record's. A run already ended here is not turned back into another end.
+const ENDED = ['finished', 'blocked'];
+const endedRecord = s => !!s && ENDED.includes(s.state);
+function adoptPersistedEnd(loop) {
+  const st = loop.state;
+  if (!loop.store?.load) return false;
+  let saved = null;
+  try { saved = loop.store.load(); } catch { return false; }
+  if (!saved || saved.plan !== st.plan || saved.run !== st.run || !endedRecord(saved)) return false;
+  // The end this process last wrote is its own, not one to adopt over itself: that distinction is what keeps a local stop's single notice recordable.
+  // An in-memory store hands back the record itself, so an end proposed locally is never read as another process's.
+  const record = JSON.stringify(saved);
+  if (saved === st) return false;
+  if (loop.writtenEnd !== null && loop.writtenEnd === record) return false;
+  st.state = saved.state;
+  st.current = null;
+  if (saved.state === 'blocked') st.blocker = saved.blocker ?? {kind: 'stopped', why: 'the record was stopped by a govkit command', at: iso(loop.clock())};
+  st.notified = saved.notified === true; st.notify = saved.notify ?? st.notify ?? null;
+  st.updatedAt = saved.updatedAt ?? iso(loop.clock());
+  loop.writtenEnd = record;
+  return true;
+}
+// A stop written by another process (`govkit loop stop`) is read from the record before the next attempt is dispatched: one that has since been
+// stopped, or finished, halts this run instead of launching a worker the record no longer wants. Returns the record's own end state, or null.
+export function reloadStop(loop) {
+  if (!loop.store?.load || endedRecord(loop.state)) return null;
+  return adoptPersistedEnd(loop) ? loop.state.state : null;
 }
 // The marker the loop process writes as soon as it enters: a terminal that never ran the loop has no such line in its record.
 export function markStarted(loop) {
@@ -117,9 +173,12 @@ export function markStarted(loop) {
 // entry miss its own contents, so `src/` and `src` both cover `src/a.mjs` while an unrelated path still misses.
 const noSlash = p => String(p ?? '').replace(/\/+$/, '');
 const under = (p, f) => { const a = noSlash(p), b = noSlash(f); return a !== '' && b !== '' && (a === b || a.startsWith(`${b}/`)); };
+// The one folder-tolerant matcher every write check uses: a path is inside a list when it is an entry of it or lies under one, whether either side
+// carries a trailing slash. The loop and the hand-over checks share it, so a folder Write target is read the same way on both sides.
+export const pathIn = (path, list) => (list ?? []).some(f => under(path, f));
 export function dirtyBlocker({paths = [], authorized = []} = {}) {
   const allowed = [...new Set(authorized)];
-  const external = [...new Set(paths)].filter(p => !allowed.some(f => under(p, f)));
+  const external = [...new Set(paths)].filter(p => !pathIn(p, allowed));
   return external.length ? {blocked: true, external, why: `the worktree holds ${external.length === 1 ? 'a change' : 'changes'} from outside this run: ${external.slice(0, 6).join(', ')}${external.length > 6 ? ', …' : ''}`}
     : {blocked: false, external: []};
 }
@@ -129,14 +188,14 @@ export function dirtyBlocker({paths = [], authorized = []} = {}) {
 export function authorizedPaths({dirty = [], entries = [], tasks = []} = {}) {
   const {done} = draftOutcomes(entries);
   const write = (tasks ?? []).filter(t => t.n !== null && done.has(t.n)).flatMap(t => assignmentOf(t, {actions: t.actions}).write ?? []);
-  return [...new Set((dirty ?? []).filter(p => write.some(f => under(p, f))))];
+  return [...new Set((dirty ?? []).filter(p => pathIn(p, write)))];
 }
 // The worktree's dirty paths, read as files rather than folders and with both sides of a rename: the one reading the authorization and the run share.
 export const worktreeDirty = repo => (git(repo, ['status', '--porcelain', '-uall', '--no-renames'], {soft: true}) ?? '').split('\n').filter(Boolean)
   .filter(x => !/^\?\? "?\.govkit\//.test(x)).map(x => x.slice(3).replace(/^"|"$/g, ''));
 // What an attempt edited must sit inside the task's pinned Write list; a path it did not name is out of scope, whichever task changed it.
 export function writeBoundary({changed = [], write = []} = {}) {
-  const outside = [...new Set(changed)].filter(p => !write.some(f => under(p, f)));
+  const outside = [...new Set(changed)].filter(p => !pathIn(p, write));
   return outside.length ? {ok: false, outside, why: `the attempt changed ${outside.length === 1 ? 'a file' : 'files'} outside the task's Write list: ${outside.slice(0, 6).join(', ')}${outside.length > 6 ? ', …' : ''}`}
     : {ok: true, outside: []};
 }
@@ -197,6 +256,7 @@ export function blockLoop(loop, blocker) {
   st.state = 'blocked';
   st.blocker = {...blocker, at: iso(loop.clock())};
   if (rec) rec.state = 'blocked';
+  // A stop another process already recorded wins over this proposed blocker: the run reports that stop's own reason and keeps its wake state.
   loop.save();
   notify(loop);
   return {action: 'blocked', blocker: st.blocker};
@@ -227,11 +287,16 @@ export function progress(loop) {
   if (st.state === 'blocked') { notify(loop); return {action: 'blocked', blocker: st.blocker}; }
   // A launch that cannot be read is a boundary too: the run goes no further until the planner has looked.
   if (st.state === 'unknown') { notify(loop); return {action: 'unknown', blocker: st.blocker ?? null}; }
+  // A live stop written while this run was between attempts is honoured before another worker is launched.
+  const stopped = reloadStop(loop);
+  if (stopped === 'finished') { notify(loop); return {action: 'finished'}; }
+  if (stopped === 'blocked') { notify(loop); return {action: 'blocked', blocker: st.blocker}; }
   const out = st.tasks.find(t => t.state === 'waiting' && !(t.attempts.at(-1)?.settled));
   if (out) return collect(loop, out);
   const next = st.tasks.find(t => t.state === 'pending');
   if (!next) {
-    st.state = 'finished'; st.current = null; loop.save();
+    st.state = 'finished'; st.current = null;
+    if (loop.save().adopted) return stoppedStep(loop);
     notify(loop);
     return {action: 'finished'};
   }
@@ -263,11 +328,20 @@ function startTask(loop, rec) {
 }
 
 // Dispatches one attempt. The record says `launching` before the host is invoked, so an interrupted launch is recovered as unknown, never retried blind.
-export function dispatch(loop, n, {profile = PROFILE_DEFAULT, attempt = null, failure = null, diff = null, baseline = null} = {}) {
+// The final read of the persisted record, the `launching` write and the bounded host launch are one critical section under the record's lock, the same lock
+// `govkit loop stop` and the end of a change take: a stop is either read here, before any worker exists, or written after the launch is recorded. A worker
+// wait and a proof are never held by the lock, so a long attempt never blocks a stop.
+export function dispatch(loop, n, opts = {}) {
+  return locked(loop.store, () => dispatchUnderLock(loop, n, {profile: PROFILE_DEFAULT, attempt: null, failure: null, diff: null, baseline: null, ...opts}));
+}
+
+function dispatchUnderLock(loop, n, {profile = PROFILE_DEFAULT, attempt = null, failure = null, diff = null, baseline = null} = {}) {
   const st = loop.state, rec = taskRec(st, n);
   if (!rec) return {ok: false, action: 'skipped', why: `task ${n} is not in this run`};
   if (rec.state === 'passed') return {ok: false, action: 'skipped', why: `task ${n} is already verified`};
   if (['finished', 'blocked'].includes(st.state)) return {ok: false, action: 'skipped', why: `the loop is ${st.state}`};
+  // A stop that landed after the last step's read, or while this attempt was decided, is the run's end: no worker is launched into it.
+  if (adoptPersistedEnd(loop)) return {ok: true, action: 'blocked', blocker: st.blocker};
   const a = attempt ?? rec.attempts.length + 1;
   const at = {attempt: a, profile, state: 'launching', at: iso(loop.clock()), failure: boundedText(failure, LOOP_TEXT_MAX), diff: boundedText(diff, LOOP_TEXT_MAX),
     baseline: baseline ?? null, hand: null, ref: null, settled: false, verdict: null, signature: null};
@@ -296,17 +370,15 @@ export function dispatch(loop, n, {profile = PROFILE_DEFAULT, attempt = null, fa
   return {ok: true, action: 'dispatched', task: rec.n, attempt: a, profile};
 }
 
+// The step an adopted end leaves: the same block the run would have written itself, with the one wake a stop already made left alone.
+function stoppedStep(loop) {
+  notify(loop);
+  return {action: loop.state.state, blocker: loop.state.blocker};
+}
+
 // Settles the attempt that is out: its boundary, its result, the proof, and what follows.
 function collect(loop, rec) {
   const st = loop.state, at = rec.attempts.at(-1);
-  // The boundary first: what this attempt edited must be the task's own files, whether or not it returned anything.
-  if (at.baseline && canCompare(loop, at.baseline)) {
-    const changed = changedSince(loop, at.baseline);
-    if (changed === null) return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the worktree cannot be compared with the state before the attempt'});
-    const b = writeBoundary({changed, write: rec.write});
-    if (!b.ok) { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: b.why, paths: b.outside}); }
-    at.changed = changed;
-  }
   let got = at.result;
   if (!got) {
     if (at.state === 'failed') got = {state: 'failed', why: at.why ?? 'the worker failed', hand: at.hand};
@@ -319,9 +391,22 @@ function collect(loop, rec) {
   }
   at.result = null;
   if (got.hand && !at.hand) at.hand = got.hand;
-  // A wait that ran out is a stop: a worker still out after its time is not retried into a second worker.
+  // The wait is over: a stop that landed while the worker was out ends the run here, and what came back is not settled into it.
+  if (adoptPersistedEnd(loop)) return stoppedStep(loop);
+  // A wait that ran out, or a worker that cannot be read, is a stop on the host's own answer, and it is decided before anything is compared with the
+  // worktree: a worker still out or in doubt may be writing right now, so its edits must never mask or replace the genuine blocker, and a worker
+  // still out is never retried into a second worker.
   if (got.state === 'timeout') { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'timeout', task: rec.n, attempt: at.attempt, why: `the worker of task ${rec.n} did not come back in the time allowed`}); }
   if (got.state === 'unknown') { at.state = 'unknown'; at.settled = true; return blockLoop(loop, {kind: 'launch-unknown', task: rec.n, attempt: at.attempt, why: got.why ?? 'the worker cannot be read'}); }
+  // The boundary next, and only once the worker has returned: what this attempt edited must be the task's own files. A worker that is still out is
+  // never stopped mid-turn on the edits it is making, and the check still lands before the proof runs.
+  if (got.state === 'returned' && at.baseline && canCompare(loop, at.baseline)) {
+    const changed = changedSince(loop, at.baseline);
+    if (changed === null) return blockLoop(loop, {kind: 'no-baseline', task: rec.n, attempt: at.attempt, why: 'the worktree cannot be compared with the state before the attempt'});
+    const b = writeBoundary({changed, write: rec.write});
+    if (!b.ok) { at.state = 'failed'; at.settled = true; return blockLoop(loop, {kind: 'out-of-scope', task: rec.n, attempt: at.attempt, why: b.why, paths: b.outside}); }
+    at.changed = changed;
+  }
   // A worker that failed to return anything usable is a failed attempt; a return is validated entry by entry.
   const v = got.state === 'failed' ? {verdict: 'failed', why: got.why ?? 'the worker failed to return a result'} : validate(st, rec, got);
   if (v.verdict === 'duplicate') {
@@ -337,6 +422,8 @@ function collect(loop, rec) {
   try { proof = loop.policy?.proof?.(loop, rec, got) ?? {ok: false, verdict: 'failed', boundedOutput: 'this policy runs no proof'}; }
   catch (e) { proof = {ok: false, verdict: 'failed', boundedOutput: `the proof could not run: ${firstLine(e)}`}; }
   at.proof = {ok: proof.ok === true, verdict: proof.verdict ?? (proof.ok ? 'passed' : 'failed'), command: proof.command ?? null, output: boundedText(proof.boundedOutput, LOOP_TEXT_MAX)};
+  // The proof is over: a stop that landed while it ran ends the run here, and the attempt is neither filed nor accepted into it.
+  if (adoptPersistedEnd(loop)) return stoppedStep(loop);
   if (proof.ok === true) return accept(loop, rec, {got, changed: at.changed ?? [], proof});
   return failAttempt(loop, rec, at, {verdict: proof.verdict === 'timed out' ? 'timed out' : 'failed', output: proof.boundedOutput ?? null, hand: got.hand ?? at.hand, proof});
 }
@@ -345,11 +432,18 @@ function collect(loop, rec) {
 // task's pinned Write list. The comparison is taken again here, after the proof has run, so an edit made after the collect-time comparison is still the
 // run's own work. An attempt with no usable baseline at all, such as one reconciled from a restart, is taken to have written its Write paths, so the
 // task after it is never stopped by this run's own uncommitted edits.
-const withinWrite = (rec, p) => (rec.write ?? []).some(f => under(p, f));
+const withinWrite = (rec, p) => pathIn(p, rec.write);
 function ownedPaths(loop, rec, at, changed = []) {
   const out = new Set((changed ?? []).filter(p => withinWrite(rec, p)));
   const snap = [at?.baseline, loop.state.baseline].find(s => s && canCompare(loop, s)) ?? null;
-  if (!snap) { for (const f of rec.write ?? []) out.add(f); return [...out]; }
+  // No baseline to compare with (a run recovered from a restart): only the paths the worktree itself shows as changed are taken as this task's own
+  // work, so a Write path nothing wrote is never authorized unseen.
+  if (!snap) {
+    let dirty = [];
+    try { dirty = loop.host?.dirty?.(loop) ?? []; } catch { dirty = []; }
+    for (const p of dirty) if (withinWrite(rec, p)) out.add(p);
+    return [...out];
+  }
   for (const p of changedSince(loop, snap) ?? []) if (withinWrite(rec, p)) out.add(p);
   return [...out];
 }
@@ -366,7 +460,8 @@ function accept(loop, rec, {got, changed = [], proof = null}) {
   st.authorized = [...new Set([...st.authorized, ...ownedPaths(loop, rec, at, changed)])];
   st.current = null;
   st.state = st.tasks.every(t => t.state === 'passed') ? 'finished' : 'running';
-  loop.save();
+  // A stop written after the post-proof read but before this final save is the run's end: it is never replaced by the pass this step proposed.
+  if (loop.save().adopted) return stoppedStep(loop);
   return {action: 'accepted', task: rec.n, attempt: at.attempt, profile: at.profile, proof};
 }
 
@@ -385,7 +480,7 @@ function failAttempt(loop, rec, at, {verdict = 'failed', output = null, hand = n
   rec.state = 'pending';
   rec.retry = {profile: d.profile ?? at.profile, attempt: at.attempt + 1, failure: boundedText(output, LOOP_TEXT_MAX), diff: boundedText(diff, LOOP_TEXT_MAX)};
   st.current = null; st.state = 'running';
-  loop.save();
+  if (loop.save().adopted) return stoppedStep(loop);
   return {action: d.action, task: rec.n, attempt: at.attempt, next: rec.retry};
 }
 
@@ -419,6 +514,12 @@ export function recover(loop, hands = []) {
       rec.state = 'passed'; report.passed.push(rec.n);
       // Verified work is never repeated, and the edits that earned the pass are the run's own from here on: the task after it is not stopped by them.
       st.authorized = [...new Set([...(st.authorized ?? []), ...ownedPaths(loop, rec, rec.attempts.at(-1))])];
+      // A filed pass whose worker was left open — an interrupted or refused close at filing, or a host without close — is finished here through the same
+      // close path the filing uses; the evidence that earned the pass is never filed again.
+      if (h.filed === true || h.state === 'filed') {
+        const closed = closeLoopWorker({launcher: loop.policy?.launcher ?? null, file: h.file ?? null, h});
+        if (closed.line) (report.closed ??= []).push(closed.line);
+      }
       continue;
     }
     const a = Number(h.loop.attempt) || rec.attempts.length + 1;
@@ -530,19 +631,37 @@ export function stopLoopHost({launcher = null, host = null, env = process.env} =
   return {ok: false, why: 'no loop host is recorded'};
 }
 
-// ---- the execution policy: a plan's eligible tasks, run in the change's worktree on the loop's own hands
-// The tasks an execution run may take, in plan order up to the first task that is not eligible: a later eligible task is never taken before an earlier
-// one the planner does itself (a mixed plan is handed task by task instead).
-export function eligibleTasks(plan) {
+// ---- one task queue for the loop and the ordinary start
+// The plan ledger and the draft evidence in hand are read in one place, so `loop start`, `loop run` and `next` cannot see different queues: the ledger as
+// committed (falling back to the worktree's own file before anything is committed on the change branch), plus the answers already drafted.
+export function queueLedger(repo, name) {
+  const committed = readAt(repo, 'HEAD', planLedger(name));
+  if (committed !== null && committed !== undefined) return committed;
+  try { return readFileSync(join(repo, planLedger(name)), 'utf8'); } catch { return ''; }
+}
+export function pendingQueue(repo, name) {
+  return pendingTaskList(repo, name, queueLedger(repo, name), {extra: draftEvidence(repo, name)});
+}
+// The tasks an execution run may take: the eligible prefix of that pending work, never the full plan's prefix. A delivered ineligible task before the
+// reopened one is no obstacle, while an outstanding ineligible task still stops the queue there, so the loop never runs past work the planner does itself.
+const eligiblePrefix = pending => {
   const out = [];
-  for (const t of plan?.tasks ?? []) {
-    if (t.n === null) continue;
+  for (const t of pending ?? []) {
     if (!t.mechanical?.eligible) break;
     const a = assignmentOf(t, {actions: t.actions});
     out.push({n: t.n, write: a.write, read: a.read, profile: t.profile?.name ?? null});
   }
   return out;
-}
+};
+export const loopTasks = (repo, name) => eligiblePrefix(pendingQueue(repo, name));
+// What a start or `next` recommends the loop: only work whose every remaining task is eligible. A later task the planner does itself is gathered by the
+// direct hand, not by the mechanical loop, so a mixed plan keeps its approved shape.
+export const loopQueue = (repo, name) => {
+  const pending = pendingQueue(repo, name);
+  return pending.length && pending.every(t => t.mechanical?.eligible) ? eligiblePrefix(pending) : [];
+};
+
+// ---- the execution policy: a plan's eligible tasks, run in the change's worktree on the loop's own hands
 // Each attempt is handed on as the loop's own hand (`hand`, `unit: 'tasks'`, with the loop identity), so no planner notice or timer is set and the
 // result returns to the loop. The task's approved proof runs in code against the uncommitted worktree (`worktreeProof`); only after it passes is the
 // one settled evidence entry filed (`fileLoopEvidence`), and the planner is woken once, when the run finishes or stops.
@@ -550,14 +669,8 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
   const planNow = () => {
     try { return parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''); } catch { return null; }
   };
-  const tasks = () => {
-    const plan = planNow();
-    if (!plan) return [];
-    // The eligible prefix of the pending work, never the full plan's prefix: a delivered ineligible task before a reopened one is no obstacle, and
-    // neither is one the draft evidence already says is done, so the loop and the ordinary start read the same queue.
-    const pending = new Set(pendingTaskList(repo, name, null, {extra: draftEvidence(repo, name)}).map(t => t.n));
-    return eligibleTasks({tasks: plan.tasks.filter(t => pending.has(t.n))});
-  };
+  // The one queue the ordinary start reads too (`loopTasks`), so `loop start` and this process never see a different set of tasks.
+  const tasks = () => (planNow() ? loopTasks(repo, name) : []);
   // The dirty paths the run may take as its own, from the draft evidence and the tasks the plan holds now: `emptyLoop` seeds the record with them.
   const authorized = () => authorizedPaths({dirty: worktreeDirty(repo), entries: draftEvidence(repo, name), tasks: planNow()?.tasks ?? []});
   const taskOf = n => {
@@ -569,6 +682,9 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     // The session that started the run, read when the policy is made in the planner's own turn and saved in the loop record by engine(); a loop process
     // outside that session wakes it from the record instead of its own empty session (Task 7.1).
     plannerSession: me,
+    // The launcher is kept here for the one thing recovery must reach outside the run: closing a filed pass's worker session through the same path the
+    // filing uses. It starts nothing by itself.
+    launcher: l,
     tasks,
     authorized,
     profileFor: rec => (LOOP_PROFILES.includes(rec?.profile) ? rec.profile : PROFILE_DEFAULT),
@@ -598,8 +714,59 @@ export function executionPolicy({repo, name, ctx, limit = DEFAULT_LIMITS.proof, 
     notifyText: notifyText,
   };
 }
+// How long one read of a plain process's state waits before reading it again: short enough to notice a finish, long enough not to spin.
+const WORKER_SLICE_MS = 1000;
+const pidRef = ref => String(ref ?? '').startsWith('pid:');
+// The one worker check, for every launcher: whether the worker a hand was given to has come back. Paseo's `wait` answers for a session, and where the
+// host has no `wait` or the ref is a process (`pid:`, the plain `cli` launcher) the session or process state is read until it is no longer running or
+// the budget is spent. `permission` is a wait, not a failure, so a prompt costs the run no attempt. {state: 'idle' | 'timeout' | 'waiting' | 'failed' |
+// 'unknown', why, paused}. `sleep` and `clock` are given, so no test needs a real clock.
+export function workerCheck({launcher = null, ref = null, wait = DEFAULT_LIMITS.wait, env = process.env, slice = WORKER_SLICE_MS, sleep = null, clock = () => Date.now()} = {}) {
+  if (!ref) return {state: 'unknown', why: 'no session to read for this hand'};
+  if (!launcher) return {state: 'unknown', why: 'the host cannot read a session for this hand'};
+  if (operationsOf(launcher).wait === true && !pidRef(ref)) {
+    const w = waitWorker(launcher, ref, {timeout: wait, env, clock});
+    if (!w.ok) return {state: 'unknown', why: w.why};
+    if (w.state === 'timeout') return {state: 'timeout'};
+    if (w.state === 'permission') return {state: 'waiting', paused: true, why: w.detail || 'the worker is waiting for a permission answer'};
+    if (w.state === 'error') return {state: 'failed', why: w.detail || 'the worker session reports an error'};
+    return {state: 'idle', why: w.detail ?? null};
+  }
+  const budget = Math.max(0, Number(wait) || 0) * 1000, started = clock();
+  const pause = sleep ?? (ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.max(0, ms)));
+  for (let left = budget; ;) {
+    const s = workerState(launcher, ref);
+    if (s.state !== 'running') {
+      if (s.state === 'unknown') return {state: 'unknown', why: s.detail || 'the worker session cannot be read'};
+      if (s.state === 'failed') return {state: 'failed', why: s.detail || 'the worker session reports an error'};
+      return {state: 'idle', why: s.detail ?? null};
+    }
+    if (left <= 0) return {state: 'timeout'};
+    pause(Math.min(slice, left));
+    left = Math.min(left - slice, budget - (clock() - started));
+  }
+}
+
+// The one reading of a hand whose worker is no longer running: its result when it holds one, the hand's own failed settlement when the worker's return cannot
+// count, and `unknown` — a planner's stop, never a retry — when the hand cannot be settled at all. A terminal host error is carried into the reason of a failed
+// attempt, and into the reason of an unresolved one, so what the session said is never lost. {state: 'returned' | 'failed' | 'unknown', why, hand, text, run, task}
+function settleThroughHand(ctx, {repo, loop, task, id, hostWhy = null} = {}) {
+  let taken;
+  try { taken = handWait(ctx, {id, timeout: 0}); }
+  catch (e) { return {state: 'unknown', why: `the hand cannot be read${hostWhy ? ` (${hostWhy})` : ''}: ${firstLine(e)}`, hand: id}; }
+  if (taken.state === 'returned') {
+    let text = taken.text ?? null;
+    if (!text) { try { text = readFileSync(join(repo, HAND, id, 'result.md'), 'utf8'); } catch { /* validated as malformed */ } }
+    return {state: 'returned', text, hand: id, run: loop.run, task, why: null};
+  }
+  // The hand itself settled the return as failed: the attempt is a failed one, and the one retry may follow it.
+  if (taken.state === 'failed') return {state: 'failed', why: hostWhy ? `${hostWhy}; the worker's return cannot count` : `the worker's return cannot count`, hand: id};
+  // Anything else is unsettled: the hand is still out, or its state cannot be read. It is a stop to look at, not a failure to retry.
+  return {state: 'unknown', why: `the hand is ${taken.state}${hostWhy ? ` (${hostWhy})` : ''}, so the attempt cannot be settled`, hand: id};
+}
+
 // The host of the execution policy's outside world: the hand-over, its session, the worktree's snapshots and diff.
-export function executionHost({repo, ctx, wait = DEFAULT_LIMITS.wait, clock = () => Date.now()} = {}) {
+export function executionHost({repo, ctx, wait = DEFAULT_LIMITS.wait, clock = () => Date.now(), slice = WORKER_SLICE_MS} = {}) {
   const l = ctx?.launcher ?? null;
   const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.max(0, ms));
   return {
@@ -613,16 +780,17 @@ export function executionHost({repo, ctx, wait = DEFAULT_LIMITS.wait, clock = ()
     },
     result(loop, {task, attempt, hand: id, ref}) {
       if (!l || !ref) return {state: 'unknown', why: 'the host cannot read a session for this hand', hand: id};
-      const w = waitWorker(l, ref, {timeout: wait, env: ctx?.env ?? process.env});
-      if (!w.ok) return {state: 'unknown', why: w.why, hand: id};
+      let w;
+      try { w = workerCheck({launcher: l, ref, wait, env: ctx?.env ?? process.env, clock, slice, sleep}); }
+      catch (e) { w = {state: 'unknown', why: firstLine(e)}; }
       if (w.state === 'timeout') return {state: 'timeout', hand: id};
-      const taken = handWait(ctx, {id, timeout: 0});
-      if (taken.state === 'returned') {
-        let text = taken.text ?? null;
-        if (!text) { try { text = readFileSync(join(repo, HAND, id, 'result.md'), 'utf8'); } catch { /* validated as malformed */ } }
-        return {state: 'returned', text, hand: id, run: loop.run, task, why: null};
-      }
-      return {state: 'failed', why: taken.state === 'failed' ? `the worker's return cannot count` : `the hand is ${taken.state}`, hand: id};
+      // A permission prompt, and a worker the host cannot read yet, keep the loop waiting: neither is a failed attempt, so neither is retried.
+      if (w.state === 'waiting') return {state: 'waiting', why: w.why, paused: w.paused === true, hand: id};
+      if (w.state === 'unknown') return {state: 'unknown', why: w.why, hand: id};
+      // A worker that has finished — quietly, or with the session's last state an error — is settled through its hand before anything is decided: the result it
+      // left is taken in, or the failed hand is settled. The session's terminal error is never the answer itself, so a worker that already wrote a result is not
+      // called failed and retried over it, and a take-in that stays unresolved is the planner's stop rather than leave to launch a second worker.
+      return settleThroughHand(ctx, {repo, loop, task, id, hostWhy: w.state === 'failed' ? w.why ?? 'the worker session reports an error' : null});
     },
     snapshot: () => snapshotOf(repo),
     changed(loop, snap) { if (!usableSnapshot(snap)) return []; const now = snapshotOf(repo); return [...new Set([...changedPaths(snap, now, 'index'), ...changedPaths(snap, now, 'worktree')])]; },
@@ -663,7 +831,8 @@ export function readLoopHands(repo, run) {
     let h = null;
     try { h = JSON.parse(readFileSync(join(folder, 'hand.json'), 'utf8')); } catch { continue; }
     if (!h || !(h.owner === LOOP_OWNER || h.owner === 'loop') || h.loop?.run !== run) continue;
-    const rec = {...h, result: null};
+    // The hand's own record is named so that recovery can finish a close on the file the filing leaves.
+    const rec = {...h, result: null, file: join(folder, 'hand.json')};
     try { rec.result = {text: readFileSync(join(folder, 'result.md'), 'utf8')}; } catch { /* no result file */ }
     out.push(rec);
   }

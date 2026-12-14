@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
 import {openAndPlan} from './flow.mjs';
-import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal, sameFolder} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -311,13 +311,28 @@ test('startWorker reports Paseo\'s own error: its JSON message after the warning
   assert.throws(() => startWorker(only.l, o), /^Error: Warning: old flag$/);
 });
 
-test('startWorker gives the Error: line of a several-line JSON message', () => {
+test('startWorker gives the Error: line of a several-line JSON message once, without doubling the host\'s prefix', () => {
   const o = {workspace: null, cwd: '/', title: 'T', provider: 'x', model: 'm', thinking: 'low', labels: {}, prompt: 'p'};
   const msg = 'Failed to create agent: refused\nWarning: old flag\nWarning: other\nError: Model "x" not found in provider pi';
   const f = fakePaseo({'run': {err: JSON.stringify({error: {message: msg}}), code: 1}});
-  assert.throws(() => startWorker(f.l, o), /^Error: Error: Model "x" not found in provider pi$/);
+  assert.throws(() => startWorker(f.l, o), /^Error: Model "x" not found in provider pi$/);
   const g = fakePaseo({'run': {err: JSON.stringify({error: {message: 'Warning: w\nplain reason\nmore'}}), code: 1}});
   assert.throws(() => startWorker(g.l, o), /^Error: plain reason$/);
+  const one = fakePaseo({'run': {err: JSON.stringify({error: {message: 'Error: Model "x" not found in provider pi'}}), code: 1}});
+  assert.throws(() => startWorker(one.l, o), /^Error: Model "x" not found in provider pi$/);
+});
+
+test('sameFolder compares host-native folder paths: separators, drive letter and case on Windows, real paths on POSIX', () => {
+  assert.equal(sameFolder('C:\\Users\\x\\wt', 'c:/users/X/WT'), true, 'a Windows path by its drive letter and separators, case-insensitively');
+  assert.equal(sameFolder('C:\\Users\\x\\wt\\', 'C:\\Users\\x\\wt'), true, 'a trailing separator does not change the folder');
+  assert.equal(sameFolder('D:\\Users\\x\\wt', 'C:\\Users\\x\\wt'), false, 'another drive is another folder');
+  assert.equal(sameFolder('C:\\Users\\x\\wt\\other', 'C:\\Users\\x\\wt'), false, 'a folder inside it is not it');
+  assert.equal(sameFolder('/r/wt/', '/r/wt'), true, 'a POSIX path by its real path, whatever form it takes');
+  assert.equal(sameFolder('/r/wt', '/r/other'), false, 'another POSIX folder is not it');
+  assert.equal(sameFolder('C:\\r\\wt', '/r/wt'), false, 'a Windows path is not a POSIX one');
+  assert.equal(sameFolder('/r/wt', 'C:\\r\\wt'), false, 'and the other way round');
+  assert.equal(sameFolder('r/wt', '/r/wt'), false, 'a relative path is never the folder asked for');
+  assert.equal(sameFolder(null, '/r/wt'), false);
 });
 
 test('startWorker marks a start that may have happened as uncertain: exit 0 without a readable id', () => {

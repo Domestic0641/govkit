@@ -6,12 +6,14 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync, writeFileSync, mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
-import {Refusal, start, route} from '../../govkit/bin/lib/action.mjs';
-import {engine, memoryStore, runLoop, taskRec, executionPolicy} from '../../govkit/bin/lib/loop.mjs';
-import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX} from '../../govkit/bin/lib/hand.mjs';
+import {Refusal, start, route, sha1, ensureExcluded} from '../../govkit/bin/lib/action.mjs';
+import {engine, memoryStore, emptyLoop, runLoop, taskRec, executionPolicy, recover, readLoopHands} from '../../govkit/bin/lib/loop.mjs';
+import {loopPacket, loopIdentity, isLoopHand, LOOP_MAX, pinnedProblem, retryProblem} from '../../govkit/bin/lib/hand.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {parsePlan, assignmentOf} from '../../govkit/bin/lib/plan.mjs';
+import {snapshotOf} from '../../govkit/bin/lib/deliver.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, refused, HPLAN} from './hand-shared.mjs';
 
 after(cleanup);
@@ -140,6 +142,23 @@ test('a loop-owned hand sets no planner notice or timer, its packet is minimal, 
   const again = fileLoopEvidence(x, {id: r.id});
   assert.equal(again.filed, true); assert.match(again.output, /already filed/);
   assert.equal(readFileSync(evidence, 'utf8'), text, 'filing twice appends nothing twice');
+}));
+
+// Task 4: the loop's worker has finished its task, so filing the one settled entry closes its session and records that it was closed.
+test('filing a loop-owned result closes the loop worker\'s session and marks it closed', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls} = fake({archive: {out: {}}}), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const ref = handJson(wt, r.id).ref;
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'CLOSE-MARK'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  assert.equal(handJson(wt, r.id).closed, undefined, 'taking it in for the loop leaves the session open');
+  assert.equal(calls().filter(c => c[0] === 'archive').length, 0, 'and closes nothing');
+  const filed = fileLoopEvidence(x, {id: r.id});
+  assert.equal(filed.filed, true); assert.match(filed.output, new RegExp(`session ${ref} closed`));
+  assert.equal(handJson(wt, r.id).closed, true);
+  assert.deepEqual(calls().filter(c => c[0] === 'archive').map(c => c[1]), [ref], 'the loop worker\'s session is closed once');
 }));
 
 test('a valid result is still only the loop\'s to file: another hand is not loop-owned and its filing is refused by the loop', () => inRepo(repo => {
@@ -322,4 +341,147 @@ test('a failed attempt pinned at the same commit still refuses a retry whose pin
   writeFileSync(join(dir, 'hand.json'), JSON.stringify({...head, id, started: '2027-01-01T00:00:00.000Z', state: 'returned', taken: true, passed: false,
     assignment: {...head.assignment, taskSha1: 'the terms the plan no longer holds'}}, null, 2));
   refused('retry-boundary', () => hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 2, profile: 'cheap-executor'}}), /taskSha1/);
+}));
+
+// A folder Write target reads the same on both sides of a hand-over: the return check and the retry check both accept a file under it, and both still
+// refuse a path outside it. The plan is read straight from HEAD here, so the two checks are given their own pinned assignment without a review.
+const FOLDER_PLAN = `# Plan: p1
+
+## Tasks
+
+### 1. Add notes
+
+Realizes: Notes can be searched
+
+Write: \`notes/\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- 1.1 \`new: notes/a.txt\`: the notes file is made
+
+Proof: \`test -f notes/a.txt\` shows the notes file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`;
+const pinnedReturn = () => `entry: 1
+kind: evidence
+record: plan-ledger
+plan: p1
+action: execute
+route: pending
+date: 2026-12-14
+session: s1
+base: abc1234
+summary: notes
+
+task: 1
+outcome: done
+worker: hand-1
+
+## Proof observed
+
+- Command: test -f notes/a.txt
+- Expected: shows the notes file is there
+
+## Findings
+
+none
+`;
+test('a folder Write target is accepted by both the return check and the retry check, and a path outside it is refused by both', () => inRepo(repo => {
+  mkdirSync(join(repo, 'plans', 'p1'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'p1', 'plan.md'), FOLDER_PLAN);
+  const folder = join(repo, '.govkit', 'hand', 'tasks-20260101000000');
+  mkdirSync(folder, {recursive: true});
+  ensureExcluded(repo);   // the hand folder is outside the comparison, as it is in a change's worktree
+  execFileSync('git', ['-C', repo, 'add', '-A'], {stdio: 'ignore'});
+  execFileSync('git', ['-C', repo, 'commit', '-q', '-m', 'plan'], {stdio: 'ignore'});
+  const head = execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
+  const task = parsePlan(FOLDER_PLAN).tasks[0], block = FOLDER_PLAN.slice(FOLDER_PLAN.indexOf('### 1.')).trimEnd();
+  const terms = {...assignmentOf(task, {actions: task.actions}), taskSha1: sha1(block)};
+  const before = snapshotOf(repo), assignment = {...terms, snapshot: before};
+  const previous = {id: 'tasks-20260101000000', plan: 'p1', target: 'p1', unit: 'tasks', head, state: 'returned', passed: false,
+    started: '2026-01-01T00:00:00.000Z', assignment};
+  writeFileSync(join(folder, 'hand.json'), JSON.stringify(previous));
+  mkdirSync(join(repo, 'notes'));
+  writeFileSync(join(repo, 'notes', 'a.txt'), 'the notes file\n');
+  // The return check: the edit under the folder is inside the task's Write list.
+  assert.equal(pinnedProblem(repo, {plan: 'p1', head, assignment}, pinnedReturn()), null, 'a file under the folder is inside the Write list');
+  // The retry check: the same edit is compared the same way with the state the earlier attempt pinned.
+  assert.equal(retryProblem(repo, {label: 'p1'}, assignment, snapshotOf(repo)), null, 'the retry reads the folder the same way');
+  // A path outside the folder is still outside, on both checks.
+  writeFileSync(join(repo, 'loose.txt'), 'outside the task\n');
+  assert.match(pinnedProblem(repo, {plan: 'p1', head, assignment}, pinnedReturn()).why, /outside the task's Write list/);
+  assert.match(retryProblem(repo, {label: 'p1'}, assignment, snapshotOf(repo)), /outside task 1's Write list/);
+}));
+
+// ---- corrective regressions for the close after a filing (plan execution-loop-fixes, task 9): a close that an interrupted or refused filing
+// never made is retried, a host that cannot close is reported rather than skipped, and neither retry appends the evidence again.
+
+test('a close refused after the filing is retried by the next filing, and the evidence is not appended again', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'REFUSED-CLOSE-MARK'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  const first = fileLoopEvidence(x, {id: r.id});
+  assert.equal(first.filed, true);
+  assert.match(first.output, /was not closed: the daemon refused the archive/, 'the refused close is said, not swallowed');
+  assert.equal(handJson(wt, r.id).filed, true);
+  assert.equal(handJson(wt, r.id).closed, undefined, 'the session is still open');
+  const filedOnce = readFileSync(evidence, 'utf8');
+  // The host is there again: the same filing writes no second entry and finishes the close it did not make.
+  set({archive: {out: {}}});
+  const again = fileLoopEvidence(x, {id: r.id});
+  assert.equal(again.filed, true);
+  assert.match(again.output, new RegExp(`session ${ref} closed`), 'the interrupted close is retried by the later filing');
+  assert.equal(handJson(wt, r.id).closed, true);
+  assert.equal(readFileSync(evidence, 'utf8'), filedOnce, 'retrying the close files nothing again');
+  assert.deepEqual(calls().filter(c => c[0] === 'archive').map(c => c[1]), [ref, ref], 'one refused close, then the close that worked');
+}));
+
+test('a filing on a host that cannot close a session says the worker was left open, and still files the entry once', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const ref = handJson(wt, r.id).ref;
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'NO-CLOSE-MARK'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  // A launcher whose adapter has no close at all, as a plain `cli` host is: the filing stands, and the open worker is reported.
+  const filed = fileLoopEvidence(ctx(wt, {launcher: {kind: 'cli', cli: process.execPath}}), {id: r.id});
+  assert.equal(filed.filed, true);
+  assert.match(filed.output, new RegExp(`session ${ref}`));
+  assert.match(filed.output, /cannot close a session/, 'the host that cannot close is named, not skipped silently');
+  assert.match(readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8'), /NO-CLOSE-MARK/);
+  assert.equal(handJson(wt, r.id).filed, true);
+  assert.equal(handJson(wt, r.id).closed, undefined);
+}));
+
+test('a recovered filed pass retries the close its filing never finished, without filing the entry again', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l, calls, set} = fake({archive: {code: 1, err: 'the daemon refused the archive'}}), x = ctx(wt, {launcher: l});
+  const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+  const ref = handJson(wt, r.id).ref, evidence = join(drafts(wt), 'plan-ledger.evidence.md');
+  writeFileSync(join(wt, '.govkit', 'hand', r.id, 'result.md'), doneResult(wt, r.id, 'RECOVERED-CLOSE-MARK'));
+  assert.equal(handWait(x, {id: r.id}).state, 'returned');
+  assert.equal(fileLoopEvidence(x, {id: r.id}).filed, true);
+  assert.equal(handJson(wt, r.id).closed, undefined, 'the filing stands and its close did not happen');
+  const before = readFileSync(evidence, 'utf8');
+  // A loop restart reconciles the filed hand as a pass, and the close that was never made is finished there.
+  set({archive: {out: {}}});
+  const host = {snapshot: () => null, usable: () => false, changed: () => [], dirty: () => [], diff: () => '', notify: () => ({ok: true})};
+  // The record the interrupted run left: its first task is out, and the hand it was given is the one filed above.
+  const store = memoryStore(), saved = emptyLoop({plan: 'p1', run: 'r1', tasks: [{n: 1, write: ['search.txt']}], now: 1000});
+  saved.started = true; saved.state = 'running'; store.save(saved);
+  const loop = engine({plan: 'p1', run: 'r1', policy: realPolicy(wt, x), host, store, clock: () => 2000});
+  const rec = recover(loop, readLoopHands(wt, 'r1'));
+  assert.deepEqual(rec.passed, [1], 'the filed pass is never repeated');
+  assert.equal(readFileSync(evidence, 'utf8'), before, 'recovery files nothing again');
+  assert.equal(handJson(wt, r.id).closed, true, 'the close the filing never finished is retried on recovery');
+  assert.deepEqual(calls().filter(c => c[0] === 'archive').map(c => c[1]), [ref, ref]);
 }));

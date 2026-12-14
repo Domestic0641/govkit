@@ -6,12 +6,12 @@ import assert from 'node:assert/strict';
 import {writeFileSync, readFileSync, existsSync, rmSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
-import {hand, handWait, handStop, handAgain, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, handStop, handAgain, handReconcile, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
 import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
 import {git, KIT, toMeaning, built} from './fixtures.mjs';
 import {SEP, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, passReview, P, fillText} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writeResult, cleanup, service, refused, packetOf, skeleton, planned, passReview, P, fillText, HPLAN} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -440,6 +440,38 @@ test('the status says of each hand-over whether its worker is out and for how lo
   });
 });
 
+// Task 4: the loop's own hands are the loop's. A routine check never takes one in, moves its work or sets a timer for it, and the status
+// shows the loop under `## Loop` rather than its hands as this change's workers.
+const LOOP_TASK_PLAN = HPLAN().replace(/### 1\. Add search[\s\S]*?\nWhere: a worker\n/, `### 1. Add search
+
+Realizes: Notes can be searched
+
+Write: \`search.txt\`
+
+Read: \`README.md\`
+
+Mechanical: eligible
+
+- 1.1 \`new: search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file is there
+Where: a worker
+Profile: cheap-executor: a mechanical edit a command proves
+`);
+
+test('a routine check and the status leave a loop-owned hand to the loop in every state, and ask the host nothing', () => {
+  for (const state of ['launching', 'running', 'unknown']) inRepo(repo => {
+    const wt = planned(repo, undefined, false, LOOP_TASK_PLAN); passReview(wt);
+    start(ctx(wt), {action: 'execute', ...P});
+    const {l, calls} = fake(), x = ctx(wt, {launcher: l});
+    const r = hand(x, {...P, unit: 'tasks', loop: {run: 'r1', task: 1, attempt: 1, profile: 'cheap-executor'}});
+    rec(wt, r.id, {state});
+    const before = calls().length;
+    assert.equal(handCheck(x, {name: 'p1'}).output, '', `${state}: the check leaves it alone`);
+    assert.ok(!status(x).output.includes(`- ${r.id}:`), `${state}: the status does not list it as a worker`);
+    assert.equal(calls().length, before, `${state}: the host is not asked for its state, a timer or a session`);
+  });
+});
+
 test('a removal of the old timer that fails leaves the old id in the record and sets no second timer', async () => {
   const svc = await service();
   inRepo(repo => {
@@ -518,6 +550,76 @@ test('research returned at meaning is filed in the started change workspace, and
   assert.match(reportOf(wt), /summary: meaning-stage report/);
   assert.equal(JSON.parse(readFileSync(startFile, 'utf8')).action, 'planning');
   assert.equal(stageOf(wt, t), 'meaning');
+}));
+
+// ---- task 6: an uncertain planner hand is settled by what the owner saw in Paseo
+// A planner hand made at the intent stage, then left as a start that may have happened: the record an uncertain launch writes.
+const uncertainPlanner = repo => {
+  begin(repo);
+  const brief = join(repo, '.govkit', 'brief.md');
+  writeFileSync(brief, 'a brief\n');
+  const {l} = fakeResearch(repo), env = {...ME}, x = ctx(repo, {launcher: l, env});
+  const {id} = hand(x, {name: 'p1', unit: 'planning', brief});
+  rec(repo, id, {state: 'unknown', ref: undefined, why: 'the start may have happened: paseo run gave no JSON: no json'});
+  return {x, id};
+};
+
+test('an uncertain planner hand is settled by attaching the session that did start, and the hand is handed on again', () => inRepo(repo => {
+  const {x, id} = uncertainPlanner(repo);
+  // The two refusals that see it name the command that settles it.
+  assert.match(handWait(x, {id}).output, new RegExp(`govkit hand reconcile ${id} --ref <session>`));
+  refused('planner-uncertain', () => refuseWhilePlanner(x, 'p1'), new RegExp(`govkit hand reconcile ${id}`));
+  // Settled one way: a session that is there is attached, and the record says what the uncertain start was.
+  const r = handReconcile(x, {id, ref: 'n7'});
+  assert.equal(r.state, 'handed-on'); assert.equal(r.ref, 'n7');
+  const h = handJson(repo, id);
+  assert.equal(h.state, 'handed-on'); assert.equal(h.ref, 'n7'); assert.equal(h.why, undefined);
+  assert.match(h.uncertainWhy, /the start may have happened/); assert.equal(h.reconciledBy, 'me'); assert.ok(h.reconciledAt);
+  assert.match(r.output, /session n7 is the planner/);
+  // A hand that is no longer uncertain has nothing to settle, and it is not a planner hand that is reconciled here either.
+  refused('not-uncertain', () => handReconcile(x, {id, ref: 'n7'}), /nothing to reconcile/);
+}));
+
+test('an uncertain planner hand is settled by recording that no session started, and the change is free again', () => inRepo(repo => {
+  const {x, id} = uncertainPlanner(repo);
+  const r = handReconcile(x, {id, notStarted: true, why: 'no session labelled govkit-hand=' + id + ' in Paseo'});
+  assert.equal(r.state, 'failed');
+  const h = handJson(repo, id);
+  assert.equal(h.state, 'failed'); assert.match(h.why, /^confirmed not started: no session labelled/);
+  assert.equal(h.reconciledBy, 'me'); assert.ok(h.ended);
+  assert.match(r.output, /no session started/);
+  // Nothing holds the change now: no uncertain planner refuses the next command, and planning may be handed on again.
+  refuseWhilePlanner(x, 'p1');
+  const again = hand(x, {name: 'p1', unit: 'planning', brief: join(repo, '.govkit', 'brief.md')});
+  assert.notEqual(again.id, id); assert.equal(handJson(repo, again.id).state, 'handed-on');
+}));
+
+test('hand reconcile takes one of its two forms, a reason with --not-started, and only a planner hand', () => inRepo(repo => {
+  const {x, id} = uncertainPlanner(repo);
+  refused('bad-reconcile', () => handReconcile(x, {id}), /--ref <session>.*--not-started/);
+  refused('bad-reconcile', () => handReconcile(x, {id, ref: 'n7', notStarted: true, why: 'it did not start'}), /one way/);
+  refused('no-why', () => handReconcile(x, {id, notStarted: true}), /--why/);
+  assert.equal(handJson(repo, id).state, 'unknown', 'a refused reconcile writes nothing');
+  refused('no-such-hand', () => handReconcile(x, {id: 'planning-20260101000000', ref: 'n1'}), /no hand/);
+}));
+
+test('hand reconcile refuses a hand that is not a planner hand, which the wait settles instead', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    const {x, id} = handedOut(repo, svc);
+    refused('not-a-planner-hand', () => handReconcile(x, {id, ref: 'n1'}), /not a planner hand/);
+    assert.equal(handJson(repo, id).state, 'running', 'the hand is left as it was');
+  });
+});
+
+test('hand reconcile is a form of hand on the command line, and its two forms are checked first', () => inRepo(repo => {
+  // The command reads the folder it is run in, so the hand-id assertion is made in a disposable checkout of its own: no source checkout is
+  // needed around the kit, and the run leaves nothing behind.
+  const run = a => spawnSync(process.execPath, [KIT, 'hand', ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none'}});
+  assert.match(run(['reconcile', 'planning-20260101000000']).stderr, /hand reconcile needs --ref <session>, or --not-started/);
+  assert.match(run(['reconcile', 'planning-20260101000000', '--not-started']).stderr, /--not-started needs --why/);
+  assert.match(run(['reconcile', 'planning-20260101000000', '--ref', 'n1', '--not-started', '--why', 'x']).stderr, /hand reconcile needs --ref <session>, or --not-started/);
+  assert.match(run(['reconcile', 'planning-x', '--ref', 'n1']).stderr, /is not a hand id/);
 }));
 
 // ---- atomic task return: the pinned terms and the edit boundary decide whether a pass counts (plan atomic-task-slicing)
