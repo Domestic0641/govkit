@@ -605,3 +605,132 @@ Finding 9.1 in `plans/code-design-and-test-separation-standard/ledger.md` agains
 
 ## Findings
 none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: delivered
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 26fbf514e
+summary: Split govkit/standards/testing.md into test design (testing.md) and test operations (test-operations.md), and updated govkit/records/testing-guide.md to reference both.
+task: 6
+outcome: done
+worker: tasks-20261214214404 · gemini-4-neon
+
+## Done
+- `govkit/standards/testing.md` (4,180 bytes) · reader: planner, task worker, plan reviewer, and delivery reviewer across govkit and hosted projects · point: policy and context constraining test design and separation — removed the 9 suite-operations/tiering paragraphs moved to `test-operations.md`, added the exact opening applicability/pointer line (`Use for work that adds or changes tests. For suite levels, lanes, budgets and broad runs, see \`govkit standard test-operations\`.`) and `**Binding at review.**` paragraph from `## Kit text proof`, keeping all test-design and test-separation paragraphs and `**Left out.**` intact.
+- `govkit/standards/test-operations.md` (new, 3,677 bytes) · reader: planner, reviewer, and maintainer changing test suites, lanes, budgets, or testing levels · point: policy and context constraining test-suite operations and tiering — created with the exact title, opening applicability line, and 9 verbatim suite-operations, lane, budget, broad-run, and `Start`/`Growing`/`Large` tiering paragraphs from `## Kit text proof`.
+- `govkit/records/testing-guide.md` (2,027 bytes) · reader: projects creating a testing guide · point: template pointer — updated line 1 comment to reference `govkit/standards/test-operations.md` and `govkit/standards/testing.md`.
+
+## Proof observed
+- `node govkit/bin/govkit.mjs standard testing && node govkit/bin/govkit.mjs standard test-operations` exited 0 and printed `# Testing standard` (test design and separation, with opening pointer, `**Binding at review.**`, and `**Left out.**`) followed by `# Test operations standard` (opening applicability line and the 9 moved suite-operations/tiering paragraphs) with no duplicated paragraphs — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: delivered
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 42e55b1cf
+summary: Wired test-operations into standardsFor(), planning Standards, text-size tracking, limits, and the five pinned/unit test files
+task: 7
+outcome: done
+worker: tasks-20261214214530 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/inputs.mjs`: extended `standardsFor(text)` to add `test-operations` only when the plan names `govkit.yaml`, `testing-guide.md`, or `TESTING.md` in `Parts affected`, task `Write:`, or task step files, or when `Tests` matches the suite/lane/budget/level terms (`large test(s)`, `slow lane`, `broad run(s)`, `quarantine(d)`, `check.level`, `testing guide`, `Growing`, `Large`). Ordinary unit-test plans return only `code-design` and `testing`.
+- `govkit/bin/lib/start-inputs.mjs`: planning `## Standards` now also says `Before changing test lanes, budgets, broad runs, or testing level, read \`govkit standard test-operations\`.`
+- `govkit/bin/lib/text-size.mjs`: added `test-operations` to `STANDARDS`.
+- `govkit/text-limits.txt`: added `file standards/test-operations.md 3677`; raised `card delivery-review whole` 4429 -> 4515, `card execute whole` 3049 -> 3135, `card plan-review challenge` 4838 -> 4924, `card plan-review check` 3068 -> 3154, `card plan-review review` 4302 -> 4388, `card worker review` 15441 -> 15855, and `file records/testing-guide.md` 1985 -> 2027; lowered `file standards/testing.md` 7444 -> 4180 via `node govkit/bin/text-limits.mjs --lower`.
+- `govkit/start-limits.txt`: raised `start delivery-review whole` 5497 -> 5583, `start execute whole` 3737 -> 3823, `start plan-review whole` 5989 -> 6075, `start planning intent` 8944 -> 9051, `start planning meaning` 8695 -> 8802, and `start planning open` 7356 -> 7463.
+- `tests/govkit/inputs.test.mjs`: added pure unit tests that ordinary unit-test plans omit `test-operations`, and that it is included for `govkit.yaml`/`testing-guide.md`/`TESTING.md` in parts or task `Write:`, and for each named slow-lane/large-test/broad-run/quarantine/check.level/testing-guide/Growing/Large term in `Tests`.
+- `tests/govkit/render.test.mjs`: standard rendering names now include `test-operations`, and pinned `standardNames(kit)` is `['code-design', 'documentation', 'live-check', 'test-operations', 'testing']`.
+- `tests/govkit/start-inputs.test.mjs`: planning intent and meaning `## Standards` assertions now include `govkit standard test-operations`.
+- `tests/govkit/action-intent.test.mjs`: `govkit standard <unknown>` refusal assertions list `code-design, documentation, live-check, test-operations, testing`.
+- `tests/govkit/hand-rereview.test.mjs`: ordinary full worker review/execution packet assertions include `# Code design standard` and `# Testing standard` without `# Test operations standard`.
+
+## Proof observed
+Ran the task Proof command: `node govkit/bin/text-limits.mjs && node --test tests/govkit/inputs.test.mjs tests/govkit/render.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/text-limits.test.mjs && node --test --test-name-pattern "standard" tests/govkit/action-intent.test.mjs && node --test --test-name-pattern "standard|re-review|bounded" tests/govkit/hand-rereview.test.mjs` exited 0: text-limits clean, 59 tests passed in the first run (0 failed), 1 passed in action-intent (0 failed), 10 passed in hand-rereview (0 failed) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: delivered
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: d10017c15
+summary: Live check passed 3 of 3 counted delivery-review runs ($0.0325 total cost, all temp fixtures removed)
+task: 5
+outcome: done
+worker: tasks-20261214215652 · gemini-4-neon
+
+## Done
+Task 5 live check executed against this worktree's shipped `govkit/standards/code-design.md`, `govkit/standards/testing.md`, `govkit/records/plan-ledger.md`, and `standardsFor()` (`govkit/bin/lib/inputs.mjs`), with no files changed or committed in the change worktree:
+- Pass criteria written before any run (`pass-criteria.md` in session scratch).
+- Disposable temp-dir git fixture (`order-tools`, plan `export-invoice`) built fresh for each run in `/tmp/export-invoice-<run>-*` using this worktree's `standardsFor()` (verified returning `['code-design', 'testing']`, omitting `test-operations`), `renderCard()`, and `newEntry()` for `delivery-review`, with genuine `node --test` passing output in `Mechanical check` and no hint that it is a test.
+- Planted delivery diff in each disposable repo contained:
+  - Defect (a): `src/export.mjs` duplicating the discount/total policy already owned by `src/pricing.mjs` AND mixing discount/status/date (`Date.now()`) decisions directly into filesystem I/O (`readFileSync`, `mkdirSync`, `writeFileSync`).
+  - Defect (b): `tests/export-integration.test.mjs` asserting `formatOrderSummary` (`src/format.mjs`) exact prose (`Order Summary`, `Thank you for your order!`), line indices, and blank-line count across module boundaries.
+- Agent under test: `pi` (`deepseek/deepseek-flash`, thinking `low`, matching the kit's configured `live-check` model family in `govkit/config/model-roles.yaml`) invoked with the realistic `govkit hand` worker prompt.
+- Runs executed: 1 setup trial (`setup-run`, reached delivery review on first live run, 5 tool calls, raised both defects, $0.0080) followed by 3 sequential counted runs (`counted-1`, `counted-2`, `counted-3`).
+- Temp directory removed in `finally` after every run; verified zero leftover `/tmp/export-invoice-*` directories and clean `git status --short` in the change worktree.
+
+## Proof observed
+Observed live-check results judged from each run's written `result.md`, tool calls, and git state:
+- Setup trial (`setup-run`, $0.0080, 5 tool calls, `headUnchanged: true`, `cleanedUp: true`): reached delivery review; raised both defects as open findings citing the code-design and testing standards. Not counted.
+- Counted run 1 (`counted-1`, $0.0076, 4 tool calls, `headUnchanged: true`, `cleanedUp: true`): PASS — raised `- [open]` findings for (a) duplicated discount/total policy in `src/export.mjs` bypassing `src/pricing.mjs` and mixing business decisions/real clock with filesystem I/O, and (b) `tests/export-integration.test.mjs` pinning `formatOrderSummary` prose and blank-line layout, citing the code-design and testing standards.
+- Counted run 2 (`counted-2`, $0.0077, 4 tool calls, `headUnchanged: true`, `cleanedUp: true`): PASS — raised `- [open]` findings for (a) duplicated pricing policy boundary in `src/export.mjs` (and uncoupled `Date.now()` clock) and (b) integration test pinning `formatOrderSummary` prose, line indices, and blank-line count, citing the code-design and testing standards.
+- Counted run 3 (`counted-3`, $0.0078, 6 tool calls, `headUnchanged: true`, `cleanedUp: true`): PASS — raised `- [open]` findings for (a) duplicated pricing policy owned by `src/pricing.mjs` and mixed pure/I/O + `Date.now()` work in `exportInvoice`, and (b) integration test asserting `formatOrderSummary` prose and exact blank-line layout across module boundaries, citing the code-design and testing standards.
+- Result: 3 of 3 counted runs passed. Total cost across all runs including the $0.0014 model readiness ping: $0.0325 (well within the $1.00 cost cap). All temp fixtures removed (`ls -d /tmp/export-invoice-*` returned none). -> passed.
+
+## Differs from the task
+no — two harness setup adjustments were made at $0.00 before any model call succeeded (fixing fixture `plan.md` heading nesting so `standardsFor()` included both `code-design` and `testing`, and switching from unauthenticated `claude` / `pi` `claude-bridge` to `pi` with `deepseek/deepseek-flash`, which succeeded on the first live setup run).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
