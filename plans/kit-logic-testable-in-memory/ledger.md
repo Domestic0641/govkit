@@ -490,3 +490,170 @@ none
 
 ## Findings
 - [note] Most scratch-repository tests in these four files were retained as shell/wiring coverage; any further move of pure cases into `pure` tests can proceed without new production seams.
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: kit-logic-testable-in-memory
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: none needed
+base: 727306c53
+summary: Delivery review finds 3 open findings: Task 6 breaks routeRun (84 failing tests in project check, including const reassignment of r and 4 refusal regressions), Task 1's proof fails in the snapshot directory (no .git), and Tasks 4–6 added in-memory tests without replacing the slow scratch-repo pure-decision tests (project check still 373.1 s > 360 s target).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node -e "const fs=require('fs'),cp=require('child_process');const lib=['action','hand','deliver','complete','loop'].map(n=>{const p='govkit/bin/lib/'+n+'.mjs',s=fs.readFileSync(p,'utf8');const commits=cp.execSync('git log -n 100 --oneline -- '+p,{encoding:'utf8'}).trim().split('\n').filter(Boolean).length;const io=(s.match(/\b(execFileSync|spawnSync|readFileSync|writeFileSync)\b/g)||[]).length;return {p,loc:s.split('\n').length,commits,io};});console.log(JSON.stringify(lib));if(lib.some(x=>!x.loc||!x.commits))process.exit(1)"` · exit 1 · 0 s · expected exit 0
+    Exit: 1
+    Unrecognised output: the output is in neither supported reporter format (TAP or spec), so no failure inventory was made
+    Tail:
+        signal: null,
+        output: [
+          null,
+          '',
+          'fatal: not a git repository (or any of the parent directories): .git\n'
+        ],
+        pid: 1978909,
+        stdout: '',
+        stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+      }
+      
+      Node.js v22.23.3
+- task 2 · `node --test --test-name-pattern="close|restart|recover" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs` · exit 0 · 5.8 s
+    # Subtest: a recovered pass with no baseline authorizes only the paths the worktree shows it wrote, never the whole Write list
+    ok 12 - a recovered pass with no baseline authorizes only the paths the worktree shows it wrote, never the whole Write list
+      ---
+      duration_ms: 3.880381
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5766.559204
+- task 3 · `node --test --test-name-pattern="reuse" tests/govkit/deliver.test.mjs` · exit 0 · 13.7 s
+    # Subtest: coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own
+    ok 6 - coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own
+      ---
+      duration_ms: 6599.40782
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 13648.88716
+- task 4 · `node --test --test-name-pattern="pure" tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/hand-return.test.mjs` · exit 0 · 0.3 s
+    # Subtest: pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+    ok 10 - pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+      ---
+      duration_ms: 1.076486
+      type: 'test'
+      ...
+    1..10
+    # tests 10
+    # suites 0
+    # pass 10
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 228.954263
+- task 5 · `node --test --test-name-pattern="pure" tests/govkit/deliver.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/delivery-gates.test.mjs` · exit 0 · 0.4 s
+    # Subtest: pure: correction count reaches the stop from the recorded entries, and the history survives an answer
+    ok 14 - pure: correction count reaches the stop from the recorded entries, and the history survives an answer
+      ---
+      duration_ms: 0.894365
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 317.568577
+- task 6 · `node --test --test-name-pattern="pure" tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs` · exit 0 · 0.4 s
+    # Subtest: pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+    ok 21 - pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check
+      ---
+      duration_ms: 5.60207
+      type: 'test'
+      ...
+    1..21
+    # tests 21
+    # suites 0
+    # pass 21
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 338.228367
+
+## Mechanical check
+- Size: 16 files changed, +1159 -355 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 4 (entry 7): No; pure cases were added as in-memory tests while all existing end-to-end shell, real-git, and fake-launcher tests were retained.
+- Open or note findings in the evidence: 7.1 [note] The extracted pure functions still live in the mixed `hand.mjs` module, as permitted by the approved plan; a dedicated zero-I/O module remains the follow-up already noted in the plan review., 9.1 [note] Most scratch-repository tests in these four files were retained as shell/wiring coverage; any further move of pure cases into `pure` tests can proceed without new production seams.
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 373.1 s (expected 360 s)
+    Exit: 1
+    Complete failure inventory (spec): 84 failing tests (see packet mechanical check for full per-test stack traces: 80 `TypeError: Assignment to constant variable.` in `govkit/bin/lib/action.mjs` `routeRun` at lines 1597, 1616, 1635, 1638, 1641; 3 `AssertionError: expected open-findings (retry-safe)` in `action-corrections.test.mjs:83,137` and `action-intent.test.mjs:585`; 1 `AssertionError: expected a refusal matching /task 1|Write|Mechanical/` in `action-intent.test.mjs:1203`)
+- Proof lines: task 1 2b454ac29c01; task 2 f35d74424cfe; task 3 05ccf154f4a4; task 4 b2e12cac6416; task 5 c6c9733ff64e; task 6 603c52d5ac75
+- Inputs: version 1 · project f26ac982cc062286806c4839b4e34be370b55039cb7194cc5dabdcec78232d30 · proof 1 3510ffc0c3ddc03e5dc1acabc4ce53f2e40e0d2697a6c8a7c2715a9f8e327b3c · proof 2 7f152be336dc55eb7955cf126969018830b2333f01c73080b0f4be2508ebc2f9 · proof 3 f3531fd30a47ae0f0d3a4e4689f37df1b2c57a64ac5544d9e336d395bce68cc8 · proof 4 a3c0e8ebde5672a29499a12938b3744a8ff1565eedde8836cb078333f205ce53 · proof 5 faa942dd6c5b2c79239e1ddb999c8b54ecb0f857678b87e53930f267d8ffb093 · proof 6 a6b9bb1a2dbe1f27c6f2362cc2a38f9103e5a5d8d8ecd27ebfbfa6921123e4a2
+- Verdicts: project failed; task 1 failed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed
+- Checked on: code 9fff38ea87d8502828315fa88e1e740b98753739 · default branch ffdfe2dac22296369ae3961e03ff6b9381bd652d · project check failed
+flags: proof failed, task 1; differs from the task, task 4; project check failed
+
+## What was read and what the check flagged?
+Read the full delivery-review packet (parts 1–7): the `review` capability purpose and requirements, item `kit-logic-testable-in-memory`, research reports `#294`, `#88`, and `#251`, the approved plan and its 6 tasks, evidence entries 4–9, the mechanical check output, the changed-files list, diff stat, and targeted diffs in `govkit/bin/lib/action.mjs` and `govkit/bin/lib/loop.mjs`.
+
+The mechanical check flagged:
+- `proof failed, task 1`: Task 1's proof command exited 1 in the snapshot directory (`fatal: not a git repository (or any of the parent directories): .git`).
+- `differs from the task, task 4`: Entry 7 noted that pure cases were added while all existing scratch-repo/fake-launcher tests were retained.
+- `project check failed`: 84 failing tests across the suite, running 373.1 s against the 360 s Growing target.
+
+## Is each task delivered as planned?
+- **Task 1 (hotspot audit):** Evidence entry 4 recorded the ranked module and test-helper tables with no files modified, but its proof command failed in the mechanical check (`exit 1`) because `deliverCheck` runs proofs in a snapshot directory without `.git` while the proof runs `git log`. Finding raised (touches `tasks`).
+- **Task 2 (unify close-after-filing):** Delivered as planned. `govkit/bin/lib/hand.mjs` and `govkit/bin/lib/loop.mjs` (`recover` calls `closeWorker`) unify the close decision/adapter; Task 2's proof passed (12/12).
+- **Task 3 (unify check-reuse sentence):** Delivered as planned. `govkit/bin/lib/deliver.mjs` owns `reuseSentence` for both `deliverCheck` and `initiateCheck`; Task 3's proof passed (6/6).
+- **Task 4 (pure packet builders & tests):** Pure builders were extracted in `govkit/bin/lib/hand.mjs` and Task 4's `pure` proof passed (10/10), but steps 4.2–4.4 required *converting* pure packet-content, diff, finding, cost, and timer cases to in-memory tests (replacing scratch-repo/fake-paseo cases); instead, new `pure` tests were only *added* while all existing scratch-repo tests were retained (`hand-packets.test.mjs` +76/-?, `hand-rereview.test.mjs` +54/-?, `hand-return.test.mjs` +122/-?). Finding raised (touches `delivery`).
+- **Task 5 (pure check/completion reports & tests):** Pure helpers were extracted in `deliver.mjs` and `complete.mjs`, and `deliver.test.mjs` and `complete-merge.test.mjs` removed some duplicate repo-backed cases; Task 5's `pure` proof passed (14/14). However, `complete-clones-and-checks.test.mjs` and `delivery-gates.test.mjs` only added `pure` tests without replacing their scratch-repo pure-decision cases (part of the same conversion finding).
+- **Task 6 (pure routing/correction decisions in `action.mjs` & tests):** Not delivered cleanly. Although Task 6's `pure` proof passed (21/21), the refactor of `routeRun` in `govkit/bin/lib/action.mjs` introduced 84 failing tests in the project check: 80 `TypeError: Assignment to constant variable.` crashes at lines 1597, 1616, 1635, 1638, and 1641 (reassigning `const r`), plus 4 refusal regressions (`open-findings` in `action-corrections.test.mjs:83,137` and `action-intent.test.mjs:585`, and `task 1|Write|Mechanical` in `action-intent.test.mjs:1203`). In addition, steps 6.2–6.5 only added `pure` tests while retaining almost all scratch-repo tests (entry 9 note). Findings raised (touches `delivery`).
+
+## Did anything unplanned change?
+No. All 16 changed code/test files are within the named `Write:` scopes of Tasks 2–6 (plus `plans/kit-logic-testable-in-memory/ledger.md`). Mechanical check confirmed `Changed outside all task write scopes: none` and `Named by a step, and not changed: none`.
+
+## Was every action taken covered by an approval?
+None taken. All six evidence entries (entries 4–9) report `Actions that needed a yes: none`, matching every task's `Actions: none` and the plan's `Actions that need a yes: none`.
+
+## Were the planned tests and documents made?
+- **Documentation:** Plan specified `none`; no documentation changes were expected or made.
+- **Tests & standards (`code-design.md`, `testing.md`, `test-operations.md`):**
+  - The planned in-memory tests for close, reuse, packets, reports, and routing were written and passed their targeted proofs, and production seams in `hand.mjs`, `loop.mjs`, `deliver.mjs`, and `complete.mjs` follow single-owner pure-decision separation.
+  - However, Tasks 4, 5 (partially), and 6 did not replace the duplicated scratch-repo pure-decision tests as planned, violating `testing.md` ("One behaviour, small by default: Each test proves one named behaviour that no other test already proves... Retain a fixture tree or a temporary repository only when the behaviour depends on repository shape or lifecycle"). As a result, the project check still took 373.1 s (over the 360 s Growing target, even with 84 early crashes).
+
+## Is each scenario shown by evidence?
+not applicable: `kit-logic-testable-in-memory` makes no requirement or behaviour changes (`review` capability); however, the plan's proof of behaviour preservation and check-time reduction is not yet met because the project check failed with 84 failures and ran 373.1 s (over the 360 s Growing target).
+
+## What could be improved
+- Dedicated zero-I/O `*-core.mjs` modules with a mechanical no-I/O import guard (already noted in plan review and entry 7) so `code-design.md` rule 5 is enforced mechanically.
+
+## Findings
+- [open] Task 6's `action.mjs` refactor breaks `routeRun` and causes 84 failing tests in the project check: 80 `TypeError: Assignment to constant variable.` crashes at `govkit/bin/lib/action.mjs:1597,1616,1635,1638,1641` (`r` declared `const` and reassigned) and 4 refusal regressions (`open-findings` at `tests/govkit/action-corrections.test.mjs:83,137` and `tests/govkit/action-intent.test.mjs:585`; `/task 1|Write|Mechanical/` at `tests/govkit/action-intent.test.mjs:1203`) · evidence: mechanical check project-check failure inventory (exit 1, 84 failing tests) and `govkit/bin/lib/action.mjs:1597-1641` · touches: delivery
+- [open] Task 1's proof command fails in the mechanical check (`exit 1`) because it runs `git log` inside the non-git snapshot directory · evidence: mechanical check `Proofs run` task 1 (`fatal: not a git repository (or any of the parent directories): .git`) · touches: tasks
+- [open] Tasks 4, 5 (`complete-clones-and-checks.test.mjs`, `delivery-gates.test.mjs`), and 6 added in-memory `pure` tests without converting/replacing the duplicated scratch-repo pure-decision tests as planned, breaking `testing.md` ("One behaviour, small by default" and "Fixtures and harnesses") and leaving the project check at 373.1 s (over the 360 s Growing target) · evidence: diff stat showing net additions across `hand-packets`, `hand-rereview`, `hand-return`, `complete-clones-and-checks`, `delivery-gates`, `action-corrections`, `action-intent`, `check-route`, and `open` test files; entry 7 differs-from-task note; entry 9 note; mechanical check duration 373.1 s vs 360 s target · touches: delivery
