@@ -2433,3 +2433,263 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 57
+kind: delivery-review
+record: plan-ledger
+plan: delivery-check-coordination
+action: delivery-review
+route: blocked
+date: 2026-12-14
+session: 6fbd2b90-8523-4586-9329-f04b3040259d
+authority: none needed
+base: ad8e9b928
+summary: Finding 54.1 is corrected in tests/govkit/complete-merge.test.mjs (task 19.4), the full mechanical check and all task proofs pass at ad8e9b928, and no new findings arise.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (write scope|exact attribution)" tests/govkit/plan.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/deliver.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves planning R16 (Allowed edit files separated from read files and A worker weakens a check), execution R7 (serial loop write boundary), and review R4 (The mechanical check).
+- task 2 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (process reference)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves sessions R12 (Long verification returns without the owner chasing it) and review R4 (A proof or a check that runs long).
+- task 3 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (current result)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Trustworthy cumulative checks and The project’s check runs once).
+- task 4 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (review admission)" tests/govkit/delivery-run.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Who reviews the delivery and The mechanical check), review R5 (fresh reviewer packet), and owner-approvals R10 (Approved work can be held).
+- task 5 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (hold continuity)" tests/govkit/hand-rereview.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Who reviews the delivery and The mechanical check), review R5 (fresh reviewer packet), and owner-approvals R10 (Approved work can be held).
+- task 6 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (merge coverage)" tests/govkit/complete-clones-and-checks.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (The project’s check runs once) and completion R6 (Predictable completion refusals are visible before delivery passes).
+- task 7 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (check wake|deferred cleanup)" tests/govkit/delivery-run.test.mjs tests/govkit/complete-clones-and-checks.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves sessions R12 (Long verification returns without the owner chasing it) and completion R6 (Predictable completion refusals are visible before delivery passes).
+- task 8 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (task outcome|red baseline)" tests/govkit/deliver.test.mjs tests/govkit/delivery-gates.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (Trustworthy cumulative checks and A proof states an expected result) and execution R7 (settled task evidence).
+- task 9 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (proof reuse)" tests/govkit/deliver.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R4 (The mechanical check and Trustworthy cumulative checks).
+- task 10 · observation: not run by the command · Proof: Observe one run of node --test --test-name-pattern="coordination: (timing recovery)" tests/govkit/test-times.test.mjs tests/govkit/deliver-times.test.mjs on unchanged runtime, bounded to 120 seconds. Require at least one case selected per named file, the intended failure for the regression, any unchanged controls as specified, and no setup error. Record the actual result; do not rerun. The green command belongs only to the paired runtime task. Serves review R9 (The delivery check shows what the tests cost).
+- task 11 · observation: not run by the command · Proof: Observe the named local commit in the actual change checkout: its parent has unchanged runtime, its diff contains only the reviewed regression tests, its ancestry precedes every runtime edit, and the relevant baseline observations are filed. Delivery review verifies the observation; no Git command in the snapshot can substitute.
+- task 12 · `node --test --test-name-pattern="coordination: (write scope|exact attribution)|atomic task format: an ambiguous|atomic Read reporting|deliver-check: (an unplanned file|a file a merge)" tests/govkit/plan.test.mjs tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/deliver.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 7.9 s
+    # Subtest: coordination: write scope — a folder entry is read from the repository as a folder, not refused where a file is expected
+    ok 9 - coordination: write scope — a folder entry is read from the repository as a folder, not refused where a file is expected
+      ---
+      duration_ms: 1.82805
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7882.234509
+- task 13 · `node --test --test-name-pattern="B packet plan-review and delivery-review" tests/govkit/hand-packets.test.mjs` · exit 0 · 3.8 s · expected exit 0
+    # Subtest: B packet plan-review and delivery-review: purpose, items, requirements now, plan; evidence, range and stat for delivery
+    ok 1 - B packet plan-review and delivery-review: purpose, items, requirements now, plan; evidence, range and stat for delivery
+      ---
+      duration_ms: 3561.887438
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3761.379169
+- task 14 · `node --test --test-name-pattern="coordination: task outcome" tests/govkit/deliver.test.mjs` · exit 0 · 2.2 s · expected exit 0
+    # Subtest: coordination: task outcome — the latest incomplete task outcome cannot be taken as delivered
+    ok 1 - coordination: task outcome — the latest incomplete task outcome cannot be taken as delivered
+      ---
+      duration_ms: 1930.104714
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2108.505569
+- task 15 · `node --test --test-name-pattern="coordination: timing recovery" tests/govkit/test-times.test.mjs` · exit 0 · 0.1 s · expected exit 0
+    # Subtest: coordination: timing recovery — valid rows are read, bad and conflicting rows stay unknown, and an unrelated path manufactures no time
+    ok 1 - coordination: timing recovery — valid rows are read, bad and conflicting rows stay unknown, and an unrelated path manufactures no time
+      ---
+      duration_ms: 3.290658
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 80.561561
+- task 16 · `node --test --test-name-pattern="coordination: process reference" tests/govkit/delivery-run.test.mjs` · exit 0 · 3.6 s
+    # Subtest: coordination: process reference — the production adapter stops only an owned timeout and never signals a reused or unowned one
+    ok 3 - coordination: process reference — the production adapter stops only an owned timeout and never signals a reused or unowned one
+      ---
+      duration_ms: 1167.977706
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3537.926704
+- task 17 · `node --test --test-name-pattern="coordination: current result|reuse: a second delivery start" tests/govkit/delivery-run.test.mjs` · exit 0 · 4 s
+    # Subtest: coordination: current result — the published terminal result of the same inputs is adopted, and a forged, incomplete or changed one is not
+    ok 2 - coordination: current result — the published terminal result of the same inputs is adopted, and a forged, incomplete or changed one is not
+      ---
+      duration_ms: 1258.41672
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3948.681788
+- task 18 · `node --test --test-name-pattern="coordination: (review admission|hold continuity)" tests/govkit/delivery-run.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 4.2 s
+    # Subtest: coordination: hold continuity — a hold and its release keep the completed check and the passing review, and a substantive change still invalidates them
+    ok 2 - coordination: hold continuity — a hold and its release keep the completed check and the passing review, and a substantive change still invalidates them
+      ---
+      duration_ms: 3789.801238
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4108.851702
+- task 19 · `node --test --test-name-pattern="coordination: merge coverage|default-moved: the default branch moved while the merge was built" tests/govkit/complete-clones-and-checks.test.mjs tests/govkit/complete-merge.test.mjs` · exit 0 · 7.6 s
+    # Subtest: default-moved: the default branch moved while the merge was built
+    ok 3 - default-moved: the default branch moved while the merge was built
+      ---
+      duration_ms: 4240.680221
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7602.345235
+- task 20 · `node --test --test-name-pattern="coordination: (check wake|deferred cleanup)" tests/govkit/delivery-run.test.mjs tests/govkit/complete-clones-and-checks.test.mjs` · exit 0 · 3.8 s
+    # Subtest: coordination: check wake — the first wake follows the check’s observed duration within its bounds, and ends with it
+    ok 3 - coordination: check wake — the first wake follows the check’s observed duration within its bounds, and ends with it
+      ---
+      duration_ms: 3217.493665
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3785.910411
+- task 21 · `node --test --test-name-pattern="coordination: red baseline" tests/govkit/delivery-gates.test.mjs` · exit 0 · 8.3 s
+    # Subtest: coordination: red baseline — forged evidence is still refused after the narrow re-review
+    ok 2 - coordination: red baseline — forged evidence is still refused after the narrow re-review
+      ---
+      duration_ms: 4242.431182
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8298.247188
+- task 22 · `node --test --test-name-pattern="coordination: proof reuse" tests/govkit/deliver.test.mjs` · exit 0 · 6.3 s
+    # Subtest: coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own
+    ok 1 - coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own
+      ---
+      duration_ms: 6058.528863
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6246.882772
+- task 23 · `node --test --test-name-pattern="coordination: timing recovery|an old file over the limit gives one offered follow-up" tests/govkit/deliver-times.test.mjs` · exit 0 · 5.7 s
+    # Subtest: coordination: timing recovery — a row the snapshot reporter emitted is filed by the delivery route and kept through reuse
+    ok 2 - coordination: timing recovery — a row the snapshot reporter emitted is filed by the delivery route and kept through reuse
+      ---
+      duration_ms: 1993.206329
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5703.353399
+- task 24 · observation: not run by the command · Proof: Inspect the changed passage against the checked command and the folder/hand proof; it tells users where the check runs, what to wait for and what they must expressly authorize.
+
+## Mechanical check
+- Size: 16 files changed, +682 -170 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: tests/govkit/loop.test.mjs, tests/govkit/loop-hand.test.mjs, tests/govkit/hand-rereview.test.mjs, tests/govkit/complete-clones-and-checks.test.mjs, tests/govkit/delivery-gates.test.mjs, tests/govkit/test-times.test.mjs, tests/govkit/deliver-times.test.mjs, govkit/bin/lib/plan.mjs, govkit/bin/lib/loop.mjs
+- Evidence that differs from the task: task 1 (entry 31): This is a continuity observation after later work in the same test file, not another baseline execution., task 2 (entry 16): - The baseline no longer calls or asserts on a host export: it goes through the production start (`start` → `initiateCheck`) and the production recovery boundary (`recover`) only, as the corrected assignment asks. The stop-of-a-real-child step is done by the test itself on the process group it launched, so no unexported stop is needed and no process the fixture did not own is stopped. - The lifecycle classes (proved stop, lost, denied, unowned) are exercised with the supplied host facts and injected clock the assignment names; that path is an unchanged control today, while the production-boundary live read is the regression. - To read the recorded failure message I invoked the same command a second time, unchanged; it gave the same result (`uncertain` vs `running`). No other rerun., task 3 (entry 21): Checkpoint receipt only; the worker’s original observation remains the proof of record., task 4 (entry 17): - The pending window is deterministic because the single real child is held by a gated proof; the terminal result is that child's own published text, so no check is run first and copied into a second generation. - The check's terminal state is awaited with a short file-watching child (`fs.watch` on the run record) rather than a sleeping poll in the test process. - Terminal recovery is driven through `govkit next p1 --timed`, the form the check's own wake prompt and notice name, so the automatic hand is observed at the production entry point rather than by a manual hand after publishing., task 5 (entry 22): Checkpoint receipt only; the worker’s original observation remains the proof of record., task 6 (entry 23): Checkpoint receipt only; the worker’s original observation remains the proof of record., task 7 (entry 18): - The "known check duration" is the same check's own recorded run duration (a terminal run record written by the foreground check under the injected clock), and the "configured bounds" are the run's own recorded ceiling plus the observed duration, because task 17.1 separates the pure delay choice and no bound setting exists yet to name. - The first wake is read from the production start's printed `the next check is at …` line (`deliverCheckCommand`), because the normal `start` does not print it; both go through the same `initiateCheck`. - The terminal end of the wake case is awaited with a short file-watching child rather than a sleeping poll in the test process. - No split among workers: one worker carried all four tasks in this packet, since each owns one exact test write., task 8 (entry 32): This is a continuity observation after later work in the same test file, not another baseline execution., task 9 (entry 33): This is a continuity observation after later work in the same test file, not another baseline execution., task 10 (entry 19): - The reporter is a small committed Node script rather than an inline `sh -c` one-liner, so the snapshot path needs no shell quoting and is exactly the path the check ran in; the run counter is an environment-named file outside the candidate, as the other counted checks do. - The route's filing is asserted from the committed `plans/p1/test-times.json` and the reuse from the same start record the ordinary route uses, so both are the production route rather than an in-memory return., task 12 (entry 30): No change to what the task asks. The shared rule also invalidates one expectation outside this task's Write list: `tests/govkit/hand-packets.test.mjs:115` still expects a file named only in prose to be credited by its basename (`- alpha.txt · task 1`), although no task's Write list owns it. It is recorded as an open finding; I did not edit that file, as it is outside the approved Write scope., task 13 (entry 34): The credited case is shown through the task's Write line, because a task in the current format takes its writable files from Write rather than from its step bullets; naming the exact file in a step alone grants nothing and would not credit it., task 15 (entry 36): No. The unit's Write file was the only file edited; the other uncommitted changes in the worktree (govkit/bin/lib/deliver.mjs, tests/govkit/hand-packets.test.mjs) were already there before this unit and were not touched., task 16 (entry 39): No change of meaning. Three implementation details the delivery review should see: `backgroundHost` is exported so the test can drive the production adapter, the zombie-only group classification was needed for the stop to be confirmable, and `refOwner`/`groupState` are separate small functions at the edge rather than a change to `check-lock.mjs`, which the task names read-only., task 18 (entry 43): - No production file was changed for 18.1–18.3: that behavior was already implemented by the earlier task 18 attempt (entry 41) and its admission case held on every step except the two fixture defects corrected in 18.4. - The fresh-reviewer trigger is the fixture evidence worker `this session · test` for task 1, which the existing reviewer policy reads as the planner having carried out a task whose `Where` is `here`., task 19 (entry 56): - None: 19.1-19.3 were already in place from the earlier task 19 entry; the only code/edit needed was 19.4 in the named test file., task 20 (entry 45): No. The foreground-to-background transition in `initiateCheck` now starts a new background generation instead of adopting a foreground record, so the pinned wake test can exercise the live generation and its timer; a background generation's published result is still adopted as before, and the foreground path keeps its existing adoption., task 22 (entry 47): No. The existing pure `scopeOf` record remains the single scope comparison and is now used alongside the pure proof choice; execution and snapshots stay in `deliverCheck`., task 23 (entry 53): - No change in `govkit/bin/lib/action.mjs`: the existing timing filing already implemented 23.2. - Timing recovery uses the same run's private diagnostics under `.git/govkit/runs/<runId>/times.json`, authenticated by run id and result digest; nothing in the worktree source changes.
+- Open or note findings in the evidence: 16.1 [note] `start` calls `initiateCheck` without a `limit`, so the background check's expected duration falls back to 60 s (via the `|| 60` catch) while the explicit command uses the 120 s default; task 17.1 owns the wake derivation that consumes it. · evidence: govkit/bin/lib/action.mjs (start, the mechanical-check block) and govkit/bin/lib/deliver.mjs (`initiateCheck`'s `expected`), 18.1 [note] The named retry has nothing to retry today: `removeChange` keeps a possibly live run but records no retention, so a later retry cannot know what it kept; task 17.3 owns recording it. · evidence: govkit/bin/lib/complete.mjs (`removeChange`, the `forget` block) and `next` doing no cleanup, 26.1 [note] The admission fixture uses a real child gated by a file and a watcher for terminal publication. The child itself polls the gate briefly; the assertions do not rely on a fixed waiting period. Review whether the gate can be simplified without losing the production hand-over proof. · evidence: tests/govkit/delivery-run.test.mjs, GATED_PROOF and waitRunTerminal, 35.1 [note] The latest-outcome test's own comment attributes the behaviour to task 8, while this change hands it over as task 14 · evidence: tests/govkit/deliver.test.mjs:504, 39.1 [note] `check-lock.mjs`'s tree helpers cannot see a zombie-only group as ended from the process that owns the unreaped child; this unit works around it in `deliver.mjs` and leaves the file unchanged · evidence: `govkit/bin/lib/check-lock.mjs` `treeState`/`stopOwnedTree`, `govkit/bin/lib/deliver.mjs` `groupState`
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 413.7 s (expected 360 s)
+    Time: 413.7 s in the run, against 360 s at growing
+- Ran long: the project's check took 413.7 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 c61e5aa62cec; task 2 a546967475be; task 3 e90ec9735fb8; task 4 6e232f81f4b3; task 5 93e847c120d9; task 6 125927cfffbf; task 7 0309c3a4bed7; task 8 d299283d3ca3; task 9 459841db1877; task 10 e8e9c02b045c; task 11 bf1f6d1f0ebf; task 12 6466d006900c; task 13 1a5392462a06; task 14 c4f9fdfc14bc; task 15 fb9ee6048d57; task 16 251577500eac; task 17 d0d447e86880; task 18 12858e525536; task 19 cd062000a1a9; task 20 7209f94c8581; task 21 34ad06c410ee; task 22 4214111be7a6; task 23 64e52e98faa1; task 24 d7044b7c56e7
+- Inputs: version 1 · project 46bc2a5e231deac95d67e3b2f7e61c0b55e1c595d5e1effbced8bb958708db98 · proof 1 9d3ef290c3b550589b03293fd6a479b363199b994808f863daf4a02052485520 · proof 2 16388211e6e77197c4e84978e39dfd16636453a9f50d6bfc1c1f130dd6a53294 · proof 3 598925585bf64dd1b7e1bde8935d9d78c5c3d26218e9e2cd26d2178182028d8e · proof 4 e5e3f86f326206344388118c46fcd85856a532c6b7ef6cb372346ec7a4b7ba7d · proof 5 0534ba784309fa105b134b51021a15303d58c46c1c46ebd64fd26cf3351ccd3b · proof 6 ee0b6d5245f01f9aebb93cb794335aae380a4dd2d0781caedc4a6c993724b7f9 · proof 7 4abc8209a8097f452cbcf8bd5b4e46a1148274360202469862f57b32ced9d61c · proof 8 1cab21732168c5085b3bfb3689ecaf0a82a7ee1554e1f6cd0b8119c18db1ec79 · proof 9 f2d789f98d7f8ef3d5a45a2319f6d0d85e6566d60c7db96c0fbde71c63c52424 · proof 10 1830df094e7565a06487ea18a4d245c511bfe2842160931c73d3c8304f0f7c5c · proof 11 d3faf3e66bea3ee2cf487bb320408cfb2a2842193afb07c1078606a0f27c0252 · proof 12 969dc09931fc75df0989931d4fee261aa7b122eabc5009381bec0f42797baabe · proof 13 0e8eaf90ffdfcad49f742f3e4a630b1bd131a76ad8129079057354a37206213e · proof 14 1d1153dc6e56fe280f57415375eebd189c90de006d869fc3f0d76adae94220c6 · proof 15 7973187e58f2b94c6b4c04f4eebd28c00e0577055a119064ca6bb13af608e6e9 · proof 16 4e585c73bcd36cd39b353d970753c2a4f4449ebf3b6727fd39d769837211fbdc · proof 17 2f46457ed4d5636fa0378ca1113f773a0376197ea803ba3fb99aa4ad9cd5c405 · proof 18 655ced0697746d465a255bf5980265e7e2a583676b59db3259d8eb99ae85f13a · proof 19 7df5ba517f6f314049b8ac1c56d7ff865544833849e6d09207d69a51b45f45c2 · proof 20 ec8b0004131313dce93a61eb4f5d15294229b69494da6e22eb06198b48ca67a0 · proof 21 d16545ddbe7f0fa99df0b11500d3399c6bb1f9dd99c415b15ebb25c918611955 · proof 22 53d4e6aa41f598fa1ab1c6e4e635d69cb2b054a1e700c318417e339f02ff80b9 · proof 23 a51f346c59ac932db3eb800db549ce5b02097dac5831212cfda60e4a3d2b1d2c · proof 24 6a86713c7df657bce66af0353c7a9451caf156c2a4b228ee52637abc8e145bab
+- Verdicts: project passed; task 1 observation; task 2 observation; task 3 observation; task 4 observation; task 5 observation; task 6 observation; task 7 observation; task 8 observation; task 9 observation; task 10 observation; task 11 observation; task 12 passed; task 13 passed; task 14 passed; task 15 passed; task 16 passed; task 17 passed; task 18 passed; task 19 passed; task 20 passed; task 21 passed; task 22 passed; task 23 passed; task 24 observation
+- Checked on: code 65c0cdf5ddef270a3c68bd43bbd622df589a6bdc · default branch c1d6325a52cf879bc1f05cb6b254b6c359dd7863 · project check passed
+flags: proof is an observation only, task 1; proof is an observation only, task 2; proof is an observation only, task 3; proof is an observation only, task 4; proof is an observation only, task 5; proof is an observation only, task 6; proof is an observation only, task 7; proof is an observation only, task 8; proof is an observation only, task 9; proof is an observation only, task 10; proof is an observation only, task 11; proof is an observation only, task 24; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 7; differs from the task, task 8; differs from the task, task 9; differs from the task, task 10; differs from the task, task 12; differs from the task, task 13; differs from the task, task 15; differs from the task, task 16; differs from the task, task 18; differs from the task, task 19; differs from the task, task 20; differs from the task, task 22; differs from the task, task 23
+
+## What was read and what the check flagged?
+Read the re-review packet (mechanical check at `ad8e9b928`, earlier finding 54.1 and its settlement, diff `0a54853ec..ad8e9b928`, evidence entry 56, and changed-file list), `plans/delivery-check-coordination/plan.md` (task 19), and `tests/govkit/complete-merge.test.mjs:225-260`. The mechanical check at `ad8e9b928` passed the project check (`413.7 s` against `360 s` expected; ran long, follow-up offered) and all executable task proofs (tasks 12–23), including task 19 (`3 passed, 0 failed`, `7.6 s`). No unplanned files were flagged. The remaining flags are the observation-only proofs and "differs from the task" notes already reviewed in entry 54 plus task 19 (entry 56), which only notes that 19.1–19.3 were already in place and only 19.4 was edited.
+
+## Is each task delivered as planned?
+Task 19 (19.4) is delivered as planned: `tests/govkit/complete-merge.test.mjs:235-245` now runs `reviewed(repo)` and `readyCompletion(wt)` without the mutating check command and then commits the mutating `govkit.yaml` to `main` via `commitOnMain`, so `main` moves only during `accept(wt)`'s merge check and not during `delivery-review`. The mechanical check confirms task 19's proof (`3 passed, 0 failed`) and the full project check pass. All other tasks are unchanged since entry 54.
+
+## Did anything unplanned change?
+No. The diff `0a54853ec..ad8e9b928` changes only `tests/govkit/complete-merge.test.mjs` (lines 235–245), which is named in task 19's `Write:` list and step 19.4.
+
+## Was every action taken covered by an approval?
+none taken: evidence entry 56 records `none` under "Actions that needed a yes", matching task 19's `Actions: none`. Earlier tasks are unchanged since entry 54.
+
+## Were the planned tests and documents made?
+Yes for task 19.4: the updated `default-moved: the default branch moved while the merge was built` test in `tests/govkit/complete-merge.test.mjs` matches the testing standard and passes in both the task 19 proof and the full project check. All other tests and documents are unchanged since entry 54.
+
+## Is each scenario shown by evidence?
+unchanged since entry 54
+
+## What could be improved
+none
+
+## Findings
+none
