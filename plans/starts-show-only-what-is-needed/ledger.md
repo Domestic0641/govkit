@@ -251,3 +251,53 @@ Unchanged protected sections: Items, Simpler alternatives considered, How each s
 - the-ask-on-a-kit-text-plan-counts-growth-20261209 · The ask on a kit-text plan counts growth by file size, so prose no agent is shown can pay for text every planner reads (open when the Meaning was checked)
 - govkit-design-md-how-guidance-is-deliver-20261209-2 · `govkit/design.md`, "How guidance is delivered", names only the two older requirements of kit-text as binding (open when the Meaning was checked)
 - count-a-removal-s-words-the-same-way-as-20261209 · Count a removal's words the same way as a file's (or drop `>` quote markers from both), so a removed quoted block does not leave the planned-after count slightly too high (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: plan-review
+route: passed
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: d72abd627
+summary: In-context re-check passed: all four findings (2.1–2.4) are resolved in commit d72abd627.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit d72abd627: plans/starts-show-only-what-is-needed/plan.md; items starts-show-only-what-is-needed; purposes kit-text; the inputs printed by the start; findings 2.1–2.4 from the prior fresh review.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked all six tasks against commit d72abd627:
+- Finding 2.2 resolved: Tasks 3.1 and 4.1 now compute `effectiveStage` (`'open'` when `stage === 'open'`, `'meaning'` when `stage === 'meaning' || planningView.phase === 2 || Boolean(o.plan)`, else `'intent'`), covering Phase 2 drafted-meaning starts before `govkit open`.
+- Finding 2.3 resolved: Task 3.1 extracts pure `renderInputs` into `new: govkit/bin/lib/start-inputs.mjs` (zero circular import with `text-size.mjs`), and Task 6.3 updates `tests/govkit/text-limits.test.mjs:74` for `start ` prefixes.
+- Every task has a direct, short command-run proof and clear `Write`/`Read` boundaries.
+
+## Are the Tests and Documentation sections sound?
+Checked Tests and Documentation sections: every new behavior (`research.mjs`, `start-inputs.mjs`, `startRun` wiring, pinning test updates, `start-limits.txt` measurement) has a targeted in-process or focused test file, and `Documentation: none` is justified because behavior is enforced by CLI and `start-limits.txt`.
+
+## Are the stated risks true, and what was left out?
+Finding 2.1 resolved: storing `start <action> <stage>` limits in `new: govkit/start-limits.txt` avoids breaking `bin/govkit` on `main` during completion while still enforcing per-stage start limits in `tests/govkit/text-limits.test.mjs` and `text-limits.mjs --lower`. All stated risks and assumptions are accurate and bounded.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Tasks 1–6 deliver all three scenarios of `An action is shown only what its stage needs` and uphold existing `kit-text` R1–R4 without modifying any kit text files.
+
+## Is the research enough to judge the approach?
+Finding 2.4 resolved: `## Research relied on` (and Decision #4 / Risks) now accurately cites `#280`, `#281`, and `#282`. Every decision rests on those reports.
+
+## Is there a better way the plan did not list?
+No simpler or better unlisted way: separating `govkit/start-limits.txt` is the cleanest way to enforce per-stage start limits immediately without breaking `main`'s `parseList` at completion, and extracting `start-inputs.mjs` cleanly breaks the circular import.
+
+## Is the plan's level right?
+Yes: risk middle, openness middle, reach high match the scope (changes `govkit start` across all actions and hosted projects, with reversible kit code and tests).
+
+## What could be improved
+- Document `govkit/start-limits.txt` in `govkit/docs/placement.md` ("The size limits") once landed, so the placement guide matches the enforced limit files.
+
+## Findings
+none
