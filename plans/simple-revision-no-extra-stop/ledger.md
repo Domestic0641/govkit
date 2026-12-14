@@ -664,3 +664,40 @@ All planned tests across `plan.test.mjs`, `action-corrections.test.mjs`, `record
 - [corrected] Project check failed because existing test fixture(s) in `tests/govkit/hand-rereview.test.mjs` (line 617, `atomic mixed execute: a worker task after planner work is not handed across it`) use `capabilities/notes.md` as a Write target, which Task 2's new `capabilities/` write guard now refuses · evidence: mechanical check output (`tests/govkit/hand-rereview.test.mjs:617:1`, exit 1) · touches: delivery · why: Update test fixture in tests/govkit/hand-rereview.test.mjs to use a non-capabilities Write target in Task 7.
 - [corrected] In `fillApproval` (`govkit/bin/lib/action.mjs:2228-2229`), `const d = freshPlanDecision(...)` shadows the parameter `d`, causing the refusal message `${d.file}: the re-check line says "in context"...` to print `undefined` instead of the draft file name · evidence: `govkit/bin/lib/action.mjs:2221-2230` · touches: delivery · why: Rename local variable d in fillApproval in govkit/bin/lib/action.mjs so parameter d.file is not shadowed in Task 7.
 - [note] Evidence entry 6 (Task 4) omitted its observed-result line and left the template prompt text in `## Proof observed`, though the mechanical check independently passed Task 4's proof · evidence: `plans/simple-revision-no-extra-stop/ledger.md` entry 6 · touches: delivery
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: execute
+route: delivered
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 411568aba
+summary: Task 7's unified fresh-plan re-review decision, delta-only revised asks, enforced re-check lines, partly check after a switch to ask-first, and raised-simple plan-review packet are intact; fixed the two delivery-review findings by renaming the shadowed decision variable and changing the mixed-execute test fixture's Write target off capabilities/.
+task: 7
+outcome: done
+worker: tasks-20261214151703 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action.mjs`: Renamed the local `freshPlanDecision` result in `fillApproval` from `d` to `decision` so the refusal message uses the outer `d.file` instead of `undefined`.
+- `tests/govkit/hand-rereview.test.mjs`: Changed the `MX` mixed-execute fixture's Write target and step from `capabilities/notes.md` to `new: notes.md`, so it no longer violates the new `capabilities/` write guard while keeping the fixture's behaviour.
+- Existing Task 7 implementation remains in place: `freshPlanDecision` is shared by `fillApproval`, `recheckSaid`, `planNeedsFresh`, `checkIndependent`, `handedWork`, and `hand.reviewInputs`; `changedParts` excludes `Parts affected` and `Kit text proof`; revised asks and records use `revisedShown`; `preYes` and related flags respect the current ask-first way; and the tests cover the four re-review decision surfaces, delta-only asks, enforced re-check lines, `partly` check after the switch, and raised-simple plan-review packets.
+
+## Proof observed
+`node --test --test-name-pattern="revised|re-check|fresh|raised" tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs` exited 0 with all 9 matching cases passing: passed. The corrected fixture was also checked with `node --test --test-name-pattern="atomic mixed execute" tests/govkit/hand-rereview.test.mjs`, which exited 0 with both matching cases passing: passed.
+
+## Differs from the task
+The delivery-review finding only named changing the fixture away from `capabilities/`; the fixture uses `new: notes.md` rather than another existing file because the plan check refuses a Write path not present at HEAD unless marked `new:`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

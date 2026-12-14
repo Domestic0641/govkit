@@ -535,10 +535,10 @@ test('re-review: a plan reviewed before the owner is asked: the packet says it i
 const GTASK = (n, o = {}) => `### ${n}. Small job ${n}
 
 Realizes: Notes can be searched
-Write: \`README.md\`
+Write: \`new: notes.md\`
 Read: \`README.md\`
 Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
-- ${n}.1 \`README.md\`: it changes
+- ${n}.1 new: \`notes.md\`: it changes
 Proof: \`test -f README.md\` prints ok
 Where: ${o.where ?? 'a worker'}
 Profile: ${o.profile ?? 'executor: it needs care'}
@@ -581,13 +581,13 @@ const MX = (n, o = {}) => `### ${n}. Small job ${n}
 
 Realizes: Notes can be searched
 
-Write: \`capabilities/notes.md\`
+Write: \`new: notes.md\`
 
 Read: \`README.md\`
 
 Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
 
-- ${n}.1 \`capabilities/notes.md\`: it changes
+- ${n}.1 new: \`notes.md\`: it changes
 Proof: \`test -f README.md\` prints ok
 Where: ${o.where ?? 'a worker'}
 Profile: ${o.profile ?? 'executor: it needs care'}
