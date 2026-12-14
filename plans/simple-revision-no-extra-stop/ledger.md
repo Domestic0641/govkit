@@ -724,4 +724,23 @@ Commit `bc2fa137d` fixed both prior delivery-review findings (10.1: updated `tes
 Checked against delivery-review findings 10.1 and 10.2, commit `bc2fa137d`, mechanical check `run 0007-4617b2ed` (all 7 task proofs passed; project check failed at `tests/govkit/delivery-gates.test.mjs:185`), and `tests/govkit/delivery-gates.test.mjs:185-208`.
 
 ## Findings
-- [open] Project check failed in `tests/govkit/delivery-gates.test.mjs:185` (`actual: 1, expected: 2`): `roundsSince` in `govkit/bin/lib/finding.mjs` collapses all contiguous `evidence` entries with the same `findings`/`blocked` route into one round even when a subsequent entry repeats a `task` already seen in that round with a different attempt (`!sameAttempt`, e.g. a second execute route after `planning: corrected`). A repeated `task` with a different attempt must start a new round while distinct tasks in one return and duplicate reports of the same attempt stay one round · evidence: `run 0007-4617b2ed` (`tests/govkit/delivery-gates.test.mjs:185`), `govkit/bin/lib/finding.mjs` · touches: delivery
+- [corrected] Project check failed in `tests/govkit/delivery-gates.test.mjs:185` (`actual: 1, expected: 2`): `roundsSince` in `govkit/bin/lib/finding.mjs` collapses all contiguous `evidence` entries with the same `findings`/`blocked` route into one round even when a subsequent entry repeats a `task` already seen in that round with a different attempt (`!sameAttempt`, e.g. a second execute route after `planning: corrected`). A repeated `task` with a different attempt must start a new round while distinct tasks in one return and duplicate reports of the same attempt stay one round · evidence: `run 0007-4617b2ed` (`tests/govkit/delivery-gates.test.mjs:185`), `govkit/bin/lib/finding.mjs` · touches: delivery · why: Update roundsSince in govkit/bin/lib/finding.mjs (Task 3) so a repeated task with a different attempt starts a new round while distinct tasks in one return and duplicate reports of the same attempt stay one round.
+
+---
+
+entry: 13
+kind: owner-answer
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: planning
+route: delivery corrected
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: Yes
+base: 56e83ea2f
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 2
+- entry 10
+- entry 12
