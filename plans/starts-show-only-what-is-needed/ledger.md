@@ -767,3 +767,144 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: starts-show-only-what-is-needed
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: e2790b11-50c0-4fd8-8e22-d98da6e89649
+authority: none needed
+base: 43381d31d
+summary: Delivery re-check passed: findings 11.1 and 11.2 fixed in commit 43381d31d; all 6 task proofs and full project check (1235 tests) passed.
+reviewer: same context · model unknown
+
+
+
+## Proofs run
+- task 1 · `node --test tests/govkit/research.test.mjs` · exit 0 · 1.1 s · expected exit 0
+    # Subtest: CLI research list and show dispatch to the research commands
+    ok 5 - CLI research list and show dispatch to the research commands
+      ---
+      duration_ms: 710.992162
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1037.508938
+- task 2 · `node --test tests/govkit/research.test.mjs` · exit 0 · 1.1 s · expected exit 0
+    # Subtest: CLI research list and show dispatch to the research commands
+    ok 5 - CLI research list and show dispatch to the research commands
+      ---
+      duration_ms: 694.92135
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1047.826875
+- task 3 · `node --test tests/govkit/start-inputs.test.mjs` · exit 0 · 1.4 s · expected exit 0
+    # Subtest: startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+    ok 11 - startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+      ---
+      duration_ms: 1132.369635
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1339.375572
+- task 4 · `node --test tests/govkit/start-inputs.test.mjs` · exit 0 · 1.4 s · expected exit 0
+    # Subtest: startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+    ok 11 - startRun threads --capability, --request capability tokens and the Phase 2 drafted-meaning stage into start planning output
+      ---
+      duration_ms: 1157.341336
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1350.437034
+- task 5 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs tests/govkit/batch3b.test.mjs` · passed · 124.8 s (expected 120 s) · expected exit 0
+    # Subtest: a later change of the same name is made in the emptied folder of an ended change
+    ok 182 - a later change of the same name is made in the emptied folder of an ended change
+      ---
+      duration_ms: 1168.899936
+      type: 'test'
+      ...
+    1..182
+    # tests 182
+    # suites 0
+    # pass 182
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 124698.845797
+- task 6 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.4 s · expected exit 0
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 14 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.474443
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 354.015708
+
+## Mechanical check
+- Size: 15 files changed, +845 -156 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 3 (entry 12): none, task 5 (entry 13): none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 414.7 s (expected 360 s)
+    Time: 414.7 s in the run, against 360 s at growing; 1235 tests
+    Test files over 150 s: none
+- Ran long: proof `node --test tests/govkit/action-intent.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs tests/govkit/batch3b.test.mjs` of task 5 took 124.8 s (expected 120 s); the project's check took 414.7 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 c0f52eaacb7d; task 2 c0f52eaacb7d; task 3 e12dc689ed42; task 4 e12dc689ed42; task 5 2707dce714f4; task 6 7700232434ac
+- Inputs: version 1 · project b16572efb36e5c86fb4ac93ff3b7dd9f05209a98ce8059358c279ac5dc1b33c8 · proof 1 f7b28f7c7dc9f24c893cfddeabf237dd9351600918b95ad4822a40b914bb09cb · proof 2 f7b28f7c7dc9f24c893cfddeabf237dd9351600918b95ad4822a40b914bb09cb · proof 3 ba3918193e9cd556213b6f5c0ec896fdfc7e6ed06040cbfcf5541b3b5e249b46 · proof 4 ba3918193e9cd556213b6f5c0ec896fdfc7e6ed06040cbfcf5541b3b5e249b46 · proof 5 1069b9c9e22a49d91590b5f6d815dad6f9c4cb6c1c9a973d2eb3d24341878d1f · proof 6 8dafb74133aca0d0dfb5d276c3440cf87d0dd0ec2391ccb2cd0912dd3ed3df01
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed
+- Checked on: code 569d05eb3a07df4876dfe70102c892543dc61472 · default branch ab9e7643bb845f6911fe303266311eaed6c0d0a8 · project check passed
+flags: differs from the task, task 3; differs from the task, task 5
+
+## What was corrected
+- Finding 11.1: `govkit/bin/lib/inputs.mjs:420` changed `roundsText(repo, t.name)` to `roundsText(repo, t)`.
+- Finding 11.2: `govkit/bin/lib/start-inputs.mjs:88-89` moved `if (data.drafted)` ahead of `if (stage === 'meaning')` in `planningStageText`, `tests/govkit/start-inputs.test.mjs` added an assertion for drafted-meaning stage text, and `tests/govkit/open.test.mjs:234` restored the original drafted-meaning expectation.
+
+## Checked against
+- Findings 11.1 and 11.2, commit `43381d31d` (7 lines changed across 4 files since fresh review entry 11), Tasks 3 and 5, and mechanical check run `0002-172e1e7f` (all 6 task proofs passed; full project check 1235/1235 tests passed; no changes outside task write scopes).
+
+## Findings
+none
