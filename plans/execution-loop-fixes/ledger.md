@@ -1157,3 +1157,28 @@ none
 
 ## Findings
 - [note] The pinned test-name pattern's second alternative, "reconciles an unknown planner", matches no case name (the cases read "an uncertain planner hand is settled by …"); only the first alternative, "hand reconcile", selects them, and it does select all three · evidence: tests/govkit/hand-return.test.mjs:562–622 against the task 6 pinned command
+
+---
+
+entry: 23
+kind: delivery-review
+record: plan-ledger
+plan: execution-loop-fixes
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 01a27257-66da-7078-bb34-791a2865e52e
+authority: none needed
+base: c2deb410e
+summary: Full verification passes; a terminal-state write can still replace a persisted operator stop.
+reviewer: same context · gpt-6.2-sol
+
+
+## What was corrected
+The initial independent review is ledger entry 11 (`657133ae9`, delivery `a14e8071e`). The bounded correction in `c2deb410e` gates write comparison on a returned result, serializes dispatch with the CLI stop lock, checks for stops after wait and proof, takes terminal worker errors through the hand, retries a filed worker's session close without refiling, and leaves coded ambiguous launch errors uncertain. The reconcile test now has its own temporary checkout. The two item closures were verified as an observation in the live checkout, without repeating the drops (ledger entry 14). The original commit-order exception and one test-only checkpoint were authorized (ledger entries 11–13); the four-test-file checkpoint `43e7c8e3` precedes the corrective runtime changes.
+
+## Checked against
+Read the correction diff and evidence entries 13–14 and 17–22 against the original review and the amended tasks. The approved Meaning remains unchanged. The recorded scope is limited to the named implementation/test paths and governance records. The fixed snapshot checks, changed task proofs, real-store integration test, and full project suite passed for `c2deb410e` (mechanical run `0002-80ad6d4e`; project time 385.6 s against 360 s, not a failure). The records and test-first observations are supported by the commits and filed evidence, not by commands in the snapshot. No extra checks were run. The failed-result boundary note does not imply that a real retry can adopt an out-of-scope edit: the pinned hand's `retryProblem` checks the earlier baseline before admitting the launch. The worker-return note from the stop task is superseded by the later take-in correction. The remaining stop issue crosses the compare-and-save seam rather than the three pinned stop windows.
+
+## Findings
+- [open] A persisted operator stop can still be overwritten by a locally terminal save. If `loop stop` records the run during a snapshot read that then throws, `startTask` calls `blockLoop`, which first marks the in-memory record `blocked`; the locked save then skips adoption because the local record already looks terminal, writes a different blocker, and can issue a second notice. The same early return lets final acceptance replace a stop written after the post-proof read but before the final `finished` save. This loses the authoritative stop even when the host could not stop the process · evidence: `govkit/bin/lib/loop.mjs` `engine` save, `adoptPersistedEnd`, `startTask`, `blockLoop`, `accept`; `govkit/bin/lib/action.mjs` `loopCommand stop` · touches: delivery
