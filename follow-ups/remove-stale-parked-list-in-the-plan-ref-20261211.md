@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: stale-roadmap-reference
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Yes

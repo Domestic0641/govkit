@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: research-filing-workspace
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Yes

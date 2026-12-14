@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: accurate-reviewed-approval
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Yes

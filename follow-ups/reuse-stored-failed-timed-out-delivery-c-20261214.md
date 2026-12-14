@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: draft-plan-open
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Yes

@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes

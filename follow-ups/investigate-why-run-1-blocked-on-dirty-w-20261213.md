@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: live-convergence
 - project: none
-- status: open
-- note: open: Yes
+- status: dropped
+- note: dropped: Yes
