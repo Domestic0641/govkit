@@ -799,3 +799,27 @@ Item `all-failing-tests-visible` updated to include owner-approved follow-up `po
 - git-store-mjs-and-install-mjs-now-import-20261206 · git-store.mjs and install.mjs now import each other (open when the Meaning was checked)
 - finish-gives-no-account-of-what-it-alrea-20261206 · `finish` gives no account of what it already did when a later step fails (after the branch commit, the records or some renames), unlike `apply` (open when the Meaning was checked)
 - an-update-skips-a-project-whose-main-che-20261206 · An update skips a project whose main checkout has a running agent, not only a change with one (open when the Meaning was checked)
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: all-failing-tests-visible
+action: delivery-review
+route: passed
+date: 2026-12-14
+session: 56692bf1-5ca7-42f0-b138-62f3b1989c37
+authority: none needed
+base: cd40aca3c
+summary: Finding 9.1 resolved: owner approved populate-code-onto-and-inputs-on-reused-20261214 in item and ledger; delivery check run 0004-a0b47643 passed
+reviewer: same context · model unknown
+
+## What was corrected
+Recorded the owner's approval of `populate-code-onto-and-inputs-on-reused-20261214` in `records:items/all-failing-tests-visible.md` (`4fa256d90`) and `plans/all-failing-tests-visible/ledger.md` (`e33a0aad4`), resolving finding 9.1.
+
+## Checked against
+Finding 9.1, commits `4fa256d90`, `e33a0aad4`, `cd40aca3c`, and passed mechanical delivery check `run 0004-a0b47643`.
+
+## Findings
+none
