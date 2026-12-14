@@ -30,5 +30,5 @@ No counter change or regression tests in delivery-check coordination.
 - seen-in: delivery-check-coordination
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: Yes
