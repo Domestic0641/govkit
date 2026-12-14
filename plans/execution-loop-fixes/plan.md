@@ -201,5 +201,19 @@ Mechanical: ineligible: mutates the records branch using the owner's approved wo
 Actions: Drop already-landed items `loop-wait-timeout` and `loop-filing-receipt` on the `records` branch (`govkit item drop`)
 - 8.1 (no file): Run `bin/govkit item drop loop-wait-timeout --owner "<owner's plan-approval words> (code already landed at a75aba7c2)"`.
 - 8.2 (no file): Run `bin/govkit item drop loop-filing-receipt --owner "<owner's plan-approval words> (code already landed at db8c4190c)"`.
-Proof: `bin/govkit items --ready` no longer lists `loop-wait-timeout` or `loop-filing-receipt`.
+Proof: In the real change checkout, observe the ready list and inspect both immutable drop commits on `records`: neither item appears as ready, and each drop names its landing commit and the approved authority. Record the observation for independent review; a source snapshot cannot verify live records. Do not repeat either drop.
 Where: here: two one-line records-branch commands that only the owning planner can run after the owner's yes
+
+### 9. Pin corrective regression tests before runtime changes
+Realizes: execution-loop-runtime
+Write: `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/launch-contract.test.mjs`, `tests/govkit/hand-return.test.mjs`
+Read: `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/launch.mjs`
+Mechanical: ineligible: test-only hand with intended failing assertions on the first delivery
+Actions: One local test-only checkpoint commit on the change branch by the planner after this hand, before any corrective runtime edits; no push, no rewrite. Owner: “Yes” to preserving history, waiving the original test-commit order for this change only, and making this single checkpoint. The worker commits nothing.
+- 9.1 `tests/govkit/loop.test.mjs`: Pin stop precedence during collection/proof and at the dispatch boundary, timeout/unknown precedence over a dirty boundary, and settled hand take-in after a finished worker reports an error. Use injected phases, no wall-clock delays.
+- 9.2 `tests/govkit/loop-hand.test.mjs`: Pin idempotent close recovery after filing (including the recovered pass path where appropriate) and reporting when close is unavailable. Make the host failure and recovery deterministic.
+- 9.3 `tests/govkit/launch-contract.test.mjs`: Pin that a coded response-parser failure carrying header-error wording stays uncertain, never falling back to another start. Model the error at the transport boundary; keep the true pre-send refusal regression.
+- 9.4 `tests/govkit/hand-return.test.mjs`: Run the hand-ID assertion in a self-contained disposable Git fixture rather than requiring a Git checkout around the source snapshot. Keep its assertion and both CLI form checks.
+Proof: Observe one focused run of the new runtime regressions on the delivered code: the intended assertions fail for the reviewed gaps, not for test setup. Record the case names and actual red results. Preserve the reconcile snapshot failure already recorded and check the corrected fixture with its focused invocation. The planner checks the checkpoint contains only tests before handing runtime repairs.
+Where: a worker writes and observes the tests; only the planner makes the one authorized checkpoint
+Profile: executor: coordinated regression design at shared state, launch and evidence boundaries
