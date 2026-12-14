@@ -467,3 +467,200 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: simple-revision-no-extra-stop
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: d4714c27-7bae-438b-8dfe-dff9ec3a0ceb
+authority: none needed
+base: 8b852b5e4
+summary: Delivery review finds project check failure in hand-rereview.test.mjs from capabilities/ write guard and a variable-shadowing bug in fillApproval
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern="approvedOf|revisedShown|protectedChanges" tests/govkit/plan.test.mjs` · exit 0 · 0.3 s · expected exit 0
+    # Subtest: actions: protectedChanges names the section when it changes
+    ok 5 - actions: protectedChanges names the section when it changes
+      ---
+      duration_ms: 7.981844
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 238.887039
+- task 2 · `node --test --test-name-pattern="parseParts|checkPlanRefs|capabilities|itemCoverage" tests/govkit/plan.test.mjs` · exit 0 · 0.4 s · expected exit 0
+    # Subtest: itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+    ok 7 - itemCoverageProblems: item ids, requirement coverage and Write within Parts affected are each checked
+      ---
+      duration_ms: 1.464928
+      type: 'test'
+      ...
+    1..7
+    # tests 7
+    # suites 0
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 300.989262
+- task 3 · `node --test --test-name-pattern="roundsSince" tests/govkit/action-corrections.test.mjs` · exit 0 · 0.2 s · expected exit 0
+    # Subtest: roundsSince: contiguous evidence of one route is one round, across tasks or bases; a review, a separate return or another route counts again
+    ok 2 - roundsSince: contiguous evidence of one route is one round, across tasks or bases; a review, a separate return or another route counts again
+      ---
+      duration_ms: 1.210527
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 181.731524
+- task 4 · `node --test --test-name-pattern="raised|Risk|Openness|Reach|record submit" tests/govkit/record.test.mjs` · exit 0 · 4.5 s · expected exit 0
+    # Subtest: record submit names Risk, Openness, Reach and Path gap rows with their template instructions
+    ok 9 - record submit names Risk, Openness, Reach and Path gap rows with their template instructions
+      ---
+      duration_ms: 426.138833
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4421.083091
+- task 5 · `node --test --test-name-pattern="review-first|ask-first|level" tests/govkit/action-intent.test.mjs` · exit 0 · 11.1 s · expected exit 0
+    # Subtest: atomic task lifecycle: a new plan with no Write line is refused at plan written, on review-first planning
+    ok 9 - atomic task lifecycle: a new plan with no Write line is refused at plan written, on review-first planning
+      ---
+      duration_ms: 941.545197
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 11077.044707
+- task 6 · `node --test --test-name-pattern="simple|governance|restart|itemCovered" tests/govkit/action-corrections.test.mjs` · exit 0 · 30.1 s · expected exit 0
+    # Subtest: itemCovered: mechanical item coverage refuses a simple plan outside its item and passes inside it
+    ok 15 - itemCovered: mechanical item coverage refuses a simple plan outside its item and passes inside it
+      ---
+      duration_ms: 1696.959718
+      type: 'test'
+      ...
+    1..15
+    # tests 15
+    # suites 0
+    # pass 15
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 30098.323046
+- task 7 · `node --test --test-name-pattern="revised|re-check|fresh|raised" tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 19.5 s · expected exit 0
+    # Subtest: raised simple plan-review packet: the item yes is not a plan approval, and the first review is fresh and whole
+    ok 9 - raised simple plan-review packet: the item yes is not a plan approval, and the first review is fresh and whole
+      ---
+      duration_ms: 2071.613217
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 19477.769538
+
+## Mechanical check
+- Size: 12 files changed, +602 -85 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 493.9 s (expected 360 s)
+    test at tests/govkit/hand-rereview.test.mjs:617:1
+    ✖ atomic mixed execute: a worker task after planner work is not handed across it (2388.145221ms)
+      Refusal: plan-invalid (retry-safe): task 1: Write lists "capabilities/notes.md", which is protected and cannot be a write target; task 1: step 1.1 edits capabilities/notes.md, which is not on its Write list; task 2: Write lists "capabilities/notes.md", which is protected and cannot be a write target; task 2: step 2.1 edits capabilities/notes.md, which is not on its Write list. Nothing was committed.
+          at refuse (file:///tmp/govkit-snapshot-78esuZ/govkit/bin/lib/refusal.mjs:6:70)
+          at checkPlanWritten (file:///tmp/govkit-snapshot-78esuZ/govkit/bin/lib/action.mjs:2308:44)
+          at routeRun (file:///tmp/govkit-snapshot-78esuZ/govkit/bin/lib/action.mjs:1789:82)
+          at file:///tmp/govkit-snapshot-78esuZ/govkit/bin/lib/action.mjs:1324:48
+          at inCommand (file:///tmp/govkit-snapshot-78esuZ/govkit/bin/lib/git-store.mjs:29:16)
+          at route (file:///tmp/govkit-snapshot-78esuZ/govkit/bin/lib/action.mjs:1324:32)
+          at route (file:///tmp/govkit-snapshot-78esuZ/tests/govkit/fixtures.mjs:111:123)
+          at checked (file:///tmp/govkit-snapshot-78esuZ/tests/govkit/fixtures.mjs:249:80)
+          at buildOpenAndPlan (file:///tmp/govkit-snapshot-78esuZ/tests/govkit/flow.mjs:71:3)
+          at built (file:///tmp/govkit-snapshot-78esuZ/tests/govkit/fixtures.mjs:84:36) {
+        exit: 1
+      }
+- Proof lines: task 1 13cea65f1edd; task 2 b2c2d7a5283d; task 3 9d427e29ec31; task 4 cb8aeaefa745; task 5 6b88041e80b0; task 6 3109820ed222; task 7 0e9a27c11f31
+- Inputs: version 1 · project 3ecbb6f2ef167c5e6628fa94eefeb15c788a565b6c17385af049677eb4ce28c9 · proof 1 4a6838e3e222a12dffab575ff5720330e20c0db182b004d1b2d6a64e73688379 · proof 2 40d4bc01b8f1aff0b70387ea2a49e35c439232f3f18931a631dfd8bfb9dd459a · proof 3 57b57846c0d602f7e13b7967e71e8283a24f0330f2879706e3dc20e93ed954e0 · proof 4 510feeb88272244a64e6c63cf1aa456ed4f524eda33492d48ed59c6330d2a1ab · proof 5 9d550e39ecfcf2662763d76163ab14ee4a4e3dfc4fa1735d5aaff4140d139712 · proof 6 53a60c5089477e9b72f6370a0ed8460e872dcbfd1d2f4aa47e9246ab0bec8af1 · proof 7 3d49b3dded0e129f77e76ee349e9bab36f6fe24ae0ddf1fff970d2fa85555774
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed
+- Checked on: code 52e089884e019776c69d5cbc36593f41bd923e36 · default branch 48af87a7590dfaf5ff973978bc49d52853f6a3a2 · project check failed
+flags: project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check output, the plan `simple-revision-no-extra-stop`, the wanted item and capabilities (`planning`, `owner-approvals`, `review`, `records`), research reports `#261` and `#262`, evidence entries 3–9, the changed-files list, and the diff in `401de1a5b..8b852b5e4` across all 12 changed code and test files.
+
+The mechanical check flagged `project check failed`: all 7 task proofs passed individually, and no files changed outside task write scopes, but the full project check exited 1 in 493.9 s (over the expected 360 s) because `tests/govkit/hand-rereview.test.mjs:617:1` (`atomic mixed execute: a worker task after planner work is not handed across it`) was refused by the new `capabilities/` Write guard (`Write lists "capabilities/notes.md", which is protected and cannot be a write target`).
+
+## Is each task delivered as planned?
+- Task 1 (`govkit/bin/lib/plan.mjs`, `tests/govkit/plan.test.mjs`): Delivered as planned. `approvedOf` strips `Parts affected` and `Kit text proof` case-insensitively, `revisedShown` renders changed protected sections plus unchanged section names, and the mechanical check proof passed (5 tests, exit 0).
+- Task 2 (`govkit/bin/lib/plan.mjs`, `tests/govkit/plan.test.mjs`): Delivered as planned in `plan.mjs` and its own proof passed (7 tests, exit 0), but enforcing `pathProblem(path, true)` to refuse `capabilities/` Write targets broke existing test fixture(s) that write `capabilities/notes.md` (flagged by the project check failure at `tests/govkit/hand-rereview.test.mjs:617`).
+- Task 3 (`govkit/bin/lib/finding.mjs`, `tests/govkit/action-corrections.test.mjs`): Delivered as planned. `roundsSince` groups contiguous same-route `evidence` entries into one round across tasks/summaries/bases while non-evidence entries or different routes start a new round; proof passed (2 tests, exit 0).
+- Task 4 (`govkit/bin/lib/record-cmd.mjs`, `tests/govkit/record.test.mjs`): Delivered as planned. `analysePlan` applies the raised-simple `asShort`/`raised` relaxation and `wasThere` merge-base check, `planGap` names `Risk`/`Openness`/`Reach`/`Path` rows; mechanical check proof passed (9 tests, exit 0). (Minor note: evidence entry 6 omitted its observed-result line and left the template prompt text, though the mechanical check is the proof of record.)
+- Task 5 (`govkit/bin/lib/level.mjs`, `tests/govkit/action-intent.test.mjs`): Delivered as planned. `finish()` clears `reviewFirst` when leaving `review-first` and `setRatings` prints the ask-first switch notice; proof passed (9 tests, exit 0).
+- Task 6 (`govkit/bin/lib/action.mjs`, `tests/govkit/action-corrections.test.mjs`): Delivered as planned. Simple-plan in-scope revisions avoid a second stop, duplicate governance-ledger approvals are skipped when `wants === 0`, approvals carry across restarts, and `wasThere` + `itemCoverageProblems` are wired into `checkPlanWritten`; proof passed (15 tests, exit 0).
+- Task 7 (`govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/hand-rereview.test.mjs`): Almost delivered as planned and its proof passed (9 tests, exit 0), with one bug in `govkit/bin/lib/action.mjs` lines 2228–2229: inside `fillApproval`, `const d = freshPlanDecision(...)` shadows the `{t, d, ...}` parameter, so `${d.file}` in the refusal message evaluates to `undefined`.
+
+## Did anything unplanned change?
+No. All 12 changed code and test files are named by their respective tasks (`Changed outside all task write scopes: none`, `Named by a step, and not changed: none`), plus `plans/simple-revision-no-extra-stop/ledger.md` for committed evidence entries 3–9.
+
+## Was every action taken covered by an approval?
+none taken: compared every evidence entry's "Actions that needed a yes" (entries 3–9: all `none`) with every task's `Actions:` line (all `none`) and the plan's "Actions that need a yes" (`none`).
+
+## Were the planned tests and documents made?
+All planned tests across `plan.test.mjs`, `action-corrections.test.mjs`, `record.test.mjs`, `action-intent.test.mjs`, `check-route.test.mjs`, and `hand-rereview.test.mjs` were written, follow the testing standard (small, in-memory where pure, focused repository tests only where git/route lifecycle is under test), and passed their task proofs. However, the full project check failed because existing fixture(s) in `tests/govkit/hand-rereview.test.mjs` still use `capabilities/notes.md` as a Write target. Planned documentation was `none`, and none was added.
+
+## Is each scenario shown by evidence?
+- `planning` R9 ("How a scenario is shown", "A test detail changes"): Shown by the plan's observable scenario table and Task 1 / Task 6 proofs.
+- `planning` R9 ("Implementation listings stay outside meaning"): Shown by Task 1 (`approvedOf` / `protectedChanges`) and Task 6 (simple-plan `Parts affected`/`Tasks` revision without a second stop) proofs.
+  To check: Edit only `Parts affected` or `Kit text proof` on an approved or simple plan and run `bin/govkit route planning <name> -- "plan written"` (or `--check`) to confirm it proceeds without asking for owner re-approval, while editing a protected section still stops.
+- `review` R8 ("A third round", "Every unsupervised retry counts", "The owner answers", "Owner words recorded for another reason", "No separate counter", "Progress survives an answer"): Shown by Task 3 `roundsSince` proofs and existing round-counting tests.
+- `review` R8 ("Consecutive execution retries"): Shown by Task 3 `roundsSince` unit tests (multi-task single return = 1 round, interleaved `plan-review` = 2 rounds, two separate returns = 2 rounds, duplicate attempt = no extra round).
+  To check: Run `node --test --test-name-pattern="roundsSince" tests/govkit/action-corrections.test.mjs` and confirm multi-task single-return evidence counts as 1 round while separate returns count as 2.
+- Overall delivery verdict cannot pass until the project check failure in `tests/govkit/hand-rereview.test.mjs` and the `fillApproval` shadowing bug are fixed.
+
+## What could be improved
+- Project check ran 493.9 s against the 360 s expected time · why: review R4 requires offering a follow-up when the project check runs past its expected time · seen: mechanical check on `simple-revision-no-extra-stop` (493.9 s vs 360 s expected) · for: review
+
+## Findings
+- [open] Project check failed because existing test fixture(s) in `tests/govkit/hand-rereview.test.mjs` (line 617, `atomic mixed execute: a worker task after planner work is not handed across it`) use `capabilities/notes.md` as a Write target, which Task 2's new `capabilities/` write guard now refuses · evidence: mechanical check output (`tests/govkit/hand-rereview.test.mjs:617:1`, exit 1) · touches: delivery
+- [open] In `fillApproval` (`govkit/bin/lib/action.mjs:2228-2229`), `const d = freshPlanDecision(...)` shadows the parameter `d`, causing the refusal message `${d.file}: the re-check line says "in context"...` to print `undefined` instead of the draft file name · evidence: `govkit/bin/lib/action.mjs:2221-2230` · touches: delivery
+- [note] Evidence entry 6 (Task 4) omitted its observed-result line and left the template prompt text in `## Proof observed`, though the mechanical check independently passed Task 4's proof · evidence: `plans/simple-revision-no-extra-stop/ledger.md` entry 6 · touches: delivery
