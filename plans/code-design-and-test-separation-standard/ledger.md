@@ -302,3 +302,187 @@ Findings 2.1–2.6 and notes 2.7–2.8 in `plans/code-design-and-test-separation
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: findings
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: def9c0124
+summary: Authored code-design.md, updated testing.md, and added review triggers in plan-ledger.md
+task: 1
+outcome: done
+worker: tasks-20261214212756 · gemini-4-neon
+
+## Done
+- Created `govkit/standards/code-design.md` (reader: planner, task worker, plan reviewer, and delivery reviewer across govkit and all hosted projects; point: policy and context defining the 5 core code-design rules and 4 "Who does what" duties so code and tests stay modular and separated) with the exact title, applicability line, `## Core rules` and `## Who does what` headings, and rules 1–9 from `## Kit text proof`.
+- Updated `govkit/standards/testing.md` (reader: planner, task worker, plan reviewer, and delivery reviewer across govkit and all hosted projects; point: policy and context removing the duplicated pure-decision sentence moved to `code-design.md` and adding explicit rules forbidding cross-module prose/layout pinning, source/AST tests outside named structural contracts, internal/private-symbol mocking, test-only production hooks, cross-test imports, monolithic test files, and truncated project test-runner output) while keeping `**Left out.**` intact and placing `**Isolation, fakes and test files.**` above `**Start: every project with tests.**` so it binds at every level.
+- Updated `govkit/records/plan-ledger.md` (reader: plan reviewer and delivery reviewer; point: policy/judgment prompts in review templates adding one concise review-trigger sentence under `plan-review`'s `## Are the Tests and Documentation sections sound?` and one under `delivery-review`'s `## Were the planned tests and documents made?` pointing to the code-design and testing standards).
+
+## Proof observed
+Ran `node govkit/bin/govkit.mjs standard code-design && node govkit/bin/govkit.mjs standard testing && node --test tests/govkit/records.test.mjs`: exited 0, printed `# Code design standard` (rules 1–9) and the updated `# Testing standard`, and `tests/govkit/records.test.mjs` passed 21/21 tests (0 failed, 574.79 ms) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: findings
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 8851491cf
+summary: Delivered code-design just in time in standardsFor(), updated the planning Standards line, and added pure inputs.test.mjs coverage
+task: 2
+outcome: done
+worker: tasks-20261214212925 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/inputs.mjs`: `standardsFor()` now returns `code-design` when `Tests` is not none or when `Parts affected`, task `Write:`, or pre-`atomic-1` `t.steps[].file` names a code path matching `PATH`, including non-doc folders and files not ending in `.md`/`.txt` (after stripping `new:`), with deterministic order and no duplicates; existing `testing` and `documentation` selection is preserved.
+- `govkit/bin/lib/start-inputs.mjs`: planning `## Standards` now reads `Before changing code or tests, read \`govkit standard code-design\`. Before writing a Tests section that is not "none", read \`govkit standard testing\`. Before a Documentation section that is not "none", read \`govkit standard documentation\`.`
+- `tests/govkit/inputs.test.mjs`: new pure in-memory tests of `standardsFor()` covering non-`none` `Tests`, `Tests: none` with `.mjs`/`.py`/`.ts`/`new: src/mod.js`/extensionless `bin/govkit`, pre-`atomic-1` step-file fallback, code folder `src/foo/`, doc folders, `null`, and pure `.md`/`.txt` plans with backticked single-word identifiers (`standards`, `plan-review`, `STANDARDS`).
+
+## Proof observed
+Ran `node --test tests/govkit/inputs.test.mjs`: exited 0 with all 7 tests passing (0 failed, 135 ms) — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: findings
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 1d3ff4fce
+summary: Added code-design to text-size tracking, updated exact file/card/start limits, and updated standard rendering and planning Standards tests
+task: 3
+outcome: done
+worker: tasks-20261214213046 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/text-size.mjs`: added `code-design` to `STANDARDS` alongside `documentation` and `testing`.
+- `govkit/text-limits.txt`: added `file standards/code-design.md 2105` and raised only the entries over their limits: `card delivery-review whole` 4429, `card execute whole` 3049, `card plan-review challenge` 4838, `card plan-review check` 3068, `card plan-review review` 4302, `card worker review` 15441, `file records/plan-ledger.md` 7777, `file standards/testing.md` 7444.
+- `govkit/start-limits.txt`: raised only the entries over their limits: `start completion whole` 3777, `start delivery-review whole` 5497, `start execute whole` 3737, `start plan-review whole` 5989, `start planning intent` 8944, `start planning meaning` 8695, `start planning open` 7356.
+- `tests/govkit/render.test.mjs`: standards card/whole assertions now cover `code-design`, `documentation`, and `testing`; pinned `standardNames(kit)` now `['code-design', 'documentation', 'live-check', 'testing']`.
+- `tests/govkit/start-inputs.test.mjs`: planning intent and meaning `## Standards` assertions now include `govkit standard code-design`.
+
+## Proof observed
+Ran `node govkit/bin/text-limits.mjs && node --test tests/govkit/render.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/text-limits.test.mjs`: text-limits exited 0 with no over/under/missing/stale entries; tests exited 0 with 49 passed, 0 failed — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: findings
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: cc307f424
+summary: Updated the standard refusal message assertion and full/bounded packet assertions for code-design
+task: 4
+outcome: done
+worker: tasks-20261214213136 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/action-intent.test.mjs`: updated both `govkit standard <unknown>` refusal assertions to expect the standards list `code-design, documentation, live-check, testing`.
+- `tests/govkit/hand-rereview.test.mjs`: full worker review/execution packet assertions now expect `# Code design standard` where the plan changes code or tests; bounded re-review assertions (plan-review changed Meaning, delivery re-review, and bounded plan-review decision surface) now assert the `# Code design standard` body is omitted while `### Standards (not included)` lists `` `govkit standard code-design` ``.
+
+## Proof observed
+Ran `node --test --test-name-pattern "standard" tests/govkit/action-intent.test.mjs && node --test --test-name-pattern "standard|re-review|bounded" tests/govkit/hand-rereview.test.mjs`: exited 0 with 1/1 action-intent test and 10/10 hand-rereview tests passing — passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: code-design-and-test-separation-standard
+action: execute
+route: findings
+date: 2026-12-14
+session: d2c496e2-23bf-4c89-bc8d-ea544e27f668
+authority: none needed
+base: 5e97e0d3c
+summary: Stopped Task 5 live check to re-open planning per owner direction to split testing.md into test design vs test-suite operations/tiering
+task: 5
+outcome: blocked
+worker: tasks-20261214213252 · gemini-4-neon
+
+## Done
+- Stopped Task 5 live check (`tasks-20261214213252`) before completion after owner chose option 2 ("Re-open this change to split `testing.md` before finishing").
+
+## Proof observed
+not verified: Task 5 was stopped per owner direction to revise the plan and split `govkit/standards/testing.md` before running the final live check.
+
+## Differs from the task
+Stopped mid-run at owner direction to split `testing.md` in this change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] Owner chose to split `govkit/standards/testing.md` into test design vs test-suite operations/tiering before finishing this change · evidence: owner message ("2") · touches: meaning
