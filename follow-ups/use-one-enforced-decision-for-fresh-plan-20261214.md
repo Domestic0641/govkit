@@ -30,5 +30,5 @@ Traced current source and existing tests; no new tests or worker launches.
 - seen-in: delivery-check-coordination
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: simple-revision-no-extra-stop (the owner said: Yes)
