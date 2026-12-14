@@ -113,7 +113,7 @@ Actions: none
 - 2.1 `tests/govkit/hand-return.test.mjs`: adds in-memory unit tests (named with `close`) covering all close decision states (`already-closed`, no ref, `pid:` ref, missing launcher, `ok`, `did`, `cannot`) and exact existing status lines.
 - 2.2 `govkit/bin/lib/hand.mjs`: extracts one pure close decision/formatting helper and one thin close adapter, replacing the duplicated close blocks in `afterTakeIn`, rehand, `endHands`, and `closeLoopWorker`/`fileLoopEvidence`.
 - 2.3 `govkit/bin/lib/loop.mjs`: updates `recover` to call the single-owner close adapter with unchanged behaviour.
-Proof: `node --test --test-name-pattern="close" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs` passes with 0 failures.
+Proof: `node --test --test-name-pattern="close|restart|recover" tests/govkit/hand-return.test.mjs tests/govkit/loop.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 3. Unify check-reuse sentence formatting into one pure owner
