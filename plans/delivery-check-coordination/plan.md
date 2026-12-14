@@ -407,9 +407,9 @@ Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/action.mjs`
 Read: `govkit/bin/lib/test-times.mjs`, `tests/govkit/deliver-times.test.mjs`
 Mechanical: ineligible: timing trust, scope and provenance need judgment
 Actions: none
-- 23.1 govkit/bin/lib/deliver.mjs: Read the reporter from the actual snapshot root and recover missing times only from authoritative, same-run diagnostics. Preserve captured rows and run identity during verified reuse without rereading or rerunning a suite unnecessarily.
+- 23.1 govkit/bin/lib/deliver.mjs: Read the reporter from the actual snapshot root and recover missing times only from authoritative, same-run diagnostics. Preserve captured rows, over-limit entries (`over`) and run identity during verified reuse without rereading or rerunning a suite unnecessarily.
 - 23.2 govkit/bin/lib/action.mjs: File the valid current result into the existing timing record even when reused; do not mark incomplete or unavailable data as measured.
-Proof: `node --test --test-name-pattern="coordination: timing recovery" tests/govkit/deliver-times.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
+Proof: `node --test --test-name-pattern="coordination: timing recovery|an old file over the limit gives one offered follow-up" tests/govkit/deliver-times.test.mjs` passes the named cases within two minutes, with at least one case selected in each named file.
 Where: a worker
 Profile: executor: implement the pinned behavior and run its named proof; return any design or authority decision to the planner
 
