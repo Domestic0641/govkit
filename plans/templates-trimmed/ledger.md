@@ -841,3 +841,137 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: templates-trimmed
+action: delivery-review
+route: findings
+date: 2026-12-14
+session: 602638db-49ec-445c-8421-a85a182d2bd7
+authority: none needed
+base: dff4b7684
+summary: Finding 11.1 (open.test.mjs) is fixed, but the project check now fails at tests/govkit/action-intent.test.mjs:172 because newEntry inserts the shared not-applicable line after the title of foot records
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/record.test.mjs` · exit 0 · 16.7 s
+    # Subtest: shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+    ok 26 - shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+      ---
+      duration_ms: 406.596375
+      type: 'test'
+      ...
+    1..26
+    # tests 26
+    # suites 0
+    # pass 26
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 16602.572729
+- task 2 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/plan.test.mjs tests/govkit/records.test.mjs` · exit 0 · 3 s
+    # Subtest: follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+    ok 214 - follow-up validation accepts merged status, optional raised-by, and trailing Merged-from headings
+      ---
+      duration_ms: 40.749138
+      type: 'test'
+      ...
+    1..214
+    # tests 214
+    # suites 0
+    # pass 214
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2639.643083
+- task 3 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs` · exit 0 · 1.6 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 53 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 56.548862
+      type: 'test'
+      ...
+    1..53
+    # tests 53
+    # suites 0
+    # pass 53
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1241.757004
+- task 4 · `node --test tests/govkit/text-limits.test.mjs` · exit 0 · 0.3 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 12 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.778804
+      type: 'test'
+      ...
+    1..12
+    # tests 12
+    # suites 0
+    # pass 12
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 269.251241
+- task 5 · observation: not run by the command · Proof: `govkit/audit/templates-trimmed-trial.md` exists and records 3/3 passing runs within the $12 cap with verified cleanup.
+
+## Mechanical check
+- Size: 17 files changed, +551 -852 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 13): - Delivery correction for finding 11.1 (approved by owner "Yes"): re-run Task 1 proof (`node --test tests/govkit/record.test.mjs`) and project check., task 2 (entry 5): Kept the exact prefix `> Level review. Test each risk` on `## Are the stated risks true, and what was left out?` in `govkit/records/plan-ledger.md` because `tests/govkit/records.test.mjs:211` asserts that exact regex (`plan-ledger.md` still lands at 7,572 B, well below the ~8.6–9.0 KB target)., task 4 (entry 7): No. The reference doc also includes a Testing guide template section because `govkit/records/testing-guide.md` was one of the ten trimmed templates named in Read., task 5 (entry 8): No. One setup fault was caught before counting: the first clones for runs 2 and 3 had the post-setup merged `main`; those starts were stopped at their first clarifying question, not counted, removed, and the clone baseline fixed to the install commit; one setup fix, still 3 counted runs from the identical correct baseline. The setup lifecycle is reported separately and not counted.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 469.7 s (expected 360 s)
+          at inRepo (file:///tmp/govkit-snapshot-D0XyeW/tests/govkit/fixtures.mjs:34:32)
+          at TestContext.<anonymous> (file:///tmp/govkit-snapshot-D0XyeW/tests/govkit/action-intent.test.mjs:166:108)
+          at Test.runInAsyncScope (node:async_hooks:214:14)
+          at Test.run (node:internal/test_runner/test:1047:25)
+          at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+          at Test.postRun (node:internal/test_runner/test:1173:19)
+          at Test.run (node:internal/test_runner/test:1101:12)
+          at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: '# <title: a plain outcome in under twelve words>\n> Any section may be answered "not applicable: <why>".\n\n## Why\n> What is wrong today, in the owner\'s terms (at most two short sentences,\n> ~60 words). What is wanted instead goes under What changes.\n\n## Contributes to\n> One bullet per touched capability: `- <capability>: <how this serves its\n> purpose, one sentence>`. Then `- Objective: <project objective from\n> AGENTS.md or the owner\'s words, and how this serves it>`.\n\n## What changes\n> Three to five bullets in plain words (no file or function names): what\n> will be true in the owner\'s terms — what is wanted, never how to build it.\n\n## Why this is the least\n> One or two plain sentences: why this is the least that delivers what is\n> wanted, and what a smaller version would leave undone.\n\n## You will see\n> One to three bullets: what the owner can look at or do to know it works.\n\n## Not included\n> What a reader might expect that this item does not do, one bullet each.\n\n## Depends on\n> "none", or `- <id>: <reason>` for each item that must be delivered first.\n\n## Capability: <name>\n> One section per touched capability; omit unused groups below. If no\n> requirement changes, write only `No requirement changes: <why>`.\n> A requirement is one plain sentence (what will be true, no design choice).\n> Offer concrete scenarios (edge cases included) and ask the owner which are\n> right, wrong or missing. Write a changed requirement whole with all scenarios.\n\n### Added requirements\n> No `(R<n>)` number; assigned at acceptance.\n\n#### Requirement: <name>\n<One plain sentence: what will be true.>\n\n##### Scenario: <short name>\n- WHEN <a situation>\n- THEN <what happens>\n\n### Changed requirements\n\n#### Requirement: <name> (R<n>)\n<The requirement as it will read, whole: its sentence and every scenario.>\n\n##### Scenario: <short name>\n- WHEN <a situation>\n- THEN <what happens>\n\n### Removed requirements\n\n#### Requirement: <name> (R<n>)\nBecause <the reason>.\n\n## Follow-ups taken up\n> Each follow-up this item answers, by id, or "none".\n\n## Record\n- entry: ?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n- date: 2026-12-14\n- session: s1\n- authority: (written by the command)\n- base: da6047ddb09512881813f83cc3962099f7731f46\n- summary:\n- status: wanted\n- note:\n',
+        expected: /^# <[^\n]*>\n\n## Why\n[\s\S]*\n## Record\n- entry: \?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n[\s\S]*^- authority: \(written by the command\)$\n^- base: [0-9a-f]+$\n^- summary:$\n^- status: wanted\n^- note:\n$/m,
+        operator: 'match',
+        diff: 'simple'
+      }
+- Proof lines: task 1 f2ebe7235274; task 2 e83f9f8c996e; task 3 83c2a127b7d3; task 4 fe8f12a9eea9; task 5 1d93b1b4b222
+- Inputs: version 1 · project a259dc8c70ffd55a638e2d28ed75f92c4ea978f4b535d1ed6f939c28cc350a59 · proof 1 5861aa1bfd36852871988ea699b038791df12006cba8373ad04cfc7c638099b7 · proof 2 a499f2aabb227150c97d4ef583658fdc34620632ca1fd3cbb9a8ca9d6f31f132 · proof 3 b5f919f3d62db3411b4eefdf4e6e559027f574fc33c8af5e0fc73dbf4391d681 · proof 4 f517e03f0ee35a682ffe07ab02208f421c83a2c7fa7b8f2700334b1b87dd8409 · proof 5 6cc0779430ad5a3d5aed5a66f5db1cbdb4419cd8eff5a4c42a94e4106a3263c5
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 observation
+- Checked on: code a1d5fe3786be23ac06760ea96d0d7be192d2de5b · default branch 48af87a7590dfaf5ff973978bc49d52853f6a3a2 · project check failed
+flags: proof is an observation only, task 5; differs from the task, task 1; differs from the task, task 2; differs from the task, task 4; differs from the task, task 5; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check at `dff4b7684`, the diff since entry 11 (`3b4b56bbc..dff4b7684`), evidence entry 13, and `tests/govkit/action-intent.test.mjs:166-175`. The mechanical check flagged: `proof is an observation only, task 5`, `differs from the task, task 1/2/4/5` (tasks 2/4/5 unchanged since entry 11; task 1 records the finding 11.1 correction), and `project check failed` (exit 1 at `tests/govkit/action-intent.test.mjs:172`, 469.7 s vs 360 s expected).
+
+## Is each task delivered as planned?
+Task 1's correction in `govkit/bin/lib/action.mjs:2333` removed the extra blank line after `sharedGuidance` in `draftPlanRun`, settling finding 11.1 (`tests/govkit/open.test.mjs` no longer fails and `tests/govkit/record.test.mjs` passed 26/26). However, the project check still fails (exit 1) at `tests/govkit/action-intent.test.mjs:172` (and `:174` has the same `^# <title>\n\n## ` regex) because `newEntry` emits `> Any section may be answered "not applicable: <why>".` immediately after the `# ` title line of foot records (`items` and `capability` purpose). Tasks 2–5 are unchanged since entry 11.
+
+## Did anything unplanned change?
+No. Only `govkit/bin/lib/action.mjs:2333` changed since `3b4b56bbc`, inside Task 1's write scope.
+
+## Was every action taken covered by an approval?
+unchanged since entry 11
+
+## Were the planned tests and documents made?
+unchanged since entry 11
+
+## Is each scenario shown by evidence?
+unchanged since entry 11
+
+## What could be improved
+none
+
+## Findings
+- [open] The project check fails (exit 1) at `tests/govkit/action-intent.test.mjs:172` (and `:174` has the same `^# <title>\n\n## ` regex) because `newEntry` in `govkit/bin/lib/records.mjs` inserts `> Any section may be answered "not applicable: <why>".` immediately after the `# ` title line of foot records (`items` and `capability` purpose), breaking `action-intent.test.mjs`'s expected draft header regex · evidence: mechanical check at `dff4b7684` (`Project check`) and `tests/govkit/action-intent.test.mjs:172,174` · touches: delivery
