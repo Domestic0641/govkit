@@ -38,8 +38,22 @@ export function withoutLevel(text) {
   });
   return out.join('\n');
 }
-// The Meaning as it is compared with its approval: without the Review and Why lines and the rating lines.
-export const approvedOf = text => { const m = meaningOf(text); return m === null ? null : withoutLevel(m); };
+// Drop `## <heading>` sections whose heading is one of `labels` (matched case-insensitively), leaving the rest as written.
+// Blank lines left doubled by a removed section are collapsed so that adding, removing or rewriting one leaves the same text.
+const withoutSections = (text, labels) => {
+  const lines = String(text ?? '').split('\n'), out = [];
+  let skip = false;
+  for (const l of lines) {
+    const h = /^## (.+?)\s*$/.exec(l);
+    if (h) skip = labels.some(re => re.test(h[1].trim()));
+    if (!skip) out.push(l);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd();
+};
+// The implementation listings of a plan's Meaning: file lists and proof rows that may change during execution without moving what the owner approved.
+const LISTING_SECTIONS = [/^parts affected$/i, /^kit text proof$/i];
+// The Meaning as it is compared with its approval: without the Review and Why lines, the rating lines and the implementation listings.
+export const approvedOf = text => { const m = meaningOf(text); return m === null ? null : withoutSections(withoutLevel(m), LISTING_SECTIONS); };
 // A line diff of two texts (blank lines left out): -  and + lines in order, and how much changed against how long the longer text is.
 export function lineDiff(a, b) {
   const x = String(a ?? '').split('\n').filter(l => l.trim()), y = String(b ?? '').split('\n').filter(l => l.trim()), m = x.length, n = y.length;
@@ -607,11 +621,20 @@ const actionsOfMeaning = text => parseNoneSection(text).none ? [] : topBullets(t
 const NO_SHOWN = {head: [], rows: [], bad: []};
 // "Parts affected": a bullet for each part, with its path(s) in backticks (a folder ends in `/`; `new:` marks a part the work creates); the last bullet names the evidence read and is no part.
 // {parts: [{path, folder, isNew}], bullets}
+// A path word in Parts affected: a PATH-shaped file or folder, or a folder ending in `/`.
+const partWord = w => {
+  const path = w.replace(/^\.\//, '');
+  if (path.endsWith('/')) return /^[\w.@-]+(?:\/[\w.@-]+)*\/$/.test(path);
+  return PATH.test(path);
+};
 function parseParts(text) {
   const bullets = topBullets(text), parts = [];
   for (const b of bullets.slice(0, -1)) for (const m of b.matchAll(/`([^`]+)`/g)) {
     const fresh = /^\s*new:/i.test(m[1]) || /\bnew:\s*$/i.test(b.slice(0, m.index));
-    for (const w of m[1].replace(/^\s*new:/i, '').split(/\s+/)) {
+    const words = m[1].replace(/^\s*new:/i, '').trim().split(/\s+/).filter(Boolean);
+    // A multi-word span (often a command) contributes only when every word is a path; otherwise none of it is a part.
+    if (words.length > 1 && !words.every(partWord)) continue;
+    for (const w of words) {
       const path = w.replace(/^\.\//, '');
       if (/^[\w.@-]+(?:\/[\w.@-]*)*$/.test(path)) parts.push({path: path.replace(/\/+$/, ''), folder: path.endsWith('/'), isNew: fresh});
     }
@@ -777,7 +800,7 @@ function pathProblem(path, write) {
   if (/^\.\//.test(path)) return 'is written with a leading dot-slash; give the exact path without it, as the repository names it';
   if (/[*?\[\]{}]/.test(path)) return 'is a glob; list the exact files, never a pattern';
   if (path.startsWith('/') || path.startsWith('\\') || path.split('/').includes('..')) return 'points outside the repository; give a path relative to its top folder';
-  if (write && protectedPath(path)) return 'is protected and cannot be a write target';
+  if (write && (protectedPath(path) || /^capabilities(?:\/|$)/i.test(path))) return 'is protected and cannot be a write target';
   if (!write && path.endsWith('/')) return 'is a folder; list the exact files inside it';
   if (/\s/.test(path)) return 'holds a space; give one repository path at a time';
   if (!safePath(path) || (!path.endsWith('/') && !PATH.test(path))) return 'is not an exact repository path, relative to the top folder';
@@ -1169,9 +1192,26 @@ export function pathsIn(line, slash) {
   }
   return out;
 }
+// The mechanical checks that a simple plan stays inside the items the owner approved: the same item ids, every requirement
+// named by a task's Realizes line, and every Write path inside Parts affected. Pure: it takes startedItems, a parsed plan and the
+// items map ({id: parsed item}) and returns problem lines.
+export function itemCoverageProblems({startedItems = [], plan, items = {}} = {}) {
+  const out = [], p = typeof plan === 'string' ? parsePlan(plan) : (plan ?? {}), planned = p.items ?? [];
+  const key = list => [...new Set(list ?? [])].sort().join(', ');
+  if (key(planned) !== key(startedItems)) out.push(`the plan's items are ${planned.join(', ') || 'none'}; the change was opened for ${(startedItems ?? []).join(', ') || 'none'}`);
+  const realized = new Set((p.tasks ?? []).flatMap(t => realizesOf(t.realizes)));
+  for (const id of planned) for (const name of requirementNames(items, [id])) if (!realized.has(name)) out.push(`Tasks: no task's Realizes line names the requirement "${name}" (item ${id})`);
+  const parts = p.affected?.parts ?? [];
+  for (const t of p.tasks ?? []) for (const e of (Array.isArray(t.write) ? t.write : [])) {
+    const path = typeof e === 'string' ? e : e?.path;
+    if (path && !inParts(path, parts)) out.push(`task ${t.n ?? '?'}: Write lists ${path}, which lies outside every part listed in Parts affected; list its part, or its folder ending in "/"`);
+  }
+  return out;
+}
 // Problems, one line each, in the plan's tasks: a requirement no task names, a path that is not in the repository, a ledger entry
-// that does not exist, a missing or empty Read line. `has(path)`: the file is in the repository at HEAD; `entries`: the numbers of the plan ledger's entries.
-export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = null, entries = [], format = undefined} = {}) {
+// that does not exist, a missing or empty Read line. `has(path)`: the file is in the repository at HEAD; `wasThere(path)`: the path was
+// deleted or moved since the branch began; `entries`: the numbers of the plan ledger's entries.
+export function checkPlanRefs(plan, {items = {}, has = () => true, wasThere = () => false, isFile = null, entries = [], format = undefined} = {}) {
   const out = [], tasks = plan?.tasks ?? [];
   if (!tasks.length) return out;
   // The command supplies the repository type observations. A task that reads nothing says "none". A plan from before the format keeps the rules it always had, below.
@@ -1184,7 +1224,7 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = null
     if (!realized.has(s.requirement)) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
   }
   if (plan.ratings?.present) {
-    const parts = plan.affected?.parts ?? [], real = parts.filter(p => !p.isNew && has(p.path));
+    const parts = plan.affected?.parts ?? [], real = parts.filter(p => !p.isNew && (has(p.path) || wasThere(p.path)));
     if (!parts.length) out.push('Parts affected: lists no path; write one bullet for each part, its path in backticks, then a last bullet naming the evidence read');
     else if (!real.length) out.push(`Parts affected: no listed path exists at HEAD (${parts.map(p => p.path).join(', ')}); list at least one part that exists`);
     for (const t of tasks) for (const s of t.steps) if (s.file && !inParts(s.file, parts)) out.push(`task ${t.n ?? '?'}: step ${s.n}.${s.m} names ${s.file}, which lies outside every part listed in Parts affected; list its part, or its folder ending in "/"`);
@@ -1197,7 +1237,7 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = null
     const who = `task ${t.n ?? '?'}`;
     for (const s of t.steps) if (s.file && s.isNew) made.add(s.file);
     for (const text of [t.proof, t.readText]) for (const line of String(text ?? '').split('\n')) for (const p of pathsIn(line, false)) if (p.isNew) made.add(p.path);
-    for (const s of t.steps) if (s.file && !made.has(s.file) && !has(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
+    for (const s of t.steps) if (s.file && !made.has(s.file) && !has(s.file) && !wasThere(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
     if (atomic) {
       // A list says "none" alone or names exact paths; text after "none" is refused here too, so that a route that has not yet
       // written the rest of the plan cannot let a malformed list through as "tasks not yet written".
@@ -1211,7 +1251,7 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = null
         for (const e of Array.isArray(list) ? list : []) {
           if (pathProblem(e.path, label === 'Write')) continue;   // checkPlan refuses a path that is not exact; this checks what only Git knows
           if (label === 'Write' && e.path.endsWith('/')) { folders.push(e.path); continue; }
-          if (label === 'Read' && !e.isNew && !made.has(e.path) && !has(e.path)) out.push(missing(who, label, e.path));
+          if (label === 'Read' && !e.isNew && !made.has(e.path) && !has(e.path) && !wasThere(e.path)) out.push(missing(who, label, e.path));
           else if (isFile && has(e.path) && !isFile(e.path)) out.push(`${who}: ${label} lists ${e.path}, which is not a file; a folder or a tree is no file, so list the exact files`);
         }
       if (isFile && folders.length) {
@@ -1225,10 +1265,10 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, isFile = null
     } else {
       for (const [label, text] of [['Proof', t.proof], ['Read', t.readText]]) {
         for (const line of String(text ?? '').split('\n'))
-          for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !made.has(p.path) && !has(p.path)) out.push(missing(who, label, p.path));
+          for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !made.has(p.path) && !has(p.path) && !wasThere(p.path)) out.push(missing(who, label, p.path));
       }
       if (!String(t.readText ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder`);
-      else if (!String(t.readText).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);
+      else if (!String(t.readText).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && (has(p.path) || wasThere(p.path))))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);
     }
     const text = [t.title, t.realizes, t.stepsText, t.proof, t.readText, t.where].join('\n'), cited = new Set();
     for (const m of text.matchAll(/(?<!records |research |governance )\bentry (\d+)/gi)) cited.add(Number(m[1]));
@@ -1247,6 +1287,47 @@ export function protectedChanges(then, now) {
   // A decision that carries an "Ask" line was put to the owner, so it is protected too: its question, choice, reason and what was rejected.
   const asked = p => JSON.stringify(p.decisions.filter(d => d.ask.trim()).map(d => [d.title, d.ask, d.choice, d.why, d.rejected].map(collapse)));
   return [...([...a.items].sort().join() === [...b.items].sort().join() ? [] : ['Items']), ...PROTECTED.filter(l => at(a, l) !== at(b, l)), ...(asked(a) === asked(b) ? [] : [ASKED_LABEL])];
+}
+// The body of one `## <heading>` section of a parsed plan, without its heading; '' when the plan has none.
+const meaningBody = (plan, label) => {
+  const key = Object.keys(plan?.meaning ?? {}).find(k => k.toLowerCase() === label.toLowerCase());
+  return key ? String(plan.meaning[key] ?? '').trim() : '';
+};
+const askedDecisions = plan => (plan?.decisions ?? []).filter(d => String(d?.ask ?? '').trim());
+const decisionKey = d => JSON.stringify([d.title, d.ask, d.choice, d.why, d.rejected].map(collapse));
+// The delta of a revised Meaning for the owner's ask: only the changed protected-meaning sections are printed in full; the unchanged
+// protected sections are named; new or changed owner decisions, changed restricted actions and (from opts.sizes) kit-size growth are shown.
+// opts: {sizes: what proofSizes gives, recheck: <the re-check line, when the caller has one>}. Pure: it takes two plan texts and returns text.
+export function revisedShown(was, now, opts = {}) {
+  const a = parsePlan(was), b = parsePlan(now), blocks = [], unchanged = [];
+  const changed = new Set(protectedChanges(was, now));
+  const showSection = (heading, body) => blocks.push([`#### ${heading}`, '', body].join('\n'));
+  // Items: the line itself, and its list as a section when it moved.
+  if (changed.has('Items')) showSection('Items', `Items: ${(b.items ?? []).join(', ')}`);
+  else if ((a.items ?? []).length || (b.items ?? []).length) unchanged.push('Items');
+  for (const label of PROTECTED) {
+    const prev = collapse(meaningBody(a, label)), curr = collapse(meaningBody(b, label));
+    if (changed.has(label)) {
+      const body = meaningBody(b, label);
+      showSection(label, body || '(removed)');
+    } else if (prev || curr) unchanged.push(label);
+  }
+  // Owner decisions: only those that are new or whose question, choice, why or rejected options changed.
+  const before = new Map(askedDecisions(a).map(d => [d.title, decisionKey(d)]));
+  const after = askedDecisions(b);
+  const changedOwners = after.filter(d => before.get(d.title) !== decisionKey(d));
+  const goneOwners = askedDecisions(a).filter(d => !after.some(x => x.title === d.title));
+  if (changedOwners.length || goneOwners.length) {
+    const dblocks = changedOwners.length ? decisionsShown({decisions: changedOwners}) : [];
+    if (dblocks.length) blocks.push(...dblocks);
+    if (goneOwners.length) blocks.push([DECISIONS_HEAD, '', ...goneOwners.map(d => `- Removed: ${collapse(String(d.title))}`)].join('\n'));
+  } else if (after.length || askedDecisions(a).length) unchanged.push(ASKED_LABEL);
+  if (typeof opts?.recheck === 'string' && opts.recheck.trim()) blocks.push(['### Re-check', '', opts.recheck.trim()].join('\n'));
+  const growth = growthShown(opts?.sizes);
+  if (growth.length) blocks.push(...growth);
+  const lines = [...(blocks.length ? blocks : ['No protected section changed.'])];
+  if (unchanged.length) lines.push(`Unchanged protected sections: ${unchanged.join(', ')}.`);
+  return lines.join('\n\n');
 }
 
 // The Meaning of a new plan, from its template: the Items line is written and the scenario table holds a row for each scenario of the items

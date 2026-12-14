@@ -11,7 +11,7 @@ import {planFile, itemFile, planLedger} from './paths.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand, readAt, commitOf, git} from './git-store.mjs';
 import {recordedCheck, fillDelivery} from './deliver.mjs';
-import {parsePlan, checkPlan, checkPlanRefs, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, PLAN_FORMAT} from './plan.mjs';
+import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary, PLAN_FORMAT} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, DRAFT_FILE, restoreFoot} from './items.mjs';
@@ -20,9 +20,9 @@ import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
 import {draftPlan, holdsOfDraft, kitProofOf, planFormatOf} from './action.mjs';
 import {checkTarget, seenInOf, commitFollowUp, followUpsOf} from './follow-up.mjs';
-import {NAME} from './paths.mjs';
+import {NAME, CHANGE_PREFIX} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
-import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded} from './target.mjs';
+import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded, hasBranch} from './target.mjs';
 
 const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
 // The ledger kinds: the name `record` takes → [record, entry kind, the file of the draft].
@@ -86,15 +86,17 @@ function fieldTexts(kitRoot, record, entry) {
 // The instruction of each heading, of any level, of a template, and of the labelled lines before its first heading (`> Review: …`).
 // Headings with a placeholder name are keyed `Capability` (a capability section) and `task` (a task); a `# <title: …>` line is `Title`.
 function templateNotes(kitRoot, record, entry) {
-  const out = {}; let cur = null, key = null;
+  const out = {}; let cur = null, keys = [];
   for (const l of templateOf(kitRoot, record, entry).split('\n')) {
     const h = /^(#{1,6}) (.*)$/.exec(l);
     if (h) {
-      cur = h[1] === '#' ? 'Title' : /^Capability: /.test(h[2]) ? 'Capability' : /^<n>\./.test(h[2]) ? 'task' : h[2]; key = null;
+      cur = h[1] === '#' ? 'Title' : /^Capability: /.test(h[2]) ? 'Capability' : /^<n>\./.test(h[2]) ? 'task' : h[2]; keys = [];
       out[cur] = h[1] === '#' ? [unquoted(h[2]).replace(/^title: /, '')] : [];
     } else if (isInstruction(l)) {
-      const t = l.slice(2), k = cur === null && /^([A-Z][a-z]+): (.*)$/.exec(t);
-      if (k) { key = k[1]; out[key] = [k[2]]; } else if (key) out[key].push(t); else if (cur) out[cur].push(t);
+      const t = l.slice(2), k = cur === null && /^([A-Z][a-z]+(?:, [A-Z][a-z]+)*): (.*)$/.exec(t);
+      if (k) { keys = k[1].split(', '); for (const key of keys) out[key] = out[key]?.length ? [...out[key], k[2]] : [k[2]]; }
+      else if (keys.length) for (const key of keys) out[key].push(t);
+      else if (cur) out[cur].push(t);
     }
   }
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n').trim()]).filter(([, v]) => v));
@@ -506,6 +508,8 @@ function planGap(msg, plan, names) {
   const m = /^Meaning: "([^"]+)"/.exec(msg)?.[1], label = (names ?? ['Executive summary', 'Parts affected', 'What changes where', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'])
     .concat(['Tests', 'Documentation']).find(l => msg.startsWith(`${l}:`) || m === l), task = /^task (\d+)/.exec(msg);
   if (m === 'Review' || /^Review:/.test(msg)) return /the Why line/.test(msg) ? {name: 'Why', field: true, key: 'Why'} : {name: 'Review', field: true, key: 'Review'};
+  const factor = ['Risk', 'Openness', 'Reach', 'Path'].find(l => m === l || msg.startsWith(`${l}:`));
+  if (factor) return {name: factor, field: true, key: factor};
   if (label) return {name: label, section: label};
   if (task) { const found = plan.tasks.find(x => x.n === Number(task[1])); return {name: `task ${task[1]}`, label: 'task', ...(found ? {section: `${found.n}. ${found.title}`} : {unnamed: true})}; }
   if (/^Tasks:|^the plan has no task/.test(msg)) return {name: 'Tasks', section: 'Tasks'};
@@ -543,14 +547,36 @@ export function effectiveItems(repo, t, stage, dir, ids) {
   const view = projectItems(repo, defaultOrHead(repo), {overlay: draftedItems(dir, stage), except: t.name});
   return Object.fromEntries(ids.filter(id => view.wanted[id]).map(id => [id, view.wanted[id]]));
 }
+// The newest `plan written` commit on a change's branch, read from Git here so that record-cmd needs no new import from action.mjs.
+function writtenCommit(repo, t) {
+  const out = git(repo, ['log', '--topo-order', '--format=%H%x1f%B%x1e', '--grep=^Govkit-Action: planning$', `refs/heads/${CHANGE_PREFIX}${t.name}`], {soft: true});
+  if (!out) return null;
+  for (const piece of out.split('\x1e')) {
+    const at = piece.indexOf('\x1f'); if (at < 0) continue;
+    const body = piece.slice(at + 1), action = /^Govkit-Action: (.*)$/m.exec(body)?.[1], route = /^Govkit-Route: (.*)$/m.exec(body)?.[1], target = /^Govkit-Target: (.*)$/m.exec(body)?.[1];
+    if (action === 'planning' && route === 'plan written' && target === t.label) return {commit: piece.slice(0, at).trim()};
+  }
+  return null;
+}
 function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), items = effectiveItems(repo, t, stage, dir, plan.items);
-  const kitText = kitTextOf(repo), due = dueOf(kitRoot, plan, kitText), format = readStart(dir)?.planFormat ?? planFormatOf(repo, t), tasksStage = stage === 'open';
-  const bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan, kitText), kit: kitProofOf(repo, plan), format}).filter(m => !/Research relied on: #/.test(m));
+  const kitText = kitTextOf(repo), format = readStart(dir)?.planFormat ?? planFormatOf(repo, t), tasksStage = stage === 'open';
+  // A plan written on the simple path and raised since is still the short plan: the same relaxation as checkPlanWritten.
+  const written = hasBranch(repo, t.name) ? writtenCommit(repo, t) : null, prior = written ? parsePlan(readAt(repo, written.commit, planFile(t.name)) ?? '') : null;
+  const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && !!prior?.ratings?.present && follows(prior).path === 'simple';
+  const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
+  const due = dueOf(kitRoot, asShort, kitText), blocks = dueBlocksOf(kitRoot, asShort, kitText);
+  const bad = checkPlan(asShort, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks, kit: kitProofOf(repo, plan), format, raised}).filter(m => !/Research relied on: #/.test(m));
   // The new format's exact lists are checked here as the route checks them, with a Git file predicate: a folder is not a file and
-  // "none" is a list with nothing on it. A plan from before the format keeps the receipt it always had.
+  // "none" is a list with nothing on it. Paths removed or renamed since the merge-base count as having been there. A plan from before the format keeps the receipt it always had.
+  const mb = (git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true}) ?? '').trim(), gone = new Set();
+  if (mb) for (const line of (git(repo, ['diff', '--name-status', '-M', '--diff-filter=DR', mb, 'HEAD'], {soft: true}) ?? '').split('\n')) {
+    const [st, from] = line.split('\t');
+    if (from && /^[DR]/.test(st)) gone.add(from);
+  }
   const refs = format === PLAN_FORMAT ? checkPlanRefs(plan, {items, format, entries: null,
     has: path => git(repo, ['cat-file', '-e', `HEAD:${path}`], {soft: true}) !== null,
+    wasThere: path => gone.has(path),
     isFile: path => git(repo, ['cat-file', '-t', `HEAD:${path}`], {soft: true})?.trim() === 'blob'}) : [];
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];

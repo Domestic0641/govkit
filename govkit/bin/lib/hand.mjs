@@ -24,7 +24,7 @@ import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {heldLine} from './level.mjs';
 import {fileStore, loopHostState, stopLoopHost} from './loop.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf, holdsOfDraft, timedReviewRecovery} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, onlyItemYes, ITEM_YES, freshPlanDecision, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf, holdsOfDraft, timedReviewRecovery} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {planning: ['planning'], research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -406,11 +406,15 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route'))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
   const known = last && commitOf(repo, from) !== null;
   const meaningAt = c => approvedOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
-  const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null, replaced = meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
-  const again = known && !replaced, rel = planFile(t.name);
+  const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null;
+  const planReviewDecision = unit === 'plan-review' ? freshPlanDecision({repo, t, action: 'plan-review', es: ledger, yes: Boolean(parsePlan(text).ratings?.present) || planLevel(text) !== 'check', nowText: text}) : null;
+  const replaced = unit === 'plan-review' ? planReviewDecision.replaced : meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
+  const again = known && !(unit === 'plan-review' ? planReviewDecision.fresh : replaced), rel = planFile(t.name);
   // A plan reviewed before the owner's yes (its ledger holds no approval of it): the packet says so, and reads nothing as approved.
-  const unapproved = unit === 'plan-review' && planUnapproved(repo, t);
-  const notApproved = {heading: 'Approval', body: `Not yet approved: this plan is reviewed before the owner is asked. Once this review passes, the planner puts the reviewed plan to the owner, with what the review found and how each finding was settled; nothing is built before their yes. Read nothing in it as approved by the owner.`};
+  const unapproved = unit === 'plan-review' && planUnapproved(repo, t), itemOnly = unapproved && onlyItemYes(repo, t);
+  const notApproved = {heading: 'Approval', body: itemOnly
+    ? `Not yet approved: the work left the simple path after the plan was recorded, and the owner's yes to what is wanted is not an approval of this plan. Once this review passes, the planner puts the reviewed plan to the owner, with what the review found and how each finding was settled; nothing is built before their yes. Read nothing in it as approved by the owner.`
+    : `Not yet approved: this plan is reviewed before the owner is asked. Once this review passes, the planner puts the reviewed plan to the owner, with what the review found and how each finding was settled; nothing is built before their yes. Read nothing in it as approved by the owner.`};
   // A plan with ratings: the steps are those its ratings make due (for the delivery review, with the requirement text of its items read), and the plan review is told the three ratings with their reasons beside its level.
   const holds = plan.ratings?.present ? follows({...plan, requirementText: itemsHoldText(repo, plan), kitText: kitTextOf(repo)}).holds : undefined;
   const ratingsTold = unit === 'plan-review' && plan.ratings?.present
@@ -430,9 +434,9 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   // The research the plan relies on is authority, not delta: every cited report is given in full, in a bounded re-review too.
   for (const n of plan.research.cited) { const e = research.find(x => x.number === n); inputs.push({heading: `Research #${n}`, body: e ? fence(e.raw).join('\n') : 'missing'}); }
   give('The plan', fence(text).join('\n'), `${join(repo, rel)} (read it at HEAD)`);
-  // The authority a limited review traces: the recorded approval, by the commit that holds it and its entry, or that there is none.
-  if (unit === 'plan-review') {
-    const ap = [...ledger].reverse().find(e => hv(e, 'kind') === 'approval'), at2 = ap ? entryCommit(repo, t.name, ap.number) : null;
+  // The authority a limited review traces: the recorded plan approval, by the commit that holds it and its entry, or that there is none.
+  if (unit === 'plan-review' && !unapproved) {
+    const ap = [...ledger].reverse().find(e => hv(e, 'kind') === 'approval' && hv(e, 'approved') !== ITEM_YES), at2 = ap ? entryCommit(repo, t.name, ap.number) : null;
     inputs.push({heading: 'Approval', body: ap
       ? `The owner approved this plan in entry ${ap.number}, recorded by commit ${at2 ? shortRefOf(repo, at2) : 'unknown'}: read it at \`git show ${at2 ?? 'HEAD'}:${planLedger(t.name)}\`. This packet is a locator, not the approval.`
       : 'No plan approval is recorded for this plan: read nothing in it as approved by the owner.'});
@@ -469,6 +473,12 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   if (!known) return {numbers: null, inputs, dc};
   const at = short(from);
   if (replaced) return {numbers: null, inputs, dc, intro: `This is a first review again: more than half of the Meaning changed since the earlier review, which read everything at ${at}. Review everything.`};
+  if (unit === 'plan-review' && planReviewDecision.fresh) {
+    const intro = planReviewDecision.why === 'beyond'
+      ? `A fresh reviewer reviews this plan whole, because the revision goes beyond the earlier findings: ${planReviewDecision.reason}. Review everything.`
+      : `This is the first independent review of this plan at its current level. A fresh reviewer reviews it whole. Review everything.`;
+    return {numbers: null, inputs, dc, intro};
+  }
   const sinceDiff = git(repo, unit === 'plan-review' ? ['diff', from, 'HEAD', '--', rel] : ['diff', from, 'HEAD', '--', '.', `:(exclude)plans/${t.name}`]).trimEnd();
   const after = [{heading: `Diff since the earlier review (${at}..${short('HEAD')})`, body: sinceDiff ? fence(sinceDiff, 'diff').join('\n') : 'no changes'}];
   const settled = [`Entry ${last.number} (${hv(last, 'route')}):`, ...(findingLines(last).length ? findingLines(last) : ['no finding lines'])];

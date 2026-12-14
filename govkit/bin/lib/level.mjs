@@ -16,9 +16,9 @@ import {LEVELS, RATINGS, FACTORS, parsePlan, parseItem, withoutLevel, phaseOneRa
 import {itemsHoldText, kitTextOf, standardsFor, readItem} from './inputs.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
-import {seedDuePlanSections} from './records.mjs';
+import {seedDuePlanSections, parseLedger} from './records.mjs';
 import {findingsOf, readLedger, draftFindings} from './finding.mjs';
-import {planFile, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
+import {planFile, planLedger, itemFile, NAME, CHANGE_PREFIX} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
 import {readRecord} from './store.mjs';
 import {sessionOf} from './inputs.mjs';
@@ -26,7 +26,7 @@ import {standingText} from './models.mjs';
 import {standing} from './models.mjs';
 import {canStartPlanner, startPlanner, plannerNotStarted} from './hand.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
-import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder} from './target.mjs';
+import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder, hv} from './target.mjs';
 
 const oneLine = (s, flag) => { const v = collapse(s); if (v === '' || /[\r\n]/.test(String(s)) || /[<>]/.test(v)) throw refuse('bad-words', 'retry-safe', `${flag} is one line of plain words, with no "<" or ">".`, NOTHING_WRITTEN); return v; };
 
@@ -121,6 +121,8 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   // After the yes, what a raise calls for is said at once: a raise off the simple path makes the plan review next and the owner is told; a raise of openness after a passed plan review makes a re-check due.
   const after = [];
   if (stage === 'open') {
+    if (follows(parsePlan(text)).way === 'review-first' && follows(parsePlan(out)).way === 'ask-first' && !hasPlanApproval(repo, t))
+      after.push('The plan is now ask-first: it must be put to the owner before its review, and nothing is built until they approve it.');
     if (follows(parsePlan(text)).path === 'simple' && follows(parsePlan(out)).path !== 'simple')
       after.push('This takes the work off the simple path: the plan review is next, by a fresh reviewer, and the reviewed plan is put to the owner before more is built. Tell the owner now; they accept at the end.');
     if (todo.some(c => c.factor === 'openness' && RATINGS.indexOf(c.rating) > Math.max(RATINGS.indexOf(k.openness.rating), 0) && c.rating !== 'low') && reviewPassed(ctx.repo, t))
@@ -137,6 +139,8 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
   return finish(ctx, t, stage, file, rel, written, {before: text, head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${todo.map(c => `${c.factor}: ${reasons[c.factor]}`).join('; ')}`, said: `Ratings of ${t.label}: ${moves}.`, after});
 }
 // Writes the plan text; before the change is open that is the draft (nothing is committed), after it a commit of its own with the `Govkit-Level` trailer.
+// Whether the plan's ledger on the branch holds an approval entry.
+const hasPlanApproval = (repo, t) => { try { return parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries.some(e => hv(e, 'kind') === 'approval'); } catch { return false; } };
 // Whether a plan review has passed on the change's branch.
 const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--all-match', '--grep=^Govkit-Action: plan-review$', '--grep=^Govkit-Route: passed$', `--grep=^Govkit-Target: ${t.label}$`, 'HEAD'], {soft: true}) ?? '').trim();
 function finish(ctx, t, stage, file, rel, out, {before, head, note, said, after = []}) {
@@ -147,7 +151,8 @@ function finish(ctx, t, stage, file, rel, out, {before, head, note, said, after 
   const switched = follows({...parsePlan(before), ...options}).way !== way;
   if (stage !== 'intent' && switched) {
     if (stage !== 'open') out = seedDuePlanSections(ctx.kitRoot, out, next.holds);
-    if (started?.check) updateStart(dir, cur => { const next = {...cur}; delete next.check; return next; });
+    if (started?.check || (way !== 'review-first' && started?.reviewFirst))
+      updateStart(dir, cur => { const next = {...cur}; delete next.check; if (way !== 'review-first') delete next.reviewFirst; return next; });
     const passed = way === 'review-first' && reviewPassed(repo, t);
     const hasOpenFindings = [...findingsOf(readLedger(repo, t.name)), ...draftFindings(dir)].some(f => f.status === 'open');
     after.push(renderCard(load(ctx.kitRoot), 'planning', ctx.kitRoot, {planning: {phase: 2, way, reviewPassed: passed, hasOpenFindings}, standards: standardsFor(out)}));

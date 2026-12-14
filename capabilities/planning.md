@@ -157,7 +157,11 @@ The meaning says, for each scenario, what the owner will see or be able to do, n
 - WHEN a test or other implementation detail has to change during the work
 - THEN it is corrected as implementation and is not put to the owner as a change of meaning
 
-(plan `owner-facing-approvals`)
+#### Scenario: Implementation listings stay outside meaning
+- WHEN a plan revision only updates implementation listings such as affected file lists or kit-text proof rows without changing observable behavior, items, scenarios, exclusions, owner decisions, or restricted actions
+- THEN it is corrected as implementation and is not put to the owner as a change of meaning
+
+(plan `simple-revision-no-extra-stop`)
 
 ### Requirement: Tasks are written from the code they change (R10)
 The planner writes a task only after reading the code it changes.

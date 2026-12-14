@@ -11,14 +11,14 @@ import {needsFresh, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs'
 import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
-import {hold} from '../../govkit/bin/lib/level.mjs';
+import {hold, level} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
 import {draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {openAndPlan, passPlanReview, draftsIn} from './flow.mjs';
+import {openAndPlan, passPlanReview, planSimple, draftsIn} from './flow.mjs';
 import {made, fake, fakeResearch, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
 
 after(cleanup);
@@ -28,13 +28,13 @@ const findings = (wt, action) => { start(ctx(wt), {action, ...P}); fillFile(join
 // Every open finding in the plan's ledger settled as the planner does, before a route that refuses an open one.
 const settleOpen = (wt, touches) => { for (const f of findingsOf(readLedger(wt, 'p1')).filter(x => x.status === 'open')) settle(ctx(wt), {name: 'p1', ref: `${f.entry}.${f.n}`, status: 'corrected', touches, why: 'done in the test'}); };
 // planning again after findings: the plan edited, `corrected` taken for a tasks edit (it goes to execute, with no new plan review), `plan written` for a Meaning edit.
-function sendBack(wt, edit, meaning = false, unchanged) {
+function sendBack(wt, edit, meaning = false, unchanged, recheck) {
   start(ctx(wt), {action: 'planning', ...P});
   settleOpen(wt, meaning ? 'meaning' : 'tasks');
   const f = join(wt, 'plans', 'p1', 'plan.md'); writeFileSync(f, edit(readFileSync(f, 'utf8')));
   if (unchanged) return route(ctx(wt), {action: 'planning', ...P, route: 'plan written', unchanged});
   if (!meaning) return route(ctx(wt), {action: 'planning', ...P, route: 'corrected'});
-  fillFile(join(drafts(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
+  fillFile(join(drafts(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning', ...(recheck ? {'re-check': recheck} : {})}});
   return checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'the revision, yes'});
 }
 // The packet of a hand-over. The worker is not run, so its hand-over is recorded as ended (failed) at once: a route is refused while a worker handed for its action is out.
@@ -134,10 +134,10 @@ test('re-review: a changed Meaning gives the bounded packet with the Meaning dif
   assert.ok(!p.includes('keeps notes.') && !p.includes('TESTS-MARK') && !p.includes('# Testing standard') && p.includes('Earlier findings') && p.includes('Not included here'));
 }));
 
-test('re-review: over half of the Meaning changed is a first review again, and the packet says so', () => inRepo(repo => {
+test('re-review: a fresh reviewer is due when over half of the Meaning changed; the packet says first review again', () => inRepo(repo => {
   const wt = planned(repo);
   findings(wt, 'plan-review');
-  sendBack(wt, replaceMeaning, true);
+  sendBack(wt, replaceMeaning, true, undefined, 'fresh reviewer: over half the meaning is replaced');
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
   assert.match(p, /^# Inputs\n\nThis is a first review again: more than half of the Meaning changed since the earlier review, which read everything at [0-9a-f]+\. Review everything\./);
@@ -145,6 +145,8 @@ test('re-review: over half of the Meaning changed is a first review again, and t
   const research = load(kitRoot).rules.find(r => r.id === 'research').fields.Statement;
   assert.ok(p.includes(research), 'the full packet carries the current research rule body');
   assert.ok(!p.includes('Earlier findings') && !p.includes('Not included here') && !p.includes('unchanged since entry'));
+  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
+  assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /over half of the Meaning was replaced/.test(e.message));
 }));
 
 test('re-review: after --unchanged the packet gives the reason to judge and the diff against the approved Meaning, not "Unchanged since its approval: yes"', () => inRepo(repo => {
@@ -533,10 +535,10 @@ test('re-review: a plan reviewed before the owner is asked: the packet says it i
 const GTASK = (n, o = {}) => `### ${n}. Small job ${n}
 
 Realizes: Notes can be searched
-Write: \`README.md\`
+Write: \`new: notes.md\`
 Read: \`README.md\`
 Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
-- ${n}.1 \`README.md\`: it changes
+- ${n}.1 new: \`notes.md\`: it changes
 Proof: \`test -f README.md\` prints ok
 Where: ${o.where ?? 'a worker'}
 Profile: ${o.profile ?? 'executor: it needs care'}
@@ -579,13 +581,13 @@ const MX = (n, o = {}) => `### ${n}. Small job ${n}
 
 Realizes: Notes can be searched
 
-Write: \`capabilities/notes.md\`
+Write: \`new: notes.md\`
 
 Read: \`README.md\`
 
 Mechanical: ${o.mechanical ?? 'ineligible: it needs judgment about the wording'}
 
-- ${n}.1 \`capabilities/notes.md\`: it changes
+- ${n}.1 new: \`notes.md\`: it changes
 Proof: \`test -f README.md\` prints ok
 Where: ${o.where ?? 'a worker'}
 Profile: ${o.profile ?? 'executor: it needs care'}
@@ -690,4 +692,45 @@ test('coordination: hold continuity — a hold and its release keep the complete
   writeFileSync(join(wt, 'alpha.txt'), 'CHANGED-AFTER-THE-REVIEW\n');
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a substantive change');
   assert.equal(needsFresh(wt, {name: 'p1', es: esOf(), dc: held, base}).missing, true, 'a changed input needs a check of its own');
+}));
+
+test('re-review decision surfaces: at most half of a revised meaning in context stays bounded and allows a same-context pass', () => inRepo(repo => {
+  const wt = planned(repo);
+  findings(wt, 'plan-review');
+  sendBack(wt, fixMeaning, true);
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const p = handed(wt, 'plan-review');
+  assert.match(p, /^# Inputs\n\nThis is a re-review,/);
+  assert.ok(!p.includes('Review everything.') && !p.includes('# Testing standard') && p.includes('Earlier findings'));
+  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
+  assert.match(route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}).output, /^commit: /);
+}));
+
+test('re-review decision surfaces: a revision beyond the findings is fresh in the ask, the packet and the verdict', () => inRepo(repo => {
+  const wt = planned(repo);
+  findings(wt, 'plan-review');
+  sendBack(wt, fixMeaning, true, undefined, 'fresh reviewer: the revision goes beyond the findings');
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const p = handed(wt, 'plan-review');
+  assert.match(p, /^# Inputs\n\nA fresh reviewer reviews this plan whole, because the revision goes beyond the earlier findings: the revision goes beyond the findings\. Review everything\./);
+  assert.ok(p.includes('keeps notes.') && p.includes('TASK-ONE-MARK') && p.includes('# Testing standard') && !p.includes('This is a re-review'));
+  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
+  assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /re-check line asks for a fresh reviewer/.test(e.message));
+}));
+
+test('raised simple plan-review packet: the item yes is not a plan approval, and the first review is fresh and whole', () => inRepo(repo => {
+  const rated = PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file')
+    .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')
+    .replace(/## Executive summary\n\n- A sample\.\n\n/, '');
+  const {wt} = planSimple(repo, {plan: rated});
+  level(ctx(wt), {name: 'p1', words: ['reach', 'high'], why: 'it touches the store too'});
+  const started = start(ctx(wt), {action: 'plan-review', ...P}).output;
+  assert.match(started, /the plan review, at the level [a-z]+, by a fresh reviewer/);
+  const p = handed(wt, 'plan-review');
+  assert.match(p, /Not yet approved: the work left the simple path after the plan was recorded, and the owner's yes to what is wanted is not an approval of this plan\./);
+  assert.ok(!p.includes('The owner approved this plan in entry'));
+  assert.match(p, /The plan's ratings, each with its reason\./);
+  assert.ok(p.includes('- **Choice:** plain grep.') && p.includes('# Testing standard'), 'the raised simple plan gets the whole first-review packet');
+  fillFile(join(drafts(wt), 'plan-ledger.plan-review.md'));
+  assert.throws(() => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), e => /^needs-independent \(stop\)/.test(e.message) && /first review is by a fresh reviewer/.test(e.message));
 }));

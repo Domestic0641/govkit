@@ -9,7 +9,7 @@ import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow, NO_ACTIONS, NO_ACTIONS_KNOWN, ACTIONS_ONLY, WAY_SAID} from '../../govkit/bin/lib/plan.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
-import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
+import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route, toMeaning} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
@@ -235,7 +235,7 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   // the early check prints the summary the owner is asked about, as the full check does
   assert.ok(early.includes('\n\nPut this to the owner:\n\n') && early.includes('### How it will be built') && early.indexOf('Put this to the owner') < early.indexOf('`write-tasks`'));
   refused('plan-invalid', () => route(ctx(wt), {...args, owner: 'yes'}), 'retry-safe');   // without --check the tasks are still required
-  assert.deepEqual(Object.keys(startOf(d).check.drafts), ['governance-ledger.approval.md', 'plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
+  assert.deepEqual(Object.keys(startOf(d).check.drafts), ['plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
   // the real route needs the tasks, which come after the check
   writeFileSync(plan, PLAN());
   assert.match(route(ctx(wt), {...args, owner: 'the meaning, yes'}).output, /^commit: /);
@@ -368,12 +368,14 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   assert.ok(e.body.includes(`## Shown to the owner\n${shown}\n`), 'the command wrote what the owner was shown, from the plan');
   assert.match(e.body, /## What changed\nfirst approval\n/);
   assert.match(e.body, /## Follow-ups read\nnone open\n/);
-  // a revised meaning: its re-check line is shown under the summary
+  // a revised meaning: the ask and the record show only what changed, with its re-check line under it
   start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(d, 'plan-ledger.plan-review.md')); route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
-  writeFileSync(plan, read(plan).replace('plain grep', 'a plain grep'));
+  writeFileSync(plan, read(plan).replace('- A sample.', '- Another sample.'));
   fill(approval, {extra: {'re-check': 'in context: one word of a decision'}});
-  assert.match(route(ctx(wt), {...args, check: true}).output, /\nHow it is reviewed: [^\n]*\n\n### Actions that need your yes\n\n[^\n]*\n\n### If you say yes\n\n- [^\n]*\n- [^\n]*\n\n### Your choice\n[\s\S]*Say yes to approve and begin\.\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
+  const revisedOut = route(ctx(wt), {...args, check: true}).output;
+  assert.match(revisedOut, /\nPut this to the owner:\n\n#### Executive summary\n\n- Another sample\.\n\nUnchanged protected sections: [^\n]*\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
+  assert.ok(!revisedOut.includes('### How it will be built') && !revisedOut.includes('### Actions that need your yes'), 'the unchanged plan is not reprinted');
 }));
 
 test('Phase 1 requires ratings with a separate reason for each factor before the ask', () => inRepo(repo => {
@@ -521,4 +523,43 @@ test('the item ask names the planner\'s profile, model and the ratings that pick
   firstLook(ctx(repo), 'p1', low); level(ctx(repo), {name: 'p1', words: ['in-place', 'the README reads right']});
   const place = route(withLauncher, args).output;
   assert.ok(!place.includes('Planner:') && place.includes(`How it goes: ${WAY_SAID['in-place']}\n`) && place.includes('**Why this is the least that does it**'), place);
+}));
+
+test('revised ask delta and enforced re-check: over half with in-context is refused, fresh is shown and recorded', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md'), approval = join(d, 'plan-ledger.approval.md'), args = {action: 'planning', name: 'p1', route: 'plan written'};
+  writeFileSync(plan, PLAN()); fill(approval); fill(join(d, 'governance-ledger.approval.md'));
+  route(ctx(wt), {...args, check: true});
+  route(ctx(wt), {...args, owner: 'the meaning, yes'});
+  start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(d, 'plan-ledger.plan-review.md')); route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
+  start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
+  const big = PLAN().replace(/^Review: .*\nWhy: .*/m, 'Review: check\nWhy: a fixture plan, reviewed in the test\'s own context').replace(/## Executive summary[\s\S]*$/, `## Executive summary\n\n- Other.\n- Another thing.\n- And one more.\n\n## Simpler alternatives considered\n\n- Another route altogether: far too big.\n\n## Decisions\n\n### Search\n- **Choice:** an index.\n- **Why:** it is faster.\n- **Rejected:** plain grep.\n\n### Storage\n- **Choice:** one file.\n- **Why:** it is simple.\n- **Rejected:** a database.\n\n## Risks and assumptions\n\n- Assumes: nobody else writes the file (not checked)\n- Risk: two writers clash → the last write wins\n\n## How each scenario is shown\n\n| Item | Requirement | Scenario | What the owner will see | Confirmed by |\n|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |\n\n## Not included\n\n- nothing.\n- no colour.\n- no sync.\n\n## Research relied on\n\n- none needed, since the notes are small.\n- and nothing else.\n\n## Tasks\n\n### Tests\n\n- none, because this is a fixture.\n\n### Documentation\n\n- none, because no user-facing text changes.\n\n### 1. Add search\n\nRealizes: Notes can be searched\nWrite: \`README.md\` \`new: search.txt\`\nRead: \`capabilities/notes.md\`\nMechanical: ineligible: the find command needs judgment about its wording\n- 1.1 \`README.md\`: the find command is described\nProof: \`test -f search.txt\` shows the file\nWhere: here\n`);
+  writeFileSync(plan, big);
+  fill(approval, {extra: {'re-check': 'in context: only small edits'}});
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^draft-invalid \(retry-safe\)/.test(e.message) && /re-check/.test(e.message) && /fresh reviewer/.test(e.message) && /over half/.test(e.message));
+  fill(approval, {extra: {'re-check': 'fresh reviewer: over half the meaning is replaced'}});
+  const ask = route(ctx(wt), {...args, check: true}).output;
+  assert.match(ask, /After your yes: a new fresh reviewer reviews the revised plan \(recommended\)\. Why: over half the meaning is replaced Say "no fresh review" to have the planner check it instead\./);
+  assert.match(route(ctx(wt), {...args, owner: 'the revision, yes'}).output, /^commit: /);
+  const entry = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.at(-1), shown = entry.body.slice(entry.body.indexOf('## Shown to the owner'));
+  assert.match(shown, /#### Executive summary\n\n- Other\./) && assert.ok(!shown.includes('### How it will be built') && !shown.includes('### Actions that need a yes'));
+  assert.match(entry.header.find(h => h.key === 're-check').value, /^fresh reviewer: over half the meaning is replaced$/);
+}));
+
+test('partly check when openness is raised on a review-first plan to ask-first: the owner is asked before review and meaning-only --check passes', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'middle', 'openness', 'low', 'reach', 'low']});
+  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+  const dir = draftsIn(wt), file = join(dir, 'plan.md');
+  writeFileSync(file, ratedPlan().replace(/ \(first guess\)/g, '').replace('Reach: low: one file', 'Reach: high: one file and its dependents'));
+  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}).output, /no ask: the plan has no design choice/);
+  const said = level(ctx(wt), {name: 'p1', words: ['openness', 'middle'], why: 'a design choice'}).output;
+  assert.match(said, /now ask-first: it must be put to the owner before its review/);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  const sp = join(wt, '.govkit', 'drafts', 'plan-p1', '.start.json'), workPlan = join(wt, 'plans/p1/plan.md');
+  writeFileSync(sp, JSON.stringify({...JSON.parse(read(sp)), reviewFirst: true}));
+  writeFileSync(workPlan, read(workPlan).replace(/## Tasks[\s\S]*/, '## Tasks\n'));
+  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
+  assert.match(out, /^check passed for the Meaning: meaning checked; tasks not yet written:/m);
+  assert.match(out, /Put this to the owner:/);
+  assert.match(out, /with --owner/);
 }));

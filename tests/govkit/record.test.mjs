@@ -9,7 +9,8 @@ import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordShow, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill, toMeaning, openChange, PLAN} from './fixtures.mjs';
-import {openAndPlan, draftsIn, seededIntent} from './flow.mjs';
+import {openAndPlan, draftsIn, seededIntent, planSimple} from './flow.mjs';
+import {level} from '../../govkit/bin/lib/level.mjs';
 import {add, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 
@@ -417,6 +418,40 @@ test('an item draft overwritten without its foot is restored by submit, and the 
   const f = /^draft: (.+)$/m.exec(recordNew(c, {name: '-', kind: 'follow-up', for: 'notes'}).output)[1];
   writeFileSync(f, '# Search ignores tags\n\n## Why it matters\nx\n');
   assert.match(recordSubmit(c, {name: '-', kind: 'follow-up'}).output, /^received: follow-up for -\nrestored the Record foot\n/);
+}));
+
+const RATED_PLAN = () => PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file')
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered')
+  .replaceAll('Where: here', 'Where: a worker');
+const SIMPLE_PLAN = () => RATED_PLAN().replace(/## Executive summary\n\n- A sample\.\n\n/, '');
+
+test('raised simple plan: record submit relaxes the missing beyond-simple sections as checkPlanWritten does', () => inRepo(repo => {
+  const {wt} = planSimple(repo, {plan: SIMPLE_PLAN()});
+  const c = ctx(wt);
+  level(c, {name: 'p1', words: ['reach', 'high'], why: 'a new fact'});
+  start(c, {action: 'planning', name: 'p1'});
+  const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
+  assert.equal(r.complete, true, r.output);
+  assert.doesNotMatch(r.output, /Executive summary: |Decisions: |Not included: /, 'the raised plan keeps the short plan relaxation');
+}));
+
+test('record submit names Risk, Openness, Reach and Path gap rows with their template instructions', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c);
+  const dir = intentDir(repo);
+  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+  const broken = RATED_PLAN()
+    .replace(/^Risk: .*$/m, '')
+    .replace(/^Openness: low: one clear way$/m, 'Openness: low')
+    .replace(/^Reach: low: one file$/m, 'Reach: tiny: reason\nPath: quick');
+  writeFileSync(join(dir, 'plan.md'), broken);
+  const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
+  assert.equal(r.complete, false);
+  for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\n${L}: wrong: `), `${L} has its own row: ${r.output}`);
+  for (const L of ['Risk', 'Openness', 'Reach']) assert.match(r.output, new RegExp(`\\n${L}: wrong: [^\\n]*\\n  instruction: rule \`ratings\``), `${L} carries its template instruction`);
+  assert.match(r.output, /\nPath: wrong: [^\n]*is not "simple"/);
 }));
 
 test('shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed', async () => {

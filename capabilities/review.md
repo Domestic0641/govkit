@@ -227,14 +227,14 @@ A change is not sent back for another try a third time without the owner, and th
 
 #### Scenario: Consecutive execution retries
 - WHEN successive execution findings or blocks cause distinct retries without an intervening review
-- THEN each counts separately toward the same stop, but duplicate reports of one attempt do not count twice
+- THEN each distinct cycle counts once toward the same stop regardless of how many tasks were returned in one execution-findings route, and duplicate reports of one attempt do not count twice
 
 #### Scenario: Progress survives an answer
 - WHEN another correction is proposed after the first
 - THEN show what changed, what recurred and why the earlier correction fell short, retaining that history across answers and restarts
 - THEN before a third correction or any stalled repeat require a recorded cause assessment and a changed recovery approach or stop for direction; an answer resets only the applicable owner counter
 
-(plan `delivery-convergence`)
+(plan `simple-revision-no-extra-stop`)
 
 ### Requirement: The delivery check shows what the tests cost (R9)
 The delivery check reports the project's check time and each test file over its limit, and a new or changed test file over its limit is settled at review.
