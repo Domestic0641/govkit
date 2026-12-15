@@ -30,5 +30,5 @@ none
 - seen-in: simple-revision-no-extra-stop
 - project: none
 - raised-by: agent
-- status: open
-- note: open: yes
+- status: taken
+- note: taken: fast-test-suite-under-2m (the owner said: Appprve)
