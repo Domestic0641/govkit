@@ -30,5 +30,5 @@ none
 - seen-in: kit-logic-testable-in-memory
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: hosted-project-refactor-process (the owner said: Appprve)
