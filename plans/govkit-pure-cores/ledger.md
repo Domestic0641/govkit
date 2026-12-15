@@ -620,3 +620,222 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: govkit-pure-cores
+action: delivery-review
+route: findings
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 1457ac898
+summary: All 9 task proofs and structural guards passed, but the project check failed in tests/govkit/open.test.mjs:677 because govkit/bin/lib/action-core.mjs uses RECORDS_BRANCH without importing it from ./paths.mjs (Task 5).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/usage.test.mjs` · exit 0 · 4.3 s
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 27 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 0.986205
+      type: 'test'
+      ...
+    1..27
+    # tests 27
+    # suites 0
+    # pass 27
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4226.901568
+- task 2 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 0.8 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 46 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.450402
+      type: 'test'
+      ...
+    1..46
+    # tests 46
+    # suites 0
+    # pass 46
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 755.517311
+- task 3 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/inputs.test.mjs tests/govkit/models.test.mjs tests/govkit/hold.test.mjs tests/govkit/follow-up.test.mjs` · exit 0 · 28.3 s
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 66 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 50.700147
+      type: 'test'
+      ...
+    1..66
+    # tests 66
+    # suites 0
+    # pass 66
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 28224.704441
+- task 4 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/install.test.mjs tests/govkit/launch.test.mjs tests/govkit/delivery-run.test.mjs` · exit 0 · 46.7 s
+    # Subtest: waiting repeats bounded wait calls across the full budget and reports timeout only when it is spent
+    ok 87 - waiting repeats bounded wait calls across the full budget and reports timeout only when it is spent
+      ---
+      duration_ms: 283.6723
+      type: 'test'
+      ...
+    1..87
+    # tests 103
+    # suites 4
+    # pass 103
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 46672.071928
+- task 5 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/check-route.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 56.5 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 106 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 31.862209
+      type: 'test'
+      ...
+    1..106
+    # tests 106
+    # suites 0
+    # pass 106
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 56454.932519
+- task 6 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/delivery-results.test.mjs` · exit 0 · 64 s
+    # Subtest: timing: two distinct runs of the same slow check give one warning with both measurements
+    ok 57 - timing: two distinct runs of the same slow check give one warning with both measurements
+      ---
+      duration_ms: 541.054188
+      type: 'test'
+      ...
+    1..57
+    # tests 57
+    # suites 0
+    # pass 57
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 63920.86377
+- task 7 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-return.test.mjs` · exit 0 · 52 s
+    # Subtest: pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+    ok 111 - pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+      ---
+      duration_ms: 0.423922
+      type: 'test'
+      ...
+    1..111
+    # tests 111
+    # suites 0
+    # pass 111
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 51903.789543
+- task 8 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/loop.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/record.test.mjs` · exit 0 · 16.5 s
+    # Subtest: shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+    ok 73 - shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+      ---
+      duration_ms: 325.249528
+      type: 'test'
+      ...
+    1..73
+    # tests 73
+    # suites 0
+    # pass 73
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 16429.525552
+- task 9 · `node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.2 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 3 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 28.482831
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 128.932885
+
+## Mechanical check
+- Size: 43 files changed, +4185 -3538 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 5): - In `finding-core.mjs`, `findingsOf`, `roundsSince` and `unexplained` take `parseLedger` as an argument, and `finding.mjs` wraps them with `parseLedger` from `records.mjs`. Reason: `records.mjs` still imports `node:fs` until Task 2 extracts `records-core.mjs`, so `finding-core.mjs` cannot import it and still satisfy Task 1's transitive zero-I/O guard. The shell keeps every original signature; later cores can pass `parseLedger` from the future `records-core.mjs`. - `causeOf`, `groupRelated`, `unexplained`, `SETTLES` and `TOUCHES` were also moved to `finding-core.mjs` since they are pure and share the core's logic; `finding.mjs` re-exports them., task 2 (entry 6): - The cores take plain inputs where the old modules loaded kit files internally: `records-core.mjs` receives template text, record info, header keys and review questions from the `records.mjs` wrappers; `framework-core.mjs` has no kit-root file reads; `keepsSizeList` stays in `text-size.mjs` beside `measure` because it checks the filesystem. All existing module exports and call signatures remain unchanged., task 6 (entry 10): - `currentResult` in `deliver-core.mjs` takes its input-key and digest helpers as a parameter, and `deliver.mjs` wraps it with `inputKey`/`resultDigest` from `verification-run.mjs`; reason: the core must stay zero-I/O and its allowlist permits only `node:path`, while the existing signature and behaviour are unchanged. - Some additional pure helpers already present in `deliver.mjs` (snapshot predicates, list matching, text helpers) were moved alongside the named categories so the core owns all pure logic from the module., task 7 (entry 11): - The three packet builders (`researchPacket`, `tasksPacket`, `loopInputsOf`) and the retry/pinned checks need the caller's `sha1` digest or I/O-gathered facts. Following the `deliver-core.mjs` pattern, their pure decisions live in `hand-core.mjs`, while `hand.mjs` exposes thin wrappers with the original signatures; the other moved pure functions are directly re-exported.
+- Open or note findings in the evidence: 5.1 [note] `finding-core.mjs` exposes `findingsOf`/`roundsSince`/`unexplained` parameterized on `parseLedger` because `records.mjs` remains I/O until Task 2; Task 2/later core tasks should pass the parser from `records-core.mjs`.
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 333.9 s
+    Exit: 1
+    Complete failure inventory (spec): 1 failing test
+    - pure: readyItemChecks refuses a drafted item not submitted, an unknown item, a not-ready item and a stale item with its stage wording · tests/govkit/open.test.mjs:677
+      AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+      Caught error:
+      ReferenceError: RECORDS_BRANCH is not defined
+- Proof lines: task 1 a43707afd429; task 2 18b1d3897594; task 3 7d57a62b64aa; task 4 7b31e429b0b5; task 5 6a2a64c8b0fc; task 6 cf4b28564f45; task 7 6d382909edbe; task 8 c15c08b156f9; task 9 e50f1baaf898
+- Inputs: version 1 · project 47f7ee20b728789c0ca1148c041e0ecedb3a8497506db634f5d2eea827c97524 · proof 1 3dee24d57b1d616faf7ddc42f257ba73a7bce3975cf3a981fd7b0d4182dad6d7 · proof 2 892154058ef279daaf11823d4e8addfb756751c0918eaf512f856ecc47733a30 · proof 3 dd68d3f4ff622eb3e46dd7f66d10ff61ae8038f161cd8609c12629701fce2645 · proof 4 35a1c2fa41cfe0d1733135fd1c25dc54c416e059d7e48fe9436c0faf3460b1cb · proof 5 c2b38d0d4e6477ffafe1c86dbe2d04c25478478d8a3f30260d4b4544e271d6c9 · proof 6 3c88660ffacd999bfebfb214401f4892aa9fb385819a3670d01c23dea0282c67 · proof 7 4202eaf3efb30c4470bcdbbc27f52facc30906c8e8c2c3cfa5f672ed8ee7f95e · proof 8 c0a6bd48cd22caf7eb6ff7d3f65c5de3ed94cf7a8db462985309c7757c6253c7 · proof 9 81a6ce5b63d8bec62ad27c4c4579c2ddde891d3b03a189e9b76668674e989c8e
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed
+- Checked on: code 51e68ceb6a4823b7af409618f751eb0224f84801 · default branch 39cbb706631d61b250d72a5d9a98c663749f3fd9 · project check failed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 6; differs from the task, task 7; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check output, the plan (`govkit-pure-cores`), research report `#296`, evidence entries 5–13, the changed-files list and diff stat (`8e9c0872a..1457ac898`), `govkit/bin/lib/action-core.mjs` (imports and `readyItemChecks`), `tests/govkit/code-boundaries.test.mjs`, and `tests/govkit/code-limits.txt`.
+
+The mechanical check flagged:
+- `project check failed`: 1 failing test in `tests/govkit/open.test.mjs:677` (`ReferenceError: RECORDS_BRANCH is not defined` in `readyItemChecks`).
+- `differs from the task` on tasks 1, 2, 6, and 7 (all four are sound dependency-injection adaptations that keep cores zero-I/O while preserving shell signatures).
+- Evidence note `5.1` from Task 1 noting `finding-core.mjs` takes `parseLedger` as an argument.
+
+## Is each task delivered as planned?
+- Task 1 (shared pure-helper cores + zero-I/O and cross-test guards): delivered as planned; proof passed (27 tests, exit 0). Parameterizing `parseLedger` in `finding-core.mjs` while keeping `finding.mjs` signatures unchanged is sound.
+- Task 2 (`framework-core.mjs`, `records-core.mjs`, `text-size-core.mjs`): delivered as planned; proof passed (46 tests, exit 0). Passing template/header inputs into `records-core.mjs` and keeping `keepsSizeList` in `text-size.mjs` preserves zero-I/O cores and shell signatures.
+- Task 3 (`inputs-core.mjs`, `models-core.mjs`, `level-core.mjs`, `follow-up-core.mjs`): delivered as planned; proof passed (66 tests, exit 0).
+- Task 4 (`install-core.mjs`, `verification-core.mjs`, `launch-core.mjs`): delivered as planned; proof passed (103 tests, exit 0).
+- Task 5 (`action-core.mjs`): **failed project check**. Its task proof passed (106 tests, exit 0), but `govkit/bin/lib/action-core.mjs:403` (`readyItemChecks`) references `RECORDS_BRANCH` without importing it from `./paths.mjs` (line 3 imports other constants from `./paths.mjs` but omits `RECORDS_BRANCH`). This breaks `tests/govkit/open.test.mjs:677` with `ReferenceError: RECORDS_BRANCH is not defined`.
+- Task 6 (`deliver-core.mjs`): delivered as planned; proof passed (57 tests, exit 0). Passing crypto helpers into `currentResult` keeps the core zero-I/O with unchanged shell signatures.
+- Task 7 (`hand-core.mjs`): delivered as planned; proof passed (111 tests, exit 0). Passing `sha1`/I/O facts from `hand.mjs` wrappers keeps the core zero-I/O with unchanged shell signatures.
+- Task 8 (`loop-core.mjs`, `complete-core.mjs`, `record-core.mjs`): delivered as planned; proof passed (73 tests, exit 0).
+- Task 9 (`tests/govkit/code-limits.txt` and line-count ratchet in `tests/govkit/code-boundaries.test.mjs`): delivered as planned; proof passed (3 tests, exit 0).
+
+## Did anything unplanned change?
+No. All 43 changed code and test files are inside the plan's task write scopes (plus `plans/govkit-pure-cores/ledger.md` for recorded evidence), and every file named by a step was changed. Task 5 also exported `LINE` from `finding-core.mjs` and imported it in `finding.mjs` (both in Task 1's write scope) to fix a missing export from Task 1.
+
+## Was every action taken covered by an approval?
+none taken: compared evidence entries 5–13 ("Actions that needed a yes": `none` on all 9) against tasks 1–9 (`Actions: none`) and the plan's "Actions that need a yes" (`none`).
+
+## Were the planned tests and documents made?
+- Planned tests: all three planned structural-contract checks are implemented in `tests/govkit/code-boundaries.test.mjs` with the 68-file baseline in `tests/govkit/code-limits.txt`: (1) direct and transitive zero-I/O import closure for all `*-core.mjs` and the 10 allowlisted pure modules, (2) zero cross-test imports under `tests/`, and (3) per-file line-count ratchet plus 400-line default cap for new unlisted files and stale-entry detection. All three passed in 0.2 s.
+- Planned documents: none planned (internal refactoring with unchanged behaviour).
+- Standards check: `tests/govkit/code-boundaries.test.mjs` is a named, fast, in-process structural-contract check compliant with `testing.md` and `code-design.md` rule 5. All 20 extracted `*-core.mjs` modules are mechanically verified zero-I/O.
+
+## Is each scenario shown by evidence?
+not applicable: `govkit-pure-cores` changes no capability requirements and introduces no requirement scenarios; kit behaviour remains unchanged.
+
+## What could be improved
+- Consolidate the `DRAFT_FILE` regex (currently duplicated in `govkit/bin/lib/record-core.mjs` and `govkit/bin/lib/items.mjs`) so `record-core.mjs` is its single owner and `items.mjs` imports it (noted in Task 8 evidence).
+
+## Findings
+- [open] Project check fails in `tests/govkit/open.test.mjs:677` (`ReferenceError: RECORDS_BRANCH is not defined`) because `govkit/bin/lib/action-core.mjs:403` uses `RECORDS_BRANCH` in `readyItemChecks` without importing `RECORDS_BRANCH` from `./paths.mjs` on line 3 (Task 5) · evidence: mechanical check project-check failure inventory and `govkit/bin/lib/action-core.mjs:3,403` · touches: delivery
