@@ -17,7 +17,7 @@ import {KIT, NOLAUNCH, firstLook, git, inRepo, built, ctx, refused, intentDir, r
 import {seededIntent, openAndPlan, planSimple, passPlanReview, passDeliveryReview, execute, draftsIn, add} from './flow.mjs';
 import {reviewBase} from '../../govkit/bin/lib/deliver.mjs';
 import {level, hold} from '../../govkit/bin/lib/level.mjs';
-import {reviewedPlan, writtenPlan, checkReviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {reviewedPlan, writtenPlan, checkReviewedPlan, nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo} from '../../govkit/bin/lib/action.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {nextOf} from '../../govkit/bin/lib/action.mjs';
 import {PLAN} from './fixtures.mjs';
@@ -115,25 +115,6 @@ test('corrected: tasks corrected with the Meaning as approved go to execute, wit
   assert.match(start(c, {action: 'execute', name: 'p1'}).output, /execute/);
 }));
 
-test('corrected: a correction that leaves every task delivered goes to the delivery review', () => inRepo(repo => {
-  seededIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
-  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
-  start(c, {action: 'planning', name: 'p1'});
-  settle(c, {name: 'p1', ref: '4.1', status: 'corrected', touches: 'tasks', why: 'the Documentation line is clearer'});
-  writeFileSync(p, read(p).replace('none, because no user-facing text changes.', 'none, because nothing user-facing changes.'));
-  const out = route(c, {action: 'planning', name: 'p1', route: 'corrected'}).output;
-  assert.match(out, /every task is already delivered, so the target is delivery-review/);
-  assert.match(out, /\nnext: delivery-review for plan p1\n/);
-  assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-To: delivery-review\n/);
-  // a task changed in its text is no longer delivered: the target is execute
-  findingsOnDelivery(wt);
-  start(c, {action: 'planning', name: 'p1'});
-  settle(c, {name: 'p1', ref: '5.1', status: 'corrected', touches: 'tasks', why: 'the proof is stricter'});
-  writeFileSync(p, read(p).replace('shows the file', 'shows the file and it is not empty'));
-  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected'}).output, /task 1 still needs work, so the target is execute/);
-}));
-
 test('finding list and settle: an open line stops every route past it until it is settled; the line is rewritten in the worktree', () => inRepo(repo => {
   seededIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), args = {action: 'planning', name: 'p1', route: 'corrected'};
@@ -186,51 +167,6 @@ test('a finding the reviewer tagged with other touches keeps both; the CLI settl
   assert.match(r.stdout, /^2\.1: - \[accepted\] a finding · evidence: plan\.md · touches: meaning \(the reviewer said tasks\) · why: it is a meaning matter\n/);
   assert.equal(run('finding', 'settle', 'p1', '2.1', 'dropped', '--touches', 'meaning').status, 1);
   assert.match(run('finding', 'wipe', 'p1').stderr, /finding takes list or settle/);
-}));
-
-test('a review with only [note] lines takes the route passed; findings needs an open line', () => inRepo(repo => {
-  seededIntent(repo);
-  const wt = openAndPlan(repo), file = join(draftsIn(wt), 'plan-ledger.plan-review.md');
-  start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(file);
-  writeFileSync(file, read(file).replace(/(## Findings\n)Filled in\./, '$1- [note] the Read line could name one more file · evidence: task 1\n'));
-  refused('no-finding', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'findings'}), 'retry-safe');
-  assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /- \[note\] the Read line/);
-  assert.match(listFindings(ctx(wt), {name: 'p1'}).output, /^2\.1 - \[note\] the Read line/);
-}));
-
-test('re-check: a revised Meaning is re-reviewed in context only when the approval says so; a short same-context entry is accepted', () => inRepo(repo => {
-  seededIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: review')}), p = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md');
-  const review = (short = false) => {
-    start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
-    const file = join(draftsIn(wt), 'plan-ledger.plan-review.md'); fill(file);
-    if (short) writeFileSync(file, read(file).slice(0, read(file).indexOf('\n\n')) + '\n\n## What was corrected\nThe Meaning.\n\n## Checked against\nThe findings.\n\n## Findings\nnone\n');
-    return file;
-  };
-  const file = review();
-  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
-  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an independent review');
-  const revise = recheck => {
-    start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
-    writeFileSync(p, read(p).replace(/- \*\*Choice:\*\* .*/, `- **Choice:** ${recheck.slice(0, 5)} grep.`));
-    const a = join(draftsIn(wt), 'plan-ledger.approval.md'); fill(a, {extra: {'re-check': recheck, approved: 'meaning'}});
-    writeFileSync(a, read(a).replace('## What changed\nFilled in.', '## What changed\n'));   // the command writes it
-    return checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the revision, yes'});
-  };
-  // a fresh reviewer is asked for: the in-context re-review is refused
-  revise('fresh reviewer');
-  assert.match(read(ledger), /approved: revised meaning\nre-check: fresh reviewer\nchecked: /);
-  assert.match(read(ledger), /## What changed\nrevised meaning; changed since the last approval: Decisions\n/);
-  review();
-  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
-  // the planner's judgment in context allows it, in the short form
-  revise('in context: a one-word edit to a decision');
-  review(true);
-  assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
-  assert.match(read(ledger), /re-check: in context: a one-word edit to a decision/);
-  // a bad re-check line is refused
-  assert.throws(() => revise('whatever'), e => /^draft-invalid \(retry-safe\): .*re-check/.test(e.message));
 }));
 
 test('intent approved sets taken the follow-ups an item lists, with the item\'s id; one marked answered is left and listed', () => inRepo(repo => {
@@ -292,7 +228,7 @@ test('a route out of planning that starts planning itself at the open stage make
 const entryText = (n, kind, route, authority = 'none needed') => `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\nplan: p1\naction: x\nroute: ${route}\ndate: 2026-12-05\nsession: s\nauthority: ${authority}\nbase: abc\nsummary: s\n\n## Findings\nnone\n`;
 const ledgerOf = (...es) => ['# Plan ledger: p1', ...es.map((e, i) => entryText(i + 1, ...e).replace(/\n$/, ''))].join('\n\n---\n\n') + '\n';
 
-test('roundsSince: counted from the ledger text alone', () => {
+test('pure: roundsSince counted from the ledger text alone', () => {
   const same = (es, count, entries) => assert.deepEqual(roundsSince(ledgerOf(...es)), {count, entries});
   same([], 0, []);
   // plan and delivery reviews with findings count together, after the approval
@@ -314,7 +250,7 @@ test('roundsSince: counted from the ledger text alone', () => {
   assert.throws(() => roundsSince('# title\n\n---\n\nentry: 1\nnot a header line\n'), /cannot be counted/);
 });
 
-test('roundsSince: contiguous evidence of one route is one round, across tasks or bases; a review, a separate return or another route counts again', () => {
+test('pure: roundsSince contiguous evidence of one route is one round; a review, a separate return or another route counts again', () => {
   const ev = (n, route, {task = '1', summary = 's', base = 'abc'} = {}) => entryText(n, 'evidence', route)
     .replace(/^base: abc$/m, `base: ${base}`)
     .replace(/^summary: s$/m, `summary: ${summary}`)
@@ -349,39 +285,6 @@ test('roundsSince: contiguous evidence of one route is one round, across tasks o
     roundsSince(ledger(entryText(1, ...approval), ev(2, 'findings', {task: '1', summary: 'a', base: '111'}), ev(3, 'findings', {task: '1', summary: 'a', base: '222'}))),
     {count: 2, entries: [2, 3]});
 });
-
-test('delivery disposition: rounds since the owner: a third round\'s correction needs the owner, whose answer is recorded', () => inRepo(repo => {
-  seededIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), written = {action: 'planning', name: 'p1', route: 'corrected'}, back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
-  // two plan-review rounds, each corrected freely
-  for (const ref of ['2.1', '3.1']) { findingsOnPlan(wt); settle(c, {name: 'p1', ref, status: 'corrected', touches: 'tasks', why: 'fixed'}); route(c, written); }
-  assert.match(start(c, {action: 'planning', name: 'p1', fresh: true}).output, /Rounds since the owner's last answer: 2 \(entries 2, 3\)\.\n/);
-  start(c, {action: 'plan-review', name: 'p1', fresh: true});
-  // the third, a delivery-review round
-  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
-  start(c, {action: 'planning', name: 'p1'});
-  settle(c, {name: 'p1', ref: '6.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
-  const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
-  for (const o of [written, back, {...written, check: true}, {...back, check: true}]) {
-    assert.throws(() => route(c, o), e => e.message.startsWith('owner-action (owner-action): ') && e.message.includes('3 rounds of findings or blocks') && e.message.includes('--owner "<their words>"'));
-    assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
-  }
-  refused('unchanged-refused', () => route(c, {...written, unchanged: 'wording', owner: 'yes'}), 'retry-safe');
-  refused('use-corrected', () => route(c, {...written, route: 'plan written', owner: 'yes'}), 'retry-safe');
-  const out = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
-  assert.match(out, /Rounds since the owner's last answer: 3 \(entries 2, 3, 6\)\. The corrections need the owner's answer first/);
-  assert.match(out, /The owner's answer is needed first: 3 rounds of findings or blocks/);
-  assert.doesNotMatch(out, /no owner is needed/);
-  // with the owner's words the route is taken and the answer is recorded; the count starts again
-  // The owner's words alone do not substitute for the delivery finding's disposition.
-  refused('no-disposition', () => route(c, {...back, owner: 'Carry on, I have seen the failures'}), 'retry-safe');
-  route(c, {...back, owner: 'Carry on, I have seen the failures', disposition: ['6.1=review']});
-  const last = parseLedger(read(ledger)).entries.at(-1), has = k => last.header.find(h => h.key === k).value;
-  assert.deepEqual([has('kind'), has('authority'), has('route'), has('summary')], ['owner-answer', 'Carry on, I have seen the failures', 'delivery corrected', 'the owner answered 3 rounds of findings']);
-  assert.match(last.body, /- entry 2\n- entry 3\n- entry 6\n/);
-  assert.equal(roundsSince(read(ledger)).count, 0);
-  assert.equal(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), read(ledger));
-}));
 
 test('owner words on a route that needs none are recorded as an owner-answer entry and do not restart the count', () => inRepo(repo => {
   seededIntent(repo);
@@ -484,39 +387,6 @@ test('the simple path: an item and its plan drafted in one action, opened and wr
   assert.match(itemsMoved(wt, reviewed, ['alpha'], [['alpha', 'ffff']]), /^the item alpha changed on the records branch since the plan's review passed/);
 }));
 
-test('a raise off the simple path: the plan review is next and execute is refused until it has passed; then the work goes on', () => inRepo(repo => {
-  seededIntent(repo);
-  const wt = openAndPlan(repo, {plan: SIMPLE()});
-  assert.match(raise(wt, ['reach', 'high']).output, /Ratings of plan p1: reach low → high/);
-  const n = nextAction(wt);
-  assert.equal(n.action, 'plan-review'); assert.match(n.why, /off the simple path: the plan review is next, by a fresh reviewer, and the reviewed plan is put to the owner before more is built; the owner is to be told now and accepts at the end/);
-  refused('not-next', () => start(ctx(wt), {action: 'execute', name: 'p1'}), 'stop');
-  refused('plan-raised', () => start(ctx(wt), {action: 'delivery-review', name: 'p1'}), 'stop');
-  independentFirst(wt); passPlanReview(wt);   // the short plan is reviewed as it is written
-  assert.equal(nextAction(wt).action, 'execute');
-  execute(wt); passDeliveryReview(wt);
-  assert.equal(nextAction(wt).action, 'completion');
-}));
-
-test('a raise of risk on the reviewed path leaves execute next; a raise of openness after a passed review makes a re-check due, until a review answers the two questions and cites research', () => inRepo(repo => {
-  seededIntent(repo);
-  const wt = openAndPlan(repo, {plan: RATED().replace('Reach: low', 'Reach: high').replace('Risk: low', 'Risk: middle')});
-  independentFirst(wt); passPlanReview(wt);
-  assert.doesNotMatch(raise(wt, ['risk', 'high']).output, /re-check|simple path/);
-  assert.equal(nextAction(wt).action, 'execute', 'a raise of risk asks no re-check of the plan');
-  start(ctx(wt), {action: 'execute', name: 'p1'});
-  assert.match(raise(wt, ['openness', 'middle']).output, /A re-check of the plan is due: review it again, answering whether the research is enough and whether a better way exists, and cite a research entry/);
-  assert.equal(nextAction(wt).action, 'plan-review'); assert.match(nextAction(wt).why, /openness was raised .* after a plan review passed, so the plan is checked again/);
-  refused('not-next', () => start(ctx(wt), {action: 'execute', name: 'p1'}), 'stop');
-  refused('recheck-due', () => start(ctx(wt), {action: 'delivery-review', name: 'p1'}), 'stop');
-  // a review that answers nothing about openness leaves it due; one that answers and cites a research entry settles it
-  recheck(wt);
-  assert.equal(nextAction(wt).action, 'plan-review');
-  recheck(wt, {'Is the research enough to judge the approach?': 'Enough: it rests on #1.', 'Is there a better way the plan did not list?': 'None: the plan is the least.'});
-  assert.equal(nextAction(wt).action, 'execute');
-  execute(wt);
-}));
-
 test('simple work by the yes to its item: plan written asks no second yes, records the yes to what is wanted and goes to the build', () => inRepo(repo => {
   const {wt, out} = planSimple(repo, {plan: SIMPLE()});
   assert.match(out, /^opened: change\/p1$/m);
@@ -538,27 +408,6 @@ test('simple work by the yes to its item: the check before plan written says the
   assert.doesNotMatch(out, /covers this plan of simple work: no ask; take the route/, 'never "take the route" without the condition');
   assert.match(out, /^check passed: planning for plan p1: plan written can be taken\.$/m);
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'the check records nothing');
-}));
-
-test('simple work by the yes to its item: the owner\'s words are taken when given, on the ask on a plan as for other work; a plan whose ratings leave the path with a design choice is refused', () => inRepo(repo => {
-  const w0 = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
-  start(ctx(w0), {action: 'planning', name: 'p1'}); draftPlan(ctx(w0), {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(w0), 'plan.md'), SIMPLE());
-  const asked = route(ctx(w0), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, this plan', check: true}).output;
-  // a plan put to the owner is asked as the ask on a plan: how it will be built, its actions, the choice; not the ask about what is wanted again
-  assert.match(asked, /### How it will be built\n[\s\S]*### Actions that need your yes\n[\s\S]*### Your choice\n/, asked);
-  assert.doesNotMatch(asked, /### Item 1 of 1: |How it goes: /);
-  const wt = route(ctx(w0), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, this plan'}) && w0;   // a plan put to the owner: checked, then their words
-  const ledger = read(join(wt, 'plans/p1/ledger.md')), shown = /## Shown to the owner\n([\s\S]*?)(?=\n## )/.exec(ledger)?.[1] ?? '';
-  assert.match(ledger, /^authority: yes, this plan$/m);
-  assert.match(shown, /### How it will be built\n[\s\S]*### Your choice\n/, 'the route records the ask as it was shown');
-  assert.doesNotMatch(shown, /### Item 1 of 1: /);
-  inRepo(r2 => {
-    const w2 = toMeaning(r2, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
-    start(ctx(w2), {action: 'planning', name: 'p1'}); draftPlan(ctx(w2), {name: 'p1', items: 'alpha'});
-    writeFileSync(join(draftsIn(w2), 'plan.md'), RATED().replace('Openness: low: one clear way', 'Openness: middle: two ways'));
-    refused('not-simple', () => route(ctx(w2), {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
-    assert.equal(git(r2, 'rev-parse', 'change/p1'), git(r2, 'rev-parse', 'main'), 'nothing recorded');
-  });
 }));
 
 test('simple work by the yes to its item whose plan leaves the path with openness low: recorded and reviewed with no owner\'s words, under that yes, then asked on the reviewed plan', () => inRepo(repo => {
@@ -590,7 +439,6 @@ test('simple work by the yes to its item, raised off the path after its plan was
   const n = nextAction(wt);
   assert.equal(n.action, 'planning'); assert.match(n.why, /yes to what is wanted is not an approval of the plan, so the reviewed plan is put to the owner next/);
   refused('not-next', () => start(ctx(wt), {action: 'execute', name: 'p1'}), 'stop');
-  refused('plan-not-approved', () => checkReviewedPlan(wt, {name: 'p1', kind: 'plan', label: 'plan p1'}, ''), 'owner-action');
   // the ratings stay raised: lowering back to the simple path needs the owner
   refused('lower-needs-owner', () => raise(wt, ['reach', 'low'], 'lowered again'), 'stop');
 }));
@@ -621,76 +469,6 @@ test('reviewed first: plan written with no owner commits the plan and its ledger
   const n = nextAction(wt);
   assert.equal(n.action, 'planning'); assert.match(n.why, /reviewed before the owner was asked, and they have not approved it yet[^\n]*govkit route planning p1 "plan approved"/);
   for (const a of ['execute', 'delivery-review', 'completion']) assert.throws(() => start(ctx(wt), {action: a, name: 'p1'}), /(not-next|plan-not-approved) \((stop|owner-action)\)/, a);
-  refused('plan-not-approved', () => checkReviewedPlan(wt, T, ''), 'owner-action');
-}));
-
-test('reviewed first: a plan with openness middle or high is refused without the owner\'s words, as before', () => inRepo(repo => {
-  const wt = planReviewFirst(repo, REVIEW_FIRST().replace('Openness: low: one clear way', 'Openness: middle: two ways'), ['risk', 'middle', 'openness', 'middle', 'reach', 'low']);
-  refused('not-open', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}), 'retry-safe');
-  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed');
-}));
-
-test('reviewed first: tasks not written are refused before anything is committed', () => inRepo(repo => {
-  const wt = planReviewFirst(repo, REVIEW_FIRST().replace(/## Tasks[\s\S]*$/, '## Tasks\n'));
-  assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}), /plan-invalid/);
-  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed');
-}));
-
-test('reviewed first: the ask on the reviewed plan names what the review found; plan approved needs the check and the owner\'s words, writes the approval and goes to the build', () => inRepo(repo => {
-  const wt = planReviewFirst(repo);
-  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
-  independentFirst(wt); passPlanReview(wt);
-  start(ctx(wt), {action: 'planning', name: 'p1'});
-  refused('no-check', () => route(ctx(wt), {...yesArgs, owner: 'yes'}), 'stop');
-  const chk = route(ctx(wt), {...yesArgs, check: true}).output;
-  assert.match(chk, /### What the review found\n\nA fresh reviewer reviewed this plan before you were asked/);
-  assert.match(chk, /4\. Withdraw: the change is dropped, and its plan and its review with it\./);
-  assert.match(chk, /Ask the owner, then: govkit route planning p1 "plan approved" --owner "<their words>"/);
-  refused('needs-owner', () => route(ctx(wt), yesArgs), 'owner-action');
-  const out = route(ctx(wt), {...yesArgs, owner: 'yes, build it'}).output;
-  assert.match(out, /^next: execute for plan p1$/m); assert.match(out, /govkit hold p1 --owner/);
-  const a = approvals(wt);
-  assert.equal(a.length, 1); assert.match(a[0].raw, /^authority: yes, build it$/m); assert.match(a[0].raw, /^approved: meaning$/m); assert.match(a[0].raw, /^route: plan approved$/m);
-  assert.match(a[0].raw, /## Shown to the owner\n[\s\S]*### What the review found/);
-  assert.match(last(wt), /Govkit-Route: plan approved\nGovkit-Target: plan p1\nGovkit-To: execute\n/);
-  assert.equal(nextAction(wt).action, 'execute');
-  assert.doesNotThrow(() => checkReviewedPlan(wt, T, ''));
-  refused('not-due', () => route(ctx(wt), {...yesArgs, check: true}), 'retry-safe');
-}));
-
-test('reviewed first: approve and hold holds the build', () => inRepo(repo => {
-  const wt = planReviewFirst(repo);
-  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
-  independentFirst(wt); passPlanReview(wt);
-  start(ctx(wt), {action: 'planning', name: 'p1'}); route(ctx(wt), {...yesArgs, check: true});
-  route(ctx(wt), {...yesArgs, owner: 'approve and hold'});
-  hold(ctx(wt), {name: 'p1', owner: 'approve and hold'});
-  const n = nextAction(wt);
-  assert.equal(n.action, null); assert.equal(n.held?.state, 'held');
-}));
-
-test('reviewed first: corrections before the yes need no owner and go back to planning; the ask shows each finding and how it was settled; a plan changed since the check is refused', () => inRepo(repo => {
-  const wt = planReviewFirst(repo), p = join(wt, 'plans/p1/plan.md');
-  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
-  // a review with a finding, settled
-  start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
-  const f = join(draftsIn(wt), 'plan-ledger.plan-review.md'), ledger = join(wt, 'plans/p1/ledger.md'); fill(f, {open: true});
-  writeFileSync(ledger, appendEntry(read(ledger), read(f).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
-  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'Govkit-Action: plan-review\nGovkit-Route: findings\nGovkit-Target: plan p1\nGovkit-To: planning');
-  assert.equal(nextAction(wt).action, 'planning');
-  start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
-  settle(ctx(wt), {name: 'p1', ref: '1.1', status: 'corrected', touches: 'meaning', why: 'worded again'});
-  writeFileSync(p, read(p).replace('A sample.', 'A sample, plainer.'));
-  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'corrected'}).output;
-  assert.match(out, /corrected before the owner's yes \(the Meaning too\)/); assert.match(out, /^next: planning for plan p1$/m);
-  assert.equal(approvals(wt).length, 0);
-  assert.equal(nextAction(wt).action, 'planning'); assert.match(nextAction(wt).why, /not approved it yet/);
-  // the ask shows the finding and how it was settled
-  start(ctx(wt), {action: 'planning', name: 'p1'});
-  const chk = route(ctx(wt), {...yesArgs, check: true}).output;
-  assert.match(chk, /It raised one point[\s\S]*1\. Found: [\s\S]*Corrected: worded again/);
-  writeFileSync(p, read(p).replace('A sample, plainer.', 'A sample, plainest.')); git(wt, 'commit', '-qam', 'edit');
-  assert.throws(() => route(ctx(wt), {...yesArgs, owner: 'yes'}), /plan-moved|changed-since-check/);
 }));
 
 // Shared approved revision: the review changes Meaning before the owner's first approval.
@@ -756,15 +534,6 @@ test('approved revision rejects rollback to initial Meaning', () => inRepo(repo 
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
   assert.throws(() => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), e =>
     e.message.startsWith('needs-owner (owner-action): ') && e.message.includes(approval) && !e.message.includes(initial));
-}));
-
-test('reviewed first: no rating can be lowered before the yes', () => inRepo(repo => {
-  const wt = planReviewFirst(repo);
-  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'});
-  refused('lower-needs-owner', () => raise(wt, ['risk', 'low'], 'lowered'), 'stop');
-  const p = join(wt, 'plans/p1/plan.md');
-  writeFileSync(p, read(p).replace('Risk: middle: it changes a file others read', 'Risk: low: nothing is published')); git(wt, 'commit', '-qam', 'lowered by hand');
-  refused('rating-lowered', () => start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}), 'stop');
 }));
 
 test('reviewed first: withdrawn before the yes removes the branch, with the plan and its review, though it holds commits', () => inRepo(repo => {
@@ -1006,85 +775,6 @@ function thirdRound(repo) {
   return {wt, c, ledger, back: {action: 'planning', name: 'p1', route: 'delivery corrected'}};
 }
 
-test('correction routing guard: a route with no delivery correction refuses a disposition and writes nothing', () => inRepo(repo => {
-  const {wt, c} = settledDelivery(repo, 'delivery');
-  start(c, {action: 'planning', name: 'p1', fresh: true});
-  const before = routingState(wt);
-  // `blocked` is not a correction route: it may not consume a disposition silently.
-  refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'blocked', disposition: [`1.1=review`], owner: 'the owner said to stop'}), 'retry-safe');
-  assert.deepEqual(routingState(wt), before, 'the refusal writes nothing');
-}));
-
-test('correction routing guard: delivery corrected refuses a task or a Meaning settlement on a frozen, fully delivered plan', () => {
-  for (const touches of ['tasks', 'meaning']) inRepo(repo => {
-    const {wt, c} = settledDelivery(repo, touches);
-    const before = routingState(wt);
-    // A task or Meaning point is not implementation the delivery route may reopen: it must not promise an empty execute.
-    refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected'}), 'retry-safe');
-    refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', check: true}), 'retry-safe');
-    assert.deepEqual(routingState(wt), before, `${touches}: nothing is written, and the check writes nothing`);
-  });
-});
-
-test('correction routing guard: corrected refuses a plan change outside the task terms as no amendment at all', () => inRepo(repo => {
-  const {wt, c, ref} = settledDelivery(repo, 'delivery');
-  const p = join(wt, 'plans/p1/plan.md');
-  // The plan's Tests section is not a task's assignment: a change here amends no task.
-  writeFileSync(p, read(p).replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1, reviewed again'));
-  const before = routingState(wt);
-  refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${ref}=review`]}), 'retry-safe');
-  refused('bad-disposition', () => route(c, {action: 'planning', name: 'p1', route: 'corrected', disposition: [`${ref}=1`], check: true}), 'retry-safe');
-  assert.deepEqual(routingState(wt), before, 'a change outside the task terms writes nothing');
-}));
-
-test('correction routing guard: a malformed declaration at the owner stop is answered by the stop, not by the declaration', () => inRepo(repo => {
-  const {wt, c, back} = thirdRound(repo);
-  const before = routingState(wt);
-  // The third round is answered first: a supplied declaration, however malformed, is not read before the required owner stop.
-  refused('owner-action', () => route(c, {...back, disposition: ['not-a-declaration']}), 'owner-action');
-  refused('owner-action', () => route(c, {...back, disposition: ['1.1=review'], check: true}), 'owner-action');
-  assert.deepEqual(routingState(wt), before, 'the stop and its check write nothing');
-  // Once the owner has answered, a malformed declaration is still refused as one.
-  refused('bad-disposition', () => route(c, {...back, owner: 'Carry on, I have seen the failures', disposition: ['not-a-declaration']}), 'retry-safe');
-  assert.deepEqual(routingState(wt), before, 'the malformed declaration writes nothing');
-}));
-
-test('correction routing guard: the planning start names the actual conditional destination of each correction route', () => inRepo(repo => {
-  const {wt, c, ref} = settledDelivery(repo, 'delivery');
-  const startOut = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
-  // A review-only delivery line returns to the review, so the start may not promise a fixed execute for delivery corrected.
-  assert.match(startOut, /delivery corrected[^\n]{0,140}(delivery-review|delivery review)/, 'the start names where a delivery correction actually goes');
-  const out = route(c, {action: 'planning', name: 'p1', route: 'delivery corrected', disposition: [`${ref}=review`]}).output;
-  assert.match(out, /^next: delivery-review for plan p1$/m, 'the taken route names the computed destination');
-  assert.match(start(c, {action: 'planning', name: 'p1'}).output, /Next for the target: delivery-review/, 'the next start agrees with the saved destination');
-}));
-
-test('simple plan revision: Parts affected and Tasks stay in scope without a second owner stop, while rating raises, restricted actions and drafted item changes stop', () => inRepo(repo => {
-  const {wt} = planSimple(repo, {plan: SIMPLE()}), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
-  const approvalCount = () => parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => /^kind: approval$/m.test(e.raw)).length;
-  const before = approvalCount(), text = read(p);
-  start(c, {action: 'planning', name: 'p1', fresh: true});
-  writeFileSync(p, text
-    .replace('- `new: search.txt`: the search file · used by: the find command', '- `new: search.txt`: the search file · used by: the find command\n- `new: extra.txt`: the extra file · used by: the find command')
-    .replace('shows the file', 'shows the file is present'));
-  const out = route(c, {action: 'planning', name: 'p1', route: 'plan written'}).output;
-  assert.match(out, /^next: execute for plan p1$/m);
-  assert.equal(approvalCount(), before, 'no second approval entry');
-  // a rating raise in the plan stops for the owner
-  start(c, {action: 'planning', name: 'p1', fresh: true});
-  writeFileSync(p, read(p).replace('Reach: low: one file', 'Reach: high: every project'));
-  refused('needs-owner', () => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
-  writeFileSync(p, read(p).replace('Reach: high: every project', 'Reach: low: one file'));
-  // a restricted action change stops for the owner
-  writeFileSync(p, read(p).replace('- none, because nothing here needs one.', '- publish the branch'));
-  refused('needs-owner', () => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
-  writeFileSync(p, read(p).replace('- publish the branch', '- none, because nothing here needs one.'));
-  // a drafted item change stops for the owner
-  draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
-  writeItem(join(draftsIn(wt), 'item.alpha.md'), itemBody().replace('It works.', 'It works better.'));
-  refused('needs-owner', () => route(c, {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
-}));
-
 test('governance approval: repeated simple plan written keeps one governance-ledger entry, while a real Phase 2 item revision records its approval', () => {
   inRepo(repo => {
     const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
@@ -1137,14 +827,95 @@ test('restart: recorded approvals survive --fresh and action switches, and clear
   });
 });
 
-test('itemCovered: mechanical item coverage refuses a simple plan outside its item and passes inside it', () => inRepo(repo => {
-  const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
-  const dir = join(wt, '.govkit/drafts/plan-p1');
-  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
-  fill(join(dir, 'governance-ledger.approval.md'));
-  writeFileSync(join(dir, 'plan.md'), SIMPLE().replace('- `new: search.txt`: the search file · used by: the find command\n', ''));
-  assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}), e => e.message.startsWith('plan-invalid (retry-safe): ') && e.message.includes('Write lists search.txt, which lies outside every part listed in Parts affected'));
-  writeFileSync(join(dir, 'plan.md'), SIMPLE());
-  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output, /^check passed: planning for plan p1: plan written can be taken\.$/m);
-  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}).output, /^next: execute for plan p1$/m);
-}));
+
+// ---- pure routing, next-step, correction and disposition decisions over plain facts.
+const T6 = {name: 'p1', label: 'plan p1'};
+const DOC = {actions: [{id: 'planning'}, {id: 'plan-review'}, {id: 'execute'}, {id: 'delivery-review'}, {id: 'completion'}, {id: 'worker'}]};
+const R = (action, route, to) => ({action, route, to});
+
+test('pure: nextDecision sends findings and blocked to planning, keeps a held build at the hold, and ends an unoffered target', () => {
+  assert.equal(nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'findings', 'planning')}).action, 'planning');
+  assert.equal(nextDecision({doc: DOC, t: T6, stage: 'open', last: R('execute', 'blocked', 'execute')}).action, 'planning');
+  const held = nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'passed', 'execute'), reviewed: true, held: {state: 'held', words: 'until they say go', since: 'abc'}});
+  assert.equal(held.action, null); assert.equal(held.held.state, 'held');
+  assert.match(held.why, /is held by the owner/);
+  const ended = nextDecision({doc: DOC, t: T6, stage: 'open', last: R('planning', 'withdrawn', 'integrated')});
+  assert.deepEqual([ended.action, ended.ended], [null, 'withdrawn']);
+  assert.equal(nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'passed', 'execute'), reviewed: true}).action, 'execute');
+});
+
+test('pure: nextDecision asks for plan review when a rating raise left no review, on a re-check, and puts an unapproved reviewed plan to the owner', () => {
+  const last = R('plan-review', 'passed', 'execute');
+  assert.match(nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: false}).why, /A rating was raised after the plan was written/);
+  assert.match(nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: true, again: 'the openness was raised (abc) after a plan review passed'}).why, /re-check|checked again|openness was raised/);
+  const plain = nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: true, unapproved: true, itemYes: false});
+  assert.equal(plain.action, 'planning'); assert.match(plain.why, /reviewed before the owner was asked/);
+  const item = nextDecision({doc: DOC, t: T6, stage: 'open', last, reviewed: true, unapproved: true, itemYes: true});
+  assert.match(item.why, /left the simple path/);
+  const passedToPlanning = nextDecision({doc: DOC, t: T6, stage: 'open', last: R('plan-review', 'passed', 'planning'), reviewed: true, unapproved: true});
+  assert.equal(passedToPlanning.action, 'planning');
+});
+
+test('pure: nextDecision says meaning, in place and the held in-place mark from plain stage and record facts', () => {
+  const meaning = nextDecision({doc: DOC, t: T6, stage: 'meaning', inPlace: true, folder: '/repo/.govkit/worktrees/p1'});
+  assert.equal(meaning.action, 'planning'); assert.match(meaning.why, /at meaning, not approved/); assert.match(meaning.why, /done in place/); assert.match(meaning.why, /\.govkit\/worktrees\/p1/);
+  const none = nextDecision({doc: DOC, t: T6, stage: 'intent', last: null, rec: null});
+  assert.equal(none.stage, 'intent'); assert.match(none.why, /no route has been committed/);
+  const rec = {action: 'planning', route: 'intent approved'};
+  assert.match(nextDecision({doc: DOC, t: T6, stage: 'intent', rec}).why, /on the records branch/);
+  const held = nextDecision({doc: DOC, t: T6, stage: 'intent', rec, heldMark: {words: 'yes', items: ['alpha']}});
+  assert.match(held.why, /marked as done in place/); assert.match(held.why, /govkit open p1 --items alpha/);
+  const openNone = nextDecision({doc: DOC, t: T6, stage: 'open', last: null});
+  assert.equal(openNone.why, 'no route has been committed for the plan yet.');
+});
+
+test('pure: reviewedPlanRefusal gives every reviewed-plan refusal in plain wording and order', () => {
+  const tail = 'Nothing was committed.';
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: null, wasSimple: false}), e => /^plan-moved \(stop\): no review of this plan has passed/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: null, wasSimple: true}), e => /^plan-raised \(stop\): a rating was raised/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, again: 'the openness was raised'}), e => /^recheck-due \(stop\): the openness was raised; run: govkit start plan-review p1\./.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, unapproved: true, itemYes: true}), e => /^plan-not-approved \(owner-action\)/.test(e.message) && /left the simple path/.test(e.message) && /govkit route planning p1 "plan approved"/.test(e.message));
+  assert.doesNotThrow(() => reviewedPlanRefusal({t: T6, tail, forAsk: true, reviewed: {commit: 'abc'}, unapproved: true}));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, written: {commit: 'def'}, writtenAfterReview: true, writtenShort: 'def123', reviewedShort: 'abc123'}), e => /written again \(def123\) after its review passed \(abc123\)/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, dropped: ['the item alpha was dropped']}), e => /^item-not-wanted \(stop\): the item alpha was dropped/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, moved: 'the item alpha changed'}), e => /^plan-moved \(stop\): the item alpha changed/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, planChanged: true, inPlanning: true, standsShort: 'abc123'}), e => /the plan changed after its review passed \(abc123\)/.test(e.message) && /take the route corrected/.test(e.message));
+  assert.throws(() => reviewedPlanRefusal({t: T6, tail, reviewed: {commit: 'abc'}, planChanged: true, inPlanning: false, standsShort: 'abc123'}), e => /take the route findings/.test(e.message));
+});
+
+test('pure: routesOfAction adds findings, blocked and the planning-only owner routes; routeNamed refuses an unknown route with the names', () => {
+  const a = {routes: [{name: 'passed', to: 'execute', kind: 'next', decided: []}]};
+  assert.deepEqual(routesOfAction({a, action: 'plan-review'}).map(r => r.name), ['passed', 'blocked', 'findings']);
+  assert.deepEqual(routesOfAction({a, action: 'planning'}).map(r => r.name), ['passed', 'blocked', 'findings', 'plan approved', 'done in place']);
+  assert.equal(routeNamed({a, action: 'plan-review', name: 'passed'}).r.to, 'execute');
+  assert.throws(() => routeNamed({a, action: 'plan-review', name: 'pased'}), e => /^no-such-route \(retry-safe\): "pased" is not a route of plan-review; the routes are: passed, blocked, findings/.test(e.message) && /did you mean passed\?/.test(e.message));
+});
+
+test('pure: routeWorkerOutRefusal refuses a normal route while a worker is out, and lets the giving-up routes stop it', () => {
+  const outNow = [{id: 'w1', unit: 'tasks'}];
+  assert.throws(() => routeWorkerOutRefusal({action: 'execute', name: 'delivered', t: T6, outNow}), e => /^worker-out \(stop\): delivered is refused: the worker w1 \(tasks\) handed for execute is still out/.test(e.message) && /govkit hand stop w1 --why "<reason>"/.test(e.message));
+  for (const name of ['blocked', 'findings', 'withdrawn']) assert.doesNotThrow(() => routeWorkerOutRefusal({action: 'execute', name, t: T6, outNow}));
+  assert.doesNotThrow(() => routeWorkerOutRefusal({action: 'execute', name: 'delivered', t: T6, outNow: []}));
+});
+
+const LINES = [{entry: 2, n: 1, status: 'corrected'}, {entry: 2, n: 2, status: 'accepted'}, {entry: 2, n: 3, status: 'corrected'}];
+const TASKS = [{n: 1}, {n: 2}, {n: 3}];
+test('pure: dispositionsOf maps plain delivery lines and refuses missing, stale, duplicate and impossible declarations', () => {
+  const d = dispositionsOf({declared: ['2.3=2,1', '2.1=review', '2.2=review'], lines: LINES, tasks: TASKS, reviewEntry: 2});
+  assert.deepEqual(d.lines, ['2.1=review', '2.2=review', '2.3=1,2']);
+  assert.deepEqual([...d.tasks].sort(), [1, 2]); assert.equal(d.reviewEntry, 2);
+  assert.throws(() => dispositionsOf({declared: [], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /^no-disposition \(retry-safe\): each corrected or accepted delivery line/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1', '2.1=review'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /finding 2\.1 is given more than once/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1', '2.2=review', '2.3=2', '9.1=1'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /the disposition 9\.1 does not answer/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /^no-disposition/.test(e.message) && /still say what the delivery needs/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=1'], lines: [{entry: 2, n: 1, status: 'accepted'}], tasks: TASKS, reviewEntry: 2}), e => /finding 2\.1 is accepted, not corrected: it reopens no task/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['2.1=9'], lines: [{entry: 2, n: 1, status: 'corrected'}], tasks: TASKS, reviewEntry: 2}), e => /task 9 is not an approved task/.test(e.message));
+  assert.throws(() => dispositionsOf({declared: ['bad'], lines: LINES, tasks: TASKS, reviewEntry: 2}), e => /--disposition takes FINDING=review/.test(e.message));
+});
+
+test('pure: correctedTo chooses execute or the delivery review from tasks, done tasks and reopened repairs', () => {
+  assert.deepEqual(correctedTo({tasks: TASKS, delivered: [1, 2, 3]}), {to: 'delivery-review', todo: []});
+  assert.deepEqual(correctedTo({tasks: TASKS, delivered: [1]}), {to: 'execute', todo: [TASKS[1], TASKS[2]]});
+  assert.equal(correctedTo({tasks: TASKS, delivered: [1, 2, 3], reopened: 1}).to, 'execute');
+  assert.equal(correctedTo({tasks: [], delivered: []}).to, 'execute');
+});

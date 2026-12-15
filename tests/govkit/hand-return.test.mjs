@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, readFileSync, existsSync, rmSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
-import {hand, handWait, handStop, handAgain, handReconcile, handCheck, status, expectedMinutes, STARTING_MINUTES, draftsLockPath, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, handStop, handAgain, handReconcile, handCheck, status, expectedFrom, expectedWords, wakeTimesOf, firstCheckOf, timerName, kindOfWork, STARTING_MINUTES, draftsLockPath, refuseWhilePlanner, closeDecision} from '../../govkit/bin/lib/hand.mjs';
 import {usageTrailers, start, stageOf} from '../../govkit/bin/lib/action.mjs';
 import {cronAt} from '../../govkit/bin/lib/launch.mjs';
 import {git, KIT, toMeaning, built} from './fixtures.mjs';
@@ -16,8 +16,6 @@ import {fake, fakeResearch, inRepo, ctx, begin, question, drafts, handJson, writ
 after(cleanup);
 
 const asked = repo => writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));
-// A commit on a branch that records `minutes` for a kind, as a route does.
-const recorded = (repo, kind, minutes, i = 0) => git(repo, 'commit', '--allow-empty', '-q', '-m', `planning: x ${i}\n\nGovkit-Worker-Result: kind=${kind};minutes=${minutes};came=later`);
 const zoneOf = args => args[args.indexOf('--timezone') + 1];
 const heartbeats = calls => calls().filter(c => c[0] === 'heartbeat' && c[1] === 'create');
 
@@ -50,30 +48,6 @@ test('a hand-over returns at once: the worker has the notice, one timer named fo
     assert.match(r.output, /end this turn now\. Do not run govkit hand wait: the host tells this session when the worker ends/);
     assert.match(r.output, /see govkit rule workers/);
     assert.ok(!/Then: govkit hand wait/.test(r.output) && !/run: govkit hand wait/.test(r.output), 'no wait command: the session does not wait');
-  });
-});
-
-test('the expected time is the starting figure below five recorded results, their middle from five, or the minutes given; and it says which', async () => {
-  const svc = await service();
-  inRepo(repo => {
-    begin(repo); asked(repo);
-    const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, run = (extra = {}) => { const {l} = fakeResearch(repo); return hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research', ...extra}); };
-    assert.deepEqual(expectedMinutes(repo, 'research'), {minutes: 10, source: 'starting figure', n: 0});
-    for (const [i, m] of [4, 6, 8, 12].entries()) recorded(repo, 'research', m, i);
-    recorded(repo, 'tasks', 90, 9);   // another kind does not count
-    assert.deepEqual(expectedMinutes(repo, 'research'), {minutes: 10, source: 'starting figure', n: 4});
-    assert.match(run().output, /^expected: 10 minutes \(the starting figure for research; only 4 recorded, five are needed to measure it\)$/m);
-    recorded(repo, 'research', 30, 5);
-    assert.deepEqual(expectedMinutes(repo, 'research'), {minutes: 8, source: 'measured', n: 5}, 'the middle of 4, 6, 8, 12, 30');
-    const measured = run();
-    assert.match(measured.output, /^expected: 8 minutes \(the middle of 5 recorded research results\)$/m);
-    assert.equal(handJson(repo, measured.id).expected.source, 'measured');
-    const given = run({minutes: 45});
-    assert.match(given.output, /^expected: 45 minutes \(as given with the hand-over\)$/m);
-    assert.deepEqual(handJson(repo, given.id).expected, {minutes: 45, source: 'given', n: 0});
-    recorded(repo, 'research', 2, 6);
-    assert.equal(expectedMinutes(repo, 'research').minutes, 7, 'the middle of an even count is the mean of the two in the middle: 2, 4, 6, 8, 12, 30');
-    refused('bad-minutes', () => run({minutes: 0}), /--minutes/);
   });
 });
 
@@ -868,3 +842,123 @@ test('atomic partial retry: a taken partial result does not open a clean chain f
   assert.match(said, /outside|boundary|retry|previous|left|attribut/i, 'the re-hand is refused over the edit nothing attributes to the task');
   assert.equal(runs(), before, 'nothing is launched for the refused re-hand');
 }));
+
+
+// ---- the one pure close decision: every close state and exact existing status line over plain data, with no repository or launcher.
+test('the close decision covers every loop worker close state and keeps its exact status lines', () => {
+  const id = 'tasks-20261208020202', ref = 'n1';
+  const at = (over = {}) => closeDecision({style: 'worker', id, ref, hasLauncher: true, ...over});
+  // A record already closed writes nothing and asks nobody.
+  let d = at({closed: true});
+  assert.deepEqual([d.state, d.call, d.ok, d.closed, d.did, d.pid, d.line], ['already-closed', false, true, true, false, false, null]);
+  // A record with no session reference does nothing either.
+  d = at({ref: null, closed: false});
+  assert.deepEqual([d.state, d.call, d.ok, d.closed, d.line], ['no-ref', false, false, false, null]);
+  // A process reference is left alone and named as a process, never closed as a session.
+  d = at({ref: 'pid:12345'});
+  assert.deepEqual([d.state, d.call, d.ok, d.closed, d.pid], ['pid', false, false, false, true]);
+  assert.equal(d.line, `the worker of ${id} is the process pid:12345, not a session: nothing is closed`);
+  // No launcher: the session is not closed and the line says why.
+  d = at({hasLauncher: false});
+  assert.deepEqual([d.state, d.call, d.ok, d.closed, d.line], ['no-launcher', false, false, false, `session ${ref} was not closed: this call has no launcher`]);
+  // The adapter asks only when the pure decision says to call.
+  d = at();
+  assert.deepEqual([d.state, d.call, d.line], ['call', true, null]);
+  // The host closed the session (ok, did true).
+  d = at({result: {ok: true, did: true}});
+  assert.deepEqual([d.state, d.ok, d.closed, d.did, d.line], ['ok', true, true, true, `session ${ref} closed; its log can still be opened`]);
+  // The host found the session already closed or gone (ok, did false): it still says already closed, not closed now.
+  d = at({result: {ok: true, did: false}});
+  assert.deepEqual([d.state, d.ok, d.closed, d.did, d.line], ['already-closed', true, true, false, `session ${ref} was already closed`]);
+  // A host that cannot close (cannot) is reported rather than skipped.
+  d = at({result: {ok: false, cannot: true, why: 'this host cannot close a session'}});
+  assert.deepEqual([d.state, d.ok, d.closed, d.did, d.line], ['cannot', false, false, false, `session ${ref} was not closed: this host cannot close a session`]);
+  // A refused close without a reason uses the existing fallback wording.
+  d = at({result: {ok: false, why: undefined}});
+  assert.deepEqual([d.state, d.ok, d.closed, d.line], ['failed', false, false, `session ${ref} was not closed: the host did not say why`]);
+  d = at({result: {ok: false, why: 'the daemon refused the archive'}});
+  assert.equal(d.line, `session ${ref} was not closed: the daemon refused the archive`);
+});
+
+test('the close decision keeps the exact filed, rehand and end status lines and their pid/already-closed/cannot branches', () => {
+  const id = 'tasks-20261208020202', ref = 'n1', unit = 'tasks';
+  // Ordinary filed result: ok always says closed; cannot is silent; a refusal is said; pid is still handed to the host as before.
+  let d = closeDecision({style: 'filed', ref, hasLauncher: true});
+  assert.deepEqual([d.state, d.call], ['call', true]);
+  d = closeDecision({style: 'filed', ref, hasLauncher: true, result: {ok: true, did: false}});
+  assert.deepEqual([d.ok, d.closed, d.line], [true, true, `session ${ref} closed; its log can still be opened`]);
+  d = closeDecision({style: 'filed', ref, hasLauncher: true, result: {ok: false, cannot: true, why: 'this host cannot close a session'}});
+  assert.deepEqual([d.state, d.ok, d.closed, d.line], ['cannot', false, false, null]);
+  d = closeDecision({style: 'filed', ref, hasLauncher: true, result: {ok: false, why: 'busy'}});
+  assert.equal(d.line, `session ${ref} was not closed: busy`);
+  d = closeDecision({style: 'filed', ref, hasLauncher: false});
+  assert.deepEqual([d.state, d.call, d.closed, d.line], ['cannot', false, false, null]);
+  d = closeDecision({style: 'filed', ref: 'pid:12345', hasLauncher: true});
+  assert.deepEqual([d.state, d.call], ['call', true]);
+  // Rehand: a failed hand-over's session is closed with its own wording; cannot is silent here too.
+  d = closeDecision({style: 'rehand', id, ref, closed: false, hasLauncher: true, result: {ok: true, did: true}});
+  assert.deepEqual([d.ok, d.closed, d.line], [true, true, `closed the session of the failed hand-over ${id} (${ref})`]);
+  d = closeDecision({style: 'rehand', id, ref, closed: true, hasLauncher: true});
+  assert.deepEqual([d.state, d.call, d.closed, d.line], ['already-closed', false, true, null]);
+  d = closeDecision({style: 'rehand', id, ref: null, hasLauncher: true});
+  assert.deepEqual([d.state, d.call, d.line], ['no-ref', false, null]);
+  d = closeDecision({style: 'rehand', id, ref, hasLauncher: true, result: {ok: false, cannot: true, why: 'this host cannot close a session'}});
+  assert.deepEqual([d.state, d.ok, d.line], ['cannot', false, null]);
+  d = closeDecision({style: 'rehand', id, ref, hasLauncher: true, result: {ok: false, why: 'busy'}});
+  assert.equal(d.line, `the session of the failed hand-over ${id} (${ref}) was not closed: busy`);
+  d = closeDecision({style: 'rehand', id, ref, hasLauncher: false});
+  assert.deepEqual([d.state, d.call, d.line], ['cannot', false, null]);
+  // End of change: only a close that did something is an ended line; a close that did nothing still marks the record closed.
+  d = closeDecision({style: 'end', id, unit, ref, hasLauncher: true, result: {ok: true, did: true}});
+  assert.deepEqual([d.ok, d.closed, d.did, d.line], [true, true, true, `session ${ref} of ${id} (${unit})`]);
+  d = closeDecision({style: 'end', id, unit, ref, hasLauncher: true, result: {ok: true, did: false}});
+  assert.deepEqual([d.ok, d.closed, d.did, d.line], [true, true, false, null]);
+  d = closeDecision({style: 'end', id, unit, ref, closed: true, hasLauncher: true});
+  assert.deepEqual([d.state, d.call, d.closed, d.line], ['already-closed', false, true, null]);
+  d = closeDecision({style: 'end', id, unit, ref: null, hasLauncher: true});
+  assert.deepEqual([d.state, d.call, d.line], ['no-ref', false, null]);
+  d = closeDecision({style: 'end', id, unit, ref, hasLauncher: false});
+  assert.equal(d.line, `session ${ref} of ${id} was not closed: this call has no launcher`);
+  d = closeDecision({style: 'end', id, unit, ref, hasLauncher: true, result: {ok: false, cannot: true, why: 'this host cannot close a session'}});
+  assert.equal(d.line, `session ${ref} of ${id} was not closed: this host cannot close a session`);
+  d = closeDecision({style: 'end', id, unit, ref, hasLauncher: true, result: {ok: false, why: 'busy'}});
+  assert.equal(d.line, `session ${ref} of ${id} was not closed: busy`);
+  d = closeDecision({style: 'end', id, unit, ref: 'pid:12345', hasLauncher: true});
+  assert.deepEqual([d.state, d.call], ['call', true]);
+});
+
+
+// ---- pure expected-time and timer math over plain data, with no repository, host or clock.
+test('pure expected time: starting figure below five results, middle from five, even middle, minimum and rounding, given, and its words', () => {
+  assert.deepEqual(expectedFrom({unit: 'research', times: []}), {minutes: 10, source: 'starting figure', n: 0});
+  assert.deepEqual(expectedFrom({unit: 'research', times: [4, 6, 8, 12]}), {minutes: 10, source: 'starting figure', n: 4});
+  assert.deepEqual(expectedFrom({unit: 'research', times: [30, 12, 8, 6, 4]}), {minutes: 8, source: 'measured', n: 5});
+  assert.deepEqual(expectedFrom({unit: 'research', times: [2, 4, 6, 8, 12, 30]}), {minutes: 7, source: 'measured', n: 6});
+  assert.deepEqual(expectedFrom({unit: 'research', times: [1.2, 1.2, 1.2, 1.2, 1.2]}), {minutes: 1.2, source: 'measured', n: 5});
+  assert.deepEqual(expectedFrom({unit: 'research', times: [0, 0, 0, 0, 0]}), {minutes: 1, source: 'measured', n: 5});
+  assert.deepEqual(expectedFrom({unit: 'research', given: 45, times: [1, 2, 3, 4, 5]}), {minutes: 45, source: 'given', n: 0});
+  assert.deepEqual(expectedFrom({unit: 'unknown', times: []}), {minutes: 20, source: 'starting figure', n: 0});
+  assert.equal(expectedWords('research', {minutes: 10, source: 'starting figure', n: 0}), 'the starting figure for research; none recorded, five are needed to measure it');
+  assert.equal(expectedWords('research', {minutes: 10, source: 'starting figure', n: 4}), 'the starting figure for research; only 4 recorded, five are needed to measure it');
+  assert.equal(expectedWords('research', {minutes: 8, source: 'measured', n: 5}), 'the middle of 5 recorded research results');
+  assert.equal(expectedWords('research', {minutes: 45, source: 'given', n: 0}), 'as given with the hand-over');
+});
+
+test('pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names', () => {
+  assert.deepEqual(wakeTimesOf({}), []);
+  assert.deepEqual(wakeTimesOf({wakeups: {ids: []}}), []);
+  const times = ['2026-12-14T10:20:00.000Z', '2026-12-14T10:30:00.000Z'];
+  assert.deepEqual(wakeTimesOf({wakeups: {ids: ['h1', 'h2'], times}}), times.map(Date.parse));
+  assert.deepEqual(wakeTimesOf({wakeups: {ids: ['h1', 'h2'], first: '2026-12-14T10:20:00.000Z'}}),
+    [Date.parse('2026-12-14T10:20:00.000Z'), Date.parse('2026-12-14T10:30:00.000Z')]);
+  assert.deepEqual(wakeTimesOf({wakeups: {ids: ['h1'], first: 'bad'}}), []);
+  const h = {started: '2026-12-14T10:00:00.000Z', expected: {minutes: 15}};
+  assert.equal(firstCheckOf(h), '2026-12-14T10:30:00.000Z');
+  assert.equal(firstCheckOf({...h, expected: undefined}), '2026-12-14T10:40:00.000Z');
+  assert.equal(firstCheckOf({...h, wakeups: {ids: ['h1'], first: '2026-12-14T10:31:00.000Z'}}), '2026-12-14T10:31:00.000Z');
+  assert.equal(firstCheckOf({...h, firstCheck: '2026-12-14T10:00:30.000Z', wakeups: {ids: ['h1'], first: '2026-12-14T10:31:00.000Z'}}), '2026-12-14T10:00:30.000Z');
+  assert.equal(kindOfWork({unit: 'research', numbers: [1, 3]}), 'research 1,3');
+  assert.equal(kindOfWork({unit: 'tasks', numbers: [2]}), 'tasks');
+  assert.equal(timerName({unit: 'research', numbers: [2], plan: 'p1'}), 'check · research 2 · p1');
+  assert.equal(timerName({unit: 'delivery-review', plan: 'p1'}), 'check · delivery-review · p1');
+});

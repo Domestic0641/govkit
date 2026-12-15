@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {Refusal, next, start, open, draftPlan, checkReviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan, checkReviewedPlan, readyItemChecks, openPlanDraft, openCheckGate} from '../../govkit/bin/lib/action.mjs';
 import {sha1} from '../../govkit/bin/lib/target.mjs';
 import {draft, items, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {status} from '../../govkit/bin/lib/hand.mjs';
@@ -115,21 +115,10 @@ test('open two items, one of them a draft only; plan written commits the intent 
   assert.ok(!existsSync(nd));
 }));
 
-test('open refuses, each before any write: no planning, bad items, an unknown id, a not-ready item, a stale item, a name taken', () => inRepo(repo => {
-  const base = seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, later: {deps: ['alpha'], add: 'Later'}, old: {change: true}}});
+test('open refuses its shell preconditions, each before any write: no planning, a name taken, a wrong checkout', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
   refused('not-started', () => doOpen(repo), 'retry-safe');
   const dir = begin(repo), before = read(join(dir, '.start.json'));
-  refused('bad-items', () => doOpen(repo, ''), 'retry-safe');
-  refused('bad-items', () => doOpen(repo, 'alpha,alpha'), 'retry-safe');
-  refused('bad-name', () => doOpen(repo, 'Alpha'), 'retry-safe');
-  assert.throws(() => doOpen(repo, 'alpah'), e => e instanceof Refusal && /^no-such-item \(retry-safe\): "alpah" is neither a drafted item nor a wanted item on records; the items are alpha, later, old.*alpha.*Nothing was written\.$/.test(e.message));
-  assert.throws(() => doOpen(repo, 'later'), e => e instanceof Refusal && /^item-not-ready \(stop\): the item later is not ready: waiting on alpha\./.test(e.message));
-  // old changes R1 as it was at its base; R1 now reads otherwise on main.
-  writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
-  git(repo, 'commit', '-q', '-am', 'R1 moved');
-  // At the intent stage the guidance names both steps and the owner's approval against the requirements as they are now.
-  assert.throws(() => doOpen(repo, 'old'), e => e instanceof Refusal && new RegExp(`^item-stale \\(owner-action\\): the item old is stale: notes R1 changed since its base ${base}[^;]*; draft it again \\(govkit draft p1 item old\\), submit it \\(govkit record submit p1 item --id old\\), and have the owner approve it against the requirements as they are now\\. Nothing was written\\.$`).test(e.message));
-  untouched(repo, dir, before);
   // a name taken: the folder, the plan on main, the branch
   mkdirSync(wtOf(repo), {recursive: true}); writeFileSync(join(wtOf(repo), 'kept.txt'), 'x\n');
   assert.throws(() => doOpen(repo), e => e instanceof Refusal && /^plan-exists \(stop\): the folder .* already exists\./.test(e.message));
@@ -140,7 +129,8 @@ test('open refuses, each before any write: no planning, bad items, an unknown id
   git(repo, 'checkout', '-q', '-b', 'change/x');
   refused('wrong-checkout', () => doOpen(repo), 'stop');
   git(repo, 'checkout', '-q', 'main');
-  assert.equal(read(join(dir, '.start.json')), before);
+  git(repo, 'branch', '-D', 'change/x');
+  untouched(repo, dir, before);
 }));
 
 test('open checks the item drafts as a route would, without the approval; a draft made stale-free is opened', () => inRepo(repo => {
@@ -246,7 +236,7 @@ test('a no before the yes deletes the drafts and nothing else; start planning fi
 
 // ---- plan written
 test('plan written: the plan keeps the items it was opened for; its check; an item another plan holds is not ready', () => inRepo(repo => {
-  seededIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  seededIntent(repo, {name: 'p0', items: {alpha: {}}});
   begin(repo, {}, BEYOND); const wt = doOpen(repo).worktree, nd = draftsIn(wt);
   const planFile = join(wt, 'plans/p1/plan.md'), opened = read(planFile);
   assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}), e => e instanceof Refusal && /^plan-invalid /.test(e.message), 'the owner\'s yes at open stands: no owner is asked for, the template fails the check');
@@ -256,14 +246,8 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the meaning, yes'}), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): /.test(e.message), 'the approval needs no filling, the template does not pass the check');
   fill(join(nd, 'plan-ledger.approval.md'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): Meaning: /.test(e.message));
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['beta']));
-  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): the plan's items are beta; the change was opened for alpha\. A plan keeps the items it was opened for\./.test(e.message));
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p2'));
-  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): the plan's title names "p2", not p1\./.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |\n', ''));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): How each scenario is shown: alpha · Notes can be searched · scenario 1 "A word finds a note" has no row/.test(e.message));
-  rmSync(join(wt, 'plans/p1/plan.md'));
-  refused('no-plan-file', () => takePlan(wt), 'retry-safe');
   // alpha is in progress in p1 (from its start record, before the plan is committed): another plan cannot open it
   const secondPlanner = ctx(repo, {GOVKIT_SESSION: 's2'});
   start(secondPlanner, {action: 'planning', name: 'p2'});
@@ -551,12 +535,6 @@ test('a plan draft for other work keeps the placeholder in its Where line', () =
   const text = read(draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}).path);
   assert.match(text, /^Where: <.*>$/m);
 }));
-test('a plan draft that names an item drafted and not submitted is refused with the command that submits it', () => inRepo(repo => {
-  seededIntent(repo, {name: 'p0'});
-  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
-  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'});
-  assert.throws(() => draftPlan(ctx(repo), {name: 'p1', items: 'beta'}), e => e instanceof Refusal && /^item-not-submitted \(retry-safe\)/.test(e.message) && e.message.includes('govkit record submit p1 item --id beta'), 'the refusal names its code and the submit command');
-}));
 // ---- simple work: one ask for the whole plan, its tasks written before it
 const SIMPLE = (name = 'p1', extra = '') => `# Plan: ${name}
 
@@ -691,3 +669,30 @@ test('a later change of the same name is made in the emptied folder of an ended 
   const again = wtOf(repo);
   assert.equal(again, wt); assert.match(git(repo, 'branch', '--list', 'change/p1'), /change\/p1/); assert.ok(readdirSync(wt).length > 0, 'the change is made in the same folder');
 }));
+
+
+// ---- pure item and draft validation over plain facts.
+const T6 = {name: 'p1', label: 'plan p1'};
+
+test('pure: readyItemChecks refuses a drafted item not submitted, an unknown item, a not-ready item and a stale item with its stage wording', () => {
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: [], hasDraft: {alpha: true}, states: {}, overlay: {}, stale: {}}), e => /^item-not-submitted \(retry-safe\): the item alpha is drafted \(\/d\/item\.alpha\.md\) and not yet submitted; submit it first: govkit record submit p1 item --id alpha\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['beta'], known: ['alpha'], hasDraft: {beta: false}, states: {}, overlay: {}, stale: {}}), e => /^no-such-item \(retry-safe\): "beta" is neither a drafted item nor a wanted item on records; the items are alpha\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'waiting'}, overlay: {}, stale: {}}), e => /^item-not-ready \(stop\): the item alpha is not ready: waiting\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {}, stale: {alpha: ['notes.md moved']}}), e => /^item-stale \(owner-action\): the item alpha is stale: notes\.md moved; draft it again .*have the owner approve it against the requirements as they are now\./.test(e.message));
+  assert.throws(() => readyItemChecks({t: T6, stage: 'open', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {}, stale: {alpha: ['notes.md moved']}}), e => /it is approved with the plan rather than through a separate intent-approval route/.test(e.message));
+  assert.doesNotThrow(() => readyItemChecks({t: T6, stage: 'open', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {alpha: {}}, stale: {alpha: ['notes.md moved']}}));
+  assert.doesNotThrow(() => readyItemChecks({t: T6, stage: 'intent', dir: '/d', wanted: ['alpha'], known: ['alpha'], hasDraft: {}, states: {alpha: 'ready'}, overlay: {}, stale: {alpha: []}}));
+});
+
+test('pure: openPlanDraft refuses a missing draft and wrong items, and returns the parsed plan; openCheckGate compares the check', () => {
+  assert.throws(() => openPlanDraft({t: T6, plan: '', wanted: ['alpha', 'beta'], planExists: false}), e => /^no-plan-draft \(retry-safe\): the plan is not drafted: govkit draft p1 plan --items alpha,beta; the owner is asked about it, and then the change is opened\./.test(e.message));
+  const text = '# Plan: p1\n\nItems: alpha, beta\n';
+  assert.throws(() => openPlanDraft({t: T6, plan: text, wanted: ['alpha'], planExists: true}), e => /^bad-items \(retry-safe\): the plan draft is for the items alpha, beta, not alpha\./.test(e.message));
+  assert.deepEqual(openPlanDraft({t: T6, plan: text, wanted: ['beta', 'alpha'], planExists: true}).items, ['alpha', 'beta']);
+  assert.throws(() => openCheckGate({t: T6, startedCheck: null}), e => /^no-check \(stop\): no check was run on the plan draft; run govkit route planning p1 "plan written" --check, show the owner what it checked, and ask again\./.test(e.message));
+  assert.throws(() => openCheckGate({t: T6, startedCheck: {group: 'intent approved'}}), e => /^no-check \(stop\)/.test(e.message));
+  assert.throws(() => openCheckGate({t: T6, startedCheck: {group: 'plan written'}, changed: ['plan.md', 'item.alpha.md']}), e => /^changed-since-check \(stop\): plan\.md, item\.alpha\.md changed since the check \(an owner is asked only about what was checked\); check again: govkit route planning p1 "plan written" --check, and show the owner the changed text\./.test(e.message));
+  assert.doesNotThrow(() => openCheckGate({t: T6, startedCheck: {group: 'plan written'}, changed: []}));
+  assert.doesNotThrow(() => openCheckGate({t: T6, itemYes: {words: 'yes'}, startedCheck: null, changed: ['plan.md']}));
+  assert.doesNotThrow(() => openCheckGate({t: T6, reviewFirst: true, startedCheck: null, changed: ['plan.md']}));
+});

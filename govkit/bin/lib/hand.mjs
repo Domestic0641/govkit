@@ -156,24 +156,24 @@ export function changeLockPath(repo, name) {
 export const draftsLockPath = dir => join(dir, '.start.drafts.lock');
 // The name of the one timer of a hand-over, as the app shows it: the check, the kind of work, the change.
 // A research worker's timer says which questions it holds, so that two are told apart.
-const kindOfWork = h => h.unit === 'research' && h.numbers?.length ? `${h.unit} ${h.numbers.join(',')}` : h.unit;
-const timerName = h => `check · ${kindOfWork(h)} · ${h.plan}`;
+export const kindOfWork = h => h.unit === 'research' && h.numbers?.length ? `${h.unit} ${h.numbers.join(',')}` : h.unit;
+export const timerName = h => `check · ${kindOfWork(h)} · ${h.plan}`;
 // What a hand-over records of its timer.
-const timerRecord = r => ({ids: r.ids, first: r.times[0].toISOString(), times: r.times.map(x => x.toISOString()), timeZone: r.timeZone, expires: r.expires.toISOString()});
+export const timerRecord = r => ({ids: r.ids, first: r.times[0].toISOString(), times: r.times.map(x => x.toISOString()), timeZone: r.timeZone, expires: r.expires.toISOString()});
 // The message a timed wake-up gives the handing session.
 const wakePrompt = (id, plan) => `The worker ${id} for ${plan} has not come back by twice its expected time. Run govkit next ${plan} --timed and do what it says.`;
 const MINUTE = 60_000;
 // When the wake-ups of a hand-over fall, as milliseconds. A record made before the times were kept has its first time and the ten-minute step.
-const wakeTimesOf = h => { const w = h?.wakeups; if (!w?.ids?.length) return []; if (Array.isArray(w.times) && w.times.length) return w.times.map(x => Date.parse(x)); const f = Date.parse(w.first); return Number.isFinite(f) ? w.ids.map((_, k) => f + k * 10 * MINUTE) : []; };
-const firstCheckOf = h => h.firstCheck ?? h.wakeups?.first ?? new Date(Date.parse(h.started) + 2 * (h.expected?.minutes ?? 20) * MINUTE).toISOString();
-const clockOf = (date, timeZone) => new Intl.DateTimeFormat('en-GB', {timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date);
+export const wakeTimesOf = h => { const w = h?.wakeups; if (!w?.ids?.length) return []; if (Array.isArray(w.times) && w.times.length) return w.times.map(x => Date.parse(x)); const f = Date.parse(w.first); return Number.isFinite(f) ? w.ids.map((_, k) => f + k * 10 * MINUTE) : []; };
+export const firstCheckOf = h => h.firstCheck ?? h.wakeups?.first ?? new Date(Date.parse(h.started) + 2 * (h.expected?.minutes ?? 20) * MINUTE).toISOString();
+export const clockOf = (date, timeZone) => new Intl.DateTimeFormat('en-GB', {timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date);
 
 // ---- the inputs of each unit: [{heading, body}]
-function researchInputs(dir, started, questions) {
-  const file = 'research.question.md', path = join(dir, file), no = why => refuse('no-questions', 'retry-safe', why, NOTHING_WRITTEN);
-  let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
+// Pure packet composition for research questions over plain text and draft facts; the wrapper reads the draft file.
+export function researchPacket({dir, text, drafts = {}, questions, file = 'research.question.md'}) {
+  const no = why => refuse('no-questions', 'retry-safe', why, NOTHING_WRITTEN);
   if (text === null) throw no(`there is no draft ${file} in ${dir}; draft the questions there first.`);
-  if (started.drafts?.[file] && sha1(text) === started.drafts[file].sha1) throw no(`the draft ${file} is not filled in; draft the questions first.`);
+  if (drafts?.[file] && sha1(text) === drafts[file].sha1) throw no(`the draft ${file} is not filled in; draft the questions first.`);
   let entries;
   try { const l = parseLedger(normalResult(text)); if (l.title !== '') throw new Error('it holds text before its first entry'); entries = l.entries; } catch (e) { throw no(`${file}: ${firstLine(e)}.`); }
   if (!entries.length) throw no(`${file} holds no question.`);
@@ -182,8 +182,14 @@ function researchInputs(dir, started, questions) {
   for (const n of picks) if (n > entries.length) throw no(`there is no question ${n}: ${file} holds ${entries.length}.`);
   return {numbers: picks, inputs: picks.map(n => ({heading: `Question ${n}`, body: fence(entries[n - 1].raw).join('\n')}))};
 }
-function tasksInputs(repo, t, tasks) {
-  const text = readAt(repo, 'HEAD', planFile(t.name)), plan = parsePlan(text ?? ''), no = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
+function researchInputs(dir, started, questions) {
+  const file = 'research.question.md', path = join(dir, file);
+  let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
+  return researchPacket({dir, text, drafts: started?.drafts, questions, file});
+}
+// Pure packet composition for tasks over plain plan text, parsed plan, ledger and pre-read item/kit facts.
+export function tasksPacket({text, plan, tasks, commit, planFormat, itemCaps = [], kt = null, ledgerText = '', pinned = null}) {
+  const no = why => refuse('no-such-task', 'retry-safe', why, NOTHING_WRITTEN);
   if (tasks === undefined) throw no('tasks are handed by number: give --tasks <n,…>.');
   if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
   const have = plan.tasks.map(x => x.n);
@@ -198,7 +204,7 @@ function tasksInputs(repo, t, tasks) {
     throw no(`tasks ${[...new Set(tasks)].join(',')} call for different profiles, so they are not handed together; hand each group on its own: ${[...groups].map(([p, ns]) => `${ns.join(',')} (${p})`).join('; ')}.`);
   }
   // An eligible task is handed on its own: its return is checked against the terms pinned with it now, which a batch would blur.
-  const atomic = (planFormatOf(repo, t) ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh), picked = tasks.map(n => plan.tasks.find(x => x.n === n));
+  const atomic = (planFormat ?? '') === PLAN_FORMAT || (plan.tasks ?? []).some(x => x.fresh), picked = tasks.map(n => plan.tasks.find(x => x.n === n));
   if (atomic && picked.length > 1 && picked.some(x => x.mechanical?.eligible))
     throw no(`tasks ${tasks.join(',')} include an eligible task, and an eligible task is handed on its own so that its return can be checked: hand one eligible task per call, and the other tasks separately.`);
   // One eligible task is pinned with the commit, its identity, its fixed terms, its exact boundaries, its proof and its actions, so that its return
@@ -206,9 +212,8 @@ function tasksInputs(repo, t, tasks) {
   const blocks = blocksOf(text, 'Tasks'), one = picked.length === 1 ? picked[0] : null,
     block = one ? blocks.find(x => new RegExp(`^${one.n}\\.`).test(x.title)) : null;
   const assignment = one?.mechanical?.eligible && block
-    ? {...assignmentOf(one, {actions: one.actions}), commit: git(repo, ['rev-parse', 'HEAD']).trim(), taskSha1: sha1(block.text)} : null;
+    ? {...assignmentOf(one, {actions: one.actions}), commit, taskSha1: sha1(block.text)} : null;
   const inputs = [], rows = [], parts = [];
-  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
   for (const n of tasks) {
     const b = blocks.find(x => new RegExp(`^${n}\\.`).test(x.title));
     if (!b) throw no(`the plan's text has no block "### ${n}." for task ${n}; write its heading as "### ${n}. <title>".`);
@@ -225,7 +230,7 @@ function tasksInputs(repo, t, tasks) {
   for (const label of parts) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
   for (const name of ['Tests', 'Documentation']) { const b = blocks.find(x => x.title.toLowerCase() === name.toLowerCase()); inputs.push({heading: name, body: b ? fence(b.text).join('\n') : 'none'}); }
   if (kt) inputs.push(kt);
-  const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '', found = findingsOf(ledgerText);
+  const found = findingsOf(ledgerText);
   let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
   const kindOf = n => hv(ledger.find(e => e.number === n) ?? {header: []}, 'kind');
   const notes = found.filter(f => f.status === 'note' && kindOf(f.entry) === 'plan-review').map(f => `Entry ${f.entry}: ${f.line}`);
@@ -233,7 +238,7 @@ function tasksInputs(repo, t, tasks) {
   // Handed again after a delivery review with findings: only the lines linked to this hand's approved tasks, under the correction's pinned map.
   // Without a pinned map (an older settlement) the earlier lines stand, so a hand is never left without the reason it was reopened.
   const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
-  const pinned = activeDisposition(repo, t.name, ledgerText), handedLines = f => {
+  const handedLines = f => {
     if (!pinned) return true;
     const d = pinned.map.get(idOf(f));
     return !!d && d.tasks.some(n => tasks.includes(n));
@@ -241,6 +246,12 @@ function tasksInputs(repo, t, tasks) {
   const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text))) && handedLines(f)).map(f => f.line) : [];
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
   return {numbers: tasks, inputs, taskProfile: profileOf(tasks[0]), assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
+}
+function tasksInputs(repo, t, tasks) {
+  const text = readAt(repo, 'HEAD', planFile(t.name)), plan = parsePlan(text ?? '');
+  const itemCaps = [...new Set(plan.items.flatMap(id => touches(readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null))))], kt = kitTextBlock(repo, plan, itemCaps);
+  const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
+  return tasksPacket({text, plan, tasks, commit: git(repo, ['rev-parse', 'HEAD']).trim(), planFormat: planFormatOf(repo, t), itemCaps, kt, ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
 }
 // ---- the loop-owned hand-over of an eligible task (plan mechanical-execution-loop, tasks 3-5; docs/hand-over.md)
 // A loop-dispatched hand belongs to the loop, not to a planner's turn: it gets no planner notice or timed wake-up, and its valid result comes back
@@ -296,8 +307,9 @@ export function loopPacket(a, {steps = '', attempt = 1, failure = null, diff = n
 }
 // The inputs of a loop-dispatched eligible task: its minimal packet, its pinned assignment and the state before it started, read exactly as an
 // ordinary task hand pins them, so that its return is checked against the same terms.
-function loopInputs(repo, t, loop) {
-  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), no = why => refuse('not-eligible', 'retry-safe', why, NOTHING_WRITTEN);
+// Pure packet composition for a loop-dispatched eligible task over plain plan text, ledger and pinned map facts.
+export function loopInputsOf({text, plan, loop, commit, ledgerText = '', pinned = null}) {
+  const no = why => refuse('not-eligible', 'retry-safe', why, NOTHING_WRITTEN);
   const task = (plan.tasks ?? []).find(x => x.n === loop.task);
   if (!task) throw no(`the plan has no task ${loop.task}.`);
   // The same Where boundary the ordinary hand keeps: a task the planner does here is never dispatched, eligible or not.
@@ -305,12 +317,16 @@ function loopInputs(repo, t, loop) {
   if (!task.mechanical?.eligible) throw no(`task ${loop.task} is not eligible for the loop${task.mechanical?.reason ? ` (${task.mechanical.reason})` : ''}.`);
   const block = blocksOf(text, 'Tasks').find(x => new RegExp(`^${loop.task}\\.`).test(x.title));
   if (!block) throw no(`the plan's text has no block "### ${loop.task}." for task ${loop.task}.`);
-  const assignment = {...assignmentOf(task, {actions: task.actions}), commit: git(repo, ['rev-parse', 'HEAD']).trim(), taskSha1: sha1(block.text)};
+  const assignment = {...assignmentOf(task, {actions: task.actions}), commit, taskSha1: sha1(block.text)};
   // The same current selection the ordinary hand reads: only the corrected delivery lines the pinned map links to this task.
-  const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '', pinned = activeDisposition(repo, t.name, ledgerText), round = currentDeliveryReview(ledgerText);
+  const round = currentDeliveryReview(ledgerText);
   const corrections = pinned && round ? deliveryCorrections(round).filter(f => pinned.map.get(idOf(f))?.tasks.includes(loop.task)).map(f => f.line) : [];
   return {numbers: [loop.task], inputs: [{heading: `Task ${loop.task}`, body: loopPacket(assignment, {steps: task.stepsText, attempt: loop.attempt, failure: loop.failure, diff: loop.diff, corrections})}],
     taskProfile: task.profile, assignment, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
+}
+function loopInputs(repo, t, loop) {
+  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '';
+  return loopInputsOf({text, plan, loop, commit: git(repo, ['rev-parse', 'HEAD']).trim(), ledgerText, pinned: activeDisposition(repo, t.name, ledgerText)});
 }
 
 // The last attempted disposition of this eligible task that was not a verified pass, with the assignment and the state it pinned before it
@@ -367,7 +383,30 @@ export function retryProblem(repo, t, assignment, now) {
   return null;
 }
 // The finding lines (with their settlements) of an entry, as the ledger holds them.
-const findingLines = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
+export const findingLinesOf = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
+// The earlier review's finding lines and the names of the still-earlier ones, over plain ledger entries.
+export function settledFindings(earlier, last) {
+  const settled = [`Entry ${last.number} (${hv(last, 'route')}):`, ...(findingLinesOf(last).length ? findingLinesOf(last) : ['no finding lines'])];
+  if (earlier.length > 1) settled.push('', `The findings of the earlier entries ${earlier.slice(0, -1).map(e => e.number).join(', ')} were settled before entry ${last.number}.`);
+  return settled;
+}
+// One diff section of a re-review packet: the heading and fenced diff, or that nothing changed.
+export function packetDiffSection({from, to, diff}) {
+  return {heading: `Diff since the earlier review (${from}..${to})`, body: diff ? fence(diff, 'diff').join('\n') : 'no changes'};
+}
+// The Meaning section of a re-review packet over plain meaning texts and approval facts.
+export function meaningReReview({meaningMoved, sinceMeaning, approved, meaningNow, meaningAtFrom, unapproved}) {
+  const M = [];
+  if (meaningMoved) M.push('The Meaning changed since the earlier review. Review it where it changed and where the tasks depend on it.', '', ...fence(sinceMeaning.text, 'diff'));
+  const wording = !unapproved && approved.text !== null && approved.text !== meaningNow && approved.reasons.length ? approved : null;
+  if (wording) {
+    if (M.length) M.push('');
+    M.push(`Changed in wording only, as the planner says: ${wording.reasons.join('; ')}. Judge that reason.`);
+    if (!meaningMoved || approved.text !== meaningAtFrom) M.push('', 'Against the Meaning the owner last approved:', '', ...fence(lineDiff(approved.text, meaningNow).text, 'diff'));
+  }
+  if (!M.length) M.push(unapproved ? 'Unchanged since the earlier review; the owner has not approved it yet.' : `Unchanged since its approval: ${approved.text !== null && approved.text === meaningNow ? 'yes' : 'no'}.`);
+  return M;
+}
 // The Meaning the owner last approved, and the reasons given with `--unchanged` since: the `plan written` commits oldest first. A write with
 // the trailer leaves the approved Meaning where it was; one without it that moved the Meaning carried the owner's approval.
 function approvedMeaning(repo, t) {
@@ -480,18 +519,11 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
     return {numbers: null, inputs, dc, intro};
   }
   const sinceDiff = git(repo, unit === 'plan-review' ? ['diff', from, 'HEAD', '--', rel] : ['diff', from, 'HEAD', '--', '.', `:(exclude)plans/${t.name}`]).trimEnd();
-  const after = [{heading: `Diff since the earlier review (${at}..${short('HEAD')})`, body: sinceDiff ? fence(sinceDiff, 'diff').join('\n') : 'no changes'}];
-  const settled = [`Entry ${last.number} (${hv(last, 'route')}):`, ...(findingLines(last).length ? findingLines(last) : ['no finding lines'])];
-  if (earlier.length > 1) settled.push('', `The findings of the earlier entries ${earlier.slice(0, -1).map(e => e.number).join(', ')} were settled before entry ${last.number}.`);
+  const after = [packetDiffSection({from: at, to: short('HEAD'), diff: sinceDiff})];
+  const settled = settledFindings(earlier, last);
   // The Meaning: moved since the earlier review, changed in wording only after `--unchanged`, or as approved.
-  const approved = approvedMeaning(repo, t), wording = !unapproved && approved.text !== null && approved.text !== meaningNow && approved.reasons.length ? approved : null, M = [];
-  if (meaningMoved) M.push('The Meaning changed since the earlier review. Review it where it changed and where the tasks depend on it.', '', ...fence(sinceMeaning.text, 'diff'));
-  if (wording) {
-    if (M.length) M.push('');
-    M.push(`Changed in wording only, as the planner says: ${wording.reasons.join('; ')}. Judge that reason.`);
-    if (!meaningMoved || approved.text !== meaningAt(from)) M.push('', 'Against the Meaning the owner last approved:', '', ...fence(lineDiff(approved.text, meaningNow).text, 'diff'));
-  }
-  if (!M.length) M.push(unapproved ? 'Unchanged since the earlier review; the owner has not approved it yet.' : `Unchanged since its approval: ${approved.text !== null && approved.text === meaningNow ? 'yes' : 'no'}.`);
+  const approved = approvedMeaning(repo, t);
+  const M = meaningReReview({meaningMoved, sinceMeaning, approved, meaningNow, meaningAtFrom: meaningAt(from), unapproved});
   // A re-review is bounded by authoritative locators: the earlier review's entry and commit, the evidence it could read, and the
   // baselines it was made from. The old packet is not repeated; only what changed since is given in full.
   const earlierCommit = entryCommit(repo, t.name, last.number), earlierEvidence = ledger.filter(e => hv(e, 'kind') === 'evidence' && e.number < last.number).map(e => e.number);
@@ -516,13 +548,17 @@ export const STARTING_MINUTES = {research: 10, 'plan-review': 20, 'delivery-revi
 export const ENOUGH_RECORDED = 5;
 // The minutes to expect for a kind of work, and where they come from: {minutes, source: 'given' | 'measured' | 'starting figure', n}. `given` (from --minutes) wins; else
 // the middle of the recorded times of the kind when five or more are recorded in the repository's history; else the starting figure.
-export function expectedMinutes(repo, unit, given) {
+export function expectedFrom({unit, given, times = []}) {
   if (given !== undefined && given !== null) return {minutes: Number(given), source: 'given', n: 0};
-  const times = workerResultsIn(repo, unit).map(r => r.minutes).sort((a, b) => a - b), n = times.length;
-  if (n >= ENOUGH_RECORDED) { const mid = n % 2 ? times[(n - 1) / 2] : (times[n / 2 - 1] + times[n / 2]) / 2; return {minutes: Math.max(1, Math.round(mid * 10) / 10), source: 'measured', n}; }
+  const sorted = [...times].sort((a, b) => a - b), n = sorted.length;
+  if (n >= ENOUGH_RECORDED) { const mid = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2; return {minutes: Math.max(1, Math.round(mid * 10) / 10), source: 'measured', n}; }
   return {minutes: STARTING_MINUTES[unit] ?? 20, source: 'starting figure', n};
 }
-const expectedWords = (unit, e) => e.source === 'given' ? 'as given with the hand-over'
+export function expectedMinutes(repo, unit, given) {
+  if (given !== undefined && given !== null) return expectedFrom({unit, given});
+  return expectedFrom({unit, times: workerResultsIn(repo, unit).map(r => r.minutes)});
+}
+export const expectedWords = (unit, e) => e.source === 'given' ? 'as given with the hand-over'
   : e.source === 'measured' ? `the middle of ${e.n} recorded ${unit} results`
     : `the starting figure for ${unit}; ${e.n === 0 ? 'none' : `only ${e.n}`} recorded, five are needed to measure it`;
 const clock = (date, timeZone) => new Intl.DateTimeFormat('en-GB', {timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date);
@@ -705,9 +741,8 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
   for (const d of handDirs(repo)) {
     const p = readJson(join(d, 'hand.json'));
     if (!p || p.id === id || p.state !== 'failed' || p.closed || !p.ref || p.target !== t.label || p.unit !== unit || String(p.numbers ?? '') !== String(got.numbers ?? '')) continue;
-    const c = closeSession(l, p.ref);
-    if (c.ok) { writeJson(join(d, 'hand.json'), {...p, closed: true}); closedNow.push(`closed the session of the failed hand-over ${p.id} (${p.ref})`); }
-    else if (!c.cannot) closedNow.push(`the session of the failed hand-over ${p.id} (${p.ref}) was not closed: ${c.why}`);
+    const c = closeWorker({style: 'rehand', id: p.id, ref: p.ref, closed: p.closed === true, launcher: l, save: () => writeJson(join(d, 'hand.json'), {...p, closed: true})});
+    if (c.line) closedNow.push(c.line);
   }
   const noticeSet = record.notice === true, timerSet = timer?.ok === true;
   const common = [...(auto ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !primaryResearch && !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
@@ -799,12 +834,16 @@ function resultSummary(text) {
   return [...(found.length ? ['findings:', ...found] : ['findings: none']), ...(did.length ? ['did:', ...did.map(x => `  ${x.length > 160 ? x.slice(0, 159) + '…' : x}`)] : [])];
 }
 // The worker's cost line: the launcher's figure, else the worker's session log (priced as `measure` prices it), else "not reported".
-function costText(cost, fromLog) {
+export function costLine(cost, w) {
   if (cost) return `cost: ${cost}`;
-  let w = null; try { w = fromLog(); } catch { /* unreadable log: not reported */ }
   if (!w) return 'cost: not reported by the launcher';
   const t = w.tokens;
   return `cost: ${w.cost === null ? `unpriced, no price for ${w.model || 'the model'}` : `$${w.cost.toFixed(2)}`} (from the session log: ${t.input} in, ${t.cacheWrite} cache-write, ${t.cacheRead} cache-read, ${t.output} out)`;
+}
+function costText(cost, fromLog) {
+  if (cost) return costLine(cost, null);
+  let w = null; try { w = fromLog(); } catch { /* unreadable log: not reported */ }
+  return costLine(null, w);
 }
 // What to do after a hand failed: hand the unit again, or do it here; blocked when it keeps failing.
 const retryLine = h => `Next: hand it again: govkit hand ${h.plan} --unit ${h.unit}${h.unit === 'tasks' && h.numbers?.length ? ` --tasks ${h.numbers.join(',')}` : h.unit === 'research' && h.numbers?.length ? ` --questions ${h.numbers.join(',')}` : ''}; or do the work in this session; if it fails again, take the route blocked.`;
@@ -884,9 +923,8 @@ export function handWait(ctx, {id, timeout = 540}) {
 function afterTakeIn(ctx, {file, ref, filed}) {
   const l = ctx.launcher, out = [...dropWakeups(ctx, file)];
   if (filed && ref) {
-    const c = closeSession(l, ref);
-    if (c.ok) { const cur = readJson(file); if (cur) writeJson(file, {...cur, closed: true}); out.push(`session ${ref} closed; its log can still be opened`); }
-    else if (!c.cannot) out.push(`session ${ref} was not closed: ${c.why}`);
+    const c = closeWorker({style: 'filed', ref, launcher: l, save: () => { const cur = readJson(file); if (cur) writeJson(file, {...cur, closed: true}); }});
+    if (c.line) out.push(c.line);
   }
   return out;
 }
@@ -1072,7 +1110,7 @@ export function fileLoopEvidence(ctx, {id}) {
   if (!isLoopHand(h)) throw refuse('not-loop-hand', 'retry-safe', `the hand ${id} is not the loop's; its branch files it through its own take-in.`, NOTHING_WRITTEN);
   // A filed pass is not filed again: a repeated filing only finishes the close its earlier filing did not make.
   if (h.filed === true) {
-    const closed = closeLoopWorker({launcher: ctx.launcher, file, h});
+    const closed = closeWorker({style: 'worker', launcher: ctx.launcher, file, h});
     return {output: [`${id}: already filed`, ...(closed.line ? [closed.line] : [])].join('\n') + '\n', filed: true, closed: closed.closed};
   }
   if (h.state !== 'returned') return {output: `${id}: ${h.state}; nothing is filed\n`, filed: false};
@@ -1091,29 +1129,66 @@ export function fileLoopEvidence(ctx, {id}) {
   const out = [`${id}: filed`, `taken into: ${shownPath(ctx, draftPath)}`, ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`]) : [])];
   // The loop's worker has finished its task, so its session is closed here as an ordinary filed result closes its own worker's session, through the one
   // close path the later filing and recovery of this filed pass use too.
-  const closed = closeLoopWorker({launcher: ctx.launcher, file, h});
+  const closed = closeWorker({style: 'worker', launcher: ctx.launcher, file, h});
   if (closed.line) out.push(closed.line);
   return {output: out.join('\n') + '\n', filed: true, closed: closed.closed};
 }
 
-// The one idempotent close of a loop-owned hand's worker session, used by the filing, by a repeated filing of the same pass and by recovery that adopts
-// a filed pass. A record already closed writes nothing; a session is closed through the host and the record marked `closed: true`; a process reference
-// (`pid:`, the plain `cli` launcher) is left alone and named as a process; a host that cannot close is reported rather than skipped; and a close that was
-// interrupted or refused is retried by the next call while the evidence already filed is left exactly as it is. It never throws and never fails a
-// filing: {closed, did, pid, line}.
-export function closeLoopWorker({launcher = null, file = null, h = null} = {}) {
-  const rec = (file && readJson(file)) ?? h;
-  if (!rec || rec.closed === true) return {closed: rec?.closed === true, did: false, line: null};
-  const id = rec.id ?? 'the hand', ref = rec.ref ? String(rec.ref) : null;
-  if (!ref) return {closed: false, did: false, line: null};
-  if (ref.startsWith('pid:')) return {closed: false, did: false, pid: true, line: `the worker of ${id} is the process ${ref}, not a session: nothing is closed`};
-  if (!launcher) return {closed: false, did: false, line: `session ${ref} was not closed: this call has no launcher`};
-  const c = closeSession(launcher, ref);
-  if (c.ok === true) {
-    if (file) { try { writeJson(file, {...rec, closed: true}); } catch { /* the folder is gone */ } }
-    return {closed: true, did: c.did === true, line: c.did === false ? `session ${ref} was already closed` : `session ${ref} closed; its log can still be opened`};
+// The one pure close decision and wording for a worker session, over plain inputs. The styles keep the exact wording and branches of the call sites:
+// `worker` is the idempotent loop close, `filed` is afterTakeIn, `rehand` is closing a failed hand-over before retiring it, and `end` is endHands.
+// Without a close result it says whether to call the host (`call`); with one it formats the outcome. It returns {state, call, ok, closed, did, pid, line}.
+export function closeDecision({style = 'worker', id = null, unit = null, closed = false, ref = null, hasLauncher = false, result = null} = {}) {
+  const r = ref ? String(ref) : null;
+  const base = {state: 'call', call: false, ok: false, closed: false, did: false, pid: false, line: null};
+  if (style !== 'filed' && closed === true) return {...base, state: 'already-closed', ok: true, closed: true};
+  if (!r) return {...base, state: 'no-ref', closed: closed === true};
+  if (result === null) {
+    if (style === 'worker' && r.startsWith('pid:')) return {...base, state: 'pid', pid: true, line: `the worker of ${id} is the process ${r}, not a session: nothing is closed`};
+    if (!hasLauncher) {
+      if (style === 'worker') return {...base, state: 'no-launcher', line: `session ${r} was not closed: this call has no launcher`};
+      if (style === 'end') return {...base, state: 'no-launcher', line: `session ${r} of ${id} was not closed: this call has no launcher`};
+      return {...base, state: 'cannot'};
+    }
+    return {...base, state: 'call', call: true};
   }
-  return {closed: false, did: false, line: `session ${ref} was not closed: ${c.why ?? 'the host did not say why'}`};
+  if (result.ok === true) {
+    const did = result.did === true;
+    if (style === 'worker') return {...base, state: did ? 'ok' : 'already-closed', ok: true, closed: true, did,
+      line: did ? `session ${r} closed; its log can still be opened` : `session ${r} was already closed`};
+    if (style === 'filed') return {...base, state: 'ok', ok: true, closed: true, did, line: `session ${r} closed; its log can still be opened`};
+    if (style === 'rehand') return {...base, state: 'ok', ok: true, closed: true, did, line: `closed the session of the failed hand-over ${id} (${r})`};
+    return {...base, state: 'ok', ok: true, closed: true, did, line: did ? `session ${r} of ${id} (${unit})` : null};
+  }
+  const cannot = result.cannot === true;
+  if (cannot) {
+    if (style === 'worker') return {...base, state: 'cannot', line: `session ${r} was not closed: ${result.why ?? 'the host did not say why'}`};
+    if (style === 'end') return {...base, state: 'cannot', line: `session ${r} of ${id} was not closed: ${result.why}`};
+    return {...base, state: 'cannot'};
+  }
+  if (style === 'worker') return {...base, state: 'failed', line: `session ${r} was not closed: ${result.why ?? 'the host did not say why'}`};
+  if (style === 'filed') return {...base, state: 'failed', line: `session ${r} was not closed: ${result.why}`};
+  if (style === 'rehand') return {...base, state: 'failed', line: `the session of the failed hand-over ${id} (${r}) was not closed: ${result.why}`};
+  return {...base, state: 'failed', line: `session ${r} of ${id} was not closed: ${result.why}`};
+}
+
+// The one thin close adapter: it runs closeSession once when the pure decision asks, and writes `closed: true` on success through `save`. A file or
+// hand record supplies its id, ref and closed flag; a file is rewritten by default. It never throws or fails a filing: {state, ok, closed, did, pid, line}.
+export function closeWorker({style = 'worker', launcher = null, file = null, h = null, id = null, unit = null, closed = false, ref = null, save = null} = {}) {
+  if (file || h) {
+    const rec = (file && readJson(file)) ?? h;
+    if (!rec) return closeDecision({style, id: id ?? 'the hand', unit, closed: false, ref: null, hasLauncher: !!launcher});
+    id = rec.id ?? 'the hand';
+    unit = unit ?? rec.unit ?? null;
+    closed = rec.closed === true;
+    ref = rec.ref ? String(rec.ref) : null;
+    if (file && !save) save = () => { try { writeJson(file, {...rec, closed: true}); } catch { /* the folder is gone */ } };
+  }
+  const before = closeDecision({style, id, unit, closed, ref, hasLauncher: !!launcher});
+  if (!before.call) return before;
+  const result = closeSession(launcher, ref);
+  const out = closeDecision({style, id, unit, closed: false, ref, hasLauncher: true, result});
+  if (out.closed && save) save();
+  return out;
 }
 
 // ---- what routes and the end of a change need to know of the hand-overs
@@ -1163,12 +1238,9 @@ export function endHands(ctx, {name}) {
           }
         }
         if (h.ref && !h.closed) {
-          if (!l) failed.push(`session ${h.ref} of ${h.id} was not closed: this call has no launcher`);
-          else {
-            const c = closeSession(l, h.ref);
-            if (c.ok) { rec = {...rec, closed: true}; if (c.did) ended.push(`session ${h.ref} of ${h.id} (${h.unit})`); }
-            else failed.push(`session ${h.ref} of ${h.id} was not closed: ${c.why}`);
-          }
+          const c = closeWorker({style: 'end', id: h.id, unit: h.unit, ref: h.ref, launcher: l});
+          if (c.line) (c.ok ? ended : failed).push(c.line);
+          if (c.closed) rec = {...rec, closed: true};
         }
         if (isOut(rec) && rec.closed) rec = {...rec, state: 'failed', why: 'the change ended', ended: new Date().toISOString()};
         if (JSON.stringify(rec) !== JSON.stringify(h)) { try { writeJson(file, rec); } catch { /* the folder is already gone */ } }

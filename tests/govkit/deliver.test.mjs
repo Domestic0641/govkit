@@ -13,7 +13,8 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks, reviewBase} from '../../govkit/bin/lib/deliver.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks, reviewBase, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision} from '../../govkit/bin/lib/deliver.mjs';
+import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -40,6 +41,86 @@ test('commandsOf: backticked pieces with a space; a file name or a new: path is 
   assert.deepEqual(commandsOf('`npm test` passes; see `README.md` and `new: a/b.mjs` and `a.txt b.txt`; `node --test x.mjs` too'), ['npm test', 'node --test x.mjs']);
   assert.deepEqual(commandsOf('the tests pass'), []);
   assert.deepEqual(commandsOf('`bin/tool src/x` and `bin/tool --now`'), ['bin/tool --now']);
+});
+
+test('pure: check reuse sentence names what was not run again since the check', () => {
+  assert.equal(reuseSentence({since: 'abcdef1234567890', notRun: 'the proofs of task 1'}),
+    'Reused: the code is unchanged since the check at abcdef123; not run again: the proofs of task 1 (--fresh runs everything again).');
+  assert.equal(reuseSentence({since: 'abcdef1234567890', notRun: "the proofs of tasks 1, 2 and the project's check"}),
+    "Reused: the code is unchanged since the check at abcdef123; not run again: the proofs of tasks 1, 2 and the project's check (--fresh runs everything again).");
+});
+
+test('pure: check reuse sentence names the adopted result and whether a run is known', () => {
+  assert.equal(reuseSentence({already: 'passed', runId: 'run-7'}),
+    'Reused: the check of this code already passed (run run-7); no new check was started.');
+  assert.equal(reuseSentence({already: 'failed'}),
+    'Reused: the check of this code already failed; no new check was started.');
+  assert.equal(reuseSentence({already: 'timed out', runId: 42}),
+    'Reused: the check of this code already timed out (run 42); no new check was started.');
+});
+
+test('pure: whoReviews gives every review choice from plain need facts', () => {
+  assert.match(whoReviews(null, 'p1', {none: true, why: 'the work was done in place: no delivery review is made of it'}), /^Who reviews: nobody: the work was done in place/);
+  assert.match(whoReviews(null, 'p1', {missing: true, wait: 'the delivery check of p1 is running (run r1)'}), /^Who reviews: nobody chosen yet: the delivery check of p1 is running \(run r1\), so its result is not available; the reviewer is chosen from it when it ends \(govkit next p1 --timed\)\. No reviewer is handed from a check with no result\.$/);
+  assert.equal(whoReviews(null, 'p1', {missing: true}), 'Who reviews: not known until the mechanical check is made for this commit: govkit deliver-check p1.');
+  assert.equal(whoReviews(null, 'p1', {fresh: false, recheck: {since: 'abc', entry: 4}, why: 'a fresh session reviewed this delivery (entry 4)'}),
+    'Who reviews: you, the planning session, in a short re-check of what changed since the fresh review: a fresh session reviewed this delivery (entry 4).');
+  assert.equal(whoReviews(null, 'p1', {fresh: true, why: 'the change is large'}), 'Who reviews: a fresh session, because the change is large. Run: govkit hand p1 --unit delivery-review');
+  assert.equal(whoReviews(null, 'p1', {fresh: false}), 'Who reviews: you, the planning session, in your own context: no task of yours was done here, no flag, and the change is not large.');
+});
+
+test('pure: freshDecision chooses the reviewer from plain check, evidence and line facts', () => {
+  const ev = worker => [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: worker}]}];
+  const rated = risk => parsePlan(`# Plan: p1\n\nItems: alpha\nRisk: ${risk}: REASON-OF-RISK\nOpenness: low: one way\nReach: low: one file\nPath: simple: yes\n\n## Meaning\n\nA thing.\n`);
+  const inPlace = parsePlan('# Plan: p1\n\nItems: alpha\nRisk: low: one way\nOpenness: low: one way\nReach: low: one file\nPath: in place: the read-me reads right\n\n## Meaning\n\nA thing.\n');
+  assert.deepEqual(freshDecision({name: 'p1', plan: inPlace, es: [], dc: {}, current: false}), {fresh: false, none: true, why: 'the work was done in place: no delivery review is made of it'});
+  assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {state: 'running', runId: 'r1'}, current: false, wait: 'the delivery check of p1 is running (run r1)'}),
+    {missing: true, wait: 'the delivery check of p1 is running (run r1)'});
+  assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {}, current: true, lines: 32, was: {number: 4}, since: 'abcdef1234567890', moved: 7}),
+    {fresh: false, recheck: {since: 'abcdef1234567890', entry: 4}, why: 'a fresh session reviewed this delivery (entry 4); 7 lines changed since the fresh review (entry 4, at abcdef123), against 32 since the plan review'});
+  assert.deepEqual(freshDecision({name: 'p1', plan: null, es: [], dc: {}, current: true, lines: 37, was: {number: 4}, since: 'abcdef1234567890', moved: 60}),
+    {fresh: true, why: '60 lines changed since the fresh review (entry 4, at abcdef123), against 37 since the plan review: more than half, so it is reviewed as for the first time'});
+  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, over: 10}), {fresh: false});
+  assert.deepEqual(freshDecision({name: 'p1', plan: rated('high'), es: ev('w1 · model'), dc: {flags: []}, current: true, lines: 5, over: 10}), {fresh: true, why: "the work's risk is rated high (REASON-OF-RISK)"});
+  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('this session'), dc: {flags: []}, current: true, lines: 5, over: 10}), {fresh: true, why: 'the planning session carried out task 1 itself (the evidence says "this session")'});
+  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1'), dc: {flags: ['unplanned file (1)']}, current: true, lines: 5, over: 10}), {fresh: true, why: 'the mechanical check flagged: unplanned file (1)'});
+  assert.deepEqual(freshDecision({name: 'p1', plan: rated('middle'), es: ev('w1'), dc: {flags: []}, current: true, lines: 32, over: 10}), {fresh: true, why: "the change is large: 32 changed lines, over the 10 that review.fresh_delivery_over_lines allows"});
+  assert.deepEqual(freshDecision({name: 'p1', plan: rated('high'), es: ev('w1'), dc: {flags: ['unplanned file (1)']}, current: true, lines: 5, over: 10}),
+    {fresh: true, why: "the work's risk is rated high (REASON-OF-RISK); and the mechanical check flagged: unplanned file (1)"});
+});
+
+test('pure: verdictFlag names each typed verdict and mechanicalCheck composes every report line from plain facts', () => {
+  assert.equal(verdictFlag('project', 'timed out'), 'project check timed out');
+  assert.equal(verdictFlag('1', 'timed out'), 'proof timed out, task 1');
+  assert.equal(verdictFlag('project', 'failed'), 'project check failed');
+  assert.equal(verdictFlag('2', 'failed'), 'proof failed, task 2');
+  assert.equal(verdictFlag('1', 'unknown'), 'proof result unknown, task 1');
+  assert.equal(verdictFlag('1', 'observation'), 'proof is an observation only, task 1');
+  assert.equal(verdictFlag('1', 'passed'), null);
+  const keys = ['task 1 abcdef123456'], inputs = {version: 1, project: 'p'.repeat(64), proofs: {1: 'q'.repeat(64)}};
+  const mech = mechanicalCheck({reuse: reuseSentence({since: 'abcdef1234567890', notRun: 'the proofs of task 1'}), files: ['a', 'b'], size: {add: 5, del: 2},
+    unplanned: ['extra.txt'], untouched: ['README.md'], differs: ['task 1 (entry 3): more'], found: ['1.1 [open] x'], project: '`true` passed · 1 s',
+    ran: [{what: 'proof `sleep 1` of task 1', seconds: 1.2, expected: 1}], keys, inputs, chosen: [{n: 1}], verdicts: {project: 'passed', tasks: {1: 'passed'}},
+    state: 'passed', code: 'c'.repeat(40), onto: 'd'.repeat(40), flags: ['unplanned file (1)', 'unplanned file (1)']});
+  assert.equal(mech, [
+    '- Reused: the code is unchanged since the check at abcdef123; not run again: the proofs of task 1 (--fresh runs everything again).',
+    '- Size: 2 files changed, +5 -2 lines',
+    '- Changed outside all task write scopes: extra.txt',
+    '- Named by a step, and not changed: README.md',
+    '- Evidence that differs from the task: task 1 (entry 3): more',
+    '- Open or note findings in the evidence: 1.1 [open] x',
+    '- Project check: `true` passed · 1 s',
+    '- Ran long: proof `sleep 1` of task 1 took 1.2 s (expected 1 s); it passed, and a follow-up is offered',
+    '- Proof lines: task 1 abcdef123456',
+    `- Inputs: version 1 · project ${'p'.repeat(64)} · proof 1 ${'q'.repeat(64)}`,
+    '- Verdicts: project passed; task 1 passed',
+    `- Checked on: code ${'c'.repeat(40)} · default branch ${'d'.repeat(40)} · project check passed`,
+    'flags: unplanned file (1)',
+  ].join('\n'));
+  const doc = mechanicalCheckDocument({name: 'p1', tasks: null, chosen: [{n: 1}], base: 'abcdef1234567890', head: '1234567890abcdef', reuse: 'Reused now.', proofs: '- task 1 · ok', mech});
+  assert.equal(doc, `# Mechanical delivery check: plan p1\n\nTasks: all. Since the plan review passed (abcdef123), at 123456789.\n\nReused now.\n\n## Proofs run\n\n- task 1 · ok\n\n## Mechanical check\n\n${mech}\n`);
+  assert.match(mechanicalCheckDocument({name: 'p1', tasks: [2], chosen: [{n: 2}], base: 'a'.repeat(10), head: 'b'.repeat(10), proofs: 'p', mech: 'm'}), /^# Mechanical delivery check: plan p1\n\nTasks: 2\. /);
+  assert.match(mechanicalCheckDocument({name: 'p1', tasks: [2], chosen: [], base: 'a'.repeat(10), head: 'b'.repeat(10), proofs: 'p', mech: 'm'}), /^# Mechanical delivery check: plan p1\n\nTasks: none\. /);
 });
 
 test('deliver-check: a passing proof, a failing one and a hung one are recorded with exit code and last lines; flags name them', () => inRepo(repo => {
@@ -169,42 +250,6 @@ test('a route with no mechanical check for this commit is refused', () => inRepo
   refused('no-mechanical-check', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'retry-safe');
 }));
 
-test('who reviews: size over review.fresh_delivery_over_lines, a "this session" evidence and a flag ask for a fresh reviewer; a plan review level does not', () => inRepo(repo => {
-  const at = () => git(repo, 'rev-parse', 'HEAD').trim(), start0 = at();
-  writeFileSync(join(repo, 'f.txt'), Array.from({length: 30}, (_, i) => `l${i}\n`).join('')); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'thirty lines');
-  const dc = flags => ({head: at(), flags}), ev = who => [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: who}]}];
-  assert.deepEqual(needsFresh(repo, {name: 'p1', es: ev('w1 · model'), dc: dc([]), base: start0}), {fresh: false});
-  assert.match(needsFresh(repo, {name: 'p1', es: ev('this session'), dc: dc([]), base: start0}).why, /carried out task 1 itself/);
-  assert.match(needsFresh(repo, {name: 'p1', es: ev('w1'), dc: dc(['unplanned file (1)']), base: start0}).why, /flagged: unplanned file \(1\)/);
-  writeFileSync(join(repo, 'govkit.yaml'), 'review:\n  fresh_delivery_over_lines: 10\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'small limit');
-  assert.match(needsFresh(repo, {name: 'p1', es: [], dc: dc([]), base: start0}).why, /32 changed lines, over the 10/);
-  assert.deepEqual(needsFresh(repo, {name: 'p1', es: [], dc: {head: start0, flags: []}, base: start0}), {missing: true}, 'a check of another commit is no check');
-}));
-
-test('who reviews after a fresh review: the planning session, whatever else applies, unless over half of the delivered lines changed since', () => inRepo(repo => {
-  const at = () => git(repo, 'rev-parse', 'HEAD').trim(), start0 = at(), lines = (f, n) => { writeFileSync(join(repo, f), Array.from({length: n}, (_, i) => `l${i}\n`).join('')); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', f); };
-  lines('a.txt', 30);
-  const read0 = at(), fresh = {number: 4, header: [{key: 'kind', value: 'delivery-review'}, {key: 'reviewer', value: 'independent · model'}, {key: 'base', value: read0.slice(0, 9)}]};
-  const same = {number: 3, header: [{key: 'kind', value: 'delivery-review'}, {key: 'reviewer', value: 'same context · model'}, {key: 'base', value: start0.slice(0, 9)}]};
-  const ev = [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: 'this session'}]}];
-  lines('b.txt', 5);
-  const dc = flags => ({head: at(), flags});
-  // no fresh entry yet: the size, a flag and "this session" ask for a fresh session as before
-  assert.equal(needsFresh(repo, {name: 'p1', es: [...ev, same], dc: dc(['unplanned file (1)']), base: start0}).fresh, true);
-  // a fresh entry: the planning session, though the evidence says "this session", the check flags something and a limit of 10 lines is passed
-  writeFileSync(join(repo, 'govkit.yaml'), 'review:\n  fresh_delivery_over_lines: 10\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'small limit');
-  const need = needsFresh(repo, {name: 'p1', es: [...ev, same, fresh], dc: dc(['unplanned file (1)']), base: start0});
-  assert.deepEqual([need.fresh, need.recheck.since, need.recheck.entry], [false, read0, 4]);
-  assert.match(need.why, /a fresh session reviewed this delivery \(entry 4\); 7 lines changed since the fresh review \(entry 4, at \w+\), against 37 since the plan review/);
-  assert.match(whoReviews(repo, 'p1', need), /^Who reviews: you, the planning session, in a short re-check of what changed since the fresh review/);
-  assert.match(whoReviews(repo, 'p1', {fresh: true, why: 'the change is large'}), /^Who reviews: a fresh session, because the change is large/);
-  assert.deepEqual(filesSince(repo, 'p1', read0), ['- b.txt: +5 -0', '- govkit.yaml: +2 -0']);
-  // over half of the delivered lines changed since: a first review again
-  lines('c.txt', 60);
-  const big = needsFresh(repo, {name: 'p1', es: [...ev, same, fresh], dc: dc([]), base: start0});
-  assert.equal(big.fresh, true); assert.equal(big.recheck, undefined); assert.match(big.why, /more than half, so it is reviewed as for the first time/);
-}));
-
 test('a re-check of a delivery after a fresh review: the start prints the changed files, the record is short, and the planning session routes it', () => inRepo(repo => {
   const wt = delivered(repo, {worker: 'this session'});
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
@@ -250,7 +295,6 @@ test('the check is not run again on the same code: reused from the start, from t
   said.length = 0;
   start(c, {action: 'delivery-review', name: 'p1'});
   assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), [], 'nothing ran, though the foreground mode is still stated');
-  assert.match(deliverCheckCommand(c, {name: 'p1'}).output, /Reused: the code is unchanged since the check at/);
   // The foreground is stated visibly on a host that cannot notify and wake a session; nothing else is said or run.
   assert.match(said.at(-1), /^checking in the foreground: /);
   assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), []);
@@ -275,12 +319,10 @@ test('a changed Proof line runs that task\'s proof again, alone; the other proof
   assert.deepEqual(again.flags, []);
   assert.match(again.proofs, /- task 1 · `echo one` · exit 0/);
   assert.match(again.proofs, /- task 2 · `echo fixed now` · exit 0/);
-  assert.match(again.mech, /- Reused: the code is unchanged since the check at \w+; not run again: the proofs of task 1 \(/);
   // the same plan again: nothing runs
   said.length = 0;
   const third = check(wt, {project: false, prior: [again], say: l => said.push(l)});
   assert.deepEqual(said, []);
-  assert.match(third.mech, /not run again: the proofs of tasks 1, 2 \(/);
 }));
 
 test('deliveredTasks: a task with evidence is delivered while its text in the plan and the code are as that evidence found them', () => inRepo(repo => {
@@ -430,7 +472,6 @@ test('ledger-only plan written commit on the simple path keeps the passing proje
   assert.deepEqual(said.filter(l => !/^checking in the foreground: /.test(l)), [], 'nothing ran');
   const after = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
   assert.equal(after.inputs.project, before.inputs.project, 'the project input fingerprint is unchanged');
-  assert.match(after.mech, /Reused: the code is unchanged since the check at .*not run again: the proofs of task 1 and the project's check/);
   assert.equal(read(trace).trim().split('\n').length, 1, 'the project check did not run again');
   // a changed plan.md moves the base to the commit that wrote its current content and invalidates the check
   const planPath = join(wt, 'plans/p1/plan.md');
@@ -445,16 +486,6 @@ test('ledger-only plan written commit on the simple path keeps the passing proje
   const rerun = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
   assert.notEqual(rerun.inputs.project, before.inputs.project);
   assert.equal(read(trace).trim().split('\n').length, 2, 'the project check ran again');
-}));
-
-test('needsFresh: a plan that rates risk high asks for a fresh session, besides the other reasons; a lower risk, and a plan with a Review line, do not', () => inRepo(repo => {
-  const start0 = git(repo, 'rev-parse', 'HEAD').trim(), plan = risk => { mkdirSync(join(repo, 'plans/p1'), {recursive: true}); writeFileSync(join(repo, 'plans/p1/plan.md'), risk ? RATED(risk) : PLAN()); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', `plan ${risk}`); };
-  const need = () => needsFresh(repo, {name: 'p1', es: [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: 'w1 · model'}]}], dc: {head: git(repo, 'rev-parse', 'HEAD').trim(), flags: []}, base: start0});
-  plan('high'); assert.deepEqual([need().fresh, need().why], [true, "the work's risk is rated high (REASON-OF-RISK)"]);
-  plan('middle'); assert.deepEqual(need(), {fresh: false});
-  plan(null); assert.deepEqual(need(), {fresh: false});
-  plan('high');
-  assert.match(needsFresh(repo, {name: 'p1', es: [], dc: {head: git(repo, 'rev-parse', 'HEAD').trim(), flags: ['unplanned file (1)']}, base: start0}).why, /^the work's risk is rated high \(REASON-OF-RISK\); and the mechanical check flagged: unplanned file \(1\)$/);
 }));
 
 for (const [risk, fresh] of [['high', true], ['middle', false]]) test(`a delivery of work rated ${risk} risk is reviewed ${fresh ? 'by a fresh session, and the planner may not in context' : 'in the planning session'}`, () => inRepo(repo => {
@@ -492,19 +523,6 @@ test('the delivery review of work beyond the simple path holds the question on t
   assert.ok(draft.includes(TESTS) && draft.includes(SCENARIOS) && !draft.includes(QUESTION), draft);
 }));
 
-test('needsFresh: work done in place is not asked for a delivery review; a plan marked so that holds a task the planning session carried out still is, by a fresh session', () => inRepo(repo => {
-  const start0 = git(repo, 'rev-parse', 'HEAD').trim();
-  mkdirSync(join(repo, 'plans/p1'), {recursive: true});
-  writeFileSync(join(repo, 'plans/p1/plan.md'), '# Plan: p1\n\nItems: alpha\nRisk: low: one line\nOpenness: low: one way\nReach: low: the read-me\nPath: in place: the read-me reads right\n');
-  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'in place');
-  const dc = {head: git(repo, 'rev-parse', 'HEAD').trim(), flags: []};
-  const none = needsFresh(repo, {name: 'p1', es: [], dc, base: start0});
-  assert.equal(none.none, true); assert.equal(none.fresh, false);
-  assert.match(whoReviews(repo, 'p1', none), /^Who reviews: nobody: the work was done in place/);
-  const own = needsFresh(repo, {name: 'p1', es: [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: 'this session'}]}], dc, base: start0});
-  assert.equal(own.none, undefined); assert.equal(own.fresh, true); assert.match(own.why, /carried out task 1 itself/);
-}));
-
 test('backgroundCheck: the prior check is forwarded, so a background run reuses unchanged proofs and the project check', () => inRepo(repo => {
   const wt = delivered(repo, {proof: '`echo proof >> "${GOVKIT_FIXTURE_TRACE:-/dev/null}"; test -f search.txt` shows the file'});
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo project >> ${GOVKIT_FIXTURE_TRACE:-/dev/null}; test -f search.txt"]\n  timeout: 20\n');
@@ -524,7 +542,6 @@ test('backgroundCheck: the prior check is forwarded, so a background run reuses 
     const dc = backgroundCheck({repo: wt, name: 'p1', base: reviewedPlan(wt, T).commit, runId: claim.id, prior: first});
     assert.equal(dc.state, 'passed');
     assert.equal(dc.reused, true);
-    assert.match(dc.mech, /- Reused: the code is unchanged since the check at \w+; not run again: the proofs of task 1 and the project's check/);
     assert.deepEqual(read(trace).split('\n').filter(Boolean), [], 'no proof or project check ran again');
     assert.equal(readRun(wt, 'p1').state, 'passed', 'the reuse publishes the generation as passed');
     assert.equal(dc.inputs.project, first.inputs.project);

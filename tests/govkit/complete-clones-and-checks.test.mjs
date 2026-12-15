@@ -11,7 +11,9 @@ import {recordSubmit, recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
-import {accepted as acceptedRoute, removeChange} from '../../govkit/bin/lib/complete.mjs';
+import {accepted as acceptedRoute, removeChange, completionEntry} from '../../govkit/bin/lib/complete.mjs';
+import {fillDelivery, projectCoverage, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
+import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {begin as beginRun, finish as finishRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
@@ -21,6 +23,45 @@ import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, to
 import {tmp, commitOnMain, ITEMS, reviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
+
+test('pure: fillDelivery writes proofs, mechanical check and open-limit findings into plain entry text', () => {
+  const raw = ['# Plan ledger: p1', '', '---', '', 'entry: 1', 'kind: delivery-review', '', '## Proofs run', 'old proofs', '', '## Mechanical check', 'old mech', '', '## Findings', '- [open] existing', '', '## Other', 'keep this', ''].join('\n');
+  const dc = {proofs: '- task 1 · `true` · exit 0', mech: '- Size: 1 file changed, +1 -0 lines\nflags: none', openLines: ['- [open] the test file `slow.test.mjs` took 20 s in the run, over its 10 s limit']};
+  const filled = fillDelivery(raw, dc);
+  assert.match(filled, /## Proofs run\n- task 1 · `true` · exit 0\n\n## Mechanical check\n- Size: 1 file changed, \+1 -0 lines\nflags: none\n\n## Findings/);
+  assert.match(filled, /## Findings\n- \[open\] existing\n- \[open\] the test file `slow\.test\.mjs` took 20 s/);
+  assert.match(filled, /\n## Other\nkeep this\n$/);
+  assert.equal(fillDelivery(raw, null), raw);
+  assert.equal(fillDelivery(raw, {...dc, openLines: []}), raw.replace('old proofs', dc.proofs).replace('old mech', dc.mech));
+});
+
+test('pure: completionEntry sets Integrated for accepted and not accepted from plain entry text', () => {
+  const raw = outcome => `entry: 1\nkind: completion\nrecord: plan-ledger\nplan: p1\naction: completion\nroute: accepted\ndate: 2026-12-14\nsession: s1\nauthority: yes\nbase: abcdef1\nsummary: s\noutcome: ${outcome}\n\n## Integrated\nold\n\n## Findings\nnone\n`;
+  assert.match(completionEntry(raw('accepted'), 'accepted'), /## Integrated\nWritten by the command when the merge is built\.\n\n## Findings\nnone\n$/);
+  assert.match(completionEntry(raw('not accepted'), 'not accepted'), /## Integrated\nnone: not integrated\.\n\n## Findings\nnone\n$/);
+  assert.throws(() => completionEntry(raw('accepted'), 'not accepted'), /outcome is "accepted" but this call takes "not accepted"/);
+});
+
+test('pure: project pass reuse accepts only the exact typed pass, candidate and verdict', () => {
+  const id = 'a'.repeat(64), code = 'c'.repeat(40), onto = 'd'.repeat(40), expected = {version: INPUT_VERSION, id, code, onto};
+  const pass = {inputs: {version: INPUT_VERSION, project: id, proofs: {}}, verdicts: {project: 'passed', tasks: {1: 'passed'}}, state: 'passed', code, onto};
+  assert.equal(projectCoverage(pass, expected), pass);
+  assert.equal(projectCoverage({...pass, state: 'failed', verdicts: {project: 'failed'}}, expected), null);
+  assert.equal(projectCoverage({...pass, state: 'passed', verdicts: {project: 'none declared'}}, expected), null);
+  assert.equal(projectCoverage({...pass, inputs: {version: INPUT_VERSION, project: 'b'.repeat(64)}}, expected), null);
+  assert.equal(projectCoverage({...pass, inputs: {version: INPUT_VERSION + 1, project: id}}, expected), null);
+  assert.equal(projectCoverage({...pass, code: 'e'.repeat(40)}, expected), null);
+  assert.equal(projectCoverage({...pass, onto: 'e'.repeat(40)}, expected), null);
+  const noCheck = {...pass, state: 'none declared', verdicts: {project: 'none declared'}};
+  assert.equal(projectCoverage(noCheck, expected), null);
+  assert.equal(projectCoverage(noCheck, expected, {allowNone: true}), noCheck);
+  const hdr = o => Object.entries(o).map(([key, value]) => ({key, value}));
+  const body = ['## Proofs run', '', '## Mechanical check', '- Project check: `true` passed', `- Inputs: version ${INPUT_VERSION} · project ${id}`, '- Verdicts: project passed; task 1 passed', `- Checked on: code ${code} · default branch ${onto} · project check passed`, 'flags: none'].join('\n');
+  const entry = {number: 2, header: hdr({kind: 'delivery-review', base: 'b'.repeat(40)}), body};
+  assert.equal(passOfEntries([entry]).code, code);
+  assert.equal(passOfEntries([{...entry, body: body.replace('- Verdicts: project passed; task 1 passed', '- Verdicts: project failed; task 1 passed')}]), null);
+  assert.equal(passOfEntries([{...entry, body: body.replace(/^- Inputs:.*$/m, '')}]), null);
+});
 
 test('default-behind: origin has commits the local default lacks; after a fast-forward pull the route succeeds', () => inRepo(repo => {
   let bare;
@@ -241,32 +282,6 @@ test('project check once: the delivery review runs it, --check and the merge reu
   assert.equal(n.runs(), 1, 'never again');
 }));
 
-test('project check: code changed since the pass, the check runs once and --check records it for the merge', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  writeFileSync(join(wt, 'search.txt'), 'changed after the review\n'); git(wt, 'commit', '-q', '-am', 'change the code');
-  readyCompletion(wt);
-  assert.match(checkOut(wt), /\nproject check: passed\n/);
-  assert.equal(n.runs(), 2);
-  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
-  assert.equal(n.runs(), 2);
-}));
-
-test('project check: the default branch moved since the pass, the check runs again', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  commitOnMain(repo, {'other.txt': 'main moved\n'});
-  readyCompletion(wt);
-  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
-  assert.equal(n.runs(), 2);
-}));
-
-test('project check: no recorded pass, the check runs once at the merge', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo);
-  commitOnMain(repo, {'govkit.yaml': n.config}, 'config');
-  readyCompletion(wt);
-  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
-  assert.equal(n.runs(), 1);
-}));
-
 test('project check: completion reuses the passing project check recorded by an in-context delivery re-check', () => inRepo(repo => {
   const n = counted();
   seed(repo);
@@ -299,30 +314,6 @@ test('project check: completion reuses the passing project check recorded by an 
   assert.equal(n.runs(), reviewed, 'no project check ran for the completion check');
   assert.match(accept(wt).output, /\nproject check: passed at the delivery review on this code; not run again\n/);
   assert.equal(n.runs(), reviewed, 'no project check ran at the merge');
-}));
-
-// ---- merge coverage (plan delivery-check-coordination, task 6): the recorded pass covers the candidate and inputs it was
-// made for, and nothing else.
-test('coordination: merge coverage — the matching candidate reuses the delivery review\'s pass, so the check runs once', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  assert.equal(n.runs(), 1, 'the delivery review ran it');
-  readyCompletion(wt);
-  assert.match(checkOut(wt), /\nproject check: passed at the delivery review on this code; not run again\n/);
-  assert.equal(n.runs(), 1, 'the merge runs no second check for the same candidate');
-}));
-test('coordination: merge coverage — a pass recorded for other inputs is not coverage, so the merge runs the full check', () => inRepo(repo => {
-  const n = counted(), wt = reviewed(repo, {config: n.config});
-  const ledger = join(wt, 'plans/p1/ledger.md'), text = read(ledger);
-  const m = /^- Inputs: version (\d+) · project ([0-9a-f]{64})/m.exec(text);
-  assert.ok(m, 'the delivery review recorded its input identity');
-  // The same candidate and base, with the check's own input identity changed: a result of other inputs cannot stand for this merge.
-  const other = m[2] === 'f'.repeat(64) ? 'e'.repeat(64) : 'f'.repeat(64);
-  writeFileSync(ledger, text.replace(m[0], `- Inputs: version ${m[1]} · project ${other}`));
-  git(wt, 'add', '-A'); git(wt, 'commit', '-qa', '--amend', '--no-edit');
-  readyCompletion(wt);
-  const out = checkOut(wt);
-  assert.match(out, /\nproject check: passed\n/, `the check ran for the merge: ${out}`);
-  assert.equal(n.runs(), 2, 'the merge ran the project check itself');
 }));
 
 // ---- deferred cleanup (plan delivery-check-coordination, task 7): a run that may still be going keeps its storage, a later

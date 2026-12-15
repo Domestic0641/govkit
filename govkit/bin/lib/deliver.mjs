@@ -623,6 +623,31 @@ function snapshotAt(repo, ref = 'HEAD') {
   finally { rmSync(idx, {recursive: true, force: true}); }
 }
 
+// The one owner of the check-reuse sentence: a check that reused recorded results says what changed since the check
+// and what was not run again, and a start that adopted a stored terminal result says that result and that nothing started.
+export function reuseSentence({since, notRun, already, runId} = {}) {
+  if (already !== undefined) return `Reused: the check of this code already ${already}${runId ? ` (run ${runId})` : ''}; no new check was started.`;
+  return `Reused: the code is unchanged since the check at ${String(since).slice(0, 9)}; not run again: ${notRun} (--fresh runs everything again).`;
+}
+
+// The mechanical-check block from plain facts: the one owner of its lines and wrapping.
+export function mechanicalCheck({reuse = null, files = [], size = {add: 0, del: 0}, unplanned = [], untouched = [], differs = [], found = [], project = '', ran = [], keys = [], inputs = {version: 0, project: '', proofs: {}}, chosen = [], verdicts = {project: 'not run', tasks: {}}, state = 'not run', code = '', onto = '', flags = []} = {}) {
+  return [...(reuse ? [`- ${reuse}`] : []),
+    `- Size: ${files.length} file${files.length === 1 ? '' : 's'} changed, +${size.add} -${size.del} lines`,
+    `- Changed outside all task write scopes: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
+    `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${project}`,
+    ...(ran.length ? [`- Ran long: ${groupWarnings(ran).map(warningLine).join('; ')}; it passed, and a follow-up is offered`] : []),
+    ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
+    `- Inputs: version ${inputs.version} · project ${inputs.project}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${inputs.proofs[t.n]}`).join(' · proof ')}` : ''}`,
+    `- Verdicts: project ${state}${Object.entries(verdicts.tasks).map(([n, v]) => `; task ${n} ${v}`).join('')}`,
+    `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
+    `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
+}
+// The whole mechanical delivery check text from its parts: the report shell's one owner.
+export function mechanicalCheckDocument({name, tasks = null, chosen = [], base = '', head = '', reuse = null, proofs = '', mech = ''}) {
+  const list = tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all';
+  return [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${list}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofs, '', '## Mechanical check', '', mech, ''].join('\n');
+}
 // The check. `base`: the commit at which the plan review passed. `tasks`: task numbers, or null for all. `prior`: checks made earlier (the start's, the
 // ledger's); one whose recorded inputs are exactly the current ones supplies the project's check and each task's proofs, which are then not run again.
 // `context`: {checker, env} — the checker's identity and the relevant environment, part of every input record.
@@ -776,18 +801,9 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     const verdicts = {project: state, tasks: Object.fromEntries(proofResults.map(x => [x.task, x.verdict]))};
     const proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
     const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, projectPrior && "the project's check"].filter(Boolean).join(' and ');
-    const reuse = from ? `Reused: the code is unchanged since the check at ${String(from.ranAt ?? from.head).slice(0, 9)}; not run again: ${did} (--fresh runs everything again).` : null;
-    const mech = [...(reuse ? [`- ${reuse}`] : []),
-      `- Size: ${changed.length} file${changed.length === 1 ? '' : 's'} changed, +${size.add} -${size.del} lines`,
-      `- Changed outside all task write scopes: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
-      `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${proj}`,
-      ...(ran.length ? [`- Ran long: ${groupWarnings(ran).map(warningLine).join('; ')}; it passed, and a follow-up is offered`] : []),
-      ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
-      `- Inputs: version ${inputs.version} · project ${inputs.project}${keys.length ? ` · proof ${chosen.map(t => `${t.n} ${inputs.proofs[t.n]}`).join(' · proof ')}` : ''}`,
-      `- Verdicts: project ${state}${Object.entries(verdicts.tasks).map(([n, v]) => `; task ${n} ${v}`).join('')}`,
-      `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
-      `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
-    const text = fullText = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
+    const reuse = from ? reuseSentence({since: from.ranAt ?? from.head, notRun: did}) : null;
+    const mech = mechanicalCheck({reuse, files: changed, size, unplanned, untouched, differs, found, project: proj, ran, keys, inputs, chosen, verdicts, state, code, onto, flags});
+    const text = fullText = mechanicalCheckDocument({name, tasks, chosen, base, head, reuse, proofs: proofsText, mech});
     if (projectRan && runRec?.id && times) saveTimingDiagnostic(repo, runRec.id, resultDigest(text), {times, over, openLines, fileLimit, level, figure});
     // A project with no declared check, or a check not asked for, is not a failure of the run: the proofs decide, and a malformed
     // settings file or an explicit failure still cannot pass.
@@ -803,13 +819,16 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   }
 }
 
-// One typed verdict's flag, shared by the recorded and the reused result.
-function flagFor(task, verdict, flags) {
-  if (verdict === 'timed out') flags.push(task === 'project' ? 'project check timed out' : `proof timed out, task ${task}`);
-  else if (verdict === 'failed') flags.push(task === 'project' ? 'project check failed' : `proof failed, task ${task}`);
-  else if (verdict === 'unknown') flags.push(`proof result unknown, task ${task}`);
-  else if (verdict === 'observation') flags.push(`proof is an observation only, task ${task}`);
+// One typed verdict's flag text, or null when it needs none: pure over the task label and verdict.
+export function verdictFlag(task, verdict) {
+  if (verdict === 'timed out') return task === 'project' ? 'project check timed out' : `proof timed out, task ${task}`;
+  if (verdict === 'failed') return task === 'project' ? 'project check failed' : `proof failed, task ${task}`;
+  if (verdict === 'unknown') return `proof result unknown, task ${task}`;
+  if (verdict === 'observation') return `proof is an observation only, task ${task}`;
+  return null;
 }
+// One typed verdict's flag, shared by the recorded and the reused result.
+function flagFor(task, verdict, flags) { const flag = verdictFlag(task, verdict); if (flag) flags.push(flag); }
 
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
@@ -928,21 +947,33 @@ export function correctedTasks(es) {
 // than half of the delivered lines: then it is a first review again.
 // Work done in place has no delivery review (`{none: true}`): its plan's Path line marks it and no task was carried out under it. A task the planning session
 // carried out is never exempt: a plan that holds any evidence entry is judged below, as any other.
-export function needsFresh(repo, {name, es, dc, base}) {
-  const thePlan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? '');
-  if (thePlan.ratings?.present && follows(thePlan).way === 'in-place' && !es.some(e => hv(e, 'kind') === 'evidence')) return {fresh: false, none: true, why: 'the work was done in place: no delivery review is made of it'};
-  if (!checkCurrent(repo, {name, base, dc})) return {missing: true, ...(WAITING.includes(dc?.state) ? {wait: `the delivery check of ${name} is ${dc.state}${dc.runId ? ` (run ${dc.runId})` : ''}`} : {})};
-  const {add, del} = changedLines(repo, name, base), lines = add + del, was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer'))), since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
+// The delivery reviewer choice from plain facts: no repo or git read lives here. `current` says whether `dc` is the
+// completed check for this code; `since` and `moved` describe what changed after an independent delivery review.
+export function freshDecision({name = '', plan = null, es = [], dc = null, current = true, wait = null, lines = 0, was = null, since = null, moved = 0, over = FRESH_OVER_LINES} = {}) {
+  if (plan?.ratings?.present && follows(plan).way === 'in-place' && !es.some(e => hv(e, 'kind') === 'evidence')) return {fresh: false, none: true, why: 'the work was done in place: no delivery review is made of it'};
+  if (!current) return {missing: true, ...(wait ? {wait} : {})};
   if (since) {
-    const now = changedLines(repo, name, since), moved = now.add + now.del, how = `${moved} lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)}), against ${lines} since the plan review`;
+    const how = `${moved} lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)}), against ${lines} since the plan review`;
     return moved * 2 > lines ? {fresh: true, why: `${how}: more than half, so it is reviewed as for the first time`} : {fresh: false, recheck: {since, entry: was.number}, why: `a fresh session reviewed this delivery (entry ${was.number}); ${how}`};
   }
-  let over = FRESH_OVER_LINES; try { over = readConfig(repo, 'HEAD').review.fresh_delivery_over_lines; } catch { /* the check flagged it */ }
   const evidence = es.filter(e => hv(e, 'kind') === 'evidence'), own = [...new Set(evidence.map(e => Number(hv(e, 'task'))))].filter(n => /^this session\b/i.test(hv(evidence.findLast(e => Number(hv(e, 'task')) === n), 'worker')));
-  const rated = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), high = rated.ratings?.present && follows(rated).freshDelivery ? rated.ratings.risk : null;
+  const high = plan?.ratings?.present && follows(plan).freshDelivery ? plan.ratings.risk : null;
   const asks = [high ? `the work's risk is rated high${high.reason ? ` (${high.reason})` : ''}` : null, own.length ? `the planning session carried out ${own.length === 1 ? 'task' : 'tasks'} ${own.join(', ')} itself (the evidence says "this session")` : null,
-    dc.flags.length ? `the mechanical check flagged: ${dc.flags.join('; ')}` : null, lines > over ? `the change is large: ${lines} changed lines, over the ${over} that review.fresh_delivery_over_lines allows` : null].filter(Boolean);
+    dc?.flags?.length ? `the mechanical check flagged: ${dc.flags.join('; ')}` : null, lines > over ? `the change is large: ${lines} changed lines, over the ${over} that review.fresh_delivery_over_lines allows` : null].filter(Boolean);
   return asks.length ? {fresh: true, why: asks.join('; and ')} : {fresh: false};
+}
+export function needsFresh(repo, {name, es, dc, base}) {
+  const thePlan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), current = checkCurrent(repo, {name, base, dc});
+  const wait = WAITING.includes(dc?.state) ? `the delivery check of ${name} is ${dc.state}${dc.runId ? ` (run ${dc.runId})` : ''}` : null;
+  let lines = 0, was = null, since = null, moved = 0, over = FRESH_OVER_LINES;
+  if (current) {
+    const ch = changedLines(repo, name, base); lines = ch.add + ch.del;
+    was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer')));
+    since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
+    if (since) { const now = changedLines(repo, name, since); moved = now.add + now.del; }
+    else { try { over = readConfig(repo, 'HEAD').review.fresh_delivery_over_lines; } catch { /* the check flagged it */ } }
+  }
+  return freshDecision({name, plan: thePlan, es, dc, current, wait, lines, was, since, moved, over});
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {
@@ -985,7 +1016,7 @@ function checkSections(text) {
     mech: s.slice(at + '\n## Mechanical check\n'.length).replace(/^\n+/, '').replace(/\n+$/, '')};
 }
 // The state the verdicts give, by the same rule the check used when it published them.
-function stateOfVerdicts(verdicts, project) {
+export function stateOfVerdicts(verdicts, project) {
   const vs = Object.values(verdicts.tasks ?? {});
   const projectOk = ['passed', 'none declared'].includes(verdicts.project) || (verdicts.project === 'not run' && !project);
   const tasksOk = vs.every(v => v === 'passed' || v === 'observation');
@@ -1201,7 +1232,7 @@ export function initiateCheck(repo, t, {ctx = null, tasks, limit, project = true
   if (current) {
     try { clearCheckWakeup(repo, {name, id: rec.id, launcher: l, env}); } catch { /* the record still names it */ }
     const how = current.state === 'passed' ? 'passed' : current.state === 'failed' ? 'failed' : 'timed out';
-    const reuse = `Reused: the check of this code already ${how}${rec.id ? ` (run ${rec.id})` : ''}; no new check was started.`;
+    const reuse = reuseSentence({already: how, runId: rec.id});
     return {dc: adopted, reuse, running: false, state: current.state, id: rec.id, output: `${current.text}${reuse}\n`};
   }
   let expected = 60; try { const c = readConfig(repo, trustRef(repo)).check; expected = chosen.length * limit + (project && c ? c.timeout : 0) || 60; } catch { /* the check's own default */ }
