@@ -24448,3 +24448,301 @@ none needed: the question concerns repository test files and local pure-core mod
 
 ## Supersedes
 none.
+
+---
+
+entry: 301
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: baeb80950
+summary: Map repository surfaces, placement rules, standards, prerequisite evidence, and kit-text/CLI constraints for hosted-project-refactor-process
+concerns: hosted-project-refactor-process, planning, kit-text, distribution
+status: open
+
+## Question
+Which repository surfaces relate to `hosted-project-refactor-process`, and what do they constrain for its design? Specifically:
+1. **Placement & kit-text**: Where does a repeatable agent process for hosted projects belong under `govkit/docs/placement.md` and `capabilities/kit-text/spec.md` (e.g. a standard under `govkit/standards/`, a rule, a card, a CLI subcommand, or a combination)? What are the exact current byte limits in `govkit/text-limits.txt` for any affected files and rendered stages?
+2. **Standards & prerequisite evidence**: What do `govkit/standards/code-design.md`, `govkit/standards/testing.md`, and `govkit/standards/test-operations.md` currently require? What did `govkit-pure-cores`, `fast-test-suite-under-2m`, and follow-up `file-the-hosted-project-follow-up-alread-20261214` establish as the proven four-step methodology, hotspot indicators, and verification expectations?
+3. **Invocation, distribution & boundaries**: How does govkit currently expose standards, rules, or commands to hosted projects (`govkit/bin/govkit.mjs`, `govkit/docs/install-and-update.md`, release packaging)? How does this item sit relative to `capabilities/planning/spec.md` and `capabilities/project-processes/spec.md` (so we do not overlap `project-defined-processes`)? What existing tests pin standards, CLI commands, distribution, or `text-limits.txt`?
+
+These answers decide: (a) the exact artifact/command shape and placement of the refactoring process, (b) whether any new CLI command or mechanical hotspot helper is warranted vs. a standard/guide + CLI command, (c) whether `text-limits.txt` raises are needed, and (d) the affected files and firm ratings for the plan Meaning.
+
+## Where to look
+- `govkit/docs/placement.md`, `govkit/docs/install-and-update.md`, `govkit/text-limits.txt`, `govkit/bin/text-limits.mjs`
+- `govkit/standards/code-design.md`, `govkit/standards/testing.md`, `govkit/standards/test-operations.md`
+- `capabilities/planning/spec.md`, `capabilities/kit-text/spec.md`, `capabilities/project-processes/spec.md`, `capabilities/distribution/spec.md`
+- Completed plans/records for `govkit-pure-cores` and `fast-test-suite-under-2m` (under `plans/`), plus follow-up `file-the-hosted-project-follow-up-alread-20261214`
+- `govkit/bin/govkit.mjs` and `govkit/lib/` (how `standard`, `rule`, `start`, and release packaging work)
+- `tests/` files that pin `text-limits.txt`, standards, CLI subcommands, or distribution/install
+
+## Budget and stop
+Single research worker pass (up to ~15-20 targeted file reads/greps). Stop as soon as all three sub-questions are answered with concrete file paths, byte-limit facts, and test-pinning details; do not read unrelated plans or tests.
+
+## Handed to
+Handed to a fresh research worker via `govkit hand hosted-project-refactor-process --unit research` per `research` rule (planner reads at most 3 files before research; broad repo survey belongs to a research worker).
+
+---
+
+entry: 302
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: baeb80950
+summary: Extract lessons learned, what worked, what failed, and what needed extra feedback or tasks from this repo's three refactoring changes
+concerns: hosted-project-refactor-process, planning, review, execution
+status: open
+
+## Question
+Across the three standards-alignment refactoring changes already run in this repository (`kit-logic-testable-in-memory`, `govkit-pure-cores`, and `fast-test-suite-under-2m`):
+1. **What worked well** (techniques, task slicing, mechanical guards, measurement/baseline practices, verification patterns that paid off)?
+2. **What did not work well** (where did plans need significant owner feedback, plan-review/delivery-review findings, mid-flight corrections, or additional tasks—especially in the test refactoring `fast-test-suite-under-2m`)?
+3. **What was learned** (concrete failure modes, unrealistic targets vs. measured floors, hidden test/fixture coupling, task-granularity pitfalls, and follow-ups raised) that the repeatable hosted-project refactoring process must explicitly address or guard against?
+
+This directly decides the criteria, warnings, guardrails, and step guidance encoded in the hosted-project refactoring process (standard and/or tooling) so hosted projects do not repeat the same mistakes.
+
+## Where to look
+- `plans/kit-logic-testable-in-memory/plan.md` and `plans/kit-logic-testable-in-memory/ledger.md`
+- `plans/govkit-pure-cores/plan.md` and `plans/govkit-pure-cores/ledger.md`
+- `plans/fast-test-suite-under-2m/plan.md` and `plans/fast-test-suite-under-2m/ledger.md` (focus on plan-review findings, delivery-review findings, owner feedback/revisions, added/corrected tasks, and acceptance notes)
+- Follow-ups filed from those three changes (via `bin/govkit follow-up list` or grep in `records` branch)
+
+## Budget and stop
+Single research worker pass focused on the three plans, their ledgers (use targeted grep/section reads for findings, corrections, owner feedback, added tasks, and acceptance rather than reading every passing task entry verbatim), and their filed follow-ups. Stop once all three sub-questions are answered with concrete evidence from each of the three changes.
+
+## Handed to
+Handed to a fresh research worker via `govkit hand hosted-project-refactor-process --unit research --questions 2` per `research` rule and the owner's request to research lessons from this repo's refactoring changes.
+
+---
+
+entry: 303
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: baeb80950
+summary: Mapped placement rules, required standards and proven refactoring methodology, distribution/CLI surfaces, capability boundaries, byte limits and test pins for hosted-project-refactor-process.
+concerns: hosted-project-refactor-process, planning, kit-text, distribution
+answers: 1
+outcome: answered
+
+
+## Answer
+
+### 1. Placement and kit-text
+
+**Observation (paths and rules).** The actual capability path is `capabilities/kit-text.md` (flat file, not `capabilities/kit-text/spec.md`). Its requirements are:
+- R1: every sentence of kit text is placed by seven principles: a built command does/checks it before prose; judgments and proofs live in a record template; a card shows the minimum the work in hand needs; text shared by two or more actions lives once in a shared rule; a rule not always needed is fetched when needed; a sentence is kept only on evidence; each addition needs a reason.
+- R2: each kit-text file and each rendered action stage has a byte limit in `govkit/text-limits.txt` (and `govkit/start-limits.txt` for start output); limits fall when text shrinks and rise or are added only on the owner's yes.
+- R3: a plan changing kit text needs a "Kit text proof" row per sentence added/changed (place by the principles and why no command or record can hold it), with file sizes before/after and total.
+- R4: whenever a plan names a kit-text file in its parts or tasks, `kit-text` requirements are given to planner, task workers, plan reviewer and delivery reviewer regardless of the item's capability.
+- R5: action starts show only what the stage needs; later starts may name unchanged inputs instead of reprinting them.
+
+`govkit/docs/placement.md` gives the placement test in priority order:
+- Row 0: guarantees -> capability requirement; project-chosen values -> `govkit.yaml`; advice on judging -> rows 1-8.
+- Row 1: a built command does/refuses it and says what to do -> the command, no text.
+- Row 2: shape of something written or judgment the writer records -> record template field/question.
+- Row 3: what happens when the action ends -> card Routes.
+- Row 4: only one action needs it -> that card's step, one line.
+- Row 5: only some work needs it (tests, documents, agent text) -> a standard, given when the plan's section for it is not "none".
+- Row 6: two or more actions judge by it -> a rule loaded with those cards.
+- Row 7: must hold before any action starts -> `rules/always.md`.
+- Row 8: none -> removed.
+
+Its "What each place holds" table says: a **command** holds reads/checks/refusals that name the repair and fields it writes, not judgment; a **template** holds headings, fields, section instructions and criteria for judging answers, not shared policy; a **card** holds purpose, ordered typed steps, stops, records and routes, not method inside a step; a **standard** holds criteria for one kind of work, not steps or what every change needs; a **rule** holds criteria two or more actions share, not mechanics, step order or record shapes. The guide also says a command that could hold a sentence but is not built does not count (the sentence stays as text and is listed in `needs.md`).
+
+**Inference (options for this item).** A repeatable standards-alignment refactoring process that supplies criteria for auditing/ranking/refactoring existing code and tests matches the placement guide's **standard** row (criteria for one kind of work), optionally paired with a **built CLI command** for mechanical measurement (a read-only hotspot/ranking helper, since row 1 assigns what a command can do/check to the command). If the process needs multi-action judgment shared across actions, a **rule** could hold only that shared criterion; ordered steps would not belong in a standard or rule, and would need a card (a new card has its own new `card <action> ...` limit lines and changes `govkit/bin/lib/framework.mjs`/cards rendering and card tests). A record template is only warranted if the process must record fields/judgments in an entry. Keeping to a standard + optional command avoids a new card and new record template. Confidence: high on placement test, medium on whether a command is warranted until the meaning decides if "mechanically identify hotspots" must be executable.
+
+**Exact current byte limits (observed).**
+`govkit/text-limits.txt`:
+- Standards files: `file standards/code-design.md 2105`; `file standards/documentation.md 1547`; `file standards/live-check.md 835`; `file standards/test-operations.md 3677`; `file standards/testing.md 4180`.
+- Cards/stages: `card always block 4858`; `card completion whole 3002`; `card delivery-review whole 4515`; `card execute whole 3135`; `card plan-review challenge 4924`; `card plan-review check 3154`; `card plan-review review 4388`; `card planning intent 6979`; `card planning meaning 6462`; `card planning open 5382`; `card planning simple 6351`; `card worker research 4329`; `card worker review 15855`.
+- Other kit-text files in the same list: `file cards/completion.md 2452`, `delivery-review.md 3355`, `execute.md 1992`, `plan-review.md 3196`, `planning.md 12673`, `worker.md 1354`; `preamble/blocked-route.md 347`, `findings-route.md 193`; `records/README.md 953`, `capability.md 805`, `follow-ups.md 868`, `governance-ledger.md 1768`, `header.md 630`, `items.md 2136`, `plan-ledger.md 7777`, `plan.md 5935`, `research.md 2153`, `testing-guide.md 2027`; `rules/always.md 4389`, `capabilities.md 2390`, `findings.md 1213`, `follow-ups.md 1095`, `ratings.md 2862`, `research.md 1058`, `workers.md 1147`.
+`govkit/start-limits.txt`: `start completion whole 3777`; `start delivery-review whole 5583`; `start execute whole 3823`; `start plan-review whole 6075`; `start planning intent 9051`; `start planning meaning 8802`; `start planning open 7463`.
+
+**Effects on sizes.** Changing a standards file changes `file standards/<name>.md` and also rendered card/start entries that carry standards: `card worker review` renders standards in full; `card plan-review {check,review,challenge}`, `card delivery-review whole`, `card execute whole` and the start entries `start plan-review whole`, `start execute whole`, `start delivery-review whole` render each standard's opening sentence through `standardLine()` in `govkit/bin/lib/render.mjs`; if the first sentence or text changes, those entries change too. Editing `start-inputs.mjs`'s hard-coded Standards paragraph changes the initial bytes of all seven `start ...` entries (planning intent/meaning/open and the other four starts). `text-size.mjs` measures every `.md` in `FOLDERS = ['cards','rules','records','standards','preamble']`, plus card variants and starts. A new standard file needs a new `file standards/<name>.md <bytes>` line in `text-limits.txt` with the owner's yes; any raise also needs the owner's yes; any shrink must be lowered with `node govkit/bin/text-limits.mjs --lower` in the same change. No raise is needed if added text is paid for by removals within each existing limit.
+
+### 2. Standards and prerequisite evidence
+
+**Observation: `govkit/standards/code-design.md` (18 lines, limit 2105).** Applies to work changing code or tests. Core rules: (1) one owner per boundary, decision and piece of state; (2) pure decisions, thin I/O shell (routing/policy/business decisions are plain functions; filesystem/git/network/subprocess/clock isolated in thin edge adapters so decision tests need no repository); (3) deep modules, narrow contracts; (4) tidy before growing a mixed/overgrown module — extract the seam first as a separate behaviour-preserving task when it makes the change clearer/cheaper, else record why growth is accepted; (5) enforce hard boundaries mechanically in the project (one-way imports, pure-core I/O bans, no cross-test imports, ratcheted file-size limits) with fast structural tests in the project's own check lane rather than prose alone. Who-does-what: planning names boundary owners and splits seam extraction into its own behaviour-preserving task; plan review checks boundaries/state/tests; execution writes code/tests and treats hard-to-write tests/heavy mocking as design feedback; delivery review raises duplicated boundaries, mixed pure/I/O concerns, test-only hooks, private/cross-test imports, cross-module prose/layout pins.
+
+**Observation: `govkit/standards/testing.md` (21 lines, limit 4180).** Tests earn their cost (keep only while protecting a named accepted behaviour against credible regression risk by cheapest faithful method); one behaviour, small by default (in-process, clean checkout, no sleeping on real clock; real repo/service only with a stated reason; examples in `govkit/examples/`); planned tests committed before code and changed only by plan correction; executor adds tests for other new behaviour/callers/error paths and lists untested behaviour with reason; bug fixes need a test failing on old code; text assertions only for stable machine-consumed contracts, prose presence is never proof and integration/cross-module tests assert only their own workflow contract, never another module's prose/blank lines/layout; source/AST structural assertions only for named structural-contract checks; fake/stub only at owned external boundaries, no internal-collaborator mocks, no private production imports, no test-only shipped hooks, no cross-test helper imports; one clear claim per test file; keep runner failure output visible; fixtures/temporary repos only when repository shape/lifecycle matters with minimal contents/lifetime and accounted burden; cleanup every temporary folder/worktree/process including failure, with a mechanical runner guard where the runner does not guarantee it; binding at review at every level; left out: whole-project coverage target, line mapping, test-first, ratio, mutation testing.
+
+**Observation: `govkit/standards/test-operations.md` (21 lines, limit 3677).** Who runs what: reviewers judge proof size by reading; mechanical check is proof of record; planner runs no tests except doing a task; keep check short. Owner alone decides each time on measurement: long tests over time budget, raising limit/budget, moving tests between lanes, deleting quarantined test, setting/changing project level. Large tests cross network/real services/whole system; justified only when no smaller test proves claim; slow lane only, named in plan. Slow/flaky tests are reported never failed; flaky fixed or quarantined, never rerun to pass. Testing guide: read project's guide or use this standard alone; copy `govkit/records/testing-guide.md`. Broad runs only for a named affected shared assumption/component/integration/release boundary, migration risk, test-infrastructure surface or similar risk narrower evidence cannot cover; otherwise reuse applicable evidence and record why. Start: project keeps everyday time target; under `check.start_limit` (60 s default) test time is unmanaged; recommend moving up when over figure in three recorded changes; move only when entry measured. Growing: entered when everyday run over target, several agents share one host, or release depends on tests; long tests slow lane only; limits only go down; lane selection by changed path only after real changes show full coverage; lane time watched as trend. Large: entered when lane time/selection keeps slipping despite Growing or timings vary too much across hosts; time budget blocks a change only for suite it selects and only once noise is under half headroom; shared-lock wait never counts; lane times judged on named reference machine; tightening check states effect and grace period.
+
+**Observation: project level (`govkit.yaml`).** Current kit is at `check.level: growing`, `check.timeout: 360`, `check.exclusive: host`, `check.file_limit: 150`, `publication: balanced`, `intake: normal-architect`; check command is `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs`.
+
+**Observation: prerequisite plans and follow-up.**
+- `plans/govkit-pure-cores/plan.md` and `plans/govkit-pure-cores/ledger.md`: deliberate internal refactor the kit ran first; extracted 20 zero-I/O `*-core.mjs` modules from 16 overgrown mixed modules plus 4 shared-helper modules, left thin I/O shells, added `tests/govkit/code-boundaries.test.mjs` enforcing (a) zero-I/O transitive import closure for cores/allowlisted pure modules, (b) no cross-test imports under `tests/`, (c) JS line-count ratchet `tests/govkit/code-limits.txt` (68 files) with 400-line default cap on new unlisted files and no stale entries. Full project check passed at 1146 tests in ~360.7 s; scope explicitly left out `hosted-project-refactor-process` (to be packaged later).
+- `plans/fast-test-suite-under-2m/plan.md` and ledger: aimed to bring full check under 120 s from ~327-361 s; measures included cached per-process pristine `inRepo` template copying with cleanup on success/failure/exit, plain-data `built` builders and route-neutral stage snapshots, moving pure decision/text tests in memory (`hand-core`, `deliver-core`, `complete-core`, `action-core`, etc.) while retaining real-git merge/branch/worktree/clone/remote/lifecycle tests; revised target was challenged against measured floor (~262.5 s) and accepted at ~282.9 s / 1141 tests with a follow-up for slow-lane/path selection. Follow-ups raised included `reconcile-the-stale-60-s-180-s-limit-fig-20261215` and `design-a-fast-slow-test-lane-split-and-p-20261215`.
+- Actual four-step methodology source is `plans/kit-logic-testable-in-memory/plan.md` (and ledger), not `govkit-pure-cores`: it developed and tested the four-step methodology on govkit first. The steps: (1) mechanically identify hotspots using file LOC, git commit frequency, diff churn, I/O mixing, and test-time/helper signals, and review surfaces against `code-design.md`, `testing.md`, `test-operations.md`; (2) rank candidates by runtime cost, churn, and boundary duplication; (3) plan single-owner pure-decision seams and behaviour-preserving seam-extraction tasks; (4) implement, convert pure tests to in-memory, and measure. Its Task 1 baseline queried last 100 commits' file LOC, git commit frequency, diff churn and I/O-call counts for modules, and `test-times.json` duration plus `inRepo`/`openAndPlan`/`toCompletion`/`fake*` helper counts for tests. Verification expectation: byte-for-byte preservation of existing output strings/refusal messages/route transitions pinned by existing tests, focused task proofs during execution, then the full project check and `test-times.json` measured by `deliver-check` (Task 7 was removed because workers may run only their task Proof and `deliver-check` owns suite timing).
+- Records branch follow-up `records:follow-ups/file-the-hosted-project-follow-up-alread-20261214.md`: summary "File the hosted-project follow-up ... to turn the four-step standards-alignment refactoring methodology into a repeatable govkit workflow after delivery measurements confirm what worked"; `for: new capability`, `seen-in: kit-logic-testable-in-memory`, `raised-by: agent`, `status: taken`, note "taken: hosted-project-refactor-process (the owner said: Appprve)". Working item `records:items/hosted-project-refactor-process.md`: under capability `planning`, adds requirement "Repeatable standards-alignment refactoring process" with scenario "Hosted project triages refactoring candidates" (GIVEN existing code/test suites; WHEN owner starts a standards-alignment refactor through govkit; THEN process gathers mechanical hotspot indicators (file size, commit frequency, diff churn, and test timing), ranks candidate seams, and guides a behaviour-preserving refactor plan). Item `You will see`: hosted project can invoke the process to produce a mechanical hotspot ranking and a governed, behaviour-preserving refactor plan aligned with the kit's standards. `Not included`: refactoring govkit itself (`govkit-pure-cores`/`fast-test-suite-under-2m`), and automatically modifying hosted projects' codebases without owner approval.
+
+### 3. Invocation, distribution and boundaries
+
+**Observation: how standards are exposed.**
+- CLI verb `govkit standard <name>` is in `govkit/bin/govkit.mjs` USAGE/VERBS and dispatches to `standard` in `govkit/bin/lib/session.mjs`. `session.mjs` checks the name against `standardNames(ctx.kitRoot)` and prints `standardText` whole every time; it remembers the hash in `.govkit/sessions/<session>.json`.
+- `govkit/bin/lib/render.mjs`: `standardNames(kitRoot)` dynamically lists `*.md` files in `govkit/standards/` sorted (currently `code-design, documentation, live-check, test-operations, testing`); `standardText` reads a standard whole; `renderCard` prints each given standard as a one-line summary (`- \`<id>\` · <first sentence> · \`govkit standard <id>\``) and in `whole` mode prints the full standard text; unknown standard throws `no standard <id>`.
+- `govkit/bin/lib/inputs-core.mjs` `standardsFor(text)` selects standards from a plan: `code-design` when tests exist or code paths change; `testing` when Tests is not none; `test-operations` when plan touches `govkit.yaml`/`testing-guide.md`/`TESTING.md` or Tests/parts name large tests, slow lane, broad runs, quarantine, check.level, testing guide, Growing/Large; `documentation` when Documentation is not none. It does not currently select any refactoring standard.
+- `govkit/bin/lib/start-inputs.mjs` planning start prints a hard-coded `## Standards` paragraph naming `govkit standard code-design`, `testing`, `test-operations` and `documentation`; only planning renders that paragraph (other actions rely on card standards lines).
+- `govkit/bin/lib/text-size.mjs` has hard-coded `STANDARDS = ['code-design','documentation','test-operations','testing']` for card/start size measurement (live-check is measured as a file only, not in card standard sets).
+
+**Observation: distribution/release packaging.**
+- `govkit/install-manifest.txt` lists released `govkit/` paths: `bin`, `cards`, `records`, `rules`, `standards`, `preamble`, `examples`, `config`, `design.md`, `install-manifest.txt`. A folder entry holds all it contains, so a new standard under `govkit/standards/` is packaged automatically without editing the manifest. `govkit/docs/` (including placement and install/update docs), `audit`, `PLAN.md`, `needs.md`, `trace.md` and tests are deliberately not released.
+- `govkit/docs/install-and-update.md` states kit files are the manifest paths; update replaces kit files, removes dropped ones, replaces launcher and AGENTS block, refuses edited kit files; `govkit/bin/lib/install.mjs` reads release via manifest, runs release's own render/update code; `govkit/bin/lib/release.mjs` rejects if a manifest path is missing.
+- Hosted-project docs: `govkit/docs/install-and-update.md` is not shipped; released guidance lives in `govkit/design.md`, `bin/govkit help <verb>`, refusal messages, and the `AGENTS.md` block. Adding a CLI command requires editing `govkit/bin/govkit.mjs` USAGE/VERBS/EXAMPLE/NOTE/allowed/need and code; no release manifest edit needed for code under existing `bin`, but line-count limits `tests/govkit/code-limits.txt` and 400-line default cap apply to JS (`code-design.md` rule 5).
+
+**Observation: capability boundaries.**
+- Actual working-tree capabilities are `capabilities/planning.md`, `capabilities/kit-text.md`, `capabilities/distribution.md`, etc. (there is no `capabilities/planning/spec.md`; there is no `capabilities/project-processes.md` in the working tree).
+- `capabilities/planning.md` covers wanted items, requirements placement, plans, tasks, follow-ups, etc. The item `records:items/hosted-project-refactor-process.md` places its new requirement under capability `planning`.
+- `project-processes` is a different capability: on records branch only `records:capabilities/project-processes/purpose.md` exists ("How a project adds its own repeatable, governed process on top of the kit, such as a data change that follows fixed steps... additions are its own steps, records and routes; the kit's own five actions are not changed") and `govkit/design.md` has a row describing it ("a project's own governed process"). Its wanted item is `records:items/project-defined-processes.md`: a project declares a process once, kit runs it with same guarantees, update says if it fits. This is not the same as packaging a kit-provided standards-alignment refactoring process for hosted projects. To avoid overlap, the new work should not claim to let a project define its own governed steps/records/routes; it provides one kit-provided repeatable process/standard for existing-code refactoring, belonging under planning/kit-text/code-design surfaces (subject to owner's requirement placement).
+
+**Observation: tests pinning these surfaces.**
+- `tests/govkit/render.test.mjs`: exact `standardNames(kit)` list `['code-design','documentation','live-check','test-operations','testing']`; card one-line vs whole-form standard output; unknown standard throws; static AGENTS block matches `renderStatic`.
+- `tests/govkit/action-intent.test.mjs`: `govkit standard <name>` in CLI help (line 379); held standards `['testing']`; `no-such-standard` error lists exact five standards (lines 121-125).
+- `tests/govkit/start-inputs.test.mjs`: planning intent/meaning `Standards` section matches `govkit standard code-design`, `testing`, `test-operations`.
+- `tests/govkit/inputs.test.mjs`: `standardsFor` selection and code/doc path detection pure tests.
+- `tests/govkit/text-limits.test.mjs`: `compare(measure(kit), readList(kit))` must be clean (every measured file/card/start exactly matches its list limit); planning variant max sizes pinned to keys; lowering never raises/adds; kit-text path/folder classification; proof-size math; start entries names include seven starts.
+- `tests/govkit/code-boundaries.test.mjs` + `tests/govkit/code-limits.txt`: zero-I/O import closure, no cross-test imports, line-count ratchet and 400-line cap on new JS.
+- `tests/govkit/install.test.mjs`: fresh install writes kit files and excludes `audit`, `docs`, `PLAN.md`, `needs.md`, `trace.md`; manifest includes itself; update replaces kit files/removes dropped files; project files untouched.
+- `tests/govkit/release.test.mjs`: manifest checks (missing path stops release), `examples` manifest entry and missing-examples refusal; release tagging/check behaviour.
+- `tests/govkit/complete-merge.test.mjs`: kit-text limit raise shown in completion, refused without owner words, recorded with them; kit-text proofs.
+- `tests/govkit/action-intent.test.mjs` and `tests/govkit/usage.test.mjs`: CLI usage/help and session recording behaviour for commands/standards.
+
+**Inference (artifact/command shape).** A new standard under `govkit/standards/` is the least-surface placement that matches `placement.md` row 5 for criteria on one kind of work and is automatically released via the `standards` manifest folder and invocable via existing `govkit standard <name>`. A separate small read-only CLI verb for mechanical hotspot indicators would satisfy row 1 and make the item's "invoke the refactoring process to produce a mechanical hotspot ranking" executable, but it adds a verb to `govkit/bin/govkit.mjs`, line-count pressure, usage/help tests and `code-limits.txt`, and would need its own proof; a standard/guide plus an existing command or short mechanical checks may be cheaper. If a new standard is added, update `text-limits.txt` with a new line (owner's yes), consider `STANDARDS` in `text-size.mjs`, the `standardsFor` selector and `start-inputs.mjs` Standards paragraph if it should be surfaced automatically, and the exact-list tests in `render.test.mjs`/`action-intent.test.mjs`. Do not place it in `project-processes`; that capability is for project-defined processes and currently has no working-tree requirements file.
+
+## Repository surfaces
+- `govkit/docs/placement.md` — placement test/table, size-limit guidance; `exists`, directly governs placement.
+- `capabilities/kit-text.md` — R1-R5 kit-text placement, limits, proof, requirements delivery, stage inputs; `exists`, binds any kit-text change.
+- `capabilities/planning.md` — planning requirements; item's new requirement is recorded under `planning`; `exists`.
+- `capabilities/distribution.md` — release/install/update/distribution boundaries; `exists`.
+- `govkit/design.md` — capability table incl. `project-processes`; `exists`.
+- `govkit/standards/code-design.md`, `testing.md`, `test-operations.md`, `documentation.md`, `live-check.md` — existing standards and current limits; `exists`.
+- `govkit/text-limits.txt`, `govkit/start-limits.txt`, `govkit/bin/text-limits.mjs`, `govkit/bin/lib/text-size.mjs`, `govkit/bin/lib/text-size-core.mjs` — byte-limit measurement/lowering; `exists`.
+- `govkit/bin/govkit.mjs`, `govkit/bin/lib/session.mjs`, `govkit/bin/lib/render.mjs`, `govkit/bin/lib/inputs-core.mjs`, `govkit/bin/lib/start-inputs.mjs` — CLI verbs, standard printing, standards selection and rendered starts; `exists`.
+- `govkit/install-manifest.txt`, `govkit/docs/install-and-update.md`, `govkit/bin/lib/install.mjs`, `govkit/bin/lib/release.mjs` — release/install/update packaging and refusals; `exists`.
+- `plans/kit-logic-testable-in-memory/plan.md` and `ledger.md` — actual four-step methodology, hotspot baseline, verification and follow-up filing; `exists`.
+- `plans/govkit-pure-cores/plan.md`, `ledger.md` — prerequisite zero-I/O pure-core extraction and structural guards; `exists`.
+- `plans/fast-test-suite-under-2m/plan.md`, `ledger.md` — prerequisite test-suite speed work, cached repo fixtures/stage builders and in-memory test conversion; `exists`.
+- `records:follow-ups/file-the-hosted-project-follow-up-alread-20261214.md` — taken follow-up for this item; `exists` on records branch.
+- `records:items/hosted-project-refactor-process.md` — approved wanted item with draft planning requirement/scenario; `exists` on records branch.
+- `records:items/project-defined-processes.md` and `records:capabilities/project-processes/purpose.md` — separate project-defined process capability/item; `exists` on records branch; `capabilities/project-processes.md` is `missing` in working tree.
+- `tests/govkit/render.test.mjs`, `action-intent.test.mjs`, `start-inputs.test.mjs`, `inputs.test.mjs`, `text-limits.test.mjs`, `code-boundaries.test.mjs`, `install.test.mjs`, `release.test.mjs`, `complete-merge.test.mjs` — test pins; `exists`.
+
+## External sources
+none needed: the question is about repository surfaces, placement rules and existing project evidence; no outside practice was needed at this openness/risk level.
+
+## What this changes
+- Rules in: the process must be placed by `placement.md` and `kit-text` R1-R5; a new standard is the likely primary artifact (automatic release via `standards` folder and `govkit standard <name>`), with a built command only if mechanical hotspot measurement must be executable; any new/edited standard requires exact `text-limits.txt` accounting and owner yes for any new line or raise.
+- Rules in: the proven four-step methodology and hotspot indicators are those recorded in `plans/kit-logic-testable-in-memory/plan.md` and its ledger/test-times baseline: LOC, commit frequency, diff churn, I/O mixing, test timing/helper signals; rank by cost/churn/duplication; plan single-owner pure-decision seams and behaviour-preserving extractions; implement, convert pure tests in-memory, measure. Verification expects preserved behaviour pinned by existing tests, focused task proofs, full project check and `test-times.json` via `deliver-check`.
+- Rules out: putting this in `project-processes` (that is project-defined governed processes, separate item and purpose); packaging it as a release-only doc under `govkit/docs/` (docs are not released); adding card steps if a standard/command can hold the criteria/check; raising `text-limits.txt` without owner yes; relying on `capabilities/project-processes/spec.md` or `capabilities/planning/spec.md` paths that do not exist in this working tree.
+- Affects plan ratings/files: likely touched surfaces are a standard under `govkit/standards/`, `govkit/text-limits.txt` (new line), possibly `govkit/bin/govkit.mjs` + new lib/tests if a CLI helper is chosen, possibly `govkit/bin/lib/inputs-core.mjs`, `start-inputs.mjs`, `text-size.mjs`, and exact-list tests in `render.test.mjs`/`action-intent.test.mjs`; firm ratings remain for planning judgment (repo evidence indicates reach high if kit standard/CLI is released to all hosted projects; openness middle; risk to be set by planner).
+
+## Not checked
+- Did not reread the complete `plans/kit-logic-testable-in-memory/ledger.md` or all 2,569 lines of `fast-test-suite-under-2m` ledger; read summaries/affected sections and prerequisite plan text. Did not read unrelated plans/tests per packet budget.
+- Did not run any tests, CLI commands, or Windows host actions; no code or kit files were changed or committed.
+- Did not inspect records branch implementation history for `capabilities/project-processes` beyond purpose and items; no working-tree `capabilities/project-processes.md` was found.
+
+## Supersedes
+none
+
+---
+
+entry: 304
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: baeb80950
+summary: Lessons from the three standards-alignment refactoring changes: mechanical hotspot/structural guards, template caching and single-owner seams worked; plans repeatedly underestimated test refactoring cost, added pure tests without replacing slow ones, used task proofs that missed renamed/replaced or cross-file behaviour, and hit owner-visible target misses, extra revision rounds, and evidence-stale/blocked stops that the hosted-project process must guard against.
+concerns: hosted-project-refactor-process, planning, review, execution
+answers: 2
+outcome: answered
+
+## Answer
+
+Observation is from the three plans and their ledgers (`plans/kit-logic-testable-in-memory/ledger.md` entries 1–18, `plans/govkit-pure-cores/ledger.md` entries 1–17, `plans/fast-test-suite-under-2m/ledger.md` entries 1–37) and the filed follow-ups; inference is marked.
+
+### 1. What worked well
+
+- **A mechanical baseline before changes.** In `kit-logic-testable-in-memory`, Task 1 ran a cheap-executor audit over the 5 target library modules and 11 slow test files (LOC, commit frequency, diff churn, I/O-call counts, `test-times.json` durations and helper counts) and recorded a ranked table (entry 4). The four-step methodology was proven before packaging it for hosted projects. In `fast-test-suite-under-2m`, Research `#298` profiled every test file (327.4 s wall / 962.0 s file-time sum / 1,146 tests) and ranked the 17 slowest files that made up 81.1% of file-time; the plan and later revisions rested on that table (entry 1, entry 3, entry 14).
+- **Focused, named proofs and test-first ordering.** After plan review, `kit-logic-testable-in-memory` used `--test-name-pattern` selections rather than whole multi-file suites, and Tasks 2–3 added in-memory tests before extracting seams (plan Tasks 2–3). Focused proofs stayed fast (0.2–0.4 s for pure subsets; 5–13 s for named patterns) and made red-to-green visible during review.
+- **Pure-decision / thin-shell separation with re-exported shells.** `govkit-pure-cores` extracted 20 zero-I/O `*-core.mjs` modules and kept original signatures and exports in the shells (entries 5–13). Where a pure core needed a digest, clock, env or ledger parser, the shell passed it in as a parameter (`finding-core.mjs` `parseLedger`, `deliver-core.mjs` `inputKey`/`resultDigest`, hand digest/IO-backed wrappers), preserving zero-I/O closure without duplicating helpers (entries 5, 10, 11). The resulting full project check passed with 1,146 tests after one missing-import fix (entry 16).
+- **Mechanical structural guards paid for themselves.** `tests/govkit/code-boundaries.test.mjs` with a zero-I/O transitive import allowlist, cross-test-import ban, and checked-in line-count ratchet (`tests/govkit/code-limits.txt`, 68 files, 400-line cap for new files) proved its value in `govkit-pure-cores` (Tasks 1, 9; entries 5, 13). `fast-test-suite-under-2m` added built-in lightweight tests for template-cache isolation/cleanup (child-process exit, failure) and a logging-git-wrapper proof that fresh `inRepo` copies skip `pristine()` while modified copies still trigger it (entries 16, 23).
+- **Cached per-process templates and cached stage snapshots.** `fast-test-suite-under-2m` replaced per-call `git init/config/add/commit` with a per-process pristine `main` template copied by `inRepo`, plus plain-data `built` stage snapshots (`planned`, `executed`, `delivered`, `reviewed`, `started`, `readyCompletion`) across shared builders (entries 16–22, 25–27). Combined with removing duplicated real-git decision tests (net `+534 -666` lines in the final diff), this cut the project check from ~327–361 s to 282.9 s (entries 31, 36).
+- **Independent review caught real defects that task proofs missed.** Plan reviews caught rating errors, scope/task mismatches, slow proofs and missing dependency ordering before execution (kit-logic entries 2–3; govkit-pure-cores entry 2; fast-test entries 1, 3). Delivery reviews caught cross-file regressions (kit-logic entry 10; fast-test entries 10, 23, 28). Owner answer in `kit-logic` was substantive (`Yes but I thought the tests would be down to two minutes. Feels underwhelming result`, entry 18), and the final owner instruction in `fast-test` broke an evidence-stale deadlock (entries 31–32).
+
+### 2. What did not work well
+
+**`kit-logic-testable-in-memory` (419.7 s → 329.9 s target 360 s; three correction rounds)**
+- Plan review found 4 issues (entry 2): Task 7 asked a worker to time all 11 files and synthesize methodology, which the worker test rule and `deliver-check`'s timing ownership forbid; Task 1's proof only counted JSON keys and did not verify its audit claims; Tasks 2–6 used slow multi-file proofs (86–371 file-seconds, not deduplicated against the project check); the plan cited research question `#293` instead of report `#294`, so the report was omitted from the review packet. Re-review found Task 2's proof pattern `close` matched 0 of 39 tests in `loop.test.mjs` (entry 3).
+- First delivery review found 84 failing tests from Task 6's `action.mjs` `routeRun` refactor (80 `const r` reassignment crashes, 4 refusal-message regressions), Task 1's proof failing in the snapshot directory because it called `git log` (no `.git`), and Tasks 4–6 adding in-memory `pure` tests instead of replacing the slow scratch-repo pure-decision tests; the project check was still 373.1 s against the 360 s target (entry 10).
+- After owner-guided revision (Task 7 removed, Tasks 7–8 added), the project check was 400.1 s and Task 7's fix to `open.test.mjs` created a branch and then asserted no `change/*` branch existed (entry 15). Task 9 fixed that and removed redundant slow tests to reach 329.9 s (entry 17).
+- Follow-ups raised: `file-the-hosted-project-follow-up-alread-20261214`, `improve-govkit-bin-lib-hand-mjs-research-20261214`, `extract-dedicated-zero-i-o-core-mjs-modu-20261214`, `dedicated-zero-i-o-core-mjs-modules-with-20261214`, `consider-dedicated-zero-i-o-core-mjs-mod-20261214` (entry 18).
+
+**`govkit-pure-cores` (one revision round, one delivery correction)**
+- Plan review raised 3 findings (entry 2): shared pure helpers (`findingsOf`/`roundsSince`/`touchesOf`, `hv`/`setHeader`/`firstLine`, `costOf`/`costLine`) lived in unsplit I/O shells (`finding.mjs`, `target.mjs`, `usage.mjs`) omitted from the Meaning and tasks, so a transitive zero-I/O guard would force helper duplication; task ordering extracted callers (`deliver`, `hand`, `complete`, `loop`) before callees (`action`) under an active guard, with 676 existing circular import paths among the command shells ignored by Research `#296`; Task 6 bundled `deliver.mjs` + `hand.mjs` (3,051 lines) with a long multi-file proof including `deliver.test.mjs` (60.8 s). Research also misstated the `govkit/bin/lib/` module count as 46 instead of 42; Task 8 mistakenly marked `code-boundaries.test.mjs` as `new:` again.
+- Delivery review found the one real regression: `action-core.mjs` used `RECORDS_BRANCH` without importing it (entry 14), failing `open.test.mjs:677`. Task 5's proof did not include `open.test.mjs`, so only the full project check caught it (entry 14–15).
+- Follow-ups raised: `add-a-one-way-import-acyclicity-structur-20261215`, `reconcile-the-stale-60-s-180-s-limit-fig-20261215`, `consolidate-the-draft-file-regex-current-20261215`, `the-draft-file-filename-regex-is-defined-20261215`, `task-2-should-make-records-core-mjs-the-20261215`, `current-govkit-bin-lib-has-42-mjs-module-20261215`; plus "What could be improved" for the duplicated `DRAFT_FILE` regex and the acyclicity guard (entries 14, 17). Plan review "What could be improved" also asked for the acyclicity guard and the stale `60 s / 180 s` figures fix.
+
+**`fast-test-suite-under-2m` (target under 60 s if attainable / under 120 s in the revised plan; delivered 282.9 s; 10 tasks, two plan approvals, six owner answers/stops)**
+- Plan review found 4 issues (entry 1): Openness rated `low` when the item admitted several approaches (corrected to `middle`, triggering challenge review); Parts affected/tasks mismatch (`built.test.mjs` omitted; speculative `complete-merge` split present in Meaning but not tasks); multi-file slow proofs (136–283 s file-time sums); and Decisions/Task 6.2 requiring full-suite measurement and `--test-concurrency=4` that workers/planners are barred from running and that would alter untested CI. Entry 2 approved the corrected meaning only after explicitly surfacing follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`; entry 3 passed with a note that not splitting `complete-merge.test.mjs` bounds wall time by that file.
+- First delivery (entry 10) was 333.6 s against 360.7 s baseline — barely improved — because Tasks 2–5 added in-memory tests alongside slow real-git tests instead of replacing them, and six tests failed in `delivery-gates`, `follow-up`, `hand-end` (wrong fixture shape, pure assertion mismatch, `seededIntent` returns `undefined`). The owner had to approve a revised Meaning adding Tasks 7–10 (entry 14), targeting under 120 s.
+- Second delivery (entry 23) was 290.8 s and two tests failed (`requirementChanges` format, `flags: none` regex); Tasks 8–10 added `+493 -218` lines, still mostly adding pure tests. Re-review after fixes (entry 28) was 262.5 s with one failure (`deliveredLines` order). Owner chose option 1 to accept the measured ~262.5 s floor and filed follow-up `design-a-fast-slow-test-lane-split-and-p-20261215` (entry 28). Review then passed at 282.9 s / 1,141 tests (entry 31).
+- Mid-flight corrections: after entry 23, the owner chose "per-test catalogue research pass" before delegating to `deepseek-flash`, producing granular `DELETE-REDUNDANT`/`CACHE-STAGE`/`KEEP` dispositions in Tasks 9–10 (entry 24 finding, entries 25–26). After entry 31 passed, the route was `blocked` on an evidence-stale guard after plan revision; the owner answered "I just want you to complete this change. You need to make it happen now." (entry 32) and Tasks 1, 3, 6 were re-verified in place (entries 33–35). Worker prose after `No.` in "Differs from the task" repeatedly produced mechanical "differs from the task" flags (entries 25–28, 31, 36), and `install.test.mjs` / `tests/TESTING.md` were named by tasks but already satisfied (entry 22, mechanical checks). Completion acceptance was for a change that missed its stated under-60/under-120 s goals; the owner filed the lane-split follow-up instead.
+- Follow-ups raised/seen: `reconcile-the-stale-60-s-180-s-limit-fig-20261215` (done), `in-tests-govkit-fixtures-mjs-built-repo-20261215` (dropped), `ensure-planners-use-govkit-hand-unit-res-20261215`, `do-not-mark-unchanged-earlier-tasks-evid-20261215`, `design-a-fast-slow-test-lane-split-and-p-20261215` (entries 37 and follow-up list).
+
+### 3. What was learned (failure modes and required guardrails)
+
+1. **Optimization targets must be measured/estimated conservatively and stated as an attained result, not a hope.** `kit-logic` estimated 270–320 s from an unchecked 35–50% pure share and delivered 329.9 s; `fast-test` promised under 120 s (item said under 60 s if attainable) and delivered 282.9 s, after 333.6 s, 290.8 s and 262.5 s intermediate results. Guard: a refactoring plan must separate *item goal* from *planned achievable target with a measured floor*, state the baseline and expected saving per mechanism, and require reporting the measured result without treating target miss as silently accepted — the owner should be offered an explicit choice (accept floor + follow-up) at the first measured miss, not after several rework rounds.
+2. **Adding in-memory tests beside slow real-git tests does not speed the suite.** Both test-speed changes proved this: `kit-logic` entry 10 (373.1 s, net additions) and `fast-test` entries 10/23 (333.6 s, then 290.8 s with `+493 -218`). Guard: tasks that move assertions to pure cores must explicitly **delete/replace** the redundant real-git test (with evidence of pure-core equivalence) and must cap net test-file growth or require a per-file disposition catalogue (`DELETE-REDUNDANT` with proof, `CACHE-STAGE`, `KEEP`) before delegating to a cheap worker. `fast-test` needed owner-directed research to produce that catalogue mid-flight (entry 24).
+3. **Task proofs limited to one named file miss regressions in other edited files.** `kit-logic` Tasks 4–6 added tests in many files while each proof ran one `--test-name-pattern` subset; delivery review then found 84 `routeRun` failures/refusal regressions (entry 10) and later `open.test.mjs` failures (entry 15). `govkit-pure-cores` Task 5 proof omitted `open.test.mjs`, hiding the missing `RECORDS_BRANCH` import (entry 14). `fast-test` Task 2/4/5 proofs each ran one file and delivery checks found 6, then 2, then 1 failure in other edited files (entries 10, 23, 28). Guard: for multi-file mechanical refactors, require at least a syntax/import check plus the **affected consumers' tests** for every changed export/shell, or allow the planner to run one bounded combined check of changed files (within the worker rule) rather than relying solely on the delivery project check as the integration net.
+4. **Pattern proofs can silently match zero tests; proofs must run in the snapshot/no-`.git` environment.** `kit-logic` entry 3: `--test-name-pattern="close"` matched 0 of 39 `loop.test.mjs` tests; entry 10: Task 1's `git log` proof failed in the delivery snapshot. Guard: proofs must not depend on `.git` or external state, and the plan/reviewer should verify the pattern matches the intended existing tests (count > 0) and names the files it proves.
+5. **Plan the dependency graph and shared-helper ownership before slicing pure-core extraction.** `govkit-pure-cores` plan review entry 2 found unsplit helper shells and a 676-cycle circular import web; task ordering had to be reversed (foundation/shared helpers first, then `action`, `deliver`, `hand`, then `loop`/`complete`/`record`) and modules split. Guard: a pre-plan inventory must map internal import edges, shared pure helpers in I/O shells, and callers/callees; extraction tasks must be ordered callee-first and include every shell whose pure helpers are imported by a new core; the pure-core guard should use an allowlist (relative pure modules, `node:path`) and ban bare built-ins/dynamic `import`, not a blocklist (entry 2 note).
+6. **Mechanical guards and single-owner seams need their own exactness checks.** `govkit-pure-cores` caught a missing import only at delivery; its module count (46 vs 42) was wrong in the plan, and the `DRAFT_FILE` regex stayed duplicated in two modules (entries 2, 14, 17). Guard: verify counts/allowlists from the tree at plan time; a follow-up for an acyclicity/one-way import guard and duplicate-constant consolidation; keep a shell-wiring test per exported wrapper so missing re-exports/imports are caught earlier.
+7. **Fixture and contract coupling is a prime source of test-refactor failures.** `fast-test` failures were wrong pinned-fixture shape (`repairTasksFromPlan` given string ids), wrong expectation order (`deliveredLines` vs `changeLines`), assuming a builder returned the repo (`seededIntent(repo)` returns `undefined`), assertion-order assumptions (`follow-up` merged visibility), and `built` cache staleness/limitations (entries 10, 11–13, 17, 23, 24, 28). Guard: pure tests must be written against the actual core contract (read the core's parameter shape and output order), fixture builders should return the repo or be documented, cached template helpers must invalidate on direct `.govkit`/worktree edits (entry 4 note), and the process should require a fixture-vs-core contract check when moving a real-git test to pure-core assertions.
+8. **Plan review scope and task granularity rules matter.** Reviews caught: speculative scope in Meaning not in tasks (`complete-merge` split, `built.test.mjs` omission), `Openness: low` despite design choice (ratings rule), barred full-suite measurement/concurrency edits, bundling `deliver.mjs` + `hand.mjs` in one task, and a task assigned to a worker that cannot legally run its proof (`kit-logic` Task 7). Guard: hosted-project planning must include a rating check, exact Meaning↔Tasks 1:1 file mapping, one module/boundary per extraction task with a short proof, no worker-run suite measurement tasks (delivery check owns timing), and explicit deviation/follow-up handling before approval.
+9. **Evidence/record friction burdens execution.** `fast-test` hit repeated `evidence-stale`/difference flags, a blocked route after a passed review because of a plan revision (entries 31–32), and worker "Differs from the task" prose being parsed mechanically; `kit-logic` Task 1's proof failed due to snapshot `.git`; several task steps were already satisfied/no-op (install, TESTING.md, Tasks 1/3/6 re-verified). Guard/follow-ups from these runs: `do-not-mark-unchanged-earlier-tasks-evid-20261215`, `ensure-planners-use-govkit-hand-unit-res-20261215`, `improve-govkit-bin-lib-hand-mjs-research-20261214` (citing a question instead of report omitted the report from the packet), and exact no-op-before-edit checks in tasks.
+10. **The methodology itself is validated in pieces, not yet packaged.** `kit-logic` proved a four-step hotspot/ranking/seam-extraction/measure methodology and filed `file-the-hosted-project-follow-up-alread-20261214`; `govkit-pure-cores` added the structural guards; `fast-test` added template caching, replacement dispositions, and lane-split need (`design-a-fast-slow-test-lane-split-and-p-20261215`). The hosted-project process should encode: baseline profile with per-file timings, ranked candidates, shared-helper/dependency inventory, single-owner seam tasks, test-replacement dispositions, structural guards (zero-I/O allowlist closure, cross-test import ban, line ratchet, one-way import), bounded proof rules, measured target/floor decision stop, and explicit follow-up filing.
+
+## Repository surfaces
+- `plans/kit-logic-testable-in-memory/plan.md`, `plans/kit-logic-testable-in-memory/ledger.md` — first refactoring slice (5 modules, 11 test files, 419.7 s → 329.9 s; entries 1–18) · exists.
+- `plans/govkit-pure-cores/plan.md`, `plans/govkit-pure-cores/ledger.md` — pure-core extraction and structural guards (20 cores; entries 1–17) · exists.
+- `plans/fast-test-suite-under-2m/plan.md`, `plans/fast-test-suite-under-2m/ledger.md` — test-speed refactor (Tasks 1–10; entries 1–37; 333.6 s → 290.8 s → 262.5 s → 282.9 s) · exists.
+- `plans/*/test-times.json` — per-run test timing evidence for the three plans · exists.
+- `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt` — zero-I/O allowlist closure, cross-test import ban, line ratchet; from `govkit-pure-cores` · exists.
+- `tests/govkit/fixtures.mjs`, `tests/govkit/built.test.mjs`, `tests/govkit/flow.mjs`, `tests/govkit/complete-shared.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/action-shared.mjs` — per-process pristine template caching, stage snapshots, isolation/cleanup proofs; from `fast-test-suite-under-2m` · exists.
+- `tests/TESTING.md`, `govkit.yaml` — stale timing-figure reconciliation (150 s file limit / 360 s timeout / 1,440 s ceiling) and check-lane config · exists; reconciliation delivered in `fast-test-suite-under-2m` and still a follow-up surface for `govkit` checks.
+- Follow-ups (via `bin/govkit follow-up list`, grep "seen in" the three changes): `file-the-hosted-project-follow-up-alread-20261214`, `improve-govkit-bin-lib-hand-mjs-research-20261214`, `extract-dedicated-zero-i-o-core-mjs-modu-20261214`, `dedicated-zero-i-o-core-mjs-modules-with-20261214`, `consider-dedicated-zero-i-o-core-mjs-mod-20261214` (kit-logic); `add-a-one-way-import-acyclicity-structur-20261215`, `reconcile-the-stale-60-s-180-s-limit-fig-20261215`, `consolidate-the-draft-file-regex-current-20261215`, `the-draft-file-filename-regex-is-defined-20261215`, `task-2-should-make-records-core-mjs-the-20261215`, `current-govkit-bin-lib-has-42-mjs-module-20261215` (pure-cores); `reconcile-the-stale-60-s-180-s-limit-fig-20261215`, `in-tests-govkit-fixtures-mjs-built-repo-20261215` (dropped), `ensure-planners-use-govkit-hand-unit-res-20261215`, `do-not-mark-unchanged-earlier-tasks-evid-20261215`, `design-a-fast-slow-test-lane-split-and-p-20261215` (fast-test) · exists.
+- `records/research.md` entries `#294`, `#296`, `#298` — the three research reports relied on by the plans · exists (cited in plans; not separately reread beyond ledger citations).
+- `bin/govkit` follow-up list — output used to collect filed follow-ups · exists and used.
+
+## External sources
+none needed
+
+## What this changes
+- Rules in the planned hosted-project refactoring standard/tooling against: optimistic unmeasured targets without a measured-floor decision stop; adding pure tests without a per-test replacement/deletion disposition; single-file proofs as the only guard for multi-file edits; missing dependency/shared-helper inventory; blocklist-based import guards; missing fixture-contract checks; worker-owned full-suite measurement tasks; and leaving record/evidence-stale or research-citation traps unaddressed.
+- Rules in favour of: mechanical hotspot/test-time baseline before planning; ratings checked against the rule (Openness not lowered by a settled design); Meaning↔Tasks exact file mapping; callee-first single-owner pure-core extraction; mechanical structural guards (zero-I/O allowlist closure, cross-test import ban, line ratchet, acyclicity); `DELETE-REDUNDANT` proof / `CACHE-STAGE` / `KEEP` per-test catalogues for test refactors; cached per-process templates and plain-data stage snapshots; snapshot-safe named proofs verified to match >0 tests; and explicit follow-up filing when a measured floor or a new need remains.
+- Concrete evidence for the process step on measuring acceptance: `fast-test-suite-under-2m` entry 28's accepted finding and follow-ups, `kit-logic-testable-in-memory` entry 18's owner acceptance note, and the repeated delivery-review failures are direct precedents the standard can cite.
+
+## Not checked
+- Did not read every passing task evidence entry verbatim in the three ledgers; used targeted section reads of plans, plan-review/owner-answer/delivery-review/completion entries and summaries/differs-from-task notes for evidence entries. No raw transcripts or `records/research.md` reports were opened beyond ledger citations.
+- Did not inspect the current source code of the changed files or rerun any test; conclusions are from the recorded plans, ledgers, and follow-up list.
+- Did not verify whether any follow-up marked open has since been settled after `baeb80950`.
+
+## Supersedes
+none
