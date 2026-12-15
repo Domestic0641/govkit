@@ -1703,5 +1703,26 @@ unchanged since entry 23
 none
 
 ## Findings
-- [open] Project check failed in Task 8 (`tests/govkit/complete-merge.test.mjs:328`, `pure: requirementChanges applies item operations and reports clashes from plain capability text`): `AssertionError [ERR_ASSERTION]` on `assert.deepEqual(deliveredLines(...))` at lines 363–365 where expected order is `changed, removed, added` instead of `deliveredLines`'s actual order (`added, changed, removed`). · evidence: mechanical check project check failure inventory (`tests/govkit/complete-merge.test.mjs:328`) · touches: delivery
-- [open] The full project check took 262.5 s, still missing the revised Meaning's target of under 120 s (down from 290.8 s in entry 23 after Tasks 8–10 removed redundant real-git tests, net `+534 -666` lines). · evidence: mechanical check project check duration (`262.5 s`) against Executive summary `< 120 s` target · touches: delivery
+- [corrected] Project check failed in Task 8 (`tests/govkit/complete-merge.test.mjs:328`, `pure: requirementChanges applies item operations and reports clashes from plain capability text`): `AssertionError [ERR_ASSERTION]` on `assert.deepEqual(deliveredLines(...))` at lines 363–365 where expected order is `changed, removed, added` instead of `deliveredLines`'s actual order (`added, changed, removed`). · evidence: mechanical check project check failure inventory (`tests/govkit/complete-merge.test.mjs:328`) · touches: delivery · why: Re-run Task 8 to fix expected array order (added, changed, removed) in tests/govkit/complete-merge.test.mjs:363-365.
+- [accepted] The full project check took 262.5 s, still missing the revised Meaning's target of under 120 s (down from 290.8 s in entry 23 after Tasks 8–10 removed redundant real-git tests, net `+534 -666` lines). · evidence: mechanical check project check duration (`262.5 s`) against Executive summary `< 120 s` target · touches: delivery · why: Owner chose option 1 ('1') to accept the measured ~262.5 s floor (~98 s faster than 360.7 s baseline with zero real-git coverage loss) and filed follow-up design-a-fast-slow-test-lane-split-and-p-20261215 for slow-lane + path-based test selection under Growing.
+
+---
+
+entry: 29
+kind: owner-answer
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: planning
+route: delivery corrected
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: 1
+base: 48cc6b3da
+summary: the owner answered 3 rounds of findings
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- entry 23
+- entry 24
+- entry 28
