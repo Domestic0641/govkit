@@ -876,3 +876,191 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 16
+kind: delivery-review
+record: plan-ledger
+plan: govkit-pure-cores
+action: delivery-review
+route: passed
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: f43dc8a2c
+summary: Short re-check confirmed finding 14.1 (missing RECORDS_BRANCH import in action-core.mjs) is fixed; all 9 task proofs and the full 1146-test project check passed.
+reviewer: same context · model unknown
+
+
+
+## Proofs run
+- task 1 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/research.test.mjs tests/govkit/start-inputs.test.mjs tests/govkit/usage.test.mjs` · exit 0 · 4.6 s
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 27 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 1.039525
+      type: 'test'
+      ...
+    1..27
+    # tests 27
+    # suites 0
+    # pass 27
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4566.245713
+- task 2 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/text-limits.test.mjs` · exit 0 · 0.9 s
+    # Subtest: kit text: words are counted for a file, a removal and the whole of kit text
+    ok 46 - kit text: words are counted for a file, a removal and the whole of kit text
+      ---
+      duration_ms: 0.556803
+      type: 'test'
+      ...
+    1..46
+    # tests 46
+    # suites 0
+    # pass 46
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 807.396513
+- task 3 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/inputs.test.mjs tests/govkit/models.test.mjs tests/govkit/hold.test.mjs tests/govkit/follow-up.test.mjs` · exit 0 · 28.6 s
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 66 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 58.02399
+      type: 'test'
+      ...
+    1..66
+    # tests 66
+    # suites 0
+    # pass 66
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 28522.016704
+- task 4 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/install.test.mjs tests/govkit/launch.test.mjs tests/govkit/delivery-run.test.mjs` · exit 0 · 43.2 s
+    # Subtest: waiting repeats bounded wait calls across the full budget and reports timeout only when it is spent
+    ok 87 - waiting repeats bounded wait calls across the full budget and reports timeout only when it is spent
+      ---
+      duration_ms: 298.506955
+      type: 'test'
+      ...
+    1..87
+    # tests 103
+    # suites 4
+    # pass 103
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 43099.384307
+- task 5 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/check-route.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 57.1 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 106 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 30.107961
+      type: 'test'
+      ...
+    1..106
+    # tests 106
+    # suites 0
+    # pass 106
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 57079.025799
+- task 6 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/delivery-results.test.mjs` · exit 0 · 62.2 s
+    # Subtest: timing: two distinct runs of the same slow check give one warning with both measurements
+    ok 57 - timing: two distinct runs of the same slow check give one warning with both measurements
+      ---
+      duration_ms: 643.022558
+      type: 'test'
+      ...
+    1..57
+    # tests 57
+    # suites 0
+    # pass 57
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 62113.171347
+- task 7 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-return.test.mjs` · exit 0 · 48.9 s
+    # Subtest: pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+    ok 111 - pure timer math: wake-up times from times, legacy first plus ten-minute steps, first check sources, and timer names
+      ---
+      duration_ms: 0.398322
+      type: 'test'
+      ...
+    1..111
+    # tests 111
+    # suites 0
+    # pass 111
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 48887.677335
+- task 8 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/loop.test.mjs tests/govkit/complete-times.test.mjs tests/govkit/record.test.mjs` · exit 0 · 13.9 s
+    # Subtest: shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+    ok 73 - shared template instructions are emitted once across describe, newEntry, and plan drafts, and intent-review is removed
+      ---
+      duration_ms: 300.98333
+      type: 'test'
+      ...
+    1..73
+    # tests 73
+    # suites 0
+    # pass 73
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 13833.467579
+- task 9 · `node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.2 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 3 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 28.528393
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 129.635093
+
+## Mechanical check
+- Size: 43 files changed, +4185 -3538 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 5): - In `finding-core.mjs`, `findingsOf`, `roundsSince` and `unexplained` take `parseLedger` as an argument, and `finding.mjs` wraps them with `parseLedger` from `records.mjs`. Reason: `records.mjs` still imports `node:fs` until Task 2 extracts `records-core.mjs`, so `finding-core.mjs` cannot import it and still satisfy Task 1's transitive zero-I/O guard. The shell keeps every original signature; later cores can pass `parseLedger` from the future `records-core.mjs`. - `causeOf`, `groupRelated`, `unexplained`, `SETTLES` and `TOUCHES` were also moved to `finding-core.mjs` since they are pure and share the core's logic; `finding.mjs` re-exports them., task 2 (entry 6): - The cores take plain inputs where the old modules loaded kit files internally: `records-core.mjs` receives template text, record info, header keys and review questions from the `records.mjs` wrappers; `framework-core.mjs` has no kit-root file reads; `keepsSizeList` stays in `text-size.mjs` beside `measure` because it checks the filesystem. All existing module exports and call signatures remain unchanged., task 6 (entry 10): - `currentResult` in `deliver-core.mjs` takes its input-key and digest helpers as a parameter, and `deliver.mjs` wraps it with `inputKey`/`resultDigest` from `verification-run.mjs`; reason: the core must stay zero-I/O and its allowlist permits only `node:path`, while the existing signature and behaviour are unchanged. - Some additional pure helpers already present in `deliver.mjs` (snapshot predicates, list matching, text helpers) were moved alongside the named categories so the core owns all pure logic from the module., task 7 (entry 11): - The three packet builders (`researchPacket`, `tasksPacket`, `loopInputsOf`) and the retry/pinned checks need the caller's `sha1` digest or I/O-gathered facts. Following the `deliver-core.mjs` pattern, their pure decisions live in `hand-core.mjs`, while `hand.mjs` exposes thin wrappers with the original signatures; the other moved pure functions are directly re-exported.
+- Open or note findings in the evidence: 5.1 [note] `finding-core.mjs` exposes `findingsOf`/`roundsSince`/`unexplained` parameterized on `parseLedger` because `records.mjs` remains I/O until Task 2; Task 2/later core tasks should pass the parser from `records-core.mjs`.
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 360.7 s (expected 360 s)
+    Time: 360.7 s in the run, against 360 s at growing; 1146 tests
+    Test files over 150 s: none
+- Ran long: the project's check took 360.7 s (expected 360 s); it passed, and a follow-up is offered
+- Proof lines: task 1 a43707afd429; task 2 18b1d3897594; task 3 7d57a62b64aa; task 4 7b31e429b0b5; task 5 6a2a64c8b0fc; task 6 cf4b28564f45; task 7 6d382909edbe; task 8 c15c08b156f9; task 9 e50f1baaf898
+- Inputs: version 1 · project f2233ef585ff2420ac4f706ec5cfad579a804f98d7875db19db837565e95a6f5 · proof 1 bdcb6b1c92e4b7c963de1055a8182d14b2ce39ff02553712e6ac7b6e5b0c10a2 · proof 2 58ad8028cfbb75f3155ceea7f4c7836bb1c9b451229357e4041b43b311660f99 · proof 3 9cb188468dc50d14973d22436879168ddb6aeb55d5dee1d40b62a033d19e6e88 · proof 4 a265baf6bd6b9051dfac230792835322a0ef7ba077704b43858d6accd8ca7c0f · proof 5 137983fc3391a8b2e138ddfab8854b5de1ac5fd5d9bb7e799978de064329b643 · proof 6 6a5d9be95b17abc448243f9b30ed49dcba5669e8ca81d015f561188493cff85f · proof 7 f79543c5fa758a1fd93e3c899ebc335c12d8d8f6362e5ca2ed4079f07b0bcba3 · proof 8 2975c645dac9394ca127551ae63de72733e83dd0734945d7748c5b16a16b5e98 · proof 9 e3d35241e6e3d3e6785f5c31446e08776edffb1f4c9bfc656adaf5db553c8120
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed; task 7 passed; task 8 passed; task 9 passed
+- Checked on: code 5845bf70d5997e0ebdd83998bcdf4637948149e4 · default branch 39cbb706631d61b250d72a5d9a98c663749f3fd9 · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 6; differs from the task, task 7
+
+## What was corrected
+Added `RECORDS_BRANCH` to the `./paths.mjs` import on line 3 of `govkit/bin/lib/action-core.mjs` (+1 -1 since fresh review entry 14 at `1457ac898`), resolving delivery finding `14.1` (`ReferenceError: RECORDS_BRANCH is not defined` in `tests/govkit/open.test.mjs:677`).
+
+## Checked against
+Finding `14.1`, commit `f43dc8a2c`, Task 5 (`govkit/bin/lib/action-core.mjs`), and mechanical check `run 0002-c7eda695`: all 9 task proofs and the full 1146-test project check passed, zero files changed outside task write scopes, and zero regressions introduced.
+
+## Findings
+none
