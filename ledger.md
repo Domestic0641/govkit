@@ -8783,3 +8783,151 @@ Start `untangle-bin-lib-cycles` first (no dependencies, highest structural lever
 - `the-simple-work-cases-in-complete-merge-20261209`: taken up by `split-oversized-test-files`.
 - `design-a-fast-slow-test-lane-split-and-p-20261215`: left open as a separate follow-up after these refactoring items land.
 - Remaining open follow-ups in `review` are unrelated to this refactoring set and left open.
+
+---
+
+entry: 78
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: yes
+base: f27dde47b
+summary: Intent for unified-execution-loop and dependency update on research-completeness
+concerns: unified-execution-loop (execution, planning, sessions); research-completeness (research, sessions, review)
+checked: 2026-12-15T15:39:18.894Z
+recorded: 2026-12-15T15:43:59.368Z
+
+## Approved
+- item unified-execution-loop
+- item research-completeness
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: high: Changes core execution loop orchestration, task contract validation, hand assignment pinning, and three capability requirements; a defect could break worker dispatch, write-boundary enforcement, or recovery across all governed changes.
+- Openness: middle: Target direction (one loop, orthogonal parameters, cold retries, independently verifiable slicing) is clear, while exact verification-mode checks, profile retry ceilings, and legacy plan compatibility details are settled in Phase 2.
+- Reach: high: Touches plan, action, hand, loop, and deliver modules, kit standards (testing, refactoring), plan template, execute card, and three capabilities (execution, planning, sessions).
+
+### Item 1 of 2: Run all worker tasks through one loop as verifiable units
+
+- Capability: execution (existing), planning (existing), sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- execution: Every worker task runs serially through one code-owned loop with uniform isolation, write-boundary enforcement, and code-run verification.
+- planning: Tasks are sliced as independently verifiable units parameterized by profile, scope, and verification mode rather than a binary mechanical-eligibility switch.
+- sessions: The execution loop runs as a visible background task for all worker tasks and wakes the planner only at `Where: here` tasks, blockers, or completion.
+- Objective: Outcome, cost, and owner's time improve when preventable regressions are caught at every task boundary without waking the planner for routine hand-offs.
+
+**Why**
+
+Today only `cheap-executor` tasks marked mechanically eligible use the execution loop; every other worker task loses pre-launch snapshots, write-boundary checks, and code-run proof verification, and wakes the planner between tasks. Meanwhile, splitting tests, contract callers, or limit updates into separate tasks produces units that cannot pass proof on their own.
+
+**What changes**
+
+- One serial, code-owned execution loop dispatches every worker task (`Where: a worker`) as an isolated single-task unit, replacing the split between mechanical loop tasks and batched ordinary worker hands.
+- Each task is parameterized by three orthogonal dimensions instead of `Mechanical: eligible | ineligible`: starting profile with bounded retry/escalation ceilings by profile (zero automatic retries on expensive judgment/architect tasks), uniform pre-launch snapshot and write-boundary enforcement (`Write: none` for read-only), and explicit verification mode (`command`, `structural`, or `observation`).
+- Every worker task uses cold retries with a compact bounded failure-and-diff envelope when its profile and verification mode allow retries; `Where: here` tasks remain explicit loop-yield points back to the planner.
+- Every task must be an independently verifiable unit whose `Write` list includes all files needed to keep the repository self-consistent and green at that task boundary (production code, direct tests, affected callers, and ratcheted limit files), using expand-and-contract slicing for high-fan-out refactors.
+- Conflicting guidance in the testing and refactoring standards, plan template, and execute card is reconciled (dropping the separate-commit test-first rule in favour of red-before-green within the same task where needed, and aligning retry/dispatch wording with the unified loop).
+
+**You will see**
+
+- A plan with mixed-profile worker tasks (`cheap-executor`, `executor`, `normal-planner`, `strong-architect`) runs through one loop without waking the planner between worker tasks, stopping only at `Where: here` tasks, blockers, or completion.
+- Every worker task return is checked against its pre-launch snapshot, pinned `Write` list, and declared verification mode before advancing.
+- Tasks that change code, direct tests, contract callers, or limit files stay green at each task boundary, and `research-completeness` is ordered after this item.
+
+**Not included**
+
+- Adopting external orchestration stacks (such as Python/`uv`/SQLite) or weakening approvals, `delivery-review`, or independent review gates.
+- In-session Paseo repair turns (`paseo send` correction loops) — deferred; v1 keeps cold retries with a bounded failure-and-diff envelope.
+- A heuristic test-weakening assertion-diff flag in `deliver-check` — deferred to a follow-up to avoid language-specific false positives.
+- Changing how `research-completeness` implements research evidence rules (only ordering it after this item).
+
+### Item 2 of 2: Research must be complete before decisions rely on it
+
+- Capability: research (existing), sessions (existing), review (existing)
+- Depends on: mechanical-execution-loop, item 1
+
+**Contributes to**
+
+- research: Decisions rest on complete, checked evidence and unfinished investigations resume at the gaps.
+- sessions: Time estimates monitor progress without ending research.
+- review: Reviewers receive the right research for the work they judge.
+- Objective: Outcome and cost improve when omissions cannot silently shape decisions and completed checks are not repeated.
+
+**Why**
+
+A worker can skip checks or stop at a time limit and still submit an apparently complete answer. Reviewers can miss the evidence, and a replacement worker can repeat finished work.
+
+**What changes**
+
+- For each decision the planner sets out the questions, sources, evidence needed and what counts as done, splitting large investigations into separately checkable pieces.
+- The kit rejects detectable omissions and mismatches. The planner must judge whether the evidence supports the decision before recommending it, even on short paths.
+- Research has no arbitrary deadline. Estimates guide monitoring only; a real obstacle needs evidence of what failed and what would unblock it.
+- Progress survives interruption or restart. Only gaps and invalidated evidence go back for work, not checks already verified.
+- Plan and delivery reviewers get all relevant research, including corrections and task evidence, linked to the decision it supports. The same code that coordinates execution assigns research checks, validates returns and recovers gaps without waking the planner for routine work.
+
+**You will see**
+
+- A plausible answer that skips a required check stops approval and names the gap.
+- A worker making progress continues past the estimate; after interruption the next worker receives the evidence and only outstanding checks.
+- A reviewer can trace every relevant conclusion, even when citations span several bullets.
+
+**Not included**
+
+- Changing model selection, general worker policy, test time limits or who reviews.
+- Requiring fresh research where existing evidence settles the decision, or widening outside research beyond what the risk and choices warrant.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- Taken up by unified-execution-loop: a-handed-worker-commits-nothing-and-a-ro-20261204 (resolves worker-commits-nothing vs. separate-commit test-first conflict), decompose-multi-guard-tasks-into-smalles-20261214 (task slicing for loop execution), workers-of-one-plan-that-name-the-same-f-20261214 (serial single-task loop prevents parallel same-file clobbering).
+- Left open (adjacent or separate scope): choose-the-tests-a-change-runs-from-the-20261209, a-trial-harness-script-that-makes-the-pr-20261209, the-fake-paseo-s-base-answers-have-no-ag-20261208, no-test-makes-a-workspace-s-archive-fail-20261208, an-escalation-ladder-and-an-inbox-where-20261207, a-project-s-slow-lane-runs-apart-from-th-20261206, a-later-item-on-model-selection-and-cont-20261204, regenerate-govkit-docs-what-every-record-20261209, the-reader-drops-with-nothing-said-a-lin-20261208, a-governed-plan-cannot-carry-a-folder-wr-20261214, a-loop-record-is-only-as-safe-as-every-p-20261214, workercheck-waits-a-whole-wait-budget-pe-20261214, on-retry-move-up-a-profile-tier-instead-20261214, revisit-task-model-assignment-and-use-of-20261214.
+- Offered follow-ups: none.
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Run all worker tasks through one loop as verifiable units (unified-execution-loop); item 2, Research must be complete before decisions rely on it (research-completeness).
+
+Recommended next step: Start `unified-execution-loop` next (no unmet dependencies, since `untangle-bin-lib-cycles` is already delivered in `main`), before `research-completeness` is planned or built.
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner requested Phase 1 planning to unify govkit's task execution loop and enforce independently verifiable task slicing: replacing the binary `Mechanical: eligible | ineligible` gate with one serial loop for all `Where: a worker` tasks parameterized by starting profile with profile-bounded retry/escalation ceilings, uniform pre-launch snapshot and write-boundary enforcement (dropping multi-task batching), and explicit verification mode (`command`, `structural`, `observation`), while keeping `Where: here` as planner yield points and reconciling conflicting testing/refactoring/plan/execute guidance so every task is self-consistent and green at its boundary. Four parallel research workers audited recent ledgers, code seams, Paseo repair vs. cold retries and `deliver-check` heuristics, and policy/standards/follow-ups. The owner ruled out adopting SSSF's external Python/`uv`/SQLite runtime stack, weakening approvals or `delivery-review`, or starting Phase 2 before approval. Research ruled in cold retries for v1 and deferring both in-session Paseo repair and a heuristic test-weakening diff flag.
+
+## Research relied on
+- Report 1 (recent ledger audit): across 15 delivered plans, 60 tasks were `Mechanical: ineligible` and 119 delivered task returns caused purely mechanical `next`/`hand` planner wakes; delivery review repeatedly caught snapshot-incompatible proofs, project-check regressions, and unplanned edits that uniform task-return snapshots and proof execution would catch earlier.
+- Report 2 (code seam audit): `untangle-bin-lib-cycles` is already delivered at base `f27dde47b` (no blocking dependency remains); mapped every `Mechanical: eligible`, `LOOP_PROFILES`, `leadingWorkerTasks`, and `hand.json.assignment` seam across `plan.mjs`, `action.mjs`, `hand.mjs`, `deliver.mjs`, `loop-core.mjs`, and `loop.mjs`, and classified what to delete vs. parameterize.
+- Report 3 (repair mechanics & test-weakening guard): recommended keeping cold retries with a bounded failure-and-diff envelope for v1 (deferring Paseo in-session repair) and deferring a heuristic test-weakening diff flag in `deliver-check` to a follow-up.
+- Report 4 (policy, standards & follow-ups): listed all conflicting lines across `capabilities/planning.md` (R16), `capabilities/execution.md` (R7), `capabilities/sessions.md` (R13), `govkit/standards/testing.md`, `govkit/standards/refactoring.md`, `govkit/records/plan.md`, and `govkit/cards/execute.md`; noted zero byte headroom in `govkit/text-limits.txt` and `govkit/start-limits.txt`; recommended adding `unified-execution-loop` to `research-completeness`'s dependencies.
+
+## Capabilities and overlaps
+- `execution` (R7): governs how worker tasks are dispatched, isolated, verified, and retried by deterministic code.
+- `planning` (R16): governs how plans slice tasks into independently verifiable units with explicit profile, `Write`/`Read` boundaries, and verification mode.
+- `sessions` (R13): governs the visible background loop and when the planning session is woken.
+- Overlap with `research-completeness` (open wanted item, no plan yet): kept apart by updating `items/research-completeness.md` to depend on `unified-execution-loop` so it builds on the unified loop contract instead of the retiring mechanical-only interface.
+- Overlap with `untangle-bin-lib-cycles`: already delivered in `main` at `f27dde47b`; no remaining overlap or blocker.
+
+## Why these items
+One new item (`unified-execution-loop`) is the fewest items needed: unifying the loop without fixing task slicing leaves tasks unable to pass proof on their own, and fixing slicing without unifying the loop leaves non-cheap tasks without uniform snapshots, write-boundary checks, or automated hand-off. Updating `research-completeness` only adds the ordering dependency so it does not target a retiring loop contract.
+
+## What comes next
+Start `unified-execution-loop` next (no unmet dependencies, since `untangle-bin-lib-cycles` is already delivered in `main`), before `research-completeness` is planned or built.
+
+## Follow-ups read
+- Taken up by `unified-execution-loop`: `a-handed-worker-commits-nothing-and-a-ro-20261204` (resolves worker-commits-nothing vs. separate-commit test-first conflict), `decompose-multi-guard-tasks-into-smalles-20261214` (task slicing for loop execution), `workers-of-one-plan-that-name-the-same-f-20261214` (serial single-task loop prevents parallel same-file clobbering).
+- Left open (adjacent or separate scope): `choose-the-tests-a-change-runs-from-the-20261209`, `a-trial-harness-script-that-makes-the-pr-20261209`, `the-fake-paseo-s-base-answers-have-no-ag-20261208`, `no-test-makes-a-workspace-s-archive-fail-20261208`, `an-escalation-ladder-and-an-inbox-where-20261207`, `a-project-s-slow-lane-runs-apart-from-th-20261206`, `a-later-item-on-model-selection-and-cont-20261204`, `regenerate-govkit-docs-what-every-record-20261209`, `the-reader-drops-with-nothing-said-a-lin-20261208`, `a-governed-plan-cannot-carry-a-folder-wr-20261214`, `a-loop-record-is-only-as-safe-as-every-p-20261214`, `workercheck-waits-a-whole-wait-budget-pe-20261214`, `on-retry-move-up-a-profile-tier-instead-20261214`, `revisit-task-model-assignment-and-use-of-20261214`.
+- Offered follow-ups: none.

@@ -30,6 +30,7 @@ Checking only the form lets thin answers pass. Without recovery and complete rev
 
 ## Depends on
 - `mechanical-execution-loop`: Reuse the proven dispatch and recovery machinery with research evidence rules.
+- `unified-execution-loop`: Build research dispatch and recovery on the unified loop contract rather than the retiring mechanical-only loop interface.
 
 ## Capability: research
 
@@ -194,11 +195,11 @@ Plan and delivery reviewers receive every relevant research result for their rev
 - kind: item
 - record: items
 - action: planning
-- route: intent approved
-- date: 2026-12-14
-- session: 01a26db4-c077-777f-a8a4-7309577cf2f8
+- route: intent approved and planning
+- date: 2026-12-15
+- session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
 - authority: yes
-- base: ab9e7643bb845f6911fe303266311eaed6c0d0a8
+- base: f27dde47b813208aebfdbea1a0f0eec09731b490
 - summary: Research must be complete before decisions rely on it
 - status: wanted
 - note:

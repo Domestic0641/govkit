@@ -24944,3 +24944,604 @@ none needed (repository-only inspection; no web search).
 
 ## Supersedes
 none
+
+---
+
+entry: 307
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Audit the last 10–15 delivered plans under plans/ for Mechanical: ineligible causes, planner wakes, and preventable delivery-review findings
+concerns: execution, planning, sessions
+status: open
+
+## Question
+Across the last 10–15 delivered plans under `plans/` (including `all-failing-tests-visible`, `atomic-task-slicing`, `cards-trimmed`, `govkit-pure-cores`, `fast-test-suite-under-2m`, `hosted-project-refactor-process`, and `live-convergence`), what caused each `Mechanical: ineligible` task to be ineligible, how many planner wakes were purely mechanical `next`/`hand` orchestration, and which delivery-review findings would have been caught at task return under uniform pre-launch snapshots and proof execution? This settles the concrete problem evidence and which verification modes and guardrails are needed in v1.
+
+## Where to look
+Delivered plans and ledgers under `plans/` (especially `all-failing-tests-visible`, `atomic-task-slicing`, `cards-trimmed`, `govkit-pure-cores`, `fast-test-suite-under-2m`, `hosted-project-refactor-process`, `live-convergence`, plus 3–8 other recent delivered plans).
+
+## Budget and stop
+Up to 15 delivered plans; stop once ineligible causes, mechanical planner wakes, and preventable delivery-review findings are tabulated with concrete plan/task citations.
+
+## Handed to
+Handed to a research worker so the planning session stays within its file-read budget and gets a complete ledger audit.
+
+---
+
+entry: 308
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Trace every code seam coupled to Mechanical: eligible, LOOP_PROFILES, leadingWorkerTasks, and hand.json.assignment
+concerns: execution, sessions
+status: open
+
+## Question
+Where is every branch coupled to `Mechanical: eligible`, `LOOP_PROFILES`, `leadingWorkerTasks` batching, and `hand.json.assignment` across `plan.mjs`, `action.mjs`, `hand.mjs`, `deliver.mjs`, `loop-core.mjs`, and `loop.mjs` (accounting for the module extractions planned in `change/codebase-and-test-refactor` / `untangle-bin-lib-cycles`), and what dual-path code can be deleted versus parameterized in `loop-core.mjs`? This settles the item boundaries, dependency on `untangle-bin-lib-cycles`, and the exact surface of the unified loop.
+
+## Where to look
+`govkit/bin/lib/` (`plan.mjs`, `action.mjs`, `hand.mjs`, `deliver.mjs`, `loop-core.mjs`, `loop.mjs`, and any callers), plus the approved plan for `untangle-bin-lib-cycles` (`change/codebase-and-test-refactor` or its plan record).
+
+## Budget and stop
+Complete repository grep and read of the named modules and `untangle-bin-lib-cycles` plan; stop once every coupled seam is listed with file/symbol locations and classified as delete vs. parameterize.
+
+## Handed to
+Handed to a research worker to map all code seams without consuming the planning session's context.
+
+---
+
+entry: 309
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Assess Paseo in-session repair vs. cold retries in launch.mjs and lightweight test-weakening diff flags in deliver-check
+concerns: execution, review, sessions
+status: open
+
+## Question
+(1) Does `launch.mjs` / Paseo cleanly support sending a bounded correction turn to an existing worker session (in-session repair) versus cold retries with a compact typed failure envelope, and which is simpler and safer for v1? (2) Is a lightweight mechanical diff flag in `deliver-check` (e.g., flagging net deleted assertions or modified test expectations) worth including in v1 or deferring? This settles the retry mechanism and whether test-weakening detection belongs in this item or a follow-up.
+
+## Where to look
+`govkit/bin/lib/launch.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/loop-core.mjs`, `govkit/bin/lib/deliver.mjs`, and Paseo CLI usage in `govkit/`.
+
+## Budget and stop
+Read the launch/loop/deliver modules and Paseo invocation paths; stop once both questions have a clear, evidence-backed recommendation for v1 vs. defer.
+
+## Handed to
+Handed to a research worker to inspect `launch.mjs` and `deliver.mjs` in detail.
+
+---
+
+entry: 310
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Audit conflicting policy/standards lines, open follow-ups, and research-completeness dependencies for unified loop and task slicing
+concerns: planning, execution, sessions, review, research
+status: open
+
+## Question
+Which exact lines conflict across `capabilities/planning.md` (R16), `capabilities/execution.md` (R7), `capabilities/sessions.md` (R13), `govkit/standards/testing.md`, `govkit/standards/refactoring.md`, `govkit/records/plan.md`, and `govkit/cards/execute.md`; which open follow-ups on `records` overlap with task slicing, hand grouping, or loop execution; and should `wanted/research-completeness.md` update its dependencies to depend on this unified-loop item? This settles the exact capability requirement changes, text-limit budget impact, follow-up triage, and dependency ordering.
+
+## Where to look
+`capabilities/planning.md`, `capabilities/execution.md`, `capabilities/sessions.md`, `govkit/standards/testing.md`, `govkit/standards/refactoring.md`, `govkit/records/plan.md`, `govkit/cards/execute.md`, `govkit/text-limits.txt`, `wanted/research-completeness.md`, and `govkit follow-up list --status open`.
+
+## Budget and stop
+Complete audit of the listed files and all open follow-ups touching planning, execution, sessions, review, and research; stop once every conflict, overlapping follow-up, and dependency update is listed.
+
+## Handed to
+Handed to a research worker so all policy, standards, and follow-up overlaps are inventoried completely.
+
+---
+
+entry: 311
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Cold retries with a bounded failure-and-diff envelope are the simpler and safer v1 retry mechanism; Paseo can queue a message to an existing session but the launcher exposes it only as a one-way notice, and the current hand, snapshot and attribution machinery is built around one worker and one hand per attempt, so in-session repair should be deferred. A mechanical test-weakening diff flag in deliver-check is not required by the mechanical-check requirement and would be a language-specific heuristic prone to false flags, so it should be deferred to a follow-up rather than added in v1.
+concerns: execution, review, sessions
+answers: 3
+outcome: answered
+
+## Answer
+
+### Question 1 — in-session repair vs cold retries
+
+**Observed.** The current loop already implements cold retries. `govkit/bin/lib/loop-core.mjs:141-156` (`failureSignature`, `decideAttempt`) decides pass, stop on timeout or repeated identical failure, one retry, one escalation to `executor`, then stop. On each attempt `govkit/bin/lib/loop.mjs:200-205` dispatches a fresh hand (`unit: 'tasks'`, loop identity with `run/task/attempt/profile/failure/diff`); the retry is a new hand folder and a new worker, confirmed by `tests/govkit/loop-integration.test.mjs:66-106` ("the retry is a fresh hand-over"). The retry envelope is compact and bounded: `govkit/bin/lib/hand-core.mjs:179-206` (`LOOP_MAX = 4000`, `loopPacket`) carries only the task scope, pinned terms, bounded failure text and current diff; `loop-core.mjs:277-315` and `loop.mjs:200-226` record the failure/diff bounded at 4000 characters and read the current diff from `git diff HEAD -- . ':(exclude).govkit'`. The record is typed (`verdict`, `signature`, `profile`, blocker kind), while the text handed to the worker is plain bounded failure output and diff, not structured JSON. `govkit/bin/lib/hand-core.mjs:246-265` and `hand.mjs:147-148` enforce that a retry pins the same task terms and that prior edits stay attributable inside the task's Write list.
+
+Paseo does support sending a message to an existing agent: the CLI is 0.20.1 and `paseo send --help` offers `--prompt`, `--prompt-file`, `--behavior queue|steer|interrupt`, `--no-wait`, and `--json`; `paseo wait` waits for an agent to become idle. However, `govkit/bin/lib/launch.mjs:411-419` (`notifySession`) wraps only `paseo send <session> --behavior queue --no-wait <text>` as a one-way notice, and `govkit/bin/lib/launch-core.mjs:23-41` exposes `notify` as a session-wake operation, not a repair operation. The only other session wait is `waitWorker` (`launch.mjs:480-511`), and the plain `cli` launcher has no `notify` or session-messaging operation at all (`launch-core.mjs:32-36`: only `start`, `state`, `lastWords`). The current hand model assumes a fresh worker per attempt: a new hand folder receives one `result.md`, and filing closes the worker session; a retry also takes a fresh worktree baseline and re-checks the write boundary (`loop-core.mjs:251-315`, `319-405`). An in-session correction turn would need to reuse one worker across attempts, distinguish a new result from the old `result.md`, preserve or extend per-attempt baselines and retry-boundary checks, handle `send` that waits vs `--no-wait`, and define what happens on the CLI fallback where messaging does not exist. It is not cleanly supported by the existing launcher/hand abstraction today.
+
+**Inference.** For v1, keep cold retries with the compact bounded failure envelope. Cold retries are simpler because they reuse the existing hand, hand folder, worker-state, retry-boundary and write-boundary paths with no new host operation or state transition; they are safer because each attempt has a clean result file, a fresh baseline and a fresh worker identity, avoiding ambiguous correction turns, stale results and dependence on Paseo-only queue semantics. If richer context is wanted, a compact typed envelope can be added to `loopPacket` (for example blocker/verdict and expected proof fields) without changing the retry topology. Defer in-session repair; it is a host-level feature change, not a v1 loop necessity. Confidence: high on observed code shape; moderate on any Paseo implementation detail beyond the inspected CLI help, since I did not run a live session repair.
+
+### Question 2 — lightweight test-weakening diff flag in deliver-check
+
+**Observed.** `govkit/bin/lib/deliver.mjs:421-580` (`deliverCheck`) already produces mechanical observations: per-task proof verdicts, changed files, size in added/removed lines, unplanned files, named-but-unchanged files, evidence differing from the task, open/note findings, project check result, and timed-out/long runs. Its flags currently come only from deterministic facts (`deliver.mjs:475-541`): proof failed/timed out, proof observation only, unplanned file count, differs-from-task, malformed `govkit.yaml`, and project check failed/timed out. `govkit/bin/lib/deliver-core.mjs:246-256` renders them on the single `flags:` line, `flagsOf` (`deliver-core.mjs:98`) reads them, and `freshDecision` (`deliver-core.mjs:298-337`) forces a fresh delivery reviewer when any flag is present. The mechanical check in the capability (`capabilities/review.md:70-80`) says the command checks proofs, compares changed files with planned files, runs the project check and writes what it observed; it does not require assertion-diff analysis. The planning capability (`capabilities/planning.md:268-271`, "A worker weakens a check") fixes assignment identity, scope, read/write boundaries and proof against the committed task; `govkit.yaml` has no test-file glob or assertion-syntax setting (`govkit/bin/lib/config.mjs:1-30`), and the kit's checks run over generic projects.
+
+**Inference.** A heuristic that flags "net deleted assertions" or "modified test expectations" is not a deterministic file/verdict observation: it needs language- and framework-specific parsing or line-pattern guessing, will false-positive on legitimate test refactors, splits, renamed helpers and updated expectations, and will miss commented-out, helper-weakened or otherwise obfuscated assertions. Because any flag forces a fresh delivery reviewer (`deliver-core.mjs:326`), false positives raise cost and owner delay, and the flag could give false assurance if treated as proof that tests were not weakened. The real defence for v1 is the existing one: pinned task terms and write boundaries, proof executed in code, unplanned-file flags, evidence review, and the delivery review itself. Defer a test-weakening diff flag to a follow-up that can define the project-specific or language-specific signal and measure false positives; do not include a heuristic flag in this item's v1. Confidence: high on current deliver-check surfaces and absence of config; moderate on the exact false-positive rate because no prototype was built.
+
+## Repository surfaces
+
+- `govkit/bin/lib/launch.mjs` — launcher operations; `notifySession` at 411-419 wraps only queued non-blocking `paseo send`, `waitWorker` at 480-511 waits for idle, `startWorker` at 148-229 starts a fresh worker. `exists`.
+- `govkit/bin/lib/launch-core.mjs` — operation matrix at 23-41; Paseo has `notify`/`wait`, plain `cli` lacks them. `exists`.
+- `govkit/bin/lib/loop.mjs` — execution policy/host at 195-228 dispatches a fresh hand per attempt and captures bounded failure/diff; notifies planner only at boundaries. `exists`.
+- `govkit/bin/lib/loop-core.mjs` — retry/escalation decisions at 141-156, dispatch/collect/failAttempt at 251-432, bounded text and failure signatures. `exists`.
+- `govkit/bin/lib/hand-core.mjs` — `loopIdentity` and `loopPacket` at 167-226 carry bounded failure and diff into a minimal packet; retry boundary at 246-265. `exists`.
+- `govkit/bin/lib/hand.mjs` — loop hand start/filing/close and retry-boundary check; worker per hand, result in one hand folder. `exists`.
+- `govkit/docs/hand-over.md` — "The launcher" table at 41-63 lists notify/wait; loop packet and retry section at 557-563. `exists`.
+- `tests/govkit/loop.test.mjs` — retry test at 121-132; same-failure/timeout test at 283-290; pure retry decisions at 329-339. `exists`.
+- `tests/govkit/loop-integration.test.mjs` — real execution loop retry proof at 66-106. `exists`.
+- `tests/govkit/loop-hand.test.mjs` — retry packet bounded failure/diff at 47-54; retry-boundary tests at 304-338. `exists`.
+- `govkit/bin/lib/deliver.mjs` — `deliverCheck` flags and observations at 421-580; `changedLines` at 315-319; `changeKinds` at 321-325. `exists`.
+- `govkit/bin/lib/deliver-core.mjs` — `flagsOf` 98, `mechanicalCheck` 246-256, `freshDecision` reviewing flags 298-337. `exists`.
+- `govkit/bin/lib/config.mjs` — settings schema has no test-pattern or assertion-analysis settings. `exists`.
+- `capabilities/review.md` — mechanical check requirement at 70-80. `exists`.
+- `capabilities/planning.md` — "A worker weakens a check" scenario at 268-271. `exists`.
+- `govkit/standards/testing.md` — testing guidance; no mechanical assertion-diff detector. `exists`.
+- A `deliver-check` assertion/test-weakening diff flag — `missing`; searched `deliver.mjs`, `deliver-core.mjs`, `config.mjs`, tests and capabilities.
+- A Paseo in-session correction/repair operation in the launcher — `missing`; searched `launch.mjs`, `launch-core.mjs`, `hand.mjs`, `loop.mjs`, docs and tests.
+
+## External sources
+
+- Local Paseo CLI version 0.20.1, `paseo --version`, `paseo send --help`, `paseo wait --help` on the host on 2026-12-15. Showed `send` accepts an existing agent, prompt text/files, behavior (`queue`, `steer`, `interrupt`), `--no-wait`, and `--json`; `wait` waits for idle with `--timeout`. No higher-level correction-turn contract or stable per-turn result envelope is exposed beyond sending a message and waiting for idle.
+
+## What this changes
+
+- Rules in cold retries for v1: the existing one-retry, one-escalation loop with a bounded failure/diff packet stays the retry mechanism; no in-session repair dependency is added to `launch.mjs` or the loop state machine.
+- Rules out adding Paseo `send` as a v1 repair path; it can remain only as the one-way planner wake it already serves.
+- Rules out a heuristic test-weakening diff flag in v1 `deliver-check`; keep the existing deterministic flags. A follow-up may revisit an opt-in or language-specific check if a real weakening gap is observed.
+
+## Not checked
+
+- Did not run a live Paseo session, send a real correction turn, or verify daemon behavior beyond the CLI help and the existing fake-host tests.
+- Did not prototype an assertion/test-expectation diff detector or measure false positives across languages and test frameworks.
+- Did not inspect branch/plan files for `unified-execution-loop` beyond the main checkout at `f27dde47b`; the plan itself was not present as a committed plan folder on main.
+
+## Supersedes
+
+none
+
+---
+
+entry: 312
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Across the last 15 completed plans, 60 tasks were explicitly Mechanical: ineligible, mainly for judgment, cross-module refactoring, exact wording or pinned contracts; 136 worker deliveries returned to the planner and 119 of those returns preceded another task as purely mechanical next/hand wakes; delivery review repeatedly caught snapshot-dependent proofs, project-check failures, unplanned edits, incomplete regression coverage and missed timing targets that task-return proof execution on a uniform launch snapshot would have caught earlier.
+concerns: execution, planning, sessions
+answers: 1
+outcome: answered
+
+## Answer
+
+### Scope and method (observation)
+
+Audited the 15 most recent completed plans with task metadata and ledgers: `all-failing-tests-visible`, `atomic-task-slicing`, `cards-trimmed`, `govkit-pure-cores`, `fast-test-suite-under-2m`, `hosted-project-refactor-process`, `live-convergence`, `codebase-and-test-refactor`, `kit-logic-testable-in-memory`, `delivery-check-coordination`, `execution-loop-fixes`, `reuse-passing-project-check`, `starts-show-only-what-is-needed`, `mechanical-execution-loop`, and `convergence-hardening`. I read their `plan.md` task headers/Mechanical/Profile/Where lines, their `ledger.md` delivery-review findings and evidence entries, `.govkit/sessions/*.json` start metadata, and `.govkit/hand/*/hand.json` inventory. Older plans such as `all-failing-tests-visible`, `atomic-task-slicing` and `cards-trimmed` predate the explicit `Mechanical:` line and show eligibility through `Profile`/`Where`; they are not counted as ineligible.
+
+### Causes of `Mechanical: ineligible` tasks (observation)
+
+There are 60 such lines in the 15 plans: 9 in `govkit-pure-cores`, 10 in `fast-test-suite-under-2m`, 2 in `hosted-project-refactor-process`, 2 in `live-convergence`, 3 in `codebase-and-test-refactor`, 8 in `kit-logic-testable-in-memory`, 21 in `delivery-check-coordination`, 2 in `execution-loop-fixes`, and 3 in `mechanical-execution-loop`. The causes fall into these recurring groups:
+
+- **Final wording or editorial judgment**: 5 explicit cases (for example `live-convergence` documentation wording; `mechanical-execution-loop` hand-over documentation; `hosted-project-refactor-process` standard wording and text limits; `delivery-check-coordination` final wording; `execution-loop-fixes` owner-worded records changes). Related exclusions also require preserving exact existing wording, pinned contract strings or byte-identical packet output (`kit-logic-testable-in-memory`).
+- **Cross-module or structural refactoring with seam judgment**: 14 cases. Examples: extracting pure cores from large mixed I/O modules while preserving exports (`govkit-pure-cores`, 8); multi-module state extraction and hook decoupling (`codebase-and-test-refactor`, 3); pure/I/O and routing extraction preserving transitions and real-git coverage (`kit-logic-testable-in-memory`, 3); core state machine and dual-policy contract (`mechanical-execution-loop`, 1); cross-module CLI/routing/ledger wiring (`mechanical-execution-loop`, 1).
+- **Design of fixtures, isolation, or performance work**: about 15 cases in `fast-test-suite-under-2m` and `kit-logic-testable-in-memory`, including fixture caching/isolation, classifying pure-decision versus real-git subtests, optimizing real-git setup, pristine-token tracking, and selecting/deleting tests without losing coverage.
+- **Pinned contracts, coverage preservation, or ratchets**: 8 or more cases, including the checked-in ratchet baseline (`govkit-pure-cores`), exact wordings/branches and pinned strings (`kit-logic-testable-in-memory`), preserving all assertions during test deletion (`fast-test-suite-under-2m`), and preserving real merge/clone tests.
+- **Authority, security, provenance or other judgment**: 14 cases, mainly in `delivery-check-coordination` (shared authority semantics, process ownership/timeout, terminal provenance, hand-off judgment, merge/trusted settings, notification/timing provenance, review/approval, evidence/proof equivalence) and `execution-loop-fixes` (owner-approved records-branch edits).
+- **Intentional pre-fix regression or test-only red state**: 11 cases: 10 tasks in `delivery-check-coordination` marked "observes an intentional pre-fix regression", plus the test-only hand in `execution-loop-fixes`.
+- **Real host/live trial**: 1 case in `live-convergence` (bounded live trial with host setup judgment and audit reporting).
+- **Contract tests before implementation**: 1 case in `hosted-project-refactor-process` because planned contract tests cannot be bent to code without a plan correction.
+
+Inference: the boundary is not "small versus large" alone. Tasks stayed ineligible when the observable outcome depended on a judgment the worker could not make safely (wording, authority, design/seams, trade-off or intentional red), even where files or changes were few.
+
+### Mechanical planner wakes (observation and estimate)
+
+Across the 15 ledgers there are 223 evidence entries from execution: 136 worker entries delivered, 82 worker entries routed to findings, 2 loop-handled deliveries, and 3 planner/here entries. The 82 findings returns required repair routing or judgment and are not counted as purely mechanical. Of the 136 delivered worker returns, 15 are the final task delivery for a plan (leading to delivery review rather than handing another task), and 2 were handled by the loop, leaving **119 delivered task returns that were followed by a mechanical `next`/`hand` wake**. If final-task `next` routing is included, the ceiling is 134; the 119 figure is the conservative count of clearly mechanical hand-off wakes. The 2 loop-handled entries in `starts-show-only-what-is-needed` show the intended reduction: the loop filed work and woke the planner only for verification/repair, not every task return.
+
+Limits: session JSON records only one start slot per `plan:action` and overwrites earlier starts, so no independent per-wake timestamp log exists. This count reconstructs wakes from ledger task-return records and worker fields, not from host event logs; owners' own session activity outside funded task returns is not counted.
+
+### Delivery-review findings preventable at task return (observation)
+
+Most delivery-review findings across the audited plans were visible from the returned state and a mechanical check, not from later design debate:
+
+- **Snapshot-incompatible proofs**: `live-convergence` Task 4's `git diff` proof exited 1/129 when run in a materialized snapshot without `.git`; `all-failing-tests-visible`, `codebase-and-test-refactor` and `kit-logic-testable-in-memory` Task 1 proofs likewise failed on `.git` or cwd assumptions; `execution-loop-fixes` had `bin/govkit items --ready` fail without Git metadata. A uniform launch snapshot plus a pre-return proof run would catch all of these at the task boundary.
+- **Project-check regressions from completed tasks**: missing imports/undefined symbols and broken callers were found only in delivery review: `cards-trimmed` (`action-intent` rule list), `govkit-pure-cores` (`RECORDS_BRANCH` missing import), `fast-test-suite-under-2m` (six failures across Tasks 2/4/5, then Task 8 assertion failures), `codebase-and-test-refactor` (missing `DONE_IN_PLACE`, stale `sessionNow` import), `kit-logic-testable-in-memory` (Task 6 `routeRun` broke 84 tests; Task 7 broke `open.test.mjs`), `starts-show-only-what-is-needed` (`roundsText(repo, t.name)`, drafted-stage test weakened), and `atomic-task-slicing` (shared fixture and compatibility failures). Running the focused proof and the affected project check on the returned snapshot before accepting the task would have returned these to the worker immediately.
+- **Unplanned scope and weakened checks**: `all-failing-tests-visible` delivered an unplanned `adoptedCheck` change; `starts-show-only-what-is-needed` altered `open.test.mjs` to match a bug; `atomic-task-slicing` repeatedly weakened observation assertions or widened assignment boundaries; `convergence-hardening` had forged-base gaps and incomplete regression proofs. A pre-launch write/read pin plus diffing the return against the pinned task, and refusing changed test/proof criteria unless authorized, addresses these mechanically.
+- **Evidence/draft integrity**: `convergence-hardening` found a stale-evidence exception accepting a forged base and a skeleton entry left after regeneration that made a later complete receipt undeliverable. Binding evidence base to the recorded commit/parent and validating the ledger draft after each filing catches both at return/filing.
+- **Performance targets and coverage replacement**: `fast-test-suite-under-2m` and `kit-logic-testable-in-memory` repeatedly found the project check still over target (290.8 s, 262.5 s, 373.1 s, 400.1 s) or converted tests not replaced. Measuring elapsed time and expected test set at return, with explicit fail conditions, catches this before review.
+- **Whole-item authority and review sequencing**: `all-failing-tests-visible`'s unapproved follow-up inclusion and `convergence-hardening`'s `touches: delivery` mis-settlement are governance checks; the mechanical part (scope diff against approved item) is still checkable before delivery review.
+
+Confidence: high for observed ledger facts and counts; medium for the exact causal grouping of ineligible reasons and for the 119 wake estimate (because two plans predate the explicit field and session records do not preserve every wake).
+
+### Verification modes and guardrails for v1 (inference)
+
+1. **Uniform pre-launch snapshot and immutable assignment**: at hand-off, capture the exact base tree and manifest for the task, persist the worker identity, write/read paths and proof command before launch, and compute the return diff against that pinned base rather than the current dirty tree. Fail closed if the baseline is missing, malformed or only partially captured. Include enough checked-out VCS metadata or require snapshot-safe proofs; never let a proof depend on an ambient `.git` or cwd that the snapshot does not provide.
+2. **Code-run proof at task return**: run the approved proof command in the same isolated snapshot before accepting worker evidence; record exit, output and duration as first-class result data; never accept a worker's claim or self-reported exit. Make proof commands explicitly snapshot-safe and reject proofs that assume workstation state.
+3. **Boundary and criteria guard**: compare returned changes against the task's write scope and fail on out-of-scope or unplanned edits; reject changed proof/test criteria or weakened assertions unless the task explicitly authorizes them; verify unchanged evidence against the recorded execution parent/commit, not just any in-window base.
+4. **Affected project check and timing at return**: when a task changes shared modules, run the affected test files or project check before handing the next task; measure elapsed time against the plan's target in the same runtime and return over-target results to the worker. For test-conversion tasks, verify the old slow tests were actually removed/replaced, not merely supplemented.
+5. **Draft and receipt validation**: after every filing, validate that the ledger has exactly the expected filed entries with no unanswered skeleton and that submission/complete-receipt checks pass for a second task and restart.
+6. **Keep non-mechanical work out of the loop**: eligibility should continue to exclude final wording, cross-module/design refactors, authority/security/timing judgment, intentional red/fix-observation tasks, and live-host trials; those return to a planner/executor with the snapshot and proof guardrails still applied for scope and provenance.
+
+## Repository surfaces
+
+- `plans/*/plan.md` and `plans/*/ledger.md` — task eligibility lines, delivery-review findings, evidence returns for the 15 audited plans; `exists` and central evidence for this report.
+- `.govkit/sessions/*.json` — action-start records keyed by plan/action, with section hashes; `exists but not used` for per-wake counts because entries are overwritten.
+- `.govkit/hand/*/hand.json` — surviving worker hand metadata (mostly research hands; task hand directories are not retained for most audited plans); `exists but not used` as the main count source.
+- `capabilities/planning.md` (R16, eligibility scenario) — defines when a task is marked eligible and requires a reason when excluded; `exists`, binds the wording observed in the plans.
+- `capabilities/execution.md` (R6–R7) — defines worker non-commit returns, loop dispatch, code-owned write-boundary/proof checks, retry/escalation and recovery; `exists`, current capabilities the v1 guardrails must fit.
+- `capabilities/review.md` (R4) — mechanical checks before review; `exists`, relevant to moving checks earlier.
+- `capabilities/sessions.md` (worker return and loop wake scenarios) — loop handles routine notifications and wakes planner only on completion/intervention; `exists`, supports the wake-count rationale.
+- `tests/TESTING.md` — testing standards cited in findings (in-memory first, fixtures, tests earn their cost); `exists`, relevant to the coverage/timing guardrails.
+- `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs` — current implementation surfaces for loop, delivery snapshot/proof, hand pinning and routing; `exists` at audit base, not modified by this research.
+
+## External sources
+
+none needed.
+
+## What this changes
+
+This supports a v1 unified execution loop that: (a) treats task return as a code-checked gate using a uniform pre-launch snapshot, harness-run proof, scope/criteria diff and affected-check/timing observation; (b) stops waking the planner for ordinary task-to-task hand-offs, using the loop for the 119 mechanically observable wakes while preserving planner wakes for blockers, findings, design/authority questions and delivery acceptance; and (c) keeps the current eligibility exclusions explicit, especially wording, cross-module design, authority/provenance judgment, intentional red states and live-host trials. It rules out relying on worker-reported proof success, git/ambient-state-dependent proofs, mutable workspace baselines, or adding new in-memory coverage without removing duplicated slow tests.
+
+## Not checked
+
+Did not inspect host/Paseo event logs for exact per-wake timestamps (not present in repository records); did not re-run any task proof or project check during this research; did not audit plans older than the 15 listed; did not modify or commit any repository file. The 119 mechanical-wake count is reconstructed from ledger evidence entries and is an estimate, not a host-measured count.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 313
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Seam inventory for Mechanical eligibility, LOOP_PROFILES, leadingWorkerTasks batching, and hand.json.assignment; loop-core delete-vs-parameterize split and untangle-bin-lib-cycles dependency
+concerns: execution, sessions
+answers: 2
+outcome: answered
+
+## Answer
+
+All line references are at base `f27dde47b`. `untangle-bin-lib-cycles` is already delivered in that base (completion commit), so the unified loop builds on the extracted files rather than waiting on a dependency.
+
+### 1. Every coupled seam
+
+#### A. Plan model, parsing, validation and projection (`plan.mjs`, and plan callers)
+
+- `govkit/bin/lib/plan.mjs:549` `PLAN_FORMAT = 'atomic-1'`; `plan-state.mjs:124` `planFormatOf` reads the format marker from git history. New/old plan branches in `plan.mjs:861,1218`, `hand-core.mjs:114`, `hand.mjs:628`, `record-cmd.mjs:522-536` test `format === PLAN_FORMAT || any task.fresh`. These are compatibility seams for old plans, not eligibility logic, but a unified task contract must decide whether the legacy branch stays for reading old plans.
+- `plan.mjs:558-565` `parseMechanical` parses `Mechanical: eligible` / `ineligible: <why>` into `{eligible}` / `{eligible: false, reason}`.
+- `plan.mjs:603-613` `parseTask` sets `fresh = 'write' in labels || 'mechanical' in labels`, `mechanical`, `mechanicalText`, and `readPaths` only for fresh tasks. This drives `assignmentOf`'s shape and all atomic checks.
+- `plan.mjs:573-585` `assignmentOf(task, {actions})` projects `{task, title, write, read, mechanical, proof, actions}`. It is the shared fixed-terms projection used by hand pinning, retry comparison, loop queues, delivery proof terms and evidence terms. For a non-fresh/old task, `write`/`readPaths` are absent, so `assignmentOf` yields weaker/null write fields; callers must not use it on old tasks without the legacy branch.
+- `plan.mjs:812-852` `atomicTaskProblems` couples eligibility to three plan rules: eligible tasks must have `Profile: cheap-executor`, must have a worker `Where` (not `here`), and must give exactly one proof command with an expected result (`proofCommand`, `proofExpected`, `proofSpans`). `plan.mjs:836-842` requires a non-empty `Mechanical` line on every atomic task and requires ineligible to give a reason; `plan.mjs:974` calls these checks only for atomic tasks.
+- `action.mjs:415-423` records the plan format at a fresh start, and `action.mjs:1304-1306` writes `Govkit-Plan-Format` into the kit's first-plan commit; `action.mjs:711` and `action-core.mjs:129` build `taskTermsOf` from `assignmentOf(...)`, `proofText`, `realizes`, `stepsText`, `where`, `profile`. `deliver-core.mjs:144-150` `termsOf` uses the same projection (legacy tasks use `legacyTerms`). `deliver.mjs:309-310` uses `assignmentOf(task).write` for later-task proof attribution; `deliver.mjs:508` uses `t.fresh ? assignmentOf(t).write : step files` for mechanical-check ownership. `inputs.mjs:254` `changedFilesLines` has the same fresh/legacy branch.
+- `record-cmd.mjs:522-536` passes the recorded/committed `format` into `checkPlan`/`checkPlanRefs`; `plan.mjs:861` and `plan.mjs:1218` default to `tasks.some(t => t.fresh)` when no format is passed.
+
+#### B. Ordinary hand batching and task hand packet (`action-core.mjs`, `hand-core.mjs`, `action.mjs`)
+
+- `govkit/bin/lib/action-core.mjs:212-223` `leadingWorkerTasks(tasks)` removes `Where: here` tasks, then:
+  - if the first task has `mechanical.eligible`, returns only `tasks[0]` and `remaining`;
+  - otherwise groups consecutive tasks with the same `profile?.name ?? 'executor'`, and stops the group before any `mechanical.eligible` task or a profile change.
+  This is the batching seam that splits ordinary work around eligible tasks.
+- `action.mjs:233-243` `handedWork` for action `execute` computes all pending tasks, stops before the first `Where: here` task, calls `leadingWorkerTasks`, and recommends `govkit hand <name> --unit tasks --tasks <n,...>` (with `short` only when no planner-owned task follows). `action.mjs:443-449` (start) then replaces that hand when `loopQueue(repo, name)` is non-empty: it sets `{loop: true, cmd: 'govkit loop start <name>', what: ...}`. `action.mjs:464-469` `handedTail` prints the loop's start/watch/stop instructions instead of ordinary hand instructions. Thus `handedWork` and the start rewrite are two separate decisions that can disagree if their eligibility predicates diverge; both currently depend on `leadingWorkerTasks`/`loopQueue`.
+- `action.mjs:69-81` `nextRun` prints loop records first and, when no loop exists and action is `execute`, calls `loopQueue` to recommend `govkit loop start`.
+- `action.mjs:95-169` `loopCommand` (`status`, `start`, `run`, `stop`): start/run admission calls `loopTasks` (must be non-empty), `pendingQueue` for the refusal message, parses completed tasks, seeds `authorizedPaths`, builds `engine({policy: executionPolicy(...)})`, and launches `loop run`. It delegates all queue/state decisions to `loop.mjs`/`loop-core.mjs`.
+- `govkit.mjs:168` routes the `loop` verb to `loopCommand`.
+- `hand-core.mjs:101-155` `tasksPacket`:
+  - line 103-106 refuses any task whose `Where` says `here`;
+  - line 108-112 refuses one hand over tasks with different `profile` names;
+  - line 114-117 (`atomic && picked.length > 1 && picked.some(t => t.mechanical?.eligible)`) refuses a batched hand containing any eligible task, requiring one eligible task per call;
+  - line 121-122 pins an `assignment` only for `one?.mechanical?.eligible` (plus `commit`, `taskSha1`);
+  - line 133 shows pinned terms (`Command`, `Expected`, `Write`, `Read`) in the packet.
+- `hand-core.mjs:160-180` defines `LOOP_OWNER = 'loop'`, `isLoopHand(h) = h?.owner === LOOP_OWNER`, `LOOP_PROFILES = ['cheap-executor', 'executor']`, and `loopIdentity(loop)` which validates the profile against `LOOP_PROFILES` and rejects anything above executor.
+- `hand-core.mjs:182-206` `loopPacket` renders a minimal task packet from an assignment (task title/steps/corrections, pinned terms, retry failure/diff). `hand-core.mjs:209-226` `loopInputsOf` refuses `Where: here`, requires `task.mechanical?.eligible`, builds an assignment from `assignmentOf(task, {actions})`, and reads only current-round delivery corrections.
+- `hand-core.mjs:246-258` `retryProblemOf` compares a new assignment with the previous non-passed attempt on `['task','title','write','read','mechanical','proof','actions','taskSha1']` and requires a usable snapshot. `hand-core.mjs:341-370` `pinProofFields`/`pinnedProblemOf` compare returned proof fields and recomputed assignment/terms against the pinned hand and current plan block.
+
+#### C. `hand.json.assignment` lifecycle (`hand.mjs`)
+
+`hand.json.assignment` is produced by the hand-core packet (`assignmentOf` plus `commit`, `taskSha1`), then augmented in `handRun` with `snapshot` before launch, and consumed by every task-return and retry check:
+
+- `hand.mjs:125-128` `loopInputs` reads HEAD plan/ledger and delegates to `loopInputsOf`.
+- `hand.mjs:130-148` `previousAttempt` scans all checkouts/hand folders for the latest non-passed `unit === 'tasks'` hand with an `assignment` for the same task (and same `assignment.commit` when present); `retryProblem` wraps `retryProblemOf`.
+- `hand.mjs:295-475` `handRun`:
+  - `303-305` validates loop identity and restricts looped hands to `unit === 'tasks'`;
+  - `365` chooses `loopInputs` (looped) or `tasksInputs` (ordinary);
+  - `366-377` if `got.assignment`, excludes `.govkit`, takes `snapshotOf(repo)` into `assignment.snapshot`, and calls `retryProblem` before writing/launching; failure refuses `no-baseline` or `retry-boundary`;
+  - `380` resolves the model role with `taskProfile` from the looped profile or plan profile;
+  - `401` passes the assignment into `pinProofFields` when building the result skeleton;
+  - `423-475` suppresses planner notices/timers for looped hands, saves `assignment` and `owner: 'loop'` + `loop: {run, task, attempt, profile}` in `baseRecord` (`426-430`), and labels looped sessions/prompts.
+- `hand.mjs:583-585` `handWait` keeps an unresolved `unknown` hand with an assignment alive (does not drop it or launch a second).
+- `hand.mjs:626-634` `pinMissing` rejects an eligible task's atomic hand that has no assignment; `pinnedProblem` recomputes against the current plan/HEAD/snapshot.
+- `hand.mjs:708-739` `takeIn`: validates `pinnedProblem`; non-loop hands append an open finding to the tasks draft; loop hands (`isLoopHand`) do not append findings here; loop-owned returns are marked `returned`, `taken`, `passed`, `awaitingFiling` and returned to the loop instead of filed (`731-739`).
+- `hand.mjs:766-800` `fileLoopEvidence`: only loop-owned hands; appends the one settled evidence entry (route forced `pending`), marks `filed`, closes the worker.
+- `hand.mjs:817-838` `outFor` blocks routes while an active loop is between workers; `840-887` `endHands` stops/ends active loops; routine hand wait/check code ignores loop-owned hands (`894`, `1014`, and loop status at `1176`).
+- `hand.mjs:1104-1195` loop record/status helpers (`LOOP_ACTIVE`, `loopActive`, `loopRecords`, `activeLoopFor`, `loopFindingsMax`, `loopLines`, status output) read `loop-<plan>.json` and show loop hands separately from change workers.
+- `loop.mjs:236-247` `readLoopHands` reads loop hands for recovery; line 244 duplicates the owner check as `h.owner === LOOP_OWNER || h.owner === 'loop'` (the second arm is redundant with `LOOP_OWNER`).
+
+#### D. Mechanical loop engine and policies (`loop-core.mjs`, `loop.mjs`)
+
+- `loop-core.mjs:6-9` imports `assignmentOf, pathIn` from `plan.mjs`, `usableSnapshot, draftOutcomes` from `deliver-core.mjs`, `escalateProfile` from `models-core.mjs`, and `LOOP_OWNER, isLoopHand, LOOP_PROFILES` from `hand-core.mjs`. These imports are the core's remaining execution-specific couplings.
+- `loop-core.mjs:32-60` `emptyLoop`/`engine`: tasks carry `n, write, read, profile, state, attempts, hand, retry`; `engine` calls `policy.tasks({plan, repo, mode})`, `policy.authorized(...)`, `policy.mode`. The record/task schema is generic but the task fields mirror an execution assignment (`write`/`read`/`profile`).
+- `loop-core.mjs:119-139` `pathIn` re-export, `dirtyBlocker`, `authorizedPaths({dirty, entries, tasks})`, `writeBoundary({changed, write})`:
+  - `authorizedPaths` directly calls `assignmentOf(t)` for tasks marked done in draft evidence (`129-133`), which is execution-plan logic inside the engine core;
+  - `dirtyBlocker`/`writeBoundary` are generic path-set comparisons but carry worktree wording and are invoked by `startTask`/`collect`.
+- `loop-core.mjs:245-249,274,277` hardcoded `PROFILE_DEFAULT = 'cheap-executor'`, `firstProfile` fallback using `LOOP_PROFILES.includes(rec.profile) ? rec.profile : PROFILE_DEFAULT`, and `dispatch`/`dispatchUnderLock` defaults to `PROFILE_DEFAULT`. `executionPolicy` in `loop.mjs:116-117` has a parallel `LOOP_PROFILES.includes(rec?.profile) ? rec.profile : PROFILE_DEFAULT`. The allowed-profile list is therefore duplicated in `hand-core.mjs`, `loop-core.mjs` and `loop.mjs`.
+- `loop-core.mjs:251-267` `startTask` does dirty-workspace check, takes baseline snapshot, and calls `dispatch` with `firstProfile`.
+- `loop-core.mjs:273-318` `dispatch`/`dispatchUnderLock` launch through `host.launch` and record hand/ref; `collect` (`318-368`) calls `host.result`, compares changed paths with baseline and `rec.write` through `writeBoundary`, validates returned ledger entry, then calls `policy.proof`; `accept` (`390-405`) calls `policy.file`, marks passed, and extends `state.authorized` with `ownedPaths` (`374-388`, using `rec.write` and baseline/dirty). `failAttempt` (`407-425`) and `resumeFailure` (`427-435`) call `decideAttempt` with `policy.retries` and `policy.escalate ?? escalateProfile`.
+- `loop-core.mjs:442-499` `recoverLoop` filters hands by `(h.owner === LOOP_OWNER || isLoopHand(h))` and `h.loop.run`/`h.loop.task`; reconciles filed/returned/failed/running/unknown hands, closes filed workers through the injected `closeWorker`, resumes failed attempts, and treats unmatched waiting attempts as unknown/blocked.
+- `loop-core.mjs:526-538` `eligiblePrefix(pending)` iterates until the first `!t.mechanical?.eligible`, builds `{n, write: assignmentOf(...).write, read: assignmentOf(...).read, profile: t.profile?.name ?? null}`; `loopQueueOf(pending)` returns it only when every pending task is eligible. These are called by `loop.mjs:87-88` `loopTasks`/`loopQueue`, which feed `action.mjs` (`nextRun`, `loopCommand`, start rewrite).
+- `loop-core.mjs:543-557` `READ_ONLY_PROFILES` and `readOnlyPolicy` are a second shipped policy (no production caller; tests in `loop-hand.test.mjs`, `loop.test.mjs`, `loop-cli.test.mjs` only; `loop.mjs:27,30` re-export them). It exists to demonstrate the generic engine with a read-only policy, not execution work.
+- `loop.mjs:18-30` imports `parsePlan, assignmentOf` from `plan.mjs`, hand APIs (`hand, handWait, fileLoopEvidence, closeWorker, isLoopHand, LOOP_OWNER, LOOP_PROFILES`), delivery helpers (`worktreeProof, snapshotOf, changedPaths, usableSnapshot, pendingTaskList, draftEvidence`), `escalateProfile`, launch helpers, `loop-host.mjs`, and loop-core helpers; re-exports many loop-core symbols.
+- `loop.mjs:78-99` `queueLedger`/`pendingQueue` read the committed plan ledger and draft evidence; `loopTasks = eligiblePrefix(pendingQueue(...))`; `loopQueue = loopQueueOf(pendingQueue(...))`; `executionPolicy.tasks` uses `loopTasks`.
+- `loop.mjs:102-145` `executionPolicy`: `tasks` uses `loopTasks`; `authorized` calls `authorizedPaths({dirty: worktreeDirty(repo), entries: draftEvidence, tasks})`; `profileFor` checks `LOOP_PROFILES`; `proof` parses the task from HEAD and calls `worktreeProof` with `assignmentOf(task).proof`; `file` calls `fileLoopEvidence`; `notify` wakes the planner session.
+- `loop.mjs:200-234` `executionHost`: `launch` calls `hand(ctx, {unit: 'tasks', loop: {run, task, attempt, profile, failure, diff}})`, reads `hand.json` ref; `result` uses `workerCheck` then `settleThroughHand` (`handWait` + result.md); `snapshot`/`changed`/`dirty`/`diff` are worktree operations; `notify` delegates to policy.
+- `loop.mjs:236-247` `readLoopHands` reads loop-owned hand records and result files for recovery; `loop.mjs:250-...` `workerCheck` is the common session-state wait.
+
+#### E. Delivery seams (`deliver.mjs`, `deliver-core.mjs`)
+
+- `deliver.mjs:19` imports `assignmentOf`; `deliver.mjs:93-130` `worktreeProof` is the loop's in-code proof runner (runs the task's Proof command in the worktree, bounded output, returns `{ok, verdict, boundedOutput, command, inputs}`). `loop.mjs:123` is its only production caller; `deliver-check` uses other proof runners, so this function is a loop-specific delivery seam.
+- `deliver.mjs:163-...` `pendingTaskList` is the shared pending-task selector (delivered evidence + current repair disposition + draft extra), used by `loop.mjs:85` and ordinary start/hand; it does not itself test mechanical eligibility, so queue eligibility is layered above it in `loop.mjs`/`loop-core.mjs`.
+- `deliver.mjs:224-...` evidence freshness and `deliver.mjs:305-312` `laterTaskFiles` use `task.fresh` and `assignmentOf(task).write`; `deliver.mjs:508` uses `t.fresh ? assignmentOf(t).write : steps` for unplanned-file ownership. `deliver-core.mjs:144-150` `termsOf` uses `assignmentOf` for fresh tasks and `legacyTerms` for old tasks.
+- `deliver.mjs` has no direct `Mechanical: eligible`, `LOOP_PROFILES`, `leadingWorkerTasks` or `hand.json` branch: its couplings are the assignment projection, freshness/legacy branch, and the loop proof entry point.
+
+### 2. Delete vs parameterize in `loop-core.mjs` (and immediate callers)
+
+**Delete (execution/old-path policy code that should not sit in the generic engine):**
+
+1. **`eligiblePrefix` / `loopQueueOf` eligibility gate (`loop-core.mjs:526-538`)** — coupled directly to `t.mechanical?.eligible` and `assignmentOf`, and duplicated with `loopTasks`/`loopQueue` in `loop.mjs`. Delete from core and replace in `loop.mjs` with the unified pending queue (all pending worker tasks, or an explicit policy queue function); any legacy eligibility check becomes a compatibility adapter outside the engine, not a second queue algorithm in core.
+2. **`readOnlyPolicy` / `READ_ONLY_PROFILES` production path (`loop-core.mjs:543-557`, `loop.mjs:27,30`)** — no production caller; only tests use it as an example policy. Delete from the shipped loop surface. If the engine remains generic, move the example into tests rather than keeping a second shipped policy in core.
+3. **Hardcoded profile fallback (`loop-core.mjs:245-249,274,277` and import of `LOOP_PROFILES` at line 9)** — delete `PROFILE_DEFAULT`, `firstProfile`'s `LOOP_PROFILES` branch, and default profile choices from `dispatch`; require `policy.profileFor`/`policy.defaultProfile` (or pass the resolved profile explicitly). This also removes the duplicate list between `LOOP_PROFILES` in `hand-core.mjs`, `loop-core.mjs`, and `loop.mjs:116`.
+4. **Duplicate loop-owner predicate (`loop-core.mjs:445` and `loop.mjs:244`)** — delete the redundant `h.owner === LOOP_OWNER || isLoopHand(h)` and `h.owner === LOOP_OWNER || h.owner === 'loop'` forms; use one shared predicate/constant from the shared lower module. If the unified loop changes owner identity, change it once there.
+5. **Default escalation import/coupling (`loop-core.mjs:8,414,433`)** — delete the `escalateProfile` default from the execution engine; require `policy.escalate` (function or `false`) so `loop-core.mjs` has no models-core execution dependency. `readOnlyPolicy` already passes `false`, showing the policy hook is the right seam.
+
+**Parameterize (keep the engine contract, move execution/plan specifics behind policy callbacks or shared lower helpers):**
+
+1. **Profile choice and allowed profiles** — `policy.profileFor(rec, attempt)` plus a policy-provided `defaultProfile`/allowed-list; `loopIdentity` in `hand-core.mjs:160-175` should validate against the unified loop's profile policy rather than exporting the two-item `LOOP_PROFILES` constant to core. One owner for profile names (models/profiles layer or loop policy), with `LOOP_PROFILES` removed as a hardcoded cross-module constant.
+2. **Authorization and dirty workspace (`loop-core.mjs:119-133`)** — `authorizedPaths` currently reads `draftOutcomes` and calls `assignmentOf`; `engine` already calls `policy.authorized`. Move `authorizedPaths` to the execution policy/lower plan-state helper and keep `loop-core.mjs`'s dirty check parameterized on `{paths, authorized}`; `dirtyBlocker` can stay as a pure path-set check. Keep `writeBoundary`/`ownedPaths` parameterized on `rec.write` and baseline/changed paths; if unified loop is worktree-specific, move worktree naming out of core comments/helpers, but do not duplicate the assignment projection in core.
+3. **Task queue construction** — keep `policy.tasks` (already in `loop-core.mjs:56-57`) as the only source of tasks; `loop.mjs` owns `pendingQueue` plus the unified queue mapping. Delete execution-queue helpers from core rather than adding another predicate there.
+4. **Task/attempt record fields** — `emptyLoop`/dispatch currently assume `write`/`read`/`profile`; parameterize task projection through `policy.tasks` (and keep `write`/`read`/`profile` only if the unified loop still uses worktree scopes) so core does not import `plan.mjs` for eligibility/assignment. `pathIn` can remain a pure shared utility, or move to a lower pure path module if `plan.mjs` is kept plan-facing.
+5. **Hand/owner identity and recovery** — `recoverLoop` should use one injected/shared `isLoopHand`/owner predicate and handle looped hand records by the fields the unified loop writes; avoid importing `LOOP_OWNER`/`isLoopHand` through a higher hand module if core is meant to stay lower. At current layers, `hand-core.mjs` is pure and is a valid lower owner for these constants; keep that direction, but remove duplicate owner strings and profile validation from core.
+6. **`hand.json.assignment` pinning** — parameterize the existing pin/check pipeline rather than adding a second "unified loop assignment": `tasksPacket` and `loopInputsOf` both use `assignmentOf` (`hand-core.mjs:121-122,221`), `handRun` adds `snapshot` and checks `retryProblem` (`hand.mjs:366-377`), and `takeIn`/`fileLoopEvidence`/`pinnedProblemOf` validate it (`hand.mjs:708-739,766-800`). Remove the `mechanical?.eligible` guard so any task handed by the unified loop gets the same pinned assignment/terms/snapshot check; keep the legacy old-plan path only for pre-format plans if compatibility requires it. The `loop` hand identity (`owner`, `loop: {run, task, attempt, profile}`) remains the routing record to the loop.
+
+### 3. Item boundaries, dependency, and exact unified-loop surface
+
+**Dependency on `untangle-bin-lib-cycles`:** no blocking dependency remains at base `f27dde47b`. That change is accepted and already supplies `govkit/bin/lib/plan-state.mjs`, `place-state.mjs`, `loop-host.mjs`, `usage.mjs`, and the SCC2 order `deliver -> record-cmd -> hand -> complete -> level -> loop -> action`, plus the acyclicity guard in `tests/govkit/code-boundaries.test.mjs`. The unified-loop work must not reintroduce a cycle; specifically, new shared helpers used by both `hand.mjs` and `loop.mjs`/`action.mjs` must live in a lower pure/lower state module (`hand-core.mjs`, `plan-state.mjs`, `plan.mjs`, `loop-host.mjs`, or a new lower pure module), never in `loop.mjs` imported back by `hand.mjs`. `loop-host.mjs` is already the right owner for loop record/host state.
+
+**Recommended item boundaries (one coherent change can cover all four surfaces, or split along these seams):**
+
+- **Boundary 1 — Plan task contract and validation:** `plan.mjs` (`parseMechanical`, `parseTask`, `assignmentOf`, `atomicTaskProblems`, `checkPlan`, `checkPlanRefs`, `PLAN_FORMAT`), `plan-state.mjs` (`planFormatOf`), and legacy/fresh branches in `hand-core.mjs`, `hand.mjs`, `deliver-core.mjs`, `deliver.mjs`, `inputs.mjs`, `record-cmd.mjs`, `action-core.mjs`, `action.mjs`. Decide whether `Mechanical: eligible/ineligible` remains required for old plans and becomes optional/ignored for unified-loop plans; remove the `cheap-executor`/worker/proof constraints where the unified loop allows other profiles or task shapes. This is the semantic boundary that changes validation and task schema.
+- **Boundary 2 — Unified dispatch/queue policy:** `action-core.mjs` `leadingWorkerTasks`; `action.mjs` `handedWork` execute branch, start loop rewrite, `handedTail`, `nextRun`, `loopCommand` admission; `loop.mjs` `pendingQueue`/`loopTasks`/`loopQueue`; `loop-core.mjs` `eligiblePrefix`/`loopQueueOf`/profile fallback; `hand-core.mjs` `tasksPacket` grouping and `loopIdentity`/`loopInputsOf` eligibility checks. Replace the three-way split (ordinary batch, eligible singleton hand, mechanical loop queue) with one pending-task queue and one dispatch recommendation; keep `Mechanical` only as compatibility/read metadata if the capability decision keeps it.
+- **Boundary 3 — Hand assignment and loop-owned return path:** `hand-core.mjs` `assignmentOf` callers/`loopPacket`/`loopInputsOf`/pinning; `hand.mjs` `handRun` snapshot/retry/baseRecord, `handWait`, `pinMissing`, `pinnedProblem`, `takeIn`, `fileLoopEvidence`, `outFor`/`endHands`/`handCheck` loop branches, `readLoopHands`; `loop.mjs` `executionHost` launch/result/settle and `fileLoopEvidence`; `loop-core.mjs` `recoverLoop` hand reconciliation. Generalize assignment pinning/checks to every unified-loop task while keeping `hand.json.assignment` as the one pinned-terms record.
+- **Boundary 4 — Proof and delivery coupling:** `deliver.mjs` `worktreeProof`, `pendingTaskList`, `draftEvidence`, `laterTaskFiles`/mechanical ownership (`305-312,508`) and `deliver-core.mjs` `termsOf` (`144-150`), plus delivery proof/evidence use of assignment. This is where unified loop verification must feed the existing proof/delivery contract; no separate eligibility policy belongs here.
+
+**Exact unified-loop surface to build (minimal):**
+
+- One shared pending-task selection (`deliver.mjs pendingTaskList` + `loop.mjs queueLedger`/`draftEvidence` + repair disposition), mapping every selected task to the loop's task record (no `mechanical.eligible` filter); `action.mjs nextRun`/start and `loopCommand start` recommend/admit that same surface.
+- One dispatch path for execute: replace `leadingWorkerTasks` eligibility singleton branch and the `action.mjs:443-449` loop override with the unified recommendation; ordinary `hand --unit tasks` and loop dispatch share `hand-core.tasksPacket`/pinning semantics (or a single packet builder) so all task hands pin the same assignment/snapshot and return checks.
+- One loop policy surface: `executionPolicy` (profile resolution, task queue, authorized paths, proof via `worktreeProof`, file via `fileLoopEvidence`, notify); `loop-core.mjs` keeps only the generic durable state machine (record, locking, retry/escalation hooks, result validation, recovery, run loop) with policy callbacks for queue/profile/authorization/escalation and no `plan.mjs`/`hand-core.mjs` eligibility/profile constants beyond shared pure identity helpers.
+- Keep `hand.json.assignment` as the single pinned record (`assignmentOf` + `commit` + `taskSha1` + `snapshot`), checked by `pinnedProblemOf` and `retryProblemOf`; no second assignment format for unified loop.
+- Keep `loop<plan>.json` record/host handling in `loop-host.mjs`, loop status/active-route guards in `hand.mjs` (`loopRecords`, `loopLines`, `outFor`, `endHands`), and CLI verbs in `action.mjs`/`govkit.mjs`; update only the admission/queue/profile/eligibility assumptions there.
+
+**Inference/confidence:** High on file/symbol seam inventory (full repository grep and source reads at base). Medium on exact item split and whether legacy fresh/mechanical parsing must remain for old plans, because that depends on the capability decision for plan compatibility; the code currently keeps old-plan branches in `plan.mjs`, `hand-core.mjs`, `hand.mjs`, `deliver-core.mjs`, `deliver.mjs`, and `inputs.mjs`.
+
+## Repository surfaces
+
+- `govkit/bin/lib/plan.mjs` — `PLAN_FORMAT` (`549`), `parseMechanical` (`558-565`), `assignmentOf` (`573-585`), `parseTask` (`603-613`), `atomicTaskProblems` (`812-852`), `checkPlan` (`861,974`), `checkPlanRefs` (`1218,1241`). Exists; central plan seam.
+- `govkit/bin/lib/plan-state.mjs` — `planFormatOf` (`124`); exists, extracted by `untangle-bin-lib-cycles`, owns plan format history read.
+- `govkit/bin/lib/action-core.mjs` — `leadingWorkerTasks` (`212-223`), `taskTermsOf` (`129`); exists.
+- `govkit/bin/lib/action.mjs` — imports loop/hand/plan (`15,24,26,39,52`), `nextRun` (`69-81`), `loopCommand` (`95-169`), start format (`419-422`), execute hand rewrite (`443-449`), `handedTail` (`464-469`), terms (`711`); exists.
+- `govkit/bin/lib/hand-core.mjs` — `tasksPacket` (`101-155`), `LOOP_OWNER`/`isLoopHand`/`LOOP_PROFILES`/`loopIdentity` (`160-180`), `loopPacket`/`loopInputsOf` (`182-226`), `retryProblemOf`/`pinProofFields`/`pinnedProblemOf` (`246-370`); exists.
+- `govkit/bin/lib/hand.mjs` — loop inputs (`125-128`), retry/previous attempt (`130-148`), `handRun` loop/pinning branches (`295-475`), `handWait` (`583-585`), `pinMissing`/`pinnedProblem` (`626-634`), `takeIn` (`708-739`), `fileLoopEvidence` (`766-800`), loop guards/status (`823-1195`); exists.
+- `govkit/bin/lib/deliver.mjs` — `assignmentOf` import (`19`), `worktreeProof` (`93-130`), `pendingTaskList`/`draftEvidence` (`163-...`), `laterTaskFiles` (`305-312`), `mechanicalCheck` fresh ownership (`508`); exists.
+- `govkit/bin/lib/deliver-core.mjs` — `assignmentOf` import (`7`), `termsOf` fresh/legacy (`144-150`); exists.
+- `govkit/bin/lib/loop-core.mjs` — imports (`6-9`), `engine`/`emptyLoop` (`32-60`), dirty/authorized/write (`119-139`, `374-388`), profile fallback (`245-249,274,277`), `dispatch`/`collect`/`accept`/`failAttempt`/`resumeFailure`/`recoverLoop` (`251-499`), `eligiblePrefix`/`loopQueueOf` (`526-538`), `readOnlyPolicy` (`543-557`); exists.
+- `govkit/bin/lib/loop.mjs` — policy/host/queue (`18-247`): `engine`/`recover`, `startLoopHost`, `pendingQueue`/`loopTasks`/`loopQueue`, `executionPolicy`, `executionHost`, `readLoopHands`; exists.
+- `govkit/bin/lib/loop-host.mjs` — `fileStore`, `loopHostState`, `stopLoopHost`; exists (extracted in base; use as loop record/host owner).
+- `govkit/bin/lib/inputs.mjs` — `changedFilesLines` fresh/legacy write ownership (`254`); exists.
+- `govkit/bin/lib/record-cmd.mjs` — format-aware plan checks (`522-536`); exists.
+- `govkit/bin/govkit.mjs` — loop verb routing (`168`); exists.
+- `tests/govkit/loop.test.mjs`, `loop-hand.test.mjs`, `loop-cli.test.mjs`, `loop-integration.test.mjs`, `action-intent.test.mjs`, `command-reminders.test.mjs`, `hand-rereview.test.mjs`, `hand-packets.test.mjs`, `deliver.test.mjs`, `delivery-*.test.mjs`, `code-boundaries.test.mjs`, `code-limits.txt` — direct import/branch tests for these symbols and acyclicity/layer constraints; exist and will need focused updates.
+- `plans/codebase-and-test-refactor/plan.md` and ledger — approved `untangle-bin-lib-cycles` plan showing the extracted lower owners and SCC2 layering; exists and is already completed at base `f27dde47b`.
+- `govkit/capabilities/planning.md:269`, `execution.md:59,94`, `sessions.md:31,34,36,292` — requirements referring to eligible assignments, worker returns, and the mechanical loop visible background boundary; exist and are the upstream capability surfaces the unified item must reconcile.
+
+## External sources
+
+none needed: this question is entirely repository code, tests, plans and records at base `f27dde47b`; no external practice or comparison is needed for seam tracing.
+
+## What this changes
+
+- Rules in the current code out: mechanical eligibility is not one isolated flag. It is threaded through plan validation (`plan.mjs`), batching (`leadingWorkerTasks`), ordinary hand packet/assignment pinning (`hand-core`/`hand`), action start/next/loop admission (`action.mjs`), queue construction (`loop-core`/`loop.mjs`), and proof/terms projections (`deliver`/`deliver-core`).
+- Rules in for unified loop: delete the duplicate core eligibility queue and shipped read-only policy from the production surface, delete hardcoded profile fallbacks/list duplication and redundant owner predicates, and parameterize profile choice, queue construction, authorization, escalation, task projection, and loop-hand identity through policy/shared lower helpers. `hand.json.assignment` stays the one pinned return-check record but must apply to every unified-loop task rather than only `Mechanical: eligible`.
+- `untangle-bin-lib-cycles` is already in base, so no prerequisite change is needed; this item is a direct follow-on to the extracted `plan-state.mjs`/`loop-host.mjs`/SCC2 layering and must preserve the acyclicity guard.
+- Exact item split should follow the four boundaries above; if kept as one change, all four boundaries are required to avoid leaving conflicting queue/eligibility/profile definitions in different modules.
+
+## Not checked
+
+- Did not run tests (research unit only; no code changed and no test proof required).
+- Did not read every historical plan/ledger beyond the required `codebase-and-test-refactor` plan/ledger excerpt and the named current modules; other delivered-plan evidence on how often `Mechanical: ineligible` caused planner wakes is outside this question.
+- Did not inspect capability prose changes or owner wording beyond locating requirements that mention eligibility/mechanical loop; deciding whether to change normative text is for planning/intake, not this seam trace.
+- Did not test old-plan migration edge cases (`fresh` false, missing `Mechanical`, missing `assignment`) beyond locating their branches in `plan.mjs`, `hand-core.mjs`, `hand.mjs`, `deliver-core.mjs`, `deliver.mjs`, `inputs.mjs`, and `record-cmd.mjs`.
+
+## Supersedes
+
+none.
+
+---
+
+entry: 314
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 4f01422b-d379-4812-bdd3-a5bb6cabf221
+authority: none needed
+base: f27dde47b
+summary: Exact conflicts, follow-up overlaps, text-budget and research-completeness dependency audit for unified loop and task slicing
+concerns: planning, execution, sessions, review, research
+answers: 4
+outcome: answered
+
+## Answer
+
+Observation: line numbers below are from base `f27dde47b`. "Conflict" means the current texts cannot both govern one unified loop/task-slicing design unchanged. "Tension" means they can coexist only with explicit wording or sequencing. The working inference (from the question and the current `Mechanical: eligible` split) is that a unified loop would cover all tasks or slices, not only eligible ones; if the item keeps the eligibility split, the eligibility-specific conflicts below narrow.
+
+### 1. Exact conflicting lines
+
+**A. Eligibility split versus a unified loop (highest-confidence conflict).**
+- `capabilities/planning.md` R16 line 253: task "states whether it is eligible for cheap mechanical execution"; lines 263-266: "Eligibility for cheap mechanical execution stated" and eligible/ineligible-with-reason rule.
+- `capabilities/execution.md` R7 lines 72-73: "Eligible tasks are dispatched serially by deterministic code…"; also lines 76 ("when the loop dispatches an eligible task"), 84-86 (retry/escalation for cheap executor), 97-99 (execution loop verified before research).
+- `capabilities/sessions.md` R13 line 300: "Worker finishes an eligible task attempt"; line 304: "finishes all eligible tasks"; line 293 names only "mechanical execution loop".
+- `govkit/records/plan.md` lines 120 and 128 encode `Mechanical: eligible` only for a small task with one short proof command and no judgment or final wording; `Mechanical: <eligible, or ineligible: reason>`.
+- `govkit/records/plan.md` line 120 also drifts from `planning.md` R16 lines 264-266: the template says "a small task" and omits the requirement's `one small behavior` phrasing and its explicit `wide cross-cutting changes, or manual checks` exclusions.
+- Inference: if the unified loop dispatches every slice/assignment (or subsumes hand grouping), `execution.md` R7, `sessions.md` R13, `planning.md` R16 and the plan template must generalise "eligible task" or remove the eligibility field; otherwise the new loop has no requirement authorising non-eligible work.
+
+**B. The execute card still puts the planner between every task, against code-owned loop dispatch and planner-asleep guarantees.**
+- `govkit/cards/execute.md` lines 20-30 (`hand-tasks`): "Hand the next task or group the command names when the last one is back", "Invokes: worker", "Expects: plan-ledger › evidence", "Then: assess-returns".
+- `govkit/cards/execute.md` lines 31-33 (`assess-returns`): "For each returned entry: was the proof observed, and does the result match the task? Correct inside the task; return everything else as a finding or a follow-up."
+- `capabilities/execution.md` R7 lines 73, 75-81: code dispatches serially with minimal context and itself runs the approved proof, never accepting the worker's claim alone.
+- `capabilities/sessions.md` R13 lines 299-301: when a worker finishes an eligible task and the loop advances, retries or escalates, "the planning agent is not woken"; lines 303-305: wakes once at completion or blocker.
+- Observation: as written, the card routes every return through planner `hand-tasks`/`assess-returns`; a unified loop cannot be invoked from `execute` without changing these two steps (or adding a separate loop branch) and the `findings` route wording.
+- Also `execute.md` line 20 ("task or group") conflicts with R7 line 77's singular minimal packet ("only that task's scope") unless a group is explicitly one dispatch unit with its own pinned assignment; hand grouping is not represented in R7.
+
+**C. Retry and escalation policy in the execute card conflicts with R7.**
+- `govkit/cards/execute.md` Notes lines 51-53: "A failed proof is retried only with a correction for a known cause; the proof itself is never changed to pass. A costly or external run gets at most two more attempts."
+- `capabilities/execution.md` R7 lines 83-86: automatic one retry with only bounded failure output and current diff, then automatic one-step escalation to standard executor for a bounded attempt; line 89 stops on timeout or repeated same failure.
+- Conflict: R7 permits automatic retry/escalation without a planner-determined "known cause"; the card limits attempts by costly/external status rather than R7's bounded retry + one escalation; timeout stops in R7 but the card speaks of two more attempts for costly/external runs. A unified loop policy must choose one wording.
+- `govkit/records/plan.md` line 124 says `Profile` is optional (default `executor`), while R7 escalates from cheap executor to executor; task-level profile and loop escalation need explicit precedence.
+
+**D. Task slicing: paired code+test versus test-before-code and one-file-per-task rules.**
+- `capabilities/planning.md` R16 lines 253 and 255-257: "direct test paired where practical"; "the task includes both the code change and its direct test in the same unit, unless the plan states why they must stay separate".
+- `govkit/standards/testing.md` line 9: planned tests "each is committed before the code it proves and changed afterwards only by a plan correction, so that the promise does not bend to the code"; the executor then tests the rest because that follows how the code is divided.
+- `capabilities/execution.md` R6 lines 58-63: workers "commit nothing"; `execution.md` R5 lines 44-50 gives commit timing at plan/approval, not a per-task test-before-code commit. A paired code+test task with no worker commit cannot guarantee test-before-code, and pairing in one unit encourages the direct test to be changed alongside the code rather than committed first (this is also open follow-up `a-handed-worker-commits-nothing-and-a-ro-20261204`). Tension/conflict with testing.md line 9 and line 19 ("binds at every level").
+- `govkit/standards/refactoring.md` item 4 line 8: "slice callee-first with one module or one test file per mechanical task and exact write boundaries" conflicts with R16's paired code+direct test in one task (normally two files) and R16 line 261's allowance of "exact files or explicit folders" (broader than one module/test file and "exact write boundaries"). Refactoring item 2 line 6 also sequences pure-core extraction/structural guards before test replacement/caching, and item 6 line 10 treats slow-test replacement as its own catalogue, which conflicts with R16's default pairing of code and direct test.
+- `govkit/records/plan.md` line 126 documents `Write:` as "edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none" (files only; no folder form), while R16 line 261 explicitly permits explicit folders. The plan check currently refuses a folder/step-tree target per open follow-up `a-governed-plan-cannot-carry-a-folder-wr-20261214`, so R16 line 261 is not implementable as written.
+- `govkit/records/plan.md` lines 98-99 require each step to name one file; that is consistent with R16 slices but makes a multi-file paired task a sequence of steps, which should be stated if pairing remains.
+
+**E. Sessions R13 and sessions R2 boundaries for a unified loop.**
+- `capabilities/sessions.md` R13 lines 292-305 is the only visible-task/planner-wake requirement and is written entirely for "mechanical execution loop" and "eligible tasks". A unified loop that also receives research or non-eligible slices has no direct R13 cover; `sessions.md` R2 lines 30-36 speaks of "a worker dispatched by the mechanical loop" and can remain, but the R13 limit to eligible tasks and "mechanical" naming must change or a new clause is needed.
+- `wanted/research-completeness.md` changes `sessions` R2 with its own loop-worker scenario ("mechanical loop dispatches a worker", line 34-35 in the item) and adds a review requirement for routine recovery without waking the planner. If unified-loop work changes R13 or the loop's ownership/wake boundaries, research-completeness's changed R2 and review text must be kept aligned; this is a dependency conflict rather than a current contradiction on main.
+
+**F. Standards/records lines that are compatible and need no conflict edit (for completeness).**
+- `testing.md` lines 7, 11, 13, 17 and `refactoring.md` lines 7, 9, 11, 12 are compatible with small serial slices, snapshot-safe proofs, allowlist guards and no .git dependency.
+- `records/plan.md` lines 122, 132 align with R11's short proof and delivery-check separation.
+- `planning.md` R16 line 268-270 ("A worker weakens a check") is sound in intent but scoped to "eligible assignment"; under a unified loop it must apply to every dispatched assignment/slice.
+
+### 2. Text-limit budget impact
+
+Observation: every listed kit file is at its exact limit in `govkit/text-limits.txt`; there is zero byte headroom:
+- `govkit/standards/testing.md`: 4180 / 4180 (`file standards/testing.md 4180`).
+- `govkit/standards/refactoring.md`: 1864 / 1864.
+- `govkit/records/plan.md`: 5935 / 5935.
+- `govkit/cards/execute.md`: `card execute whole` 3135 / 3135 and `file cards/execute.md` 1992 / 1992; `govkit/start-limits.txt` also pins `start execute whole` at 3823 / 3823.
+- The capability files (`capabilities/planning.md`, `execution.md`, `sessions.md`) are not in `govkit/text-limits.txt` or `start-limits.txt`; editing them does not raise those limits (but the plan still needs kit-text proof for changed kit text).
+- Inference: removing `Mechanical` fields or planner hand/assess lines could free bytes, but any net sentence growth in testing/refactoring/plan/execute requires lowering or rebalancing other sentences and owner approval for every raised `text-limits.txt`/`start-limits.txt` entry under `kit-text` R2. The plan check currently reports `text-limits.txt` growth only (`changesBetween()` omission is open follow-up `fix-changesbetween-in-...-20261214`), so the plan must check `start-limits.txt` explicitly. Cards/records edits also affect both generated `card ...` and `start ... whole` rows.
+
+### 3. Open follow-up overlaps
+
+Open follow-ups with `for: records` (9 total on `records` branch at `2477e59f9`):
+- **Overlaps template/card edits (dependent cleanup):** `regenerate-govkit-docs-what-every-record-20261209` — `govkit/docs/what-every-record-asks.md` is hand-maintained and already drifts from templates; any change to `govkit/records/plan.md` task fields (`Mechanical`, `Write` syntax, slicing/grouping) or `govkit/cards/execute.md` makes this more stale. Leave open or take into the same change only if the plan explicitly fixes the generator/docs; do not let it block loop policy.
+- **Overlaps editing `execute.md`:** `the-reader-drops-with-nothing-said-a-lin-20261208` — unknown-form lines in a card's Records/Routes or before a Procedure step are silently dropped; keep in view when adding/replacing execute card lines.
+- **Weak/indirect only:** `two-plan-written-commits-for-change-tags-20261208` (worker-result trailers and expected-time counting, relevant only if loop result commits are counted); `a-session-s-use-is-recorded-under-one-mo-20261207` (cost/model record across hand-offs and loop profile changes); `the-cost-measure-gives-a-change-s-own-sh-20261207` (cost measure); `govkit-trace-md-and-govkit-needs-md-are-20261207` (manual trace/needs rows if requirements change). None of these defines task slicing, hand grouping or loop execution.
+- **No overlap:** `small-faults-in-what-the-commands-print-20261207` and `the-follow-up-template-s-seen-in-line-na-20261208` (message/template wording); `the-planning-only-test-every-field-line-20261208` (planning card parser test, not task/hand/loop).
+
+Open follow-ups in other capabilities that directly overlap (for triage; do not file new ones here):
+- **Task slicing / task fields / plan template:** `decompose-multi-guard-tasks-into-smalles-20261214` (owner, planning: decompose multi-guard tasks for mechanical loop); `a-plan-has-no-command-to-add-or-revise-o-20261207` (planning: no command to add/revise one task); `the-new-task-fields-and-the-pinned-assig-20261212` (new capability: new task/pinned assignment fields exist only in test hands); `grep-downstream-test-fixtures-before-wri-20261213` (planning: grep fixtures before tightening a shared contract); `a-governed-plan-cannot-carry-a-folder-wr-20261214` (folder Write target refused by plan check).
+- **Hand grouping / hand records / dispatch:** `workers-of-one-plan-that-name-the-same-f-20261214` (serial loop vs parallel same-file workers clobbering); `the-correction-evidence-guard-red-for-du-20261213` (review: `--tasks 2` assertion must stay in step with future hand grouping); `the-legacy-and-new-format-reuse-terms-ar-20261212` (two reuse projections in `deliver.mjs`); `the-pinned-snapshot-writes-every-path-of-20261212` (large pinned hand snapshot); `improve-govkit-bin-lib-hand-mjs-research-20261214` (research citations in hand/review packets); `give-task-workers-the-kit-text-requireme-20261212` (minimal task packet omits required kit-text rules).
+- **Loop execution / retry / recovery:** `a-loop-record-is-only-as-safe-as-every-p-20261214` (whole-record saves can undo stop); `workercheck-waits-a-whole-wait-budget-pe-20261214` (loop waiting/polling); `action-mjs-still-imports-pendingtasklist-20261214` (loop/deliver accessor trim); `the-pre-send-classification-reads-fetch-20261214` (uncertain launch cause wording); `on-retry-move-up-a-profile-tier-instead-20261214` (model selection retry policy — touches R7 escalation); `revisit-task-model-assignment-and-use-of-20261214` (cost/model assignment for mechanical loop); `a-handed-worker-commits-nothing-and-a-ro-20261204` (worker commit/test-before-code conflict); `choose-the-tests-a-change-runs-from-the-20261209` (execution: test selection from touched files); `a-project-s-slow-lane-runs-apart-from-th-20261206` (slow lane apart from the loop); `start-independent-delivery-review-only-w-20261214` (terminal proof attached before delivery review); `on-a-real-windows-host-the-windows-branc-20261214` (loop session archive when cwd wording differs).
+- **Research dependency / hand-over:** `ensure-planners-use-govkit-hand-unit-res-20261215` (research hand-over via govkit hand); `the-limit-on-what-a-planning-session-rea-20261208` (planning read limit persists through work); `a-plan-written-after-another-change-merg-20261208` (re-run mechanical scan when base moves); `improve-govkit-bin-lib-hand-mjs-research-20261214` (also above).
+
+Note: exact subject wording and disposition of any overlap must be confirmed with the owner at the planning stop; this report only identifies overlaps.
+
+### 4. Should `wanted/research-completeness.md` depend on the unified-loop item?
+
+Observation: there is no `wanted/research-completeness.md` on `main` or the `records` branch. The actual record is `items/research-completeness.md` on `records` (and the draft copy at `.govkit/drafts/plan-research-completeness-refresh/item.research-completeness.md`; `change/research-completeness` worktree at `f79edbb25` has the item draft but no `plans/research-completeness/plan.md` yet). Its current `## Depends on` is only:
+- `mechanical-execution-loop`: "Reuse the proven dispatch and recovery machinery with research evidence rules."
+Its `## What changes` also promises: "The same code that coordinates execution assigns research checks, validates returns and recovers gaps without waking the planner for routine work." Its sessions R2 changes add a "mechanical loop" research-worker return scenario, and its review change adds routine recovery without a planner turn.
+
+Inference/recommendation: **Yes, update the dependency to include (or replace with) the unified-loop item once that item's scope is approved**, because:
+1. Research-completeness has no plan yet and explicitly reuses the shared execution loop (`loop.mjs`/dispatch/hand machinery), whose identity, hand grouping, assignment fields, result reconciliation and wake boundaries the unified-loop item is changing.
+2. Depending only on already-delivered `mechanical-execution-loop` (`f79edbb25`) would let research-completeness start against a soon-to-be-superseded loop API and collide on `loop.mjs`, `hand.mjs`, `action.mjs`, `launch.mjs`, `records/plan.md` and `execute.md`.
+3. The dependency is only needed for ordering/interface stability, not for policy: research-completeness's own requirement exclusions ("not changing model selection, general worker policy...") and its no-timeout/no-escalation rule remain its own; the dependency text should say it reuses the unified loop's dispatch, result validation, recovery and notification while applying research evidence rules without execution timeouts or model escalation.
+4. If unified-execution-loop leaves research out of its scope and only changes execution-side task slicing, keep `mechanical-execution-loop` and add unified-execution-loop only if it changes the shared engine surface research-completeness imports. Do not silently widen research-completeness's scope; update its `Depends on` via the records item flow and record the owner's words if the refresh changes approved item dependencies.
+
+### 5. Suggested exact capability-requirement changes (inference, for the planner)
+- `capabilities/planning.md` R16: replace eligibility wording with assignment/slice readiness if unified loop takes all tasks; reconcile "direct test paired" with testing.md's test-before-code (either remove default pairing or state a separate test slice/commit order); keep exact files/folders wording aligned with template/check; broaden "worker weakens a check" from eligible assignment to every dispatched assignment.
+- `capabilities/execution.md` R7: broaden from "eligible tasks" to the unified loop's dispatched slices/tasks; state single dispatch unit vs hand group; align retry/escalation count and timeout stop with `execute.md` notes; keep minimal-packet scope.
+- `capabilities/execution.md` R6: if tests are committed before code, state how that happens despite workers committing nothing (or put it in the loop's commit/proof step).
+- `capabilities/sessions.md` R13: rename/generalise "mechanical execution loop" and "eligible tasks" to the unified loop and all dispatched slices, preserving wake-only-at-completion/blocker and visible background task.
+- `govkit/standards/testing.md` line 9: clarify how planned tests committed before code interact with paired task slices (or retain the rule and change planning R16).
+- `govkit/standards/refactoring.md` items 2/4/6: reconcile one module/test file per mechanical task and callee-first/test-replacement sequencing with paired code+test slices and folder Write paths.
+- `govkit/records/plan.md` lines 120, 126, 128: align `Mechanical` eligibility criteria with R16 (or remove/replace with slice fields); add folder syntax if R16 keeps explicit folders; document grouping/dispatch-unit field if hand grouping is planned.
+- `govkit/cards/execute.md` lines 20-33 and 51-53: route loop-eligible work to the unified loop or make planner hand/assess apply only to non-loop work; reconcile retry wording with R7.
+
+## Repository surfaces
+- `capabilities/planning.md` — R16 lines 252-272 task slicing/eligibility/write boundaries; R15/R5/R11 also contextual · `exists`.
+- `capabilities/execution.md` — R7 lines 72-101 serial eligible loop; R6 lines 58-70 worker commits nothing; R5 lines 44-56 commit timing · `exists`.
+- `capabilities/sessions.md` — R13 lines 292-305 visible background loop/planner wake; R2 lines 30-82 loop worker returns; R11 lines 248-276 tasks/research concurrency · `exists`.
+- `govkit/standards/testing.md` — line 9 test-before-code/executor tests, line 19 binds every level — full at 4180 bytes · `exists`.
+- `govkit/standards/refactoring.md` — items 2/4/6/8 lines 6/8/10/12 task slicing/one file per task/write boundaries — full at 1864 bytes · `exists`.
+- `govkit/records/plan.md` — lines 98-99, 118-134 task template; lines 120, 126, 128 eligibility/Write/Mechanical — full at 5935 bytes · `exists`.
+- `govkit/cards/execute.md` — lines 20-33 hand/assess procedure; lines 51-53 retry notes; lines 40-48 routes — full at 1992 bytes (card 3135) · `exists`.
+- `govkit/text-limits.txt` — exact limit rows for all four kit files above; `govkit/start-limits.txt` pins `start execute whole` 3823 · `exists`.
+- `plans/mechanical-execution-loop/plan.md` — delivered prerequisite; line 59/60/112 says shared loop engine for research-completeness; notes Paseo terminal host and loop-owned hand · `exists`.
+- `records:items/research-completeness.md` — current wanted item; `## Depends on` only `mechanical-execution-loop`; item changes sessions R2 and review for shared loop research · `exists` on `records` branch.
+- `.govkit/drafts/plan-research-completeness-refresh/item.research-completeness.md` — draft copy of same item · `exists`.
+- `wanted/research-completeness.md` — path named by question does not exist on `main` or `records`; actual record path is `items/research-completeness.md` on `records` · `missing`.
+- `.govkit/worktrees/research-completeness/` — change worktree at `f79edbb25`, has item draft but no `plans/research-completeness/plan.md` · `exists`.
+- Open follow-ups on `records` branch `2477e59f9` — 9 records-capability follow-ups plus overlapping planning/execution/sessions/review follow-ups listed above · `exists`.
+- `govkit/docs/what-every-record-asks.md` — hand-maintained doc already drifting from records templates; open follow-up `regenerate-govkit-docs-what-every-record-20261209` · `exists but not used` by any generator.
+- `govkit/bin/lib/loop.mjs`, `hand.mjs`, `action.mjs`, `launch.mjs` — shared loop/dispatch/hand surfaces named by the question; not audited line-by-line here because the question's file list stops at policy/templates (other research questions cover code seams) · `exists but not used` for this audit.
+
+## External sources
+none needed: repository-only policy, standards, template and follow-up audit; the question asks for exact internal lines, not established outside practice.
+
+## What this changes
+- Rules in the exact code/requirement edits needed before a unified execution loop and task slicing can be planned without internal contradiction: eligibility-scoped R7/R13/R16 vs all-task loop; execute card planner-in-the-loop vs code-owned dispatch; retry wording; paired code+test vs test-before-code/refactoring; folder Write paths; template eligibility fields.
+- Rules in that every affected kit file is exactly at its limit, so any net growth needs an owner-approved limit raise and both `text-limits.txt` and `start-limits.txt` accounting.
+- Rules in that `research-completeness` should depend on the unified-loop item (or at least on its shared engine interface) if unified loop changes the loop/hand surface; its current dependency on delivered `mechanical-execution-loop` alone is insufficient for safe sequencing.
+- Rules out treating the 9 `for: records` follow-ups as all overlapping: only the template-docs regeneration and execute-card parser-line follow-ups directly touch this work; the rest are unrelated, weak cost/trace housekeeping, or no overlap. The real adjacent work sits in planning/execution/sessions/model-selection follow-ups listed above.
+- Does not authorise changing the item, closing/merging follow-ups, or changing requirements; planning must decide and ask the owner where required.
+
+## Not checked
+- The code seams (`govkit/bin/lib/loop.mjs`, `hand.mjs`, `action.mjs`, `deliver.mjs`, `loop-core.mjs`, `launch.mjs`, tests) were not audited line-by-line; other research questions cover them.
+- The full text of every non-records open follow-up was keyword-scanned and subject-read for overlap, not all 500+ open follow-ups individually proved irrelevant; records-capability ones were enumerated exhaustively from `records` branch files.
+- No plan exists for `research-completeness` in its worktree, so its intended task/loop API reuse is known only from its item text and mechanical-execution-loop plan references.
+- No test or check was run (read-only audit); this report makes no code or worktree change.
+
+## Supersedes
+none.
