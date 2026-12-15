@@ -23505,3 +23505,228 @@ None needed: the question is about this repository's own surfaces, code, tests a
 ## Supersedes
 
 none. Updates the timing/profile numbers of `records:research.md` entry 88 to the `ffdfe2dac` base without overturning its conclusions.
+
+---
+
+entry: 295
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 39cbb7066
+summary: Map govkit/bin/lib modules, pure-core split boundaries, existing tests/check lane, and mechanical guard thresholds for govkit-pure-cores
+concerns: govkit-pure-cores
+status: open
+
+## Question
+Which repository surfaces relate to `govkit-pure-cores`, and what exact pure-core module boundaries, naming convention, and mechanical guard thresholds (zero-I/O pure-core import ban, cross-test import ban, and ratcheted file-size limits) should the plan adopt?
+
+Specifically, we need to know to settle the plan's Meaning, file list, design choices, and test strategy:
+1. Every module in `govkit/bin/lib/` (and any top-level `govkit/bin/*.mjs` that mixes pure logic with I/O): exact line counts, current imports (Node built-ins like `node:fs`, `node:child_process`, `node:os`, `node:net`, `node:http` and internal I/O modules like `git.mjs`, `fs`, subprocess runners), and which modules are already pure vs. overgrown mixed files.
+2. For each overgrown mixed module, what pure decision and text-composition logic can be cleanly extracted into a dedicated zero-I/O core module (e.g., `*-core.mjs` or existing convention in the repo), what the thin I/O shell keeps, and the approximate post-split line counts.
+3. The current project check lane (`govkit.yaml`, `package.json`, `tests/`): how fast structural tests are structured and invoked, whether any structural tests or file-size ratchets already exist, and whether any test files in `tests/` currently import from other test files (cross-test imports) that would need to be cleaned up or moved to test support.
+4. Any details in the three taken-up follow-ups (`extract-dedicated-zero-i-o-core-mjs-modu-20261214`, `dedicated-zero-i-o-core-mjs-modules-with-20261214`, `consider-dedicated-zero-i-o-core-mjs-mod-20261214`) or `govkit/text-limits.txt` that constrain the design.
+
+## Where to look
+- `govkit/bin/lib/` and `govkit/bin/*.mjs`
+- `govkit.yaml`, `package.json`, `tests/TESTING.md`, and `tests/` (including any existing structural or fast unit tests)
+- `govkit/text-limits.txt`
+- Follow-ups `extract-dedicated-zero-i-o-core-mjs-modu-20261214`, `dedicated-zero-i-o-core-mjs-modules-with-20261214`, `consider-dedicated-zero-i-o-core-mjs-mod-20261214` (via `bin/govkit follow-up show <id>` or `bin/govkit follow-up list`)
+- Outside sources: not needed (purely internal repository refactoring and structural checks; established practice is already codified in `govkit standard code-design` and `govkit standard testing`).
+
+## Budget and stop
+Stop once every module in `govkit/bin/lib/` is inventoried with line counts and I/O imports, the candidate pure-core splits and naming convention are clear, existing cross-test imports and check-lane hooks are identified, and concrete ratchet/guard design options are ready for the plan. Cap at a single focused repository pass.
+
+## Handed to
+Handed to a research worker (`bin/govkit hand govkit-pure-cores --unit research`) because this requires reading across `govkit/bin/lib/` and `tests/`, which exceeds the planner's 3-file pre-research limit.
+
+---
+
+entry: 296
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 39cbb7066
+summary: Inventoried all 46 govkit/bin/lib modules and 6 govkit/bin/*.mjs entrypoints (line counts and I/O imports), identified pure vs mixed modules and concrete *-core.mjs extraction seams, confirmed zero cross-test imports and no JS size ratchet, and set out guard options for zero-I/O cores, cross-test imports and ratcheted file sizes.
+concerns: govkit-pure-cores
+answers: 1
+outcome: answered
+
+## Answer
+
+Observation baseline: commit `39cbb7066`, working tree clean. No files were changed or committed; only this result file was written.
+
+### 1. Inventory of `govkit/bin/lib/*.mjs` and `govkit/bin/*.mjs`
+
+Observation. Line counts are `wc -l`. "I/O" is direct `node:fs`, `node:child_process`, `node:os`, `node:net`, `node:http`, `node:crypto` (random/hash included) or an internal import that reaches I/O. Pure modules transitively reach no I/O (except `start-inputs.mjs`, noted).
+
+#### Already pure (zero I/O, direct and transitive)
+
+| Module | Lines | Imports | Note |
+|---|---:|---|---|
+| `govkit/bin/lib/foot.mjs` | 65 | none | ledger foot helpers/constants |
+| `govkit/bin/lib/paths.mjs` | 45 | none | path/constant table |
+| `govkit/bin/lib/plan.mjs` | 1340 | `paths`, `profiles` | pure plan parsing/checking/formatting; explicitly the model cited by the follow-ups |
+| `govkit/bin/lib/profiles.mjs` | 57 | none | profile names and ranking |
+| `govkit/bin/lib/proof-results.mjs` | 174 | `plan` | failure inventory parsing/text |
+| `govkit/bin/lib/refusal.mjs` | 6 | none | Refusal/refuse constants |
+| `govkit/bin/lib/suggest.mjs` | 25 | none | did-you-mean |
+| `govkit/bin/lib/test-times.mjs` | 170 | none | test-time parsing/compare/report math |
+| `govkit/bin/lib/yaml.mjs` | 90 | none | readable-YAML parsing/formatting |
+
+`start-inputs.mjs` (209 lines) is pure in intent and touches no disk/clock, but imports `matchCapabilities` from `research.mjs`, which imports `store.mjs`/`records.mjs` (fs/git). So it currently fails a transitive zero-I/O guard; extract `matchCapabilities` to a pure module (e.g. `research-core.mjs`) or move it into `start-inputs`/a shared pure text module.
+
+#### Mixed or I/O modules
+
+| Module | Lines | Direct Node I/O built-ins | Internal I/O deps / character |
+|---|---:|---|---|
+| `action.mjs` | 2643 | `node:crypto`, `node:fs` | `framework`, `render`, `records`, `store`, `git-store`, `text-size`, `inputs`, `start-inputs`, `launch`, `hand`, `loop`, `complete`, `deliver`, `verification-run`, `session`, `test-times`, `config`, `target`, `record-cmd`, `level`; heaviest mixed module |
+| `check-lock.mjs` | 71 | `node:fs`, `node:os`, `node:child_process` | `git-store`; lock and child-tree server, plus `formatProjectCheckFailure` text |
+| `complete.mjs` | 749 | `node:child_process`, `node:fs` | `git-store`, `records`, `plan`, `inputs`, `integrate`, `config`, `launch`, `hand`, `verification-run`, `usage`, `action`, `text-size`, `follow-up`, `deliver`, `verification-inputs`, `test-times`, `finding`, `target` |
+| `config.mjs` | 163 | none | `git-store` (`readAt`, `defaultResolution`); `parseConfig` is pure, `readConfig` reads git |
+| `deliver.mjs` | 1312 | `node:child_process`, `node:crypto`, `node:fs`, `node:os` | `git-store`, `verification-inputs`, `verification-run`, `check-lock`, `plan`, `proof-results`, `records`, `finding`, `config`, `refusal`, `target`, `inputs`, `action`, `launch`, `follow-up`, `test-times` |
+| `finding.mjs` | 137 | `node:fs` | `records`, `paths`, `refusal`, `target` |
+| `follow-up.mjs` | 319 | `node:child_process`, `node:fs`, `node:os` | `records`, `foot`, `store`, `git-store`, `paths`, `refusal`, `target`, `inputs`, `suggest`, `install`, `launch`, `sweep` |
+| `framework.mjs` | 476 | `node:fs` | `plan`; parse/serialize/check and rule/record/profile section builders are pure; `files`/`assemble`/`load`/`exists` do fs |
+| `git-store.mjs` | 529 | `node:child_process`, `node:fs`, `node:os` | `install` (circular with `install`→`git-store`; open follow-up `git-store-mjs-and-install-mjs-now-import-20261206`); I/O by design, with pure caller-classification helpers |
+| `hand.mjs` | 1739 | `node:fs` | `framework`, `render`, `records`, `store`, `git-store`, `plan`, `inputs`, `measure`, `models`, `launch`, `usage`, `complete`, `finding`, `follow-up`, `deliver`, `verification-run`, `target`, `record-cmd`, `level`, `loop`, `action` |
+| `inputs.mjs` | 473 | `node:fs`, `node:child_process`, `node:crypto` | `git-store`, `store`, `records`, `finding`, `follow-up`, `text-size`, `start-inputs`; read-only but reads repo/env/clock |
+| `install.mjs` | 361 | `node:fs`, `node:os`, `node:crypto`, `node:child_process` | `git-store`, `integrate`, `config`, `render`, `inputs`, `paths`, `launch` |
+| `integrate.mjs` | 227 | `node:fs`, `node:os` | `check-lock`, `git-store`, `config`, `verification-inputs`, `paths` |
+| `items.mjs` | 201 | `node:fs` | `render`, `records`, `store`, `git-store`, `plan`, `inputs`, `refusal`, `target`, `suggest` |
+| `launch.mjs` | 714 | `node:os`, `node:child_process`, `node:fs` | `models`, `git-store`; mainly adapter, some pure shell/cron/request builders |
+| `level.mjs` | 309 | `node:fs` | `plan`, `inputs`, `framework`, `render`, `records`, `finding`, `git-store`, `store`, `models`, `hand`, `refusal`, `target` |
+| `loop.mjs` | 834 | `node:fs`, `node:child_process` | `records`, `git-store`, `plan`, `hand`, `deliver`, `launch`, `models`, `target`; engine is host-injected but file store/host/process code is I/O |
+| `measure.mjs` | 117 | `node:fs`, `node:os` | `records`, `finding`, `usage`, `inputs`, `target` |
+| `models.mjs` | 373 | `node:fs` | `yaml`, `config`, `inputs`, `target`, `store`, `git-store`, `plan`, `profiles`, `launch`, `suggest` |
+| `record-cmd.mjs` | 702 | `node:fs` | `framework`, `render`, `records`, `store`, `git-store`, `deliver`, `plan`, `inputs`, `items`, `complete`, `refusal`, `session`, `action`, `follow-up`, `measure`, `target` |
+| `records.mjs` | 314 | `node:fs` | `framework`, `render`, `foot`, `plan`; ledger parse/serialize/validate is pure, template reading is I/O |
+| `release.mjs` | 64 | `node:child_process`, `node:fs` | `git-store`, `integrate`, `check-lock`, `install` |
+| `render.mjs` | 201 | `node:fs` | `framework`, `plan`; card/text composition is pure given loaded document and template text; template/standard file reads are I/O |
+| `research.mjs` | 49 | none directly | `store`, `records`, `refusal`; `matchCapabilities` is pure but trapped behind I/O imports |
+| `session.mjs` | 42 | `node:fs` | `framework`, `render`, `inputs`, `target` |
+| `start-inputs.mjs` | 209 | none directly | imports `research.mjs` (transitive I/O), `plan`, `paths`; pure rendering otherwise |
+| `store.mjs` | 51 | none directly | `git-store`, `records`, `foot`; records-branch read/commit I/O |
+| `sweep.mjs` | 60 | `node:fs`, `node:os`, `node:child_process` | `git-store`, `install`, `launch` |
+| `target.mjs` | 107 | `node:fs`, `node:crypto` | `git-store`, `paths`, `inputs`, `refusal` |
+| `text-size.mjs` | 282 | `node:fs` | `framework`, `render`, `start-inputs`, `plan`; own header says everything but `readList`, `writeList` and `measure`'s file reads is pure |
+| `usage.mjs` | 93 | `node:fs` | `git-store`, `yaml`; price read plus cost math/text |
+| `verification-inputs.mjs` | 55 | `node:crypto` | `git-store`, `inputs`, `config`; fingerprinting over git/tree inputs |
+| `verification-run.mjs` | 355 | `node:fs`, `node:crypto` | `git-store`, `verification-inputs`, `launch` |
+
+#### Top-level `govkit/bin/*.mjs`
+
+| Script | Lines | Direct I/O imports | Character |
+|---|---:|---|---|
+| `check-cards.mjs` | 28 | `node:path`, `node:url`; `framework`, `render`, `records` | structural card check, I/O via kit loaders |
+| `govkit.mjs` | 213 | `node:fs`; imports nearly every lib command module | CLI wiring, I/O |
+| `migrate-records.mjs` | 231 | `node:fs`, `node:os`; `git-store`, `records`, `foot`, `plan`, `inputs`, `paths` | migration script, I/O |
+| `record.mjs` | 42 | `node:fs`; `records`, `store` | record reader, I/O |
+| `render.mjs` | 22 | `node:path`, `node:url`; `framework`, `render` | CLI render, I/O |
+| `text-limits.mjs` | 26 | `node:path`, `node:url`; `text-size` | CLI for size list, I/O |
+
+### 2. Candidate pure-core splits (`*-core.mjs`) for overgrown mixed modules
+
+Inference, with rough post-split line counts. Naming convention: extracted zero-I/O modules are `govkit/bin/lib/<subject>-core.mjs`; the existing pure modules keep their current names and are included in the pure allowlist (or renamed later only if the plan wants uniformity). Rule: a `*-core.mjs` may import only other `*-core.mjs` and the existing pure modules (`paths`, `profiles`, `foot`, `plan`, `proof-results`, `refusal`, `suggest`, `test-times`, `yaml`) plus at most pure `node:path`; never `fs`/`child_process`/`os`/`crypto`/`net`/`http` or any I/O shell. Clock/env reads (`Date.now`, `process.env`) should stay in the shell or be passed in.
+
+| Mixed module | Split target | Pure core keeps | Shell keeps | Approx. lines core / shell |
+|---|---|---|---|---:|
+| `action.mjs` (2643) | `action-core.mjs` (possibly `action-route-core.mjs` if over cap) | decisions/gates/text: `freshPlanDecision`, `reviewedPlan`, `writtenPlan`, `reviewedPlanRefusal`, `checkReviewedPlan`, `nextDecision`, `nextOf`, `routesOfAction`/`routeNamed`, `routeCheckGate`, `correctedTo`, `meaningUnchanged`/`unchangedReasons`, `checkRatingsHeld`, `dispositionsOf`, `item yes`/`planUnapproved`, `draftHolds`/`holdsOfDraft`, draft-plan checks and text | `start`, `route`, `open`, `draftPlan`, `nameCommand`, `loopCommand`, workspace/continuation locks, git commits, card/record loads | ~1100-1400 / ~1100-1400 (further split if cap is 400-600) |
+| `hand.mjs` (1739) | `hand-core.mjs` | `normalResult`, `splitPacket`/`sizeOf`, `researchPacket`/`tasksPacket`/`loopPacket`/`loopInputsOf`, `packetDiffSection`, `meaningReReview`, `retryProblem`, `findingLinesOf`, `closeDecision`, `expectedMinutes`/`expectedWords`, `pinnedProblem`, `loopLines`, `plannerBrief` composition | `hand`, `handWait`, `status`, `handStop`/`handAgain`/`handReconcile`/`handCheck`, `fileLoopEvidence`, `closeWorker`, `endHands`, `startPlanner`, locks and fs/git/launch calls | ~650-800 / ~900-1050 |
+| `deliver.mjs` (1312) | `deliver-core.mjs` | `chooseProof`, `proofCoveredByCheck`, `repairTasks`, `parseDeclaration`/`dispositionLine`/`activeDisposition`, `stateOfVerdicts`/`currentResult`, `freshDecision`/`needsFresh`, `whoReviews`, `verdictFlag`, `mechanicalCheckDocument`, `worktreeProof`/`draftEvidence`/`pendingTaskList`/`draftOutcomes` text, `checkWakeDelay`, `matchesList` | running proofs/check, git/worktree/snapshot, fs/temp/store/process spawning, background check and lock/run lifecycle, `deliverCheck` orchestration | ~550-700 / ~650-800 |
+| `loop.mjs` (834) | `loop-core.mjs` | `emptyLoop`, `engine`, `failureSignature`, `decideAttempt`, `validate`, `dirtyBlocker`, `authorizedPaths`/`writeBoundary`, `progress`, `dispatch`, `executionPolicy`, `readOnlyPolicy`, `loopQueue`/`pendingQueue`, `loopTasks` | `memoryStore`/`fileStore`, `reloadStop`, `markStarted`, `loopInvocation`, `detachedProcess`, `startLoopHost`/`loopHostState`/`stopLoopHost`, `runLoop`, process/host adapters | ~480-580 / ~260-350 |
+| `complete.mjs` (749) | `complete-core.mjs` | `planCostLine`, `costBlock`, `testsLines`, `scenarioRows`, `ratingLines`, `simpleReport`, `completionBlocks`, `completionEntry`, `acceptedCompletionOf`, `hasAcceptedCompletion`, `deliveredText`/`deliveredLines`/`confirmLines`, `endLines`, `reportHeading`, `requirementChanges` pure analysis | `preflight`/`preflightBlockers` git reads, `accepted` merge/advance/publish, `removeChange`/`retryCleanup`, `finishedCompletion` cleanup, git-store/integrate/launch/fs writes | ~300-380 / ~380-450 |
+| `launch.mjs` (714) | `launch-core.mjs` | `sessionEnv`, `shellQuote`/`shellInvocation`, `cronAt`/`wakeTimes`/`cronOfHour`, `createAgentRequest` payload shaping, `resolveRole` and state classification helpers that are pure | launcher adapters, `spawnSync`/`spawn`, Paseo command helpers, fs reads/writes, workspace/session/wakeup/terminal operations | ~130-200 / ~520-580 |
+| `record-cmd.mjs` (702) | `record-core.mjs` | `kindOfFile`, `submitLine`, `countOf`, `rowLines`, `recheckText`, `validateLedgerEntry`, `reviewerLine`, `intentCapabilities`, `effectiveItems`, `gateRefusal`/`gate` decision where input is passed in | `recordNew`, `recordShow`, `recordSubmit`, `receive`, draft/record fs reads/writes and git commits, `startRecords`/`prefill` file access | ~200-280 / ~420-500 |
+| `framework.mjs` (476) | `framework-core.mjs` | `FIELDS`/constants, `slug`, `parse`, `serialize`, `parseContingent`, `check`, `stepLines`, `recordLine`, `routeLines`, `deciding`/`stops`/`rulesOf`/`factsOf`/`helpersOf`/`incoming`/`commits`/`usedBy`/`writersOf`, `ruleSection`, `recordSections`, `profileSections` | `files`, `assemble`, `load`, `exists` (fs readers) | ~360-410 / ~70-110 |
+| `inputs.mjs` (473) | `inputs-core.mjs` | `levelText`, `itemsHoldText`, `kitTextOf`/`namesKitText`/`kitTextBlock`, `capsOfItems`, `holdsFor`, `templatePlaceholders`, `fence`, `itemLine`/`itemLines`, `itemsTrailer`/`parseItemsTrailer`, `researchEntries`, `standardsFor`, `rulesBlock`, `inputsBlock`, `splitInputs`/`changedInputs` where pure data | git/store reads, `today`/`sessionOf`, `readItem`/`projectItems`/`openPlans`/`staleOf`/`defaultOrHead`/`worktreeOf`; repo snapshot gathering | ~230-280 / ~200-250 |
+| `models.mjs` (373) | `models-core.mjs` | `phaseOneRatingWords`, `ratingsOf`, `choiceCovers`, `standing`/`standingAt`/`standingLine`/`standingText`, `intakeText`, `readingLimitLine`, `changeChoices`, profile resolution rules, role/workflow selection text | `hostFile`, `kitProfiles`, `resolveProfiles`/`resolveModels` file reads, `modelsList`/`modelsUse`/`modelsSet`, config/target/store/git writes | ~180-220 / ~160-200 |
+| `install.mjs` (361) | `install-core.mjs` | `TAG_RE`, `sha256`? (prefer shell if crypto banned), `compareTags`/`sortTags`, `parseManifest`, `locateBlock`/`blockText`/`withBlock`/`blockOf`, `releaseBranch`, `KNOWN_LAUNCHERS`/`DEFAULT_SETTINGS`/`LAUNCHER_TEXT` constants | `install`, `update`, `applyUpdate`, `versionOf`, `readRelease`/`fetchRelease`, fs/spawn/copy/update operations, git publish | ~90-130 / ~230-270 |
+| `verification-run.mjs` (355) | `verification-core.mjs` | `keyOf`, `resultDigest`, `TERMINAL`/`BLOCKING`, state-transition/validation decisions, `runNames` | fs claim/generation/lock/rename/remove, process checks via launch, `takeNotice`, `checkState`, `recover` IO shell | ~100-150 / ~210-260 |
+| `level.mjs` (309) | `level-core.mjs` | `ratingReasons`, rating/level validation and merge decisions, `holdOf`, `heldLine` text | draft/worktree reads, git commits and trailers, start record updates, card/plan loading | ~140-190 / ~120-170 |
+| `text-size.mjs` (282) | `text-size-core.mjs` | `wordsOf`, `bytes`/measurement over a supplied document, `compare`, `lower`, `formatList`/`parseList`, `describe`, `isClean`, `changes`, `changesText`, `changed`, `changeLines`, `isKitText`, `isKitTextFolder`, `proofSizes` | `readList`, `writeList`, `measure` file/template reads (`load`, fs), `keepsSizeList`; re-export pure API if callers stay | ~220-240 / ~40-70 |
+| `records.mjs` (314) | `records-core.mjs` | `SEP`/constants, `parseLedger`, `serializeLedger`, `entryDef`, `sectionsOf`, `answerOf`, `withoutInstructions`, `dueSections`/`dueOf`/`dueText`/`dueBlocksOf`, `newEntry`, `validateEntry`, `appendEntry`, `listEntries`, `appendOnly`, `templateConditionProblems`, `sharedGuidance` (taking template text as input where needed) | template loading via `framework`/`render`/fs, `dueOf` wrapper that reads template files | ~220-260 / ~50-90 |
+| `follow-up.mjs` (319) | `follow-up-core.mjs` | `followUpIds`, `followUpsOf` over passed text/records, `countsLine`, `similarOf`/`similarWarning`, `checkTarget`, `seenInOf`, list/show formatting | `add`/`set`/`merge` commits, `commitFollowUp`, `improvementsOf`/`fileImprovements`, git/store/fs/launch/sweep calls | ~120-170 / ~150-200 |
+| `git-store.mjs` (529) | optional `git-core.mjs` | `GitError`, `classifyCallerOrigin`, `decideIntakeCaller`, pure ref/shape helpers | all git exec/fs/memo/commit/publish operations; also resolve circular import with `install.mjs` if in scope | ~100-150 / ~380-430 |
+| `research.mjs` (49) / `start-inputs.mjs` (209) | `research-core.mjs` | `matchCapabilities` and token helpers; `start-inputs` imports this core, not `research.mjs` | `listResearch`/`showResearch` keep store/records/refusal I/O | `research-core` ~30 / `research` ~20; `start-inputs` stays ~210 pure |
+
+Smaller mixed modules (`items.mjs` 201, `finding.mjs` 137, `target.mjs` 107, `session.mjs` 42, `usage.mjs` 93, `check-lock.mjs` 71, `integrate.mjs` 227, `measure.mjs` 117) are below a 300-line overgrown trigger; extracting their pure seams is optional, but `research.mjs`→`start-inputs.mjs` must be fixed for any transitive zero-I/O guard. Care is needed not to break re-exports: many shells currently re-export or import symbols from the mixed module; keep thin re-exports in the shell during extraction or update all callers in the same task.
+
+### 3. Check lane, structural tests and cross-test imports
+
+Observation:
+- There is no `package.json`; the project check is defined only in `govkit.yaml`: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout "tests/govkit/*.test.mjs"`, timeout 360 s, `exclusive: host`, `file_limit: 150`, `level: growing`. CI `.github/workflows/check.yml` runs the same command parsed from `govkit.yaml`.
+- `tests/govkit/` holds 52 `*.test.mjs` files (about 19.6k lines total) plus test-support modules `fixtures.mjs`, `flow.mjs`, `action-shared.mjs`, `hand-shared.mjs`, `complete-shared.mjs` (all non-`.test.mjs`). The slow lane is `tests/scratch-trial/` (README/example only).
+- Existing structural/contract tests: `tests/govkit/text-limits.test.mjs` is a fast structural test over `govkit/` markdown/cards and `govkit/text-limits.txt` (it is the precedent for a named structural-contract test in the everyday lane). `launch-contract.test.mjs` is a launcher contract test (spawns a stub service). There is no structural test for JS module I/O, imports, or JS file size, and no JS line-count ratchet anywhere.
+- Cross-test imports: none. Grep for imports of `*.test.mjs` from any `.mjs` in the repository found zero, including `tests/scratch-trial`. All `.test.mjs` imports of `./flow.mjs`, `./action-shared.mjs`, `./hand-shared.mjs`, `./complete-shared.mjs`, `./fixtures.mjs` are imports of test support, which the testing standard permits. Support modules import only support modules, never `.test.mjs`. So the cross-test import guard can start at zero violations with no cleanup needed.
+- `govkit/text-limits.txt` lines 1-57 cover only `card ...`, `file ...` markdown kit text and `start ...` rendered text; no JS limits. `govkit/bin/lib/text-size.mjs` measures only kit text under `cards/rules/records/standards/preamble`, not `govkit/bin`. `govkit/install-manifest.txt` lists folder `bin`, so new `govkit/bin/lib/*-core.mjs` files are automatically released without manifest edits.
+- `tests/TESTING.md` (repo guide) repeats `check.file_limit` as 60 s and the 180 s everyday target, while `govkit.yaml` currently says 150/360; note the doc/config discrepancy but it does not block this change. New structural tests should be small, in-process, fast (target well under 1 s) and live in `tests/govkit/` so the existing `*.test.mjs` glob picks them up.
+
+### 4. Constraints from the three taken-up follow-ups and `text-limits.txt`
+
+Observation:
+- `extract-dedicated-zero-i-o-core-mjs-modu-20261214` (status `taken` for `govkit-pure-cores`): extract dedicated zero-I/O `*-core.mjs` modules modelled on `plan.mjs`, once seams stabilize, and add a fast structural test enforcing `code-design.md` rule 5 (zero I/O imports in pure cores) across `govkit/bin/lib/`.
+- `dedicated-zero-i-o-core-mjs-modules-with-20261214` (status `taken` for `govkit-pure-cores`): dedicated zero-I/O `*-core.mjs` modules with a mechanical no-I/O import guard (also noted in plan review and entry 7) so rule 5 is enforced mechanically.
+- `consider-dedicated-zero-i-o-core-mjs-mod-20261214` (status `taken` for `govkit-pure-cores`): consider dedicated zero-I/O `*-core.mjs` modules for extracted pure decisions so a mechanical no-I/O import guard can enforce rule 5.
+- These three are duplicate/overlapping follow-ups accepted together under the same owner word ("Appprve"); they fix the naming convention (`*-core.mjs`), the model (`plan.mjs`), and the guard scope (`govkit/bin/lib/`, fast structural test in the check lane).
+- `govkit/standards/code-design.md` rule 5 names all four invariants: one-way imports, pure-core I/O bans, no cross-test imports, ratcheted file-size limits. `govkit/standards/testing.md` permits source/AST structural assertions only in a named structural-contract check.
+- `govkit/text-limits.txt` imposes no JS size limit and its bytes must not be repurposed for JS files; any new JS ratchet needs its own list file/test (or a constant in the structural test/plan) following the same lower-only/raise-with-owner-words pattern if desired.
+
+### Recommended guard design (inference, for the plan to settle)
+
+1. **Layout/naming:** extracted pure modules named `govkit/bin/lib/<subject>-core.mjs`; shells keep their current names. Existing pure modules (`paths`, `profiles`, `foot`, `plan`, `proof-results`, `refusal`, `suggest`, `test-times`, `yaml`) are treated as pure in the allowlist. Fix `start-inputs.mjs` by moving `matchCapabilities` to `research-core.mjs` (or equivalent).
+2. **Zero-I/O structural test:** fast in-process test (e.g. `tests/govkit/code-boundaries.test.mjs`) reads `govkit/bin/lib/*.mjs` source text and checks: every `*-core.mjs` (and existing pure modules in the allowlist) imports only other pure/core modules and no banned Node built-in (`node:fs`, `node:fs/promises`, `node:child_process`, `node:os`, `node:net`, `node:http`, `node:https`, `node:crypto`, `node:dgram`, `node:tls`, `node:dns`, `node:worker_threads`), and optionally no `Date`/`process.env` clock/env reads in cores. To make the ban robust against transitive imports, compute the pure closure from `*-core.mjs` and fail if it reaches any shell module.
+3. **Cross-test import guard:** in the same or a second fast structural test, scan `tests/**/*.test.mjs` (and non-test support files for `.test.mjs` imports) and fail on any import resolving to another `*.test.mjs`; shared helpers must stay non-`.test.mjs` support modules. Baseline is clean (0 violations).
+4. **Ratcheted file-size test:** add a checked-in JS limit list (for example `govkit/code-limits.txt` or `tests/govkit/code-limits.txt`; not `govkit/text-limits.txt`) or an in-test ceiling map. Recommended threshold: ratchet every `govkit/bin/**/*.mjs` file to its post-split line count (never increase; lower when files shrink), and cap any newly added file at 400 lines (option: 300 for mixed shells, 600-800 for pure cores). Existing `plan.mjs` (1340 lines) is a grandfathered pure module; if uniformity is wanted, either give it its own ratchet entry at 1340 or split it by subject in a later task. Because `action.mjs` (2643) is so large, either split its core into more than one core or set its post-split ceiling explicitly; an absolute 400-line cap for all files would require much deeper splitting than a single pass can safely do, so a per-file ratchet plus a 400-line cap for new files is the cheaper, faithful choice.
+5. **Speed/lane:** all three structural guards are source reads with no repository or processes, so they fit the everyday `tests/govkit/*.test.mjs` lane, satisfy the small-test default, and stay far under the file limit. Any new test file should be named as a structural-contract check in the plan and Tests section.
+
+Confidence: high on inventory counts/imports and test layout (direct observation). Medium on exact pure-core line estimates and on which extraction seams can move without changing behavior; each split task needs to confirm exports/callers before moving code. Limits: did not open every function body of the largest mixed modules; split estimates are based on export/function layout and module headers, not a line-by-line ownership audit. Did not run the test suite (research unit, no code changed).
+
+## Repository surfaces
+
+- `govkit/bin/lib/` — 46 modules; source of the inventory and splits. `exists`.
+- `govkit/bin/*.mjs` — 6 CLI/structural scripts; mostly thin I/O entrypoints. `exists`.
+- `govkit/standards/code-design.md` — rule 2 (pure decisions/thin shell), rule 5 (mechanical hard boundaries: one-way imports, pure-core I/O ban, no cross-test imports, ratcheted file-size limits). `exists`, directly binds the change.
+- `govkit/standards/testing.md` — test isolation, no cross-test imports, shared helpers in test support, structural-contract exception for source assertions. `exists`.
+- `govkit.yaml` — only check-lane definition (command glob `tests/govkit/*.test.mjs`, timeout 360, file_limit 150, level growing); no package.json exists. `exists`; `package.json` `missing`.
+- `.github/workflows/check.yml` — runs the command parsed from `govkit.yaml`; structural tests added under `tests/govkit/*.test.mjs` run automatically. `exists`.
+- `tests/TESTING.md` — repository testing guide, lane/limit rules and small/in-memory defaults; has a stale 60 s/180 s figure versus `govkit.yaml`'s 150/360. `exists`.
+- `tests/govkit/` — 52 test files and 5 support modules; `text-limits.test.mjs` is the existing fast structural-test precedent; no cross-test imports; no JS I/O or size guard. `exists`.
+- `tests/scratch-trial/` — slow lane docs/examples only; no test imports. `exists but not used` for this change.
+- `govkit/text-limits.txt` and `govkit/bin/lib/text-size.mjs` — size limits only for kit markdown/cards/start text, not JS; separately maintained list with `--lower`. `exists`, not directly usable as JS ratchet.
+- `govkit/install-manifest.txt` — release manifest lists folder `bin`, so new `govkit/bin/lib/*-core.mjs` files need no manifest edit. `exists`.
+- `govkit/bin/lib/start-inputs.mjs` + `govkit/bin/lib/research.mjs` — current transitive-I/O violation for a zero-I/O guard; `matchCapabilities` pure logic sits in an I/O-importing module. `exists`.
+- Follow-ups `extract-dedicated-zero-i-o-core-mjs-modu-20261214`, `dedicated-zero-i-o-core-mjs-modules-with-20261214`, `consider-dedicated-zero-i-o-core-mjs-mod-20261214` — all `taken` by `govkit-pure-cores`; bound the naming/guard scope. `exists`.
+- Open follow-up `git-store-mjs-and-install-mjs-now-import-20261206` — existing circular import between `git-store.mjs` and `install.mjs`; relevant if splitting `git-store`/`install`, treated as follow-up context, not required scope. `exists`.
+- `plans/govkit-pure-cores` — not read (packet says use nothing else); outside this research pass.
+
+## External sources
+
+None needed. This is purely internal repository refactoring and structural checks; established practice is in `govkit/standards/code-design.md` and `govkit/standards/testing.md`.
+
+## What this changes
+
+- Rules in the plan: `*-core.mjs` naming convention, pure-module allowlist, zero-I/O import ban (direct + transitive closure), cross-test import guard (starts clean), and a JS file-size ratchet separate from `govkit/text-limits.txt`.
+- Adds a required small seam task for `start-inputs.mjs`/`research.mjs` (`matchCapabilities`) so existing pure code passes the transitive guard.
+- Gives candidate extraction boundaries and rough split budgets for the overgrown mixed modules (`action`, `hand`, `deliver`, `loop`, `complete`, `launch`, `record-cmd`, `framework`, `inputs`, `models`, `install`, `verification-run`, `level`, `text-size`, `records`, `follow-up`); the plan can choose which are in scope and split any oversized core further.
+- Rules out overloading `govkit/text-limits.txt` for JS size limits, and rules out assuming a `package.json` or existing JS structural tests; structural guards must be added under `tests/govkit/*.test.mjs` to enter the existing lane.
+- Notes `tests/TESTING.md` figure mismatch (60/180 vs 150/360 in `govkit.yaml`) as a possible follow-up/finding, not part of this change unless the plan takes it up.
+
+## Not checked
+
+- Did not read every line/function body of the large mixed modules; pure-core split line estimates are approximate and each extraction task must verify actual seams and exports.
+- Did not run any tests (research unit, no code changed; packet says do not commit in the change worktree).
+- Did not read `plans/govkit-pure-cores` or other plan records (packet instruction: use nothing else / observe packet and repository only for the unit).
+- Did not check historical follow-up discussions beyond the three named follow-ups and the open follow-up list output.
+- Did not verify whether the two declared pure modules `plan.mjs`/`test-times.mjs` implicitly rely on `Date`/environment inside functions; import-level zero I/O is observed, runtime clock/env audit not performed.
+
+## Supersedes
+
+None.
