@@ -839,3 +839,40 @@ not applicable: `govkit-pure-cores` changes no capability requirements and intro
 
 ## Findings
 - [corrected] Project check fails in `tests/govkit/open.test.mjs:677` (`ReferenceError: RECORDS_BRANCH is not defined`) because `govkit/bin/lib/action-core.mjs:403` uses `RECORDS_BRANCH` in `readyItemChecks` without importing `RECORDS_BRANCH` from `./paths.mjs` on line 3 (Task 5) · evidence: mechanical check project-check failure inventory and `govkit/bin/lib/action-core.mjs:3,403` · touches: delivery · why: Repair in Task 5: import RECORDS_BRANCH from ./paths.mjs in govkit/bin/lib/action-core.mjs.
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: govkit-pure-cores
+action: execute
+route: delivered
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 52bf273ec
+summary: Task 5's pure action-core extraction is present in the worktree; fixed the delivery finding by importing RECORDS_BRANCH from ./paths.mjs in action-core.mjs, and the Task 5 proof passes with 106 tests and 0 failures.
+task: 5
+outcome: done
+worker: tasks-20261215013542 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action-core.mjs`: already holds the pure plan/route/next/gate/correction/unchanged/ratings/disposition/draft-hold decisions and text composition moved from `action.mjs`, with zero I/O imports. Added the missing `RECORDS_BRANCH` import from `./paths.mjs` used by `readyItemChecks` (line 403), repairing delivery review entry 14.
+- `govkit/bin/lib/action.mjs`: already keeps `start`, `route`, `open`, `draftPlan`, `nameCommand`, `loopCommand`, workspace/continuation locks, git commits, and re-exports the moved pure functions from `./action-core.mjs`.
+- No files were committed in the change worktree.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs tests/govkit/check-route.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs`: 106 tests, 106 passed, 0 failed; passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
