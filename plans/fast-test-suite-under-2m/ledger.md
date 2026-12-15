@@ -1726,3 +1726,38 @@ summary: the owner answered 3 rounds of findings
 - entry 23
 - entry 24
 - entry 28
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: f9fdc111c
+summary: Fixed Task 8 delivery finding by correcting deliveredLines expected order in complete-merge.test.mjs to added, changed, removed; task 8 proof passed.
+task: 8
+outcome: done
+worker: tasks-20261215043233 · deepseek/deepseek-flash
+
+## Done
+Updated tests/govkit/complete-merge.test.mjs lines 363-365 so `pure: requirementChanges applies item operations and reports clashes from plain capability text` expects `deliveredLines` in `changeLines` order: added R3, changed R1, removed R2.
+
+## Proof observed
+`node --test tests/govkit/delivery-gates.test.mjs` — 21 tests passed, 0 failed; passed.
+
+## Differs from the task
+The delivery-review finding named complete-merge.test.mjs; per the packet's worker procedure I ran only the task's Proof file (delivery-gates.test.mjs) and did not run complete-merge.test.mjs. The corrected order was checked against `changeLines` in govkit/bin/lib/complete-core.mjs.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- none
+
+## Findings
+- none

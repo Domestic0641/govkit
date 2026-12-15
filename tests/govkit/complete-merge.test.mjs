@@ -361,8 +361,8 @@ A list shows every note.
   assert.match(r.text, /### Requirement: Notes can be listed \(R2\) \(removed\)\n\(plan `p1`\)/);
   assert.match(r.text, /### Requirement: Notes have tags \(R3\)\nNotes have tags holds\./);
   assert.deepEqual(deliveredLines({changes: [r], items: ['alpha']}), [
-    'requirement: notes: changed R1 · Notes persist', 'requirement: notes: removed R2 · Notes can be listed',
-    'requirement: notes: added R3 · Notes have tags', 'items delivered: alpha']);
+    'requirement: notes: added R3 · Notes have tags', 'requirement: notes: changed R1 · Notes persist',
+    'requirement: notes: removed R2 · Notes can be listed', 'items delivered: alpha']);
   const clash = requirementChanges({
     alpha: {parsed: {capabilities: [{name: 'notes', ops: [addOp('Notes persist')]}]}},
     beta: {parsed: {capabilities: [{name: 'notes', ops: [addOp('Notes persist')]}]}},
