@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: test-budget
 - project: none
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: split-oversized-test-files (the owner said: Yes)
