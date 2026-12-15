@@ -270,3 +270,12 @@ Each task in a plan is scoped to one small behavior with its direct test paired 
 - THEN its identity, scope, read and write boundaries and proof are fixed against the committed task after the checks and approvals its path requires; altered criteria cannot count as a pass or expand owner authority
 
 (plan `delivery-check-coordination`)
+
+### Requirement: Repeatable standards-alignment refactoring process (R17)
+Govkit provides a repeatable agent process for hosted projects to audit existing code and tests with mechanical hotspot indicators, rank refactoring candidates, and plan behaviour-preserving refactors against the code-design and testing standards.
+
+#### Scenario: Hosted project triages refactoring candidates
+- WHEN the owner starts a standards-alignment refactor through govkit
+- THEN the process gathers mechanical hotspot indicators (file size, commit frequency, diff churn, and test timing), ranks candidate seams, and guides a behaviour-preserving refactor plan.
+
+(plan `hosted-project-refactor-process`)

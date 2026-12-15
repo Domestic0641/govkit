@@ -1,5 +1,5 @@
 govkit/bin/check-cards.mjs 28
-govkit/bin/govkit.mjs 213
+govkit/bin/govkit.mjs 217
 govkit/bin/lib/action-core.mjs 430
 govkit/bin/lib/action.mjs 2279
 govkit/bin/lib/check-lock.mjs 71
@@ -18,6 +18,8 @@ govkit/bin/lib/framework.mjs 16
 govkit/bin/lib/git-store.mjs 529
 govkit/bin/lib/hand-core.mjs 429
 govkit/bin/lib/hand.mjs 1345
+govkit/bin/lib/hotspots-core.mjs 98
+govkit/bin/lib/hotspots.mjs 30
 govkit/bin/lib/inputs-core.mjs 135
 govkit/bin/lib/inputs.mjs 349
 govkit/bin/lib/install-core.mjs 52

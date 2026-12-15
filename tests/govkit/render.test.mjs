@@ -129,7 +129,7 @@ test('standards are one line each in the card and whole in the whole form; an un
   }
   assert.throws(() => renderCard(doc, 'planning', kit, {standards: ['nope']}), /nope/);
   assert.throws(() => renderCard(doc, 'nope', kit), /nope/);
-  assert.deepEqual(standardNames(kit), ['code-design', 'documentation', 'live-check', 'test-operations', 'testing']);
+  assert.deepEqual(standardNames(kit), ['code-design', 'documentation', 'live-check', 'refactoring', 'test-operations', 'testing']);
 });
 
 test('the static text holds the always rule and the blocked-route topic', () => {
