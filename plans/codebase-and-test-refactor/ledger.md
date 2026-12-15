@@ -340,3 +340,145 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: codebase-and-test-refactor
+action: delivery-review
+route: findings
+date: 2026-12-15
+session: 4b785280-5dce-456c-ad66-87b6102e6f87
+authority: none needed
+base: 8caaebc26
+summary: Delivery review found two delivery defects causing 5 project-check test failures: missing DONE_IN_PLACE import in plan-state.mjs and stale sessionNow import in tests/govkit/launch.test.mjs.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/inputs.test.mjs tests/govkit/models.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/install.test.mjs` · exit 0 · 31.8 s
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 69 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 26.144947
+      type: 'test'
+      ...
+    1..69
+    # tests 85
+    # suites 4
+    # pass 85
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 31772.771077
+- task 2 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/open.test.mjs tests/govkit/git-store.test.mjs tests/govkit/models.test.mjs tests/govkit/render.test.mjs` · exit 0 · 32.9 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 103 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 43.643045
+      type: 'test'
+      ...
+    1..103
+    # tests 103
+    # suites 0
+    # pass 103
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 32821.474663
+- task 3 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/deliver.test.mjs tests/govkit/loop.test.mjs` · exit 0 · 47.1 s
+    # Subtest: a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again
+    ok 178 - a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again
+      ---
+      duration_ms: 80.922894
+      type: 'test'
+      ...
+    1..178
+    # tests 178
+    # suites 0
+    # pass 178
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 46999.783739
+- task 4 · `node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.2 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 4 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 27.542675
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 142.54096
+
+## Mechanical check
+- Size: 43 files changed, +1003 -812 lines
+- Changed outside all task write scopes: govkit/bin/lib/launch-core.mjs
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 4): Moved `paseoFor`, `onPath`, `run`, `runJson`, Paseo reason parsing and `LIMIT_MS` from `launch.mjs` to `session.mjs` with `sessionNow`, preventing a new `session`↔`launch` cycle; `launch.mjs` re-exports `paseoFor` for existing importers. Kept `finding.mjs` and `follow-up.mjs` re-exports for unlisted callers. Updated all changed file caps in `code-limits.txt` to their current line counts., task 2 (entry 5): Moved supporting read-only helpers into `plan-state.mjs` with the named symbols so their owners stay lower-layer and `plan-state.mjs` stays under 400 lines: `configOf`, `approvalCommit`, `approvedPlan`, `approvedMeaning`, `reviewedSinceWritten`, `correctable`, `planItems`, `defaultName`, `hasApproval`, `intentSpec`, `intentCaps`, `simpleAsk` helpers and the private trailer/approval helpers (`refOf`, `standingPlan`, `writtenFirst`, `approvalsAt`, `noPlanApproval`). Moved `canStartPlanner` to `launch-core.mjs` so `place-state.mjs` does not import `hand.mjs`. Updated `deliver.mjs`, `record-cmd.mjs` and `hand.mjs` imports early to keep modules loadable. Updated caps to current line counts., task 3 (entry 6): Tests call the wired `hand`/`handCheck` entry points exported by `action.mjs` instead of passing the hook objects directly. Updated all changed file caps in `code-limits.txt`, not only `govkit.mjs`.
+- Open or note findings in the evidence: 5.1 [note] Plan lines 56-57 still reference #305 while Evidence read and Research relied on were updated to #306 · evidence: plans/codebase-and-test-refactor/plan.md:56-57 · touches: meaning
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 254.7 s
+    Exit: 1
+    Complete failure inventory (spec): 5 failing tests
+    - intake continuation keeps local ownership until the matching receipt and preserves fresh handoffs · tests/govkit/action-intent.test.mjs:768
+      AssertionError [ERR_ASSERTION]: commit-failed (stop): the commit on change/in-place failed: DONE_IN_PLACE is not defined. Nothing was changed. The edit is left in /tmp/kit-test-PBzbyn/.govkit/worktre…
+      1 !== 0
+      at ok (file:///tmp/govkit-snapshot-3WRRsJ/tests/govkit/action-intent.test.mjs:789:16)
+    - done in place: the yes makes the branch and folder with no planner and names the route; the route records the edit, merges it and reports the change · tests/govkit/complete-merge.test.mjs:438
+      Refusal: commit-failed (stop): the commit on change/p1 failed: DONE_IN_PLACE is not defined. Nothing was changed. The edit is left in /tmp/kit-test-AwWFP8/.govkit/worktrees/p1.
+      at refuse (file:///tmp/govkit-snapshot-3WRRsJ/govkit/bin/lib/refusal.mjs:6:70)
+      at doneInPlaceRun (file:///tmp/govkit-snapshot-3WRRsJ/govkit/bin/lib/complete.mjs:517:66)
+    - done in place: a failing check, the look or the project's, merges nothing and leaves the edit uncommitted on the branch for a correction · tests/govkit/complete-merge.test.mjs:495
+      AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+      Caught error:
+      Refusal: commit-failed (stop): the commit on change/p1 failed: DONE_IN_PLACE is not defined. Nothing was changed. The edit is left in /tmp/kit-test-x5OYUw/.govkit/worktrees/p1.
+    - done in place: the session that closes it keeps its name, though it runs the route in the change's folder · tests/govkit/complete-merge.test.mjs:520
+      Refusal: commit-failed (stop): the commit on change/p1 failed: DONE_IN_PLACE is not defined. Nothing was changed. The edit is left in /tmp/kit-test-FWfEa8/.govkit/worktrees/p1.
+      at refuse (file:///tmp/govkit-snapshot-3WRRsJ/govkit/bin/lib/refusal.mjs:6:70)
+      at doneInPlaceRun (file:///tmp/govkit-snapshot-3WRRsJ/govkit/bin/lib/complete.mjs:517:66)
+    - tests/govkit/launch.test.mjs · tests/govkit/launch.test.mjs:1
+      'test failed'
+- Proof lines: task 1 03c4cc8b9249; task 2 adc461a4db7d; task 3 448414df699f; task 4 3f99406b45d7
+- Inputs: version 1 · project 956a658aab16f87c32ebd23505fd794b3f1e0b901db5e482a74f524755f8fd1f · proof 1 7ab7b9d75adb8ae1c3ed7556d15aaedd1a7595646f2918072413d9635cccddc7 · proof 2 539a728f38c7ef82d9366a81294ee1f862da4039355ad6e0afd5208cbe183656 · proof 3 080cd1b81aaa9c8bf955200cbaa9949866af439c972ce7eae3860d9e6f681fdd · proof 4 5f385294ae723fc4ffddd977c7901c013315a5cca25687143597006b1a071b42
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed
+- Checked on: code 3dcb83946ae4e7f89bc9984b20a8eedbf753625d · default branch 3445e4a0411600ccc6e3359e4da74f1c069e5556 · project check failed
+flags: unplanned file (1); differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check, plan (`codebase-and-test-refactor`), item `untangle-bin-lib-cycles`, research `#306`, evidence entries 4–7, diff stat (`7c1ee4a39..8caaebc26`), and the changed/failing source files (`govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/launch-core.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/code-boundaries.test.mjs`). The mechanical check flagged: 1 unplanned file (`govkit/bin/lib/launch-core.mjs`), task-vs-evidence differences on tasks 1, 2, and 3, and a failed project check (exit 1, 5 failing tests).
+
+## Is each task delivered as planned?
+- Task 1 (Consolidate DRAFT_FILE and break SCC1 import cycles): task proof passed (85/85), but moving `sessionNow` out of `govkit/bin/lib/launch.mjs` into `govkit/bin/lib/session.mjs` without updating `tests/govkit/launch.test.mjs:11` (which still imports `sessionNow` from `launch.mjs`) caused `tests/govkit/launch.test.mjs` to fail in the project check.
+- Task 2 (Extract lower-layer plan-state, place-state, and loop-host owners): task proof passed (103/103), but `govkit/bin/lib/plan-state.mjs:335` references `DONE_IN_PLACE` in `inPlaceApproval` without importing it from `./action-core.mjs` (line 12), causing 4 done-in-place test failures in the project check (`tests/govkit/action-intent.test.mjs:768` and `tests/govkit/complete-merge.test.mjs:438, 495, 520`).
+- Task 3 (Break remaining SCC2 back-edges and decouple hand orchestration hooks): delivered as planned; task proof passed (178/178).
+- Task 4 (Fix multiline import scanning and add the library acyclicity guard): delivered as planned; task proof passed (4/4).
+
+## Did anything unplanned change?
+`govkit/bin/lib/launch-core.mjs` (+1 line: `export const canStartPlanner = ...`) was changed outside all task write scopes. Task 2 evidence explains this as needed so `place-state.mjs` does not import `hand.mjs`; `canStartPlanner` is a pure helper over `operationsOf(l)` with zero I/O, so it fits `launch-core.mjs`. All other 42 changed files fall within their tasks' write scopes.
+
+## Was every action taken covered by an approval?
+none taken: compared evidence entries 4–7 ("Actions that needed a yes: none") against tasks 1–4 (`Actions: none`) and the plan's "Actions that need a yes" (`none`).
+
+## Were the planned tests and documents made?
+The planned structural test in `tests/govkit/code-boundaries.test.mjs` (multiline `specifiersOf` scanner and `library acyclicity` guard over `govkit/bin/lib/*.mjs`) was written in Task 4 and passed (4/4). No documentation was planned (`none`). Against the code-design and testing standards, the new lower-layer modules stay under the 400-line cap, keep pure cores zero-I/O, and enforce acyclicity mechanically; the two missing/stale imports above must be fixed for the suite to pass.
+
+## Is each scenario shown by evidence?
+not applicable: `untangle-bin-lib-cycles` changes no requirement and has no requirement scenarios; its proof is the acyclicity guard and the full govkit test suite, which currently fails on the two findings below.
+
+## What could be improved
+none
+
+## Findings
+- [open] `govkit/bin/lib/plan-state.mjs` uses `DONE_IN_PLACE` in `inPlaceApproval` without importing it from `./action-core.mjs`, causing 4 done-in-place failures in the project check · evidence: `govkit/bin/lib/plan-state.mjs:12,335`; mechanical check failures in `tests/govkit/action-intent.test.mjs:768` and `tests/govkit/complete-merge.test.mjs:438,495,520` · touches: delivery
+- [open] `tests/govkit/launch.test.mjs` still imports `sessionNow` from `govkit/bin/lib/launch.mjs` after Task 1 moved `sessionNow` to `govkit/bin/lib/session.mjs`, causing `tests/govkit/launch.test.mjs` to fail in the project check · evidence: `tests/govkit/launch.test.mjs:11`, `govkit/bin/lib/launch.mjs:10-11`; mechanical check failure in `tests/govkit/launch.test.mjs:1` · touches: delivery
