@@ -8414,3 +8414,172 @@ Continue Phase 2 planning for `research-completeness` in its existing workspace 
 
 ## Follow-ups read
 Unchanged from the previously approved `research-completeness` item; no new follow-ups were taken up or dropped in this refresh.
+
+---
+
+entry: 76
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 573f846f-b505-4fee-b14a-a44e658cc890
+authority: Appprve
+base: 39cbb7066
+summary: Approved three ordered items for the complete govkit codebase and test refactor (govkit-pure-cores, fast-test-suite-under-2m, hosted-project-refactor-process) and starting govkit-pure-cores first.
+concerns: govkit-pure-cores (review); fast-test-suite-under-2m (review); hosted-project-refactor-process (planning)
+checked: 2026-12-15T00:22:02.123Z
+recorded: 2026-12-15T00:22:24.634Z
+
+## Approved
+- item govkit-pure-cores
+- item fast-test-suite-under-2m
+- item hosted-project-refactor-process
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Splits core govkit library modules into zero-I/O pure cores and thin I/O shells while preserving exact behaviour.
+- Openness: middle: Target modules and mechanical guards are clear; exact pure-core module boundaries and ratchet thresholds require repository research.
+- Reach: high: Touches core library modules across govkit/bin/lib/ and adds structural checks to the project check lane.
+
+### Item 1 of 3: Split kit logic into zero-I/O pure cores with mechanical guards
+
+- Capability: review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: Makes the kit's own code follow `code-design.md` with single-owner pure cores and fast mechanical structural checks in the check lane.
+- Objective: Keeps govkit reliable, maintainable, and fast to change as the kit grows.
+
+**Why**
+
+The kit's main library modules remain overgrown mixed files where pure decisions sit alongside git, filesystem, and subprocess calls, so nothing mechanically stops I/O from creeping back into decision logic.
+
+**What changes**
+
+- All pure decision and text-composition logic across the kit's library modules lives in dedicated zero-I/O core modules, separate from thin git, filesystem, and subprocess shells.
+- Overgrown mixed library modules shrink substantially as pure logic moves into their dedicated cores.
+- Fast structural tests in the project check lane mechanically enforce zero I/O imports in pure cores, ban cross-test imports, and ratchet file-size limits.
+- Kit behaviour, outputs, and requirements remain completely unchanged.
+
+**You will see**
+
+- Pure core modules have zero filesystem, git, or subprocess imports, enforced automatically by the project check.
+- The overgrown mixed library files are visibly smaller, and the full project check passes with identical kit behaviour.
+
+**Not included**
+
+- Converting the remaining 41 test files or adding template-repo snapshot copying to get the suite under two minutes (`fast-test-suite-under-2m`).
+- Packaging the refactoring workflow for hosted projects (`hosted-project-refactor-process`).
+
+### Item 2 of 3: Hyper-optimize the govkit test suite toward under one minute
+
+- Capability: review (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- review: Keeps the project check fast enough for rapid feedback and low verification cost as the kit grows.
+- Objective: Keeps govkit's own development loop fast and reliable without weakening test coverage.
+
+**Why**
+
+The full project check still takes over five minutes (329.9 s) because 41 test files remain untouched and retained real-git tests rebuild scratch repositories and full workflows from scratch on every test.
+
+**What changes**
+
+- Remaining pure-decision tests across all test files run in memory directly against the kit's pure cores.
+- Real-git lifecycle tests copy cached template repository states instead of re-running scratch repository and workflow initialization from scratch per test.
+- The full project check is hyper-optimized toward under one minute (60 s) if attainable, with zero behaviour or coverage loss.
+
+**You will see**
+
+- Running the full project check completes in under 60 seconds if attainable (as fast as possible without losing coverage), with all tests passing.
+
+**Not included**
+
+- Splitting library modules into zero-I/O pure cores (`govkit-pure-cores`).
+- Packaging the refactoring workflow for hosted projects (`hosted-project-refactor-process`).
+
+### Item 3 of 3: Repeatable standards-alignment refactoring process for hosted projects
+
+- Capability: planning (existing)
+- Depends on: item 1, item 2
+
+**Contributes to**
+
+- planning: Gives hosted projects a standard, repeatable way to identify hotspots, plan behaviour-preserving refactors, and measure results.
+- Objective: Makes govkit's code-design and testing standards actionable across every hosted project.
+
+**Why**
+
+Hosted projects have no repeatable govkit process for auditing non-compliant code and tests against `code-design.md`, `testing.md`, and `test-operations.md` and refactoring them safely and systematically.
+
+**What changes**
+
+- Govkit provides a repeatable agent process for hosted projects to audit existing code and test surfaces using language-agnostic mechanical hotspot indicators (file size, commit frequency, diff churn, I/O mixing, and test timing).
+- The process guides ranking refactoring candidates, planning single-owner pure-core seams, executing behaviour-preserving refactors, and verifying identical behaviour and measured test-time improvement.
+
+**You will see**
+
+- A hosted project can invoke the refactoring process to produce a mechanical hotspot ranking and a governed, behaviour-preserving refactor plan aligned with the kit's standards.
+
+**Not included**
+
+- Refactoring govkit's own codebase (`govkit-pure-cores`) or test suite (`fast-test-suite-under-2m`).
+- Automatically modifying hosted projects' codebases without owner approval.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- extract-dedicated-zero-i-o-core-mjs-modu-20261214: taken up by govkit-pure-cores
+- dedicated-zero-i-o-core-mjs-modules-with-20261214: taken up by govkit-pure-cores
+- consider-dedicated-zero-i-o-core-mjs-mod-20261214: taken up by govkit-pure-cores
+- project-check-ran-493-9-s-against-the-36-20261214: taken up by fast-test-suite-under-2m
+- file-the-hosted-project-follow-up-alread-20261214: taken up by hosted-project-refactor-process
+
+Planner: when you say yes, it starts on the strong-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness middle, reach high (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Split kit logic into zero-I/O pure cores with mechanical guards (govkit-pure-cores); item 2, Hyper-optimize the govkit test suite toward under one minute (fast-test-suite-under-2m); item 3, Repeatable standards-alignment refactoring process for hosted projects (hosted-project-refactor-process).
+
+Recommended next step: Start planning `govkit-pure-cores` immediately (no dependencies), followed by `fast-test-suite-under-2m` and then `hosted-project-refactor-process`.
+
+How item 1 goes, the one to begin on: as larger work with a design choice. Its plan is written, and you are next asked on that plan, before its review, with the decisions that are yours first. Nothing is built before that yes.
+## Actions that need a yes
+none
+
+## How it was worked out
+- Owner requested: "I want to do a complete refactor of the codebase and tests" after accepting `kit-logic-testable-in-memory` (329.9 s wall time) and noting that ~2 minutes was expected.
+- Proposed dividing the complete refactor into three ordered, independently acceptable items: `govkit-pure-cores`, `fast-test-suite-under-2m`, and `hosted-project-refactor-process`.
+- Owner confirmed: "Save these items and start pure cores".
+
+## Research relied on
+none needed: the division builds directly on the measured baseline and findings from `kit-logic-testable-in-memory` (`39cbb7066`) and research `#294`; detailed module-by-module research for `govkit-pure-cores` will run in Phase 2.
+
+## Capabilities and overlaps
+- `govkit-pure-cores` and `fast-test-suite-under-2m` belong in `review` (no requirement changes; code and test restructuring with identical behaviour).
+- `hosted-project-refactor-process` belongs in `planning` (adds a repeatable standards-alignment refactoring process requirement for hosted projects).
+- Overlaps with open follow-ups are taken up by the corresponding items; no overlap with open plans.
+
+## Why these items
+- `govkit-pure-cores` delivers durable zero-I/O pure cores and mechanical structural guards, shrinking overgrown modules.
+- `fast-test-suite-under-2m` delivers a sub-2-minute full test suite by sweeping remaining pure tests and caching template repositories.
+- `hosted-project-refactor-process` packages the proven methodology for all hosted projects once validated end-to-end on govkit.
+- Splitting into three items keeps each change bounded, reviewable, and independently acceptable instead of a single big-bang branch.
+
+## What comes next
+Start planning `govkit-pure-cores` immediately (no dependencies), followed by `fast-test-suite-under-2m` and then `hosted-project-refactor-process`.
+
+## Follow-ups read
+- `extract-dedicated-zero-i-o-core-mjs-modu-20261214`: taken up by `govkit-pure-cores`
+- `dedicated-zero-i-o-core-mjs-modules-with-20261214`: taken up by `govkit-pure-cores`
+- `consider-dedicated-zero-i-o-core-mjs-mod-20261214`: taken up by `govkit-pure-cores`
+- `project-check-ran-493-9-s-against-the-36-20261214`: taken up by `fast-test-suite-under-2m`
+- `file-the-hosted-project-follow-up-alread-20261214`: taken up by `hosted-project-refactor-process`
