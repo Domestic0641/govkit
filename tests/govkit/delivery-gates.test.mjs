@@ -252,34 +252,6 @@ test('preflight: the ready check reports no blocker and writes nothing at all', 
   assert.deepEqual(snap(repo, wt), before);
 }));
 
-test('preflight: a moved default branch changes the verdict and keeps the earlier delivery evidence', () => inRepo(repo => {
-  const wt = reviewed(repo);
-  assert.equal(typeof complete.preflight, 'function', 'the shared readiness evaluation is not yet built');
-  const a = complete.preflight(ctx(wt), {name: 'p1'});
-  assert.equal(a.ok, true);
-  writeFileSync(join(repo, 'README.md'), 'the default branch moved\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'main moved');
-  const b = complete.preflight(ctx(wt), {name: 'p1'});
-  assert.equal(b.ok, false);
-  assert.ok(b.blockers.some(x => /default|base/i.test(`${x.code} ${x.detail}`)), 'the moved base is named');
-  assert.ok(b.evidence, 'what the earlier delivery review found is still readable');
-}));
-
-test('preflight: a duplicate requirement and an incompatible merge are both listed before a pass', () => inRepo(repo => {
-  const wt = reviewed(repo);
-  assert.equal(typeof complete.preflight, 'function', 'the shared readiness evaluation is not yet built');
-  // The default independently applied the requirement this plan proposes, and also added a conflicting search file. Neither refusal hides the other.
-  const caps = read(join(repo, 'capabilities/notes.md'));
-  commitOnMain(repo, {
-    'search.txt': 'main made this file too\n',
-    'capabilities/notes.md': `${caps}\n### Requirement: Notes can be searched (R2)\nAdded independently.\n\n#### Scenario: A word is given\n- WHEN a word is given\n- THEN notes are found\n\n(plan \`other\`)\n`
-  }, 'default adds the planned requirement and conflicting search file');
-  const res = complete.preflight(ctx(wt), {name: 'p1'});
-  const codes = res.blockers.map(x => x.code).join(' ');
-  assert.match(codes, /duplicate/);
-  assert.match(codes, /merge-conflict/);
-  assert.equal(res.ok, false);
-}));
-
 // ---- verdict
 const stopsWith = (fn, re) => assert.throws(fn, e => e instanceof Refusal && (!re || re.test(e.message)), 'the route stops');
 

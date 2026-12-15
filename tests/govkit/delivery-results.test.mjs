@@ -329,16 +329,18 @@ test('result: a capped display does not lose early failures from private, retrie
   assert.equal(dc.diagnostics.items.length, 10);
 }));
 
-test('result: an explicit nonzero expected exit is verified only when the observed exit matches', () => {
-  const same = inRepo(repo => check(delivered(repo, {proof: "`sh -c 'printf ok; exit 3'` exits 3 and prints `ok`"}), {project: false}));
-  const r = same.proofResults[0];
-  assert.deepEqual([r.exit, r.expectedExit, r.verdict], [3, 3, 'passed']);
-  assert.ok(!same.flags.includes('proof failed, task 1'));
-  const other = inRepo(repo => check(delivered(repo, {proof: "`sh -c 'printf ok; exit 4'` exits 3 and prints `ok`"}), {project: false}));
-  const o = other.proofResults[0];
-  assert.deepEqual([o.exit, o.expectedExit, o.verdict], [4, 3, 'failed']);
-  assert.ok(other.flags.includes('proof failed, task 1'), 'a differing actual exit cannot pass');
-});
+test('result: explicit nonzero expected exit, expected output and per-task failure attribution', () => inRepo(repo => {
+  const wt = delivered(repo, {
+    proof: "`sh -c 'printf ok; exit 3'` exits 3 and prints `ok`",
+    second: "`sh -c 'printf ok; exit 4'` exits 3 and prints `ok`",
+  });
+  const dc = check(wt, {project: false});
+  const r1 = dc.proofResults.find(x => x.task === 1), r2 = dc.proofResults.find(x => x.task === 2);
+  assert.deepEqual([r1.kind, r1.exit, r1.expectedExit, r1.expected, r1.verdict], ['command', 3, 3, 'ok', 'passed']);
+  assert.deepEqual([r2.kind, r2.exit, r2.expectedExit, r2.expected, r2.verdict], ['command', 4, 3, 'ok', 'failed']);
+  assert.ok(!dc.flags.includes('proof failed, task 1'));
+  assert.ok(dc.flags.includes('proof failed, task 2'), 'a differing actual exit cannot pass and is attributed to task 2');
+}));
 
 test('result: slow wrong output stays failed in the display and on reuse', () => inRepo(repo => {
   const wt = delivered(repo, {proof: "`sh -c 'sleep 0.3; printf wrong'` exits 0 and prints `right`"});
@@ -382,17 +384,6 @@ for (const [label, output, exit] of [
   else assert.deepEqual(result.items, []);
 });
 
-test('result: a command carries its exit and expected output; an observation is never a verified result', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`printf 42` exits 0 and prints `42`'});
-  const dc = check(wt, {project: false});
-  assert.ok(dc.proofResults, dc.proofs);
-  const r = dc.proofResults.find(x => x.task === 1);
-  assert.equal(r.kind, 'command');
-  assert.equal(r.exit, 0);
-  assert.equal(r.expected, '42');
-  assert.equal(r.verdict, 'passed');
-}));
-
 test('result: worker prose and a printed zero are observations', () => {
   for (const proof of ['the command exited 0, the worker says', 'the output ended with a printed 0, so the worker says it passed']) {
     const commands = commandsFor(proof);
@@ -412,16 +403,6 @@ test('result: quoted non-command text is never executed', () => inRepo(repo => {
   const wt = delivered(repo, {proof: `The worker observed the text \`touch ${marker}\`.`});
   check(wt, {project: false});
   assert.equal(existsSync(marker), false);
-}));
-
-test('result: each failure is attributed to the task whose proof reported it', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`printf first` exits 0 and prints `first`', second: "`sh -c 'echo bad; exit 3'` exits 0"});
-  const dc = check(wt, {project: false});
-  assert.ok(dc.flags.includes('proof failed, task 2'));
-  assert.ok(!dc.flags.includes('proof failed, task 1'));
-  assert.ok(dc.proofResults, dc.proofs);
-  const failed = dc.proofResults.filter(x => x.verdict === 'failed');
-  assert.deepEqual(failed.map(x => [x.task, x.exit]), [[2, 3]]);
 }));
 
 // ---- timing
