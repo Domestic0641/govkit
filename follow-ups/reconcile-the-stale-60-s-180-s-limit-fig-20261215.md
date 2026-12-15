@@ -30,5 +30,5 @@ none
 - seen-in: govkit-pure-cores
 - project: none
 - raised-by: agent
-- status: open
-- note: open: Yes
+- status: done
+- note: done: Yes
