@@ -8,7 +8,7 @@ import {start} from '../../govkit/bin/lib/action.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {unsettled} from '../../govkit/bin/lib/test-times.mjs';
 import {deliverCheck, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
-import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+import {followUpsOf} from '../../govkit/bin/lib/follow-up-state.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, fill, submitDraft, read, seed, PLAN, approveIntent, built, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';

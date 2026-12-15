@@ -6,7 +6,7 @@ import {writeFileSync, readFileSync, rmSync, mkdirSync, existsSync} from 'node:f
 import {join} from 'node:path';
 import {execFileSync, spawn, spawnSync} from 'node:child_process';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
-import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+import {followUpsOf} from '../../govkit/bin/lib/follow-up-state.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';

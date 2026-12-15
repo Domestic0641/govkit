@@ -9,7 +9,7 @@ import {parsePlan, follows, phaseOneRatingsOf, approvedOf, withoutLevel, lineDif
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {hv, collapse, setHeader, firstLine} from './target-core.mjs';
 import {targetOf, shortOf, hasBranch, stageOf, changeFolder, checkout, draftDir, readStart, sha1} from './target.mjs';
-import {specItem, comesNextOf, lookOfPlan, ITEM_YES, reviewedPlanRefusal, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, draftHolds, inPlaceOf, nextDecision, followsOf, ratedPlan, changedParts} from './action-core.mjs';
+import {specItem, comesNextOf, lookOfPlan, ITEM_YES, DONE_IN_PLACE, reviewedPlanRefusal, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, draftHolds, inPlaceOf, nextDecision, followsOf, ratedPlan, changedParts} from './action-core.mjs';
 import {confirmRows, requirementChanges} from './complete-core.mjs';
 import {openFor, followUpsOf} from './follow-up.mjs';
 import {isKitText, isKitTextFolder, proofSizes, wordsOf} from './text-size.mjs';

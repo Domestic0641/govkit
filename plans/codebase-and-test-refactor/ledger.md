@@ -482,3 +482,74 @@ none
 ## Findings
 - [corrected] `govkit/bin/lib/plan-state.mjs` uses `DONE_IN_PLACE` in `inPlaceApproval` without importing it from `./action-core.mjs`, causing 4 done-in-place failures in the project check · evidence: `govkit/bin/lib/plan-state.mjs:12,335`; mechanical check failures in `tests/govkit/action-intent.test.mjs:768` and `tests/govkit/complete-merge.test.mjs:438,495,520` · touches: delivery · why: Import DONE_IN_PLACE from ./action-core.mjs in govkit/bin/lib/plan-state.mjs
 - [corrected] `tests/govkit/launch.test.mjs` still imports `sessionNow` from `govkit/bin/lib/launch.mjs` after Task 1 moved `sessionNow` to `govkit/bin/lib/session.mjs`, causing `tests/govkit/launch.test.mjs` to fail in the project check · evidence: `tests/govkit/launch.test.mjs:11`, `govkit/bin/lib/launch.mjs:10-11`; mechanical check failure in `tests/govkit/launch.test.mjs:1` · touches: delivery · why: Import sessionNow from ../../govkit/bin/lib/session.mjs in tests/govkit/launch.test.mjs
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: codebase-and-test-refactor
+action: execute
+route: delivered
+date: 2026-12-15
+session: 4b785280-5dce-456c-ad66-87b6102e6f87
+authority: none needed
+base: c3ef073c1
+summary: Repair Task 1 delivery finding 8.2 by importing sessionNow from session.mjs in tests/govkit/launch.test.mjs
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- Updated `tests/govkit/launch.test.mjs` to import `sessionNow` from `../../govkit/bin/lib/session.mjs` instead of `../../govkit/bin/lib/launch.mjs` (settling delivery-review finding 8.2).
+
+## Proof observed
+- `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/launch.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/action-intent.test.mjs`: 125/125 tests passed (0 failures, 48.0 s) — passed.
+
+## Differs from the task
+- Applied delivery-review entry 8 finding 8.2 in `tests/govkit/launch.test.mjs` (not originally in Task 1 Write list, explicitly disposed to Task 1 in entry 9).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: codebase-and-test-refactor
+action: execute
+route: delivered
+date: 2026-12-15
+session: 4b785280-5dce-456c-ad66-87b6102e6f87
+authority: none needed
+base: c3ef073c1
+summary: Repair Task 2 delivery finding 8.1 by importing DONE_IN_PLACE in plan-state.mjs and direct lower-owner test imports
+task: 2
+outcome: done
+worker: this session
+
+## Done
+- Imported `DONE_IN_PLACE` from `./action-core.mjs` in `govkit/bin/lib/plan-state.mjs` (settling delivery-review finding 8.1).
+- Updated `tests/govkit/deliver-times.test.mjs`, `tests/govkit/deliver.test.mjs`, and `tests/govkit/hand-rereview.test.mjs` to import `followUpsOf`/`readLedger` directly from their lower owners.
+
+## Proof observed
+- `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/launch.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/action-intent.test.mjs`: 125/125 tests passed (0 failures, 48.0 s) — passed.
+
+## Differs from the task
+- Completed in this session after the repair worker stalled (per `govkit hand stop` guidance).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
