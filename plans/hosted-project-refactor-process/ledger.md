@@ -185,9 +185,110 @@ meaning-unchanged: yes
 - Add a structural test in `tests/govkit/` (or consolidate option metadata in `govkit/bin/govkit.mjs`) verifying that every option named in `allowed` and `FOLLOW` is registered in `VALUE` or `SWITCH`, so new CLI flags cannot silently fail with `unknown option` when added to `allowed` alone.
 
 ## Findings
-- [open] Tasks 1.1 and 2.1 plan a new `parseTestTimesJson` in `govkit/bin/lib/hotspots-core.mjs` instead of reusing `readTimes` from the existing allowlisted zero-I/O owner `govkit/bin/lib/test-times.mjs`, violating `code-design.md` Rule 1 · evidence: `govkit/bin/lib/test-times.mjs:25-39` (`readTimes`) and `tests/govkit/code-boundaries.test.mjs:11` (`PURE_MODULES` includes `'test-times.mjs'`) vs. plan Tasks 1.1 and 2.1 · touches: tasks
-- [open] Task 3.2 omits registering `--commits`, `--limit`, and `--test-times` in `const VALUE` in `govkit/bin/govkit.mjs` (and validating positive-integer `--commits`/`--limit`), so those flags will fail with exit 2 (`unknown option`) before `allowed` is checked · evidence: `govkit/bin/govkit.mjs:58,94-101` (none of the three flags are in `VALUE`) vs. plan Task 3.2 · touches: tasks
-- [open] Task 1.1 is marked `Mechanical: eligible` / `Profile: cheap-executor` to commit planned tests pinning five `hotspots-core.mjs` functions and a CLI invocation before implementation, without specifying parameter signatures, return shapes, ranking formula, JUnit XML attribute mapping (`file` vs. `classname`), `git log --numstat` edge cases (binary/renames), or output format—requiring design judgment under `planning` R16 and `ratings.md` · evidence: plan Task 1.1 (`Proof: node --check`), `capabilities/planning.md` R16, `govkit/rules/ratings.md:47`, and `govkit/standards/testing.md` (planned tests committed before code cannot be altered without a plan correction) · touches: tasks
-- [open] No hosted-project planning surface points to `govkit hotspots` or `govkit standard refactoring`, leaving the process invisible when an owner starts a standards-alignment refactor through `govkit start planning` · evidence: `govkit/bin/lib/start-inputs.mjs:173` (`## Standards` lists only `code-design`, `testing`, `test-operations`, `documentation`), `govkit/standards/code-design.md`, and `govkit/audit/open-follow-ups-20261208-part-1.md:18` (same discoverability gap on `live-check.md`) vs. item scenario ("WHEN the owner starts a standards-alignment refactor through govkit") · touches: meaning
+- [corrected] Tasks 1.1 and 2.1 plan a new `parseTestTimesJson` in `govkit/bin/lib/hotspots-core.mjs` instead of reusing `readTimes` from the existing allowlisted zero-I/O owner `govkit/bin/lib/test-times.mjs`, violating `code-design.md` Rule 1 · evidence: `govkit/bin/lib/test-times.mjs:25-39` (`readTimes`) and `tests/govkit/code-boundaries.test.mjs:11` (`PURE_MODULES` includes `'test-times.mjs'`) vs. plan Tasks 1.1 and 2.1 · touches: tasks · why: Tasks 1.1 and 2.1 now reuse readTimes from govkit/bin/lib/test-times.mjs instead of duplicating JSON parsing.
+- [corrected] Task 3.2 omits registering `--commits`, `--limit`, and `--test-times` in `const VALUE` in `govkit/bin/govkit.mjs` (and validating positive-integer `--commits`/`--limit`), so those flags will fail with exit 2 (`unknown option`) before `allowed` is checked · evidence: `govkit/bin/govkit.mjs:58,94-101` (none of the three flags are in `VALUE`) vs. plan Task 3.2 · touches: tasks · why: Task 3.2 now registers --commits, --limit, and --test-times in const VALUE and validates positive-integer --commits/--limit.
+- [corrected] Task 1.1 is marked `Mechanical: eligible` / `Profile: cheap-executor` to commit planned tests pinning five `hotspots-core.mjs` functions and a CLI invocation before implementation, without specifying parameter signatures, return shapes, ranking formula, JUnit XML attribute mapping (`file` vs. `classname`), `git log --numstat` edge cases (binary/renames), or output format—requiring design judgment under `planning` R16 and `ratings.md` · evidence: plan Task 1.1 (`Proof: node --check`), `capabilities/planning.md` R16, `govkit/rules/ratings.md:47`, and `govkit/standards/testing.md` (planned tests committed before code cannot be altered without a plan correction) · touches: tasks · why: Task 1.1 now specifies exact function signatures, return shapes, ranking formula, JUnit XML/numstat edge cases, and output format, and runs on executor as Mechanical: ineligible.
+- [corrected] No hosted-project planning surface points to `govkit hotspots` or `govkit standard refactoring`, leaving the process invisible when an owner starts a standards-alignment refactor through `govkit start planning` · evidence: `govkit/bin/lib/start-inputs.mjs:173` (`## Standards` lists only `code-design`, `testing`, `test-operations`, `documentation`), `govkit/standards/code-design.md`, and `govkit/audit/open-follow-ups-20261208-part-1.md:18` (same discoverability gap on `live-check.md`) vs. item scenario ("WHEN the owner starts a standards-alignment refactor through govkit") · touches: meaning · why: Added a one-sentence pointer in govkit/bin/lib/start-inputs.mjs (## Standards) naming govkit hotspots and govkit standard refactoring, with the 3 start-planning limit raises listed in Actions that need a yes.
 - [note] `Kit text proof` Row 9 ("Lock boundaries mechanically: add allowlist zero-I/O import checks, cross-test import bans, line-count ratchets, and one-way import checks in the project's own check lane.") largely duplicates `govkit/standards/code-design.md` Rule 5; referencing `code-design.md` Rule 5 and keeping only the allowlist refinement would avoid repeating guidance (`kit-text` R1) and trim bytes in `govkit/standards/refactoring.md`.
 - [note] `Risks and assumptions` describes `govkit/bin/govkit.mjs` as "near its line-count limit", whereas it is at its exact ratchet (`213` lines vs. `213` in `tests/govkit/code-limits.txt:2`), making Task 3.3's limit update required rather than conditional.
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: planning
+route: plan written
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: Yes
+base: b2d98e1da
+summary: Adds a repeatable standards-alignment refactoring process for hosted projects consisting of a read-only CLI command (`govkit hotspots`), a new on-demand kit sta
+approved: revised meaning
+re-check: in context: answers plan-review finding 2.4 (planning-start discoverability pointer in start-inputs.mjs and start-limits.txt raises) and notes 2.5–2.6
+checked: 2026-12-15T13:19:27.614Z
+recorded: 2026-12-15T13:21:27.154Z
+
+
+## Approved
+The Meaning part of plans/hosted-project-refactor-process/plan.md as checked (fingerprint afa706d73240).
+## Shown to the owner
+#### Executive summary
+
+- Adds a repeatable standards-alignment refactoring process for hosted projects consisting of a read-only CLI command (`govkit hotspots`), a new on-demand kit standard (`govkit standard refactoring`), and a planning-start pointer in `govkit start planning` so the process is discoverable when starting a refactor.
+- `govkit hotspots` mechanically gathers language-agnostic hotspot indicators (file line count, git commit frequency, diff churn, and optional test timings from `test-times.json` via `readTimes` or JUnit XML such as `pytest --junitxml`) and prints a ranked candidate table pointing to `govkit standard refactoring`.
+- `govkit/standards/refactoring.md` encodes the four-step methodology and guardrails learned from this repository's three refactoring changes: baseline ranking, multi-change sequencing as one Phase 1 wanted-item set (pure cores + guards → test replacement → lane/follow-up waves), scoped code-seam inventory and disposition (`EXTRACT-CORE`/`CONSOLIDATE`/`THIN-SHELL`/`KEEP`), callee-first dependency inventory, measured-floor stops, per-test replacement catalogues (`DELETE-REDUNDANT`/`CACHE-STAGE`/`KEEP`), cheap-worker task decomposition (one module or test file per mechanical task), allowlist structural guards (refining `code-design.md` Rule 5), and snapshot-safe proofs.
+- Leaves out refactoring govkit's own codebase or test suite, automatic modification of hosted projects without owner approval, and project-defined custom governed workflows (`project-defined-processes`).
+
+#### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Hotspot measurement | `govkit/bin/lib/hotspots-core.mjs`, `hotspots.mjs`, `govkit.mjs` | Read-only `govkit hotspots` verb ranks code files by LOC, commit frequency, and diff churn, and test files by optional `test-times.json` (via `readTimes`) or JUnit XML (`--test-times <path>`) duration, printing a pointer to `govkit standard refactoring`. |
+| Refactoring standard & discoverability | `govkit/standards/refactoring.md`, `govkit/bin/lib/start-inputs.mjs` | On-demand standard (like `live-check.md`) holding criteria and guardrails for triaging, multi-change sequencing, seam/test disposition, cheap-worker task slicing, executing, and verifying behaviour-preserving refactors; surfaced by a one-line pointer in `start-inputs.mjs` `## Standards`. |
+| Limits & tests | `govkit/text-limits.txt`, `govkit/start-limits.txt`, `tests/govkit/code-limits.txt`, `hotspots.test.mjs`, `render.test.mjs`, `action-intent.test.mjs`, `start-inputs.test.mjs` | Register new standard file byte limit, 3 planning start-limit raises, JS line-count limits, and unit/CLI/standard-list/start-inputs tests. |
+
+#### Actions that need a yes
+
+- Add a new kit-text limit line `file standards/refactoring.md <bytes>` in `govkit/text-limits.txt` (required by `capabilities/kit-text.md` R2 whenever a kit-text file is added; exact byte count finalized at implementation and confirmed at acceptance).
+- Raise the three `start planning` limit lines (`start planning intent`, `start planning meaning`, `start planning open`) in `govkit/start-limits.txt` by ~112 bytes each for the `## Standards` pointer to `govkit hotspots` and `govkit standard refactoring` (required by `capabilities/kit-text.md` R2; exact byte counts finalized at implementation and confirmed at acceptance).
+
+#### Risks and assumptions
+
+- Assumes: Hosted projects use git repositories where `git log --numstat` is available, and may or may not have a `test-times.json` or JUnit XML timing file (checked: `hotspots` will gracefully omit test-timing columns when no timing file is present).
+- Assumes: Keeping `refactoring.md` out of `text-size.mjs`'s `STANDARDS` list (matching `live-check.md`) keeps all existing card byte counts unchanged, while `start-inputs.mjs`'s `## Standards` pointer raises only the 3 `start planning` entries in `govkit/start-limits.txt` (checked: Research `#303` verified `live-check.md` is measured as a file only and `## Standards` is rendered only in planning starts).
+- Risk: `govkit/bin/govkit.mjs` is at its exact `213`-line ratchet in `tests/govkit/code-limits.txt` → Keep CLI wiring in `govkit.mjs` minimal, place all logic in `hotspots-core.mjs` and `hotspots.mjs`, and update `govkit/bin/govkit.mjs` in `tests/govkit/code-limits.txt`.
+- Risk: Adding `refactoring` to `govkit/standards/` breaks exact-list assertions in `render.test.mjs` and `action-intent.test.mjs`, and updating `start-inputs.mjs` affects `start-inputs.test.mjs` → All three test files are explicitly included in Parts affected and updated in the same change.
+
+#### How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see | Confirmed by |
+|---|---|---|---|---|
+| hosted-project-refactor-process | Repeatable standards-alignment refactoring process | Hosted project triages refactoring candidates | When starting a refactor in a hosted project, planning points to `govkit hotspots` and `govkit standard refactoring`; running `govkit hotspots` prints a ranked table of code and test hotspots (by file size, commit frequency, diff churn, and recorded test timing from JSON or JUnit XML when present) and points to the refactoring standard, which guides a behaviour-preserving refactor plan aligned with the kit's standards. | proof |
+
+### Decisions for you
+
+A yes to the plan takes the recommended choice of each; say which you want otherwise.
+
+**1. Should the hosted-project refactoring process be packaged as an on-demand kit standard (govkit standard refactoring) paired with a read-only mechanical CLI command (govkit hotspots) and a one-line planning-start pointer, or as a standard alone without a CLI command?**
+
+- Recommended: On-demand standard (govkit/standards/refactoring.md), read-only CLI command (govkit hotspots, split into pure hotspots-core.mjs reusing readTimes and thin hotspots.mjs, supporting both test-times.json and JUnit XML via --test-times), and a one-sentence pointer in govkit/bin/lib/start-inputs.mjs (## Standards paragraph, printed only at planning starts).
+- Other options, not recommended: Standard-only (leaves mechanical hotspot gathering ad hoc per project), omitting the start-inputs.mjs pointer (leaves the process invisible at govkit start planning), and a new kit action/card (duplicates the existing planning/execute/review lifecycle).
+- Why: Follows placement.md row 1 (mechanical measurement in a built command) and row 5 (refactoring criteria in a standard), ships automatically via govkit/install-manifest.txt, works out of the box for non-Node stacks such as Python/Dagster (pytest --junitxml), ensures discoverability when starting a refactor via govkit start planning, and keeps govkit/standards/refactoring.md out of card standard sets so no existing card limits rise (only the 3 start planning entries in govkit/start-limits.txt rise by ~112 bytes each).
+
+### Decisions for you
+
+- Removed: Process shape: on-demand standard plus read-only `govkit hotspots` command
+
+### What this does to the size of kit text
+
+- All kit text: 12790 words now, 13049 words planned (+259 words, +2.0%)
+- govkit/standards/refactoring.md: 0 words now, 259 words planned (+259 words, new)
+
+Unchanged protected sections: Items, Simpler alternatives considered, Not included.
+## What changed
+- Added a one-sentence pointer in `govkit/bin/lib/start-inputs.mjs` (`## Standards`) naming `govkit hotspots` and `govkit standard refactoring` so the process is discoverable when starting a refactor, plus the 3 `start planning` raises in `govkit/start-limits.txt` and `tests/govkit/start-inputs.test.mjs` (finding 2.4).
+- Trimmed `Kit text proof` Row 9 to reference `code-design.md` Rule 5 with the allowlist refinement (note 2.5) and updated `Risks and assumptions` to note `govkit/bin/govkit.mjs` is at its exact `213`-line ratchet (note 2.6).
+- Settled task-only findings 2.1–2.3 (reuse `readTimes` from `test-times.mjs`, register `--commits`/`--limit`/`--test-times` in `const VALUE`, specify exact Task 1.1/2.1 contracts and move Task 1 to `executor`).
+
+## Follow-ups read
+- main-session-did-not-use-govkit-planning-20261214 · Main session did not use govkit planning and research hand-over for audit leading to proposed items (open when the Meaning was checked)
+- decompose-multi-guard-tasks-into-smalles-20261214 · Decompose multi-guard tasks into smallest independently verifiable units for the mechanical execution loop (open when the Meaning was checked)
+- allow-govkit-follow-up-merge-to-merge-a-20261214 · Allow govkit follow-up merge to merge a duplicate into a taken follow-up (open when the Meaning was checked)
+- grep-downstream-test-fixtures-before-wri-20261213 · Grep downstream test fixtures before writing a correction pass that tightens a shared contract (open when the Meaning was checked)
+- git-apply-of-a-patch-kept-under-govkit-i-20261213 · `git apply` of a patch kept under `.govkit/` is a manual step a planner could avoid by committing the test-only correction through a worker's own diff (open when the Meaning was checked)
+- this-repository-s-agent-rules-list-the-k-20261209 · This repository's agent rules list the kit's stages and concerns without `distribution` and `proportion`, and will lack `kit-text` (open when the Meaning was checked)
+- the-messages-of-the-mark-show-the-look-i-20261208 · The messages of the mark show the look in double quotes, where a command in backticks would be run by the shell before the kit sees it (open when the Meaning was checked)
+- a-test-for-the-two-10-2-items-that-have-20261208 · A test for the two 10.2 items that have none yet: starting planning again after the first look keeps the mark of work done in place, and `next` at the meaning stage names the route `done in place` (open when the Meaning was checked)
+- a-change-that-adds-a-setting-cannot-use-20261208 · A change that adds a setting cannot use that setting in the same change, because the kit on main reads the settings file of the change's branch and refuses a key it does not know; nothing tells a planner so (open when the Meaning was checked)
+- the-planner-is-shown-for-each-file-a-tas-20261207 · The planner is shown, for each file a task changes, the test files that pin it (open when the Meaning was checked)
+- stale-texts-after-levels-the-where-here-20261207 · Stale texts after levels: the Where here line of the plan template, the capability count in AGENTS.md, the reviewer-model line in the ratings rule, and at any level in review R2 (open when the Meaning was checked)
+- a-way-for-a-scratch-project-to-be-given-20261207 · A way for a scratch project to be given a purpose for an existing capability without a plan (the first change in a fresh install always needs the owner to approve a purpose text too) (open when the Meaning was checked)
+- a-wanted-item-is-the-first-section-of-it-20261207 · A wanted item is the first section of its plan for all work, not a separate record: a wanted thing not yet planned is a plan with only that section written (open when the Meaning was checked)
+- a-planning-hand-over-can-open-with-a-ver-20261207 · A planning hand-over can open with a very large chat summary that the new session misreads (open when the Meaning was checked)
+- a-plan-s-scenario-table-needs-a-row-for-20261207 · A plan's scenario table needs a row for every unchanged scenario of a requirement the item changes (open when the Meaning was checked)
+- a-plan-has-no-command-to-add-or-revise-o-20261207 · A plan has no command to add or revise one task, so the planner types whole task blocks into the plan by script (open when the Meaning was checked)
+- work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
+- a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
+- show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
