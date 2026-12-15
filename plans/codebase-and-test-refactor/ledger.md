@@ -553,3 +553,125 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 11
+kind: delivery-review
+record: plan-ledger
+plan: codebase-and-test-refactor
+action: delivery-review
+route: passed
+date: 2026-12-15
+session: 4b785280-5dce-456c-ad66-87b6102e6f87
+authority: none needed
+base: ce12effc3
+summary: Re-review passed; both entry 8 findings are fixed and all task proofs and the full project check pass
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/inputs.test.mjs tests/govkit/models.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/install.test.mjs` · exit 0 · 32.1 s
+    # Subtest: model change guidance identifies the Paseo agent and host fallback
+    ok 69 - model change guidance identifies the Paseo agent and host fallback
+      ---
+      duration_ms: 24.662096
+      type: 'test'
+      ...
+    1..69
+    # tests 85
+    # suites 4
+    # pass 85
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 32017.345182
+- task 2 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/open.test.mjs tests/govkit/git-store.test.mjs tests/govkit/models.test.mjs tests/govkit/render.test.mjs` · exit 0 · 33.8 s
+    # Subtest: atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+    ok 103 - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone
+      ---
+      duration_ms: 42.927198
+      type: 'test'
+      ...
+    1..103
+    # tests 103
+    # suites 0
+    # pass 103
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 33730.505078
+- task 3 · `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/deliver.test.mjs tests/govkit/loop.test.mjs` · exit 0 · 49.2 s
+    # Subtest: a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again
+    ok 178 - a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again
+      ---
+      duration_ms: 81.611412
+      type: 'test'
+      ...
+    1..178
+    # tests 178
+    # suites 0
+    # pass 178
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 49149.042498
+- task 4 · `node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.2 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 4 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 27.201271
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 137.964204
+
+## Mechanical check
+- Size: 44 files changed, +1010 -817 lines
+- Changed outside all task write scopes: govkit/bin/lib/launch-core.mjs, tests/govkit/launch.test.mjs
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 9): - Applied delivery-review entry 8 finding 8.2 in `tests/govkit/launch.test.mjs` (not originally in Task 1 Write list, explicitly disposed to Task 1 in entry 9)., task 2 (entry 10): - Completed in this session after the repair worker stalled (per `govkit hand stop` guidance)., task 3 (entry 6): Tests call the wired `hand`/`handCheck` entry points exported by `action.mjs` instead of passing the hook objects directly. Updated all changed file caps in `code-limits.txt`, not only `govkit.mjs`.
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 301.1 s
+    Time: 301.1 s in the run, against 360 s at growing; 1147 tests
+    Test files over 150 s: none
+- Proof lines: task 1 03c4cc8b9249; task 2 adc461a4db7d; task 3 448414df699f; task 4 3f99406b45d7
+- Inputs: version 1 · project 65ab2233062698013cccddebc77d9d763413bfa66a7461a59463fe81f3816d01 · proof 1 17e6a33eb538861e916e7e3a1a4b4746b1a140a167c30cab3a64d60355f1bb4f · proof 2 b0335e0753f05d3d19b94d45d1d2364f90201cb4db96a561f537e559d63e17d8 · proof 3 771172b5a5674f97b1e038b20a7764d86964cb70d2da6ad68acd409f517bb48a · proof 4 5942c4a32c9585d00f48ee1f58bae8bcb4ab0f3c425a9d5748f275e3ff630ac8
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed
+- Checked on: code b28596d9d9590f5707edf07360abd86792583e47 · default branch 3445e4a0411600ccc6e3359e4da74f1c069e5556 · project check passed
+flags: unplanned file (2); differs from the task, task 1; differs from the task, task 2; differs from the task, task 3
+
+## What was read and what the check flagged?
+Read the mechanical check at `ce12effc3`, `plans/codebase-and-test-refactor/plan.md`, the diff since entry 8 (`8caaebc26..ce12effc3`), evidence entries 9 and 10, and the changed files list. The check passed all four task proofs and the full project check (1147 tests, 301.1 s against 360 s), and flagged two files outside task write scopes (`govkit/bin/lib/launch-core.mjs`, `tests/govkit/launch.test.mjs`) and differs-from-task notes on tasks 1, 2, and 3.
+
+## Is each task delivered as planned?
+- Task 1 (repair in entry 9): `tests/govkit/launch.test.mjs` now imports `sessionNow` from `../../govkit/bin/lib/session.mjs`, settling entry 8 finding 8.2; task 1 proof passed (85/85).
+- Task 2 (repair in entry 10): `govkit/bin/lib/plan-state.mjs` now imports `DONE_IN_PLACE` from `./action-core.mjs`, settling entry 8 finding 8.1, and `tests/govkit/deliver-times.test.mjs`, `tests/govkit/deliver.test.mjs`, and `tests/govkit/hand-rereview.test.mjs` import `followUpsOf`/`readLedger` directly from their lower owners; task 2 proof passed (103/103).
+- Tasks 3 and 4: unchanged since entry 8; both proofs passed (178/178 and 4/4) and the full project check passed (1147/1147).
+
+## Did anything unplanned change?
+`tests/govkit/launch.test.mjs` is outside Task 1's original `Write:` list, but the one-line import fix was explicitly required to settle entry 8 finding 8.2 and is recorded in evidence entry 9. `govkit/bin/lib/launch-core.mjs` is unchanged since entry 8. All other edits since entry 8 (`govkit/bin/lib/plan-state.mjs`, `tests/govkit/deliver-times.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/hand-rereview.test.mjs`) are within Task 2's `Write:` list.
+
+## Was every action taken covered by an approval?
+none taken (evidence entries 9 and 10 both record `none`, matching `Actions: none` on Tasks 1–2 and `Actions that need a yes: none` in the plan).
+
+## Were the planned tests and documents made?
+unchanged since entry 8 (the test-import updates in `tests/govkit/launch.test.mjs`, `tests/govkit/deliver-times.test.mjs`, `tests/govkit/deliver.test.mjs`, and `tests/govkit/hand-rereview.test.mjs` follow the code-design and testing standards by importing directly from lower owners).
+
+## Is each scenario shown by evidence?
+unchanged since entry 8
+
+## What could be improved
+none
+
+## Findings
+none
