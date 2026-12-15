@@ -8583,3 +8583,203 @@ Start planning `govkit-pure-cores` immediately (no dependencies), followed by `f
 - `consider-dedicated-zero-i-o-core-mjs-mod-20261214`: taken up by `govkit-pure-cores`
 - `project-check-ran-493-9-s-against-the-36-20261214`: taken up by `fast-test-suite-under-2m`
 - `file-the-hosted-project-follow-up-alread-20261214`: taken up by `hosted-project-refactor-process`
+
+---
+
+entry: 77
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-15
+session: 845bf8ae-a35e-4552-8dcb-85586dbb026b
+authority: Yes
+base: 3445e4a04
+summary: Four behaviour-preserving refactoring items for govkit codebase and tests, starting with untangle-bin-lib-cycles
+concerns: untangle-bin-lib-cycles (review); split-oversized-bin-modules (review); deduplicate-test-helpers (review); split-oversized-test-files (review)
+checked: 2026-12-15T13:54:03.001Z
+recorded: 2026-12-15T13:56:44.052Z
+
+## Approved
+- item untangle-bin-lib-cycles
+- item split-oversized-bin-modules
+- item deduplicate-test-helpers
+- item split-oversized-test-files
+
+## Shown to the owner
+### Ratings for what starts now
+
+- Risk: middle: Touches core library import graphs across git-store, action, hand, deliver, complete, and loop where ESM initialization or re-export regressions could affect CLI commands, though behaviour is preserved and covered by tests.
+- Openness: low: Clear mechanical target: zero circular imports in govkit/bin/lib/ and a structural acyclicity guard, following code-design and refactoring standards.
+- Reach: middle: Spans roughly a dozen library modules and the boundary test file within govkit, with no requirement or external contract changes.
+
+### Item 1 of 4: Break circular imports across govkit library modules and guard acyclicity
+
+- Capability: review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: Enforces the code-design standard's one-way import invariant mechanically in the project's structural checks.
+- Objective: Self-improvement — leaves the kit's codebase cleaner, safer to change, and mechanically guarded against regressions.
+
+**Why**
+
+Circular imports across the kit's library modules tie low-level storage to high-level commands and make routine edits risky. Nothing in the test suite currently stops new import cycles from being added.
+
+**What changes**
+
+- Every library module imports only lower-layer modules, with zero circular dependency chains.
+- Shared read-only plan-state queries and duplicated draft-file patterns live in single lower-layer owners instead of being re-exported through top-level orchestrators.
+- A fast structural test fails automatically if any new circular import is introduced in the library.
+- Existing CLI behaviour and governance rules remain unchanged.
+
+**You will see**
+
+- The structural boundary test suite passes with a new one-way import acyclicity check covering all library modules.
+- The full govkit test suite passes with no behaviour changes.
+
+**Not included**
+
+- Splitting large single-file orchestrators into smaller modules (handled in `split-oversized-bin-modules`).
+- Deduplicating or splitting test files (handled in `deduplicate-test-helpers` and `split-oversized-test-files`).
+
+### Item 2 of 4: Deduplicate govkit test stubs, repository fixtures, and shared helpers
+
+- Capability: review (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- review: Aligns the test suite with the code-design and testing standards' single-owner and copied-repository rules.
+- Objective: Cost and Self-improvement — reduces test maintenance overhead and avoids redundant repository initialization.
+
+**Why**
+
+Fake CLI and HTTP stubs, git repository setup helpers, and refusal assertions are reimplemented across many test files instead of sharing one owner. Updating a contract or fixture requires lockstep edits in multiple places.
+
+**What changes**
+
+- One shared test helper owns the fake host CLI and local HTTP stub used across launcher, hand-over, and usage tests.
+- Tests that need a standard scratch repository reuse the shared cached repository and refusal helpers instead of reimplementing git setup locally.
+- Overlapping draft-filling and stage-setup helpers are consolidated with clear, non-conflicting behaviour.
+- Unused helper exports and legacy batch-named test files are cleaned up.
+
+**You will see**
+
+- Only one shared implementation exists for the fake host CLI stub, HTTP stub, and standard scratch-repo helpers.
+- The full govkit test suite passes with unchanged test coverage.
+
+**Not included**
+
+- Splitting oversized test files into smaller files (handled in `split-oversized-test-files`).
+- Redesigning fast and slow test lanes (remains a separate follow-up).
+
+### Item 3 of 4: Split oversized govkit library modules along clear responsibility boundaries
+
+- Capability: review (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- review: Aligns overgrown library modules with the code-design standard's single-owner and thin-shell rules.
+- Objective: Cost and Self-improvement — makes future changes cheaper to plan, implement, and review in isolation.
+
+**Why**
+
+Several core library modules exceed 900 to 2,200 lines and mix unrelated concerns such as CLI orchestration, worker and planner lifecycles, background check execution, and pure parsing. This makes changes slow to navigate and hard to review safely.
+
+**What changes**
+
+- Top-level route handling and CLI helpers are separated into focused, single-purpose modules.
+- Worker hand-over lifecycle, loop evidence helpers, and planner session management live in separate modules with clear boundaries.
+- Read-only delivery readiness queries are separated from detached background-check execution and wakeup management.
+- Pure requirements, item, plan, and owner-ask logic are split into domain-focused pure modules.
+
+**You will see**
+
+- No library module bundles unrelated lifecycle or routing concerns, and ratcheted file-size limits are lowered accordingly.
+- The full govkit test suite and structural boundary checks pass with unchanged behaviour.
+
+**Not included**
+
+- Changing any CLI flags, output formats, or governance rules.
+- Restructuring the test suite (handled in `deduplicate-test-helpers` and `split-oversized-test-files`).
+
+### Item 4 of 4: Split oversized govkit test files into focused unit and integration suites
+
+- Capability: review (existing)
+- Depends on: item 2
+
+**Contributes to**
+
+- review: Aligns test files with the testing standard's test-separation and copied-starting-state rules.
+- Objective: Cost and Owner's time — reduces full test suite wall-clock time as much as possible while keeping coverage easy to locate.
+
+**Why**
+
+Seven test files exceed 850 lines and mix fast pure unit tests with heavy git-repository integration tests, slowing targeted runs and creating tail bottlenecks in parallel execution. Several integration suites also rebuild repeated starting states per test instead of copying cached stages.
+
+**What changes**
+
+- Full test suite wall-clock time is reduced as much as possible through parallel-friendly file splits, cached starting states, and replacing redundant slow integration tests with fast pure-unit tests.
+- Pure in-memory unit tests are separated from git-repository integration tests across the seven largest test files.
+- Large multi-feature integration suites are split by domain so each file stays focused and avoids parallel tail bottlenecks.
+- Integration tests that repeatedly build the same starting state reuse cached stage copies.
+- Total test coverage is preserved with no behaviour changes.
+
+**You will see**
+
+- Measured full test suite wall-clock time is substantially lower than the pre-refactor baseline, with no oversized mixed-concern test file remaining.
+- Pure unit tests run independently without git setup, and the full govkit test suite passes with preserved coverage.
+
+**Not included**
+
+- Fast/slow test lane split and path-based test selection (remains a separate follow-up).
+- Changes to production library code.
+
+### Follow-ups
+
+These follow-ups are settled in this same ask: say keep, merge or drop for any you want settled now.
+
+What I propose for the others:
+
+- add-a-one-way-import-acyclicity-structur-20261215: taken up by untangle-bin-lib-cycles.
+- consolidate-the-draft-file-regex-current-20261215 and duplicate the-draft-file-filename-regex-is-defined-20261215: taken up by untangle-bin-lib-cycles.
+- the-simple-work-cases-in-complete-merge-20261209: taken up by split-oversized-test-files.
+- design-a-fast-slow-test-lane-split-and-p-20261215: left open as a separate follow-up after these refactoring items land.
+- Remaining open follow-ups in review are unrelated to this refactoring set and left open.
+
+Planner: when you say yes, it starts on the normal-planner (antigravity · gemini-4-neon · low), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, Break circular imports across govkit library modules and guard acyclicity (untangle-bin-lib-cycles); item 2, Deduplicate govkit test stubs, repository fixtures, and shared helpers (deduplicate-test-helpers); item 3, Split oversized govkit library modules along clear responsibility boundaries (split-oversized-bin-modules); item 4, Split oversized govkit test files into focused unit and integration suites (split-oversized-test-files).
+
+Recommended next step: Start `untangle-bin-lib-cycles` first (no dependencies, highest structural leverage, unblocks both `split-oversized-bin-modules` and `deduplicate-test-helpers`). Then `split-oversized-bin-modules` and `deduplicate-test-helpers` can run in either order, followed by `split-oversized-test-files`.
+
+How item 1 goes, the one to begin on: as larger work with no design choice. Its plan is written and a fresh reviewer reviews it. You are next asked once, on the reviewed plan, with what the review found. Nothing is built before that yes.
+## Actions that need a yes
+none known
+
+## How it was worked out
+The owner asked to refactor this project ("Govkit codebase and or tests"). After a read-only audit of `govkit/bin/` and `tests/`, the owner chose to take on all identified refactoring areas. We agreed on a 4-item callee-first sequence under `review` (no new capability, strictly behaviour-preserving), starting with `untangle-bin-lib-cycles`.
+
+## Research relied on
+none needed: Phase 1 scope and item boundaries were settled directly from the read-only audit of `govkit/bin/` and `tests/`, `govkit standard refactoring`, and open follow-ups; detailed seam inventories will be done in Phase 2 research for each item.
+
+## Capabilities and overlaps
+All four items belong under `review` (aligning existing code and tests with `review` R10 and R11 and enforcing `code-design.md` Rule 5) with no requirement changes. No overlap with the open plan `research-completeness` (which has no files yet) or other ready wanted items.
+
+## Why these items
+Each item is a standalone behaviour-preserving outcome the owner would accept alone: (1) `untangle-bin-lib-cycles` removes all library import cycles and locks in an acyclicity guard; (2) `split-oversized-bin-modules` decomposes the four largest library modules once cycles are gone; (3) `deduplicate-test-helpers` unifies duplicated test stubs and fixtures before splitting test files; (4) `split-oversized-test-files` separates pure unit tests from heavy git integration tests and adds missing stage caching. Combining them would create an oversized diff mixing production and test restructuring.
+
+## What comes next
+Start `untangle-bin-lib-cycles` first (no dependencies, highest structural leverage, unblocks both `split-oversized-bin-modules` and `deduplicate-test-helpers`). Then `split-oversized-bin-modules` and `deduplicate-test-helpers` can run in either order, followed by `split-oversized-test-files`.
+
+## Follow-ups read
+- `add-a-one-way-import-acyclicity-structur-20261215`: taken up by `untangle-bin-lib-cycles`.
+- `consolidate-the-draft-file-regex-current-20261215` and duplicate `the-draft-file-filename-regex-is-defined-20261215`: taken up by `untangle-bin-lib-cycles`.
+- `the-simple-work-cases-in-complete-merge-20261209`: taken up by `split-oversized-test-files`.
+- `design-a-fast-slow-test-lane-split-and-p-20261215`: left open as a separate follow-up after these refactoring items land.
+- Remaining open follow-ups in `review` are unrelated to this refactoring set and left open.
