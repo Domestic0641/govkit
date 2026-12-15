@@ -17,8 +17,8 @@ Reach: middle: Spans 21 existing library modules, 5 new lower state modules, gov
 - `new: govkit/bin/lib/ledger-state.mjs`, `new: govkit/bin/lib/follow-up-state.mjs`: lower non-core read-only owners for `readLedger`/`roundsSince` and `followUpsOf` · used by: `inputs.mjs`, `finding.mjs`, `follow-up.mjs`, `measure.mjs`.
 - `new: govkit/bin/lib/plan-state.mjs`, `new: govkit/bin/lib/place-state.mjs`, `new: govkit/bin/lib/loop-host.mjs`: lower non-core owners for shared read-only plan-state queries, place/intake/draft helpers, and loop-host state · used by: `deliver.mjs`, `record-cmd.mjs`, `hand.mjs`, `complete.mjs`, `level.mjs`, `loop.mjs`, `action.mjs`.
 - `govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/loop.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/usage.mjs`, `govkit/bin/govkit.mjs`: repoint imports strictly low-to-high and decouple `hand`'s `autoStart`/`timedReviewRecovery` hooks from `action.mjs` · used by: `govkit/bin/govkit.mjs` and `tests/govkit/*.test.mjs`.
-- `tests/govkit/`: update `tests/govkit/code-boundaries.test.mjs` (multiline `specifiersOf` + `govkit/bin/lib/` acyclicity guard) and update direct imports of moved read-only symbols in affected test files and `tests/govkit/fixtures.mjs` · used by: everyday test suite and delivery check.
-- Evidence read: `bin/govkit hotspots`, `govkit/docs/standards/code-design.md`, `govkit/docs/standards/refactoring.md`, `govkit/docs/standards/testing.md`, follow-ups `add-a-one-way-import-acyclicity-structur-20261215`, `consolidate-the-draft-file-regex-current-20261215`, `the-draft-file-filename-regex-is-defined-20261215`, and research report `#305` (full static import graph of all 64 `govkit/bin/lib/*.mjs` modules).
+- `tests/govkit/`: update `tests/govkit/code-boundaries.test.mjs` (multiline `specifiersOf` + `govkit/bin/lib/` acyclicity guard), update `tests/govkit/code-limits.txt` where moved functions grow ratcheted files (`session.mjs`, `usage.mjs`, `govkit.mjs`), and update direct imports of moved read-only symbols in affected test files and `tests/govkit/fixtures.mjs` · used by: everyday test suite and delivery check.
+- Evidence read: `bin/govkit hotspots`, `govkit/docs/standards/code-design.md`, `govkit/docs/standards/refactoring.md`, `govkit/docs/standards/testing.md`, follow-ups `add-a-one-way-import-acyclicity-structur-20261215`, `consolidate-the-draft-file-regex-current-20261215`, `the-draft-file-filename-regex-is-defined-20261215`, and research report `#306` (full static import graph of all 64 `govkit/bin/lib/*.mjs` modules).
 
 ## Actions that need a yes
 - none: all edits stay within `change/codebase-and-test-refactor` and no always-ask action (external write, push outside publishing, install, Windows host, or production change) is needed.
@@ -65,7 +65,7 @@ not applicable: `untangle-bin-lib-cycles` changes no requirement and has no requ
 - Deduplicating or splitting test files (handled in `deduplicate-test-helpers` and `split-oversized-test-files`).
 
 ## Research relied on
-- `#305`: Enumerated all 64 `govkit/bin/lib/*.mjs` modules, confirmed exactly two SCCs (14 modules in SCC1, 7 in SCC2), located the two duplicate `DRAFT_FILE` definitions, mapped all external/test consumers, and found the multiline `specifiersOf` gap in `tests/govkit/code-boundaries.test.mjs`.
+- `#306`: Enumerated all 64 `govkit/bin/lib/*.mjs` modules, confirmed exactly two SCCs (14 modules in SCC1, 7 in SCC2), located the two duplicate `DRAFT_FILE` definitions, mapped all external/test consumers, and found the multiline `specifiersOf` gap in `tests/govkit/code-boundaries.test.mjs`.
 
 ## Tasks
 
@@ -77,8 +77,8 @@ not applicable: `untangle-bin-lib-cycles` changes no requirement and has no requ
 
 ### 1. Consolidate DRAFT_FILE and break SCC1 import cycles
 Realizes: untangle-bin-lib-cycles
-Write: `govkit/bin/lib/items.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/git-store.mjs`, `govkit/bin/lib/session.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/models.mjs`, `new: govkit/bin/lib/ledger-state.mjs`, `new: govkit/bin/lib/follow-up-state.mjs`, `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/measure.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs`
-Read: `govkit/bin/lib/record-core.mjs`, `govkit/bin/lib/install-core.mjs`, `govkit/bin/lib/follow-up-core.mjs`, `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/code-limits.txt`
+Write: `govkit/bin/lib/items.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/git-store.mjs`, `govkit/bin/lib/session.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/models.mjs`, `new: govkit/bin/lib/ledger-state.mjs`, `new: govkit/bin/lib/follow-up-state.mjs`, `govkit/bin/lib/finding.mjs`, `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/measure.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/code-limits.txt`
+Read: `govkit/bin/lib/record-core.mjs`, `govkit/bin/lib/install-core.mjs`, `govkit/bin/lib/follow-up-core.mjs`, `tests/govkit/code-boundaries.test.mjs`
 Mechanical: ineligible: spans multiple modules and extracts two new lower-layer state modules
 Actions: none
 - 1.1 `govkit/bin/lib/items.mjs`: remove the duplicate `DRAFT_FILE` regex and import `DRAFT_FILE` from `./record-core.mjs`.
@@ -95,13 +95,14 @@ Actions: none
 - 1.12 `tests/govkit/action-corrections.test.mjs`: import `roundsSince` from `../../govkit/bin/lib/ledger-state.mjs`.
 - 1.13 `new: govkit/bin/lib/follow-up-state.mjs`: own `followUpsOf` moved down from `follow-up.mjs` (under 400 lines).
 - 1.14 `govkit/bin/lib/follow-up.mjs`: import `followUpsOf` from `./follow-up-state.mjs`.
+- 1.15 `tests/govkit/code-limits.txt`: update the ratcheted line cap for `govkit/bin/lib/session.mjs` (and any trimmed files) so `code-boundaries.test.mjs` passes.
 Proof: `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/inputs.test.mjs tests/govkit/models.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/install.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 2. Extract lower-layer plan-state, place-state, and loop-host owners
 Realizes: untangle-bin-lib-cycles
-Write: `new: govkit/bin/lib/plan-state.mjs`, `new: govkit/bin/lib/place-state.mjs`, `new: govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/usage.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/command-reminders.test.mjs`, `tests/govkit/deliver-times.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit/delivery-run.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/git-store.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/render.test.mjs`
-Read: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/target-core.mjs`, `govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/refusal.mjs`, `tests/govkit/code-limits.txt`
+Write: `new: govkit/bin/lib/plan-state.mjs`, `new: govkit/bin/lib/place-state.mjs`, `new: govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/usage.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/loop.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/command-reminders.test.mjs`, `tests/govkit/deliver-times.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-results.test.mjs`, `tests/govkit/delivery-run.test.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/git-store.test.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/loop.test.mjs`, `tests/govkit/models.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/code-limits.txt`
+Read: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/target-core.mjs`, `govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/refusal.mjs`
 Mechanical: ineligible: extracts shared state boundaries across orchestrators and updates test imports
 Actions: none
 - 2.1 `new: govkit/bin/lib/plan-state.mjs`: own shared read-only plan-state queries and approval/review helpers (`trailersWhere`, `trailersOf`, `reviewedPlan`, `writtenPlan`, `simpleOnBranch`, `planFormatOf`, `checkDiverged`, `unchangedReasons`, `planUnapproved`, `onlyItemYes`, `holdsOfDraft`, `kitProofOf`, `nextOf`, `holdOf`, `freshPlanDecision`, `itemsMoved`, `itemsDropped`, `checkReviewedPlan`, `scenarioRows`, `acceptedCompletionOf`, `hasAcceptedCompletion`, `fillApproval`, `inPlaceApproval`), importing only lower-layer modules and staying under 400 lines.
@@ -114,12 +115,13 @@ Actions: none
 - 2.8 `govkit/bin/lib/loop.mjs`: import `fileStore`, `loopHostState`, and `stopLoopHost` from `loop-host.mjs`.
 - 2.9 `tests/govkit/fixtures.mjs`: update direct imports of moved symbols (`scenarioRows`, `draftPlan`, etc.) to point at their single lower owners.
 - 2.10 (no file): update direct imports of moved symbols and `action-core.mjs` re-exports (`leadingWorkerTasks`, `routeDue`, `cheaperPlannerPrompt`) across the remaining `Write`-listed test files in `tests/govkit/` to point at their single lower owners.
+- 2.11 `tests/govkit/code-limits.txt`: update the ratcheted line cap for `govkit/bin/lib/usage.mjs` (and any trimmed files) so `code-boundaries.test.mjs` passes.
 Proof: `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/open.test.mjs tests/govkit/git-store.test.mjs tests/govkit/models.test.mjs tests/govkit/render.test.mjs` passes with 0 failures.
 Where: a worker
 
 ### 3. Break remaining SCC2 back-edges and decouple hand orchestration hooks
 Realizes: untangle-bin-lib-cycles
-Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/govkit.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/loop-integration.test.mjs`
+Write: `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/govkit.mjs`, `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/loop-integration.test.mjs`, `tests/govkit/code-limits.txt`
 Read: `govkit/bin/lib/plan-state.mjs`, `govkit/bin/lib/place-state.mjs`, `govkit/bin/lib/loop-host.mjs`, `govkit/bin/lib/usage.mjs`, `govkit/bin/lib/level-core.mjs`, `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/target-core.mjs`, `govkit/bin/lib/refusal.mjs`
 Mechanical: ineligible: requires clean decoupling of `autoStart` and `timedReviewRecovery` hooks between `hand.mjs` and `action.mjs`
 Actions: none
@@ -132,6 +134,7 @@ Actions: none
 - 3.7 `tests/govkit/hand-packets.test.mjs`: pass the `autoStart` hook or call the wired entry point where needed.
 - 3.8 `tests/govkit/hand-return.test.mjs`: pass the `timedReviewRecovery` hook or call the wired entry point where needed.
 - 3.9 `tests/govkit/loop-integration.test.mjs`: pass the `timedReviewRecovery` hook or call the wired entry point where needed.
+- 3.10 `tests/govkit/code-limits.txt`: update the ratcheted line cap for `govkit/bin/govkit.mjs` (and any trimmed files) so `code-boundaries.test.mjs` passes.
 Proof: `node --test tests/govkit/code-boundaries.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/deliver.test.mjs tests/govkit/loop.test.mjs` passes with 0 failures.
 Where: a worker
 
