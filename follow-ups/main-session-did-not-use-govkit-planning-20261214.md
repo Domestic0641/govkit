@@ -30,5 +30,5 @@ none
 - seen-in: direct work
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: merged
+- note: merged: ensure-planners-use-govkit-hand-unit-res-20261215 (the owner said: yes)
