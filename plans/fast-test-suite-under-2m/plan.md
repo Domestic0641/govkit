@@ -2,7 +2,7 @@
 
 Items: fast-test-suite-under-2m
 Risk: middle: Rewrites test files across tests/govkit/ and shared test fixtures to use in-memory pure cores and cached template repositories while preserving test coverage, isolation, and kit behaviour.
-Openness: low: Research #298 profiled the full suite, ranked the 17 slowest files (81.1% of file-time sum), mapped pure-core conversion candidates, and settled the template-repo caching and budget-reconciliation design.
+Openness: middle: Research #298 profiled the full suite, ranked the 17 slowest files (81.1% of file-time sum), mapped pure-core conversion candidates, and settled the template-repo caching and budget-reconciliation design. · raised: The item allows several distinct optimization approaches (pure-core conversions, template caching, and fixture tuning); Research #298 settled our chosen design.
 Reach: high: Touches shared test fixtures (`tests/govkit/fixtures.mjs`, `flow.mjs`, `*-shared.mjs`), up to 18 slow test files in `tests/govkit/`, `govkit.yaml` (if concurrency/budgets are tightened), and `tests/TESTING.md`.
 
 ## Executive summary
