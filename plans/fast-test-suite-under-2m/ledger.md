@@ -1977,3 +1977,22 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 32
+kind: owner-answer
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: planning
+route: delivery corrected
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: I just want you to complete this change. You need to make it happen now.
+base: 594fe80ea
+summary: the owner's words on the route delivery corrected, which needed none
+
+> Any section may be answered "not applicable: <why>".
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered
