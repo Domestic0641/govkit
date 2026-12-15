@@ -13,9 +13,9 @@ import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, req
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, sha1, collapse, shortOf, firstLine} from './target.mjs';
 import {didYouMean} from './suggest.mjs';
+import {DRAFT_FILE} from './record-core.mjs';
 
 // item.<id>.md and purpose.<capability>.md in a drafts folder.
-export const DRAFT_FILE = /^(item|purpose)\.([a-z0-9][a-z0-9-]*)\.md$/;
 const recordPath = (kind, id) => kind === 'item' ? itemFile(id) : purposeFile(id);
 
 // ---- govkit draft <name> item <id> | purpose <capability>

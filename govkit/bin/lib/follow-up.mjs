@@ -12,6 +12,8 @@ import {branchOf} from './target.mjs';
 import {today, sessionOf, capabilityNames} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {RECORD, isKitSource, topOf, real, readRecord as readInstallRecord} from './install.mjs';
+import {followUpsOf} from './follow-up-state.mjs';
+export {followUpsOf};
 import {paseoProjectFolders} from './launch.mjs';
 import {candidatesUnder} from './sweep.mjs';
 import {spawnSync} from 'node:child_process';
@@ -24,18 +26,6 @@ export {TARGET_NEW, countsLine, similarOf, similarWarning, improvementsOf} from 
 const shortOf = (repo, commit) => git(repo, ['rev-parse', '--short', commit], {soft: true})?.trim() || String(commit).slice(0, 7);
 export const followUpIds = repo => followUpIdsOf(listRecords(repo, 'follow-ups'));
 
-// Every follow-up on the records branch, newest first by date then id: [{id, status, for, seenIn, date, summary, note}].
-// A file that is not a title, sections and a foot is left out.
-export function followUpsOf(repo) {
-  const out = [];
-  for (const path of listRecords(repo, 'follow-ups')) {
-    const id = idOf(path);
-    if (!NAME.test(id)) continue;
-    const f = followUpOf(id, readRecord(repo, path) ?? '');
-    if (f) out.push(f);
-  }
-  return sortFollowUps(out);
-}
 // The follow-ups open for any of the capabilities `caps` (a Set of names).
 export const openFor = (repo, caps) => followUpsOf(repo).filter(f => f.status === 'open' && caps.has(f.for));
 // Whether the item has a file on the records branch (a delivered or dropped item's file stays).

@@ -7,9 +7,9 @@ import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {start} from '../../govkit/bin/lib/action.mjs';
-import {engine, progress, executionPolicy, executionHost, fileStore} from '../../govkit/bin/lib/loop.mjs';
-import {handCheck} from '../../govkit/bin/lib/hand.mjs';
+import {start, handCheck} from '../../govkit/bin/lib/action.mjs';
+import {engine, progress, executionPolicy, executionHost} from '../../govkit/bin/lib/loop.mjs';
+import {fileStore} from '../../govkit/bin/lib/loop-host.mjs';
 import {inRepo, ctx, planned, passReview, P, drafts, packetOf, handJson, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
 
 after(cleanup);

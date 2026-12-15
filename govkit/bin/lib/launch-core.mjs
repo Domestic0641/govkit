@@ -38,6 +38,7 @@ export function operationsOf(l) {
   return out;
 }
 const has = (l, op) => operationsOf(l)[op] === true;
+export const canStartPlanner = l => !!l && operationsOf(l).workspace === true && operationsOf(l).start === true;
 
 // The session a command runs in, or null: the only place that reads the host's own environment for it. {id} on Paseo inside a session.
 export function ownSession(l, env) {

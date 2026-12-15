@@ -1,0 +1,66 @@
+// The loop's durable file record, its lock, and its background host state.
+import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, writeSync, closeSync} from 'node:fs';
+import {join, dirname} from 'node:path';
+import {loopPath} from './loop-core.mjs';
+import {terminalState, stopTerminal} from './launch.mjs';
+
+const iso = ms => new Date(ms).toISOString();
+const firstLine = e => String(e?.message ?? e).split('\n')[0];
+// A lock kept as one file made exclusively and holding its owner's pid: a holder whose process is gone loses it, and the wait is at most half a minute.
+function withLock(file, fn) {
+  mkdirSync(dirname(file), {recursive: true});
+  const mine = `${process.pid} ${iso(Date.now())}\n`, until = Date.now() + 30_000;
+  const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+  for (;;) {
+    try { const fd = openSync(file, 'wx'); writeSync(fd, mine); closeSync(fd); break; } catch (e) { if (e.code !== 'EEXIST') throw e; }
+    let held = null; try { held = readFileSync(file, 'utf8'); } catch { continue; }
+    const pid = Number(held.trim().split(' ')[0]);
+    if (!pid || !alive(pid)) { try { if (readFileSync(file, 'utf8') === held) rmSync(file, {force: true}); } catch { /* gone */ } continue; }
+    if (Date.now() > until) throw new Error(`another loop step holds ${file} (pid ${pid}); try again in a moment`);
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+  }
+  let done = false;
+  return {release: () => { if (done) return; done = true; try { if (readFileSync(file, 'utf8') === mine) rmSync(file, {force: true}); } catch { /* gone */ } }, fn};
+}
+// The record paths this process already holds: a step that asks for the lock its own caller holds runs inside it, so a command that locks the record
+// and then makes the engine (which locks it again) is never blocked by itself.
+const HELD = new Set();
+export function fileStore(repo, plan) {
+  const path = loopPath(repo, plan), lock = `${path}.lock`;
+  return {
+    path,
+    load() { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; } },
+    save(state) {
+      mkdirSync(dirname(path), {recursive: true});
+      const tmp = `${path}.${process.pid}.tmp`;
+      writeFileSync(tmp, JSON.stringify(state, null, 2) + '\n');
+      renameSync(tmp, path);
+    },
+    exclusive(fn) {
+      if (HELD.has(path)) return fn();
+      HELD.add(path);
+      try { const l = withLock(lock, fn); try { return l.fn(); } finally { l.release(); } } finally { HELD.delete(path); }
+    },
+  };
+}
+
+// Whether the terminal that hosts a run is still there: {state, detail}. A detached run is read from its pid, a terminal from the host's listing.
+export function loopHostState({launcher = null, host = null, state = null, env = process.env} = {}) {
+  const h = host ?? state?.host ?? {};
+  if (h.kind === 'terminal') {
+    if (!launcher) return {state: 'unknown', detail: 'the host cannot list terminals'};
+    const s = terminalState(launcher, h.id, env);
+    return {state: s.state === 'running' ? 'running' : s.state === 'gone' ? 'gone' : 'unknown', detail: s.detail};
+  }
+  if (h.kind === 'detached' && h.pid) {
+    try { process.kill(Number(h.pid), 0); return {state: 'running', detail: `pid ${h.pid}`}; }
+    catch (e) { return {state: e.code === 'EPERM' ? 'running' : 'gone', detail: `pid ${h.pid}`}; }
+  }
+  return {state: 'unknown', detail: h.why ?? 'the loop was not started'};
+}
+export function stopLoopHost({launcher = null, host = null, env = process.env} = {}) {
+  const h = host ?? {};
+  if (h.kind === 'terminal') { if (!launcher) return {ok: false, why: 'the host cannot stop terminals'}; return stopTerminal(launcher, h.id, env); }
+  if (h.kind === 'detached' && h.pid) { try { process.kill(Number(h.pid), 'SIGTERM'); return {ok: true, did: true}; } catch (e) { return {ok: false, why: firstLine(e)}; } }
+  return {ok: false, why: 'no loop host is recorded'};
+}

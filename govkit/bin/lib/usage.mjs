@@ -2,6 +2,9 @@
 // "Cost"). Nothing here writes. Node built-ins only.
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {CHANGE_PREFIX, RECORDS_BRANCH} from './paths.mjs';
+import {defaultOrHead} from './inputs.mjs';
+import {planCostLineFrom} from './complete-core.mjs';
 import {git, commitOf} from './git-store.mjs';
 import {parseReadableYaml} from './yaml.mjs';
 import {whole} from './usage-core.mjs';
@@ -62,4 +65,13 @@ export function workerResultsIn(repo, kind) {
     for (const l of piece.slice(at + 1).split('\n')) { const m = /^Govkit-Worker-Result: (.*)$/.exec(l.trim()), r = m && parseResult(m[1]); if (r && r.kind === kind) found.push(r); }
   }
   return found;
+}
+
+// The plan's cost line from the usage trailers on its change branch, records and default branch.
+// ---- cost
+export function planCostLine(ctx, t) {
+  const {repo, kitRoot} = ctx;
+  const refs = [`refs/heads/${CHANGE_PREFIX}${t.name}`, `refs/heads/${RECORDS_BRANCH}`, defaultOrHead(repo)];
+  const prices = loadPrices(kitRoot);
+  return planCostLineFrom(usageOfTarget(repo, refs, t.label), prices);
 }

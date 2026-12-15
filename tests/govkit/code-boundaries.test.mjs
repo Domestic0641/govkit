@@ -13,7 +13,7 @@ const ALLOWED_NODE = new Set(['node:path']);
 
 function specifiersOf(source) {
   const out = [];
-  const re = /\bimport\s+(?:[^'"\n]*?\s+from\s+)?['"]([^'"]+)['"]|\bexport\s+[^'"\n]*?\s+from\s+['"]([^'"]+)['"]/g;
+  const re = /\bimport\s+(?:[^'"`;]*?\bfrom\s*)?['"]([^'"]+)['"]|\bexport\s+(?:\*(?:\s+as\s+[A-Za-z_$][\w$]*)?|\{[^}]*\})\s*from\s*['"]([^'"]+)['"]/g;
   for (const m of source.matchAll(re)) out.push(m[1] ?? m[2]);
   return out;
 }
@@ -70,6 +70,51 @@ test('no .mjs file under tests/ imports a *.test.mjs file', () => {
     }
   }
   assert.deepEqual(violations, []);
+});
+
+function libraryCyclePath(graph) {
+  const state = new Map(), stack = [], pos = new Map();
+  const visit = node => {
+    state.set(node, 1);
+    pos.set(node, stack.length);
+    stack.push(node);
+    for (const next of [...graph.get(node)].sort()) {
+      if (!graph.has(next)) continue;
+      if (state.get(next) === 1) return [...stack.slice(pos.get(next)), next];
+      if (!state.has(next)) {
+        const cycle = visit(next);
+        if (cycle) return cycle;
+      }
+    }
+    stack.pop();
+    pos.delete(node);
+    state.set(node, 2);
+    return null;
+  };
+  for (const node of [...graph.keys()].sort()) {
+    if (!state.has(node)) {
+      const cycle = visit(node);
+      if (cycle) return cycle;
+    }
+  }
+  return null;
+}
+
+test('library acyclicity: govkit/bin/lib modules form an acyclic import graph', () => {
+  const files = readdirSync(LIB).filter(name => name.endsWith('.mjs')).sort().map(name => join(LIB, name));
+  const nodes = new Set(files);
+  const graph = new Map();
+  for (const file of files) {
+    const edges = new Set();
+    for (const spec of specifiersOf(readFileSync(file, 'utf8'))) {
+      if (!spec.startsWith('.')) continue;
+      const target = resolve(dirname(file), spec);
+      if (dirname(target) === LIB && nodes.has(target)) edges.add(target);
+    }
+    graph.set(file, edges);
+  }
+  const cycle = libraryCyclePath(graph);
+  assert.equal(cycle, null, cycle ? `import cycle: ${cycle.map(file => relative(ROOT, file)).join(' -> ')}` : undefined);
 });
 
 const BIN = join(ROOT, 'govkit', 'bin');

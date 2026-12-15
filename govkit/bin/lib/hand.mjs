@@ -15,15 +15,21 @@ import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen, sessionThere} from './launch.mjs';
 import {workerResultsIn} from './usage.mjs';
-import {planCostLine} from './complete.mjs';
+import {planCostLine} from './usage.mjs';
 import {fileImprovements} from './follow-up.mjs';
 import {fillDelivery, snapshotOf, activeDisposition, reviewReadiness, checkCurrent, reviewBase} from './deliver.mjs';
 import {checkState} from './verification-run.mjs';
 import {shownPath} from './target.mjs';
+import {canStartPlanner} from './launch-core.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
-import {heldLine} from './level.mjs';
-import {fileStore, loopHostState, stopLoopHost} from './loop.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, makePlace, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons, planUnapproved, onlyItemYes, ITEM_YES, freshPlanDecision, bindContinuation, releaseContinuation, ensurePlaceToken, planFormatOf, holdsOfDraft, timedReviewRecovery} from './action.mjs';
+import {heldLine} from './level-core.mjs';
+import {fileStore, loopHostState, stopLoopHost} from './loop-host.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {sha1, targetOf, checkout, draftDir, readStart, updateStart, stageOf, ensureExcluded} from './target.mjs';
+import {setHeader, hv} from './target-core.mjs';
+import {ITEM_YES} from './action-core.mjs';
+import {nextOf, reviewedPlan, checkReviewedPlan, unchangedReasons, planUnapproved, onlyItemYes, freshPlanDecision, planFormatOf, holdsOfDraft} from './plan-state.mjs';
+import {makePlace, bindContinuation, releaseContinuation, ensurePlaceToken} from './place-state.mjs';
 import {TEMPLATE, DRAFT, ID, REVIEWS, fence, normalResult, PART_MAX, splitPacket, sizeOf, numbersOf, researchPacket as researchPacketCore, tasksPacket as tasksPacketCore, LOOP_OWNER, isLoopHand, LOOP_PROFILES, LOOP_MAX, loopIdentity, loopPacket, loopInputsOf as loopInputsOfCore, retryProblemOf, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, resultProblem, resultSummary, costLine, pinProofFields, pinnedProblemOf, closeDecision, plannerBrief} from './hand-core.mjs';
 export {normalResult, PART_MAX, splitPacket, sizeOf, LOOP_OWNER, isLoopHand, LOOP_PROFILES, loopIdentity, LOOP_MAX, loopPacket, findingLinesOf, settledFindings, packetDiffSection, meaningReReview, STARTING_MINUTES, ENOUGH_RECORDED, expectedFrom, expectedWords, costLine, closeDecision, plannerBrief} from './hand-core.mjs';
 
@@ -286,7 +292,7 @@ export function expectedMinutes(repo, unit, given) {
 // the others from inside the open change's worktree. Planning itself is handed on from any action or none.
 export const hand = (...a) => inCommand(() => handRun(...a));
 const noSuchModelWhy = role => `the host does not offer the model ${role.model} on provider ${role.provider} (role ${role.role}${role.profile ? `, profile ${role.profile}` : ''}), chosen at the ${role.modelLevel} level${role.providerLevel && role.providerLevel !== role.modelLevel ? ` (provider at the ${role.providerLevel} level)` : ''}`;
-function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, brief, wait = false, minutes, loop}) {
+function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thinking, brief, wait = false, minutes, loop, autoStart = null}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   if (unit === 'planning') refuseUncertainPlanner(ctx, name);
@@ -311,7 +317,7 @@ function handRun(ctx, {name, unit, questions, tasks, items, provider, model, thi
     }
     return handPlanningOn(ctx, {t, action: started?.target === t.label ? started.action : null, brief, provider, model, thinking});
   }
-  if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit], {any: true}); started = auto ? auto[0] : null; }
+  if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart ? autoStart(ctx, t, UNITS[unit], {any: true}) : null; started = auto ? auto[0] : null; }
   if (!started || started.target !== t.label) {
     let next = null; try { next = nextOf(ctx, doc, t).action; } catch { /* no next action to name */ }
     throw refuse('not-started', 'retry-safe', `no action was started for ${t.label}; a unit is handed from inside a started action${next ? `; the next action is ${next}: run govkit start ${next} ${on}` : ` (govkit start <action> ${on})`}.`, NOTHING_WRITTEN);
@@ -999,7 +1005,7 @@ function rewake(ctx, {file, h, session, at, within, was = h.session}) {
 // its result from the host and the disk, never from a message. It files and sets wake-ups only for the session that owns the hand-over; from outside any
 // session, or from another while the owner is open, it shows the state and writes nothing. `timed` says the command is the timed wake-up's own.
 // Returns {output}: empty when no worker is out. Never throws: a hand-over it cannot read is a line.
-export function handCheck(ctx, {name, verb = null, timed = false}) {
+export function handCheck(ctx, {name, verb = null, timed = false, timedReviewRecovery = null}) {
   const lines = [];
   try {
     for (const repo of checkouts(ctx.repo)) for (const d of handDirs(repo)) {
@@ -1014,7 +1020,7 @@ export function handCheck(ctx, {name, verb = null, timed = false}) {
   // The timed wake-up takes the check that ended with it too: once the delivery check has a completed current result and the review is
   // next, the reviewer it makes due is admitted and, when a fresh one is due, handed. A check with no result admits nobody, and neither
   // path starts a check.
-  if (timed && name) {
+  if (timed && name && timedReviewRecovery) {
     try { const review = timedReviewRecovery(ctx, targetOf(name, NOTHING_WRITTEN)); if (review) lines.push(...review); }
     catch (e) { lines.push(`the delivery review's check: not taken: ${e instanceof Refusal ? e.message : firstLine(e)}`); }
   }
@@ -1196,7 +1202,6 @@ export {Refusal};
 
 // ---- the planner of a change, started at the owner's yes to what is wanted (hand-over.md, "The planner")
 // Whether the host can start a session the owner can talk to: only Paseo can. On any other host the session that took the yes plans the change, as before.
-export const canStartPlanner = l => !!l && operationsOf(l).workspace === true && operationsOf(l).start === true;
 // Starts the planner of a change: one independent session (not a child of the caller) titled `planning · <change>`, in the change's workspace on its folder,
 // on the profile the ratings call for (or the owner's choice for the plan), with `brief` or a first message composed from the records. The hand-over is
 // recorded in the change's folder with the session that handed it on. Never throws: {ok: true, id, ref, lines} or {ok: false, state, why, id, lines}.
@@ -1296,26 +1301,6 @@ function refuseUncertainPlanner(ctx, name, {callerOnly = false} = {}) {
     if (h?.unit === 'planning' && h.plan === name && h.state === 'unknown' && (!callerOnly || h.handedBy === me))
       throw refuse('planner-uncertain', 'stop', `the planner ${h.id} of ${name} may have started; look in Paseo for govkit-hand=${h.id}, then settle the launch: govkit hand reconcile ${h.id} --ref <session> if a session is there, or govkit hand reconcile ${h.id} --not-started --why "<reason>" if none started.`, NOTHING_WRITTEN);
   }
-}
-// A confirmed planning hand in a registered change worktree survives action draft renewal.
-// Pick the latest successful transfer, not an older hand, launch attempt or host title.
-export function currentPlannerHands(repo, tokenOf) {
-  const planners = new Map();
-  for (const {path, branch} of worktreesOf(repo)) {
-    if (!branch?.startsWith(CHANGE_PREFIX)) continue;
-    const name = branch.slice(CHANGE_PREFIX.length);
-    if (!NAME.test(name)) continue;
-    const token = tokenOf(path);
-    const latest = handDirs(path).map(dir => {
-      const h = readJson(join(dir, 'hand.json'));
-      return h?.id === basename(dir) ? h : null;
-    }).filter(h => h?.unit === 'planning' && h.id.startsWith('planning-') && ID.test(h.id) &&
-      h.plan === name && h.target === `plan ${name}` && h.state === 'handed-on' &&
-      typeof h.ref === 'string' && h.ref && (!h.place || h.place === token))
-      .sort((a, b) => b.id.localeCompare(a.id, 'en', {numeric: true}))[0];
-    if (latest) planners.set(name, {...latest, token});
-  }
-  return planners;
 }
 
 // The session that handed the change's planning on is not to write for it while the planner's session is there (hand-over.md, "The planner"). Returns the

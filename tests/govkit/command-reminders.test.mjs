@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {leadingWorkerTasks} from '../../govkit/bin/lib/action-core.mjs';
 import {endLines, reportHeading} from '../../govkit/bin/lib/complete.mjs';
 
 test('execute batches only the leading contiguous profile', () => {

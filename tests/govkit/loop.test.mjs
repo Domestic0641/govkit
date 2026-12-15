@@ -8,8 +8,9 @@ import {writeFileSync, existsSync, chmodSync, mkdirSync, mkdtempSync, readFileSy
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
-import {engine, memoryStore, fileStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
-  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, executionPolicy, executionHost, workerCheck, startLoopHost, loopHostState, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
+import {engine, memoryStore, emptyLoop, loopPath, markStarted, runLoop, progress, notify, recover, validate, decideAttempt,
+  dirtyBlocker, writeBoundary, failureSignature, readOnlyPolicy, executionPolicy, executionHost, workerCheck, startLoopHost, LOOP_STATES, LOOP_MARKER, taskRec} from '../../govkit/bin/lib/loop.mjs';
+import {fileStore, loopHostState} from '../../govkit/bin/lib/loop-host.mjs';
 import {usableSnapshot, worktreeProof} from '../../govkit/bin/lib/deliver.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
 import {inRepo, git} from './fixtures.mjs';

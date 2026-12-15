@@ -5,7 +5,7 @@ import {execFileSync, spawnSync} from 'node:child_process';
 import {readdirSync, statSync, readFileSync, mkdtempSync, rmSync, realpathSync} from 'node:fs';
 import {join, dirname, basename, isAbsolute, resolve, relative, sep} from 'node:path';
 import {tmpdir} from 'node:os';
-import {locateBlock} from './install.mjs';
+import {locateBlock} from './install-core.mjs';
 
 export class GitError extends Error {
   constructor(message, {args, status, stderr} = {}) { super(message); this.name = 'GitError'; this.args = args; this.status = status; this.stderr = stderr; }

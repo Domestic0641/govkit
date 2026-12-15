@@ -20,7 +20,7 @@ import {parsePlan, phaseOneRatingsOf, FACTORS, RATINGS} from './plan.mjs';
 import {PROFILES, EFFORTS, profileRank, pickProfile, plannerProfile, ratingWords} from './profiles.mjs';
 import {escalateProfile, LEVELS, UNIT_WORKFLOW, hostFile, isMap, text, FIELDS, parse, choice, profilesOf, lacks, mergeProfiles, resolveProfilesFrom, coverOf, phaseOneRatingWords, placeSession, standingLine, coversChoice, readingLimitText, intakeLine, standingAdvice} from './models-core.mjs';
 export {escalateProfile, LEVELS, UNIT_WORKFLOW, hostFile, phaseOneRatingWords, placeSession, standingLine} from './models-core.mjs';
-import {sessionNow} from './launch.mjs';
+import {sessionNow} from './session.mjs';
 import {refuse, NOTHING_COMMITTED} from './refusal.mjs';
 import {didYouMean} from './suggest.mjs';
 

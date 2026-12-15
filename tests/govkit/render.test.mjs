@@ -7,9 +7,9 @@ import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {load, STEP_PARTS} from '../../govkit/bin/lib/framework.mjs';
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
-import {leadingWorkerTasks} from '../../govkit/bin/lib/action.mjs';
+import {leadingWorkerTasks} from '../../govkit/bin/lib/action-core.mjs';
 import {measure, readList} from '../../govkit/bin/lib/text-size.mjs';
-import {routeDue} from '../../govkit/bin/lib/action.mjs';
+import {routeDue} from '../../govkit/bin/lib/action-core.mjs';
 import {renderCard, renderStatic, templateOf, splitOf, standardNames, projectPlanning} from '../../govkit/bin/lib/render.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
