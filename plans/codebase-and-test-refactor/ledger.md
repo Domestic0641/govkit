@@ -90,3 +90,100 @@ none
 
 ## Findings
 - [note] `Risks and assumptions` lines 56–57 still reference `#305` while `Evidence read` and `Research relied on` were updated to `#306` · evidence: `plans/codebase-and-test-refactor/plan.md:56-57` · touches: meaning
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: codebase-and-test-refactor
+action: planning
+route: plan approved
+date: 2026-12-15
+session: 4b785280-5dce-456c-ad66-87b6102e6f87
+authority: Appprve
+base: 7c1ee4a39
+summary: Break all circular imports across `govkit/bin/lib/` (14 modules in SCC1 and 7 modules in SCC2) so every library module imports only lower-layer modules.
+approved: meaning
+checked: 2026-12-15T14:08:10.054Z
+recorded: 2026-12-15T14:09:03.240Z
+
+
+## Approved
+The plan plans/codebase-and-test-refactor/plan.md as reviewed before the ask and put to the owner (the Meaning's fingerprint cefebeff6d72; the plan at 7c1ee4a39).
+## Shown to the owner
+### How it will be built
+
+- Break all circular imports across `govkit/bin/lib/` (14 modules in SCC1 and 7 modules in SCC2) so every library module imports only lower-layer modules.
+- Consolidate the duplicated `DRAFT_FILE` regex into `govkit/bin/lib/record-core.mjs` and extract shared read-only plan-state, place/intake-state, and loop-host helpers into single lower-layer owners rather than re-exporting them through `action.mjs` or `complete.mjs`.
+- Fix multiline import scanning in `tests/govkit/code-boundaries.test.mjs` and add a mechanical one-way import acyclicity test covering every `govkit/bin/lib/*.mjs` module.
+- Existing CLI behaviour, governance rules, and requirements remain unchanged; splitting oversized modules and refactoring test helpers are left out (handled in later items).
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Draft regex | `govkit/bin/lib/record-core.mjs`, `items.mjs`, `action.mjs` | Single `DRAFT_FILE` definition in `record-core.mjs`; `items.mjs` and `action.mjs` import it there |
+| SCC1 cuts | `git-store.mjs`, `session.mjs`, `launch.mjs`, `models.mjs`, `ledger-state.mjs`, `follow-up-state.mjs`, `finding.mjs`, `follow-up.mjs`, `inputs.mjs`, `measure.mjs` | Cut `git-store -> install`, `models -> launch`, `inputs -> finding`, `inputs -> follow-up` |
+| Lower state owners | `plan-state.mjs`, `place-state.mjs`, `loop-host.mjs`, `usage.mjs` | Own shared read-only plan queries, place/intake/draft helpers, loop-host state, and `planCostLine` |
+| SCC2 layering | `deliver.mjs`, `record-cmd.mjs`, `hand.mjs`, `complete.mjs`, `level.mjs`, `loop.mjs`, `action.mjs`, `govkit.mjs` | Strict low-to-high imports (`deliver -> record-cmd -> hand -> complete -> level -> loop -> action`); lift/inject `autoStart` and `timedReviewRecovery` hooks |
+| Acyclicity guard | `tests/govkit/code-boundaries.test.mjs` | Multiline `specifiersOf` scanner + Tarjan/DFS zero-cycle test over `govkit/bin/lib/*.mjs` |
+
+### Simpler alternatives considered
+
+- Re-exporting moved read-only queries from `action.mjs` to avoid updating test imports: rejected because the item explicitly requires single lower-layer owners instead of re-exports through top-level orchestrators, and keeping re-exports preserves the facade coupling.
+- Adding the acyclicity test without fixing `specifiersOf`: rejected because the current line-bounded regex misses multiline `import`/`export ... from` clauses (`records.mjs:8`, `loop.mjs:24`) and would allow false negatives.
+
+### Risks and assumptions
+
+- Assumes: Static `import` and `export ... from` statements capture all internal `govkit/bin/lib/` edges, with no dynamic `import()` cycles (checked: research report `#305` inspected all 64 `govkit/bin/lib/*.mjs` files).
+- Risk: Moving functions between modules could break a test or CLI caller that imports a moved symbol from `action.mjs`, `complete.mjs`, or `finding.mjs` → mitigated by updating every mapped consumer from research `#305` and running the focused tests for each touched area plus the full suite at delivery check.
+- Risk: New lower modules could exceed the 400-line default cap in `tests/govkit/code-limits.txt` → mitigated by keeping each extracted module focused and running `tests/govkit/code-boundaries.test.mjs` on every task.
+
+### The ratings
+
+- Risk: middle: Refactors import graphs across 21 library modules (SCC1 and SCC2) and decouples hand/action hooks where ESM initialization or export regressions could affect CLI commands, though behaviour is preserved and covered by focused and full tests.
+- Openness: low: Clear mechanical target: zero circular imports in govkit/bin/lib/, single lower owners for DRAFT_FILE and read-only plan-state queries, and a structural acyclicity guard.
+- Reach: middle: Spans 21 existing library modules, 5 new lower state modules, govkit.mjs, code-boundaries.test.mjs, and direct test imports within govkit, with no requirement or external contract changes.
+
+After your yes: it is built and checked, and you are asked to accept it. The plan is written and was reviewed before this ask.
+
+### What the review found
+
+A fresh reviewer reviewed this plan before you were asked. It raised one point; what was done about it is below, and the plan above is the plan as it now stands.
+
+1. Found: tests/govkit/code-limits.txt is omitted from Parts affected and from Write: in Tasks 1, 2, and 3, but moving sessionNow into govkit/bin/lib/session.mjs (currently 42/42 lines), planCostLine into govkit/bin/lib/usage.mjs (currently 65/65 lines), and hook wiring into govkit/bin/govkit.mjs (currently 217/217 lines) will exceed their ratcheted caps and fail tests/govkit/code-boundaries.test.mjs in each task's Proof
+   Corrected: Added tests/govkit/code-limits.txt to Parts affected and to Write and steps in Tasks 1, 2, and 3
+
+It also left one note for the build, which changes nothing you are asked to approve.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- It is built next, then checked, and you are asked to accept it.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped, and its plan and its review with it.
+
+Say yes to approve and begin.
+## What changed
+first approval, on the plan as reviewed
+## Follow-ups read
+- do-not-mark-unchanged-earlier-tasks-evid-20261215 · Do not mark unchanged earlier tasks evidence-stale when a plan revision appends new tasks (open when the Meaning was checked)
+- design-a-fast-slow-test-lane-split-and-p-20261215 · Design a fast/slow test lane split and path-based test selection under Growing to bring everyday check under 60 s (open when the Meaning was checked)
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- omit-full-research-reports-and-duplicate-20261214 · Omit full research reports and duplicated Proofs run/Mechanical check from delivery-review packets (open when the Meaning was checked)
+- language-agnostic-mechanical-enforcement-20261214 · Language-agnostic mechanical enforcement for code-design and test-separation standards (open when the Meaning was checked)
+- allow-govkit-to-recover-or-clear-a-deliv-20261214 · Allow govkit to recover or clear a delivery check orphaned by a server restart (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
