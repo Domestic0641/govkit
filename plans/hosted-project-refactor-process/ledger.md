@@ -292,3 +292,50 @@ Unchanged protected sections: Items, Simpler alternatives considered, Not includ
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: plan-review
+route: passed
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: 0a5f6f48f
+summary: In-context re-check passed: all four findings (2.1–2.4) and both notes (2.5–2.6) from the fresh challenge review are settled cleanly.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 0a5f6f48f: plans/hosted-project-refactor-process/plan.md; items hosted-project-refactor-process; purposes planning; the inputs printed by the start; `govkit/bin/lib/test-times.mjs` and `govkit/bin/lib/start-inputs.mjs`.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Every part in `Parts affected` maps 1:1 to Tasks 1–4. Finding 2.1 is settled: Tasks 1.1 and 2.1 reuse `readTimes` from `govkit/bin/lib/test-times.mjs` instead of duplicating JSON parsing. Finding 2.2 is settled: Task 3.2 registers `--commits`, `--limit`, and `--test-times` in `const VALUE` in `govkit/bin/govkit.mjs` and validates positive-integer values. Finding 2.3 is settled: Task 1.1 specifies exact function signatures, return shapes, ranking formula, JUnit XML/numstat edge cases, and output format, and runs on `executor` as `Mechanical: ineligible`. Finding 2.4 is settled: Task 4.2/4.4/4.7 add the `## Standards` pointer in `start-inputs.mjs`, update `govkit/start-limits.txt`, and assert it in `tests/govkit/start-inputs.test.mjs`. Every task proof is a short, bounded command.
+
+## Are the Tests and Documentation sections sound?
+Yes. `Tests` covers `tests/govkit/hotspots.test.mjs` (pure in-memory unit tests + minimal temp-repo CLI smoke test with guaranteed `rmSync` cleanup) and updates to `render.test.mjs`, `action-intent.test.mjs`, and `start-inputs.test.mjs`, committed before code in Task 1 per `testing.md`. `Documentation` is `none` with a valid reason (`refactoring.md` is a kit-text standard and `hotspots` is self-documented via `govkit help hotspots`).
+
+## Are the stated risks true, and what was left out?
+Yes. Note 2.6 is addressed: `govkit/bin/govkit.mjs` is accurately stated to be at its exact `213`-line ratchet in `tests/govkit/code-limits.txt`, and Task 3.3 updates it. All pinning tests (`render.test.mjs`, `action-intent.test.mjs`, `start-inputs.test.mjs`, `text-limits.test.mjs`, `code-boundaries.test.mjs`) are covered.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Tasks 1–4 deliver the read-only `govkit hotspots` command (reusing `readTimes` and supporting JUnit XML), the on-demand `govkit/standards/refactoring.md` standard (with Note 2.5's deduplication against `code-design.md` Rule 5), and the planning-start discoverability pointer in `start-inputs.mjs`, satisfying the item's scenario and `planning` / `kit-text` requirements.
+
+## Is the research enough to judge the approach?
+Yes. Reports `#303` and `#304` cover all affected repository surfaces, kit-text limits, test pins, and lessons from the three prior refactoring changes.
+
+## Is there a better way the plan did not list?
+No. The fresh challenge review raised no better unlisted alternative; adding the one-line `start-inputs.mjs` pointer closes the discoverability gap without loading `refactoring.md` into card standard sets.
+
+## Is the plan's level right?
+Yes. Risk `middle`, Openness `middle`, and Reach `high` match `ratings.md` for a new shipped CLI verb, kit standard, and `text-limits.txt` / `start-limits.txt` updates.
+
+## What could be improved
+none
+
+## Findings
+none
