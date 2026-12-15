@@ -30,5 +30,5 @@ none
 - seen-in: unified-execution-loop
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: dropped
+- note: dropped: yes
