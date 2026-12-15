@@ -461,3 +461,187 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: delivery-review
+route: findings
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 20cac8eb3
+summary: Delivery review failed: all 6 task proofs passed, but the project check failed with 6 test failures across Tasks 2, 4 and 5 (delivery-gates, follow-up, and hand-end).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/built.test.mjs` · exit 0 · 2.7 s
+    # Subtest: a process that uses the helper leaves no cached original behind, when it ends or when it fails
+    ok 6 - a process that uses the helper leaves no cached original behind, when it ends or when it fails
+      ---
+      duration_ms: 417.86915
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2616.351936
+- task 2 · `node --test tests/govkit/delivery-results.test.mjs` · exit 0 · 21.8 s
+    # Subtest: timing: two distinct runs of the same slow check give one warning with both measurements
+    ok 34 - timing: two distinct runs of the same slow check give one warning with both measurements
+      ---
+      duration_ms: 534.170701
+      type: 'test'
+      ...
+    1..34
+    # tests 34
+    # suites 0
+    # pass 34
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 21708.353819
+- task 3 · `node --test tests/govkit/hand-rereview.test.mjs` · exit 0 · 26.2 s
+    # Subtest: pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+    ok 19 - pure meaning section of a re-review: moved meaning diff, wording-only reason with approved diff, or unchanged line
+      ---
+      duration_ms: 0.668004
+      type: 'test'
+      ...
+    1..19
+    # tests 19
+    # suites 0
+    # pass 19
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 26129.683043
+- task 4 · `node --test tests/govkit/record.test.mjs` · exit 0 · 13 s
+    # Subtest: pure delivery short recheck validation keeps Proofs run and Mechanical check and refuses them empty
+    ok 33 - pure delivery short recheck validation keeps Proofs run and Mechanical check and refuses them empty
+      ---
+      duration_ms: 0.832285
+      type: 'test'
+      ...
+    1..33
+    # tests 33
+    # suites 0
+    # pass 33
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 12915.341771
+- task 5 · `node --test tests/govkit/install.test.mjs` · exit 0 · 29.5 s
+        1..4
+    ok 4 - the visible notice, the commit hooks line and the check notice
+      ---
+      duration_ms: 6706.775204
+      type: 'suite'
+      ...
+    1..4
+    # tests 20
+    # suites 4
+    # pass 20
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 29441.972055
+- task 6 · `node --test tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.2 s
+    # Subtest: govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+    ok 3 - govkit JS files stay within their ratcheted line limits, with a 400-line cap on new files
+      ---
+      duration_ms: 28.242243
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 130.208312
+
+## Mechanical check
+- Size: 25 files changed, +773 -336 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 4): - Task 1.2–1.5 share one limitation: existing `built` detects changes only through git refs/status, so wrapping commands tests interleave with direct `.govkit` draft/session edits could copy a stale state. Added only self-contained plain-data builders (`planSimple`, `readyReviewed`, hand `reviewed`/`deliveredAt`, action `started`) and left mutating action commands (`plan`, `take`, `draftItem`) unwrapped., task 2 (entry 5): Most pure-decision subtests already existed in-memory from earlier work; the work converted their imports and dropped I/O-module transit, added the missing direct `complete-core.mjs` preflight and `deliver-core.mjs` disposition/chooseProof pure checks, and converted the observation result classification subtest to `proof-results.mjs`/`deliver-core.mjs`. Real-git preflight tests that assert no writes and merge-preview conflicts were kept on cached templates., task 5 (entry 8): No. The other four edited test files were not run as test files per the worker proof rule; their syntax was checked with `node --check` and they are left to the delivery project check.
+- Open or note findings in the evidence: 4.1 [note] Task 1.5's action-shared caching covers the self-contained `started` builder; a later task adopting it should use it on fresh repositories and keep direct draft edits after the copy. · evidence: `tests/govkit/action-shared.mjs` · touches: delivery
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 333.6 s
+    Exit: 1
+    Complete failure inventory (spec): 6 failing tests
+    - pure: disposition helpers decide named repairs and pending tasks from plain entries · tests/govkit/delivery-gates.test.mjs:396
+      TypeError: Cannot read properties of undefined (reading 'values')
+      at repairTasksFromPlan (file:///tmp/govkit-snapshot-QJfqwG/govkit/bin/lib/deliver-core.mjs:168:40)
+      at TestContext.<anonymous> (file:///tmp/govkit-snapshot-QJfqwG/tests/govkit/delivery-gates.test.mjs:398:20)
+    - pure: countsLine, listedFollowUps, followUpListLine and sortFollowUps format, filter and order follow-ups · tests/govkit/follow-up.test.mjs:317
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      + actual - expected
+      [
+    - end: an acceptance closes the workers and removes the wake-ups before the worktree goes · tests/govkit/hand-end.test.mjs:108
+      Error: Command failed: git -C  for-each-ref --format=%(refname)
+      fatal: cannot change to 'undefined': No such file or directory
+      at genericNodeError (node:internal/errors:983:15)
+    - end: an acceptance leaves every workspace on the change's folder, closes no planner, renames the calling session done · <change>, and explains how to take another request · tests/govkit/hand-end.test.mjs:124
+      Error: Command failed: git -C  for-each-ref --format=%(refname)
+      fatal: cannot change to 'undefined': No such file or directory
+      at genericNodeError (node:internal/errors:983:15)
+    - end: an acceptance from a main session that is not the change's planner leaves its name alone · tests/govkit/hand-end.test.mjs:145
+      Error: Command failed: git -C  for-each-ref --format=%(refname)
+      fatal: cannot change to 'undefined': No such file or directory
+      at genericNodeError (node:internal/errors:983:15)
+    - completed session intake: accept, research in the primary checkout and hand off to one fresh planner · tests/govkit/hand-end.test.mjs:262
+      Error: Command failed: git -C  for-each-ref --format=%(refname)
+      fatal: cannot change to 'undefined': No such file or directory
+      at genericNodeError (node:internal/errors:983:15)
+- Proof lines: task 1 e9ffd5f66986; task 2 ea9c923b89d7; task 3 ac21e42518ed; task 4 4bd0bc4dd21f; task 5 9be42a6aeda3; task 6 e50f1baaf898
+- Inputs: version 1 · project 19e8a4a019bb71c8f7d3f7903c916037684931e756d4747e27ef66b00b314776 · proof 1 96bd6dadfdd748d29d16b5a04e41e253d74cc5d931615a2a274c2d570b9b3bfe · proof 2 0b4612dbeb25b41220d5eda7bb3adf6be0b62807d3ed5f54e7e09ba386824127 · proof 3 d53d7572c9e3fadb4c257d29b371ea95d14d8f509ffea2b68b8f8afd31e6ef1a · proof 4 a930e213743c847e00841786e2f404397ff20edc6751e1eadb53078dcdb0921c · proof 5 0e0b2bd5bad044a3932fa99493309c15a95ee53ddf7ec3e41ad9ab4406336b4d · proof 6 eadb670af807dae8c9b88802508cf0aa1defdeddd88a866500776d5676601567
+- Verdicts: project failed; task 1 passed; task 2 passed; task 3 passed; task 4 passed; task 5 passed; task 6 passed
+- Checked on: code 24bec506486a92ea17ba79b3c0471142826d2e85 · default branch 25d06ce74257e961316eefafa72218f543d1d238 · project check failed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 5; project check failed
+
+## What was read and what the check flagged?
+Read the mechanical check, the item, the `review` capability requirements, Research #298, the plan, evidence entries 4–9, the changed-file list, and git diffs across `c3275f768..20cac8eb3` (including `tests/govkit/fixtures.mjs`, `tests/govkit/built.test.mjs`, `tests/govkit/flow.mjs`, `tests/govkit/action-shared.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/follow-up.test.mjs`, `tests/govkit/hand-end.test.mjs`, and `tests/TESTING.md`). The mechanical check flagged: `differs from the task, task 1`; `differs from the task, task 2`; `differs from the task, task 5`; and `project check failed` (exit 1, 333.6 s, 6 failing tests).
+
+## Is each task delivered as planned?
+- **Task 1 (cached pristine `inRepo` template and shared `built` builders):** Delivered as planned. `tests/govkit/fixtures.mjs` caches one pristine one-commit `main` template per process, copies it with `cpSync`, cleans up each case in `finally`, and removes the template on exit/SIGINT/SIGTERM. Shared plain-data builders were added in `flow.mjs`, `complete-shared.mjs`, `hand-shared.mjs`, and `action-shared.mjs` (leaving mutating interleaved commands unwrapped as noted in entry 4, which is sound). Proof `node --test tests/govkit/built.test.mjs` passed (6/6, 2.7 s).
+- **Task 2 (delivery suites pure-core conversion):** Proof `node --test tests/govkit/delivery-results.test.mjs` passed (34/34, 21.8 s), and the pure-core import conversions and `built` caching are in place. However, the new pure test added in `tests/govkit/delivery-gates.test.mjs:396` (`pure: disposition helpers decide named repairs and pending tasks from plain entries`) failed in the project check with `TypeError: Cannot read properties of undefined (reading 'values')` at `deliver-core.mjs:168` (called from `delivery-gates.test.mjs:398`). Finding raised.
+- **Task 3 (hand-over suites pure-core conversion and `built` templates):** Delivered as planned. Proof `node --test tests/govkit/hand-rereview.test.mjs` passed (19/19, 26.2 s), and none of the Task 3 files failed in the project check.
+- **Task 4 (action, open, follow-up, record, and loop suites):** Proof `node --test tests/govkit/record.test.mjs` passed (33/33, 13 s). However, the new pure test added in `tests/govkit/follow-up.test.mjs:317` (`pure: countsLine, listedFollowUps, followUpListLine and sortFollowUps format, filter and order follow-ups`) failed in the project check with `AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal`. Finding raised.
+- **Task 5 (complete-merge and remaining slow real-git suites):** Proof `node --test tests/govkit/install.test.mjs` passed (20/20, 29.5 s). However, 4 tests in `tests/govkit/hand-end.test.mjs` (lines 108, 124, 145, 262) failed in the project check with `git -C undefined for-each-ref` because the edit changed `seed(repo); approveIntent(repo); const wt = toCompletion(repo)` to `const wt = toCompletion(seededIntent(repo))`, and `seededIntent(repo)` returns `undefined` rather than `repo`. Finding raised.
+- **Task 6 (`tests/TESTING.md` reconciliation):** Delivered as planned. `tests/TESTING.md` updates limits to match `govkit.yaml` (`file_limit: 150`, `timeout: 360`, hang ceiling `1,440`), marks the 2026-12-06 rationale historical, removes the stale `deliver.test.mjs` 60.8 s exception, and documents pristine `inRepo` template copying. Proof `node --test tests/govkit/code-boundaries.test.mjs` passed (3/3, 0.2 s).
+
+## Did anything unplanned change?
+No. All 25 changed files (plus the plan ledger) are within the tasks' `Write:` scopes; `Changed outside all task write scopes: none` and `Named by a step, and not changed: none`.
+
+## Was every action taken covered by an approval?
+None taken. Compared the plan's "Actions that need a yes" (`none`), all six tasks' `Actions:` lines (`none`), and all six evidence entries' "Actions that needed a yes" (`none`).
+
+## Were the planned tests and documents made?
+- **Tests:** The planned `inRepo` isolation/cleanup tests in `tests/govkit/built.test.mjs` were written and passed. Pure-core decision tests and cached template usages were added across the planned suites, and `code-boundaries.test.mjs` passed (confirming zero-I/O pure-core boundaries and ratcheted limits). However, 6 tests across `delivery-gates.test.mjs`, `follow-up.test.mjs`, and `hand-end.test.mjs` failed in the project check and must be fixed before the delivery can pass.
+- **Documentation:** `tests/TESTING.md` makes its planned point to contributors and agents and is true of `govkit.yaml` and `tests/govkit/fixtures.mjs`.
+
+## Is each scenario shown by evidence?
+not applicable: `fast-test-suite-under-2m` changes no requirements or scenarios (tests are restructured for speed while kit behaviour stays identical).
+
+## What could be improved
+none
+
+## Findings
+- [open] Project check failed in Task 2 (`tests/govkit/delivery-gates.test.mjs:396`, `pure: disposition helpers decide named repairs and pending tasks from plain entries`): `repairTasksFromPlan(pinned, TWO_PLAN)` threw `TypeError: Cannot read properties of undefined (reading 'values')` at `deliver-core.mjs:168`. · evidence: mechanical check project check failure inventory (`tests/govkit/delivery-gates.test.mjs:396-398`) · touches: delivery
+- [open] Project check failed in Task 4 (`tests/govkit/follow-up.test.mjs:317`, `pure: countsLine, listedFollowUps, followUpListLine and sortFollowUps format, filter and order follow-ups`): `AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal` in the new pure test assertions. · evidence: mechanical check project check failure inventory (`tests/govkit/follow-up.test.mjs:317-338`) · touches: delivery
+- [open] Project check failed in Task 5 (`tests/govkit/hand-end.test.mjs` lines 108, 124, 145, 262): 4 tests failed with `git -C undefined for-each-ref` because `toCompletion(seededIntent(repo))` passes `seededIntent(repo)`'s `undefined` return value instead of calling `seededIntent(repo); toCompletion(repo)`. · evidence: mechanical check project check failure inventory and diff of `tests/govkit/hand-end.test.mjs` · touches: delivery
