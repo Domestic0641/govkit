@@ -216,3 +216,213 @@ meaning-unchanged: yes
 - [corrected] `Documentation` attributes `capabilities/execution.md`, `capabilities/planning.md`, and `capabilities/sessions.md` to Task 5, which does not list them in `Write:` (and must not, since `govkit/bin/lib/complete.mjs:78-79` refuses direct branch edits to `capabilities/*.md`), while omitting `govkit/docs/hand-over.md:495-568` which still documents the mechanical-only loop and two-profile limit · evidence: plan `Documentation` section, Task 5 `Write:` list, `govkit/bin/lib/complete.mjs:78-79`, and `govkit/docs/hand-over.md:495-568` · touches: tasks · why: Removed capabilities/*.md from Task 5 Documentation attribution and added govkit/docs/hand-over.md to Task 5.
 - [note] `govkit/cards/execute.md` step 2 (`- Passes: the task or tasks...`) and step 3 (`assess-returns`: "For each returned entry: was the proof observed...") still read as planner-checked per-task returns; consider tightening their wording in Task 5 while keeping step labels tested by `tests/govkit/render.test.mjs` and `tests/govkit/framework.test.mjs` · evidence: `govkit/cards/execute.md:27-33` and `#314` · touches: tasks
 - [note] Only Task 1.4 explicitly notes `(verified red before fix)`; consider noting red-before-green consistently for planned tests in Tasks 2–4 to match `govkit/standards/testing.md` · evidence: plan Tasks 1.4, 2.3–2.4, 3.5–3.6, 4.3–4.5 · touches: tasks
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: unified-execution-loop
+action: execute
+route: delivered
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 45def0464
+summary: Plan task contract moved to unified-1 with Verify modes, Proof validation, Write: none, verify assignment projection and atomic-1 legacy readability; plan.test.mjs and code-boundaries.test.mjs pass.
+task: 1
+outcome: done
+worker: tasks-20261215160156 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/plan.mjs`: `PLAN_FORMAT` is `'unified-1'`, with `PLAN_FORMATS`/`isPlanFormat` keeping `'atomic-1'` readable; parsed `Verify: command | structural | observation`; validated unified tasks without requiring `Mechanical:` (command requires a backticked `Proof:` command and expected result, structural accepts a backticked command and expected result or `none`, observation accepts a plain review description); exact `Write: none` boundary checks; projected `verify` in `assignmentOf`, mapping legacy `Mechanical: eligible` to `command` and ineligible to `command` when a proof command exists or `observation` otherwise; made plan checks format-aware; trimmed comments to stay at 1337/1340 lines.
+- `govkit/bin/lib/plan-state.mjs`: `planFormatOf` recognizes only `'unified-1'` and `'atomic-1'` via `isPlanFormat`; 389 lines, under the 400-line unlisted cap.
+- `govkit/bin/lib/record-cmd.mjs`: `checkPlanRefs` now runs for both recognized formats via `isPlanFormat`; stays at 634/634 lines.
+- `tests/govkit/plan.test.mjs`: added tests for unified Verify and Proof validation, `Write: none`, `assignmentOf` projection, and atomic-1 legacy compatibility; new tests failed 4 cases before the implementation and pass after.
+- `tests/govkit/code-limits.txt`: no change needed; edited modules are within or below their ratcheted limits.
+
+## Proof observed
+- Command: `node --test tests/govkit/plan.test.mjs tests/govkit/code-boundaries.test.mjs`
+- Actual: 209 tests, 209 passed, 0 failed — passed
+
+## Differs from the task
+- Added a legacy fallback in unified-1 validation: a task that still carries `Mechanical:` and has no `Verify:` is checked by the atomic-1 validator, so existing Mechanical-based plan fixtures keep passing until Task 5 updates the template; a task with neither line still fails for missing `Verify:`.
+- Trimmed explanatory comment lines in `govkit/bin/lib/plan.mjs` to remain within its zero-headroom 1340-line ratchet.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: unified-execution-loop
+action: execute
+route: delivered
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 45def0464
+summary: uniform task assignment pinning and read-only enforcement across worker task hands
+task: 2
+outcome: done
+worker: tasks-20261215160548 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand-core.mjs`: task dispatch now refuses any batch, pins `assignmentOf` including `verify` for every single worker task, validates profiles from `profiles.mjs` with `LOOP_PROFILES` kept as a temporary alias, removes the `Mechanical: eligible` guards, and makes proof pinning/checking null-safe for observation tasks with no Command.
+- `govkit/bin/lib/hand.mjs`: removed the atomic/eligible gates from `pinMissing` so every worker task hand requires and checks its pinned assignment, including `Write: none` and the pre-launch snapshot; retry comparison includes `verify`.
+- `tests/govkit/hand-packets.test.mjs`: updated batch and task fixtures, added uniform pinning tests for a unified observation task on a non-cheap profile, `Write: none` refusal of edits, clean read-only return acceptance, retry-boundary refusal after a partial read-only attempt, and pure Verify/Profile pinning.
+- `tests/govkit/loop-hand.test.mjs`: loop identity accepts profiles from the policy list and refuses an unknown profile.
+- `tests/govkit/code-limits.txt`: updated the `hand-core.mjs` line limit from 429 to 432 for the added uniform-pinning code.
+
+## Proof observed
+- Command: `node --test tests/govkit/hand-packets.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/code-boundaries.test.mjs tests/govkit/plan.test.mjs`
+- Expected: all tests pass
+- Observation: 338 tests, 338 passed, 0 failed
+- Verdict: passed
+
+## Differs from the task
+- The `hand-core.mjs` line limit in `tests/govkit/code-limits.txt` was raised from 429 to 432 to hold the uniform-pinning additions; Task 3 removes the temporary `LOOP_PROFILES` alias and loop-specific profile bounds.
+- `tests/govkit/hand-packets.test.mjs` gained a `writeTaskResult` helper that preserves the packet's pinned proof section when filling a worker result, because every task hand is now pinned and checked.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- In Task 3, delete the temporary `LOOP_PROFILES = PROFILES` alias and the remaining loop-specific profile defaults/eligibility helpers, then lower the line limits again.
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: unified-execution-loop
+action: execute
+route: delivered
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 45def0464
+summary: Parameterized loop queue, three Verify modes, profile-bounded cold retries and Where: here yield are implemented; deleted loop compatibility helpers and added unified-1 delivery projection while preserving legacy behavior; loop, loop-hand, loop-cli, deliver and code-boundaries tests pass (117/117).
+task: 3
+outcome: done
+worker: tasks-20261215161155 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/hand-core.mjs`: removed the temporary `LOOP_PROFILES` compatibility export; `LOOP_OWNER` and `isLoopHand` remain the single ownership check.
+- `govkit/bin/lib/loop-core.mjs`: removed `eligiblePrefix`, `loopQueueOf`, `readOnlyPolicy`, `READ_ONLY_PROFILES`, `PROFILE_DEFAULT`, `LOOP_PROFILES`, and duplicate `LOOP_OWNER` checks; queue, profile, retry/escalation ceilings, authorization, verification and yield now come through the policy; task records carry `verify`; yield is enforced before finishing; profiles and retry/escalate ceilings accept parameterized functions.
+- `govkit/bin/lib/loop.mjs`: builds one pending worker-task queue stopping at `Where: here`; maps tasks through `assignmentOf`; proves `Verify: command` tasks with `worktreeProof`, `Verify: structural` with boundary/evidence plus `worktreeProof` when a structural command is given or `node govkit/bin/text-limits.mjs --check` for touched kit text in this repo and boundary/evidence otherwise, and `Verify: observation` with boundary/evidence only; bounds cold retries and escalation by profile (zero automatic retries for `normal-planner`, `strong-architect`, `structural`/`observation`, timeouts and repeated identical failures).
+- `govkit/bin/lib/deliver.mjs`: `worktreeProof` accepts the `unified-1` assignment Verify mode (observation and command-free structural run no command; command tasks run `assignment.proof.command`), and ownership/later-task scans project tasks with `assignmentOf` while legacy tasks remain compatible.
+- `govkit/bin/lib/deliver-core.mjs`: `termsOf` includes the `unified-1` `assignmentOf` projection and Verify mode, leaving legacy terms unchanged.
+- `tests/govkit/loop.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop-cli.test.mjs`, `tests/govkit/deliver.test.mjs`: added red-before-green coverage for all three Verify modes (including kit-text structural check), profile-bounded retries and zero-retry profiles, timeouts/identical failures, `Where: here` yield without routine planner wakes, parameterized queue policy, and `unified-1` plus legacy `termsOf`/`worktreeProof` behavior; removed imports of deleted helpers.
+- `tests/govkit/code-limits.txt`: verified edited modules remain within their caps (`deliver-core.mjs` 393/393, `deliver.mjs` 956/956, `hand-core.mjs` 429/432, `hand.mjs` 1328/1330, `loop-core.mjs` 534/557, `loop.mjs` 246/247).
+
+## Proof observed
+- `node --test tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/deliver.test.mjs tests/govkit/code-boundaries.test.mjs` — 117 tests, 117 pass, 0 fail (red run before fixes failed the new assertions and deleted-helper imports; final run passed).
+
+## Differs from the task
+- Adjusted the existing `a finished worker ... settled by the result its hand holds` test in `tests/govkit/loop.test.mjs` to include the pinned `assignment` and `head` now required by Task 2's uniform pinning, and excluded scratch `.govkit/` files from its snapshot so its result is judged by its proof rather than test bookkeeping.
+- Added focused tests in `loop.test.mjs` and `deliver.test.mjs` beyond the minimum named in 3.6/3.9; no production writes outside the Task 3 Write set.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: unified-execution-loop
+action: execute
+route: delivered
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 45def0464
+summary: Execute dispatch is unified on the mechanical loop: leadingWorkerTasks is replaced by nextUnit, every pending Where: a worker task dispatches through loop start (including non-cheap and Mechanical: ineligible tasks), Where: here yields to the planner, and focused dispatch, CLI, integration, hand, render, reminder and boundary tests pass (123/123).
+task: 4
+outcome: done
+worker: tasks-20261215162151 · deepseek/deepseek-flash
+
+## Done
+- `govkit/bin/lib/action-core.mjs`: replaced `leadingWorkerTasks` with `nextUnit`/`isHere` unified next-unit selection (never batches; `Where: here` reports a planner yield); stays at 423/430 lines.
+- `govkit/bin/lib/action.mjs`: unified `nextRun`, `handedWork`, execute start and `loopCommand` so every pending worker task dispatches through `govkit loop start <name>`, `Where: here` yields to the planner, and loop admission no longer requires all tasks to be cheap/eligible or names the hand path when no worker task is left; removed the execute-only loop override; stays at 1762/1774 lines.
+- `tests/govkit/action-intent.test.mjs`: updated atomic correction dispatch to loop start and added coverage for non-cheap/ineligible worker dispatch through loop start and `Where: here` yielding without loop or hand.
+- `tests/govkit/loop-cli.test.mjs`: updated execute dispatch and added non-cheap/`Mechanical: ineligible` unified queue and `loop start` admission coverage.
+- `tests/govkit/loop-integration.test.mjs`: asserted a single planner wake at the finished boundary and added an end-to-end non-cheap worker run followed by a `Where: here` yield with one planner wake.
+- `tests/govkit/hand-rereview.test.mjs`: replaced `leadingWorkerTasks` assertions with `nextUnit`; preserved pinned proof fields while editing the follow-up section fixture.
+- `tests/govkit/render.test.mjs`, `tests/govkit/command-reminders.test.mjs`: replaced `leadingWorkerTasks` imports/assertions with `nextUnit` unified selection.
+- `tests/govkit/code-boundaries.test.mjs` and `tests/govkit/code-limits.txt`: verified/kept edited modules within existing ratcheted limits (no limit increase needed).
+
+## Proof observed
+- Command: `node --test tests/govkit/action-intent.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/render.test.mjs tests/govkit/command-reminders.test.mjs tests/govkit/code-boundaries.test.mjs`
+- Actual: 123 tests, 123 passed, 0 failed — passed
+
+## Differs from the task
+- No functional deviation. In `tests/govkit/hand-rereview.test.mjs`, the follow-up filing fixture now returns the packet's pinned `Proof observed` fields unchanged after updating its result fixture for pinned proofs.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: unified-execution-loop
+action: execute
+route: delivered
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 45def0464
+summary: Updated plan template, execute card, testing and refactoring standards, hand-over docs, and lowered kit text/start limits with zero raises
+task: 5
+outcome: done
+worker: tasks-20261215163043 · gemini-4-neon
+
+## Done
+- `govkit/records/plan.md` · reader: planners and agents · point: replaced `Mechanical:` guidance and task field with `Verify: <command | structural | observation>` per the Kit text proof table (5935 -> 5934 bytes).
+- `govkit/cards/execute.md` · reader: planners and agents · point: aligned `hand-tasks` with the unified execution loop and `Where: here` local execution, tightened `- Passes:` and `assess-returns` wording per plan-review Entry 2 note while keeping all step labels (`read-tasks`, `hand-tasks`, `assess-returns`) and test anchors intact, and updated Notes to profile-bounded cold retries (1992 -> 1853 bytes; rendered card 3135 -> 2996 bytes; `start execute whole` 3823 -> 3684 bytes).
+- `govkit/standards/testing.md` · reader: planners and reviewers · point: updated planned-test verification wording from committed-before-code to verified-red-before-fix within the same task (4180 -> 4167 bytes).
+- `govkit/standards/refactoring.md` · reader: planners and reviewers · point: updated item 4 from per-mechanical-task slicing to independently verifiable units with expand-and-contract for high fan-out and green-at-each-task write boundaries (1864 -> 1842 bytes).
+- `govkit/docs/hand-over.md` · reader: maintainers and operators · point: updated "The execution loop" section (plus cross-reference and `govkit status` mention) from mechanical-only/two-profile to the unified serial execution loop, `Verify:` modes (`command`, `structural`, `observation`), `Write: none` enforcement, profile-bounded cold retry/escalation ceilings, and `Where: here` planner yield, verified against `govkit/bin/lib/loop.mjs` and `govkit/bin/lib/loop-core.mjs`.
+- `govkit/text-limits.txt` & `govkit/start-limits.txt`: ran `node govkit/bin/text-limits.mjs --lower`, lowering 7 limits (`card execute whole` 3135->2996, `card worker review` 15855->15842, `file cards/execute.md` 1992->1853, `file records/plan.md` 5935->5934, `file standards/refactoring.md` 1864->1842, `file standards/testing.md` 4180->4167, `start execute whole` 3823->3684) with 0 raises and 0 removals.
+
+## Proof observed
+`node govkit/bin/text-limits.mjs --check` exited 0 and reported all 51 entries in `govkit/text-limits.txt` and `govkit/start-limits.txt` matching `size === limit` with zero raises (including `file records/plan.md: 5934`, `file cards/execute.md: 1853`, `card execute whole: 2996`, `start execute whole: 3684`, `file standards/testing.md: 4167`, `file standards/refactoring.md: 1842`) — passed.
+
+## Differs from the task
+- In `govkit/cards/execute.md`, also tightened step 2 (`- Passes: one task...`, `runs the loop` on re-entry) and step 3 (`assess-returns`: `At each loop boundary or local task: was every proof observed...`) per plan-review Entry 2 note while keeping all step labels and test anchors intact.
+- In `govkit/records/plan.md`, formatted the task field placeholder as `Verify: <command | structural | observation>` to match the template's `<...>` placeholder style (44 bytes vs 45 bytes removed).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- Add a `--check` mode to `govkit/bin/text-limits.mjs` that exits non-zero when any entry is over, under, or missing from its limit · why: `govkit/bin/lib/loop.mjs:120` invokes `node govkit/bin/text-limits.mjs --check` for kit-text `Verify: structural` tasks, but `text-limits.mjs` currently only checks `--lower` and exits 0 otherwise · seen: `govkit/bin/text-limits.mjs:12-25` and `govkit/bin/lib/loop.mjs:120` · for: kit-text
+
+## Findings
+- [note] `govkit/bin/text-limits.mjs` does not currently implement a failing `--check` flag (it prints sizes and exits 0 for any flag other than `--lower`); all 51 printed sizes were verified equal to their limits in the output of `node govkit/bin/text-limits.mjs --check`, and `tests/govkit/text-limits.test.mjs` enforces the strict check during delivery-check · evidence: `govkit/bin/text-limits.mjs:12-25` and `govkit/bin/lib/loop.mjs:120` · touches: delivery

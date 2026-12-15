@@ -15,7 +15,7 @@ import {usableSnapshot} from '../../govkit/bin/lib/deliver-core.mjs';
 import {draftEvidence} from '../../govkit/bin/lib/deliver.mjs';
 import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
-import {DEFAULT_LIMITS, LOOP_STATES, loopFile, loopPath, notifyText, loopQueueOf, eligiblePrefix, authorizedPaths, dirtyBlocker, readOnlyPolicy} from '../../govkit/bin/lib/loop-core.mjs';
+import {DEFAULT_LIMITS, LOOP_STATES, loopFile, loopPath, notifyText, authorizedPaths, dirtyBlocker} from '../../govkit/bin/lib/loop-core.mjs';
 import {inRepo, ctx, planned, reviewed, passReview, P, drafts, packetOf, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
 import {git, built} from './fixtures.mjs';
 import {executionPolicy} from '../../govkit/bin/lib/loop.mjs';
@@ -49,6 +49,8 @@ const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
 ${TASK(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
 ${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
+const NONCHEAP = PLAN_TEXT.replace('Mechanical: eligible', 'Mechanical: ineligible: the wording needs judgment')
+  .replace('Profile: cheap-executor: a mechanical edit a command proves', 'Profile: strong-architect: the wording needs judgment');
 // Opened for the plan, the plan reviewed, and execute started: a cached snapshot per plan text, copied per case.
 function buildReady(repo, text) { const wt = reviewed(repo, text); start(ctx(wt), {action: 'execute', ...P}); return wt; }
 const readyWith = (repo, text) => built(repo, buildReady, text);
@@ -118,8 +120,8 @@ test('`loop status` on a plan with no record says so and writes nothing', () => 
   assert.equal(existsSync(join(repo, '.govkit', 'hand', 'loop-p1.json')), false);
 }));
 
-test('`loop start` refuses a plan whose remaining tasks are not all eligible, naming the hand path instead', () => inRepo(repo => {
-  const wt = reviewed(repo);
+test('`loop start` refuses a plan whose remaining tasks are all done here, naming the hand path instead', () => inRepo(repo => {
+  const wt = reviewed(repo, HPLAN().replaceAll('Where: a worker', 'Where: here'));
   assert.deepEqual(loopTasks(wt, 'p1'), []);
   refused('no-loop-tasks', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1'}));
 }));
@@ -143,7 +145,7 @@ test('`loop start` writes the launching record, starts the visible host once, an
   const saved = record(wt);
   assert.equal(saved.state, 'launching'); assert.equal(saved.started, false);
   assert.deepEqual(saved.host, {kind: 'terminal', id: 't1', pid: null, at: saved.host.at, why: null});
-  assert.deepEqual(saved.tasks.map(t => t.n), [1, 2], 'the record holds the plan\'s eligible tasks');
+  assert.deepEqual(saved.tasks.map(t => t.n), [1, 2], 'the record holds the plan\'s pending worker tasks');
   refused('loop-active', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't2'})}));
   assert.equal(started.length, 1, 'a refused start starts no second host');
 }));
@@ -209,16 +211,16 @@ passed
 test('draftEvidence reads an answered draft entry and never the unanswered template, and the queue follows its outcome', () => inRepo(repo => {
   const wt = mixedReady(repo);
   assert.deepEqual(draftEvidence(wt, 'p1'), [], 'the empty template is not a result');
-  assert.deepEqual(loopTasks(wt, 'p1'), [], 'a pending ineligible first task stops the queue');
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [1, 2], 'every pending worker task is queued, whatever its mechanical note says');
   const taskOf = e => e.header.find(h => h.key === 'task')?.value;
   draftEvidenceOf(wt, 1, 'done');
   assert.deepEqual(draftEvidence(wt, 'p1').map(taskOf), ['1'], 'the answered entry is read from the draft ledger');
   assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [2], 'the task the draft says is done is skipped');
-  assert.deepEqual(loopQueue(wt, 'p1').map(t => t.n), [2], 'the remaining eligible task is queued');
-  // A latest entry that is not done leaves its task pending, so the queue still stops at it.
+  assert.deepEqual(loopQueue(wt, 'p1').map(t => t.n), [2], 'the remaining worker task is queued');
+  // A latest entry that is not done leaves its task pending in the queue.
   draftEvidenceOf(wt, 1, 'partly done');
-  assert.deepEqual(loopTasks(wt, 'p1'), []);
-  assert.deepEqual(loopQueue(wt, 'p1'), []);
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [1, 2]);
+  assert.deepEqual(loopQueue(wt, 'p1').map(t => t.n), [1, 2]);
 }));
 
 test('`loop start` seeds the edits of a completed draft task as authorized, so the first looped task advances', () => inRepo(repo => {
@@ -318,13 +320,24 @@ test('`next` prints the loop before the next command, and names the loop command
 }));
 
 // ---- the loop and the rest of the change
-test('`execute` names the loop instead of a single hand when every remaining task is eligible', () => inRepo(repo => {
-  const wt = reviewed(repo, PLAN_TEXT);
+test('`execute` names the loop for pending worker tasks, including non-cheap and Mechanical: ineligible ones', () => inRepo(repo => {
+  const wt = reviewed(repo, NONCHEAP);
+  assert.deepEqual(loopTasks(wt, 'p1').map(t => [t.n, t.profile]), [[1, 'strong-architect'], [2, 'cheap-executor']]);
   const out = start(ctx(wt), {action: 'execute', ...P}).output;
   assert.match(out, /by the mechanical loop/);
   assert.match(out, /- Start it: govkit loop start p1/);
   assert.match(out, /govkit loop status p1/);
   assert.ok(!/govkit hand p1 --unit tasks/.test(out), 'no single hand is named for work the loop takes');
+}));
+
+test('`loop start` admits non-cheap profiles and Mechanical: ineligible tasks in its unified queue', () => inRepo(repo => {
+  const wt = reviewed(repo, NONCHEAP);
+  start(ctx(wt), {action: 'execute', ...P});
+  assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => [t.n, t.profile]), [[1, 'strong-architect'], [2, 'cheap-executor']]);
+  const {policy, host} = engineOf();
+  const r = loopCommand(ctx(wt), {sub: 'start', name: 'p1', policy, host, startHost: () => ({kind: 'terminal', id: 't1'})});
+  assert.match(r.output, /started in a terminal \(t1\)/);
+  assert.deepEqual(record(wt).tasks.map(t => t.n), [1, 2]);
 }));
 
 test('`outFor` reports a loop between its workers, and leaves a worker still out to the hand record', () => inRepo(repo => {

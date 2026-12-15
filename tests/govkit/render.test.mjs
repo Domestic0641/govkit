@@ -7,7 +7,7 @@ import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {load, STEP_PARTS} from '../../govkit/bin/lib/framework.mjs';
 import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
-import {leadingWorkerTasks} from '../../govkit/bin/lib/action-core.mjs';
+import {nextUnit} from '../../govkit/bin/lib/action-core.mjs';
 import {measure, readList} from '../../govkit/bin/lib/text-size.mjs';
 import {routeDue} from '../../govkit/bin/lib/action-core.mjs';
 import {renderCard, renderStatic, templateOf, splitOf, standardNames, projectPlanning} from '../../govkit/bin/lib/render.mjs';
@@ -286,7 +286,7 @@ test('atomic execution guidance: the card hands the task or group the command na
   assert.ok(!card.includes('Use the fewest workers.'), 'the old grouping advice is gone');
   // The instruction matches what the command really groups: one eligible mechanical task on its own.
   const plan = parsePlan(`# Plan: p1\n\nItems: alpha\n\n## Tasks\n\n### 1. Small job\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`README.md\`\nMechanical: eligible\n- 1.1 \`README.md\`: it changes\nProof: \`test -f README.md\` prints ok\nWhere: a worker\nProfile: cheap-executor: one mechanical edit\n\n### 2. Another small job\n\nRealizes: Notes can be searched\nWrite: \`README.md\`\nRead: \`README.md\`\nMechanical: eligible\n- 2.1 \`README.md\`: it changes\nProof: \`test -f README.md\` prints ok\nWhere: a worker\nProfile: cheap-executor: one mechanical edit\n`);
-  assert.deepEqual(leadingWorkerTasks(plan.tasks).tasks.map(t => t.n), [1], 'the grouping the card points to names one eligible task');
+  assert.deepEqual({kind: nextUnit(plan.tasks).kind, n: nextUnit(plan.tasks).task.n}, {kind: 'worker', n: 1}, 'the selection the card points to names one task');
   // The sizes are the real bytes, against the list the project keeps.
   const sizes = measure(kit), limits = readList(kit);
   assert.equal(sizes.get('card execute whole'), limits.get('card execute whole'), 'the rendered execute card is exactly its listed size');

@@ -49,8 +49,8 @@ export const hand = (ctx, opts = {}) => handRaw(ctx, {autoStart, ...opts});
 export const handCheck = (ctx, opts = {}) => handCheckRaw(ctx, {timedReviewRecovery, ...opts});
 
 
-import {leadingWorkerTasks, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics, planWrittenVerdict, planYesLine, rated, ratedPlan, ratingsKey, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
-export {leadingWorkerTasks, withoutRouteLines, ITEM_YES, droppedRefusal, PLAN_APPROVED, DONE_IN_PLACE, reviewedPlanRefusal, STOP_AT, nextDecision, draftHolds, routeDue, startAdmission, cheaperPlannerPrompt, followsOf, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, changedDraftKeys, routeCheckGate, planWrittenBasics, planWrittenVerdict, itemsOf, readyItemChecks, openPlanDraft, openCheckGate, draftPlanRefusal} from './action-core.mjs';
+import {isHere, nextUnit, AFTER_SHOWN, CHECKED_ROUTES, DONE_IN_PLACE, ITEM_YES, LEDGERS, LEDGER_DRAFT, LISTING_KEY, LONG_START, PLAN_APPROVED, REVIEWED_ACTIONS, STOP_AT, YES_RECORDED, changedDraftKeys, changedParts, cheaperPlannerPrompt, checkAction, checkGroup, comesNextOf, correctedTo, dispositionsOf, draftHolds, draftNotDue, draftPlanRefusal, draftsOf, droppedRefusal, fillIntentApproval, followsOf, freshPlanDecision as freshPlanDecisionCore, holdsToDraft, inPlaceLocation, inPlaceNext, inPlaceOf, inPlaceOpen, inPlaceYes, isReview, isReviewEntry, itemsOf, knownOf, ledgerCount, lookFollows, lookOfPlan, needOf, nextDecision, openCheckGate, openPlanDraft, ownerRoutes, pathOf, planWrittenBasics, planWrittenVerdict, planYesLine, rated, ratedPlan, ratingsKey, readyItemChecks, recheckSaid, reviewedPlanRefusal, routeCheckGate, routeDue, routeNamed, routeWorkerOutRefusal, routesOf, routesOfAction, runLine, shownBlock, shownOf, sizesLine, specItem, staleItemMessage, startAdmission, taskTermsChanged, weakerRefusal, withdrawing0, withoutRouteLines} from './action-core.mjs';
+export {isHere, nextUnit, withoutRouteLines, ITEM_YES, droppedRefusal, PLAN_APPROVED, DONE_IN_PLACE, reviewedPlanRefusal, STOP_AT, nextDecision, draftHolds, routeDue, startAdmission, cheaperPlannerPrompt, followsOf, routesOfAction, routeNamed, routeWorkerOutRefusal, dispositionsOf, correctedTo, changedDraftKeys, routeCheckGate, planWrittenBasics, planWrittenVerdict, itemsOf, readyItemChecks, openPlanDraft, openCheckGate, draftPlanRefusal} from './action-core.mjs';
 
 const OPEN = /^- \[open\]/;
 // The owner's routes whose drafts are fingerprinted by `--check` and compared by the real route (docs/action-command.md).
@@ -74,8 +74,8 @@ function nextRun(ctx, {name} = {}) {
   const loops = loopLines(ctx, {name: t.name});
   lines.push(...loops);
   if (!loops.length && n.action === 'execute') {
-    const tasks = loopQueue(ctx.repo, t.name);
-    if (tasks.length) lines.push(`The remaining ${tasks.length === 1 ? `task ${tasks[0].n} runs` : `tasks ${tasks.map(x => x.n).join(', ')} run`} in the mechanical loop: govkit loop start ${t.name}`,
+    const unit = nextUnit(pendingQueue(ctx.repo, t.name)), tasks = loopQueue(ctx.repo, t.name);
+    if (unit.kind === 'worker' && tasks.length) lines.push(`The remaining ${tasks.length === 1 ? `task ${tasks[0].n} runs` : `tasks ${tasks.map(x => x.n).join(', ')} run`} in the mechanical loop: govkit loop start ${t.name}`,
       'It runs in a visible background task, checks each task in code and wakes this session once when it finishes or stops.');
   }
   return {output: lines.join('\n') + '\n', action: n.action, last: n.last};
@@ -112,9 +112,9 @@ export function loopCommand(ctx, {sub, name, host = null, policy = null, startHo
       const current = store.load();
       if (loopActive(current))
         throw refuse('loop-active', 'stop', `the loop of ${t.label} is already ${current.state} (run ${current.run}); watch it with govkit loop status ${t.name}, or stop it: govkit loop stop ${t.name}.`, NOTHING_WRITTEN);
-      const tasks = loopTasks(repo, t.name);
+      const pending = pendingQueue(repo, t.name), unit = nextUnit(pending), tasks = loopTasks(repo, t.name);
       if (!tasks.length)
-        throw refuse('no-loop-tasks', 'retry-safe', `the loop runs a plan's remaining tasks when every one of them is eligible for a mechanical executor, and ${t.label} has ${pendingQueue(repo, t.name).length ? 'work that is not all eligible' : 'none left'}; hand its work one task at a time: govkit hand ${t.name} --unit tasks`, NOTHING_WRITTEN);
+        throw refuse('no-loop-tasks', 'retry-safe', `the loop runs the plan's pending Where: a worker tasks, and ${t.label} has ${unit.kind === 'planner' ? `task ${unit.task.n} done Where: here first, so the planner does it in this session` : 'no pending worker tasks left'}`, NOTHING_WRITTEN);
       const base = policy ?? executionPolicy({repo, name: t.name, ctx}), h = host ?? executionHost({repo, ctx});
       // The edits the worktree already holds from a task the draft evidence says is done are the plan's own work, so they are seeded as authorized and
       // the first looped task is not stopped by them. A dirty path no completed task names stays unauthorized and still blocks the run (dirty-workspace).
@@ -228,16 +228,10 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
     return need.fresh ? {what: `the delivery review, by a fresh session, because ${need.why}`, cmd: `govkit hand ${t.name} --unit delivery-review`} : null;
   }
   if (action === 'execute') {
-    const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), tasks = all.filter(x => !done.has(x.n));
-    if (all.length && !tasks.length) return {what: 'nothing: every task is already delivered', none: true};
-    // A task the plan puts in the planner's own hands stays there, a reopened repair included: the hand keeps the original Where line, and only the
-    // tasks before it that a worker owns are gathered.
-    const firstPlanner = tasks.findIndex(x => /^here\b/i.test(String(x.where ?? '').trim()));
-    if (firstPlanner === 0) return null;
-    const pending = firstPlanner < 0 ? tasks : tasks.slice(0, firstPlanner);
-    const batch = leadingWorkerTasks(pending), group = batch.tasks;
+    const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), pending = pendingQueue(repo, t.name), unit = nextUnit(pending);
+    if (all.length && !pending.length) return {what: 'nothing: every task is already delivered', none: true};
     // Mixed work (a task the planner does here is still to come) keeps the full card: only all-worker execution is a short start.
-    return group.length ? {what: `${group.length === 1 ? 'task' : 'tasks'} ${group.map(x => x.n).join(', ')}, each with a worker in its Where line${batch.remaining ? '; further tasks remain' : ''}`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${group.map(x => x.n).join(',')}`, short: firstPlanner < 0} : null;
+    return unit.kind === 'worker' ? {what: `task ${unit.task.n}, handed to its own worker by the mechanical loop`, cmd: `govkit loop start ${t.name}`, loop: true, short: !pending.some(isHere)} : null;
   }
   return null;
 }
@@ -440,12 +434,6 @@ function startRun(ctx, opts) {
   // A reviewer a route (or an earlier hand) already started for this commit is not handed again: the text says so and names no command.
   const reviewUnit = handed && handed.cmd ? (action === 'plan-review' ? 'plan-review' : action === 'delivery-review' ? 'delivery-review' : null) : null, was = reviewUnit ? handedAtHead(ctx, {target: t.label, unit: reviewUnit}) : null;
   if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true, short: handed.short};
-  // A plan whose remaining tasks are all eligible runs in the mechanical loop: the start names it in place of the single hand, one task at a time.
-  if (action === 'execute' && stage === 'open' && handed?.cmd && !was) {
-    const tasks = loopQueue(repo, t.name);
-    if (tasks.length) handed = {...handed, loop: true, cmd: `govkit loop start ${t.name}`,
-      what: `${tasks.length === 1 ? `task ${tasks[0].n}` : `tasks ${tasks.map(x => x.n).join(', ')}`}, each handed to its own worker by the mechanical loop`};
-  }
   // A short start prints no input section. A handed action whose card is printed whole (mixed work) shows its inputs as usual, so they are recorded as given.
   const shortStart = Boolean(opts.auto) || Boolean(handed && handed.short !== false);
   remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: shortStart ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given

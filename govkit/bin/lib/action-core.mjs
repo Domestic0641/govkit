@@ -207,19 +207,12 @@ export function cheaperPlannerPrompt(called, call, name) {
       `Record the answer with their words, carry on included: govkit models set ${name} planner [--provider <name>] --model <id> --thinking <effort> --owner "<their words>". Say yes to changing the model.`].join('\n');
 }
 
-// The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
-// or challenge, an execute whose tasks all name a worker in Where, a delivery review that needs a fresh session.
-export function leadingWorkerTasks(tasks) {
-  // A caller-provided task may leave Where out: that is ordinary worker work, not a reason to throw before grouping.
-  const whereOf = x => String(x.where ?? '').trim();
-  tasks = tasks.filter(x => !/^here\b/i.test(whereOf(x)));
-  if (!tasks.length) return {tasks: [], remaining: false};
-  // Cheap mechanical assignments are deliberately handed one at a time. They
-  // must also break an ordinary group immediately before the next eligible job.
-  if (tasks[0].mechanical?.eligible) return {tasks: tasks.slice(0, 1), remaining: tasks.length > 1};
-  const profile = tasks[0].profile?.name ?? 'executor';
-  const end = tasks.findIndex(x => x.mechanical?.eligible || (x.profile?.name ?? 'executor') !== profile);
-  return {tasks: end < 0 ? tasks : tasks.slice(0, end), remaining: end >= 0};
+export const isHere = t => /^here\b/i.test(String(t?.where ?? '').trim());
+// The next unit of pending work: a task with Where: here yields to the planner, any other task is one worker unit; never a batch.
+export function nextUnit(tasks) {
+  const list = (tasks ?? []).filter(Boolean), first = list[0] ?? null;
+  if (!first) return {kind: 'none', task: null, remaining: false};
+  return {kind: isHere(first) ? 'planner' : 'worker', task: first, remaining: list.length > 1};
 }
 
 const ratingsKey = t => `${planFile(t.name)} (ratings)`;

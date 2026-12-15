@@ -57,7 +57,8 @@ test('the real execution loop runs a retried task and a following task over subd
   // The fake host CLI answers every question the hand-over and the worker check ask; the loop's hands are launched through it as real ones.
   const {l, calls} = fake({wait: {out: {status: 'idle', message: 'the worker is idle'}}, archive: {out: {}}});
   const x = ctx(wt, {launcher: l});
-  const policy = executionPolicy({repo: wt, name: 'p1', ctx: x});
+  const base = executionPolicy({repo: wt, name: 'p1', ctx: x});
+  let wakes = 0; const policy = {...base, notify: () => { wakes++; return {ok: true}; }};
   const host = executionHost({repo: wt, ctx: x});
   const loop = engine({plan: 'p1', policy, host, store: fileStore(wt, 'p1'), repo: wt});
   const file = join(wt, '.govkit', 'hand', 'loop-p1.json');
@@ -113,4 +114,56 @@ test('the real execution loop runs a retried task and a following task over subd
   assert.deepEqual(archived.sort(), refs.sort(), 'exactly the two filed loop workers were closed');
   assert.ok(!calls().some(c => c[0] === 'heartbeat' || c[0] === 'schedule'), 'no worker check was hijacked into a planner timer');
   assert.match(readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8'), /INTEGRATION-THIRD/);
+  assert.equal(wakes, 1, 'the planner is woken once, at the finished boundary');
+}));
+
+const YIELD_TASK_TWO = `### 2. Check the notes wording
+
+Realizes: Notes can be searched
+
+Write: \`notes/b.md\`
+
+Read: \`README.md\`
+
+Mechanical: ineligible: it needs judgment about the wording
+
+- 2.1 \`new: notes/b.md\`: the planner checks the wording
+Proof: \`test -f notes/b.md\` shows the file is there
+Where: here
+`;
+const YIELD_PLAN = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
+
+### Tests
+
+- none, because this is a fixture.
+
+### Documentation
+
+- none, because no user-facing text changes.
+
+${FOLDER_TASK(1, 'Add notes', 'notes', 'a.txt', 'INTEGRATION-YIELD-ONE').replace('Mechanical: eligible', 'Mechanical: ineligible: it needs judgment').replace('Profile: cheap-executor: a mechanical edit a command proves', 'Profile: executor: the wording is judged')}
+${YIELD_TASK_TWO}`);
+
+test('the real execution loop runs one non-cheap worker task, then yields at Where: here with one planner wake', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, YIELD_PLAN); passReview(wt);
+  const shown = start(ctx(wt), {action: 'execute', ...P}).output;
+  assert.match(shown, /govkit loop start p1/, 'the pending worker task goes through loop start');
+  const {l} = fake({wait: {out: {status: 'idle', message: 'the worker is idle'}}, archive: {out: {}}});
+  const x = ctx(wt, {launcher: l}), base = executionPolicy({repo: wt, name: 'p1', ctx: x});
+  let wakes = 0; const policy = {...base, notify: () => { wakes++; return {ok: true}; }};
+  assert.deepEqual(policy.tasks().map(t => [t.n, t.profile]), [[1, 'executor']], 'the loop queues only the worker before the yield');
+  const loop = engine({plan: 'p1', policy, host: executionHost({repo: wt, ctx: x}), store: fileStore(wt, 'p1'), repo: wt});
+  assert.equal(progress(loop).action, 'dispatched');
+  const first = loop.state.tasks[0].attempts.at(-1).hand;
+  mkdirSync(join(wt, 'notes'), {recursive: true});
+  writeFileSync(join(wt, 'notes', 'a.txt'), 'the notes file\n');
+  writeFileSync(join(wt, '.govkit', 'hand', first, 'result.md'), doneResult(wt, first, 'INTEGRATION-YIELD-RESULT'));
+  const boundary = progress(loop);
+  assert.equal(boundary.action, 'blocked');
+  assert.equal(boundary.blocker.kind, 'where-here');
+  assert.equal(boundary.blocker.task, 2);
+  assert.equal(loop.state.state, 'blocked');
+  assert.equal(wakes, 1, 'the planner is woken once at the yield boundary');
+  progress(loop);
+  assert.equal(wakes, 1, 'further steps do not wake it again');
 }));

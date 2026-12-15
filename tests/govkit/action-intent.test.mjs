@@ -954,7 +954,24 @@ test('atomic task correction reuse: a Write boundary corrected alone needs its t
   let out = '';
   assert.doesNotThrow(() => { out = start(ctx(wt), {action: 'execute', name: 'p1'}).output; });
   assert.doesNotMatch(out, /## Already delivered/, 'the corrected Write boundary invalidates the earlier evidence');
-  assert.match(out, /govkit hand p1 --unit tasks --tasks 1/, 'the task is handed again');
+  assert.match(out, /govkit loop start p1/, 'the task is dispatched again through the unified loop');
+}));
+
+test('unified execute dispatch: a non-cheap, ineligible worker task goes through loop start and no hand', () => inRepo(repo => {
+  seededIntent(repo);
+  const worker = openAndPlan(repo, {plan: NEWPLAN()}); passPlanReview(worker);
+  const out = start(ctx(worker), {action: 'execute', name: 'p1'}).output;
+  assert.match(out, /govkit loop start p1/, 'a non-cheap, ineligible worker task is dispatched through the loop');
+  assert.doesNotMatch(out, /govkit hand p1 --unit tasks/, 'no ordinary worker hand is named');
+}));
+
+test('unified execute dispatch: Where: here yields to the planner instead of starting the loop or handing a worker', () => inRepo(repo => {
+  seededIntent(repo);
+  const here = openAndPlan(repo, {plan: NEWPLAN({where: 'here: the planner makes the small correction'})}); passPlanReview(here);
+  const shown = start(ctx(here), {action: 'execute', name: 'p1'}).output;
+  assert.doesNotMatch(shown, /govkit loop start p1/, 'Where: here is not dispatched to the loop');
+  assert.doesNotMatch(shown, /govkit hand p1 --unit tasks/, 'Where: here is not handed to a worker');
+  assert.doesNotMatch(next(ctx(here), {name: 'p1'}).output, /govkit loop start p1/, 'next leaves the planner task to the planner');
 }));
 
 // ---- atomic exact route and reuse regression (plan atomic-task-slicing, task 2.4): the route and its receipt accept a task that reads

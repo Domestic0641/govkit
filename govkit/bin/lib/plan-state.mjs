@@ -5,7 +5,7 @@ import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, itemFile} fro
 import {parseLedger, answerOf} from './records-core.mjs';
 import {newEntry, withoutInstructions} from './records.mjs';
 import {readRecord} from './store.mjs';
-import {parsePlan, follows, phaseOneRatingsOf, approvedOf, withoutLevel, lineDiff, orderOf, intentShown, revisedShown, planShown, planLevel} from './plan.mjs';
+import {parsePlan, follows, phaseOneRatingsOf, approvedOf, withoutLevel, lineDiff, orderOf, intentShown, revisedShown, planShown, planLevel, isPlanFormat} from './plan.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {hv, collapse, setHeader, firstLine} from './target-core.mjs';
 import {targetOf, shortOf, hasBranch, stageOf, changeFolder, checkout, draftDir, readStart, sha1} from './target.mjs';
@@ -121,7 +121,10 @@ export const writtenPlan = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE
 export const writtenFirst = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label, true);
 // The task format a plan was first written in, from the kit-written commit that first wrote it: a plan whose first write carries no
 // record is a plan from before the format, whatever labels its tasks hold. Null when that write is not on the branch.
-export const planFormatOf = (repo, t) => writtenFirst(repo, t)?.['plan-format'] ?? null;
+export const planFormatOf = (repo, t) => {
+  const format = writtenFirst(repo, t)?.['plan-format'] ?? null;
+  return isPlanFormat(format) ? format : null;
+};
 export function itemsMoved(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) {
   const then = parseItemsTrailer(reviewed.items);
   if (!then) return ids.length ? `the review (${shortOf(repo, reviewed.commit)}) recorded no version of the plan's items` : null;

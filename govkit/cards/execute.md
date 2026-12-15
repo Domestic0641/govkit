@@ -17,20 +17,19 @@ executor
    that no "Actions:" line names) is a blocker for the planner: take
    `findings`; the executor never approves it.
    - Blocked if: a task cannot be done as written
-2. delegate `hand-tasks` · Hand the next task or group the command names
-   when the last one is back. A task whose Where line says why it is small enough
-   to do here is done here. On re-entry by `delivery corrected`, the planner
-   makes a fix itself when it is a small, bounded, low-risk edit; otherwise
-   it hands it, and the worker is given the lines to fix in its packet.
+2. delegate `hand-tasks` · Run the loop for worker tasks; do a `Where: here`
+   task here. On re-entry by `delivery corrected`, the planner makes a fix
+   itself when it is a small, bounded, low-risk edit; otherwise it runs the
+   loop with the lines to fix in the packet.
    - Ref: rules `workers`
    - Invokes: worker
-   - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context
+   - Passes: one task with the Meaning lines it realizes, and nothing else from this context
    - Expects: `plan-ledger` › evidence
    - Then: `assess-returns`
    - Produces: `plan-ledger` › evidence
-3. judge `assess-returns` · For each returned entry: was the proof
-   observed, and does the result match the task? Correct inside the task;
-   return everything else as a finding or a follow-up.
+3. judge `assess-returns` · At each loop boundary or local task: was every
+   proof observed, and does the result match the task? Correct inside the
+   task; return everything else as a finding or a follow-up.
    - Ref: rules `findings`, `follow-ups`
    - Produces: `plan-ledger` › evidence
 
@@ -48,6 +47,5 @@ executor
     - `assess-returns`
 
 **Notes:**
-A failed proof is retried only with a correction for a known cause; the
-proof itself is never changed to pass. A costly or external run gets at
-most two more attempts.
+Cold retries follow the task's profile and verify mode; a proof is never
+changed to pass, and judgment profiles take no automatic retry.

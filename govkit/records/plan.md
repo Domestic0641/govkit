@@ -117,7 +117,7 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ### <n>. <task>
 > Realizes: exact requirement names, separated by semicolons.
-> Mechanical: `eligible` only for a small task with one short proof command and no judgment or final wording.
+> Verify: `command` (loop runs Proof), `structural` (boundary/schema/limit check), or `observation` (review).
 > Actions: approved actions from "Actions that need a yes" or a later owner yes with its ledger line, separated by semicolons, or `none`.
 > Proof: one named test or short check (under two minutes, never a suite or long job) and its expected result.
 > Where: `a worker` by default; `here` only for a small, bounded, low-risk edit cheaper in planning, with the reason.
@@ -125,7 +125,7 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Write: <edit files in backticks: `dir/a.ext`, `new: dir/b.ext`, or none>
 Read: <read-only files in backticks, or none>
-Mechanical: <eligible, or ineligible: reason>
+Verify: <command | structural | observation>
 Actions: <the approved actions the task takes, separated by semicolons, or none>
 - <n>.1 <file>: <what becomes true there>
 - <n>.2 (no file): <what becomes true>

@@ -16,7 +16,7 @@ govkit/bin/lib/foot.mjs 65
 govkit/bin/lib/framework-core.mjs 465
 govkit/bin/lib/framework.mjs 16
 govkit/bin/lib/git-store.mjs 529
-govkit/bin/lib/hand-core.mjs 429
+govkit/bin/lib/hand-core.mjs 432
 govkit/bin/lib/hand.mjs 1330
 govkit/bin/lib/hotspots-core.mjs 98
 govkit/bin/lib/hotspots.mjs 30

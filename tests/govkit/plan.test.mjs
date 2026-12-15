@@ -8,7 +8,7 @@ import {dueBlocksOf, dueOf, seedDuePlanSections} from '../../govkit/bin/lib/reco
 import {isKitText, isKitTextFolder, proofSizes} from '../../govkit/bin/lib/text-size.mjs';
 import {start, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, ctx, git, seed, approveIntent, firstLook} from './fixtures.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, intentParts, inPlaceEligible, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, revisedShown, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary, assignmentOf, itemCoverageProblems, PLAN_FORMAT} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const dirnameKit = new URL('../../govkit', import.meta.url).pathname;
@@ -1446,6 +1446,76 @@ Where: a worker
 `;
 // The task problems a plan of those lists gives: the whole plan is not this test's claim, so only the task's own lines are read.
 const scopeProblems = (write, read, step = 'src/child.mjs') => checkPlan(parsePlan(SCOPE_PLAN(write, read, step)), {...planCtx(), format: 'atomic-1'}).filter(m => /^task 1:/.test(m));
+// ---- unified task contract (plan unified-execution-loop, task 1): Verify replaces Mechanical, with atomic-1 kept readable
+const UNIFIED = (o = {}) => `### 1. Add search
+
+Realizes: Notes can be searched
+Write: ${o.write === undefined ? '`govkit/bin/lib/plan.mjs`' : o.write}
+Read: ${o.read === undefined ? '`README.md`' : o.read}
+Verify: ${o.verify === undefined ? 'command' : o.verify}
+- 1.1 ${o.step === undefined ? '`govkit/bin/lib/plan.mjs`' : o.step}: the find command exists
+Proof: ${o.proof === undefined ? '`node --test tests/govkit/plan.test.mjs` prints ok' : o.proof}
+Where: ${o.where === undefined ? 'a worker' : o.where}
+Profile: ${o.profile === undefined ? 'executor: the parser needs care' : o.profile}
+`;
+const unifiedPlan = (o = {}) => mutate(PLAN, /### 1\. Add search[\s\S]*?(?=### 2\. Tidy)/.exec(PLAN)[0], UNIFIED(o) + '\n');
+const unifiedTask = (o = {}) => parsePlan(unifiedPlan(o)).tasks[0];
+const unifiedProblems = (o = {}) => checkPlan(parsePlan(unifiedPlan(o)), {...planCtx(), format: 'unified-1'}).filter(m => /^task 1:/.test(m));
+const unifiedMentions = (o, re) => unifiedProblems(o).filter(x => re.test(x));
+
+test('unified task format: Verify is parsed and Proof is read as its command and expected result', () => {
+  assert.equal(PLAN_FORMAT, 'unified-1');
+  const t = unifiedTask();
+  assert.equal(t.verify, 'command');
+  assert.deepEqual(t.write.map(w => w.path), ['govkit/bin/lib/plan.mjs']);
+  assert.deepEqual(assignmentOf(t).read, ['README.md']);
+  assert.deepEqual([t.proofCommand, t.proofExpected], ['node --test tests/govkit/plan.test.mjs', 'prints ok']);
+  assert.deepEqual(assignmentOf(t).verify, 'command');
+  assert.equal(unifiedTask({verify: 'structural'}).verify, 'structural');
+  assert.equal(unifiedTask({verify: 'observation'}).verify, 'observation');
+});
+
+test('unified task format: Verify and Proof validation follows the chosen mode without requiring Mechanical', () => {
+  assert.deepEqual(unifiedMentions({}, /Verify|Proof|Mechanical/), [], 'a command task needs no Mechanical line');
+  assert.deepEqual(unifiedMentions({verify: 'command', profile: 'executor: any profile with a proof command'}, /Verify|Proof|Profile/), []);
+  assert.deepEqual(unifiedMentions({verify: 'structural', proof: '`node --test tests/govkit/plan.test.mjs` passes'}, /Verify|Proof/), []);
+  assert.deepEqual(unifiedMentions({verify: 'structural', proof: 'none'}, /Verify|Proof/), []);
+  assert.deepEqual(unifiedMentions({verify: 'observation', proof: 'review confirms the wording and the boundary'}, /Verify|Proof/), []);
+  for (const [name, o, re] of [
+    ['no Verify line', {verify: ''}, /Verify/],
+    ['unknown Verify mode', {verify: 'auto'}, /Verify/],
+    ['command without a backticked proof command', {verify: 'command', proof: 'the tests pass'}, /command|Proof/],
+    ['command without an expected result', {verify: 'command', proof: '`node --test tests/govkit/plan.test.mjs`'}, /expected|Proof/],
+    ['structural with a plain description', {verify: 'structural', proof: 'the boundary is checked by review'}, /structural|command|Proof/],
+    ['structural command without an expected result', {verify: 'structural', proof: '`node govkit/bin/text-limits.mjs --check`'}, /expected|Proof/],
+    ['observation with no description', {verify: 'observation', proof: ''}, /Proof/],
+  ]) assert.ok(unifiedMentions(o, re).length, `${name}: ${unifiedProblems(o).join('|')}`);
+});
+
+test('unified task format: Write: none is a valid read-only boundary and refuses file steps', () => {
+  assert.deepEqual(unifiedMentions({write: 'none', read: 'none', step: '(no file)'}, /Write|Read|Verify|step/), []);
+  assert.deepEqual(assignmentOf(unifiedTask({write: 'none', read: 'none', step: '(no file)'})).write, []);
+  assert.ok(unifiedMentions({write: 'none', step: '`govkit/bin/lib/plan.mjs`'}, /step|Write/).length, 'a file step against Write: none is refused');
+});
+
+test('unified task format: assignmentOf projects verify for unified and maps legacy atomic Mechanical values', () => {
+  assert.equal(assignmentOf(unifiedTask({verify: 'structural', proof: 'none'})).verify, 'structural');
+  assert.equal(assignmentOf(unifiedTask({verify: 'observation', proof: 'review the wording'})).verify, 'observation');
+  const eligible = taskOne({mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
+  const ineligiblePlain = taskOne({mechanical: 'ineligible: it needs judgment'});
+  const ineligibleCommand = taskOne({mechanical: 'ineligible: it needs judgment', proof: '`node --test tests/govkit/plan.test.mjs` prints ok'});
+  assert.equal(assignmentOf(eligible).verify, 'command');
+  assert.equal(assignmentOf(ineligiblePlain).verify, 'observation');
+  assert.equal(assignmentOf(ineligibleCommand).verify, 'command');
+});
+
+test('atomic-1 legacy compatibility: explicit atomic-1 plans keep Mechanical validation while unified-1 is current', () => {
+  const legacy = o => checkPlan(parsePlan(atomicPlan(o)), {...planCtx(), format: 'atomic-1'}).filter(m => /^task 1:/.test(m));
+  assert.deepEqual(legacy({}).filter(m => /Mechanical|Write|Read|Profile|Where|Proof/.test(m)), [], 'an atomic-1 task still passes its old format check');
+  assert.ok(legacy({mechanical: ''}).some(m => /Mechanical/.test(m)), 'Mechanical is still required for atomic-1');
+  assert.equal(unifiedTask().mechanical, null, 'a unified task has no Mechanical gate');
+});
+
 test('coordination: write scope — an explicit folder grants its children, an exact file stays exact, and unsafe or read-only paths never widen it', () => {
   // A folder written with its trailing slash is a named subtree: a child inside it, and a file the task makes there, are allowed.
   assert.deepEqual(scopeProblems('`src/`', '`README.md`'), []);

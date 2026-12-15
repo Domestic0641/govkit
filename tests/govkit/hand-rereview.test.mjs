@@ -7,7 +7,7 @@ import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSyn
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
-import {leadingWorkerTasks} from '../../govkit/bin/lib/action-core.mjs';
+import {nextUnit} from '../../govkit/bin/lib/action-core.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {needsFresh, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
 import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
@@ -150,8 +150,9 @@ test('a taken worker result files its improvements as offered follow-ups, once, 
   const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const {l} = fake(), t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), rf = join(wt, '.govkit', 'hand', t.id, 'result.md');
+  const proof = /## Proof observed\n([\s\S]*?)(?=\n## |$)/.exec(skeleton(packetOf(wt, t.id)))[1].trim();
   writeResult(wt, t.id, {outcome: 'done'});
-  writeFileSync(rf, readFileSync(rf, 'utf8').replace(/(## What could be improved\n)[\s\S]*?(\n## |$)/, '$1- The notes list is slow · why: it reads every file · seen: task 1 · for: notes\n- none of the others\n$2'));
+  writeFileSync(rf, readFileSync(rf, 'utf8').replace(/## Proof observed\n[\s\S]*?(?=\n## |$)/, `## Proof observed\n${proof}\n`).replace(/(## What could be improved\n)[\s\S]*?(\n## |$)/, '$1- The notes list is slow · why: it reads every file · seen: task 1 · for: notes\n- none of the others\n$2'));
   const out = handWait(ctx(wt, {launcher: l}), {id: t.id}).output;
   assert.match(out, /filed follow-up: \S+ · offered · for notes: The notes list is slow/);
   const found = followUpsOf(repo);
@@ -338,26 +339,20 @@ Items: alpha
 ${tasks.join('')}`;
 const groupTasks = (...tasks) => parsePlan(GTPLAN(...tasks)).tasks;
 
-test('atomic task lifecycle: an eligible task is named alone, before the next eligible task', () => {
-  const g = leadingWorkerTasks(groupTasks(
+test('atomic task lifecycle: the next pending worker task is selected alone, never batched', () => {
+  const g = nextUnit(groupTasks(
     GTASK(1, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
     GTASK(2, {mechanical: 'eligible', profile: 'cheap-executor: one mechanical edit'}),
-    GTASK(3)));
-  assert.deepEqual(g.tasks.map(t => t.n), [1], 'the eligible task goes alone');
+    GTASK(3, {profile: 'strong-architect: final wording'})));
+  assert.equal(g.kind, 'worker'); assert.equal(g.task.n, 1, 'the next worker task goes alone');
   assert.equal(g.remaining, true, 'the task after it still remains');
+  assert.equal(nextUnit([]).kind, 'none');
 });
 
-test('atomic task lifecycle: an ordinary contiguous same-profile group is still batched', () => {
-  const g = leadingWorkerTasks(groupTasks(GTASK(1), GTASK(2), GTASK(3, {profile: 'strong-architect: final wording'})));
-  assert.deepEqual(g.tasks.map(t => t.n), [1, 2]);
-  assert.equal(g.remaining, true);
-  assert.deepEqual(leadingWorkerTasks(groupTasks(GTASK(1), GTASK(2))).tasks.map(t => t.n), [1, 2]);
-});
-
-test('atomic task lifecycle: a task the planner does here is left out of the group it prints', () => {
-  const g = leadingWorkerTasks(groupTasks(GTASK(1, {where: 'here: one small correction'}), GTASK(2), GTASK(3)));
-  assert.deepEqual(g.tasks.map(t => t.n), [2, 3], 'the planner-only task is not handed to a worker');
-  assert.deepEqual(leadingWorkerTasks(groupTasks(GTASK(1, {where: 'here: one small correction'}))).tasks, []);
+test('atomic task lifecycle: Where: here yields to the planner at the first pending task', () => {
+  const g = nextUnit(groupTasks(GTASK(1, {where: 'here: one small correction'}), GTASK(2), GTASK(3)));
+  assert.equal(g.kind, 'planner'); assert.equal(g.task.n, 1);
+  assert.equal(nextUnit(groupTasks(GTASK(1), GTASK(2, {where: 'here: one small correction'}))).task.n, 1);
 });
 
 // ---- atomic mixed execute: the command that prints the next hand names the eligible worker task beside planner-only work, and never
