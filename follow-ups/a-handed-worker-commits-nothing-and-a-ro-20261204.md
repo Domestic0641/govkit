@@ -28,5 +28,5 @@ none
 - summary: A handed worker commits nothing and a route makes one commit, so a plan cannot have tests committed before the code they prove, as the testing standard asks.
 - for: new capability
 - seen-in: stale-item-in-lists
-- status: open
-- note: open: I approved the follow-ups.
+- status: taken
+- note: taken: unified-execution-loop (the owner said: yes)
