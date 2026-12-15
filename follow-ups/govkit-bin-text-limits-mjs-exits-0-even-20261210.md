@@ -29,5 +29,5 @@ none
 - for: kit-text
 - seen-in: planning-redesign
 - project: none
-- status: open
-- note: open: yes
+- status: merged
+- note: merged: add-a-check-mode-to-govkit-bin-text-limi-20261215 (the owner said: yes)

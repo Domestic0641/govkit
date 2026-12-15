@@ -15,6 +15,23 @@ none
 ## Not checked
 none
 
+## Merged from govkit-bin-text-limits-mjs-exits-0-even-20261210
+govkit/bin/text-limits.mjs exits 0 even when kit-text entries are over, under, missing, or stale
+### Why it matters
+commands used as task proofs or manual checks appear to pass when a card or file exceeds its byte limit in govkit/text-limits.txt
+
+### What was seen
+govkit/bin/text-limits.mjs lines 11 and 21-25 print sizes without checking isClean(r) or setting a non-zero exit code
+
+### Owner's words
+none yet
+
+### Possible approach
+none
+
+### Not checked
+none
+
 ## Record
 - entry: 1
 - kind: follow-up
