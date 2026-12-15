@@ -110,3 +110,84 @@ first approval
 - work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
 - a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: plan-review
+route: findings
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: 691dc6988
+summary: Challenge review of hosted-project-refactor-process finds four issues: duplicated test-times.json parsing violating code-design rule 1, missing VALUE flag registration in govkit.mjs, unspecified hotspots-core contracts assigned to cheap-executor in Task 1, and no hosted-project planning pointer to govkit hotspots or govkit standard refactoring.
+reviewer: independent · gemini-4-neon
+level: challenge
+meaning-unchanged: yes
+
+## Read
+- Printed packet inputs: purpose `planning`, item `hosted-project-refactor-process`, requirements `capabilities/planning.md` and `capabilities/kit-text.md`, research reports `#303` and `#304`, full plan `plans/hosted-project-refactor-process/plan.md`, rules (`findings`, `follow-ups`, `research`), and standards (`code-design`, `testing`).
+- Verified approval record at commit `691dc69889c81add4f06aed13228f38e1614c49c:plans/hosted-project-refactor-process/ledger.md` (entry 1, `authority: Approve`, approved Meaning fingerprint `74abe2202dce`).
+- Read beyond the packet in the worktree: `govkit/rules/ratings.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/placement.md`, `govkit/design.md`, `capabilities/distribution.md`, `govkit/standards/code-design.md`, `govkit/standards/live-check.md`, `govkit/text-limits.txt`, `govkit/bin/govkit.mjs`, `govkit/bin/lib/test-times.mjs`, `govkit/bin/lib/text-size.mjs`, `govkit/bin/lib/start-inputs.mjs`, `tests/govkit/code-limits.txt`, `tests/govkit/code-boundaries.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/action-intent.test.mjs`, and recent plan ratings under `plans/*/plan.md`.
+
+## Do the tasks carry the whole meaning and nothing more?
+- Parts affected vs. Tasks mapping is 1:1: every file in `Parts affected` is written by a task (`tests/govkit/hotspots.test.mjs`, `govkit/bin/lib/hotspots-core.mjs`, `govkit/bin/lib/hotspots.mjs`, `govkit/bin/govkit.mjs`, `govkit/standards/refactoring.md`, `govkit/text-limits.txt`, `tests/govkit/code-limits.txt`, `tests/govkit/render.test.mjs`, `tests/govkit/action-intent.test.mjs`), and no task writes outside `Parts affected`.
+- `Where: here`: none (all four tasks are `Where: a worker`).
+- Proofs: Tasks 2, 3, and 4 use fast, bounded named/focused proofs. Verified `"rule and standard"` in Task 4's proof matches `tests/govkit/action-intent.test.mjs:114`.
+- However, three task defects block clean execution (Findings 1–3):
+  1. Task 3.2 registers `allowed` (`['commits', 'limit', 'test-times']`) in `govkit/bin/govkit.mjs` but omits adding `'--commits'`, `'--limit'`, and `'--test-times'` to `const VALUE` (`govkit/bin/govkit.mjs:58`), where options are parsed before `allowed` is checked; without `VALUE` entries, all three flags fail with exit 2 (`unknown option`).
+  2. Tasks 1.1 and 2.1 plan a new `parseTestTimesJson` in `hotspots-core.mjs` instead of reusing `readTimes` from the existing allowlisted zero-I/O owner `govkit/bin/lib/test-times.mjs` (code-design rule 1 violation).
+  3. Task 1.1 assigns `cheap-executor` (`Mechanical: eligible`) to write and commit `tests/govkit/hotspots.test.mjs` pinning five `hotspots-core.mjs` function names and a CLI invocation without specifying parameter signatures, return shapes, ranking formula, JUnit XML attribute mapping (`file` vs. `classname`), or table output contract.
+
+## Are the Tests and Documentation sections sound?
+- Documentation section (`none`) is sound: `govkit/standards/refactoring.md` is kit text governed by `Kit text proof` and `govkit standard refactoring`, and `govkit hotspots` is self-documented via `govkit help hotspots`.
+- Tests section names `tests/govkit/hotspots.test.mjs` (pure unit tests + one minimal temp-repo CLI smoke test with guaranteed cleanup) and the two exact-list test files (`render.test.mjs`, `action-intent.test.mjs`).
+- Against `code-design.md`: Rule 1 ("One owner per boundary, decision and piece of state") is violated by duplicating `test-times.json` parsing (`parseTestTimesJson`) instead of importing `readTimes` from `govkit/bin/lib/test-times.mjs` (which is already in `PURE_MODULES` in `tests/govkit/code-boundaries.test.mjs:11` and handles both reporter and committed shapes). Rule 2 (pure core / thin I/O shell) and Rule 5 (structural guards via `code-boundaries.test.mjs` and `code-limits.txt`) are respected.
+- Against `testing.md`: Committing planned tests before code (Task 1) matches "The plan's tests and the executor's", but because planned tests cannot be changed after Task 1 without a plan correction, pinning five internal function names without written contracts in Task 1 creates avoidable churn and violates `planning` R16 / `ratings.md` for `cheap-executor` eligibility (Finding 3). Task 1.1 also specifies only `--test-times` in the CLI smoke test; `--commits`, `--limit`, JUnit XML via CLI, and error/omission paths should be covered either in the contract or explicitly by Task 3's executor tests.
+
+## Are the stated risks true, and what was left out?
+- Assumption on git repositories and optional timing files: true; `govkit.mjs:131` already refuses non-checkout folders for non-`reads` verbs, and omitting timing columns when no `--test-times` file is given is clean.
+- Assumption on keeping `refactoring.md` out of `text-size.mjs`'s `STANDARDS` list: verified in `govkit/bin/lib/text-size.mjs:32` (`STANDARDS` omits `live-check.md`, so `refactoring.md` will only add `file standards/refactoring.md <bytes>` to `govkit/text-limits.txt` with no card or `start-limits.txt` raises).
+- Risk on `govkit/bin/govkit.mjs` line count: the plan says it is "near" its limit, whereas `govkit/bin/govkit.mjs` is currently 213 lines against an exact ratcheted limit of `213` in `tests/govkit/code-limits.txt:2`, so Task 3.3's limit update is guaranteed to be needed (still well under the 400-line cap).
+- Risk on `render.test.mjs` and `action-intent.test.mjs`: verified exact-list pins at `render.test.mjs:132` and `action-intent.test.mjs:124-125`; both are in `Parts affected` and Task 4.
+- Left out:
+  1. **Discoverability in hosted projects (Finding 4):** Nothing shown to a hosted project's planning session (`start-inputs.mjs:173` `## Standards`, `inputs-core.mjs` `standardsFor`, `AGENTS.md`, or `code-design.md`) mentions `govkit hotspots` or `govkit standard refactoring`.
+  2. **Input edge cases in `git log --numstat` and JUnit XML:** Binary files (`-\t-\tpath`), git rename paths (`a/{old => new}`), and JUnit XML `<testcase>` `file` vs. dotted `classname` attributes / nested `<testsuites>` are unaddressed in the plan and tasks.
+
+## Can the tasks deliver the meaning and serve the purposes?
+- The tasks deliver the approved Meaning's artifacts (`govkit hotspots` and `govkit/standards/refactoring.md`) once Findings 1–3 are corrected.
+- However, against the item `hosted-project-refactor-process` ("WHEN the owner starts a standards-alignment refactor through govkit THEN the process gathers mechanical hotspot indicators... and guides a behaviour-preserving refactor plan") and the `planning` purpose, omitting any pointer to `govkit hotspots` or `govkit standard refactoring` from hosted-project planning surfaces leaves the process invisible unless the owner already knows the command name (Finding 4).
+- Untouched requirements of `planning` (R1–R15) stay true; `planning` R16 is currently breached by marking Task 1 `Mechanical: eligible` / `cheap-executor` without specifying the function contracts (Finding 3).
+- `kit-text` R1–R5: `Kit text proof` covers all 10 sentences of `govkit/standards/refactoring.md`, and `Actions that need a yes` properly flags the new `file standards/refactoring.md <bytes>` limit line under R2. Note: Row 9 of `Kit text proof` ("Lock boundaries mechanically: add allowlist zero-I/O import checks, cross-test import bans, line-count ratchets, and one-way import checks in the project's own check lane.") closely duplicates `govkit/standards/code-design.md` Rule 5, adding only the "allowlist" nuance; referencing `code-design.md` Rule 5 and keeping only the allowlist refinement would better honor `kit-text` R1.
+- `distribution` R1–R6 stay true: `govkit/install-manifest.txt` already includes `bin` and `standards`, so both files ship automatically on the next release.
+
+## Is the research enough to judge the approach?
+- Internal repository coverage in `#303` and `#304` is thorough for placement rules, byte limits, distribution surfaces, capability boundaries (`planning` vs. `project-processes`), and lessons from the three prior refactoring changes.
+- Two gaps remain:
+  1. `#303` did not note that `govkit/bin/lib/test-times.mjs` (`readTimes`) already owns the `test-times.json` parsing boundary as an allowlisted pure module, leading Tasks 1–2 to duplicate it (Finding 1).
+  2. Under `rules/research.md`, the lower of Risk (`middle`) and Openness (`middle`) is `middle`, which calls for a brief outside look at established practice. Both `#303` and `#304` recorded `External sources: none needed`, leaving cross-language JUnit XML conventions (such as `pytest --junitxml` `classname` vs. `file` attributes and `<testsuite>`/`<testsuites>` shapes) unverified in research (addressed via contract specification in Finding 3).
+
+## Is there a better way the plan did not list?
+- The chosen architecture—read-only `govkit hotspots` CLI command + on-demand `govkit/standards/refactoring.md` standard—is better than the two rejected alternatives (standard-only leaves mechanical baseline gathering ad hoc; a 6th card duplicates `planning`/`execute`/`delivery-review`).
+- One concrete improvement the plan did not list: making `govkit hotspots` / `govkit standard refactoring` discoverable from a surface planning already reads—either by adding a short pointer in `govkit/standards/code-design.md` Rule 4 ("Tidy before growing a mixed or overgrown module", which planning already reads before changing code or tests) or adding one clause to `start-inputs.mjs` `## Standards` (paid for by trimming or approved in `start-limits.txt`). Without that, the approach fails in practice in hosted projects because agents starting a refactor through `govkit start planning` are never told the command or standard exists (Finding 4).
+- A second failure mode: if `hotspots-core.mjs` re-implements `test-times.json` parsing or guesses an incompatible JUnit XML attribute layout, hosted projects using govkit's own `test-times.json` or `pytest --junitxml` will get empty or wrong test-timing rankings (Findings 1 and 3).
+
+## Is the plan's level right?
+- **Risk: middle** — Agree. Reverting undoes all changes, automated tests catch CLI and standard-list breakage, no existing check or guard is weakened, and nothing writes to other projects or live data (distribution occurs only when the owner later cuts a release). However, a wrong hotspot ranking or misleading refactoring standard would silently misguide refactoring plans in hosted projects, so `low` is too low and `middle` is right (consistent with precedent in `small-tests-by-default` and `starts-show-only-what-is-needed`).
+- **Openness: middle** — Agree. The problem as brought by the owner allowed a few workable designs (standard + CLI command, standard alone, new card/action; JUnit XML vs. JSON-only; on-demand vs. card-loaded).
+- **Reach: high** — Agree. Ships in `govkit/install-manifest.txt` (`bin/` and `standards/`) to every hosted project, touches `govkit/bin/govkit.mjs`, `govkit/text-limits.txt`, `tests/govkit/code-limits.txt`, and standard-list test pins.
+- **Route and review level:** Risk `middle`, Openness `middle`, Reach `high` → beyond simple, ask-first (design choice), `challenge` review level. Ratings and level are right.
+
+## What could be improved
+- Add a structural test in `tests/govkit/` (or consolidate option metadata in `govkit/bin/govkit.mjs`) verifying that every option named in `allowed` and `FOLLOW` is registered in `VALUE` or `SWITCH`, so new CLI flags cannot silently fail with `unknown option` when added to `allowed` alone.
+
+## Findings
+- [open] Tasks 1.1 and 2.1 plan a new `parseTestTimesJson` in `govkit/bin/lib/hotspots-core.mjs` instead of reusing `readTimes` from the existing allowlisted zero-I/O owner `govkit/bin/lib/test-times.mjs`, violating `code-design.md` Rule 1 · evidence: `govkit/bin/lib/test-times.mjs:25-39` (`readTimes`) and `tests/govkit/code-boundaries.test.mjs:11` (`PURE_MODULES` includes `'test-times.mjs'`) vs. plan Tasks 1.1 and 2.1 · touches: tasks
+- [open] Task 3.2 omits registering `--commits`, `--limit`, and `--test-times` in `const VALUE` in `govkit/bin/govkit.mjs` (and validating positive-integer `--commits`/`--limit`), so those flags will fail with exit 2 (`unknown option`) before `allowed` is checked · evidence: `govkit/bin/govkit.mjs:58,94-101` (none of the three flags are in `VALUE`) vs. plan Task 3.2 · touches: tasks
+- [open] Task 1.1 is marked `Mechanical: eligible` / `Profile: cheap-executor` to commit planned tests pinning five `hotspots-core.mjs` functions and a CLI invocation before implementation, without specifying parameter signatures, return shapes, ranking formula, JUnit XML attribute mapping (`file` vs. `classname`), `git log --numstat` edge cases (binary/renames), or output format—requiring design judgment under `planning` R16 and `ratings.md` · evidence: plan Task 1.1 (`Proof: node --check`), `capabilities/planning.md` R16, `govkit/rules/ratings.md:47`, and `govkit/standards/testing.md` (planned tests committed before code cannot be altered without a plan correction) · touches: tasks
+- [open] No hosted-project planning surface points to `govkit hotspots` or `govkit standard refactoring`, leaving the process invisible when an owner starts a standards-alignment refactor through `govkit start planning` · evidence: `govkit/bin/lib/start-inputs.mjs:173` (`## Standards` lists only `code-design`, `testing`, `test-operations`, `documentation`), `govkit/standards/code-design.md`, and `govkit/audit/open-follow-ups-20261208-part-1.md:18` (same discoverability gap on `live-check.md`) vs. item scenario ("WHEN the owner starts a standards-alignment refactor through govkit") · touches: meaning
+- [note] `Kit text proof` Row 9 ("Lock boundaries mechanically: add allowlist zero-I/O import checks, cross-test import bans, line-count ratchets, and one-way import checks in the project's own check lane.") largely duplicates `govkit/standards/code-design.md` Rule 5; referencing `code-design.md` Rule 5 and keeping only the allowlist refinement would avoid repeating guidance (`kit-text` R1) and trim bytes in `govkit/standards/refactoring.md`.
+- [note] `Risks and assumptions` describes `govkit/bin/govkit.mjs` as "near its line-count limit", whereas it is at its exact ratchet (`213` lines vs. `213` in `tests/govkit/code-limits.txt:2`), making Task 3.3's limit update required rather than conditional.
