@@ -1996,3 +1996,120 @@ summary: the owner's words on the route delivery corrected, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 977e80918
+summary: Verified Task 1 already satisfied in the worktree: pristine per-process inRepo template copying, plain-data built builders, and isolation/cleanup proofs all pass.
+task: 1
+outcome: done
+worker: tasks-20261215044753 · deepseek/deepseek-flash
+
+
+## Done
+No new edits were needed: the worktree at base 977e80918 already carries Task 1's implementation from earlier execution evidence.
+- `tests/govkit/fixtures.mjs`: `inRepo` lazily builds one pristine one-commit `main` template repository per test process, copies it with `cpSync` (full copy), removes each case copy with `rmSync` even on failure, and removes the template on process exit (with signal handling and a `templateFolders` export for tests).
+- `tests/govkit/flow.mjs`, `tests/govkit/complete-shared.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/action-shared.mjs`: shared plain-data `built` builders (`seededIntent`, `openAndPlan`, `planned`, `reviewed`, `executed`, `delivered`, `planSimple`, `toCompletion`, `readyReviewed`/`readyCompletion`, hand `reviewed`/`deliveredAt`, action `started`).
+- `tests/govkit/built.test.mjs`: covers per-case `inRepo` isolation and cleanup after success and failure, child-process cleanup of the cached template on exit and failure, and skipping redundant `pristine()` checks on fresh copies while modified copies still trigger them.
+
+## Proof observed
+`node --test tests/govkit/built.test.mjs`: 7 tests, 7 passed, 0 failed (passed).
+
+## Differs from the task
+No. Existing work already satisfies the task; no further changes were made.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 34
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 977e80918
+summary: Verified Task 3 already satisfied in the worktree: pure hand-over decision/packet tests call hand-core directly and real-git cases use cached built templates; hand-rereview proof passes.
+task: 3
+outcome: done
+worker: tasks-20261215044753 · deepseek/deepseek-flash
+
+
+## Done
+No new edits were needed: the worktree at base 977e80918 already carries Task 3's implementation from earlier execution evidence.
+- `tests/govkit/hand-packets.test.mjs`: pure packet composition, split, size, and format tests call `hand-core.mjs` directly (`researchPacket`, `tasksPacket`, `loopPacket`, `loopInputsOf`, `splitPacket`, `sizeOf`, `fence`, `normalResult`, `numbersOf`); remaining real-git cases run on cached `begin`, `planned`, `reviewed`, `yesToPlan` and `atomicAtWork` templates.
+- `tests/govkit/hand-return.test.mjs`: pure result parsing, expected time, close decision, pinned snapshot and timer math tests call `hand-core.mjs` directly; fake-`paseo`/service hand-flow tests use real-git fixtures and cached `begin`/`planned`/`reviewed`/`atWork` stage templates.
+- `tests/govkit/hand-rereview.test.mjs`: pure rereview packet diff, finding, cost, meaning, atomic lifecycle and timing-decision tests call `hand-core.mjs`/`action.mjs` directly; real-git rereview lifecycle cases use cached `inRepo` and `built` stage templates (`readyToWrite`, `deliverable`, `reviewed`, `deliveredAt`, `started`).
+
+## Proof observed
+`node --test tests/govkit/hand-rereview.test.mjs`: 19 tests, 19 passed, 0 failed (passed).
+
+## Differs from the task
+No. Existing work already satisfies the task; no further changes were made.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 35
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 977e80918
+summary: Verified Task 6 already satisfied in the worktree: tests/TESTING.md matches govkit.yaml limits, treats the 2026-12-06 rationale as historical, and documents pristine inRepo template copying.
+task: 6
+outcome: done
+worker: tasks-20261215044753 · deepseek/deepseek-flash
+
+
+## Done
+No new edits were needed: `tests/TESTING.md` at base 977e80918 already satisfies Task 6.
+- `tests/TESTING.md` (reader: contributors and agents running or editing tests; point: project testing policy and context) states the `govkit.yaml` limits: 150 s per test file (`check.file_limit`), 360 s expected everyday run (`check.timeout`), and 1,440 s hang ceiling; it contains no stale `60 s / 180 s / 720 s` figures or `deliver.test.mjs` 60.8 s exception.
+- The 2026-12-06 level rationale is marked historical and not the current limits.
+- Under Growing, "Fresh repositories are copied" documents the per-process cached pristine one-commit `main` repository copied by `inRepo`, with per-case removal on success or failure and template removal on process exit, resolving follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`.
+
+## Proof observed
+`node --test tests/govkit/code-boundaries.test.mjs`: 3 tests, 3 passed, 0 failed (passed).
+
+## Differs from the task
+No. Existing work already satisfies the task; no further changes were made.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
