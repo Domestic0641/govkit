@@ -797,3 +797,29 @@ Updated Executive summary to target under 120 s (and as close to or under 60 s a
 - avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 15
+kind: plan-review
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: plan-review
+route: passed
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: e2ba57f3e
+summary: In-context recheck of the revised plan (Tasks 7–10) for findings 11.1, 12.1, 13.1 passed with 0 open findings.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## What was corrected
+Findings 11.1, 12.1, and 13.1: updated Executive summary to target under 120 s (and as close to or under 60 s as attainable) by replacing redundant real-git decision tests with pure-core tests, skipping redundant `pristine()` git calls on fresh `inRepo` copies, and caching full stage snapshots in shared builders; added Tasks 7–10, each with one single-file proof.
+
+## Checked against
+Commit e2ba57f3e (`plans/fast-test-suite-under-2m/plan.md`), owner approval of the revised Meaning, Research #298, and delivery check run 0002-7a9ff276 (333.6 s).
+
+## Findings
+none
