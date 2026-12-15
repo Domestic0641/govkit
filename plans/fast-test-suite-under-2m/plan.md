@@ -189,32 +189,26 @@ Actions: none
 Proof: `node --test tests/govkit/delivery-gates.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 9. Replace redundant real-git decision tests in hand-over and delivery-run suites with pure-core tests and stage snapshots
+### 9. Execute the granular per-test dispositions in hand-over suites
 Realizes: fast-test-suite-under-2m
-Write: `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/delivery-run.test.mjs`
-Read: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/finding-core.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/flow.mjs`
-Mechanical: ineligible: requires replacing redundant real-git decision tests while preserving fake-service and lifecycle boundary tests
+Write: `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`
+Read: `govkit/bin/lib/hand-core.mjs`, `tests/govkit/action-shared.mjs`, `tests/govkit/hand-shared.mjs`
+Mechanical: ineligible: executes exact per-test deletions and cached-stage swaps from the research catalogue while preserving all assertions
 Actions: none
-- 9.1 `tests/govkit/hand-packets.test.mjs`: replace redundant real-git packet composition/splitting/size tests with direct `hand-core.mjs` tests, keeping focused real-git tests on cached stage snapshots.
-- 9.2 `tests/govkit/hand-return.test.mjs`: replace redundant real-git result-parsing/close-decision tests with direct `hand-core.mjs` tests, keeping focused fake-`paseo` lifecycle tests on cached stage snapshots.
-- 9.3 `tests/govkit/hand-rereview.test.mjs`: replace redundant real-git rereview decision tests with direct `hand-core.mjs` tests, keeping focused real-git tests on cached stage snapshots.
-- 9.4 `tests/govkit/hand-end.test.mjs`: move remaining real-git hand-end tests onto cached stage snapshots.
-- 9.5 `tests/govkit/delivery-run.test.mjs`: replace pure run-state/decision tests with `deliver-core.mjs` tests and move remaining real-git lifecycle tests onto cached stage snapshots.
+- 9.1 `tests/govkit/hand-packets.test.mjs`: delete `wait: a result in a code fence, or with CRLF line ends and a BOM, is taken as the entries; prose before the entry still fails` (line 166; already covered by `pure packet format helpers` over `hand-core.normalResult` and `wait: returned and taken for research`).
+- 9.2 `tests/govkit/hand-return.test.mjs`: add the 4 changed/omitted `Command` and `Expected` cases to `pure pinned snapshot` over `hand-core.pinnedProblemOf`, then delete the 4-title loop at line 728 (`atomic task return: a changed/omitted Command/Expected result is refused`) and the 3-title loop at line 818 (`atomic unusable baseline: an absent snapshot / malformed index map / malformed worktree map is refused`).
+- 9.3 `tests/govkit/hand-rereview.test.mjs`: import `started` from `action-shared.mjs` and switch `C sessions at the yes: ...` (line 189) to `started(repo)` for its seeded/started/first-look setup, preserving all assertions.
 Proof: `node --test tests/govkit/hand-packets.test.mjs` passes with 0 failures.
 Where: a worker
 
-### 10. Replace redundant real-git decision tests in action, open, follow-up, record, and loop suites with pure-core tests and stage snapshots
+### 10. Execute the granular per-test dispositions in action and loop suites
 Realizes: fast-test-suite-under-2m
-Write: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/follow-up.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop-cli.test.mjs`
-Read: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/follow-up-core.mjs`, `govkit/bin/lib/record-core.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/loop-core.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`, `tests/govkit/action-shared.mjs`
-Mechanical: ineligible: requires replacing redundant real-git decision tests across 7 files while preserving git/worktree boundary tests
+Write: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/loop-cli.test.mjs`
+Read: `tests/govkit/action-shared.mjs`, `tests/govkit/loop-hand.test.mjs`
+Mechanical: ineligible: executes exact per-test deletions and cached-stage swaps from the research catalogue while preserving all assertions
 Actions: none
-- 10.1 `tests/govkit/action-corrections.test.mjs`: replace redundant real-git decision/refusal tests with direct `action-core.mjs` tests, keeping focused route/commit/worktree boundary tests on cached stage snapshots.
-- 10.2 `tests/govkit/action-intent.test.mjs`: replace redundant real-git admission/items decision tests with direct `action-core.mjs` tests, keeping focused real-git tests on cached stage snapshots.
-- 10.3 `tests/govkit/open.test.mjs`: replace redundant real-git refusal/input tests with direct core tests, keeping focused worktree/open route tests on cached stage snapshots.
-- 10.4 `tests/govkit/follow-up.test.mjs`: replace redundant real-git listing/similarity/format tests with direct `follow-up-core.mjs` tests, keeping focused records-branch commit tests on cached stage snapshots.
-- 10.5 `tests/govkit/record.test.mjs`: replace redundant real-git validation/formatting tests with direct `record-core.mjs` / `records-core.mjs` tests, keeping focused git-backed tests on cached stage snapshots.
-- 10.6 `tests/govkit/loop-hand.test.mjs`: replace redundant real-git queue/policy/attempt tests with direct `loop-core.mjs` / `action-core.mjs` tests.
-- 10.7 `tests/govkit/loop-cli.test.mjs`: replace redundant real-git CLI formatting/policy tests with direct `loop-core.mjs` / `action-core.mjs` tests.
+- 10.1 `tests/govkit/action-corrections.test.mjs`: import `started` from `action-shared.mjs` and switch `intent approved sets taken the follow-ups an item lists...` (line 177) and `intent approved: the owner's yes covers an offered follow-up...` (line 195) to `started(repo)`, preserving all assertions.
+- 10.2 `tests/govkit/action-intent.test.mjs`: switch `draft: a new item and a new purpose come from the templates...` (line 166) to `started(repo, {items: {alpha: {}}})` and `intent approved: purposes, items, the approval and research in one records commit...` (line 198) to `started(repo)` (reading base from `git rev-parse HEAD`), preserving all assertions.
+- 10.3 `tests/govkit/loop-cli.test.mjs`: delete `pure: the CLI queue, seeded edits and policy decisions come from loop-core over plain tasks and evidence` (line 462; already covered in `loop-hand.test.mjs`).
 Proof: `node --test tests/govkit/action-corrections.test.mjs` passes with 0 failures.
 Where: a worker

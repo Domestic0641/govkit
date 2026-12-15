@@ -1368,4 +1368,4 @@ none
 none
 
 ## Findings
-- [open] Tasks 9 and 10 need a granular per-test disposition catalogue (`DELETE-REDUNDANT` with proof of pure-core equivalence, `CACHE-STAGE`, or `KEEP`) produced via govkit's research workflow before delegating execution to `deepseek-flash`. · evidence: owner chose option 2 (per-test catalogue research pass) · touches: tasks
+- [corrected] Tasks 9 and 10 need a granular per-test disposition catalogue (`DELETE-REDUNDANT` with proof of pure-core equivalence, `CACHE-STAGE`, or `KEEP`) produced via govkit's research workflow before delegating execution to `deepseek-flash`. · evidence: owner chose option 2 (per-test catalogue research pass) · touches: tasks · why: Updated Tasks 9 and 10 with the exact granular per-test DELETE-REDUNDANT (9 titles) and CACHE-STAGE (5 titles) dispositions from the govkit research catalogue.
