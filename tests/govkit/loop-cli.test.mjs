@@ -459,17 +459,3 @@ test('pure: loop file names, limits, states and notify text are fixed by loop-co
   assert.equal(notifyText({state: 'blocked', plan: 'p1', blocker: {why: 'a blocker stands'}}), 'The loop of p1 stopped: a blocker stands. Run govkit next p1 to settle it.');
 });
 
-test('pure: the CLI queue, seeded edits and policy decisions come from loop-core over plain tasks and evidence', () => {
-  const task = (n, eligible = true) => ({n, mechanical: eligible ? {eligible: true} : {eligible: false, reason: 'needs judgment'}, write: [`f${n}.txt`], read: ['README.md'], profile: {name: 'cheap-executor'}});
-  assert.deepEqual(loopQueueOf([task(1), task(2)]).map(t => t.n), [1, 2]);
-  assert.deepEqual(loopQueueOf([task(1, false), task(2)]), []);
-  assert.deepEqual(eligiblePrefix([task(1), task(2, false)]).map(t => t.n), [1]);
-  const entries = [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'outcome', value: 'done'}]}];
-  assert.deepEqual(authorizedPaths({dirty: ['f1.txt', 'stray.txt'], entries, tasks: [task(1), task(2)]}), ['f1.txt']);
-  assert.deepEqual(dirtyBlocker({paths: ['f1.txt', 'stray.txt'], authorized: ['f1.txt']}), {blocked: true, external: ['stray.txt'], why: 'the worktree holds a change from outside this run: stray.txt'});
-  const policy = readOnlyPolicy({tasks: [1], notify: () => ({ok: true})});
-  assert.equal(policy.mode, 'read-only'); assert.equal(policy.retries, 0); assert.equal(policy.escalate, false);
-  assert.deepEqual(policy.limits, {wait: null, proof: null});
-  assert.deepEqual(policy.tasks(), [{n: 1}]);
-  assert.deepEqual(policy.file(), {ok: true, skipped: true, why: 'a read-only check files nothing'});
-});

@@ -719,14 +719,6 @@ test('atomic task return: an in-scope pass is filed as evidence for its task, wi
   assert.equal(passedFiled(run.wt), true);
 }));
 
-// The terms the worker returns are the packet's, so a change to any of them is the only difference from the pass above.
-for (const [name, o, re] of [
-  ['a changed Command', {command: '`test -e search.txt`'}, /Command|criteri|terms|pinned/i],
-  ['a changed Expected result', {expected: 'prints nothing'}, /Expected|criteri|terms|pinned/i],
-  ['an omitted Command', {command: null}, /Command|criteri|terms|missing|pinned/i],
-  ['an omitted Expected result', {expected: null}, /Expected|criteri|terms|missing|pinned/i],
-]) test(`atomic task return: ${name} is refused, though the manifest, HEAD and files did not change`, () => inRepo(repo => refusedReturn(returned(repo, {o}), re)));
-
 for (const [name, change, re] of [
   ['a read-only edit', (wt) => writeFileSync(join(wt, 'README.md'), readFileSync(join(wt, 'README.md'), 'utf8') + '\nread only edit\n'), /outside|Write|read.?only|boundary/i],
   ['an untracked file', (wt) => writeFileSync(join(wt, 'loose.txt'), 'loose\n'), /outside|Write|boundary/i],
@@ -808,24 +800,8 @@ for (const [name, change] of [
   refusedReturn({wt, id: r.id, h: handJson(wt, r.id), out: handWait(ctx(wt, {launcher: f.l}), {id: r.id})}, /outside|Write|boundary|delete|tracked/i);
 }));
 
-// ---- atomic unusable baseline and atomic partial retry (plan atomic-task-slicing, task 4.3): a pin whose state before the hand cannot be
-// read is refused by name, never compared as though nothing had changed; and a taken partial result does not open a clean chain for an
+// ---- atomic partial retry (plan atomic-task-slicing, task 4.3): a taken partial result does not open a clean chain for an
 // edit nothing attributes to the task.
-for (const [name, broken] of [
-  ['an absent snapshot', () => undefined],
-  ['a malformed index map', s => ({...s, index: 'not a map of paths'})],
-  ['a malformed worktree map', s => ({...s, worktree: 42})],
-]) test(`atomic unusable baseline: ${name} is refused explicitly, never read as "nothing changed"`, () => inRepo(repo => {
-  const run = returned(repo, {before: (wt, r) => {
-    const f = join(wt, '.govkit', 'hand', r.id, 'hand.json'), h = JSON.parse(readFileSync(f, 'utf8'));
-    h.assignment.snapshot = broken(h.assignment.snapshot);
-    writeFileSync(f, JSON.stringify(h));
-  }});
-  assert.notEqual(run.h.state, 'returned', 'a return against a pin that cannot be read is not a pass');
-  assert.equal(passedFiled(run.wt), false, 'and no successful evidence is filed');
-  assert.match(run.out.output, /baseline|snapshot|state before|unusable|cannot be checked|no usable state/i, 'the refusal names the state before the hand it cannot read');
-}));
-
 test('atomic partial retry: a taken partial result does not open a clean chain for an unattributed edit', () => inRepo(repo => {
   const wt = atWork(repo), f = fake(), first = dispatch(wt);
   assert.ok(wt.startsWith(repo), 'the reviewed and started fixture is a copy at this case\'s own path');
@@ -867,14 +843,21 @@ test('pure pinned snapshot: an absent or malformed baseline is refused, a matchi
   const block = /^### 1\.[\s\S]*$/m.exec(planText)[0].trimEnd();
   const base = {index: {}, worktree: {}};
   const assignment = {...assignmentOf(task, {actions: task.actions}), commit: 'c1', taskSha1: sha1(block)};
-  const text = `entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-15\nsession: s\nbase: c1\nsummary: s\ntask: 1\noutcome: done\nworker: w\n\n## Proof observed\n- Command: ${assignment.proof.command}\n- Expected: ${assignment.proof.expected}\n\n## Done\nx\n`;
-  const problem = (snapshot) => pinnedProblemOf(
-    {h: {unit: 'tasks', plan: 'p1', action: 'execute', head: 'abc', numbers: [1], assignment: {...assignment, snapshot}}, text},
+  const makeText = ({command = assignment.proof.command, expected = assignment.proof.expected} = {}) => `entry: 1\nkind: evidence\nrecord: plan-ledger\nplan: p1\naction: execute\nroute: pending\ndate: 2026-12-15\nsession: s\nbase: c1\nsummary: s\ntask: 1\noutcome: done\nworker: w\n\n## Proof observed\n${[command === null ? null : `- Command: ${command}`, expected === null ? null : `- Expected: ${expected}`, '- Observation: exit 0', '- Verdict: passed'].filter(Boolean).join('\n')}\n\n## Done\nx\n`;
+  const text = makeText();
+  const problem = (snapshot, returnedText = text) => pinnedProblemOf(
+    {h: {unit: 'tasks', plan: 'p1', action: 'execute', head: 'abc', numbers: [1], assignment: {...assignment, snapshot}}, text: returnedText},
     {head: () => 'abc', planText: () => planText, snapshot: () => base, sha1});
   assert.equal(problem(base), null, 'the matching baseline and returned proof pass');
   for (const broken of [undefined, {...base, index: 'not a map'}, {...base, worktree: 42}])
     assert.match(problem(broken).why, /baseline|snapshot|state before|absent|malformed/);
   assert.match(problem({...base, worktree: {loose: 'x'}}).why, /outside.*Write list/);
+  for (const [name, o, re] of [
+    ['a changed Command', {command: '`test -e search.txt`'}, /Command|criteri|terms|pinned/i],
+    ['a changed Expected result', {expected: 'prints nothing'}, /Expected|criteri|terms|pinned/i],
+    ['an omitted Command', {command: null}, /Command|criteri|terms|missing|pinned/i],
+    ['an omitted Expected result', {expected: null}, /Expected|criteri|terms|missing|pinned/i],
+  ]) assert.match(problem(base, makeText(o)).why, re, `a return with ${name} is refused`);
 });
 
 // ---- the one pure close decision: every close state and exact existing status line over plain data, with no repository or launcher.

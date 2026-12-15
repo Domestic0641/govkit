@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, statSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
-import {chooseProof, expectedMatches} from '../../govkit/bin/lib/deliver-core.mjs';
+import {chooseProof} from '../../govkit/bin/lib/deliver-core.mjs';
 import {commandsFor, inventoryFailures, formatFailureInventory} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/action.mjs';
@@ -390,12 +390,6 @@ test('result: worker prose and a printed zero are observations', () => {
     assert.deepEqual(commands, [], 'neither quotation is a command');
     assert.deepEqual(chooseProof({commands}), {kind: 'observation'});
   }
-});
-
-test('result: expected output matches only the stated output, ignoring trailing whitespace', () => {
-  assert.equal(expectedMatches('right\n', 'right'), true);
-  assert.equal(expectedMatches('first\nright\n', 'right'), true);
-  assert.equal(expectedMatches('wrong', 'right'), false);
 });
 
 test('result: quoted non-command text is never executed', () => inRepo(repo => {

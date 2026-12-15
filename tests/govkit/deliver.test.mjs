@@ -123,6 +123,7 @@ test('pure: verdictFlag names each typed verdict and mechanicalCheck composes ev
   assert.equal(doc, `# Mechanical delivery check: plan p1\n\nTasks: all. Since the plan review passed (abcdef123), at 123456789.\n\nReused now.\n\n## Proofs run\n\n- task 1 · ok\n\n## Mechanical check\n\n${mech}\n`);
   assert.match(mechanicalCheckDocument({name: 'p1', tasks: [2], chosen: [{n: 2}], base: 'a'.repeat(10), head: 'b'.repeat(10), proofs: 'p', mech: 'm'}), /^# Mechanical delivery check: plan p1\n\nTasks: 2\. /);
   assert.match(mechanicalCheckDocument({name: 'p1', tasks: [2], chosen: [], base: 'a'.repeat(10), head: 'b'.repeat(10), proofs: 'p', mech: 'm'}), /^# Mechanical delivery check: plan p1\n\nTasks: none\. /);
+  assert.match(mechanicalCheck({project: 'not run', state: 'not run'}), /\nflags: none$/);
 });
 
 test('pure: chooseProof decides reuse, observation and covered, deferred or run commands from plain specs', () => {
@@ -176,13 +177,6 @@ test('deliver-check: a passing proof, a failing one and a hung one are recorded 
   assert.equal(dc.flags.join('; '), 'proof failed, task 1; proof timed out, task 1');
   assert.match(dc.text, /\nflags: proof failed, task 1; proof timed out, task 1\n$/);
   assert.match(dc.mech, /- Project check: not run \(--no-project-check\)/);
-}));
-
-test('deliver-check: a clean passing delivery ends with flags: none', () => inRepo(repo => {
-  const wt = delivered(repo);
-  const dc = check(wt, {project: false});
-  assert.deepEqual(dc.flags, []);
-  assert.match(dc.mech, /\nflags: none$/);
 }));
 
 test('deliver-check: an unplanned file, a step file that did not change and a differs entry; the plan folder is left out', () => inRepo(repo => {

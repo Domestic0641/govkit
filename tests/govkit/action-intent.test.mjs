@@ -164,9 +164,8 @@ test('start refuses what is not allowed, each before any write', () => inRepo(re
 
 // ---- draft
 test('draft: a new item and a new purpose come from the templates; an existing one from its record', () => inRepo(repo => {
-  const base = seed(repo, {items: {alpha: {}}});
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo, {items: {alpha: {}}});
+  const base = git(repo, 'rev-parse', '--short', 'HEAD').trim();
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /^draft: .*item\.beta\.md\nfrom the template: a new item\n$/);
   const beta = read(join(dir, 'item.beta.md'));
   assert.match(beta, /^# <[^\n]*>\n\n## Why\n[\s\S]*\n## Record\n- entry: \?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n[\s\S]*^- authority: \(written by the command\)$\n^- base: [0-9a-f]+$\n^- summary:$\n^- status: wanted\n^- note:\n$/m);
@@ -196,9 +195,8 @@ test('draft refuses: not started, a bad kind or id, a draft that exists, an item
 
 // ---- intent approved
 test('intent approved: purposes, items, the approval and research in one records commit, with the owner\'s words and base', () => inRepo(repo => {
-  const base = seed(repo);
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo);
+  const base = git(repo, 'rev-parse', '--short', 'HEAD').trim();
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draftItem(repo, 'alpha');
   draftItem(repo, 'beta', itemBody({cap: 'tags', add: 'Notes have tags', deps: ['alpha']}));

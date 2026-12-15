@@ -23,7 +23,7 @@ import {nextDecision, reviewedPlanRefusal, routesOfAction, routeNamed, routeWork
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {nextOf} from '../../govkit/bin/lib/action.mjs';
 import {PLAN} from './fixtures.mjs';
-import {plan, take, records, findingsOnDelivery} from './action-shared.mjs';
+import {plan, take, records, findingsOnDelivery, started} from './action-shared.mjs';
 
 test('plan written with --unchanged records the reason and needs no owner; the next plan review quotes it', () => inRepo(repo => {
   seededIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
@@ -175,14 +175,12 @@ test('a finding the reviewer tagged with other touches keeps both; the CLI settl
 }));
 
 test('intent approved sets taken the follow-ups an item lists, with the item\'s id; one marked answered is left and listed', () => inRepo(repo => {
-  seed(repo);
-  const c = ctx(repo), mk = s => addFollowUp(c, {for: 'notes', summary: s, why: 'W', seen: 'S', owner: 'yes, take it up'}).id;
+  const d = started(repo), c = ctx(repo), mk = s => addFollowUp(c, {for: 'notes', summary: s, why: 'W', seen: 'S', owner: 'yes, take it up'}).id;
   const one = mk('First thing'), two = mk('Second thing'), three = mk('Third thing');
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
-  writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${one}\n- ${two} (answered by a re-review instead)\n- ${three}\n- no-such-follow-up`));
+  writeItem(join(d, 'item.alpha.md'), itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${one}\n- ${two} (answered by a re-review instead)\n- ${three}\n- no-such-follow-up`));
   setFollowUp(c, {id: three, status: 'dropped', owner: 'no, drop it'});
-  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  fill(join(d, 'governance-ledger.approval.md'));
   const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'}).output;
   assert.match(out, new RegExp(`follow-up: ${one} · taken · for notes\n`));
   assert.match(out, new RegExp(`not marked: ${two} \\(answered by a re-review instead\\)\n`));
@@ -193,12 +191,10 @@ test('intent approved sets taken the follow-ups an item lists, with the item\'s 
 }));
 
 test('intent approved: the owner\'s yes covers an offered follow-up the item takes up; it is marked taken with their words', () => inRepo(repo => {
-  seed(repo);
-  const c = ctx(repo), offered = addFollowUp(c, {for: 'notes', summary: 'Offered thing', why: 'W', seen: 'S'}).id;
-  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
+  const d = started(repo), c = ctx(repo), offered = addFollowUp(c, {for: 'notes', summary: 'Offered thing', why: 'W', seen: 'S'}).id;
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
-  writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${offered}`));
-  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  writeItem(join(d, 'item.alpha.md'), itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${offered}`));
+  fill(join(d, 'governance-ledger.approval.md'));
   const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'}).output;
   assert.match(out, new RegExp(`follow-up: ${offered} · taken · for notes\n`));
   assert.match(readRecord(repo, `follow-ups/${offered}.md`), /^- status: taken\n- note: taken: alpha \(the owner said: yes, as shown\)$/m);

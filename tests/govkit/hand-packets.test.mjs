@@ -163,21 +163,6 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8').includes('Filled in.'), false);
 }));
 
-test('wait: a result in a code fence, or with CRLF line ends and a BOM, is taken as the entries; prose before the entry still fails', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fakeResearch(repo, {inspect: {out: {Status: 'idle'}}});
-  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const text = () => fillText(skeleton(packetOf(repo, id)), {summary: 'RESULT-MARK'});
-  let id;
-  for (const [wrap, want] of [[t => '```markdown\n' + t + '```\n', 'returned'], [t => '\uFEFF\n' + t.replace(/\n/g, '\r\n'), 'returned'], [t => 'Here is the result:\n\n' + t, 'failed']]) {
-    id = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}).id;
-    writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), wrap(text()));
-    const w = handWait(ctx(repo, {launcher: l}), {id});
-    assert.equal(w.state, want);
-    if (want === 'failed') assert.match(w.output, /the result holds text before its first entry/);
-    else { const r = readFileSync(join(dir, 'research.report.md'), 'utf8'); assert.ok(r.includes('RESULT-MARK') && !r.includes('```') && !r.includes('\r')); rmSync(join(dir, 'research.report.md')); }
-  }
-  assert.ok(packetOf(repo, id).includes('The result file is plain text that begins with the line "entry:"; do not put it in a code fence.'));
-}));
 
 test('wait: returned and taken for research; a second wait changes nothing', () => inRepo(repo => {
   const dir = begin(repo), {l} = fakeResearch(repo);

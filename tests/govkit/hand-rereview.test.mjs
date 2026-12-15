@@ -21,6 +21,7 @@ import {draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {openAndPlan, passPlanReview, planSimple, draftsIn, seededIntent} from './flow.mjs';
 import {made, fake, fakeResearch, inRepo, ctx, fill, HPLAN, begin, question, planned, reviewed, deliveredAt, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
+import {started} from './action-shared.mjs';
 
 after(cleanup);
 
@@ -187,10 +188,8 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
 }); });
 
 test('C sessions at the yes: the caller is not renamed planning and is told the planner; the planner it started opens the change in its own folder and is not told it stays where it is', () => inRepo(repo => {
-  seed(repo);
   const {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}}), me = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
-  start(ctx(repo), {action: 'planning', name: 'p1'});
-  const d = join(repo, '.govkit', 'drafts', 'plan-p1');
+  const d = started(repo);
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fillFile(join(d, 'governance-ledger.approval.md'));
   rateStartingItems(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
   route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', check: true});

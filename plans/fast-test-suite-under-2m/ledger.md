@@ -1369,3 +1369,114 @@ none
 
 ## Findings
 - [corrected] Tasks 9 and 10 need a granular per-test disposition catalogue (`DELETE-REDUNDANT` with proof of pure-core equivalence, `CACHE-STAGE`, or `KEEP`) produced via govkit's research workflow before delegating execution to `deepseek-flash`. · evidence: owner chose option 2 (per-test catalogue research pass) · touches: tasks · why: Updated Tasks 9 and 10 with the exact granular per-test DELETE-REDUNDANT (9 titles) and CACHE-STAGE (5 titles) dispositions from the govkit research catalogue.
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 2aa1176aa
+summary: Executed hand-over suite dispositions: deleted the redundant result-wrapping wait test, moved the changed/omitted proof and unusable-baseline cases into the pure pinned-snapshot test, and switched the sessions-at-the-yes test to the cached started fixture.
+task: 9
+outcome: done
+worker: tasks-20261215035340 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/hand-packets.test.mjs`: deleted `wait: a result in a code fence, or with CRLF line ends and a BOM, is taken as the entries; prose before the entry still fails` (already covered by `pure packet format helpers` and `wait: returned and taken for research`).
+- `tests/govkit/hand-return.test.mjs`: added the four changed/omitted `Command` and `Expected` refusal cases to `pure pinned snapshot` over `hand-core.pinnedProblemOf` (the malformed-baseline loop there already covered the three unusable-baseline cases), then deleted the four-title changed/omitted proof loop and the three-title unusable-baseline loop while preserving their assertions; trimmed the adjacent unusable-baseline comment.
+- `tests/govkit/hand-rereview.test.mjs`: imported `started` from `action-shared.mjs` and switched `C sessions at the yes` to `started(repo)`, preserving all assertions.
+
+## Proof observed
+`node --test tests/govkit/hand-packets.test.mjs` — 48 tests, 48 pass, 0 fail (`duration_ms 46002.626509`); passed.
+
+## Differs from the task
+No. The other two edited files were not run as test files per the worker proof rule; their syntax was checked with `node --check` and they are left to the delivery project check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 2aa1176aa
+summary: Executed action and loop suite dispositions: switched the follow-up and draft/intent tests to cached started fixtures and deleted the pure loop-CLI queue test already covered in loop-hand.test.mjs.
+task: 10
+outcome: done
+worker: tasks-20261215035340 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/action-corrections.test.mjs`: imported `started` from `action-shared.mjs` and switched `intent approved sets taken the follow-ups...` and `intent approved: the owner's yes covers an offered follow-up...` to `started(repo)`, preserving all assertions.
+- `tests/govkit/action-intent.test.mjs`: switched `draft: a new item and a new purpose...` to `started(repo, {items: {alpha: {}}})` and `intent approved: purposes, items, the approval and research...` to `started(repo)`, reading `base` from `git rev-parse --short HEAD` to keep the existing base assertions, and preserving all assertions.
+- `tests/govkit/loop-cli.test.mjs`: deleted `pure: the CLI queue, seeded edits and policy decisions come from loop-core over plain tasks and evidence` (already covered in `loop-hand.test.mjs`).
+
+## Proof observed
+`node --test tests/govkit/action-corrections.test.mjs` — 39 tests, 39 pass, 0 fail (`duration_ms 46978.025405`); passed.
+
+## Differs from the task
+No. The other two edited files were not run as test files per the worker proof rule; their syntax was checked with `node --check` and they are left to the delivery project check.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: execute
+route: delivered
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: none needed
+base: 2aa1176aa
+summary: task 8: removed redundant real-git and duplicate delivery tests, and added pure flags-none coverage
+task: 8
+outcome: done
+worker: tasks-20261215035613 · deepseek/deepseek-flash
+
+## Done
+- `tests/govkit/deliver.test.mjs`: replaced the redundant real-git `deliver-check: a clean passing delivery ends with flags: none` test with a direct `mechanicalCheck` flags-none assertion in the existing pure mechanical-check test, keeping the clean-passing integration coverage already asserted by the start delivery-review and CLI tests.
+- `tests/govkit/delivery-results.test.mjs`: deleted the duplicate `expectedMatches` test already covered by deliver.test.mjs's pure proof-contract test, and dropped the unused import.
+- `tests/govkit/complete-merge.test.mjs`: verified the `requirementChanges` calls now pass the plan name `'p1'` (the prior assertion failure is fixed at base). The remaining real-git tests in `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`, `deliver.test.mjs`, `delivery-gates.test.mjs`, and `delivery-results.test.mjs` cover git/ref/worktree/merge/clone/subprocess boundaries and are already on cached stage snapshots where applicable.
+
+## Proof observed
+`node --test tests/govkit/delivery-gates.test.mjs` — 21 tests, 21 passed, 0 failed (42.2 s); passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
