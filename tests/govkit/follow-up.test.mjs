@@ -7,12 +7,13 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
-import {add, set, merge, list, show, followUpsOf, countsLine} from '../../govkit/bin/lib/follow-up.mjs';
+import {add, set, merge, list, show, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+import {countsLine, similarOf, similarWarning, sortFollowUps, listedFollowUps, followUpListLine, followUpIdsOf, targetOf, movesText, followUpOf, mergedLines, improvementsOf} from '../../govkit/bin/lib/follow-up-core.mjs';
 import {validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {today, splitInputs} from '../../govkit/bin/lib/inputs.mjs';
-import {seed, PURPOSE, approveIntent, read, route} from './fixtures.mjs';
+import {seed, PURPOSE, approveIntent, read, route, inRepo as freshInRepo, built} from './fixtures.mjs';
 import {draftsIn, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
 
 const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
@@ -27,17 +28,15 @@ const PATH = id => `follow-ups/${id}.md`;
 const openBlock = out => splitInputs(out).sections.find(s => s.title === 'Open follow-ups')?.text ?? '';
 
 // A scratch repository on main; unless `seeded` is false: capabilities notes (requirements on main) and other (a purpose only),
-// and the items alpha and beta on the records branch.
+// and the items alpha and beta on the records branch, copied from a per-process built snapshot.
+function buildSeededFollowUp(repo) {
+  seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'Notes have tags'}}});
+  commitRecords({repo, files: [{path: 'capabilities/other/purpose.md', content: PURPOSE('other')}], message: 'other'});
+  return repo;
+}
+const seededRepo = repo => built(repo, buildSeededFollowUp);
 function inRepo(fn, {seeded = true} = {}) {
-  const repo = tmp('kit-follow-up-test-');
-  git(repo, 'init', '-q', '-b', 'main');
-  git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
-  writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
-  if (seeded) {
-    seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'Notes have tags'}}});
-    commitRecords({repo, files: [{path: 'capabilities/other/purpose.md', content: PURPOSE('other')}], message: 'other'});
-  }
-  return fn(repo);
+  return freshInRepo(repo => { if (seeded) seededRepo(repo); return fn(repo); });
 }
 const SECTIONS = ['## Why it matters', '## What was seen', "## Owner's words", '## Possible approach', '## Not checked'];
 const HEADER = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'for', 'seen-in', 'project', 'raised-by', 'status', 'note'];
@@ -138,25 +137,34 @@ function offered(repo, summary = 'Look at alpha', extra = {}) {
 }
 
 // ---- similar follow-ups
-test('add warns, naming each similar open or offered follow-up with the same target first, and files it anyway', () => inRepo(repo => {
-  const notesOne = offered(repo, 'Check the alpha parser');
-  const otherOne = add(ctx(repo), {for: 'other', summary: 'Check the alpha parser twice', why: 'W', seen: 'S'}).id;
-  offered(repo, 'The unrelated beta sweep');
+test('pure: similarOf compares summaries over open and offered follow-ups, same target first; similarWarning names each and files nothing', () => {
+  const followUp = (id, status, target, summary) => ({id, status, for: target, seenIn: 'direct work', date: '2026-12-15', summary, note: ''});
+  const list = [
+    followUp('notes-one', 'offered', 'notes', 'Check the alpha parser'),
+    followUp('other-one', 'open', 'other', 'Check the alpha parser twice'),
+    followUp('unrelated', 'offered', 'notes', 'The unrelated beta sweep'),
+    followUp('dropped-one', 'dropped', 'notes', 'Check the alpha parser'),
+  ];
+  const hits = similarOf('Check the alpha parser', list, 'notes');
+  assert.deepEqual(hits.map(h => h.id), ['notes-one', 'other-one'], 'open and offered only, same target first');
+  assert.deepEqual(hits.map(h => h.same), [true, false]);
+  assert.deepEqual(similarOf('Alpha parser', list, 'notes').map(h => h.id), ['notes-one', 'other-one'], 'containment is enough');
+  assert.deepEqual(similarOf('the of', list, 'notes'), [], 'no significant words matches nothing');
+  const warning = similarWarning(hits);
+  assert.match(warning, /^warning: 2 follow-ups are already open or offered and may be the same:\n/);
+  assert.match(warning, /- notes-one · offered · for notes · Check the alpha parser/);
+  assert.match(warning, /- other-one · open · for other · Check the alpha parser twice/);
+  assert.match(warning, /It is filed anyway\./);
+  assert.equal(similarWarning([]), '');
+});
+
+test('add prints the similarity warning from the records branch before the commit line and still files it', () => inRepo(repo => {
+  const first = offered(repo, 'Check the alpha parser');
   const r = add(ctx(repo), {for: 'notes', summary: 'Check the alpha parser', why: 'W', seen: 'S'});
-  assert.match(r.output, /^warning: 2 follow-ups are already open or offered and may be the same:\n/);
-  assert.match(r.output, new RegExp(`- ${notesOne} · offered · for notes · Check the alpha parser`));
-  assert.match(r.output, new RegExp(`- ${otherOne} · offered · for other · Check the alpha parser twice`));
-  assert.ok(r.output.indexOf(notesOne) < r.output.indexOf(otherOne), 'the follow-up for the same capability comes first');
-  assert.ok(r.output.indexOf('warning:') < r.output.indexOf(`follow-up: ${r.id}`), 'the warning comes before the commit line');
-  assert.equal(val(checkEntry(repo, r.id), 'status'), 'offered', 'it is still filed');
-  // Containment is enough, and one that is no longer open or offered is not named.
-  assert.match(add(ctx(repo), {for: 'notes', summary: 'Alpha parser', why: 'W', seen: 'S'}).output, new RegExp(`- ${notesOne} · offered · for notes`));
-  set(ctx(repo), {id: notesOne, status: 'dropped', owner: 'no, not this one'});
-  set(ctx(repo), {id: otherOne, status: 'done', owner: 'done by direct work'});
-  assert.doesNotMatch(add(ctx(repo), {for: 'notes', summary: 'Rewrite the gamma sweep', why: 'W', seen: 'S'}).output, /warning:/, 'only open and offered follow-ups are compared');
-  const later = add(ctx(repo), {for: 'notes', summary: 'Check the alpha parser', why: 'W', seen: 'S'}).output;
-  assert.match(later, /^warning:/);
-  assert.doesNotMatch(later, new RegExp(`- (${notesOne}|${otherOne}) · `), 'a dropped or done one is not named');
+  assert.match(r.output, /^warning: a follow-up is already open or offered and may be the same:\n/);
+  assert.match(r.output, new RegExp(`- ${first} · offered · for notes · Check the alpha parser`));
+  assert.ok(r.output.indexOf('warning:') < r.output.indexOf(`follow-up: ${r.id}`));
+  assert.equal(val(checkEntry(repo, r.id), 'status'), 'offered');
 }));
 
 // ---- raised-by
@@ -258,6 +266,58 @@ test('set changes only the status and note lines', () => inRepo(repo => {
 }));
 
 // ---- merge
+test('pure: followUpOf parses a follow-up, mergedLines carries its sections demoted and improvementsOf reads plain bullets', () => {
+  const raw = `# Check the alpha path
+
+## Why it matters
+It bears on alpha.
+
+## What was seen
+The run failed.
+
+## Owner's words
+none yet
+
+## Possible approach
+Look at the parser.
+
+## Not checked
+The Windows path.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-15
+- session: s1
+- authority: none needed
+- base: abc
+- summary: Check the alpha path
+- for: notes
+- seen-in: direct work
+- project:
+- raised-by: owner
+- status: open
+- note: open: yes
+`;
+  const f = followUpOf('check-the-alpha-path-20261215', raw);
+  assert.deepEqual([f.id, f.status, f.for, f.seenIn, f.project, f.date, f.summary, f.raisedBy, f.note],
+    ['check-the-alpha-path-20261215', 'open', 'notes', 'direct work', 'none', '2026-12-15', 'Check the alpha path', 'owner', 'open: yes']);
+  assert.equal(followUpOf('bad', 'not a follow-up'), null);
+  assert.deepEqual(mergedLines(raw), ['Check the alpha path', '### Why it matters', 'It bears on alpha.', '', '### What was seen', 'The run failed.', '',
+    '### Owner\'s words', 'none yet', '', '### Possible approach', 'Look at the parser.', '', '### Not checked', 'The Windows path.']);
+  const body = `## What could be improved
+- Retry the parser · why: it fails on pages · seen: run abc · for: notes
+- none
+- Already filed: check-the-alpha-path-20261215
+- No target bullet
+`;
+  assert.deepEqual(improvementsOf(body, ['check-the-alpha-path-20261215']).map(x => [x.summary, x.why, x.seen, x.target]),
+    [['Retry the parser', 'it fails on pages', 'run abc', 'notes'], ['No target bullet', '', '', '']]);
+});
+
 test('merge marks each duplicate merged with its redirect, and carries what it added into the kept follow-up', () => inRepo(repo => {
   const kept = add(ctx(repo), {for: 'notes', summary: 'Keep this one', why: 'It bears on notes.', seen: 'The first run.'}).id;
   const dup = add(ctx(repo), {for: 'notes', summary: 'Duplicate one', why: 'It adds the beta path.', seen: 'The beta run failed at abc1234.', approach: 'Read the beta parser.'}).id;
@@ -275,13 +335,12 @@ test('merge marks each duplicate merged with its redirect, and carries what it a
   const text = readRecord(repo, PATH(kept));
   assert.match(text, new RegExp(`\\n## Merged from ${dup}\\n`));
   assert.match(text, new RegExp(`\\n## Merged from ${other}\\n`));
-  assert.match(text, new RegExp(`## Merged from ${dup}\\nDuplicate one\\n### Why it matters\\nIt adds the beta path\\.\\n`));
-  assert.match(text, /### What was seen\nThe beta run failed at abc1234\.\n/);
-  assert.match(text, /### Possible approach\nRead the beta parser\.\n/);
   assert.ok(text.indexOf(`## Merged from ${dup}`) < text.indexOf(`## Merged from ${other}`), 'in the order given');
   assert.match(text, /\n## Record\n- entry: 1\n/, 'the foot stays at the foot');
   assert.equal(git(repo, 'log', '-1', '--format=%s', 'records').trim(), `follow-up: ${dup}, ${other} merged into ${kept}`);
   assert.equal(list(ctx(repo), {}).items.length, 1, 'a merged follow-up is not listed by default');
+  assert.match(show(ctx(repo), {id: dup}).output, new RegExp(`merged: ${kept} \\(see follow-ups/${kept}\\.md\\)\\n$`));
+  assert.equal(show(ctx(repo), {id: kept}).output, readRecord(repo, PATH(kept)), 'an unmerged follow-up prints as it is');
 }));
 
 test('merge refuses a self-merge, a target that is not open or offered, a source that cannot move, and no owner', () => inRepo(repo => {
@@ -302,47 +361,43 @@ test('merge refuses a self-merge, a target that is not open or offered, a source
   assert.notEqual(git(repo, 'rev-parse', 'records').trim(), before);
 }));
 
-test('countsLine counts merged, list hides them unless asked for, and show names the follow-up kept', () => inRepo(repo => {
-  const kept = offered(repo, 'Keep me'), dup = offered(repo, 'Merge me');
-  merge(ctx(repo), {ids: [dup], into: kept, owner: 'yes'});
-  assert.equal(countsLine(followUpsOf(repo)), '1 offered, 0 open, 0 taken, 0 dropped, 0 done, 1 merged');
-  assert.deepEqual(list(ctx(repo), {}).items.map(i => i.id), [kept]);
-  assert.deepEqual(list(ctx(repo), {status: 'merged'}).items.map(i => i.id), [dup]);
-  assert.match(show(ctx(repo), {id: dup}).output, new RegExp(`merged: ${kept} \\(see follow-ups/${kept}\\.md\\)\\n$`));
-  assert.equal(show(ctx(repo), {id: kept}).output, readRecord(repo, PATH(kept)), 'an unmerged follow-up prints as it is');
-}));
+test('pure: countsLine, listedFollowUps, followUpListLine and sortFollowUps format, filter and order follow-ups', () => {
+  const followUp = (id, status, target, summary, seenIn = 'direct work', date = '2026-12-15', raisedBy = 'agent') =>
+    ({id, status, for: target, seenIn, date, summary, note: '', raisedBy});
+  const list = [
+    followUp('keep', 'offered', 'notes', 'Keep me'),
+    followUp('dup', 'merged', 'notes', 'Merge me', 'p1'),
+    followUp('open-one', 'open', 'new capability', 'Open one', 'p1', '2026-12-16', 'owner'),
+  ];
+  assert.equal(countsLine(list), '1 offered, 1 open, 0 taken, 0 dropped, 0 done, 1 merged');
+  assert.deepEqual(listedFollowUps(list, {}).map(f => f.id), ['keep', 'open-one'], 'merged is hidden unless asked for');
+  assert.deepEqual(listedFollowUps(list, {status: 'merged'}).map(f => f.id), ['dup']);
+  assert.deepEqual(listedFollowUps(list, {for: 'notes'}).map(f => f.id), ['keep']);
+  assert.deepEqual(listedFollowUps(list, {plan: 'p1'}).map(f => f.id), ['open-one']);
+  assert.deepEqual(listedFollowUps(list, {status: 'taken'}), []);
+  assert.equal(followUpListLine(list[0]), '- keep · offered · for notes · seen in direct work · Keep me');
+  assert.equal(followUpListLine(list[2]), '- open-one [owner] · open · for new capability · seen in p1 · Open one');
+  assert.deepEqual(sortFollowUps([...list]).map(f => f.id), ['open-one', 'keep', 'dup'], 'newest by date, then id descending');
+  assert.deepEqual(followUpIdsOf(['follow-ups/keep.md', 'follow-ups/Bad.md', 'follow-ups/dup.md']), ['keep', 'dup']);
+  assert.equal(targetOf('new capability'), 'new capability');
+  assert.equal(targetOf('new'), 'new capability');
+  assert.equal(movesText(['open', 'dropped', 'done', 'merged']), 'open, dropped, done or merged');
+});
 
-// ---- list and show
-test('list: one line each, newest first, with the filters; none when empty; show prints the file', () => inRepo(repo => {
+test('list and show wrap the core listing over records, refuse a bad status, and print none when empty', () => inRepo(repo => {
   const a = add(ctx(repo), {for: 'notes', summary: 'Alpha one', why: 'W', seen: 'S', seenIn: 'p1', owner: 'yes'}).id;
   const b = add(ctx(repo), {for: 'notes', summary: 'Beta two', why: 'W', seen: 'S'}).id;
-  const c = add(ctx(repo), {for: 'new', summary: 'Gamma three', why: 'W', seen: 'S', seenIn: 'p1'}).id;
   const all = list(ctx(repo), {});
-  const lineOf = (id, status, forT, seen, summary, owner) => `- ${id}${owner ? ' [owner]' : ''} · ${status} · for ${forT} · seen in ${seen} · ${summary}`;
-  // Same date, so the id decides: the larger id first.
-  const expected = [[b, 'offered', 'notes', 'direct work', 'Beta two'], [c, 'offered', 'new capability', 'p1', 'Gamma three'], [a, 'open', 'notes', 'p1', 'Alpha one', true]]
-    .sort((x, y) => (x[0] < y[0] ? 1 : -1)).map(x => lineOf(...x));
-  assert.equal(all.output, expected.join('\n') + '\n');
-  assert.deepEqual(all.items.map(i => i.id), [...expected.map((_, i) => null)].length ? all.items.map(i => i.id) : []);
-  assert.equal(all.items.length, 3);
-  assert.equal(list(ctx(repo), {for: 'notes'}).items.length, 2);
-  assert.equal(list(ctx(repo), {for: 'new'}).items.length, 1);
-  assert.equal(list(ctx(repo), {for: 'new capability'}).items.length, 1);
+  assert.equal(all.output, [b, a].map(id => followUpListLine(followUpsOf(repo).find(f => f.id === id))).join('\n') + '\n');
+  assert.equal(all.items.length, 2);
+  assert.deepEqual(list(ctx(repo), {for: 'notes'}).items.map(i => i.id), all.items.map(i => i.id));
+  assert.equal(list(ctx(repo), {for: 'new'}).output, 'none\n');
   assert.deepEqual(list(ctx(repo), {status: 'open'}).items.map(i => i.id), [a]);
-  assert.equal(list(ctx(repo), {plan: 'p1'}).items.length, 2);
+  assert.equal(list(ctx(repo), {plan: 'p1'}).items.length, 1);
   assert.equal(list(ctx(repo), {status: 'taken'}).output, 'none\n');
-  assert.equal(list(ctx(repo), {status: 'taken', for: 'notes'}).output, 'none\n');
   refused('bad-status', () => list(ctx(repo), {status: 'maybe'}), /--status is one of/);
   assert.equal(show(ctx(repo), {id: a}).output, readRecord(repo, PATH(a)));
   refused('no-such-follow-up', () => show(ctx(repo), {id: 'missing-one'}));
-}));
-
-test('list labels an owner-raised follow-up [owner] without moving it ahead', () => inRepo(repo => {
-  const ownerId = offered(repo, 'Keep the note format', {owner: 'yes, keep it'}), agentId = offered(repo, 'Zoom the note display');
-  const lines = list(ctx(repo), {}).output.trimEnd().split('\n');
-  assert.equal(lines.find(l => l.startsWith(`- ${ownerId}`)), `- ${ownerId} [owner] · open · for notes · seen in direct work · Keep the note format`);
-  assert.equal(lines.find(l => l.startsWith(`- ${agentId}`)), `- ${agentId} · offered · for notes · seen in direct work · Zoom the note display`);
-  assert.deepEqual(lines.map(l => l.slice(2).split(' ')[0]), [agentId, ownerId], 'the newest first, whatever raised it');
 }));
 
 test('list on a repository with no follow-ups says none', () => inRepo(repo => {

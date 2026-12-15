@@ -10,12 +10,14 @@ import {start, route, next, loopCommand, loopTasks, loopQueue} from '../../govki
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {status, outFor, endHands, loopLines, hand, handWait, fileLoopEvidence} from '../../govkit/bin/lib/hand.mjs';
 import {roundsSince} from '../../govkit/bin/lib/finding.mjs';
-import {parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {usableSnapshot, draftEvidence} from '../../govkit/bin/lib/deliver.mjs';
-import {escalateProfile} from '../../govkit/bin/lib/models.mjs';
+import {parseLedger} from '../../govkit/bin/lib/records-core.mjs';
+import {usableSnapshot} from '../../govkit/bin/lib/deliver-core.mjs';
+import {draftEvidence} from '../../govkit/bin/lib/deliver.mjs';
+import {escalateProfile} from '../../govkit/bin/lib/models-core.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
-import {inRepo, ctx, planned, passReview, P, drafts, packetOf, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
-import {git} from './fixtures.mjs';
+import {DEFAULT_LIMITS, LOOP_STATES, loopFile, loopPath, notifyText, loopQueueOf, eligiblePrefix, authorizedPaths, dirtyBlocker, readOnlyPolicy} from '../../govkit/bin/lib/loop-core.mjs';
+import {inRepo, ctx, planned, reviewed, passReview, P, drafts, packetOf, skeleton, fillText, fake, cleanup, HPLAN} from './hand-shared.mjs';
+import {git, built} from './fixtures.mjs';
 import {executionPolicy} from '../../govkit/bin/lib/loop.mjs';
 
 after(cleanup);
@@ -47,8 +49,10 @@ const PLAN_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
 ${TASK(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
 ${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
-// Opened for the plan, the plan reviewed, and execute started: the state the loop verbs run in.
-const ready = repo => { const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; };
+// Opened for the plan, the plan reviewed, and execute started: a cached snapshot per plan text, copied per case.
+function buildReady(repo, text) { const wt = reviewed(repo, text); start(ctx(wt), {action: 'execute', ...P}); return wt; }
+const readyWith = (repo, text) => built(repo, buildReady, text);
+const ready = repo => readyWith(repo, PLAN_TEXT);
 const record = repo => JSON.parse(readFileSync(join(repo, '.govkit', 'hand', 'loop-p1.json'), 'utf8'));
 const store = (repo, state) => { const f = join(repo, '.govkit', 'hand', 'loop-p1.json'); mkdirSync(join(repo, '.govkit', 'hand'), {recursive: true}); writeFileSync(f, JSON.stringify(state, null, 2) + '\n'); };
 const saved = (over = {}) => ({version: 1, plan: 'p1', run: 'loop-20261213000000', mode: 'execution', state: 'running', started: true,
@@ -115,7 +119,7 @@ test('`loop status` on a plan with no record says so and writes nothing', () => 
 }));
 
 test('`loop start` refuses a plan whose remaining tasks are not all eligible, naming the hand path instead', () => inRepo(repo => {
-  const wt = planned(repo); passReview(wt);
+  const wt = reviewed(repo);
   assert.deepEqual(loopTasks(wt, 'p1'), []);
   refused('no-loop-tasks', () => loopCommand(ctx(wt), {sub: 'start', name: 'p1'}));
 }));
@@ -172,7 +176,7 @@ const MIXED_TEXT = HPLAN().replace(/## Tasks[\s\S]*$/, `## Tasks
 
 ${INELIGIBLE(1, 'Add search', 'search.txt', 'TASK-ONE-MARK')}
 ${TASK(2, 'Add notes', 'notes.txt', 'TASK-TWO-MARK')}`);
-const mixedReady = repo => { const wt = planned(repo, undefined, false, MIXED_TEXT); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; };
+const mixedReady = repo => readyWith(repo, MIXED_TEXT);
 // The evidence a loop's hand files into the change's draft, uncommitted: the entry the queue reads before the planner commits it.
 const draftEvidenceOf = (wt, task = 1, outcome = 'done') => {
   const file = join(drafts(wt), 'plan-ledger.evidence.md');
@@ -315,7 +319,7 @@ test('`next` prints the loop before the next command, and names the loop command
 
 // ---- the loop and the rest of the change
 test('`execute` names the loop instead of a single hand when every remaining task is eligible', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, PLAN_TEXT); passReview(wt);
+  const wt = reviewed(repo, PLAN_TEXT);
   const out = start(ctx(wt), {action: 'execute', ...P}).output;
   assert.match(out, /by the mechanical loop/);
   assert.match(out, /- Start it: govkit loop start p1/);
@@ -444,3 +448,14 @@ none`;
   assert.deepEqual(loopTasks(wt, 'p1').map(t => t.n), [2], 'the drafted answer is read by the start\'s selector');
   assert.deepEqual(executionPolicy({repo: wt, name: 'p1'}).tasks().map(t => t.n), [2], 'and by the run\'s');
 }));
+
+// ---- pure loop CLI formatting and policy decisions over plain records and tasks.
+test('pure: loop file names, limits, states and notify text are fixed by loop-core', () => {
+  assert.equal(loopFile('p1'), 'loop-p1.json');
+  assert.match(loopPath('/repo', 'p1'), /\.govkit\/hand\/loop-p1\.json$/);
+  assert.deepEqual(DEFAULT_LIMITS, {wait: 3600, proof: 120});
+  assert.deepEqual(LOOP_STATES, ['launching', 'running', 'waiting', 'finished', 'blocked', 'unknown']);
+  assert.equal(notifyText({state: 'finished', plan: 'p1', tasks: [{state: 'passed'}, {state: 'passed'}]}), 'The loop of p1 finished: 2 of 2 tasks passed. Run govkit next p1 to go on.');
+  assert.equal(notifyText({state: 'blocked', plan: 'p1', blocker: {why: 'a blocker stands'}}), 'The loop of p1 stopped: a blocker stands. Run govkit next p1 to settle it.');
+});
+

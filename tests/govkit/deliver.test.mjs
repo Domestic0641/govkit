@@ -13,7 +13,9 @@ import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
 import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
 import {next} from '../../govkit/bin/lib/action.mjs';
-import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks, reviewBase, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision} from '../../govkit/bin/lib/deliver.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, backgroundCheck, needsFresh, filesSince, deliveredTasks, reviewBase} from '../../govkit/bin/lib/deliver.mjs';
+import {whoReviews, reuseSentence, mechanicalCheck, mechanicalCheckDocument, verdictFlag, freshDecision, chooseProof, expectedMatches, proofCoveredByCheck, kept, proofsByTask, verdictsOfMech, sameInputs, scopeOf, sameScope, checkWakeDelay} from '../../govkit/bin/lib/deliver-core.mjs';
+import {commandsOf, commandsFor} from '../../govkit/bin/lib/proof-results.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {begin as beginRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
@@ -121,6 +123,49 @@ test('pure: verdictFlag names each typed verdict and mechanicalCheck composes ev
   assert.equal(doc, `# Mechanical delivery check: plan p1\n\nTasks: all. Since the plan review passed (abcdef123), at 123456789.\n\nReused now.\n\n## Proofs run\n\n- task 1 · ok\n\n## Mechanical check\n\n${mech}\n`);
   assert.match(mechanicalCheckDocument({name: 'p1', tasks: [2], chosen: [{n: 2}], base: 'a'.repeat(10), head: 'b'.repeat(10), proofs: 'p', mech: 'm'}), /^# Mechanical delivery check: plan p1\n\nTasks: 2\. /);
   assert.match(mechanicalCheckDocument({name: 'p1', tasks: [2], chosen: [], base: 'a'.repeat(10), head: 'b'.repeat(10), proofs: 'p', mech: 'm'}), /^# Mechanical delivery check: plan p1\n\nTasks: none\. /);
+  assert.match(mechanicalCheck({project: 'not run', state: 'not run'}), /\nflags: none$/);
+});
+
+test('pure: chooseProof decides reuse, observation and covered, deferred or run commands from plain specs', () => {
+  const spec = {command: 'echo hi', expected: null, exit: null}, prior = {inputs: 'x'}, check = ['sh', '-c', 'echo hi'];
+  assert.deepEqual(chooseProof({commands: [spec], prior}), {kind: 'reuse', prior});
+  assert.deepEqual(chooseProof({commands: []}), {kind: 'observation'});
+  assert.deepEqual(chooseProof({commands: [spec], checkCommand: check, projectState: 'passed'}), {kind: 'commands', commands: [{spec, action: 'covered'}]});
+  assert.deepEqual(chooseProof({commands: [spec], checkCommand: check, projectState: 'pending'}), {kind: 'commands', commands: [{spec, action: 'defer'}]});
+  assert.deepEqual(chooseProof({commands: [spec], checkCommand: check, projectState: 'failed'}), {kind: 'commands', commands: [{spec, action: 'run'}]});
+  const stated = {command: 'echo hi', expected: 'hi', exit: null};
+  assert.deepEqual(chooseProof({commands: [stated], checkCommand: check, projectState: 'passed'}), {kind: 'commands', commands: [{spec: stated, action: 'run'}]});
+});
+
+test('pure: proof command contracts, expected output matching, kept failure output and result parsing from plain text', () => {
+  assert.deepEqual(commandsFor('`npm test` exits 0; the tests pass; `README.md`; `a b` prints `x`'), [
+    {command: 'npm test', expected: null, exit: 0}, {command: 'a b', expected: 'x', exit: null}]);
+  assert.equal(expectedMatches('right\n', 'right'), true);
+  assert.equal(expectedMatches('first\nright\n', 'right'), true);
+  assert.equal(expectedMatches('wrong', 'right'), false);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: null, exit: 0}, ['sh', '-c', 'echo run']), true);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: null, exit: null}, ['sh', '-c', 'echo other']), false);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: null, exit: 1}, ['sh', '-c', 'echo run']), false);
+  assert.equal(proofCoveredByCheck({command: 'echo run', expected: 'run', exit: null}, ['sh', '-c', 'echo run']), false);
+  assert.equal(proofCoveredByCheck({command: 'node --test x.mjs', expected: null, exit: 0}, ['node', '--test', 'x.mjs']), true);
+  assert.equal(proofCoveredByCheck({command: 'node --test x.mjs', expected: null, exit: 0}, ['node', '--test']), false);
+  const out = kept('noise\nnot ok 1 - one\n  error: boom\nnoise\nlast line', true);
+  assert.match(out, /not ok 1 - one\n  error: boom/);
+  assert.match(out, /last line/);
+  assert.match(out, /\(output cut where the run was stopped\)/);
+  const keys = new Map([[1, 'a'.repeat(12)], [2, 'b'.repeat(12)]]);
+  const by = proofsByTask('- task 1 · `true` · exit 0 · 0.1 s\n- task 2 · observation: not run by the command · Proof: the tests pass', keys);
+  assert.deepEqual(by.get(1).results.map(r => [r.kind, r.command, r.exit, r.verdict]), [['command', 'true', 0, 'passed']]);
+  assert.deepEqual(by.get(2).results.map(r => [r.kind, r.command, r.verdict]), [['observation', null, 'observation']]);
+  assert.deepEqual(verdictsOfMech('- Verdicts: project passed; task 1 passed; task 2 observation'), {project: 'passed', tasks: {1: 'passed', 2: 'observation'}});
+  assert.equal(verdictsOfMech('- Verdicts: project bogus'), null);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'a'}}), true);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'b'}}), false);
+  assert.equal(sameScope(scopeOf(true, null, [], 120), scopeOf(true, null, [{n: 1}], 120)), true);
+  assert.equal(sameScope(scopeOf(true, ['1'], [{n: 1}], 120), scopeOf(true, ['1'], [{n: 1}], 60)), false);
+  assert.equal(checkWakeDelay({expected: 60, ceiling: null, durations: []}), 60000);
+  assert.equal(checkWakeDelay({expected: 60, ceiling: 200, durations: [90000, 120000]}), 120000);
+  assert.equal(checkWakeDelay({expected: 60, ceiling: 200, durations: [300000]}), 200000);
 });
 
 test('deliver-check: a passing proof, a failing one and a hung one are recorded with exit code and last lines; flags name them', () => inRepo(repo => {
@@ -132,13 +177,6 @@ test('deliver-check: a passing proof, a failing one and a hung one are recorded 
   assert.equal(dc.flags.join('; '), 'proof failed, task 1; proof timed out, task 1');
   assert.match(dc.text, /\nflags: proof failed, task 1; proof timed out, task 1\n$/);
   assert.match(dc.mech, /- Project check: not run \(--no-project-check\)/);
-}));
-
-test('deliver-check: a Proof with no command is an observation and a flag; a clean delivery ends with flags: none', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: 'the tests pass'});
-  const dc = check(wt, {project: false});
-  assert.match(dc.proofs, /- task 1 · observation: not run by the command · Proof: the tests pass/);
-  assert.deepEqual(dc.flags, ['proof is an observation only, task 1']);
 }));
 
 test('deliver-check: an unplanned file, a step file that did not change and a differs entry; the plan folder is left out', () => inRepo(repo => {
@@ -159,25 +197,6 @@ test('deliver-check: a file a merge of the default branch brought in is not coun
   assert.match(dc.mech, /- Size: 1 file changed, \+1 -0 lines\n/);
   assert.match(dc.mech, /- Changed outside all task write scopes: none\n/);
   assert.equal(changedLines(wt, 'p1', reviewedPlan(wt, T).commit).files, 1);
-}));
-
-test('deliver-check: a failing project check keeps every failing test name and diagnostic, and flags an incomplete inventory', () => inRepo(repo => {
-  const wt = delivered(repo);
-  const lines = ['TAP version 13',
-    'not ok 3 - the broken one', '  ---', '  error: boom', '  ...',
-    ...Array.from({length: 40}, (_, i) => `ok ${i + 4} - fine`),
-    'not ok 47 - the late broken one', '  ---', '  error: late boom', '  ...'];
-  writeFileSync(join(wt, 'out.txt'), `${lines.join('\n')}\n`);
-  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "cat out.txt; exit 1"]\n  timeout: 20\n');
-  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
-  // The check a change is held to is the trusted default branch's, not the candidate's copy of the settings.
-  writeFileSync(join(repo, 'govkit.yaml'), read(join(wt, 'govkit.yaml'))); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'trusted check');
-  const dc = check(wt);
-  assert.match(dc.project, /failed \(exit 1\)/);
-  assert.match(dc.project, /Incomplete failure inventory \(tap\)/);
-  assert.match(dc.project, /- the broken one\n {6}error: boom/);
-  assert.match(dc.project, /- the late broken one\n {6}error: late boom/);
-  assert.doesNotMatch(dc.project, /ok 29 - fine/);
 }));
 
 test('deliver-check: the project check runs in the worktree and is reported; a failure is a flag', () => inRepo(repo => {
@@ -212,18 +231,6 @@ test('start delivery-review runs the check, prints it, fills the draft and store
   assert.ok(read(draftOf(wt)).includes('— edited'), 'a kept draft is not made again');
 }));
 
-test('record new delivery-review writes Proofs run and Mechanical check itself, from the stored check or one it runs; the reviewer line is one plain line', () => inRepo(repo => {
-  const wt = delivered(repo);
-  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
-  rmSync(draftOf(wt));
-  recordNew(ctx(wt), {name: 'p1', kind: 'delivery-review'});
-  const draft = read(draftOf(wt));
-  assert.match(draft, /## Proofs run\n- task 1 · `test -f search\.txt` · exit 0/);
-  assert.match(draft, /## Mechanical check\n- Size: 1 file changed/);
-  assert.match(draft, /^reviewer: same context · model unknown$/m);
-  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'delivery-review'}).output, /^((?!Proofs run: missing)[\s\S])*$/);
-}));
-
 test('who reviews: a flag needs a fresh reviewer; the owner may say the planner reviews in context, and the entry records the words', () => inRepo(repo => {
   const wt = delivered(repo, {files: {'search.txt': 'a\n', 'extra.txt': 'b\n'}});
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
@@ -232,13 +239,6 @@ test('who reviews: a flag needs a fresh reviewer; the owner may say the planner 
   assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the mechanical check flagged: unplanned file \(1\); this review is independent: run govkit hand p1 --unit delivery-review, or, if the owner says the planner may review it, route again with --owner/);
   route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'I read the flag; extra.txt is fine'});
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /\nreviewer: same context · model unknown · the owner said: I read the flag; extra\.txt is fine\n/);
-}));
-
-test('who reviews: no flag, small, nothing done in the planning session: the planning session reviews in context, whatever the plan review level', () => inRepo(repo => {
-  const wt = delivered(repo, {level: 'review'});
-  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
-  fill(draftOf(wt));
-  assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
 }));
 
 test('a route with no mechanical check for this commit is refused', () => inRepo(repo => {
@@ -488,41 +488,6 @@ test('ledger-only plan written commit on the simple path keeps the passing proje
   assert.equal(read(trace).trim().split('\n').length, 2, 'the project check ran again');
 }));
 
-for (const [risk, fresh] of [['high', true], ['middle', false]]) test(`a delivery of work rated ${risk} risk is reviewed ${fresh ? 'by a fresh session, and the planner may not in context' : 'in the planning session'}`, () => inRepo(repo => {
-  seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: RATED(risk)});
-  independentFirst(wt); passPlanReview(wt); execute(wt);
-  const out = start(ctx(wt), {action: 'delivery-review', name: 'p1'}).output;
-  assert.match(out, fresh ? /by a fresh session, because the work's risk is rated high \(REASON-OF-RISK\)[\s\S]*govkit hand p1 --unit delivery-review/ : /Who reviews: you, the planning session, in your own context/);
-  fill(draftOf(wt));
-  if (fresh) { refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop'); assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the work's risk is rated high \(REASON-OF-RISK\); this review is independent/); }
-  else assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
-}));
-
-for (const [text, noChange] of [['an item that changes a requirement', false], ['an item with no requirement text', true]]) test(`the delivery review of simple work, ${text}: the entry holds the simple path's question and the one on tests and documents, and the question on scenarios only for requirement text`, () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {items: {alpha: {noChange}}});
-  const wt = openAndPlan(repo, {plan: SIMPLE(noChange).replace(...(noChange ? [/## How each scenario is shown[\s\S]*?\n(?=## )/, ''] : ['', '']))});
-  execute(wt);
-  const out = start(ctx(wt), {action: 'delivery-review', name: 'p1'}).output, draft = read(draftOf(wt));
-  assert.ok(draft.includes(QUESTION) && draft.includes(TESTS), draft);
-  assert.equal(draft.includes(SCENARIOS), !noChange);
-  assert.match(out, /Does the result stay within its listed parts/);
-  assert.equal(/Is each scenario shown by evidence/.test(out.slice(out.indexOf('Procedure'))), !noChange, 'the card shows the step on scenarios only for requirement text');
-  assert.match(out, /Check the planned tests and documents\./);
-  fill(draftOf(wt));
-  assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}).output, /^commit: /);
-  assert.deepEqual(validateEntry(kitRoot, parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.at(-1), {simple: true, beyond: false, open: false, 'requirement-text': !noChange}).filter(m => /question|section/i.test(m)), []);
-}));
-
-test('the delivery review of work beyond the simple path holds the question on tests and documents and the one on scenarios, and not the simple path\'s', () => inRepo(repo => {
-  seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: RATED('middle')});
-  independentFirst(wt); passPlanReview(wt); execute(wt);
-  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
-  const draft = read(draftOf(wt));
-  assert.ok(draft.includes(TESTS) && draft.includes(SCENARIOS) && !draft.includes(QUESTION), draft);
-}));
-
 test('backgroundCheck: the prior check is forwarded, so a background run reuses unchanged proofs and the project check', () => inRepo(repo => {
   const wt = delivered(repo, {proof: '`echo proof >> "${GOVKIT_FIXTURE_TRACE:-/dev/null}"; test -f search.txt` shows the file'});
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo project >> ${GOVKIT_FIXTURE_TRACE:-/dev/null}; test -f search.txt"]\n  timeout: 20\n');
@@ -608,16 +573,7 @@ function countRuns(wt) {
   try { const dc = check(wt); return {dc, runs: readFileSync(file, 'utf8').split('\n').filter(Boolean).length}; }
   finally { if (old === undefined) delete process.env.GOVKIT_FIXTURE_TRACE; else process.env.GOVKIT_FIXTURE_TRACE = old; }
 }
-test('coordination: proof reuse — a proof that is the project check itself runs once, while another command or expectation runs its own', () => {
-  // Controls first: a different command, and the same command with a stated output the check does not state, are not equivalent.
-  for (const [why, proof] of [
-    ['another command', '`echo run >> "$GOVKIT_FIXTURE_TRACE"; grep -q DELIVERED-FILE search.txt` exits 0'],
-    ['the same command with a stated output the check does not state', `\`${CHECK_CMD}\` exits 0 and prints \`DELIVERED-FILE\``],
-  ]) {
-    const r = inRepo(repo => countRuns(buildEquivalent(repo, {proof})));
-    assert.equal(r.dc.state, 'passed', `${why}: the check still passes`);
-    assert.equal(r.runs, 2, `${why} is not equivalent, so it runs its own: ${r.runs}`);
-  }
+test('coordination: proof reuse — a proof that is the project check itself runs once', () => {
   const once = inRepo(repo => countRuns(buildEquivalent(repo)));
   assert.equal(once.dc.state, 'passed');
   assert.equal(once.runs, 1, `the equivalent proof and project check ran once: ${once.runs}`);

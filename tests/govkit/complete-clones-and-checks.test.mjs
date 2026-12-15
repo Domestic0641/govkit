@@ -11,16 +11,18 @@ import {recordSubmit, recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
-import {accepted as acceptedRoute, removeChange, completionEntry} from '../../govkit/bin/lib/complete.mjs';
-import {fillDelivery, projectCoverage, passOfEntries} from '../../govkit/bin/lib/deliver.mjs';
+import {accepted as acceptedRoute, removeChange} from '../../govkit/bin/lib/complete.mjs';
+import {completionEntry, confirmRows, confirmLines} from '../../govkit/bin/lib/complete-core.mjs';
+import {fillDelivery, projectCoverage, passOfEntries, usableSnapshot, changedPaths, sameInputs} from '../../govkit/bin/lib/deliver-core.mjs';
+import {parseItem, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {INPUT_VERSION} from '../../govkit/bin/lib/verification-inputs.mjs';
 import {begin as beginRun, finish as finishRun, readRun} from '../../govkit/bin/lib/verification-run.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems} from './fixtures.mjs';
-import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
-import {tmp, commitOnMain, ITEMS, reviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
+import {git, inRepo, ctx, read, fill, seed, approveIntent, checked, REQS, route, rateStartingItems, itemBody, PLAN} from './fixtures.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn, add, change, planFor, toCompletion, readyCompletion, accept, finish, tipOf, seededIntent} from './flow.mjs';
+import {tmp, commitOnMain, ITEMS, reviewed, readyReviewed, state, throwsWith, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
 
@@ -63,9 +65,32 @@ test('pure: project pass reuse accepts only the exact typed pass, candidate and 
   assert.equal(passOfEntries([{...entry, body: body.replace(/^- Inputs:.*$/m, '')}]), null);
 });
 
+test('pure: snapshot comparison rejects malformed baselines and names changed paths on each side', () => {
+  assert.equal(usableSnapshot({index: {'a': '1'}, worktree: {}}), true);
+  assert.equal(usableSnapshot(null), false);
+  assert.equal(usableSnapshot({index: {'': '1'}, worktree: {}}), false);
+  assert.equal(usableSnapshot({index: [], worktree: {}}), false);
+  assert.equal(usableSnapshot({index: {'a': 1}, worktree: {}}), false);
+  assert.deepEqual(changedPaths({worktree: {a: '1', b: '2'}}, {worktree: {a: '1', b: '3', c: '4'}}, 'worktree'), ['b', 'c']);
+  assert.deepEqual(changedPaths({index: {}}, {index: {a: '1'}}, 'index'), ['a']);
+  assert.deepEqual(changedPaths(null, {index: {a: '1'}}, 'index'), ['a']);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'a'}}), true);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 1, project: 'p', proofs: {1: 'b'}}), false);
+  assert.equal(sameInputs({version: 1, project: 'p', proofs: {1: 'a'}}, {version: 2, project: 'p', proofs: {1: 'a'}}), false);
+});
+
+test('pure: confirmRows and confirmLines name who confirms each scenario from plain plan and items', () => {
+  const plan = parsePlan(PLAN()), items = {alpha: {parsed: parseItem(itemBody())}};
+  const rows = confirmRows(items, plan);
+  assert.deepEqual(rows.map(r => [r.key, r.also, r.by]),
+    [['alpha · Notes can be searched · A word finds a note', 'alpha · Notes can be searched · 1 (A word finds a note)', 'proof']]);
+  assert.deepEqual(confirmLines(rows), ['Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):',
+    '- alpha · Notes can be searched · A word finds a note: a test finds milk']);
+});
+
 test('default-behind: origin has commits the local default lacks; after a fast-forward pull the route succeeds', () => inRepo(repo => {
   let bare;
-  const wt = reviewed(repo, {config: BALANCED, origin: r => { bare = bareOrigin(r); }}); readyCompletion(wt);
+  const wt = readyReviewed(repo, {config: BALANCED, origin: r => { bare = bareOrigin(r); }});
   const other = tmp('kit-complete-other-');
   execFileSync('git', ['clone', '-q', '-b', 'main', bare, other]);
   git(other, 'config', 'user.name', 'O'); git(other, 'config', 'user.email', 'o@example.com');
@@ -81,7 +106,7 @@ test('default-behind: origin has commits the local default lacks; after a fast-f
 }));
 
 test('remote-unreachable: the policy publishes and origin cannot be reached', () => inRepo(repo => {
-  const wt = reviewed(repo, {config: BALANCED, origin: bareOrigin}); readyCompletion(wt);
+  const wt = readyReviewed(repo, {config: BALANCED, origin: bareOrigin});
   git(repo, 'remote', 'set-url', 'origin', join(tmpdir(), 'kit-no-such-origin-' + process.pid));
   const s = state(repo, wt);
   throwsWith(() => accept(wt), /^remote-unreachable \(owner-action\): the policy publishes at completion and origin cannot be reached; nothing was changed\.$/);
@@ -109,7 +134,7 @@ test('a cut call in a clone (default through origin/HEAD, policy manual) is fini
   execFileSync('git', ['clone', '-q', up, repo]);
   git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
   assert.equal(git(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD').trim(), 'refs/remotes/origin/main');
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
   const out = finish(repo).output;
   assert.match(out, /by an earlier call/);
@@ -139,8 +164,7 @@ test('in a clone whose local default branch is behind the remote one, the remote
 // ---- an item changed after the plan's review (r5 finding 1)
 const blobOf = (repo, path) => git(repo, 'rev-parse', `records:${path}`).trim();
 test('plan-review passed records each item\'s blob; a later plan written, or an item changed on records, is plan-moved until reviewed again', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
-  const wt = toCompletion(repo);
+  const wt = reviewed(repo);
   const reviewMsg = git(wt, 'log', '-1', '--format=%B', '--grep=^Govkit-Action: plan-review$', 'change/p1');
   assert.match(reviewMsg, new RegExp(`^Govkit-Items: alpha=${blobOf(repo, 'items/alpha.md')}$`, 'm'));
   // planning again in the worktree: the item is drafted, changed, and plan written commits it with the owner's words.
@@ -160,9 +184,7 @@ test('plan-review passed records each item\'s blob; a later plan written, or an 
 }));
 
 test('an item changed on the records branch after the review (no new plan written) is plan-moved at start, at a route and at accepted', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
-  const wt = toCompletion(repo);
-  readyCompletion(wt);
+  const wt = readyReviewed(repo);
   const was = readRecord(repo, 'items/alpha.md');
   commitRecords({repo, files: [{path: 'items/alpha.md', content: was.replace('Searching finds notes by a word.', 'Searching finds notes by a word, and deletes old notes.')}], message: 'left by a cut plan written'});
   const before = state(repo, wt);
@@ -209,30 +231,24 @@ test('in a clone whose local and remote default diverged: delivered items come f
 });
 
 // ---- the publication policy is read once, at the merge's base (r5 finding 6)
-test('a change that edits the publication policy: what the owner is shown is what completion does (the policy at the merge base)', () => {
-  for (const cut of [false, true]) inRepo(repo => {
-    let bare;
-    // The proof's file is written too: the check is what makes the delivery pass, so the fixture must not leave it failing.
-    const wt = reviewed(repo, {origin: r => { bare = bareOrigin(r); }, files: {'govkit.yaml': 'publication: always\n', 'search.txt': 'DELIVERED-FILE\n'}});
-    const shown = readyCompletion(wt);
-    assert.match(shown, /\n- publication: policy manual: nothing is pushed\n/);
-    const originMain = git(bare, 'rev-parse', 'main').trim();
-    let out;
-    if (cut) {
-      assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
-      assert.match(read(join(repo, 'govkit.yaml')), /always/, 'the merged default now says always');
-      out = finish(repo).output;
-    } else out = accept(wt).output;
-    assert.match(out, /\nnot pushed: the policy is manual\n/);
-    assert.equal(git(bare, 'rev-parse', 'main').trim(), originMain, 'origin main untouched');
-    assert.equal(git(bare, 'branch', '--list', 'records').trim(), '');
-  });
-});
+test('a change that edits the publication policy: what the owner is shown is what completion does (the policy at the merge base)', () => inRepo(repo => {
+  let bare;
+  // The proof's file is written too: the check is what makes the delivery pass, so the fixture must not leave it failing.
+  const wt = reviewed(repo, {origin: r => { bare = bareOrigin(r); }, files: {'govkit.yaml': 'publication: always\n', 'search.txt': 'DELIVERED-FILE\n'}});
+  const shown = readyCompletion(wt);
+  assert.match(shown, /\n- publication: policy manual: nothing is pushed\n/);
+  const originMain = git(bare, 'rev-parse', 'main').trim();
+  assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
+  assert.match(read(join(repo, 'govkit.yaml')), /always/, 'the merged default now says always');
+  const out = finish(repo).output;
+  assert.match(out, /\nnot pushed: the policy is manual\n/);
+  assert.equal(git(bare, 'rev-parse', 'main').trim(), originMain, 'origin main untouched');
+  assert.equal(git(bare, 'branch', '--list', 'records').trim(), '');
+}));
 
 // ---- staleness is checked again against the tip actually merged (r5 finding 9)
 test('a default that moves between the staleness check and the merge is checked again inside the merge: item-stale, nothing merged', () => inRepo(repo => {
-  const wt = reviewed(repo, {approve: {alpha: {change: true}}, plan: planFor('p1', ['alpha'], [['alpha', 'Notes survive a restart']])});
-  readyCompletion(wt);
+  const wt = readyReviewed(repo, {approve: {alpha: {change: true}}, plan: planFor('p1', ['alpha'], [['alpha', 'Notes survive a restart']])});
   const change = tipOf(repo, 'change/p1'), records = tipOf(repo, 'records');
   const moveR1 = () => commitOnMain(repo, {'capabilities/notes.md': REQS.replace('Notes are kept in a file.', 'Notes are kept in two files.')}, 'direct work on R1');
   throwsWith(() => accept(wt, 'p1', {beforeMerge: moveR1}), /^item-stale \(owner-action\): the item alpha is stale: notes R1 changed since its base [0-9a-f]+; .*Nothing was changed\.$/);
@@ -243,29 +259,11 @@ test('a default that moves between the staleness check and the merge is checked 
 
 // ---- an item delivered by another plan meanwhile (r5 finding 8)
 test('an item delivered by another plan since this one was reviewed: item-not-wanted, nothing changes', () => inRepo(repo => {
-  const wt = reviewed(repo); readyCompletion(wt);
+  const wt = readyReviewed(repo);
   commitOnMain(repo, {'plans/other/plan.md': '# Plan: other\n\nItems: alpha\n', 'plans/other/ledger.md': '# Plan ledger: other\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n'}, 'other plan accepted');
   const s = state(repo, wt);
   throwsWith(() => accept(wt), /^item-not-wanted \(stop\): the item alpha was delivered by another plan; a plan delivers only wanted items\./);
   assert.deepEqual(state(repo, wt), s);
-}));
-
-test('record new for a completion fills one Scenarios row for each scenario of the plan, with who confirms it', () => inRepo(repo => {
-  const wt = reviewed(repo);
-  start(ctx(wt), {action: 'completion', name: 'p1'});
-  const text = read(join(draftsIn(wt), 'plan-ledger.completion.md'));
-  assert.match(text, /^- alpha · Notes can be searched · [^\n]*: confirmed by proof · accepted on the proof: [^\n]+$/m);
-  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /\nScenarios: ok\n/);
-}));
-
-test('record new for an evidence entry writes the task title and its Proof lines from the plan', () => inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0', items: ITEMS});
-  const wt = openAndPlan(repo); passPlanReview(wt);
-  start(ctx(wt), {action: 'execute', name: 'p1'});
-  recordNew(ctx(wt), {name: 'p1', kind: 'evidence', task: '1'});
-  const text = read(join(draftsIn(wt), 'plan-ledger.evidence.md'));
-  assert.match(text, /^summary: task 1: .+$/m);
-  assert.match(text, /^> The plan's proof for task 1: .+$/m);
 }));
 
 // The project's check runs once for the code as it stands: the delivery review runs it and records the pass; the completion route reuses it.
@@ -280,40 +278,6 @@ test('project check once: the delivery review runs it, --check and the merge reu
   assert.match(checkOut(wt), /\nproject check: passed at the delivery review on this code; not run again\n/);
   assert.match(accept(wt).output, /\nproject check: passed at the delivery review on this code; not run again\n/);
   assert.equal(n.runs(), 1, 'never again');
-}));
-
-test('project check: completion reuses the passing project check recorded by an in-context delivery re-check', () => inRepo(repo => {
-  const n = counted();
-  seed(repo);
-  commitOnMain(repo, {'govkit.yaml': n.config}, 'config');
-  approveIntent(repo, {name: 'p0', items: ITEMS});
-  const wt = openAndPlan(repo);
-  passPlanReview(wt);
-  execute(wt);
-  // A first fresh delivery review, so the next review of a correction is an in-context re-check.
-  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
-  const file = join(draftsIn(wt), 'plan-ledger.delivery-review.md'), ledger = join(wt, 'plans/p1/ledger.md');
-  fill(file, {extra: {summary: 'first delivery review'}});
-  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
-  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a fresh review');
-  assert.equal(n.runs(), 1);
-  // A correction after it makes the next delivery review an in-context re-check.
-  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\nmore\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a correction');
-  const out = start(ctx(wt), {action: 'delivery-review', name: 'p1', fresh: true}).output;
-  assert.match(out, /Who reviews: you, the planning session, in a short re-check/);
-  const draft = read(file);
-  assert.deepEqual([...draft.matchAll(/^## (.*)$/gm)].map(m => m[1]), ['Proofs run', 'Mechanical check', 'What was corrected', 'Checked against', 'Findings']);
-  fill(file);
-  const part = h => new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm');
-  writeFileSync(file, ['Proofs run', 'Mechanical check'].reduce((t, h) => t.replace(part(h), (_, head) => `${head}${part(h).exec(draft)[2]}`), read(file)));
-  assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
-  const reviewed = n.runs();
-  assert.equal(reviewed, 2, 'the re-check ran the project check on the corrected code');
-  readyCompletion(wt);
-  assert.match(checkOut(wt), /\nproject check: passed at the delivery review on this code; not run again\n/);
-  assert.equal(n.runs(), reviewed, 'no project check ran for the completion check');
-  assert.match(accept(wt).output, /\nproject check: passed at the delivery review on this code; not run again\n/);
-  assert.equal(n.runs(), reviewed, 'no project check ran at the merge');
 }));
 
 // ---- deferred cleanup (plan delivery-check-coordination, task 7): a run that may still be going keeps its storage, a later

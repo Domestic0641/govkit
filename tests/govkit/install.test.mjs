@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {locateBlock, withBlock, blockText, BEGIN, END, parseManifest, sha256} from '../../govkit/bin/lib/install.mjs';
+import {inRepo} from './fixtures.mjs';
 
 const here = join(import.meta.dirname, '..', '..');
 const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], {encoding: 'utf8'});
@@ -26,12 +27,16 @@ const snapshot = (dir, names) => Object.fromEntries(names.map(n => [n, existsSyn
 const PROJECT_AGENTS = '# My project\n\nOur own instructions, kept as written.\n';
 const PROJECT_YAML = 'publication: balanced\n';
 const CAPABILITY = '# notes\n\n## Requirements\n';
-// A project: its own files committed, on main.
-function project(prefix = 'govkit-proj-') {
-  const d = repo(prefix);
+// Turns a repository into a project: its own files committed, on main.
+function initProject(d) {
   mkdirSync(join(d, 'capabilities'));
   writeFileSync(join(d, 'AGENTS.md'), PROJECT_AGENTS); writeFileSync(join(d, 'govkit.yaml'), PROJECT_YAML); writeFileSync(join(d, 'capabilities', 'notes.md'), CAPABILITY);
   git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'first');
+}
+// A project: its own files committed, on main.
+function project(prefix = 'govkit-proj-') {
+  const d = repo(prefix);
+  initProject(d);
   return d;
 }
 const OWN = ['AGENTS.md', 'govkit.yaml', 'capabilities/notes.md'];
@@ -85,8 +90,9 @@ describe('the rules block', () => {
 });
 
 describe('install', () => {
-  test('a fresh install runs the kit, writes only the kit\'s files, commits nothing and says what it wrote', () => {
-    const p = project(), commits = git(p, 'rev-list', '--count', 'HEAD');
+  test('a fresh install runs the kit, writes only the kit\'s files, commits nothing and says what it wrote', () => inRepo(p => {
+    initProject(p);
+    const commits = git(p, 'rev-list', '--count', 'HEAD');
     const r = install(p);
     assert.equal(r.status, 0, r.stderr);
     for (const f of ['govkit/install.json', 'govkit/install-manifest.txt', 'govkit/bin/govkit.mjs', 'bin/govkit']) assert.ok(existsSync(join(p, f)), f);
@@ -110,10 +116,10 @@ describe('install', () => {
     assert.ok(!('govkit/install.json' in rec.files) && rec.block.length === 64);
     assert.equal(rec.launcher, sha256(readFileSync(join(p, 'bin', 'govkit'))), 'the record holds the launcher\'s hash');
     assert.equal(parseManifest(readFileSync(join(p, 'govkit', 'install-manifest.txt'), 'utf8')).includes('install-manifest.txt'), true);
-  });
+  }));
 
-  test('a release installed in a project runs: status works there, and a first command needs no records branch', () => {
-    const p = project();
+  test('a release installed in a project runs: status works there, and a first command needs no records branch', () => inRepo(p => {
+    initProject(p);
     assert.equal(install(p, '--version', 'govkit-v0.1.0').status, 0);
     commitAll(p);
     assert.ok(existsSync(join(p, 'govkit', 'bin', 'lib', 'old-helper.mjs')), '--version names the release');
@@ -121,34 +127,40 @@ describe('install', () => {
     assert.equal(s.status, 0, s.stderr);
     assert.match(s.stdout, /## Capabilities/);
     assert.equal(git(p, 'branch', '--list', 'records').trim(), '', 'the first command made no records branch');
-  });
+  }));
 
   test('settings: written with the defaults only when the project has none; .gitignore gains /.govkit/ and a working file is ignored', () => {
-    const p = repo('govkit-proj-'); writeFileSync(join(p, 'README.md'), 'x\n'); writeFileSync(join(p, '.gitignore'), 'node_modules/'); commitAll(p, 'first');
-    assert.equal(install(p).status, 0);
-    assert.match(readFileSync(join(p, 'govkit.yaml'), 'utf8'), /^publication: manual$/m);
-    assert.equal(readFileSync(join(p, '.gitignore'), 'utf8'), 'node_modules/\n/.govkit/\n');
-    mkdirSync(join(p, '.govkit', 'drafts'), {recursive: true}); writeFileSync(join(p, '.govkit', 'drafts', 'x.md'), 'draft\n');
-    assert.ok(!git(p, 'status', '--porcelain').includes('.govkit'));
-    const q = project(); writeFileSync(join(q, '.gitignore'), '/.govkit/\n'); commitAll(q, 'ignore');
-    assert.equal(install(q).status, 0); assert.equal(readFileSync(join(q, '.gitignore'), 'utf8'), '/.govkit/\n');
+    inRepo(p => {
+      writeFileSync(join(p, 'README.md'), 'x\n'); writeFileSync(join(p, '.gitignore'), 'node_modules/'); commitAll(p, 'first');
+      assert.equal(install(p).status, 0);
+      assert.match(readFileSync(join(p, 'govkit.yaml'), 'utf8'), /^publication: manual$/m);
+      assert.equal(readFileSync(join(p, '.gitignore'), 'utf8'), 'node_modules/\n/.govkit/\n');
+      mkdirSync(join(p, '.govkit', 'drafts'), {recursive: true}); writeFileSync(join(p, '.govkit', 'drafts', 'x.md'), 'draft\n');
+      assert.ok(!git(p, 'status', '--porcelain').includes('.govkit'));
+    });
+    inRepo(q => {
+      initProject(q); writeFileSync(join(q, '.gitignore'), '/.govkit/\n'); commitAll(q, 'ignore');
+      assert.equal(install(q).status, 0); assert.equal(readFileSync(join(q, '.gitignore'), 'utf8'), '/.govkit/\n');
+    });
   });
 
   test('refusals change nothing and say what to do', () => {
     const refuses = (p, re, ...args) => { const before = files(p), r = install(p, ...args); assert.notEqual(r.status, 0); assert.match(r.stderr, re); assert.deepEqual(files(p), before, 'nothing was written'); return r; };
     const loose = mk('govkit-loose-');
     refuses(loose, /not the top folder of a git checkout/);
-    const sub = project(); mkdirSync(join(sub, 'inner')); refuses(join(sub, 'inner'), /not the top folder of a git checkout/);
-    const oldKit = project(); mkdirSync(join(oldKit, '.openspec-kit')); refuses(oldKit, /old kit.*\.openspec-kit/);
-    const osgk = project(); writeFileSync(join(osgk, 'osgk'), '#!/bin/sh\n'); refuses(osgk, /old kit.*osgk/);
-    const theirs = project(); mkdirSync(join(theirs, 'govkit')); writeFileSync(join(theirs, 'govkit', 'mine.txt'), 'm'); refuses(theirs, /govkit exists but is not an install of the kit/);
-    const launch = project(); mkdirSync(join(launch, 'bin')); writeFileSync(join(launch, 'bin', 'govkit'), '#!/bin/sh\necho mine\n'); refuses(launch, /bin\/govkit exists and is not the kit's launcher/);
+    inRepo(sub => { initProject(sub); mkdirSync(join(sub, 'inner')); refuses(join(sub, 'inner'), /not the top folder of a git checkout/); });
+    inRepo(oldKit => { initProject(oldKit); mkdirSync(join(oldKit, '.openspec-kit')); refuses(oldKit, /old kit.*\.openspec-kit/); });
+    inRepo(osgk => { initProject(osgk); writeFileSync(join(osgk, 'osgk'), '#!/bin/sh\n'); refuses(osgk, /old kit.*osgk/); });
+    inRepo(theirs => { initProject(theirs); mkdirSync(join(theirs, 'govkit')); writeFileSync(join(theirs, 'govkit', 'mine.txt'), 'm'); refuses(theirs, /govkit exists but is not an install of the kit/); });
+    inRepo(launch => { initProject(launch); mkdirSync(join(launch, 'bin')); writeFileSync(join(launch, 'bin', 'govkit'), '#!/bin/sh\necho mine\n'); refuses(launch, /bin\/govkit exists and is not the kit's launcher/); });
     refuses(kit, /the kit's own repository/);
-    const broken = project(); writeFileSync(join(broken, 'AGENTS.md'), `${BEGIN}\nhalf a block\n`); refuses(broken, /markers-broken.*END marker.*missing/);
-    const two = project(); writeFileSync(join(two, 'AGENTS.md'), `${blockText('a')}${blockText('b')}`); refuses(two, /markers-broken.*two/);
-    const done = project(); assert.equal(install(done).status, 0); const r = install(done); assert.match(r.stderr, /already installed.*bin\/govkit update/);
-    const bad = project(); assert.match(install(bad, '--version', 'govkit-v9.9.9').stderr, /no release govkit-v9\.9\.9; it has govkit-v0\.1\.0, govkit-v0\.2\.0/);
-    const inProject = run(done, join(done, 'govkit', 'bin', 'govkit.mjs'), 'install', project()); assert.match(inProject.stderr, /not-the-kit/);
+    inRepo(broken => { initProject(broken); writeFileSync(join(broken, 'AGENTS.md'), `${BEGIN}\nhalf a block\n`); refuses(broken, /markers-broken.*END marker.*missing/); });
+    inRepo(two => { initProject(two); writeFileSync(join(two, 'AGENTS.md'), `${blockText('a')}${blockText('b')}`); refuses(two, /markers-broken.*two/); });
+    inRepo(done => {
+      initProject(done); assert.equal(install(done).status, 0); const r = install(done); assert.match(r.stderr, /already installed.*bin\/govkit update/);
+      const inProject = run(done, join(done, 'govkit', 'bin', 'govkit.mjs'), 'install', project()); assert.match(inProject.stderr, /not-the-kit/);
+    });
+    inRepo(bad => { initProject(bad); assert.match(install(bad, '--version', 'govkit-v9.9.9').stderr, /no release govkit-v9\.9\.9; it has govkit-v0\.1\.0, govkit-v0\.2\.0/); });
   });
 });
 
@@ -166,12 +178,13 @@ function change(p, name, {worktree = true, plan = true, files = {}, message} = {
 const tip = (p, ref) => git(p, 'rev-parse', ref).trim();
 const holds = (p, branch, ref = 'main') => { try { git(p, 'merge-base', '--is-ancestor', ref, branch); return true; } catch { return false; } };
 const installed = (version = 'govkit-v0.1.0') => { const p = project(); assert.equal(install(p, '--version', version).status, 0); commitAll(p); return p; };
+const installedIn = (repo, version = 'govkit-v0.1.0') => { initProject(repo); assert.equal(install(repo, '--version', version).status, 0); commitAll(repo); return repo; };
 const bare = () => { const d = mk('govkit-origin-'); git(d, 'init', '-q', '--bare'); return d; };
 const reportOf = r => r.stdout.trim().split('\n').at(-1);
 
 describe('update and version', () => {
-  test('version names the release, then a kit file once it differs; an update refuses on edits and replaces the kit, committing it on main', () => {
-    const p = installed();
+  test('version names the release, then a kit file once it differs; an update refuses on edits and replaces the kit, committing it on main', () => inRepo(p => {
+    installedIn(p);
     assert.ok(existsSync(join(p, 'govkit', 'standards', 'testing-guide.md')), 'first release installed the old guide');
     const before = snapshot(p, OWN.slice(1));
     let v = cli(p, 'version'); assert.equal(v.status, 0, v.stderr);
@@ -212,10 +225,13 @@ describe('update and version', () => {
     assert.equal(reportOf(u), 'Report: govkit-v0.2.0 -> govkit-v0.2.0 · merged: none · skipped: none · pushed: none');
     assert.equal(Number(git(p, 'rev-list', '--count', 'main')), commits + 1, 'a current project gets no commit');
     u = cli(p, 'update', '--version', 'govkit-v0.1.0'); assert.notEqual(u.status, 0); assert.match(u.stderr, /earlier than govkit-v0\.2\.0/);
-  });
+  }));
 
   test('the launcher is replaced, refused when edited, and replaced without a recorded hash when it matches a launcher a release wrote; version names a differing one', () => {
-    const p = installed(), launcher = join(p, 'bin', 'govkit');
+    let ok;
+    inRepo(p => {
+    installedIn(p);
+    const launcher = join(p, 'bin', 'govkit');
     const rec = () => JSON.parse(readFileSync(join(p, 'govkit', 'install.json'), 'utf8'));
     assert.equal(rec().launcher, sha256(readFileSync(launcher)), 'the record holds the launcher\'s hash');
     writeFileSync(launcher, readFileSync(launcher, 'utf8') + '# mine\n'); commitAll(p, 'edit the launcher');
@@ -226,15 +242,19 @@ describe('update and version', () => {
     // an old record: no launcher hash, and a launcher that is the kit's
     const r = rec(); delete r.launcher; writeFileSync(join(p, 'govkit', 'install.json'), JSON.stringify(r, null, 2) + '\n'); commitAll(p, 'an old record');
     assert.doesNotMatch(cli(p, 'version').stdout, /launcher/);
-    let ok = cli(p, 'update'); assert.equal(ok.status, 0, ok.stderr); assert.equal(rec().launcher, sha256(readFileSync(launcher)));
+    ok = cli(p, 'update'); assert.equal(ok.status, 0, ok.stderr); assert.equal(rec().launcher, sha256(readFileSync(launcher)));
+    });
     // an old record and a launcher that is not the kit's is refused
-    const q = installed(); const rq = JSON.parse(readFileSync(join(q, 'govkit', 'install.json'), 'utf8')); delete rq.launcher;
+    inRepo(q => {
+    installedIn(q); const rq = JSON.parse(readFileSync(join(q, 'govkit', 'install.json'), 'utf8')); delete rq.launcher;
     writeFileSync(join(q, 'govkit', 'install.json'), JSON.stringify(rq, null, 2) + '\n'); writeFileSync(join(q, 'bin', 'govkit'), '#!/bin/sh\necho mine\n'); commitAll(q, 'x');
     ok = cli(q, 'update'); assert.notEqual(ok.status, 0); assert.match(ok.stderr, /launcher bin\/govkit was edited/);
+    });
   });
 
   test('a merged change branch, one with no govkit plan and one whose plan ended do not block an update; a main checkout off main or dirty is refused with nothing changed', () => {
-    const p = installed();
+    inRepo(p => {
+    installedIn(p);
     change(p, 'merged'); git(p, 'merge', '-q', '--no-edit', 'change/merged');
     change(p, 'noplan', {plan: false});
     const ended = change(p, 'ended', {files: {}, message: 'withdrawn: ended (plan ended)\n\nGovkit-Action: planning\nGovkit-Route: withdrawn\nGovkit-Target: plan ended\nGovkit-To: withdrawn\nGovkit-Session: s1'});
@@ -242,8 +262,10 @@ describe('update and version', () => {
     const heads = ['change/merged', 'change/noplan', 'change/ended'].map(b => tip(p, b));
     const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr); assert.match(reportOf(u), /merged: none · skipped: none/);
     assert.deepEqual(['change/merged', 'change/noplan', 'change/ended'].map(b => tip(p, b)), heads, 'leftover branches are left alone');
+    });
     // off main, then dirty: each refused, nothing changed
-    const q = installed(), head = tip(q, 'HEAD');
+    inRepo(q => {
+    installedIn(q); const head = tip(q, 'HEAD');
     git(q, 'checkout', '-q', '-b', 'side');
     let r = cli(q, 'update'); assert.notEqual(r.status, 0); assert.match(r.stderr, /on side.*default branch main/); assert.equal(tip(q, 'HEAD'), head);
     git(q, 'checkout', '-q', 'main'); writeFileSync(join(q, 'notes.txt'), 'mine\n');
@@ -251,6 +273,7 @@ describe('update and version', () => {
     assert.ok(existsSync(join(q, 'govkit', 'bin', 'lib', 'old-helper.mjs')), 'nothing was written');
     rmSync(join(q, 'notes.txt'));
     assert.equal(cli(q, 'update').status, 0);
+    });
   });
 
   test('main is pushed to origin under balanced, not under manual; under always the merged change branches go too', () => {
@@ -269,8 +292,8 @@ describe('update and version', () => {
     assert.equal(tip(x.o, 'refs/heads/change/work'), tip(x.p, 'change/work')); assert.match(reportOf(x.r), /pushed: main, change\/work$/);
   });
 
-  test('an update brings open changes along: a clean one with a worktree, one with no worktree, and names the conflicting, edited and busy ones; a later run catches a freed one up', () => {
-    const p = installed();
+  test('an update brings open changes along: a clean one with a worktree, one with no worktree, and names the conflicting, edited and busy ones; a later run catches a freed one up', () => inRepo(p => {
+    installedIn(p);
     writeFileSync(join(p, 'shared.txt'), 'base\n'); commitAll(p, 'shared');
     const a = change(p, 'clean'), b = change(p, 'bare', {worktree: false});
     const c = change(p, 'clash', {files: {'shared.txt': 'theirs\n'}}), d = change(p, 'edited'), e = change(p, 'busy');
@@ -293,46 +316,47 @@ describe('update and version', () => {
     assert.ok(holds(p, d.branch) && holds(p, e.branch), 'both were merged once they were free'); assert.ok(!holds(p, c.branch));
     assert.match(reportOf(u2), /merged: change\/busy, change\/edited · skipped: change\/clash \(the merge conflicts\)/);
     agents([]);
-  });
+  }));
 
-  test('Paseo that cannot be read skips nothing and is said once', () => {
-    const p = installed(), a = change(p, 'one'), b = change(p, 'two');
+  test('Paseo that cannot be read skips nothing and is said once', () => inRepo(p => {
+    installedIn(p); const a = change(p, 'one'), b = change(p, 'two');
     const r = spawnSync(process.execPath, [join(p, 'govkit', 'bin', 'govkit.mjs'), 'update'], {cwd: p, encoding: 'utf8', env: {...GIT_ENV, GOVKIT_PASEO_CLI: join(stubDir, 'no-such-paseo')}});
     assert.equal(r.status, 0, r.stderr); assert.equal(r.stdout.split('Paseo could not be read').length - 1, 1);
     assert.ok(holds(p, a.branch) && holds(p, b.branch));
-  });
+  }));
 
-  test('an update from an unreadable source changes nothing and says how to name another', () => {
-    const p = installed();
+  test('an update from an unreadable source changes nothing and says how to name another', () => inRepo(p => {
+    installedIn(p);
     const u = cli(p, 'update', '--from', join(tmpdir(), 'govkit-no-such-repository'));
     assert.notEqual(u.status, 0); assert.match(u.stderr, /could not be read.*--from <repository>/);
     assert.equal(git(p, 'status', '--porcelain').trim(), '');
     assert.equal(cli(p, 'update', '--from', kit).status, 0, 'a --from source works');
-  });
+  }));
 
   test('version in the kit\'s own repository says it is the source and names the latest tag; elsewhere it says the kit is missing', () => {
     const v = run(kit, kitCli, 'version'); assert.equal(v.status, 0, v.stderr);
     assert.match(v.stdout, /own repository.*latest release is govkit-v0\.2\.0/);
-    const p = project(); const n = run(p, kitCli, 'version'); assert.notEqual(n.status, 0); assert.match(n.stderr, /not installed here/);
+    inRepo(p => { initProject(p); const n = run(p, kitCli, 'version'); assert.notEqual(n.status, 0); assert.match(n.stderr, /not installed here/); });
   });
 });
 
 describe('the visible notice, the commit hooks line and the check notice', () => {
   const NOTICE = "> Managed by govkit. This section is replaced on every update; put the project's own rules outside it.";
   const NO_CHECK = /This project names no check: nothing is run before a merge\./;
-  const withYaml = (yaml, version = 'govkit-v0.1.0') => { const p = project(); writeFileSync(join(p, 'govkit.yaml'), yaml); commitAll(p, 'settings'); assert.equal(install(p, '--version', version).status, 0); return p; };
 
   test('the block starts with the visible notice, once, and the repository\'s own block carries it', () => {
     assert.ok(blockText('## Rules\n').startsWith(`${BEGIN}\n${NOTICE}\n\n`));
     assert.equal(blockText(`${NOTICE}\n\n## Rules\n`), blockText('## Rules\n'), 'a release that renders the line itself does not double it');
-    const p = project(); assert.equal(install(p).status, 0);
-    assert.ok(readFileSync(join(p, 'AGENTS.md'), 'utf8').startsWith(`${BEGIN}\n${NOTICE}\n\n`));
+    inRepo(p => {
+      initProject(p); assert.equal(install(p).status, 0);
+      assert.ok(readFileSync(join(p, 'AGENTS.md'), 'utf8').startsWith(`${BEGIN}\n${NOTICE}\n\n`));
+    });
     const own = readFileSync(join(here, 'AGENTS.md'), 'utf8');
     assert.ok(own.includes(`\n${BEGIN}\n${NOTICE}\n\n`), 'this repository\'s own block');
   });
 
-  test('an update over a block that lacks the notice replaces it, and does not take it for an edit', () => {
-    const p = installed();
+  test('an update over a block that lacks the notice replaces it, and does not take it for an edit', () => inRepo(p => {
+    installedIn(p);
     const f = join(p, 'AGENTS.md'), text = readFileSync(f, 'utf8'), old = text.replace(`${NOTICE}\n\n`, '');
     assert.notEqual(old, text);
     writeFileSync(f, old);
@@ -343,32 +367,38 @@ describe('the visible notice, the commit hooks line and the check notice', () =>
     const now = readFileSync(f, 'utf8');
     assert.ok(now.includes(`${BEGIN}\n${NOTICE}\n\n`) && now.endsWith(PROJECT_AGENTS));
     assert.equal(git(p, 'status', '--porcelain').trim(), '');
-  });
+  }));
 
-  test('an update that commits says the commit hooks were not run, and the Report stays the last line; one that commits nothing does not say it', () => {
-    const p = installed();
+  test('an update that commits says the commit hooks were not run, and the Report stays the last line; one that commits nothing does not say it', () => inRepo(p => {
+    installedIn(p);
     const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
     assert.match(u.stdout, /The project's commit hooks were not run for this commit, because it holds only the kit's files\./);
     assert.match(reportOf(u), /^Report: govkit-v0\.1\.0 -> govkit-v0\.2\.0 /);
     const again = cli(p, 'update'); assert.equal(again.status, 0, again.stderr);
     assert.doesNotMatch(again.stdout, /commit hooks/);
-  });
+  }));
 
   test('install and update say once that no check is named, and say nothing when a command or none is set', () => {
-    const p = project(), r = install(p); assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, NO_CHECK); assert.ok(r.stdout.trim().split('\n').at(-1).startsWith('This project names no check'), 'the last line of the install');
-    commitAll(p);
-    const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
-    assert.match(u.stdout, NO_CHECK); assert.equal(u.stdout.trim().split('\n').at(-2).startsWith('This project names no check'), true, 'just before the Report line');
-    assert.match(reportOf(u), /^Report: /);
-    for (const yaml of ['check:\n  command: ["node", "-e", "1"]\n', 'check:\n  none: "a documentation project"\n']) {
-      const q = withYaml(yaml, 'govkit-v0.1.0'); commitAll(q);
+    inRepo(p => {
+      initProject(p); const r = install(p); assert.equal(r.status, 0, r.stderr);
+      assert.match(r.stdout, NO_CHECK); assert.ok(r.stdout.trim().split('\n').at(-1).startsWith('This project names no check'), 'the last line of the install');
+      commitAll(p);
+      const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
+      assert.match(u.stdout, NO_CHECK); assert.equal(u.stdout.trim().split('\n').at(-2).startsWith('This project names no check'), true, 'just before the Report line');
+      assert.match(reportOf(u), /^Report: /);
+    });
+    for (const yaml of ['check:\n  command: ["node", "-e", "1"]\n', 'check:\n  none: "a documentation project"\n']) inRepo(q => {
+      initProject(q); writeFileSync(join(q, 'govkit.yaml'), yaml); commitAll(q, 'settings'); assert.equal(install(q, '--version', 'govkit-v0.1.0').status, 0); commitAll(q);
       const i = cli(q, 'version'); assert.equal(i.status, 0);
       const v = cli(q, 'update'); assert.equal(v.status, 0, v.stderr); assert.doesNotMatch(v.stdout, NO_CHECK);
-    }
-    const fresh = project(); writeFileSync(join(fresh, 'govkit.yaml'), 'check:\n  none: "no tests here"\n'); commitAll(fresh, 'settings');
-    const r2 = install(fresh); assert.equal(r2.status, 0, r2.stderr); assert.doesNotMatch(r2.stdout, NO_CHECK);
-    const fresh2 = project(); writeFileSync(join(fresh2, 'govkit.yaml'), 'check:\n  command: ["a"]\n'); commitAll(fresh2, 'settings');
-    assert.doesNotMatch(install(fresh2).stdout, NO_CHECK);
+    });
+    inRepo(fresh => {
+      initProject(fresh); writeFileSync(join(fresh, 'govkit.yaml'), 'check:\n  none: "no tests here"\n'); commitAll(fresh, 'settings');
+      const r2 = install(fresh); assert.equal(r2.status, 0, r2.stderr); assert.doesNotMatch(r2.stdout, NO_CHECK);
+    });
+    inRepo(fresh2 => {
+      initProject(fresh2); writeFileSync(join(fresh2, 'govkit.yaml'), 'check:\n  command: ["a"]\n'); commitAll(fresh2, 'settings');
+      assert.doesNotMatch(install(fresh2).stdout, NO_CHECK);
+    });
   });
 });

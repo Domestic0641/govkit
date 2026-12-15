@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, statSync, readFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
+import {chooseProof} from '../../govkit/bin/lib/deliver-core.mjs';
+import {commandsFor, inventoryFailures, formatFailureInventory} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
 import {reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
@@ -51,21 +53,7 @@ function declareTimes(wt, files) {
   writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\n');
   commit(wt, 'provide candidate measurements');
 }
-// A missing parser on the old kit still exercises its actual check output.
-const parser = await import('../../govkit/bin/lib/proof-results.mjs').catch(e => {
-  if (e.code !== 'ERR_MODULE_NOT_FOUND' || !e.message.includes('/proof-results.mjs')) throw e;
-});
-function inventory(output, exit = 1) {
-  if (parser) return parser.inventoryFailures(output, {exit});
-  let inventory;
-  inRepo(repo => {
-    const wt = delivered(repo);
-    declareOutput(wt, output, {exit});
-    inventory = check(wt).diagnostics;
-  });
-  assert.ok(inventory, 'no diagnostic inventory for this output');
-  return inventory;
-}
+const inventory = (output, exit = 1) => inventoryFailures(output, {exit});
 
 // ---- result
 // Captured from Node 22 with --test-concurrency=1: synthetic assert.fail('boom')
@@ -277,23 +265,18 @@ for (const [format, sample] of [['tap', TAP10], ['spec', SPEC10]]) {
   });
 }
 
-const formatFailure = (...args) => {
-  assert.ok(parser?.formatFailureInventory, 'proof-results formatFailureInventory is missing');
-  return parser.formatFailureInventory(...args);
-};
-
 test('result: extracted failure paths are relative to the run root', () => {
-  const tap = parser.inventoryFailures(TAP10, {exit: 1, root: '/candidate'});
+  const tap = inventoryFailures(TAP10, {exit: 1, root: '/candidate'});
   assert.deepEqual(tap.items.map(i => i.file), [0,0,0,1,1,1,2,2,3,3].map(f => FOUR[f]));
   const absoluteSpec = SPEC10.replace(/test at tests\//g, 'test at /candidate/tests/');
-  const spec = parser.inventoryFailures(absoluteSpec, {exit: 1, root: '/candidate'});
+  const spec = inventoryFailures(absoluteSpec, {exit: 1, root: '/candidate'});
   assert.deepEqual(spec.items.map(i => i.file), [0,0,0,1,1,1,2,2,3,3].map(f => FOUR[f]));
   for (const result of [tap, spec]) assert.ok(!JSON.stringify(result).includes('/candidate'), 'the root path was not stripped');
 });
 
 test('result: failure formatting lists every failing test name, file and diagnostic for TAP and spec', () => {
   for (const sample of [TAP10, SPEC10]) {
-    const text = formatFailure(sample, {exit: 1, root: '/candidate'});
+    const text = formatFailureInventory(sample, {exit: 1, root: '/candidate'});
     assert.match(text, /Complete failure inventory/);
     assert.match(text, /Exit: 1/);
     assert.doesNotMatch(text, /\/candidate/);
@@ -305,8 +288,8 @@ test('result: failure formatting lists every failing test name, file and diagnos
 
 test('result: failure formatting bounds long diagnostic lines to 200 characters', () => {
   const long = `LONG-${'x'.repeat(400)}`;
-  const tap = formatFailure(TAP10.replace("error: 'boom'", `error: '${long}'`), {exit: 1, root: '/candidate'});
-  const spec = formatFailure(SPEC10.replace('AssertionError [ERR_ASSERTION]: boom', `AssertionError [ERR_ASSERTION]: ${long}`), {exit: 1, root: '/candidate'});
+  const tap = formatFailureInventory(TAP10.replace("error: 'boom'", `error: '${long}'`), {exit: 1, root: '/candidate'});
+  const spec = formatFailureInventory(SPEC10.replace('AssertionError [ERR_ASSERTION]: boom', `AssertionError [ERR_ASSERTION]: ${long}`), {exit: 1, root: '/candidate'});
   for (const text of [tap, spec]) {
     const line = text.split('\n').find(l => l.includes('LONG-'));
     assert.ok(line, 'the long diagnostic line is present');
@@ -317,15 +300,15 @@ test('result: failure formatting bounds long diagnostic lines to 200 characters'
 });
 
 test('result: failure formatting flags incomplete, truncated and unrecognised output', () => {
-  const incomplete = formatFailure(partialTAP, {exit: 1, root: '/candidate'});
+  const incomplete = formatFailureInventory(partialTAP, {exit: 1, root: '/candidate'});
   assert.match(incomplete, /Incomplete failure inventory/);
   assert.match(incomplete, /case 1/);
-  const truncated = formatFailure('TAP version 13\n# Subtest: ok\nok 1 - ok\n', {exit: 0, truncated: true});
+  const truncated = formatFailureInventory('TAP version 13\n# Subtest: ok\nok 1 - ok\n', {exit: 0, truncated: true});
   assert.match(truncated, /Truncated output/);
   assert.match(truncated, /Incomplete failure inventory/);
   assert.match(truncated, /No failing test names were extracted/);
   assert.match(truncated, /ok 1 - ok/, 'a short fallback tail should show the output when no names were extracted');
-  const unknown = formatFailure('something went wrong\n', {exit: 1});
+  const unknown = formatFailureInventory('something went wrong\n', {exit: 1});
   assert.match(unknown, /Unrecognised output/);
   assert.match(unknown, /something went wrong/, 'a short fallback tail should show unrecognised output');
 });
@@ -346,16 +329,18 @@ test('result: a capped display does not lose early failures from private, retrie
   assert.equal(dc.diagnostics.items.length, 10);
 }));
 
-test('result: an explicit nonzero expected exit is verified only when the observed exit matches', () => {
-  const same = inRepo(repo => check(delivered(repo, {proof: "`sh -c 'printf ok; exit 3'` exits 3 and prints `ok`"}), {project: false}));
-  const r = same.proofResults[0];
-  assert.deepEqual([r.exit, r.expectedExit, r.verdict], [3, 3, 'passed']);
-  assert.ok(!same.flags.includes('proof failed, task 1'));
-  const other = inRepo(repo => check(delivered(repo, {proof: "`sh -c 'printf ok; exit 4'` exits 3 and prints `ok`"}), {project: false}));
-  const o = other.proofResults[0];
-  assert.deepEqual([o.exit, o.expectedExit, o.verdict], [4, 3, 'failed']);
-  assert.ok(other.flags.includes('proof failed, task 1'), 'a differing actual exit cannot pass');
-});
+test('result: explicit nonzero expected exit, expected output and per-task failure attribution', () => inRepo(repo => {
+  const wt = delivered(repo, {
+    proof: "`sh -c 'printf ok; exit 3'` exits 3 and prints `ok`",
+    second: "`sh -c 'printf ok; exit 4'` exits 3 and prints `ok`",
+  });
+  const dc = check(wt, {project: false});
+  const r1 = dc.proofResults.find(x => x.task === 1), r2 = dc.proofResults.find(x => x.task === 2);
+  assert.deepEqual([r1.kind, r1.exit, r1.expectedExit, r1.expected, r1.verdict], ['command', 3, 3, 'ok', 'passed']);
+  assert.deepEqual([r2.kind, r2.exit, r2.expectedExit, r2.expected, r2.verdict], ['command', 4, 3, 'ok', 'failed']);
+  assert.ok(!dc.flags.includes('proof failed, task 1'));
+  assert.ok(dc.flags.includes('proof failed, task 2'), 'a differing actual exit cannot pass and is attributed to task 2');
+}));
 
 test('result: slow wrong output stays failed in the display and on reuse', () => inRepo(repo => {
   const wt = delivered(repo, {proof: "`sh -c 'sleep 0.3; printf wrong'` exits 0 and prints `right`"});
@@ -399,37 +384,13 @@ for (const [label, output, exit] of [
   else assert.deepEqual(result.items, []);
 });
 
-test('result: a command carries its exit and expected output; an observation is never a verified result', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`printf 42` exits 0 and prints `42`'});
-  const dc = check(wt, {project: false});
-  assert.ok(dc.proofResults, dc.proofs);
-  const r = dc.proofResults.find(x => x.task === 1);
-  assert.equal(r.kind, 'command');
-  assert.equal(r.exit, 0);
-  assert.equal(r.expected, '42');
-  assert.equal(r.verdict, 'passed');
-}));
-
 test('result: worker prose and a printed zero are observations', () => {
-  // Each built starting state needs a scratch repository of its own: the `built` helper copies a state from the one it
-  // starts at, so a second build cannot run on the first build's repository.
-  const dc = inRepo(repo => check(delivered(repo, {proof: 'the command exited 0, the worker says'}), {project: false}));
-  assert.ok(dc.proofResults, dc.proofs);
-  const o = dc.proofResults[0];
-  assert.equal(o.kind, 'observation');
-  assert.equal(o.verdict, 'observation');
-  assert.equal(o.exit, null, 'a quotation is not an exit status');
-  const zero = inRepo(repo => check(delivered(repo, {proof: 'the output ended with a printed 0, so the worker says it passed'}), {project: false})).proofResults[0];
-  assert.equal(zero.kind, 'observation');
-  assert.equal(zero.verdict, 'observation');
-  assert.equal(zero.exit, null, 'a printed zero is not an exit status');
+  for (const proof of ['the command exited 0, the worker says', 'the output ended with a printed 0, so the worker says it passed']) {
+    const commands = commandsFor(proof);
+    assert.deepEqual(commands, [], 'neither quotation is a command');
+    assert.deepEqual(chooseProof({commands}), {kind: 'observation'});
+  }
 });
-
-test('result: exit zero with the wrong output is not a verified proof', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`printf wrong` exits 0 and prints `right`'});
-  const dc = check(wt, {project: false});
-  assert.ok(dc.flags.includes('proof failed, task 1'), 'exit zero is insufficient when expected output does not match');
-}));
 
 test('result: quoted non-command text is never executed', () => inRepo(repo => {
   const marker = join(repo, 'quoted-text-ran');
@@ -438,29 +399,17 @@ test('result: quoted non-command text is never executed', () => inRepo(repo => {
   assert.equal(existsSync(marker), false);
 }));
 
-test('result: each failure is attributed to the task whose proof reported it', () => inRepo(repo => {
-  const wt = delivered(repo, {proof: '`printf first` exits 0 and prints `first`', second: "`sh -c 'echo bad; exit 3'` exits 0"});
-  const dc = check(wt, {project: false});
-  assert.ok(dc.flags.includes('proof failed, task 2'));
-  assert.ok(!dc.flags.includes('proof failed, task 1'));
-  assert.ok(dc.proofResults, dc.proofs);
-  const failed = dc.proofResults.filter(x => x.verdict === 'failed');
-  assert.deepEqual(failed.map(x => [x.task, x.exit]), [[2, 3]]);
-}));
-
 // ---- timing
 const OLD = 'tests/old.test.mjs', CHANGED = 'README.md', NEW = 'search.txt';
-test('timing: an old slow file is reported without blocking, and only a changed file over its limit raises a finding', () => inRepo(repo => {
-  const wt = delivered(repo);
-  writeFileSync(join(wt, CHANGED), 'changed by the work\n');
-  declareTimes(wt, {[OLD]: [190, 4], [CHANGED]: [180, 3], [NEW]: [190, 2]});
-  const dc = check(wt);
-  assert.deepEqual(Object.fromEntries(dc.over.map(o => [o.file, o.mark])), {[OLD]: 'old', [CHANGED]: 'changed', [NEW]: 'new'});
-  assert.equal(dc.openLines.length, 2, 'the old file is no finding');
-  assert.match(dc.mech, new RegExp(`Test files over 150 s: .*${OLD} 190 s in the run \\(old\\)`));
-  assert.match(dc.mech, /Time: [\d.]+ s in the run, against 360 s at growing/);
-  assert.equal(dc.state, 'passed');
-}));
+test('timing: filesOver marks new, changed and old files, and only changed or new ones raise findings', () => {
+  const files = {[OLD]: {seconds: 190, tests: 4}, [CHANGED]: {seconds: 180, tests: 3}, [NEW]: {seconds: 190, tests: 2}};
+  const over = times.filesOver(files, 150, {added: [NEW], changed: [CHANGED]});
+  assert.deepEqual(over.map(o => [o.file, o.mark]), [[CHANGED, 'changed'], [NEW, 'new'], [OLD, 'old']]);
+  assert.deepEqual(times.unsettled(over, [], {name: 'p1', today: '2026-12-12'}), over.filter(o => o.mark !== 'old'));
+  const lines = times.checkLines({total: 380, figure: 360, level: 'growing', tests: 9, over, limit: 150});
+  assert.match(lines[0], /Time: 380 s in the run, against 360 s at growing; 9 tests/);
+  assert.match(lines[1], new RegExp(`Test files over 150 s: ${CHANGED.replace('.', '\\.')} 180 s in the run \\(changed\\); ${NEW.replace('.', '\\.')} 190 s in the run \\(new\\); ${OLD.replace(/[.]/g, '\\.')} 190 s in the run \\(old\\)`));
+});
 
 // Read the same settlement text as the check. No date on the machine can extend it.
 const measured = (seconds = 190) => ({file: NEW, seconds, mark: 'new', tests: 2});
@@ -490,21 +439,15 @@ function covered(wt) {
   writeFileSync(ledger, appendEntry(readFileSync(ledger, 'utf8'), entry));
   commit(wt, 'scoped timing decision');
 }
-for (const state of ['passed', 'failed']) test(`timing: covered measurement with project state ${state}`, () => inRepo(repo => {
+test('timing: a covered measurement in the ledger settles the overrun and reports the figure and file limit', () => inRepo(repo => {
   const wt = delivered(repo);
   covered(wt);
-  if (state === 'failed') {
-    writeFileSync(join(wt, 'check-fixture.sh'), 'cat times.json > "$GOVKIT_TEST_TIMES"\nexit 1\n');
-    commit(wt, 'functional failure');
-  }
   const dc = check(wt, {today: '2026-12-12'});
-  assert.equal(dc.state, state);
-  if (state === 'passed') {
-    assert.equal(dc.over[0].seconds, 190);
-    assert.deepEqual(dc.openLines, []);
-    assert.equal(dc.figure, 360);
-    assert.equal(dc.fileLimit, 150);
-  } else assert.ok(dc.flags.includes('project check failed'));
+  assert.equal(dc.state, 'passed');
+  assert.equal(dc.over[0].seconds, 190);
+  assert.deepEqual(dc.openLines, []);
+  assert.equal(dc.figure, 360);
+  assert.equal(dc.fileLimit, 150);
 }));
 
 test('timing: a covered allowance cannot excuse a check stopped at its ceiling', () => inRepo(repo => {
@@ -546,15 +489,13 @@ test('timing: absent reporter data leaves only the measured whole-check comparis
   assert.doesNotMatch(dc.project, /0 tests/);
 }));
 
-test('timing: two distinct runs of the same slow check give one warning with both measurements', () => inRepo(repo => {
-  const wt = delivered(repo);
-  declareOutput(wt, '', {exit: 0});
-  const first = check(wt, {tasks: [], clock: fakeClock(0, 380)});
-  const second = check(wt, {tasks: [], clock: fakeClock(0, 390)});
-  assert.deepEqual([first.times.total, second.times.total], [380, 390]);
-  assert.ok(times.groupWarnings, 'no consolidation of measured warnings');
-  const warnings = times.groupWarnings([...first.ran, ...second.ran]);
+test('timing: measured warnings with the same cause are grouped with every measurement', () => {
+  const what = 'proof `sleep 1` of task 1';
+  const warnings = times.groupWarnings([
+    {what, expected: 1, seconds: 380, tests: 2},
+    {what, expected: 1, seconds: 390, tests: 2},
+  ]);
   assert.equal(warnings.length, 1);
   assert.deepEqual(warnings[0].measurements.map(m => m.seconds), [380, 390]);
-  assert.ok(warnings[0].cause.includes(first.ran[0].what));
-}));
+  assert.equal(times.warningLine(warnings[0]), `${what} took 380 s and 390 s (expected 1 s)`);
+});

@@ -12,14 +12,16 @@ import {parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {hold, level} from '../../govkit/bin/lib/level.mjs';
-import {hand, handWait, status, sizeOf, packetDiffSection, settledFindings, meaningReReview, costLine} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, status} from '../../govkit/bin/lib/hand.mjs';
+import {sizeOf, packetDiffSection, settledFindings, meaningReReview, costLine} from '../../govkit/bin/lib/hand-core.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
+import {git, built, fill as fillFile, seed, checked, openChange, route, rateStartingItems, writeItem, itemBody, toMeaning, PLAN, kitRoot} from './fixtures.mjs';
 import {draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {openAndPlan, passPlanReview, planSimple, draftsIn} from './flow.mjs';
-import {made, fake, fakeResearch, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
+import {openAndPlan, passPlanReview, planSimple, draftsIn, seededIntent} from './flow.mjs';
+import {made, fake, fakeResearch, inRepo, ctx, fill, HPLAN, begin, question, planned, reviewed, deliveredAt, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
+import {started} from './action-shared.mjs';
 
 after(cleanup);
 
@@ -142,7 +144,7 @@ test('wait: when the launcher reports no cost, the worker\'s session log gives i
 }));
 
 test('a taken worker result files its improvements as offered follow-ups, once, and reports them', () => inRepo(repo => {
-  const wt = planned(repo); passReview(wt);
+  const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const {l} = fake(), t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), rf = join(wt, '.govkit', 'hand', t.id, 'result.md');
   writeResult(wt, t.id, {outcome: 'done'});
@@ -156,7 +158,7 @@ test('a taken worker result files its improvements as offered follow-ups, once, 
 }));
 
 test('C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change\'s one workspace after open', async () => { const svc = await service(); inRepo(repo => {
-  seed(repo); approveIntent(repo, {name: 'p0'});
+  seededIntent(repo, {name: 'p0'});
   const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fakeResearch(repo, {'agent update': {out: {}}, 'agent detach': {out: {}}});
   const s = start(ctx(repo, {launcher: l, env}), {action: 'planning', name: 'p1'});
   assert.match(s.output, /^session: renamed to main · p1$/m);
@@ -186,10 +188,8 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
 }); });
 
 test('C sessions at the yes: the caller is not renamed planning and is told the planner; the planner it started opens the change in its own folder and is not told it stays where it is', () => inRepo(repo => {
-  seed(repo);
   const {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}}), me = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
-  start(ctx(repo), {action: 'planning', name: 'p1'});
-  const d = join(repo, '.govkit', 'drafts', 'plan-p1');
+  const d = started(repo);
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fillFile(join(d, 'governance-ledger.approval.md'));
   rateStartingItems(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
   route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', check: true});
@@ -203,7 +203,7 @@ test('C sessions at the yes: the caller is not renamed planning and is told the 
 }));
 
 test('C after open a hand-over starts in the change\'s workspace, found and not made again; with the notice refused, the worker is detached as before and a failed detach is said', async () => { const svc = await service({status: 403, text: 'no'}); inRepo(repo => {
-  const wt = planned(repo); passReview(wt);
+  const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env};
   const {l, calls} = fake({'workspace ls': {out: [{workspaceId: 'wX', name: 'p1', cwd: wt}]}, 'agent detach': {err: 'nope', code: 1}});
@@ -220,10 +220,11 @@ test('C after open a hand-over starts in the change\'s workspace, found and not 
 const ME = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
 const runs = calls => calls().filter(c => c[0] === 'run');
 // The plan opened and written up to its `plan written` route, which is taken by the caller. Returns the worktree.
-function readyToWrite(repo, review) {
+function buildReadyToWrite(repo, review) {
   begin(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); rateStartingItems(ctx(repo), 'p1');
   return openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: HPLAN(review)}).worktree;
 }
+const readyToWrite = (repo, review) => built(repo, buildReadyToWrite, review);
 const planWritten = (wt, extra) => checked(ctx(wt, extra), {action: 'planning', ...P, route: 'plan written', owner: 'the meaning, yes'});
 const handDirs = wt => { try { return readdirSync(join(wt, '.govkit', 'hand')); } catch { return []; } };
 
@@ -267,8 +268,8 @@ test('route starts nothing, and names the command, with no launcher, outside a s
 
 // The plan written and passed on the fixture plan (its proof is real), the work done in the worktree and the execute action started with its evidence filled in;
 // `worker` is the evidence's worker ("this session" makes a fresh delivery review due).
-function deliverable(repo, worker, plan) {
-  seed(repo); approveIntent(repo);
+function buildDeliverable(repo, worker, plan) {
+  seededIntent(repo);
   const wt = openAndPlan(repo, plan ? {plan} : undefined); passPlanReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
   writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
@@ -277,6 +278,7 @@ function deliverable(repo, worker, plan) {
   writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
   return wt;
 }
+const deliverable = (repo, worker, plan) => built(repo, buildDeliverable, worker, plan);
 test('route starts the delivery review, after its mechanical check, when a fresh session is due, and otherwise prints the next command', () => {
   inRepo(repo => {
     const wt = deliverable(repo, 'this session'), {l, calls} = fake();
@@ -396,7 +398,7 @@ const REPAIR_MIXED = HPLAN()
   .replace(/Where: a worker(\n?)$/, 'Where: here$1')
   .replace('Mechanical: ineligible: the find command needs judgment about its wording', 'Mechanical: eligible\nProfile: cheap-executor: a mechanical edit a command proves');
 test('correction evidence guard: an ordinary and a loop repair hand carry only their task\'s own lines, keep the assignment, and refuse the planner-only task', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, REPAIR_MIXED); passReview(wt);
+  const wt = reviewed(repo, REPAIR_MIXED);
   start(ctx(wt), {action: 'execute', ...P});
   writeFileSync(join(wt, 'search.txt'), 'SEARCH\n'); writeFileSync(join(wt, 'README.md'), 'README\n');
   const evidence = join(drafts(wt), 'plan-ledger.evidence.md');
@@ -436,8 +438,7 @@ test('correction evidence guard: an ordinary and a loop repair hand carry only t
 test('coordination: hold continuity — a hold and its release keep the completed check and the passing review, and a substantive change still invalidates them', () => inRepo(repo => {
   // One task, whose proof the delivered file satisfies: the check has a passed proof and no flag.
   const plan = HPLAN().replace('`test -f search.txt` shows the file', '`test -f alpha.txt` shows the file').replace(/### 2\. Do more[\s\S]*$/, '');
-  const wt = planned(repo, undefined, false, plan);
-  passReview(wt); delivered(wt);
+  const wt = deliveredAt(repo, plan);
   const c = ctx(wt);
   start(c, {action: 'delivery-review', ...P});
   fill(join(drafts(wt), 'plan-ledger.delivery-review.md'));

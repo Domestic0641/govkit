@@ -1,6 +1,6 @@
 // Shared by the action-command tests: scratch repositories, refusals, and drafts filled as an agent would fill them.
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, lstatSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, lstatSync, cpSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -28,11 +28,40 @@ const initRepo = repo => {
   git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
   writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
 };
-// Runs fn(repo) in a scratch repository on branch main with one commit; removes it afterwards, even on failure.
+// One pristine one-commit main repository per test process, built lazily and removed when the process ends.
+let templateRepo = null, templateHooked = false;
+const removeTemplate = () => { if (templateRepo) { rmSync(templateRepo, {recursive: true, force: true}); templateRepo = null; } };
+const pristineTemplate = () => {
+  if (!templateRepo) {
+    if (!templateHooked) {
+      templateHooked = true;
+      process.on('exit', removeTemplate);
+      for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(1));
+    }
+    const dir = mkdtempSync(join(tmpdir(), 'kit-template-'));
+    try { initRepo(dir); templateRepo = dir; }
+    catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
+  }
+  return templateRepo;
+};
+// The cached pristine template folders still on disk (for the test of the helper).
+export const templateFolders = () => templateRepo ? [templateRepo] : [];
+// A cheap filesystem fingerprint of a fresh copy, used only to notice a case that changed the copy before its first `built` call.
+const treeToken = (dir, rel = '') => {
+  const parts = [];
+  for (const name of readdirSync(join(dir, rel)).sort()) {
+    const r = rel ? `${rel}/${name}` : name, f = join(dir, r), st = lstatSync(f);
+    parts.push(`${r}:${st.size}:${st.mtimeMs}:${st.mode}`);
+    if (st.isDirectory()) parts.push(treeToken(dir, r));
+  }
+  return parts.join(';');
+};
+const freshCopies = new Map();   // a fresh inRepo copy's folder → its fingerprint at copy time
+// Runs fn(repo) in a full copy of the pristine template repository; removes the copy afterwards, even on failure.
 export function inRepo(fn, prefix = 'kit-test-') {
   const repo = mkdtempSync(join(tmpdir(), prefix));
-  try { initRepo(repo); return fn(repo); }
-  finally { rmSync(repo, {recursive: true, force: true}); }
+  try { cpSync(pristineTemplate(), repo, {recursive: true}); freshCopies.set(repo, treeToken(repo)); return fn(repo); }
+  finally { freshCopies.delete(repo); rmSync(repo, {recursive: true, force: true}); }
 }
 
 // ---- built starting states: a state that costs seconds to build is built once per test process and copied into each case.
@@ -71,9 +100,18 @@ const pristine = repo => git(repo, 'for-each-ref', '--format=%(refname)').trim()
 // was last made by this helper and is unchanged since: any other call, and a call with an argument that is a function or a string naming a temporary path
 // (the case's own folder included), builds fresh in `repo`, as if the helper were not used. The built folders are removed when the process ends.
 export function built(repo, fn, ...args) {
-  const fresh = () => { tokens.delete(repo); return fn(repo, ...args); };
+  const fresh = () => { tokens.delete(repo); freshCopies.delete(repo); return fn(repo, ...args); };
   if (!plain(args)) return fresh();
-  const was = tokens.get(repo), from = was && was.fp === looks(repo) ? was.key : pristine(repo) ? 'init' : null;
+  const was = tokens.get(repo);
+  let from = was && was.fp === looks(repo) ? was.key : null;
+  if (from === null) {
+    const token = freshCopies.get(repo);
+    if (token !== undefined) {
+      freshCopies.delete(repo);
+      if (treeToken(repo) === token) from = 'init';
+    }
+    if (from === null) from = pristine(repo) ? 'init' : null;
+  }
   if (from === null) return fresh();
   const key = JSON.stringify([from, fn.name, args]);
   if (!states.has(key)) {
@@ -85,6 +123,7 @@ export function built(repo, fn, ...args) {
     } catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
   }
   const {dir, value} = states.get(key);
+  freshCopies.delete(repo);
   copyState(dir, repo);
   tokens.set(repo, {key, fp: looks(repo)});
   return swap(value, dir, repo);

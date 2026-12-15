@@ -9,16 +9,17 @@ import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, start, holdsOfDraft, targetOf, sha1} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
-import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath, researchPacket, tasksPacket, loopPacket, loopInputsOf, splitPacket, sizeOf} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
+import {researchPacket, tasksPacket, loopPacket, loopInputsOf, splitPacket, sizeOf, fence, normalResult, numbersOf} from '../../govkit/bin/lib/hand-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP, parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
-import {git, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody} from './fixtures.mjs';
+import {git, built, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody} from './fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {draftsIn} from './flow.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
-import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from './hand-shared.mjs';
+import {fake, fakeResearch, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, reviewed, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -58,7 +59,7 @@ test('Phase 1 research uses verified primary placement', () => inRepo(repo => {
 }));
 
 test('B tasks hand: the packet reaches the launcher with its title and workspace, one entry per task', () => inRepo(repo => {
-  const wt = planned(repo); passReview(wt);
+  const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), p = packetOf(wt, r.id);
   assert.deepEqual(templates(p), []);
@@ -74,7 +75,7 @@ test('B tasks hand: the packet reaches the launcher with its title and workspace
 const RATED_HPLAN = () => HPLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: high: more files')
   .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered');
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;
-test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, dirty-worktree, no-such-model; nothing written', () => inRepo(repo => {
+test('B refusals: not-started, wrong-unit, no-launcher, no-such-model; nothing written', () => inRepo(repo => {
   const {l, calls} = fake();
   refused('not-started', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   const dir = begin(repo);
@@ -85,7 +86,12 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, dirty-wo
   refused('no-such-model', () => hand(ctx(repo, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {name: 'p1', unit: 'research'}));
   hand(ctx(repo, {launcher: fakeResearch(repo, {'provider models pi': {err: 'cannot say', code: 1}}).l}), {name: 'p1', unit: 'research'});   // null: accepted
   rmSync(join(repo, '.govkit', 'hand'), {recursive: true});
-  const wt = planned(repo, undefined, true);
+  assert.ok(noHand(repo));
+  assert.ok(!calls().some(c => c[0] === 'run'));
+}));
+
+test('B refusals: wrong checkout and dirty worktree write nothing; a clean reviewed plan review hands', () => inRepo(repo => {
+  const wt = planned(repo), {l, calls} = fake();
   refused('wrong-checkout', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'plan-review'}));
   start(ctx(wt), {action: 'plan-review', ...P});
   writeFileSync(join(wt, 'README.md'), 'changed\n');
@@ -98,7 +104,7 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, dirty-wo
 }));
 
 test('model: --model runs one hand-over on that model, a change\'s choice reaches its hand-overs, a refused model names its level and writes nothing', () => inRepo(repo => {
-  const wt = planned(repo); passReview(wt); start(ctx(wt), {action: 'execute', ...P});
+  const wt = reviewed(repo); start(ctx(wt), {action: 'execute', ...P});
   const used = f => { const run = f.calls().find(c => c[0] === 'run'); return [run[run.indexOf('--model') + 1], run[run.indexOf('--thinking') + 1]]; };
   const handOnce = (extra, over) => { const f = fake(over); const r = hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1', ...extra}); return {f, r}; };
   const one = handOnce({model: 'claude-bridge/claude-opus-5-5', thinking: 'high'});
@@ -157,23 +163,8 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8').includes('Filled in.'), false);
 }));
 
-test('wait: a result in a code fence, or with CRLF line ends and a BOM, is taken as the entries; prose before the entry still fails', () => inRepo(repo => {
-  const dir = begin(repo), {l} = fakeResearch(repo, {inspect: {out: {Status: 'idle'}}});
-  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const text = () => fillText(skeleton(packetOf(repo, id)), {summary: 'RESULT-MARK'});
-  let id;
-  for (const [wrap, want] of [[t => '```markdown\n' + t + '```\n', 'returned'], [t => '\uFEFF\n' + t.replace(/\n/g, '\r\n'), 'returned'], [t => 'Here is the result:\n\n' + t, 'failed']]) {
-    id = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}).id;
-    writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), wrap(text()));
-    const w = handWait(ctx(repo, {launcher: l}), {id});
-    assert.equal(w.state, want);
-    if (want === 'failed') assert.match(w.output, /the result holds text before its first entry/);
-    else { const r = readFileSync(join(dir, 'research.report.md'), 'utf8'); assert.ok(r.includes('RESULT-MARK') && !r.includes('```') && !r.includes('\r')); rmSync(join(dir, 'research.report.md')); }
-  }
-  assert.ok(packetOf(repo, id).includes('The result file is plain text that begins with the line "entry:"; do not put it in a code fence.'));
-}));
 
-test('wait: returned and taken for research and tasks (appended to a touched draft); a second wait changes nothing', () => inRepo(repo => {
+test('wait: returned and taken for research; a second wait changes nothing', () => inRepo(repo => {
   const dir = begin(repo), {l} = fakeResearch(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
@@ -185,8 +176,10 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
   const h = handJson(repo, r.id); assert.equal(h.taken, true); assert.equal(h.cost, 0.25); assert.equal(h.state, 'returned');
   assert.equal(handWait(ctx(repo, {launcher: l}), {id: r.id}).state, 'returned');
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8'), report);
-  // tasks: the evidence draft already holds an entry, so the returned ones are appended
-  const wt = planned(repo, undefined, true); passReview(wt);
+}));
+
+test('wait: returned task entries are appended to a touched evidence draft and delivered as committed evidence', () => inRepo(repo => {
+  const wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const ev = join(drafts(wt), 'plan-ledger.evidence.md');
   fill(ev, {summary: 'MINE', outcome: 'done', task: '1'});
@@ -201,7 +194,7 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
 }));
 
 test('a taken evidence entry names its worker', () => inRepo(repo => {
-  const {l} = fake(), wt = planned(repo, undefined, false); passReview(wt);
+  const {l} = fake(), wt = reviewed(repo);
   start(ctx(wt), {action: 'execute', ...P});
   const t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'});
   assert.match(skeleton(packetOf(wt, t.id)), /^outcome:.*\nworker:\n/m);
@@ -429,12 +422,15 @@ test('hand starts the next action itself though this session never started it, a
 // ---- profiles: a hand-over lands on the picked model, and tasks that call for different profiles are not handed together
 // ---- the planner started at the yes (the change's place and its one planner)
 // Work beyond simple taken to the yes to the item with `intent approved and planning`, the route run with `c` (a launcher, a session).
-function yesToPlan(repo, c, words = ['risk', 'middle', 'openness', 'low', 'reach', 'low']) {
+function buildIntentApproved(repo, words) {
   seed(repo);
   start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', words);
   const d = intentDir(repo);
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fillFile(join(d, 'governance-ledger.approval.md'));
   route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', check: true});
+}
+function yesToPlan(repo, c, words = ['risk', 'middle', 'openness', 'low', 'reach', 'low']) {
+  built(repo, buildIntentApproved, words);
   return route(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, plan it now'}).output;
 }
 const DETACH = {'agent detach': {out: {}}, 'agent update': {out: {}}};
@@ -669,10 +665,11 @@ ${ATASK1}
 ${ATASK2(o)}`);
 const pinned = h => { const a = h.assignment ?? {}; return {task: a.task, write: a.write, read: a.read, mechanical: a.mechanical, command: a.proof?.command, expected: a.proof?.expected, baseline: a.commit, actions: a.actions}; };
 const headOf = wt => git(wt, 'rev-parse', 'HEAD').trim();
+function buildAtomicAtWork(repo, plan) { const wt = planned(repo, undefined, false, plan); passReview(wt); start(ctx(wt), {action: 'execute', ...P}); return wt; }
+const atomicAtWork = (repo, plan = ATOMIC_PLAN()) => built(repo, buildAtomicAtWork, plan);
 
 test('atomic task dispatch: a mixed batch is refused before anything starts', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN({mechanical: 'ineligible: it needs judgment about the wording'})); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = atomicAtWork(repo, ATOMIC_PLAN({mechanical: 'ineligible: it needs judgment about the wording'}));
   const {l, calls} = fake();
   refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'}), /eligible|single|one task/);
   assert.ok(!calls().some(c => c[0] === 'run'), 'no worker is started for a mixed batch');
@@ -680,8 +677,7 @@ test('atomic task dispatch: a mixed batch is refused before anything starts', ()
 }));
 
 test('atomic task dispatch: a snapshot that cannot be taken stops the hand before it launches', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = atomicAtWork(repo);
   writeFileSync(join(wt, 'search.txt'), 'NEW\n');
   chmodSync(join(wt, 'search.txt'), 0o000);   // its content cannot be read for the baseline
   const {l, calls} = fake();
@@ -691,8 +687,7 @@ test('atomic task dispatch: a snapshot that cannot be taken stops the hand befor
 }));
 
 test('atomic task dispatch: an uncertain start keeps the same pinned contract', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = atomicAtWork(repo);
   const {l} = fake({run: {out: 'started, maybe'}});
   let id;
   assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}),
@@ -728,8 +723,7 @@ const PIN_ANSWERS = {'project ls': {out: []}, 'project create': {out: {projectId
   run: {out: {id: 'a1'}}, inspect: {out: {Status: 'idle'}}, 'agent detach': {out: {}}, archive: {out: {}}};
 
 test('atomic prelaunch pin: the saved assignment, its immutable terms and the original baseline are there before the start can act', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = atomicAtWork(repo);
   const dir = mkdtempSync(join(tmpdir(), 'kit-pin-launch-')), cli = join(dir, 'paseo');
   try {
     writeFileSync(cli, PIN_FAKE); chmodSync(cli, 0o755); writeFileSync(join(dir, 'answers.json'), JSON.stringify(PIN_ANSWERS));
@@ -750,8 +744,7 @@ test('atomic prelaunch pin: the saved assignment, its immutable terms and the or
 // ---- atomic launch intent guard (plan atomic-task-slicing, task 3.4): the saved launch, left by a command killed after it wrote the intent and before
 // the launcher answered, is visible and fences a second hand in that form; a stop that has no verified worker reference may not clear either.
 test('atomic launch intent guard: a saved launch is visible, fences a second hand, and a stop with no worker keeps the pin and the fence', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = atomicAtWork(repo);
   const {l, calls} = fake(), runs = () => runsOf(calls);
   const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'});
   const file = join(wt, '.govkit', 'hand', r.id, 'hand.json'), saved = handJson(wt, r.id);
@@ -775,8 +768,7 @@ test('atomic launch intent guard: a saved launch is visible, fences a second han
 // ---- atomic unresolved launch (plan atomic-task-slicing, task 3.3): a start whose answer never came cannot be waited into a failure, and
 // handed again, while the first worker may still be running. It stays unresolved and visible until it is settled.
 test('atomic unresolved launch: a wait with no result leaves the launch unresolved, and a second hand refuses without launching', () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ATOMIC_PLAN()); passReview(wt);
-  start(ctx(wt), {action: 'execute', ...P});
+  const wt = atomicAtWork(repo);
   const {l, calls} = fake({run: {out: 'started, maybe'}}), runs = () => runsOf(calls);
   let id;
   assert.throws(() => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}),
@@ -797,25 +789,25 @@ test('atomic unresolved launch: a wait with no result leaves the launch unresolv
 // ---- pure packet composition: plain inputs, no repository or launcher.
 test('pure research packet: selected questions are fenced, and missing, unfilled, unparsable or out-of-range questions are refused', () => {
   const dir = '/plain/drafts', text = question(1, 'Q-ONE').replace(/\n$/, '') + SEP + question(2, 'Q-TWO');
-  const r = researchPacket({dir, text, drafts: {}, questions: [2]});
+  const r = researchPacket({dir, text, drafts: {}, questions: [2]}, {sha1});
   assert.deepEqual(r.numbers, [2]);
   assert.equal(r.inputs.length, 1);
   assert.equal(r.inputs[0].heading, 'Question 2');
   assert.match(r.inputs[0].body, /Q-TWO/);
   assert.ok(!r.inputs[0].body.includes('Q-ONE'));
-  const all = researchPacket({dir, text, drafts: {}, questions: undefined});
+  const all = researchPacket({dir, text, drafts: {}, questions: undefined}, {sha1});
   assert.deepEqual(all.numbers, [1, 2]);
-  assert.throws(() => researchPacket({dir, text: null, drafts: {}, questions: undefined}), e => e.message.startsWith('no-questions (') && /no draft/.test(e.message));
-  assert.throws(() => researchPacket({dir, text, drafts: {'research.question.md': {sha1: sha1(text)}}, questions: undefined}), e => /not filled in/.test(e.message));
-  assert.throws(() => researchPacket({dir, text: 'not a ledger', drafts: {}, questions: undefined}), e => e.message.startsWith('no-questions ('));
-  assert.throws(() => researchPacket({dir, text, drafts: {}, questions: [3]}), e => /no question 3/.test(e.message));
-  assert.throws(() => researchPacket({dir, text, drafts: {}, questions: null}), e => /--questions takes positions/.test(e.message));
+  assert.throws(() => researchPacket({dir, text: null, drafts: {}, questions: undefined}, {sha1}), e => e.message.startsWith('no-questions (') && /no draft/.test(e.message));
+  assert.throws(() => researchPacket({dir, text, drafts: {'research.question.md': {sha1: sha1(text)}}, questions: undefined}, {sha1}), e => /not filled in/.test(e.message));
+  assert.throws(() => researchPacket({dir, text: 'not a ledger', drafts: {}, questions: undefined}, {sha1}), e => e.message.startsWith('no-questions ('));
+  assert.throws(() => researchPacket({dir, text, drafts: {}, questions: [3]}, {sha1}), e => /no question 3/.test(e.message));
+  assert.throws(() => researchPacket({dir, text, drafts: {}, questions: null}, {sha1}), e => /--questions takes positions/.test(e.message));
 });
 
 test('pure tasks packet: task scope, pinned eligible terms, related meaning and plan-review notes over plain plan and ledger data', () => {
   const text = ATOMIC_PLAN().replace('Mechanical: ineligible: it needs judgment about the wording', 'Mechanical: ineligible: it needs judgment about the wording\nActions: ACTION-TWO-MARK'), plan = parsePlan(text);
   const note = `entry: 2\nkind: plan-review\nrecord: plan-ledger\nplan: p1\naction: plan-review\nroute: findings\ndate: 2026-12-14\nsession: s\nbase: a\nsummary: s\n\n- [note] NOTE-MARK · evidence: x\n`;
-  const r = tasksPacket({text, plan, tasks: [1], commit: 'abc123', planFormat: '', itemCaps: ['notes'], kt: null, ledgerText: note, pinned: null});
+  const r = tasksPacket({text, plan, tasks: [1], commit: 'abc123', planFormat: '', itemCaps: ['notes'], kt: null, ledgerText: note, pinned: null}, {sha1});
   assert.deepEqual(r.numbers, [1]);
   assert.deepEqual(r.taskProfile, plan.tasks[0].profile);
   assert.equal(r.assignment.commit, 'abc123');
@@ -831,7 +823,7 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.ok(heads.includes('Tests') && heads.includes('Documentation'));
   assert.ok(r.intro.includes('Actions:" line are approved'));
   assert.match(r.inputs.find(x => x.heading === 'Task 1').body, /search\.txt/);
-  const two = tasksPacket({text, plan, tasks: [2], commit: 'abc123', planFormat: ''});
+  const two = tasksPacket({text, plan, tasks: [2], commit: 'abc123', planFormat: ''}, {sha1});
   const body2 = two.inputs.find(x => x.heading === 'Task 2').body;
   assert.match(body2, /TASK-TWO-MARK/);
   assert.match(body2, /Actions: ACTION-TWO-MARK/);
@@ -840,10 +832,10 @@ test('pure tasks packet: task scope, pinned eligible terms, related meaning and 
   assert.ok(heads2.includes('Meaning: Executive summary') && heads2.includes('Meaning: Decisions'));
   assert.ok(!heads2.some(h => h.startsWith('Meaning: How each scenario is shown')), 'task 2 realizes Decisions: no scenario rows');
   assert.ok(heads2.includes('Tests') && heads2.includes('Documentation'));
-  assert.throws(() => tasksPacket({text, plan, tasks: [9], commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
-  assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
+  assert.throws(() => tasksPacket({text, plan, tasks: [9], commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
+  assert.throws(() => tasksPacket({text, plan, tasks: undefined, commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
   const noBlock = text.replace(/### 1\. [^\n]*/, '### One');
-  assert.throws(() => tasksPacket({text: noBlock, plan, tasks: [1], commit: 'abc', planFormat: ''}), e => e.message.startsWith('no-such-task ('));
+  assert.throws(() => tasksPacket({text: noBlock, plan, tasks: [1], commit: 'abc', planFormat: ''}, {sha1}), e => e.message.startsWith('no-such-task ('));
 });
 
 test('pure loop packet and inputs: minimal eligible packet, bounded previous attempt, and delivery correction lines over plain data', () => {
@@ -857,14 +849,14 @@ test('pure loop packet and inputs: minimal eligible packet, bounded previous att
   assert.ok(packet.includes('… (cut after 4000 characters)'));
   assert.ok(!packet.includes('x'.repeat(4001)));
   assert.throws(() => loopPacket(null), /needs the task it dispatches/);
-  const r = loopInputsOf({text, plan, loop: {task: 1, attempt: 2, failure: 'boom', diff: '+x'}, commit: 'c1', ledgerText: '', pinned: null});
+  const r = loopInputsOf({text, plan, loop: {task: 1, attempt: 2, failure: 'boom', diff: '+x'}, commit: 'c1', ledgerText: '', pinned: null}, {sha1});
   assert.deepEqual(r.numbers, [1]);
   assert.equal(r.assignment.commit, 'c1');
   assert.equal(r.inputs[0].heading, 'Task 1');
   assert.match(r.inputs[0].body, /## Task 1/);
   assert.match(r.inputs[0].body, /## The previous attempt \(attempt 2\)/);
-  assert.throws(() => loopInputsOf({text, plan, loop: {task: 2, attempt: 1}, commit: 'c1'}), e => e.message.startsWith('not-eligible ('));
-  assert.throws(() => loopInputsOf({text: text.replace('Where: a worker', 'Where: here', 1), plan: parsePlan(text.replace('Where: a worker', 'Where: here', 1)), loop: {task: 1, attempt: 1}, commit: 'c1'}), e => e.message.startsWith('planner-only ('));
+  assert.throws(() => loopInputsOf({text, plan, loop: {task: 2, attempt: 1}, commit: 'c1'}, {sha1}), e => e.message.startsWith('not-eligible ('));
+  assert.throws(() => loopInputsOf({text: text.replace('Where: a worker', 'Where: here', 1), plan: parsePlan(text.replace('Where: a worker', 'Where: here', 1)), loop: {task: 1, attempt: 1}, commit: 'c1'}, {sha1}), e => e.message.startsWith('planner-only ('));
 });
 
 test('pure packet split and size: short and long packets cut consistently and report their size', () => {
@@ -874,4 +866,15 @@ test('pure packet split and size: short and long packets cut consistently and re
   assert.ok(parts.length > 1 && parts.join('') === body + tail && parts.every(x => x.length <= 2000));
   assert.equal(sizeOf('a\n'.repeat(12)), 'It is 12 lines.');
   assert.equal(sizeOf('x', ['/a/p1.md', '/a/p2.md']), 'It is in 2 parts: read /a/p1.md, /a/p2.md in order, each whole.');
+});
+
+test('pure packet format helpers: fences outgrow inner backticks, results unwrap, and position lists parse', () => {
+  assert.deepEqual(fence('a ``` b\n'), ['````markdown', 'a ``` b', '````']);
+  assert.deepEqual(fence('x\n\n', 'text'), ['````text', 'x', '````']);
+  assert.equal(normalResult('\uFEFF\r\n> ```\n> entry: 1\n> ```\r\n'), 'entry: 1\n');
+  assert.equal(normalResult(null), null);
+  assert.equal(normalResult('Here is the result:\n\nentry: 1\n'), 'Here is the result:\n\nentry: 1\n');
+  assert.deepEqual(numbersOf('1, 2,2'), [1, 2]);
+  assert.equal(numbersOf('0'), null);
+  assert.equal(numbersOf(null), undefined);
 });

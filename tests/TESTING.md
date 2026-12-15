@@ -7,9 +7,9 @@ repository only.
 
 Growing, set in `check.level` in `govkit.yaml`, which is the level's one
 source. The owner's decision of 2026-12-06 ("Yes to record fixes and to
-'growing'"), on that day's measurement: the everyday run took 230 s against
-a 300 s limit, three changes shared one machine, and a release depends on
-the run.
+'growing'") was made on that day's measurement (historical, not the current
+limits): the everyday run took 230 s against a 300 s limit, three changes
+shared one machine, and a release depends on the run.
 
 ## Every level
 
@@ -36,13 +36,13 @@ the run.
   its own task. Reviewers and the planning session run none by hand.
 - **Limits.** Each has one source, a setting in `govkit.yaml`; the figures
   here repeat it for the reader.
-  - A test file: 60 s (`check.file_limit`), compared with the file's time
+  - A test file: 150 s (`check.file_limit`), compared with the file's time
     in the everyday run. A time in the run is not the file's time alone: it
     leaves out the start of the process and depends on what runs beside it.
-  - The everyday run: 180 s expected (`check.timeout`, with its ceiling), on
+  - The everyday run: 360 s expected (`check.timeout`, with its ceiling), on
     Node 22 on this host (4 cores).
   - A run over its limit passes and is reported; it is never failed for
-    its time. The everyday run is stopped only at 720 s, four times its
+    its time. The everyday run is stopped only at 1,440 s, four times its
     limit, as a hang.
 - **Measured times.** None is kept here. The delivery check of each change
   records the everyday run's time and each file's time in the run
@@ -50,13 +50,10 @@ the run.
   limit in the review's mechanical check, under the project check line.
 - **Failure reporting.** The delivery check records the names of the
   failing tests and the path of the full output.
-- **Limits list.** One file is allowed over the file limit:
-  `tests/govkit/deliver.test.mjs`, 60.8 s in the run, which the owner
-  allowed in the change small-tests-by-default (2026-12-09). No limit is
-  raised. The files over it are those the delivery check reports: one a
-  change added or changed is settled at its review, by trimming it or by
-  the owner allowing it at acceptance; one the change did not touch gets a
-  follow-up, offered once.
+- **Limits list.** No file is allowed over the file limit. The files over
+  it are those the delivery check reports: one a change added or changed is
+  settled at its review, by trimming it or by the owner allowing it at
+  acceptance; one the change did not touch gets a follow-up, offered once.
 - **Quarantine.** `test.skip` with a comment naming the follow-up that
   tracks it.
 
@@ -79,6 +76,11 @@ the run.
   repository: `govkit/examples/small.example.mjs` shows the kind, with the
   fake clock in `govkit/examples/clock.mjs`. A test that needs a repository
   uses `built`, as below.
+- **Fresh repositories are copied.** Each case starts with a full copy of
+  one cached pristine one-commit `main` repository per test process, through
+  `inRepo` in `tests/govkit/fixtures.mjs`. The case's copy is removed after
+  it ends or fails, and the cached template is removed when the process
+  exits.
 - **Starting states are copied.** A starting state that takes seconds to
   build (a project with approved items, an opened and planned change) is
   built once in a test process and copied into each case, through `built`

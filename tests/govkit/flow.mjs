@@ -72,15 +72,25 @@ export function buildOpenAndPlan(repo, {name = 'p1', items = ['alpha'], plan = P
   return wt;
 }
 export const openAndPlan = (repo, o) => built(repo, buildOpenAndPlan, o);
+// Cached stage snapshots after the plan: planned (open and plan written), reviewed (plan review passed), executed (executed and
+// delivered), delivered (delivery review passed). Each is built once per test process from plain-data arguments and copied per case.
+export const planned = (repo, o = {}) => built(repo, buildOpenAndPlan, o);
+function buildReviewedStage(repo, o = {}) { const wt = buildOpenAndPlan(repo, o); passPlanReview(wt, o.name ?? 'p1'); return wt; }
+export const reviewed = (repo, o = {}) => built(repo, buildReviewedStage, o);
+function buildExecutedStage(repo, o = {}) { const wt = buildReviewedStage(repo, o); execute(wt, o.name ?? 'p1', o.files); return wt; }
+export const executed = (repo, o = {}) => built(repo, buildExecutedStage, o);
+function buildDeliveredStage(repo, o = {}) { const wt = buildExecutedStage(repo, o); passDeliveryReview(wt, o.name ?? 'p1'); return wt; }
+export const delivered = (repo, o = {}) => built(repo, buildDeliveredStage, o);
 // Simple work by the new way: the owner's yes to what is wanted makes its place, and its plan is recorded under that yes with no second ask
 // (or under the owner's words, when given). Returns the change's folder and the output of plan written.
-export function planSimple(repo, {name = 'p1', plan, owner, seeded = false} = {}) {
+function buildPlanSimple(repo, {name = 'p1', plan, owner, seeded = false} = {}) {
   const wt = toMeaning(repo, {name, words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], seeded});
   start(ctx(wt), {action: 'planning', name}); draftPlan(ctx(wt), {name, items: 'alpha'});
   writeFileSync(join(wt, '.govkit', 'drafts', `plan-${name}`, 'plan.md'), plan);
   const out = route(ctx(wt), {action: 'planning', name, route: 'plan written', ...(owner ? {owner} : {})}).output;
   return {wt, out};
 }
+export const planSimple = (repo, o = {}) => built(repo, buildPlanSimple, o);
 export function passPlanReview(wt, name = 'p1') {
   start(ctx(wt), {action: 'plan-review', name});
   fill(join(draftsIn(wt, name), 'plan-ledger.plan-review.md'), {extra: {summary: 'PLAN-REVIEW-MARK'}});

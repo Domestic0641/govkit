@@ -7,7 +7,8 @@ import {writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} 
 import {dirname, join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan, loopTasks, startAdmission, nextDecision, itemsOf, draftPlanRefusal, freshPlanDecision} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan, meaningUnchanged, reviewedPlan, loopTasks} from '../../govkit/bin/lib/action.mjs';
+import {startAdmission, nextDecision, itemsOf, draftPlanRefusal, freshPlanDecision} from '../../govkit/bin/lib/action-core.mjs';
 import {deliverCheck, repairTasks} from '../../govkit/bin/lib/deliver.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
@@ -21,13 +22,17 @@ import {settle, findingsOf, readLedger} from '../../govkit/bin/lib/finding.mjs';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, toMeaning, route, rateStartingItems} from './fixtures.mjs';
+import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, toMeaning, route, rateStartingItems, built} from './fixtures.mjs';
 import {seededIntent, openAndPlan, passPlanReview, execute, draftsIn, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
-import {plan, take, draftItem, records, config, findingsOnDelivery} from './action-shared.mjs';
+import {plan, take, draftItem, records, config, findingsOnDelivery, started} from './action-shared.mjs';
 import {fake} from './hand-shared.mjs';
 import {mkdirSync as mkdirP} from 'node:fs';
 import {worktreeDir} from '../../govkit/bin/lib/paths.mjs';
+
+// The seeded project copied from a per-process built snapshot, for cases that only need its seed commit.
+function buildSeeded(repo) { seed(repo); }
+const seeded = repo => built(repo, buildSeeded);
 
 // ---- next
 test('next: with no name the project view and how to start; with a name, planning until a change is open', () => inRepo(repo => {
@@ -68,7 +73,7 @@ test('start planning at the intent stage: the three drafts in the primary checko
 }));
 
 test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   const o = plan(repo).output;
   const stepped = l => new RegExp('^\\d+\\. \\w+ `'+l+'`', 'm').test(o);
   for (const l of ['read-context', 'understand', 'shape-items', 'rate-starting', 'approve-intent']) assert.ok(stepped(l), l);
@@ -82,7 +87,7 @@ test('start planning at the intent stage prints the steps up to write-intent and
 }));
 
 test('start twice in one session with nothing committed between: the second prints what is new and one line instead of the card; --full, another session and no session print the card', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   const card = o => /^# Procedure$/m.test(o), notice = 'You hold the planning card (printed earlier in this session). To print it again: govkit start planning p1 --full\n';
   assert.ok(card(plan(repo).output));
   const again = plan(repo).output;
@@ -107,7 +112,7 @@ test('start twice in one session with nothing committed between: the second prin
 }));
 
 test('rule and standard print one text whole every time and note it for the session; an unknown name is refused with the names', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   const a = rule(ctx(repo), {name: 'findings'}).output;
   assert.ok(a.startsWith('## Rule `findings` · Findings\n\n') && a.includes('Two rounds, then the owner'));
   assert.equal(rule(ctx(repo), {name: 'findings'}).output, a, 'asked again, printed again');
@@ -128,9 +133,7 @@ test('rule and standard print one text whole every time and note it for the sess
 }));
 
 test('start: a restart keeps the drafts and the item drafts; --fresh replaces them', () => inRepo(repo => {
-  seed(repo);
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo), q = researchDraft(repo);
+  const dir = started(repo), q = researchDraft(repo);
   edit(q, 'summary:', 'summary: kept');
   draftItem(repo, 'alpha');
   plan(repo); firstLook(ctx(repo));
@@ -143,7 +146,7 @@ test('start: a restart keeps the drafts and the item drafts; --fresh replaces th
 }));
 
 test('start refuses what is not allowed, each before any write', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   refused('bad-name', () => start(ctx(repo), {action: 'planning', name: 'Bad Name'}), 'retry-safe');
   refused('worker-only', () => start(ctx(repo), {action: 'worker', name: 'p1'}), 'stop');
   assert.throws(() => start(ctx(repo), {action: 'purpose', name: 'p1'}), e => e instanceof Refusal && /^no-such-action \(retry-safe\): "purpose" is not an action/.test(e.message));
@@ -161,9 +164,8 @@ test('start refuses what is not allowed, each before any write', () => inRepo(re
 
 // ---- draft
 test('draft: a new item and a new purpose come from the templates; an existing one from its record', () => inRepo(repo => {
-  const base = seed(repo, {items: {alpha: {}}});
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo, {items: {alpha: {}}});
+  const base = git(repo, 'rev-parse', '--short', 'HEAD').trim();
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /^draft: .*item\.beta\.md\nfrom the template: a new item\n$/);
   const beta = read(join(dir, 'item.beta.md'));
   assert.match(beta, /^# <[^\n]*>\n\n## Why\n[\s\S]*\n## Record\n- entry: \?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n[\s\S]*^- authority: \(written by the command\)$\n^- base: [0-9a-f]+$\n^- summary:$\n^- status: wanted\n^- note:\n$/m);
@@ -193,9 +195,8 @@ test('draft refuses: not started, a bad kind or id, a draft that exists, an item
 
 // ---- intent approved
 test('intent approved: purposes, items, the approval and research in one records commit, with the owner\'s words and base', () => inRepo(repo => {
-  const base = seed(repo);
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo);
+  const base = git(repo, 'rev-parse', '--short', 'HEAD').trim();
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draftItem(repo, 'alpha');
   draftItem(repo, 'beta', itemBody({cap: 'tags', add: 'Notes have tags', deps: ['alpha']}));
@@ -229,9 +230,7 @@ test('intent approved: purposes, items, the approval and research in one records
 }));
 
 test('intent approved refuses: no owner, nothing drafted, no approval, a placeholder, a bad item, an authority filled in', () => inRepo(repo => {
-  seed(repo);
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo), appr = join(dir, 'governance-ledger.approval.md');
+  const dir = started(repo), appr = join(dir, 'governance-ledger.approval.md');
   refused('needs-owner', () => take(repo, 'intent approved'), 'owner-action');
   fill(appr);
   refused('nothing-drafted', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
@@ -259,16 +258,13 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
 }));
 
 test('intent approved: an approval is required once a purpose or an item is drafted', () => inRepo(repo => {
-  seed(repo);
-  plan(repo); firstLook(ctx(repo));
+  started(repo);
   draftItem(repo, 'alpha');
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-missing \(retry-safe\): a purpose or an item is drafted, so the approval is required/.test(e.message));
 }));
 
 test('an item delivered, dropped or in progress is not drafted over; a record that moved since the draft is changed', () => inRepo(repo => {
-  seed(repo, {items: {alpha: {}, beta: {add: 'B works'}, gamma: {add: 'G works'}, delta: {add: 'D works'}}});
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo, {items: {alpha: {}, beta: {add: 'B works'}, gamma: {add: 'G works'}, delta: {add: 'D works'}}});
   fill(join(dir, 'governance-ledger.approval.md'));
   // Drafted while open; then alpha is delivered (a plan on main with an accepted completion), gamma dropped, delta taken by a plan.
   draftItem(repo, 'alpha', itemBody({add: 'Other'}));
@@ -294,9 +290,7 @@ test('an item delivered, dropped or in progress is not drafted over; a record th
 }));
 
 test('intent routes: plan written needs a plan draft; withdrawn, blocked and findings commit research only', () => inRepo(repo => {
-  seed(repo);
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo);
   assert.throws(() => take(repo, 'plan written', {owner: 'yes'}), e => e instanceof Refusal && /^no-plan-draft \(retry-safe\): the plan is not drafted: govkit draft p1 plan --items <id>\[,<id>\]; the change is opened only on the owner's yes\. Nothing was committed\.$/.test(e.message));
   draftItem(repo, 'alpha');
   assert.throws(() => take(repo, 'blocked'), e => e instanceof Refusal && /^needs-owner-route \(retry-safe\): item\.alpha\.md records what the owner wants/.test(e.message));
@@ -313,8 +307,7 @@ test('intent routes: plan written needs a plan draft; withdrawn, blocked and fin
 }));
 
 test('intent approved is refused once the change is open; a planning route on a change branch for another plan is refused', () => inRepo(repo => {
-  seed(repo, {items: {alpha: {}}});
-  plan(repo); firstLook(ctx(repo));
+  started(repo, {items: {alpha: {}}});
   git(repo, 'branch', 'change/p1');
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): the change change\/p1 is open/.test(e.message));
 }));
@@ -366,7 +359,7 @@ test('item drop: needs the owner; refuses an item another wanted item depends on
 
 // ---- govkit.yaml
 test('govkit.yaml: the action\'s rules and read paths in the inputs, a missing path marked; a malformed file refuses', () => inRepo(repo => {
-  seed(repo);
+  seeded(repo);
   config(repo, 'publication: manual\nactions:\n  planning:\n    rules:\n      - Ask before naming a capability.\n    read:\n      - README.md\n      - docs/missing.md\n  execute:\n    rules:\n      - Not shown to planning.\n');
   const o = plan(repo).output;
   assert.match(o, /## Project rules for this action\n\n- Ask before naming a capability\.\n\nRead before you go on:\n- README\.md\n- docs\/missing\.md \(missing\)\n/);
@@ -403,8 +396,7 @@ test('govkit.mjs: the usage names the new commands; old forms are usage errors; 
 }));
 
 test('an item left without a summary gets its title; the approval\'s concerns and an empty Follow-ups read are written by the command', () => inRepo(repo => {
-  seed(repo); plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo);
   draftItem(repo, 'alpha'); writeItem(join(dir, 'item.alpha.md'), itemBody(), '');
   const got = submitDraft(join(dir, 'item.alpha.md'));
   assert.ok(got.complete && !/^summary/m.test(got.output), got.output);
@@ -417,8 +409,7 @@ test('an item left without a summary gets its title; the approval\'s concerns an
 }));
 
 test('a Follow-ups read left empty is incomplete while a follow-up is open for the capability', () => inRepo(repo => {
-  seed(repo); plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo);
   setFollowUp(ctx(repo), {id: addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id, status: 'open', owner: 'yes'});
   draftItem(repo, 'alpha');
   fill(join(dir, 'governance-ledger.approval.md'));
@@ -427,8 +418,7 @@ test('a Follow-ups read left empty is incomplete while a follow-up is open for t
 }));
 
 test('Follow-ups read is checked on the simple path for an offered follow-up, and passes once answered', () => inRepo(repo => {
-  seed(repo); plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo), file = join(dir, 'governance-ledger.approval.md');
+  const dir = started(repo), file = join(dir, 'governance-ledger.approval.md');
   const offered = addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id;
   draftItem(repo, 'alpha');
   fill(file);
@@ -453,9 +443,7 @@ test('start planning labels an owner-raised open follow-up [owner] and keeps the
 
 // ---- a record changed by another session between the checks and the commit (r5 finding 2)
 test('a concurrent change to an item or a purpose between the check and the commit is refused changed; a ledger is retried', () => inRepo(repo => {
-  seed(repo, {items: {alpha: {}}});
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo, {items: {alpha: {}}});
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   edit(join(dir, 'item.alpha.md'), 'It works.', 'It works, MINE.');
   fill(join(dir, 'governance-ledger.approval.md'));
@@ -543,9 +531,7 @@ test('draft: a delivered, dropped or elsewhere-in-progress item is refused item-
 
 // ---- a purpose draft must be the purpose of its capability (r5 finding 9)
 test('intent approved: a purpose draft that is empty, headed for another capability, or with an empty Purpose field is draft-invalid', () => inRepo(repo => {
-  seed(repo);
-  plan(repo); firstLook(ctx(repo));
-  const dir = intentDir(repo);
+  const dir = started(repo);
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
   fill(join(dir, 'governance-ledger.approval.md'));
   const p = join(dir, 'purpose.tags.md'), orig = read(p);
@@ -617,7 +603,7 @@ const line = (p, label) => new RegExp(`^${label}: (.*)$`, 'm').exec(read(p))?.[1
 
 // ---- Phase 1 ratings follow the context and carry one reason per factor.
 test('Phase 1 ratings are recorded with distinct reasons, not requested upfront', () => inRepo(repo => {
-  seed(repo); const c = ctx(repo), dir = intentDir(repo);
+  seeded(repo); const c = ctx(repo), dir = intentDir(repo);
   const out = start(c, {action: 'planning', name: 'p1'}).output;
   assert.doesNotMatch(out, /## First look/);
   refused('no-reason', () => level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'one reason'}), 'retry-safe');
@@ -628,7 +614,7 @@ test('Phase 1 ratings are recorded with distinct reasons, not requested upfront'
 }));
 
 test('Phase 1 names the intake and the intended planner profile without stopping intake', () => inRepo(repo => {
-  seed(repo); const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'});
+  seeded(repo); const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'});
   assert.match(start(c, {action: 'planning', name: 'p1'}).output, /## Profile/);
   const out = level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: ['safe', 'open choice', 'wide']}).output;
   assert.match(out, /The planner starts on the strong-architect/);
@@ -637,7 +623,7 @@ test('Phase 1 names the intake and the intended planner profile without stopping
 // The model check at the yes: a session weaker than the planner's profile is not stopped when the yes starts the planner, and is stopped as before for simple work and where no planner can start.
 const weakAtYes = (repo, look) => {
   const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}), dir = intentDir(repo);
-  seed(repo); start(c, {action: 'planning', name: 'p1'});
+  seeded(repo); start(c, {action: 'planning', name: 'p1'});
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   fill(join(dir, 'governance-ledger.approval.md'));
   firstLook(c, 'p1', look);
@@ -706,15 +692,16 @@ test('the mark of work done in place survives a new start of planning after the 
   assert.match(said, /It is done in place: the session that took it makes the edit in [^\n]+, then closes it: govkit route planning p1 "done in place"\./);
 }));
 // Work marked as done in place, drafted and ready for its ask (the trial runs, moment 1: three of four sessions recorded the yes on a route that holds the work).
-const markedForAsk = repo => {
-  seededIntent(repo, {name: 'p0'});
+function buildMarkedForAsk(repo) {
+  seeded(repo);
   const c = ctx(repo);
   start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1');
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));
   level(c, {name: 'p1', words: ['in-place', 'the read-me shows the line']});
   fill(join(intentDir(repo), 'governance-ledger.approval.md'));
   return c;
-};
+}
+const markedForAsk = repo => built(repo, buildMarkedForAsk);
 test('in-place eligibility is checked again before the owner ask if the starting item gains a requirement', () => inRepo(repo => {
   const c = markedForAsk(repo), file = join(intentDir(repo), 'item.alpha.md');
   writeItem(file, itemBody({add: 'Notes have tags'}));
@@ -765,7 +752,7 @@ test('work done in place: govkit open with the owner\'s words, for an item alrea
 }));
 
 test('in-place marking scopes the starting item and ignores a queued requirement', () => inRepo(repo => {
-  seed(repo); const c = ctx(repo), dir = intentDir(repo); start(c, {action: 'planning', name: 'p1'}); firstLook(c);
+  const c = ctx(repo), dir = started(repo);
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody({noChange: true}));
   draft(c, {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(dir, 'item.beta.md'), itemBody({add: 'Notes have tags', deps: ['alpha']}));
   refused('in-place-requirement', () => level(c, {name: 'p1', words: ['in-place', 'inspect']}), 'stop');
@@ -780,7 +767,7 @@ test('intake continuation keeps local ownership until the matching receipt and p
   try {
     inRepo(repo => {
       root = repo;
-      seed(repo);
+      seeded(repo);
       config(repo, 'in_place:\n  - README.md\n');
       const host = fake({'agent detach': {out: {}}});
       fakeDir = dirname(host.l.cli);

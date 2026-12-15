@@ -8,8 +8,8 @@ import {dirname, join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {endHands} from '../../govkit/bin/lib/hand.mjs';
-import {route, checked, openChange, seed, approveIntent, git, intentDir, itemBody, writeItem, KIT, NOLAUNCH} from './fixtures.mjs';
-import {toCompletion, readyCompletion, wtOf, OWNER} from './flow.mjs';
+import {route, checked, openChange, seed, approveIntent, git, intentDir, itemBody, writeItem, KIT, NOLAUNCH, built} from './fixtures.mjs';
+import {toCompletion, readyCompletion, wtOf, OWNER, seededIntent} from './flow.mjs';
 import {fake, inRepo, ctx, begin, P, HPLAN, cleanup, fill, question, handJson, writeResult} from './hand-shared.mjs';
 
 after(cleanup);
@@ -34,9 +34,19 @@ function records(repo, wt, plannerRef = 'pl1') {
   };
 }
 
-test('end: every worker session of the change is closed and its wake-ups removed, from both checkouts; a planner\'s session and another plan\'s are left', () => inRepo(repo => {
+// The project seeded and p0 approved, then the change opened for p1; built once and copied when its arguments are plain data.
+function buildOpened(repo, o = {name: 'p1', items: 'alpha'}) {
   begin(repo);
-  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, f = records(repo, wt), {l, calls} = fake(ANSWERS);
+  return openChange(ctx(repo), o).worktree;
+}
+const opened = (repo, o = {name: 'p1', items: 'alpha'}) => built(repo, buildOpened, o);
+
+// The plan carried to where completion is next with its completion draft filled, as a cached stage snapshot copied per case.
+function buildReadyForCompletion(repo) { seededIntent(repo); const wt = toCompletion(repo); readyCompletion(wt, 'p1'); return wt; }
+const readyForCompletion = repo => built(repo, buildReadyForCompletion);
+
+test('end: every worker session of the change is closed and its wake-ups removed, from both checkouts; a planner\'s session and another plan\'s are left', () => inRepo(repo => {
+  const wt = opened(repo), f = records(repo, wt), {l, calls} = fake(ANSWERS);
   const r = endHands({...ctx(wt), launcher: l}, {name: 'p1'});
   assert.deepEqual(archived(calls).sort(), ['wr1', 'wt1']);
   assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
@@ -51,15 +61,13 @@ test('end: every worker session of the change is closed and its wake-ups removed
 }));
 
 test('end: with no launcher nothing throws, and what could not be done is said', () => inRepo(repo => {
-  begin(repo);
-  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree; records(repo, wt);
+  const wt = opened(repo); records(repo, wt);
   const r = endHands({...ctx(wt), launcher: null}, {name: 'p1'});
   assert.deepEqual(r.ended, []); assert.ok(r.failed.length >= 2 && r.failed.every(x => /no launcher/.test(x)));
 }));
 
 test('end: a withdrawal that keeps the branch closes the workers and removes the wake-ups, beside the workspaces; a close that fails is said and stops nothing', () => inRepo(repo => {
-  begin(repo);
-  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: HPLAN()}).worktree;
+  const wt = opened(repo, {name: 'p1', items: 'alpha', plan: HPLAN()});
   const {l, calls} = fake({...ANSWERS, 'archive wr1': {err: 'busy', code: 1}});
   checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'the meaning, yes'});
   const f = records(repo, wt);
@@ -76,8 +84,7 @@ test('end: a withdrawal that keeps the branch closes the workers and removes the
 
 test('end: a withdrawal that removes the change closes the workers before the worktree goes', () => {
   inRepo(repo => {
-    begin(repo);
-    const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, {l, calls} = fake(ANSWERS); records(repo, wt);
+    const wt = opened(repo), {l, calls} = fake(ANSWERS); records(repo, wt);
     start(ctx(wt), {action: 'planning', ...P});
     const out = route(ctx(wt, {launcher: l}), {action: 'planning', ...P, route: 'withdrawn', owner: 'drop this plan'}).output;
     assert.deepEqual(archived(calls).sort(), ['wr1', 'wt1']); assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
@@ -90,8 +97,7 @@ test('end: a withdrawal that removes the change closes the workers before the wo
 
 test('end: a withdrawal leaves the change\'s workspace on its folder and archives the one on the main checkout, with no rename', () => {
   inRepo(repo => {
-    begin(repo);
-    const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
+    const wt = opened(repo);
     const spaces = [{workspaceId: 'wsMain', name: 'p1', cwd: repo}, {workspaceId: 'wsWt', name: 'p1', cwd: wt}];
     const {l, calls} = fake({...ANSWERS, 'project ls': {out: [{projectId: 'pr', path: repo}]}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}});
     start(ctx(wt), {action: 'planning', ...P});
@@ -105,11 +111,9 @@ test('end: a withdrawal leaves the change\'s workspace on its folder and archive
 
 test('end: an acceptance closes the workers and removes the wake-ups before the worktree goes', () => {
   inRepo(repo => {
-    seed(repo); approveIntent(repo);
-    const wt = toCompletion(repo), {l, calls} = fake(ANSWERS);
+    const wt = readyForCompletion(repo), {l, calls} = fake(ANSWERS);
     records(repo, wt);
     const c = ctx(wt, {launcher: l});
-    readyCompletion(wt, 'p1', c);
     route(c, {action: 'completion', ...P, route: 'accepted', check: true});
     const out = route(c, {action: 'completion', ...P, route: 'accepted', owner: OWNER}).output;
     assert.deepEqual(archived(calls).filter(x => x !== 'w1').sort(), ['wr1', 'wt1']);
@@ -122,13 +126,11 @@ test('end: an acceptance closes the workers and removes the wake-ups before the 
 
 test('end: an acceptance leaves every workspace on the change\'s folder, closes no planner, renames the calling session done · <change>, and explains how to take another request', () => {
   inRepo(repo => {
-    seed(repo); approveIntent(repo);
-    const wt = toCompletion(repo);
+    const wt = readyForCompletion(repo);
     const spaces = [{workspaceId: 'wsMain', name: 'p1', cwd: repo}, {workspaceId: 'wsWt', name: 'p1', cwd: wt}];
     const {l, calls} = fake({...ANSWERS, 'project ls': {out: [{projectId: 'pr', path: repo}]}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}, 'agent update': {out: {}}});
     records(repo, wt, 'me1');
     const c = ctx(wt, {launcher: l, env: {PASEO_AGENT_ID: 'me1'}});
-    readyCompletion(wt, 'p1', c);
     route(c, {action: 'completion', ...P, route: 'accepted', check: true});
     const out = route(c, {action: 'completion', ...P, route: 'accepted', owner: OWNER}).output;
     assert.deepEqual(calls().filter(c => c[0] === 'workspace' && c[1] === 'archive').map(c => c[2]), ['wsMain']);
@@ -144,11 +146,9 @@ test('end: an acceptance leaves every workspace on the change\'s folder, closes 
 
 test('end: an acceptance from a main session that is not the change\'s planner leaves its name alone', () => {
   inRepo(repo => {
-    seed(repo); approveIntent(repo);
-    const wt = toCompletion(repo), {l, calls} = fake({...ANSWERS, 'agent update': {out: {}}});
+    const wt = readyForCompletion(repo), {l, calls} = fake({...ANSWERS, 'agent update': {out: {}}});
     records(repo, wt, 'pl1');
     const c = ctx(wt, {cwd: repo, launcher: l, env: {PASEO_AGENT_ID: 'main1'}});
-    readyCompletion(wt, 'p1', c);
     route(c, {action: 'completion', ...P, route: 'accepted', check: true});
     const prev = process.cwd(); process.chdir(repo);
     let out; try { out = route(c, {action: 'completion', ...P, route: 'accepted', owner: OWNER}).output; } finally { process.chdir(prev); }
@@ -228,8 +228,7 @@ test('delivery ownership correction: a launched planner keeps its own change but
 }));
 
 test('delivery ownership correction: a recorded withdrawal frees its retained folder but not a reused place', () => withIntakeFixture((repo, host, cli) => {
-  begin(repo);
-  const planner = 'withdrawn-planner', wt = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: HPLAN()}).worktree;
+  const planner = 'withdrawn-planner', wt = opened(repo, {name: 'p1', items: 'alpha', plan: HPLAN()});
   checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'the meaning, yes'});
   preparePlannerLaunch(repo, host, planner);
   runAs(cli, wt, 's1', 'start', 'planning', 'p1');
@@ -262,8 +261,7 @@ const draftSnapshot = top => readdirSync(join(top, '.govkit', 'drafts'), {recurs
   .sort(([a], [b]) => a.localeCompare(b));
 
 test('completed session intake: accept, research in the primary checkout and hand off to one fresh planner', () => withIntakeFixture((repo, host, cli) => {
-  seed(repo); approveIntent(repo);
-  const retired = toCompletion(repo), wt = wtOf(repo, 'next-topic'), dir = intentDir(repo, 'next-topic');
+  const retired = readyForCompletion(repo), wt = wtOf(repo, 'next-topic'), dir = intentDir(repo, 'next-topic');
   const caller = 'old-planner', planner = 'new-planner', research = 'research-worker';
   const hostAnswers = {...ANSWERS,
     'project ls': {out: [{projectId: 'project', path: repo}]},
@@ -277,7 +275,6 @@ test('completed session intake: accept, research in the primary checkout and han
   });
   answer('planning · p1', research, repo);
   records(repo, retired, caller);
-  readyCompletion(retired, 'p1', ctx(retired, {launcher: host.l, env: {PASEO_AGENT_ID: caller, GOVKIT_SESSION: caller}}));
   const fromOld = (...args) => {
     const r = cli(retired, caller, ...args);
     assert.equal(r.status, 0, `${args.join(' ')}: ${r.error ?? r.stderr}\n${r.stdout}`);
