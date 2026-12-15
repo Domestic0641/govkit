@@ -30,5 +30,5 @@ none
 - seen-in: hosted-project-refactor-process
 - project: none
 - raised-by: agent
-- status: offered
-- note:
+- status: open
+- note: open: Accept
