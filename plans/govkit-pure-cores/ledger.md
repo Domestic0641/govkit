@@ -225,3 +225,50 @@ Added `finding.mjs`, `target.mjs`, and `usage.mjs` (and their new `finding-core.
 - avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
 - a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
 - for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: govkit-pure-cores
+action: plan-review
+route: passed
+date: 2026-12-15
+session: d8c517c6-4eed-4ef9-935a-743345e75449
+authority: none needed
+base: 2c5054b7e
+summary: In-context re-check confirmed all 3 prior plan-review findings (shared helpers, callee-before-caller ordering, deliver/hand task split) are resolved; plan passes to execution.
+reviewer: same context · model unknown
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 2c5054b7e: plans/govkit-pure-cores/plan.md; items govkit-pure-cores; purposes review; the inputs printed by the start.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes. Every module listed in `Parts affected` (20 mixed modules → 20 `*-core.mjs` modules, plus `tests/govkit/code-boundaries.test.mjs` and `tests/govkit/code-limits.txt`) is covered by Tasks 1–9. Prior finding 2.1 is resolved by adding `finding-core.mjs`, `target-core.mjs`, and `usage-core.mjs` to `Parts affected` and Task 1. Prior finding 2.2 is resolved by extracting `action-core.mjs` (Task 5), `deliver-core.mjs` (Task 6), and `hand-core.mjs` (Task 7) before `loop-core.mjs`, `complete-core.mjs`, and `record-core.mjs` (Task 8). Prior finding 2.3 is resolved by splitting `deliver-core.mjs` and `hand-core.mjs` into separate tasks with fast module-scoped proofs.
+
+## Are the Tests and Documentation sections sound?
+Yes. `Tests` names three fast in-process structural-contract checks in `tests/govkit/code-boundaries.test.mjs` (allowlist-based zero-I/O pure-core import closure with bans on bare built-ins and dynamic `import(`/`createRequire`, cross-test import ban, and ratcheted JS line-count limits in `tests/govkit/code-limits.txt`), matching `code-design.md` rule 5 and `testing.md`. `Documentation` is truthfully `none` since no user-facing behaviour changes.
+
+## Are the stated risks true, and what was left out?
+Yes. The stated assumptions (`govkit/install-manifest.txt` includes `bin`, zero existing cross-test imports) and risks (shell re-exports preserving caller imports, passing clock/env from shells) are verified against `#296`. No affected surfaces are omitted now that `finding.mjs`, `target.mjs`, and `usage.mjs` are included.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. Each task preserves exact kit behaviour via shell re-exports and proves its boundaries immediately against `code-boundaries.test.mjs` and its module-scoped tests, serving capability `review` and item `govkit-pure-cores`.
+
+## Is the research enough to judge the approach?
+Yes. Research `#296` inventoried all 42 `govkit/bin/lib/*.mjs` and 6 `govkit/bin/*.mjs` files, cross-test imports, and check-lane configuration; the module count typo (46 → 42) has been corrected.
+
+## Is there a better way the plan did not list?
+No. Per-file ratcheting in `tests/govkit/code-limits.txt` plus a 400-line cap on new files is the simplest safe way to enforce `code-design.md` rule 5 without risky multi-way splits of `plan.mjs` or the largest shells in a single pass.
+
+## Is the plan's level right?
+Yes. Risk `middle`, Openness `middle`, and Reach `high` remain accurate for splitting 20 library modules and adding structural guards to the everyday check lane.
+
+## What could be improved
+none
+
+## Findings
+none
