@@ -49,3 +49,44 @@ none
 
 ## Findings
 - [corrected] `tests/govkit/code-limits.txt` is omitted from `Parts affected` and from `Write:` in Tasks 1, 2, and 3, but moving `sessionNow` into `govkit/bin/lib/session.mjs` (currently 42/42 lines), `planCostLine` into `govkit/bin/lib/usage.mjs` (currently 65/65 lines), and hook wiring into `govkit/bin/govkit.mjs` (currently 217/217 lines) will exceed their ratcheted caps and fail `tests/govkit/code-boundaries.test.mjs` in each task's Proof · evidence: `wc -l` on `session.mjs` (42), `usage.mjs` (65), `govkit.mjs` (217) matches their exact limits in `tests/govkit/code-limits.txt:51,62,2` · touches: tasks · why: Added tests/govkit/code-limits.txt to Parts affected and to Write and steps in Tasks 1, 2, and 3
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: codebase-and-test-refactor
+action: plan-review
+route: passed
+date: 2026-12-15
+session: 4b785280-5dce-456c-ad66-87b6102e6f87
+authority: none needed
+base: 754d38b94
+summary: Re-review passed: Parts affected and Tasks 1–3 now include tests/govkit/code-limits.txt for session.mjs, usage.mjs, and govkit.mjs, and Research relied on points to #306.
+reviewer: independent · gemini-4-neon
+level: review
+meaning-unchanged: yes
+
+## Read
+Read at `754d38b94`: re-review diff `8c2c566ea..754d38b94`, `plans/codebase-and-test-refactor/plan.md` at HEAD, research report `#306`, and `tests/govkit/code-limits.txt`. Read nothing unapproved as approved.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked the diff in `Parts affected` and Tasks 1–3. Entry 1's finding is resolved: `tests/govkit/code-limits.txt` is now listed in `Parts affected`, moved from `Read:` to `Write:` in Tasks 1 and 2, added to `Write:` in Task 3, and covered by explicit steps `1.15`, `2.11`, and `3.10` to update the ratcheted caps for `govkit/bin/lib/session.mjs`, `govkit/bin/lib/usage.mjs`, and `govkit/bin/govkit.mjs` (and any trimmed files) so each task's `code-boundaries.test.mjs` proof can pass. Everything else is unchanged since entry 1.
+
+## Are the Tests and Documentation sections sound?
+unchanged since entry 1
+
+## Are the stated risks true, and what was left out?
+unchanged since entry 1
+
+## Can the tasks deliver the meaning and serve the purposes?
+Checked the Meaning changes (`Parts affected` adding `tests/govkit/code-limits.txt` and `Evidence read`/`Research relied on` updating `#305` to `#306`): `#306` matches the inventory and consumer map relied on by the plan, and Tasks 1–3 now carry the `code-limits.txt` updates needed to keep `code-boundaries.test.mjs` green. Everything else is unchanged since entry 1.
+
+## Is the plan's level right?
+Adding `tests/govkit/code-limits.txt` updates for three ratcheted files does not change risk (middle), openness (low), or reach (middle); ratings and review level remain right.
+
+## What could be improved
+none
+
+## Findings
+- [note] `Risks and assumptions` lines 56–57 still reference `#305` while `Evidence read` and `Research relied on` were updated to `#306` · evidence: `plans/codebase-and-test-refactor/plan.md:56-57` · touches: meaning
