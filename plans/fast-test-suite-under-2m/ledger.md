@@ -66,10 +66,98 @@ Rated by `govkit/rules/ratings.md`:
 - In `tests/govkit/fixtures.mjs`, `built(repo, ...)` calls `pristine(repo)` (three `git` subprocesses: `for-each-ref`, `rev-list`, `status`) even on a fresh `inRepo` copy; recording the pristine template's initial fingerprint/token when `inRepo` creates a copy could eliminate those three `git` subprocesses per `built` call without weakening isolation (offer as a follow-up if profiling shows `pristine()` overhead remains material).
 
 ## Findings
-- [open] Openness is rated `low` because Research `#298` settled the design, which violates `govkit/rules/ratings.md` ("Rate the problem as the owner brings it ... Choosing an answer does not lower it"); the item allows several distinct optimization approaches, so Openness must be at least `middle` (triggering open-problem review checks under `review` R2) · evidence: plan header `Openness: low`, `Simpler alternatives considered`, `Decisions`, and `govkit/rules/ratings.md:25-28` · touches: meaning
-- [open] `Parts affected`, `What changes where`, and `Decisions` do not match the tasks: `tests/govkit/built.test.mjs` is written by Task 1.6 but omitted from `Parts affected`/`What changes where`, while splitting `tests/govkit/complete-merge.test.mjs` is included in `Parts affected`/`What changes where`/`Decisions`/`Risks and assumptions` but omitted from Task 5 `Write:`, Task 5.1, and `Tests` (where `tests/TESTING.md` Cost review requires naming any new >20 s test file) · evidence: plan `Parts affected`, `Decisions`, `Tests`, Task 1 `Write:`, Task 5 `Write:` and `5.1`, `tests/TESTING.md:76-77` · touches: meaning
-- [open] Tasks 2, 3, 4, and 5 use multi-file mini-suites as their `Proof:` commands (3–7 slow test files per proof, currently 136–283 s file-time sums), violating the plan-review rule that each proof is one named test or short check rather than a suite or long job · evidence: plan Tasks 2–5 `Proof:` lines and Research `#298` per-file timing table · touches: tasks
-- [open] `Decisions` ("three measured passes") and Task 6.2 (measuring suite wall time and comparing `--test-concurrency=4` before editing `govkit.yaml`) require full-suite runs that workers and planners are barred from executing (`worker` card, `test-operations` standard, `tests/TESTING.md`), Task 6's proof does not verify those measurements, and hardcoding `--test-concurrency=4` in `govkit.yaml` also alters CI (`.github/workflows/check.yml:28-30`, Node 20.11, untested in Research `#298`) · evidence: plan `Decisions`, Task 6.2 and `Proof:`, `.github/workflows/check.yml:28-30`, `tests/TESTING.md:32-36` · touches: meaning
+- [corrected] Openness is rated `low` because Research `#298` settled the design, which violates `govkit/rules/ratings.md` ("Rate the problem as the owner brings it ... Choosing an answer does not lower it"); the item allows several distinct optimization approaches, so Openness must be at least `middle` (triggering open-problem review checks under `review` R2) · evidence: plan header `Openness: low`, `Simpler alternatives considered`, `Decisions`, and `govkit/rules/ratings.md:25-28` · touches: meaning · why: Restored Openness to middle via govkit level and updated plan header.
+- [corrected] `Parts affected`, `What changes where`, and `Decisions` do not match the tasks: `tests/govkit/built.test.mjs` is written by Task 1.6 but omitted from `Parts affected`/`What changes where`, while splitting `tests/govkit/complete-merge.test.mjs` is included in `Parts affected`/`What changes where`/`Decisions`/`Risks and assumptions` but omitted from Task 5 `Write:`, Task 5.1, and `Tests` (where `tests/TESTING.md` Cost review requires naming any new >20 s test file) · evidence: plan `Parts affected`, `Decisions`, `Tests`, Task 1 `Write:`, Task 5 `Write:` and `5.1`, `tests/TESTING.md:76-77` · touches: meaning · why: Added tests/govkit/built.test.mjs to Parts affected and What changes where, and removed speculative complete-merge.test.mjs splitting from Meaning so Meaning and Tasks match.
+- [corrected] Tasks 2, 3, 4, and 5 use multi-file mini-suites as their `Proof:` commands (3–7 slow test files per proof, currently 136–283 s file-time sums), violating the plan-review rule that each proof is one named test or short check rather than a suite or long job · evidence: plan Tasks 2–5 `Proof:` lines and Research `#298` per-file timing table · touches: tasks · why: Replaced multi-file mini-suites in Tasks 2-5 Proof lines with one short test file per task.
+- [corrected] `Decisions` ("three measured passes") and Task 6.2 (measuring suite wall time and comparing `--test-concurrency=4` before editing `govkit.yaml`) require full-suite runs that workers and planners are barred from executing (`worker` card, `test-operations` standard, `tests/TESTING.md`), Task 6's proof does not verify those measurements, and hardcoding `--test-concurrency=4` in `govkit.yaml` also alters CI (`.github/workflows/check.yml:28-30`, Node 20.11, untested in Research `#298`) · evidence: plan `Decisions`, Task 6.2 and `Proof:`, `.github/workflows/check.yml:28-30`, `tests/TESTING.md:32-36` · touches: meaning · why: Removed intermediate full-suite measurement passes and govkit.yaml concurrency/budget edits from Decisions and Task 6; the single delivery project check measures the combined result and CI is untouched.
 - [note] Follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215` is taken up in the plan and Task 6.1 but was not listed in item `fast-test-suite-under-2m`'s `Follow-ups taken up`; surface this added follow-up explicitly in the owner's plan-approval ask.
 - [note] Task 1.6 should verify both per-case `inRepo` cleanup (including on failure) and process-exit cleanup of the cached pristine template repo using the child-process pattern in `tests/govkit/built.test.mjs:69-80` to satisfy the Testing standard's mechanical Cleanup rule.
 - [note] Task 2.3 names `commandsOf` under `deliver-core.mjs`, whereas `commandsOf` is exported from `govkit/bin/lib/proof-results.mjs`; add `proof-results.mjs` to Task 2 `Read:` if converting `commandsOf` subtests.
+
+---
+
+entry: 2
+kind: approval
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: planning
+route: plan written
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: Yes
+base: e95234032
+summary: Speed up the full `tests/govkit/*.test.mjs` project check from ~327–361 s wall time (962 s file-time sum across 1,146 tests) as close to or under 60 s as attain
+approved: meaning
+checked: 2026-12-15T02:08:18.519Z
+recorded: 2026-12-15T02:09:57.633Z
+
+
+## Approved
+The Meaning part of plans/fast-test-suite-under-2m/plan.md as checked (fingerprint 3eac199b7bdf).
+## Shown to the owner
+### How it will be built
+
+- Speed up the full `tests/govkit/*.test.mjs` project check from ~327–361 s wall time (962 s file-time sum across 1,146 tests) as close to or under 60 s as attainable without losing test coverage, process isolation, or real-git verification.
+- Add a per-process pristine `main` template repository copy in `tests/govkit/fixtures.mjs` for `inRepo`, and extend `built` state caching to the remaining slow files that still rebuild workflow states from scratch per test.
+- Convert pure-decision, formatting, and text-composition test cases in the slowest mixed test files (`delivery-gates`, `delivery-results`, `deliver`, `hand-packets`, `hand-return`, `hand-rereview`, `action-corrections`, `action-intent`, `open`, `follow-up`, `record`, `loop-hand`, `loop-cli`) to call the zero-I/O `govkit/bin/lib/*-core.mjs` and `proof-results.mjs` modules directly in memory, while keeping real-git route, worktree, merge, clone, and fake-service tests intact.
+- Reconcile `tests/TESTING.md` with `govkit.yaml` (`file_limit: 150`, `timeout: 360`, default ceiling `1,440`, clear stale `deliver.test.mjs` exception) to close open follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`.
+- Left out: changing `govkit.yaml` or CI concurrency settings, splitting `complete-merge.test.mjs` into a new file, single-process test isolation, hard-linked state copies, weakening real-git shell coverage, and hosted-project refactoring (`hosted-project-refactor-process`).
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Shared fixtures | `tests/govkit/fixtures.mjs`, `tests/govkit/built.test.mjs` | Lazy per-process pristine `main` template repo copied by `inRepo` instead of `git init/config/add/commit` per call; isolation and cleanup tests in `built.test.mjs`. |
+| Shared builders | `tests/govkit/flow.mjs`, `*-shared.mjs` | Plain-data `built` builders reused by slow files (`action-intent`, `hand-*`, `follow-up`, `record`, `complete-*`). |
+| Mixed slow tests | 13 slow `tests/govkit/*.test.mjs` files | Pure-decision/formatting cases moved to direct `*-core.mjs` / `proof-results.mjs` calls; real-git shell cases kept on cached templates. |
+| Real-git slow tests | `complete-merge`, `complete-clones-and-checks`, `delivery-run`, `hand-end`, `install` | Use cached templates (plus pure-decision moves in `complete-merge`) while keeping all real-git coverage. |
+| Testing docs | `tests/TESTING.md` | Reconcile `tests/TESTING.md` with `govkit.yaml` (`reconcile-the-stale-60-s-180-s-limit-fig-20261215`) and document pristine `inRepo` template copying. |
+
+### Simpler alternatives considered
+
+- **Template caching alone (no pure-core conversions):** simpler, but Research `#298` estimates it only reaches ~200–250 s wall time because most runtime is spent running dozens of `git` subprocesses inside workflow routes for assertions that only test pure decision/formatting logic.
+- **Single-process test isolation (`--test-isolation=none`) or hard-linked state copies:** faster startup/copying, but rejected because test files mutate `process.env`, module caches, and `built` exit hooks, and hard links break per-test filesystem isolation.
+
+### Risks and assumptions
+
+- Assumes: `tests/govkit/code-boundaries.test.mjs` and `tests/govkit/code-limits.txt` pass with all converted pure tests (checked: Research `#298` confirmed the 20 `*-core.mjs` modules and 10 allowlisted pure modules are already in place on `main` at `25d06ce74`).
+- Assumes: copying a pristine one-commit `main` repo contains no absolute paths inside `.git` that need rewriting (checked: Research `#298` verified plain `git init/config/add/commit` has no absolute paths; `built` continues to run `rewritePaths` for worktree/govkit states).
+- Risk: converting a test from real-git to pure-core accidentally drops coverage of a shell-level git or filesystem edge case → only convert assertions that test pure decision, parsing, or formatting logic; keep every test that exercises git refs, worktrees, merges, clones, or subprocesses on real-git fixtures.
+- Risk: wall time after all safe optimizations may land between 60 s and 180 s rather than strictly under 60 s → the item explicitly targets "under 60 seconds if attainable (as fast as possible without losing coverage)", so we report the exact measured wall time at delivery and never weaken coverage to force <60 s.
+
+### The ratings
+
+- Risk: middle: Rewrites test files across tests/govkit/ and shared fixtures to use in-memory pure cores and cached template repos while preserving coverage and isolation.
+- Openness: middle: The item allows several distinct optimization approaches (pure-core conversions, template caching, and fixture tuning); Research #298 settled our chosen design.
+- Reach: high: Touches shared test fixtures (`tests/govkit/fixtures.mjs`, `flow.mjs`, `*-shared.mjs`), `tests/govkit/built.test.mjs`, 18 slow test files in `tests/govkit/`, and `tests/TESTING.md`.
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+first approval
+## Follow-ups read
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- omit-full-research-reports-and-duplicate-20261214 · Omit full research reports and duplicated Proofs run/Mechanical check from delivery-review packets (open when the Meaning was checked)
+- language-agnostic-mechanical-enforcement-20261214 · Language-agnostic mechanical enforcement for code-design and test-separation standards (open when the Meaning was checked)
+- allow-govkit-to-recover-or-clear-a-deliv-20261214 · Allow govkit to recover or clear a delivery check orphaned by a server restart (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
