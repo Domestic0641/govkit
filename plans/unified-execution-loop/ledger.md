@@ -426,3 +426,170 @@ none
 
 ## Findings
 - [note] `govkit/bin/text-limits.mjs` does not currently implement a failing `--check` flag (it prints sizes and exits 0 for any flag other than `--lower`); all 51 printed sizes were verified equal to their limits in the output of `node govkit/bin/text-limits.mjs --check`, and `tests/govkit/text-limits.test.mjs` enforces the strict check during delivery-check · evidence: `govkit/bin/text-limits.mjs:12-25` and `govkit/bin/lib/loop.mjs:120` · touches: delivery
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: unified-execution-loop
+action: delivery-review
+route: findings
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 8aa63d14f
+summary: Delivery review failed: Tasks 1 and 4 proofs fail after Task 5 template/card edits, and the project check fails on 5 tests (2 stale template/card assertions, 2 stale repair-hand assertions, and 1 execute-start regression in action.mjs handedWork).
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --test tests/govkit/plan.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 1.9 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - atomic rendered task: the plan template the planner fills yields the declared fields through the real parser · tests/govkit/plan.test.mjs:1361
+      error: |-
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 2 · `node --test tests/govkit/hand-packets.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 49 s
+    # Subtest: pure: notification text names the finished or stopped loop and its next step
+    ok 76 - pure: notification text names the finished or stopped loop and its next step
+      ---
+      duration_ms: 0.196361
+      type: 'test'
+      ...
+    1..76
+    # tests 76
+    # suites 0
+    # pass 76
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 48911.47883
+- task 3 · `node --test tests/govkit/loop.test.mjs tests/govkit/loop-hand.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/deliver.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 43.5 s
+    # Subtest: a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again
+    ok 118 - a finished error whose hand cannot be settled is a stop, not leave to launch the attempt again
+      ---
+      duration_ms: 83.651086
+      type: 'test'
+      ...
+    1..118
+    # tests 118
+    # suites 0
+    # pass 118
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 43398.568038
+- task 4 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/loop-cli.test.mjs tests/govkit/loop-integration.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/render.test.mjs tests/govkit/command-reminders.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 1 · 45.6 s
+    Exit: 1
+    Complete failure inventory (tap): 1 failing test
+    - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone · tests/govkit/render.test.mjs:282
+      error: 'the execution card tells the session to hand what the command names'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+- task 5 · `node govkit/bin/text-limits.mjs --check` · exit 0 · 0.1 s · expected exit 0
+    file rules/research.md: 1058 bytes, limit 1058
+    file rules/workers.md: 1147 bytes, limit 1147
+    file standards/code-design.md: 2105 bytes, limit 2105
+    file standards/documentation.md: 1547 bytes, limit 1547
+    file standards/live-check.md: 835 bytes, limit 835
+    file standards/refactoring.md: 1842 bytes, limit 1842
+    file standards/test-operations.md: 3677 bytes, limit 3677
+    file standards/testing.md: 4167 bytes, limit 4167
+    start completion whole: 3777 bytes, limit 3777
+    start delivery-review whole: 5583 bytes, limit 5583
+    start execute whole: 3684 bytes, limit 3684
+    start plan-review whole: 6075 bytes, limit 6075
+    start planning intent: 9168 bytes, limit 9168
+    start planning meaning: 8919 bytes, limit 8919
+    start planning open: 7580 bytes, limit 7580
+
+## Mechanical check
+- Size: 30 files changed, +693 -388 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: tests/govkit/code-boundaries.test.mjs
+- Evidence that differs from the task: task 1 (entry 3): - Added a legacy fallback in unified-1 validation: a task that still carries `Mechanical:` and has no `Verify:` is checked by the atomic-1 validator, so existing Mechanical-based plan fixtures keep passing until Task 5 updates the template; a task with neither line still fails for missing `Verify:`. - Trimmed explanatory comment lines in `govkit/bin/lib/plan.mjs` to remain within its zero-headroom 1340-line ratchet., task 2 (entry 4): - The `hand-core.mjs` line limit in `tests/govkit/code-limits.txt` was raised from 429 to 432 to hold the uniform-pinning additions; Task 3 removes the temporary `LOOP_PROFILES` alias and loop-specific profile bounds. - `tests/govkit/hand-packets.test.mjs` gained a `writeTaskResult` helper that preserves the packet's pinned proof section when filling a worker result, because every task hand is now pinned and checked., task 3 (entry 5): - Adjusted the existing `a finished worker ... settled by the result its hand holds` test in `tests/govkit/loop.test.mjs` to include the pinned `assignment` and `head` now required by Task 2's uniform pinning, and excluded scratch `.govkit/` files from its snapshot so its result is judged by its proof rather than test bookkeeping. - Added focused tests in `loop.test.mjs` and `deliver.test.mjs` beyond the minimum named in 3.6/3.9; no production writes outside the Task 3 Write set., task 4 (entry 6): - No functional deviation. In `tests/govkit/hand-rereview.test.mjs`, the follow-up filing fixture now returns the packet's pinned `Proof observed` fields unchanged after updating its result fixture for pinned proofs., task 5 (entry 7): - In `govkit/cards/execute.md`, also tightened step 2 (`- Passes: one task...`, `runs the loop` on re-entry) and step 3 (`assess-returns`: `At each loop boundary or local task: was every proof observed...`) per plan-review Entry 2 note while keeping all step labels and test anchors intact. - In `govkit/records/plan.md`, formatted the task field placeholder as `Verify: <command | structural | observation>` to match the template's `<...>` placeholder style (44 bytes vs 45 bytes removed).
+- Open or note findings in the evidence: 7.1 [note] `govkit/bin/text-limits.mjs` does not currently implement a failing `--check` flag (it prints sizes and exits 0 for any flag other than `--lower`); all 51 printed sizes were verified equal to their limits in the output of `node govkit/bin/text-limits.mjs --check`, and `tests/govkit/text-limits.test.mjs` enforces the strict check during delivery-check · evidence: `govkit/bin/text-limits.mjs:12-25` and `govkit/bin/lib/loop.mjs:120` · touches: delivery
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` failed (exit 1) · 266.8 s
+    Exit: 1
+    Complete failure inventory (spec): 5 failing tests
+    - delivery disposition: a corrected delivery line without a disposition is refused, and a mapped repair reopens the named task even with no code diff · tests/govkit/action-corrections.test.mjs:644
+      AssertionError [ERR_ASSERTION]: the named task, and only it, is handed again
+      at file:///tmp/govkit-snapshot-wodMz2/tests/govkit/action-corrections.test.mjs:662:10
+      at inRepo (file:///tmp/govkit-snapshot-wodMz2/tests/govkit/fixtures.mjs:64:109)
+    - correction evidence guard: a committed pre-round entry is not genuine, and genuine evidence for one repair is not dispatched again · tests/govkit/delivery-gates.test.mjs:517
+      AssertionError [ERR_ASSERTION]: only the still-outstanding repair is handed
+      at file:///tmp/govkit-snapshot-wodMz2/tests/govkit/delivery-gates.test.mjs:531:12
+      at inRepo (file:///tmp/govkit-snapshot-wodMz2/tests/govkit/fixtures.mjs:64:109)
+    - atomic rendered task: the plan template the planner fills yields the declared fields through the real parser · tests/govkit/plan.test.mjs:1361
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+      + actual - expected
+      + null
+    - atomic execution guidance: the card hands the task or group the command names, and a mechanical task is named alone · tests/govkit/render.test.mjs:282
+      AssertionError [ERR_ASSERTION]: the execution card tells the session to hand what the command names
+      at TestContext.<anonymous> (file:///tmp/govkit-snapshot-wodMz2/tests/govkit/render.test.mjs:284:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+    - reviewed first: the ask on the reviewed plan says no further build is planned when all tasks were delivered before a rating was raised · tests/govkit/reviewed-approval-form.test.mjs:27
+      AssertionError [ERR_ASSERTION]: The input did not match the regular expression /nothing: every task is already delivered/. Input:
+      'This output is 32 lines. Read it whole.\n' +
+      '\n' +
+- Proof lines: task 1 2229f1038cdd; task 2 9f0545a6c036; task 3 68ddb995ba46; task 4 7e7f2e2118ad; task 5 c78b79b325b7
+- Inputs: version 1 · project 26af56a9a84a5e203c7b82a5cf8f9ef424b4888330d59a5907ae983d381a4ff8 · proof 1 0be341105f208857cf7df5e0754ba610fac7e0bb798c7c1bfeb4c9e6cb4a4467 · proof 2 855c4478fcc825c3dec919bfc33ad9f577a7763a7793c5d80acbec2faa62b39f · proof 3 a8bac4272453fa839f0d92df8ae9a3b74ada46f54440bd05f32fff2085adeef2 · proof 4 1631a1b6b997d0ab9271c712185047e5fdeecd1fcdc7f4b4398cbb0e97280e6b · proof 5 aa82eeef009c0933742ddb39f139d0d4aa1b92d0c0cb374236ec8fb37f0f087a
+- Verdicts: project failed; task 1 failed; task 2 passed; task 3 passed; task 4 failed; task 5 passed
+- Checked on: code 8f177cffee32ad0a35da2db38583216d8eff2c7c · default branch f27dde47b813208aebfdbea1a0f0eec09731b490 · project check failed
+flags: proof failed, task 1; proof failed, task 4; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; project check failed
+
+## What was read and what the check flagged?
+Read the full delivery-review packet (item, current capabilities for execution/planning/sessions and kit-text, research `#311`–`#314`, the plan, evidence entries 3–7, mechanical check, changed files, diff stat) and inspected the git diff `45def0464..8aa63d14f` plus the 5 failing test locations. No tests were run.
+
+The mechanical check flagged:
+- `proof failed, task 1` (`tests/govkit/plan.test.mjs:1361`)
+- `proof failed, task 4` (`tests/govkit/render.test.mjs:282`)
+- `project check failed` (5 failing tests: `action-corrections.test.mjs:644`, `delivery-gates.test.mjs:517`, `plan.test.mjs:1361`, `render.test.mjs:282`, `reviewed-approval-form.test.mjs:27`)
+- `differs from the task` on tasks 1–5
+- Note finding `7.1` on `govkit/bin/text-limits.mjs --check`
+
+## Is each task delivered as planned?
+- **Task 1 (`plan.mjs`, `plan-state.mjs`, `record-cmd.mjs`, `plan.test.mjs`, `code-limits.txt`)**: **Failed proof.** Production changes implement `PLAN_FORMAT = 'unified-1'`, `Verify: command | structural | observation`, `Write: none`, `assignmentOf` projection, and `atomic-1` readability. However, Task 1's proof now fails at `tests/govkit/plan.test.mjs:1361` (`atomic rendered task`) because Task 5 replaced `Mechanical:` with `Verify:` in `govkit/records/plan.md` while this test still expects `Mechanical:` in the template.
+- **Task 2 (`hand-core.mjs`, `hand.mjs`, `hand-packets.test.mjs`, `loop-hand.test.mjs`, `code-limits.txt`)**: **Passed (76/76).** Uniform assignment pinning, `Write: none` read-only enforcement, and policy profile validation match the plan. Note: `tests/govkit/code-limits.txt` raised `hand-core.mjs` from 429 to 432 for the temporary alias and was not lowered back to 429 after Task 3 deleted the alias.
+- **Task 3 (`hand-core.mjs`, `loop-core.mjs`, `loop.mjs`, `deliver.mjs`, `deliver-core.mjs`, tests)**: **Passed (118/118).** Deleted `LOOP_PROFILES`, `eligiblePrefix`, `loopQueueOf`, `readOnlyPolicy`, `READ_ONLY_PROFILES`, and duplicate owner checks; parameterized queue, `Verify` modes, and profile-bounded cold retries; preserved legacy `deliver`/`deliver-core` compatibility.
+- **Task 4 (`action-core.mjs`, `action.mjs`, tests)**: **Failed proof and project check.** `leadingWorkerTasks` was replaced by `nextUnit`/`isHere` and execute dispatch was unified onto `govkit loop start <name>`. However:
+  1. Task 4's proof fails at `tests/govkit/render.test.mjs:282` because Task 5 updated `govkit/cards/execute.md` step 2 wording and the test still asserts `Hand the next task or group the command names`.
+  2. `action.mjs` `handedWork` switched from the passed-in `done` map to `pendingQueue(repo, t.name)`, breaking `tests/govkit/reviewed-approval-form.test.mjs:27` (when all tasks were delivered before a rating raise and plan re-review, `start execute` no longer reports `nothing: every task is already delivered`).
+  3. Unifying execute dispatch onto `govkit loop start` broke two existing tests outside Task 4's write list (`tests/govkit/action-corrections.test.mjs:644` and `tests/govkit/delivery-gates.test.mjs:517`) that still assert `govkit hand p1 --unit tasks --tasks 1` / `--tasks 1`.
+- **Task 5 (`records/plan.md`, `cards/execute.md`, `standards/testing.md`, `standards/refactoring.md`, `docs/hand-over.md`, `text-limits.txt`, `start-limits.txt`)**: **Passed (`text-limits.mjs --check` exit 0).** All kit-text changes match the Kit text proof table (plus plan-review Entry 2's note on `execute.md`), and all 7 affected limits in `text-limits.txt` and `start-limits.txt` were lowered with zero raises.
+
+## Did anything unplanned change?
+No file outside the planned task write scopes was changed (`Changed outside all task write scopes: none`). `tests/govkit/code-boundaries.test.mjs` was named by Task 4 and unchanged because the existing SCC2 acyclicity guard already passed without modification. Each `Differs from the task` note in entries 3–7 is explained and within its task's scope.
+
+## Was every action taken covered by an approval?
+none taken. Compared every evidence entry's "Actions that needed a yes" (all `none`) against all five tasks' `Actions: none` lines and the plan's "Actions that need a yes" (`none`).
+
+## Were the planned tests and documents made?
+- **Tests:** All planned test files (`plan.test.mjs`, `hand-packets.test.mjs`, `loop-hand.test.mjs`, `loop.test.mjs`, `deliver.test.mjs`, `action-intent.test.mjs`, `loop-cli.test.mjs`, `loop-integration.test.mjs`, `hand-rereview.test.mjs`, `render.test.mjs`, `command-reminders.test.mjs`) were updated/added and follow the code-design and testing standards. However, 5 tests fail in the project check as detailed above (2 cross-task template/card assertions broken by Task 5, 2 repair-dispatch assertions broken by Task 4, and 1 regression in `action.mjs` `handedWork`).
+- **Documents and kit text:** `govkit/records/plan.md`, `govkit/cards/execute.md`, `govkit/standards/testing.md`, `govkit/standards/refactoring.md`, and `govkit/docs/hand-over.md` were all updated as planned, make their planned points to their readers, match the built code, and stay below their byte limits with zero raises.
+
+## Is each scenario shown by evidence?
+- **Dispatching a worker task (proof):** Shown by Task 2 (`hand-packets.test.mjs`, `loop-hand.test.mjs`, 76/76 pass) and Task 3 (`loop.test.mjs`, 118/118 pass).
+- **Verifying a worker task return (proof):** Shown by Task 2 and Task 3 passing proofs (`worktreeProof`, `Verify: command | structural | observation`, and `Write` boundary checks).
+- **Profile-bounded cold retries and escalation (proof):** Shown by Task 3 (`loop.test.mjs`, 118/118 pass).
+- **Yielding to the planner (owner):** Partially shown by Task 3 (`loop.test.mjs`) and Task 4 (`loop-integration.test.mjs`), but blocked by Task 4's failing proof (`render.test.mjs:282`) and `action.mjs` `handedWork` regression. To check: inspect `tests/govkit/loop-integration.test.mjs` and run a plan with a `Where: a worker` task followed by a `Where: here` task through `govkit loop start <name>`, confirming the loop stops cleanly at the `Where: here` task, saves state, and wakes the planner once.
+- **Self-consistent task boundary (owner):** Shown in `govkit/standards/testing.md`, `govkit/standards/refactoring.md`, and `govkit/records/plan.md` (Task 5), though Task 1's proof fails on `plan.test.mjs:1361`. To check: read `govkit/standards/testing.md` ("The plan's tests and the executor's"), `govkit/standards/refactoring.md` (item 4), and `govkit/records/plan.md` (task template), confirming red-before-green within the same task and green-at-each-task write boundaries.
+- **Orthogonal task parameters (proof):** Not yet passing — Task 1 proof fails at `tests/govkit/plan.test.mjs:1361` due to `Mechanical:` vs `Verify:` in the template test.
+- **A worker weakens a check (proof):** Shown by Task 2 (`hand-packets.test.mjs`, `loop-hand.test.mjs`, 76/76 pass).
+- **Worker finishes a task attempt inside the loop (owner):** Shown by Task 3 (`loop.test.mjs`) and Task 4 (`loop-integration.test.mjs`). To check: inspect `tests/govkit/loop-integration.test.mjs` and observe a multi-task loop run, confirming no planner wake occurs between worker tasks or during retries/escalations.
+- **Loop reaches a planner boundary (owner):** Partially shown by Task 4 (`loop-integration.test.mjs`), blocked by Task 4 proof and project check failures. To check: run `govkit loop start <name>` on a plan ending in completion, a `Where: here` task, or a blocker, confirming the planner session is woken once with the recorded state.
+
+## What could be improved
+- Implement a real failing `--check` mode in `govkit/bin/text-limits.mjs` so `node govkit/bin/text-limits.mjs --check` (invoked by `govkit/bin/lib/loop.mjs` for kit-text `Verify: structural` tasks) exits non-zero when any limit is over, under, or missing · why: currently `text-limits.mjs` prints sizes and exits 0 for any flag other than `--lower` · where: `govkit/bin/text-limits.mjs:12-25` and `govkit/bin/lib/loop.mjs:120`.
+- Lower `govkit/bin/lib/hand-core.mjs` in `tests/govkit/code-limits.txt` back from 432 to 429 now that Task 3 removed the temporary `LOOP_PROFILES` alias.
+
+## Findings
+- [open] Task 1 proof and project check fail at `tests/govkit/plan.test.mjs:1361` (`atomic rendered task`): the test reads `govkit/records/plan.md` and still replaces/asserts `Mechanical:`, which Task 5 replaced with `Verify:` · evidence: mechanical check `Proofs run` task 1 (exit 1) and `tests/govkit/plan.test.mjs:1361-1381` · touches: delivery
+- [open] Task 4 proof and project check fail at `tests/govkit/render.test.mjs:282` (`atomic execution guidance`): the test still asserts `Hand the next task or group the command names` against `govkit/cards/execute.md`, which Task 5 updated to `Run the loop for worker tasks; do a Where: here task here.` · evidence: mechanical check `Proofs run` task 4 (exit 1) and `tests/govkit/render.test.mjs:282-294` · touches: delivery
+- [open] Project check fails at `tests/govkit/reviewed-approval-form.test.mjs:27` (`reviewed first`): `handedWork` in `govkit/bin/lib/action.mjs` switched from the passed-in `done` map to `pendingQueue(repo, t.name)`, so `start execute` no longer reports `nothing: every task is already delivered` when all tasks were delivered before a rating raise and plan re-review · evidence: mechanical check `Project check` (exit 1), `govkit/bin/lib/action.mjs:231-234`, and `tests/govkit/reviewed-approval-form.test.mjs:52` · touches: delivery
+- [open] Project check fails at `tests/govkit/action-corrections.test.mjs:644` and `tests/govkit/delivery-gates.test.mjs:517`: both tests still assert `govkit hand p1 --unit tasks --tasks 1` / `--tasks 1` on reopened repair execution, which Task 4 unified onto `govkit loop start p1` · evidence: mechanical check `Project check` (exit 1), `tests/govkit/action-corrections.test.mjs:662`, and `tests/govkit/delivery-gates.test.mjs:531` · touches: delivery
+- [note] `tests/govkit/code-limits.txt` still lists `govkit/bin/lib/hand-core.mjs 432` (raised in Task 2 for the temporary `LOOP_PROFILES` alias), even though Task 3 removed the alias and brought `hand-core.mjs` back to 429 lines · evidence: `tests/govkit/code-limits.txt:19` and evidence entry 5 · touches: delivery
+- [note] `govkit/bin/text-limits.mjs` does not implement a failing `--check` flag (exits 0 for any flag other than `--lower`), though `tests/govkit/text-limits.test.mjs` enforces exact limits in the project check · evidence: evidence entry 7 note 7.1, `govkit/bin/text-limits.mjs:12-25`, `govkit/bin/lib/loop.mjs:120` · touches: delivery
