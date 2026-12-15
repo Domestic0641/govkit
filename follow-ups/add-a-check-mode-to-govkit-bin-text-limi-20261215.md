@@ -1,0 +1,34 @@
+# Add a `--check` mode to `govkit/bin/text-limits.mjs` that exits non-zero when any entry is over, under, or missing from its limit
+
+## Why it matters
+`govkit/bin/lib/loop.mjs:120` invokes `node govkit/bin/text-limits.mjs --check` for kit-text `Verify: structural` tasks, but `text-limits.mjs` currently only checks `--lower` and exits 0 otherwise
+
+## What was seen
+`govkit/bin/text-limits.mjs:12-25` and `govkit/bin/lib/loop.mjs:120`
+
+## Owner's words
+none yet
+
+## Possible approach
+none
+
+## Not checked
+none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-15
+- session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+- authority: none needed
+- base: 45def0464
+- summary: Add a `--check` mode to `govkit/bin/text-limits.mjs` that exits non-zero when any entry is over, under, or missing from its limit
+- for: kit-text
+- seen-in: unified-execution-loop
+- project: none
+- raised-by: agent
+- status: offered
+- note:
