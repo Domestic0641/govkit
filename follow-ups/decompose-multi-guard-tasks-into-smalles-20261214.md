@@ -30,5 +30,5 @@ none
 - seen-in: simple-revision-no-extra-stop
 - project: none
 - raised-by: owner
-- status: open
-- note:
+- status: taken
+- note: taken: unified-execution-loop (the owner said: yes)
