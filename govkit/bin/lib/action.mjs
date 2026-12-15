@@ -228,7 +228,7 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
     return need.fresh ? {what: `the delivery review, by a fresh session, because ${need.why}`, cmd: `govkit hand ${t.name} --unit delivery-review`} : null;
   }
   if (action === 'execute') {
-    const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), pending = pendingQueue(repo, t.name), unit = nextUnit(pending);
+    const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), pending = done ? all.filter(x => !done.has(x.n)) : pendingQueue(repo, t.name), unit = nextUnit(pending);
     if (all.length && !pending.length) return {what: 'nothing: every task is already delivered', none: true};
     // Mixed work (a task the planner does here is still to come) keeps the full card: only all-worker execution is a short start.
     return unit.kind === 'worker' ? {what: `task ${unit.task.n}, handed to its own worker by the mechanical loop`, cmd: `govkit loop start ${t.name}`, loop: true, short: !pending.some(isHere)} : null;

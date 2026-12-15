@@ -1366,7 +1366,7 @@ test('atomic rendered task: the plan template the planner fills yields the decla
     .replace('Realizes: <the names of the requirements it realizes, separated by semicolons>', 'Realizes: Notes can be searched')
     .replace(/^Write: <[^\n]*$/m, 'Write: `govkit/bin/lib/plan.mjs`')
     .replace(/^Read: <[^\n]*$/m, 'Read: `README.md`')
-    .replace(/^Mechanical: <[^\n]*$/m, 'Mechanical: ineligible: it needs judgment about the wording')
+    .replace(/^Verify: <[^\n]*$/m, 'Verify: observation')
     .replace(/- <n>\.1 <file>: <what becomes true there>/, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists')
     .replace(/- <n>\.2 \(no file\): <what becomes true>/, '- 1.2 (no file): the command is tried by hand')
     .replace('Proof: <one named test or one short check, and its expected result>', 'Proof: `node --test tests/govkit/plan.test.mjs` prints ok')
@@ -1376,7 +1376,7 @@ test('atomic rendered task: the plan template the planner fills yields the decla
   assert.equal(t.title, 'Add search');
   assert.deepEqual((t.write ?? []).map(w => w.path), ['govkit/bin/lib/plan.mjs'], 'the template the planner fills has a Write line the parser finds');
   assert.deepEqual(assignmentOf(t).read, ['README.md']);
-  assert.deepEqual(t.mechanical, {eligible: false, reason: 'it needs judgment about the wording'});
+  assert.equal(t.verify, 'observation');
   assert.deepEqual([t.proofCommand, t.proofExpected], ['node --test tests/govkit/plan.test.mjs', 'prints ok']);
 });
 

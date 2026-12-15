@@ -593,3 +593,76 @@ none taken. Compared every evidence entry's "Actions that needed a yes" (all `no
 - [corrected] Project check fails at `tests/govkit/action-corrections.test.mjs:644` and `tests/govkit/delivery-gates.test.mjs:517`: both tests still assert `govkit hand p1 --unit tasks --tasks 1` / `--tasks 1` on reopened repair execution, which Task 4 unified onto `govkit loop start p1` · evidence: mechanical check `Project check` (exit 1), `tests/govkit/action-corrections.test.mjs:662`, and `tests/govkit/delivery-gates.test.mjs:531` · touches: delivery · why: Update action-corrections.test.mjs and delivery-gates.test.mjs to expect unified govkit loop start p1 on reopened repair execution.
 - [note] `tests/govkit/code-limits.txt` still lists `govkit/bin/lib/hand-core.mjs 432` (raised in Task 2 for the temporary `LOOP_PROFILES` alias), even though Task 3 removed the alias and brought `hand-core.mjs` back to 429 lines · evidence: `tests/govkit/code-limits.txt:19` and evidence entry 5 · touches: delivery
 - [note] `govkit/bin/text-limits.mjs` does not implement a failing `--check` flag (exits 0 for any flag other than `--lower`), though `tests/govkit/text-limits.test.mjs` enforces exact limits in the project check · evidence: evidence entry 7 note 7.1, `govkit/bin/text-limits.mjs:12-25`, `govkit/bin/lib/loop.mjs:120` · touches: delivery
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: unified-execution-loop
+action: execute
+route: delivered
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 186b4a0bf
+summary: Updated tests/govkit/plan.test.mjs:1361 to match Verify: in govkit/records/plan.md (finding 8.1)
+task: 1
+outcome: done
+worker: this session
+
+## Done
+- `tests/govkit/plan.test.mjs`: updated `atomic rendered task` (`:1369-1379`) to replace `Verify:` and assert `t.verify === 'observation'` against the updated `govkit/records/plan.md` template.
+
+## Proof observed
+- `node --test tests/govkit/plan.test.mjs tests/govkit/code-boundaries.test.mjs`: passed (0 failures).
+
+## Differs from the task
+- Small bounded delivery-corrected fix made directly in the planning session per `execute.md` step 2.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- none
+
+## Findings
+- none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: unified-execution-loop
+action: execute
+route: delivered
+date: 2026-12-15
+session: 7dcc7df1-b11f-4f29-85ae-30ce6df7010e
+authority: none needed
+base: 186b4a0bf
+summary: Fixed handedWork done-map handling in action.mjs, updated render/action-corrections/delivery-gates tests, and lowered hand-core.mjs limit to 429 (findings 8.2, 8.3, 8.4)
+task: 4
+outcome: done
+worker: this session
+
+## Done
+- `govkit/bin/lib/action.mjs`: updated `handedWork` (`:231`) to filter `all` against the passed-in `done` map when provided, so `start execute` reports `nothing: every task is already delivered` when all tasks were delivered before a rating raise and plan re-review.
+- `tests/govkit/render.test.mjs`: updated `atomic execution guidance` (`:284`) to match `Run the loop for worker tasks; do a \`Where: here\`\s+task here.` against `govkit/cards/execute.md`.
+- `tests/govkit/action-corrections.test.mjs` & `tests/govkit/delivery-gates.test.mjs`: updated reopened repair assertions to expect unified `govkit loop start p1` and `task 1, handed to its own worker`.
+- `tests/govkit/code-limits.txt`: lowered `govkit/bin/lib/hand-core.mjs` from `432` to `429` (note 8.5).
+
+## Proof observed
+- `node --test tests/govkit/render.test.mjs tests/govkit/reviewed-approval-form.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/delivery-gates.test.mjs tests/govkit/code-boundaries.test.mjs`: passed (0 failures).
+
+## Differs from the task
+- Small bounded delivery-corrected fixes made directly in the planning session per `execute.md` step 2.
+
+## Actions that needed a yes
+- none
+
+## What could be improved
+- `deliver-check` ceiling (240 s) is shorter than running 5 task proofs plus full `npm test` (~6 min), causing 5-minute heartbeat wakes (`govkit next --timed`) to kill and restart healthy delivery checks and leave lingering check schedules; raise or compute the ceiling from actual proof + project-check budgets and clean up superseded schedules.
+
+## Findings
+- none

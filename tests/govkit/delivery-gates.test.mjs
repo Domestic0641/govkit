@@ -528,8 +528,9 @@ test('correction evidence guard: a committed pre-round entry is not genuine, and
     oneRepair(wt, 2);
     stopsWith(() => route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}), /repair-outstanding/);
     const started = start(ctx(wt), {action: 'execute', ...P}).output;
-    assert.match(started, /--tasks 1(?!,)/, 'only the still-outstanding repair is handed');
-    assert.doesNotMatch(started, /--tasks 1,2\b|--tasks 2\b/, 'the already repaired task is not dispatched again');
+    assert.match(started, /govkit loop start p1/, 'the still-outstanding repair is dispatched through the unified loop');
+    assert.match(started, /task 1, handed to its own worker/, 'only the still-outstanding repair is handed');
+    assert.doesNotMatch(started, /task 2, handed to its own worker/, 'the already repaired task is not dispatched again');
   });
 });
 

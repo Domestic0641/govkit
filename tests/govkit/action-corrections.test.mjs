@@ -659,8 +659,8 @@ test('delivery disposition: a corrected delivery line without a disposition is r
   const started = start(c, {action: 'execute', name: 'p1'}).output;
   assert.doesNotMatch(started, /## Already delivered[\s\S]*- task 1:/, 'the repaired task is not read as delivered from its pre-correction evidence');
   assert.match(started, /## Already delivered[\s\S]*- task 2:/, 'the unaffected task keeps its evidence');
-  assert.match(started, /govkit hand p1 --unit tasks --tasks 1/, 'the named task, and only it, is handed again');
-  assert.doesNotMatch(started, /--tasks 1,2/);
+  assert.match(started, /govkit loop start p1/, 'the named task is dispatched through the unified loop');
+  assert.match(started, /task 1, handed to its own worker/, 'only task 1 is named as next');
   // Old evidence cannot deliver the repair: the unqualified delivered route refuses instead of bouncing to review.
   assert.throws(() => route(c, {action: 'execute', name: 'p1', route: 'delivered'}), e =>
     /^(record-missing|data-missing|evidence-stale|repair-outstanding) \(/.test(e.message));
