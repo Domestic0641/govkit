@@ -24,7 +24,7 @@ import {readConfig, parseConfig, CONFIG_FILE} from './config.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
-import {reviewedPlan, checkReviewedPlan, simpleOnBranch, writtenPlan, trailersWhere} from './action.mjs';
+import {reviewedPlan, checkReviewedPlan, simpleOnBranch, writtenPlan, trailersWhere} from './plan-state.mjs';
 // The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
 // On the simple path a later `plan written` commit that leaves `plans/<name>/plan.md` unchanged (a ledger-only commit) keeps the earliest such commit;
 // a changed plan.md moves the base to the new commit that wrote its current content.

@@ -24,10 +24,12 @@ import {readRecord} from './store.mjs';
 import {sessionOf} from './inputs.mjs';
 import {standingText} from './models.mjs';
 import {standing} from './models.mjs';
-import {canStartPlanner, startPlanner, plannerNotStarted} from './hand.mjs';
+import {startPlanner, plannerNotStarted} from './hand.mjs';
+import {canStartPlanner} from './launch-core.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder, hv} from './target.mjs';
 import {oneLine, rewrite, LABEL, OWNER_MARK, readForm, ratingReasons, rewriteRatings, MARK_OFF, withoutMark, dropPathLine, heldLine, holdFromText} from './level-core.mjs';
+import {holdOf} from './plan-state.mjs';
 export {ratingReasons, heldLine} from './level-core.mjs';
 
 // The profile the work calls for, the session's, and what follows; a session that cannot be placed is told and not stopped.
@@ -219,13 +221,7 @@ export function level(ctx, {name, level: want, words, owner, why, items}) {
 }
 
 // ---- `govkit hold <plan> [go] --owner "<their words>"`: the owner holds approved work, or lets it go ahead. Each is a commit on the open change's branch that holds
-// only the trailer `Govkit-Hold: held: <words>` or `Govkit-Hold: go: <words>`; it changes no file and is no route. `nextOf` reads the newest one (action.mjs).
-// The hold of a change: {state: 'held' | 'go', words} from the newest commit on its branch with a hold trailer; null when it has none.
-export function holdOf(repo, t) {
-  if (!hasBranch(repo, t.name)) return null;
-  const out = git(repo, ['log', '-1', '--format=%B', '--grep=^Govkit-Hold: ', `refs/heads/${CHANGE_PREFIX}${t.name}`], {soft: true}) ?? '';
-  return holdFromText(out);
-}
+// only the trailer `Govkit-Hold: held: <words>` or `Govkit-Hold: go: <words>`; it changes no file and is no route. `nextOf` reads the newest one (plan-state.mjs).
 export function hold(ctx, {name, go = false, owner}) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t);
   if (stage !== 'open') throw refuse('not-open', 'stop', `a hold is put on an open change, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet (nothing is committed on ${CHANGE_PREFIX}${t.name} before it is)` : `there is no branch ${CHANGE_PREFIX}${t.name}`}; the owner's yes opens it (govkit open).`, NOTHING_WRITTEN);

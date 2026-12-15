@@ -8,7 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {nameCommand, plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
 import {openAndPlan} from './flow.mjs';
-import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal, sameFolder} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt, waitWorker, startTerminal, sameFolder} from '../../govkit/bin/lib/launch.mjs';
+import {sessionNow} from '../../govkit/bin/lib/session.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 

@@ -6,7 +6,7 @@ import {mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync, readFileSync}
 import {tmpdir} from 'node:os';
 import {join, dirname, relative} from 'node:path';
 import {git, inCommand, readsChanged, commitOf, branchNow, commonDir, worktreesOf, defaultResolution, remoteHead, commitFiles, publishBranch, readAt, branchTip, ConflictError, GitError, classifyCallerOrigin, decideIntakeCaller, inspectCallerOrigin} from '../../govkit/bin/lib/git-store.mjs';
-import {hasAcceptedCompletion} from '../../govkit/bin/lib/complete.mjs';
+import {hasAcceptedCompletion} from '../../govkit/bin/lib/plan-state.mjs';
 import {commitRecords, readRecord, listRecords} from '../../govkit/bin/lib/store.mjs';
 import {RECORDS_BRANCH} from '../../govkit/bin/lib/paths.mjs';
 

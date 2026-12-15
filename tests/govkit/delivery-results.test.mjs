@@ -9,7 +9,7 @@ import {deliverCheck} from '../../govkit/bin/lib/deliver.mjs';
 import {chooseProof} from '../../govkit/bin/lib/deliver-core.mjs';
 import {commandsFor, inventoryFailures, formatFailureInventory} from '../../govkit/bin/lib/proof-results.mjs';
 import * as times from '../../govkit/bin/lib/test-times.mjs';
-import {reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {git, inRepo, seed, approveIntent, PLAN, built} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute} from './flow.mjs';

@@ -5,7 +5,7 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {homedir} from 'node:os';
 import {parseLedger} from './records.mjs';
-import {readLedger} from './finding.mjs';
+import {readLedger} from './ledger-state.mjs';
 import {loadPrices} from './usage.mjs';
 import {primaryTop} from './inputs.mjs';
 import {HAND, worktreeDir} from './paths.mjs';

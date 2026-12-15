@@ -15,10 +15,10 @@ import {parsePlan, checkPlan, checkPlanRefs, follows, tasksPartProblem, planLeve
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems, kitTextOf} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, restoreFoot} from './items.mjs';
-import {scenarioRows} from './complete.mjs';
+import {scenarioRows, holdsOfDraft, kitProofOf, planFormatOf} from './plan-state.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
-import {draftPlan, holdsOfDraft, kitProofOf, planFormatOf} from './action.mjs';
+import {draftPlan} from './place-state.mjs';
 import {checkTarget, seenInOf, commitFollowUp, followUpsOf} from './follow-up.mjs';
 import {NAME, CHANGE_PREFIX} from './paths.mjs';
 import {sessionModel} from './measure.mjs';

@@ -7,13 +7,13 @@ import {planLedger} from './paths.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, draftDir, collapse} from './target.mjs';
 
-import {SETTLES, TOUCHES, LINE, findingsOf as coreFindingsOf, roundsSince as coreRoundsSince, touchesOf, causeOf, groupRelated, unexplained as coreUnexplained, idOf, openLine} from './finding-core.mjs';
+import {SETTLES, TOUCHES, LINE, findingsOf as coreFindingsOf, touchesOf, causeOf, groupRelated, unexplained as coreUnexplained, idOf, openLine} from './finding-core.mjs';
+import {readLedger, roundsSince} from './ledger-state.mjs';
+export {readLedger, roundsSince};
 export {SETTLES, TOUCHES, touchesOf, causeOf, groupRelated, idOf, openLine};
 export const findingsOf = (text, label = null) => coreFindingsOf(parseLedger, text, label);
-export const roundsSince = text => coreRoundsSince(parseLedger, text);
 export const unexplained = text => coreUnexplained(parseLedger, text);
 
-export const readLedger = (repo, plan) => { try { return readFileSync(join(repo, planLedger(plan)), 'utf8'); } catch { return ''; } };
 // The finding lines of the plan's drafts in the drafts folder, numbered by the draft's file name.
 export function draftFindings(dir) {
   let files = []; try { files = readdirSync(dir).filter(f => /^plan-ledger\..*\.md$/.test(f)); } catch { /* none */ }

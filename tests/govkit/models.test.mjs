@@ -299,7 +299,7 @@ test('model and standing use the finished Phase 1 ratings, with legacy read comp
   assert.deepEqual(calls({firstLook}), ['normal-planner', 'normal-planner']);
 });
 
-import {cheaperPlannerPrompt} from '../../govkit/bin/lib/action.mjs';
+import {cheaperPlannerPrompt} from '../../govkit/bin/lib/action-core.mjs';
 test('model change guidance identifies the Paseo agent and host fallback', () => scratch(({repo, env}) => {
   const e = {...env, PI_PROVIDER: 'pi', PI_MODEL: 'unknown', PI_REASONING_LEVEL: 'low'};
   const weaker = standingText({...ctx(repo, e), env: e}, 'p1', null);

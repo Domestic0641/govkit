@@ -4,12 +4,13 @@ import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSyn
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {Refusal, start, route as realRoute, open, draftPlan, targetOf, stageOf, draftDir, readStart} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, route as realRoute, open, targetOf, stageOf, draftDir, readStart} from '../../govkit/bin/lib/action.mjs';
+import {draftPlan} from '../../govkit/bin/lib/place-state.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {approvedOf, phaseOneRatingsOf} from '../../govkit/bin/lib/plan.mjs';
 import {sha1, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
-import {scenarioRows} from '../../govkit/bin/lib/complete.mjs';
+import {scenarioRows} from '../../govkit/bin/lib/plan-state.mjs';
 import {recordNew, recordSubmit, kindOfFile} from '../../govkit/bin/lib/record-cmd.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 

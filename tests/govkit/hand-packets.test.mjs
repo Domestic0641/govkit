@@ -7,9 +7,10 @@ import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync,
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, start, holdsOfDraft, targetOf, sha1} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, targetOf, sha1, hand} from '../../govkit/bin/lib/action.mjs';
+import {holdsOfDraft} from '../../govkit/bin/lib/plan-state.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
-import {hand, handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
+import {handWait, handStop, status, plannerHolds, refuseWhilePlanner, changeLockPath} from '../../govkit/bin/lib/hand.mjs';
 import {researchPacket, tasksPacket, loopPacket, loopInputsOf, splitPacket, sizeOf, fence, normalResult, numbersOf} from '../../govkit/bin/lib/hand-core.mjs';
 import {parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';

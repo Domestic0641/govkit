@@ -11,7 +11,8 @@ import {deliverCheck, deliverCheckCommand} from '../../govkit/bin/lib/deliver.mj
 import {passOfEntries} from '../../govkit/bin/lib/deliver-core.mjs';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
 import {processRef} from '../../govkit/bin/lib/launch.mjs';
-import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {start} from '../../govkit/bin/lib/action.mjs';
+import {reviewedPlan} from '../../govkit/bin/lib/plan-state.mjs';
 import {removeChange} from '../../govkit/bin/lib/complete.mjs';
 import {git, inRepo, seed, approveIntent, PLAN, built, kitRoot, ctx, fill, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';

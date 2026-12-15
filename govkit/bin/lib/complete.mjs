@@ -17,8 +17,12 @@ import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
 import {endHands} from './hand.mjs';
 import {forget, retryForget, retained, readRun, wakeupIds} from './verification-run.mjs';
-import {loadPrices, usageOfTarget} from './usage.mjs';
-import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan, ITEM_YES, DONE_IN_PLACE, inPlaceApproval, checkIntakeCaller} from './action.mjs';
+import {planCostLine} from './usage.mjs';
+import {refuse} from './refusal.mjs';
+import {hv} from './target-core.mjs';
+import {droppedRefusal, followsOf, ITEM_YES, DONE_IN_PLACE} from './action-core.mjs';
+import {trailersWhere, trailersOf, reviewedPlan, writtenPlan, checkDiverged, itemsMoved, itemsDropped, inPlaceApproval, planItems, scenarioRows, acceptedCompletionOf, hasAcceptedCompletion, defaultName} from './plan-state.mjs';
+import {checkIntakeCaller} from './place-state.mjs';
 import {changesBetween, changed as limitsChanged, changesText, changeLines as limitLines, LIST_PATH} from './text-size.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 import {passOfEntries, recordedCheck, inPlaceFiles, changeKinds, timesHistory, clearCheckWakeup, projectCoverage} from './deliver.mjs';
@@ -34,21 +38,8 @@ const sha = commitOf;
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or take the route blocked.';
 
-// The default branch's local name (as integrate.mjs takes it).
-function defaultName(repo) {
-  let name = defaultOrHead(repo).replace(/^refs\/heads\//, '');
-  for (const r of (git(repo, ['remote'], {soft: true}) ?? '').split('\n').filter(Boolean))
-    if (name.startsWith(`${r}/`) && sha(repo, `refs/heads/${name.slice(r.length + 1)}`)) name = name.slice(r.length + 1);
-  return name;
-}
 
-// ---- cost
-export function planCostLine(ctx, t) {
-  const {repo, kitRoot} = ctx;
-  const refs = [`refs/heads/${CHANGE_PREFIX}${t.name}`, `refs/heads/${RECORDS_BRANCH}`, defaultOrHead(repo)];
-  const prices = loadPrices(kitRoot);
-  return planCostLineFrom(usageOfTarget(repo, refs, t.label), prices);
-}
+
 // What the tests cost (the owner's texts): the change's recorded check time against its level's figure, the tests and how many it added or removed, a move up when three runs
 // in a row ran over, the test files it touched before and now with the net seconds, and the accepted findings the owner's yes allows. `tip`: the change's last commit.
 // With no times file recorded for the change (a project that has not opted in) it is no lines at all; with no earlier change's times it says there is no baseline.
@@ -64,24 +55,7 @@ export function testsLines(repo, t, tip) {
 }
 export const costBlock = (ctx, t) => costBlockText(planCostLine(ctx, t));
 
-// ---- the requirement changes of a plan's items (docs/completion.md)
-// The plan's items as they are on the records branch, and why one cannot be delivered: missing, not wanted, delivered by
-// another plan, or stale (a requirement it changes or removes no longer reads as it did when the item was approved).
-// `blobs`: each item's blob id at the records tip the items were read at (compared with what the plan's review saw).
-export function planItems(repo, ids, ref) {
-  const items = {}, notWanted = [], stale = [], delivered = deliveredIds(repo, ref), tip = branchTip(repo, RECORDS_BRANCH).tip;
-  const blobs = itemBlobs(repo, ids, tip);
-  for (const id of ids) {
-    const it = NAME.test(id) && tip ? readItem(readAt(repo, tip, itemFile(id))) : null;
-    if (!it) { notWanted.push(`the item ${id} is not on the ${RECORDS_BRANCH} branch`); continue; }
-    items[id] = it;
-    if (it.status !== 'wanted') { notWanted.push(`the item ${id} is ${it.status || 'without a status'}${it.note ? ` (${it.note})` : ''}`); continue; }
-    if (delivered.includes(id)) { notWanted.push(`the item ${id} was delivered by another plan`); continue; }
-    const why = staleOf(repo, it, ref);
-    if (why.length) stale.push(`the item ${id} is stale: ${why.join('; ')}`);
-  }
-  return {items, notWanted, stale, blobs};
-}
+
 // ---- read-only readiness: what the delivery gate and completion both check, evaluated without writing anything
 export function preflight(ctx, {name, check = null}) {
   const {repo} = ctx;
@@ -104,11 +78,6 @@ export function preflight(ctx, {name, check = null}) {
 const REQ_FILE = /^capabilities\/[^/]+\.md$/;
 const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQ_FILE.test(p));
 
-// The plan's scenario rows with who confirms each ({key, also, by, text}), for the plan at HEAD.
-export function scenarioRows(ctx, t) {
-  const {repo} = ctx, plan = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '');
-  return confirmRows(planItems(repo, plan.items, defaultOrHead(repo)).items, plan);
-}
 
 // ---- the ratings and any raise since the approval (the plan's rating lines as they are at `ref`, against the plan as it was written)
 export function ratingLines(repo, t, ref) {
@@ -310,20 +279,6 @@ function acceptedRun(ctx, {t, entries, dir, started, message, report = null, own
   return finish(ctx, t, {merge: m.merge, how: a.how, check: m.check, delivered: m.delivered, policy, said});
 }
 
-// ---- the route accepted, when the merge is already on the default branch
-// Read-only receipt predicate: the accepted completion commit on the default branch for a plan (by name or target), or null.
-export function acceptedCompletionOf(repo, nameOrTarget, ref = null) {
-  const name = typeof nameOrTarget === 'string' ? nameOrTarget : nameOrTarget?.name;
-  if (!name || !NAME.test(name)) return null;
-  const label = `plan ${name}`;
-  const at = ref ?? (() => { const local = `refs/heads/${defaultName(repo)}`; return sha(repo, local) ? local : defaultOrHead(repo); })();
-  return trailersWhere(repo, at, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === label);
-}
-export const hasAcceptedCompletion = (repo, nameOrTarget, ref = null) => !!acceptedCompletionOf(repo, nameOrTarget, ref);
-export function finishedCompletion(ctx, t) {
-  const c = acceptedCompletionOf(ctx.repo, t);
-  return c ? finish(ctx, t, {merge: c.commit, already: true}) : null;
-}
 
 function pushLines(repo, pub, {def, change} = {}) {
   const out = [];
@@ -590,4 +545,10 @@ function doneInPlaceRun(ctx, opts, {t, stage}) {
   const a = advance({repo, base: m.base, merge: m.merge});
   if (!a.ok) { undo(); throw refuse(a.code, a.code === 'default-moved' ? 'retry-safe' : 'stop', a.detail, `Nothing was merged; the edit is left in ${wt}: take the route again.`); }
   return finish(ctx, t, {merge: m.merge, how: a.how, check: m.check, delivered: m.delivered, policy, inPlace: {yes, files: cmp.files, look: lookSaid, diff: diffLines(repo, base, tip, cmp.files)}});
+}
+
+// ---- completion already accepted on the default branch
+export function finishedCompletion(ctx, t) {
+  const c = acceptedCompletionOf(ctx.repo, t);
+  return c ? finish(ctx, t, {merge: c.commit, already: true}) : null;
 }
