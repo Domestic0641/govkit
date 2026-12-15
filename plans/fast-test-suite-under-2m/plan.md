@@ -6,11 +6,11 @@ Openness: middle: The item allows several distinct optimization approaches (pure
 Reach: high: Touches shared test fixtures (`tests/govkit/fixtures.mjs`, `flow.mjs`, `*-shared.mjs`), `tests/govkit/built.test.mjs`, 18 slow test files in `tests/govkit/`, and `tests/TESTING.md`.
 
 ## Executive summary
-- Speed up the full `tests/govkit/*.test.mjs` project check from ~327–361 s wall time (962 s file-time sum across 1,146 tests) as close to or under 60 s as attainable without losing test coverage, process isolation, or real-git verification.
-- Add a per-process pristine `main` template repository copy in `tests/govkit/fixtures.mjs` for `inRepo`, and extend `built` state caching to the remaining slow files that still rebuild workflow states from scratch per test.
-- Convert pure-decision, formatting, and text-composition test cases in the slowest mixed test files (`delivery-gates`, `delivery-results`, `deliver`, `hand-packets`, `hand-return`, `hand-rereview`, `action-corrections`, `action-intent`, `open`, `follow-up`, `record`, `loop-hand`, `loop-cli`) to call the zero-I/O `govkit/bin/lib/*-core.mjs` and `proof-results.mjs` modules directly in memory, while keeping real-git route, worktree, merge, clone, and fake-service tests intact.
+- Speed up the full `tests/govkit/*.test.mjs` project check from ~327–361 s wall time (962 s file-time sum across 1,146 tests) to under 120 s (and as close to or under 60 s as attainable) without losing test coverage, process isolation, or real-git boundary verification.
+- Add a per-process pristine `main` template repository copy in `tests/govkit/fixtures.mjs` for `inRepo`, skip redundant `pristine()` git checks on fresh `inRepo` copies, and cache full stage snapshots (`planned`, `executed`, `delivered`, `reviewed`) in shared builders.
+- **Replace** (not duplicate) redundant real-git decision, formatting, and refusal tests in the slowest mixed test files (`complete-merge`, `complete-clones-and-checks`, `deliver`, `delivery-gates`, `delivery-results`, `delivery-run`, `hand-packets`, `hand-return`, `hand-rereview`, `hand-end`, `action-corrections`, `action-intent`, `open`, `follow-up`, `record`, `loop-hand`, `loop-cli`) with direct in-memory `govkit/bin/lib/*-core.mjs` / `proof-results.mjs` tests, while keeping focused real-git boundary tests (worktrees, refs, merges, clones, fake-service) on cached stage snapshots.
 - Reconcile `tests/TESTING.md` with `govkit.yaml` (`file_limit: 150`, `timeout: 360`, default ceiling `1,440`, clear stale `deliver.test.mjs` exception) to close open follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`.
-- Left out: changing `govkit.yaml` or CI concurrency settings, splitting `complete-merge.test.mjs` into a new file, single-process test isolation, hard-linked state copies, weakening real-git shell coverage, and hosted-project refactoring (`hosted-project-refactor-process`).
+- Left out: changing `govkit.yaml` or CI concurrency settings, splitting `complete-merge.test.mjs` into a new file, single-process test isolation, hard-linked state copies, weakening real-git boundary coverage, and hosted-project refactoring (`hosted-project-refactor-process`).
 
 ## Parts affected
 - `tests/govkit/fixtures.mjs`: cache one pristine `main` template repo per test process for `inRepo` copies (replacing 4 git subprocesses per call) · used by: all `tests/govkit/*.test.mjs` files.
@@ -158,4 +158,63 @@ Mechanical: ineligible: updates project testing documentation
 Actions: none
 - 6.1 `tests/TESTING.md`: update stale `60 s / 180 s / 720 s` limit figures to match `govkit.yaml` (`file_limit: 150`, `timeout: 360`, default hang ceiling `1,440`), remove the stale `deliver.test.mjs` 60.8 s exception from Limits list, keep the 2026-12-06 level rationale clearly historical, and note pristine `inRepo` template copying (resolving `reconcile-the-stale-60-s-180-s-limit-fig-20261215`).
 Proof: `node --test tests/govkit/code-boundaries.test.mjs` passes with 0 failures.
+Where: a worker
+
+### 7. Skip redundant `pristine()` git calls on fresh `inRepo` copies and add cached stage-snapshot builders
+Realizes: fast-test-suite-under-2m
+Write: `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`, `tests/govkit/complete-shared.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/action-shared.mjs`, `tests/govkit/built.test.mjs`
+Read: none
+Mechanical: ineligible: requires careful pristine-token tracking and stage-snapshot caching without breaking isolation
+Actions: none
+- 7.1 `tests/govkit/fixtures.mjs`: track a pristine token/set for fresh `inRepo` copies (invalidated when `built` mutates or when a repo is not in the fresh set) so `built(repo, ...)` skips `pristine(repo)`'s 3 extra `git` subprocesses on untouched `inRepo` copies while still verifying `pristine(repo)` for non-fresh repos.
+- 7.2 `tests/govkit/flow.mjs`: add cached stage-snapshot builders (`planned`, `executed`, `delivered`, `reviewed`) via `built()` so real-git tests copy a pre-built stage instead of replaying full workflow history per test.
+- 7.3 `tests/govkit/complete-shared.mjs`: add cached `readyCompletion` / `reviewed` stage-snapshot builders via `built()`.
+- 7.4 `tests/govkit/hand-shared.mjs`: add cached hand-over stage-snapshot builders via `built()`.
+- 7.5 `tests/govkit/action-shared.mjs`: add cached action stage-snapshot builders via `built()`.
+- 7.6 `tests/govkit/built.test.mjs`: verify fresh `inRepo` copies skip redundant `pristine()` checks while modified repos still trigger `pristine()` rejection.
+Proof: `node --test tests/govkit/built.test.mjs` passes with 0 failures.
+Where: a worker
+
+### 8. Replace redundant real-git decision tests in complete and delivery suites with pure-core tests and stage snapshots
+Realizes: fast-test-suite-under-2m
+Write: `tests/govkit/complete-merge.test.mjs`, `tests/govkit/complete-clones-and-checks.test.mjs`, `tests/govkit/deliver.test.mjs`, `tests/govkit/delivery-gates.test.mjs`, `tests/govkit/delivery-results.test.mjs`
+Read: `govkit/bin/lib/complete-core.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/proof-results.mjs`, `govkit/bin/lib/test-times.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/complete-shared.mjs`, `tests/govkit/flow.mjs`
+Mechanical: ineligible: requires auditing and replacing redundant real-git decision tests without losing real-git boundary coverage
+Actions: none
+- 8.1 `tests/govkit/complete-merge.test.mjs`: replace redundant real-git decision/refusal/formatting tests with direct `complete-core.mjs` tests, and move remaining real-git merge tests onto cached `readyCompletion`/`reviewed` stage snapshots.
+- 8.2 `tests/govkit/complete-clones-and-checks.test.mjs`: replace redundant real-git decision tests with `complete-core.mjs` tests, and move remaining clone/worktree tests onto cached stage snapshots.
+- 8.3 `tests/govkit/deliver.test.mjs`: replace redundant real-git decision/composition tests with direct `deliver-core.mjs` / `proof-results.mjs` tests, keeping focused real-git boundary tests on cached stage snapshots.
+- 8.4 `tests/govkit/delivery-gates.test.mjs`: replace redundant real-git verdict/preflight/disposition tests with direct `deliver-core.mjs` / `complete-core.mjs` tests, keeping focused real-git gate tests on cached stage snapshots.
+- 8.5 `tests/govkit/delivery-results.test.mjs`: replace redundant real-git reporter/timing tests with direct `deliver-core.mjs` / `test-times.mjs` tests.
+Proof: `node --test tests/govkit/delivery-gates.test.mjs` passes with 0 failures.
+Where: a worker
+
+### 9. Replace redundant real-git decision tests in hand-over and delivery-run suites with pure-core tests and stage snapshots
+Realizes: fast-test-suite-under-2m
+Write: `tests/govkit/hand-packets.test.mjs`, `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hand-end.test.mjs`, `tests/govkit/delivery-run.test.mjs`
+Read: `govkit/bin/lib/hand-core.mjs`, `govkit/bin/lib/deliver-core.mjs`, `govkit/bin/lib/finding-core.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand-shared.mjs`, `tests/govkit/flow.mjs`
+Mechanical: ineligible: requires replacing redundant real-git decision tests while preserving fake-service and lifecycle boundary tests
+Actions: none
+- 9.1 `tests/govkit/hand-packets.test.mjs`: replace redundant real-git packet composition/splitting/size tests with direct `hand-core.mjs` tests, keeping focused real-git tests on cached stage snapshots.
+- 9.2 `tests/govkit/hand-return.test.mjs`: replace redundant real-git result-parsing/close-decision tests with direct `hand-core.mjs` tests, keeping focused fake-`paseo` lifecycle tests on cached stage snapshots.
+- 9.3 `tests/govkit/hand-rereview.test.mjs`: replace redundant real-git rereview decision tests with direct `hand-core.mjs` tests, keeping focused real-git tests on cached stage snapshots.
+- 9.4 `tests/govkit/hand-end.test.mjs`: move remaining real-git hand-end tests onto cached stage snapshots.
+- 9.5 `tests/govkit/delivery-run.test.mjs`: replace pure run-state/decision tests with `deliver-core.mjs` tests and move remaining real-git lifecycle tests onto cached stage snapshots.
+Proof: `node --test tests/govkit/hand-packets.test.mjs` passes with 0 failures.
+Where: a worker
+
+### 10. Replace redundant real-git decision tests in action, open, follow-up, record, and loop suites with pure-core tests and stage snapshots
+Realizes: fast-test-suite-under-2m
+Write: `tests/govkit/action-corrections.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/follow-up.test.mjs`, `tests/govkit/record.test.mjs`, `tests/govkit/loop-hand.test.mjs`, `tests/govkit/loop-cli.test.mjs`
+Read: `govkit/bin/lib/action-core.mjs`, `govkit/bin/lib/follow-up-core.mjs`, `govkit/bin/lib/record-core.mjs`, `govkit/bin/lib/records-core.mjs`, `govkit/bin/lib/loop-core.mjs`, `tests/govkit/fixtures.mjs`, `tests/govkit/flow.mjs`, `tests/govkit/action-shared.mjs`
+Mechanical: ineligible: requires replacing redundant real-git decision tests across 7 files while preserving git/worktree boundary tests
+Actions: none
+- 10.1 `tests/govkit/action-corrections.test.mjs`: replace redundant real-git decision/refusal tests with direct `action-core.mjs` tests, keeping focused route/commit/worktree boundary tests on cached stage snapshots.
+- 10.2 `tests/govkit/action-intent.test.mjs`: replace redundant real-git admission/items decision tests with direct `action-core.mjs` tests, keeping focused real-git tests on cached stage snapshots.
+- 10.3 `tests/govkit/open.test.mjs`: replace redundant real-git refusal/input tests with direct core tests, keeping focused worktree/open route tests on cached stage snapshots.
+- 10.4 `tests/govkit/follow-up.test.mjs`: replace redundant real-git listing/similarity/format tests with direct `follow-up-core.mjs` tests, keeping focused records-branch commit tests on cached stage snapshots.
+- 10.5 `tests/govkit/record.test.mjs`: replace redundant real-git validation/formatting tests with direct `record-core.mjs` / `records-core.mjs` tests, keeping focused git-backed tests on cached stage snapshots.
+- 10.6 `tests/govkit/loop-hand.test.mjs`: replace redundant real-git queue/policy/attempt tests with direct `loop-core.mjs` / `action-core.mjs` tests.
+- 10.7 `tests/govkit/loop-cli.test.mjs`: replace redundant real-git CLI formatting/policy tests with direct `loop-core.mjs` / `action-core.mjs` tests.
+Proof: `node --test tests/govkit/action-corrections.test.mjs` passes with 0 failures.
 Where: a worker

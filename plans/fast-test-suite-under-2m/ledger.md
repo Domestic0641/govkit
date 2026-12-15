@@ -680,7 +680,7 @@ none
 none
 
 ## Findings
-- [open] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning
+- [corrected] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning · why: Updated Executive summary and added Tasks 7-10 for the targeted second pass (replacing redundant real-git decision tests, skipping redundant pristine() git calls, and caching stage snapshots).
 
 ---
 
@@ -716,7 +716,7 @@ none
 none
 
 ## Findings
-- [open] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning
+- [corrected] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning · why: Duplicate of 11.1; settled by Tasks 7-10.
 
 ---
 
@@ -752,4 +752,48 @@ none
 none
 
 ## Findings
-- [open] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning
+- [corrected] First pass only reduced full project check wall time to 333.6 s (vs 360.7 s baseline) because pure-core tests were added alongside slow real-git tests instead of replacing them and heavy stage setup remains uncached; owner approved revising the plan for a targeted second pass (replacing redundant real-git decision tests and adding stage-snapshot caching + skipping redundant pristine() git calls). · evidence: delivery check run 0002-7a9ff276 (333.6 s) and owner yes · touches: meaning · why: Duplicate of 11.1; settled by Tasks 7-10.
+
+---
+
+entry: 14
+kind: approval
+record: plan-ledger
+plan: fast-test-suite-under-2m
+action: planning
+route: plan written
+date: 2026-12-15
+session: 65ad9f1c-3cea-4688-9065-b791f6d95033
+authority: Yes
+base: 1cda4e8ea
+summary: Speed up the full `tests/govkit/*.test.mjs` project check from ~327–361 s wall time (962 s file-time sum across 1,146 tests) to under 120 s (and as close to or 
+approved: revised meaning
+re-check: in context: 11.1, 12.1, 13.1
+checked: 2026-12-15T03:03:44.845Z
+recorded: 2026-12-15T03:04:33.963Z
+
+
+## Approved
+The Meaning part of plans/fast-test-suite-under-2m/plan.md as checked (fingerprint 1cb60df03102).
+## Shown to the owner
+#### Executive summary
+
+- Speed up the full `tests/govkit/*.test.mjs` project check from ~327–361 s wall time (962 s file-time sum across 1,146 tests) to under 120 s (and as close to or under 60 s as attainable) without losing test coverage, process isolation, or real-git boundary verification.
+- Add a per-process pristine `main` template repository copy in `tests/govkit/fixtures.mjs` for `inRepo`, skip redundant `pristine()` git checks on fresh `inRepo` copies, and cache full stage snapshots (`planned`, `executed`, `delivered`, `reviewed`) in shared builders.
+- **Replace** (not duplicate) redundant real-git decision, formatting, and refusal tests in the slowest mixed test files (`complete-merge`, `complete-clones-and-checks`, `deliver`, `delivery-gates`, `delivery-results`, `delivery-run`, `hand-packets`, `hand-return`, `hand-rereview`, `hand-end`, `action-corrections`, `action-intent`, `open`, `follow-up`, `record`, `loop-hand`, `loop-cli`) with direct in-memory `govkit/bin/lib/*-core.mjs` / `proof-results.mjs` tests, while keeping focused real-git boundary tests (worktrees, refs, merges, clones, fake-service) on cached stage snapshots.
+- Reconcile `tests/TESTING.md` with `govkit.yaml` (`file_limit: 150`, `timeout: 360`, default ceiling `1,440`, clear stale `deliver.test.mjs` exception) to close open follow-up `reconcile-the-stale-60-s-180-s-limit-fig-20261215`.
+- Left out: changing `govkit.yaml` or CI concurrency settings, splitting `complete-merge.test.mjs` into a new file, single-process test isolation, hard-linked state copies, weakening real-git boundary coverage, and hosted-project refactoring (`hosted-project-refactor-process`).
+
+Unchanged protected sections: Items, What changes where, Actions that need a yes, Simpler alternatives considered, Risks and assumptions, How each scenario is shown, Not included.
+## What changed
+Updated Executive summary to target under 120 s (and as close to or under 60 s as attainable) by replacing (not duplicating) redundant real-git decision tests with pure-core tests, skipping redundant `pristine()` git calls on fresh `inRepo` copies, and caching full stage snapshots (`planned`, `executed`, `delivered`, `reviewed`) in shared builders; added Tasks 7–10.
+
+## Follow-ups read
+- start-independent-delivery-review-only-w-20261214 · Start independent delivery review only with the terminal proof attached (open when the Meaning was checked)
+- omit-full-research-reports-and-duplicate-20261214 · Omit full research reports and duplicated Proofs run/Mechanical check from delivery-review packets (open when the Meaning was checked)
+- language-agnostic-mechanical-enforcement-20261214 · Language-agnostic mechanical enforcement for code-design and test-separation standards (open when the Meaning was checked)
+- allow-govkit-to-recover-or-clear-a-deliv-20261214 · Allow govkit to recover or clear a delivery check orphaned by a server restart (open when the Meaning was checked)
+- the-correction-evidence-guard-red-for-du-20261213 · The `correction evidence guard` red for duplicate dispatch depends on task 11.2's dispatch selection; the fixture records `--tasks 2` in the admission line, so a future change to hand grouping will need the same assertion kept in step (open when the Meaning was checked)
+- avoid-crediting-unrelated-test-count-cha-20261212 · Avoid crediting unrelated test count changes to a settings edit (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
