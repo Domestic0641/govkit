@@ -493,3 +493,112 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: hosted-project-refactor-process
+action: delivery-review
+route: passed
+date: 2026-12-15
+session: 21993686-2649-4687-8006-12a5edce100a
+authority: none needed
+base: 84d71d465
+summary: Delivery review passed: all four tasks, kit-text proofs, limit updates, and tests match the approved plan with no findings.
+reviewer: independent · gemini-4-neon
+
+## Proofs run
+- task 1 · `node --check tests/govkit/hotspots.test.mjs` · exit 0 · 0 s
+    (no output)
+- task 2 · `node --test --test-name-pattern="hotspots-core" tests/govkit/hotspots.test.mjs` · exit 0 · 0.2 s
+    # Subtest: hotspots-core: formatHotspots prints the code table, omits an empty test table and ends with the standard pointer
+    ok 4 - hotspots-core: formatHotspots prints the code table, omits an empty test table and ends with the standard pointer
+      ---
+      duration_ms: 0.663364
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 169.701197
+- task 3 · `node --test tests/govkit/hotspots.test.mjs tests/govkit/code-boundaries.test.mjs` · exit 0 · 0.9 s
+    # Subtest: hotspots CLI ranks a temp repository with JUnit test times and refuses non-positive flags
+    ok 8 - hotspots CLI ranks a temp repository with JUnit test times and refuses non-positive flags
+      ---
+      duration_ms: 643.565069
+      type: 'test'
+      ...
+    1..8
+    # tests 8
+    # suites 0
+    # pass 8
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 817.413369
+- task 4 · `node --test tests/govkit/text-limits.test.mjs tests/govkit/render.test.mjs tests/govkit/start-inputs.test.mjs && node --test --test-name-pattern="rule and standard" tests/govkit/action-intent.test.mjs` · exit 0 · 2.3 s
+    # Subtest: rule and standard print one text whole every time and note it for the session; an unknown name is refused with the names
+    ok 1 - rule and standard print one text whole every time and note it for the session; an unknown name is refused with the names
+      ---
+      duration_ms: 707.876752
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 880.106322
+
+## Mechanical check
+- Size: 12 files changed, +298 -14 lines
+- Changed outside all task write scopes: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./govkit/examples/test-times.mjs --test-reporter-destination=stdout tests/govkit/*.test.mjs` passed · 262.6 s
+    Time: 262.6 s in the run, against 360 s at growing; 1146 tests
+    Test files over 150 s: none
+- Proof lines: task 1 33fa8b19a9d4; task 2 b74b2cc2c982; task 3 82a3cfeb2167; task 4 ce270d1f72ff
+- Inputs: version 1 · project 9918e583fdd6d33bcb0229337a08ae787fb978dcfea43e0a2f551337003b5820 · proof 1 312df08f941b4a105349701b813c09d004e5331940f53885c81a7f7f6520e640 · proof 2 3417f8bd6f50b5123e413606940f52c8942d27f71d26986b21a6137de1d91d27 · proof 3 3777532a4a935e0af58b218554eed916978fe78a1ed8acd0e159550a28b24fa6 · proof 4 e2363bb364f9c09b4d14b59130575756d6a43d17e9e6a605e63bf0bffd16f075
+- Verdicts: project passed; task 1 passed; task 2 passed; task 3 passed; task 4 passed
+- Checked on: code 3dc374796c2df7ce0883576a9d046be59feb10e3 · default branch baeb809501ca6f902744ed4c0cf13cd86496c819 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+Read the mechanical check, the approved plan (`plans/hosted-project-refactor-process/plan.md`), ledger entries 1–8 (`plans/hosted-project-refactor-process/ledger.md`), research reports `#303` and `#304`, and the full diff across all 12 changed code/kit/test files (`7bf158fde..84d71d465`). The mechanical check flagged nothing (`flags: none`): all 4 task proofs exited 0, the full project check passed (1146 tests in 262.6 s against the 360 s growing limit, no file over 150 s), and no files were changed outside task write scopes or left unchanged.
+
+## Is each task delivered as planned?
+- Task 1 (`tests/govkit/hotspots.test.mjs`): delivered as planned. Pins `parseNumstat`, `parseJunitXml`, `rankHotspots`, and `formatHotspots` under the `hotspots-core:` prefix plus one temp-repo CLI smoke test with `rmSync` cleanup in `finally`; mechanical check proof (`node --check`) exited 0.
+- Task 2 (`govkit/bin/lib/hotspots-core.mjs`, `tests/govkit/code-limits.txt`): delivered as planned. Zero-I/O pure core implements all four functions, reuses and re-exports `readTimes` from `./test-times.mjs`, and adds its exact 98-line ratchet entry; mechanical check proof passed (4/4 tests in 0.2 s).
+- Task 3 (`govkit/bin/lib/hotspots.mjs`, `govkit/bin/govkit.mjs`, `tests/govkit/code-limits.txt`): delivered as planned. Thin 30-line I/O shell gathers tracked files, git numstat, and optional JSON/JUnit test times; `govkit.mjs` wires the read-only `hotspots` verb with `--commits`, `--limit`, and `--test-times` and positive-integer exit-2 validation; `code-limits.txt` adds `hotspots.mjs 30` and updates `govkit.mjs` from `213` to `217`; mechanical check proof passed (8/8 tests including `code-boundaries.test.mjs` in 0.9 s).
+- Task 4 (`govkit/standards/refactoring.md`, `govkit/bin/lib/start-inputs.mjs`, `govkit/text-limits.txt`, `govkit/start-limits.txt`, `tests/govkit/render.test.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/start-inputs.test.mjs`): delivered as planned. `refactoring.md` contains the exact 10 sentences proven in `Kit text proof` (1864 bytes); `start-inputs.mjs` appends the planned pointer to `## Standards`; `text-limits.txt` adds `file standards/refactoring.md 1864` with no other limit changes; `start-limits.txt` raises the three `start planning` entries by 117 bytes each; all three test files are updated; mechanical check proof passed in 2.3 s.
+
+## Did anything unplanned change?
+No. All 12 changed code, kit-text, and test files are named in their respective tasks' `Write:` lists, and the only other file in the range is `plans/hosted-project-refactor-process/ledger.md` for the recorded execution evidence.
+
+## Was every action taken covered by an approval?
+Yes. Compared evidence entries 5–8 (`Actions that needed a yes`: `none` for Tasks 1–3; new `file standards/refactoring.md 1864` in `govkit/text-limits.txt` and +117-byte raises to `start planning intent`, `start planning meaning`, and `start planning open` in `govkit/start-limits.txt` for Task 4) against Task 4's `Actions:` line, the plan's `Actions that need a yes` section, and ledger entry 3 (`authority: Yes` on the revised meaning, noting exact byte counts are confirmed at acceptance per `capabilities/kit-text.md` R2). Every action taken is covered.
+
+## Were the planned tests and documents made?
+Yes. All planned tests (`tests/govkit/hotspots.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/action-intent.test.mjs`, and `tests/govkit/start-inputs.test.mjs`) were written or updated and passed in both task proofs and the full project check. No separate documentation file was planned; `govkit/standards/refactoring.md` matches every row of `Kit text proof` and `kit-text` R1 (criteria for one kind of work, no duplication of `code-design.md` Rule 5). The diff conforms to `code-design.md` and `testing.md`: pure core with zero I/O, thin 30-line I/O shell, reused `readTimes`/`relativeTo` boundary, structural guards passing, small in-process unit tests, and one minimal temp-repo CLI test with `finally` cleanup.
+
+## Is each scenario shown by evidence?
+Yes. `Hosted project triages refactoring candidates` (confirmed by `proof`) is shown by `tests/govkit/start-inputs.test.mjs` (planning `## Standards` points to `govkit hotspots` and `govkit standard refactoring`), `tests/govkit/hotspots.test.mjs` (pure core and CLI test ranking code by LOC, commits, and churn and tests by JUnit XML duration, ending with the `govkit standard refactoring` pointer), and `tests/govkit/render.test.mjs` + `tests/govkit/action-intent.test.mjs` (`refactoring` registered and loadable via `govkit standard refactoring`).
+
+## What could be improved
+none
+
+## Findings
+none
